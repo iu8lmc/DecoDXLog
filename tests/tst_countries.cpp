@@ -65,6 +65,60 @@ private slots:
         QVERIFY(!m_countries.lookup("/P"));
     }
 
+    void zoneSources()
+    {
+        const auto exact = m_countries.lookup("VE2IDX");
+        QVERIFY(exact); QCOMPARE(exact->dxcc, 1); QCOMPARE(exact->cqZone, 2);
+        QCOMPARE(exact->cqZoneSource, QStringLiteral("exact"));
+        const auto prefix = m_countries.lookup("VE2ZZZZ");
+        QVERIFY(prefix); QCOMPARE(prefix->dxcc, 1); QCOMPARE(prefix->cqZone, 5);
+        QCOMPARE(prefix->cqZoneSource, QStringLiteral("entity"));
+        QCOMPARE(prefix->ituZone, 4); QCOMPARE(prefix->ituZoneSource, QStringLiteral("prefix"));
+        const auto china = m_countries.lookup("BA0ABC");
+        QVERIFY(china); QCOMPARE(china->cqZone, 23); QCOMPARE(china->ituZone, 42);
+        QCOMPARE(china->cqZoneSource, QStringLiteral("prefix"));
+        QCOMPARE(china->ituZoneSource, QStringLiteral("prefix"));
+    }
+
+    void datComparisonAndInvalidInput()
+    {
+        Countries csv;
+        QVERIFY(csv.load("K,United States,291,NA,5,8,37,-91,-5,AA K =VER20260225;\n"));
+        Countries dat;
+        QString error;
+        const QByteArray source = "United States: 05: 08: NA: 37: 91: 5: K:\n AA,K,=AA0BY(3)[6],=VER20260225;\n";
+        QVERIFY2(dat.loadDat(source, csv, &error), qPrintable(error));
+        QCOMPARE(dat.version(), QStringLiteral("VER20260225"));
+        QCOMPARE(csv.lookup("AA0BY")->cqZone, 5);
+        QCOMPARE(dat.lookup("AA0BY")->dxcc, 291);
+        QCOMPARE(dat.lookup("AA0BY")->cqZone, 3);
+        QCOMPARE(dat.lookup("AA0BY")->ituZone, 6);
+        QCOMPARE(dat.lookup("AA0BY")->cqZoneSource, QStringLiteral("exact"));
+        QVERIFY(!dat.loadDat("Bad: 5: 8: NA: 37: 91: 5: XYZ: XYZ,=VER20260225;", csv, &error));
+        QVERIFY(error.contains(QStringLiteral("mapping")));
+        QCOMPARE(dat.lookup("AA0BY")->cqZone, 3); // invalid input must not replace the current data
+        QVERIFY(!dat.loadDat("United States: 05: 08: NA: 37: 91: 5: K: AA", csv, &error));
+    }
+
+    void realDatCsvComparisonWhenSupplied()
+    {
+        const QString csvPath = qEnvironmentVariable("DECOLOG_TEST_CTY_CSV");
+        const QString datPath = qEnvironmentVariable("DECOLOG_TEST_CTY_DAT");
+        if (csvPath.isEmpty() || datPath.isEmpty()) return;
+        QFile csvFile(csvPath), datFile(datPath);
+        QVERIFY(csvFile.open(QIODevice::ReadOnly)); QVERIFY(datFile.open(QIODevice::ReadOnly));
+        Countries csv, dat; QString error;
+        QVERIFY(csv.load(csvFile.readAll()));
+        QVERIFY2(dat.loadDat(datFile.readAll(), csv, &error), qPrintable(error));
+        QCOMPARE(csv.version(), dat.version());
+        QCOMPARE(csv.lookup("AA0BY")->cqZone, 5);
+        QCOMPARE(dat.lookup("AA0BY")->cqZone, 3);
+        QCOMPARE(dat.lookup("AA0BY")->ituZone, 6);
+        QCOMPARE(csv.lookup("VE2CSI")->cqZone, dat.lookup("VE2CSI")->cqZone);
+        QCOMPARE(csv.lookup("AH0AB")->dxcc, 291);
+        QVERIFY(dat.lookup("AH0AB")->dxcc != csv.lookup("AH0AB")->dxcc);
+    }
+
     void longitudeIsEastPositive()
     {
         const auto jp = m_countries.lookup("JA1ZZZ");

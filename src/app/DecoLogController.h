@@ -206,6 +206,7 @@ class DecoLogController : public QObject {
     Q_PROPERTY(QString countriesVersion READ countriesVersion NOTIFY countriesChanged)
     Q_PROPERTY(int countriesEntities READ countriesEntities NOTIFY countriesChanged)
     Q_PROPERTY(QString countriesSource READ countriesSource NOTIFY countriesChanged)
+    Q_PROPERTY(QString countriesDatStatus READ countriesDatStatus NOTIFY countriesChanged)
     Q_PROPERTY(int missingDxccCount READ missingDxccCount NOTIFY countsChanged)
 
     // ── DecoLink (canale locale con Decodium) ──────────────────────────────
@@ -478,6 +479,7 @@ public:
     QString countriesVersion() const { return m_countries.version(); }
     int countriesEntities() const { return m_countries.entityCount(); }
     QString countriesSource() const { return m_countriesSource; }
+    QString countriesDatStatus() const { return m_countriesDatStatus; }
     int missingDxccCount() const { ensureCounts(); return m_counts.missingDxcc; }
 
     bool decoLinkEnabled() const { return m_decoLinkEnabled; }
@@ -898,6 +900,10 @@ public:
     Q_INVOKABLE bool fillMissingDxccAsync();
     // Carica un cty.csv scelto dall'operatore e lo copia nella cartella dei dati.
     Q_INVOKABLE QString installCountries(const QUrl& file);
+    Q_INVOKABLE QString installCountriesDat(const QUrl& file);
+    Q_INVOKABLE QVariantList dxccChoices() const;
+    Q_INVOKABLE QVariantMap dxccZoneSuggestion(const QString& callsign, int selectedDxcc) const;
+    Q_INVOKABLE QVariantList dxccZoneSuggestions(const QString& callsign) const;
     Q_INVOKABLE void clearActivity();
     Q_INVOKABLE void openDatabaseFolder() const;
     Q_INVOKABLE QString localPath(const QUrl& url) const { return url.toLocalFile(); }
@@ -1013,6 +1019,7 @@ private:
     struct ConfirmTally {
         int confirmed{0};
         int already{0};
+        int detailsUpdated{0};
         int ambiguous{0};
         int notFound{0};
         int invalid{0};
@@ -1091,6 +1098,7 @@ private:
 
     core::LogDatabase m_db;
     core::Countries   m_countries;
+    core::Countries   m_countriesDat;
     core::CredentialStore* m_credentials{nullptr};
     core::CallbookClient m_callbook;
     core::CallbookProfileVerifier m_qrzProfile;
@@ -1242,6 +1250,7 @@ private:
     // insieme quando il callbook risponde, una ricerca sola per nominativo.
     QHash<QString, QList<std::function<void(const QString&, const QString&)>>> m_awaitingEmail;
     QString           m_countriesSource;
+    QString           m_countriesDatStatus;
     mutable QVariantList m_coastline;
     mutable QVariantList m_land;
     mutable QVariantList m_gridPointsCache;

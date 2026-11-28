@@ -508,7 +508,11 @@ QVariantMap ClusterController::checkSpot(const QString& call, const QString& fre
     if (numeric && f > 0 && f < 100)
         f *= 1000.0;
 
-    if (!decodetext::looksLikeCall(c)) {
+    // Special-event calls can have longer suffixes than decoded FT messages.
+    // Keep this spot-entry check separate from the stricter decode parser.
+    static const QRegularExpression spotCall(QStringLiteral(
+        "^(?:[A-Z0-9]{1,4}/)?[A-Z0-9]{1,3}[0-9][A-Z0-9]{0,8}[A-Z](?:/[A-Z0-9]{1,4})?$"));
+    if (!decodetext::looksLikeCall(c) && !spotCall.match(c).hasMatch()) {
         out.insert(QStringLiteral("error"), c.isEmpty() ? tr("Write the callsign to spot")
                                                        : tr("This does not look like a callsign"));
         return out;

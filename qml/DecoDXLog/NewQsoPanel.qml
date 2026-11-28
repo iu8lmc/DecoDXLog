@@ -14,6 +14,39 @@ GlassPanel {
     readonly property var visibleFields: decolog.newQsoVisibleFields
     readonly property var customFields: decolog.newQsoCustomFields
     property var experimentalSelection: ({})
+    property var forcedDxcc: ({})
+    property string forcedDxccCall: ""
+    property var appliedZoneSuggestion: ({})
+    DxccPicker {
+        id: dxccPicker
+        callsign: callField.text
+        objectName: "compactDxccPicker"
+        onEntitySelected: (entity) => {
+            if (root.forcedDxcc.dxcc && Number(root.forcedDxcc.dxcc) !== Number(entity.dxcc)) {
+                if (root.appliedZoneSuggestion.cq && forcedCqZone.text === root.appliedZoneSuggestion.cq) forcedCqZone.text = ""
+                if (root.appliedZoneSuggestion.itu && forcedItuZone.text === root.appliedZoneSuggestion.itu) forcedItuZone.text = ""
+                root.appliedZoneSuggestion = ({})
+            }
+            root.forcedDxcc = entity
+            root.forcedDxccCall = callField.text.trim().toUpperCase()
+            if (entity.zoneSuggestion) {
+                forcedCqZone.text = entity.zoneSuggestion.cqZone > 0 ? String(entity.zoneSuggestion.cqZone) : ""
+                forcedItuZone.text = entity.zoneSuggestion.ituZone > 0 ? String(entity.zoneSuggestion.ituZone) : ""
+                root.appliedZoneSuggestion = {cq: forcedCqZone.text, itu: forcedItuZone.text}
+            }
+        }
+    }
+    property bool manualEntryStarted: false
+    function beginManualEntry(isDateOrTime) {
+        if (manualEntryStarted) return
+        manualEntryStarted = true
+        if (!isDateOrTime) resetTime()
+    }
+    component EntryTextField: StyledTextField {
+        property bool trackManualEntry: true
+        property bool dateOrTime: false
+        onTextEdited: if (trackManualEntry) root.beginManualEntry(dateOrTime)
+    }
     readonly property var experimentalGrant: {
         if (!decolog.net || !decolog.net.durableSerialGrantForQso) return ({})
         const status = decolog.net.durableSerialStatus
@@ -49,6 +82,7 @@ GlassPanel {
         }
         const next = decolog.net.takeQueuedCall()
         if (!next) return false
+        root.beginManualEntry(false)
         callField.text = next
         callField.forceActiveFocus()
         queueError.text = ""
@@ -227,8 +261,12 @@ GlassPanel {
         dateField.text = decolog.showDate(now.date)
         timeField.text = now.time
     }
+    Connections { target: modeBox.contentItem; function onTextEdited() { root.beginManualEntry(false) } }
+    Connections { target: propModeBox.contentItem; function onTextEdited() { root.beginManualEntry(false) } }
 
     function clearForm() {
+        root.manualEntryStarted = false
+        root.forcedDxcc = ({}); root.forcedDxccCall = ""; root.appliedZoneSuggestion = ({}); forcedCqZone.text = ""; forcedItuZone.text = ""
         root.clusterDigitalMode = ""; root.clusterDigitalDial = 0
         callField.text = ""
         nameField.text = ""
@@ -278,6 +316,8 @@ GlassPanel {
             gridsquare: gridField.text, name: nameField.text, qth: qthField.text, comment: commentField.text,
             iota: root.fieldVisible("IOTA") ? iotaField.text : "",
             state: stateField.text, tx_pwr: txPwrField.text,
+            country: root.forcedDxcc.name || "", dxcc: root.forcedDxcc.dxcc || "", cont: root.forcedDxcc.continent || "",
+            force_dxcc: !!root.forcedDxcc.name, cqz: root.forcedDxcc.name ? forcedCqZone.text : "", ituz: root.forcedDxcc.name ? forcedItuZone.text : "",
             prop_mode: propModeBox.editText, sat_name: satNameField.text, sat_mode: satModeField.text,
             srx: srxField.text, custom_fields: root.customAdifValues(), experimental_serial: useExperimentalSerial.checked,
             experimental_serial_grant: root.experimentalSelection
@@ -339,6 +379,7 @@ GlassPanel {
                 root.lastQsy = Date.now()
             if (callField.text.trim().toUpperCase() !== String(fields.call).toUpperCase()) {
                 root.clearForm()
+                root.manualEntryStarted = true
                 callField.text = fields.call
             }
             const spotMode=String(fields.mode || "").toUpperCase()
@@ -422,6 +463,15 @@ GlassPanel {
                         font.pixelSize: 16
                         font.bold: true
                     }
+                    QslServiceHints {
+                        callsign: root.last ? root.last.call : ""
+                        info: decolog.callInfo || ({})
+                        cluster: decolog.cluster
+                    qrzState: decolog.qrzProfileState || ""
+                    qrzCall: decolog.qrzProfileCall || ""
+                    hamqthState: decolog.hamqthProfileState || ""
+                    hamqthCall: decolog.hamqthProfileCall || ""
+                    }
                     Text {
                         Layout.fillWidth: true
                         elide: Text.ElideRight
@@ -457,7 +507,7 @@ GlassPanel {
                         Layout.horizontalStretchFactor: 6
                         Layout.fillWidth: true
                         label: qsTr("Callsign")
-                        StyledTextField {
+                        EntryTextField {
                             id: callField
                             objectName: "manualCallsignField"
                             Layout.fillWidth: true
@@ -466,15 +516,45 @@ GlassPanel {
                             font.pixelSize: 18
                             font.bold: true
                             font.letterSpacing: 1
-                            onTextChanged: decolog.lookupCall = text
+                            onTextChanged: {
+                                if (root.forcedDxccCall.length && text.trim().toUpperCase() !== root.forcedDxccCall) {
+                                    root.forcedDxcc = ({}); root.forcedDxccCall = ""
+                                    root.appliedZoneSuggestion = ({})
+                                    forcedCqZone.text = ""; forcedItuZone.text = ""
+                                }
+                                decolog.lookupCall = text
+                            }
                             Keys.onReturnPressed: (event) => root.submitOnEnter(event)
                             Keys.onEnterPressed: (event) => root.submitOnEnter(event)
                         }
                     }
                 }
+                QslServiceHints {
+                    objectName: "manualServiceHints"
+                    callsign: callField.text
+                    info: decolog.callInfo || ({})
+                    cluster: decolog.cluster
+                    qrzState: decolog.qrzProfileState || ""
+                    qrzCall: decolog.qrzProfileCall || ""
+                    hamqthState: decolog.hamqthProfileState || ""
+                    hamqthCall: decolog.hamqthProfileCall || ""
+                }
+                RowLayout {
+                    Layout.fillWidth: true
+                    GlassButton { objectName: "manualForceDxcc"; text: qsTr("Force DXCC…"); enabled: callField.text.trim().length > 0; onClicked: dxccPicker.openPicker() }
+                    Text { Layout.fillWidth: true; elide: Text.ElideRight; color: Theme.textSecondary
+                        text: root.forcedDxcc.name ? qsTr("Selected: %1 (%2)").arg(root.forcedDxcc.name).arg(root.forcedDxcc.dxcc) : "" }
+                }
+                RowLayout {
+                    Layout.fillWidth: true; visible: !!root.forcedDxcc.name; spacing: 8
+                    LabeledField { Layout.fillWidth: true; label: qsTr("CQ zone (verify)")
+                        EntryTextField { id: forcedCqZone; objectName: "forcedCqZone"; Layout.fillWidth: true; placeholderText: "1–40"; inputMethodHints: Qt.ImhDigitsOnly } }
+                    LabeledField { Layout.fillWidth: true; label: qsTr("ITU zone (verify)")
+                        EntryTextField { id: forcedItuZone; objectName: "forcedItuZone"; Layout.fillWidth: true; placeholderText: "1–90"; inputMethodHints: Qt.ImhDigitsOnly } }
+                }
                 RowLayout {
                     Layout.fillWidth: true; spacing: 6
-                    StyledTextField { id: queueInput; Layout.fillWidth: true; uppercase: true; placeholderText: qsTr("Call for local queue (not saved)")
+                    EntryTextField { id: queueInput; trackManualEntry: false; Layout.fillWidth: true; uppercase: true; placeholderText: qsTr("Call for local queue (not saved)")
                         onAccepted: { queueError.text=decolog.net.queueCall(text); if (!queueError.text) text="" } }
                     GlassButton { text: qsTr("Queue"); enabled: queueInput.text.trim().length>0
                         onClicked: { queueError.text=decolog.net.queueCall(queueInput.text); if (!queueError.text) queueInput.text="" } }
@@ -504,8 +584,10 @@ GlassPanel {
                         Layout.horizontalStretchFactor: 3
                         Layout.fillWidth: true
                         label: qsTr("Date UTC")
-                        StyledTextField {
+                        EntryTextField {
                             id: dateField
+                            objectName: "compactManualDateUtc"
+                            dateOrTime: true
                             Layout.fillWidth: true
                             placeholderText: decolog.dateHint
                             invalid: text.length > 0 && decolog.readDate(text).length === 0
@@ -521,8 +603,10 @@ GlassPanel {
                         Layout.horizontalStretchFactor: 3
                         Layout.fillWidth: true
                         label: qsTr("Time on")
-                        StyledTextField {
+                        EntryTextField {
                             id: timeField
+                            objectName: "compactManualTimeUtc"
+                            dateOrTime: true
                             Layout.fillWidth: true
                             rightPadding: nowButton.width + 10
                             Text {
@@ -539,7 +623,7 @@ GlassPanel {
                                     anchors.fill: parent
                                     anchors.margins: -4
                                     cursorShape: Qt.PointingHandCursor
-                                    onClicked: root.resetTime()
+                                    onClicked: { root.resetTime(); root.manualEntryStarted = true }
                                 }
                             }
                         }
@@ -580,12 +664,12 @@ GlassPanel {
                         Layout.horizontalStretchFactor: 2
                         Layout.fillWidth: true
                         label: qsTr("Freq")
-                        StyledTextField {
+                        EntryTextField {
                             id: freqField
                             objectName: "newQsoFrequency"
                             Layout.fillWidth: true
                             text: decolog.shownFrequency
-                            onTextEdited: root.clusterDigitalMode = ""
+                            onTextEdited: { root.beginManualEntry(false); root.clusterDigitalMode = "" }
                             onTextChanged: {
                                 const i = bandBox.find(decolog.bandForFrequency(text))
                                 if (i >= 0) bandBox.currentIndex = i
@@ -601,14 +685,14 @@ GlassPanel {
                         Layout.horizontalStretchFactor: 2
                         Layout.fillWidth: true
                         label: qsTr("RST S")
-                        StyledTextField { id: sentField; Layout.fillWidth: true; text: root.defaultReport(modeBox.currentText) }
+                        EntryTextField { id: sentField; Layout.fillWidth: true; text: root.defaultReport(modeBox.currentText) }
                     }
                     LabeledField {
                         Layout.preferredWidth: 1
                         Layout.horizontalStretchFactor: 2
                         Layout.fillWidth: true
                         label: qsTr("RST R")
-                        StyledTextField { id: rcvdField; Layout.fillWidth: true; text: root.defaultReport(modeBox.currentText) }
+                        EntryTextField { id: rcvdField; Layout.fillWidth: true; text: root.defaultReport(modeBox.currentText) }
                     }
                     LabeledField {
                         Layout.preferredWidth: 1
@@ -616,13 +700,13 @@ GlassPanel {
                         Layout.fillWidth: true
                         visible: root.fieldVisible("GRIDSQUARE")
                         label: qsTr("Grid")
-                        StyledTextField { id: gridField; Layout.fillWidth: true; uppercase: true }
+                        EntryTextField { id: gridField; Layout.fillWidth: true; uppercase: true }
                     }
                 }
                 RowLayout {
                     Layout.fillWidth: true
                     visible: root.fieldVisible("NAME") || root.fieldVisible("QTH")
-                             || root.fieldVisible("STATE") || root.fieldVisible("TX_PWR")
+                             || root.fieldVisible("STATE") || root.fieldVisible("TX_PWR") || !!root.forcedDxcc.name
                     spacing: 8
                     LabeledField {
                         Layout.preferredWidth: 1
@@ -630,7 +714,7 @@ GlassPanel {
                         Layout.fillWidth: true
                         visible: root.fieldVisible("NAME")
                         label: qsTr("Name")
-                        StyledTextField { id: nameField; Layout.fillWidth: true; mono: false }
+                        EntryTextField { id: nameField; objectName: "compactManualName"; Layout.fillWidth: true; mono: false }
                     }
                     LabeledField {
                         Layout.preferredWidth: 1
@@ -638,15 +722,15 @@ GlassPanel {
                         Layout.fillWidth: true
                         visible: root.fieldVisible("QTH")
                         label: qsTr("QTH")
-                        StyledTextField { id: qthField; Layout.fillWidth: true; mono: false }
+                        EntryTextField { id: qthField; Layout.fillWidth: true; mono: false }
                     }
                     LabeledField {
                         Layout.preferredWidth: 1
                         Layout.horizontalStretchFactor: 2
                         Layout.fillWidth: true
-                        visible: root.fieldVisible("STATE")
+                        visible: root.fieldVisible("STATE") || !!root.forcedDxcc.name
                         label: qsTr("State")
-                        StyledTextField { id: stateField; Layout.fillWidth: true; uppercase: true; placeholderText: "—" }
+                        EntryTextField { id: stateField; objectName: "compactManualState"; Layout.fillWidth: true; uppercase: true; placeholderText: "—" }
                     }
                     LabeledField {
                         Layout.preferredWidth: 1
@@ -654,7 +738,7 @@ GlassPanel {
                         Layout.fillWidth: true
                         visible: root.fieldVisible("TX_PWR")
                         label: qsTr("TX pwr W")
-                        StyledTextField { id: txPwrField; Layout.fillWidth: true }
+                        EntryTextField { id: txPwrField; Layout.fillWidth: true }
                     }
                 }
                 RowLayout {
@@ -681,7 +765,7 @@ GlassPanel {
                         Layout.fillWidth: true
                         visible: root.fieldVisible("SAT_NAME")
                         label: qsTr("Sat")
-                        StyledTextField { id: satNameField; Layout.fillWidth: true; uppercase: true; placeholderText: "—" }
+                        EntryTextField { id: satNameField; Layout.fillWidth: true; uppercase: true; placeholderText: "—" }
                     }
                     LabeledField {
                         Layout.preferredWidth: 1
@@ -689,7 +773,7 @@ GlassPanel {
                         Layout.fillWidth: true
                         visible: root.fieldVisible("SAT_MODE")
                         label: qsTr("Sat mode")
-                        StyledTextField { id: satModeField; Layout.fillWidth: true; uppercase: true; placeholderText: "—" }
+                        EntryTextField { id: satModeField; Layout.fillWidth: true; uppercase: true; placeholderText: "—" }
                     }
                 }
                 Text {
@@ -726,7 +810,7 @@ GlassPanel {
                         // battuto: sta prima del commento.
                         visible: decolog.activation.state.serialEnabled === true
                         label: qsTr("Nr rcvd")
-                        StyledTextField {
+                        EntryTextField {
                             id: srxField
                             Layout.preferredWidth: 70
                             validator: IntValidator { bottom: 0; top: 99999 }
@@ -737,7 +821,7 @@ GlassPanel {
                     LabeledField {
                         visible: decolog.activation.state.serialEnabled === true
                         label: qsTr("Nr sent")
-                        StyledTextField {
+                        EntryTextField {
                             Layout.preferredWidth: 70
                             readOnly: true
                             text: useExperimentalSerial.checked ? (root.experimentalSelection.serial || qsTr("Unavailable"))
@@ -750,7 +834,7 @@ GlassPanel {
                         Layout.fillWidth: true
                         visible: root.fieldVisible("COMMENT")
                         label: qsTr("Comment")
-                        StyledTextField {
+                        EntryTextField {
                             id: commentField
                             Layout.fillWidth: true
                             mono: false
@@ -770,7 +854,7 @@ GlassPanel {
                         Layout.fillWidth: true
                         visible: root.fieldVisible("IOTA")
                         label: "IOTA"
-                        StyledTextField {
+                        EntryTextField {
                             id: iotaField
                             objectName: "newQsoIota"
                             Layout.fillWidth: true
@@ -792,7 +876,7 @@ GlassPanel {
                             label: String(modelData.label || modelData.name) + (modelData.unit ? " (" + modelData.unit + ")" : "")
                                    + (modelData.requiredIf ? " · " + qsTr("required if %1 = %2").arg(modelData.requiredIf.field).arg(modelData.requiredIf.equals) : "")
                                    + (modelData.formula ? " · " + qsTr("calculated: %1").arg(modelData.formula) : "")
-                            StyledTextField {
+                            EntryTextField {
                                 id: customInput
                                 objectName: "customValue_" + String(modelData.name)
                                 Layout.fillWidth: true

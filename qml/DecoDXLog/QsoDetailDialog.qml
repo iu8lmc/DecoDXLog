@@ -10,8 +10,30 @@ import Decodium.UI
 
 DialogFrame {
     id: root
+    DxccPicker {
+        id: detailDxccPicker
+        callsign: String(root.field("CALL"))
+        onEntitySelected: (entity) => {
+            if (root.suggestedZoneDxcc && root.suggestedZoneDxcc !== Number(entity.dxcc)) {
+                if (root.appliedZoneSuggestion.cq && String(root.field("CQZ")) === root.appliedZoneSuggestion.cq) root.setField("CQZ", "")
+                if (root.appliedZoneSuggestion.itu && String(root.field("ITUZ")) === root.appliedZoneSuggestion.itu) root.setField("ITUZ", "")
+                root.appliedZoneSuggestion = ({}); root.suggestedZoneDxcc = 0
+            }
+            root.setField("COUNTRY", entity.name)
+            root.setField("DXCC", String(entity.dxcc))
+            root.setField("CONT", entity.continent)
+            if (entity.zoneSuggestion) {
+                root.setField("CQZ", entity.zoneSuggestion.cqZone > 0 ? String(entity.zoneSuggestion.cqZone) : "")
+                root.setField("ITUZ", entity.zoneSuggestion.ituZone > 0 ? String(entity.zoneSuggestion.ituZone) : "")
+                root.appliedZoneSuggestion = {cq: String(root.field("CQZ")), itu: String(root.field("ITUZ"))}
+                root.suggestedZoneDxcc = Number(entity.dxcc)
+            }
+        }
+    }
 
     property var qsoId: 0
+    property var appliedZoneSuggestion: ({})
+    property int suggestedZoneDxcc: 0
     property var detail: ({})
     property var fields: ({})
     property var touchedFields: ({})
@@ -26,6 +48,37 @@ DialogFrame {
     property int currentTab: 0
     property var profileId: 0
     property var enrichments: []
+    function latestEnrichmentIndex(field) {
+        for (let i = enrichments.length - 1; i >= 0; --i)
+            if (enrichments[i].field === field) return i
+        return -1
+    }
+    function probeStateProvenance() { provenanceProbeTimer.restart() }
+    Timer {
+        id: provenanceProbeTimer
+        interval: 1000
+        onTriggered: {
+        qslSideScroll.contentItem.contentY = Math.max(0, qslSideScroll.contentHeight - qslSideScroll.availableHeight)
+        const idx = latestEnrichmentIndex("STATE")
+        const item = idx >= 0 ? provenanceRepeater.itemAt(idx) : null
+        console.warn("PROBE provenance scroll=" + (qslSideScroll.contentHeight > qslSideScroll.availableHeight)
+                     + " stateButton=" + (!!item && item.probeConfirmVisible()))
+        if (item && item.probeConfirmVisible()) provenanceClickTimer.restart()
+        }
+    }
+    Timer {
+        id: provenanceClickTimer
+        interval: 300
+        onTriggered: {
+            const item = provenanceRepeater.itemAt(root.latestEnrichmentIndex("STATE"))
+            if (!item) return
+            const button = item.probeConfirmButton()
+            const at = button.mapToItem(null, button.width / 2, button.height / 2)
+            decolog.testPointer(button.Window.window, "press", at.x, at.y)
+            decolog.testPointer(button.Window.window, "release", at.x, at.y)
+            console.warn("PROBE provenance confirmed=" + (root.enrichments.filter(e => e.field === "STATE").slice(-1)[0] || {}).kind)
+        }
+    }
     property var attachments: []
     property var managerSuggestion: ({})
     QslOcrDialog { id: qslOcrDialog; onAcquired: root.attachments = decolog.qsoDetail(root.qsoId).attachments || [] }
@@ -147,6 +200,7 @@ DialogFrame {
     }
 
     function reload() {
+        root.appliedZoneSuggestion = ({}); root.suggestedZoneDxcc = 0
         let started = Date.now()
         detail = decolog.qsoDetail(qsoId)
         detailLogPath = decolog.currentLogInfo().path || ""
@@ -551,10 +605,13 @@ DialogFrame {
             Layout.fillWidth: true
             Layout.margins: 14
             Layout.topMargin: 12
+            Layout.fillHeight: true
+            Layout.minimumHeight: 0
             spacing: 14
 
             StackLayout {
                 Layout.fillWidth: true
+                Layout.minimumWidth: 0
                 Layout.alignment: Qt.AlignTop
                 Layout.preferredHeight: 360
                 currentIndex: root.currentTab
@@ -678,6 +735,7 @@ DialogFrame {
                 ColumnLayout {
                     Layout.alignment: Qt.AlignTop
                     spacing: 10
+                    GlassButton { text: qsTr("Force DXCC…"); onClicked: detailDxccPicker.openPicker() }
                     RowLayout {
                         Layout.fillWidth: true
                         spacing: 10
@@ -968,10 +1026,15 @@ DialogFrame {
                 id: qslSideScroll
                 Layout.preferredWidth: 250
                 Layout.maximumWidth: 250
+                Layout.minimumWidth: 0
                 Layout.fillHeight: true
+                Layout.minimumHeight: 0
                 clip: true
                 contentWidth: availableWidth
+                contentHeight: qslSideContent.implicitHeight
+                ScrollBar.vertical: PanelScrollBar {}
               ColumnLayout {
+                id: qslSideContent
                 width: qslSideScroll.availableWidth
                 spacing: 6
 
@@ -1042,7 +1105,7 @@ DialogFrame {
                         font.pixelSize: 10
                     }
                 }
-                RowLayout {
+                ColumnLayout {
                     Layout.fillWidth: true
                     GlassButton {
                         text: qsTr("Import scan or image…")
@@ -1063,7 +1126,7 @@ DialogFrame {
                         enabled: !decolog.qslOcrAcquisition.busy
                         onClicked: qslOcrHistory.openFor(root.qsoId, false)
                     }
-                    Text { Layout.fillWidth: true; text: qsTr("Not a confirmation by itself"); color: Theme.textSecondary; font.pixelSize: 10 }
+                    Text { Layout.fillWidth: true; text: qsTr("Not a confirmation by itself"); color: Theme.textSecondary; font.pixelSize: 10; wrapMode: Text.Wrap }
                 }
                 Repeater {
                     model: root.attachments
@@ -1113,10 +1176,14 @@ DialogFrame {
                         anchors.margins: 8
                         spacing: 4
                         Repeater {
+                            id: provenanceRepeater
                             model: root.enrichments
                             ColumnLayout {
                                 required property var modelData
+                                required property int index
                                 Layout.fillWidth: true
+                                function probeConfirmVisible() { return confirmStateButton.visible }
+                                function probeConfirmButton() { return confirmStateButton }
                                 Text {
                                     Layout.fillWidth: true
                                     Layout.minimumWidth: 0
@@ -1128,9 +1195,10 @@ DialogFrame {
                                     wrapMode: Text.WrapAnywhere
                                 }
                                 GlassButton {
+                                    id: confirmStateButton
                                     text: qsTr("Confirm state")
                                     visible: modelData.field === "STATE" && modelData.kind === "inferred"
-                                             && root.enrichments.filter(e => e.field === "STATE").slice(-1)[0] === modelData
+                                             && root.latestEnrichmentIndex("STATE") === index
                                     enabled: !root.edited
                                     buttonHeight: 24
                                     onClicked: {
@@ -1140,7 +1208,7 @@ DialogFrame {
                                 GlassButton {
                                     text: qsTr("Undo")
                                     visible: modelData.kind === "inferred"
-                                             && root.enrichments.filter(e => e.field === modelData.field).slice(-1)[0] === modelData
+                                             && root.latestEnrichmentIndex(modelData.field) === index
                                     buttonHeight: 24
                                     onClicked: {
                                         if (decolog.undoQsoEnrichment(root.qsoId, modelData.field))

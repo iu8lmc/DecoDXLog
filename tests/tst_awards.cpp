@@ -28,6 +28,26 @@ class TestAwards : public QObject {
     }
 
 private slots:
+    void wazUsesExplicitZoneForSameDxcc()
+    {
+        LogDatabase db;
+        QVERIFY(db.open(":memory:"));
+        const auto insert = [&db](const char *call, const char *zone) {
+            return db.insertQso(AdifRecord{{"CALL", call}, {"QSO_DATE", "20261128"},
+                {"TIME_ON", "120000"}, {"BAND", "20m"}, {"MODE", "SSB"}, {"DXCC", "1"},
+                {"CQZ", zone}, {"LOTW_QSL_RCVD", "Y"}}, QStringLiteral("manual"));
+        };
+        QVERIFY(insert("VE2AAA", "2").id > 0);
+        AwardFilter filter;
+        filter.band = QStringLiteral("20m");
+        const AwardCalculator calc;
+        QCOMPARE(find(calc.compute(db, filter), QStringLiteral("waz")).confirmed(), 1);
+        QVERIFY(insert("VE2BBB", "5").id > 0);
+        QCOMPARE(find(calc.compute(db, filter), QStringLiteral("waz")).confirmed(), 2);
+        QVERIFY(insert("VE2CCC", "").id > 0);
+        QCOMPARE(find(calc.compute(db, filter), QStringLiteral("waz")).confirmed(), 2);
+    }
+
     void hawaiiLotwAndInferredState()
     {
         LogDatabase db;

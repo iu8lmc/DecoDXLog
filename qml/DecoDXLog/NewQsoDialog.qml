@@ -16,6 +16,38 @@ DialogFrame {
     property string radioNetSessionUuid: ""
     property var radioNetLogContext: ({})
     property bool historicalMode: false
+    property var forcedDxcc: ({})
+    property string forcedDxccCall: ""
+    property var appliedZoneSuggestion: ({})
+    DxccPicker {
+        id: dxccPicker
+        callsign: callField.text
+        objectName: "fullDxccPicker"
+        onEntitySelected: (entity) => {
+            if (root.forcedDxcc.dxcc && Number(root.forcedDxcc.dxcc) !== Number(entity.dxcc)) {
+                if (root.appliedZoneSuggestion.cq && cqzField.text === root.appliedZoneSuggestion.cq) cqzField.text = ""
+                if (root.appliedZoneSuggestion.itu && ituzField.text === root.appliedZoneSuggestion.itu) ituzField.text = ""
+                root.appliedZoneSuggestion = ({})
+            }
+            root.forcedDxcc = entity; root.forcedDxccCall = callField.text.trim().toUpperCase()
+            countryField.text = entity.name; dxccField.text = String(entity.dxcc); contField.text = entity.continent
+            if (entity.zoneSuggestion) {
+                cqzField.text = entity.zoneSuggestion.cqZone > 0 ? String(entity.zoneSuggestion.cqZone) : ""
+                ituzField.text = entity.zoneSuggestion.ituZone > 0 ? String(entity.zoneSuggestion.ituZone) : ""
+                root.appliedZoneSuggestion = {cq: cqzField.text, itu: ituzField.text}
+            }
+        }
+    }
+    property bool manualEntryStarted: false
+    function beginManualEntry(isDateOrTime) {
+        if (historicalMode || manualEntryStarted) return
+        manualEntryStarted = true
+        if (!isDateOrTime) resetTime()
+    }
+    component EntryTextField: StyledTextField {
+        property bool dateOrTime: false
+        onTextEdited: root.beginManualEntry(dateOrTime)
+    }
     property string historicalLastDate: ""
     property int historicalLastSeconds: -1
     // Optional explicit handoff; applied only when opening a fresh dialog.
@@ -138,8 +170,13 @@ DialogFrame {
         dateField.text = decolog.showDate(now.date)
         timeField.text = now.time
     }
+    Connections { target: modeBox.contentItem; function onTextEdited() { root.beginManualEntry(false) } }
+    Connections { target: submodeBox.contentItem; function onTextEdited() { root.beginManualEntry(false) } }
+    Connections { target: propModeBox.contentItem; function onTextEdited() { root.beginManualEntry(false) } }
 
     function clearAll() {
+        root.manualEntryStarted = false
+        root.forcedDxcc = ({}); root.forcedDxccCall = ""; root.appliedZoneSuggestion = ({})
         for (const f of [callField, gridField, myGridField, nameField, qthField, commentField, potaField, sotaField,
                          iotaField, wwffField, dciField, tagsField, countryField, addressField, stateField,
                          cntyField, contField, cqzField, ituzField, dxccField, qslViaField,
@@ -329,6 +366,7 @@ DialogFrame {
             comment: commentField.text, tags: tagsField.text,
             country: countryField.text, address: addressField.text, state: stateField.text,
             cnty: cntyField.text, cont: contField.text, cqz: cqzField.text, ituz: ituzField.text,
+            force_dxcc: !!root.forcedDxcc.name,
             dxcc: dxccField.text, qsl_via: qslViaField.text,
             station_profile_id: root.profileId,
             radio_net_session_id: root.radioNetSessionId, radio_net_member_id: root.radioNetMemberId,
@@ -340,6 +378,8 @@ DialogFrame {
             return
         if (root.historicalMode) { root.historicalLastDate = iso; root.historicalLastSeconds = seconds; historicalEarlier.checked = false }
         if (keep) {
+            root.manualEntryStarted = false
+            root.forcedDxcc = ({}); root.forcedDxccCall = ""; root.appliedZoneSuggestion = ({})
             for (const f of [callField, gridField, myGridField, nameField, qthField, commentField, countryField,
                              addressField, stateField, cntyField, contField, cqzField, ituzField,
                              dxccField, qslViaField])
@@ -452,7 +492,7 @@ DialogFrame {
             LabeledField {
                 Layout.fillWidth: true
                 label: qsTr("Callsign")
-                StyledTextField {
+                EntryTextField {
                     id: callField
                     objectName: "manualCallsignField"
                     Layout.fillWidth: true
@@ -461,7 +501,18 @@ DialogFrame {
                     font.pixelSize: 24
                     font.bold: true
                     font.letterSpacing: 2
-                    onTextChanged: if (!root.historicalMode) decolog.lookupCall = text
+                    onTextChanged: {
+                        if (root.forcedDxccCall.length && text.trim().toUpperCase() !== root.forcedDxccCall) {
+                            if (root.appliedZoneSuggestion.cq && cqzField.text === root.appliedZoneSuggestion.cq) cqzField.text = ""
+                            if (root.appliedZoneSuggestion.itu && ituzField.text === root.appliedZoneSuggestion.itu) ituzField.text = ""
+                            if (countryField.text === root.forcedDxcc.name) countryField.text = ""
+                            if (dxccField.text === String(root.forcedDxcc.dxcc)) dxccField.text = ""
+                            if (contField.text === root.forcedDxcc.continent) contField.text = ""
+                            root.forcedDxcc = ({}); root.forcedDxccCall = ""
+                            root.appliedZoneSuggestion = ({})
+                        }
+                        if (!root.historicalMode) decolog.lookupCall = text
+                    }
                     Keys.onReturnPressed: (event) => root.submitOnEnter(event)
                     Keys.onEnterPressed: (event) => root.submitOnEnter(event)
                 }
@@ -470,8 +521,9 @@ DialogFrame {
                 Layout.preferredWidth: 150
                 Layout.fillWidth: false
                 label: qsTr("Date UTC")
-                StyledTextField {
+                EntryTextField {
                     id: dateField
+                            dateOrTime: true
                     objectName: "manualDateUtc"
                     Layout.fillWidth: true
                     fieldHeight: 44
@@ -490,8 +542,9 @@ DialogFrame {
                 Layout.preferredWidth: 120
                 Layout.fillWidth: false
                 label: qsTr("Time on")
-                StyledTextField {
+                EntryTextField {
                     id: timeField
+                            dateOrTime: true
                     objectName: "manualTimeUtc"
                     Layout.fillWidth: true
                     fieldHeight: 44
@@ -510,7 +563,7 @@ DialogFrame {
                         fontPixelSize: 10
                         interactive: !root.historicalMode
                         visible: !root.historicalMode
-                        onClicked: root.resetTime()
+                        onClicked: { root.resetTime(); root.manualEntryStarted = true }
                     }
                 }
             }
@@ -600,6 +653,24 @@ DialogFrame {
             }
         }
 
+        RowLayout {
+            Layout.fillWidth: true
+            Layout.leftMargin: 14
+            Layout.rightMargin: 14
+        QslServiceHints {
+            objectName: "fullManualServiceHints"
+            Layout.fillWidth: true
+            callsign: callField.text
+            info: decolog.callInfo || ({})
+            cluster: decolog.cluster
+                    qrzState: decolog.qrzProfileState || ""
+                    qrzCall: decolog.qrzProfileCall || ""
+                    hamqthState: decolog.hamqthProfileState || ""
+                    hamqthCall: decolog.hamqthProfileCall || ""
+        }
+            GlassButton { objectName: "fullForceDxcc"; text: root.forcedDxcc.name ? root.forcedDxcc.name : qsTr("Force DXCC…"); enabled: callField.text.trim().length > 0; onClicked: dxccPicker.openPicker() }
+        }
+
         ColumnLayout {
             Layout.fillWidth: true
             Layout.leftMargin: 14
@@ -624,7 +695,7 @@ DialogFrame {
                     Layout.preferredWidth: 1
                     Layout.horizontalStretchFactor: 2; Layout.fillWidth: true
                     label: qsTr("Freq / TX MHz")
-                    StyledTextField {
+                    EntryTextField {
                         id: freqField
                         objectName: "manualTxFrequency"
                         Layout.fillWidth: true
@@ -665,13 +736,13 @@ DialogFrame {
                     Layout.preferredWidth: 1
                     Layout.horizontalStretchFactor: 2; Layout.fillWidth: true
                     label: qsTr("RST sent")
-                    StyledTextField { id: sentField; Layout.fillWidth: true; text: root.defaultReport(modeBox.currentText) }
+                    EntryTextField { id: sentField; Layout.fillWidth: true; text: root.defaultReport(modeBox.currentText) }
                 }
                 LabeledField {
                     Layout.preferredWidth: 1
                     Layout.horizontalStretchFactor: 2; Layout.fillWidth: true
                     label: qsTr("RST rcvd")
-                    StyledTextField { id: rcvdField; Layout.fillWidth: true; text: root.defaultReport(modeBox.currentText) }
+                    EntryTextField { id: rcvdField; Layout.fillWidth: true; text: root.defaultReport(modeBox.currentText) }
                 }
             }
             RowLayout {
@@ -681,31 +752,31 @@ DialogFrame {
                     Layout.preferredWidth: 1
                     Layout.horizontalStretchFactor: 2; Layout.fillWidth: true
                     label: qsTr("Grid")
-                    StyledTextField { id: gridField; Layout.fillWidth: true; uppercase: true }
+                    EntryTextField { id: gridField; Layout.fillWidth: true; uppercase: true }
                 }
                 LabeledField {
                     Layout.preferredWidth: 1
                     Layout.horizontalStretchFactor: 2; Layout.fillWidth: true
                     label: qsTr("My grid (optional)")
-                    StyledTextField { id: myGridField; objectName: "manualMyGrid"; Layout.fillWidth: true; uppercase: true }
+                    EntryTextField { id: myGridField; objectName: "manualMyGrid"; Layout.fillWidth: true; uppercase: true }
                 }
                 LabeledField {
                     Layout.preferredWidth: 1
                     Layout.horizontalStretchFactor: 4; Layout.fillWidth: true
                     label: qsTr("Name")
-                    StyledTextField { id: nameField; Layout.fillWidth: true; mono: false }
+                    EntryTextField { id: nameField; Layout.fillWidth: true; mono: false }
                 }
                 LabeledField {
                     Layout.preferredWidth: 1
                     Layout.horizontalStretchFactor: 4; Layout.fillWidth: true
                     label: qsTr("QTH")
-                    StyledTextField { id: qthField; Layout.fillWidth: true; mono: false }
+                    EntryTextField { id: qthField; Layout.fillWidth: true; mono: false }
                 }
                 LabeledField {
                     Layout.preferredWidth: 1
                     Layout.horizontalStretchFactor: 2; Layout.fillWidth: true
                     label: qsTr("TX pwr W")
-                    StyledTextField { id: pwrField; Layout.fillWidth: true }
+                    EntryTextField { id: pwrField; Layout.fillWidth: true }
                 }
             }
             //  Dove sta la stazione: quello che il callbook sa e che prima
@@ -717,25 +788,25 @@ DialogFrame {
                     Layout.preferredWidth: 1
                     Layout.horizontalStretchFactor: 5; Layout.fillWidth: true
                     label: qsTr("Country")
-                    StyledTextField { id: countryField; Layout.fillWidth: true; mono: false }
+                    EntryTextField { id: countryField; Layout.fillWidth: true; mono: false }
                 }
                 LabeledField {
                     Layout.preferredWidth: 1
                     Layout.horizontalStretchFactor: 6; Layout.fillWidth: true
                     label: qsTr("Address / city")
-                    StyledTextField { id: addressField; Layout.fillWidth: true; mono: false }
+                    EntryTextField { id: addressField; Layout.fillWidth: true; mono: false }
                 }
                 LabeledField {
                     Layout.preferredWidth: 1
                     Layout.horizontalStretchFactor: 2; Layout.fillWidth: true
                     label: qsTr("State")
-                    StyledTextField { id: stateField; Layout.fillWidth: true; uppercase: true; placeholderText: "—" }
+                    EntryTextField { id: stateField; Layout.fillWidth: true; uppercase: true; placeholderText: "—" }
                 }
                 LabeledField {
                     Layout.preferredWidth: 1
                     Layout.horizontalStretchFactor: 3; Layout.fillWidth: true
                     label: qsTr("County / JCC")
-                    StyledTextField { id: cntyField; Layout.fillWidth: true; mono: false; placeholderText: "—" }
+                    EntryTextField { id: cntyField; Layout.fillWidth: true; mono: false; placeholderText: "—" }
                 }
             }
             RowLayout {
@@ -745,31 +816,31 @@ DialogFrame {
                     Layout.preferredWidth: 1
                     Layout.horizontalStretchFactor: 2; Layout.fillWidth: true
                     label: qsTr("DXCC")
-                    StyledTextField { id: dxccField; Layout.fillWidth: true; placeholderText: "—" }
+                    EntryTextField { id: dxccField; Layout.fillWidth: true; placeholderText: "—" }
                 }
                 LabeledField {
                     Layout.preferredWidth: 1
                     Layout.horizontalStretchFactor: 2; Layout.fillWidth: true
                     label: qsTr("CQ zone")
-                    StyledTextField { id: cqzField; Layout.fillWidth: true; placeholderText: "—" }
+                    EntryTextField { id: cqzField; Layout.fillWidth: true; placeholderText: "—" }
                 }
                 LabeledField {
                     Layout.preferredWidth: 1
                     Layout.horizontalStretchFactor: 2; Layout.fillWidth: true
                     label: qsTr("ITU zone")
-                    StyledTextField { id: ituzField; Layout.fillWidth: true; placeholderText: "—" }
+                    EntryTextField { id: ituzField; Layout.fillWidth: true; placeholderText: "—" }
                 }
                 LabeledField {
                     Layout.preferredWidth: 1
                     Layout.horizontalStretchFactor: 2; Layout.fillWidth: true
                     label: qsTr("Cont")
-                    StyledTextField { id: contField; Layout.fillWidth: true; uppercase: true; placeholderText: "—" }
+                    EntryTextField { id: contField; Layout.fillWidth: true; uppercase: true; placeholderText: "—" }
                 }
                 LabeledField {
                     Layout.preferredWidth: 1
                     Layout.horizontalStretchFactor: 5; Layout.fillWidth: true
                     label: qsTr("QSL via")
-                    StyledTextField { id: qslViaField; Layout.fillWidth: true; uppercase: true; placeholderText: "—" }
+                    EntryTextField { id: qslViaField; Layout.fillWidth: true; uppercase: true; placeholderText: "—" }
                 }
             }
             RowLayout {
@@ -779,32 +850,32 @@ DialogFrame {
                     Layout.preferredWidth: 1
                     Layout.horizontalStretchFactor: 3; Layout.fillWidth: true
                     label: "POTA"
-                    StyledTextField { id: potaField; Layout.fillWidth: true; uppercase: true; placeholderText: "—" }
+                    EntryTextField { id: potaField; Layout.fillWidth: true; uppercase: true; placeholderText: "—" }
                 }
                 LabeledField {
                     Layout.preferredWidth: 1
                     Layout.horizontalStretchFactor: 3; Layout.fillWidth: true
                     label: "SOTA"
-                    StyledTextField { id: sotaField; Layout.fillWidth: true; uppercase: true; placeholderText: "—" }
+                    EntryTextField { id: sotaField; Layout.fillWidth: true; uppercase: true; placeholderText: "—" }
                 }
                 LabeledField {
                     Layout.preferredWidth: 1
                     Layout.horizontalStretchFactor: 3; Layout.fillWidth: true
                     label: "IOTA"
-                    StyledTextField { id: iotaField; Layout.fillWidth: true; uppercase: true; placeholderText: "—" }
+                    EntryTextField { id: iotaField; Layout.fillWidth: true; uppercase: true; placeholderText: "—" }
                 }
                 LabeledField {
                     Layout.preferredWidth: 1
                     Layout.horizontalStretchFactor: 3; Layout.fillWidth: true
                     label: "WWFF"
-                    StyledTextField { id: wwffField; Layout.fillWidth: true; uppercase: true; placeholderText: "—" }
+                    EntryTextField { id: wwffField; Layout.fillWidth: true; uppercase: true; placeholderText: "—" }
                 }
                 LabeledField {
                     Layout.preferredWidth: 1
                     Layout.horizontalStretchFactor: 3; Layout.fillWidth: true
                     label: "DCI"
                     // Il castello: due lettere di provincia e tre cifre, "NA015".
-                    StyledTextField { id: dciField; Layout.fillWidth: true; uppercase: true; placeholderText: "NA015" }
+                    EntryTextField { id: dciField; Layout.fillWidth: true; uppercase: true; placeholderText: "NA015" }
                 }
             }
             RowLayout {
@@ -825,19 +896,19 @@ DialogFrame {
                     Layout.preferredWidth: 1
                     Layout.horizontalStretchFactor: 4; Layout.fillWidth: true
                     label: qsTr("Satellite")
-                    StyledTextField { id: satNameField; objectName: "manualSatellite"; Layout.fillWidth: true; uppercase: true; placeholderText: "OSCAR-100" }
+                    EntryTextField { id: satNameField; objectName: "manualSatellite"; Layout.fillWidth: true; uppercase: true; placeholderText: "OSCAR-100" }
                 }
                 LabeledField {
                     Layout.preferredWidth: 1
                     Layout.horizontalStretchFactor: 4; Layout.fillWidth: true
                     label: qsTr("Sat mode")
-                    StyledTextField { id: satModeField; Layout.fillWidth: true; uppercase: true; placeholderText: "U/V" }
+                    EntryTextField { id: satModeField; Layout.fillWidth: true; uppercase: true; placeholderText: "U/V" }
                 }
                 LabeledField {
                     Layout.preferredWidth: 1
                     Layout.horizontalStretchFactor: 4; Layout.fillWidth: true
                     label: qsTr("RX frequency MHz")
-                    StyledTextField { id: rxFreqField; objectName: "manualRxFrequency"; Layout.fillWidth: true; placeholderText: "—" }
+                    EntryTextField { id: rxFreqField; objectName: "manualRxFrequency"; Layout.fillWidth: true; placeholderText: "—" }
                 }
             }
             RowLayout {
@@ -847,14 +918,14 @@ DialogFrame {
                     Layout.preferredWidth: 1
                     Layout.horizontalStretchFactor: 8; Layout.fillWidth: true
                     label: qsTr("Comment")
-                    StyledTextField { id: commentField; Layout.fillWidth: true; mono: false }
+                    EntryTextField { id: commentField; Layout.fillWidth: true; mono: false }
                 }
                 LabeledField {
                     Layout.preferredWidth: 1
                     Layout.horizontalStretchFactor: 4; Layout.fillWidth: true
                     label: qsTr("Tags")
                     // Restano per il QSO dopo, come le referenze: un'attivazione e' fatta di tanti QSO.
-                    StyledTextField { id: tagsField; Layout.fillWidth: true; mono: false; placeholderText: qsTr("pota, portable") }
+                    EntryTextField { id: tagsField; Layout.fillWidth: true; mono: false; placeholderText: qsTr("pota, portable") }
                 }
             }
         }

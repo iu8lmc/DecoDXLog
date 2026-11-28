@@ -319,6 +319,8 @@ private slots:
         // I controlli, senza nodo.
         QVERIFY(!cluster.checkSpot("", "14074", "").value("ok").toBool());
         QVERIFY(!cluster.checkSpot("14074", "14074", "").value("ok").toBool());          // non e' un nominativo
+        QVERIFY(cluster.checkSpot("PH40EUDXF", "14074", "").value("ok").toBool());
+        QVERIFY(!cluster.checkSpot("BAD!CALL", "14074", "").value("ok").toBool());
         QVERIFY(!cluster.checkSpot("K1ABC", "", "").value("ok").toBool());               // niente frequenza
         QVERIFY(!cluster.checkSpot("K1ABC", "abc", "").value("ok").toBool());
         const QVariantMap outside = cluster.checkSpot("K1ABC", "15000", "");             // fra le bande
@@ -357,6 +359,8 @@ private slots:
 
         QCOMPARE(cluster.postSpot("k1abc", "14074.0", "FT8 -10 dB", id), QString());
         QTRY_VERIFY_WITH_TIMEOUT(received.contains("DX 14074.0 K1ABC FT8 -10 dB\r\n"), 3000);
+        QCOMPARE(cluster.postSpot("PH40EUDXF", "14074.0", "test", id), QString());
+        QTRY_VERIFY_WITH_TIMEOUT(received.contains("DX 14074.0 PH40EUDXF test\r\n"), 3000);
         QVERIFY2(activity.last().contains("Spot sent"), qPrintable(activity.last()));
         // Un nodo che non c'e' non riceve niente, e non si finisce su un altro per caso.
         const qsizetype before = received.size();

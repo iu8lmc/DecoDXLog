@@ -161,6 +161,7 @@ public:
     void setVoiceCooldownMinutes(int minutes);
 
     int lotwUsers() const { return m_lotwUsers.size(); }
+    Q_INVOKABLE bool lotwUserActive(const QString& call) const { return m_lotwUsers.isActive(call.trimmed()); }
     QString lotwUsersInfo() const { return m_lotwUsersInfo; }
     int lastAlertCount() const { return m_alertCount; }
     int spotRevision() const { return m_spotRevision; }

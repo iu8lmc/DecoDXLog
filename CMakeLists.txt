@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.21)
 
 project(DecoDXLog
-    VERSION 1.17.69
+    VERSION 1.17.70
     DESCRIPTION "Station logbook for the Decodium family"
     LANGUAGES C CXX)
 
@@ -470,6 +470,8 @@ set(DECODXLOG_QML_FILES
     qml/DecoDXLog/TopBar.qml
     qml/DecoDXLog/VfoDisplay.qml
     qml/DecoDXLog/NewQsoPanel.qml
+    qml/DecoDXLog/QslServiceHints.qml
+    qml/DecoDXLog/DxccPicker.qml
     qml/DecoDXLog/NewQsoFieldsDialog.qml
     qml/DecoDXLog/LogbookPanel.qml
     qml/DecoDXLog/BandModeGrid.qml

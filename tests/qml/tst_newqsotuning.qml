@@ -18,8 +18,23 @@ TestCase {
         property var submitted: null
         property int submissions: 0
         property int tuneCalls: 0
+        property bool datComparison: false
+        property string clockDate: "2026-11-02"
+        property string clockTime: "12:00"
         property bool enterToLogQso: false
         function newQsoFieldOptions() { return [{key: "IOTA", label: "IOTA"}] }
+        function dxccChoices() { return [{dxcc: 24, name: "Bouvet", prefix: "3Y/b", continent: "AF"}, {dxcc: 199, name: "Peter 1 Island", prefix: "3Y/p", continent: "AN"}] }
+        function dxccZoneSuggestion(call, selected) {
+            if (call !== "3Y0A" || (selected && selected !== 24)) return ({})
+            return {dxcc: 24, name: "Bouvet", cqZone: 38, ituZone: 67, cqSource: "exact", ituSource: "prefix"}
+        }
+        function dxccZoneSuggestions(call) {
+            const s = dxccZoneSuggestion(call, 0)
+            if (!s.dxcc) return []
+            s.source = "CTY.CSV"; s.version = "VER20260225"
+            return datComparison ? [s, {source: "CTY.DAT", version: "VER20260225", dxcc: 24,
+                name: "Bouvet", cqZone: 12, ituZone: 72, cqSource: "exact", ituSource: "exact"}] : [s]
+        }
         function logManualQso(fields) { submitted = fields; submissions++; return "" }
         property var bands: ["6m", "20m"]
         property var decoLinkClients: []
@@ -30,15 +45,21 @@ TestCase {
         property string lookupCall: ""
         property bool callbookAutofill: false
         property var callInfo: ({call: ""})
+        property string qrzProfileState: "unverified"
+        property string qrzProfileCall: ""
+        property string hamqthProfileState: "unverified"
+        property string hamqthProfileCall: ""
         property QtObject rig: QtObject { property bool connected: false }
         property QtObject stationProfiles: QtObject { property var activeProfile: ({defaultTxPwr: 0}) }
         property QtObject net: QtObject { property var queuedCalls: [] }
         property QtObject activation: QtObject { property bool active: false; property var session: ({}); property var state: ({serialEnabled: false}); property string nextSerial: "" }
         property QtObject cluster: QtObject {
             property var sources: []
+            property int lotwUsers: 1
+            function lotwUserActive(call) { return call === "K1ARRL" }
             function checkSpot() { return {ok: false} }
         }
-        function utcNow() { return {date: "2026-11-02", time: "12:00"} }
+        function utcNow() { return {date: clockDate, time: clockTime} }
         function bandForFrequency(freq) { return Number(freq) >= 50 ? "6m" : "20m" }
         function bandFrequency(band, mode) { return mode === "FT8" ? 50.313 : 50.318 }
         function showDate(value) { return value }
@@ -50,6 +71,194 @@ TestCase {
     }
     Component { id: panelComponent; NewQsoPanel { width: 580; height: 700 } }
     Component { id: dialogComponent; NewQsoDialog {} }
+
+    function test_zDxccOverrideAB() {
+        const panel = createTemporaryObject(panelComponent, testCase)
+        const call = findChild(panel, "manualCallsignField")
+        call.text = "3Y0A"
+        panel.submit()
+        compare(decolog.submitted.dxcc, "")
+        call.text = "3Y0A"
+        const picker = findChild(panel, "compactDxccPicker")
+        picker.openPicker(); wait(50)
+        compare(picker.sourceLabel(picker.suggestion.cqSource), "exact callsign exception")
+        const search = findChild(picker, "dxccPickerSearch")
+        search.text = "Bouvet"; wait(50)
+        const list = findChild(picker, "dxccPickerList")
+        compare(list.count, 1)
+        const row = list.itemAtIndex(0)
+        verify(row !== null)
+        mouseClick(row, 10, 10); wait(50)
+        compare(panel.forcedDxcc.dxcc, 24)
+        const state = findChild(panel, "compactManualState")
+        verify(state.visible); state.text = "XX"
+        const cq = findChild(panel, "forcedCqZone")
+        const itu = findChild(panel, "forcedItuZone")
+        verify(cq.visible && itu.visible)
+        cq.text = "2"; itu.text = "9"
+        panel.submit()
+        compare(decolog.submitted.dxcc, 24)
+        compare(decolog.submitted.country, "Bouvet")
+        compare(decolog.submitted.state, "XX")
+        compare(decolog.submitted.cqz, "2"); compare(decolog.submitted.ituz, "9")
+        verify(decolog.submitted.force_dxcc)
+        call.text = "3Y0A"
+        picker.entitySelected(decolog.dxccChoices()[0])
+        call.text = "K1ABC"
+        panel.submit()
+        compare(decolog.submitted.dxcc, "")
+        verify(!decolog.submitted.force_dxcc)
+        compare(decolog.submitted.cqz, "")
+    }
+
+    function test_zSuggestedZonesOptInAndDxccMismatch() {
+        const panel = createTemporaryObject(panelComponent, testCase)
+        const call = findChild(panel, "manualCallsignField")
+        call.text = "3Y0A"
+        const picker = findChild(panel, "compactDxccPicker")
+        picker.openPicker(); wait(50)
+        findChild(picker, "useDxccSuggestedZones").checked = true
+        const list = findChild(picker, "dxccPickerList")
+        mouseClick(list.itemAtIndex(0), 10, 10); wait(50)
+        compare(findChild(panel, "forcedCqZone").text, "38")
+        compare(findChild(panel, "forcedItuZone").text, "67")
+        picker.openPicker(); wait(50)
+        findChild(picker, "useDxccSuggestedZones").checked = true
+        mouseClick(list.itemAtIndex(1), 10, 10); wait(50)
+        compare(findChild(panel, "forcedCqZone").text, "")
+        compare(findChild(panel, "forcedItuZone").text, "")
+        picker.openPicker(); wait(50)
+        findChild(picker, "useDxccSuggestedZones").checked = true
+        mouseClick(list.itemAtIndex(0), 10, 10); wait(50)
+        panel.submit()
+        compare(decolog.submitted.cqz, "38"); compare(decolog.submitted.ituz, "67")
+        call.text = "3Y0A"
+        picker.openPicker(); wait(50)
+        findChild(picker, "useDxccSuggestedZones").checked = true
+        mouseClick(list.itemAtIndex(1), 10, 10); wait(50)
+        compare(panel.forcedDxcc.dxcc, 199)
+        compare(findChild(panel, "forcedCqZone").text, "")
+        compare(findChild(panel, "forcedItuZone").text, "")
+    }
+
+    function test_zConflictingSourcesRequireChoice() {
+        decolog.datComparison = true
+        const panel = createTemporaryObject(panelComponent, testCase)
+        findChild(panel, "manualCallsignField").text = "3Y0A"
+        const picker = findChild(panel, "compactDxccPicker")
+        picker.openPicker(); wait(50)
+        compare(picker.suggestions.length, 2)
+        verify(!picker.suggestion.dxcc)
+        const choice = findChild(picker, "dxccSuggestionSource")
+        verify(choice.visible); choice.currentIndex = 2; choice.activated(2)
+        compare(picker.suggestion.source, "CTY.DAT")
+        findChild(picker, "useDxccSuggestedZones").checked = true
+        mouseClick(findChild(picker, "dxccPickerList").itemAtIndex(0), 10, 10); wait(50)
+        compare(findChild(panel, "forcedCqZone").text, "12")
+        compare(findChild(panel, "forcedItuZone").text, "72")
+        decolog.datComparison = false
+    }
+
+    function test_zFullDxccOverrideAB() {
+        const form = createTemporaryObject(dialogComponent, testCase, {historicalMode: false})
+        form.open(); wait(50)
+        const call = findChild(form, "manualCallsignField")
+        call.text = "3Y0A"
+        const picker = findChild(form, "fullDxccPicker")
+        picker.entitySelected(decolog.dxccChoices()[0])
+        compare(form.forcedDxcc.name, "Bouvet")
+        call.text = "K1ABC"
+        verify(!form.forcedDxcc.name)
+        form.close()
+    }
+
+    function test_serviceHintsDoNotReusePreviousCall() {
+        decolog.callInfo = ({call: "K1BOOK", callbook: {lotw: true, eqsl: true, source: "QRZ.com"}})
+        const panel = createTemporaryObject(panelComponent, testCase)
+        verify(panel !== null)
+        const call = findChild(panel, "manualCallsignField")
+        const hints = findChild(panel, "manualServiceHints")
+        call.text = "K1BOOK"
+        wait(50)
+        verify(hints.visible); verify(hints.width > 0); verify(hints.height > 0)
+        verify(hints.bookLotw); verify(hints.bookEqsl); verify(!hints.listedLotw)
+        decolog.qrzProfileState = "available"; decolog.qrzProfileCall = "K1BOOK"
+        decolog.hamqthProfileState = "available"; decolog.hamqthProfileCall = "K1BOOK"
+        verify(hints.qrzAvailable); verify(hints.hamqthAvailable)
+        call.text = "K1ARRL"
+        verify(!hints.bookLotw); verify(!hints.bookEqsl); verify(hints.listedLotw)
+        verify(!hints.qrzAvailable); verify(!hints.hamqthAvailable)
+        decolog.cluster.lotwUsers = 0
+        verify(!hints.listedLotw)
+        decolog.cluster.lotwUsers = 1
+        call.text = "K1UNKNOWN"
+        verify(!hints.bookLotw); verify(!hints.bookEqsl); verify(!hints.listedLotw)
+        compare(hints.lotwText, "LoTW"); compare(hints.eqslText, "eQSL")
+        decolog.callInfo = ({call: ""})
+        decolog.qrzProfileState = "unverified"; decolog.hamqthProfileState = "unverified"
+    }
+
+    function test_manualEntryRefreshesOnceAndPreservesOverride() {
+        decolog.clockDate = "2026-11-02"; decolog.clockTime = "11:30"
+        const panel = createTemporaryObject(panelComponent, testCase)
+        verify(panel !== null)
+        decolog.clockDate = "2026-11-03"; decolog.clockTime = "15:00"
+        const call = findChild(panel, "manualCallsignField")
+        call.forceActiveFocus(); keyClick(Qt.Key_K)
+        panel.submit()
+        compare(decolog.submitted.date, "2026-11-03")
+        compare(decolog.submitted.time, "15:00")
+        decolog.clockTime = "17:00"
+        call.forceActiveFocus(); keyClick(Qt.Key_K)
+        panel.submit()
+        compare(decolog.submitted.time, "17:00")
+    }
+
+    function test_manualTimeEditIsNotOverwritten() {
+        decolog.clockDate = "2026-11-02"; decolog.clockTime = "11:30"
+        const panel = createTemporaryObject(panelComponent, testCase)
+        verify(panel !== null)
+        const time = findChild(panel, "compactManualTimeUtc")
+        time.forceActiveFocus(); time.selectAll(); keyClick(Qt.Key_0); time.text = "09:15"
+        decolog.clockTime = "17:00"
+        const call = findChild(panel, "manualCallsignField")
+        call.forceActiveFocus(); keyClick(Qt.Key_K)
+        panel.submit()
+        compare(decolog.submitted.time, "09:15")
+    }
+
+    function test_otherManualFieldStartsTheClock() {
+        decolog.newQsoVisibleFields = ["NAME"]
+        decolog.clockTime = "11:30"
+        const panel = createTemporaryObject(panelComponent, testCase)
+        verify(panel !== null)
+        decolog.clockTime = "15:00"
+        const name = findChild(panel, "compactManualName")
+        name.forceActiveFocus(); keyClick(Qt.Key_A)
+        decolog.clockTime = "16:00"
+        const call = findChild(panel, "manualCallsignField")
+        call.forceActiveFocus(); keyClick(Qt.Key_K)
+        panel.submit()
+        compare(decolog.submitted.time, "15:00")
+        decolog.newQsoVisibleFields = []
+    }
+
+    function test_fullManualFormRefreshesAfterIdle() {
+        decolog.clockDate = "2026-11-02"; decolog.clockTime = "11:30"
+        const form = createTemporaryObject(dialogComponent, testCase, {historicalMode: false})
+        verify(form !== null); form.open(); wait(50)
+        decolog.clockDate = "2026-11-03"; decolog.clockTime = "15:00"
+        const call = findChild(form, "manualCallsignField")
+        call.forceActiveFocus(); keyClick(Qt.Key_K)
+        compare(findChild(form, "manualDateUtc").text, "2026-11-03")
+        compare(findChild(form, "manualTimeUtc").text, "15:00")
+        const time = findChild(form, "manualTimeUtc")
+        time.forceActiveFocus(); time.selectAll(); keyClick(Qt.Key_0); time.text = "09:15"
+        decolog.clockTime = "17:00"
+        call.forceActiveFocus(); keyClick(Qt.Key_A)
+        compare(time.text, "09:15")
+        form.close()
+    }
 
     function test_clusterSpotIgnoresLatePreviousTuning() {
         decolog.rig.connected = true; decolog.clientConnected = false; decolog.tuneCalls = 0

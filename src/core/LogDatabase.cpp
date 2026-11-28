@@ -3118,6 +3118,25 @@ ConfirmationResult LogDatabase::applyConfirmation(const QString& service, const 
         if (!context.exec()) { res.message=context.lastError().text(); rollbackObservation(); res.status=ConfirmationResult::Status::Error; return res; }
     }
     if (bestConfirmed) {
+        if (service == QLatin1String("lotw")) {
+            const QString state = c.value(QStringLiteral("STATE")).trimmed().toUpper();
+            if (!state.isEmpty()) {
+                auto existing = record(best);
+                if (!existing) {
+                    rollbackObservation(); res.status = ConfirmationResult::Status::Error;
+                    res.message = QStringLiteral("Cannot read QSO while updating LoTW details"); return res;
+                }
+                if (existing->value(QStringLiteral("STATE")).trimmed().isEmpty()) {
+                    existing->set(QStringLiteral("STATE"), state);
+                    const auto updated = updateQso(best, *existing, -1, QStringLiteral("lotw"));
+                    if (updated.status != InsertResult::Status::Inserted) {
+                        rollbackObservation(); res.status = ConfirmationResult::Status::Error;
+                        res.message = updated.message; return res;
+                    }
+                    res.detailsUpdated = true;
+                }
+            }
+        }
         if (retain && !observationTransaction.exec(QStringLiteral("RELEASE SAVEPOINT decolog_lotw_grid_observation"))) {
             res.status = ConfirmationResult::Status::Error; res.message = observationTransaction.lastError().text(); rollbackObservation(); return res;
         }

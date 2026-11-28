@@ -1476,6 +1476,7 @@ RoundedWindow {
             decolog.previewImportUndo()
         }
         else if (what[0] === "qso") { openQso(parseInt(what[1])); if (what[2]) qsoDialog.currentTab = parseInt(what[2]) }
+        else if (what[0] === "provenanceprobe") { openQso(parseInt(what[1])); qsoDialog.currentTab = 4; Qt.callLater(() => qsoDialog.probeStateProvenance()) }
         else if (what[0] === "derivededitprobe") { qsoDialog.openFor(1); Qt.callLater(() => qsoDialog.probeDerivedEdit()) }
         else if (what[0] === "activationreviewprobe") { qsoDialog.openFor(1); Qt.callLater(() => qsoDialog.probeActivationReview()) }
         else if (what[0] === "activationassignprobe") { qsoDialog.openFor(1); Qt.callLater(() => qsoDialog.probeActivationAssignment()) }

@@ -2,6 +2,7 @@
 // bene, i QSO confermati segnati nel log, e lo scarico vero e proprio contro
 // server finti (le pagine di QRZ una dopo l'altra, la password mai negli errori).
 #include "core/LogDatabase.h"
+#include "core/Awards.h"
 #include "core/QslDownload.h"
 
 #include <QSignalSpy>
@@ -114,6 +115,38 @@ class TestQslDownload : public QObject {
     Q_OBJECT
 
 private slots:
+    void alreadyConfirmedLotwCanFillMissingState()
+    {
+        LogDatabase db; QVERIFY(db.open(":memory:"));
+        auto r = qso("7K2COL", "6m", "FT8", "", "20260722", "092900");
+        r.set("DXCC", "339"); r.set("LOTW_QSL_RCVD", "Y");
+        const qint64 id = db.insertQso(r, "import").id; QVERIFY(id > 0);
+        auto waja = [&db] {
+            for (const auto& result : AwardCalculator().compute(db, AwardFilter{}))
+                if (result.id == QLatin1String("waja")) return result.confirmed();
+            return -1;
+        };
+        QCOMPARE(waja(), 0);
+        auto incoming = qso("7K2COL", "6m", "FT8", "", "20260722", "092900");
+        const auto noState = db.applyConfirmation("lotw", incoming);
+        QCOMPARE(noState.status, ConfirmationResult::Status::AlreadyConfirmed);
+        QVERIFY(!noState.detailsUpdated);
+        QVERIFY(db.record(id)->value("STATE").isEmpty());
+        incoming.set("STATE", "11");
+        const auto enriched = db.applyConfirmation("lotw", incoming);
+        QCOMPARE(enriched.status, ConfirmationResult::Status::AlreadyConfirmed);
+        QVERIFY(enriched.detailsUpdated);
+        QCOMPARE(db.record(id)->value("STATE"), QString("11"));
+        QCOMPARE(waja(), 1);
+        const auto before = db.meta(id)->revision;
+        QCOMPARE(db.applyConfirmation("lotw", incoming).status, ConfirmationResult::Status::AlreadyConfirmed);
+        QCOMPARE(db.meta(id)->revision, before);
+        incoming.set("STATE", "12");
+        QCOMPARE(db.applyConfirmation("lotw", incoming).status, ConfirmationResult::Status::AlreadyConfirmed);
+        QCOMPARE(db.record(id)->value("STATE"), QString("11"));
+        QCOMPARE(db.meta(id)->revision, before);
+    }
+
     void ambiguousCandidateSummaryIsBounded()
     {
         QList<qint64> candidates; for (qint64 id=1; id<=75; ++id) candidates << id;

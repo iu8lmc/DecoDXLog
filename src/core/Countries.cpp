@@ -100,6 +100,51 @@ bool Countries::load(const QByteArray& csv)
     return !m_entities.isEmpty();
 }
 
+bool Countries::loadDat(const QByteArray& dat, const Countries& reference, QString* error)
+{
+    auto fail = [error](const QString& message) { if (error) *error = message; return false; };
+    if (reference.isEmpty()) return fail(QStringLiteral("A DXCC CSV reference is required"));
+    const QString input = QString::fromUtf8(dat);
+    if (input.trimmed().isEmpty() || !input.trimmed().endsWith(QLatin1Char(';')))
+        return fail(QStringLiteral("Incomplete CTY.DAT"));
+    QHash<QString, DxccEntity> byPrefix;
+    for (const auto& e : reference.m_entities) byPrefix.insert(e.prefix.toUpper(), e);
+    QString csv;
+    int count = 0;
+    for (const QString& raw : input.split(QLatin1Char(';'), Qt::SkipEmptyParts)) {
+        const QString block = raw.trimmed();
+        if (block.isEmpty()) continue;
+        const QStringList f = block.split(QLatin1Char(':'));
+        if (f.size() != 9) return fail(QStringLiteral("Invalid CTY.DAT record"));
+        const QString key = f.at(7).trimmed();
+        QString prefix = key;
+        if (prefix.startsWith(QLatin1Char('*'))) prefix.remove(0, 1);
+        const auto it = byPrefix.constFind(prefix.toUpper());
+        if (it == byPrefix.cend()) return fail(QStringLiteral("No CSV DXCC mapping for %1").arg(key));
+        bool cqOk = false, ituOk = false, latOk = false, lonOk = false, utcOk = false;
+        const int cq = f.at(1).trimmed().toInt(&cqOk), itu = f.at(2).trimmed().toInt(&ituOk);
+        f.at(4).trimmed().toDouble(&latOk); f.at(5).trimmed().toDouble(&lonOk); f.at(6).trimmed().toDouble(&utcOk);
+        if (!cqOk || !ituOk || cq < 1 || cq > 40 || itu < 1 || itu > 90 || !latOk || !lonOk || !utcOk)
+            return fail(QStringLiteral("Invalid zone or coordinates for %1").arg(key));
+        QString tokens = f.at(8).trimmed();
+        tokens.replace(QLatin1Char(','), QLatin1Char(' '));
+        tokens.replace(QRegularExpression(QStringLiteral("\\s+")), QStringLiteral(" "));
+        if (tokens.isEmpty()) return fail(QStringLiteral("Missing prefixes for %1").arg(key));
+        csv += key + QLatin1Char(',') + it->name + QLatin1Char(',') + QString::number(it->dxcc)
+            + QLatin1Char(',') + f.at(3).trimmed() + QLatin1Char(',') + QString::number(cq)
+            + QLatin1Char(',') + QString::number(itu) + QLatin1Char(',') + f.at(4).trimmed()
+            + QLatin1Char(',') + f.at(5).trimmed() + QLatin1Char(',') + f.at(6).trimmed()
+            + QLatin1Char(',') + tokens + QStringLiteral(";\n");
+        ++count;
+    }
+    Countries candidate;
+    if (!count || !candidate.load(csv.toUtf8()) || candidate.version().isEmpty())
+        return fail(QStringLiteral("CTY.DAT has no valid version marker"));
+    *this = std::move(candidate);
+    if (error) error->clear();
+    return true;
+}
+
 int Countries::addExceptions(const QByteArray& text)
 {
     int applied = 0;
@@ -157,9 +202,11 @@ std::optional<Countries::Match> Countries::matchPrefix(const QString& text) cons
     return std::nullopt;
 }
 
-DxccEntity Countries::resolve(const Match& m) const
+DxccEntity Countries::resolve(const Match& m, bool exact) const
 {
     DxccEntity e = m_entities.at(m.entityIndex);
+    e.cqZoneSource = m.cqZone > 0 ? (exact ? QStringLiteral("exact") : QStringLiteral("prefix")) : QStringLiteral("entity");
+    e.ituZoneSource = m.ituZone > 0 ? (exact ? QStringLiteral("exact") : QStringLiteral("prefix")) : QStringLiteral("entity");
     if (m.cqZone > 0)
         e.cqZone = m.cqZone;
     if (m.ituZone > 0)
@@ -178,7 +225,7 @@ std::optional<DxccEntity> Countries::lookup(const QString& callsign) const
         return std::nullopt;
 
     if (const auto it = m_exact.constFind(call); it != m_exact.constEnd())
-        return resolve(*it);
+        return resolve(*it, true);
 
     QStringList parts = call.split(QLatin1Char('/'), Qt::SkipEmptyParts);
     // In mare e in volo non si e' in nessuna entita'.

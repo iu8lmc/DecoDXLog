@@ -21,6 +21,8 @@ struct DxccEntity {
     QString continent;
     int     cqZone{0};
     int     ituZone{0};
+    QString cqZoneSource;  // exact, prefix, entity
+    QString ituZoneSource;
     double  lat{0.0};       // gradi, nord positivo
     double  lon{0.0};       // gradi, est positivo (cty.csv li scrive al contrario)
     double  utcOffset{0.0};
@@ -30,6 +32,8 @@ class Countries {
 public:
     // Legge cty.csv. Restituisce false se il contenuto non ha entità valide.
     bool load(const QByteArray& csv);
+    // CTY.DAT non contiene i numeri ADIF: associa i prefissi principali al CSV.
+    bool loadDat(const QByteArray& dat, const Countries& reference, QString* error = nullptr);
     bool isEmpty() const { return m_entities.isEmpty(); }
     int entityCount() const;
     // Versione del file (es. "VER20260915"), vuota se non dichiarata.
@@ -56,7 +60,7 @@ private:
     };
 
     std::optional<Match> matchPrefix(const QString& text) const;
-    DxccEntity resolve(const Match& m) const;
+    DxccEntity resolve(const Match& m, bool exact = false) const;
 
     QVector<DxccEntity> m_entities;
     QHash<QString, Match> m_exact;      // =CALL

@@ -246,6 +246,16 @@ DialogFrame {
     }
 
     FileDialog {
+        id: ctyDatDialog
+        title: qsTr("CTY.DAT from country-files.com")
+        nameFilters: [qsTr("CTY.DAT files (*.dat *.DAT)")]
+        onAccepted: {
+            const error = decolog.installCountriesDat(selectedFile)
+            ctyNote.text = error.length ? error : qsTr("CTY.DAT installed as a separate suggestion source.")
+        }
+    }
+
+    FileDialog {
         id: tqslDialog
         title: qsTr("TQSL program")
         nameFilters: [qsTr("Programs (*.exe)"), qsTr("All files (*)")]
@@ -390,7 +400,9 @@ DialogFrame {
                             onClicked: if (decolog.fillMissingDxccAsync()) ctyNote.text = qsTr("Updating DXCC in the background…")
                         }
                         GlassButton { text: qsTr("Load newer cty.csv…"); onClicked: ctyDialog.open() }
+                        GlassButton { text: qsTr("Load CTY.DAT…"); onClicked: ctyDatDialog.open() }
                     }
+                    Note { text: qsTr("CTY.DAT: %1. Suggestions are compared with CTY.CSV; choose a source when they differ.").arg(decolog.countriesDatStatus) }
                     Note {
                         id: ctyNote
                         text: qsTr("Source: %1. Updated files: country-files.com (AD1C). New QSOs from Decodium and manual entries get DXCC, country, zones and continent automatically; imported ADIF is kept as it is.").arg(decolog.countriesSource)

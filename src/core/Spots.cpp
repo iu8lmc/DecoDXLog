@@ -675,6 +675,7 @@ bool LotwUsers::isActive(const QString& call, int days, const QDate& today) cons
     if (it == m_lastUpload.constEnd() && c.contains(QLatin1Char('/'))) {
         // IU8LMC/P carica come IU8LMC: la parte piu' lunga del nominativo.
         const QStringList parts = c.split(QLatin1Char('/'), Qt::SkipEmptyParts);
+        if (parts.isEmpty()) return false;
         c = *std::max_element(parts.cbegin(), parts.cend(), [](const QString& a, const QString& b) { return a.size() < b.size(); });
         it = m_lastUpload.constFind(c);
     }

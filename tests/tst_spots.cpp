@@ -309,6 +309,7 @@ private slots:
     void lotwUsers()
     {
         LotwUsers users;
+        QVERIFY(!users.isActive("/"));
         QCOMPARE(users.load("IU8LMC,2026-09-10,10:00:00\nK1ABC,2019-01-01,00:00:00\nbad line\n"), 2);
         QVERIFY(users.isActive("iu8lmc", 365, QDate(2026, 9, 17)));
         QVERIFY(users.isActive("IU8LMC/P", 365, QDate(2026, 9, 17)));

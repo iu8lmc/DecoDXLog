@@ -185,6 +185,7 @@ struct ConfirmationResult {
     enum class Status { Confirmed, AlreadyConfirmed, Ambiguous, NotFound, Invalid, Error };
     Status  status{Status::NotFound};
     qint64  id{0};
+    bool detailsUpdated{false};
     QList<qint64> candidates;
     QString message;
 };

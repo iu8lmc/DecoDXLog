@@ -111,6 +111,38 @@ class TestBulkResponsiveness : public QObject {
     }
 
 private slots:
+    void inferredStateConfirmationIsReachable()
+    {
+        QTemporaryDir dir; QVERIFY(dir.isValid());
+        {
+            LogDatabase db; QVERIFY(db.open(dir.filePath("log.sqlite")));
+            const auto q = db.insertQso({{"CALL", "AH6U"}, {"QSO_DATE", "20261113"}, {"TIME_ON", "170215"},
+                {"BAND", "20m"}, {"MODE", "FT8"}, {"DXCC", "110"}, {"STATE", "HI"}, {"LOTW_QSL_RCVD", "Y"}}, "fixture");
+            QCOMPARE(q.id, qint64(1));
+            QList<EnrichmentEntry> entries;
+            for (const auto& field : {QStringLiteral("NAME"), QStringLiteral("QTH"), QStringLiteral("ADDRESS"), QStringLiteral("STATE"), QStringLiteral("CNTY")})
+                entries << EnrichmentEntry{q.id, field, {}, field == QLatin1String("STATE") ? QStringLiteral("HI") : QStringLiteral("fixture"),
+                    QStringLiteral("callbook"), QStringLiteral("inferred"), QStringLiteral("2026-11-13T17:03:30Z"), {}, {}};
+            QVERIFY(db.recordEnrichment(entries));
+        }
+        QProcessEnvironment env = QProcessEnvironment::systemEnvironment();
+        env.insert("QT_QPA_PLATFORM", "offscreen"); env.insert("QT_QUICK_BACKEND", "software");
+        env.insert("DECODXLOG_DATA_ROOT", dir.path()); env.insert("DECODXLOG_GRAB_MS", "5000");
+        QProcess app; app.setProcessEnvironment(env); app.setProcessChannelMode(QProcess::MergedChannels);
+        app.start(QStringLiteral(DECOLOG_APP), {"--software-renderer", "--settings", dir.filePath("settings"),
+            "--db", dir.filePath("log.sqlite"), "--port", "0", "--show", "provenanceprobe:1", "--grab", dir.filePath("screen.png")});
+        QVERIFY(app.waitForStarted()); QVERIFY(app.waitForFinished(30000));
+        const QByteArray output = app.readAll();
+        QCOMPARE(app.exitCode(), 0);
+        QVERIFY2(output.contains("PROBE provenance scroll=true stateButton=true"), output.constData());
+        QVERIFY2(output.contains("PROBE provenance confirmed=confirmed"), output.constData());
+        LogDatabase db; QVERIFY(db.open(dir.filePath("log.sqlite")));
+        const auto entries = db.enrichments(1);
+        QVERIFY(std::any_of(entries.cbegin(), entries.cend(), [](const EnrichmentEntry& e) {
+            return e.field == QLatin1String("STATE") && e.kind == QLatin1String("confirmed") && e.value == QLatin1String("HI");
+        }));
+    }
+
     void reviewedDuplicateMerge()
     {
         QTemporaryDir dir; QVERIFY(dir.isValid()); QFile marker(dir.filePath(".decodxlog-bulk-test")); QVERIFY(marker.open(QIODevice::WriteOnly)); marker.write("synthetic-test-only\n"); marker.close();

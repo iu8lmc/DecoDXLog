@@ -67,6 +67,42 @@ namespace decolog::app {
 
 using namespace decolog::core;
 
+QVariantList DecoLogController::dxccChoices() const
+{
+    QVariantList out;
+    for (const auto& entity : m_countries.entities())
+        out << QVariantMap{{QStringLiteral("dxcc"), entity.dxcc}, {QStringLiteral("name"), entity.name},
+                           {QStringLiteral("prefix"), entity.prefix}, {QStringLiteral("continent"), entity.continent},
+                           {QStringLiteral("cqZone"), entity.cqZone}, {QStringLiteral("ituZone"), entity.ituZone}};
+    return out;
+}
+
+QVariantMap DecoLogController::dxccZoneSuggestion(const QString& callsign, int selectedDxcc) const
+{
+    const auto entity = m_countries.lookup(callsign);
+    if (!entity || (selectedDxcc > 0 && entity->dxcc != selectedDxcc))
+        return {};
+    return {{QStringLiteral("dxcc"), entity->dxcc}, {QStringLiteral("name"), entity->name},
+            {QStringLiteral("cqZone"), entity->cqZone}, {QStringLiteral("ituZone"), entity->ituZone},
+            {QStringLiteral("cqSource"), entity->cqZoneSource}, {QStringLiteral("ituSource"), entity->ituZoneSource},
+            {QStringLiteral("version"), m_countries.version()}};
+}
+
+QVariantList DecoLogController::dxccZoneSuggestions(const QString& callsign) const
+{
+    QVariantList out;
+    for (const auto& item : {qMakePair(&m_countries, QStringLiteral("CTY.CSV")),
+                             qMakePair(&m_countriesDat, QStringLiteral("CTY.DAT"))}) {
+        const auto entity = item.first->lookup(callsign);
+        if (!entity) continue;
+        out << QVariantMap{{QStringLiteral("source"), item.second}, {QStringLiteral("version"), item.first->version()},
+                           {QStringLiteral("dxcc"), entity->dxcc}, {QStringLiteral("name"), entity->name},
+                           {QStringLiteral("cqZone"), entity->cqZone}, {QStringLiteral("ituZone"), entity->ituZone},
+                           {QStringLiteral("cqSource"), entity->cqZoneSource}, {QStringLiteral("ituSource"), entity->ituZoneSource}};
+    }
+    return out;
+}
+
 namespace {
 QString marathonSnapshot(const cqmarathon::Result& result, const QString& identity)
 {
@@ -2234,6 +2270,11 @@ QString countriesOverridePath()
     return QDir(QStandardPaths::writableLocation(QStandardPaths::AppDataLocation)).filePath(QStringLiteral("cty.csv"));
 }
 
+QString countriesDatPath()
+{
+    return QDir(QStandardPaths::writableLocation(QStandardPaths::AppDataLocation)).filePath(QStringLiteral("cty.dat"));
+}
+
 // Le eccezioni dell'utente sopravvivono agli aggiornamenti del cty.csv: stanno
 // in un file a parte, che si crea la prima volta con un esempio.
 QString countriesExceptionsPath()
@@ -2283,7 +2324,35 @@ void DecoLogController::loadCountries()
     QFile exceptions(countriesExceptionsPath());
     if (exceptions.open(QIODevice::ReadOnly))
         m_countries.addExceptions(exceptions.readAll());
+    m_countriesDat = Countries{};
+    QFile dat(countriesDatPath());
+    if (dat.exists()) {
+        QString error;
+        if (!dat.open(QIODevice::ReadOnly)) error = dat.errorString();
+        else if (m_countriesDat.loadDat(dat.readAll(), m_countries, &error))
+            m_countriesDatStatus = tr("%1 (CSV %2)").arg(m_countriesDat.version(), m_countries.version());
+        if (!error.isEmpty()) m_countriesDatStatus = tr("Not loaded: %1").arg(error);
+    } else {
+        m_countriesDatStatus = tr("Not installed");
+    }
     emit countriesChanged();
+}
+
+QString DecoLogController::installCountriesDat(const QUrl& url)
+{
+    QFile file(url.isLocalFile() ? url.toLocalFile() : url.toString());
+    if (!file.open(QIODevice::ReadOnly)) return file.errorString();
+    const QByteArray data = file.readAll();
+    Countries candidate;
+    QString error;
+    if (!candidate.loadDat(data, m_countries, &error)) return tr("Cannot load CTY.DAT: %1").arg(error);
+    QDir().mkpath(QFileInfo(countriesDatPath()).absolutePath());
+    QSaveFile out(countriesDatPath());
+    if (!out.open(QIODevice::WriteOnly) || out.write(data) != data.size() || !out.commit())
+        return tr("Cannot save CTY.DAT: %1").arg(out.errorString());
+    loadCountries();
+    addActivity(QStringLiteral("LOG"), tr("CTY.DAT %1 loaded as a separate suggestion source").arg(candidate.version()), QStringLiteral("success"));
+    return {};
 }
 
 QString DecoLogController::installCountries(const QUrl& url)
@@ -4923,8 +4992,18 @@ QString DecoLogController::logManualQso(const QVariantMap& fields)
         r.set(QStringLiteral("MY_GRIDSQUARE"), roverGrid);
         roverGuard->grid=roverGrid;
     }
+    if (fields.value(QStringLiteral("force_dxcc")).toBool()) {
+        for (const auto& zone : {qMakePair(QStringLiteral("cqz"), 40), qMakePair(QStringLiteral("ituz"), 90)}) {
+            const QString value = text(zone.first.toUtf8().constData());
+            bool valid = false;
+            const int number = value.toInt(&valid);
+            if (!value.isEmpty() && (!valid || number < 1 || number > zone.second))
+                return tr("Enter a valid %1 zone (1–%2), or leave it empty.").arg(zone.first.toUpper()).arg(zone.second);
+        }
+    }
     if (!historical) {
-        applyEntity(r);
+        if (!fields.value(QStringLiteral("force_dxcc")).toBool())
+            applyEntity(r);
         // Explicit QSO/rover fields remain first; the activation supplies its
         // site before the station profile fills any remaining blanks.
         m_activation->applyTo(r, experimentalSerial ? serialGrant.value(QStringLiteral("serial")).toInt() : 0);
@@ -6879,6 +6958,8 @@ QList<QPair<QString, QString>> stationBackupResources()
                            QStringLiteral("contest/MASTER.SCP"));
     resources << qMakePair(QDir(appData).filePath(QStringLiteral("cty.csv")),
                            QStringLiteral("countries/cty.csv"));
+    resources << qMakePair(QDir(appData).filePath(QStringLiteral("cty.dat")),
+                           QStringLiteral("countries/cty.dat"));
     resources << qMakePair(QDir(appData).filePath(QStringLiteral("clublog-cty.xml")),
                            QStringLiteral("countries/clublog-cty.xml"));
     for (int i = 1; i <= 12; ++i)
@@ -7382,6 +7463,8 @@ void DecoLogController::onLotwReport(const lotw::Report& report)
 
     m_lotwStatus = tr("LoTW: %1 new confirmations, %2 already marked, %3 not in the log")
                        .arg(confirmed).arg(already).arg(notFound);
+    if (tally.detailsUpdated > 0)
+        m_lotwStatus += tr("; %1 previously confirmed QSO(s) updated with a missing state").arg(tally.detailsUpdated);
     if (tally.errors > 0)
         m_lotwStatus += tr("; %1 database error(s), download cursor not advanced").arg(tally.errors);
     if (tally.ambiguous > 0 || tally.invalid > 0)
@@ -7395,7 +7478,7 @@ void DecoLogController::onLotwReport(const lotw::Report& report)
     if (invalid > 0)
         addActivity(QStringLiteral("LOTW"), tr("  %1 records without call, band or date").arg(invalid), QStringLiteral("warning"));
 
-    if (confirmed > 0)
+    if (confirmed > 0 || tally.detailsUpdated > 0)
         confirmationsApplied(QStringLiteral("LOTW"), dxccBefore, ft2Before);
     emit lotwChanged();
 }
@@ -7483,7 +7566,7 @@ DecoLogController::ConfirmTally DecoLogController::applyConfirmations(const QStr
             t.rows << m;
             break;
         }
-        case ConfirmationResult::Status::AlreadyConfirmed: ++t.already; break;
+        case ConfirmationResult::Status::AlreadyConfirmed: ++t.already; if (r.detailsUpdated) ++t.detailsUpdated; break;
         case ConfirmationResult::Status::Ambiguous: {
             ++t.ambiguous;
             QVariantMap m = row(c, QStringLiteral("ambiguous"), r.message, 0);
@@ -7521,7 +7604,7 @@ DecoLogController::ConfirmTally DecoLogController::applyConfirmations(const QStr
         }
         }
     }
-    if (!db.commit()) { db.rollback(); ++t.errors; t.confirmed=0; t.already=0; t.rows.clear(); }
+    if (!db.commit()) { db.rollback(); ++t.errors; t.confirmed=0; t.already=0; t.detailsUpdated=0; t.rows.clear(); }
     return t;
 }
 
