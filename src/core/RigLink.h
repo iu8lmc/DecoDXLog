@@ -7,6 +7,10 @@
 // faccia che hanno in comune.
 #pragma once
 
+#include <QDeadlineTimer>
+#include <QTimer>
+#include <functional>
+#include <utility>
 #include <QObject>
 #include <QString>
 
@@ -17,7 +21,11 @@ class RigLink : public QObject {
 
 public:
     explicit RigLink(QObject* parent = nullptr) : QObject(parent) {}
-    ~RigLink() override = default;
+    ~RigLink() override
+    {
+        if (m_txReply)
+            std::exchange(m_txReply, {})(TxState::Unknown);
+    }
 
     virtual void disconnectFromRig() = 0;
     virtual bool connected() const = 0;
@@ -32,6 +40,24 @@ public:
     virtual void setFrequency(qint64 hz) = 0;
     // Il modo come lo scrive Hamlib (USB, CW, PKTUSB…).
     virtual void setMode(const QString& mode) = 0;
+    enum class TxState { Unknown, Receive, Transmit };
+    using TxReply = std::function<void(TxState)>;
+
+    // Each read is bound to this connection and has a short deadline. A
+    // delayed answer, a reconnect or a local TX command invalidates it.
+    void readTransmitState(TxReply done)
+    {
+        if (!connected() || m_txReply) {
+            done(TxState::Unknown);
+            return;
+        }
+        const quint64 id = ++m_txRead;
+        m_txReply = std::move(done);
+        m_txDeadline = QDeadlineTimer(1500, Qt::PreciseTimer);
+        QTimer::singleShot(1500, Qt::PreciseTimer, this, [this, id] { finishTxRead(id, TxState::Unknown); });
+        queryTransmitState(id);
+    }
+
     virtual void setPtt(bool on) = 0;
     virtual bool powerOn() const { return connected(); }
     virtual bool powerStateKnown() const { return false; }
@@ -100,6 +126,22 @@ public:
         Q_UNUSED(hz);
         emit failed(tr("This radio link does not do XIT"));
     }
+
+protected:
+    virtual void queryTransmitState(quint64 id) { finishTxRead(id, TxState::Unknown); }
+    void finishTxRead(quint64 id, TxState state)
+    {
+        if (id != m_txRead || !m_txReply)
+            return;
+        auto done = std::exchange(m_txReply, {});
+        done(connected() && !m_txDeadline.hasExpired() ? state : TxState::Unknown);
+    }
+    void cancelTxRead() { finishTxRead(m_txRead, TxState::Unknown); }
+
+private:
+    quint64 m_txRead{0};
+    QDeadlineTimer m_txDeadline;
+    TxReply m_txReply;
 
 signals:
     void changed();

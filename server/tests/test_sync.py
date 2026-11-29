@@ -9,6 +9,9 @@ from __future__ import annotations
 import datetime as dt
 import os
 import tempfile
+import threading
+import time
+from concurrent.futures import ThreadPoolExecutor
 
 import pytest
 
@@ -16,11 +19,11 @@ os.environ.setdefault("DECOLOG_DATABASE_URL", "sqlite:///" + os.path.join(tempfi
 
 from fastapi.testclient import TestClient  # noqa: E402
 
-from decolog_cloud import models  # noqa: E402
+from decolog_cloud import models, sync  # noqa: E402
 from decolog_cloud.main import app  # noqa: E402
 
 from .helpers import approve  # noqa: E402
-from decolog_cloud.sync import mode_group  # noqa: E402
+from decolog_cloud.sync import mode_group, _next_seq  # noqa: E402
 
 
 @pytest.fixture()
@@ -111,6 +114,168 @@ def test_same_uuid_twice_is_not_two_qso(client):
     assert client.get("/v1/sync/status", headers=headers).json()["qsos"] == 1
 
 
+@pytest.mark.parametrize("kind", ["qso", "doc"])
+@pytest.mark.parametrize("initial_deleted", [False, True])
+def test_same_revision_deletion_conflict_records_previous_state(client, kind, initial_deleted):
+    headers = signup(client)
+    if kind == "qso":
+        item = {**qso("delete-conflict"), "deleted": initial_deleted}
+        name, response_key = "qsos", "results"
+    else:
+        item = {"kind": "profile", "key": "home", "revision": 1, "data": {"name": "Home"}, "deleted": initial_deleted}
+        name, response_key = "docs", "docResults"
+    assert client.post("/v1/sync/push", json={name: [item]}, headers=headers).json()[response_key][0]["status"] == "applied"
+    incoming = {**item, "deleted": not initial_deleted}
+    result = client.post("/v1/sync/push", json={name: [incoming]}, headers=headers).json()[response_key][0]
+    assert result["status"] == "conflict" and result["revision"] == 2
+    with models.SessionLocal() as db:
+        history = db.query(models.QsoHistory if kind == "qso" else models.DocHistory).one()
+        assert history.deleted is initial_deleted and history.revision == 1
+        if kind == "qso":
+            assert history.fields["CALL"] == "DL9ZZT"
+        else:
+            assert history.data["name"] == "Home"
+    pulled = client.get("/v1/sync/pull", headers=headers).json()[name][0]
+    assert pulled["deleted"] is (not initial_deleted) and pulled["revision"] == 2
+
+
+def test_legacy_history_migration_retains_unknown_deletion_state(client):
+    from sqlalchemy import text
+    headers = signup(client)
+    client.post("/v1/sync/push", json={"qsos": [qso("legacy", NAME="Old")]}, headers=headers)
+    client.post("/v1/sync/push", json={"qsos": [qso("legacy", NAME="New")]}, headers=headers)
+    with models.engine.begin() as connection:
+        connection.execute(text("ALTER TABLE qso_history DROP COLUMN deleted"))
+        connection.execute(text("ALTER TABLE qso_history DROP COLUMN snapshot_meta"))
+        connection.execute(text("ALTER TABLE doc_history DROP COLUMN deleted"))
+    models.create_all()
+    models.create_all()  # reopening the same database is idempotent
+    with models.engine.connect() as connection:
+        row = connection.execute(text("SELECT deleted, snapshot_meta, fields FROM qso_history")).one()
+        assert row[0] is None and row[1] is None and "Old" in row[2]
+        cols = {r[1] for r in connection.execute(text("PRAGMA table_info(doc_history)"))}
+        assert "deleted" in cols
+
+
+def test_same_revision_metadata_change_is_not_silent_replay(client):
+    headers = signup(client)
+    original = qso("metadata")
+    client.post("/v1/sync/push", json={"qsos": [original]}, headers=headers)
+    changed = {**original, "startedAt": "2026-09-18T08:00:00Z"}
+    result = client.post("/v1/sync/push", json={"qsos": [changed]}, headers=headers).json()["results"][0]
+    assert result["status"] == "conflict" and result["revision"] == 2
+    with models.SessionLocal() as db:
+        previous = db.query(models.QsoHistory).filter_by(uuid="metadata").one()
+        assert previous.snapshot_meta["startedAt"].startswith("2026-09-18T07:00:00")
+        assert previous.deleted is False
+
+
+@pytest.mark.parametrize("kind", ["qso", "doc"])
+@pytest.mark.parametrize("existing", [False, True])
+def test_concurrent_edits_preserve_conflict_history(client, monkeypatch, kind, existing):
+    headers = signup(client)
+    if existing:
+        if kind == "qso":
+            initial = {"qsos": [qso("contended", revision=1, NAME="Initial")]}
+        else:
+            initial = {"docs": [{"kind": "profile", "key": "home", "revision": 1, "data": {"name": "Initial"}}]}
+        assert client.post("/v1/sync/push", json=initial, headers=headers).status_code == 200
+    revision = 2 if existing else 1
+    with models.SessionLocal() as db:
+        account_id = db.query(models.Account.id).filter_by(callsign="IU8LMC").one()[0]
+    original_next = sync._next_seq
+    def slow_next(db, account):
+        time.sleep(.15)  # widen the race after the old implementation reads the row
+        return original_next(db, account)
+    monkeypatch.setattr(sync, "_next_seq", slow_next)
+    barrier = threading.Barrier(2)
+    def worker(name):
+        with models.SessionLocal() as db:
+            account = db.get(models.Account, account_id)
+            # The browser path can already have loaded the document in this
+            # session; ensure the lock is followed by a fresh database read.
+            if existing:
+                cached = (db.query(models.Qso).filter_by(account_id=account_id, uuid="contended").one()
+                          if kind == "qso" else
+                          db.query(models.Doc).filter_by(account_id=account_id, kind="profile", key="home").one())
+                assert cached.revision == 1
+            barrier.wait(timeout=5)
+            if kind == "qso":
+                result = sync.apply_push(db, account, qso("contended", revision=revision, NAME=name), name)
+            else:
+                result = sync.apply_doc(db, account, {"kind": "profile", "key": "home", "revision": revision, "data": {"name": name}}, name)
+            db.commit()
+            return result
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        outcomes = list(pool.map(worker, ("Alpha", "Bravo")))
+    assert sorted(r["status"] for r in outcomes) == ["applied", "conflict"]
+    assert sorted(r["revision"] for r in outcomes) == [revision, revision + 1]
+    assert len({r["seq"] for r in outcomes}) == 2
+    with models.SessionLocal() as db:
+        if kind == "qso":
+            row = db.query(models.Qso).filter_by(account_id=account_id, uuid="contended").one()
+            history = db.query(models.QsoHistory).filter_by(account_id=account_id, uuid="contended").all()
+            assert {row.fields["NAME"], history[-1].fields["NAME"]} == {"Alpha", "Bravo"}
+        else:
+            row = db.query(models.Doc).filter_by(account_id=account_id, kind="profile", key="home").one()
+            history = db.query(models.DocHistory).filter_by(account_id=account_id, kind="profile", key="home").all()
+            assert {row.data["name"], history[-1].data["name"]} == {"Alpha", "Bravo"}
+        assert row.revision == revision + 1 and len(history) == 1
+
+
+@pytest.mark.parametrize("seed", [False, True])
+def test_concurrent_sequence_allocation_is_unique_and_transactional(client, seed):
+    headers = signup(client)
+    initial = client.post("/v1/sync/push", json={"qsos": [qso("seed")]}, headers=headers).json()["cursor"] if seed else 0
+    with models.SessionLocal() as db:
+        account_id = db.query(models.Account.id).filter_by(callsign="IU8LMC").one()[0]
+    barrier = threading.Barrier(4)
+    def worker(_):
+        with models.SessionLocal() as db:
+            account = db.get(models.Account, account_id)
+            cached = db.get(models.Counter, account_id)  # force the old read-before-write race
+            assert (cached.value if cached else 0) == initial
+            barrier.wait(timeout=5)
+            allocated = _next_seq(db, account)
+            db.commit()
+            return allocated
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        allocated = list(pool.map(worker, range(4)))
+    assert sorted(allocated) == list(range(initial + 1, initial + 5))
+    with models.SessionLocal() as db:
+        account = db.get(models.Account, account_id)
+        assert _next_seq(db, account) == initial + 5
+        db.rollback()
+    with models.SessionLocal() as db:
+        assert db.get(models.Counter, account_id).value == initial + 4
+
+
+def test_identical_push_replay_does_not_advance_cursor(client):
+    headers = signup(client)
+    document = {"kind": "profile", "key": "home", "revision": 1, "data": {"name": "Home"}}
+    payload = {"device": "first", "qsos": [qso("replay")], "docs": [document]}
+    first = client.post("/v1/sync/push", json=payload, headers=headers).json()
+    assert first["results"][0]["status"] == "applied"
+    assert first["docResults"][0]["status"] == "applied"
+    replay = client.post("/v1/sync/push", json={**payload, "device": "second"}, headers=headers).json()
+    assert replay["cursor"] == first["cursor"]
+    assert replay["results"][0]["seq"] == first["results"][0]["seq"]
+    assert replay["docResults"][0]["seq"] == first["docResults"][0]["seq"]
+    assert client.get("/v1/sync/pull", params={"since": first["cursor"]}, headers=headers).json()["qsos"] == []
+    changed = {**document, "revision": 2, "data": {"name": "Portable"}}
+    new_result = client.post("/v1/sync/push", json={"docs": [changed]}, headers=headers).json()
+    assert new_result["cursor"] > replay["cursor"]
+    assert client.get("/v1/sync/pull", params={"since": replay["cursor"]}, headers=headers).json()["docs"][0]["data"]["name"] == "Portable"
+    tombstone = {**qso("replay"), "deleted": True}
+    deleted = client.post("/v1/sync/push", json={"qsos": [tombstone]}, headers=headers).json()
+    assert deleted["cursor"] > new_result["cursor"]
+    assert client.get("/v1/sync/pull", params={"since": new_result["cursor"]}, headers=headers).json()["qsos"][0]["deleted"] is True
+    deleted_doc = {**changed, "deleted": True}
+    deleted_result = client.post("/v1/sync/push", json={"docs": [deleted_doc]}, headers=headers).json()
+    assert deleted_result["cursor"] > deleted["cursor"]
+    assert client.get("/v1/sync/pull", params={"since": deleted["cursor"]}, headers=headers).json()["docs"][0]["deleted"] is True
+
+
 def test_conflict_keeps_the_loser_in_history(client):
     headers = signup(client)
     client.post("/v1/sync/push", json={"qsos": [qso("u1", revision=1, NAME="Primo")]}, headers=headers)
@@ -132,6 +297,34 @@ def test_conflict_keeps_the_loser_in_history(client):
     history = client.get("/v1/sync/history/u1", headers=headers)
     assert history.status_code == 200
     assert history.json()["history"][0]["fields"]["NAME"] == "Primo"
+
+
+def test_cloud_history_paging_metadata_and_account_isolation(client):
+    owner = signup(client, "IU8LMC")
+    other = signup(client, "K1OTHER")
+    for revision, name in [(1, "First"), (1, "Second"), (2, "Third"), (3, "Fourth")]:
+        result = client.post("/v1/sync/push", json={"device": "fixture", "qsos": [qso("history-item", revision=revision, NAME=name)]}, headers=owner)
+        assert result.status_code == 200
+    with models.SessionLocal() as db:
+        old = db.query(models.QsoHistory).order_by(models.QsoHistory.id).first()
+        old.deleted = None
+        old.snapshot_meta = None
+        db.commit()
+    assert client.get("/v1/sync/history/history-item").status_code == 401
+    assert client.get("/v1/sync/history/history-item", headers=other).json()["history"] == []
+    first = client.get("/v1/sync/history/history-item", params={"limit": 2}, headers=owner).json()
+    assert len(first["history"]) == 2 and first["more"] is True
+    assert first["history"][0]["deleted"] is None and first["history"][0]["metadata"] is None
+    assert first["history"][1]["deleted"] is False
+    assert first["history"][1]["metadata"]["device"] == "fixture"
+    last = client.get("/v1/sync/history/history-item", params={"limit": 2, "afterId": first["nextAfterId"]}, headers=owner).json()
+    assert len(last["history"]) == 1 and last["more"] is False
+    assert [row["fields"]["NAME"] for row in first["history"] + last["history"]] == ["First", "Second", "Third"]
+    assert last["history"][0]["id"] > first["history"][-1]["id"]
+    assert client.get("/v1/sync/history/history-item", params={"limit": 501}, headers=owner).status_code == 422
+    assert client.get("/v1/sync/history/history-item", params={"afterId": -1}, headers=owner).status_code == 422
+    legacy = client.get("/v1/sync/history/history-item", headers=owner).json()
+    assert len(legacy["history"]) == 3
 
 
 def test_old_revision_does_not_overwrite(client):

@@ -166,16 +166,16 @@ void PredictTracker::receive()
         return;
     while (m_socket->hasPendingDatagrams()) {
         const auto size = m_socket->pendingDatagramSize();
-        if (size < 0 || size > 8192) {
-            fail(QStringLiteral("Invalid PREDICT response size"));
-            return;
-        }
-        QByteArray raw(int(size), Qt::Uninitialized);
+        if (size < 0) { fail(QStringLiteral("Invalid PREDICT response size")); return; }
+        // Read a bounded prefix to identify the sender before rejecting its size.
+        // readDatagram discards the remainder of an oversized UDP datagram.
+        QByteArray raw(int(qMin<qint64>(size,8193)), Qt::Uninitialized);
         QHostAddress from;
         quint16 port;
         m_socket->readDatagram(raw.data(), raw.size(), &from, &port);
         if (from != m_host || port != m_port)
             continue;
+        if (size > 8192) { fail(QStringLiteral("Invalid PREDICT response size")); return; }
         m_timeout.stop();
         const auto lines = raw.trimmed().split('\n');
         if (m_listing) {

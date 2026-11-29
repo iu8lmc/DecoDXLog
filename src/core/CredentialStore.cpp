@@ -2,6 +2,9 @@
 
 #include <QSettings>
 #include <QPointer>
+#include <QTimer>
+#include <memory>
+#include <utility>
 
 #ifdef DECODXLOG_HAVE_KEYCHAIN
 #include <qt6keychain/keychain.h>
@@ -171,8 +174,25 @@ void CredentialStore::setBusy(const QString& service, bool busy)
 
 void CredentialStore::save(const QString& service, const QString& accountName, const QString& secret)
 {
-    if (service == QLatin1String("clublog") && m_busy.value(service, false)) {
-        emit finished(service, false, tr("A Club Log credential operation is already in progress"));
+    saveWithCallback(service, accountName, secret, {});
+}
+
+void CredentialStore::saveWithCallback(const QString& service, const QString& accountName, const QString& secret,
+                                       std::function<void(bool)> done)
+{
+    if (m_busy.value(service, false)) {
+        emit finished(service, false, tr("A credential operation is already in progress for this service"));
+        if (done) done(false);
+        return;
+    }
+    ++m_secretGeneration[service];
+    if (m_writeBackendForTest) {
+        setBusy(service, true);
+        QPointer<CredentialStore> self(this);
+        m_writeBackendForTest(service, accountName, secret, [self, service, done = std::move(done)](bool ok) {
+            if (self) self->setBusy(service, false);
+            if (done) done(ok);
+        });
         return;
     }
     QSettings().setValue(settingsKey(service, "account"), accountName.trimmed());
@@ -180,11 +200,11 @@ void CredentialStore::save(const QString& service, const QString& accountName, c
         setError(service, {});
         emit changed();
         emit finished(service, true, tr("Account saved"));
+        if (done) done(true);
         return;
     }
 
     m_secretCache.remove(service);
-    ++m_secretGeneration[service];
     if (service == QLatin1String("clublog")) {
         // A failed replacement must not silently reactivate an older token.
         QSettings settings;
@@ -194,6 +214,7 @@ void CredentialStore::save(const QString& service, const QString& accountName, c
             setError(service, tr("Cannot save the credential replacement checkpoint"));
             emit changed();
             emit finished(service, false, m_errors.value(service));
+            if (done) done(false);
             return;
         }
     }
@@ -203,7 +224,7 @@ void CredentialStore::save(const QString& service, const QString& accountName, c
     job->setInsecureFallback(false);
     job->setKey(service);
     job->setTextData(secret);
-    connect(job, &QKeychain::Job::finished, this, [this, service, secret](QKeychain::Job* j) {
+    connect(job, &QKeychain::Job::finished, this, [this, service, secret, done = std::move(done)](QKeychain::Job* j) {
         bool ok = j->error() == QKeychain::NoError;
         QString error = j->errorString();
         if (!secret.isEmpty()) error.replace(secret, QStringLiteral("[redacted]"), Qt::CaseInsensitive);
@@ -226,6 +247,7 @@ void CredentialStore::save(const QString& service, const QString& accountName, c
         setError(service, ok ? QString() : error);
         setBusy(service, false);
         emit finished(service, ok, ok ? tr("Stored in the system keystore") : error);
+        if (done) done(ok);
     });
     setBusy(service, true);
     job->start();
@@ -233,13 +255,14 @@ void CredentialStore::save(const QString& service, const QString& accountName, c
     setError(service, tr("No system keystore in this build: the secret was not saved"));
     emit changed();
     emit finished(service, false, m_errors.value(service));
+    if (done) done(false);
 #endif
 }
 
 void CredentialStore::remove(const QString& service)
 {
-    if (service == QLatin1String("clublog") && m_busy.value(service, false)) {
-        emit finished(service, false, tr("A Club Log credential operation is already in progress"));
+    if (m_busy.value(service, false)) {
+        emit finished(service, false, tr("A credential operation is already in progress for this service"));
         return;
     }
     m_secretCache.remove(service);
@@ -322,7 +345,9 @@ void CredentialStore::readSecret(const QString& service,
         return;
     }
     m_pendingReads.insert(readKey, {std::move(done)});
-    auto complete = [this, service, readKey, generation](const QString& value, const QString& backendError) {
+    const auto completed = std::make_shared<bool>(false);
+    auto complete = [this, service, readKey, generation, completed](const QString& value, const QString& backendError) {
+        if (std::exchange(*completed, true)) return;
         const auto callbacks = m_pendingReads.take(readKey);
         QString secret;
         QString error;
@@ -347,6 +372,7 @@ void CredentialStore::readSecret(const QString& service,
             if (!guard) return;
         }
     };
+    QTimer::singleShot(m_readTimeoutMs, this, [complete] { complete({}, tr("System keystore did not respond; check for a permission request")); });
     if (m_readBackendForTest) {
         m_readBackendForTest(service, complete);
         return;

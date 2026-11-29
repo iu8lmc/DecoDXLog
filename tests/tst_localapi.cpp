@@ -130,6 +130,10 @@ private slots:
         QTest::newRow("negative") << QByteArray("Content-Length: -1\r\n");
         QTest::newRow("nonnumeric") << QByteArray("Content-Length: bad\r\n");
         QTest::newRow("duplicate") << QByteArray("Content-Length: 0\r\nContent-Length: 0\r\n");
+        QTest::newRow("duplicate-idempotency-different") << QByteArray("Idempotency-Key: alpha\r\niDeMpOtEnCy-KeY: beta\r\nContent-Length: 0\r\n");
+        QTest::newRow("duplicate-idempotency-same") << QByteArray("Idempotency-Key: alpha\r\nIdempotency-Key: alpha\r\nContent-Length: 0\r\n");
+        QTest::newRow("idempotency-repeated-content-type") << QByteArray("Content-Type: text/plain\r\ncontent-type: application/json\r\nIdempotency-Key: alpha\r\nContent-Length: 0\r\n");
+        QTest::newRow("idempotency-repeated-app") << QByteArray("Idempotency-Key: alpha\r\nX-App: one\r\nx-app: two\r\nContent-Length: 0\r\n");
         QTest::newRow("transfer-encoding") << QByteArray("Transfer-Encoding: chunked\r\n");
         QTest::newRow("oversized-header") << QByteArray("X-Fill: ") + QByteArray(17000,'x') + "\r\n";
     }
@@ -143,6 +147,16 @@ private slots:
         QTRY_VERIFY_WITH_TIMEOUT(socket.bytesAvailable()>0 || socket.waitForReadyRead(100),3000);
         const auto response=socket.readAll();
         QVERIFY2(response.startsWith("HTTP/1.1 400"),response.constData());
+    }
+
+    void duplicateContextWithoutIdempotencyKeepsExistingBehaviour()
+    {
+        QTcpSocket socket; socket.connectToHost(QHostAddress::LocalHost,m_server.port());
+        QVERIFY(socket.waitForConnected(3000));
+        socket.write("POST /api/v1/qso HTTP/1.1\r\nHost: x\r\nX-DecoDXLog-Token: " + m_token.toLatin1() +
+            "\r\nContent-Type: text/plain\r\nContent-Type: application/json\r\nX-App: one\r\nX-App: two\r\nContent-Length: 0\r\n\r\n");
+        socket.flush(); QTRY_VERIFY_WITH_TIMEOUT(socket.bytesAvailable()>0 || socket.waitForReadyRead(100),3000);
+        const auto response=socket.readAll(); QVERIFY2(response.startsWith("HTTP/1.1 200"),response.constData());
     }
 
     void readOnlyCredentialCannotWrite()

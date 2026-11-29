@@ -1,5 +1,9 @@
 # Storia di DecoDXLog
 
+## 1.17.71
+
+See [the detailed English and Italian release notes](RELEASE_NOTES_1.17.71.md).
+
 ## 1.17.70
 
 See [the detailed English and Italian release notes](RELEASE_NOTES_1.17.70.md).

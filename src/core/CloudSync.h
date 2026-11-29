@@ -41,6 +41,8 @@ namespace cloudsync {
 // "HTTP 422" in mano e nessuna idea di cosa avesse sbagliato. Qui si legge
 // anche quella forma.
 QString detailOf(const QJsonValue& value);
+// Absent, malformed or unrelated health responses never enable campaign writes.
+bool supportsCampaignPreconditions(const QVariantMap& health);
 
 } // namespace cloudsync
 
@@ -75,6 +77,8 @@ public:
     // Quello che e' cambiato dopo `since`.
     void pull(qint64 since, int limit = 0);
     void status();
+    void capabilities(const QString& requestId = {});
+    void qsoHistory(const QString& uuid, qint64 afterId = 0);
     // Svuota il Cloud di questo nominativo. `confirm` deve essere la parola
     // DELETE: il server non si fida di un clic, e nemmeno noi.
     void purge(const QString& confirm);

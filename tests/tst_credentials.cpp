@@ -165,6 +165,29 @@ private slots:
         QCOMPARE(store.m_secretCache.value("qrz"), QString("replacement"));
     }
 
+    void stuckReadTimesOutAndLateReplyCannotAffectRetry()
+    {
+        if (!CredentialStore::compiledWithKeychain()) QSKIP("built without qtkeychain");
+        CredentialStore store(QStringLiteral("isolated-timeout"));
+        store.m_readTimeoutMs = 30;
+        QList<CredentialStore::ReadCallback> replies;
+        store.m_readBackendForTest = [&](const QString&, CredentialStore::ReadCallback reply) { replies << reply; };
+        int completed = 0;
+        QString firstError, retryValue;
+        store.readSecret("qrz", [&](const QString&, const QString& error) { firstError = error; ++completed; });
+        QTRY_COMPARE_WITH_TIMEOUT(completed, 1, 1000);
+        QVERIFY(firstError.contains("did not respond"));
+        QCOMPARE(store.m_pendingReads.size(), 0);
+        store.readSecret("qrz", [&](const QString& value, const QString&) { retryValue = value; ++completed; });
+        QCOMPARE(replies.size(), 2);
+        replies[0]("stale", {});
+        QCOMPARE(completed, 1);
+        replies[1]("fresh", {});
+        QCOMPARE(completed, 2);
+        QCOMPARE(retryValue, QString("fresh"));
+        QCOMPARE(store.m_secretCache.value("qrz"), QString("fresh"));
+    }
+
     void deletingClubLogCredentialBlocksReadsBeforeKeystoreCompletes()
     {
         const QString service = QStringLiteral("clublog");

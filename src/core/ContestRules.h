@@ -96,18 +96,37 @@ namespace contestrules {
 // category and must independently verify DXCC, location and QSO eligibility.
 // These helpers do not make ARRL-10 a supported scoring/export rule sheet.
 enum class Arrl10Origin { Unspecified, UnitedStates, Canada, Mexico, Dx, Maritime };
+// Candidate based on the recurring ARRL v1.3b rule, not a verified calendar.
+QDateTime arrl10SuggestedStart(int year);
+struct Arrl10OperatingInterval { QDateTime beginUtc, endUtc; };
+struct Arrl10DeclaredOperatingTime {
+    QString error;
+    QList<Arrl10OperatingInterval> intervals;
+    qint64 operatingMilliseconds{0};
+    qint64 countedMilliseconds{0}; // Includes gaps that cannot qualify as off-time.
+    int shortBreaks{0};
+    bool overLimit{false};
+};
+// Intervals are explicitly declared by the operator, not inferred from QSOs.
+Arrl10DeclaredOperatingTime arrl10DeclaredOperatingTime(const QDateTime& contestStart,
+                                                        QList<Arrl10OperatingInterval> intervals);
 int arrl10Points(const QString& mode);
 QString arrl10Multiplier(Arrl10Origin origin, const QString& areaOrRegion, int dxcc, const QString& mode);
 enum class Arrl10Status { Usable, Review, Excluded, Duplicate };
 struct Arrl10Contact {
     QString call, band, mode, exchange, signalReport; // exchange excludes the separately recorded report
     QString contestCallIdentity; // caller-reviewed identity without portable modifiers
+    QDateTime timeOnUtc; // invalid when missing or malformed in the source
+    QDateTime timeOffUtc; // unavailable or invalid end requires review
+    bool timeOffInvalid{false};
+    bool endDateInferred{false};
     qint64 frequencyHz{0};
     bool frequencyInvalid{false};
     Arrl10Origin origin{Arrl10Origin::Unspecified};
     int dxcc{0};
     bool locationReviewed{false};
     bool dxccVerified{false};
+    bool excludedByOperator{false}; // preview only; never deletes or modifies the QSO
 };
 // Read only: never infers or confirms origin, DXCC eligibility or call identity.
 Arrl10Contact arrl10ContactFromAdif(const AdifRecord& record);
@@ -127,6 +146,9 @@ struct Arrl10CandidateScore {
 // Provisional arithmetic only. The caller must independently validate contact
 // timing, portable-call identity, location, category and all other contest rules.
 Arrl10CandidateScore arrl10ScoreCandidates(const QList<Arrl10Contact>& contacts);
+// startUtc must be an operator-reviewed contest start. End is exclusive at
+// start + 48 hours; an invalid/non-UTC start leaves every contact for review.
+Arrl10CandidateScore arrl10ScoreCandidatesForPeriod(const QList<Arrl10Contact>& contacts, const QDateTime& startUtc);
 
 // La scheda di un contest, o una scheda vuota (valid = false) se non c'e'.
 ContestRules forId(const QString& contestId);

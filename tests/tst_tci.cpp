@@ -58,6 +58,26 @@ class TestTci : public QObject {
     Q_OBJECT
 
 private slots:
+    void requestedPttComesFromSelectedReceiver()
+    {
+        FakeTci server;
+        TciControl rig;
+        rig.connectTo(server.address(), 1);
+        QTRY_COMPARE(rig.mode(), QStringLiteral("CW"));
+        QList<RigLink::TxState> observed;
+        for (const auto& pair : QList<QPair<QString, RigLink::TxState>>{
+                {"true", RigLink::TxState::Transmit}, {"false", RigLink::TxState::Receive},
+                {"invalid", RigLink::TxState::Unknown}}) {
+            server.received.clear();
+            observed.clear();
+            rig.readTransmitState([&](auto state) { observed << state; });
+            QTRY_VERIFY(server.received.contains("trx:1;"));
+            server.say("trx:0,false;trx:1,false;trx:1," + pair.first + ";");
+            QTRY_COMPARE(observed.size(), 1);
+            QCOMPARE(observed.first(), pair.second);
+        }
+    }
+
     void addressesLikeDecodium()
     {
         QCOMPARE(TciControl::urlFor("127.0.0.1:40001").toString(), QString("ws://127.0.0.1:40001"));

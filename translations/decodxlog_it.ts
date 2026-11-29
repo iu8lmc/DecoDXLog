@@ -1389,6 +1389,10 @@ Il nominativo che Decodium sta lavorando compare qui da solo.</translation>
         <source>Open last QSO</source>
         <translation>Apri l&apos;ultimo QSO</translation>
     </message>
+    <message>
+        <source>DXCC differs: CTY %1 (%2); callbook %3 (%4). Verify before logging.</source>
+        <translation>DXCC discordante: CTY %1 (%2); callbook %3 (%4). Verifica prima di registrare.</translation>
+    </message>
 </context>
 <context>
     <name>CallListMatches</name>
@@ -1882,6 +1886,34 @@ Il nominativo che Decodium sta lavorando compare qui da solo.</translation>
     <message>
         <source>DX Assistant available antennas</source>
         <translation>Antenne disponibili per l&apos;assistente DX</translation>
+    </message>
+    <message>
+        <source>Tune on radio 1</source>
+        <translation>Sintonizza sulla radio 1</translation>
+    </message>
+    <message>
+        <source>Tune on radio 2</source>
+        <translation>Sintonizza sulla radio 2</translation>
+    </message>
+    <message>
+        <source>Point rotor 1</source>
+        <translation>Punta il rotore 1</translation>
+    </message>
+    <message>
+        <source>Point rotor 2</source>
+        <translation>Punta il rotore 2</translation>
+    </message>
+    <message>
+        <source>No spot selected</source>
+        <translation>Nessuno spot selezionato</translation>
+    </message>
+    <message>
+        <source>%1 · radio %2 · rotor %3</source>
+        <translation>%1 · radio %2 · rotore %3</translation>
+    </message>
+    <message>
+        <source>Last: %1</source>
+        <translation>Ultimo: %1</translation>
     </message>
 </context>
 <context>
@@ -7398,6 +7430,66 @@ Referenze aggiuntive: %7</translation></message>
         <source>OCR acquisition history…</source>
         <translation>Cronologia acquisizioni OCR…</translation>
     </message>
+    <message>
+        <source>Cloud conflict history · read only</source>
+        <translation>Cronologia conflitti cloud · sola lettura</translation>
+    </message>
+    <message>
+        <source>These are versions retained by the cloud server. They do not change the local QSO.</source>
+        <translation>Queste versioni sono conservate dal server cloud. Non modificano il QSO locale.</translation>
+    </message>
+    <message>
+        <source>Loading cloud history…</source>
+        <translation>Caricamento cronologia cloud…</translation>
+    </message>
+    <message>
+        <source>No cloud conflict history for this QSO.</source>
+        <translation>Nessun conflitto cloud in cronologia per questo QSO.</translation>
+    </message>
+    <message>
+        <source>Revision %1 · %2 · deleted: %3</source>
+        <translation>Revisione %1 · %2 · cancellato: %3</translation>
+    </message>
+    <message>
+        <source>Older history: metadata unavailable</source>
+        <translation>Cronologia precedente: metadati non disponibili</translation>
+    </message>
+    <message>
+        <source>Cloud conflict history…</source>
+        <translation>Cronologia conflitti cloud…</translation>
+    </message>
+    <message>
+        <source>(truncated)</source>
+        <translation>(troncato)</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>sconosciuto</translation>
+    </message>
+    <message>
+        <source>yes</source>
+        <translation>sì</translation>
+    </message>
+    <message>
+        <source>no</source>
+        <translation>no</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>Precedente</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>Successiva</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Chiudi</translation>
+    </message>
+    <message>
+        <source>Page %1</source>
+        <translation>Pagina %1</translation>
+    </message>
 </context>
 <context>
     <name>QsoJourney</name>
@@ -9919,6 +10011,110 @@ Referenze aggiuntive: %7</translation></message>
         <source>Acknowledge reviewed LoTW batch…</source>
         <translation>Conferma verifica del lotto LoTW…</translation>
     </message>
+    <message>
+        <source>Cloud passwords may replace passwords already on this device, or a previous import was interrupted. Allowing a retry can replace local service passwords with the cloud versions. You can turn password sync off to keep the local values.</source>
+        <translation>Le password cloud potrebbero sostituire quelle già presenti su questo dispositivo, oppure una precedente importazione è stata interrotta. Consentendo un nuovo tentativo, le password locali dei servizi potrebbero essere sostituite da quelle cloud. Per mantenere i valori locali puoi disattivare la sincronizzazione delle password.</translation>
+    </message>
+    <message>
+        <source>Allow cloud retry</source>
+        <translation>Consenti nuovo tentativo cloud</translation>
+    </message>
+    <message>
+        <source>%1 was deleted remotely but has local edits. Keep local to send it again, or accept the remote deletion; the local version remains in history.</source>
+        <translation>%1 è stato cancellato sul dispositivo remoto ma contiene modifiche locali. Mantieni il QSO locale per inviarlo di nuovo, oppure accetta la cancellazione remota; la versione locale resta nella cronologia.</translation>
+    </message>
+    <message>
+        <source>Keep local QSO</source>
+        <translation>Mantieni QSO locale</translation>
+    </message>
+    <message>
+        <source>Accept remote deletion</source>
+        <translation>Accetta cancellazione remota</translation>
+    </message>
+    <message>
+        <source>CTY.DAT: %1. Updated automatically; CTY.CSV supplies DXCC numbers and remains the fallback.</source>
+        <translation>CTY.DAT: %1. Aggiornato automaticamente; CTY.CSV fornisce i numeri DXCC e resta disponibile come riserva.</translation>
+    </message>
+    <message>
+        <source>Second rotor</source>
+        <translation>Secondo rotore</translation>
+    </message>
+    <message>
+        <source>Protocol</source>
+        <translation>Protocollo</translation>
+    </message>
+    <message>
+        <source>rotor 2 connected</source>
+        <translation>rotore 2 collegato</translation>
+    </message>
+    <message>
+        <source>rotor 2 not connected</source>
+        <translation>rotore 2 non collegato</translation>
+    </message>
+    <message>
+        <source>Stop rotor 2</source>
+        <translation>Ferma rotore 2</translation>
+    </message>
+    <message>
+        <source>Automatically point the assigned rotor when tuning a routed spot</source>
+        <translation>Punta automaticamente il rotore assegnato quando sintonizzi uno spot instradato</translation>
+    </message>
+    <message>
+        <source>Rotor 2 antenna offsets are in degrees; zero means the antenna follows the rotor heading.</source>
+        <translation>Gli offset delle antenne del rotore 2 sono in gradi; zero significa che l’antenna segue la direzione del rotore.</translation>
+    </message>
+    <message>
+        <source>Spot routing by band. Routed spots tune only the selected radio and do not change the active entry, transmit focus or Decodium. Unavailable radios are not substituted.</source>
+        <translation>Instradamento degli spot per banda. Gli spot instradati sintonizzano solo la radio selezionata, senza cambiare inserimento attivo, trasmettitore o Decodium. Le radio non disponibili non vengono sostituite.</translation>
+    </message>
+    <message>
+        <source>Routed tuning requires the selected radio to report RX. A transmission reported by Decodium also blocks tuning.</source>
+        <translation>Per la sintonia instradata la radio selezionata deve segnalare RX. Anche una trasmissione segnalata da Decodium blocca la sintonia.</translation>
+    </message>
+    <message>
+        <source>Radio 1</source>
+        <translation>Radio 1</translation>
+    </message>
+    <message>
+        <source>Radio 2</source>
+        <translation>Radio 2</translation>
+    </message>
+    <message>
+        <source>Rotor 1</source>
+        <translation>Rotore 1</translation>
+    </message>
+    <message>
+        <source>Rotor 2</source>
+        <translation>Rotore 2</translation>
+    </message>
+    <message>
+        <source>Apply radio rules to band changes too</source>
+        <translation>Applica le regole radio anche ai cambi di banda</translation>
+    </message>
+    <message>
+        <source>Campaign conflict. Local: %1, revision %2, %3, %4 to %5. Cloud: %6, revision %7, %8, %9 to %10.</source>
+        <translation>Conflitto campagna. Locale: %1, revisione %2, %3, dal %4 al %5. Cloud: %6, revisione %7, %8, dal %9 al %10.</translation>
+    </message>
+    <message><source>Local campaign details</source><translation>Dettagli campagna locale</translation></message>
+    <message><source>Cloud campaign details</source><translation>Dettagli campagna Cloud</translation></message>
+    <message><source>Title: %1</source><translation>Titolo: %1</translation></message>
+    <message><source>Revision: %1</source><translation>Revisione: %1</translation></message>
+    <message><source>Callsigns: %1</source><translation>Nominativi: %1</translation></message>
+    <message><source>Dates: %1 – %2</source><translation>Date: %1 – %2</translation></message>
+    <message><source>Source: %1</source><translation>Fonte: %1</translation></message>
+    <message><source>Verified: %1</source><translation>Verificato: %1</translation></message>
+    <message><source>Bands: %1</source><translation>Bande: %1</translation></message>
+    <message><source>Modes: %1</source><translation>Modi: %1</translation></message>
+    <message><source>Objectives: %1</source><translation>Obiettivi: %1</translation></message>
+    <message><source>Station profile UUID: %1</source><translation>UUID profilo stazione: %1</translation></message>
+    <message><source>All profiles</source><translation>Tutti i profili</translation></message>
+    <message><source>Archived: %1</source><translation>Archiviata: %1</translation></message>
+    <message><source>Watch: %1</source><translation>Seguita: %1</translation></message>
+    <message><source>Watch objectives only: %1</source><translation>Segui solo obiettivi: %1</translation></message>
+    <message><source>Yes</source><translation>Sì</translation></message>
+    <message><source>No</source><translation>No</translation></message>
+    <message><source>Keep local campaign</source><translation>Mantieni campagna locale</translation></message>
+    <message><source>Use Cloud campaign</source><translation>Usa campagna Cloud</translation></message>
 </context>
 <context>
     <name>SpotDialog</name>
@@ -11701,6 +11897,121 @@ Referenze aggiuntive: %7</translation></message>
             <numerusform>Cloud: %n doppioni riconosciuti</numerusform>
         </translation>
     </message>
+    <message>
+        <source>Cloud: review the downloaded settings before continuing sync</source>
+        <translation>Cloud: controlla le impostazioni scaricate prima di continuare la sincronizzazione</translation>
+    </message>
+    <message>
+        <source>Cloud: download could not be fully saved; sync again</source>
+        <translation>Cloud: impossibile salvare completamente i dati scaricati; ripeti la sincronizzazione</translation>
+    </message>
+    <message>
+        <source>Cloud: campaign %1 needs review before sync can continue</source>
+        <translation>Cloud: controlla la campagna %1 prima di continuare la sincronizzazione</translation>
+    </message>
+    <message>
+        <source>Cloud: the log or account changed; download settings again</source>
+        <translation>Cloud: il log o l’account è cambiato; scarica nuovamente le impostazioni</translation>
+    </message>
+    <message>
+        <source>Cloud: could not save the settings decision; try again</source>
+        <translation>Cloud: impossibile salvare la scelta sulle impostazioni; riprova</translation>
+    </message>
+    <message>
+        <source>Cloud: cannot reset the password import; try again</source>
+        <translation>Cloud: impossibile riavviare l’importazione delle password; riprova</translation>
+    </message>
+    <message>
+        <source>Cloud: password import ready to retry; sync again</source>
+        <translation>Cloud: importazione delle password pronta per un nuovo tentativo; ripeti la sincronizzazione</translation>
+    </message>
+    <message>
+        <source>Cloud: wait for the current sync before enabling password sync</source>
+        <translation>Cloud: attendi la sincronizzazione in corso prima di attivare quella delle password</translation>
+    </message>
+    <message>
+        <source>Cloud: cannot enable password sync; cursor could not be reset</source>
+        <translation>Cloud: impossibile attivare la sincronizzazione delle password; il cursore non è stato reimpostato</translation>
+    </message>
+    <message>
+        <source>Cloud: review the interrupted password import before retrying</source>
+        <translation>Cloud: controlla l’importazione delle password interrotta prima di riprovare</translation>
+    </message>
+    <message>
+        <source>Cloud: remote passwords may replace local passwords; review before retrying</source>
+        <translation>Cloud: le password remote potrebbero sostituire quelle locali; controlla prima di riprovare</translation>
+    </message>
+    <message>
+        <source>Cloud: service passwords were not fully saved; sync again</source>
+        <translation>Cloud: le password dei servizi non sono state salvate completamente; ripeti la sincronizzazione</translation>
+    </message>
+    <message>
+        <source>Cloud: password sync state could not be saved; sync again</source>
+        <translation>Cloud: impossibile salvare lo stato di sincronizzazione delle password; ripeti la sincronizzazione</translation>
+    </message>
+    <message>
+        <source>Cloud: password import checkpoint could not be cleared</source>
+        <translation>Cloud: impossibile cancellare il promemoria dell’importazione delle password</translation>
+    </message>
+    <message>
+        <source>Cloud: service passwords saved; sync again</source>
+        <translation>Cloud: password dei servizi salvate; ripeti la sincronizzazione</translation>
+    </message>
+    <message>
+        <source>Cloud: upload response incomplete or could not be applied; sync again</source>
+        <translation>Cloud: risposta di invio incompleta o impossibile da applicare; ripeti la sincronizzazione</translation>
+    </message>
+    <message>
+        <source>Cloud: the log or account changed during download; sync again</source>
+        <translation>Cloud: il log o l’account è cambiato durante il download; ripeti la sincronizzazione</translation>
+    </message>
+    <message>
+        <source>Cloud: the log changed during upload; sync again</source>
+        <translation>Cloud: il log è cambiato durante l’invio; ripeti la sincronizzazione</translation>
+    </message>
+    <message>
+        <source>Cloud: the log changed during upload preparation; sync again</source>
+        <translation>Cloud: il log è cambiato durante la preparazione dell’invio; ripeti la sincronizzazione</translation>
+    </message>
+    <message>
+        <source>Cloud: the log or account changed; sync again</source>
+        <translation>Cloud: il log o l’account è cambiato; ripeti la sincronizzazione</translation>
+    </message>
+    <message>
+        <source>Cloud: a newer remote QSO exists; the local edit is retained. Sync again to review it in history</source>
+        <translation>Cloud: esiste un QSO remoto più recente; la modifica locale è conservata. Ripeti la sincronizzazione per rivederla nella cronologia</translation>
+    </message>
+    <message>
+        <source>Cloud: a remote deletion conflicts with a local edit; review the QSO</source>
+        <translation>Cloud: una cancellazione remota è in conflitto con una modifica locale; controlla il QSO</translation>
+    </message>
+    <message>
+        <source>Cloud: the QSO changed; sync again before resolving the deletion</source>
+        <translation>Cloud: il QSO è cambiato; sincronizza di nuovo prima di risolvere la cancellazione</translation>
+    </message>
+    <message>
+        <source>Cloud: deletion decision saved; sync again</source>
+        <translation>Cloud: scelta sulla cancellazione salvata; ripeti la sincronizzazione</translation>
+    </message>
+    <message>
+        <source>Cloud: the remote QSO changed; sync again before resolving the deletion</source>
+        <translation>Cloud: il QSO remoto è cambiato; sincronizza di nuovo prima di risolvere la cancellazione</translation>
+    </message>
+    <message>
+        <source>Cloud: checking the remote deletion…</source>
+        <translation>Cloud: verifica della cancellazione remota…</translation>
+    </message>
+    <message>
+        <source>Cloud: history is unavailable or the log changed</source>
+        <translation>Cloud: cronologia non disponibile o log cambiato</translation>
+    </message>
+    <message>
+        <source>Cloud: sign in and select a QSO to view its history</source>
+        <translation>Cloud: accedi e seleziona un QSO per vedere la cronologia</translation>
+    </message>
+    <message><source>Cloud: checking the remote campaign…</source><translation>Cloud: verifica della campagna remota…</translation></message>
+    <message><source>Cloud: campaign decision saved; sync again</source><translation>Cloud: scelta per la campagna salvata; sincronizza di nuovo</translation></message>
+    <message><source>Cloud: campaign changed or could not be saved; sync and review again</source><translation>Cloud: campagna cambiata o impossibile da salvare; sincronizza e controlla nuovamente</translation></message>
 </context>
 <context>
     <name>decolog::app::ClusterController</name>
@@ -11807,6 +12118,46 @@ Referenze aggiuntive: %7</translation></message>
     <message>
         <source>%1 LoTW users · updated today</source>
         <translation>%1 utenti LoTW · aggiornato oggi</translation>
+    </message>
+    <message>
+        <source>Default radio / Decodium</source>
+        <translation>Radio predefinita / Decodium</translation>
+    </message>
+    <message>
+        <source>Radio %1 · command sent</source>
+        <translation>Radio %1 · comando inviato</translation>
+    </message>
+    <message>
+        <source>Radio %1 unavailable</source>
+        <translation>Radio %1 non disponibile</translation>
+    </message>
+    <message>
+        <source>%1 tuned to %2</source>
+        <translation>%1 sintonizzata su %2</translation>
+    </message>
+    <message>
+        <source>%1: spot %2 was not tuned</source>
+        <translation>%1: spot %2 non sintonizzato</translation>
+    </message>
+    <message>
+        <source>Rotor %1 · command sent</source>
+        <translation>Rotore %1 · comando inviato</translation>
+    </message>
+    <message>
+        <source>Rotor %1 unavailable or bearing unknown</source>
+        <translation>Rotore %1 non disponibile o direzione sconosciuta</translation>
+    </message>
+    <message>
+        <source>Radio %1 · command not sent</source>
+        <translation>Radio %1 · comando non inviato</translation>
+    </message>
+    <message>
+        <source>Radio %1 · checking TX state</source>
+        <translation>Radio %1 · verifica dello stato TX</translation>
+    </message>
+    <message>
+        <source>Radio unavailable</source>
+        <translation>Radio non disponibile</translation>
     </message>
 </context>
 <context>
@@ -13068,6 +13419,49 @@ Referenze aggiuntive: %7</translation></message>
         <source>Historical entry cannot be assigned to a current radio net session.</source>
         <translation>Un QSO storico non può essere assegnato a una sessione radio corrente.</translation>
     </message>
+    <message>
+        <source>Updating CTY.DAT in the background…</source>
+        <translation>Aggiornamento CTY.DAT in corso in background…</translation>
+    </message>
+    <message>
+        <source>Update failed; using the saved country data</source>
+        <translation>Aggiornamento non riuscito; vengono usati i dati paese salvati</translation>
+    </message>
+    <message>
+        <source>Could not save CTY.DAT; using saved country data</source>
+        <translation>Impossibile salvare CTY.DAT; vengono usati i dati paese salvati</translation>
+    </message>
+    <message>
+        <source>CTY.DAT %1 (DXCC mapping: CTY.CSV)</source>
+        <translation>CTY.DAT %1 (numeri DXCC: CTY.CSV)</translation>
+    </message>
+    <message>
+        <source>The assigned radio did not accept the tuning request</source>
+        <translation>La radio assegnata non ha accettato la richiesta di sintonia</translation>
+    </message>
+    <message>
+        <source>Radio unavailable or duplicate connection</source>
+        <translation>Radio non disponibile o collegamento duplicato</translation>
+    </message>
+    <message>
+        <source>The digital client is transmitting</source>
+        <translation>Il programma per modi digitali sta trasmettendo</translation>
+    </message>
+    <message>
+        <source>CAT cannot confirm that the radio is receiving</source>
+        <translation>Il CAT non può confermare che la radio sia in ricezione</translation>
+    </message>
+    <message>
+        <source>Radio selection or connection changed</source>
+        <translation>È cambiata la radio selezionata o la sua connessione</translation>
+    </message>
+    <message>
+        <source>Transmission in progress</source>
+        <translation>Trasmissione in corso</translation>
+    </message>
+    <message><source>Reading the Club Log credential from the system keystore…</source><translation>Lettura della credenziale Club Log dal portachiavi di sistema…</translation></message>
+    <message><source>Club Log: the system keystore did not respond. Check for a permission request and try again.</source><translation>Club Log: il portachiavi di sistema non ha risposto. Controlla se è richiesta un’autorizzazione e riprova.</translation></message>
+    <message><source>Club Log: cty.xml download timed out; try again.</source><translation>Club Log: tempo di scaricamento del cty.xml scaduto; riprova.</translation></message>
 </context>
 <context>
     <name>decolog::app::LogLibrary</name>
@@ -14909,6 +15303,11 @@ Referenze aggiuntive: %7</translation></message>
         <source>Cannot read the system keystore</source>
         <translation>Impossibile leggere il portachiavi di sistema</translation>
     </message>
+    <message>
+        <source>A credential operation is already in progress for this service</source>
+        <translation>È già in corso un’operazione sulle credenziali di questo servizio</translation>
+    </message>
+    <message><source>System keystore did not respond; check for a permission request</source><translation>Il portachiavi di sistema non ha risposto; controlla se è richiesta un’autorizzazione</translation></message>
 </context>
 <context>
     <name>decolog::core::CwKeyer</name>
@@ -16470,6 +16869,13 @@ Referenze aggiuntive: %7</translation></message>
     <message>
         <source>Invalid or duplicate %1 reference: %2</source>
         <translation>Referenza %1 non valida o duplicata: %2</translation>
+    </message>
+</context>
+<context>
+    <name>decolog::app::ContestAudioController</name>
+    <message>
+        <source>Playback is disabled during tests.</source>
+        <translation>La riproduzione audio è disattivata durante i test.</translation>
     </message>
 </context>
 </TS>

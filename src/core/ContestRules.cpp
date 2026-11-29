@@ -6,6 +6,7 @@
 #include <QCoreApplication>
 #include <QRegularExpression>
 #include <QSet>
+#include <QTimeZone>
 
 #include <algorithm>
 #include <utility>
@@ -144,6 +145,45 @@ QString arrl10Multiplier(Arrl10Origin origin, const QString& areaOrRegion, int d
     return category+QLatin1Char('|')+code+QLatin1Char('|')+group;
 }
 
+QDateTime arrl10SuggestedStart(int year)
+{
+    if (year < 1900 || year > 9998) return {};
+    const QDate first(year,12,1);
+    const int daysUntilSaturday=(6-first.dayOfWeek()+7)%7;
+    return QDateTime(first.addDays(daysUntilSaturday+7),QTime(0,0),QTimeZone::UTC);
+}
+
+Arrl10DeclaredOperatingTime arrl10DeclaredOperatingTime(const QDateTime& contestStart,
+                                                        QList<Arrl10OperatingInterval> intervals)
+{
+    Arrl10DeclaredOperatingTime result;
+    const auto fail=[&](const char* reason) { result.error=QLatin1String(reason); return result; };
+    if (!contestStart.isValid() || contestStart.offsetFromUtc()!=0 || !contestStart.addSecs(48*60*60).isValid())
+        return fail("invalid_period");
+    if (intervals.size()>100) return fail("too_many_intervals");
+    const QDateTime contestEnd=contestStart.addSecs(48*60*60);
+    for (const auto& interval : intervals) {
+        if (!interval.beginUtc.isValid() || !interval.endUtc.isValid() ||
+            interval.beginUtc.offsetFromUtc()!=0 || interval.endUtc.offsetFromUtc()!=0 ||
+            interval.beginUtc>=interval.endUtc || interval.beginUtc<contestStart || interval.endUtc>contestEnd)
+            return fail("invalid_interval");
+    }
+    std::sort(intervals.begin(),intervals.end(),[](const auto& a,const auto& b) { return a.beginUtc<b.beginUtc; });
+    for (qsizetype i=0;i<intervals.size();++i) {
+        if (i>0) {
+            const qint64 gap=intervals[i-1].endUtc.msecsTo(intervals[i].beginUtc);
+            if (gap<0) return fail("overlapping_intervals");
+            if (gap>0 && gap<30*60*1000) { ++result.shortBreaks; result.countedMilliseconds+=gap; }
+        }
+        const qint64 duration=intervals[i].beginUtc.msecsTo(intervals[i].endUtc);
+        result.operatingMilliseconds+=duration;
+        result.countedMilliseconds+=duration;
+    }
+    result.overLimit=result.countedMilliseconds>qint64(36)*60*60*1000;
+    result.intervals=std::move(intervals);
+    return result;
+}
+
 Arrl10Decision arrl10EvaluateContact(const Arrl10Contact& c)
 {
     const auto review=[](const char* reason) { return Arrl10Decision{Arrl10Status::Review,0,{},QLatin1String(reason)}; };
@@ -155,6 +195,13 @@ Arrl10Decision arrl10EvaluateContact(const Arrl10Contact& c)
     const QString group=arrl10Mode(c.mode);
     if (group.isEmpty()) return c.mode.trimmed().isEmpty() ? review("missing_mode") : excluded("unsupported_mode");
     if (c.signalReport.trimmed().isEmpty()) return review("missing_signal_report");
+    static const QRegularExpression conventionalReport(QStringLiteral("^[1-5][1-9][1-9]?$"));
+    QString report = c.signalReport.trimmed().toUpper();
+    if (group == QLatin1String("CW")) {
+        report.replace(QLatin1Char('N'), QLatin1Char('9'));
+        report.replace(QLatin1Char('A'), QLatin1Char('1'));
+    }
+    if (!conventionalReport.match(report).hasMatch()) return review("signal_report_needs_review");
     if (c.frequencyInvalid) return review("invalid_frequency");
     if (c.frequencyHz<=0) return review("missing_frequency");
     // Treat the upper edge as outside; occupied bandwidth still needs separate review.
@@ -163,7 +210,13 @@ Arrl10Decision arrl10EvaluateContact(const Arrl10Contact& c)
     if (!c.locationReviewed || c.origin==Arrl10Origin::Unspecified) return review("location_unreviewed");
     if (c.origin==Arrl10Origin::Dx) {
         static const QRegularExpression serial(QStringLiteral("^[0-9]+$"));
-        const QString value=c.exchange.trimmed(); bool ok=false; const qulonglong number=value.toULongLong(&ok);
+        QString value=c.exchange.trimmed().toUpper();
+        if (group == QLatin1String("CW")) {
+            value.replace(QLatin1Char('N'), QLatin1Char('9'));
+            value.replace(QLatin1Char('A'), QLatin1Char('1'));
+            value.replace(QLatin1Char('T'), QLatin1Char('0'));
+        }
+        bool ok=false; const qulonglong number=value.toULongLong(&ok);
         if (!serial.match(value).hasMatch() || !ok || number==0) return review("invalid_serial");
         // The caller must verify the entity against the applicable official list.
         if (!c.dxccVerified || c.dxcc<=0 || c.dxcc==1 || c.dxcc==6 || c.dxcc==50 || c.dxcc==110 || c.dxcc==291)
@@ -177,6 +230,30 @@ Arrl10Decision arrl10EvaluateContact(const Arrl10Contact& c)
 Arrl10Contact arrl10ContactFromAdif(const AdifRecord& record)
 {
     Arrl10Contact contact;
+    const QString dateText=record.value(QStringLiteral("QSO_DATE")).trimmed();
+    const QString timeText=record.value(QStringLiteral("TIME_ON")).trimmed();
+    static const QRegularExpression datePattern(QStringLiteral("^[0-9]{8}$"));
+    static const QRegularExpression timePattern(QStringLiteral("^(?:[0-9]{4}|[0-9]{6})$"));
+    if (datePattern.match(dateText).hasMatch() && timePattern.match(timeText).hasMatch()) {
+        const QDate date=QDate::fromString(dateText, QStringLiteral("yyyyMMdd"));
+        const QTime time=QTime::fromString(timeText, timeText.size()==4 ? QStringLiteral("HHmm") : QStringLiteral("HHmmss"));
+        if (date.isValid() && time.isValid()) contact.timeOnUtc=QDateTime(date,time,QTimeZone::UTC);
+    }
+    const QString offTime=record.value(QStringLiteral("TIME_OFF")).trimmed();
+    const QString offDate=record.value(QStringLiteral("QSO_DATE_OFF")).trimmed();
+    if (!offTime.isEmpty() || !offDate.isEmpty()) {
+        contact.timeOffInvalid=true;
+        if (contact.timeOnUtc.isValid() && timePattern.match(offTime).hasMatch() &&
+            (offDate.isEmpty() || datePattern.match(offDate).hasMatch())) {
+            const QTime time=QTime::fromString(offTime, offTime.size()==4 ? QStringLiteral("HHmm") : QStringLiteral("HHmmss"));
+            QDate date=offDate.isEmpty() ? contact.timeOnUtc.date() : QDate::fromString(offDate,QStringLiteral("yyyyMMdd"));
+            if (offDate.isEmpty() && time.isValid() && time<contact.timeOnUtc.time()) date=date.addDays(1);
+            const QDateTime end(date,time,QTimeZone::UTC);
+            if (end.isValid() && end>=contact.timeOnUtc) {
+                contact.timeOffUtc=end; contact.timeOffInvalid=false; contact.endDateInferred=offDate.isEmpty();
+            }
+        }
+    }
     contact.call=record.value(QStringLiteral("CALL")).trimmed().toUpper();
     contact.band=record.value(QStringLiteral("BAND")).trimmed().toLower();
     contact.mode=record.value(QStringLiteral("MODE")).trimmed().toUpper();
@@ -205,22 +282,46 @@ Arrl10Contact arrl10ContactFromAdif(const AdifRecord& record)
     return contact;
 }
 
-Arrl10CandidateScore arrl10ScoreCandidates(const QList<Arrl10Contact>& contacts)
+static Arrl10CandidateScore scoreArrl10(const QList<Arrl10Contact>& contacts, const QDateTime* startUtc)
 {
     Arrl10CandidateScore result; QSet<QString> worked, multipliers;
+    QHash<QString,QSet<QString>> candidateMultipliers;
+    QList<QString> candidateKeys;
     static const QRegularExpression identityPattern(QStringLiteral("^[A-Z0-9]{2,24}$"));
     result.decisions.reserve(contacts.size());
     for (const auto& contact : contacts) {
-        auto decision=arrl10EvaluateContact(contact);
+        auto decision=contact.excludedByOperator
+            ? Arrl10Decision{Arrl10Status::Excluded,0,{},QStringLiteral("operator_excluded")}
+            : arrl10EvaluateContact(contact);
+        if (decision.status==Arrl10Status::Usable && startUtc) {
+            if (!startUtc->isValid() || startUtc->offsetFromUtc()!=0)
+                decision={Arrl10Status::Review,0,{},QStringLiteral("period_unreviewed")};
+            else if (!contact.timeOnUtc.isValid() || contact.timeOnUtc.offsetFromUtc()!=0)
+                decision={Arrl10Status::Review,0,{},QStringLiteral("time_unavailable")};
+            else if (contact.timeOnUtc < *startUtc || contact.timeOnUtc >= startUtc->addSecs(48*60*60))
+                decision={Arrl10Status::Excluded,0,{},QStringLiteral("outside_contest_period")};
+        }
+        QString key;
         if (decision.status==Arrl10Status::Usable) {
             const QString identity=contact.contestCallIdentity.trimmed().toUpper();
             if (!identityPattern.match(identity).hasMatch()) {
                 decision={Arrl10Status::Review,0,{},QStringLiteral("identity_unreviewed")};
             } else {
-                const QString key=identity+QLatin1Char('|')+arrl10Mode(contact.mode);
-                if (worked.contains(key)) decision={Arrl10Status::Duplicate,0,{},QStringLiteral("duplicate_mode")};
-                else { worked.insert(key); multipliers.insert(decision.multiplier); result.points+=decision.points; }
+                key=identity+QLatin1Char('|')+arrl10Mode(contact.mode);
+                candidateMultipliers[key].insert(decision.multiplier);
             }
+        }
+        result.decisions << decision; candidateKeys << key;
+    }
+    for (qsizetype i=0;i<result.decisions.size();++i) {
+        auto& decision=result.decisions[i];
+        const QString& key=candidateKeys[i];
+        if (decision.status==Arrl10Status::Usable) {
+            if (candidateMultipliers.value(key).size()>1)
+                decision={Arrl10Status::Review,0,{},QStringLiteral("duplicate_conflicting_multiplier")};
+            else if (worked.contains(key))
+                decision={Arrl10Status::Duplicate,0,{},QStringLiteral("duplicate_mode")};
+            else { worked.insert(key); multipliers.insert(decision.multiplier); result.points+=decision.points; }
         }
         switch (decision.status) {
         case Arrl10Status::Usable: ++result.usable; break;
@@ -228,10 +329,19 @@ Arrl10CandidateScore arrl10ScoreCandidates(const QList<Arrl10Contact>& contacts)
         case Arrl10Status::Excluded: ++result.excluded; break;
         case Arrl10Status::Duplicate: ++result.duplicates; break;
         }
-        result.decisions << decision;
     }
     result.multiplierCount=multipliers.size(); result.score=result.points*result.multiplierCount;
     return result;
+}
+
+Arrl10CandidateScore arrl10ScoreCandidates(const QList<Arrl10Contact>& contacts)
+{
+    return scoreArrl10(contacts,nullptr);
+}
+
+Arrl10CandidateScore arrl10ScoreCandidatesForPeriod(const QList<Arrl10Contact>& contacts, const QDateTime& startUtc)
+{
+    return scoreArrl10(contacts,&startUtc);
 }
 
 ContestRules forId(const QString& contestId)

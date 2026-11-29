@@ -1,0 +1,24 @@
+# Two-radio and two-rotor spot routing
+
+Configure radio 1 in **Setup → Radio (CAT)** and enable/configure radio 2 in the SO2R section of the same page. Radio 2 can use the existing rigctld, TCI, flrig or OmniRig links. Configure the second rotor on that page with its own host, port and protocol: rotctld, DecoRotor without a token, or ARCO TCP. The first rotor retains its existing configuration in **Setup → Rotor**.
+
+Choose a radio and a rotor for each desired band. A cluster spot on a band assigned to a radio is sent only to that radio: it does not change the SO2R focus, prepare a new QSO, change the active callsign or send a tune request to Decodium. If the target is disconnected or has the same network endpoint as radio 1, no alternate radio is selected. The cluster context menu also permits choosing radio 1 or 2 explicitly for an individual spot. The cluster header shows the selected spot's band assignments and the last command request.
+
+The separate **Apply radio rules to band changes too** option routes explicit band/frequency changes through the same radio rules. It is initially off. Modes without a new frequency continue to follow the existing active-radio behaviour. The option for automatic rotor pointing is also initially off. When enabled, tuning a spot can point its band's assigned rotor if a bearing is available; the context menu can instead point either rotor explicitly. Rotor 1 uses its existing antenna offset for the spot's band; rotor 2 has per-band offsets on the radio settings page. No bearing means no rotor command. A command-sent indication confirms dispatch to the link, not physical movement or radio acknowledgement.
+
+On a band with an assigned rotor, the assignment takes precedence over rotor 1's **Follow DX**. Selecting a spot or refreshing its callbook details can update the displayed bearing. With automatic pointing off, the operator chooses when to move the rotor. With it on, tuning the spot points the assigned rotor once a tune command has been sent. On unassigned bands, Follow DX works as before.
+
+Before sending a spot or a band change to an explicitly selected radio, DecoDXLog asks that CAT connection for the current PTT state. A confirmed RX reply permits tuning. TX, disconnection, an unsupported or ambiguous reply, or a timeout blocks the command. A digital client that reports TX while the check is pending also blocks tuning. The cluster shows the reason. If tuning is blocked, the automatic rotor action is skipped.
+
+The check uses the rigctld PTT query (including supported direct serial configurations), the selected TCI receiver's TX state, flrig's PTT query or OmniRig's readable RX/TX status. An external RTS/DTR line alone cannot confirm that the radio is receiving. A shared CAT server must supply a reliable PTT readback. An unlabelled zero from a bridge is insufficient for routed tuning. An operator can still key the physical transmitter after it reports RX. The CAT check cannot provide a hardware interlock.
+
+Duplicate endpoint checks use the configured host, port and protocol. Aliases or bridges can point to the same physical device under different addresses. The second rotor's DecoRotor connection supports a token-free endpoint. rotctld and ARCO TCP are also available.
+
+Run the local routing probes with `ctest --test-dir build -R '^multiroute_' --output-on-failure`. They use loopback servers, a temporary log and isolated settings. They exercise both radio destinations, routing with Follow DX on or off, CAT reply errors and delays, and digital-client RX/TX changes while CAT is answering. CTest enables silent output for its child processes. The speech regression test captures the attempted macOS speech command with a stand-in executable.
+
+## Local verification on 29 November 2026
+
+- On macOS arm64, an injected spot in the previous build invoked the speech command with “Nuovo DXCC. Antarctica.” The same input in the corrected build made zero calls to the stand-in speech executable. The previous and corrected builds used the same isolated voice fixture.
+- With rotor 1 Follow DX enabled, selecting and tuning the same 2 m spot produced one command to simulated rotor 2 with automatic pointing on, and no movement with it off. A band without a rotor rule still triggered Follow DX on rotor 1.
+- With two local Hamlib rigctld processes using dummy model 1, the desktop app tuned the selected RX radio from 14.074 MHz USB to 144.174 MHz PKTUSB. With the selected radio reporting TX, it stayed on 14.074 MHz USB. CAT readback confirmed that the other radio kept its frequency in both runs.
+- Simulated CAT tests covered TX on either radio, unsupported, malformed and delayed replies, and a digital client reporting TX during the PTT check. These tests used loopback connections on macOS. Physical CAT/RF, mechanical movement and native OmniRig COM on Windows still require station testing.

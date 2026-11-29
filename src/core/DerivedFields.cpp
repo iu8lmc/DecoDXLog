@@ -171,7 +171,7 @@ QString makeDerivedTrace(const QVariantList& definitions,const QVariantMap& allV
         {QStringLiteral("outputFormat"),QStringLiteral("C decimal, 15 significant digits")},{QStringLiteral("fields"),fields}};
     return QString::fromUtf8(QJsonDocument(trace).toJson(QJsonDocument::Compact));
 }
-QVariantMap inspectDerivedTrace(const QVariantMap& values)
+static QVariantMap inspectDerivedTraceBasic(const QVariantMap& values)
 {
     auto result=[](const QString& state,const QStringList& affected=QStringList{}) { return QVariantMap{{QStringLiteral("state"),state},{QStringLiteral("affected"),affected}}; };
     QVariantMap normalized;
@@ -215,10 +215,27 @@ QVariantMap inspectDerivedTrace(const QVariantMap& values)
     QStringList affected(stale.cbegin(),stale.cend()); affected.sort();
     return result(affected.isEmpty()?QStringLiteral("matches"):QStringLiteral("stale"),affected);
 }
+QVariantMap inspectDerivedTrace(const QVariantMap& values)
+{
+    const auto basic=inspectDerivedTraceBasic(values);
+    if (basic.value(QStringLiteral("state")).toString()!=QLatin1String("matches")) return basic;
+    const auto recalculated=previewDerivedRecalculation(values);
+    if (recalculated.contains(QStringLiteral("error")))
+        return {{QStringLiteral("state"),QStringLiteral("unknown")},{QStringLiteral("affected"),QStringList{}}};
+    QStringList affected;
+    for (const QVariant& value : recalculated.value(QStringLiteral("changes")).toList()) {
+        const auto change=value.toMap();
+        if (change.value(QStringLiteral("before")).toString()!=change.value(QStringLiteral("after")).toString())
+            affected << change.value(QStringLiteral("field")).toString();
+    }
+    affected.sort();
+    return {{QStringLiteral("state"),affected.isEmpty() ? QStringLiteral("matches") : QStringLiteral("stale")},
+            {QStringLiteral("affected"),affected}};
+}
 QVariantMap previewDerivedRecalculation(const QVariantMap& values)
 {
     auto fail=[](const QString& error) { return QVariantMap{{QStringLiteral("error"),error}}; };
-    const QString state=inspectDerivedTrace(values).value(QStringLiteral("state")).toString();
+    const QString state=inspectDerivedTraceBasic(values).value(QStringLiteral("state")).toString();
     if (state!=QLatin1String("matches") && state!=QLatin1String("stale")) return fail(QStringLiteral("Recorded formula provenance cannot be checked"));
     QVariantMap normalized; for (auto it=values.cbegin();it!=values.cend();++it) normalized.insert(normalizeAdifName(it.key()),it.value());
     const QString traceText=normalized.value(QStringLiteral("APP_DECOLOG_DERIVED_V1")).toString();

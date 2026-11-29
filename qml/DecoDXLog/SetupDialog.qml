@@ -12,7 +12,36 @@ import Decodium.UI
 DialogFrame {
     id: root
 
+    function campaignDetails(json) {
+        if (!json) return ""
+        let campaign
+        try { campaign = JSON.parse(json) } catch (e) { return "" }
+        const yes = qsTr("Yes"), no = qsTr("No")
+        const goals = (campaign.goals || []).map(g => [g.band, g.mode, g.target].join(" / ")).join(", ")
+        return [
+            qsTr("Title: %1").arg(campaign.title || ""),
+            qsTr("Revision: %1").arg(campaign.revision || ""),
+            qsTr("Callsigns: %1").arg((campaign.calls || []).join(", ")),
+            qsTr("Dates: %1 – %2").arg(campaign.start || "").arg(campaign.end || ""),
+            qsTr("Source: %1").arg(campaign.source || ""),
+            qsTr("Verified: %1").arg(campaign.verifiedAt || ""),
+            qsTr("Bands: %1").arg((campaign.bands || []).join(", ")),
+            qsTr("Modes: %1").arg((campaign.modes || []).join(", ")),
+            qsTr("Objectives: %1").arg(goals),
+            qsTr("Station profile UUID: %1").arg(campaign.stationProfileUuid || qsTr("All profiles")),
+            qsTr("Archived: %1").arg(campaign.archived ? yes : no),
+            qsTr("Watch: %1").arg(campaign.watched ? yes : no),
+            qsTr("Watch objectives only: %1").arg(campaign.watchGoalsOnly ? yes : no)
+        ].join("\n")
+    }
     property int page: 3
+    property var apiDispatchReview: ({})
+    property bool apiDispatchShown: false
+    property string apiDispatchLogPath: ""
+    property string apiDispatchMessage: ""
+    property var apiDispatchCursors: [""]
+    property int apiDispatchPage: 0
+    function loadApiDispatches() { apiDispatchLogPath=String(decolog.currentLogInfo().path || ""); apiDispatchReview=decolog.pendingApiDispatches(apiDispatchCursors[apiDispatchPage]); apiDispatchShown=true }
     property var apiPendingReview: ({})
     property bool apiPendingShown: false
     property var apiPendingCursors: [""]
@@ -20,6 +49,16 @@ DialogFrame {
     property string apiReviewMessage: ""
     property string apiPendingLogPath: ""
     property bool probeApiMark: false
+    function probePasswordImportReview(approve) {
+        root.scrollTo(350)
+        Qt.callLater(() => {
+            console.warn("PROBE password review before=" + decolog.cloud.passwordImportPending
+                         + " visible=" + passwordImportRow.visible + " enabled=" + passwordImportRetry.enabled)
+            if (approve && passwordImportRow.visible && passwordImportRetry.enabled) passwordImportRetry.clicked()
+            console.warn("PROBE password review after=" + decolog.cloud.passwordImportPending
+                         + " visible=" + passwordImportRow.visible)
+        })
+    }
     function probeExtensionKeys() {
         extensionId.text = "org.example.probe"
         extQso.checked = true; extTracker.checked = false
@@ -46,6 +85,17 @@ DialogFrame {
         })
     }
     function loadApiPending() { apiPendingLogPath=String(decolog.currentLogInfo().path || ""); apiPendingReview=decolog.unresolvedApiRequests(apiPendingCursors[apiPendingPage]); apiPendingShown=true }
+    function probeApiDispatchReview() {
+        apiDispatchButton.clicked()
+        Qt.callLater(() => {
+            const row=apiDispatchRepeater.itemAt(0)
+            console.warn("PROBE API dispatch rows=" + (root.apiDispatchReview.rows || []).length + " row=" + !!row
+                         + " contacts=" + (row ? (row.modelData.contacts || []).length : 0)
+                         + " canMark=" + (row ? !!row.modelData.reviewToken : false)
+                         + " call=" + (row && row.modelData.contacts.length ? row.modelData.contacts[0].call : "")
+                         + " state=" + (row && row.modelData.contacts.length ? row.modelData.contacts[0].state : ""))
+        })
+    }
     function probeApiPendingReview() {
         apiPendingButton.clicked()
         Qt.callLater(() => {
@@ -104,6 +154,22 @@ DialogFrame {
     }
 
     MessageDialog {
+        id: apiDispatchConfirm
+        property string rowId: ""
+        property string reviewToken: ""
+        property string logPath: ""
+        title: qsTr("Review uncertain API notifications")
+        text: qsTr("Have you checked these contacts and the affected services? The delivery outcome can remain unknown. This clears the warning without sending anything and retains the recorded API response for another 30 days.")
+        buttons: MessageDialog.Yes | MessageDialog.No
+        onButtonClicked: function(button, role) {
+            if (button !== MessageDialog.Yes) return
+            const error=decolog.acknowledgeApiDispatch(rowId,reviewToken,logPath)
+            root.apiDispatchMessage=error || qsTr("Warning cleared; delivery may still be unknown.")
+            root.loadApiDispatches()
+        }
+    }
+
+    MessageDialog {
         id: lotwCheckpointReview
         property string nonce: ""
         title: qsTr("Review LoTW batch")
@@ -138,6 +204,15 @@ DialogFrame {
         const flick = pageScroll.contentItem
         flick.contentY = Math.max(0, Math.min(y, flick.contentHeight - flick.height))
     }
+    function probeRoutingControls() {
+        const index=decolog.bands.indexOf("2m")
+        const radio=radioRouteRepeater.itemAt(index), rotor=rotorRouteRepeater.itemAt(index)
+        if (!radio || !rotor) { console.warn("PROBE routeconfig controls=false"); return }
+        radio.routeControl.currentIndex=2; radio.routeControl.activated(2)
+        rotor.routeControl.currentIndex=2; rotor.routeControl.activated(2)
+        rotor.offsetControl.text="30"; rotor.offsetControl.editingFinished()
+        console.warn("PROBE routeconfig radio="+decolog.cluster.bandRadioRoutes["2m"]+" rotor="+decolog.cluster.bandRotorRoutes["2m"]+" offset="+decolog.so2r.rotor2Offsets["2m"])
+    }
 
     onOpened: {
         root.apiPendingShown = false; root.apiPendingReview = ({})
@@ -157,7 +232,7 @@ DialogFrame {
 
     Connections {
         target: decolog
-        function onLogChanged() { root.apiPendingShown=false; root.apiPendingReview=({}) }
+        function onLogChanged() { root.apiPendingShown=false; root.apiPendingReview=({}); root.apiDispatchShown=false; root.apiDispatchReview=({}) }
         function onDxccBatchFinished(historical, changed, failed) {
             ctyNote.text = qsTr("%1 QSO updated, %2 failed; previous versions remain in history.").arg(changed).arg(failed)
         }
@@ -242,16 +317,6 @@ DialogFrame {
         onAccepted: {
             const error = decolog.installCountries(selectedFile)
             ctyNote.text = error.length ? error : qsTr("cty.csv %1 in use.").arg(decolog.countriesVersion)
-        }
-    }
-
-    FileDialog {
-        id: ctyDatDialog
-        title: qsTr("CTY.DAT from country-files.com")
-        nameFilters: [qsTr("CTY.DAT files (*.dat *.DAT)")]
-        onAccepted: {
-            const error = decolog.installCountriesDat(selectedFile)
-            ctyNote.text = error.length ? error : qsTr("CTY.DAT installed as a separate suggestion source.")
         }
     }
 
@@ -400,9 +465,8 @@ DialogFrame {
                             onClicked: if (decolog.fillMissingDxccAsync()) ctyNote.text = qsTr("Updating DXCC in the background…")
                         }
                         GlassButton { text: qsTr("Load newer cty.csv…"); onClicked: ctyDialog.open() }
-                        GlassButton { text: qsTr("Load CTY.DAT…"); onClicked: ctyDatDialog.open() }
                     }
-                    Note { text: qsTr("CTY.DAT: %1. Suggestions are compared with CTY.CSV; choose a source when they differ.").arg(decolog.countriesDatStatus) }
+                    Note { text: qsTr("CTY.DAT: %1. Updated automatically; CTY.CSV supplies DXCC numbers and remains the fallback.").arg(decolog.countriesDatStatus) }
                     Note {
                         id: ctyNote
                         text: qsTr("Source: %1. Updated files: country-files.com (AD1C). New QSOs from Decodium and manual entries get DXCC, country, zones and continent automatically; imported ADIF is kept as it is.").arg(decolog.countriesSource)
@@ -1051,6 +1115,50 @@ DialogFrame {
                             onClicked: { const cursors=root.apiPendingCursors.slice(); cursors[root.apiPendingPage+1]=root.apiPendingReview.nextCursor; root.apiPendingCursors=cursors; root.apiPendingPage++; root.loadApiPending() } }
                     }
 
+                    GlassButton {
+                        id: apiDispatchButton
+                        text: qsTr("Review uncertain API notifications")
+                        onClicked: { root.apiDispatchCursors=[""]; root.apiDispatchPage=0; root.loadApiDispatches() }
+                    }
+                    Note { visible: root.apiDispatchShown; color: Theme.warningColor
+                        text: root.apiDispatchReview.error || qsTr("Notifications may still be in progress or may have stopped. Check the QSO and each service before taking action. Remote delivery is not guaranteed.") }
+                    Note { visible: root.apiDispatchShown && root.apiDispatchMessage.length>0; text: root.apiDispatchMessage; color: Theme.warningColor }
+                    Note { visible: root.apiDispatchShown && !root.apiDispatchReview.error && !(root.apiDispatchReview.rows || []).length
+                        text: qsTr("No uncertain API notifications on this page.") }
+                    Repeater {
+                        id: apiDispatchRepeater
+                        model: root.apiDispatchShown ? (root.apiDispatchReview.rows || []) : []
+                        ColumnLayout {
+                            required property var modelData
+                            Layout.fillWidth: true
+                            Text { Layout.fillWidth: true; wrapMode: Text.Wrap; textFormat: Text.PlainText; color: Theme.textPrimary
+                                text: qsTr("Request %1 · %2 · %3 QSO").arg(modelData.fingerprint).arg(modelData.recordedAt || "—").arg(modelData.contactCount) }
+                            Repeater {
+                                model: parent.modelData.contacts || []
+                                Text { required property var modelData; Layout.fillWidth: true; wrapMode: Text.Wrap; textFormat: Text.PlainText; color: Theme.textSecondary
+                                    text: modelData.state === "missing"
+                                        ? qsTr("QSO ID %1 · original contact no longer found · UUID %2").arg(modelData.id).arg(modelData.uuid)
+                                        : qsTr("%1 · %2 UTC · %3 · %4 · ID %5 · %6")
+                                            .arg(modelData.call || "—").arg(modelData.dateTime || "—").arg(modelData.band || "—").arg(modelData.mode || "—").arg(modelData.id)
+                                            .arg(modelData.state === "deleted" ? qsTr("deleted; current log data")
+                                                 : modelData.state === "changed" ? qsTr("changed since save; current log data") : qsTr("unchanged since save")) }
+                            }
+                            Note { visible: modelData.truncated; text: qsTr("Only the first 10 QSO are shown; consult the original request for the full list.") }
+                            GlassButton {
+                                text: qsTr("Mark reviewed…")
+                                enabled: !!modelData.reviewToken && !modelData.truncated
+                                onClicked: { apiDispatchConfirm.rowId=modelData.rowId; apiDispatchConfirm.reviewToken=modelData.reviewToken; apiDispatchConfirm.logPath=root.apiDispatchLogPath; apiDispatchConfirm.open() }
+                            }
+                        }
+                    }
+                    RowLayout {
+                        visible: root.apiDispatchShown && !root.apiDispatchReview.error && (root.apiDispatchPage > 0 || root.apiDispatchReview.hasMore)
+                        GlassButton { text: qsTr("Previous"); enabled: root.apiDispatchPage > 0; onClicked: { root.apiDispatchPage--; root.loadApiDispatches() } }
+                        Text { color: Theme.textSecondary; text: qsTr("Page %1").arg(root.apiDispatchPage+1) }
+                        GlassButton { text: qsTr("Next"); enabled: !!root.apiDispatchReview.hasMore && !!root.apiDispatchReview.nextCursor
+                            onClicked: { const cursors=root.apiDispatchCursors.slice(); cursors[root.apiDispatchPage+1]=root.apiDispatchReview.nextCursor; root.apiDispatchCursors=cursors; root.apiDispatchPage++; root.loadApiDispatches() } }
+                    }
+
                     SectionTitle { text: qsTr("DecoLink · log towards Decodium") }
                     RowLayout {
                         Layout.fillWidth: true
@@ -1374,6 +1482,52 @@ DialogFrame {
                     ColumnLayout {
                         spacing: 6
                         SectionTitle { text: qsTr("Conflicts") }
+                        Text {
+                            Layout.fillWidth: true
+                            visible: !!decolog.cloud.campaignConflict.id
+                            color: Theme.warningColor
+                            wrapMode: Text.Wrap
+                            textFormat: Text.PlainText
+                            text: qsTr("Campaign conflict. Local: %1, revision %2, %3, %4 to %5. Cloud: %6, revision %7, %8, %9 to %10.")
+                                .arg(decolog.cloud.campaignConflict.localTitle || "").arg(decolog.cloud.campaignConflict.localRevision || "")
+                                .arg(decolog.cloud.campaignConflict.localCalls || "").arg(decolog.cloud.campaignConflict.localStart || "")
+                                .arg(decolog.cloud.campaignConflict.localEnd || "").arg(decolog.cloud.campaignConflict.remoteTitle || "")
+                                .arg(decolog.cloud.campaignConflict.remoteRevision || "").arg(decolog.cloud.campaignConflict.remoteCalls || "")
+                                .arg(decolog.cloud.campaignConflict.remoteStart || "").arg(decolog.cloud.campaignConflict.remoteEnd || "")
+                        }
+
+                        RowLayout {
+                            Layout.fillWidth: true
+                            visible: !!decolog.cloud.campaignConflict.id
+                            ColumnLayout {
+                                Layout.fillWidth: true
+                                SectionTitle { text: qsTr("Local campaign details") }
+                                Text { Layout.fillWidth: true; wrapMode: Text.WrapAnywhere; textFormat: Text.PlainText; color: Theme.textSecondary; text: root.campaignDetails(decolog.cloud.campaignConflict.localDetails) }
+                            }
+                            ColumnLayout {
+                                Layout.fillWidth: true
+                                SectionTitle { text: qsTr("Cloud campaign details") }
+                                Text { Layout.fillWidth: true; wrapMode: Text.WrapAnywhere; textFormat: Text.PlainText; color: Theme.textSecondary; text: root.campaignDetails(decolog.cloud.campaignConflict.remoteDetails) }
+                            }
+                        }
+                        RowLayout {
+                            visible: !!decolog.cloud.campaignConflict.id
+                            GlassButton { text: qsTr("Keep local campaign"); enabled: !decolog.cloud.busy; onClicked: decolog.cloud.resolveCampaignConflict(true) }
+                            GlassButton { text: qsTr("Use Cloud campaign"); enabled: !decolog.cloud.busy; onClicked: decolog.cloud.resolveCampaignConflict(false) }
+                        }
+                        Text {
+                            Layout.fillWidth: true
+                            visible: !!decolog.cloud.remoteDeletionConflict.uuid
+                            wrapMode: Text.Wrap
+                            color: Theme.warningColor
+                            text: qsTr("%1 was deleted remotely but has local edits. Keep local to send it again, or accept the remote deletion; the local version remains in history.").arg(decolog.cloud.remoteDeletionConflict.call || "")
+                        }
+                        RowLayout {
+                            visible: !!decolog.cloud.remoteDeletionConflict.uuid
+                            spacing: 8
+                            GlassButton { text: qsTr("Keep local QSO"); enabled: !decolog.cloud.busy; onClicked: decolog.cloud.resolveRemoteDeletion(true) }
+                            GlassButton { text: qsTr("Accept remote deletion"); enabled: !decolog.cloud.busy; onClicked: decolog.cloud.resolveRemoteDeletion(false) }
+                        }
                         RowLayout {
                             spacing: 16
                             RadioChoice {
@@ -1399,6 +1553,23 @@ DialogFrame {
                             text: qsTr("Carry the service passwords to the other devices too")
                             checked: decolog.cloud.syncSecrets && decolog.cloud.vaultAvailable
                             onToggled: decolog.cloud.syncSecrets = checked
+                        }
+                        RowLayout {
+                            id: passwordImportRow
+                            Layout.fillWidth: true
+                            visible: decolog.cloud.passwordImportPending
+                            Text {
+                                Layout.fillWidth: true
+                                wrapMode: Text.Wrap
+                                color: Theme.warningColor
+                                text: qsTr("Cloud passwords may replace passwords already on this device, or a previous import was interrupted. Allowing a retry can replace local service passwords with the cloud versions. You can turn password sync off to keep the local values.")
+                            }
+                            GlassButton {
+                                id: passwordImportRetry
+                                text: qsTr("Allow cloud retry")
+                                enabled: !decolog.cloud.busy
+                                onClicked: decolog.cloud.retryPasswordImport()
+                            }
                         }
                         // Chi si e' collegato prima che la cassaforte esistesse
                         // ha la chiave mancante: si fa qui, senza scollegarsi.
@@ -2927,6 +3098,66 @@ DialogFrame {
 
                     //  SO2R: la seconda radio e la scatola OTRSP.
                     SectionTitle { text: qsTr("SO2R · two radios") }
+                    Note { text: qsTr("Spot routing by band. Routed spots tune only the selected radio and do not change the active entry, transmit focus or Decodium. Unavailable radios are not substituted.") }
+                    ToggleSwitch { text: qsTr("Apply radio rules to band changes too"); checked: decolog.cluster.routeBandChanges; onToggled: decolog.cluster.routeBandChanges=checked }
+                    Note { text: qsTr("Routed tuning requires the selected radio to report RX. A transmission reported by Decodium also blocks tuning.") }
+                    Flow {
+                        Layout.fillWidth: true; spacing: 8
+                        Repeater {
+                            id: radioRouteRepeater
+                            model: decolog.bands
+                            Row {
+                                required property string modelData
+                                property alias routeControl: radioRouteControl
+                                spacing: 4
+                                Text { text: parent.modelData; color: Theme.textSecondary; anchors.verticalCenter: parent.verticalCenter }
+                                StyledComboBox {
+                                    id: radioRouteControl
+                                    width: 110
+                                    model: [qsTr("Default"), qsTr("Radio 1"), qsTr("Radio 2")]
+                                    currentIndex: Number(decolog.cluster.bandRadioRoutes[parent.modelData] || 0)
+                                    onActivated: decolog.cluster.setBandRadioRoute(parent.modelData,currentIndex)
+                                }
+                            }
+                        }
+                    }
+                    SectionTitle { text: qsTr("Second rotor") }
+                    RowLayout {
+                        Layout.fillWidth: true
+                        ToggleSwitch { text: qsTr("Second rotor"); checked: decolog.so2r.rotor2Enabled; onToggled: decolog.so2r.rotor2Enabled=checked }
+                        LabeledField { label: qsTr("Protocol"); StyledComboBox { readonly property var ids:["rotctld","decorotor","arco"]; model:["rotctld","DecoRotor","ARCO TCP"]; currentIndex:Math.max(0,ids.indexOf(decolog.so2r.rotor2Backend)); onActivated:decolog.so2r.rotor2Backend=ids[currentIndex] } }
+                        Pill { text: decolog.so2r.rotor2Connected ? qsTr("rotor 2 connected") : qsTr("rotor 2 not connected"); tone: decolog.so2r.rotor2Connected ? Theme.accentColor : Theme.warningColor }
+                        Text { visible: decolog.so2r.rotor2AzimuthKnown; text: Math.round(decolog.so2r.rotor2Azimuth) + "°"; color: Theme.textSecondary }
+                        Item { Layout.fillWidth: true }
+                    }
+                    RowLayout {
+                        Layout.fillWidth: true
+                        LabeledField { label: qsTr("Host"); StyledTextField { Layout.preferredWidth: 180; text: decolog.so2r.rotor2Host; onEditingFinished: decolog.so2r.rotor2Host=text } }
+                        LabeledField { label: qsTr("Port"); StyledTextField { Layout.preferredWidth: 80; text: String(decolog.so2r.rotor2Port); onEditingFinished: decolog.so2r.rotor2Port=Number(text) } }
+                        GlassButton { text: qsTr("Stop rotor 2"); enabled: decolog.so2r.rotor2Connected; onClicked: decolog.so2r.stopRotor2() }
+                        Item { Layout.fillWidth: true }
+                    }
+                    ToggleSwitch { text: qsTr("Automatically point the assigned rotor when tuning a routed spot"); checked: decolog.cluster.autoPointRotor; onToggled: decolog.cluster.autoPointRotor=checked }
+                    Note { text: qsTr("Rotor 2 antenna offsets are in degrees; zero means the antenna follows the rotor heading.") }
+                    Flow {
+                        Layout.fillWidth: true; spacing: 8
+                        Repeater {
+                            id: rotorRouteRepeater
+                            model: decolog.bands
+                            Row {
+                                required property string modelData; spacing: 4
+                                property alias routeControl: rotorRouteControl
+                                property alias offsetControl: rotorOffsetControl
+                                Text { text: parent.modelData; color: Theme.textSecondary; anchors.verticalCenter: parent.verticalCenter }
+                                StyledComboBox { id: rotorRouteControl; width: 110; model: [qsTr("None"),qsTr("Rotor 1"),qsTr("Rotor 2")]
+                                    currentIndex: Number(decolog.cluster.bandRotorRoutes[parent.modelData] || 0)
+                                    onActivated: decolog.cluster.setBandRotorRoute(parent.modelData,currentIndex) }
+                                StyledTextField { id: rotorOffsetControl; width: 54; placeholderText: "0°"; text: String(decolog.so2r.rotor2Offsets[parent.modelData] || 0)
+                                    validator: IntValidator { bottom:-180; top:180 }
+                                    onEditingFinished: if (acceptableInput) decolog.so2r.setRotor2Offset(parent.modelData,Number(text)) }
+                            }
+                        }
+                    }
                     RowLayout {
                         spacing: 12
                         ToggleSwitch {

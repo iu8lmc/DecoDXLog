@@ -322,6 +322,7 @@ public:
     Q_INVOKABLE void clearDecoder();
 
     QString link() const { return m_link; }
+    core::RigLink* activeLink() const { return m_rig; }
     void setLink(const QString& link);
     QString tciAddress() const { return m_tciAddress; }
     void setTciAddress(const QString& address);

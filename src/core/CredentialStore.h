@@ -16,6 +16,7 @@
 #include <functional>
 
 class TestCredentials;
+class TestCloud;
 namespace decolog::app { class QslControllerTest; }
 
 namespace decolog::core {
@@ -52,6 +53,7 @@ public:
 
     QString account(const QString& service) const;
     bool hasSecret(const QString& service) const;
+    quint64 generation(const QString& service) const { return m_secretGeneration.value(service); }
 
     // Un profilo di stazione puo' avere i suoi account per QRZ Logbook ed eQSL
     // (un nominativo speciale ha il suo logbook e la sua casella): stanno sotto
@@ -69,6 +71,8 @@ public:
     // Salva nome utente (in QSettings) e segreto (nel portachiavi). Un segreto
     // vuoto lascia quello gia' salvato. Esito con finished().
     Q_INVOKABLE void save(const QString& service, const QString& account, const QString& secret);
+    void saveWithCallback(const QString& service, const QString& account, const QString& secret,
+                          std::function<void(bool)> done);
     Q_INVOKABLE void remove(const QString& service);
     // Controlla che il segreto dichiarato ci sia davvero (il portachiavi puo'
     // essere stato svuotato a mano). Esito con finished().
@@ -85,6 +89,7 @@ signals:
 
 private:
     friend class ::TestCredentials;
+    friend class ::TestCloud;
     friend class decolog::app::QslControllerTest;
     QString settingsKey(const QString& service, const char* field) const;
     void setError(const QString& service, const QString& error);
@@ -97,7 +102,9 @@ private:
     QHash<QString, quint64> m_secretGeneration;
     using ReadCallback = std::function<void(const QString&, const QString&)>;
     QHash<QString, QList<ReadCallback>> m_pendingReads;
+    int m_readTimeoutMs{14000};
     std::function<void(const QString&, ReadCallback)> m_readBackendForTest;
+    std::function<void(const QString&, const QString&, const QString&, std::function<void(bool)>)> m_writeBackendForTest;
 };
 
 } // namespace decolog::core

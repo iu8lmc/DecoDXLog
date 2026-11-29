@@ -57,6 +57,8 @@ DialogFrame {
     property string initialTxMHz: ""
     property string initialRxMHz: ""
     property string initialTrackerReceivedAt: ""
+    property double initialTrackerElevation: NaN
+    property double trackerElevation: NaN
     property string trackerReceivedAt: ""
     property string trackerSeedSatellite: ""
     property string trackerSeedTx: ""
@@ -66,6 +68,7 @@ DialogFrame {
     readonly property string initialTxForProbe: freqField.text
     readonly property string initialRxForProbe: rxFreqField.text
     readonly property string initialSatelliteForProbe: satNameField.text
+    readonly property bool trackerBelowHorizonForProbe: trackerHorizonWarning.visible
     readonly property var stationProfile: profileId > 0
                                            ? decolog.stationProfiles.byId(profileId)
                                            : decolog.stationProfiles.activeProfile
@@ -262,7 +265,8 @@ DialogFrame {
     function probeTrackerSelections() {
         modeBox.currentIndex = modeBox.find("CW")
         modeBox.activated(modeBox.currentIndex)
-        root.qsyTo("20m", "CW", true)
+        bandBox.currentIndex = bandBox.find("20m")
+        bandBox.activated(bandBox.currentIndex)
         console.warn("PROBE trackerRig selections=true tracker=" + root.trackerPrepared + " connected=" + decolog.rig.connected
                      + " tx=" + freqField.text + " rx=" + rxFreqField.text)
     }
@@ -398,6 +402,7 @@ DialogFrame {
         clearAll()
         root.trackerPrepared = root.initialSatellite.length > 0
         root.trackerReceivedAt = root.initialTrackerReceivedAt
+        root.trackerElevation = root.initialTrackerElevation
         root.trackerSeedSatellite = root.initialSatellite
         root.trackerSeedTx = root.initialTxMHz
         root.trackerSeedRx = root.initialRxMHz
@@ -426,6 +431,7 @@ DialogFrame {
         root.initialTxMHz = ""
         root.initialRxMHz = ""
         root.initialTrackerReceivedAt = ""
+        root.initialTrackerElevation = NaN
         const pwr = root.stationProfile.defaultTxPwr
         pwrField.text = !root.historicalMode && pwr > 0 ? String(pwr) : ""
     }
@@ -473,6 +479,12 @@ DialogFrame {
             text: qsTr("Tracker frequencies are a fixed snapshot; review them before saving. The band follows TX frequency; changing mode or band does not tune the radio or replace the frequencies.")
             color: Theme.warningColor
             wrapMode: Text.Wrap
+        }
+        Text {
+            id: trackerHorizonWarning
+            Layout.fillWidth:true; visible:root.trackerPrepared && isFinite(root.trackerElevation) && root.trackerElevation<0
+            text:qsTr("At the tracker snapshot, %1 was below the tracker station's horizon (%2°). Verify the pass and station location before operating.").arg(root.trackerSeedSatellite).arg(root.trackerElevation)
+            color:Theme.warningColor; wrapMode:Text.Wrap
         }
         Text {
             Layout.fillWidth: true

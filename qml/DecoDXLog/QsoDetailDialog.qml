@@ -279,6 +279,91 @@ DialogFrame {
         nameFilters: [qsTr("ADIF files (*.adi)")]
         onAccepted: decolog.exportQsos([root.qsoId], selectedFile)
     }
+    function probeCloudHistoryUi() {
+        root.currentTab=4
+        Qt.callLater(() => {
+            console.warn("PROBE cloud history open enabled=" + cloudHistoryOpen.enabled)
+            if (cloudHistoryOpen.enabled) { cloudHistoryOpen.clicked(); cloudHistoryProbeTimer.start() }
+        })
+    }
+    Timer {
+        id: cloudHistoryProbeTimer; interval: 600; repeat: true
+        property int stage: 0
+        onTriggered: {
+            const result = cloudQsoHistory.result
+            if (result.busy) return
+            const rows = result.history || []
+            if (stage === 0) {
+                const row = cloudHistoryList.itemAtIndex(0)
+                console.warn("PROBE cloud history first rows=" + rows.length + " more=" + !!result.more
+                             + " visible=" + cloudQsoHistory.visible + " plain=" + (!!row && row.probePlain())
+                             + " truncated=" + (!!row && row.probeTruncated()))
+                if (!rows.length || !cloudHistoryNext.enabled) { stop(); return }
+                stage=1; cloudHistoryNext.clicked()
+            } else if (stage === 1) {
+                const row = cloudHistoryList.itemAtIndex(0)
+                console.warn("PROBE cloud history second rows=" + rows.length + " page=" + cloudQsoHistory.page
+                             + " legacy=" + (!!row && row.probeUnknown()) + " previous=" + cloudHistoryPrevious.enabled)
+                if (!cloudHistoryPrevious.enabled) { stop(); return }
+                stage=2; cloudHistoryPrevious.clicked()
+            } else {
+                const row = cloudHistoryList.itemAtIndex(0)
+                console.warn("PROBE cloud history returned rows=" + rows.length + " page=" + cloudQsoHistory.page
+                             + " plain=" + (!!row && row.probePlain()) + " more=" + !!result.more)
+                stop()
+            }
+        }
+    }
+    Popup {
+        id: cloudQsoHistory
+        anchors.centerIn: Overlay.overlay; modal: true; padding: 16; width: 740; height: 500
+        property var cursors: [0]
+        property int page: 0
+        readonly property var result: decolog.cloud.qsoCloudHistory || ({})
+        readonly property bool matches: result.uuid === root.detail.uuid
+        function safeJson(value) {
+            const text = JSON.stringify(value || {})
+            return text.length > 4096 ? text.slice(0, 4096) + " … " + qsTr("(truncated)") : text
+        }
+        function load() { decolog.cloud.requestQsoCloudHistory(root.qsoId, cursors[page]) }
+        function start() { cursors=[0]; page=0; open(); load() }
+        background: Rectangle { color: Theme.panelColor; border.color: Theme.warningColor; radius: 6 }
+        contentItem: ColumnLayout {
+            Text { Layout.fillWidth: true; color: Theme.textPrimary; font.bold: true; text: qsTr("Cloud conflict history · read only") }
+            Text { Layout.fillWidth: true; wrapMode: Text.Wrap; color: Theme.textSecondary; text: qsTr("These are versions retained by the cloud server. They do not change the local QSO.") }
+            Text { Layout.fillWidth: true; wrapMode: Text.Wrap; color: Theme.warningColor
+                text: cloudQsoHistory.result.error || (cloudQsoHistory.result.busy ? qsTr("Loading cloud history…") : (cloudQsoHistory.matches && !(cloudQsoHistory.result.history || []).length ? qsTr("No cloud conflict history for this QSO.") : "")) }
+            ListView {
+                id: cloudHistoryList
+                Layout.fillWidth: true; Layout.fillHeight: true; clip: true; spacing: 6
+                model: cloudQsoHistory.matches ? (cloudQsoHistory.result.history || []) : []
+                ScrollBar.vertical: ScrollBar {}
+                delegate: Rectangle {
+                    required property var modelData
+                    function probePlain() { return historyText.textFormat === Text.PlainText }
+                    function probeTruncated() { return historyText.text.indexOf("(truncated)") >= 0 || historyText.text.indexOf("(troncato)") >= 0 }
+                    function probeUnknown() { return modelData.deleted === null || modelData.deleted === undefined }
+                    width: ListView.view.width - 12; height: historyText.implicitHeight + 16; radius: 4; color: Theme.bgMedium; border.color: Theme.borderSoft
+                    Text {
+                        id: historyText; anchors.fill: parent; anchors.margins: 8; wrapMode: Text.Wrap; textFormat: Text.PlainText; color: Theme.textPrimary; font.pixelSize: 11
+                        text: qsTr("Revision %1 · %2 · deleted: %3").arg(modelData.revision).arg(modelData.recordedAt || "—")
+                            .arg(modelData.deleted === null || modelData.deleted === undefined ? qsTr("unknown") : (modelData.deleted ? qsTr("yes") : qsTr("no")))
+                            + "\n" + cloudQsoHistory.safeJson(modelData.fields) + "\n" + (modelData.metadata ? cloudQsoHistory.safeJson(modelData.metadata) : qsTr("Older history: metadata unavailable"))
+                    }
+                }
+            }
+            RowLayout {
+                GlassButton { id: cloudHistoryPrevious; text: qsTr("Previous"); enabled: cloudQsoHistory.page > 0 && !cloudQsoHistory.result.busy; onClicked: { cloudQsoHistory.page--; cloudQsoHistory.load() } }
+                Text { color: Theme.textSecondary; text: qsTr("Page %1").arg(cloudQsoHistory.page+1) }
+                GlassButton { id: cloudHistoryNext; text: qsTr("Next"); enabled: cloudQsoHistory.matches && !!cloudQsoHistory.result.more && !cloudQsoHistory.result.busy; onClicked: {
+                    const cursors=cloudQsoHistory.cursors.slice(); cursors[cloudQsoHistory.page+1]=cloudQsoHistory.result.nextAfterId
+                    cloudQsoHistory.cursors=cursors; cloudQsoHistory.page++; cloudQsoHistory.load()
+                } }
+                Item { Layout.fillWidth: true }
+                GlassButton { text: qsTr("Close"); onClicked: cloudQsoHistory.close() }
+            }
+        }
+    }
     Popup {
         id: activationHistory
         anchors.centerIn: Overlay.overlay; modal: true; padding: 16; width: 700; height: 440
@@ -524,7 +609,7 @@ DialogFrame {
                 id:derivedWarning; objectName:"derivedProvenanceWarning"
                 Layout.fillWidth:true; visible:root.derivedInspection.state === "stale" || root.derivedInspection.state === "unknown"
                 wrapMode:Text.Wrap; color:Theme.warningColor
-                text:root.derivedInspection.state === "stale" ? qsTr("Derived values may be stale: %1. Recorded inputs or results changed; values are not recalculated automatically.").arg((root.derivedInspection.affected || []).join(", ")) : qsTr("Derived-field provenance cannot be checked for this QSO. Review the stored values and formula manually.")
+                text:root.derivedInspection.state === "stale" ? qsTr("Derived values may be stale: %1. Recorded inputs or results may have changed, or the calculation may be inconsistent; values are not recalculated automatically.").arg((root.derivedInspection.affected || []).join(", ")) : qsTr("Derived-field provenance cannot be checked for this QSO. Review the stored values and formula manually.")
             }
             GlassButton { text:qsTr("Review calculation…"); visible:root.derivedInspection.state === "stale" || root.derivedInspection.state === "matches"; onClicked:root.previewDerived() }
         }
@@ -955,6 +1040,7 @@ DialogFrame {
                 ColumnLayout {
                     spacing: 6
                     Layout.alignment: Qt.AlignTop
+                    GlassButton { id: cloudHistoryOpen; text: qsTr("Cloud conflict history…"); enabled: decolog.cloud.linked && !!root.detail.uuid; onClicked: cloudQsoHistory.start() }
                     Text {
                         visible: (root.detail.history || []).length === 0
                         text: qsTr("No earlier revisions: this QSO has never been edited.")

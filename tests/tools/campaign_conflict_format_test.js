@@ -1,0 +1,12 @@
+const fs = require('fs');
+const src = fs.readFileSync('qml/DecoDXLog/SetupDialog.qml', 'utf8');
+const start = src.indexOf('    function campaignDetails(json) {');
+const end = src.indexOf('\n    property int page:', start);
+const qsTr = x => x;
+String.prototype.arg = function(value) { return this.replace(/%\d+/, String(value)); };
+const render = new Function('qsTr', src.slice(start, end) + '\nreturn campaignDetails;')(qsTr);
+const input = JSON.stringify({title:'Test',revision:2,calls:['K1ABC'],start:'2026-01-01',end:'2026-01-02',bands:['20m'],modes:['FT8'],goals:[{band:'20m',mode:'FT8',target:'confirmed'}],stationProfileUuid:'uuid-1',watched:true});
+const result = render(input);
+for (const expected of ['Title: Test', 'K1ABC', 'Objectives: 20m / FT8 / confirmed', 'Station profile UUID: uuid-1', 'Watch: Yes']) if (!result.includes(expected)) throw new Error(expected);
+if (render('broken') !== '') throw new Error('invalid JSON');
+console.log('PASS campaign detail formatting');

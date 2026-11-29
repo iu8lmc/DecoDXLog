@@ -53,6 +53,7 @@ RigControl::RigControl(QObject* parent)
         emit changed();
     });
     connect(m_socket, &QTcpSocket::disconnected, this, [this] {
+        cancelTxRead();
         cancelMorseQueue();
         m_poll.stop();
         if (m_stopInFlight)
@@ -110,6 +111,7 @@ void RigControl::connectTo(const QString& host, quint16 port)
 
 void RigControl::disconnectFromRig()
 {
+    cancelTxRead();
     cancelMorseQueue();
     m_wanted = false;
     m_poll.stop();
@@ -256,8 +258,18 @@ void RigControl::setMode(const QString& mode)
     }
 }
 
+void RigControl::queryTransmitState(quint64 id)
+{
+    if (!m_pttReadbackAvailable || m_morseInFlight || !m_morseQueue.isEmpty() || m_stopInFlight) {
+        finishTxRead(id, TxState::Unknown);
+        return;
+    }
+    send(QStringLiteral("pttRead"), QStringLiteral("t"), 1, QString::number(id));
+}
+
 void RigControl::setPtt(bool on)
 {
+    cancelTxRead();
     send(QStringLiteral("set"), QStringLiteral("T %1").arg(on ? 1 : 0), 0);
 }
 
@@ -306,6 +318,7 @@ QString RigControl::morseText(const QString& text)
 
 void RigControl::sendMorse(const QString& text)
 {
+    cancelTxRead();
     const QString clean = morseText(text);
     if (clean.isEmpty())
         return;
@@ -399,6 +412,7 @@ void RigControl::finishMorse(const Pending& what, bool accepted)
 
 void RigControl::emergencyStop()
 {
+    cancelTxRead();
     cancelMorseQueue();
     // One transaction, even on double clicks. Never create competing CAT
     // sessions per click: raw reads on those sessions can consume replies
@@ -598,6 +612,23 @@ void RigControl::handleReply(const QStringList& lines)
     if (qEnvironmentVariableIntValue("DECODXLOG_CAT_DIAGNOSTIC") > 0)
         qInfo().noquote() << "CAT-DIAG" << QDateTime::currentDateTimeUtc().toString(Qt::ISODateWithMs)
                           << "reply" << what.seq << what.command << "result" << result;
+
+    if (what.kind == QLatin1String("pttRead")) {
+        TxState state = TxState::Unknown;
+        if (lines.last() == QLatin1String("RPRT 0")) {
+            QString value;
+            if (lines.size() == 3 && lines.first() == QLatin1String("get_ptt:")
+                    && lines.at(1).startsWith(QLatin1String("PTT:")))
+                value = lines.at(1).mid(4).trimmed();
+            // Some simple bridges also answer bare zero with the underlying
+            // radio offline. Only a labelled PTT response can authorise RX.
+            if (value == QLatin1String("0")) state = TxState::Receive;
+            if (value == QLatin1String("1") || value == QLatin1String("2") || value == QLatin1String("3"))
+                state = TxState::Transmit;
+        }
+        finishTxRead(what.text.toULongLong(), state);
+        return;
+    }
 
     if (m_stopInFlight && what.seq == m_stopLastSeq) {
         m_stopFallback.stop();

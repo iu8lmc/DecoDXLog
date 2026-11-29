@@ -44,6 +44,7 @@ public:
     void setFrequency(qint64 hz) override;
     void setMode(const QString& mode) override;
     void setPtt(bool on) override;
+    void setPttReadbackAvailable(bool available) { m_pttReadbackAvailable = available; }
     bool powerOn() const override { return m_powerOn; }
     bool powerStateKnown() const override { return m_powerStateKnown; }
     double swr() const override { return m_swr; }
@@ -86,6 +87,7 @@ public:
     void setXit(int hz) override;
 
 private:
+    void queryTransmitState(quint64 id) override;
     struct Pending {
         QString kind;    // "freq", "mode", "speed", "morse", "set"
         QString text;    // per il CW: quello che si e' mandato
@@ -162,6 +164,7 @@ private:
     // quello di Decodium. Accetta "S" ma non lo esegue; lo split lo fa solo
     // con la frequenza TX ("I"), e solo se in Decodium lo split non e' "nessuno".
     bool m_plainBridge{false};
+    bool m_pttReadbackAvailable{true};
     // Dopo un comando di split si richiede alla radio se l'ha preso: se no,
     // lo si dice, invece di lasciare la pillola che torna indietro da sola.
     bool m_splitWanted{false};

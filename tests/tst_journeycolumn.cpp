@@ -65,6 +65,8 @@ private:
         env.insert(QStringLiteral("QT_QUICK_BACKEND"), QStringLiteral("software"));
         env.insert(QStringLiteral("DECODXLOG_DATA_ROOT"), dir.filePath(QStringLiteral("data")));
         env.insert(QStringLiteral("DECODXLOG_GRAB_MS"), QString::number(grabMs));
+        if (probe.startsWith(QStringLiteral("qslocruncertain:")))
+            env.insert(QStringLiteral("PATH"),dir.filePath("bin")+QDir::listSeparator()+env.value(QStringLiteral("PATH")));
         if (traceActivity) env.insert(QStringLiteral("DECODXLOG_TRACE_ACTIVITY"),QStringLiteral("1"));
         if (probe.startsWith(QStringLiteral("netreceive")) || probe==QLatin1String("nethandoffprobe")) env.insert(QStringLiteral("DECODXLOG_TEST_LOOPBACK"),QStringLiteral("1"));
         QProcess app;
@@ -131,6 +133,14 @@ private slots:
         LogDatabase db; QVERIFY(db.open(dir.filePath("test.sqlite"))); RadioNet net(&db); net.load();
         QCOMPARE(net.members().first().toMap().value("call").toString(),QString("K1BBB"));
         QCOMPARE(net.members().first().toMap().value("name").toString(),QString("Alice")); QCOMPARE(db.qsoCount(),qint64(0));
+    }
+
+    void radioNetDoesNotHighlightDepartedCurrentTurn()
+    {
+        QTemporaryDir dir; QVERIFY(dir.isValid()); seed(dir,"",true); QByteArray output;
+        QVERIFY2(launch(dir,"radionetdepartedprobe",output,4000),output.constData());
+        QVERIFY2(output.contains("PROBE departed turn before=true hidden=true next=true") && !output.contains("TypeError"),output.constData());
+        decolog::core::LogDatabase db; QVERIFY(db.open(dir.filePath("test.sqlite"))); QCOMPARE(db.qsoCount(),qint64(0));
     }
 
     void radioNetParticipantEditInDesktop()
@@ -659,12 +669,76 @@ private slots:
         QTemporaryDir dir; QVERIFY(dir.isValid()); seed(dir,"",true);
         { decolog::core::LogDatabase db; QVERIFY(db.open(dir.filePath("test.sqlite")));
           const QByteArray data="<CALL:5>K1AAA<QSO_DATE:8>19821231<TIME_ON:6>235959<BAND:2>6m<MODE:2>CW<GRIDSQUARE:4>EM10<QSL_RCVD:1>Y<EOR>"
-              "<CALL:5>K1BBB<QSO_DATE:8>19830101<TIME_ON:6>000000<BAND:2>6m<MODE:2>CW<GRIDSQUARE:4>EM11<QSL_RCVD:1>Y<EOR>";
-          QCOMPARE(db.importAdif(data).inserted,2);
+              "<CALL:5>K1BBB<QSO_DATE:8>19830101<TIME_ON:6>000000<BAND:2>6m<MODE:2>CW<GRIDSQUARE:4>EM11<QSL_RCVD:1>Y<EOR>"
+              "<CALL:5>K1CCC<QSO_DATE:8>19830102<TIME_ON:6>000000<BAND:2>6m<MODE:2>CW<GRIDSQUARE:4>EM11<QSL_RCVD:1>Y<EOR>"
+              "<CALL:5>K1DDD<QSO_DATE:8>19830103<TIME_ON:6>000000<BAND:2>6m<MODE:2>FM<GRIDSQUARE:4>EM12<PROP_MODE:3>RPT<QSL_RCVD:1>Y<EOR>";
+          QCOMPARE(db.importAdif(data).inserted,4);
           QSqlQuery q(db.connection()); QVERIFY(q.exec("UPDATE qso SET qso_datetime_on='1983-01-01T00:00:00' WHERE call='K1BBB'")); }
         QByteArray output; QVERIFY2(launch(dir,"vuccreviewprobe",output,4500),output.constData());
-        QVERIFY2(output.contains("PROBE vuccReview open=true row=EM11") && output.contains("1983-01-01T00:00:00Z") && output.contains("before 1983-01-01 UTC") && !output.contains("TypeError"),output.constData());
-        decolog::core::LogDatabase db; QVERIFY(db.open(dir.filePath("test.sqlite"))); QCOMPARE(db.qsoCount(),qint64(2));
+        QVERIFY2(output.contains("PROBE vuccReview open=true row=EM11") && output.contains("1983-01-01T00:00:00Z") && output.contains("Alternatives (showing 1 of 1): #3") && output.contains("before 1983-01-01 UTC") && !output.contains("TypeError"),output.constData());
+        QVERIFY2(output.contains("PROBE vucc stale rejected=true") && output.contains("PROBE vucc chosen=3 count=1") && output.contains("QSO 4: repeater or network-assisted propagation RPT needs review"),output.constData());
+        decolog::core::LogDatabase db; QVERIFY(db.open(dir.filePath("test.sqlite"))); QCOMPARE(db.qsoCount(),qint64(4));
+    }
+    void vuccSavedReviewSurvivesRestartAndRejectsChanges()
+    {
+        using namespace decolog::core;
+        QTemporaryDir dir; QVERIFY(dir.isValid()); seed(dir,"",true);
+        const QString path=dir.filePath("test.sqlite"), review=dir.filePath("vucc-review.json");
+        { LogDatabase db; QVERIFY(db.open(path));
+          const QByteArray data="<CALL:5>K1AAA<QSO_DATE:8>20260101<TIME_ON:4>1200<BAND:2>6m<MODE:2>CW<GRIDSQUARE:4>EM11<QSL_RCVD:1>Y<EOR>"
+                                "<CALL:5>K1BBB<QSO_DATE:8>20260101<TIME_ON:4>1201<BAND:2>6m<MODE:2>CW<GRIDSQUARE:4>EM11<QSL_RCVD:1>Y<EOR>";
+          QCOMPARE(db.importAdif(data).inserted,2); }
+        QByteArray output; QVERIFY2(launch(dir,QString("vuccsaveprobe:%1:%2").arg(review,path),output,3500),output.constData());
+        QVERIFY2(output.contains("PROBE vucc review save=true stale=true protected=true"),output.constData());
+        QFile file(review); QVERIFY(file.open(QIODevice::ReadOnly)); const auto json=QJsonDocument::fromJson(file.readAll()).object();
+        QCOMPARE(json.value("format").toString(),QString("decodxlog-vucc-review-1"));
+        QCOMPARE(json.value("choices").toObject().value("EM11").toObject().value("qsoId").toInt(),2); file.close();
+        QByteArray reopened; QVERIFY2(launch(dir,QString("vuccloadprobe:%1").arg(review),reopened,3500),reopened.constData());
+        QVERIFY2(reopened.contains("PROBE vucc review load=true selected=2"),reopened.constData());
+        { LogDatabase db; QVERIFY(db.open(path)); QCOMPARE(db.bulkEdit({2},QStringLiteral("COMMENT"),QStringLiteral("changed"),false).changed,1); }
+        QByteArray stale; QVERIFY2(launch(dir,QString("vuccloadprobe:%1").arg(review),stale,3500),stale.constData());
+        QVERIFY2(stale.contains("PROBE vucc review load=false"),stale.constData());
+    }
+    void vuccWorkingCsvIsSortedAndGuarded()
+    {
+        using namespace decolog::core;
+        QTemporaryDir dir; QVERIFY(dir.isValid()); seed(dir,"",true);
+        { LogDatabase db; QVERIFY(db.open(dir.filePath("test.sqlite")));
+          const QByteArray data="<CALL:5>K1AAA<QSO_DATE:8>20260101<TIME_ON:4>1200<BAND:2>6m<MODE:2>CW<GRIDSQUARE:4>FM09<QSL_RCVD:1>Y<EOR>"
+                                "<CALL:5>K1BBB<QSO_DATE:8>20260101<TIME_ON:4>1201<BAND:2>6m<MODE:2>CW<GRIDSQUARE:4>EM11<QSL_RCVD:1>Y<EOR>"
+                                "<CALL:5>K1CCC<QSO_DATE:8>20260101<TIME_ON:4>1202<BAND:2>6m<MODE:2>CW<GRIDSQUARE:4>EM11<QSL_RCVD:1>Y<EOR>";
+          QCOMPARE(db.importAdif(data).inserted,3); }
+        const QString outputPath=dir.filePath("vucc.csv"), dbPath=dir.filePath("test.sqlite"); QByteArray output;
+        QVERIFY2(launch(dir,QString("vucccsvprobe:%1:%2").arg(outputPath,dbPath),output,4000),output.constData());
+        QVERIFY2(output.contains("PROBE vucc csv saved=true stale=true protected=true"),output.constData());
+        QFile file(outputPath); QVERIFY(file.open(QIODevice::ReadOnly)); const auto csv=file.readAll();
+        QVERIFY(csv.startsWith("grid,callsign,qso_utc,band,evidence,qso_id,review_status\r\n"));
+        QVERIFY(csv.contains("\"EM11\",\"K1CCC\"")); QVERIFY(csv.contains("\"FM09\",\"K1AAA\""));
+        QVERIFY(csv.indexOf("EM11")<csv.indexOf("FM09"));
+        LogDatabase db; QVERIFY(db.open(dbPath)); QCOMPARE(db.qsoCount(),qint64(3));
+    }
+    void vuccSiteScreenInApplication()
+    {
+        using namespace decolog::core;
+        QTemporaryDir dir; QVERIFY(dir.isValid()); seed(dir,"",true);
+        { LogDatabase db; QVERIFY(db.open(dir.filePath("test.sqlite")));
+          const QByteArray data="<CALL:5>K1AAA<QSO_DATE:8>20260101<TIME_ON:4>1200<BAND:2>6m<MODE:2>CW<GRIDSQUARE:4>EM10<MY_GRIDSQUARE:6>JN58AA<MY_LAT:11>N048 00.000<MY_LON:11>E010 00.000<QSL_RCVD:1>Y<EOR>"
+                                "<CALL:5>K1BBB<QSO_DATE:8>20260101<TIME_ON:4>1201<BAND:2>6m<MODE:2>CW<GRIDSQUARE:4>EM11<MY_GRIDSQUARE:6>JN78AA<MY_LAT:11>N048 00.000<MY_LON:11>E014 00.000<QSL_RCVD:1>Y<EOR>";
+          QCOMPARE(db.importAdif(data).inserted,2); }
+        QByteArray output; QVERIFY2(launch(dir,"vuccreviewprobe",output,4500),output.constData());
+        QVERIFY2(output.contains("PROBE vucc sites distant=1 missing=0 anchor=N048 00.000 E010 00.000") && !output.contains("TypeError"),output.constData());
+    }
+    void vuccReviewPagesAndSelectsLaterAlternative()
+    {
+        using namespace decolog::core;
+        QTemporaryDir dir; QVERIFY(dir.isValid()); seed(dir,"",true);
+        { LogDatabase db; QVERIFY(db.open(dir.filePath("test.sqlite")));
+          for (int i=1;i<=12;++i) {
+              AdifRecord record{{"CALL",QString("K%1AAA").arg(i)},{"QSO_DATE","20260101"},{"TIME_ON","120000"},{"BAND","6m"},{"MODE","CW"},{"GRIDSQUARE","EM11"},{"QSL_RCVD","Y"}};
+              QVERIFY(db.insertQso(record,"fixture",{},true,0,false).id>0);
+          } }
+        QByteArray output; QVERIFY2(launch(dir,"vuccreviewprobe",output,4500),output.constData());
+        QVERIFY2(output.contains("PROBE vucc next offset=10") && output.contains("PROBE vucc chosen=12 count=1") && !output.contains("TypeError"),output.constData());
     }
     void vuccReviewShowsInvalidOwnLocator()
     {
@@ -746,6 +820,18 @@ private slots:
         QByteArray output; QVERIFY2(launch(dir,"lotwcheckpointprobe",output,4500),output.constData());
         QVERIFY2(output.contains("PROBE lotwCheckpoint shown=true count=1 call=true action=true") && output.contains("PROBE lotwCheckpoint confirm=true") && output.contains("PROBE lotwCheckpoint cancelled=true") && output.contains("PROBE lotwCheckpoint cleared=true") && !output.contains("TypeError"),output.constData());
         QSettings verify(iniPath(dir),QSettings::IniFormat); QVERIFY(!verify.contains("lotwPendingUpload/checkpoint")); LogDatabase db; QVERIFY(db.open(dir.filePath("test.sqlite"))); QCOMPARE(db.qsosToUpload("lotw",0).size(),1);
+    }
+
+    void csvTimezoneErrorsReachDesktopImportPreview()
+    {
+        using namespace decolog::core;
+        QTemporaryDir dir; QVERIFY(dir.isValid()); seed(dir,"",true);
+        const QString path = dir.filePath("ambiguous.csv"); QFile input(path);
+        QVERIFY(input.open(QIODevice::WriteOnly));
+        input.write("Call,Date,Time,Band,Mode\nK1AAA,2026-01-01T00:30:00+02:00,12:00,20m,CW\n"); input.close();
+        QByteArray output; QVERIFY2(launch(dir,"importerrorprobe:"+path,output,4000),output.constData());
+        QVERIFY2(output.contains("PROBE importerror open=true ok=false importEnabled=false") && output.contains("row 2: offset timestamp conflicts") && !output.contains("TypeError"),output.constData());
+        LogDatabase db; QVERIFY(db.open(dir.filePath("test.sqlite"))); QCOMPARE(db.qsoCount(),qint64(0));
     }
 
     void importPreviewCanCancelAndRestart()
@@ -1079,6 +1165,27 @@ private slots:
         QVERIFY2(output.contains("PROBE callqueue blocked=true current=K1BUSY count=2 duplicate=true"),output.constData());
         QVERIFY2(output.contains("PROBE callqueue loaded=true current=DL1XYZ/P next=K1ABC qsos=0"),output.constData());
     }
+    void qsoEditorWarnsOnMatchingButIncorrectDerivedTrace()
+    {
+        using namespace decolog::core; QTemporaryDir dir; QVERIFY(dir.isValid()); seed(dir,"",true); QString traceText;
+        { LogDatabase db; QVERIFY(db.open(dir.filePath("test.sqlite")));
+          const QVariantList defs{QVariantMap{{"name","APP_A"},{"type","number"}},QVariantMap{{"name","APP_B"},{"type","number"},{"formula","{APP_A} * 2"}}};
+          QVariantMap values{{"APP_A","5"}}; const auto computed=newqso::computeDerivedValues(defs,values,QLocale::c()); QVERIFY(computed.error.isEmpty());
+          values.insert("APP_B",computed.values.value("APP_B")); auto trace=QJsonDocument::fromJson(newqso::makeDerivedTrace(defs,values,computed.values,QLocale::c()).toUtf8()).object();
+          auto fields=trace.value("fields").toObject(), field=fields.value("APP_B").toObject(); field.insert("result","11"); fields.insert("APP_B",field); trace.insert("fields",fields);
+          traceText=QString::fromUtf8(QJsonDocument(trace).toJson(QJsonDocument::Compact));
+          AdifRecord record{{"CALL","K1DER"},{"QSO_DATE","20260101"},{"TIME_ON","1200"},{"BAND","20m"},{"MODE","CW"},
+                            {"APP_A","5"},{"APP_B","11"},{"APP_DECOLOG_DERIVED_V1",traceText}};
+          QVERIFY(db.insertQso(record,"fixture",{},true).id>0); }
+        QByteArray output; QVERIFY2(launch(dir,"derivedrestoreprobe",output,3000),output.constData());
+        QVERIFY2(output.contains("PROBE derived restored stale true APP_B"),output.constData());
+        const QString image=dir.filePath("preview.png"); QByteArray preview;
+        QVERIFY2(launch(dir,"derivedpreviewprobe:"+image,preview,3000),preview.constData());
+        QVERIFY2(preview.contains("PROBE derived visual preview true 1") && !preview.contains("TypeError"),preview.constData());
+        LogDatabase db; QVERIFY(db.open(dir.filePath("test.sqlite"))); const auto record=db.record(1); QVERIFY(record);
+        QCOMPARE(record->value("APP_B"),QString("11")); QCOMPARE(record->value("APP_DECOLOG_DERIVED_V1"),traceText);
+    }
+
     void qsoEditorWarnsWhenDerivedInputsChange()
     {
         using namespace decolog::core; QTemporaryDir dir; QVERIFY(dir.isValid()); seed(dir,"",true); QString originalTrace;
@@ -1615,6 +1722,27 @@ private slots:
         LogDatabase reopened; QVERIFY(reopened.open(path)); const auto campaign=dxcampaign::load(reopened,id); QVERIFY(campaign); QCOMPARE(campaign->end,QDate(2026,1,7));
 #endif
     }
+    void dxCampaignDateReviewRejectsReplacedProfile()
+    {
+        using namespace decolog::core; QTemporaryDir dir; QVERIFY(dir.isValid()); seed(dir,"",true); QString id; qint64 profile=0;
+        { LogDatabase db; QVERIFY(db.open(dir.filePath("test.sqlite"))); StationProfile p; p.name="Station"; p.stationCallsign="K1AAA"; profile=db.saveStationProfile(p); QVERIFY(profile>0);
+          dxcampaign::Campaign c; c.title="Spring"; c.calls={"ZZ1AAA"}; c.start=QDate(2026,1,1); c.end=QDate(2026,1,7); c.source="fixture";
+          c.verifiedAt=QDateTime::fromString("2025-12-31T10:00:00Z",Qt::ISODate); c.bands={"20m"}; c.modes={"CW"}; c.stationProfileId=profile;
+          QString error; QVERIFY(dxcampaign::save(db,c,&error)); id=c.id; }
+        auto env=QProcessEnvironment::systemEnvironment(); env.insert("QT_QPA_PLATFORM","offscreen"); env.insert("QT_QUICK_BACKEND","software");
+        env.insert("DECODXLOG_DATA_ROOT",dir.filePath("data")); env.insert("DECODXLOG_GRAB_MS","6500");
+        QProcess app; app.setProcessEnvironment(env); app.setProcessChannelMode(QProcess::MergedChannels);
+        app.start(QStringLiteral(DECOLOG_APP),{"--software-renderer","--settings",dir.filePath("settings"),"--db",dir.filePath("test.sqlite"),"--port","0","--show","dxdatescontextprobe","--grab",dir.filePath("screen.png")});
+        QVERIFY(app.waitForStarted(10000)); QByteArray output; QElapsedTimer timer; timer.start();
+        while (!output.contains("PROBE dxcontext ready true") && timer.elapsed()<12000 && app.state()!=QProcess::NotRunning) { app.waitForReadyRead(100); output+=app.readAll(); }
+        QVERIFY2(output.contains("PROBE dxcontext ready true"),output.constData());
+        { LogDatabase external; QVERIFY(external.openExistingReadWrite(dir.filePath("test.sqlite"))); QSqlQuery q(external.connection());
+          q.prepare("UPDATE station_profile SET uuid='replacement-profile' WHERE id=?"); q.addBindValue(profile); QVERIFY(q.exec()); QCOMPARE(q.numRowsAffected(),qint64(1)); }
+        QVERIFY(app.waitForFinished(15000)); output+=app.readAll(); QCOMPARE(app.exitCode(),0);
+        QVERIFY2(output.contains("PROBE dxcontext result true"),output.constData());
+        LogDatabase db; QVERIFY(db.open(dir.filePath("test.sqlite"))); const auto current=dxcampaign::load(db,id); QVERIFY(current);
+        QCOMPARE(current->revision,1); QCOMPARE(current->end,QDate(2026,1,7));
+    }
     void dxCampaignDateReviewChangesOnlyChosenExpedition()
     {
         using namespace decolog::core;
@@ -1647,19 +1775,31 @@ private slots:
         QByteArray output; QVERIFY2(launch(dir,"dxcampaignhistorydraftprobe",output,5000),output.constData());
         QVERIFY2(output.contains("PROBE dxhistorydraft cancel=true") && output.contains("PROBE dxhistorydraft loaded=true unchanged=true") && output.contains("PROBE dxhistorydraft stale=true") && output.contains("PROBE dxhistorydraft saved=true"),output.constData());
         LogDatabase db; QVERIFY(db.open(dir.filePath("test.sqlite"))); const auto current=dxcampaign::load(db,id); QVERIFY(current);
-        QCOMPARE(current->revision,4); QCOMPARE(current->title,QString("Original")); QCOMPARE(current->end,QDate(2026,1,7)); QVERIFY(current->watched); QVERIFY(current->watchGoalsOnly);
+        QCOMPARE(current->revision,4); QCOMPARE(current->basedOnRevision,1); QCOMPARE(current->title,QString("Original")); QCOMPARE(current->end,QDate(2026,1,7)); QVERIFY(current->watched); QVERIFY(current->watchGoalsOnly);
         QCOMPARE(current->goals.size(),1); QCOMPARE(current->goals.first().target,QString("confirmed"));
         QString error; const auto history=dxcampaign::history(db,id,4,10,&error); QCOMPARE(history.size(),3);
         QCOMPARE(history.first().title,QString("Concurrent")); QCOMPARE(history.at(1).title,QString("Current")); QCOMPARE(db.qsoCount(),qint64(0));
     }
 
+    void dxCampaignEditorRejectsRemovedProfile()
+    {
+        using namespace decolog::core; QTemporaryDir dir; QVERIFY(dir.isValid()); seed(dir,"",true); QString id; qint64 profile=0;
+        { LogDatabase db; QVERIFY(db.open(dir.filePath("test.sqlite"))); StationProfile p; p.name="Station"; p.stationCallsign="K1AAA"; profile=db.saveStationProfile(p); QVERIFY(profile>0);
+          dxcampaign::Campaign c; c.title="Current"; c.calls={"ZZ1AAA"}; c.start=QDate(2026,1,1); c.end=QDate(2026,1,7); c.source="fixture";
+          c.verifiedAt=QDateTime::fromString("2025-12-31T10:00:00Z",Qt::ISODate); c.bands={"20m"}; c.modes={"CW"}; c.stationProfileId=profile;
+          QString error; QVERIFY(dxcampaign::save(db,c,&error)); id=c.id; }
+        QByteArray output; QVERIFY2(launch(dir,"dxcampaignprofileprobe",output,5000),output.constData());
+        QVERIFY2(output.contains("PROBE dxcampaignprofile removed=true rejected=true revision=1"),output.constData());
+        LogDatabase db; QVERIFY(db.open(dir.filePath("test.sqlite"))); const auto current=dxcampaign::load(db,id); QVERIFY(current);
+        QCOMPARE(current->revision,1); QCOMPARE(current->stationProfileId,profile);
+    }
     void dxCampaignHistoryDraftRejectsMissingProfile()
     {
         using namespace decolog::core; QTemporaryDir dir; QVERIFY(dir.isValid()); seed(dir,"",true); QString id;
-        { LogDatabase db; QVERIFY(db.open(dir.filePath("test.sqlite"))); dxcampaign::Campaign c;
+        { LogDatabase db; QVERIFY(db.open(dir.filePath("test.sqlite"))); StationProfile p; p.name="Old station"; p.stationCallsign="K1AAA"; const auto profile=db.saveStationProfile(p); QVERIFY(profile>0); dxcampaign::Campaign c;
           c.title="Original"; c.calls={"ZZ1AAA"}; c.start=QDate(2026,1,1); c.end=QDate(2026,1,7); c.source="fixture";
-          c.verifiedAt=QDateTime::fromString("2025-12-31T10:00:00Z",Qt::ISODate); c.bands={"20m"}; c.modes={"CW"}; c.stationProfileId=999;
-          QString error; QVERIFY(dxcampaign::save(db,c,&error)); id=c.id; c.title="Current"; c.stationProfileId=0; QVERIFY(dxcampaign::save(db,c,&error)); }
+          c.verifiedAt=QDateTime::fromString("2025-12-31T10:00:00Z",Qt::ISODate); c.bands={"20m"}; c.modes={"CW"}; c.stationProfileId=profile;
+          QString error; QVERIFY(dxcampaign::save(db,c,&error)); id=c.id; c.title="Current"; c.stationProfileId=0; QVERIFY(dxcampaign::save(db,c,&error)); QVERIFY(db.deleteStationProfile(profile)); }
         QByteArray output; QVERIFY2(launch(dir,"dxcampaignhistorydraftprobe",output,5000),output.constData());
         QVERIFY2(output.contains("PROBE dxhistorydraft loaded=false unchanged=true") &&
                  (output.contains("The previous station profile is unavailable") || output.contains("Il profilo stazione precedente non")),output.constData());
@@ -1846,6 +1986,17 @@ private slots:
                  restored.contains("\"back\":[\"waz\"]"),restored.constData());
     }
 
+    void qslCostEditorRejectsSameConnectionChange()
+    {
+        using namespace decolog::core; QTemporaryDir dir; QVERIFY(dir.isValid()); seed(dir,"",true);
+        { LogDatabase db; QVERIFY(db.open(dir.filePath("test.sqlite")));
+          const auto qso=db.insertQso({{"CALL","K1PAA"},{"QSO_DATE","20261001"},{"TIME_ON","1200"},{"BAND","20m"},{"MODE","CW"},{"DXCC","291"},{"CQZ","5"},{"QSL_VIA","M0ABC"}},"fixture"); QVERIFY(qso.id>0);
+          QslState card; card.service="card"; card.via="B"; QVERIFY(db.setCardState(qso.id,card)); QString error; QVERIFY(qslplanner::saveRouteCost(db,"M0ABC","B",{"9.99","EUR","estimate","",""},&error)); }
+        QByteArray output; QVERIFY2(launch(dir,"qsllocalcostprobe",output,5500),output.constData());
+        QVERIFY2(output.contains("PROBE cost local write=true current=true open=true error=") && output.contains("reviewed log or plan changed"),output.constData());
+        LogDatabase db; QVERIFY(db.open(dir.filePath("test.sqlite"))); const auto cost=qslplanner::routeCost(db,"M0ABC","B"); QVERIFY(cost); QCOMPARE(cost->amount,QString("9.99"));
+    }
+
     void qslCostEditorRejectsRebuiltPlan()
     {
         using namespace decolog::core; QTemporaryDir dir; QVERIFY(dir.isValid()); seed(dir,"",true);
@@ -1876,7 +2027,9 @@ private slots:
           const qint64 first=insert("K1PAA","291"); QVERIFY(first>0); const qint64 pending=insert("K1PBB","291"); QVERIFY(pending>0); QVERIFY(insert("K1PCC","110")>0);
           EnrichmentEntry route; route.qsoId=first; route.field="QSL_VIA"; route.value="M0ABC"; route.source="fixture"; route.kind="received"; route.acquiredAt="2020-01-01T00:00:00Z"; QVERIFY(db.recordEnrichment({route}));
           QslState card; card.service="card"; card.via="B"; QVERIFY(db.setCardState(first,card)); card.sent="Y"; card.sentDate="20261015"; QVERIFY(db.setCardState(pending,card));
-          QslState electronic; electronic.service="lotw"; electronic.sent="Y"; QVERIFY(db.setQslState(pending,electronic)); }
+          QslState electronic; electronic.service="lotw"; electronic.sent="Y"; QVERIFY(db.setQslState(pending,electronic));
+          electronic.service="eqsl"; electronic.sent="Q"; QVERIFY(db.setQslState(first,electronic));
+          electronic.service="qrz"; electronic.sent="R"; QVERIFY(db.setQslState(first,electronic)); }
         QByteArray output; QVERIFY2(launch(dir,"qslplanprobe",output,7000),output.constData());
         QVERIFY2(output.contains("PROBE qslplan status 3 potential benefits · 3 candidate QSO"),output.constData());
         QVERIFY2(output.contains("PROBE qslplan electronic LOTW: 1 QSO · 2 potential benefits") || output.contains("PROBE qslplan electronic LOTW: 1 QSO · 2 benefici potenziali"),output.constData());
@@ -1886,6 +2039,7 @@ private slots:
         QVERIFY2(output.contains("K1PAA") && output.contains("M0ABC"),output.constData());
         QVERIFY2(output.contains("\"date\":\"2026-10-15\"") && output.contains("\"dateStatus\":\"valid\"") && output.contains("PROBE qslplan pending card: recorded sent 2026-10-15"),output.constData());
         QVERIFY2(output.contains("PROBE qslplan row K1PAA") && output.contains("DXCC 291"),output.constData());
+        QVERIFY2(output.contains("PROBE qslplan states Queued: eqsl · Requested: qrz (not recorded as sent)"),output.constData());
         QVERIFY2(output.contains("Alternative: its benefits are covered by higher-priority candidates") && output.contains("\"priorityRank\":1") && output.contains("\"pendingMarginalCount\":2"),output.constData());
         QVERIFY2(output.contains("sent/unconfirmed alternatives: 2"),output.constData());
         QVERIFY2(output.contains("route evidence older than 180 days; verify") && output.contains("route source: fixture"),output.constData());
@@ -2222,6 +2376,23 @@ private slots:
         QVERIFY2(output.contains("reference does not match local syntax; verify it"), output.constData());
         QVERIFY2(!output.contains("TypeError: Cannot read property 'length' of undefined"), output.constData());
     }
+    void activationPreviewShowsAndExportsSeparateStationCalls()
+    {
+        using namespace decolog::core; QTemporaryDir dir; QVERIFY(dir.isValid()); seed(dir,"",true);
+        const QString dbPath=dir.filePath("test.sqlite");
+        { LogDatabase db; QVERIFY(db.open(dbPath)); QSqlQuery q(db.connection());
+          QVERIFY(q.exec("INSERT INTO activation_run(uuid,started_at,ended_at,initial_json,last_json) VALUES('station-fixture','2026-11-01T00:00:00Z','2026-11-01T23:59:00Z','{}','{\"title\":\"Station fixture\"}')"));
+          for (int i=0;i<2;++i) { AdifRecord r{{"CALL",i ? "K1BBB" : "K1AAA"},{"QSO_DATE","20261101"},{"TIME_ON",i ? "120100" : "120000"},
+              {"BAND","20m"},{"MODE","CW"},{"STATION_CALLSIGN",i ? "9H1BBB" : "9H1AAA"},{"OPERATOR","9H1OP"},
+              {"MY_GRIDSQUARE","JM75"},{"MY_POTA_REF","IT-0001"},{"APP_DECOLOG_ACTIVATION_UUID","station-fixture"}};
+              QVERIFY(db.insertQso(r,"fixture",{},true,0,false).id>0); } }
+        QByteArray output; QVERIFY2(launch(dir,"activationstationsprobe",output,5000),output.constData());
+        QVERIFY2(output.contains("PROBE station split success=true groups=2") && output.contains("export=true") && !output.contains("first=-1") && !output.contains("second=-1"),output.constData());
+        QFile file(dbPath+".station.adi"); QVERIFY(file.open(QIODevice::ReadOnly)); const auto doc=adif::parse(file.readAll());
+        QCOMPARE(doc.records.size(),1); QCOMPARE(doc.records.first().value("STATION_CALLSIGN"),QString("9H1AAA"));
+        LogDatabase db; QVERIFY(db.open(dbPath)); QCOMPARE(db.qsoCount(),qint64(2));
+    }
+
     void multiProgramActivationKeepsOwnAndCounterpartReferencesDistinct()
     {
         QTemporaryDir dir; QVERIFY(dir.isValid());
@@ -2326,6 +2497,25 @@ private slots:
         for (const auto &record : roundtrip.records)
             QCOMPARE(record.value("APP_DECOLOG_ENTRY_CONTEXT"), QString("HISTORICAL"));
     }
+    void qslOcrDuplicateUncertaintyIsVisibleInDesktop()
+    {
+#ifndef Q_OS_UNIX
+        QSKIP("Fixture uses a local POSIX executable");
+#else
+        using namespace decolog::core; QTemporaryDir dir; QVERIFY(dir.isValid()); seed(dir,"",true);
+        QDir().mkpath(dir.filePath("bin")); QFile script(dir.filePath("bin/tesseract")); QVERIFY(script.open(QIODevice::WriteOnly));
+        script.write("#!/bin/sh\nprintf '5\\t1\\t1\\t1\\t1\\t1\\t0\\t0\\t1\\t1\\t99\\tK1ABC\\n5\\t1\\t1\\t1\\t1\\t2\\t0\\t0\\t1\\t1\\t20\\tK1ABC\\n'\n");
+        script.close(); QVERIFY(script.setPermissions(QFileDevice::ReadOwner|QFileDevice::WriteOwner|QFileDevice::ExeOwner));
+        const QString fixture=QFINDTESTDATA("fixtures/qsl-ocr-synthetic.png"); QVERIFY(!fixture.isEmpty());
+        const QString image=dir.filePath("card.png"); QVERIFY(QFile::copy(fixture,image));
+        { LogDatabase db; QVERIFY(db.open(dir.filePath("test.sqlite")));
+          QVERIFY(db.insertQso(AdifRecord{{"CALL","K1ABC"},{"QSO_DATE","20260923"},{"TIME_ON","1430"},{"BAND","20m"},{"MODE","CW"}},"fixture",{},true).id>0); }
+        QByteArray output; QVERIFY2(launch(dir,"qslocruncertain:"+image,output,4000),output.constData());
+        QVERIFY2(output.contains("PROBE qslOcr success=true") && output.contains("PROBE qslOcr uncertain=true label=K1ABC ?"),output.constData());
+        LogDatabase db; QVERIFY(db.open(dir.filePath("test.sqlite"))); QCOMPARE(db.qsoCount(),qint64(1)); QVERIFY(db.qslAttachments(1).isEmpty());
+#endif
+    }
+
     void qslOcrDialogReadsImageWithoutChangingQso()
     {
         decolog::core::TesseractOcr engine;
@@ -2355,6 +2545,23 @@ private slots:
         QVERIFY(db.qslAttachments(1).isEmpty());
         QCOMPARE(db.record(1)->value("CALL"), QString("K1ABC"));
     }
+    void qslOcrFindsMixedCaseLegacyCallInActualApp()
+    {
+        decolog::core::TesseractOcr engine; if (engine.executable().isEmpty()) QSKIP("Tesseract is not installed");
+        QTemporaryDir dir; QVERIFY(dir.isValid()); const auto path=dir.filePath("card.png");
+        QVERIFY(QFile::copy(QFINDTESTDATA("fixtures/qsl-ocr-synthetic.png"),path));
+        { decolog::core::LogDatabase db; QVERIFY(db.open(dir.filePath("test.sqlite")));
+          QVERIFY(db.insertQso(decolog::core::AdifRecord{{"CALL","K1ABC"},{"QSO_DATE","20260923"},{"TIME_ON","143000"},{"BAND","20m"},{"MODE","CW"}},"fixture").id>0);
+          QSqlQuery q(db.connection()); QVERIFY(q.exec("UPDATE qso SET call='k1Abc' WHERE id=1")); }
+        QByteArray output; QVERIFY2(launch(dir,QStringLiteral("qslocrmatches:")+path,output,5000),output.constData());
+        QVERIFY2(output.contains("PROBE qslOcr success=true hasCall=true"),output.constData());
+        QVERIFY2(output.contains("PROBE qslMatches success=true count=1 first=k1Abc"),output.constData());
+        QByteArray line; for (const auto& entry:output.split('\n')) if (entry.contains("PROBE qslCandidate")) line=entry;
+        QVERIFY2(line.contains("k1Abc") && !line.contains("similar") && !output.contains("TypeError"),output.constData());
+        decolog::core::LogDatabase db; QVERIFY(db.open(dir.filePath("test.sqlite")));
+        QCOMPARE(db.qsoCount(),qint64(1)); QVERIFY(db.qslAttachments(1).isEmpty());
+    }
+
     void qslOcrSelectedQsosCanBeReviewedAndRemoved()
     {
         decolog::core::TesseractOcr engine; if (engine.executable().isEmpty()) QSKIP("Tesseract is not installed");
@@ -2622,6 +2829,19 @@ private slots:
         QCOMPARE(roundtrip.records.first().value("FREQ_RX"), expectedRx);
         QCOMPARE(roundtrip.records.first().value("SAT_NAME"), QStringLiteral("OSCAR-7"));
         QCOMPARE(roundtrip.records.first().value("SAT_MODE"), QStringLiteral("V/U"));
+    }
+
+    void satelliteTransmitFrequencyMatchesSelectedBand()
+    {
+        using namespace decolog::core; QTemporaryDir dir; QVERIFY(dir.isValid()); seed(dir,"",true);
+        QByteArray output; QVERIFY2(launch(dir,"satellitebandguard",output,4000),output.constData());
+        QVERIFY2(output.contains("PROBE satellite band guard mismatch=true invalid=true good=true bandOnly=true terrestrial=true"),output.constData());
+        LogDatabase db; QVERIFY(db.open(dir.filePath("test.sqlite"))); QCOMPARE(db.qsoCount(),qint64(3));
+        const auto adif=decolog::core::adif::parse(db.exportAdif()); QCOMPARE(adif.records.size(),3);
+        bool found=false; for (const auto& r : adif.records) if (r.value("CALL")=="K1GOOD") {
+            found=true; QCOMPARE(r.value("BAND"),QString("2m")); QCOMPARE(r.value("BAND_RX"),QString("70cm"));
+            QCOMPARE(r.value("FREQ_RX"),QString("435.250000")); QCOMPARE(r.value("PROP_MODE"),QString("SAT"));
+        } QVERIFY(found);
     }
 
     void manualSatelliteSplitPersistsBothFrequencies()

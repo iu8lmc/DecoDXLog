@@ -62,6 +62,7 @@ bool getProperty(IDispatch* obj, const wchar_t* name, VARIANT* out)
 long getLong(IDispatch* obj, const wchar_t* name, bool* ok = nullptr)
 {
     VARIANT v;
+    VariantInit(&v);
     const bool good = getProperty(obj, name, &v) && SUCCEEDED(VariantChangeType(&v, &v, 0, VT_I4));
     if (ok)
         *ok = good;
@@ -161,6 +162,7 @@ void OmniRigControl::connectTo(int rigNumber)
 
 void OmniRigControl::disconnectFromRig()
 {
+    cancelTxRead();
     m_poll.stop();
     release();
     const bool was = m_connected;
@@ -232,8 +234,25 @@ void OmniRigControl::setMode(const QString& mode)
 #endif
 }
 
+void OmniRigControl::queryTransmitState(quint64 id)
+{
+    TxState state = TxState::Unknown;
+#ifdef Q_OS_WIN
+    auto* rig = dispatch(m_rig);
+    const long supported = getLong(rig, L"ReadableParams");
+    if (getLong(rig, L"Status") == omnirig::ST_ONLINE
+            && (supported & (omnirig::PM_RX | omnirig::PM_TX)) == (omnirig::PM_RX | omnirig::PM_TX)) {
+        const long value = getLong(rig, L"Tx");
+        if (value == omnirig::PM_RX) state = TxState::Receive;
+        if (value == omnirig::PM_TX) state = TxState::Transmit;
+    }
+#endif
+    finishTxRead(id, state);
+}
+
 void OmniRigControl::setPtt(bool on)
 {
+    cancelTxRead();
 #ifdef Q_OS_WIN
     putLong(dispatch(m_rig), L"Tx", on ? omnirig::PM_TX : omnirig::PM_RX);
 #else
@@ -243,6 +262,7 @@ void OmniRigControl::setPtt(bool on)
 
 void OmniRigControl::sendMorse(const QString& text)
 {
+    cancelTxRead();
     Q_UNUSED(text);
     emit morseUnsupported();
 }

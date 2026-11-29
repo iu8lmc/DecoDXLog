@@ -8,7 +8,9 @@
 #include <QElapsedTimer>
 #include <QFile>
 #include <QJsonDocument>
+#include <QScopeGuard>
 #include <QSettings>
+#include <QTemporaryDir>
 #include <QSignalSpy>
 #include <QStandardPaths>
 #include <QTcpServer>
@@ -66,6 +68,123 @@ class TestClusterController : public QObject {
     Q_OBJECT
 
 private slots:
+    void automaticSpotAndPreviewHonourSilentOutput()
+    {
+        const auto restore = qScopeGuard([] { qputenv("DECODXLOG_TEST_SILENT", "1"); });
+        QStringList spoken;
+        ClusterController::Context ctx;
+        ctx.testVoiceOutput = [&](const QString& phrase) { spoken << phrase; };
+        ClusterController cluster(std::move(ctx));
+        cluster.setVoiceEnabled(true);
+        cluster.saveAlertRule({{"name", "Speech fixture"}, {"popup", true}, {"voice", true}});
+        QSignalSpy alerts(&cluster, &ClusterController::alertRaised);
+
+        // Only the injected recorder can receive the unmuted positive controls.
+        qputenv("DECODXLOG_TEST_SILENT", "0");
+        cluster.testVoice();
+        cluster.injectLine("DX de IK1AAA: 14025.0 K1XYZ CW 1200Z");
+        QCOMPARE(alerts.count(), 1);
+        QCOMPARE(spoken.size(), 2);
+        cluster.setMuted(true);
+        cluster.testVoice();
+        QCOMPARE(spoken.size(), 2);
+
+        qputenv("DECODXLOG_TEST_SILENT", "1");
+        cluster.setMuted(false);
+        cluster.saveAlertRule({{"name", "Sound fixture"}, {"popup", true}, {"sound", true}});
+        QSignalSpy popups(&cluster, &ClusterController::alertNotify);
+        cluster.testVoice();
+        cluster.injectLine("DX de IK1AAA: 14025.0 K2XYZ CW 1200Z");
+        QCOMPARE(alerts.count(), 2);
+        QCOMPARE(popups.count(), 1);
+        QVERIFY(popups.first().at(3).toBool());
+        QVERIFY(!popups.first().at(4).toBool());
+        QCOMPARE(spoken.size(), 2);
+        QSettings().clear();
+    }
+
+#ifndef Q_OS_WIN
+    void silentSpeechDoesNotLaunchSystemProgram()
+    {
+        QTemporaryDir dir;
+        QVERIFY(dir.isValid());
+        QFile stub(dir.filePath("say"));
+        QVERIFY(stub.open(QIODevice::WriteOnly));
+        stub.write(R"SH(#!/bin/sh
+printf '%s\n' "$*" >> "$DECOLOG_SPEECH_TRACE"
+)SH");
+        stub.close();
+        QVERIFY(stub.setPermissions(QFileDevice::ReadOwner | QFileDevice::WriteOwner | QFileDevice::ExeOwner));
+
+        const QByteArray previousPath = qgetenv("PATH");
+        const QByteArray previousTrace = qgetenv("DECOLOG_SPEECH_TRACE");
+        const auto restore = qScopeGuard([&] {
+            qputenv("DECODXLOG_TEST_SILENT", "1");
+            qputenv("PATH", previousPath);
+            if (previousTrace.isNull()) qunsetenv("DECOLOG_SPEECH_TRACE");
+            else qputenv("DECOLOG_SPEECH_TRACE", previousTrace);
+        });
+        QFile trace(dir.filePath("attempts"));
+        qputenv("PATH", QFile::encodeName(dir.path()));
+        qputenv("DECOLOG_SPEECH_TRACE", QFile::encodeName(trace.fileName()));
+        VoiceAnnouncer voice;
+        QCOMPARE(voice.backend(), stub.fileName());
+        qputenv("DECODXLOG_TEST_SILENT", "1");
+        voice.say("SILENT_BEFORE");
+        qputenv("DECODXLOG_TEST_SILENT", "0");
+        voice.say("POSITIVE_CONTROL");
+        qputenv("DECODXLOG_TEST_SILENT", "1");
+        voice.say("SILENT_AFTER");
+        // A second control behind the test utterance drains the FIFO without
+        // timing a negative assertion or ever calling the real system voice.
+        qputenv("DECODXLOG_TEST_SILENT", "0");
+        voice.say("END_OF_QUEUE");
+        const auto attempts = [&] {
+            if (!trace.open(QIODevice::ReadOnly)) return QByteArray();
+            const QByteArray result = trace.readAll();
+            trace.close();
+            return result;
+        };
+        QTRY_VERIFY_WITH_TIMEOUT(attempts().contains("END_OF_QUEUE"), 3000);
+        const QByteArray result = attempts();
+        QVERIFY(result.contains("POSITIVE_CONTROL"));
+        QVERIFY(!result.contains("SILENT"));
+    }
+#endif
+
+    void explicitBandRoutingDoesNotChangeEntryOrFallback()
+    {
+        QSettings().remove("cluster/bandRadioRoutes"); QSettings().remove("cluster/bandRotorRoutes"); QSettings().remove("cluster/autoPointRotor"); QSettings().remove("cluster/routeBandChanges");
+        LogDatabase db; QVERIFY(db.open(":memory:")); int chosen=0, defaultCalls=0, entries=0, lookups=0; double mhz=0; QString mode; bool connected=true;
+        int pointed=0, rotorNumber=0; QString rotorBand;
+        ClusterController::Context ctx; ctx.db=&db;
+        ctx.tuneRadio=[&](double,const QString&) { ++defaultCalls; return true; };
+        ctx.tuneRadioDirect=[&](int radio,double frequency,const QString& requested, ClusterController::Context::RouteReply done) { chosen=radio; mhz=frequency; mode=requested; done(connected ? QString() : QStringLiteral("offline")); };
+        ctx.pointRotorDirect=[&](int rotor,double azimuth,const QString& band,const QString&) { ++pointed; rotorNumber=rotor; rotorBand=band; return azimuth==123; };
+        ctx.prepareQso=[&](const QVariantMap&) { ++entries; }; ctx.lookup=[&](const QString&, const QString&) { ++lookups; };
+        ClusterController cluster(std::move(ctx)); cluster.setMuted(true);
+        cluster.injectLine("DX de IK1AAA: 144174.0 K1XYZ FT8 1200Z");
+        auto* model=qobject_cast<SpotModel*>(cluster.spots()); QVERIFY(model); QCOMPARE(model->count(),1);
+        const QString key=model->get(0).value("spotKey").toString(); QSignalSpy picked(&cluster,&ClusterController::spotPicked);
+        cluster.setBandRadioRoute("2m",2); cluster.tune(key);
+        QCOMPARE(chosen,2); QCOMPARE(mhz,144.174); QCOMPARE(mode,QString("FT8"));
+        QCOMPARE(defaultCalls,0); QCOMPARE(entries,0); QCOMPARE(lookups,0); QCOMPARE(picked.count(),0);
+        QCOMPARE(cluster.routeBandChange(144.3,"SSB"),-1); cluster.setRouteBandChanges(true);
+        QCOMPARE(cluster.routeBandChange(144.3,"SSB"),1); QCOMPARE(chosen,2); QCOMPARE(mhz,144.3);
+        QCOMPARE(cluster.routeBandChange(14.2,"SSB"),-1); cluster.setRouteBandChanges(false);
+        connected=false; cluster.tune(key); QCOMPARE(defaultCalls,0); QCOMPARE(entries,0); QVERIFY(cluster.lastRoute().contains("not sent"));
+        connected=true; cluster.tuneOnRadio(key,1); QCOMPARE(chosen,1); QCOMPARE(defaultCalls,0);
+        EnrichedSpot spot; spot.spot.dxCall="K1ABC"; spot.spot.band="2m"; spot.spot.mode="CW"; spot.spot.freqKhz=144100;
+        spot.spot.time=QDateTime::currentDateTimeUtc(); spot.hasPosition=true; spot.azimuth=123; bool added=false; model->add(spot,&added); QVERIFY(added);
+        const QString positionedKey=spot.key(); cluster.setBandRotorRoute("2m",2);
+        cluster.tune(positionedKey); QCOMPARE(pointed,0); // automatic pointing starts disabled
+        cluster.setAutoPointRotor(true); cluster.tune(positionedKey); QCOMPARE(pointed,1); QCOMPARE(rotorNumber,2); QCOMPARE(rotorBand,QString("2m"));
+        connected=false; cluster.tune(positionedKey); QCOMPARE(pointed,1); // no movement on failed radio routing
+        cluster.pointSpotRotor(positionedKey,1); QCOMPARE(pointed,2); QCOMPARE(rotorNumber,1); connected=true;
+        cluster.setBandRadioRoute("2m",0); cluster.tune(key); QCOMPARE(defaultCalls,1); QCOMPARE(entries,1); QCOMPARE(lookups,1); QCOMPARE(picked.count(),1);
+        cluster.setAutoPointRotor(false); cluster.setBandRotorRoute("2m",0);
+        QSettings().remove("cluster/bandRadioRoutes"); QSettings().remove("cluster/bandRotorRoutes"); QSettings().remove("cluster/autoPointRotor"); QSettings().remove("cluster/routeBandChanges");
+    }
     void filteredSpotNotificationHonoursClusterFilter()
     {
         LogDatabase db; QVERIFY(db.open(":memory:")); ClusterController::Context ctx; ctx.db=&db;
@@ -99,6 +218,7 @@ private slots:
     }
     void initTestCase()
     {
+        qputenv("DECODXLOG_TEST_SILENT", "1");
         // Impostazioni e cache in una cartella di prova, non in quelle di DecoDXLog.
         QStandardPaths::setTestModeEnabled(true);
         QCoreApplication::setOrganizationName("DecoDXLogTest");
@@ -146,7 +266,7 @@ private slots:
             return QVariantMap{{QStringLiteral("available"), false}};
         };
         ctx.activity = [&activity](const QString& cat, const QString& text, const QString&) { activity << cat + ": " + text; };
-        ctx.lookup = [&looked](const QString& call) { looked = call; };
+        ctx.lookup = [&looked](const QString& call, const QString&) { looked = call; };
         ctx.tuneRadio = [&](double mhz, const QString& mode) {
             if (!radioThere)
                 return false;

@@ -774,6 +774,47 @@ void ActivationController::applyTo(AdifRecord& record, int serialOverride) const
     m_session.applyTo(record, serial);
 }
 
+bool ActivationController::applyLocalBatchSerial(AdifRecord& record, int serial) const
+{
+    if (!m_session.active || !m_session.serialEnabled || m_session.sharedSerial || serial <= 0)
+        return false;
+    m_session.applyTo(record, serial);
+    return true;
+}
+
+bool ActivationController::stageLocalBatchSerial(int expectedNext, int newNext, const QString& sessionUuid)
+{
+    if (!m_ctx.db || !m_ctx.db->isOpen() || !m_session.active || !m_session.serialEnabled || m_session.sharedSerial ||
+        m_session.sessionUuid != sessionUuid || sessionUuid.isEmpty() || m_session.nextSerial != expectedNext ||
+        expectedNext <= 0 || newNext <= expectedNext) return false;
+    QSqlQuery read(m_ctx.db->connection());
+    read.prepare(QStringLiteral("SELECT value FROM app_setting WHERE key=?"));
+    read.addBindValue(QLatin1String(kSetting));
+    if (!read.exec() || !read.next()) return false;
+    const QString original=read.value(0).toString();
+    const auto stored=QJsonDocument::fromJson(original.toUtf8());
+    if (!stored.isObject() || stored.object()!=QJsonObject::fromVariantMap(m_session.toMap())) return false;
+    read.finish();
+    auto next=m_session; next.nextSerial=newNext;
+    const auto json=QString::fromUtf8(QJsonDocument(QJsonObject::fromVariantMap(next.toMap())).toJson(QJsonDocument::Compact));
+    QSqlQuery write(m_ctx.db->connection());
+    write.prepare(QStringLiteral("UPDATE app_setting SET value=? WHERE key=? AND value=?"));
+    write.addBindValue(json); write.addBindValue(QLatin1String(kSetting)); write.addBindValue(original);
+    return write.exec() && write.numRowsAffected()==1;
+}
+
+bool ActivationController::adoptCommittedLocalBatchSerial(int expectedNext, int newNext, const QString& sessionUuid)
+{
+    if (!m_session.active || !m_session.serialEnabled || m_session.sharedSerial ||
+        m_session.sessionUuid!=sessionUuid || m_session.nextSerial!=expectedNext || newNext<=expectedNext) {
+        load(); return false;
+    }
+    m_session.nextSerial=newNext;
+    m_lastSerial=newNext-1;
+    recount(); emit changed();
+    return true;
+}
+
 void ActivationController::qsoLogged()
 {
     if (!m_session.active)
@@ -801,6 +842,253 @@ QVariantList ActivationController::qsoIds() const
             ids << q.value(0).toLongLong();
     }
     return ids;
+}
+
+QString ActivationController::arrl10SuggestedStart(int year) const
+{
+    const auto date=core::contestrules::arrl10SuggestedStart(year);
+    return date.isValid() ? date.toString(Qt::ISODate) : QString();
+}
+
+QVariantMap ActivationController::arrl10SessionPeriodPreview(const QString& reviewedStartUtc) const
+{
+    const auto fail=[](const QString& error) { return QVariantMap{{QStringLiteral("error"),error}}; };
+    if (!m_session.active || m_session.contestId.compare(QLatin1String("ARRL-10"),Qt::CaseInsensitive)!=0 ||
+        m_session.sessionUuid.isEmpty() || !m_ctx.db || !m_ctx.db->isOpen())
+        return fail(tr("Open a tracked ARRL-10 contest session first."));
+    const QString text=reviewedStartUtc.trimmed();
+    static const QRegularExpression explicitUtc(QStringLiteral("(?:Z|[+-]00:00)$"),QRegularExpression::CaseInsensitiveOption);
+    const QDateTime start=QDateTime::fromString(text,Qt::ISODate);
+    if (!explicitUtc.match(text).hasMatch() || !start.isValid() || start.offsetFromUtc()!=0)
+        return fail(tr("Enter the reviewed contest start with an explicit UTC offset."));
+    const auto logToken=m_ctx.db->sessionToken();
+    if (!logToken) return fail(tr("The open log file cannot be verified; reopen it before reviewing."));
+    const qint64 dataVersion=m_ctx.db->dataVersion();
+    if (dataVersion<0) return fail(tr("Cannot verify the log revision."));
+    QSqlDatabase db=m_ctx.db->connection();
+    if (!db.transaction()) return fail(tr("Cannot open a consistent session review."));
+    const auto rollback=[&](const QString& error) { db.rollback(); return fail(error); };
+    QSqlQuery q(db); q.setForwardOnly(true);
+    q.prepare(QStringLiteral("SELECT id,uuid,revision,COALESCE(CASE WHEN json_valid(adif_extra) "
+        "THEN json_extract(adif_extra,'$.APP_DECOLOG_ACTIVATION_REVIEW') END,'') FROM qso WHERE deleted=0 AND "
+        "(CASE WHEN json_valid(adif_extra) THEN json_extract(adif_extra,'$.APP_DECOLOG_ACTIVATION_UUID') END)=? ORDER BY id LIMIT 1001"));
+    q.addBindValue(m_session.sessionUuid);
+    if (!q.exec()) return rollback(tr("Cannot read the session QSO."));
+    QVariantList rows; int inside=0, outside=0, unknown=0, uncertain=0;
+    while (q.next()) {
+        if (rows.size()>=1000) return rollback(tr("Session exceeds the 1,000-QSO review limit."));
+        const qint64 id=q.value(0).toLongLong(); QString error;
+        const auto record=m_ctx.db->recordChecked(id,&error);
+        if (!record) return rollback(tr("Cannot read a session QSO: %1").arg(error));
+        const auto contact=core::contestrules::arrl10ContactFromAdif(*record);
+        QString status;
+        if (q.value(3).toString()==QLatin1String("PERIOD_UNCERTAIN")) { status=QStringLiteral("assignment_uncertain"); ++uncertain; }
+        else if (!contact.timeOnUtc.isValid()) { status=QStringLiteral("review"); ++unknown; }
+        else if (contact.timeOnUtc<start || contact.timeOnUtc>=start.addSecs(48*60*60)) { status=QStringLiteral("outside"); ++outside; }
+        else { status=QStringLiteral("inside"); ++inside; }
+        rows << QVariantMap{{QStringLiteral("id"),id},{QStringLiteral("uuid"),q.value(1).toString()},
+            {QStringLiteral("revision"),q.value(2).toInt()},{QStringLiteral("call"),contact.call},
+            {QStringLiteral("band"),contact.band},{QStringLiteral("mode"),contact.mode},
+            {QStringLiteral("frequency"),record->value(QStringLiteral("FREQ"))},
+            {QStringLiteral("report"),contact.signalReport},{QStringLiteral("exchange"),contact.exchange},
+            {QStringLiteral("dxcc"),contact.dxcc},
+            {QStringLiteral("timeUtc"),contact.timeOnUtc.isValid() ? contact.timeOnUtc.toString(Qt::ISODate) : QString()},
+            {QStringLiteral("timeOffUtc"),contact.timeOffUtc.isValid() ? contact.timeOffUtc.toString(Qt::ISODate) : QString()},
+            {QStringLiteral("timeOffInvalid"),contact.timeOffInvalid},{QStringLiteral("endDateInferred"),contact.endDateInferred},
+            {QStringLiteral("status"),status}};
+    }
+    if (q.lastError().isValid()) return rollback(tr("Cannot finish reading the session QSO."));
+    if (!db.commit()) return rollback(tr("Cannot finish the consistent session review."));
+    if (!m_ctx.db->matchesSessionToken(*logToken)) return fail(tr("The log file changed; run the review again."));
+    if (m_ctx.db->dataVersion()!=dataVersion) return fail(tr("The log changed; run the review again."));
+    return {{QStringLiteral("sessionUuid"),m_session.sessionUuid},{QStringLiteral("startUtc"),start.toUTC().toString(start.time().msec() ? Qt::ISODateWithMs : Qt::ISODate)},
+            {QStringLiteral("logPath"),logToken->path},{QStringLiteral("logIdentity"),logToken->identity},
+            {QStringLiteral("logFileIdentity"),QString::fromLatin1(logToken->fileIdentity.toBase64())},
+            {QStringLiteral("logGeneration"),QString::number(logToken->generation)},
+            {QStringLiteral("dataVersion"),QString::number(dataVersion)},
+            {QStringLiteral("inside"),inside},{QStringLiteral("outside"),outside},{QStringLiteral("review"),unknown},
+            {QStringLiteral("uncertain"),uncertain},
+            {QStringLiteral("rows"),rows}};
+}
+
+bool ActivationController::isArrl10PeriodRowCurrent(const QVariantMap& row, const QVariantMap& preview) const
+{
+    if (!m_session.active || m_session.sessionUuid.isEmpty() ||
+        m_session.contestId.compare(QLatin1String("ARRL-10"),Qt::CaseInsensitive)!=0 ||
+        preview.value(QStringLiteral("sessionUuid")).toString()!=m_session.sessionUuid ||
+        !m_ctx.db || !m_ctx.db->isOpen() || preview.value(QStringLiteral("logPath")).toString()!=m_ctx.db->path() ||
+        preview.value(QStringLiteral("logIdentity")).toString()!=m_ctx.db->identity() ||
+        preview.value(QStringLiteral("logFileIdentity")).toString()!=QString::fromLatin1(m_ctx.db->openFileIdentity().toBase64()) ||
+        m_ctx.db->openFileIdentity().isEmpty() || !m_ctx.db->fileIdentityMatchesOpen() ||
+        preview.value(QStringLiteral("logGeneration")).toString()!=QString::number(m_ctx.db->openGeneration()) ||
+        preview.value(QStringLiteral("dataVersion")).toString().isEmpty() || m_ctx.db->dataVersion()<0 ||
+        preview.value(QStringLiteral("dataVersion")).toString()!=QString::number(m_ctx.db->dataVersion())) return false;
+    const qint64 id=row.value(QStringLiteral("id")).toLongLong();
+    const QString uuid=row.value(QStringLiteral("uuid")).toString();
+    const int revision=row.value(QStringLiteral("revision")).toInt();
+    if (id<=0 || uuid.isEmpty() || revision<=0) return false;
+    QSqlQuery q(m_ctx.db->connection());
+    q.prepare(QStringLiteral("SELECT 1 FROM qso WHERE id=? AND uuid=? AND revision=? AND deleted=0 "
+        "AND (CASE WHEN json_valid(adif_extra) THEN json_extract(adif_extra,'$.APP_DECOLOG_ACTIVATION_UUID') END)=?"));
+    q.addBindValue(id); q.addBindValue(uuid); q.addBindValue(revision); q.addBindValue(m_session.sessionUuid);
+    return q.exec() && q.next() && preview.value(QStringLiteral("dataVersion")).toString()==QString::number(m_ctx.db->dataVersion());
+}
+
+QVariantMap ActivationController::arrl10ReviewedScore(const QVariantMap& preview, const QVariantList& reviews) const
+{
+    using namespace core::contestrules;
+    const auto fail=[](const QString& message) { return QVariantMap{{QStringLiteral("error"),message}}; };
+    const QString startText=preview.value(QStringLiteral("startUtc")).toString();
+    const auto fresh=arrl10SessionPeriodPreview(startText);
+    if (fresh.contains(QStringLiteral("error"))) return fresh;
+    for (const char* key : {"sessionUuid","logPath","logIdentity","logFileIdentity","logGeneration","dataVersion","rows"})
+        if (fresh.value(QLatin1String(key)) != preview.value(QLatin1String(key)))
+            return fail(tr("The session review changed; run it again before scoring."));
+    const auto rows=fresh.value(QStringLiteral("rows")).toList();
+    if (reviews.size()>rows.size()) return fail(tr("Too many review entries."));
+    QSet<qint64> ids; QHash<qint64,QVariantMap> byId;
+    for (const auto& item : rows) ids.insert(item.toMap().value(QStringLiteral("id")).toLongLong());
+    for (const auto& item : reviews) {
+        const auto review=item.toMap(); const qint64 id=review.value(QStringLiteral("id")).toLongLong();
+        const auto confirmed=review.value(QStringLiteral("confirmed"));
+        const QString origin=review.value(QStringLiteral("origin")).toString();
+        const QString action=review.value(QStringLiteral("action"),QStringLiteral("review")).toString();
+        if (id<=0 || !ids.contains(id) || byId.contains(id) || confirmed.metaType().id()!=QMetaType::Bool || !confirmed.toBool() ||
+            (action!=QLatin1String("review") && action!=QLatin1String("exclude")) ||
+            (action==QLatin1String("review") && !QStringList{QStringLiteral("US"),QStringLiteral("CA"),QStringLiteral("MX"),QStringLiteral("DX"),QStringLiteral("MM")}.contains(origin)))
+            return fail(tr("A review entry is invalid or duplicated."));
+        if (action==QLatin1String("review") && origin==QLatin1String("DX") && (review.value(QStringLiteral("dxccVerified")).metaType().id()!=QMetaType::Bool ||
+                                            !review.value(QStringLiteral("dxccVerified")).toBool()))
+            return fail(tr("Review the DXCC eligibility before using a DX entry."));
+        byId.insert(id,review);
+    }
+    const auto token=m_ctx.db->sessionToken();
+    if (!token || QString::number(m_ctx.db->dataVersion())!=fresh.value(QStringLiteral("dataVersion")).toString())
+        return fail(tr("The log changed; run the review again."));
+    QSqlDatabase db=m_ctx.db->connection();
+    if (!db.transaction()) return fail(tr("Cannot open a consistent score preview."));
+    const auto rollback=[&](const QString& error) { db.rollback(); return fail(error); };
+    QList<Arrl10Contact> contacts; contacts.reserve(rows.size());
+    for (const auto& item : rows) {
+        const auto row=item.toMap(); const qint64 id=row.value(QStringLiteral("id")).toLongLong();
+        if (!isArrl10PeriodRowCurrent(row,fresh)) return rollback(tr("The session review changed; run it again before scoring."));
+        QString error; const auto record=m_ctx.db->recordChecked(id,&error);
+        if (!record) return rollback(tr("Cannot read a session QSO: %1").arg(error));
+        auto contact=arrl10ContactFromAdif(*record);
+        if (byId.contains(id)) {
+            const auto review=byId.value(id);
+            if (review.value(QStringLiteral("action")).toString()==QLatin1String("exclude")) {
+                contact.excludedByOperator=true;
+                contacts << contact;
+                continue;
+            }
+            if (row.value(QStringLiteral("status")).toString()==QLatin1String("assignment_uncertain"))
+                return rollback(tr("Resolve the uncertain session assignment before reviewing this QSO."));
+            const QString origin=review.value(QStringLiteral("origin")).toString();
+            contact.origin=origin==QLatin1String("US") ? Arrl10Origin::UnitedStates : origin==QLatin1String("CA") ? Arrl10Origin::Canada :
+                origin==QLatin1String("MX") ? Arrl10Origin::Mexico : origin==QLatin1String("DX") ? Arrl10Origin::Dx : Arrl10Origin::Maritime;
+            contact.locationReviewed=true; contact.dxccVerified=review.value(QStringLiteral("dxccVerified")).toBool();
+            contact.contestCallIdentity=review.value(QStringLiteral("identity")).toString();
+        }
+        contacts << contact;
+    }
+    const auto score=arrl10ScoreCandidatesForPeriod(contacts,QDateTime::fromString(startText,Qt::ISODate));
+    if (!db.commit()) return rollback(tr("Cannot finish the consistent score preview."));
+    if (!m_ctx.db->matchesSessionToken(*token) || QString::number(m_ctx.db->dataVersion())!=fresh.value(QStringLiteral("dataVersion")).toString())
+        return fail(tr("The log changed; run the review again."));
+    QVariantList decisions;
+    for (qsizetype i=0;i<rows.size();++i) {
+        const auto row=rows[i].toMap(); const auto decision=score.decisions[i];
+        const QString status=decision.status==Arrl10Status::Usable ? QStringLiteral("usable") : decision.status==Arrl10Status::Review ? QStringLiteral("review") :
+            decision.status==Arrl10Status::Excluded ? QStringLiteral("excluded") : QStringLiteral("duplicate");
+        decisions << QVariantMap{{QStringLiteral("id"),row.value(QStringLiteral("id"))},{QStringLiteral("status"),status},
+            {QStringLiteral("reason"),decision.reason},{QStringLiteral("points"),decision.points},{QStringLiteral("multiplier"),decision.multiplier}};
+    }
+    return {{QStringLiteral("provisional"),true},{QStringLiteral("points"),score.points},{QStringLiteral("score"),score.score},
+        {QStringLiteral("multipliers"),score.multiplierCount},{QStringLiteral("usable"),score.usable},
+        {QStringLiteral("review"),score.review},{QStringLiteral("excluded"),score.excluded},{QStringLiteral("duplicates"),score.duplicates},
+        {QStringLiteral("decisions"),decisions}};
+}
+
+QVariantMap ActivationController::arrl10OperatingReview(const QVariantMap& preview, const QString& text, bool complete) const
+{
+    using namespace core::contestrules;
+    const auto fail=[](const QString& message) { return QVariantMap{{QStringLiteral("error"),message}}; };
+    if (!complete) return fail(tr("Confirm that all operating intervals for this period are included."));
+    if (text.size()>16000) return fail(tr("The interval list is too long."));
+    const auto fresh=arrl10SessionPeriodPreview(preview.value(QStringLiteral("startUtc")).toString());
+    if (fresh.contains(QStringLiteral("error"))) return fresh;
+    for (const char* key : {"sessionUuid","logPath","logIdentity","logFileIdentity","logGeneration","dataVersion","rows"})
+        if (fresh.value(QLatin1String(key))!=preview.value(QLatin1String(key)))
+            return fail(tr("The session review changed; run it again."));
+    static const QRegularExpression explicitUtc(QStringLiteral("(?:Z|[+-]00:00)$"),QRegularExpression::CaseInsensitiveOption);
+    QList<Arrl10OperatingInterval> intervals;
+    const auto lines=text.split(QLatin1Char('\n'));
+    for (const QString& raw : lines) {
+        const QString line=raw.trimmed(); if (line.isEmpty()) continue;
+        const auto pieces=line.split(QLatin1Char('/'));
+        if (pieces.size()!=2) return fail(tr("Use one UTC start/end interval per line."));
+        const QString begin=pieces[0].trimmed(), end=pieces[1].trimmed();
+        if (!explicitUtc.match(begin).hasMatch() || !explicitUtc.match(end).hasMatch())
+            return fail(tr("Each interval endpoint must have an explicit UTC offset."));
+        intervals << Arrl10OperatingInterval{QDateTime::fromString(begin,Qt::ISODateWithMs),QDateTime::fromString(end,Qt::ISODateWithMs)};
+        if (intervals.size()>100) return fail(tr("Use at most 100 operating intervals."));
+    }
+    const auto checked=arrl10DeclaredOperatingTime(QDateTime::fromString(fresh.value(QStringLiteral("startUtc")).toString(),Qt::ISODate),intervals);
+    if (!checked.error.isEmpty()) {
+        if (checked.error==QLatin1String("overlapping_intervals")) return fail(tr("Operating intervals overlap."));
+        return fail(tr("Check that each UTC interval is valid and inside the 48-hour contest period."));
+    }
+    QVariantList conflicts, durationReviews, uncertainRows;
+    for (const auto& value : fresh.value(QStringLiteral("rows")).toList()) {
+        const auto row=value.toMap(); const QString status=row.value(QStringLiteral("status")).toString();
+        if (status==QLatin1String("assignment_uncertain") || status==QLatin1String("review")) {
+            uncertainRows << QVariantMap{{QStringLiteral("id"),row.value(QStringLiteral("id"))},
+                {QStringLiteral("call"),row.value(QStringLiteral("call"))},{QStringLiteral("timeUtc"),row.value(QStringLiteral("timeUtc"))},
+                {QStringLiteral("reason"),status==QLatin1String("review") ? QStringLiteral("time_unavailable") : QStringLiteral("assignment_uncertain")}};
+            continue;
+        }
+        if (status==QLatin1String("outside")) {
+            const QDateTime when=QDateTime::fromString(row.value(QStringLiteral("timeUtc")).toString(),Qt::ISODate);
+            const QDateTime end=QDateTime::fromString(row.value(QStringLiteral("timeOffUtc")).toString(),Qt::ISODate);
+            const QDateTime periodStart=QDateTime::fromString(fresh.value(QStringLiteral("startUtc")).toString(),Qt::ISODate);
+            if (when.isValid() && end.isValid() && when<periodStart && end>periodStart)
+                conflicts << QVariantMap{{QStringLiteral("id"),row.value(QStringLiteral("id"))},
+                    {QStringLiteral("call"),row.value(QStringLiteral("call"))},{QStringLiteral("timeUtc"),row.value(QStringLiteral("timeUtc"))},
+                    {QStringLiteral("reason"),QStringLiteral("crosses_period_start")}};
+            continue;
+        }
+        if (status!=QLatin1String("inside")) continue;
+        const QDateTime when=QDateTime::fromString(row.value(QStringLiteral("timeUtc")).toString(),Qt::ISODate);
+        QDateTime coveredUntil;
+        for (const auto& interval : checked.intervals) {
+            if (!coveredUntil.isValid() && when>=interval.beginUtc && when<interval.endUtc) coveredUntil=interval.endUtc;
+            else if (coveredUntil.isValid() && interval.beginUtc==coveredUntil) coveredUntil=interval.endUtc;
+        }
+        QVariantMap item{{QStringLiteral("id"),row.value(QStringLiteral("id"))},
+            {QStringLiteral("call"),row.value(QStringLiteral("call"))},{QStringLiteral("timeUtc"),row.value(QStringLiteral("timeUtc"))}};
+        if (!coveredUntil.isValid()) { item.insert(QStringLiteral("reason"),QStringLiteral("start_outside")); conflicts << item; continue; }
+        const QDateTime end=QDateTime::fromString(row.value(QStringLiteral("timeOffUtc")).toString(),Qt::ISODate);
+        if (!end.isValid()) {
+            item.insert(QStringLiteral("reason"),row.value(QStringLiteral("timeOffInvalid")).toBool() ? QStringLiteral("end_invalid") : QStringLiteral("end_missing"));
+            durationReviews << item;
+        } else if (end==when) {
+            // Equal recorded timestamps do not establish how long a contact lasted.
+            item.insert(QStringLiteral("reason"),QStringLiteral("zero_duration")); durationReviews << item;
+        } else if (end>coveredUntil) { item.insert(QStringLiteral("reason"),QStringLiteral("ends_outside")); conflicts << item; }
+    }
+    const auto token=m_ctx.db->sessionToken();
+    if (!token || token->path!=fresh.value(QStringLiteral("logPath")).toString() ||
+        token->identity!=fresh.value(QStringLiteral("logIdentity")).toString() ||
+        QString::fromLatin1(token->fileIdentity.toBase64())!=fresh.value(QStringLiteral("logFileIdentity")).toString() ||
+        QString::number(token->generation)!=fresh.value(QStringLiteral("logGeneration")).toString() ||
+        QString::number(m_ctx.db->dataVersion())!=fresh.value(QStringLiteral("dataVersion")).toString())
+        return fail(tr("The log changed; run the review again."));
+    return {{QStringLiteral("declaredMilliseconds"),checked.operatingMilliseconds},{QStringLiteral("countedMilliseconds"),checked.countedMilliseconds},{QStringLiteral("shortBreaks"),checked.shortBreaks},
+        {QStringLiteral("overLimit"),checked.overLimit},{QStringLiteral("conflicts"),conflicts},
+        {QStringLiteral("unknown"),uncertainRows.size()},{QStringLiteral("uncertainRows"),uncertainRows},
+        {QStringLiteral("durationUnknown"),durationReviews.size()},{QStringLiteral("durationReviews"),durationReviews},
+        {QStringLiteral("provisional"),true}};
 }
 
 namespace {
@@ -874,7 +1162,7 @@ QVariantMap scanPartitionPreview(QSqlDatabase db, const QString& uuid, const std
         if (!date.isValid()) { ++missingDate; if (!exclude(QStringLiteral("missingDate"))) return fail(tr("Cannot fingerprint the session QSO.")); continue; }
         const QString day = date.toString(Qt::ISODate);
         const QString op = extra.value(QStringLiteral("OPERATOR")).toString().trimmed().toUpper();
-        const QString stationCall = extra.value(QStringLiteral("STATION_CALLSIGN")).toString().trimmed();
+        const QString stationCall = extra.value(QStringLiteral("STATION_CALLSIGN")).toString().trimmed().toUpper();
         const QString grid = extra.value(QStringLiteral("MY_GRIDSQUARE")).toString().trimmed().toUpper();
         QByteArray recordBytes;
         QDataStream stream(&recordBytes, QIODevice::WriteOnly);
@@ -890,12 +1178,12 @@ QVariantMap scanPartitionPreview(QSqlDatabase db, const QString& uuid, const std
                 const QString reference = item.trimmed().toUpper();
                 if (reference.isEmpty() || seen.contains(reference)) continue;
                 seen.insert(reference); found = true;
-                const QString key = QString::fromUtf8(QJsonDocument(QJsonArray{pair.first, reference, day, op, grid}).toJson(QJsonDocument::Compact));
+                const QString key = QString::fromUtf8(QJsonDocument(QJsonArray{pair.first, reference, day, op, grid, stationCall}).toJson(QJsonDocument::Compact));
                 if (!groups.contains(key)) {
                     QVariantMap checked;
                     const bool syntaxMatches = Activation::normalizePrograms({{pair.first.toLower(), reference}}, &checked);
                     groups.insert(key, {{QStringLiteral("program"), pair.first}, {QStringLiteral("reference"), reference},
-                        {QStringLiteral("day"), day}, {QStringLiteral("operator"), op}, {QStringLiteral("grid"), grid},
+                        {QStringLiteral("day"), day}, {QStringLiteral("operator"), op}, {QStringLiteral("grid"), grid}, {QStringLiteral("stationCall"), stationCall},
                         {QStringLiteral("count"), 0}, {QStringLiteral("referenceSyntaxWarning"), !syntaxMatches}});
                 }
                 groups[key][QStringLiteral("count")] = groups[key].value(QStringLiteral("count")).toInt() + 1;
@@ -1627,7 +1915,7 @@ bool ActivationController::requestActivationReviewPage(qint64 afterId, bool excl
         QVariantList out;
         for (const auto& value : preview.value(QStringLiteral("groups")).toList()) {
             const auto group=value.toMap(); QVariantList fields;
-            for (const auto& key : {"program", "reference", "day", "operator", "grid", "count", "fingerprint"})
+            for (const auto& key : {"program", "reference", "day", "operator", "grid", "stationCall", "count", "fingerprint"})
                 fields << group.value(QLatin1String(key));
             out << QVariant(fields);
         }
@@ -1704,7 +1992,7 @@ bool ActivationController::startPartitionExport(const QVariantMap& group, const 
     if (!safeContestReportDestination(output, path)) return false;
     const QString uuid = m_previewSessionUuid;
     const QString key = QString::fromUtf8(QJsonDocument(QJsonArray{program, group.value(QStringLiteral("reference")).toString(),
-        group.value(QStringLiteral("day")).toString(), group.value(QStringLiteral("operator")).toString(), group.value(QStringLiteral("grid")).toString()}).toJson(QJsonDocument::Compact));
+        group.value(QStringLiteral("day")).toString(), group.value(QStringLiteral("operator")).toString(), group.value(QStringLiteral("grid")).toString(), group.value(QStringLiteral("stationCall")).toString()}).toJson(QJsonDocument::Compact));
     const QString expected = group.value(QStringLiteral("fingerprint")).toString();
     if (expected.isEmpty()) return false;
     m_partitionExportCancel = std::make_shared<std::atomic_bool>(false);
@@ -1729,7 +2017,8 @@ bool ActivationController::startPartitionExport(const QVariantMap& group, const 
                     current.value(QStringLiteral("reference")) == group.value(QStringLiteral("reference")) &&
                     current.value(QStringLiteral("day")) == group.value(QStringLiteral("day")) &&
                     current.value(QStringLiteral("operator")) == group.value(QStringLiteral("operator")) &&
-                    current.value(QStringLiteral("grid")) == group.value(QStringLiteral("grid"))) { same = true; break; }
+                    current.value(QStringLiteral("grid")) == group.value(QStringLiteral("grid")) &&
+                    current.value(QStringLiteral("stationCall")) == group.value(QStringLiteral("stationCall"))) { same = true; break; }
             }
             if (error.isEmpty() && (!same || ids.isEmpty() || ids.size() != group.value(QStringLiteral("count")).toInt()))
                 error = tr("The selected group changed; calculate the preview again.");

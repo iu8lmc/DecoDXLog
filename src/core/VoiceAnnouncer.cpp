@@ -1,4 +1,5 @@
 #include "core/VoiceAnnouncer.h"
+#include "core/TestAudio.h"
 
 #include <QFileInfo>
 #include <QHash>
@@ -128,7 +129,7 @@ void VoiceAnnouncer::setVolume(int volume)
 
 void VoiceAnnouncer::say(const QString& text)
 {
-    if (!d->voice || text.trimmed().isEmpty())
+    if (testAudioSilent() || !d->voice || text.trimmed().isEmpty())
         return;
     const std::wstring w = text.toStdWString();
     // Asincrono e in coda: SAPI parla da un suo thread.
@@ -185,7 +186,7 @@ void VoiceAnnouncer::setVolume(int volume) { d->volume = qBound(0, volume, 100);
 
 void VoiceAnnouncer::say(const QString& text)
 {
-    if (d->program.isEmpty() || text.trimmed().isEmpty())
+    if (testAudioSilent() || d->program.isEmpty() || text.trimmed().isEmpty())
         return;
     d->queue << text;
     if (d->process)

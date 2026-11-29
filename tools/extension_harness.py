@@ -6,6 +6,7 @@ import os
 import pathlib
 import re
 import signal
+import stat
 import subprocess
 import sys
 import tempfile
@@ -48,10 +49,11 @@ def validate_manifest(value):
     return value
 
 
-def load_manifest(path):
+def load_manifest(path, raw=None):
     path = pathlib.Path(path)
-    with path.open("rb") as f:
-        raw = f.read(MAX_MANIFEST + 1)
+    if raw is None:
+        with path.open("rb") as f:
+            raw = f.read(MAX_MANIFEST + 1)
     if len(raw) > MAX_MANIFEST:
         raise ValueError("manifest is too large")
     def unique_object(pairs):
@@ -100,9 +102,20 @@ def supported_scope(manifest):
     raise ValueError("the harness requires one supported example capability")
 
 
-def run_extension(manifest_path, token, port, timeout, state_path=None, accept_gap=False):
+def _snapshot_intact(path, expected):
+    try:
+        fd = os.open(path, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0))
+        with os.fdopen(fd, "rb") as source:
+            return stat.S_ISREG(os.fstat(source.fileno()).st_mode) and source.read(len(expected) + 1) == expected
+    except OSError:
+        return False
+
+
+def run_extension(manifest_path, token, port, timeout, state_path=None, accept_gap=False, expected_manifest=None, source_files=None):
     manifest_path = pathlib.Path(manifest_path).resolve(strict=True)
     manifest = load_manifest(manifest_path)
+    if expected_manifest is not None and manifest != expected_manifest:
+        raise ValueError("extension manifest changed before execution")
     expected_scope = supported_scope(manifest)
     if accept_gap and expected_scope != "event_counts":
         raise ValueError("gap recovery requires an event extension")
@@ -112,6 +125,15 @@ def run_extension(manifest_path, token, port, timeout, state_path=None, accept_g
     env["DECODXLOG_READ_TOKEN"] = token
     entry = manifest_path.parent / manifest["entrypoint"]
     with tempfile.TemporaryDirectory(prefix="decodxlog-extension-check-") as directory:
+        if source_files is not None:
+            names = [manifest["entrypoint"]] + manifest.get("dependencies", [])
+            if set(source_files) != set(names) or any(not isinstance(data, bytes) for data in source_files.values()):
+                raise ValueError("invalid extension source snapshot")
+            source_dir = pathlib.Path(directory) / "source"
+            source_dir.mkdir(mode=0o700)
+            for name, data in source_files.items():
+                (source_dir / name).write_bytes(data)
+            entry = source_dir / manifest["entrypoint"]
         stdout = pathlib.Path(directory) / "stdout"
         stderr = pathlib.Path(directory) / "stderr"
         with stdout.open("w+b") as out, stderr.open("w+b") as err:
@@ -165,6 +187,9 @@ def run_extension(manifest_path, token, port, timeout, state_path=None, accept_g
                 if expected_scope == "event_counts" and err.read(MAX_OUTPUT + 1).replace(b"\r\n", b"\n") == b"Event counter unavailable: EventGap\n":
                     raise ExtensionEventGap("event history was pruned")
                 raise ValueError("extension failed")
+            if source_files is not None and any(not _snapshot_intact(source_dir / name, data)
+                                                for name, data in source_files.items()):
+                raise ValueError("extension source snapshot changed during execution")
             out.seek(0)
             raw_output = out.read(MAX_OUTPUT + 1)
             if token.encode("utf-8") in raw_output:

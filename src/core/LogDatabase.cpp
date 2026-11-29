@@ -16,6 +16,7 @@
 #include <QDataStream>
 #include <QLockFile>
 #include <QSaveFile>
+#include <QScopeGuard>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -599,6 +600,22 @@ bool LogDatabase::migrate()
               QStringLiteral("CREATE TRIGGER IF NOT EXISTS extension_qso_event_retention AFTER INSERT ON extension_qso_event BEGIN "
               "UPDATE extension_qso_event_state SET high_watermark=NEW.sequence, pruned_through=max(pruned_through,coalesce((SELECT max(sequence) FROM extension_qso_event WHERE sequence<=NEW.sequence-100000),0)) WHERE id=1; "
               "DELETE FROM extension_qso_event WHERE sequence<=NEW.sequence-100000; END")}, nullptr},
+        {37, {QStringLiteral("CREATE TABLE IF NOT EXISTS api_postcommit_pending ("
+              "key TEXT PRIMARY KEY, dispatch_token BLOB NOT NULL, qso_json TEXT NOT NULL, created_at TEXT NOT NULL)")}, nullptr},
+        {38, {QStringLiteral("INSERT OR IGNORE INTO operator_profile(callsign,display_name,updated_at) "
+                             "SELECT DISTINCT operator,operator,strftime('%Y-%m-%dT%H:%M:%SZ','now') FROM station_profile WHERE IFNULL(operator,'') <> ''"),
+              QStringLiteral("INSERT OR IGNORE INTO operating_location(location_key,label,gridsquare,dxcc,updated_at) "
+                             "SELECT DISTINCT operating_location,operating_location,my_gridsquare,my_dxcc,strftime('%Y-%m-%dT%H:%M:%SZ','now') "
+                             "FROM station_profile WHERE IFNULL(operating_location,'') <> ''"),
+              QStringLiteral("INSERT OR IGNORE INTO dxcc_entity(id,name,updated_at) "
+                             "SELECT DISTINCT my_dxcc,'',strftime('%Y-%m-%dT%H:%M:%SZ','now') FROM station_profile WHERE IFNULL(my_dxcc,0) > 0"),
+              QStringLiteral("UPDATE station_profile SET "
+                             "operator_profile_id=(SELECT id FROM operator_profile WHERE callsign=station_profile.operator), "
+                             "operating_location_id=(SELECT id FROM operating_location WHERE location_key=station_profile.operating_location), "
+                             "dxcc_entity_id=(SELECT id FROM dxcc_entity WHERE id=station_profile.my_dxcc) "
+                             "WHERE operator_profile_id IS NOT (SELECT id FROM operator_profile WHERE callsign=station_profile.operator) "
+                             "OR operating_location_id IS NOT (SELECT id FROM operating_location WHERE location_key=station_profile.operating_location) "
+                             "OR dxcc_entity_id IS NOT (SELECT id FROM dxcc_entity WHERE id=station_profile.my_dxcc)")}, nullptr},
     };
     for (const Step& step : steps) {
         if (version >= step.to)
@@ -751,7 +768,7 @@ std::optional<ApiIdempotencyRecord> LogDatabase::apiIdempotency(const QString& k
         return std::nullopt;
     }
     QSqlQuery cleanup(connection());
-    cleanup.prepare(QStringLiteral("DELETE FROM api_idempotency WHERE status > 0 AND created_at < ?"));
+    cleanup.prepare(QStringLiteral("DELETE FROM api_idempotency WHERE status > 0 AND created_at < ? AND NOT EXISTS (SELECT 1 FROM api_postcommit_pending p WHERE p.key=api_idempotency.key)"));
     cleanup.addBindValue(QDateTime::currentDateTimeUtc().addDays(-30).toString(Qt::ISODate));
     if (!cleanup.exec()) {
         if (error) *error = cleanup.lastError().text().isEmpty() ? QStringLiteral("idempotency cleanup failed") : cleanup.lastError().text();
@@ -859,6 +876,94 @@ QVariantMap LogDatabase::unresolvedApiRequests(const QString& after) const
     result[QStringLiteral("rows")]=rows; return result;
 }
 
+QVariantMap LogDatabase::pendingApiDispatches(const QString& after) const
+{
+    QVariantMap result{{QStringLiteral("rows"),QVariantList{}},{QStringLiteral("hasMore"),false}};
+    bool ok=after.isEmpty(); const qint64 cursor=after.isEmpty() ? 0 : after.toLongLong(&ok);
+    if (!isOpen() || !ok || cursor<0) { result[QStringLiteral("error")]=QStringLiteral("Log unavailable or invalid cursor"); return result; }
+    QSqlQuery q(connection()); q.setForwardOnly(true);
+    q.prepare(QStringLiteral("SELECT rowid,key,created_at,qso_json,dispatch_token FROM api_postcommit_pending WHERE rowid>? ORDER BY rowid LIMIT 51"));
+    q.addBindValue(cursor);
+    if (!q.exec()) { result[QStringLiteral("error")]=QStringLiteral("Cannot read pending API dispatches"); return result; }
+    QVariantList rows;
+    while (q.next()) {
+        if (rows.size()==50) { result[QStringLiteral("hasMore")]=true; break; }
+        QJsonParseError error; const auto document=QJsonDocument::fromJson(q.value(3).toString().toUtf8(),&error);
+        if (error.error!=QJsonParseError::NoError || !document.isArray() || document.array().isEmpty()) {
+            result[QStringLiteral("error")]=QStringLiteral("Invalid pending API dispatch record"); return result;
+        }
+        const auto contacts=document.array(); QVariantList ids;
+        for (qsizetype i=0; i<qMin(qsizetype(10),contacts.size()); ++i) {
+            const auto item=contacts.at(i).toObject(); bool idOk=false;
+            const qint64 id=item.value(QStringLiteral("id")).toString().toLongLong(&idOk);
+            if (!idOk || id<=0 || item.value(QStringLiteral("uuid")).toString().isEmpty()) {
+                result[QStringLiteral("error")]=QStringLiteral("Invalid pending API dispatch record"); return result;
+            }
+            QVariantMap contact{{QStringLiteral("id"),QString::number(id)},{QStringLiteral("uuid"),item.value(QStringLiteral("uuid")).toString()},
+                                {QStringLiteral("revision"),item.value(QStringLiteral("revision")).toInt()}};
+            QSqlQuery current(connection());
+            current.prepare(QStringLiteral("SELECT call,qso_datetime_on,band,mode,revision,deleted FROM qso WHERE id=? AND uuid=?"));
+            current.addBindValue(id); current.addBindValue(item.value(QStringLiteral("uuid")).toString());
+            if (!current.exec()) { result[QStringLiteral("error")]=QStringLiteral("Cannot read pending contact details"); return result; }
+            if (current.next()) {
+                contact[QStringLiteral("call")]=current.value(0).toString().left(32);
+                contact[QStringLiteral("dateTime")]=current.value(1).toString().left(32);
+                contact[QStringLiteral("band")]=current.value(2).toString().left(16);
+                contact[QStringLiteral("mode")]=current.value(3).toString().left(32);
+                contact[QStringLiteral("currentRevision")]=current.value(4).toInt();
+                contact[QStringLiteral("state")]=current.value(5).toBool() ? QStringLiteral("deleted")
+                    : current.value(4).toInt()!=item.value(QStringLiteral("revision")).toInt() ? QStringLiteral("changed") : QStringLiteral("current");
+            } else {
+                if (current.lastError().isValid()) { result[QStringLiteral("error")]=QStringLiteral("Cannot read pending contact details"); return result; }
+                contact[QStringLiteral("state")]=QStringLiteral("missing");
+            }
+            ids << contact;
+        }
+        const QString token=contacts.size()<=10 && !q.value(4).toByteArray().isEmpty()
+            ? apiReviewToken(q.value(1).toString(),q.value(2).toString(),{}, {},q.value(3).toByteArray(),q.value(4).toByteArray()) : QString();
+        rows << QVariantMap{{QStringLiteral("fingerprint"),QString::fromLatin1(QCryptographicHash::hash(q.value(1).toString().toUtf8(),QCryptographicHash::Sha256).toHex())},
+            {QStringLiteral("rowId"),QString::number(q.value(0).toLongLong())},{QStringLiteral("reviewToken"),token},
+            {QStringLiteral("recordedAt"),q.value(2).toString()},{QStringLiteral("contacts"),ids},
+            {QStringLiteral("contactCount"),contacts.size()},{QStringLiteral("truncated"),contacts.size()>10}};
+        result[QStringLiteral("nextCursor")]=QString::number(q.value(0).toLongLong());
+    }
+    if (q.lastError().isValid()) { result[QStringLiteral("error")]=QStringLiteral("Cannot read pending API dispatches"); return result; }
+    result[QStringLiteral("rows")]=rows; return result;
+}
+
+bool LogDatabase::acknowledgeApiDispatch(const QString& rowId, const QString& reviewToken, QString* error)
+{
+    const auto fail=[&](const QString& message) { if (error) *error=message; return false; };
+    if (error) error->clear();
+    bool ok=false; const qint64 id=rowId.toLongLong(&ok);
+    if (!isOpen() || !ok || id<=0 || reviewToken.size()!=64 || !fileIdentityMatchesOpen()) return fail(QStringLiteral("Cannot verify log or record"));
+    QSqlDatabase db=connection(); QSqlQuery lookup(db);
+    lookup.prepare(QStringLiteral("SELECT key FROM api_postcommit_pending WHERE rowid=?")); lookup.addBindValue(id);
+    if (!lookup.exec() || !lookup.next()) return fail(QStringLiteral("Notification no longer pending"));
+    const QString key=lookup.value(0).toString(); lookup.finish();
+    const QString path=apiIdempotencyLockPath(key);
+    if (path.isEmpty()) return fail(QStringLiteral("Cannot lock request"));
+    QLockFile lock(path); lock.setStaleLockTime(0);
+    if (!lock.tryLock(0)) return fail(QStringLiteral("Request is in use"));
+    QSqlQuery begin(db); if (!begin.exec(QStringLiteral("BEGIN IMMEDIATE"))) return fail(QStringLiteral("Cannot start review"));
+    QSqlQuery check(db); check.prepare(QStringLiteral("SELECT key,created_at,qso_json,dispatch_token FROM api_postcommit_pending WHERE rowid=?")); check.addBindValue(id);
+    if (!fileIdentityMatchesOpen() || !check.exec() || !check.next() || check.value(0).toString()!=key ||
+        check.value(3).toByteArray().isEmpty() || apiReviewToken(key,check.value(1).toString(),{}, {},check.value(2).toByteArray(),check.value(3).toByteArray())!=reviewToken) {
+        db.rollback(); return fail(QStringLiteral("Notification changed; reload"));
+    }
+    QJsonParseError parseError; const auto json=QJsonDocument::fromJson(check.value(2).toByteArray(),&parseError);
+    if (parseError.error!=QJsonParseError::NoError || !json.isArray() || json.array().isEmpty() || json.array().size()>10) {
+        db.rollback(); return fail(QStringLiteral("Notification details incomplete"));
+    }
+    check.finish(); QSqlQuery update(db);
+    update.prepare(QStringLiteral("UPDATE api_idempotency SET created_at=? WHERE key=? AND status>0"));
+    update.addBindValue(QDateTime::currentDateTimeUtc().toString(Qt::ISODate)); update.addBindValue(key);
+    if (!update.exec() || update.numRowsAffected()!=1) { db.rollback(); return fail(QStringLiteral("Completed request unavailable")); }
+    QSqlQuery remove(db); remove.prepare(QStringLiteral("DELETE FROM api_postcommit_pending WHERE rowid=? AND key=?")); remove.addBindValue(id); remove.addBindValue(key);
+    if (!remove.exec() || remove.numRowsAffected()!=1 || !db.commit()) { db.rollback(); return fail(QStringLiteral("Cannot save review")); }
+    return true;
+}
+
 bool LogDatabase::markApiRequestReviewed(const QString& rowId, const QString& reviewToken, QString* error)
 {
     const auto fail=[&](const QString& message) { if (error) *error=message; return false; };
@@ -930,6 +1035,43 @@ bool LogDatabase::finishApiIdempotency(const QString& key, const QByteArray& own
     q.addBindValue(result.createdAt.isEmpty() ? QDateTime::currentDateTimeUtc().toString(Qt::ISODate) : result.createdAt);
     q.addBindValue(key); q.addBindValue(owner); q.addBindValue(result.requestBody); q.addBindValue(*result.requestFormat); q.addBindValue(*result.requestApp);
     return q.exec() && q.numRowsAffected() == 1;
+}
+
+bool LogDatabase::stageApiPostCommit(const QString& key, const QByteArray& token, const QList<qint64>& ids)
+{
+    if (!isOpen() || key.isEmpty() || token.isEmpty() || ids.isEmpty()) return false;
+    QJsonArray contacts;
+    for (qint64 id : ids) {
+        QSqlQuery q(connection()); q.prepare(QStringLiteral("SELECT uuid,revision FROM qso WHERE id=? AND deleted=0")); q.addBindValue(id);
+        if (id<=0 || !q.exec() || !q.next() || q.value(0).toString().isEmpty()) return false;
+        contacts.append(QJsonObject{{QStringLiteral("id"),QString::number(id)}, {QStringLiteral("uuid"),q.value(0).toString()}, {QStringLiteral("revision"),q.value(1).toInt()}});
+    }
+    QSqlQuery q(connection());
+    q.prepare(QStringLiteral("INSERT INTO api_postcommit_pending(key,dispatch_token,qso_json,created_at) VALUES(?,?,?,?)"));
+    q.addBindValue(key); q.addBindValue(token); q.addBindValue(QString::fromUtf8(QJsonDocument(contacts).toJson(QJsonDocument::Compact)));
+    q.addBindValue(QDateTime::currentDateTimeUtc().toString(Qt::ISODateWithMs));
+    return q.exec() && q.numRowsAffected()==1;
+}
+
+int LogDatabase::apiPostCommitPendingCount(const QString& key, QString* error) const
+{
+    if (error) error->clear();
+    if (!isOpen() || key.isEmpty()) { if (error) *error=QStringLiteral("post-commit journal unavailable"); return -1; }
+    QSqlQuery q(connection()); q.prepare(QStringLiteral("SELECT qso_json FROM api_postcommit_pending WHERE key=?")); q.addBindValue(key);
+    if (!q.exec()) { if (error) *error=QStringLiteral("post-commit journal unavailable"); return -1; }
+    if (!q.next()) { if (q.lastError().isValid()) { if (error) *error=QStringLiteral("post-commit journal unavailable"); return -1; } return 0; }
+    QJsonParseError parseError; const auto json=QJsonDocument::fromJson(q.value(0).toString().toUtf8(),&parseError);
+    if (parseError.error!=QJsonParseError::NoError || !json.isArray() || json.array().isEmpty()) {
+        if (error) *error=QStringLiteral("post-commit journal invalid"); return -1;
+    }
+    return json.array().size();
+}
+
+bool LogDatabase::clearApiPostCommit(const QString& key, const QByteArray& token)
+{
+    if (!isOpen() || key.isEmpty() || token.isEmpty()) return false;
+    QSqlQuery q(connection()); q.prepare(QStringLiteral("DELETE FROM api_postcommit_pending WHERE key=? AND dispatch_token=?"));
+    q.addBindValue(key); q.addBindValue(token); return q.exec() && q.numRowsAffected()==1;
 }
 
 bool LogDatabase::saveApiIdempotency(const QString& key, const ApiIdempotencyRecord& record)
@@ -2903,8 +3045,29 @@ QList<HistoryEntry> LogDatabase::history(qint64 id) const
 InsertResult LogDatabase::restoreRevision(qint64 id, qint64 historyId)
 {
     for (const HistoryEntry& e : history(id)) {
-        if (e.id == historyId)
-            return updateQso(id, e.record, -1, QStringLiteral("edit"));
+        if (e.id != historyId) continue;
+        QSqlQuery transaction(connection());
+        InsertResult result;
+        if (!transaction.exec(QStringLiteral("SAVEPOINT decolog_restore_revision"))) {
+            result.message = transaction.lastError().text(); return result;
+        }
+        const auto rollback = [&] {
+            QSqlQuery q(connection()); q.exec(QStringLiteral("ROLLBACK TO SAVEPOINT decolog_restore_revision"));
+            q.exec(QStringLiteral("RELEASE SAVEPOINT decolog_restore_revision"));
+        };
+        result = updateQso(id, e.record, -1, QStringLiteral("edit"));
+        if (result.status != InsertResult::Status::Inserted) { rollback(); return result; }
+        QSqlQuery restore(connection());
+        restore.prepare(QStringLiteral("UPDATE qso SET deleted = 0 WHERE id = ?")); restore.addBindValue(id);
+        if (!restore.exec() || restore.numRowsAffected() != 1) {
+            result.status = InsertResult::Status::Error;
+            result.message = restore.lastError().text(); rollback(); return result;
+        }
+        if (!transaction.exec(QStringLiteral("RELEASE SAVEPOINT decolog_restore_revision"))) {
+            result.status = InsertResult::Status::Error;
+            result.message = transaction.lastError().text(); rollback();
+        }
+        return result;
     }
     InsertResult r;
     r.message = QStringLiteral("revision not found");
@@ -4796,6 +4959,22 @@ bool LogDatabase::markSynced(qint64 id, int revision)
     return q.exec();
 }
 
+bool LogDatabase::acknowledgeCloudPush(const LogSessionToken& token, qint64 id, const QString& uuid, int sentRevision,
+                                       int serverRevision, const QString& duplicateUuid, const QVariantMap& sentRecord)
+{
+    if (id<=0 || uuid.isEmpty() || sentRevision<=0 || sentRecord.isEmpty() || !matchesSessionToken(token)) return false;
+    QSqlDatabase db=connection(); QSqlQuery begin(db);
+    if (!begin.exec(QStringLiteral("BEGIN IMMEDIATE"))) return false;
+    const auto current=meta(id);
+    if (!matchesSessionToken(token) || !current || current->uuid!=uuid || current->revision!=sentRevision ||
+        syncRecord(id)!=sentRecord) {
+        db.rollback(); return false;
+    }
+    const bool ok=duplicateUuid.isEmpty() ? markSynced(id,serverRevision) : adoptUuid(id,duplicateUuid);
+    if (!ok || !matchesSessionToken(token) || !db.commit()) { db.rollback(); return false; }
+    return true;
+}
+
 bool LogDatabase::adoptUuid(qint64 id, const QString& serverUuid)
 {
     if (serverUuid.isEmpty())
@@ -4806,7 +4985,7 @@ bool LogDatabase::adoptUuid(qint64 id, const QString& serverUuid)
     if (existing > 0) {
         // Quel collegamento e' gia' qui sotto l'uuid del server: questo e' un
         // doppione locale, e si toglie di mezzo com'e' d'uso, in morbido.
-        softDeleteQso(id);
+        if (!softDeleteQso(id)) return false;
         QSqlQuery q(connection());
         q.prepare(QStringLiteral("UPDATE qso SET dirty = 0 WHERE id = ?"));
         q.addBindValue(id);
@@ -4824,6 +5003,19 @@ LogDatabase::RemoteResult LogDatabase::applyRemote(const QVariantMap& remote)
     const QString uuid = remote.value(QStringLiteral("uuid")).toString();
     if (uuid.isEmpty())
         return RemoteResult::Failed;
+    QSqlQuery transaction(connection());
+    if (!transaction.exec(QStringLiteral("SAVEPOINT cloud_apply_qso"))) {
+        m_lastError = transaction.lastError().text();
+        return RemoteResult::Failed;
+    }
+    bool committed = false;
+    const auto cleanup = qScopeGuard([&] {
+        if (!committed) {
+            QSqlQuery rollback(connection());
+            rollback.exec(QStringLiteral("ROLLBACK TO SAVEPOINT cloud_apply_qso"));
+            rollback.exec(QStringLiteral("RELEASE SAVEPOINT cloud_apply_qso"));
+        }
+    });
     const int revision = remote.value(QStringLiteral("revision")).toInt();
     const bool deleted = remote.value(QStringLiteral("deleted")).toBool();
 
@@ -4836,6 +5028,8 @@ LogDatabase::RemoteResult LogDatabase::applyRemote(const QVariantMap& remote)
 
     if (id > 0) {
         const auto m = meta(id);
+        if (m && deleted && !m->deleted && m->dirty && revision >= m->revision)
+            return RemoteResult::Conflict;
         if (m && m->revision > revision) {
             // Qui c'e' gia' qualcosa di piu' nuovo: resta, e ripartira' in coda.
             return RemoteResult::Skipped;
@@ -4852,9 +5046,8 @@ LogDatabase::RemoteResult LogDatabase::applyRemote(const QVariantMap& remote)
             return RemoteResult::Skipped;
         }
         if (deleted) {
-            if (m && m->deleted)
-                return RemoteResult::Skipped;
-            softDeleteQso(id);
+            if ((!m || !m->deleted) && !softDeleteQso(id))
+                return RemoteResult::Failed;
         } else {
             InsertResult updated = updateQso(id, record, -1, QStringLiteral("cloud"));
             if (updated.status != InsertResult::Status::Inserted)
@@ -4878,16 +5071,41 @@ LogDatabase::RemoteResult LogDatabase::applyRemote(const QVariantMap& remote)
     // Quello che arriva dal Cloud non torna in coda, e porta con se' la sua
     // revisione: e' gia' quella del server.
     QSqlQuery q(connection());
-    q.prepare(QStringLiteral("UPDATE qso SET uuid = ?, revision = ?, dirty = 0 WHERE id = ?"));
+    q.prepare(QStringLiteral("UPDATE qso SET uuid = ?, revision = ?, dirty = 0, deleted = ? WHERE id = ?"));
     q.addBindValue(uuid);
     q.addBindValue(revision > 0 ? revision : 1);
+    q.addBindValue(deleted ? 1 : 0);
     q.addBindValue(id);
     if (!q.exec()) {
         m_lastError = q.lastError().text();
         return RemoteResult::Failed;
     }
+    if (!transaction.exec(QStringLiteral("RELEASE SAVEPOINT cloud_apply_qso"))) {
+        m_lastError = transaction.lastError().text();
+        return RemoteResult::Failed;
+    }
+    committed = true;
     return deleted ? RemoteResult::Deleted
                    : (id > 0 ? RemoteResult::Updated : RemoteResult::Inserted);
+}
+
+bool LogDatabase::resolveCloudDeletion(const LogSessionToken& token, qint64 id, const QString& uuid,
+                                       int localRevision, int remoteRevision, const QVariantMap& expected, bool keepLocal)
+{
+    if (id <= 0 || uuid.isEmpty() || localRevision <= 0 || remoteRevision < localRevision
+        || remoteRevision >= std::numeric_limits<int>::max() || expected.isEmpty() || !matchesSessionToken(token)) return false;
+    QSqlDatabase db = connection(); QSqlQuery transaction(db);
+    if (!transaction.exec(QStringLiteral("BEGIN IMMEDIATE"))) return false;
+    const auto current = meta(id);
+    if (!matchesSessionToken(token) || !current || current->uuid != uuid || current->revision != localRevision
+        || current->deleted || !current->dirty || syncRecord(id) != expected) { db.rollback(); return false; }
+    if (!keepLocal && !softDeleteQso(id)) { db.rollback(); return false; }
+    QSqlQuery q(db);
+    q.prepare(QStringLiteral("UPDATE qso SET revision = ?, dirty = ? WHERE id = ? AND uuid = ?"));
+    q.addBindValue(keepLocal ? remoteRevision + 1 : remoteRevision); q.addBindValue(keepLocal ? 1 : 0);
+    q.addBindValue(id); q.addBindValue(uuid);
+    if (!q.exec() || q.numRowsAffected() != 1 || !matchesSessionToken(token) || !db.commit()) { db.rollback(); return false; }
+    return true;
 }
 
 QList<QVariantMap> LogDatabase::dirtyProfiles() const
@@ -4913,6 +5131,10 @@ QList<QVariantMap> LogDatabase::dirtyProfiles() const
                 {QStringLiteral("myAntenna"), p.myAntenna},
                 {QStringLiteral("defaultTxPwr"), p.defaultTxPwr},
                 {QStringLiteral("lotwStationLocation"), p.lotwStationLocation},
+                {QStringLiteral("awardAccount"), p.awardAccount},
+                {QStringLiteral("operatingLocation"), p.operatingLocation},
+                {QStringLiteral("validFrom"), p.validFrom},
+                {QStringLiteral("validTo"), p.validTo},
                 {QStringLiteral("isDefault"), p.isDefault},
             }},
         };
@@ -4933,6 +5155,26 @@ bool LogDatabase::markProfileSynced(const QString& uuid, int revision)
     return q.exec();
 }
 
+bool LogDatabase::acknowledgeCloudProfile(const LogSessionToken& token, const QVariantMap& sent, int revision)
+{
+    const QString uuid = sent.value(QStringLiteral("key")).toString();
+    if (uuid.isEmpty() || revision <= 0 || !matchesSessionToken(token)) return false;
+    QSqlDatabase db = connection(); QSqlQuery begin(db);
+    if (!begin.exec(QStringLiteral("BEGIN IMMEDIATE"))) return false;
+    bool same = false;
+    for (const auto& profile : dirtyProfiles()) {
+        if (profile.value(QStringLiteral("key")).toString() == uuid) {
+            same = profile == sent;
+            break;
+        }
+    }
+    if (!same || !matchesSessionToken(token) || !markProfileSynced(uuid, revision)
+        || !matchesSessionToken(token) || !db.commit()) {
+        db.rollback(); return false;
+    }
+    return true;
+}
+
 LogDatabase::RemoteResult LogDatabase::applyRemoteProfile(const QVariantMap& document)
 {
     const QString uuid = document.value(QStringLiteral("key")).toString();
@@ -4945,7 +5187,8 @@ LogDatabase::RemoteResult LogDatabase::applyRemoteProfile(const QVariantMap& doc
     QSqlQuery find(connection());
     find.prepare(QStringLiteral("SELECT id, revision, dirty FROM station_profile WHERE uuid = ?"));
     find.addBindValue(uuid);
-    const bool exists = find.exec() && find.next();
+    if (!find.exec()) { m_lastError = find.lastError().text(); return RemoteResult::Failed; }
+    const bool exists = find.next();
     const qint64 id = exists ? find.value(0).toLongLong() : 0;
     const int localRevision = exists ? find.value(1).toInt() : 0;
     const bool localDirty = exists && find.value(2).toInt() != 0;
@@ -4959,19 +5202,32 @@ LogDatabase::RemoteResult LogDatabase::applyRemoteProfile(const QVariantMap& doc
             return RemoteResult::Skipped;   // c'e' una modifica locale da mandare
     }
 
+    QSqlQuery transaction(connection());
+    if (!transaction.exec(QStringLiteral("SAVEPOINT cloud_apply_profile"))) {
+        m_lastError = transaction.lastError().text(); return RemoteResult::Failed;
+    }
+    bool committed = false;
+    const auto cleanup = qScopeGuard([&] {
+        if (!committed) {
+            QSqlQuery rollback(connection());
+            rollback.exec(QStringLiteral("ROLLBACK TO SAVEPOINT cloud_apply_profile"));
+            rollback.exec(QStringLiteral("RELEASE SAVEPOINT cloud_apply_profile"));
+        }
+    });
     QSqlQuery q(connection());
     if (exists) {
         q.prepare(QStringLiteral(
             "UPDATE station_profile SET name = ?, station_callsign = ?, operator = ?, my_gridsquare = ?, "
             "my_cq_zone = ?, my_itu_zone = ?, my_dxcc = ?, my_rig = ?, my_antenna = ?, default_tx_pwr = ?, "
-            "lotw_station_loc = ?, is_default = ?, updated_at = ?, revision = ?, deleted = ?, dirty = 0 "
+            "lotw_station_loc = ?, award_account = ?, operating_location = ?, valid_from = ?, valid_to = ?, "
+            "is_default = ?, updated_at = ?, revision = ?, deleted = ?, dirty = 0 "
             "WHERE uuid = ?"));
     } else {
         q.prepare(QStringLiteral(
             "INSERT INTO station_profile (name, station_callsign, operator, my_gridsquare, my_cq_zone, "
-            "my_itu_zone, my_dxcc, my_rig, my_antenna, default_tx_pwr, lotw_station_loc, is_default, "
-            "updated_at, revision, deleted, dirty, uuid) "
-            "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?)"));
+            "my_itu_zone, my_dxcc, my_rig, my_antenna, default_tx_pwr, lotw_station_loc, award_account, "
+            "operating_location, valid_from, valid_to, is_default, updated_at, revision, deleted, dirty, uuid) "
+            "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?)"));
     }
     auto text = [&data](const char* key) {
         const QString value = data.value(QLatin1String(key)).toString().trimmed();
@@ -4983,7 +5239,8 @@ LogDatabase::RemoteResult LogDatabase::applyRemoteProfile(const QVariantMap& doc
     };
     q.addBindValue(data.value(QStringLiteral("name")).toString());
     q.addBindValue(data.value(QStringLiteral("stationCallsign")).toString().toUpper());
-    q.addBindValue(text("operatorCall"));
+    const QString operatorCall = data.value(QStringLiteral("operatorCall")).toString().trimmed().toUpper();
+    q.addBindValue(operatorCall.isEmpty() ? QVariant() : QVariant(operatorCall));
     q.addBindValue(text("myGridsquare"));
     q.addBindValue(number("myCqZone"));
     q.addBindValue(number("myItuZone"));
@@ -4993,6 +5250,15 @@ LogDatabase::RemoteResult LogDatabase::applyRemoteProfile(const QVariantMap& doc
     const double power = data.value(QStringLiteral("defaultTxPwr")).toDouble();
     q.addBindValue(power > 0 ? QVariant(power) : QVariant());
     q.addBindValue(text("lotwStationLocation"));
+    const auto existing = exists ? stationProfile(id) : std::optional<StationProfile>{};
+    const auto compatibleText = [&](const char* key, const QString& oldValue) -> QVariant {
+        if (data.contains(QLatin1String(key))) return text(key);
+        return oldValue.isEmpty() ? QVariant() : QVariant(oldValue);
+    };
+    q.addBindValue(compatibleText("awardAccount", existing ? existing->awardAccount : QString()));
+    q.addBindValue(compatibleText("operatingLocation", existing ? existing->operatingLocation : QString()));
+    q.addBindValue(compatibleText("validFrom", existing ? existing->validFrom : QString()));
+    q.addBindValue(compatibleText("validTo", existing ? existing->validTo : QString()));
     q.addBindValue(data.value(QStringLiteral("isDefault")).toBool() ? 1 : 0);
     q.addBindValue(nowIso());
     q.addBindValue(revision > 0 ? revision : 1);
@@ -5002,6 +5268,34 @@ LogDatabase::RemoteResult LogDatabase::applyRemoteProfile(const QVariantMap& doc
         m_lastError = q.lastError().text();
         return RemoteResult::Failed;
     }
+    const QStringList normalizeStatements{
+        QStringLiteral("INSERT INTO operator_profile(callsign, display_name, updated_at) "
+                       "SELECT operator, operator, ? FROM station_profile WHERE uuid = ? AND operator IS NOT NULL AND operator <> '' "
+                       "ON CONFLICT(callsign) DO NOTHING"),
+        QStringLiteral("INSERT INTO operating_location(location_key, label, gridsquare, dxcc, updated_at) "
+                       "SELECT operating_location, operating_location, my_gridsquare, my_dxcc, ? FROM station_profile "
+                       "WHERE uuid = ? AND operating_location IS NOT NULL AND operating_location <> '' "
+                       "ON CONFLICT(location_key) DO NOTHING"),
+        QStringLiteral("INSERT INTO dxcc_entity(id, name, updated_at) "
+                       "SELECT my_dxcc, '', ? FROM station_profile WHERE uuid = ? AND my_dxcc > 0 "
+                       "ON CONFLICT(id) DO NOTHING")
+    };
+    for (const QString& sql : normalizeStatements) {
+        QSqlQuery normalized(connection()); normalized.prepare(sql);
+        normalized.addBindValue(nowIso()); normalized.addBindValue(uuid);
+        if (!normalized.exec()) { m_lastError = normalized.lastError().text(); return RemoteResult::Failed; }
+    }
+    QSqlQuery links(connection());
+    links.prepare(QStringLiteral("UPDATE station_profile SET "
+        "operator_profile_id = (SELECT id FROM operator_profile WHERE callsign = station_profile.operator), "
+        "operating_location_id = (SELECT id FROM operating_location WHERE location_key = station_profile.operating_location), "
+        "dxcc_entity_id = (SELECT id FROM dxcc_entity WHERE id = station_profile.my_dxcc) WHERE uuid = ?"));
+    links.addBindValue(uuid);
+    if (!links.exec()) { m_lastError = links.lastError().text(); return RemoteResult::Failed; }
+    if (!transaction.exec(QStringLiteral("RELEASE SAVEPOINT cloud_apply_profile"))) {
+        m_lastError = transaction.lastError().text(); return RemoteResult::Failed;
+    }
+    committed = true;
     if (deleted)
         return RemoteResult::Deleted;
     return exists && id > 0 ? RemoteResult::Updated : RemoteResult::Inserted;
@@ -5024,7 +5318,7 @@ QVariantMap LogDatabase::syncState(const QString& account) const
     };
 }
 
-void LogDatabase::setSyncState(const QString& account, const QVariantMap& values)
+bool LogDatabase::setSyncState(const QString& account, const QVariantMap& values)
 {
     const QVariantMap before = syncState(account);
     auto pick = [&](const char* key) {
@@ -5047,8 +5341,11 @@ void LogDatabase::setSyncState(const QString& account, const QVariantMap& values
     q.addBindValue(pick("lastPush"));
     q.addBindValue(pick("lastPull"));
     q.addBindValue(pick("lastError"));
-    if (!q.exec())
+    if (!q.exec()) {
         m_lastError = q.lastError().text();
+        return false;
+    }
+    return true;
 }
 
 // ── QSL di carta ──────────────────────────────────────────────────────────────

@@ -1,4 +1,5 @@
 #include "app/ClusterController.h"
+#include "core/TestAudio.h"
 
 #include "core/Bands.h"
 #include "../StartupTrace.h"
@@ -103,6 +104,14 @@ ClusterController::ClusterController(Context context, QObject* parent)
     , m_ctx(std::move(context))
 {
     QSettings s;
+    const auto savedRoutes=QJsonDocument::fromJson(s.value(QStringLiteral("cluster/bandRadioRoutes")).toByteArray()).object().toVariantMap();
+    for (auto it=savedRoutes.cbegin();it!=savedRoutes.cend();++it)
+        if ((it.value().toInt()==1 || it.value().toInt()==2) && bands::all().contains(it.key())) m_bandRadioRoutes.insert(it.key(),it.value().toInt());
+    const auto savedRotors=QJsonDocument::fromJson(s.value(QStringLiteral("cluster/bandRotorRoutes")).toByteArray()).object().toVariantMap();
+    for (auto it=savedRotors.cbegin();it!=savedRotors.cend();++it)
+        if ((it.value().toInt()==1 || it.value().toInt()==2) && bands::all().contains(it.key())) m_bandRotorRoutes.insert(it.key(),it.value().toInt());
+    m_autoPointRotor=s.value(QStringLiteral("cluster/autoPointRotor"),false).toBool();
+    m_routeBandChanges=s.value(QStringLiteral("cluster/routeBandChanges"),false).toBool();
     m_filter = SpotFilter::fromMap(QJsonDocument::fromJson(s.value(QStringLiteral("cluster/filter")).toString().toUtf8())
                                        .object().toVariantMap());
     m_followBand = s.value(QStringLiteral("cluster/followDecodiumBand"), false).toBool();
@@ -763,6 +772,7 @@ void ClusterController::checkRules(const EnrichedSpot& e, bool isNew)
     const qint64 tRaised = clock.nsecsElapsed();
     if (trace && m_alertCount % 50 == 0)
         qWarning("ALERT %d: activity %.2f ms, alertRaised %.2f ms", m_alertCount, tActivity / 1e6, (tRaised - tActivity) / 1e6);
+    sound = sound && !testAudioSilent();
     if ((popup || sound) && !m_muted) {
         if (sound) {
             if (m_alertSound.source().isEmpty()) {
@@ -775,7 +785,7 @@ void ClusterController::checkRules(const EnrichedSpot& e, bool isNew)
     }
     if (speak && m_voiceEnabled && !m_muted) {
         clock.restart();
-        m_voice.say(announcement(e));
+        this->speak(e);
         if (trace && m_alertCount % 50 == 0)
             qWarning("ALERT voice %.2f ms", clock.nsecsElapsed() / 1e6);
     }
@@ -847,10 +857,12 @@ void ClusterController::tune(const QString& spotKey)
     const EnrichedSpot* e = m_model.find(spotKey);
     if (!e)
         return;
-    emit spotPicked(e->spot.dxCall, e->spot.band, e->spot.mode, e->spot.freqKhz);
-    emit spotAimed(e->spot.dxCall, e->hasPosition, e->lat, e->lon, e->azimuth);
-    if (m_ctx.lookup)
-        m_ctx.lookup(e->spot.dxCall);
+    const QString band=bands::fromMhz(e->spot.freqKhz/1000.0);
+    const int routed=m_bandRadioRoutes.value(band).toInt();
+    if (routed==1 || routed==2) { tuneOnRadio(spotKey,routed); return; }
+    ++m_routeRequest;
+    m_lastRoute=tr("Default radio / Decodium"); emit settingsChanged();
+    selectSpot(*e);
 
     // Per i modi digitali la frequenza dello spot non e' quella del VFO: il
     // quadrante sta sulla sotto-banda e il segnale e' un tono nell'audio. La
@@ -888,6 +900,11 @@ void ClusterController::tune(const QString& spotKey)
         });
     }
 
+    if ((toRadio || toDecodium) && m_autoPointRotor) {
+        const int rotor=m_bandRotorRoutes.value(bands::fromMhz(e->spot.freqKhz/1000.0)).toInt();
+        if (rotor==1 || rotor==2) pointSpotRotor(spotKey,rotor);
+    }
+
     if (!m_ctx.activity)
         return;
     const QString what = QStringLiteral("%1 %2 kHz %3")
@@ -905,16 +922,108 @@ void ClusterController::tune(const QString& spotKey)
                        QStringLiteral("warning"));
 }
 
+void ClusterController::setBandRadioRoute(const QString& band,int radio)
+{
+    if (!bands::all().contains(band) || radio<0 || radio>2) return;
+    if (radio==0) m_bandRadioRoutes.remove(band); else m_bandRadioRoutes.insert(band,radio);
+    QSettings().setValue(QStringLiteral("cluster/bandRadioRoutes"),QJsonDocument(QJsonObject::fromVariantMap(m_bandRadioRoutes)).toJson(QJsonDocument::Compact));
+    emit settingsChanged();
+}
+
+QVariantMap ClusterController::routeForSpot(const QString& spotKey) const
+{
+    const auto* e=m_model.find(spotKey); if (!e) return {};
+    const QString band=bands::fromMhz(e->spot.freqKhz/1000.0);
+    return {{QStringLiteral("band"),band},{QStringLiteral("radio"),m_bandRadioRoutes.value(band,0)},
+            {QStringLiteral("rotor"),m_bandRotorRoutes.value(band,0)},{QStringLiteral("automaticRotor"),m_autoPointRotor}};
+}
+
+void ClusterController::tuneOnRadio(const QString& spotKey,int radio)
+{
+    if (radio!=1 && radio!=2) return;
+    const EnrichedSpot* e=m_model.find(spotKey); if (!e) return;
+    const auto tuning=spots::tuningFor(e->spot.freqKhz,e->spot.mode);
+    requestRadioRoute(radio, tuning.dialKhz / 1000.0, e->spot.mode, spotKey);
+}
+
+void ClusterController::requestRadioRoute(int radio, double mhz, const QString& mode, const QString& spotKey)
+{
+    const quint64 request = ++m_routeRequest;
+    m_lastRoute = tr("Radio %1 · checking TX state").arg(radio);
+    emit settingsChanged();
+    auto finish = [this, request, radio, spotKey](const QString& failure) {
+        if (request != m_routeRequest)
+            return;
+        const bool sent = failure.isEmpty();
+        m_lastRoute = sent ? tr("Radio %1 · command sent").arg(radio)
+                           : tr("Radio %1 · command not sent").arg(radio) + QStringLiteral(" · ") + failure;
+        emit settingsChanged();
+        if (m_ctx.activity)
+            m_ctx.activity(QStringLiteral("CLUSTER"), m_lastRoute, sent ? QStringLiteral("info") : QStringLiteral("warning"));
+        if (sent && m_autoPointRotor && !spotKey.isEmpty()) {
+            const int rotor = routeForSpot(spotKey).value(QStringLiteral("rotor")).toInt();
+            if (rotor)
+                pointSpotRotor(spotKey, rotor);
+        }
+    };
+    if (m_ctx.tuneRadioDirect)
+        m_ctx.tuneRadioDirect(radio, mhz, mode, std::move(finish));
+    else
+        finish(tr("Radio unavailable"));
+}
+
+void ClusterController::setBandRotorRoute(const QString& band,int rotor)
+{
+    if (!bands::all().contains(band) || rotor<0 || rotor>2) return;
+    if (rotor==0) m_bandRotorRoutes.remove(band); else m_bandRotorRoutes.insert(band,rotor);
+    QSettings().setValue(QStringLiteral("cluster/bandRotorRoutes"),QJsonDocument(QJsonObject::fromVariantMap(m_bandRotorRoutes)).toJson(QJsonDocument::Compact));
+    emit settingsChanged();
+}
+void ClusterController::setRouteBandChanges(bool enabled)
+{
+    if (m_routeBandChanges==enabled) return;
+    m_routeBandChanges=enabled; QSettings().setValue(QStringLiteral("cluster/routeBandChanges"),enabled); emit settingsChanged();
+}
+int ClusterController::routeBandChange(double mhz,const QString& mode)
+{
+    if (!m_routeBandChanges || mhz<=0) return -1;
+    const int radio=m_bandRadioRoutes.value(bands::fromMhz(mhz),0).toInt();
+    if (radio!=1 && radio!=2) return -1;
+    requestRadioRoute(radio, mhz, mode);
+    return 1;
+}
+void ClusterController::setAutoPointRotor(bool enabled)
+{
+    if (m_autoPointRotor==enabled) return;
+    m_autoPointRotor=enabled; QSettings().setValue(QStringLiteral("cluster/autoPointRotor"),enabled); emit settingsChanged();
+}
+void ClusterController::pointSpotRotor(const QString& spotKey,int rotor)
+{
+    if (rotor!=1 && rotor!=2) return;
+    const EnrichedSpot* e=m_model.find(spotKey); if (!e) return;
+    const bool sent=e->hasPosition && e->azimuth>=0 && m_ctx.pointRotorDirect && m_ctx.pointRotorDirect(rotor,e->azimuth,bands::fromMhz(e->spot.freqKhz/1000.0),e->spot.dxCall);
+    m_lastRotorRoute=sent ? tr("Rotor %1 · command sent").arg(rotor) : tr("Rotor %1 unavailable or bearing unknown").arg(rotor);
+    emit settingsChanged();
+    if (m_ctx.activity) m_ctx.activity(QStringLiteral("CLUSTER"),m_lastRotorRoute,sent ? QStringLiteral("info") : QStringLiteral("warning"));
+}
+
+void ClusterController::selectSpot(const EnrichedSpot& e)
+{
+    const QString band = bands::fromMhz(e.spot.freqKhz / 1000.0);
+    // Install the spot context before entry panels echo this callsign into a lookup.
+    emit spotAimed(e.spot.dxCall, e.hasPosition, e.lat, e.lon, e.azimuth, band);
+    if (m_ctx.lookup)
+        m_ctx.lookup(e.spot.dxCall, band);
+    emit spotPicked(e.spot.dxCall, e.spot.band, e.spot.mode, e.spot.freqKhz);
+}
+
 void ClusterController::lookupSpot(const QString& spotKey)
 {
     decolog::StartupSpan trace("ClusterController::lookupSpot");
     const EnrichedSpot* e = m_model.find(spotKey);
     if (!e)
         return;
-    emit spotPicked(e->spot.dxCall, e->spot.band, e->spot.mode, e->spot.freqKhz);
-    emit spotAimed(e->spot.dxCall, e->hasPosition, e->lat, e->lon, e->azimuth);
-    if (m_ctx.lookup)
-        m_ctx.lookup(e->spot.dxCall);
+    selectSpot(*e);
 }
 
 QVariantList ClusterController::mapSpots() const
@@ -1318,6 +1427,26 @@ void ClusterController::setVoiceCooldownMinutes(int minutes)
     emit settingsChanged();
 }
 
+void ClusterController::setMuted(bool muted)
+{
+    m_muted = muted;
+    if (muted) {
+        m_voice.stop();
+        if (m_alertSound.isPlaying())
+            m_alertSound.stop();
+    }
+}
+
+void ClusterController::speak(const EnrichedSpot& e)
+{
+    if (m_muted || testAudioSilent())
+        return;
+    if (m_ctx.testVoiceOutput)
+        m_ctx.testVoiceOutput(announcement(e));
+    else
+        m_voice.say(announcement(e));
+}
+
 void ClusterController::testVoice()
 {
     EnrichedSpot e;
@@ -1326,7 +1455,7 @@ void ClusterController::testVoice()
     e.spot.mode = QStringLiteral("CW");
     e.entity = QStringLiteral("Bouvet");
     e.status = StatusNewDxcc;
-    m_voice.say(announcement(e));
+    speak(e);
 }
 
 // ── Utenti LoTW ───────────────────────────────────────────────────────────────

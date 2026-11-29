@@ -65,6 +65,21 @@ private slots:
         QVERIFY(!m_countries.lookup("/P"));
     }
 
+    void vp0sgExactExceptionKeepsOtherVp0s()
+    {
+        const auto expedition=m_countries.lookup("VP0SG"); const auto other=m_countries.lookup("VP0SZZ");
+        QVERIFY(expedition); QVERIFY(other); QCOMPARE(expedition->dxcc,235); QCOMPARE(other->dxcc,240);
+        Countries fallback=m_countries; QCOMPARE(fallback.addExceptions("=VP0SG 240\n"),1);
+        QCOMPARE(fallback.lookup("VP0SG")->dxcc,240); QCOMPARE(fallback.lookup("VP0SZZ")->dxcc,240);
+        QCOMPARE(m_countries.dxccForCountryName("South Georgia Islands"),235);
+        QCOMPARE(m_countries.dxccForCountryName("South Sandwich Islands"),240);
+        QCOMPARE(m_countries.dxccForCountryName("Unknown place"),0);
+        QCOMPARE(m_countries.callbookDxccMismatch("VP0SG",240,"South Sandwich Islands"),240);
+        QCOMPARE(m_countries.callbookDxccMismatch("VP0SG",0,"South Sandwich Islands"),240);
+        QCOMPARE(m_countries.callbookDxccMismatch("VP0SG",235,"South Georgia Islands"),0);
+        QCOMPARE(m_countries.callbookDxccMismatch("VP0SG",0,"Unknown place"),0);
+    }
+
     void zoneSources()
     {
         const auto exact = m_countries.lookup("VE2IDX");

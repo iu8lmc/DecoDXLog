@@ -62,6 +62,16 @@ class EventCounterTests(unittest.TestCase):
             self.assertEqual(db.execute('SELECT cursor FROM counter_state').fetchone()[0], '1')
             self.assertEqual(db.execute("SELECT count FROM counter_counts WHERE kind='added'").fetchone()[0],1)
 
+    def test_rejects_noninteger_api_version_before_state_creation(self):
+        for version in (True, 1.0):
+            caps = {'apiVersion': version, 'permissionModel': 'extension-token',
+                    'extensionId': counter.EXTENSION_ID, 'perExtensionPermissions': True,
+                    'events': True, 'operations': ['qso.events'], 'eventLogIdentity': 'log-1'}
+            from unittest.mock import patch
+            with self.subTest(version=version), patch.object(counter, '_get', return_value=caps):
+                with self.assertRaises(ValueError): counter.process_page(self.path, self.server.server_port, 'test-token')
+                self.assertFalse(self.path.exists())
+
     def test_rejects_wrong_log_and_out_of_order_without_consuming(self):
         counter.process_page(self.path,self.server.server_port,'test-token')
         self.server.log_id='log-2'

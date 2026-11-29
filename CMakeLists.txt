@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.21)
 
 project(DecoDXLog
-    VERSION 1.17.70
+    VERSION 1.17.71
     DESCRIPTION "Station logbook for the Decodium family"
     LANGUAGES C CXX)
 
@@ -748,6 +748,18 @@ if(DECODXLOG_BUILD_TESTS)
         add_test(NAME predict_extension_integration COMMAND ${Python3_EXECUTABLE}
             ${CMAKE_SOURCE_DIR}/tests/tools/predict_extension_probe.py $<TARGET_FILE:decolog> ${CMAKE_SOURCE_DIR})
         set_tests_properties(predict_extension_integration PROPERTIES TIMEOUT 45)
+        add_test(NAME api_active_local_serial_atomic COMMAND ${Python3_EXECUTABLE}
+            ${CMAKE_SOURCE_DIR}/tests/tools/api_active_session_probe.py $<TARGET_FILE:decolog>)
+        set_tests_properties(api_active_local_serial_atomic PROPERTIES TIMEOUT 45)
+        add_test(NAME api_atomic_process_crash COMMAND ${Python3_EXECUTABLE}
+            ${CMAKE_SOURCE_DIR}/tests/tools/api_atomic_crash_probe.py $<TARGET_FILE:decolog>)
+        set_tests_properties(api_atomic_process_crash PROPERTIES TIMEOUT 60)
+        add_test(NAME api_active_no_serial_atomic COMMAND ${Python3_EXECUTABLE}
+            ${CMAKE_SOURCE_DIR}/tests/tools/api_active_session_probe.py $<TARGET_FILE:decolog> --without-serial)
+        set_tests_properties(api_active_no_serial_atomic PROPERTIES TIMEOUT 45)
+        add_test(NAME api_active_shared_serial_legacy COMMAND ${Python3_EXECUTABLE}
+            ${CMAKE_SOURCE_DIR}/tests/tools/api_active_session_probe.py $<TARGET_FILE:decolog> --shared-serial)
+        set_tests_properties(api_active_shared_serial_legacy PROPERTIES TIMEOUT 45)
         add_test(NAME tracker_extension COMMAND ${Python3_EXECUTABLE}
             ${CMAKE_SOURCE_DIR}/tests/python/test_tracker_extension.py)
         add_test(NAME extension_harness COMMAND ${Python3_EXECUTABLE}
@@ -769,6 +781,9 @@ if(DECODXLOG_BUILD_TESTS)
         set_target_properties(tst_${name} PROPERTIES WIN32_EXECUTABLE OFF)
         add_test(NAME ${name} COMMAND tst_${name})
     endforeach()
+
+    target_sources(tst_cloud PRIVATE src/app/CloudController.cpp src/app/CloudController.h)
+    target_include_directories(tst_cloud PRIVATE src)
 
     qt_add_executable(tst_contestaudiocontroller tests/tst_contestaudiocontroller.cpp src/app/ContestAudioController.cpp src/app/ContestAudioController.h src/app/AudioDevices.cpp src/app/AudioDevices.h)
     target_link_libraries(tst_contestaudiocontroller PRIVATE decolog_core Qt6::Multimedia Qt6::Test)
@@ -850,7 +865,11 @@ if(DECODXLOG_BUILD_TESTS)
     set_target_properties(tst_dxcalendarcache PROPERTIES WIN32_EXECUTABLE OFF)
     add_test(NAME dxcalendarcache COMMAND tst_dxcalendarcache)
     add_test(NAME newqsotuning COMMAND tst_maplayers -input ${CMAKE_SOURCE_DIR}/tests/qml/tst_newqsotuning.qml)
+    add_test(NAME callinfomismatch COMMAND tst_maplayers -input ${CMAKE_SOURCE_DIR}/tests/qml/tst_callinfomismatch.qml)
+    set_tests_properties(callinfomismatch PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_QUICK_BACKEND=software;QT_QUICK_CONTROLS_STYLE=Basic")
     set_tests_properties(newqsotuning PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_QUICK_BACKEND=software;QT_QUICK_CONTROLS_STYLE=Basic")
+    add_test(NAME contestperiod COMMAND tst_maplayers -input ${CMAKE_SOURCE_DIR}/tests/qml/tst_contestperiod.qml)
+    set_tests_properties(contestperiod PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_QUICK_BACKEND=software;QT_QUICK_CONTROLS_STYLE=Basic")
     add_test(NAME panelscrollbar COMMAND tst_maplayers -input ${CMAKE_SOURCE_DIR}/tests/qml/tst_panelscrollbar.qml)
     set_tests_properties(panelscrollbar PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_QUICK_BACKEND=software;QT_QUICK_CONTROLS_STYLE=Basic")
     add_test(NAME callinfoqrz COMMAND tst_maplayers -input ${CMAKE_SOURCE_DIR}/tests/qml/tst_callinfoqrz.qml)
@@ -876,6 +895,12 @@ if(DECODXLOG_BUILD_TESTS)
     add_test(NAME journeycolumn COMMAND tst_journeycolumn)
     set_tests_properties(journeycolumn PROPERTIES TIMEOUT 3600)
     if(Python3_Interpreter_FOUND)
+        foreach(route_case IN ITEMS radio1 auto-rotor bandchange disconnect same-endpoint same-rotor config follow-auto follow-manual follow-legacy follow-default tx1 tx2 unknown-ptt bad-ptt late-ptt client-rx client-tx)
+            string(REPLACE "-" "_" route_test_name "${route_case}")
+            add_test(NAME multiroute_${route_test_name} COMMAND ${Python3_EXECUTABLE}
+                ${CMAKE_SOURCE_DIR}/tests/tools/multiroute_probe.py $<TARGET_FILE:decolog> --${route_case})
+            set_tests_properties(multiroute_${route_test_name} PROPERTIES TIMEOUT 50)
+        endforeach()
         find_program(DECOLOG_PDFTOTEXT_EXECUTABLE pdftotext)
         if(DECOLOG_PDFTOTEXT_EXECUTABLE)
             add_test(NAME activity_power_pdf COMMAND ${Python3_EXECUTABLE}
@@ -897,6 +922,9 @@ if(DECODXLOG_BUILD_TESTS)
         add_test(NAME tracker_rig_save COMMAND ${Python3_EXECUTABLE}
             ${CMAKE_SOURCE_DIR}/tests/tools/tracker_rig_probe.py $<TARGET_FILE:decolog> --save)
         set_tests_properties(tracker_rig_save PROPERTIES TIMEOUT 30)
+        add_test(NAME tracker_rig_foreign_udp COMMAND ${Python3_EXECUTABLE}
+            ${CMAKE_SOURCE_DIR}/tests/tools/tracker_rig_probe.py $<TARGET_FILE:decolog> --save --foreign-oversize)
+        set_tests_properties(tracker_rig_foreign_udp PROPERTIES TIMEOUT 30)
         add_test(NAME historical_rig COMMAND ${Python3_EXECUTABLE}
             ${CMAKE_SOURCE_DIR}/tests/tools/historical_rig_probe.py $<TARGET_FILE:decolog>)
         set_tests_properties(historical_rig PROPERTIES TIMEOUT 30)
@@ -988,7 +1016,7 @@ if(DECODXLOG_BUILD_TESTS)
     set_target_properties(tst_windowmirror PROPERTIES WIN32_EXECUTABLE OFF)
     add_test(NAME windowmirror COMMAND tst_windowmirror)
     set_tests_properties(windowmirror PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
-    qt_add_executable(tst_so2r tests/tst_so2r.cpp src/app/So2rController.cpp src/app/So2rController.h)
+    qt_add_executable(tst_so2r tests/tst_so2r.cpp src/app/So2rController.cpp src/app/So2rController.h src/app/RotorController.cpp src/app/RotorController.h)
     target_include_directories(tst_so2r PRIVATE src)
     target_link_libraries(tst_so2r PRIVATE decolog_core Qt6::Test)
     set_target_properties(tst_so2r PROPERTIES WIN32_EXECUTABLE OFF)
@@ -1030,7 +1058,7 @@ if(DECODXLOG_BUILD_TESTS)
     # qualche prova ha bisogno anche di QT_QPA_PLATFORM.
     get_property(decolog_tests DIRECTORY PROPERTY TESTS)
     foreach(decolog_test IN LISTS decolog_tests)
-        set_property(TEST ${decolog_test} APPEND PROPERTY ENVIRONMENT "QT_FORCE_STDERR_LOGGING=1")
+        set_property(TEST ${decolog_test} APPEND PROPERTY ENVIRONMENT "QT_FORCE_STDERR_LOGGING=1" "DECODXLOG_TEST_SILENT=1")
     endforeach()
 endif()
 

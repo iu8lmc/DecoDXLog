@@ -1,4 +1,6 @@
 #include "core/Vucc.h"
+#include "core/Maidenhead.h"
+#include <QFile>
 
 #include <QJsonObject>
 #include <QJsonArray>
@@ -78,6 +80,34 @@ private slots:
         QCOMPARE(obs[3].toObject().value("comparison").toString(),QString("unusable"));
         QVERIFY(!result.officialRulesVerified);
     }
+    void sameGridAlternativesRequireEligibleEvidenceAndRemainBounded()
+    {
+        QList<Entry> entries;
+        for (int i=1;i<=13;++i) {
+            Entry e; e.qsoId=i; e.grid="EM98"; e.band="6m"; e.qsoUtc="2026-01-01T12:00:00Z";
+            e.confirmed=true; e.evidence=i==13 ? "eqsl" : (i==2 ? "card" : "lotw"); entries.append(e);
+        }
+        const auto result=select(entries,Rules{{},{},"6m",100});
+        QCOMPARE(result.eligible.size(),1); QCOMPARE(result.eligible.first().qsoId,qint64(1));
+        const auto row=result.toJson().object().value("eligible").toArray().first().toObject();
+        QCOMPARE(row.value("alternativeCount").toInt(),11); const auto choices=row.value("alternatives").toArray();
+        QCOMPARE(choices.size(),10); QCOMPARE(choices.first().toObject().value("qsoId").toInt(),2);
+        QCOMPARE(choices.first().toObject().value("evidence").toString(),QString("card"));
+        QVERIFY(result.exclusions.join('\n').contains("unsupported confirmation sources"));
+        const auto preferred=select(entries,Rules{{},{},"6m",100},{{"EM98",2}});
+        QCOMPARE(preferred.eligible.size(),1); QCOMPARE(preferred.eligible.first().qsoId,qint64(2));
+        QCOMPARE(preferred.eligible.first().evidence,QString("card"));
+        QCOMPARE(preferred.alternativeCounts.value("EM98"),11);
+        QCOMPARE(preferred.alternatives.value("EM98").first().qsoId,qint64(1));
+        const auto secondPage=select(entries,Rules{{},{},"6m",100},{},{{"EM98",10}});
+        QCOMPARE(secondPage.alternativeCounts.value("EM98"),11);
+        QCOMPARE(secondPage.alternatives.value("EM98").size(),1);
+        QCOMPARE(secondPage.alternatives.value("EM98").first().qsoId,qint64(12));
+        const auto lateChoice=select(entries,Rules{{},{},"6m",100},{{"EM98",12}},{{"EM98",10}});
+        QCOMPARE(lateChoice.eligible.first().qsoId,qint64(12));
+        QCOMPARE(lateChoice.alternatives.value("EM98").first().qsoId,qint64(1));
+    }
+
     void initialThresholdsMatchPublishedCategories()
     {
         QCOMPARE(initialThreshold("terrestrial","6m"),100); QCOMPARE(initialThreshold("terrestrial","2m"),100);
@@ -112,6 +142,127 @@ private slots:
         QVERIFY(q.exec("SELECT qso_datetime_on FROM qso WHERE call='K1BBB'")); QVERIFY(q.next());
         QCOMPARE(q.value(0).toString(),QString("1983-01-01T00:00:00"));
     }
+    void futureContactsRequireDateReview()
+    {
+        using namespace decolog::core;
+        LogDatabase db; QVERIFY(db.open(":memory:"));
+        const auto now = QDateTime::currentDateTimeUtc();
+        const auto insert = [&](const QString& call, const QDateTime& when, const QString& grid) {
+            return db.insertQso(AdifRecord{{"CALL",call},{"QSO_DATE",when.date().toString("yyyyMMdd")},
+                {"TIME_ON",when.time().toString("HHmmss")},{"BAND","6m"},{"MODE","CW"},
+                {"GRIDSQUARE",grid},{"QSL_RCVD","Y"}},"fixture",{},true,0,false).id;
+        };
+        QVERIFY(insert("K1PAST",now.addDays(-1),"EM10") > 0);
+        QVERIFY(insert("K1NEXT",now.addDays(1),"EM11") > 0);
+        QString error; const auto entries=loadEntries(db,&error); QVERIFY2(error.isEmpty(),qPrintable(error));
+        const auto result=select(entries,Rules{{}, {}, "6m", 100});
+        QCOMPARE(result.eligible.size(),1); QCOMPARE(result.eligible.first().grid,QString("EM10"));
+        QVERIFY(result.exclusions.join('\n').contains("timestamp is in the future"));
+        QCOMPARE(db.qsoCount(),qint64(2));
+    }
+
+    void operatingSiteDistanceScreenIsConservative()
+    {
+        QList<Entry> entries; const QStringList own{"JN58AA","JN58AB","JN78AA",QString()};
+        for (int i=0;i<own.size();++i) {
+            Entry e; e.qsoId=i+1; e.grid=QString("EM1%1").arg(i); e.band="6m"; e.qsoUtc="2026-01-01T12:00:00Z";
+            e.confirmed=true; e.evidence="card"; e.myGrid=own[i]; entries.append(e);
+        }
+        const auto result=select(entries,Rules{{},{},"6m",100,"terrestrial"});
+        QCOMPARE(result.eligible.size(),4); QCOMPARE(result.siteAnchorGrid,QString("JN58AA"));
+        QCOMPARE(result.siteDistanceLimitKm,200.0); QCOMPARE(result.siteDistantCount,2); QCOMPARE(result.siteMissingCount,1);
+        QVERIFY(result.siteDistanceWarnings.first().contains("QSO 3"));
+        auto opposite=entries; opposite[0].myGrid="JN58AA"; opposite[1].myGrid="JN48AA"; opposite[2].myGrid="JN68AA";
+        const auto pairwise=select(opposite,Rules{{},{},"6m",100}); QCOMPARE(pairwise.siteDistantCount,1);
+        QVERIFY(pairwise.siteDistanceWarnings.first().contains("QSO 2") && pairwise.siteDistanceWarnings.first().contains("QSO 3"));
+        QCOMPARE(pairwise.siteComparedLocators,3); QVERIFY(!pairwise.siteScreenTruncated);
+        auto same=entries; same[2].myGrid="JN58"; QCOMPARE(select(same,Rules{{},{},"6m",100}).siteDistantCount,0);
+        QList<Entry> shf{entries[0],entries[1]}; shf[0].band="13cm"; shf[1].band="13cm";
+        shf[0].myGrid="JN58AA00"; shf[1].myGrid="JN58BA00";
+        const auto high=select(shf,Rules{{},{},"13cm",10}); QCOMPARE(high.siteDistanceLimitKm,0.3); QCOMPARE(high.siteDistantCount,1);
+        shf[0].myGrid="JN58"; shf[1].myGrid="JN59"; QCOMPARE(select(shf,Rules{{},{},"13cm",10}).siteDistantCount,0);
+    }
+
+    void reportedCoordinatesDistinguishPositionsInsideOneLocator()
+    {
+        Entry a; a.qsoId=1; a.grid="EM10"; a.band="13cm"; a.qsoUtc="2026-01-01T12:00:00Z";
+        a.confirmed=true; a.evidence="card"; a.myGrid="JN58"; a.myLat="N048 00.000"; a.myLon="E010 00.000";
+        Entry b=a; b.qsoId=2; b.grid="EM11"; b.myLat="N048 01.000";
+        auto result=select({a,b},Rules{{},{},"13cm",10}); QCOMPARE(result.siteDistantCount,1);
+        QCOMPARE(result.siteCoordinateProblemCount,0); QCOMPARE(result.siteUniqueLocators,2);
+        b.myLat="N048 60.000"; result=select({a,b},Rules{{},{},"13cm",10});
+        QCOMPARE(result.siteCoordinateProblemCount,1); QCOMPARE(result.siteDistantCount,0);
+        b.myLat="S048 01.000"; result=select({a,b},Rules{{},{},"13cm",10});
+        QCOMPARE(result.siteCoordinateProblemCount,1); QCOMPARE(result.siteDistantCount,0);
+        b.myLat="N048 01.000"; b.myLon.clear(); result=select({a,b},Rules{{},{},"13cm",10});
+        QCOMPARE(result.siteCoordinateProblemCount,1); QCOMPARE(result.siteDistantCount,0);
+        b.myGrid.clear(); b.myLon="E010 00.000"; result=select({a,b},Rules{{},{},"13cm",10});
+        QCOMPARE(result.siteCoordinateProblemCount,0); QCOMPARE(result.siteDistantCount,1);
+    }
+    void loadsOwnCoordinatesFromAdifAndPreservesThem()
+    {
+        using namespace decolog::core; LogDatabase db; QVERIFY(db.open(":memory:"));
+        const QByteArray input="<CALL:5>K1AAA<QSO_DATE:8>20260101<TIME_ON:4>1200<BAND:4>13cm<MODE:2>CW<GRIDSQUARE:4>EM10<MY_GRIDSQUARE:4>JN58<MY_LAT:11>N048 00.000<MY_LON:11>E010 00.000<QSL_RCVD:1>Y<EOR>";
+        QCOMPARE(db.importAdif(input).inserted,1); QString error; const auto entries=loadEntries(db,&error);
+        QVERIFY2(error.isEmpty(),qPrintable(error)); QCOMPARE(entries.size(),1);
+        QCOMPARE(entries.first().myLat,QString("N048 00.000")); QCOMPARE(entries.first().myLon,QString("E010 00.000"));
+        const auto selected=select(entries,Rules{{},{},"13cm",10}); QCOMPARE(selected.siteCoordinateProblemCount,0);
+        QCOMPARE(selected.toJson().object().value("eligible").toArray().first().toObject().value("reportedMyLat").toString(),QString("N048 00.000"));
+        QCOMPARE(db.record(1)->value("MY_LON"),QString("E010 00.000"));
+    }
+
+    void siteBoundsAgreeWithIndependentWgs84Samples()
+    {
+        const QString path=QFINDTESTDATA("data/vucc_wgs84_distance_cases.json"); QVERIFY(!path.isEmpty());
+        QFile file(path); QVERIFY(file.open(QIODevice::ReadOnly));
+        const auto document=QJsonDocument::fromJson(file.readAll()); QVERIFY(document.isArray());
+        const auto samples=document.array(); QCOMPARE(samples.size(),288);
+        for (const auto& value : samples) {
+            const auto sample=value.toObject(); const QString a=sample.value("a").toString(), b=sample.value("b").toString();
+            const double limit=sample.value("limitKm").toDouble();
+            const bool outside=sample.value("outside").toBool();
+            QCOMPARE(sample.value("referenceMetres").toDouble()>limit*1000.0,outside);
+            QCOMPARE(decolog::core::maidenhead::fromLatLon(sample.value("lat1").toDouble(),sample.value("lon1").toDouble(),a.size()),a);
+            QCOMPARE(decolog::core::maidenhead::fromLatLon(sample.value("lat2").toDouble(),sample.value("lon2").toDouble(),b.size()),b);
+            Entry first; first.qsoId=1; first.grid="EM10"; first.myGrid=a; first.band=limit>1 ? "6m" : "13cm";
+            first.qsoUtc="2026-01-01T12:00:00Z"; first.confirmed=true; first.evidence="card";
+            Entry second=first; second.qsoId=2; second.grid="EM11"; second.myGrid=b;
+            const auto selected=select({first,second},Rules{{},{},first.band,100});
+            QCOMPARE(selected.eligible.size(),2);
+            QVERIFY2((selected.siteDistantCount>0)==outside,qPrintable(QString("unexpected screen: %1 / %2, limit %3 km, outside %4").arg(a,b).arg(limit).arg(outside)));
+        }
+    }
+
+    void siteScreenReportsComparisonCap()
+    {
+        QList<Entry> entries;
+        for (int i=0;i<501;++i) {
+            const QString grid=QString("A%1%2%3").arg(QChar('A'+i/100)).arg((i/10)%10).arg(i%10);
+            Entry e; e.qsoId=i+1; e.grid=grid; e.myGrid=grid; e.band="6m"; e.qsoUtc="2026-01-01T12:00:00Z";
+            e.confirmed=true; e.evidence="card"; entries.append(e);
+        }
+        const auto result=select(entries,Rules{{},{},"6m",100}); QCOMPARE(result.eligible.size(),501);
+        QCOMPARE(result.siteUniqueLocators,501); QCOMPARE(result.siteComparedLocators,500); QVERIFY(result.siteScreenTruncated);
+        QVERIFY(result.siteDistanceWarnings.size()<=10);
+    }
+
+    void assistedPropagationRequiresReview()
+    {
+        QList<Entry> entries;
+        const QStringList propagation{"RPT","ECH","IRL","INTERNET","LOS","SAT"};
+        for (int i=0;i<propagation.size();++i) {
+            Entry e; e.qsoId=i+1; e.grid=QString("EM1%1").arg(i); e.band="6m"; e.qsoUtc="2026-01-01T12:00:00Z";
+            e.confirmed=true; e.evidence="card"; e.propMode=propagation[i];
+            if (e.propMode=="SAT") e.satName="AO-91";
+            entries.append(e);
+        }
+        const auto terrestrial=select(entries,Rules{{},{},"6m",100,"terrestrial"});
+        QCOMPARE(terrestrial.eligible.size(),1); QCOMPARE(terrestrial.eligible.first().qsoId,qint64(5));
+        QCOMPARE(terrestrial.exclusions.filter("needs review").size(),4);
+        const auto satellite=select(entries,Rules{{},{},"",100,"satellite"});
+        QCOMPARE(satellite.eligible.size(),1); QCOMPARE(satellite.eligible.first().qsoId,qint64(6));
+    }
+
     void separatesTerrestrialAndSatelliteCandidates()
     {
         decolog::core::LogDatabase db; QVERIFY(db.open(":memory:"));

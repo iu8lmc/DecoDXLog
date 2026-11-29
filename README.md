@@ -22,10 +22,10 @@ Specifica di partenza: [`docs/FASE0_SPEC.md`](docs/FASE0_SPEC.md).
 Licenza: GPL-3.0. Dentro `libs/ggmorse` c'e' ggmorse di Georgi Gerganov, licenza MIT,
 con la sua `LICENSE` accanto.
 
-## Stato: 1.17.70
+## Stato: 1.17.71
 
 La versione e le funzioni descritte qui corrispondono al manifest di build
-`CMakeLists.txt` (1.17.70). Le note incrementali sono in
+`CMakeLists.txt` (1.17.71). Le note incrementali sono in
 [`docs/CHANGELOG.md`](docs/CHANGELOG.md); le opzioni sperimentali o opzionali
 sono indicate esplicitamente nelle sezioni relative.
 
@@ -85,8 +85,10 @@ Funziona:
 - **Mappa** con le coste del mondo (Natural Earth, dentro l'eseguibile), linea grigia
   dalla posizione del Sole, locatori lavorati, spot del cluster colorati per stato e
   cerchio massimo verso il nominativo scelto; livelli accendibili e spegnibili.
-- **Entità DXCC** dal nominativo con il `cty.csv` di AD1C (incluso, aggiornabile da
-  Setup): DXCC, paese, zone e continente sui QSO da Decodium e manuali, "NEW DXCC" e
+- **Entità DXCC** dal nominativo con `cty.dat` di AD1C, scaricato automaticamente in
+  background e usato come prima fonte; il `cty.csv` incluso fornisce i numeri DXCC e
+  resta la riserva quando il DAT non è disponibile. La scheda segnala eventuali
+  discordanze identificabili con il callbook: DXCC, paese, zone e continente sui QSO da Decodium e manuali, "NEW DXCC" e
   "NEW DXCC on <banda>" mentre si lavora, completamento dei QSO già nel log.
 - **Credenziali** di Cloud, QRZ.com, QRZ Logbook, LoTW, Club Log, eQSL e HamQTH nel
   portachiavi di sistema (qtkeychain): nel file delle impostazioni resta solo il nome
@@ -128,6 +130,14 @@ Funziona:
   avvisi vanno a Decodium con DecoLink; doppio clic su uno spot sintonizza Decodium.
   Console per i comandi al nodo e per mandare spot. `decodxlog_clusterprobe` prova una fonte
   da riga di comando.
+- **Due radio e due rotori:** in Impostazioni → Radio (CAT) si possono assegnare le
+  bande alla radio 1 o 2 e al rotore 1 o 2. I comandi instradati non cambiano il focus
+  SO2R né inviano una sintonia a Decodium; una radio non disponibile non viene sostituita.
+  Il cambio banda può usare le stesse regole tramite un'opzione separata. Il secondo
+  rotore usa rotctld, DecoRotor senza token o ARCO TCP e può avere offset per banda;
+  il puntamento automatico è facoltativo e inizialmente spento. Una trasmissione
+  segnalata da Decodium blocca la sintonia instradata; gli altri CAT possono non
+  riferire il PTT, quindi controllare che l'apparato sia libero prima di sintonizzarlo.
 - **Backup** notturno con `VACUUM INTO`, copie a rotazione.
 - **Tema**: Ocean Blue / Stellar Light / Darkcodium, variant d'accento, densità,
   colori personalizzati.

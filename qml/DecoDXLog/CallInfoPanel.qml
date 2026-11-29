@@ -334,6 +334,17 @@ GlassPanel {
                     }
                 }
                 Text {
+                    objectName: "callInfoEntityMismatch"
+                    Layout.fillWidth: true
+                    visible: !!root.info.entityMismatch
+                    wrapMode: Text.Wrap
+                    textFormat: Text.PlainText
+                    color: Theme.warningColor
+                    text: qsTr("DXCC differs: CTY %1 (%2); callbook %3 (%4). Verify before logging.")
+                          .arg(root.info.entity || "").arg(root.info.entityDxcc || "")
+                          .arg(root.info.callbookEntity || "").arg(root.info.callbookDxcc || "")
+                }
+                Text {
                     Layout.fillWidth: true
                     visible: (root.info.callbookError || "").length > 0
                     wrapMode: Text.Wrap

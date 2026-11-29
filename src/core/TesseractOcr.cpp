@@ -175,7 +175,7 @@ void TesseractOcr::parse()
 QVariantMap TesseractOcr::suggestionsFromWords(const QVariantList &words)
 {
     QVariantList calls, dates, times, bands, modes;
-    QSet<QString> seen;
+    QHash<QString,qsizetype> seen;
     bool truncated = false;
     const QSet<QString> validBands{QStringLiteral("160M"), QStringLiteral("80M"), QStringLiteral("60M"),
         QStringLiteral("40M"), QStringLiteral("30M"), QStringLiteral("20M"), QStringLiteral("17M"),
@@ -192,9 +192,16 @@ QVariantMap TesseractOcr::suggestionsFromWords(const QVariantList &words)
     const auto append = [&](QVariantList &list, const QString &kind, const QString &value,
                             const QString &raw, bool uncertain, bool ambiguous = false) {
         const QString key = kind + QLatin1Char('|') + value + QLatin1Char('|') + raw;
-        if (seen.contains(key)) return;
-        seen.insert(key);
+        if (seen.contains(key)) {
+            const qsizetype index=seen.value(key);
+            auto existing=list.at(index).toMap();
+            existing[QStringLiteral("uncertain")]=existing.value(QStringLiteral("uncertain")).toBool() || uncertain;
+            existing[QStringLiteral("ambiguous")]=existing.value(QStringLiteral("ambiguous")).toBool() || ambiguous;
+            list[index]=existing;
+            return;
+        }
         if (list.size() >= 100) { truncated = true; return; }
+        seen.insert(key,list.size());
         list << QVariantMap{{QStringLiteral("value"), value}, {QStringLiteral("raw"), raw},
                             {QStringLiteral("uncertain"), uncertain}, {QStringLiteral("ambiguous"), ambiguous}};
     };

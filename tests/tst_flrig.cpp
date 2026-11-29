@@ -36,6 +36,8 @@ private slots:
         QCOMPARE(modes.size(), 4);
         QCOMPARE(modes.at(3).toString(), QString("DATA-U"));
         QString fault;
+        QVERIFY(!flrig::parseResponse("<methodResponse><params><param><value><int>0</int></value>", &fault).isValid());
+        QVERIFY(!fault.isEmpty());
         flrig::parseResponse("<methodResponse><fault><value><struct><member><name>faultCode</name><value><i4>1</i4></value></member>"
                              "<member><name>faultString</name><value>no such method</value></member></struct></value></fault></methodResponse>",
                              &fault);
@@ -81,9 +83,10 @@ private slots:
         QTcpServer server;
         QVERIFY(server.listen(QHostAddress::LocalHost));
         QStringList methods;
+        QByteArray pttResponse;
         connect(&server, &QTcpServer::newConnection, &server, [&] {
             while (QTcpSocket* s = server.nextPendingConnection()) {
-                connect(s, &QTcpSocket::readyRead, s, [s, &methods] {
+                connect(s, &QTcpSocket::readyRead, s, [s, &methods, &pttResponse] {
                     const QByteArray all = s->property("buf").toByteArray() + s->readAll();
                     s->setProperty("buf", all);
                     const int body = all.indexOf("\r\n\r\n");
@@ -93,7 +96,8 @@ private slots:
                     const QString method = QString::fromUtf8(all.mid(a, all.indexOf("</methodName>") - a));
                     methods << method;
                     QByteArray value = "<value>1</value>";
-                    if (method == "rig.get_vfo") value = "<value>7074000</value>";
+                    if (method == "rig.get_ptt") value = pttResponse;
+                    else if (method == "rig.get_vfo") value = "<value>7074000</value>";
                     else if (method == "rig.get_mode") value = "<value>USB-D</value>";
                     else if (method == "rig.get_split") value = "<value><i4>1</i4></value>";
                     else if (method == "rig.get_vfoB") value = "<value>7076000</value>";
@@ -111,6 +115,18 @@ private slots:
         QTRY_VERIFY(rig.connected());
         QTRY_COMPARE(rig.frequencyHz(), qint64(7074000));
         QTRY_COMPARE(rig.mode(), QString("PKTUSB"));
+        QList<RigLink::TxState> observed;
+        for (const auto& pair : QList<QPair<QByteArray, RigLink::TxState>>{
+                {"<value><boolean>0</boolean></value>", RigLink::TxState::Receive},
+                {"<value><i4>1</i4></value>", RigLink::TxState::Transmit},
+                {"<value><i4>garbage</i4></value>", RigLink::TxState::Unknown},
+                {"<value><boolean>?</boolean></value>", RigLink::TxState::Unknown}}) {
+            observed.clear();
+            pttResponse = pair.first;
+            rig.readTransmitState([&](RigLink::TxState state) { observed.append(state); });
+            QTRY_COMPARE(observed.size(), 1);
+            QCOMPARE(observed.first(), pair.second);
+        }
         rig.setFrequency(14074000);
         QTRY_VERIFY(methods.contains("rig.set_vfo"));
         rig.setMode("PKTUSB");

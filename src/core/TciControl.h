@@ -15,6 +15,7 @@
 
 #include "core/RigLink.h"
 
+#include <optional>
 #include <QStringList>
 #include <QTimer>
 #include <QUrl>
@@ -69,11 +70,12 @@ public:
     static QString hamlibMode(const QString& tciModulation);
 
 private:
+    void queryTransmitState(quint64 id) override;
     void send(const QString& command);
     void sendImmediately(const QString& command);
     void flushQueue();
     void handleText(const QString& text);
-    void handleCommand(const QString& name, const QStringList& args);
+    void handleCommand(const QString& name, const QStringList& args, std::optional<TxState>& latestTx);
     void setStatus(const QString& text);
 
     QWebSocket m_socket;
@@ -94,6 +96,7 @@ private:
     int m_xit{0};
     int m_wpm{0};
     bool m_transmitting{false};
+    quint64 m_trxQuery{0};
     QString m_device;
     QString m_status;
 };

@@ -48,6 +48,11 @@ DialogFrame {
     property string sotaMessage: ""
     property string potaMessage: ""
     property var potaLookup: ({})
+    property bool probeStationSplit: false
+    function probeStationPartition() {
+        root.openDialog("pota"); root.probeStationSplit=true
+        Qt.callLater(() => { const row=historyRepeater.itemAt(0); if (row) row.probeClick(); else console.warn("PROBE station split no history") })
+    }
     property bool probePotaMode: false
     property bool probePotaGroup: false
     property var sotaLookup: ({})
@@ -319,6 +324,18 @@ DialogFrame {
         }
         function onPreviewFinished(success) {
             if (success) root.previewLogPath = String(decolog.currentLogInfo().path || "")
+            if (root.probeStationSplit) {
+                root.probeStationSplit=false
+                Qt.callLater(() => {
+                    const groups=root.partitionPreview.groups || []
+                    const first=groupRepeater.itemAt(0), second=groupRepeater.itemAt(1)
+                    const text=(first ? first.probeText() : "") + " | " + (second ? second.probeText() : "")
+                    const group=groups.find(g => g.stationCall === "9H1AAA")
+                    const started=group && root.act.startPartitionExport(group,root.probeLocalFileUrl(decolog.currentLogInfo().path + ".station.adi"))
+                    console.warn("PROBE station split success=" + success + " groups=" + groups.length + " first=" + text.indexOf("9H1AAA") + " second=" + text.indexOf("9H1BBB") + " export=" + !!started)
+                })
+                return
+            }
             if (root.probeOpenExcluded) {
                 root.probeOpenExcluded=false
                 Qt.callLater(() => {
@@ -951,7 +968,7 @@ DialogFrame {
         Note {
             visible: root.previewShown
             color: Theme.warningColor
-            text: root.partitionPreview.error || qsTr("%1 QSO report this session. Groups are not eligibility checks or submission files; imported or edited identifiers can be inaccurate. Network QSO may be missing. Missing operator or grid is shown as —. Recalculate after changes.").arg(root.partitionPreview.reportedCount || 0)
+            text: root.partitionPreview.error || qsTr("%1 QSO report this session. Groups are not eligibility checks or submission files; imported or edited identifiers can be inaccurate. Network QSO may be missing. Missing station call, operator or grid is shown as —. Recalculate after changes.").arg(root.partitionPreview.reportedCount || 0)
         }
         Note {
             visible: root.previewShown && !root.partitionPreview.error
@@ -1036,9 +1053,9 @@ DialogFrame {
                 Layout.fillWidth: true
                 Note {
                     id: groupNote
-                    text: qsTr("%1 · %2 · %3 UTC · operator %4 · grid %5: %6 QSO")
+                    text: qsTr("%1 · %2 · %3 UTC · station %4 · operator %5 · grid %6: %7 QSO")
                         .arg(modelData.program).arg(modelData.reference).arg(modelData.day)
-                        .arg(modelData.operator || "—").arg(modelData.grid || "—").arg(modelData.count)
+                        .arg(modelData.stationCall || "—").arg(modelData.operator || "—").arg(modelData.grid || "—").arg(modelData.count)
                         + qsTr(" · missing station call: %1; missing operator: %2; missing both: %3")
                             .arg(modelData.missingStationCall || 0).arg(modelData.missingOperator || 0).arg(modelData.missingCallIdentity || 0)
                         + (modelData.referenceSyntaxWarning ? qsTr(" · reference does not match local syntax; verify it") : "")

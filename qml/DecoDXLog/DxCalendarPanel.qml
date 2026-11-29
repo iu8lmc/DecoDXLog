@@ -297,6 +297,15 @@ GlassPanel {
         historyDraftProbe.start()
     }
     function probeHistoryProfileChange() { root.historyProfileProbe=true; root.probeHistoryDraft() }
+    function probeCampaignProfileChange() {
+        const campaigns=root.campaignBackend.dxCampaigns
+        if (!campaigns.length) return
+        campaignDialog.edit(campaigns[0])
+        const id=campaignDialog.historyProfileChoice
+        const removed=root.campaignBackend.stationProfiles.remove(id)
+        campaignDialog.save()
+        console.warn("PROBE dxcampaignprofile removed=" + removed + " rejected=" + (campaignDialog.editorError.length>0) + " revision=" + root.campaignBackend.dxCampaigns[0].revision)
+    }
     function probeHistoryExternalProfileChange() { root.historyExternalProfileProbe=true; root.probeHistoryDraft() }
     Timer { id:historyExternalProfileSave; interval:1500; onTriggered: {
         campaignDialog.save()
@@ -461,6 +470,7 @@ GlassPanel {
             }
             const draft=Object.assign({},row,{revision:currentRevision})
             campaignDialog.edit(draft)
+            campaignDialog.historySourceRevision=Number(row.revision)
             campaignDialog.historyProfileChoice=Number(row.profileId || 0)
             campaignDialog.historyProfileUuid=campaignDialog.historyProfileChoice ? String(root.campaignBackend.stationProfiles.byId(campaignDialog.historyProfileChoice).uuid || "") : ""
             campaignDialog.protectHistoryProfile=true
@@ -501,6 +511,7 @@ GlassPanel {
                         .arg(modelData.bands.join(", ")).arg(modelData.modes.join(", ")).arg(modelData.profileId)
                         .arg(modelData.archived).arg(modelData.watched).arg(JSON.stringify(modelData.goals))
                         + "\n" + qsTr("Replaced at (UTC): %1").arg(modelData.supersededAt || qsTr("unknown"))
+                        + (modelData.basedOnRevision ? "\n" + qsTr("Edited from revision %1").arg(modelData.basedOnRevision) : "")
                     Text { Layout.fillWidth:true; wrapMode:Text.Wrap; color:root.textColor; text:parent.text }
                     CalendarButton { id:useHistoryDraft; text:qsTr("Use as draft"); Accessible.name:qsTr("Use revision %1 as draft").arg(modelData.revision); onClicked: { historyDraftConfirm.selected=modelData; historyDraftConfirm.open() } }
                 }
@@ -521,6 +532,7 @@ GlassPanel {
         width:760; height:480
         property var announcement: ({})
         property var selected: ({})
+        property string selectedProfileUuid: ""
         property string observedAt: ""
         property string logPath: ""
         property var logContext: ({})
@@ -534,13 +546,17 @@ GlassPanel {
         function choose(index) {
             const campaigns=root.campaignBackend.dxCampaigns
             selected=index>=0 && index<campaigns.length ? campaigns[index] : ({})
+            const profileId=Number(selected.profileId || 0)
+            const profile=profileId ? root.campaignBackend.stationProfiles.byId(profileId) : null
+            selectedProfileUuid=profile ? String(profile.uuid || "") : ""
             campaignChoice.currentIndex=index
         }
         function apply() {
             if (!selected.id) { reviewError=qsTr("Choose a campaign first."); return }
             if (!logPath || logPath!==root.campaignBackend.currentLogInfo().path) { reviewError=qsTr("The open log changed; review again."); return }
             if (!observedAt) { reviewError=qsTr("The calendar observation time is unavailable. Update the calendar and review again."); return }
-            const updated=Object.assign({},selected,{start:announcement.start,end:announcement.end,source:root.feedUrl,observedAt:observedAt,_reviewContext:logContext})
+            if (selected.profileId && !selectedProfileUuid) { reviewError=qsTr("The station profile is unavailable or changed; select a profile again."); return }
+            const updated=Object.assign({},selected,{start:announcement.start,end:announcement.end,source:root.feedUrl,observedAt:observedAt,_reviewContext:logContext,_reviewProfileUuid:selectedProfileUuid})
             if (!root.campaignBackend.saveDxCampaign(updated)) { reviewError=root.campaignBackend.dxCampaignError; return }
             close()
         }
@@ -589,6 +605,7 @@ GlassPanel {
         property string editorError: ""
         property string editorNotice: ""
         property bool protectHistoryProfile: false
+        property int historySourceRevision: 0
         property var historyProfileChoice: 0
         property string historyProfileUuid: ""
         function edit(c) {
@@ -597,10 +614,13 @@ GlassPanel {
             titleField.text=draft.title || ""; callsField.text=(draft.calls || []).join(", ")
             startField.text=draft.start || ""; endField.text=draft.end || ""; sourceField.text=draft.source || ""
             observedField.text=draft.observedAt || ""; bandsField.text=(draft.bands || []).join(", "); modesField.text=(draft.modes || []).join(", ")
-            profileField.currentIndex=Math.max(0,profileField.ids.indexOf(draft.profileId || 0)); archivedField.checked=!!draft.archived
+            historyProfileChoice=Number(draft.profileId || 0)
+            const profileIndex=profileField.ids.indexOf(historyProfileChoice)
+            profileField.currentIndex=Math.max(0,profileIndex); archivedField.checked=!!draft.archived
+            historyProfileUuid=historyProfileChoice && profileIndex>=0 ? String(root.campaignBackend.stationProfiles.byId(historyProfileChoice).uuid || "") : ""
             watchedField.checked=!!draft.watched
             watchGoalsOnlyField.checked=!!draft.watchGoalsOnly
-            editorError=""; editorNotice=""; protectHistoryProfile=false; open()
+            editorError=""; editorNotice=draft.basedOnRevision ? qsTr("This revision was edited from revision %1.").arg(draft.basedOnRevision) : ""; protectHistoryProfile=true; historySourceRevision=0; open()
         }
         function splitValues(text) { return text.split(",").map(s => s.trim()).filter(s => s.length) }
         function goalTarget(band,mode) {
@@ -622,7 +642,8 @@ GlassPanel {
                 bands:splitValues(bandsField.text), modes:splitValues(modesField.text), goals:goalDraft, profileId:profileField.ids[profileField.currentIndex] || 0,
                 archived:archivedField.checked, watched:watchedField.checked, watchGoalsOnly:watchGoalsOnlyField.checked,_reviewContext:logContext}
             if (protectHistoryProfile) data._reviewProfileUuid=historyProfileUuid
-            if (root.campaignBackend.saveDxCampaign(data)) { draft=root.campaignBackend.dxCampaign; goalsDirty=false; protectHistoryProfile=false; editorError="" }
+            if (historySourceRevision) data._basedOnRevision=historySourceRevision
+            if (root.campaignBackend.saveDxCampaign(data)) { draft=root.campaignBackend.dxCampaign; goalsDirty=false; historySourceRevision=0; editorError="" }
             else editorError=root.campaignBackend.dxCampaignError
         }
         body: RowLayout {

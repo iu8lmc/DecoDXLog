@@ -33,6 +33,7 @@ public:
     // Il ponte CAT di Decodium risponde col valore e basta: niente eco del
     // comando, niente RPRT. DecoDXLog deve capire anche quello.
     bool plainAnswers{false};
+    QString pttReply;
     bool labelledSpeed{false};
     // Split, VFO, RIT e XIT; una radio senza RIT risponde -11.
     bool split{false};
@@ -84,6 +85,8 @@ public:
     QString answer(const QString& line)
     {
         const QString cmd = line.startsWith(QLatin1Char('+')) ? line.mid(1) : line;
+        if (cmd == QLatin1String("t"))
+            return pttReply;
         if (plainAnswers) {
             if (cmd == QLatin1String("f"))
                 return QStringLiteral("%1\n").arg(frequency);
@@ -172,6 +175,36 @@ class TestRig : public QObject {
     Q_OBJECT
 
 private slots:
+    void requestedPttMustBeAvailableAndUnambiguous()
+    {
+        FakeRigctld server;
+        RigControl rig;
+        rig.connectTo("127.0.0.1", server.serverPort());
+        QTRY_VERIFY(rig.connected());
+        QList<RigLink::TxState> observed;
+        for (const auto& pair : QList<QPair<QString, RigLink::TxState>>{
+                {"get_ptt:\nPTT: 0\nRPRT 0\n", RigLink::TxState::Receive},
+                {"get_ptt:\nPTT: 2\nRPRT 0\n", RigLink::TxState::Transmit},
+                {"get_ptt:\nPTT: 0\nRPRT -11\n", RigLink::TxState::Unknown},
+                {"get_ptt:\nPTT: nope\nRPRT 0\n", RigLink::TxState::Unknown},
+                {"0\n", RigLink::TxState::Unknown},
+                {"RPRT 0\n", RigLink::TxState::Unknown}}) {
+            server.pttReply = pair.first;
+            observed.clear();
+            rig.readTransmitState([&](auto state) { observed << state; });
+            QTRY_COMPARE(observed.size(), 1);
+            QCOMPARE(observed.first(), pair.second);
+        }
+        server.replyDelayMs = 1800;
+        server.pttReply = "get_ptt:\nPTT: 0\nRPRT 0\n";
+        observed.clear();
+        rig.readTransmitState([&](auto state) { observed << state; });
+        QTRY_COMPARE(observed.size(), 1);
+        QCOMPARE(observed.first(), RigLink::TxState::Unknown);
+        QTest::qWait(350);
+        QCOMPARE(observed.size(), 1);
+    }
+
     void errorReportsTheFailedCommand()
     {
         FakeRigctld rig;

@@ -6,6 +6,7 @@ import json
 import os
 import pathlib
 import socketserver
+import socket
 import sqlite3
 import subprocess
 import sys
@@ -37,11 +38,15 @@ class Tracker(socketserver.BaseRequestHandler):
             now=datetime.datetime.now(datetime.timezone.utc)-datetime.timedelta(days=1); epoch=f'{now.year%100:02}{now.timetuple().tm_yday:03}.00000000'
             a=checksum(f'1 07530U 74089B   {epoch} -.00000043  00000-0  11708-4 0  9999'); b=checksum('2 07530 101.6842  94.8539 0012518  56.0919 329.7963 12.53632314989425'); reply=f'OSCAR-7\n{a}\n{b}\n'
         else: reply='Huh?\n'
+        if self.server.foreign_oversize:
+            with socket.socket(socket.AF_INET,socket.SOCK_DGRAM) as other:
+                other.sendto(b'x'*9000,self.client_address)
         sock.sendto(reply.encode(),self.client_address)
 
 save = '--save' in sys.argv[2:]
+foreign_oversize = '--foreign-oversize' in sys.argv[2:]
 with tempfile.TemporaryDirectory(prefix='decolog-tracker-rig-') as tmp, RigServer(('127.0.0.1',0),Rig) as rig, socketserver.ThreadingUDPServer(('127.0.0.1',0),Tracker) as tracker:
-    rig.commands=[]; tracker.commands=[]
+    rig.commands=[]; tracker.commands=[]; tracker.foreign_oversize=foreign_oversize
     threading.Thread(target=rig.serve_forever,daemon=True).start(); threading.Thread(target=tracker.serve_forever,daemon=True).start()
     root=pathlib.Path(tmp); env=os.environ.copy(); env.update(QT_QPA_PLATFORM='offscreen',QT_QUICK_BACKEND='software',DECODXLOG_DATA_ROOT=str(root/'data'),DECODXLOG_GRAB_MS='8000')
     args=[sys.argv[1],'--software-renderer','--settings',str(root/'settings'),'--db',str(root/'test.sqlite'),'--port','0', '--rig',f'127.0.0.1:{rig.server_address[1]}','--show',f'{"trackerrigsaveprobe" if save else "trackerrigprobe"}:127.0.0.1:{tracker.server_address[1]}:OSCAR-7','--grab',str(root/'screen.png')]
@@ -50,6 +55,9 @@ with tempfile.TemporaryDirectory(prefix='decolog-tracker-rig-') as tmp, RigServe
     expected=['GET_MODE','GET_TLE OSCAR-7','GET_SAT OSCAR-7','GET_DOPPLER OSCAR-7','GET_TLE OSCAR-7','GET_MODE']
     if result.returncode or 'PROBE trackerRig selections=true tracker=true connected=true' not in output or tracker.commands != expected:
         raise SystemExit(f'Probe failed: {output}; rig={rig.commands}; tracker={tracker.commands}')
+    allowed_queries={'f','m','l KEYSPD','s','i','v','j','z',r'\get_powerstat','l SWR','l ALC','l RFPOWER_METER_WATTS','u TUNER'}
+    unexpected=[c for c in rig.commands if c not in allowed_queries]
+    if unexpected: raise SystemExit(f'Unexpected rig commands: {unexpected}; all={rig.commands}')
     with closing(sqlite3.connect(root/'test.sqlite')) as db:
         rows=db.execute('SELECT call,freq,band,freq_rx,band_rx,prop_mode,sat_name,mode FROM qso WHERE deleted=0').fetchall()
         if save:
@@ -61,6 +69,4 @@ with tempfile.TemporaryDirectory(prefix='decolog-tracker-rig-') as tmp, RigServe
         else: assert not rows, rows
     if 'PROBE trackerRig selections=true tracker=true connected=true tx=145.998596 rx=435.004184' not in output:
         raise SystemExit(f'Tracker draft frequencies changed: {output}')
-    writes=[c for c in rig.commands if c.split(' ',1)[0] in {'F','I','S','T','M'}]
-    if writes: raise SystemExit(f'Unexpected rig writes: {writes}')
-    print(f'PASS tracker draft: rig queries={len(rig.commands)}; writes=0; QSO={len(rows)}; PREDICT read-only')
+    print(f'PASS tracker draft: rig queries={len(rig.commands)}; writes=0; QSO={len(rows)}; PREDICT read-only; foreign oversized={foreign_oversize}')

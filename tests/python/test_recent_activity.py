@@ -35,7 +35,7 @@ class RecentActivityTests(unittest.TestCase):
 
     def test_rejects_full_token_and_incompatible_capabilities_before_read(self):
         for caps in ({**self.caps, "permissionModel": "shared-token"},
-                     {**self.caps, "apiVersion": 2},
+                     {**self.caps, "apiVersion": 2}, {**self.caps, "apiVersion": True}, {**self.caps, "apiVersion": 1.0},
                      {**self.caps, "permissionModel": "extension-token", "perExtensionPermissions": False},
                      {**self.caps, "operations": ["qso.read", {}]},
                      {**self.caps, "operations": ["qso.read", "qso.write"]}):

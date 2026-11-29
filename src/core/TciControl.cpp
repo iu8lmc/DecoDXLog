@@ -31,6 +31,8 @@ TciControl::TciControl(QObject* parent)
         emit changed();
     });
     connect(&m_socket, &QWebSocket::disconnected, this, [this] {
+        cancelTxRead();
+        m_trxQuery = 0;
         m_ready = false;
         m_readyWait.stop();
         if (m_wanted)
@@ -146,6 +148,7 @@ void TciControl::connectTo(const QString& address, int trx)
 
 void TciControl::disconnectFromRig()
 {
+    cancelTxRead();
     m_wanted = false;
     m_ready = false;
     m_retry.stop();
@@ -250,8 +253,21 @@ void TciControl::setMode(const QString& mode)
         send(QStringLiteral("modulation:%1,%2;").arg(m_trx).arg(tciModulation(mode)));
 }
 
+void TciControl::queryTransmitState(quint64 id)
+{
+    // TCI does not tag replies. Do not reuse an outstanding query until
+    // its answer arrives or the socket disconnects.
+    if (!m_ready || m_trxQuery) {
+        finishTxRead(id, TxState::Unknown);
+        return;
+    }
+    m_trxQuery = id;
+    sendImmediately(QStringLiteral("trx:%1;").arg(m_trx));
+}
+
 void TciControl::setPtt(bool on)
 {
+    cancelTxRead();
     send(QStringLiteral("trx:%1,%2;").arg(m_trx).arg(on ? QStringLiteral("true") : QStringLiteral("false")));
 }
 
@@ -265,6 +281,7 @@ void TciControl::setSpeedWpm(int wpm)
 
 void TciControl::sendMorse(const QString& text)
 {
+    cancelTxRead();
     // Il punto e virgola chiude il comando e i due punti lo aprono: nel testo
     // non ci possono stare.
     QString clean = text.trimmed().toUpper();
@@ -287,6 +304,7 @@ void TciControl::stopMorse()
 
 void TciControl::emergencyStop()
 {
+    cancelTxRead();
     // Se la radio e' collegata ma non ha ancora mandato ready, una vecchia
     // macro era nella coda e poteva partire dopo che l'operatore aveva premuto
     // Ferma. La si elimina e si bypassa ready con il dekey urgente.
@@ -300,6 +318,8 @@ void TciControl::handleText(const QString& text)
     if (qEnvironmentVariableIsSet("DECODXLOG_RIG_DEBUG"))
         qDebug() << "tci <" << text;
     // Un messaggio puo' portare piu' comandi, ognuno chiuso dal punto e virgola.
+    const quint64 query = m_trxQuery;
+    std::optional<TxState> latestTx;
     for (const QString& part : text.split(QLatin1Char(';'), Qt::SkipEmptyParts)) {
         const QString command = part.trimmed();
         if (command.isEmpty())
@@ -308,11 +328,15 @@ void TciControl::handleText(const QString& text)
         const QString name = (colon < 0 ? command : command.left(colon)).trimmed().toLower();
         const QStringList args = colon < 0 ? QStringList()
                                            : command.mid(colon + 1).split(QLatin1Char(','));
-        handleCommand(name, args);
+        handleCommand(name, args, latestTx);
     }
+    // A frame can contain both RX and TX for the same receiver. Consume the
+    // whole frame before dispatching a route that could tune this radio.
+    if (latestTx && query && query == m_trxQuery)
+        finishTxRead(std::exchange(m_trxQuery, 0), *latestTx);
 }
 
-void TciControl::handleCommand(const QString& name, const QStringList& args)
+void TciControl::handleCommand(const QString& name, const QStringList& args, std::optional<TxState>& latestTx)
 {
     auto argAt = [&args](int i) { return i < args.size() ? args.at(i).trimmed() : QString(); };
     bool moved = false;
@@ -393,8 +417,15 @@ void TciControl::handleCommand(const QString& name, const QStringList& args)
             moved = true;
         }
     } else if (name == QLatin1String("trx")) {
-        if (argAt(0).toInt() == m_trx) {
-            const bool on = argAt(1).compare(QLatin1String("true"), Qt::CaseInsensitive) == 0;
+        bool validReceiver = false;
+        if (argAt(0).toInt(&validReceiver) == m_trx && validReceiver) {
+            const QString value = argAt(1).toLower();
+            const bool on = value == QLatin1String("true");
+            const TxState state = on ? TxState::Transmit :
+                value == QLatin1String("false") ? TxState::Receive : TxState::Unknown;
+            latestTx = state;
+            if (state == TxState::Unknown)
+                return;
             if (on != m_transmitting) {
                 m_transmitting = on;
                 moved = true;

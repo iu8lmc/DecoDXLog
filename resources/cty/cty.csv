@@ -296,7 +296,7 @@ VP5,Turks & Caicos Islands,89,NA,8,11,21.77,71.75,5.0,VP5 VQ5;
 VP6,Pitcairn Island,172,OC,32,63,-25.07,130.10,8.0,VP6;
 VP6/d,Ducie Island,513,OC,32,63,-24.70,124.80,8.0,=VP6A;
 VP8,Falkland Islands,141,SA,13,16,-51.63,58.72,4.0,VP8;
-VP8/g,South Georgia Island,235,SA,13,73,-54.48,37.08,2.0,VP0G;
+VP8/g,South Georgia Island,235,SA,13,73,-54.48,37.08,2.0,VP0G =VP0SG;
 VP8/h,South Shetland Islands,241,SA,13,73,-62.08,58.67,4.0,CE9 XR9 =HF0PAS;
 VP8/o,South Orkney Islands,238,SA,13,73,-60.60,45.55,3.0,=LU1DMZ/Z =LU1ZA;
 VP8/s,South Sandwich Islands,240,SA,13,73,-58.43,26.33,2.0,VP0S;

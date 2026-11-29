@@ -10,6 +10,7 @@
 #include "core/FlrigControl.h"
 #include "core/OmniRigControl.h"
 #include "core/RigControl.h"
+#include "core/RotorLink.h"
 #include "core/TciControl.h"
 
 #include <QObject>
@@ -42,6 +43,14 @@ class So2rController : public QObject {
     Q_PROPERTY(QString radio2Status READ radio2Status NOTIFY stateChanged)
     Q_PROPERTY(qint64 radio2Hz READ radio2Hz NOTIFY stateChanged)
     Q_PROPERTY(QString radio2Mode READ radio2Mode NOTIFY stateChanged)
+    Q_PROPERTY(bool rotor2Enabled READ rotor2Enabled WRITE setRotor2Enabled NOTIFY stateChanged)
+    Q_PROPERTY(QString rotor2Backend READ rotor2Backend WRITE setRotor2Backend NOTIFY stateChanged)
+    Q_PROPERTY(QString rotor2Host READ rotor2Host WRITE setRotor2Host NOTIFY stateChanged)
+    Q_PROPERTY(int rotor2Port READ rotor2Port WRITE setRotor2Port NOTIFY stateChanged)
+    Q_PROPERTY(bool rotor2Connected READ rotor2Connected NOTIFY stateChanged)
+    Q_PROPERTY(double rotor2Azimuth READ rotor2Azimuth NOTIFY stateChanged)
+    Q_PROPERTY(bool rotor2AzimuthKnown READ rotor2AzimuthKnown NOTIFY stateChanged)
+    Q_PROPERTY(QVariantMap rotor2Offsets READ rotor2Offsets NOTIFY stateChanged)
 
 public:
     struct Context {
@@ -73,6 +82,22 @@ public:
     QString radio2Mode() const { return m_radio2 ? m_radio2->mode() : QString(); }
     // La radio 2, quando ha il fuoco: la sintonia e il CW vanno a lei.
     core::RigLink* radio2() const { return m_radio2; }
+    bool rotor2Enabled() const { return m_rotor2Enabled; }
+    void setRotor2Enabled(bool enabled);
+    QString rotor2Backend() const { return m_rotor2Backend; }
+    void setRotor2Backend(const QString& backend);
+    QString rotor2Host() const { return m_rotor2Host; }
+    void setRotor2Host(const QString& host);
+    int rotor2Port() const { return m_rotor2Port; }
+    void setRotor2Port(int port);
+    bool rotor2Connected() const { return m_rotor2Enabled && m_rotor2.state().connected; }
+    double rotor2Azimuth() const { return m_rotor2.state().az; }
+    bool rotor2AzimuthKnown() const { return rotor2Connected() && m_rotor2.state().updated.isValid(); }
+    Q_INVOKABLE bool pointRotor2(double azimuth);
+    bool pointRotor2Band(double azimuth,const QString& band);
+    QVariantMap rotor2Offsets() const { return m_rotor2Offsets; }
+    Q_INVOKABLE void setRotor2Offset(const QString& band,int degrees);
+    Q_INVOKABLE void stopRotor2() { if (rotor2Connected()) m_rotor2.halt(); }
     bool radio2HasFocus() const { return m_enabled && m_focus == 2; }
 
     Q_INVOKABLE void toggleFocus() { setFocus(focus() == 1 ? 2 : 1); }
@@ -102,6 +127,13 @@ private:
     core::FlrigControl m_flrig;
     core::OmniRigControl m_omni;
     core::RigLink* m_radio2{nullptr};
+    core::RotorLink m_rotor2;
+    bool m_rotor2Enabled{false};
+    QString m_rotor2Backend{QStringLiteral("rotctld")};
+    QString m_rotor2Host{QStringLiteral("127.0.0.1")};
+    int m_rotor2Port{4540};
+    QVariantMap m_rotor2Offsets;
+    void connectRotor2();
 };
 
 } // namespace decolog::app

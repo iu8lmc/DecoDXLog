@@ -1,8 +1,11 @@
 #include "app/So2rController.h"
 #include "core/SerialPorts.h"
+#include "core/Bands.h"
+#include "core/RotorOffsets.h"
 
 #include <QSerialPort>
 #include <QSettings>
+#include <cmath>
 
 namespace decolog::core::otrsp {
 
@@ -26,6 +29,13 @@ So2rController::So2rController(Context context, QObject* parent)
     m_link = s.value(QStringLiteral("so2r/link"), m_link).toString();
     m_address = s.value(QStringLiteral("so2r/address"), m_address).toString();
     m_stereo = s.value(QStringLiteral("so2r/stereo"), false).toBool();
+    m_rotor2Enabled=s.value(QStringLiteral("rotor2/enabled"),false).toBool();
+    const auto rotorBackend=s.value(QStringLiteral("rotor2/backend"),m_rotor2Backend).toString();
+    if (rotorBackend==QLatin1String("rotctld") || rotorBackend==QLatin1String("decorotor") || rotorBackend==QLatin1String("arco")) m_rotor2Backend=rotorBackend;
+    m_rotor2Host=s.value(QStringLiteral("rotor2/host"),m_rotor2Host).toString();
+    m_rotor2Port=qBound(1,s.value(QStringLiteral("rotor2/port"),m_rotor2Port).toInt(),65535);
+    m_rotor2Offsets=s.value(QStringLiteral("rotor2/offsets")).toMap();
+    connect(&m_rotor2,&core::RotorLink::stateChanged,this,&So2rController::stateChanged);
     for (core::RigLink* l : {static_cast<core::RigLink*>(&m_hamlib), static_cast<core::RigLink*>(&m_tci),
                              static_cast<core::RigLink*>(&m_flrig), static_cast<core::RigLink*>(&m_omni)}) {
         connect(l, &core::RigLink::changed, this, &So2rController::stateChanged);
@@ -44,11 +54,63 @@ So2rController::~So2rController()
 
 void So2rController::start()
 {
+    if (m_rotor2Enabled) connectRotor2();
     if (!m_enabled)
         return;
     openOtrsp();
     connectRadio2();
     sendOtrsp();
+}
+
+void So2rController::setRotor2Enabled(bool enabled)
+{
+    if (enabled==m_rotor2Enabled) return;
+    m_rotor2Enabled=enabled; QSettings().setValue(QStringLiteral("rotor2/enabled"),enabled);
+    if (enabled) connectRotor2(); else m_rotor2.stop();
+    emit stateChanged();
+}
+void So2rController::connectRotor2()
+{
+    const auto backend=m_rotor2Backend==QLatin1String("decorotor") ? core::RotorLink::Backend::DecoRotor
+        : m_rotor2Backend==QLatin1String("arco") ? core::RotorLink::Backend::ArcoGs232Tcp : core::RotorLink::Backend::Rotctld;
+    m_rotor2.start(backend,m_rotor2Host,m_rotor2Port);
+}
+void So2rController::setRotor2Backend(const QString& backend)
+{
+    if ((backend!=QLatin1String("rotctld") && backend!=QLatin1String("decorotor") && backend!=QLatin1String("arco")) || backend==m_rotor2Backend) return;
+    m_rotor2Backend=backend; QSettings().setValue(QStringLiteral("rotor2/backend"),backend);
+    if (m_rotor2Enabled) connectRotor2(); emit stateChanged();
+}
+void So2rController::setRotor2Host(const QString& host)
+{
+    const QString value=host.trimmed(); if (value.isEmpty() || value==m_rotor2Host) return;
+    m_rotor2Host=value; QSettings().setValue(QStringLiteral("rotor2/host"),value);
+    if (m_rotor2Enabled) connectRotor2();
+    emit stateChanged();
+}
+void So2rController::setRotor2Port(int port)
+{
+    if (port<1 || port>65535 || port==m_rotor2Port) return;
+    m_rotor2Port=port; QSettings().setValue(QStringLiteral("rotor2/port"),port);
+    if (m_rotor2Enabled) connectRotor2();
+    emit stateChanged();
+}
+bool So2rController::pointRotor2(double azimuth)
+{
+    if (!rotor2Connected() || !std::isfinite(azimuth) || azimuth<0 || azimuth>360) return false;
+    m_rotor2.goTo(azimuth); return true;
+}
+bool So2rController::pointRotor2Band(double azimuth,const QString& band)
+{
+    if (!rotor2Connected() || !std::isfinite(azimuth) || azimuth<0 || azimuth>360 || !core::bands::all().contains(band)) return false;
+    const int offset=qBound(-180,m_rotor2Offsets.value(band,0).toInt(),180);
+    m_rotor2.goTo(core::rotoroffsets::rotorAz(azimuth,offset)); return true;
+}
+void So2rController::setRotor2Offset(const QString& band,int degrees)
+{
+    if (!core::bands::all().contains(band) || degrees< -180 || degrees>180) return;
+    if (degrees==0) m_rotor2Offsets.remove(band); else m_rotor2Offsets.insert(band,degrees);
+    QSettings().setValue(QStringLiteral("rotor2/offsets"),m_rotor2Offsets); emit stateChanged();
 }
 
 void So2rController::setEnabled(bool on)

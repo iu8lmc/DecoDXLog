@@ -17,6 +17,7 @@
 
 #include <QByteArray>
 #include <QHash>
+#include <QSet>
 #include <QObject>
 #include <QString>
 #include <functional>
@@ -69,7 +70,7 @@ private:
     bool m_enabled{false};
     bool m_allowControl{false};
     bool m_allowPtt{false};
-    bool m_pttOn{false};
+    QSet<QTcpSocket*> m_waitingForPtt;
     int m_port{4533};
     QString m_lastError;
 };

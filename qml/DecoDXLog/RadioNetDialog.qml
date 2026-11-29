@@ -202,6 +202,20 @@ DialogFrame {
         if (!root.net.start("Draft fixture",0) || !root.net.checkIn("K1AAA","Alice","")) { console.warn("PROBE radioNetStaleDraft setup failed " + root.net.error); return }
         staleDraftPrepare.start()
     }
+    function probeDepartedTurn() {
+        root.net.start("Turn fixture",0); root.net.checkIn("K1AAA","",""); root.net.checkIn("K1BBB","",""); root.net.nextTurn()
+        Qt.callLater(() => {
+            const first=memberList.itemAtIndex(0), firstId=root.net.members[0].id
+            const before=first && first.currentTurn
+            root.net.setStatus(firstId,"departed")
+            Qt.callLater(() => {
+                const gone=memberList.itemAtIndex(0), hidden=gone && !gone.currentTurn
+                root.net.nextTurn()
+                Qt.callLater(() => { const next=memberList.itemAtIndex(1)
+                    console.warn("PROBE departed turn before=" + !!before + " hidden=" + !!hidden + " next=" + !!(next && next.currentTurn)) })
+            })
+        })
+    }
     function probeParticipantEdit() {
         if (!root.net.start("Edit fixture",0) || !root.net.checkIn("K1AAA","Alice","first")) { console.warn("PROBE participantEdit setup failed"); return }
         participantEditProbe.start()
@@ -414,7 +428,8 @@ DialogFrame {
                 width: ListView.view.width
                 height: memberRow.implicitHeight + 8
                 radius: 4
-                color: modelData.id == root.current.currentMemberId ? Theme.glassOverlay : "transparent"
+                readonly property bool currentTurn: root.current.active && modelData.id == root.current.currentMemberId && (modelData.status === "present" || modelData.status === "waiting")
+                color: currentTurn ? Theme.glassOverlay : "transparent"
                 RowLayout {
                     id: memberRow
                     anchors.fill: parent

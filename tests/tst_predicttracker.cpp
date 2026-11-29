@@ -104,6 +104,28 @@ class TestPredictTracker : public QObject {
         QVERIFY(!done.takeFirst().at(0).toBool());
         QVERIFY(tracker.satellites().isEmpty());
     }
+    void oversizedDatagramIsRejectedOnlyFromTracker()
+    {
+        QUdpSocket server, attacker; QVERIFY(server.bind(QHostAddress::LocalHost,0));
+        QVERIFY(attacker.bind(QHostAddress::LocalHost,0)); bool sendOversizedFromTracker=false;
+        connect(&server,&QUdpSocket::readyRead,&server,[&] {
+            while (server.hasPendingDatagrams()) {
+                QByteArray request(int(server.pendingDatagramSize()),Qt::Uninitialized); QHostAddress peer; quint16 port;
+                server.readDatagram(request.data(),request.size(),&peer,&port);
+                if (sendOversizedFromTracker) { server.writeDatagram(QByteArray(9000,'x'),peer,port); continue; }
+                attacker.writeDatagram(QByteArray(9000,'x'),peer,port);
+                server.writeDatagram(request.startsWith("GET_LIST") ? QByteArray("OSCAR-7\n") : QByteArray("MULTI\n"),peer,port);
+            }
+        });
+        PredictTracker tracker; QSignalSpy done(&tracker,&PredictTracker::satellitesFinished);
+        QVERIFY(tracker.requestSatellites("127.0.0.1",server.localPort()));
+        QTRY_COMPARE_WITH_TIMEOUT(done.size(),1,3000); QVERIFY(done.takeFirst().at(0).toBool());
+        QCOMPARE(tracker.satellites(),QStringList({"OSCAR-7"}));
+        sendOversizedFromTracker=true;
+        QVERIFY(tracker.requestSatellites("127.0.0.1",server.localPort()));
+        QTRY_COMPARE_WITH_TIMEOUT(done.size(),1,3000); QVERIFY(!done.takeFirst().at(0).toBool());
+        QVERIFY(tracker.satellites().isEmpty());
+    }
     void rejectsPhysicallyImpossibleNormalizedDoppler()
     {
         QUdpSocket server; QVERIFY(server.bind(QHostAddress::LocalHost,0)); QByteArray shift="100000001\n"; QStringList commands;

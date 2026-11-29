@@ -11,12 +11,15 @@
 
 #include "core/CloudSync.h"
 #include "core/Dates.h"
+#include "core/LogDatabase.h"
 
 #include <QByteArray>
 #include <QObject>
 #include <QTimer>
 #include <QVariantMap>
 #include <functional>
+
+class TestCloud;
 
 namespace decolog::core {
 class CredentialStore;
@@ -40,11 +43,15 @@ class CloudController : public QObject {
     Q_PROPERTY(int progressDone READ progressDone NOTIFY changed)
     Q_PROPERTY(int progressTotal READ progressTotal NOTIFY changed)
     Q_PROPERTY(QVariantMap remote READ remote NOTIFY changed)
+    Q_PROPERTY(QVariantMap qsoCloudHistory READ qsoCloudHistory NOTIFY qsoCloudHistoryChanged)
+    Q_PROPERTY(QVariantMap remoteDeletionConflict READ remoteDeletionConflict NOTIFY changed)
+    Q_PROPERTY(QVariantMap campaignConflict READ campaignConflict NOTIFY changed)
     Q_PROPERTY(QVariantList pendingSettings READ pendingSettings NOTIFY changed)
     // "qso" dopo ogni QSO e ogni cinque minuti, "timer" solo a tempo, "manual".
     Q_PROPERTY(QString autoMode READ autoMode WRITE setAutoMode NOTIFY changed)
     // Le credenziali dei servizi viaggiano (chiuse) oppure restano qui.
     Q_PROPERTY(bool syncSecrets READ syncSecrets WRITE setSyncSecrets NOTIFY changed)
+    Q_PROPERTY(bool passwordImportPending READ passwordImportPending NOTIFY changed)
     // Falso se DecoDXLog e' stato compilato senza OpenSSL: allora non c'e'
     // cassaforte, e le credenziali non si muovono.
     Q_PROPERTY(bool vaultAvailable READ vaultAvailable CONSTANT)
@@ -99,11 +106,19 @@ public:
     int progressDone() const { return m_pushSent; }
     int progressTotal() const { return m_pushTotal; }
     QVariantMap remote() const { return m_remote; }
+    QVariantMap qsoCloudHistory() const { return m_qsoCloudHistory; }
+    Q_INVOKABLE void requestQsoCloudHistory(qint64 qsoId, qint64 afterId = 0);
+    QVariantMap remoteDeletionConflict() const;
+    QVariantMap campaignConflict() const;
+    Q_INVOKABLE void resolveCampaignConflict(bool keepLocal);
+    Q_INVOKABLE void resolveRemoteDeletion(bool keepLocal);
     QVariantList pendingSettings() const { return m_pendingSettings; }
     QString autoMode() const { return m_autoMode; }
     void setAutoMode(const QString& mode);
     bool syncSecrets() const;
     void setSyncSecrets(bool on);
+    bool passwordImportPending() const;
+    Q_INVOKABLE void retryPasswordImport();
     bool vaultAvailable() const;
     bool vaultReady() const { return !m_vaultKey.isEmpty(); }
     // Apre la cassaforte su questo dispositivo senza doversi scollegare: la
@@ -147,12 +162,15 @@ signals:
     void changed();
     // I profili stazione sono arrivati dal Cloud: la lista si rilegge.
     void profilesChanged();
+    void campaignsChanged();
+    void qsoCloudHistoryChanged();
     // Le impostazioni sono arrivate da un altro dispositivo: chi le mostra
     // (tema, colonne, filtri) si rilegge senza aspettare il riavvio.
     void settingsApplied();
     void teamChanged();
 
 private:
+    friend class ::TestCloud;
     void note(const QString& text, const QString& level);
     // Nominativo e password abbastanza lunghi per il server: altrimenti lo si
     // dice qui, invece di mandare una richiesta che tornera' indietro.
@@ -161,12 +179,13 @@ private:
     void saveToken(const QString& token, const QString& callsign);
     void startPull();
     void startPush();
-    void applyPushResults(const QVariantList& results);
+    bool applyPushResults(const QVariantList& results);
     void finish(const QString& text, const QString& level);
     QString accountKey() const;
+    QString passwordImportKey() const;
     // Profili e impostazioni da mandare in questo giro.
     QVariantList pendingDocs();
-    void applyDocResults(const QVariantList& results);
+    bool applyDocResults(const QVariantList& results);
     // Tutte le impostazioni, meno quelle che parlano solo di questa macchina.
     QVariantMap localSettings() const;
     // Il profilo con questo uuid, sul computer dove siamo adesso.
@@ -177,7 +196,8 @@ private:
     void loadVaultKey();
     void readSecrets();
     QVariantMap sealedSecrets();
-    bool applyRemoteSecrets(const QVariantMap& document);
+    enum class SecretApplyResult { Skipped, Updated, Failed };
+    SecretApplyResult applyRemoteSecrets(const QVariantMap& document);
     static QString settingsFingerprint(const QVariantMap& values);
     bool applyRemoteSettings(const QVariantMap& document);
     bool applyRemoteSettingsNow(const QVariantMap& document);
@@ -193,14 +213,36 @@ private:
     QString m_status;
     QString m_lastSync;
     QString m_autoMode{QStringLiteral("qso")};
+    bool m_verifyCampaignConflict{false};
+    bool m_campaignKeepLocal{false};
+    qint64 m_campaignScanCursor{0};
+    QVariantMap m_campaignConflict;
+    QString m_campaignConflictAccount, m_campaignConflictServer;
+    std::optional<core::LogSessionToken> m_campaignConflictLog;
     QVariantMap m_remote;
+    QVariantMap m_qsoCloudHistory;
+    QString m_historyUuid, m_historyAccount;
+    qint64 m_historyQsoId{0};
+    bool m_historyBusy{false};
+    std::optional<core::LogSessionToken> m_historyLog;
+    QVariantMap m_remoteDeletion;
+    QVariantMap m_remoteDeletionRecord;
+    std::optional<core::LogSessionToken> m_remoteDeletionLog;
+    QString m_remoteDeletionAccount;
+    bool m_verifyRemoteDeletion{false};
+    bool m_deleteKeepLocal{false};
+    qint64 m_deleteScanCursor{0};
     QString m_sharedLog;
     QVariantMap m_team;
     QVariantList m_pendingSettings;
     QVariantMap m_pendingSettingsDocument;
+    std::optional<core::LogSessionToken> m_pendingSettingsLog;
+    QString m_pendingSettingsAccount;
     QString m_teamStatus;
     QVariantMap m_lastInvite;
     // L'impronta delle impostazioni gia' mandate in questo giro.
+    QVariantMap m_profileSnapshots;
+    QVariantMap m_docSnapshots;
     QString m_settingsSent;
     // Quello che si e' mandato, per ricordarlo come "base" quando il server
     // conferma: vedi cloudsettings::apply.
@@ -212,6 +254,11 @@ private:
     // l'impronta di quelle gia' mandate.
     QVariantMap m_secrets;
     QString m_secretsSent;
+    bool m_secretApplyInFlight{false};
+    int m_passwordImportAllowedRevision{0};
+    QString m_passwordImportAllowedKey;
+    QString m_passwordImportAllowedFingerprint;
+    std::optional<core::LogSessionToken> m_passwordImportAllowedLog;
     bool m_busy{false};
     bool m_automatic{true};
     // Collegamento di passaggio (prove da riga di comando): niente portachiavi.
@@ -231,6 +278,15 @@ private:
     int m_pushSent{0};
     // I QSO mandati nell'ultima spinta, nell'ordine: gli esiti tornano cosi'.
     QList<qint64> m_batch;
+    std::optional<core::LogSessionToken> m_pushLog;
+    std::optional<core::LogSessionToken> m_cycleLog;
+    QString m_cycleAccount, m_cycleSharedLog;
+    QString m_cycleServer;
+    bool m_campaignCapability{false}, m_campaignCapabilityPending{false};
+    quint64 m_campaignCapabilitySerial{0};
+    bool syncCycleCurrent() const;
+    QVariantMap m_pushSnapshots;
+    bool m_stalePush{false};
     // La preparazione a fette: quello che resta da preparare e quello che e'
     // gia' pronto per partire.
     QList<qint64> m_toPrepare;

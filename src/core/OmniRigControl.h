@@ -61,6 +61,7 @@ public:
     void stopMorse() override {}
 
 private:
+    void queryTransmitState(quint64 id) override;
     void release();
 
     void* m_server{nullptr};    // IDispatch* di OmniRigX

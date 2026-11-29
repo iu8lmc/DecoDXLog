@@ -1,4 +1,5 @@
 #include "app/ContestAudioController.h"
+#include "core/TestAudio.h"
 #include "app/AudioDevices.h"
 #include <QAudioDevice>
 #include <QAudioFormat>
@@ -103,6 +104,14 @@ bool ContestAudioController::playForQso(const QUrl &wav, const QString &qsoUtc)
     QAudioDevice device;
     if (m_defaultOutput) device=QMediaDevices::defaultAudioOutput();
     else for (const auto &item:QMediaDevices::audioOutputs()) if (!m_outputId.isEmpty() && item.id()==m_outputId) { device=item; break; }
+    // Audio integration tests can opt into their explicitly selected virtual
+    // device. The default playback device must never receive their samples.
+    if (core::testAudioSilent()
+        && (m_defaultOutput || device.isNull() || device.description() != qEnvironmentVariable("DECOLOG_TEST_LOOPBACK"))) {
+        m_message = tr("Playback is disabled during tests.");
+        emit changed();
+        return false;
+    }
     QAudioFormat format; format.setSampleRate(location.sampleRate); format.setChannelCount(1); format.setSampleFormat(QAudioFormat::Int16);
     if (device.isNull() || !device.isFormatSupported(format)) {
         m_message=tr("Selected playback output is unavailable or does not support this recording format."); emit changed(); return false;

@@ -28,7 +28,8 @@ class Fixture(socketserver.BaseRequestHandler):
         elif command == 'GET_LIST':
             reply = 'OSCAR-7\nFO-29 (JAS-2)\n'
         elif command == 'GET_SAT OSCAR-7':
-            reply = 'OSCAR-7\n151.79\n-70.04\n203.75\n-60.01\n1800000000\n5988\n11881\n773\n7.47\n6292\nD\n279\n-32\n360\n'
+            elevation = '10.00' if getattr(self.server, 'above_horizon', False) else '-60.01'
+            reply = f'OSCAR-7\n151.79\n-70.04\n203.75\n{elevation}\n1800000000\n5988\n11881\n773\n7.47\n6292\nD\n279\n-32\n360\n'
         elif command == 'GET_DOPPLER OSCAR-7':
             reply = '961.742249\n'
         elif command == 'GET_TLE OSCAR-7':
@@ -199,8 +200,9 @@ for change_tle, overlap in ((False, False), (True, False), (False, True)):
             server.shutdown()
             print(f'PASS schedule change_tle={change_tle}: {server.commands}')
 
-for fresh, save_mode, mapping in ((False, '', ''), (True, '', ''), (True, 'CW', ''), (True, 'FM', ''),
-                                  (True, 'CW', 'inverting'), (True, 'CW', 'noninverting')):
+for fresh, save_mode, mapping, above in ((False, '', '', False), (True, '', '', False), (True, '', '', True),
+                                         (True, 'CW', '', False), (True, 'FM', '', False),
+                                         (True, 'CW', 'inverting', False), (True, 'CW', 'noninverting', False)):
     save = bool(save_mode)
     with tempfile.TemporaryDirectory(prefix='decolog-predict-draft-') as tmp:
         root = pathlib.Path(tmp)
@@ -208,6 +210,7 @@ for fresh, save_mode, mapping in ((False, '', ''), (True, '', ''), (True, 'CW', 
             server.commands = []
             server.stopped = False
             server.fresh = fresh
+            server.above_horizon = above
             threading.Thread(target=server.serve_forever, daemon=True).start()
             env = os.environ.copy()
             env.update(QT_QPA_PLATFORM='offscreen', QT_QUICK_BACKEND='software',
@@ -225,6 +228,10 @@ for fresh, save_mode, mapping in ((False, '', ''), (True, '', ''), (True, 'CW', 
                         else 'PROBE predictDraft visible=false')
             if result.returncode or expected not in output:
                 raise SystemExit(f'FAIL draft fresh={fresh}: {output}; requests={server.commands}')
+            if fresh:
+                horizon = 'false' if above else 'true'
+                if f'PROBE predict horizon tracker={horizon} draft={horizon}' not in output:
+                    raise SystemExit(f'FAIL horizon above={above}: {output}')
             if fresh and 'PROBE predictDraftPreserved=true notice=true' not in output:
                 raise SystemExit(f'FAIL draft overwrite: {output}')
             if mapping and 'PROBE predictLinear outside=true draft=false' not in output:

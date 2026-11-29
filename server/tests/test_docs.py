@@ -8,6 +8,8 @@ from __future__ import annotations
 
 import os
 import tempfile
+import threading
+from concurrent.futures import ThreadPoolExecutor
 
 import pytest
 
@@ -15,7 +17,7 @@ os.environ.setdefault("DECOLOG_DATABASE_URL", "sqlite:///" + os.path.join(tempfi
 
 from fastapi.testclient import TestClient  # noqa: E402
 
-from decolog_cloud import models  # noqa: E402
+from decolog_cloud import models, sync  # noqa: E402
 from decolog_cloud.main import app  # noqa: E402
 
 from .helpers import approve  # noqa: E402
@@ -45,6 +47,38 @@ def profile(key="p1", revision=1, name="Casa", **extra):
         "revision": revision,
         "data": {"name": name, "stationCallsign": "IU8LMC", "myGridsquare": "JN70", **extra},
     }
+
+
+def test_campaign_precondition_replay_and_concurrent_writers(client):
+    assert "campaign-cas-v1" in client.get("/v1/health").json()["features"]
+    headers = account(client)
+    def campaign(revision, base, title):
+        return {"kind": "campaign", "key": "expedition", "revision": revision,
+                "baseRevision": base, "data": {"id": "expedition", "revision": revision, "title": title}}
+    initial = campaign(3, 0, "Original")  # local history can predate first upload
+    send = lambda item: client.post("/v1/sync/push", json={"docs": [item]}, headers=headers).json()["docResults"][0]
+    first = send(initial)
+    assert first["status"] == "applied"
+    assert send(initial)["seq"] == first["seq"]
+    assert send({**initial, "baseRevision": None})["status"] == "rejected"
+    assert send(campaign(4, 0, "Stale"))["status"] == "stale"
+    with models.SessionLocal() as db:
+        account_id = db.query(models.Account.id).filter_by(callsign="IU8LMC").one()[0]
+    barrier = threading.Barrier(2)
+    def worker(title):
+        with models.SessionLocal() as db:
+            acct = db.get(models.Account, account_id)
+            barrier.wait(timeout=5)
+            result = sync.apply_doc(db, acct, campaign(4, 3, title), title)
+            db.commit()
+            return result
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        results = list(pool.map(worker, ("Alpha", "Bravo")))
+    assert sorted(result["status"] for result in results) == ["applied", "stale"]
+    stored = client.get("/v1/sync/pull", headers=headers).json()["docs"][0]
+    assert stored["data"]["title"] in {"Alpha", "Bravo"} and stored["revision"] == 4
+    assert send({**campaign(5, 4, "Bad"), "deleted": True})["status"] == "rejected"
+    assert send({**campaign(5, 4, "Bad"), "data": {"id": "other", "revision": 5}})["status"] == "rejected"
 
 
 def test_a_profile_travels_like_a_qso(client):

@@ -346,8 +346,14 @@ public:
     bool saveApiIdempotency(const QString& key, const ApiIdempotencyRecord& record);
     bool claimApiIdempotency(const QString& key, const ApiIdempotencyRecord& pending);
     bool finishApiIdempotency(const QString& key, const QByteArray& owner, const ApiIdempotencyRecord& result);
+    // Stage only inside the transaction containing the keyed QSO write.
+    bool stageApiPostCommit(const QString& key, const QByteArray& token, const QList<qint64>& ids);
+    int apiPostCommitPendingCount(const QString& key, QString* error = nullptr) const;
+    bool clearApiPostCommit(const QString& key, const QByteArray& token);
     QString apiIdempotencyLockPath(const QString& key) const;
     QVariantMap unresolvedApiRequests(const QString& after = {}) const;
+    QVariantMap pendingApiDispatches(const QString& after = {}) const;
+    bool acknowledgeApiDispatch(const QString& rowId, const QString& reviewToken, QString* error = nullptr);
     bool markApiRequestReviewed(const QString& rowId, const QString& reviewToken, QString* error = nullptr);
     static bool reviewedApiRequestMatches(const QByteArray& stored, const QByteArray& body);
 
@@ -647,21 +653,27 @@ public:
     // Il server l'ha preso: esce dalla coda, con la revisione che dice lui
     // (che puo' essere piu' alta, se ha risolto un conflitto).
     bool markSynced(qint64 id, int revision);
+    // Only acknowledge the exact local revision sent to Cloud.
+    bool acknowledgeCloudPush(const LogSessionToken& token, qint64 id, const QString& uuid, int sentRevision,
+                              int serverRevision, const QString& duplicateUuid, const QVariantMap& sentRecord);
     // Il server dice che quel collegamento da lui sta sotto un altro uuid: ci si
     // allinea, o si toglie di mezzo il doppione se quell'uuid c'e' gia'.
     bool adoptUuid(qint64 id, const QString& serverUuid);
     // Un QSO che arriva dal Cloud: si scrive senza rimetterlo in coda.
-    enum class RemoteResult { Inserted, Updated, Deleted, Skipped, Failed };
+    enum class RemoteResult { Inserted, Updated, Deleted, Skipped, Conflict, Failed };
     RemoteResult applyRemote(const QVariantMap& record);
+    bool resolveCloudDeletion(const LogSessionToken& token, qint64 id, const QString& uuid,
+                              int localRevision, int remoteRevision, const QVariantMap& sentRecord, bool keepLocal);
     // Il log non e' solo i QSO: i profili stazione viaggiano come documenti,
     // con la stessa regola di revisione.
     QList<QVariantMap> dirtyProfiles() const;
     bool markProfileSynced(const QString& uuid, int revision);
+    bool acknowledgeCloudProfile(const LogSessionToken& token, const QVariantMap& sent, int revision);
     RemoteResult applyRemoteProfile(const QVariantMap& document);
 
     // Dove siamo arrivati col sync di questo account.
     QVariantMap syncState(const QString& account) const;
-    void setSyncState(const QString& account, const QVariantMap& values);
+    bool setSyncState(const QString& account, const QVariantMap& values);
 
     // ── QSL di carta ─────────────────────────────────────────────────────────
     // La coda delle cartacee: `state` e' "queue" (da mandare), "sent", "received"

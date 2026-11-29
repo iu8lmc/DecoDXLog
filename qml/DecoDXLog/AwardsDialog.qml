@@ -116,12 +116,15 @@ DialogFrame {
     property string vuccScope: "terrestrial"
     property int vuccTarget: 100
     property var vuccResult: ({})
+    property var vuccChoices: ({})
+    property var vuccOffsets: ({})
+    property string vuccExportMessage: ""
     readonly property int vuccInitial: decolog.vuccInitialThreshold(vuccScope,vuccBand)
-    onVuccBandChanged: vuccResult=({})
-    onVuccAccountChanged: vuccResult=({})
-    onVuccSiteChanged: vuccResult=({})
-    onVuccTargetChanged: vuccResult=({})
-    onVuccScopeChanged: vuccResult=({})
+    onVuccBandChanged: { vuccResult=({}); vuccChoices=({}); vuccOffsets=({}) }
+    onVuccAccountChanged: { vuccResult=({}); vuccChoices=({}); vuccOffsets=({}) }
+    onVuccSiteChanged: { vuccResult=({}); vuccChoices=({}); vuccOffsets=({}) }
+    onVuccTargetChanged: { vuccResult=({}); vuccChoices=({}); vuccOffsets=({}) }
+    onVuccScopeChanged: { vuccResult=({}); vuccChoices=({}); vuccOffsets=({}) }
     property var plannerGoals: ["dxcc"]
     property bool plannerSelectionDirty: false
     property bool plannerLoading: false
@@ -252,6 +255,8 @@ DialogFrame {
             stop(); console.warn("PROBE qsl plan error status " + qslPlanStatus.text + " visible=" + qslPlanStatus.visible + " candidates=" + (decolog.qslPlan.candidates || []).length) } }
     function probeQslStaleCost() { openAt("dxcc"); staleCostStart.start() }
     property bool costFileProbe: false
+    property bool costLocalWriteProbe: false
+    function probeQslCostLocalWrite() { costLocalWriteProbe=true; openAt("dxcc"); staleCostStart.start() }
     function probeQslCostFile() { costFileProbe=true; openAt("dxcc"); staleCostStart.start() }
     Timer { id: staleCostStart; interval: 1000; onTriggered: { openPlannerButton.clicked(); plannerRefresh.stop(); root.plannerGoals=["dxcc"]; root.plannerSelectionDirty=false; decolog.buildQslPlan(root.plannerGoals); staleCostReady.start() } }
     Timer { id: staleCostReady; interval: 100; repeat: true; property int tries: 0
@@ -260,6 +265,13 @@ DialogFrame {
             costEditor.edit(decolog.qslPlan.paperRoutes[0]); amountField.text="12.50"; currencyField.text="EUR"
             console.warn("PROBE stale cost opened " + !!costEditor.reviewToken)
             if (root.costFileProbe) { console.warn("PROBE cost file ready"); costFileWait.start(); return }
+            if (root.costLocalWriteProbe) {
+                const writeError=decolog.saveActivityReportSettings(2026,"20m")
+                const stillCurrent=decolog.qslPlanCurrent()
+                saveCostButton.clicked()
+                console.warn("PROBE cost local write=" + (writeError === "") + " current=" + stillCurrent + " open=" + costEditor.visible + " error=" + costError.text)
+                return
+            }
             decolog.buildQslPlan(root.plannerGoals); staleCostRebuilt.start() } }
     Timer { id: costFileWait; interval: 50; repeat: true
         onTriggered: { if (decolog.qslPlanCurrent()) return; stop(); plannerRefresh.stop()
@@ -324,6 +336,7 @@ DialogFrame {
             const first = qslPlanCandidates.itemAtIndex(0)
             console.warn("PROBE qslplan row " + (first ? first.probeText : "missing"))
             console.warn("PROBE qslplan route " + (first ? first.probeRoute : "missing"))
+            console.warn("PROBE qslplan states " + (first ? first.probeStates : "missing"))
             const electronic = electronicRoutes.itemAt(0)
             console.warn("PROBE qslplan unverified notice " + unverifiedNotice.text)
             console.warn("PROBE qslplan electronic " + (electronic ? electronic.probeText : "missing"))
@@ -540,6 +553,7 @@ DialogFrame {
                     required property var modelData
                     readonly property string probeText: candidateHeading.text + " " + candidatePriority.text + " " + candidateBenefits.text
                     readonly property string probeRoute: candidateRoute.text
+                    readonly property string probeStates: candidateStates.text
                     function probeOpenQueue() { reviewQueueButton.clicked() }
                     width: ListView.view.width; height: row.implicitHeight + 14; radius: 4
                     color: Theme.glassOverlay; border.color: Theme.borderSoft
@@ -566,6 +580,11 @@ DialogFrame {
                                 .arg(!modelData.managerObservedAt ? qsTr("route age unknown")
                                     : Date.now() - Date.parse(modelData.managerObservedAt) > 180 * 86400000
                                       ? qsTr("route evidence older than 180 days; verify") : qsTr("verify route")) }
+                        Text { id: candidateStates; Layout.fillWidth:true; wrapMode:Text.Wrap; color:Theme.textSecondary
+                            visible:(modelData.queued || []).length>0 || (modelData.requested || []).length>0
+                            text:qsTr("Queued: %1 · Requested: %2 (not recorded as sent)")
+                                .arg((modelData.queued || []).join(", ") || qsTr("none"))
+                                .arg((modelData.requested || []).join(", ") || qsTr("none")) }
                         Text { Layout.fillWidth:true; wrapMode:Text.Wrap; color:Theme.textSecondary; visible:(modelData.pendingDetails || []).length>0
                             text:(modelData.pendingDetails || []).map(p => root.pendingDetailText(p)).join("\n") }
                         RowLayout {
@@ -891,17 +910,62 @@ DialogFrame {
     }
 
     function refreshVucc() {
-        vuccResult = decolog.vuccPreview(vuccBand, vuccAccount, vuccSite, vuccTarget, vuccScope)
+        vuccResult = decolog.vuccPreview(vuccBand, vuccAccount, vuccSite, vuccTarget, vuccScope, vuccChoices, vuccOffsets)
+    }
+    function vuccPage(grid,offset) {
+        const pages=Object.assign({},vuccOffsets); pages[grid]=offset
+        vuccOffsets=pages; refreshVucc()
     }
     function openVuccHistory(row) {
         vuccHistory.qso=row; vuccHistory.generation=String(vuccResult.logGeneration || "");
         vuccHistory.cursors=[""]; vuccHistory.page=0; vuccHistory.load(); vuccHistory.open()
     }
-    Connections { target:decolog; function onLogChanged() { root.vuccResult=({}); vuccReview.close(); vuccHistory.close(); root.marathonPreview=({}); marathonReview.close() } }
+    Connections { target:decolog; function onLogChanged() { root.vuccResult=({}); root.vuccChoices=({}); root.vuccOffsets=({}); vuccReview.close(); vuccHistory.close(); root.marathonPreview=({}); marathonReview.close() } }
     function probeVuccReview(satellite) {
         openAt("dxcc"); vuccBand=satellite ? "2m" : "6m"; vuccScopePicker.currentIndex=satellite ? 1 : 0; refreshVucc(); vuccReview.open()
         Qt.callLater(function() { const row=vuccCandidateRows.itemAtIndex(0); const excluded=vuccExcludedRows.itemAtIndex(0); console.warn("PROBE vuccReview open="+vuccReview.visible+" row="+(row ? row.text : "missing")+" excluded="+(excluded ? excluded.text : "missing")+" gridEvidence="+((root.vuccResult.eligible || [])[0] || {}).gridEvidence+" notice="+vuccGridEvidenceNotice.text)
+            console.warn("PROBE vucc exclusions " + JSON.stringify(root.vuccResult.exclusions || []))
+            console.warn("PROBE vucc sites distant=" + root.vuccResult.siteDistantCount + " missing=" + root.vuccResult.siteMissingCount + " anchor=" + root.vuccResult.siteAnchorGrid)
+            if (row && row.modelData.alternativeCount > 0 && !satellite) {
+                const option=row.modelData.alternatives[0], grid=row.modelData.grid4
+                const stale={}; stale[grid]={qsoId:option.qsoId,qsoUuid:option.qsoUuid,qsoRevision:option.qsoRevision+1}
+                const rejected=decolog.vuccPreview(vuccBand,vuccAccount,vuccSite,vuccTarget,vuccScope,stale)
+                console.warn("PROBE vucc stale rejected=" + (rejected.valid === false))
+                if (row.modelData.alternativeCount>10) {
+                    row.probeNextAlternatives()
+                    Qt.callLater(function() { const page=vuccCandidateRows.itemAtIndex(0); console.warn("PROBE vucc next offset="+(page ? page.modelData.alternativeOffset : -1)); if (page) page.probeAlternative()
+                        Qt.callLater(function() { const chosen=vuccCandidateRows.itemAtIndex(0); console.warn("PROBE vucc chosen="+(chosen ? chosen.modelData.qsoId : "missing")+" count="+(root.vuccResult.eligible || []).length) }) })
+                } else {
+                    row.probeAlternative()
+                    Qt.callLater(function() { const chosen=vuccCandidateRows.itemAtIndex(0); console.warn("PROBE vucc chosen="+(chosen ? chosen.modelData.qsoId : "missing")+" count="+(root.vuccResult.eligible || []).length) })
+                }
+            }
             if (row && row.modelData.lotwGridObservationCount > 50) { row.probeHistory(); console.warn("PROBE vuccHistory first="+(vuccHistory.result.rows || []).length+" next="+vuccHistory.result.hasMore); Qt.callLater(function() { const item=vuccHistoryRows.itemAtIndex(0); console.warn("PROBE vuccHistoryContext "+(item ? item.text : "missing")); vuccHistoryNext.clicked(); console.warn("PROBE vuccHistory second="+(vuccHistory.result.rows || []).length+" next="+vuccHistory.result.hasMore) }) } })
+    }
+    function probeVuccCsv(path,dbPath) {
+        vuccBand="6m"; vuccScope="terrestrial"; vuccChoices=({}); vuccOffsets=({}); refreshVucc()
+        const candidate=(vuccResult.eligible || []).find(row => row.grid4 === "EM11")
+        if (candidate && (candidate.alternatives || []).length) {
+            const choices={}; choices[candidate.grid4]=candidate.alternatives[0]; vuccChoices=choices; refreshVucc()
+        }
+        const file=root.probeLocalFileUrl(path), log=root.probeLocalFileUrl(dbPath)
+        const saved=decolog.exportVuccReviewCsv(file,vuccBand,vuccAccount,vuccSite,vuccTarget,vuccScope,vuccChoices,vuccOffsets,vuccResult.snapshot || "")
+        const stale=decolog.exportVuccReviewCsv(file,vuccBand,vuccAccount,vuccSite,vuccTarget,vuccScope,vuccChoices,vuccOffsets,"stale")
+        const protectedLog=decolog.exportVuccReviewCsv(log,vuccBand,vuccAccount,vuccSite,vuccTarget,vuccScope,vuccChoices,vuccOffsets,vuccResult.snapshot || "")
+        console.warn("PROBE vucc csv saved="+(saved.length===0)+" stale="+(stale.length>0)+" protected="+(protectedLog.length>0))
+    }
+    function probeVuccSave(path,dbPath) {
+        vuccBand="6m"; vuccScope="terrestrial"; vuccChoices=({}); vuccOffsets=({}); refreshVucc()
+        const row=(vuccResult.eligible || []).find(r => r.grid4 === "EM11")
+        if (row && (row.alternatives || []).length) { const chosen={}; chosen[row.grid4]=row.alternatives[0]; vuccChoices=chosen; refreshVucc() }
+        const saved=decolog.saveVuccReview(root.probeLocalFileUrl(path),vuccBand,vuccAccount,vuccSite,vuccTarget,vuccScope,vuccChoices,vuccOffsets,vuccResult.snapshot || "")
+        const stale=decolog.saveVuccReview(root.probeLocalFileUrl(path),vuccBand,vuccAccount,vuccSite,vuccTarget,vuccScope,vuccChoices,vuccOffsets,"stale")
+        const protectedLog=decolog.saveVuccReview(root.probeLocalFileUrl(dbPath),vuccBand,vuccAccount,vuccSite,vuccTarget,vuccScope,vuccChoices,vuccOffsets,vuccResult.snapshot || "")
+        console.warn("PROBE vucc review save="+(saved.length===0)+" stale="+(stale.length>0)+" protected="+(protectedLog.length>0))
+    }
+    function probeVuccLoad(path) {
+        const loaded=decolog.loadVuccReview(root.probeLocalFileUrl(path))
+        console.warn("PROBE vucc review load="+(!loaded.error)+" selected="+((loaded.choices || {}).EM11 || {}).qsoId)
     }
     function probeVuccThreshold() {
         openAt("dxcc"); vuccScopePicker.currentIndex=0; vuccBand="70cm"; vuccTarget=125
@@ -911,11 +975,47 @@ DialogFrame {
         vuccScopePicker.currentIndex=1; console.warn("PROBE vuccThreshold satellite="+vuccInitial+" target="+vuccTarget)
     }
 
+    FileDialog { id:vuccSaveReview; title:qsTr("Save VUCC review"); fileMode:FileDialog.SaveFile
+        currentFile:"decodxlog-vucc-review.json"; nameFilters:[qsTr("JSON files (*.json)"),qsTr("All files (*)")]
+        onAccepted: {
+            const error=decolog.saveVuccReview(selectedFile,root.vuccBand,root.vuccAccount,root.vuccSite,root.vuccTarget,root.vuccScope,root.vuccChoices,root.vuccOffsets,root.vuccResult.snapshot || "")
+            root.vuccExportMessage=error.length ? qsTr("Save failed: %1").arg(error) : qsTr("Review saved locally; it is not an ARRL application.")
+        }
+    }
+    FileDialog { id:vuccLoadReview; title:qsTr("Open VUCC review"); fileMode:FileDialog.OpenFile
+        nameFilters:[qsTr("JSON files (*.json)"),qsTr("All files (*)")]
+        onAccepted: {
+            const saved=decolog.loadVuccReview(selectedFile)
+            if (saved.error) { root.vuccExportMessage=qsTr("Open failed: %1").arg(saved.error); return }
+            root.vuccScope=saved.scope; vuccScopePicker.currentIndex=saved.scope === "satellite" ? 1 : 0
+            root.vuccBand=saved.band; root.vuccAccount=saved.account; root.vuccSite=saved.site; root.vuccTarget=saved.target
+            root.vuccChoices=saved.choices || ({}); root.vuccOffsets=({}); root.refreshVucc()
+            root.vuccExportMessage=root.vuccResult.valid === true ? qsTr("Review restored; verify current evidence before applying.") : qsTr("The review changed; refresh and check it.")
+            if (root.vuccResult.valid === true) vuccReview.open()
+        }
+    }
+    FileDialog { id:vuccReviewCsv; title:qsTr("Export VUCC working list"); fileMode:FileDialog.SaveFile
+        currentFile:"decodxlog-vucc-working-list.csv"; nameFilters:[qsTr("CSV files (*.csv)"),qsTr("All files (*)")]
+        onAccepted: {
+            const error=decolog.exportVuccReviewCsv(selectedFile,root.vuccBand,root.vuccAccount,root.vuccSite,root.vuccTarget,root.vuccScope,root.vuccChoices,root.vuccOffsets,root.vuccResult.snapshot || "")
+            root.vuccExportMessage=error.length ? qsTr("Export failed: %1").arg(error) : qsTr("Working list exported. It is not an ARRL application.")
+        }
+    }
     DialogFrame {
         id:vuccReview; title:qsTr("VUCC candidate review"); dialogKey:"vuccReview"; width:720; height:600; dotColor:Theme.secondaryColor
         body:ColumnLayout { anchors.margins:12; spacing:6
             Text { Layout.fillWidth:true; wrapMode:Text.Wrap; color:Theme.warningColor
                 text:qsTr("Local LoTW or paper confirmation status only. Non-satellite contacts without propagation data are assumed non-satellite and require review. Verify confirmation, propagation, grids, location, band and account with ARRL; these candidates are not award credit.") }
+            Text { Layout.fillWidth:true; wrapMode:Text.Wrap; color:Theme.warningColor; visible:root.vuccResult.valid === false
+                text:qsTr("Cannot preview: %1").arg(root.vuccResult.error || qsTr("invalid request")) }
+            GlassButton { visible:root.vuccResult.valid === false; text:qsTr("Reset selections and refresh"); onClicked:{ root.vuccChoices=({}); root.refreshVucc() } }
+            Text { Layout.fillWidth:true; wrapMode:Text.Wrap; color:Theme.warningColor; visible:root.vuccResult.valid === true
+                text:qsTr("Operating-site screen: %1 QSO without usable location; %2 with incomplete, invalid or conflicting coordinates; %3 location pairs exceed %4 km under the assumptions below. Compared %5 of %6 unique locations; showing up to ten warnings. Coordinates are assumed WGS84 and accurate within 10 m; locator cells are broad. All positions and eligibility require review.%7")
+                    .arg(root.vuccResult.siteMissingCount || 0).arg(root.vuccResult.siteCoordinateProblemCount || 0).arg(root.vuccResult.siteDistantCount || 0).arg(root.vuccResult.siteDistanceLimitKm || 0)
+                    .arg(root.vuccResult.siteComparedLocators || 0).arg(root.vuccResult.siteUniqueLocators || 0)
+                    .arg(root.vuccResult.siteScreenTruncated ? qsTr(" The screen is incomplete because there are too many locations.") : "") }
+            Text { Layout.fillWidth:true; wrapMode:Text.Wrap; color:Theme.warningColor; visible:(root.vuccResult.siteDistanceWarnings || []).length>0
+                text:(root.vuccResult.siteDistanceWarnings || []).join("\n") }
             Text { id:vuccGridEvidenceNotice; Layout.fillWidth:true; wrapMode:Text.Wrap; color:Theme.warningColor
                 text:qsTr("Grids shown come from the local QSO; their presence on the confirmation has not been verified.") }
             Text { color:Theme.textPrimary; font.bold:true; text:qsTr("Candidate grids and recorded evidence") }
@@ -924,9 +1024,31 @@ DialogFrame {
                 delegate:RowLayout { required property var modelData; width:vuccCandidateRows.width
                     readonly property string text: candidateText.text
                     function probeHistory() { historyButton.clicked() }
+                    function probeAlternative() { alternativePicker.activated(1) }
+                    function probeNextAlternatives() { nextAlternatives.clicked() }
                     Text { id:candidateText; Layout.fillWidth:true; wrapMode:Text.Wrap; color:Theme.textSecondary
-                    text:qsTr("%1 · QSO %2 · local confirmation: %3%4 · %5 · %6").arg(modelData.grid4).arg(modelData.qsoId).arg(modelData.evidence).arg(modelData.otherEvidence ? qsTr(" · other recorded: %1").arg(modelData.otherEvidence) : "").arg(modelData.classification === "terrestrial-unreported" ? qsTr("propagation unreported; verify") : modelData.classification === "satellite-name-missing" ? qsTr("satellite name missing; verify") : modelData.classification === "satellite" ? qsTr("satellite %1 · TX %2 / RX %3").arg(modelData.satName).arg(modelData.band).arg(modelData.rxBand || qsTr("unknown")) : qsTr("propagation %1").arg(modelData.propMode)).arg(modelData.qsoUtc)
+                    text:qsTr("%1 · %7 · QSO %2 · local confirmation: %3%4 · %5 · %6").arg(modelData.grid4).arg(modelData.qsoId).arg(modelData.evidence).arg(modelData.otherEvidence ? qsTr(" · other recorded: %1").arg(modelData.otherEvidence) : "").arg(modelData.classification === "terrestrial-unreported" ? qsTr("propagation unreported; verify") : modelData.classification === "satellite-name-missing" ? qsTr("satellite name missing; verify") : modelData.classification === "satellite" ? qsTr("satellite %1 · TX %2 / RX %3").arg(modelData.satName).arg(modelData.band).arg(modelData.rxBand || qsTr("unknown")) : qsTr("propagation %1").arg(modelData.propMode)).arg(modelData.qsoUtc).arg(modelData.call || qsTr("callsign missing"))
+                        + (modelData.alternativeCount > 0 ? qsTr(" · Alternatives (showing %1 of %2): %3").arg((modelData.alternatives || []).length).arg(modelData.alternativeCount).arg((modelData.alternatives || []).map(a => "#" + a.qsoId + " · " + a.qsoUtc + " · " + a.evidence).join("; ")) : "")
                         + (modelData.lotwGridObservationCount > 0 ? qsTr(" · LoTW observations (match unverified; showing %1 of %2): %3").arg(modelData.lotwGridObservations.length).arg(modelData.lotwGridObservationCount).arg(modelData.lotwGridObservations.map(o => (o.grid || "—") + " [" + (o.vuccGrids || "—") + "] @ " + o.observedAt + " (" + (o.comparison === "included" ? qsTr("local grid listed") : o.comparison === "different" ? qsTr("different grid") : qsTr("grid data unusable")) + ")" + (String(o.sourceQsoId) !== String(modelData.qsoId) ? qsTr(" · from previously merged QSO %1").arg(o.sourceQsoId) : "")).join("; ")) : "") }
+                    GlassButton { visible:modelData.alternativeCount>10; text:qsTr("‹"); enabled:modelData.alternativeOffset>0
+                        Accessible.name:qsTr("Previous alternatives for %1").arg(modelData.grid4)
+                        onClicked:root.vuccPage(modelData.grid4,Math.max(0,modelData.alternativeOffset-10)) }
+                    Text { visible:modelData.alternativeCount>10; color:Theme.textSecondary
+                        text:qsTr("%1/%2").arg(Math.floor(modelData.alternativeOffset/10)+1).arg(Math.ceil(modelData.alternativeCount/10)) }
+                    GlassButton { id:nextAlternatives; visible:modelData.alternativeCount>10; text:qsTr("›"); enabled:modelData.alternativeOffset+10<modelData.alternativeCount
+                        Accessible.name:qsTr("Next alternatives for %1").arg(modelData.grid4)
+                        onClicked:root.vuccPage(modelData.grid4,modelData.alternativeOffset+10) }
+                    ComboBox {
+                        id: alternativePicker; visible:modelData.alternativeCount > 0
+                        Layout.preferredWidth: 150
+                        model: [qsTr("Choose QSO…")].concat((modelData.alternatives || []).map(a => "#" + a.qsoId + " · " + a.evidence))
+                        onActivated: function(index) {
+                            if (index<=0) return
+                            const selected=modelData.alternatives[index-1]
+                            const choices=Object.assign({},root.vuccChoices); choices[modelData.grid4]=selected
+                            root.vuccChoices=choices; root.refreshVucc()
+                        }
+                    }
                     GlassButton { id:historyButton; visible:modelData.lotwGridObservationCount > 0; text:qsTr("History…"); onClicked:root.openVuccHistory(modelData) }
                 }
             }
@@ -935,7 +1057,14 @@ DialogFrame {
                 ScrollBar.vertical:PanelScrollBar {}
                 delegate:Text { required property var modelData; width:vuccExcludedRows.width; wrapMode:Text.Wrap; color:Theme.textSecondary; text:modelData }
             }
-            GlassButton { text:qsTr("Close"); onClicked:vuccReview.close() }
+            Text { Layout.fillWidth:true; wrapMode:Text.Wrap; color:Theme.textSecondary
+                text:qsTr("Use this working list to review grid/callsign pairs against the ARRL record sheet or LoTW. It is not an application or proof of award credit.") }
+            Text { Layout.fillWidth:true; visible:root.vuccExportMessage.length>0; wrapMode:Text.Wrap; color:Theme.textSecondary; text:root.vuccExportMessage }
+            RowLayout {
+                GlassButton { text:qsTr("Save review…"); enabled:root.vuccResult.valid === true; onClicked:vuccSaveReview.open() }
+                GlassButton { text:qsTr("Export working CSV…"); enabled:root.vuccResult.valid === true && (root.vuccResult.eligible || []).length>0; onClicked:vuccReviewCsv.open() }
+                GlassButton { text:qsTr("Close"); onClicked:vuccReview.close() }
+            }
         }
     }
 
@@ -1492,8 +1621,10 @@ DialogFrame {
                         StyledTextField { Layout.preferredWidth: 120; Accessible.name: qsTr("VUCC operating site"); placeholderText: qsTr("Operating site"); text: root.vuccSite; onEditingFinished: root.vuccSite = text }
                         StyledTextField { id:vuccTargetField; Layout.preferredWidth: 55; Accessible.name: qsTr("VUCC target"); text: String(root.vuccTarget); inputMethodHints: Qt.ImhDigitsOnly; onEditingFinished: root.vuccTarget = Math.max(1, parseInt(text) || 1) }
                         GlassButton { Accessible.name: qsTr("Preview VUCC selection"); text: qsTr("Preview"); onClicked: root.refreshVucc() }
+                        GlassButton { text:qsTr("Open review…"); onClicked:vuccLoadReview.open() }
                         GlassButton { Accessible.name:qsTr("Review VUCC candidates"); text:qsTr("Review"); enabled:root.vuccResult.valid === true; onClicked:vuccReview.open() }
                     }
+                    Text { Layout.fillWidth:true; wrapMode:Text.Wrap; visible:root.vuccExportMessage.length>0; color:Theme.warningColor; text:root.vuccExportMessage }
                     RowLayout {
                         Text { id:vuccThresholdLabel; Layout.fillWidth:true; color:Theme.textSecondary; wrapMode:Text.Wrap; font.pixelSize:11
                             text:root.vuccInitial ? qsTr("ARRL initial threshold: %1 grids (January 2026); your target remains editable.").arg(root.vuccInitial) : qsTr("No supported initial threshold for this selection.") }

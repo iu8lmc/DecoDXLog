@@ -37,7 +37,7 @@ namespace {
 // La versione dello schema, che sta in db/schema.sql. Sta qui una volta sola:
 // chi aggiunge una colonna cambia il file, l'ultimo passo di migrate() e questo
 // numero, e non va a caccia di tre QCOMPARE sparsi.
-constexpr int kSchemaVersion = 36;
+constexpr int kSchemaVersion = 38;
 
 // Confronto semantico: i numeri come numeri (14.074 == 14.074000), le ore a
 // quattro cifre come le stesse ore con i secondi a zero.
@@ -2156,6 +2156,84 @@ private slots:
         QCOMPARE(db.apiIdempotency("key")->status,201);
     }
 
+    void apiJournalAndQsoCanShareAnOuterTransaction()
+    {
+        QTemporaryDir dir; const QString path=dir.filePath("atomic.sqlite");
+        LogDatabase db, observer; QVERIFY(db.open(path)); QVERIFY(observer.open(path));
+        const ApiIdempotencyRecord pending{"body",0,"application/json","owner",{},QByteArray("adif"),QByteArray("test")};
+        const ApiIdempotencyRecord final{"body",201,"application/json","{\"ok\":true}",{},QByteArray("adif"),QByteArray("test")};
+        const AdifRecord contact{{"CALL","K1ABC"},{"QSO_DATE","20261212"},{"TIME_ON","120000"},{"BAND","20m"},{"MODE","CW"}};
+        const auto count=[&](const QString& table) {
+            QSqlQuery q(observer.connection()); if (!q.exec("SELECT COUNT(*) FROM "+table) || !q.next()) return -1;
+            return q.value(0).toInt();
+        };
+        QVERIFY(db.connection().transaction());
+        QVERIFY(db.claimApiIdempotency("atomic",pending));
+        QVERIFY(db.insertQso(contact,"api").id>0);
+        QCOMPARE(count("qso"),0); QCOMPARE(count("api_idempotency"),0);
+        QVERIFY(!db.finishApiIdempotency("atomic","wrong-owner",final));
+        QVERIFY(db.connection().rollback());
+        QCOMPARE(count("qso"),0); QCOMPARE(count("api_idempotency"),0);
+        QVERIFY(db.connection().transaction());
+        QVERIFY(db.claimApiIdempotency("atomic",pending));
+        QVERIFY(db.insertQso(contact,"api").id>0);
+        QVERIFY(db.finishApiIdempotency("atomic","owner",final));
+        QCOMPARE(count("qso"),0); QCOMPARE(count("api_idempotency"),0);
+        QVERIFY(db.connection().commit());
+        QCOMPARE(count("qso"),1); QCOMPARE(count("api_idempotency"),1);
+        QCOMPARE(observer.apiIdempotency("atomic")->status,201);
+    }
+
+    void pendingApiDispatchesArePagedAndDoNotExposeKeys()
+    {
+        LogDatabase db; QVERIFY(db.open(":memory:"));
+        const AdifRecord contact{{"CALL","K1ABC"},{"QSO_DATE","20261212"},{"TIME_ON","120000"},{"BAND","20m"},{"MODE","CW"}};
+        const auto inserted=db.insertQso(contact,"api"); QVERIFY(inserted.id>0);
+        for (int i=0;i<51;++i)
+            QVERIFY(db.stageApiPostCommit(QStringLiteral("secret-%1").arg(i),"owner",{inserted.id}));
+        const auto first=db.pendingApiDispatches(); QVERIFY(first.value("error").toString().isEmpty());
+        const auto rows=first.value("rows").toList(); QCOMPARE(rows.size(),50); QVERIFY(first.value("hasMore").toBool());
+        const auto row=rows.first().toMap(); QCOMPARE(row.value("contactCount").toInt(),1);
+        QCOMPARE(row.value("contacts").toList().first().toMap().value("id").toString(),QString::number(inserted.id));
+        const auto current=row.value("contacts").toList().first().toMap();
+        QCOMPARE(current.value("call").toString(),QString("K1ABC")); QCOMPARE(current.value("state").toString(),QString("current"));
+        QSqlQuery change(db.connection()); QVERIFY(change.exec(QStringLiteral("UPDATE qso SET call='K1NEW',revision=revision+1 WHERE id=%1").arg(inserted.id)));
+        auto updated=db.pendingApiDispatches().value("rows").toList().first().toMap().value("contacts").toList().first().toMap();
+        QCOMPARE(updated.value("call").toString(),QString("K1NEW")); QCOMPARE(updated.value("state").toString(),QString("changed"));
+        QVERIFY(change.exec(QStringLiteral("UPDATE qso SET deleted=1 WHERE id=%1").arg(inserted.id)));
+        updated=db.pendingApiDispatches().value("rows").toList().first().toMap().value("contacts").toList().first().toMap();
+        QCOMPARE(updated.value("state").toString(),QString("deleted"));
+        QVERIFY(change.exec(QStringLiteral("UPDATE qso SET uuid='replacement' WHERE id=%1").arg(inserted.id)));
+        updated=db.pendingApiDispatches().value("rows").toList().first().toMap().value("contacts").toList().first().toMap();
+        QCOMPARE(updated.value("state").toString(),QString("missing")); QVERIFY(!updated.contains("call"));
+        QVERIFY(!QString::fromUtf8(QJsonDocument::fromVariant(first).toJson()).contains("secret-"));
+        const auto next=db.pendingApiDispatches(first.value("nextCursor").toString());
+        QCOMPARE(next.value("rows").toList().size(),1); QVERIFY(!next.value("hasMore").toBool());
+        QVERIFY(!db.pendingApiDispatches("-1").value("error").toString().isEmpty());
+        QSqlQuery q(db.connection()); QVERIFY(q.exec(QStringLiteral("UPDATE api_postcommit_pending SET qso_json='invalid' WHERE rowid=1")));
+        QVERIFY(!db.pendingApiDispatches().value("error").toString().isEmpty());
+    }
+
+    void pendingApiDispatchReviewChecksLockAndPreservesReplay()
+    {
+        QTemporaryDir dir; LogDatabase db; QVERIFY(db.open(dir.filePath("review.sqlite")));
+        const AdifRecord contact{{"CALL","K1ABC"},{"QSO_DATE","20261212"},{"TIME_ON","120000"},{"BAND","20m"},{"MODE","CW"}};
+        const auto inserted=db.insertQso(contact,"api"); QVERIFY(inserted.id>0);
+        const ApiIdempotencyRecord saved{"body",201,"application/json","{}",QStringLiteral("2020-01-01T00:00:00Z")};
+        QVERIFY(db.saveApiIdempotency("secret",saved)); QVERIFY(db.stageApiPostCommit("secret","owner",{inserted.id}));
+        const auto row=db.pendingApiDispatches().value("rows").toList().first().toMap();
+        const QString id=row.value("rowId").toString(), token=row.value("reviewToken").toString();
+        QVERIFY(!token.isEmpty()); QString error;
+        QLockFile lock(db.apiIdempotencyLockPath("secret")); QVERIFY(lock.tryLock(0));
+        QVERIFY(!db.acknowledgeApiDispatch(id,token,&error)); QCOMPARE(db.apiPostCommitPendingCount("secret"),1);
+        lock.unlock(); QVERIFY(!db.acknowledgeApiDispatch(id,QString(64,'0'),&error));
+        QCOMPARE(db.apiPostCommitPendingCount("secret"),1); QVERIFY(db.apiIdempotency("secret"));
+        QVERIFY(db.acknowledgeApiDispatch(id,token,&error)); QCOMPARE(db.apiPostCommitPendingCount("secret"),0);
+        const auto retained=db.apiIdempotency("secret"); QVERIFY(retained); QCOMPARE(retained->status,201);
+        QVERIFY(retained->createdAt>QStringLiteral("2020-01-01T00:00:00Z"));
+        QVERIFY(!db.acknowledgeApiDispatch(id,token,&error)); QCOMPARE(db.qsoCount(),qint64(1));
+    }
+
     void unresolvedApiReviewDoesNotExposeKeysOrBodies()
     {
         LogDatabase db; QVERIFY(db.open(":memory:"));
@@ -3408,6 +3486,38 @@ private slots:
         // Una posizione che non sta nel mondo non fa un locatore.
         QVERIFY(maidenhead::fromLatLon(95.0, 0.0).isEmpty());
         QVERIFY(maidenhead::fromLatLon(0.0, -200.0).isEmpty());
+    }
+
+    void migrationRepairsHistoricalProfileLinksAtomically()
+    {
+        QTemporaryDir dir; QVERIFY(dir.isValid()); const QString path=dir.filePath("legacy.sqlite"); qint64 profileId=0, qsoId=0; int revision=0;
+        {
+            LogDatabase db; QVERIFY(db.open(path)); StationProfile p; p.name="Home"; p.stationCallsign="K1TEST";
+            p.operatorCall="K1OP"; p.operatingLocation="site-1"; p.myDxcc=291; p.myGridsquare="FN20";
+            profileId=db.saveStationProfile(p); QVERIFY(profileId>0); revision=db.stationProfile(profileId)->revision;
+            qsoId=db.insertQso({{"CALL","K1ABC"},{"QSO_DATE","20260101"},{"TIME_ON","1200"},{"BAND","20m"},{"MODE","CW"}},"manual").id; QVERIFY(qsoId>0);
+            QSqlQuery q(db.connection()); QVERIFY(q.exec(QStringLiteral("UPDATE station_profile SET operator='K2OP', operating_location='site-2', my_dxcc=110 WHERE id=%1").arg(profileId)));
+            QVERIFY(q.exec("DELETE FROM schema_version WHERE version >= 38"));
+            QVERIFY(q.exec("CREATE TRIGGER reject_repair BEFORE INSERT ON operating_location WHEN NEW.location_key='site-2' BEGIN SELECT RAISE(ABORT,'simulated'); END"));
+        }
+        { LogDatabase failed; QVERIFY(!failed.open(path)); }
+        {
+            const QString connectionName=QStringLiteral("profile-repair-inspect");
+            { QSqlDatabase raw=QSqlDatabase::addDatabase("QSQLITE",connectionName); raw.setDatabaseName(path); QVERIFY(raw.open()); QSqlQuery q(raw);
+              QVERIFY(q.exec("SELECT max(version) FROM schema_version") && q.next()); QCOMPARE(q.value(0).toInt(),37);
+              QVERIFY(q.exec("SELECT COUNT(*) FROM operator_profile WHERE callsign='K2OP'") && q.next()); QCOMPARE(q.value(0).toInt(),0);
+              QVERIFY(q.exec("DROP TRIGGER reject_repair")); raw.close(); }
+            QSqlDatabase::removeDatabase(connectionName);
+        }
+        {
+            LogDatabase db; QVERIFY2(db.open(path),qPrintable(db.lastError())); QCOMPARE(db.schemaVersion(),kSchemaVersion);
+            const auto p=db.stationProfile(profileId); QVERIFY(p); QCOMPARE(p->revision,revision); QCOMPARE(p->operatorCall,QString("K2OP"));
+            QCOMPARE(p->operatingLocation,QString("site-2")); QCOMPARE(p->dxccEntityId,qint64(110)); QVERIFY(p->operatorProfileId>0); QVERIFY(p->operatingLocationId>0);
+            QSqlQuery q(db.connection()); QVERIFY(q.exec(QStringLiteral("SELECT callsign FROM operator_profile WHERE id=%1").arg(p->operatorProfileId)) && q.next()); QCOMPARE(q.value(0).toString(),QString("K2OP"));
+            QVERIFY(q.exec(QStringLiteral("SELECT location_key FROM operating_location WHERE id=%1").arg(p->operatingLocationId)) && q.next()); QCOMPARE(q.value(0).toString(),QString("site-2"));
+            QVERIFY(db.record(qsoId)); QCOMPARE(db.record(qsoId)->value("CALL"),QString("K1ABC")); QCOMPARE(db.qsoCount(),qint64(1));
+        }
+        { LogDatabase reopened; QVERIFY(reopened.open(path)); QCOMPARE(reopened.schemaVersion(),kSchemaVersion); QCOMPARE(reopened.qsoCount(),qint64(1)); }
     }
 
     void migrationFromV1()

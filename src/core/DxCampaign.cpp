@@ -1,9 +1,11 @@
+#include <limits>
 #include "core/DxCampaign.h"
 #include "core/LogDatabase.h"
 #include "core/LogTime.h"
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QCryptographicHash>
 #include <QRegularExpression>
 #include <QScopeGuard>
 #include <QSqlError>
@@ -25,6 +27,10 @@ bool reviewContextCurrent(const LogDatabase& db,const ReviewContext& context)
 }
 namespace {
 const QString prefix=QStringLiteral("dx_campaign.");
+QString cloudBaseKey(const QString& account,const QString& id)
+{
+    return QStringLiteral("dx_campaign_cloud_base.")+QString::fromLatin1(QCryptographicHash::hash(account.toUtf8(),QCryptographicHash::Sha256).toHex())+QLatin1Char('.')+id;
+}
 QString campaignMode(const QString& text)
 {
     const QString mode=text.trimmed().toUpper();
@@ -84,7 +90,7 @@ QJsonObject encode(const Campaign& c)
         {"start",c.start.toString(Qt::ISODate)},{"end",c.end.toString(Qt::ISODate)},{"source",c.source},
         {"verifiedAt",c.verifiedAt.toUTC().toString(Qt::ISODateWithMs)},{"bands",QJsonArray::fromStringList(c.bands)},
         {"modes",QJsonArray::fromStringList(c.modes)},{"stationProfileId",QString::number(c.stationProfileId)},
-        {"archived",c.archived},{"watched",c.watched},{"watchGoalsOnly",c.watchGoalsOnly},{"goals",goals},{"revision",c.revision}};
+        {"archived",c.archived},{"watched",c.watched},{"watchGoalsOnly",c.watchGoalsOnly},{"goals",goals},{"revision",c.revision}, {"basedOnRevision",c.basedOnRevision}};
 }
 QStringList strings(const QJsonValue& v)
 {
@@ -115,30 +121,192 @@ std::optional<Campaign> decode(const QString& raw)
     }
     bool ok=false; c.stationProfileId=o.value("stationProfileId").toString().toLongLong(&ok);
     c.archived=o.value("archived").toBool(); c.watched=o.value("watched").toBool(false); c.watchGoalsOnly=o.value("watchGoalsOnly").toBool(false); c.revision=o.value("revision").toInt();
+    if (o.contains("basedOnRevision")) {
+        const auto value=o.value("basedOnRevision");
+        if (!value.isDouble() || value.toDouble()!=value.toInt() || value.toInt()<0 || value.toInt()>=c.revision) return {};
+        c.basedOnRevision=value.toInt();
+    }
     if(!ok || c.id.isEmpty() || c.revision<1 || !valid(c,nullptr)) return {}; return c;
 }
 }
-bool save(LogDatabase& db,Campaign& c,QString* error,const std::optional<QString>& expectedProfileUuid)
+std::optional<QJsonObject> portableSnapshot(const LogDatabase& db,const Campaign& c,QString* error)
+{
+    if (!db.isOpen() || c.id.isEmpty() || c.revision<1 || !valid(c,error)) return {};
+    QString profileUuid;
+    if (c.stationProfileId) {
+        const auto profile=db.stationProfile(c.stationProfileId);
+        if (!profile || profile->deleted || profile->uuid.trimmed().isEmpty()) {
+            fail(error,QStringLiteral("Campaign station profile unavailable")); return {};
+        }
+        profileUuid=profile->uuid;
+    }
+    QJsonObject data=encode(c);
+    data.remove(QStringLiteral("stationProfileId"));
+    data.remove(QStringLiteral("basedOnRevision")); // local history is not transferred by this snapshot
+    data.insert(QStringLiteral("stationProfileUuid"),profileUuid);
+    if (error) error->clear();
+    return data;
+}
+std::optional<Campaign> readPortableSnapshot(const LogDatabase& db,const QJsonObject& snapshot,QString* error)
+{
+    if (!db.isOpen() || snapshot.contains(QStringLiteral("stationProfileId")) || snapshot.contains(QStringLiteral("basedOnRevision")) ||
+        !snapshot.value(QStringLiteral("stationProfileUuid")).isString()) {
+        fail(error,QStringLiteral("Invalid portable campaign")); return {};
+    }
+    static const QSet<QString> allowed={QStringLiteral("format"),QStringLiteral("id"),QStringLiteral("title"),QStringLiteral("calls"),
+        QStringLiteral("start"),QStringLiteral("end"),QStringLiteral("source"),QStringLiteral("verifiedAt"),QStringLiteral("bands"),
+        QStringLiteral("modes"),QStringLiteral("stationProfileUuid"),QStringLiteral("archived"),QStringLiteral("watched"),
+        QStringLiteral("watchGoalsOnly"),QStringLiteral("goals"),QStringLiteral("revision")};
+    for (auto it=snapshot.constBegin();it!=snapshot.constEnd();++it)
+        if (!allowed.contains(it.key())) { fail(error,QStringLiteral("Unsupported portable campaign field")); return {}; }
+    if (snapshot.value(QStringLiteral("goals")).isArray()) {
+        for (const auto& value : snapshot.value(QStringLiteral("goals")).toArray()) {
+            if (!value.isObject()) { fail(error,QStringLiteral("Invalid portable campaign goal")); return {}; }
+            const auto goal=value.toObject();
+            for (auto it=goal.constBegin();it!=goal.constEnd();++it)
+                if (it.key()!=QLatin1String("band") && it.key()!=QLatin1String("mode") && it.key()!=QLatin1String("target")) {
+                    fail(error,QStringLiteral("Unsupported portable campaign goal field")); return {};
+                }
+        }
+    }
+    const QString uuid=snapshot.value(QStringLiteral("stationProfileUuid")).toString();
+    qint64 id=0;
+    if (!uuid.isEmpty()) {
+        for (const auto& profile : db.stationProfiles(false)) {
+            if (profile.uuid==uuid) {
+                if (id) { fail(error,QStringLiteral("Ambiguous campaign station profile")); return {}; }
+                id=profile.id;
+            }
+        }
+        if (!id) { fail(error,QStringLiteral("Campaign station profile unavailable")); return {}; }
+    }
+    QJsonObject local=snapshot;
+    local.remove(QStringLiteral("stationProfileUuid"));
+    local.insert(QStringLiteral("stationProfileId"),QString::number(id));
+    const auto campaign=decode(QString::fromUtf8(QJsonDocument(local).toJson(QJsonDocument::Compact)));
+    if (!campaign) { fail(error,QStringLiteral("Invalid portable campaign")); return {}; }
+    if (error) error->clear();
+    return campaign;
+}
+bool installPortableSnapshot(LogDatabase& db,const QJsonObject& snapshot,const QString& account,QString* error)
+{
+    if (!db.isOpen() || account.isEmpty()) return fail(error,QStringLiteral("Log or account unavailable"));
+    QSqlQuery begin(db.connection());
+    if (!begin.exec(QStringLiteral("BEGIN IMMEDIATE"))) return fail(error,begin.lastError().text());
+    bool committed=false;
+    const auto rollback=qScopeGuard([&] { if (!committed) db.connection().rollback(); });
+    const auto campaign=readPortableSnapshot(db,snapshot,error);
+    if (!campaign) return false;
+    const auto incoming=portableSnapshot(db,*campaign);
+    if (!incoming) return fail(error,QStringLiteral("Invalid portable campaign"));
+    const QString baseKey=cloudBaseKey(account,campaign->id);
+    QSqlQuery insert(db.connection());
+    insert.prepare(QStringLiteral("INSERT INTO app_setting(key,value) VALUES(?,?) ON CONFLICT(key) DO NOTHING"));
+    insert.addBindValue(prefix+campaign->id);
+    insert.addBindValue(QString::fromUtf8(QJsonDocument(encode(*campaign)).toJson(QJsonDocument::Compact)));
+    if (!insert.exec()) return fail(error,insert.lastError().text());
+    if (insert.numRowsAffected()!=1) {
+        const auto existing=load(db,campaign->id);
+        const auto current=existing ? portableSnapshot(db,*existing) : std::nullopt;
+        if (!current) return fail(error,QStringLiteral("Campaign already exists; review the conflict"));
+        if (*current!=*incoming) {
+            QSqlQuery base(db.connection()); base.prepare(QStringLiteral("SELECT value FROM app_setting WHERE key=?")); base.addBindValue(baseKey);
+            if (!base.exec() || !base.next()) return fail(error,QStringLiteral("Campaign already exists; review the conflict"));
+            const auto previous=QJsonDocument::fromJson(base.value(0).toByteArray());
+            if (previous.isObject() && previous.object()==*incoming && existing->revision>campaign->revision) {
+                if (!db.connection().commit()) return fail(error,db.connection().lastError().text());
+                committed=true;
+                if (error) error->clear();
+                return true;
+            }
+            if (!previous.isObject() || previous.object()!=*current || campaign->revision<=existing->revision)
+                return fail(error,QStringLiteral("Campaign already exists; review the conflict"));
+            auto old=encode(*existing); old.insert(QStringLiteral("supersededAt"),QDateTime::currentDateTimeUtc().toString(Qt::ISODateWithMs));
+            QSqlQuery history(db.connection()); history.prepare(QStringLiteral("INSERT INTO app_setting(key,value) VALUES(?,?)"));
+            history.addBindValue(QStringLiteral("dx_campaign_revision.")+existing->id+QLatin1Char('.')+QString::number(existing->revision));
+            history.addBindValue(QString::fromUtf8(QJsonDocument(old).toJson(QJsonDocument::Compact)));
+            if (!history.exec()) return fail(error,history.lastError().text());
+            QSqlQuery update(db.connection()); update.prepare(QStringLiteral("UPDATE app_setting SET value=? WHERE key=?"));
+            update.addBindValue(QString::fromUtf8(QJsonDocument(encode(*campaign)).toJson(QJsonDocument::Compact))); update.addBindValue(prefix+campaign->id);
+            if (!update.exec() || update.numRowsAffected()!=1) return fail(error,QStringLiteral("Campaign update failed"));
+        }
+    }
+    QSqlQuery setBase(db.connection()); setBase.prepare(QStringLiteral("INSERT INTO app_setting(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value"));
+    setBase.addBindValue(baseKey); setBase.addBindValue(QString::fromUtf8(QJsonDocument(*incoming).toJson(QJsonDocument::Compact)));
+    if (!setBase.exec()) return fail(error,setBase.lastError().text());
+    if (!db.connection().commit()) return fail(error,db.connection().lastError().text());
+    committed=true; if (error) error->clear(); return true;
+}
+bool resolvePortableConflict(LogDatabase& db, const QJsonObject& expectedLocal, const QJsonObject& verifiedRemote,
+                             const QString& account, bool keepLocal, QString* error)
+{
+    if (!db.isOpen() || account.isEmpty()) return fail(error, QStringLiteral("Log or account unavailable"));
+    QSqlQuery begin(db.connection());
+    if (!begin.exec(QStringLiteral("BEGIN IMMEDIATE"))) return fail(error, begin.lastError().text());
+    bool committed = false;
+    const auto rollback = qScopeGuard([&] { if (!committed) db.connection().rollback(); });
+    const auto remote = readPortableSnapshot(db, verifiedRemote, error);
+    if (!remote) return false;
+    const auto local = load(db, remote->id, error);
+    const auto current = local ? portableSnapshot(db, *local, error) : std::nullopt;
+    if (!current || *current != expectedLocal || local->id != remote->id)
+        return fail(error, QStringLiteral("Campaign changed; review again"));
+    const int highest = qMax(local->revision, remote->revision);
+    if (highest == std::numeric_limits<int>::max()) return fail(error, QStringLiteral("Campaign revision exhausted"));
+    Campaign chosen = keepLocal ? *local : *remote;
+    chosen.revision = highest + 1;
+    chosen.basedOnRevision = 0;
+    auto previous = encode(*local);
+    previous.insert(QStringLiteral("supersededAt"), QDateTime::currentDateTimeUtc().toString(Qt::ISODateWithMs));
+    QSqlQuery history(db.connection());
+    history.prepare(QStringLiteral("INSERT INTO app_setting(key,value) VALUES(?,?)"));
+    history.addBindValue(QStringLiteral("dx_campaign_revision.") + local->id + QLatin1Char('.') + QString::number(local->revision));
+    history.addBindValue(QString::fromUtf8(QJsonDocument(previous).toJson(QJsonDocument::Compact)));
+    if (!history.exec()) return fail(error, history.lastError().text());
+    QSqlQuery remoteHistory(db.connection());
+    remoteHistory.prepare(QStringLiteral("INSERT INTO app_setting(key,value) VALUES(?,?)"));
+    remoteHistory.addBindValue(QStringLiteral("dx_campaign_conflict_remote.") + local->id + QLatin1Char('.') + QString::number(chosen.revision));
+    remoteHistory.addBindValue(QString::fromUtf8(QJsonDocument(verifiedRemote).toJson(QJsonDocument::Compact)));
+    if (!remoteHistory.exec()) return fail(error, remoteHistory.lastError().text());
+    QSqlQuery update(db.connection());
+    update.prepare(QStringLiteral("UPDATE app_setting SET value=? WHERE key=?"));
+    update.addBindValue(QString::fromUtf8(QJsonDocument(encode(chosen)).toJson(QJsonDocument::Compact)));
+    update.addBindValue(prefix + local->id);
+    if (!update.exec() || update.numRowsAffected()!=1) return fail(error, QStringLiteral("Campaign update failed"));
+    QSqlQuery base(db.connection());
+    base.prepare(QStringLiteral("INSERT INTO app_setting(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value"));
+    base.addBindValue(cloudBaseKey(account, local->id));
+    base.addBindValue(QString::fromUtf8(QJsonDocument(verifiedRemote).toJson(QJsonDocument::Compact)));
+    if (!base.exec()) return fail(error, base.lastError().text());
+    if (!db.connection().commit()) return fail(error, db.connection().lastError().text());
+    committed = true;
+    if (error) error->clear();
+    return true;
+}
+bool save(LogDatabase& db,Campaign& c,QString* error,const std::optional<QString>& expectedProfileUuid,int basedOnRevision)
 {
     if(!db.isOpen()) return fail(error,QStringLiteral("Log is not open"));
     if(!valid(c,error)) return false;
     const bool creating=c.id.isEmpty(); Campaign next=c;
+    if (basedOnRevision<0 || (basedOnRevision>0 && (creating || basedOnRevision>=c.revision)))
+        return fail(error,QStringLiteral("Invalid historical draft revision"));
+    next.basedOnRevision=basedOnRevision;
     if(creating) { next.id=QUuid::createUuid().toString(QUuid::WithoutBraces); next.revision=1; }
     else if(c.revision<1 || c.revision==std::numeric_limits<int>::max()) return fail(error,QStringLiteral("Campaign revision invalid"));
     QSqlQuery begin(db.connection());
     if (!begin.exec(QStringLiteral("BEGIN IMMEDIATE"))) return fail(error,begin.lastError().text());
     bool committed=false;
     const auto rollback=qScopeGuard([&] { if (!committed) db.connection().rollback(); });
-    if (expectedProfileUuid) {
-        if (c.stationProfileId==0) {
-            if (!expectedProfileUuid->isEmpty()) return fail(error,QStringLiteral("Station profile changed; review the campaign again"));
-        } else {
+    if (c.stationProfileId==0) {
+        if (expectedProfileUuid && !expectedProfileUuid->isEmpty()) return fail(error,QStringLiteral("Station profile changed; review the campaign again"));
+    } else {
             QSqlQuery profile(db.connection());
-            profile.prepare(QStringLiteral("SELECT 1 FROM station_profile WHERE id=? AND uuid=? AND deleted=0"));
-            profile.addBindValue(c.stationProfileId); profile.addBindValue(*expectedProfileUuid);
-            if (expectedProfileUuid->isEmpty() || !profile.exec() || !profile.next())
+            profile.prepare(expectedProfileUuid ? QStringLiteral("SELECT 1 FROM station_profile WHERE id=? AND uuid=? AND deleted=0")
+                                                : QStringLiteral("SELECT 1 FROM station_profile WHERE id=? AND deleted=0"));
+            profile.addBindValue(c.stationProfileId);
+            if (expectedProfileUuid) profile.addBindValue(*expectedProfileUuid);
+            if ((expectedProfileUuid && expectedProfileUuid->isEmpty()) || !profile.exec() || !profile.next())
                 return fail(error,QStringLiteral("Station profile changed; review the campaign again"));
-        }
     }
     QSqlQuery query(db.connection());
     if(creating) {
@@ -149,6 +317,15 @@ bool save(LogDatabase& db,Campaign& c,QString* error,const std::optional<QString
         if(!get.exec() || !get.next()) return fail(error,QStringLiteral("Campaign unavailable"));
         const QString old=get.value(0).toString(); const auto existing=decode(old);
         if(!existing || existing->revision!=c.revision) return fail(error,QStringLiteral("Campaign changed; reload before saving"));
+        if (basedOnRevision>0) {
+            QSqlQuery source(db.connection());
+            source.prepare(QStringLiteral("SELECT value FROM app_setting WHERE key=?"));
+            source.addBindValue(QStringLiteral("dx_campaign_revision.")+c.id+QLatin1Char('.')+QString::number(basedOnRevision));
+            if (!source.exec() || !source.next()) return fail(error,QStringLiteral("Historical draft revision unavailable"));
+            const auto historical=decode(source.value(0).toString());
+            if (!historical || historical->id!=c.id || historical->revision!=basedOnRevision)
+                return fail(error,QStringLiteral("Historical draft revision unavailable"));
+        }
         QSqlQuery history(db.connection());
         history.prepare(QStringLiteral("INSERT INTO app_setting(key,value) VALUES(?,?)"));
         history.addBindValue(QStringLiteral("dx_campaign_revision.")+c.id+QLatin1Char('.')+QString::number(c.revision));
@@ -208,6 +385,61 @@ QList<Campaign> list(const LogDatabase& db,QString* error,int* invalidCount)
         ++*invalidCount; continue;
     } out << *c; }
     if(q.lastError().isValid()) { fail(error,q.lastError().text()); return {}; } if(error) error->clear(); return out;
+}
+QVariantList pendingPortableDocuments(const LogDatabase& db,const QString& account,QString* error)
+{
+    if (!db.isOpen() || account.isEmpty()) { fail(error,QStringLiteral("Log or account unavailable")); return {}; }
+    QString listError; const auto campaigns=list(db,&listError);
+    if (!listError.isEmpty()) { fail(error,listError); return {}; }
+    QVariantList out;
+    for (const auto& campaign : campaigns) {
+        const auto current=portableSnapshot(db,campaign,error); if (!current) return {};
+        QSqlQuery q(db.connection()); q.prepare(QStringLiteral("SELECT value FROM app_setting WHERE key=?")); q.addBindValue(cloudBaseKey(account,campaign.id));
+        if (!q.exec()) { fail(error,q.lastError().text()); return {}; }
+        int baseRevision=0; QVariantMap baseSnapshot;
+        if (q.next()) {
+            const auto base=QJsonDocument::fromJson(q.value(0).toByteArray());
+            if (!base.isObject() || base.object().value(QStringLiteral("id")).toString()!=campaign.id ||
+                base.object().value(QStringLiteral("revision")).toInt()<1) { fail(error,QStringLiteral("Invalid campaign cloud base")); return {}; }
+            if (base.object()==*current) continue;
+            baseRevision=base.object().value(QStringLiteral("revision")).toInt();
+            baseSnapshot=base.object().toVariantMap();
+            if (campaign.revision<=baseRevision) { fail(error,QStringLiteral("Campaign revision conflicts with cloud base")); return {}; }
+        }
+        out << QVariantMap{{QStringLiteral("kind"),QStringLiteral("campaign")},{QStringLiteral("key"),campaign.id},
+            {QStringLiteral("revision"),campaign.revision},{QStringLiteral("baseRevision"),baseRevision},{QStringLiteral("data"),current->toVariantMap()},
+            {QStringLiteral("_localBase"),baseSnapshot}};
+        if (out.size()>=100) break;
+    }
+    if (error) error->clear(); return out;
+}
+bool acknowledgePortableDocument(LogDatabase& db,const QVariantMap& sent,const QString& account,QString* error)
+{
+    if (!db.isOpen() || account.isEmpty() || sent.value(QStringLiteral("kind")).toString()!=QLatin1String("campaign"))
+        return fail(error,QStringLiteral("Invalid campaign acknowledgement"));
+    QSqlQuery begin(db.connection()); if (!begin.exec(QStringLiteral("BEGIN IMMEDIATE"))) return fail(error,begin.lastError().text());
+    bool committed=false; const auto rollback=qScopeGuard([&] { if (!committed) db.connection().rollback(); });
+    const auto data=QJsonObject::fromVariantMap(sent.value(QStringLiteral("data")).toMap());
+    const auto campaign=readPortableSnapshot(db,data,error); if (!campaign) return false;
+    bool ok=false; const int baseRevision=sent.value(QStringLiteral("baseRevision")).toInt(&ok);
+    if (!ok || baseRevision<0 || campaign->id!=sent.value(QStringLiteral("key")).toString() ||
+        campaign->revision!=sent.value(QStringLiteral("revision")).toInt() || campaign->revision<=baseRevision)
+        return fail(error,QStringLiteral("Invalid campaign acknowledgement"));
+    const auto local=load(db,campaign->id);
+    if (!local || local->revision<campaign->revision) return fail(error,QStringLiteral("Campaign changed; review acknowledgement"));
+    const QString key=cloudBaseKey(account,campaign->id); QSqlQuery q(db.connection());
+    q.prepare(QStringLiteral("SELECT value FROM app_setting WHERE key=?")); q.addBindValue(key);
+    if (!q.exec()) return fail(error,q.lastError().text());
+    if (q.next()) {
+        const auto previous=QJsonDocument::fromJson(q.value(0).toByteArray());
+        const auto expected=QJsonObject::fromVariantMap(sent.value(QStringLiteral("_localBase")).toMap());
+        if (!previous.isObject() || (previous.object()!=data && previous.object()!=expected))
+            return fail(error,QStringLiteral("Campaign cloud base changed; sync again"));
+    } else if (baseRevision!=0) return fail(error,QStringLiteral("Campaign cloud base changed; sync again"));
+    q.prepare(QStringLiteral("INSERT INTO app_setting(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value"));
+    q.addBindValue(key); q.addBindValue(QString::fromUtf8(QJsonDocument(data).toJson(QJsonDocument::Compact)));
+    if (!q.exec() || !db.connection().commit()) return fail(error,QStringLiteral("Cannot save campaign acknowledgement"));
+    committed=true; if (error) error->clear(); return true;
 }
 QList<Cell> matrix(const LogDatabase& db,const Campaign& c,QString* error)
 {

@@ -126,6 +126,9 @@ class QsoHistory(Base):
     revision: Mapped[int] = mapped_column(Integer)
     recorded_at: Mapped[dt.datetime] = mapped_column(DateTime(timezone=True), default=_now)
     reason: Mapped[str] = mapped_column(String(32), default="conflict_lost")
+    # NULL on legacy history: the earlier schema did not retain this state.
+    deleted: Mapped[bool | None] = mapped_column(Boolean, nullable=True)
+    snapshot_meta: Mapped[dict | None] = mapped_column(JSON, nullable=True)
     fields: Mapped[dict] = mapped_column(JSON, default=dict)
 
 
@@ -169,6 +172,8 @@ class DocHistory(Base):
     key: Mapped[str] = mapped_column(String(120))
     revision: Mapped[int] = mapped_column(Integer)
     recorded_at: Mapped[dt.datetime] = mapped_column(DateTime(timezone=True), default=_now)
+    # NULL on legacy history: the earlier schema did not retain this state.
+    deleted: Mapped[bool | None] = mapped_column(Boolean, nullable=True)
     data: Mapped[dict] = mapped_column(JSON, default=dict)
 
 
@@ -257,6 +262,9 @@ _ADDED_COLUMNS = (
     ("account", "approved_at", "TIMESTAMP WITH TIME ZONE", None),
     ("account", "approval_token", "VARCHAR(64) NOT NULL DEFAULT ''", None),
     ("account", "signup_ip", "VARCHAR(64) NOT NULL DEFAULT ''", None),
+    ("qso_history", "deleted", "BOOLEAN", None),
+    ("qso_history", "snapshot_meta", "JSON", None),
+    ("doc_history", "deleted", "BOOLEAN", None),
 )
 
 

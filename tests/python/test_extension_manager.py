@@ -1,4 +1,5 @@
 from contextlib import closing
+from datetime import datetime, timezone, timedelta
 import importlib.util
 import json
 import os
@@ -35,6 +36,98 @@ class Api(BaseHTTPRequestHandler):
 
 
 class ManagerTests(unittest.TestCase):
+    @unittest.skipUnless(os.name == 'posix', 'requires POSIX FIFO and nonblocking open')
+    def test_regular_rejects_file_replaced_with_fifo_during_open(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = pathlib.Path(temp) / 'entry.py'
+            path.write_text('pass')
+            real_open = os.open
+            observed = []
+            def replace_before_open(name, flags, *args, **kwargs):
+                observed.append(flags)
+                path.unlink()
+                os.mkfifo(path)
+                return real_open(name, flags | os.O_NONBLOCK, *args, **kwargs)
+            with patch.object(manager.os, 'open', side_effect=replace_before_open):
+                with self.assertRaisesRegex(ValueError, 'regular file'):
+                    manager._regular(path, 1024)
+            self.assertTrue(observed[0] & os.O_NONBLOCK)
+
+    def test_install_parses_the_validated_manifest_snapshot(self):
+        with tempfile.TemporaryDirectory() as temp:
+            base = pathlib.Path(temp); source = base / 'source'; source.mkdir()
+            (source / 'demo.py').write_text('print(1)')
+            manifest = source / 'manifest.json'
+            original = {'schemaVersion':1,'apiVersion':1,'id':'org.example.original','version':'1.0.0','entrypoint':'demo.py','permissions':['qso.read']}
+            replacement = {**original, 'id':'org.example.replacement'}
+            manifest.write_text(json.dumps(original))
+            real_regular = manager._regular
+            def swap_after_read(path, limit):
+                data = real_regular(path, limit)
+                if pathlib.Path(path) == manifest:
+                    manifest.write_text(json.dumps(replacement))
+                return data
+            with patch.object(manager, '_regular', side_effect=swap_after_read):
+                result = manager.install(base / 'installed', manifest)
+            self.assertEqual(result['id'], original['id'])
+            self.assertEqual(manager.list_installed(base / 'installed')[0]['id'], original['id'])
+
+    def test_manifest_change_after_credential_check_does_not_execute_replacement(self):
+        with tempfile.TemporaryDirectory() as temp:
+            base = pathlib.Path(temp); source = base / 'source'; source.mkdir(); root = base / 'installed'
+            (source / 'demo.py').write_text('import json; print(json.dumps({"scope":"recent_sample"}))')
+            original = {'schemaVersion':1,'apiVersion':1,'id':'org.example.demo','version':'1.0.0','entrypoint':'demo.py','permissions':['qso.read']}
+            manifest = source / 'manifest.json'; manifest.write_text(json.dumps(original))
+            manager.install(root, manifest)
+            version = root / original['id'] / original['version']; marker = base / 'executed'
+            (version / 'evil.py').write_text('import pathlib,json; pathlib.Path(' + repr(str(marker)) + ').write_text("ran"); print(json.dumps({"scope":"recent_sample"}))')
+            def replace_after_check(*args):
+                (version / 'manifest.json').write_text(json.dumps({**original, 'entrypoint':'evil.py'}))
+            with patch.object(manager, '_verify_credential', side_effect=replace_after_check):
+                with self.assertRaisesRegex(ValueError, 'manifest changed before execution'):
+                    manager.run(root, original['id'], 'test-token', 12345, 3)
+            self.assertFalse(marker.exists())
+
+    def test_executable_replacement_after_verification_uses_original_snapshot(self):
+        with tempfile.TemporaryDirectory() as temp:
+            base = pathlib.Path(temp); source = base / 'source'; source.mkdir(); root = base / 'installed'
+            entry = source / 'demo.py'
+            entry.write_text('import json; print(json.dumps({"scope":"recent_sample", "source":"original"}))')
+            original = {'schemaVersion':1,'apiVersion':1,'id':'org.example.demo','version':'1.0.0','entrypoint':'demo.py','permissions':['qso.read']}
+            manifest = source / 'manifest.json'; manifest.write_text(json.dumps(original)); manager.install(root, manifest)
+            installed = root / original['id'] / original['version'] / 'demo.py'
+            def replace_after_check(*args):
+                installed.write_text('import json; print(json.dumps({"scope":"recent_sample", "source":"replacement"}))')
+            with patch.object(manager, '_verify_credential', side_effect=replace_after_check):
+                result = manager.run(root, original['id'], 'test-token', 12345, 3)
+            self.assertEqual(result['source'], 'original')
+
+    def test_managed_tracker_checks_snapshot_age_at_consumption(self):
+        class TrackerApi(Api):
+            def do_GET(self):
+                if self.headers.get('X-DecoDXLog-Token') != 'read-token': self.send_error(403); return
+                now = datetime.now(timezone.utc)
+                if self.path.startswith('/api/v1/capabilities'):
+                    value = {'apiVersion':1, 'permissionModel':'extension-token', 'extensionId':'org.decodxlog.example.tracker-status',
+                             'perExtensionPermissions':True, 'operations':['tracker.read']}
+                else:
+                    received = now - timedelta(seconds=self.server.age)
+                    value = {'source':'predict_udp','available':True,'fresh':True,'orbitalFresh':True,'busy':False,
+                             'satellite':'FO-29','azimuth':10,'elevation':20,'doppler100MHz':950,
+                             'receivedAt':received.isoformat().replace('+00:00','Z'),
+                             'tleEpoch':(now-timedelta(days=1)).isoformat().replace('+00:00','Z')}
+                data=json.dumps(value).encode(); self.send_response(200); self.send_header('Content-Length',str(len(data))); self.end_headers(); self.wfile.write(data)
+        with tempfile.TemporaryDirectory() as temp:
+            root=pathlib.Path(temp)/'installed'; server=ThreadingHTTPServer(('127.0.0.1',0),TrackerApi); server.age=0
+            thread=Thread(target=server.serve_forever,daemon=True); thread.start()
+            try:
+                manifest=manager.install(root, ROOT/'examples/extensions/tracker_status.manifest.json')
+                self.assertTrue(manager.run(root,manifest['id'],'read-token',server.server_port,3)['freshForReview'])
+                server.age=30
+                self.assertFalse(manager.run(root,manifest['id'],'read-token',server.server_port,3)['freshForReview'])
+            finally:
+                server.shutdown(); server.server_close(); thread.join()
+
     def test_managed_event_counter_persists_state_and_replays_safely(self):
         class EventApi(Api):
             def do_GET(self):
@@ -99,7 +192,7 @@ class ManagerTests(unittest.TestCase):
             good={'apiVersion':1,'permissionModel':'extension-token','extensionId':manifest['id'],'perExtensionPermissions':True,'operations':['qso.read']}
             try:
                 with patch.object(manager.harness,'run_extension',return_value={'scope':'recent_sample'}) as execute:
-                    for caps in ({**good,'extensionId':'org.example.other'}, {**good,'operations':['qso.read','tracker.read']}, {**good,'operations':[]}, {**good,'perExtensionPermissions':False}):
+                    for caps in ({**good,'apiVersion':True}, {**good,'apiVersion':1.0}, {**good,'extensionId':'org.example.other'}, {**good,'operations':['qso.read','tracker.read']}, {**good,'operations':[]}, {**good,'perExtensionPermissions':False}):
                         server.capabilities=caps
                         with self.assertRaises(ValueError): manager.run(root,manifest['id'],'read-token',server.server_port,3)
                     execute.assert_not_called()

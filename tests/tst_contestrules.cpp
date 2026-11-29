@@ -44,6 +44,150 @@ class TestContestRules : public QObject {
     Q_OBJECT
 
 private slots:
+    void arrl10UnusualReceivedReportNeedsReview()
+    {
+        Arrl10Contact contact; contact.call="K1ABC"; contact.contestCallIdentity="K1ABC";
+        contact.band="10m"; contact.mode="CW"; contact.frequencyHz=28025000;
+        contact.origin=Arrl10Origin::UnitedStates; contact.locationReviewed=true; contact.exchange="CT";
+        for (const QString &report : {QString("599"),QString("59"),QString(" 579 "),QString("5NN"),QString("5nn"),QString("5AN")}) {
+            contact.signalReport=report; QCOMPARE(arrl10ScoreCandidates({contact}).usable,1);
+        }
+        for (const QString &report : {QString("hello"),QString("000"),QString("5XN")}) {
+            contact.signalReport=report; const auto score=arrl10ScoreCandidates({contact});
+            QCOMPARE(score.usable,0); QCOMPARE(score.review,1); QCOMPARE(score.score,qint64(0));
+            QCOMPARE(score.decisions.first().reason,QString("signal_report_needs_review"));
+            QCOMPARE(contact.signalReport,report);
+        }
+        contact.mode="SSB"; contact.signalReport="5NN"; contact.frequencyHz=28400000;
+        QCOMPARE(arrl10ScoreCandidates({contact}).review,1);
+        QCOMPARE(contact.signalReport,QString("5NN"));
+    }
+
+    void arrl10CwCutNumberSerialIsInterpretedWithoutChangingSource()
+    {
+        Arrl10Contact contact; contact.call="I1ABC"; contact.contestCallIdentity="I1ABC";
+        contact.band="10m"; contact.mode="CW"; contact.frequencyHz=28025000; contact.signalReport="5NN";
+        contact.origin=Arrl10Origin::Dx; contact.locationReviewed=true; contact.dxcc=248; contact.dxccVerified=true;
+        for (const QString &serial : {QString("ATT"),QString("aNt"),QString("009"),QString("N")}) {
+            contact.exchange=serial; const auto score=arrl10ScoreCandidates({contact});
+            QCOMPARE(score.usable,1); QCOMPARE(score.score,qint64(4)); QCOMPARE(contact.exchange,serial);
+        }
+        for (const QString &serial : {QString("TT"),QString("T"),QString("XYZ"),QString("999999999999999999999999999999")}) {
+            contact.exchange=serial; const auto decision=arrl10EvaluateContact(contact);
+            QCOMPARE(decision.status,Arrl10Status::Review); QCOMPARE(decision.reason,QString("invalid_serial"));
+        }
+        contact.mode="SSB"; contact.signalReport="59"; contact.frequencyHz=28400000; contact.exchange="ATT";
+        QCOMPARE(arrl10EvaluateContact(contact).reason,QString("invalid_serial"));
+    }
+
+    void arrl10DeclaredOperatingTimeChecksBoundaries()
+    {
+        const QDateTime start(QDate(2026,12,12),QTime(0,0),QTimeZone::UTC);
+        const auto interval=[&](qint64 begin,qint64 end) { return Arrl10OperatingInterval{start.addMSecs(begin),start.addMSecs(end)}; };
+        const qint64 hour=60*60*1000;
+        auto exact=arrl10DeclaredOperatingTime(start,{interval(0,12*hour),interval(12*hour+30*60*1000,36*hour+30*60*1000)});
+        QVERIFY(exact.error.isEmpty()); QCOMPARE(exact.operatingMilliseconds,36*hour);
+        QCOMPARE(exact.shortBreaks,0); QVERIFY(!exact.overLimit);
+        auto shortBreak=arrl10DeclaredOperatingTime(start,{interval(0,hour),interval(hour+30*60*1000-1,2*hour)});
+        QVERIFY(shortBreak.error.isEmpty()); QCOMPARE(shortBreak.shortBreaks,1);
+        QCOMPARE(shortBreak.countedMilliseconds,2*hour);
+        auto limit=arrl10DeclaredOperatingTime(start,{interval(0,18*hour),interval(18*hour+29*60*1000,36*hour+29*60*1000)});
+        QCOMPARE(limit.operatingMilliseconds,36*hour); QCOMPARE(limit.countedMilliseconds,36*hour+29*60*1000); QVERIFY(limit.overLimit);
+        auto validBreak=arrl10DeclaredOperatingTime(start,{interval(0,18*hour),interval(18*hour+30*60*1000,36*hour+30*60*1000)});
+        QCOMPARE(validBreak.countedMilliseconds,36*hour); QVERIFY(!validBreak.overLimit);
+        auto longRun=arrl10DeclaredOperatingTime(start,{interval(0,36*hour+1)});
+        QVERIFY(longRun.error.isEmpty()); QVERIFY(longRun.overLimit);
+        auto adjacent=arrl10DeclaredOperatingTime(start,{interval(hour,2*hour),interval(0,hour)});
+        QVERIFY(adjacent.error.isEmpty()); QCOMPARE(adjacent.shortBreaks,0); QCOMPARE(adjacent.operatingMilliseconds,2*hour);
+        QCOMPARE(arrl10DeclaredOperatingTime(start,{interval(0,2*hour),interval(hour,3*hour)}).error,QString("overlapping_intervals"));
+        QCOMPARE(arrl10DeclaredOperatingTime(start,{interval(-1,hour)}).error,QString("invalid_interval"));
+        QCOMPARE(arrl10DeclaredOperatingTime(start,{interval(47*hour,48*hour+1)}).error,QString("invalid_interval"));
+        QCOMPARE(arrl10DeclaredOperatingTime(QDateTime(),{}).error,QString("invalid_period"));
+    }
+
+    void arrl10ConflictingDuplicatesAreOrderIndependent()
+    {
+        Arrl10Contact a; a.call="K1AAA"; a.contestCallIdentity="K1AAA"; a.band="10m"; a.mode="CW";
+        a.frequencyHz=28025000; a.signalReport="599"; a.origin=Arrl10Origin::UnitedStates;
+        a.exchange="CT"; a.locationReviewed=true;
+        auto b=a; b.exchange="MA";
+        const auto first=arrl10ScoreCandidates({a,b});
+        const auto reversed=arrl10ScoreCandidates({b,a});
+        QCOMPARE(first.usable,0); QCOMPARE(first.review,2); QCOMPARE(first.points,qint64(0));
+        QCOMPARE(reversed.usable,0); QCOMPARE(reversed.review,2); QCOMPARE(reversed.score,first.score);
+        QCOMPARE(first.decisions[0].reason,QString("duplicate_conflicting_multiplier"));
+        QCOMPARE(first.decisions[1].reason,QString("duplicate_conflicting_multiplier"));
+        b.excludedByOperator=true;
+        const auto selected=arrl10ScoreCandidates({a,b});
+        QCOMPARE(selected.usable,1); QCOMPARE(selected.excluded,1); QCOMPARE(selected.points,qint64(4));
+        QCOMPARE(selected.decisions[1].reason,QString("operator_excluded"));
+        b.excludedByOperator=false;
+        b.exchange="CT";
+        const auto same=arrl10ScoreCandidates({a,b});
+        QCOMPARE(same.usable,1); QCOMPARE(same.duplicates,1); QCOMPARE(same.points,qint64(4));
+        b.exchange="MA"; b.mode="SSB"; b.frequencyHz=28350000;
+        const auto differentMode=arrl10ScoreCandidates({a,b});
+        QCOMPARE(differentMode.usable,2); QCOMPARE(differentMode.review,0);
+        QCOMPARE(differentMode.multiplierCount,2);
+    }
+
+    void arrl10RecurringStartMatchesPublishedCalendar()
+    {
+        const QList<QPair<int,QDate>> dates{{2024,{2024,12,14}},{2025,{2025,12,13}},
+            {2026,{2026,12,12}},{2027,{2027,12,11}},{2028,{2028,12,9}},
+            {2029,{2029,12,8}},{2030,{2030,12,14}},{2031,{2031,12,13}}};
+        for (const auto& [year,date] : dates) {
+            const auto start=arrl10SuggestedStart(year);
+            QCOMPARE(start.date(),date); QCOMPARE(start.time(),QTime(0,0)); QCOMPARE(start.offsetFromUtc(),0);
+        }
+        QVERIFY(!arrl10SuggestedStart(1899).isValid());
+        QVERIFY(!arrl10SuggestedStart(9999).isValid());
+    }
+
+    void arrl10ReviewedPeriodIsAppliedBeforeDuplicates()
+    {
+        const auto parse=[](const char* date, const char* time) {
+            return arrl10ContactFromAdif(AdifRecord{{"CALL","W1AW"},{"BAND","10m"},{"MODE","CW"},
+                {"FREQ","28.025"},{"RST_RCVD","599"},{"SRX_STRING","CT"},{"QSO_DATE",date},{"TIME_ON",time}});
+        };
+        auto before=parse("20261211","235959"), start=parse("20261212","0000");
+        auto last=parse("20261213","235959"), end=parse("20261214","000000"), invalid=parse("20260230","1200");
+        for (auto* c : {&before,&start,&last,&end,&invalid}) {
+            c->origin=Arrl10Origin::UnitedStates; c->locationReviewed=true; c->contestCallIdentity="W1AW";
+        }
+        last.call="K1ABC"; last.contestCallIdentity="K1ABC";
+        QVERIFY(start.timeOnUtc.isValid()); QVERIFY(!invalid.timeOnUtc.isValid());
+        const QDateTime period(QDate(2026,12,12),QTime(0,0),QTimeZone::UTC);
+        const auto unchecked=arrl10ScoreCandidates({before,start,last,end,invalid});
+        QCOMPARE(unchecked.usable,2);
+        const auto checked=arrl10ScoreCandidatesForPeriod({before,start,last,end,invalid},period);
+        QCOMPARE(checked.usable,2); QCOMPARE(checked.excluded,2); QCOMPARE(checked.review,1);
+        QCOMPARE(checked.decisions[0].reason,QString("outside_contest_period"));
+        QCOMPARE(checked.decisions[1].status,Arrl10Status::Usable);
+        QCOMPARE(checked.decisions[3].reason,QString("outside_contest_period"));
+        QCOMPARE(checked.decisions[4].reason,QString("time_unavailable"));
+        QCOMPARE(checked.points,qint64(8));
+        const auto missingPeriod=arrl10ScoreCandidatesForPeriod({start},QDateTime());
+        QCOMPARE(missingPeriod.decisions[0].reason,QString("period_unreviewed"));
+        const QDateTime nonUtc=QDateTime::fromString(QStringLiteral("2026-12-12T00:00:00+01:00"),Qt::ISODate);
+        QCOMPARE(arrl10ScoreCandidatesForPeriod({start},nonUtc).decisions[0].reason,QString("period_unreviewed"));
+        auto badTime=parse("20261212","246000"); QVERIFY(!badTime.timeOnUtc.isValid());
+    }
+
+    void arrl10EndTimeUsesAdifDateRules()
+    {
+        AdifRecord r{{"QSO_DATE","20261212"},{"TIME_ON","235500"},{"TIME_OFF","010000"}};
+        auto c=arrl10ContactFromAdif(r); QVERIFY(c.timeOffUtc.isValid()); QVERIFY(c.endDateInferred);
+        QCOMPARE(c.timeOffUtc.date(),QDate(2026,12,13));
+        r.set("QSO_DATE_OFF","20261212"); c=arrl10ContactFromAdif(r);
+        QVERIFY(!c.timeOffUtc.isValid()); QVERIFY(c.timeOffInvalid);
+        r.set("QSO_DATE_OFF","20261213"); c=arrl10ContactFromAdif(r);
+        QVERIFY(c.timeOffUtc.isValid()); QVERIFY(!c.endDateInferred);
+        r.set("TIME_OFF","bad"); c=arrl10ContactFromAdif(r); QVERIFY(c.timeOffInvalid);
+        AdifRecord missing{{"QSO_DATE","20261212"},{"TIME_ON","1200"}};
+        c=arrl10ContactFromAdif(missing); QVERIFY(!c.timeOffUtc.isValid()); QVERIFY(!c.timeOffInvalid);
+    }
+
     void arrl10AdifAdapterDoesNotGuessOrRound()
     {
         const QList<QPair<QString,qint64>> valid{{"28",28000000},{"28.025",28025000},{"28.299999000",28299999},{"29.699999",29699999}};
@@ -123,7 +267,8 @@ private slots:
         c.dxccVerified=true; QCOMPARE(arrl10EvaluateContact(c).status,Arrl10Status::Usable);
         c.dxcc=291; QCOMPARE(arrl10EvaluateContact(c).status,Arrl10Status::Review);
         c.dxcc=248; c.exchange="0"; QCOMPARE(arrl10EvaluateContact(c).status,Arrl10Status::Review);
-        c.exchange="12A"; QCOMPARE(arrl10EvaluateContact(c).status,Arrl10Status::Review);
+        c.exchange="12A"; QCOMPARE(arrl10EvaluateContact(c).status,Arrl10Status::Usable);
+        c.exchange="12X"; QCOMPARE(arrl10EvaluateContact(c).status,Arrl10Status::Review);
         c.origin=Arrl10Origin::Maritime; c.exchange="3"; QCOMPARE(arrl10EvaluateContact(c).status,Arrl10Status::Usable);
         c.exchange="4"; QCOMPARE(arrl10EvaluateContact(c).status,Arrl10Status::Review);
         QVERIFY(!forId("ARRL-10").valid);

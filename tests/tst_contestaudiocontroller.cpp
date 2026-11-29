@@ -31,6 +31,22 @@ class Feed : public QIODevice {
 class TestContestAudioController : public QObject {
     Q_OBJECT
   private slots:
+    void silentPlaybackRejectsDefaultOutput()
+    {
+        QTemporaryDir dir;
+        QVERIFY(dir.isValid());
+        decolog::core::ContestAudioFile writer;
+        const QDateTime start = QDateTime::fromString("2026-11-23T12:00:00Z", Qt::ISODate);
+        QVERIFY(writer.start(dir.path(), 64000, start));
+        QCOMPARE(writer.append(QByteArray(64000, char(0))).written, qint64(64000));
+        QString path;
+        QVERIFY(writer.finish(&path));
+        decolog::app::ContestAudioController player;
+        player.chooseOutput(0);
+        QVERIFY(!player.playForQso(QUrl::fromLocalFile(path), "2026-11-23T12:00:01Z"));
+        QVERIFY(!player.playing());
+        QVERIFY(player.message().contains("disabled during tests"));
+    }
     void virtualLoopbackWhenConfigured()
     {
         const QString deviceName=qEnvironmentVariable("DECOLOG_TEST_LOOPBACK");
@@ -244,6 +260,7 @@ class TestContestAudioController : public QObject {
 };
 int main(int argc, char **argv)
 {
+    qputenv("DECODXLOG_TEST_SILENT", "1");
     QCoreApplication app(argc,argv);
     if (app.arguments().size()==3 && app.arguments()[1]==QLatin1String("--hold-audio-lock")) {
         QLockFile lock(QDir(app.arguments()[2]).filePath(".decodxlog-contest-audio.lock")); lock.setStaleLockTime(0);

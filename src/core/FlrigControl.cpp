@@ -52,11 +52,17 @@ QVariant readValue(QXmlStreamReader& xml)
         if (n == QLatin1String("string")) {
             out = xml.readElementText();
         } else if (n == QLatin1String("i4") || n == QLatin1String("int")) {
-            out = xml.readElementText().trimmed().toLongLong();
+            bool ok = false;
+            const auto number = xml.readElementText().trimmed().toLongLong(&ok);
+            out = ok ? QVariant(number) : QVariant();
         } else if (n == QLatin1String("double")) {
-            out = xml.readElementText().trimmed().toDouble();
+            bool ok = false;
+            const auto number = xml.readElementText().trimmed().toDouble(&ok);
+            out = ok ? QVariant(number) : QVariant();
         } else if (n == QLatin1String("boolean")) {
-            out = xml.readElementText().trimmed() == QLatin1String("1");
+            const QString value = xml.readElementText().trimmed();
+            out = value == QLatin1String("1") ? QVariant(true) :
+                value == QLatin1String("0") ? QVariant(false) : QVariant();
         } else if (n == QLatin1String("array")) {
             QVariantList list;
             while (!xml.atEnd()) {
@@ -100,6 +106,8 @@ QVariant parseResponse(const QByteArray& body, QString* fault)
 {
     QXmlStreamReader xml(body);
     bool inFault = false;
+    QVariant result;
+    bool foundValue = false;
     while (!xml.atEnd()) {
         xml.readNext();
         if (xml.isStartElement() && xml.name() == QLatin1String("fault"))
@@ -113,12 +121,18 @@ QVariant parseResponse(const QByteArray& body, QString* fault)
                 }
                 return {};
             }
-            return v;
+            if (foundValue)
+                return {};   // XML-RPC returns a single result
+            foundValue = true;
+            result = v;
         }
     }
-    if (fault && xml.hasError())
-        *fault = xml.errorString();
-    return {};
+    if (xml.hasError()) {
+        if (fault)
+            *fault = xml.errorString();
+        return {};
+    }
+    return result;
 }
 
 QString toHamlibMode(const QString& flrigMode)
@@ -192,6 +206,7 @@ void FlrigControl::connectTo(const QString& address)
 
 void FlrigControl::disconnectFromRig()
 {
+    cancelTxRead();
     m_poll.stop();
     m_active = false;
     m_queue.clear();
@@ -298,8 +313,22 @@ void FlrigControl::setMode(const QString& mode)
     call(QStringLiteral("rig.set_mode"), {flrig::fromHamlibMode(mode, m_modes)});
 }
 
+void FlrigControl::queryTransmitState(quint64 id)
+{
+    call(QStringLiteral("rig.get_ptt"), {}, [this, id](const QVariant& value, const QString& fault) {
+        TxState state = TxState::Unknown;
+        if (fault.isEmpty()) {
+            const QString text = value.toString();
+            if (text == QLatin1String("0") || text == QLatin1String("false")) state = TxState::Receive;
+            if (text == QLatin1String("1") || text == QLatin1String("true")) state = TxState::Transmit;
+        }
+        finishTxRead(id, state);
+    });
+}
+
 void FlrigControl::setPtt(bool on)
 {
+    cancelTxRead();
     call(QStringLiteral("rig.set_ptt"), {on ? 1 : 0});
 }
 
@@ -311,6 +340,7 @@ void FlrigControl::setSpeedWpm(int wpm)
 
 void FlrigControl::sendMorse(const QString& text)
 {
+    cancelTxRead();
     // flrig manda il CW con il suo keyer (cwio): testo, poi via.
     const quint64 generation = m_cwGeneration;
     call(QStringLiteral("rig.cwio_text"), {text}, [this, text, generation](const QVariant&, const QString& fault) {
@@ -322,6 +352,7 @@ void FlrigControl::sendMorse(const QString& text)
         // deve mai riaccendere il keyer.
         if (generation != m_cwGeneration)
             return;
+        cancelTxRead();
         call(QStringLiteral("rig.cwio_send"), {1});
         emit morseSent(text);
     });
@@ -335,6 +366,7 @@ void FlrigControl::stopMorse()
 
 void FlrigControl::emergencyStop()
 {
+    cancelTxRead();
     cancelQueuedCw();
     // Nella coda ordinaria PTT deve precedere il comando di stop. prepend
     // rende l'ultimo inserito il primo: quindi stop prima, PTT dopo qui.

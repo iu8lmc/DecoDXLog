@@ -1334,6 +1334,7 @@ RoundedWindow {
         else if (what[0] === "qslplanerrorprobe") Qt.callLater(() => awardsDialog.probeQslPlanError())
         else if (what[0] === "clusterraceprobe") clusterRaceStart.start()
         else if (what[0] === "qslstalecostprobe") Qt.callLater(() => awardsDialog.probeQslStaleCost())
+        else if (what[0] === "qsllocalcostprobe") Qt.callLater(() => awardsDialog.probeQslCostLocalWrite())
         else if (what[0] === "qslcostfileprobe") Qt.callLater(() => awardsDialog.probeQslCostFile())
         else if (what[0] === "qslscopesprobe") Qt.callLater(() => awardsDialog.probeQslScopes(what[1] === "restore"))
         else if (what[0] === "qslaccountsprobe") Qt.callLater(() => awardsDialog.probeQslAccounts(what[1] === "restore"))
@@ -1345,7 +1346,10 @@ RoundedWindow {
         else if (what[0] === "dxcampaignhistoryprobe") { window.showPanel("dxcalendar"); dxCampaignHistoryProbe.start() }
         else if (what[0] === "dxcampaignhistorydraftprobe") { window.showPanel("dxcalendar"); dxCampaignHistoryDraftProbe.start() }
         else if (what[0] === "dxcampaignhistoryprofileprobe") { window.showPanel("dxcalendar"); dxCampaignHistoryProfileProbe.start() }
+        else if (what[0] === "dxcampaignprofileprobe") { window.showPanel("dxcalendar"); dxCampaignProfileProbe.start() }
         else if (what[0] === "dxcampaignhistoryexternalprofileprobe") { window.showPanel("dxcalendar"); dxCampaignHistoryExternalProfileProbe.start() }
+        else if (what[0] === "apisharedserialprobe") decolog.activation.start({kind:"contest",contestId:"TEST",serialEnabled:true,sharedSerial:true,nextSerial:1})
+        else if (what[0] === "apinoserialprobe") decolog.activation.start({kind:"contest",contestId:"TEST",serialEnabled:false})
         else if (what[0] === "contestunsupportedprobe") { decolog.activation.start({kind:"contest",contestId:"CQ-WW-VHF"}); window.openContestDesk(); contestLayout.setShown("score",true); unsupportedContestProbe.start() }
         else if (what[0] === "clusterfilterlayoutprobe") { window.openCluster(0); clusterFilterLayoutProbe.start() }
         else if (what[0] === "clusterfilteremptyprobe" || what[0] === "clusteralertfilterprobe") { window.openCluster(0); clusterFilterLayoutProbe.start() }
@@ -1390,10 +1394,20 @@ RoundedWindow {
         else if (what[0] === "sotacatalogueprobe") Qt.callLater(() => activationDialog.probeSotaCatalogue())
         else if (what[0] === "exclusionprobe") Qt.callLater(() => activationDialog.probeExclusions())
         else if (what[0] === "multiprogramprobe") Qt.callLater(() => activationDialog.probeMultiProgram())
+        else if (what[0] === "activationstationsprobe") Qt.callLater(() => activationDialog.probeStationPartition())
         else if (what[0] === "activationuncertainprobe") Qt.callLater(() => activationDialog.probeUncertainCount())
         else if (what[0] === "activationopenexcludedprobe") Qt.callLater(() => activationDialog.probeExcludedOpen())
         else if (what[0] === "activationstaleexcludedprobe") Qt.callLater(() => { activationDialog.probeStaleExcluded = true; activationDialog.probeExcludedOpen() })
         else if (what[0] === "historicalprobe") { historicalQsoDialog.open(); Qt.callLater(() => historicalQsoDialog.probeHistoricalEntry()) }
+        else if (what[0] === "satellitebandguard") {
+            const base={date:"2026-11-29",time:"12:00",mode:"CW",prop_mode:"SAT",sat_name:"FO-29",freq_rx:"435.250000"}
+            const mismatch=decolog.logManualQso(Object.assign({},base,{call:"K1BAD",freq:"145.900000",band:"70cm"}))
+            const badFreq=decolog.logManualQso(Object.assign({},base,{call:"K1NAN",freq:"invalid",band:"2m"}))
+            const good=decolog.logManualQso(Object.assign({},base,{call:"K1GOOD",freq:"145.900000",band:"2m"}))
+            const bandOnly=decolog.logManualQso(Object.assign({},base,{call:"K1BAND",freq:"",band:"2m"}))
+            const terrestrial=decolog.logManualQso(Object.assign({},base,{call:"K1LAND",freq:"145.900000",band:"70cm",prop_mode:""}))
+            console.warn("PROBE satellite band guard mismatch="+(mismatch.length>0)+" invalid="+(badFreq.length>0)+" good="+(good.length===0)+" bandOnly="+(bandOnly.length===0)+" terrestrial="+(terrestrial.length===0))
+        }
         else if (what[0] === "satellitesplit") {
             newQsoDialog.open()
             Qt.callLater(function () { newQsoDialog.probeSatelliteSplit() })
@@ -1417,6 +1431,9 @@ RoundedWindow {
             const error=decolog.logManualQso({call:"K1AAA",date:decolog.showDate(now.date),time:now.time,band:"20m",mode:"CW",freq:"14.050000"})
             console.warn("PROBE rover read error=" + error + " count=" + decolog.currentLogInfo().qsos)
         }
+        else if (what[0] === "vuccsaveprobe") Qt.callLater(() => awardsDialog.probeVuccSave(what[1], what[2]))
+        else if (what[0] === "vuccloadprobe") Qt.callLater(() => awardsDialog.probeVuccLoad(what[1]))
+        else if (what[0] === "vucccsvprobe") Qt.callLater(() => awardsDialog.probeVuccCsv(what[1], what[2]))
         else if (what[0] === "vuccboundary") Qt.callLater(() => console.warn("PROBE vuccBoundary " + JSON.stringify(decolog.vuccPreview("6m", "", "", 100))))
         else if (what[0] === "vuccreviewprobe" || what[0] === "vuccsatelliteprobe") Qt.callLater(() => awardsDialog.probeVuccReview(what[0] === "vuccsatelliteprobe"))
         else if (what[0] === "vuccthresholdprobe") Qt.callLater(() => awardsDialog.probeVuccThreshold())
@@ -1436,6 +1453,7 @@ RoundedWindow {
         else if (what[0] === "marathonlimitprobe") Qt.callLater(() => awardsDialog.probeMarathonEntityLimit(what[1]))
         else if (what[0] === "marathonmodeprobe") Qt.callLater(() => awardsDialog.probeMarathonUnknownMode(what[1]))
         else if (what[0] === "fileurlprobe") console.warn("PROBE local file URL " + window.probeLocalFileUrl(what.slice(1).join(":")))
+        else if (what[0] === "qslocruncertain") { qsoDialog.openFor(1); Qt.callLater(() => qsoDialog.probeOcr(window.probeLocalFileUrl(what.slice(1).join(":")))) }
         else if (what[0] === "qslocr") { qsoDialog.openFor(1); Qt.callLater(() => qsoDialog.probeOcr(window.probeLocalFileUrl(what.slice(1).join(":")))) }
         else if (what[0] === "qslocrmatches") { qsoDialog.openFor(1); Qt.callLater(() => qsoDialog.probeOcr(window.probeLocalFileUrl(what.slice(1).join(":")), true)) }
         else if (what[0] === "qslocrsimilar") { qsoDialog.openFor(1); Qt.callLater(() => qsoDialog.probeOcr(window.probeLocalFileUrl(what.slice(1).join(":")), true, false, false, true)) }
@@ -1448,6 +1466,7 @@ RoundedWindow {
         else if (what[0] === "qslocrhistory") { qsoDialog.openFor(1); Qt.callLater(() => qsoDialog.showOcrHistory()) }
         else if (what[0] === "radioneterrorprobe") { netReminderErrorProbe.start() }
         else if (what[0] === "radionetstaledraftprobe") { radioNetDialog.open(); Qt.callLater(() => radioNetDialog.probeStaleDraft()) }
+        else if (what[0] === "radionetdepartedprobe") { radioNetDialog.open(); Qt.callLater(() => radioNetDialog.probeDepartedTurn()) }
         else if (what[0] === "radioneteditprobe") { radioNetDialog.open(); Qt.callLater(() => radioNetDialog.probeParticipantEdit()) }
         else if (what[0] === "radionetcallprobe") { radioNetDialog.open(); Qt.callLater(() => radioNetDialog.probeParticipantCallChange()) }
         else if (what[0] === "radionetreplacedprobe") {
@@ -1485,9 +1504,14 @@ RoundedWindow {
         else if (what[0] === "derivedrestoreprobe") { qsoDialog.openFor(1); Qt.callLater(() => qsoDialog.probeDerivedRestore()) }
         else if (what[0] === "derivedrecalcprobe") { qsoDialog.openFor(1); Qt.callLater(() => qsoDialog.probeDerivedRecalculate()) }
         else if (what[0] === "derivedpreviewprobe") { qsoDialog.openFor(1); Qt.callLater(() => qsoDialog.probeDerivedPreview(startupShow.substring(startupShow.indexOf(":")+1))) }
+        else if (what[0] === "cloudhistoryuiprobe" && cloudTestOverride && /^http:\/\/127\.0\.0\.1:[0-9]+\/?$/.test(decolog.cloud.server)) {
+            decolog.cloud.login("K1TEST", "test-password"); qsoDialog.openFor(1); cloudHistoryUiProbe.start()
+        }
         else if (what[0] === "profiles") profilesDialog.open()
         else if (what[0] === "lotwcheckpointprobe" || what[0] === "lotwcheckpointview") { setupDialog.page=4; setupDialog.open(); Qt.callLater(() => setupDialog.probeLotwCheckpoint(what[0] === "lotwcheckpointview")) }
+        else if (what[0] === "cloudpasswordviewprobe" || what[0] === "cloudpasswordapproveprobe") { setupDialog.page=3; setupDialog.open(); Qt.callLater(() => setupDialog.probePasswordImportReview(what[0] === "cloudpasswordapproveprobe")) }
         else if (what[0] === "extensionkeysprobe") { setupDialog.page=2; setupDialog.open(); Qt.callLater(() => setupDialog.probeExtensionKeys()) }
+        else if (what[0] === "apidispatchprobe") { setupDialog.page=2; setupDialog.open(); Qt.callLater(() => setupDialog.probeApiDispatchReview()) }
         else if (what[0] === "apipendingprobe") { setupDialog.page=2; setupDialog.open(); Qt.callLater(() => setupDialog.probeApiPendingReview()) }
         else if (what[0] === "apireviewprobe") { setupDialog.page=2; setupDialog.probeApiMark=true; setupDialog.open(); Qt.callLater(() => setupDialog.probeApiPendingReview()) }
         else if (what[0] === "setup") { setupDialog.page = parseInt(what[1] || "3"); setupDialog.open(); if (what[2] === "end") Qt.callLater(setupDialog.scrollToBottom); else if (what[2]) { const y = parseInt(what[2]); Qt.callLater(() => setupDialog.scrollTo(y)) } }
@@ -1645,6 +1669,24 @@ RoundedWindow {
         else if (what[0] === "layoutmenu") layoutMenu.openAt(what[1] || "logbook", 420, 300)
         // "lookup:JA1ZZZ": la scheda del nominativo, con la griglia banda x modo.
         else if (what[0] === "lookup") { if (what[2] === "detach") window.detachPanel("callinfo"); else window.showPanel("callinfo"); decolog.lookupCall = what[1] || "" }
+        else if (what[0] === "multirouteprobe" && routingTestOverride && /^\d+$/.test(what[1] || "") && /^\d+$/.test(what[2] || "")) {
+            decolog.so2r.address="127.0.0.1:"+what[1]; decolog.so2r.enabled=true
+            decolog.so2r.rotor2Host="127.0.0.1"; decolog.so2r.rotor2Port=Number(what[2]); decolog.so2r.rotor2Enabled=true
+            decolog.cluster.setBandRadioRoute("2m", what[4] === "follow-default" ? 0 : Number(what[3]))
+            multiRouteProbe.scenario = what[4] || "connected"
+            if (multiRouteProbe.autoRotor || multiRouteProbe.testFollow) {
+                const id = decolog.stationProfiles.save({name: "Fixture", stationCallsign: "9H1SR", myGridsquare: "JM75FV"})
+                decolog.stationProfiles.activeProfileId = id
+                if (multiRouteProbe.scenario !== "follow-legacy")
+                    decolog.cluster.setBandRotorRoute("2m", 2)
+                decolog.cluster.autoPointRotor = multiRouteProbe.autoRotor
+            }
+            multiRouteProbe.start()
+        }
+        else if (what[0] === "routeconfigprobe" && routingTestOverride) { setupDialog.page=6; setupDialog.open(); routeConfigProbe.start() }
+        else if (what[0] === "routeconfigviewprobe" && routingTestOverride) {
+            console.warn("PROBE routeconfig persisted radio="+decolog.cluster.bandRadioRoutes["2m"]+" rotor="+decolog.cluster.bandRotorRoutes["2m"]+" offset="+decolog.so2r.rotor2Offsets["2m"])
+        }
         else if (what[0] === "about") aboutDialog.open()
         else if (what[0] === "update") updateDialog.open()
         // Il ripristino: "restore" apre la finestra, "restore:<file>" lo fa
@@ -1783,7 +1825,7 @@ RoundedWindow {
         else if (what[0] === "activitymodeprobe") { openStats(); activityReportProbe.start() }
         else if (what[0] === "activitymodealiasprobe") { openStats(); activityReportProbe.start() }
         else if (what[0] === "ocralertprobe") ocrAlertProbe.start()
-        else if (what[0] === "importsnapshotprobe" || what[0] === "importcancelprobe" || what[0] === "importcancelbusyprobe" || what[0] === "importlongprobe") importSnapshotProbe.start()
+        else if (what[0] === "importsnapshotprobe" || what[0] === "importcancelprobe" || what[0] === "importcancelbusyprobe" || what[0] === "importlongprobe" || what[0] === "importerrorprobe") importSnapshotProbe.start()
         else if (what[0] === "confirmationreportprobe") { openStats(); activityReportProbe.start() }
         else if (what[0] === "clubreportprobe") { openStats(); activityReportProbe.start() }
         else if (what[0] === "customreportprobe") { openStats(); activityReportProbe.start() }
@@ -1834,11 +1876,50 @@ RoundedWindow {
         }
     }
 
+    Timer { id:cloudHistoryUiProbe; interval:1200; onTriggered: qsoDialog.probeCloudHistoryUi() }
     Timer { id:dxCampaignProbe; interval:1000; onTriggered: { const p=window.panelItem("dxcalendar"); if (p && p.item) p.item.probeCampaign(); else console.warn("PROBE dxcampaign missing panel") } }
     Timer { id:dxCampaignRestoreProbe; interval:1000; onTriggered: { const p=window.panelItem("dxcalendar"); if (p && p.item) p.item.probeCampaignRestore(); else console.warn("PROBE dxcampaign missing panel") } }
     Timer { id:dxCampaignHistoryProbe; interval:1000; onTriggered: { const p=window.panelItem("dxcalendar"); if (p && p.item) p.item.probeCampaignHistory(); else console.warn("PROBE dxhistory missing panel") } }
     Timer { id:dxCampaignHistoryDraftProbe; interval:1000; onTriggered: { const p=window.panelItem("dxcalendar"); if (p && p.item) p.item.probeHistoryDraft(); else console.warn("PROBE dxhistorydraft missing panel") } }
     Timer { id:dxCampaignHistoryProfileProbe; interval:1000; onTriggered: { const p=window.panelItem("dxcalendar"); if (p && p.item) p.item.probeHistoryProfileChange(); else console.warn("PROBE dxhistorydraft missing panel") } }
+    Timer {
+        id: multiRouteProbe
+        interval: 200
+        repeat: true
+        property int tries: 0
+        property string scenario: ""
+        readonly property bool testFollow: scenario.startsWith("follow-")
+        readonly property bool autoRotor: scenario === "auto" || scenario === "follow-auto" || scenario === "follow-default"
+        onTriggered: {
+            const ready = decolog.rig.connected && decolog.so2r.radio2Connected && decolog.so2r.rotor2Connected &&
+                          (!testFollow || decolog.rotor.connected)
+            if (!ready && ++tries < 40) return
+            stop()
+            if (!ready) { console.warn("PROBE multiroute ready=false"); return }
+            decolog.lookupCall = "9H1SR"
+            const focus = decolog.so2r.focus
+            decolog.cluster.filter = {}
+            const utc = new Date().toISOString().slice(11, 16).replace(":", "")
+            decolog.cluster.injectLine("DX de IK1AAA: 144174.0 K1XYZ FT8 " + utc + "Z")
+            const spot = decolog.cluster.spots.get(0)
+            if (!spot) { console.warn("PROBE multiroute missing spot"); return }
+            if (testFollow) {
+                decolog.rotor.followDx = true
+                decolog.cluster.lookupSpot(spot.spotKey)
+            }
+            if (scenario === "disconnect") decolog.so2r.enabled = false
+            if (scenario === "bandchange") {
+                decolog.cluster.routeBandChanges = true
+                decolog.tuneTo(144.174, "FT8")
+            } else {
+                decolog.cluster.tune(spot.spotKey)
+            }
+            if (!autoRotor && !testFollow) decolog.so2r.pointRotor2(123)
+            console.warn("PROBE multiroute ready=true focus="+focus+"->"+decolog.so2r.focus+" call="+decolog.lookupCall)
+        }
+    }
+    Timer { id:routeConfigProbe; interval:1200; onTriggered: setupDialog.probeRoutingControls() }
+    Timer { id:dxCampaignProfileProbe; interval:1000; onTriggered: { const p=window.panelItem("dxcalendar"); if (p && p.item) p.item.probeCampaignProfileChange() } }
     Timer { id:dxCampaignHistoryExternalProfileProbe; interval:1000; onTriggered: { const p=window.panelItem("dxcalendar"); if (p && p.item) p.item.probeHistoryExternalProfileChange(); else console.warn("PROBE dxhistorydraft missing panel") } }
     Timer { id:unsupportedContestProbe; interval:1000; onTriggered: { const p=contestLayout.panelFor("score"); if (p && p.item) p.item.probeUnsupportedContest(); else console.warn("PROBE contestUnsupported missing panel") } }
     Timer { id:clusterFilterLayoutProbe; interval:1000; onTriggered: { if (clusterWindow.item) { clusterWindow.item.width=820; clusterWindow.item.height=480; if (startupShow === "clusterfilteremptyprobe") clusterWindow.item.probeEmptyFilterPresets(); else if (startupShow === "clusteralertfilterprobe") clusterWindow.item.probeAlertFilterEditor(); else clusterWindow.item.probeManyFilterPresets() } else console.warn("PROBE filterLayout missing window") } }
@@ -2429,6 +2510,7 @@ RoundedWindow {
             window.pendingImport = file
             window.importPreview = result
             importPreviewDialog.open()
+            if (startupShow.indexOf("importerrorprobe:") === 0) importErrorProbe.start()
             if (startupShow.indexOf("importlongprobe:") === 0 && result.ok) importLongProbe.start()
             if ((startupShow.indexOf("importsnapshotprobe:") === 0 || startupShow.indexOf("importcancelprobe:") === 0 || startupShow.indexOf("importcancelbusyprobe:") === 0) && result.ok) { console.warn("PROBE importsnapshot ready " + JSON.stringify(result)); importSnapshotAccept.start() }
         }
@@ -2444,6 +2526,9 @@ RoundedWindow {
             const model=decolog.activity; const idx=model.index(0,0)
             console.warn("PROBE ocrAlert done="+success+" category="+model.data(idx,258)+" message="+model.data(idx,259))
         })
+    } }
+    Timer { id:importErrorProbe; interval:500; onTriggered: {
+        console.warn("PROBE importerror open=" + importPreviewDialog.visible + " ok=" + !!window.importPreview.ok + " importEnabled=" + importPreviewConfirm.enabled + " error=" + importPreviewMessage.text)
     } }
     Timer { id:importLongProbe; interval:500; onTriggered: {
         importPreviewScroll.contentY = Math.max(0, importPreviewScroll.contentHeight - importPreviewScroll.height)
@@ -2686,6 +2771,7 @@ RoundedWindow {
                     width: importPreviewScroll.width
                     spacing: 10
             Text {
+                id: importPreviewMessage
                 width: parent.width
                 wrapMode: Text.Wrap
                 text: window.importPreview.ok
@@ -2725,6 +2811,7 @@ RoundedWindow {
                     onClicked: importPreviewDialog.reject()
                 }
                 GlassButton {
+                    id: importPreviewConfirm
                     text: qsTr("Import")
                     tone: Theme.accentColor
                     enabled: !!window.importPreview.ok

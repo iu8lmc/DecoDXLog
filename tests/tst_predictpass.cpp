@@ -8,6 +8,25 @@ using namespace decolog::core;
 class TestPredictPass : public QObject {
     Q_OBJECT
   private slots:
+    void oversizedDatagramFromOtherPortDoesNotAbortPassRequest()
+    {
+        QUdpSocket server, attacker; QVERIFY(server.bind(QHostAddress::LocalHost,0));
+        QVERIFY(attacker.bind(QHostAddress::LocalHost,0)); int requests=0;
+        connect(&server,&QUdpSocket::readyRead,&server,[&] {
+            while (server.hasPendingDatagrams()) {
+                QByteArray request(int(server.pendingDatagramSize()),Qt::Uninitialized); QHostAddress peer; quint16 port;
+                server.readDatagram(request.data(),request.size(),&peer,&port); ++requests;
+                if (requests==1) {
+                    attacker.writeDatagram(QByteArray(9000,'x'),peer,port);
+                    server.writeDatagram("OSCAR-7\n1 07530U 74089B   18126.90857181 -.00000043  00000-0  11708-4 0  9999\n2 07530 101.6842  94.8539 0012518  56.0919 329.7963 12.53632314989425\n",peer,port);
+                } else server.writeDatagram(QByteArray(9000,'x'),peer,port);
+            }
+        });
+        PredictPassPlanner planner; QSignalSpy done(&planner,&PredictPassPlanner::finished);
+        QVERIFY(planner.request("127.0.0.1",server.localPort(),"OSCAR-7",1800000000));
+        QTRY_COMPARE_WITH_TIMEOUT(done.size(),1,3000); QVERIFY(!done.first().at(0).toBool());
+        QCOMPARE(requests,2); QVERIFY(done.first().at(1).toString().contains("size"));
+    }
     void actualPredictWhenConfigured()
     {
         const QByteArray portText = qgetenv("DECOLOG_TEST_PREDICT_PORT");
@@ -185,6 +204,13 @@ class TestPredictPass : public QObject {
         QTRY_COMPARE_WITH_TIMEOUT(done.size(), 1, 3000);
         QVERIFY(!done.takeFirst().at(0).toBool());
         QVERIFY(planner.pass().isEmpty());
+        // At LOS no part of the pass remains; immediately before LOS it does.
+        QVERIFY(planner.request("127.0.0.1", server.localPort(), "OSCAR-7", 1800000120));
+        QTRY_COMPARE_WITH_TIMEOUT(done.size(), 1, 3000);
+        QVERIFY(!done.takeFirst().at(0).toBool()); QVERIFY(planner.pass().isEmpty());
+        QVERIFY(planner.request("127.0.0.1", server.localPort(), "OSCAR-7", 1800000119));
+        QTRY_COMPARE_WITH_TIMEOUT(done.size(), 1, 3000);
+        QVERIFY(done.takeFirst().at(0).toBool());
         // An ongoing pass remains usable when the request falls within it.
         QVERIFY(planner.request("127.0.0.1", server.localPort(), "OSCAR-7", 1800000060));
         QTRY_COMPARE_WITH_TIMEOUT(done.size(), 1, 3000);

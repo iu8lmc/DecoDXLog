@@ -91,6 +91,22 @@ class TestTesseractOcr : public QObject {
         QCOMPARE(result.value("bands").toList().first().toMap().value("value").toString(), QString("20m"));
         QCOMPARE(result.value("modes").toList().first().toMap().value("value").toString(), QString("SSB"));
     }
+    void duplicateSuggestionsKeepUncertaintyInEitherOrder()
+    {
+        for (bool uncertainFirst : {false,true}) {
+            const QVariantList words{QVariantMap{{"text","K1ABC"},{"uncertain",uncertainFirst}},
+                QVariantMap{{"text","K1ABC"},{"uncertain",!uncertainFirst}},
+                QVariantMap{{"text","03/04/2026"},{"uncertain",uncertainFirst}},
+                QVariantMap{{"text","03/04/2026"},{"uncertain",!uncertainFirst}}};
+            const auto result=TesseractOcr::suggestionsFromWords(words);
+            const auto calls=result.value("calls").toList(), dates=result.value("dates").toList();
+            QCOMPARE(calls.size(),1); QVERIFY(calls.first().toMap().value("uncertain").toBool());
+            QCOMPARE(dates.size(),2); for (const auto& date : dates) {
+                QVERIFY(date.toMap().value("uncertain").toBool()); QVERIFY(date.toMap().value("ambiguous").toBool());
+            }
+        }
+    }
+
     void rejectsMissingEngineAndNonLocalInput()
     {
         QTemporaryDir dir; QVERIFY(dir.isValid());
@@ -220,6 +236,22 @@ class TestTesseractOcr : public QObject {
         QVERIFY(!search.matches().first().toMap().value("similar").toBool());
         QVERIFY(search.matches().at(1).toMap().value("similar").toBool());
         QCOMPARE(db.qsoCount(),qint64(106));
+    }
+
+    void searchIncludesLegacyMixedCaseCallsWithoutMarkingThemSimilar()
+    {
+        QTemporaryDir dir; LogDatabase db; QVERIFY(db.open(dir.filePath("case.sqlite")));
+        for (const auto* call : {"K1ABC","K1ABC","K1ABD"})
+            QVERIFY(db.insertQso(AdifRecord{{"CALL",call},{"QSO_DATE","20260304"},{"TIME_ON","1430"},{"BAND","20m"},{"MODE","CW"}},"fixture",{},true,0,false).id>0);
+        QSqlQuery q(db.connection()); QVERIFY(q.exec("UPDATE qso SET call=CASE id WHEN 1 THEN 'k1Abc' WHEN 3 THEN 'k1abd' ELSE call END"));
+        QslOcrSearch search(&db); QSignalSpy done(&search,&QslOcrSearch::finished);
+        QVERIFY(search.startFiltered("K1ABC","2026-03-04","14:30")); QTRY_COMPARE_WITH_TIMEOUT(done.size(),1,5000);
+        QCOMPARE(search.matches().size(),2);
+        for (const auto& item : search.matches()) QVERIFY(!item.toMap().value("similar").toBool());
+        QVERIFY(search.startSimilar("K1ABC","2026-03-04","14:30")); QTRY_COMPARE_WITH_TIMEOUT(done.size(),2,5000);
+        const auto rows=search.matches(); QCOMPARE(rows.size(),3);
+        QVERIFY(!rows[0].toMap().value("similar").toBool()); QVERIFY(!rows[1].toMap().value("similar").toBool());
+        QVERIFY(rows[2].toMap().value("similar").toBool()); QCOMPARE(rows[2].toMap().value("call").toString(),QString("k1abd"));
     }
 
     void similarSearchSuggestsMissingOrAddedSlash()

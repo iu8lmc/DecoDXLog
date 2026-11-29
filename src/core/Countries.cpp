@@ -218,6 +218,31 @@ DxccEntity Countries::resolve(const Match& m, bool exact) const
     return e;
 }
 
+int Countries::callbookDxccMismatch(const QString& callsign, int dxcc, const QString& country) const
+{
+    const auto entity=lookup(callsign);
+    if (!entity) return 0;
+    const int actual=dxcc>0 ? dxcc : dxccForCountryName(country);
+    return actual>0 && actual!=entity->dxcc ? actual : 0;
+}
+
+int Countries::dxccForCountryName(const QString& name) const
+{
+    const auto normal=[](QString value) {
+        value=value.toUpper().remove(QRegularExpression(QStringLiteral("[^A-Z0-9]")));
+        if (value.endsWith(QLatin1Char('S'))) value.chop(1);
+        return value;
+    };
+    const QString wanted=normal(name); if (wanted.isEmpty()) return 0;
+    int matched=0;
+    for (auto it=m_names.cbegin();it!=m_names.cend();++it) {
+        if (normal(it.value())!=wanted) continue;
+        if (matched && matched!=it.key()) return 0;
+        matched=it.key();
+    }
+    return matched;
+}
+
 std::optional<DxccEntity> Countries::lookup(const QString& callsign) const
 {
     const QString call = callsign.trimmed().toUpper();

@@ -30,6 +30,17 @@ QUrl endpoint(const QUrl& base, const QString& path)
 
 namespace cloudsync {
 
+bool supportsCampaignPreconditions(const QVariantMap& health)
+{
+    if (health.value(QStringLiteral("status")).toString()!=QLatin1String("ok") ||
+        health.value(QStringLiteral("service")).toString()!=QLatin1String("decolog-cloud")) return false;
+    const auto features=health.value(QStringLiteral("features"));
+    if (features.metaType().id()!=QMetaType::QVariantList) return false;
+    for (const auto& feature : features.toList())
+        if (feature.metaType().id()==QMetaType::QString && feature.toString()==QLatin1String("campaign-cas-v1")) return true;
+    return false;
+}
+
 QString detailOf(const QJsonValue& value)
 {
     if (value.isString())
@@ -134,6 +145,11 @@ void CloudSync::watchTeam(QNetworkReply* reply, const QString& what)
 void CloudSync::team()
 {
     watchTeam(get(QStringLiteral("/v1/team"), {}), QStringLiteral("team"));
+}
+
+void CloudSync::capabilities(const QString& requestId)
+{
+    watchTeam(get(QStringLiteral("/v1/health"), {}), QStringLiteral("capabilities:")+requestId);
 }
 
 void CloudSync::teamInvite(const QString& role, int days)
@@ -275,6 +291,13 @@ void CloudSync::pull(qint64 since, int limit)
     if (limit > 0)
         query.insert(QStringLiteral("limit"), QString::number(limit));
     watch(get(QStringLiteral("/v1/sync/pull"), query), QStringLiteral("pull"));
+}
+
+void CloudSync::qsoHistory(const QString& uuid, qint64 afterId)
+{
+    const QString path = QStringLiteral("/v1/sync/history/") + QString::fromLatin1(QUrl::toPercentEncoding(uuid));
+    watchTeam(get(path, {{QStringLiteral("afterId"), QString::number(afterId)}, {QStringLiteral("limit"), 50}}),
+              QStringLiteral("qsohistory"));
 }
 
 void CloudSync::status()

@@ -656,6 +656,12 @@ int main(int argc, char* argv[])
         dbPath = QDir(dir).filePath(QStringLiteral("decodxlog.sqlite"));
     }
 
+    // Install the process-wide output policy before any controller or child
+    // process starts. A spot fixture may be run without taking a screenshot.
+    if (parser.isSet(grabOption) || parser.isSet(spotsOption)
+        || QGuiApplication::platformName() == QLatin1String("offscreen"))
+        qputenv("DECODXLOG_TEST_SILENT", "1");
+
     decolog::startupTrace("controller begin");
     decolog::app::DecoLogController controller;
     decolog::startupTrace("controller ready; database begin");
@@ -732,7 +738,6 @@ int main(int argc, char* argv[])
         if (spotFile.open(QIODevice::ReadOnly)) {
             auto* cluster = qobject_cast<decolog::app::ClusterController*>(controller.cluster());
             // Una prova non parla dagli altoparlanti.
-            cluster->setMuted(parser.isSet(grabOption));
             for (const QByteArray& line : spotFile.readAll().split('\n'))
                 cluster->injectLine(QString::fromUtf8(line).trimmed());
         }
@@ -883,6 +888,10 @@ int main(int argc, char* argv[])
     QObject::connect(&engine, &QQmlApplicationEngine::objectCreationFailed, &app,
                      [] { QCoreApplication::exit(-1); }, Qt::QueuedConnection);
     engine.rootContext()->setContextProperty(QStringLiteral("startupShow"), parser.value(showOption));
+    engine.rootContext()->setContextProperty(QStringLiteral("cloudTestOverride"), parser.isSet(cloudOption));
+    engine.rootContext()->setContextProperty(QStringLiteral("routingTestOverride"),
+        !qEnvironmentVariableIsEmpty("DECODXLOG_DATA_ROOT") && parser.isSet(rigOption) &&
+        parser.value(rigOption).startsWith(QStringLiteral("127.0.0.1:")));
     // Il biglietto d'avvio: a ogni partenza normale; nelle prove (--show,
     // --grab) solo se chiesto con --show badge.
     engine.rootContext()->setContextProperty(

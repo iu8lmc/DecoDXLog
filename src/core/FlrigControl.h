@@ -67,6 +67,7 @@ public:
     void emergencyStop() override;
 
 private:
+    void queryTransmitState(quint64 id) override;
     struct Call {
         QString method;
         QVariantList params;

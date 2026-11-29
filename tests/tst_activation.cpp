@@ -30,6 +30,357 @@ class TestActivation : public QObject {
     Q_OBJECT
 
 private slots:
+    void preparingLocalBatchSerialDoesNotConsumeOrAlterLastSerial()
+    {
+        QTemporaryDir dir; LogDatabase db; QVERIFY(db.open(dir.filePath("serial.sqlite")));
+        int requested=0; ActivationController::Context ctx; ctx.db=&db; ctx.takeSerial=[&](int) { ++requested; return 500; };
+        ActivationController act(std::move(ctx));
+        QVERIFY(act.start({{"kind","contest"},{"contestId","TEST"},{"serialEnabled",true},{"nextSerial",1}}).isEmpty());
+        AdifRecord ordinary; act.applyTo(ordinary); QCOMPARE(ordinary.value("STX"),QString("1"));
+        AdifRecord staged; QVERIFY(act.applyLocalBatchSerial(staged,99));
+        QCOMPARE(staged.value("STX"),QString("99")); QCOMPARE(act.nextSerial(),1); QCOMPARE(requested,0);
+        act.qsoLogged(); QCOMPARE(act.nextSerial(),2); // still reflects the ordinary prepared QSO
+        AdifRecord invalid; QVERIFY(!act.applyLocalBatchSerial(invalid,0)); QVERIFY(invalid.value("STX").isEmpty());
+        act.stop(); QVERIFY(!act.applyLocalBatchSerial(invalid,1));
+        QVERIFY(act.start({{"kind","contest"},{"contestId","TEST"},{"serialEnabled",true},{"sharedSerial",true}}).isEmpty());
+        QVERIFY(!act.applyLocalBatchSerial(invalid,1)); QCOMPARE(requested,0);
+    }
+
+    void localBatchSerialIsStagedAndAdoptedOnlyAfterCommit()
+    {
+        QTemporaryDir dir; LogDatabase db; QVERIFY(db.open(dir.filePath("serial.sqlite")));
+        ActivationController::Context ctx; ctx.db=&db; ActivationController act(std::move(ctx));
+        QVERIFY(act.start({{"kind","contest"},{"contestId","TEST"},{"serialEnabled",true},{"nextSerial",1}}).isEmpty());
+        const QString uuid=act.session().sessionUuid; QVERIFY(!uuid.isEmpty()); QSignalSpy changes(&act,&ActivationController::changed);
+        const auto persisted=[&] { return QJsonDocument::fromJson(db.setting("activation.session").toUtf8()).object().value("nextSerial").toInt(); };
+        QVERIFY(db.connection().transaction());
+        QSqlQuery stale(db.connection()); QVERIFY(stale.exec("UPDATE app_setting SET value=json_set(value,'$.nextSerial',77) WHERE key='activation.session'"));
+        QVERIFY(!act.stageLocalBatchSerial(1,3,uuid)); QVERIFY(db.connection().rollback());
+        QCOMPARE(persisted(),1); QCOMPARE(act.nextSerial(),1);
+        QVERIFY(db.connection().transaction());
+        QVERIFY(!act.stageLocalBatchSerial(2,3,uuid)); QVERIFY(!act.stageLocalBatchSerial(1,3,"wrong"));
+        QVERIFY(act.stageLocalBatchSerial(1,3,uuid)); QCOMPARE(persisted(),3); QCOMPARE(act.nextSerial(),1); QCOMPARE(changes.size(),0);
+        QVERIFY(db.connection().rollback()); QCOMPARE(persisted(),1); QCOMPARE(act.nextSerial(),1);
+        QVERIFY(db.connection().transaction()); QVERIFY(act.stageLocalBatchSerial(1,3,uuid)); QVERIFY(db.connection().commit());
+        QCOMPARE(persisted(),3); QCOMPARE(act.nextSerial(),1);
+        QVERIFY(act.adoptCommittedLocalBatchSerial(1,3,uuid)); QCOMPARE(act.nextSerial(),3); QCOMPARE(changes.size(),1);
+        AdifRecord next; act.applyTo(next); QCOMPARE(next.value("STX"),QString("3"));
+    }
+
+    void arrl10OperatingReviewUsesDeclaredWindowsAndSnapshot()
+    {
+        QTemporaryDir dir; LogDatabase db; QVERIFY(db.open(dir.filePath("log.sqlite")));
+        ActivationController::Context ctx; ctx.db=&db; ActivationController act(std::move(ctx));
+        QVERIFY(act.start({{"kind","contest"},{"contestId","ARRL-10"}}).isEmpty());
+        const auto insert=[&](const char* call,const char* time,bool uncertain) {
+            AdifRecord r{{"CALL",call},{"QSO_DATE","20261212"},{"TIME_ON",time},{"BAND","10m"},{"MODE","CW"}};
+            act.applyTo(r); if (uncertain) r.set("APP_DECOLOG_ACTIVATION_REVIEW","PERIOD_UNCERTAIN");
+            return db.insertQso(r,"fixture",{},true,0,false).id;
+        };
+        const qint64 in=insert("K1AAA","120000",false), out=insert("K1BBB","150000",false), unsure=insert("K1CCC","123000",true);
+        QVERIFY(in>0 && out>0 && unsure>0);
+        const auto preview=act.arrl10SessionPeriodPreview("2026-12-12T00:00:00Z");
+        QVERIFY(!preview.contains("error"));
+        const QString windows="2026-12-12T11:00:00Z / 2026-12-12T13:00:00Z\n2026-12-12T13:29:59Z / 2026-12-12T14:30:00Z";
+        QVERIFY(act.arrl10OperatingReview(preview,windows,false).contains("error"));
+        const auto review=act.arrl10OperatingReview(preview,windows,true);
+        QVERIFY2(!review.contains("error"),qPrintable(review.value("error").toString()));
+        QCOMPARE(review.value("shortBreaks").toInt(),1); QCOMPARE(review.value("unknown").toInt(),1);
+        const auto uncertainRows=review.value("uncertainRows").toList(); QCOMPARE(uncertainRows.size(),1);
+        QCOMPARE(uncertainRows[0].toMap().value("id").toLongLong(),unsure);
+        QCOMPARE(uncertainRows[0].toMap().value("reason").toString(),QString("assignment_uncertain"));
+        QCOMPARE(review.value("declaredMilliseconds").toLongLong(),qint64(10801000));
+        QCOMPARE(review.value("countedMilliseconds").toLongLong(),qint64(12600000));
+        const auto conflicts=review.value("conflicts").toList(); QCOMPARE(conflicts.size(),1);
+        QCOMPARE(conflicts[0].toMap().value("id").toLongLong(),out);
+        QVERIFY(act.arrl10OperatingReview(preview,"2026-12-12T11:00:00 / 2026-12-12T13:00:00Z",true).contains("error"));
+        QVERIFY(act.arrl10OperatingReview(preview,"2026-12-12T11:00:00Z / 2026-12-12T13:00:00Z\n2026-12-12T12:00:00Z / 2026-12-12T14:00:00Z",true).contains("error"));
+        QCOMPARE(db.bulkEdit({in},QStringLiteral("COMMENT"),QStringLiteral("changed"),false).changed,1);
+        QVERIFY(act.arrl10OperatingReview(preview,windows,true).contains("error"));
+    }
+
+    void arrl10OperatingReviewChecksWholeContact()
+    {
+        QTemporaryDir dir; LogDatabase db; QVERIFY(db.open(dir.filePath("log.sqlite")));
+        ActivationController::Context ctx; ctx.db=&db; ActivationController act(std::move(ctx));
+        QVERIFY(act.start({{"kind","contest"},{"contestId","ARRL-10"}}).isEmpty());
+        const auto insert=[&](const char* call,const char* end) {
+            AdifRecord r{{"CALL",call},{"QSO_DATE","20261212"},{"TIME_ON","120000"},{"BAND","10m"},{"MODE","CW"}};
+            if (*end) { r.set("QSO_DATE_OFF","20261212"); r.set("TIME_OFF",end); }
+            act.applyTo(r); return db.insertQso(r,"fixture",{},true,0,false).id;
+        };
+        const auto good=insert("K1AAA","122000"), crossing=insert("K1BBB","130100"), missing=insert("K1CCC",""), zero=insert("K1DDD","120000");
+        QVERIFY(good>0 && crossing>0 && missing>0 && zero>0);
+        const auto preview=act.arrl10SessionPeriodPreview("2026-12-12T00:00:00Z");
+        const auto review=act.arrl10OperatingReview(preview,"2026-12-12T11:00:00Z / 2026-12-12T12:10:00Z\n2026-12-12T12:10:00Z / 2026-12-12T13:00:00Z",true);
+        QVERIFY2(!review.contains("error"),qPrintable(review.value("error").toString()));
+        const auto conflicts=review.value("conflicts").toList(); QCOMPARE(conflicts.size(),1);
+        QCOMPARE(conflicts[0].toMap().value("id").toLongLong(),crossing);
+        QCOMPARE(conflicts[0].toMap().value("reason").toString(),QString("ends_outside"));
+        QCOMPARE(review.value("durationUnknown").toInt(),2);
+        const auto duration=review.value("durationReviews").toList();
+        QCOMPARE(duration[0].toMap().value("id").toLongLong(),missing);
+        QCOMPARE(duration[1].toMap().value("id").toLongLong(),zero);
+        QCOMPARE(duration[1].toMap().value("reason").toString(),QString("zero_duration"));
+    }
+
+    void arrl10OperatingReviewFindsContactCrossingContestStart()
+    {
+        QTemporaryDir dir; LogDatabase db; QVERIFY(db.open(dir.filePath("log.sqlite")));
+        ActivationController::Context ctx; ctx.db=&db; ActivationController act(std::move(ctx));
+        QVERIFY(act.start({{"kind","contest"},{"contestId","ARRL-10"}}).isEmpty());
+        auto insert=[&](const char* call,const char* off) {
+            AdifRecord r{{"CALL",call},{"QSO_DATE","20261211"},{"TIME_ON","235900"},
+                {"QSO_DATE_OFF","20261212"},{"TIME_OFF",off},{"BAND","10m"},{"MODE","CW"}};
+            act.applyTo(r); return db.insertQso(r,"fixture",{},true,0,false).id;
+        };
+        const auto crossing=insert("K1AAA","000100"), endsAtStart=insert("K1BBB","000000");
+        QVERIFY(crossing>0 && endsAtStart>0);
+        const auto preview=act.arrl10SessionPeriodPreview("2026-12-12T00:00:00Z");
+        QCOMPARE(preview.value("outside").toInt(),2);
+        const auto result=act.arrl10OperatingReview(preview,"2026-12-12T00:00:00Z / 2026-12-12T01:00:00Z",true);
+        QVERIFY2(!result.contains("error"),qPrintable(result.value("error").toString()));
+        const auto conflicts=result.value("conflicts").toList(); QCOMPARE(conflicts.size(),1);
+        QCOMPARE(conflicts[0].toMap().value("id").toLongLong(),crossing);
+        QCOMPARE(conflicts[0].toMap().value("reason").toString(),QString("crosses_period_start"));
+    }
+
+    void arrl10OperatingReviewReadsAdifEndFromDatabase()
+    {
+        QTemporaryDir dir; LogDatabase db; QVERIFY(db.open(dir.filePath("log.sqlite")));
+        ActivationController::Context ctx; ctx.db=&db; ActivationController act(std::move(ctx));
+        QVERIFY(act.start({{"kind","contest"},{"contestId","ARRL-10"}}).isEmpty());
+        auto insert=[&](const char* call,const char* end) {
+            AdifRecord r{{"CALL",call},{"QSO_DATE","20261212"},{"TIME_ON","235500"},
+                {"TIME_OFF",end},{"BAND","10m"},{"MODE","CW"}};
+            act.applyTo(r); return db.insertQso(r,"fixture",{},true,0,false).id;
+        };
+        const auto overnight=insert("K1AAA","000100"), invalid=insert("K1BBB","bad");
+        QVERIFY(overnight>0 && invalid>0);
+        const auto preview=act.arrl10SessionPeriodPreview("2026-12-12T00:00:00Z");
+        const auto rows=preview.value("rows").toList(); QCOMPARE(rows.size(),2);
+        QCOMPARE(rows[0].toMap().value("timeOffUtc").toString(),QString("2026-12-13T00:01:00Z"));
+        QVERIFY(rows[0].toMap().value("endDateInferred").toBool());
+        QVERIFY(rows[1].toMap().value("timeOffInvalid").toBool());
+        const auto review=act.arrl10OperatingReview(preview,"2026-12-12T23:00:00Z / 2026-12-13T00:00:00Z",true);
+        QVERIFY2(!review.contains("error"),qPrintable(review.value("error").toString()));
+        QCOMPARE(review.value("conflicts").toList().size(),1);
+        QCOMPARE(review.value("conflicts").toList()[0].toMap().value("id").toLongLong(),overnight);
+        const auto durations=review.value("durationReviews").toList(); QCOMPARE(durations.size(),1);
+        QCOMPARE(durations[0].toMap().value("id").toLongLong(),invalid);
+        QCOMPARE(durations[0].toMap().value("reason").toString(),QString("end_invalid"));
+    }
+
+    void arrl10FractionalPeriodStartSurvivesSnapshotRoundTrip()
+    {
+        QTemporaryDir dir; LogDatabase db; QVERIFY(db.open(dir.filePath("log.sqlite")));
+        ActivationController::Context ctx; ctx.db=&db; ActivationController act(std::move(ctx));
+        QVERIFY(act.start({{"kind","contest"},{"contestId","ARRL-10"}}).isEmpty());
+        AdifRecord qso{{"CALL","K1AAA"},{"QSO_DATE","20261212"},{"TIME_ON","000000"},
+            {"TIME_OFF","000100"},{"QSO_DATE_OFF","20261212"},{"BAND","10m"},{"MODE","CW"}};
+        act.applyTo(qso); QVERIFY(db.insertQso(qso,"fixture",{},true,0,false).id>0);
+        const auto preview=act.arrl10SessionPeriodPreview("2026-12-12T00:00:00.500Z");
+        QVERIFY2(!preview.contains("error"),qPrintable(preview.value("error").toString()));
+        QCOMPARE(preview.value("startUtc").toString(),QString("2026-12-12T00:00:00.500Z"));
+        QCOMPARE(preview.value("outside").toInt(),1); QCOMPARE(preview.value("inside").toInt(),0);
+        const auto reviewed=act.arrl10OperatingReview(preview,"2026-12-12T00:00:00.500Z / 2026-12-12T01:00:00Z",true);
+        QVERIFY2(!reviewed.contains("error"),qPrintable(reviewed.value("error").toString()));
+        QCOMPARE(reviewed.value("conflicts").toList().size(),1);
+    }
+
+    void arrl10SessionReviewPreservesAndScoresCwCutNumbers()
+    {
+        QTemporaryDir dir; LogDatabase db; QVERIFY(db.open(dir.filePath("log.sqlite")));
+        ActivationController::Context ctx; ctx.db=&db; ActivationController act(std::move(ctx));
+        QVERIFY(act.start({{"kind","contest"},{"contestId","ARRL-10"}}).isEmpty());
+        AdifRecord dx{{"CALL","I1ABC"},{"QSO_DATE","20261212"},{"TIME_ON","120000"},{"BAND","10m"},
+                      {"MODE","CW"},{"FREQ","28.025"},{"RST_RCVD","5NN"},{"SRX_STRING","ATT"},{"DXCC","248"}};
+        AdifRecord bad{{"CALL","W1AW"},{"QSO_DATE","20261212"},{"TIME_ON","120100"},{"BAND","10m"},
+                       {"MODE","CW"},{"FREQ","28.025"},{"RST_RCVD","hello"},{"SRX_STRING","CT"},{"DXCC","291"}};
+        act.applyTo(dx); act.applyTo(bad);
+        const qint64 dxId=db.insertQso(dx,"fixture",{},true,0,false).id;
+        const qint64 badId=db.insertQso(bad,"fixture",{},true,0,false).id; QVERIFY(dxId>0 && badId>0);
+        const auto preview=act.arrl10SessionPeriodPreview("2026-12-12T00:00:00Z");
+        QVERIFY2(!preview.contains("error"),qPrintable(preview.value("error").toString()));
+        const QVariantList reviews{QVariantMap{{"id",dxId},{"confirmed",true},{"origin","DX"},{"identity","I1ABC"},{"dxccVerified",true}},
+                                   QVariantMap{{"id",badId},{"confirmed",true},{"origin","US"},{"identity","W1AW"}}};
+        const auto score=act.arrl10ReviewedScore(preview,reviews);
+        QVERIFY2(!score.contains("error"),qPrintable(score.value("error").toString()));
+        QCOMPARE(score.value("usable").toInt(),1); QCOMPARE(score.value("review").toInt(),1);
+        QCOMPARE(score.value("points").toLongLong(),qint64(4)); QCOMPARE(score.value("score").toLongLong(),qint64(4));
+        bool found=false; for (const auto& item:score.value("decisions").toList()) {
+            const auto decision=item.toMap(); if (decision.value("id").toLongLong()==badId) {
+                found=true; QCOMPARE(decision.value("reason").toString(),QString("signal_report_needs_review"));
+            }
+        } QVERIFY(found);
+        const auto stored=db.record(dxId); QVERIFY(stored); QCOMPARE(stored->value("RST_RCVD"),QString("5NN"));
+        QCOMPARE(stored->value("SRX_STRING"),QString("ATT")); QCOMPARE(db.qsoCount(),qint64(2));
+    }
+
+    void arrl10ReviewedScoreKeepsConflictingDuplicatesForReview()
+    {
+        for (const bool reverse : {false,true}) {
+            QTemporaryDir dir; LogDatabase db; QVERIFY(db.open(dir.filePath("log.sqlite")));
+            ActivationController::Context ctx; ctx.db=&db; ActivationController act(std::move(ctx));
+            QVERIFY(act.start({{"kind","contest"},{"contestId","ARRL-10"}}).isEmpty());
+            QVariantList reviews;
+            for (const QString& exchange : (reverse ? QStringList{"MA","CT"} : QStringList{"CT","MA"})) {
+                AdifRecord r{{"CALL","K1AAA"},{"QSO_DATE","20261212"},{"TIME_ON","120000"},
+                    {"BAND","10m"},{"MODE","CW"},{"FREQ","28.025"},{"RST_RCVD","599"},{"SRX_STRING",exchange},{"DXCC","291"}};
+                act.applyTo(r); const auto id=db.insertQso(r,"fixture",{},true,0,false).id; QVERIFY(id>0);
+                reviews << QVariantMap{{"id",id},{"confirmed",true},{"origin","US"},{"identity","K1AAA"}};
+            }
+            const auto preview=act.arrl10SessionPeriodPreview("2026-12-12T00:00:00Z");
+            const auto score=act.arrl10ReviewedScore(preview,reviews);
+            QVERIFY2(!score.contains("error"),qPrintable(score.value("error").toString()));
+            QCOMPARE(score.value("usable").toInt(),0); QCOMPARE(score.value("review").toInt(),2);
+            QCOMPARE(score.value("score").toLongLong(),qint64(0));
+            for (const auto& decision : score.value("decisions").toList())
+                QCOMPARE(decision.toMap().value("reason").toString(),QString("duplicate_conflicting_multiplier"));
+            auto selected=reviews;
+            const qint64 excludedId=selected[1].toMap().value("id").toLongLong();
+            selected[1]=QVariantMap{{"id",excludedId},{"confirmed",true},{"action","exclude"}};
+            const auto resolved=act.arrl10ReviewedScore(preview,selected);
+            QVERIFY2(!resolved.contains("error"),qPrintable(resolved.value("error").toString()));
+            QCOMPARE(resolved.value("usable").toInt(),1); QCOMPARE(resolved.value("excluded").toInt(),1);
+            QCOMPARE(resolved.value("score").toLongLong(),qint64(4));
+            QCOMPARE(resolved.value("decisions").toList()[1].toMap().value("reason").toString(),QString("operator_excluded"));
+            QCOMPARE(db.qsoCount(),qint64(2)); QCOMPARE(db.meta(excludedId)->revision,1);
+            QCOMPARE(act.arrl10ReviewedScore(preview,reviews).value("review").toInt(),2);
+            selected[1]=QVariantMap{{"id",excludedId},{"confirmed",false},{"action","exclude"}};
+            QVERIFY(act.arrl10ReviewedScore(preview,selected).contains("error"));
+        }
+    }
+
+    void arrl10ReviewedScoreUsesCurrentSessionAndExplicitReviews()
+    {
+        QTemporaryDir dir; LogDatabase db; QVERIFY(db.open(dir.filePath("log.sqlite")));
+        ActivationController::Context ctx; ctx.db=&db; ActivationController act(std::move(ctx));
+        QVERIFY(act.start({{"kind","contest"},{"contestId","ARRL-10"}}).isEmpty());
+        const auto insert=[&](const char* call,const char* date,bool uncertain) {
+            AdifRecord r{{"CALL",call},{"QSO_DATE",date},{"TIME_ON","120000"},{"BAND","10m"},
+                         {"MODE","CW"},{"FREQ","28.025"},{"RST_RCVD","599"},{"SRX_STRING","CT"},{"DXCC","291"}};
+            act.applyTo(r); if (uncertain) r.set("APP_DECOLOG_ACTIVATION_REVIEW","PERIOD_UNCERTAIN");
+            return db.insertQso(r,"fixture",{},true,0,false).id;
+        };
+        const qint64 a=insert("K1AAA","20261212",false), b=insert("K1BBB","20261212",false);
+        const qint64 outside=insert("K1CCC","20261214",false), uncertain=insert("K1DDD","20261212",true);
+        QVERIFY(a>0 && b>0 && outside>0 && uncertain>0);
+        const auto preview=act.arrl10SessionPeriodPreview("2026-12-12T00:00:00Z");
+        QVERIFY2(!preview.contains("error"),qPrintable(preview.value("error").toString()));
+        const auto evidence=preview.value("rows").toList()[0].toMap();
+        QCOMPARE(evidence.value("band").toString(),QString("10m"));
+        QCOMPARE(evidence.value("mode").toString(),QString("CW"));
+        QCOMPARE(evidence.value("report").toString(),QString("599"));
+        QCOMPARE(evidence.value("exchange").toString(),QString("CT"));
+        QCOMPARE(evidence.value("dxcc").toInt(),291);
+        const auto unreviewed=act.arrl10ReviewedScore(preview,{});
+        QVERIFY2(!unreviewed.contains("error"),qPrintable(unreviewed.value("error").toString()));
+        QCOMPARE(unreviewed.value("usable").toInt(),0); QCOMPARE(unreviewed.value("score").toLongLong(),qint64(0));
+        const auto review=[](qint64 id,const char* identity) { return QVariantMap{{"id",id},{"confirmed",true},{"origin","US"},{"identity",identity}}; };
+        const QVariantList reviews{review(a,"K1AAA"),review(b,"K1BBB"),review(outside,"K1CCC")};
+        const auto scored=act.arrl10ReviewedScore(preview,reviews);
+        QVERIFY2(!scored.contains("error"),qPrintable(scored.value("error").toString()));
+        QVERIFY(scored.value("provisional").toBool()); QCOMPARE(scored.value("usable").toInt(),2);
+        QCOMPARE(scored.value("excluded").toInt(),1); QCOMPARE(scored.value("review").toInt(),1);
+        QCOMPARE(scored.value("points").toLongLong(),qint64(8)); QCOMPARE(scored.value("multipliers").toInt(),1);
+        QCOMPARE(scored.value("score").toLongLong(),qint64(8));
+        const auto noIdentity=act.arrl10ReviewedScore(preview,{review(a,"")});
+        QCOMPARE(noIdentity.value("usable").toInt(),0);
+        QCOMPARE(noIdentity.value("decisions").toList()[0].toMap().value("reason").toString(),QString("identity_unreviewed"));
+        auto dx=review(a,"K1AAA"); dx["origin"]="DX";
+        QVERIFY(act.arrl10ReviewedScore(preview,{dx}).contains("error"));
+        auto notConfirmed=review(a,"K1AAA"); notConfirmed["confirmed"]=false;
+        QVERIFY(act.arrl10ReviewedScore(preview,{notConfirmed}).contains("error"));
+        QVERIFY(act.arrl10ReviewedScore(preview,{review(uncertain,"K1DDD")}).contains("error"));
+        QVERIFY(act.arrl10ReviewedScore(preview,{review(a,"K1AAA"),review(a,"K1AAA")}).contains("error"));
+        auto forged=preview; auto rows=forged.value("rows").toList(); rows.removeLast(); forged["rows"]=rows;
+        QVERIFY(act.arrl10ReviewedScore(forged,reviews).contains("error"));
+        QCOMPARE(db.bulkEdit({a},QStringLiteral("COMMENT"),QStringLiteral("changed"),false).changed,1);
+        QVERIFY(act.arrl10ReviewedScore(preview,reviews).contains("error"));
+        QCOMPARE(db.qsoCount(),qint64(4));
+    }
+
+    void arrl10PeriodRejectsFileReplacement()
+    {
+#ifdef Q_OS_WIN
+        QSKIP("Open-file replacement fixture requires Unix rename semantics");
+#else
+        QTemporaryDir dir; const QString path=dir.filePath("log.sqlite"), copy=dir.filePath("copy.sqlite"), moved=dir.filePath("moved.sqlite");
+        LogDatabase db; QVERIFY(db.open(path));
+        { QSqlQuery journal(db.connection()); QVERIFY(journal.exec("PRAGMA journal_mode=DELETE")); }
+        ActivationController::Context ctx; ctx.db=&db; ActivationController act(std::move(ctx));
+        QVERIFY(act.start({{"kind","contest"},{"contestId","ARRL-10"}}).isEmpty());
+        AdifRecord r{{"CALL","K1AAA"},{"QSO_DATE","20261212"},{"TIME_ON","120000"},{"BAND","10m"},{"MODE","CW"}};
+        act.applyTo(r); QVERIFY(db.insertQso(r,"fixture",{},true,0,false).id>0);
+        const auto preview=act.arrl10SessionPeriodPreview("2026-12-12T00:00:00Z");
+        const auto rows=preview.value("rows").toList(); QCOMPARE(rows.size(),1);
+        const auto row=rows[0].toMap(); QVERIFY(act.isArrl10PeriodRowCurrent(row,preview));
+        QSqlQuery checkpoint(db.connection()); QVERIFY(checkpoint.exec("PRAGMA wal_checkpoint(TRUNCATE)")); checkpoint.finish();
+        QVERIFY(QFile::copy(path,copy));
+        if (!QFile::rename(path,moved)) QSKIP("Platform does not allow replacing an open SQLite file");
+        QVERIFY(QFile::rename(copy,path));
+        QVERIFY(!act.isArrl10PeriodRowCurrent(row,preview));
+        QVERIFY(!act.arrl10SessionPeriodPreview("2026-12-12T00:00:00Z").value("error").toString().isEmpty());
+#endif
+    }
+
+    void arrl10SessionPeriodPreviewUsesTrackedSession()
+    {
+        QTemporaryDir dir; LogDatabase db; QVERIFY(db.open(dir.filePath("log.sqlite")));
+        ActivationController::Context ctx; ctx.db=&db; ActivationController act(std::move(ctx));
+        QVERIFY(act.start({{"kind","contest"},{"contestId","ARRL-10"}}).isEmpty());
+        const auto insert=[&](const char* call,const char* date,const char* time,bool tracked) {
+            AdifRecord r{{"CALL",call},{"QSO_DATE",date},{"TIME_ON",time},{"BAND","10m"},{"MODE","CW"}};
+            if (tracked) act.applyTo(r);
+            return db.insertQso(r,"fixture",{},true,0,false).id;
+        };
+        const auto before=insert("K1AAA","20261211","235959",true);
+        const auto start=insert("K1BBB","20261212","000000",true);
+        const auto end=insert("K1CCC","20261214","000000",true);
+        const auto other=insert("K1DDD","20261212","120000",false);
+        AdifRecord uncertainRecord{{"CALL","K1EEE"},{"QSO_DATE","20261212"},{"TIME_ON","130000"},{"BAND","10m"},{"MODE","CW"}};
+        act.applyTo(uncertainRecord); uncertainRecord.set("APP_DECOLOG_ACTIVATION_REVIEW","PERIOD_UNCERTAIN");
+        const auto uncertain=db.insertQso(uncertainRecord,"fixture",{},true,0,false).id;
+        QVERIFY(before>0 && start>0 && end>0 && other>0 && uncertain>0);
+        const auto invalid=act.arrl10SessionPeriodPreview("2026-12-12T00:00:00");
+        QVERIFY(!invalid.value("error").toString().isEmpty());
+        const auto preview=act.arrl10SessionPeriodPreview("2026-12-12T00:00:00Z");
+        QVERIFY2(!preview.contains("error"),qPrintable(preview.value("error").toString()));
+        QCOMPARE(preview.value("inside").toInt(),1); QCOMPARE(preview.value("outside").toInt(),2);
+        QCOMPARE(preview.value("uncertain").toInt(),1);
+        QCOMPARE(preview.value("rows").toList().size(),4);
+        const auto rows=preview.value("rows").toList();
+        QCOMPARE(rows[0].toMap().value("id").toLongLong(),before);
+        QCOMPARE(rows[0].toMap().value("status").toString(),QString("outside"));
+        QCOMPARE(rows[1].toMap().value("id").toLongLong(),start);
+        QCOMPARE(rows[1].toMap().value("status").toString(),QString("inside"));
+        QCOMPARE(rows[2].toMap().value("status").toString(),QString("outside"));
+        QCOMPARE(rows[3].toMap().value("id").toLongLong(),uncertain);
+        QCOMPARE(rows[3].toMap().value("status").toString(),QString("assignment_uncertain"));
+        QVERIFY(!rows[1].toMap().value("uuid").toString().isEmpty());
+        QVERIFY(act.isArrl10PeriodRowCurrent(rows[1].toMap(),preview));
+        auto wrongRow=rows[1].toMap(); wrongRow["id"]=other;
+        QVERIFY(!act.isArrl10PeriodRowCurrent(wrongRow,preview));
+        auto wrongLog=preview; wrongLog["logGeneration"]="999999";
+        QVERIFY(!act.isArrl10PeriodRowCurrent(rows[1].toMap(),wrongLog));
+        {
+            LogDatabase external; QVERIFY(external.open(dir.filePath("log.sqlite")));
+            QCOMPARE(external.bulkEdit({before},QStringLiteral("COMMENT"),QStringLiteral("external change"),false).changed,1);
+            QVERIFY(!act.isArrl10PeriodRowCurrent(rows[1].toMap(),preview));
+        }
+        const auto rechecked=act.arrl10SessionPeriodPreview("2026-12-12T00:00:00Z");
+        QVERIFY(act.isArrl10PeriodRowCurrent(rechecked.value("rows").toList()[1].toMap(),rechecked));
+        QCOMPARE(db.bulkEdit({start},QStringLiteral("COMMENT"),QStringLiteral("changed"),false).changed,1);
+        QVERIFY(!act.isArrl10PeriodRowCurrent(rechecked.value("rows").toList()[1].toMap(),rechecked));
+        QCOMPARE(db.qsoCount(),qint64(5));
+        const auto refreshed=act.arrl10SessionPeriodPreview("2026-12-12T00:00:00Z");
+        const auto refreshedRow=refreshed.value("rows").toList()[1].toMap();
+        QVERIFY(act.isArrl10PeriodRowCurrent(refreshedRow,refreshed));
+        db.close(); QVERIFY(db.open(dir.filePath("log.sqlite")));
+        QVERIFY(!act.isArrl10PeriodRowCurrent(refreshedRow,refreshed));
+    }
+
     void arrl10AdifAdapterKeepsUnreviewedDataConservative()
     {
         using namespace decolog::core::contestrules;
@@ -734,18 +1085,38 @@ private slots:
             AdifRecord{{"CALL","K1BBB"},{"QSO_DATE","20261231"},{"TIME_ON","230100"},{"BAND","20m"},{"MODE","CW"},{"STATION_CALLSIGN","9H1AA"}},
             AdifRecord{{"CALL","K1CCC"},{"QSO_DATE","20261231"},{"TIME_ON","230200"},{"BAND","20m"},{"MODE","CW"},{"STATION_CALLSIGN","9H1AA"},{"OPERATOR","9H1AA"}}};
         for (auto record : inputs) { act.session().applyTo(record, 0); QCOMPARE(db.insertQso(record, "manual", {}, true, 0, false).status, InsertResult::Status::Inserted); }
-        const auto groups = act.partitionPreview().value("groups").toList(); QCOMPARE(groups.size(), 2);
+        const auto groups = act.partitionPreview().value("groups").toList(); QCOMPARE(groups.size(), 3);
         for (const auto& item : groups) {
-            const auto group = item.toMap();
-            if (group.value("operator").toString().isEmpty()) {
-                QCOMPARE(group.value("count").toInt(), 2); QCOMPARE(group.value("missingOperator").toInt(), 2);
-                QCOMPARE(group.value("missingStationCall").toInt(), 1); QCOMPARE(group.value("missingCallIdentity").toInt(), 1);
-            } else {
-                QCOMPARE(group.value("count").toInt(), 1); QCOMPARE(group.value("missingCallIdentity").toInt(), 0);
-                QCOMPARE(group.value("missingStationCall").toInt(), 0); QCOMPARE(group.value("missingOperator").toInt(), 0);
-            }
+            const auto group = item.toMap(); QCOMPARE(group.value("count").toInt(), 1);
+            QCOMPARE(group.value("missingOperator").toInt(), group.value("operator").toString().isEmpty() ? 1 : 0);
+            QCOMPARE(group.value("missingStationCall").toInt(), group.value("stationCall").toString().isEmpty() ? 1 : 0);
+            QCOMPARE(group.value("missingCallIdentity").toInt(), group.value("operator").toString().isEmpty() && group.value("stationCall").toString().isEmpty() ? 1 : 0);
         }
     }
+    void partitionExportsSeparateStationCallsigns()
+    {
+        QTemporaryDir dir; LogDatabase db; QVERIFY(db.open(dir.filePath("log.sqlite")));
+        ActivationController::Context ctx; ctx.db=&db; ActivationController act(std::move(ctx));
+        QVERIFY(act.start({{"kind","pota"},{"reference","IT-0001"}}).isEmpty());
+        for (int i=0;i<2;++i) {
+            AdifRecord r{{"CALL",i ? "K1BBB" : "K1AAA"},{"QSO_DATE","20261101"},{"TIME_ON",i ? "120100" : "120000"},
+                         {"BAND","20m"},{"MODE","CW"},{"STATION_CALLSIGN",i ? "9H1BBB" : "9H1AAA"},{"OPERATOR","9H1OP"},{"MY_GRIDSQUARE","JM75"}};
+            act.session().applyTo(r,0); QVERIFY(db.insertQso(r,"fixture",{},true,0,false).id>0);
+        }
+        QSignalSpy previewed(&act,&ActivationController::previewFinished); QVERIFY(act.startPartitionPreview()); QTRY_COMPARE_WITH_TIMEOUT(previewed.size(),1,5000);
+        const auto groups=act.previewResult().value("groups").toList(); QCOMPARE(groups.size(),2);
+        for (const auto& item : groups) {
+            const auto group=item.toMap(); QCOMPARE(group.value("count").toInt(),1);
+            const QString station=group.value("stationCall").toString(); QVERIFY(station=="9H1AAA" || station=="9H1BBB");
+            const QString path=dir.filePath(station+".adi"); QSignalSpy done(&act,&ActivationController::partitionExportFinished);
+            QVERIFY(act.startPartitionExport(group,QUrl::fromLocalFile(path))); QTRY_COMPARE_WITH_TIMEOUT(done.size(),1,5000);
+            QVERIFY2(done.first().first().toBool(),qPrintable(done.first().at(1).toString()));
+            QFile file(path); QVERIFY(file.open(QIODevice::ReadOnly)); const auto doc=adif::parse(file.readAll());
+            QCOMPARE(doc.records.size(),1); QCOMPARE(doc.records.first().value("STATION_CALLSIGN"),station);
+        }
+        QCOMPARE(db.qsoCount(),qint64(2));
+    }
+
     void previewScalesPastFormerLimit()
     {
         QTemporaryDir dir; QVERIFY(dir.isValid());

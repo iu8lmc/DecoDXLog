@@ -364,7 +364,14 @@ class TestRadioNet : public QObject {
         QVERIFY(net.reminderOverview().value("error").toString().isEmpty());
         QVERIFY(net.reminderOverview().value("reminders").toList().isEmpty());
         QVERIFY(net.setReminder(60)); QCOMPARE(net.reminderOverview().value("reminders").toList().size(), 1);
-        QSqlQuery q(db.connection()); QVERIFY(q.exec("UPDATE radio_net_event SET detail='invalid' WHERE event='reminder_set'"));
+        QSqlQuery q(db.connection());
+        QVERIFY(q.exec("UPDATE radio_net_event SET detail='2030-01-01T12:00:00.000' WHERE event='reminder_set'"));
+        QVERIFY(!net.reminderOverview().value("error").toString().isEmpty());
+        QVERIFY(!net.reminder().value("scheduled").toBool());
+        QVERIFY(q.exec("UPDATE radio_net_event SET detail='2030-01-01T12:00:00.000+02:00' WHERE event='reminder_set'"));
+        QVERIFY(net.reminderOverview().value("error").toString().isEmpty());
+        QVERIFY(net.reminder().value("scheduled").toBool());
+        QVERIFY(q.exec("UPDATE radio_net_event SET detail='invalid' WHERE event='reminder_set'"));
         QVERIFY(!net.reminderOverview().value("error").toString().isEmpty());
         QVERIFY(q.exec("DROP TABLE radio_net_event"));
         const auto failed=net.reminderOverview(); QVERIFY(!failed.value("error").toString().isEmpty());

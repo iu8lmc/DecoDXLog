@@ -19,6 +19,13 @@
 namespace decolog::core {
 namespace {
 QString nowUtc() { return QDateTime::currentDateTimeUtc().toString(Qt::ISODateWithMs); }
+QDateTime reminderDeadline(const QString &text)
+{
+    const auto value=QDateTime::fromString(text,Qt::ISODateWithMs);
+    // Saved deadlines are absolute instants. A missing offset would silently
+    // reinterpret the reminder in the machine's current local time zone.
+    return value.isValid() && value.timeSpec()!=Qt::LocalTime ? value : QDateTime();
+}
 bool beginNetWrite(QSqlDatabase db,QString *error)
 {
     // Acquire the SQLite write reservation before reading session state. A
@@ -131,7 +138,7 @@ QVariantMap RadioNet::reminder() const
     if (!q.exec() || !q.next() || q.value(0).toString() != QLatin1String("reminder_set"))
         return {{QStringLiteral("scheduled"), false}};
     const QString deadline = q.value(1).toString();
-    const QDateTime due = QDateTime::fromString(deadline, Qt::ISODateWithMs);
+    const QDateTime due = reminderDeadline(deadline);
     if (!due.isValid())
         return {{QStringLiteral("scheduled"), false}};
     return {{QStringLiteral("scheduled"), true},
@@ -160,7 +167,7 @@ QVariantMap RadioNet::reminderOverview() const
         return overview({}, q.lastError().text());
     while (q.next()) {
         const QString deadline = q.value(2).toString();
-        if (!QDateTime::fromString(deadline, Qt::ISODateWithMs).isValid())
+        if (!reminderDeadline(deadline).isValid())
             return overview({}, tr("Invalid radio net reminder deadline"));
         result << QVariantMap{{QStringLiteral("sessionId"), q.value(0)},
                               {QStringLiteral("title"), q.value(1)},

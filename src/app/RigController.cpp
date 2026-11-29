@@ -610,6 +610,9 @@ void RigController::connectNow()
         directYaesuCwUsesKeyerMemory() && m_pttType != QLatin1String("RIG")
             && m_pttType != QLatin1String("RIGMICDATA") ? QStringLiteral("TX0;") : QString());
     m_hamlib.setYaesuKeyerMemoryMode(directYaesuCwUsesKeyerMemory());
+    // A locally managed external PTT line cannot confirm physical receive.
+    m_hamlib.setPttReadbackAvailable(m_link != QLatin1String("serial")
+            || m_pttType == QLatin1String("RIG") || m_pttType == QLatin1String("RIGMICDATA"));
     if (m_link == QLatin1String("flrig") || m_link == QLatin1String("omnirig")) {
         // flrig o OmniRig: la radio la tiene un altro programma, noi chiediamo a lui.
         m_hamlib.disconnectFromRig();

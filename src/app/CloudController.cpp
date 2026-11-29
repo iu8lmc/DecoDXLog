@@ -2,6 +2,7 @@
 
 #include "core/CloudSettings.h"
 #include "core/CredentialStore.h"
+#include "core/DxCampaign.h"
 #include "core/LogDatabase.h"
 #include "core/SecretVault.h"
 
@@ -9,7 +10,12 @@
 #include <QDateTime>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QPointer>
+#include <QRegularExpression>
+#include <memory>
 #include <QSettings>
+#include <QSqlQuery>
+#include <QSet>
 #include <QSysInfo>
 
 namespace decolog::app {
@@ -46,6 +52,27 @@ CloudController::CloudController(Context context, QObject* parent)
     m_sync.setDevice(QSysInfo::machineHostName());
 
     connect(&m_sync, &CloudSync::teamReply, this, [this](const QString& what, const QVariantMap& answer) {
+        if (what.startsWith(QLatin1String("capabilities:"))) {
+            if (!m_campaignCapabilityPending || what!=QStringLiteral("capabilities:")+QString::number(m_campaignCapabilitySerial)) return;
+            m_campaignCapabilityPending=false;
+            if (!syncCycleCurrent()) { finish(tr("Cloud: the log or account changed; sync again"),QStringLiteral("warning")); return; }
+            m_campaignCapability=cloudsync::supportsCampaignPreconditions(answer);
+            if (!m_campaignCapability) note(tr("Cloud: this server cannot safely sync campaigns yet"),QStringLiteral("warning"));
+            startPull(); return;
+        }
+        if (what == QLatin1String("qsohistory")) {
+            m_historyBusy = false;
+            const auto meta = m_ctx.db && m_historyLog && m_ctx.db->matchesSessionToken(*m_historyLog)
+                && accountKey() == m_historyAccount ? m_ctx.db->meta(m_historyQsoId) : std::nullopt;
+            if (!meta || meta->uuid != m_historyUuid || answer.value(QStringLiteral("uuid")).toString() != m_historyUuid
+                || answer.value(QStringLiteral("history")).typeId() != QMetaType::QVariantList
+                || answer.value(QStringLiteral("history")).toList().size() > 50) {
+                m_qsoCloudHistory = {{QStringLiteral("error"), tr("Cloud: history is unavailable or the log changed")}};
+            } else {
+                m_qsoCloudHistory = answer;
+            }
+            emit qsoCloudHistoryChanged(); return;
+        }
         if (what == QLatin1String("team")) {
             m_team = answer;
             m_teamStatus.clear();
@@ -64,7 +91,18 @@ CloudController::CloudController(Context context, QObject* parent)
         }
         emit teamChanged();
     });
-    connect(&m_sync, &CloudSync::teamFailed, this, [this](const QString&, const QString& message) {
+    connect(&m_sync, &CloudSync::teamFailed, this, [this](const QString& what, const QString& message) {
+        if (what.startsWith(QLatin1String("capabilities:"))) {
+            if (!m_campaignCapabilityPending || what!=QStringLiteral("capabilities:")+QString::number(m_campaignCapabilitySerial)) return;
+            m_campaignCapabilityPending=false; m_campaignCapability=false;
+            if (!syncCycleCurrent()) { finish(tr("Cloud: the log or account changed; sync again"),QStringLiteral("warning")); return; }
+            note(tr("Cloud: this server cannot safely sync campaigns yet"),QStringLiteral("warning")); startPull(); return;
+        }
+        if (what == QLatin1String("qsohistory")) {
+            m_historyBusy = false;
+            m_qsoCloudHistory = {{QStringLiteral("error"), message}};
+            emit qsoCloudHistoryChanged(); return;
+        }
         m_teamStatus = message;
         emit teamChanged();
     });
@@ -77,9 +115,103 @@ CloudController::CloudController(Context context, QObject* parent)
     });
     connect(&m_sync, &CloudSync::pulled, this,
             [this](const QVariantList& qsos, const QVariantList& docs, qint64 cursor, bool more) {
+        if (!syncCycleCurrent()) {
+            m_pulling=false; m_verifyRemoteDeletion=false; m_verifyCampaignConflict=false; m_pushSnapshots.clear(); m_pushLog.reset(); m_cycleLog.reset();
+            finish(tr("Cloud: the log or account changed during download; sync again"),QStringLiteral("warning"));
+            return;
+        }
+        if (m_verifyCampaignConflict) {
+            const QVariantMap conflict = campaignConflict();
+            QVariantMap remote;
+            int matches = 0;
+            for (const QVariant& value : docs) {
+                const QVariantMap item = value.toMap();
+                if (item.value(QStringLiteral("kind")).toString() == QLatin1String("campaign") &&
+                    item.value(QStringLiteral("key")).toString() == conflict.value(QStringLiteral("id")).toString()) {
+                    remote = item;
+                    ++matches;
+                }
+            }
+            if (matches == 0 && more && cursor > m_campaignScanCursor) {
+                m_campaignScanCursor = cursor;
+                m_sync.pull(cursor);
+                return;
+            }
+            m_verifyCampaignConflict = false;
+            m_pulling = false;
+            const auto expected = QJsonDocument::fromJson(conflict.value(QStringLiteral("remoteDetails")).toString().toUtf8());
+            const auto local = QJsonDocument::fromJson(conflict.value(QStringLiteral("localDetails")).toString().toUtf8());
+            const auto actual = QJsonObject::fromVariantMap(remote.value(QStringLiteral("data")).toMap());
+            QString error;
+            if (conflict.isEmpty() || matches != 1 || remote.value(QStringLiteral("deleted")).toBool() ||
+                !expected.isObject() || !local.isObject() || actual != expected.object() ||
+                remote.value(QStringLiteral("revision")).toInt() != conflict.value(QStringLiteral("remoteRevision")).toInt() ||
+                !dxcampaign::resolvePortableConflict(*m_ctx.db, local.object(), actual,
+                    m_server + QLatin1Char('\n') + accountKey(), m_campaignKeepLocal, &error)) {
+                m_campaignConflict.clear(); m_campaignConflictLog.reset();
+                finish(tr("Cloud: campaign changed or could not be saved; sync and review again"), QStringLiteral("warning"));
+                return;
+            }
+            m_campaignConflict.clear(); m_campaignConflictLog.reset();
+            emit campaignsChanged();
+            finish(tr("Cloud: campaign decision saved; sync again"), QStringLiteral("info"));
+            return;
+        }
+        if (m_verifyRemoteDeletion) {
+            const QVariantMap conflict = remoteDeletionConflict();
+            QVariantMap remote;
+            int matches = 0;
+            for (const QVariant& value : qsos) {
+                const QVariantMap item = value.toMap();
+                if (item.value(QStringLiteral("uuid")).toString() == conflict.value(QStringLiteral("uuid")).toString()) {
+                    remote = item; ++matches;
+                }
+            }
+            if (matches == 0 && more && cursor > m_deleteScanCursor) {
+                m_deleteScanCursor = cursor; m_sync.pull(cursor); return;
+            }
+            m_verifyRemoteDeletion = false; m_pulling = false;
+            if (conflict.isEmpty() || matches != 1 || !remote.value(QStringLiteral("deleted")).toBool()
+                || remote.value(QStringLiteral("revision")).toInt() != conflict.value(QStringLiteral("remoteRevision")).toInt()) {
+                m_remoteDeletion.clear(); m_remoteDeletionRecord.clear(); m_remoteDeletionLog.reset();
+                finish(tr("Cloud: the remote QSO changed; sync again before resolving the deletion"), QStringLiteral("warning"));
+                return;
+            }
+            if (!m_ctx.db->resolveCloudDeletion(*m_remoteDeletionLog, conflict.value(QStringLiteral("id")).toLongLong(),
+                conflict.value(QStringLiteral("uuid")).toString(), conflict.value(QStringLiteral("localRevision")).toInt(),
+                conflict.value(QStringLiteral("remoteRevision")).toInt(), m_remoteDeletionRecord, m_deleteKeepLocal)) {
+                m_remoteDeletion.clear(); m_remoteDeletionRecord.clear(); m_remoteDeletionLog.reset();
+                finish(tr("Cloud: the QSO changed; sync again before resolving the deletion"), QStringLiteral("warning"));
+                return;
+            }
+            m_remoteDeletion.clear(); m_remoteDeletionRecord.clear(); m_remoteDeletionLog.reset();
+            if (m_ctx.logChanged) m_ctx.logChanged();
+            finish(tr("Cloud: deletion decision saved; sync again"), QStringLiteral("info"));
+            return;
+        }
         int written = 0;
+        bool failed = false;
         for (const QVariant& value : qsos) {
-            const auto result = m_ctx.db->applyRemote(value.toMap());
+            const QVariantMap remoteQso = value.toMap();
+            const auto result = m_ctx.db->applyRemote(remoteQso);
+            if (result == LogDatabase::RemoteResult::Conflict) {
+                const QString uuid = remoteQso.value(QStringLiteral("uuid")).toString();
+                const qint64 id = m_ctx.db->idForUuid(uuid);
+                const auto meta = m_ctx.db->meta(id);
+                const auto record = m_ctx.db->record(id);
+                if (!meta || !record || !m_cycleLog) { failed = true; break; }
+                m_remoteDeletion = {{QStringLiteral("id"), id}, {QStringLiteral("uuid"), uuid},
+                                    {QStringLiteral("localRevision"), meta->revision},
+                                    {QStringLiteral("remoteRevision"), remoteQso.value(QStringLiteral("revision"))},
+                                    {QStringLiteral("call"), record->value(QStringLiteral("CALL"))}};
+                m_remoteDeletionRecord = m_ctx.db->syncRecord(id);
+                m_remoteDeletionLog = m_cycleLog; m_remoteDeletionAccount = accountKey();
+                if (written && m_ctx.logChanged) m_ctx.logChanged();
+                m_pulling = false;
+                finish(tr("Cloud: a remote deletion conflicts with a local edit; review the QSO"), QStringLiteral("warning"));
+                return;
+            }
+            failed |= result == LogDatabase::RemoteResult::Failed;
             if (result == LogDatabase::RemoteResult::Inserted
                 || result == LogDatabase::RemoteResult::Updated
                 || result == LogDatabase::RemoteResult::Deleted) {
@@ -89,6 +221,8 @@ CloudController::CloudController(Context context, QObject* parent)
         // I documenti: profili stazione e impostazioni. Il log di una stazione
         // non e' solo l'elenco dei QSO.
         int profiles = 0;
+        int campaigns = 0;
+        QString campaignProblem;
         int settingsChanged = 0;
         int secretsChanged = 0;
         for (const QVariant& value : docs) {
@@ -96,6 +230,7 @@ CloudController::CloudController(Context context, QObject* parent)
             const QString kind = document.value(QStringLiteral("kind")).toString();
             if (kind == QLatin1String("profile")) {
                 const auto result = m_ctx.db->applyRemoteProfile(document);
+                failed |= result == LogDatabase::RemoteResult::Failed;
                 if (result == LogDatabase::RemoteResult::Inserted
                     || result == LogDatabase::RemoteResult::Updated
                     || result == LogDatabase::RemoteResult::Deleted) {
@@ -104,15 +239,66 @@ CloudController::CloudController(Context context, QObject* parent)
             } else if (kind == QLatin1String("setting")) {
                 if (applyRemoteSettings(document))
                     ++settingsChanged;
+                const int revision = document.value(QStringLiteral("revision")).toInt();
+                if (m_pendingSettingsDocument.isEmpty() && revision > 0
+                    && !document.value(QStringLiteral("data")).toMap().isEmpty()
+                    && m_ctx.db->setting(QStringLiteral("cloud.settingsRevision")).toInt() < revision)
+                    failed = true;
             } else if (kind == QLatin1String("secret")) {
-                if (applyRemoteSecrets(document))
-                    ++secretsChanged;
+                const auto result = applyRemoteSecrets(document);
+                if (result == SecretApplyResult::Updated) ++secretsChanged;
+                if (result == SecretApplyResult::Failed) failed = true;
+            } else if (kind == QLatin1String("campaign")) {
+                const auto data=QJsonObject::fromVariantMap(document.value(QStringLiteral("data")).toMap());
+                const QString key=document.value(QStringLiteral("key")).toString();
+                const int revision=document.value(QStringLiteral("revision")).toInt();
+                QString error;
+                if (document.value(QStringLiteral("deleted")).toBool() || key.isEmpty() ||
+                    data.value(QStringLiteral("id")).toString()!=key || revision<1 ||
+                    data.value(QStringLiteral("revision")).toInt()!=revision ||
+                    !dxcampaign::installPortableSnapshot(*m_ctx.db,data,m_server+QLatin1Char('\n')+accountKey(),&error)) {
+                    failed=true;
+                    if (m_campaignConflict.isEmpty() && m_cycleLog && !document.value(QStringLiteral("deleted")).toBool()) {
+                        const auto local = dxcampaign::load(*m_ctx.db, key);
+                        const auto remote = dxcampaign::readPortableSnapshot(*m_ctx.db, data);
+                        if (local && remote && dxcampaign::portableSnapshot(*m_ctx.db, *local) && remote->id == key && remote->revision == revision) {
+                            m_campaignConflict = {{QStringLiteral("id"), key},
+                                {QStringLiteral("localTitle"), local->title}, {QStringLiteral("localRevision"), local->revision},
+                                {QStringLiteral("remoteTitle"), remote->title}, {QStringLiteral("remoteRevision"), remote->revision},
+                                {QStringLiteral("localCalls"), local->calls.join(QStringLiteral(", "))},
+                                {QStringLiteral("remoteCalls"), remote->calls.join(QStringLiteral(", "))},
+                                {QStringLiteral("localStart"), local->start.toString(Qt::ISODate)},
+                                {QStringLiteral("localEnd"), local->end.toString(Qt::ISODate)},
+                                {QStringLiteral("remoteStart"), remote->start.toString(Qt::ISODate)},
+                                {QStringLiteral("remoteEnd"), remote->end.toString(Qt::ISODate)},
+                                {QStringLiteral("localDetails"), QString::fromUtf8(QJsonDocument(*dxcampaign::portableSnapshot(*m_ctx.db, *local)).toJson(QJsonDocument::Indented))},
+                                {QStringLiteral("remoteDetails"), QString::fromUtf8(QJsonDocument(data).toJson(QJsonDocument::Indented))}};
+                            m_campaignConflictLog = m_cycleLog;
+                            m_campaignConflictAccount = accountKey();
+                            m_campaignConflictServer = m_server;
+                        }
+                    }
+                    if (campaignProblem.isEmpty()) {
+                        const auto local=dxcampaign::load(*m_ctx.db,key);
+                        QString label=local ? local->title : data.value(QStringLiteral("title")).toString();
+                        label.remove(QRegularExpression(QStringLiteral("[<>&\\x00-\\x1f\\x7f\\x{200e}\\x{200f}\\x{202a}-\\x{202e}\\x{2066}-\\x{2069}]")));
+                        campaignProblem=label.trimmed().left(80);
+                        if (campaignProblem.isEmpty()) {
+                            QString safeKey=key;
+                            safeKey.remove(QRegularExpression(QStringLiteral("[^A-Za-z0-9-]")));
+                            campaignProblem=safeKey.left(36);
+                            if (campaignProblem.isEmpty()) campaignProblem=QStringLiteral("—");
+                        }
+                    }
+                }
+                else ++campaigns;
             }
         }
         if (profiles > 0) {
             note(tr("Cloud: %n station profile(s) updated", nullptr, profiles), QStringLiteral("success"));
             emit profilesChanged();
         }
+        if (campaigns > 0) emit campaignsChanged();
         if (settingsChanged > 0) {
             note(tr("Cloud: settings updated from another device"), QStringLiteral("success"));
             emit settingsApplied();
@@ -120,16 +306,26 @@ CloudController::CloudController(Context context, QObject* parent)
         if (secretsChanged > 0)
             note(tr("Cloud: %n service password(s) arrived", nullptr, secretsChanged),
                  QStringLiteral("success"));
-        m_cursor = cursor;
-        m_ctx.db->setSyncState(accountKey(), {{QStringLiteral("cursor"), QString::number(cursor)},
-                                              {QStringLiteral("device"), m_sync.device()},
-                                              {QStringLiteral("lastPull"), nowLabel()},
-                                              {QStringLiteral("lastError"), QString()}});
         if (written > 0) {
             note(tr("Cloud: %n QSO arrived from another device", nullptr, written), QStringLiteral("success"));
             if (m_ctx.logChanged)
                 m_ctx.logChanged();
         }
+        if (!m_pendingSettingsDocument.isEmpty()) {
+            m_pulling = false;
+            finish(tr("Cloud: review the downloaded settings before continuing sync"), QStringLiteral("warning"));
+            return;
+        }
+        if (failed || !m_ctx.db->setSyncState(accountKey(), {{QStringLiteral("cursor"), QString::number(cursor)},
+                                               {QStringLiteral("device"), m_sync.device()},
+                                               {QStringLiteral("lastPull"), nowLabel()},
+                                               {QStringLiteral("lastError"), QString()}})) {
+            m_pulling = false;
+            finish(campaignProblem.isEmpty() ? tr("Cloud: download could not be fully saved; sync again")
+                   : tr("Cloud: campaign %1 needs review before sync can continue").arg(campaignProblem), QStringLiteral("warning"));
+            return;
+        }
+        m_cursor = cursor;
         if (more) {
             m_sync.pull(m_cursor);   // c'e' dell'altro: si continua
             return;
@@ -138,17 +334,34 @@ CloudController::CloudController(Context context, QObject* parent)
         startPush();
     });
     connect(&m_sync, &CloudSync::pushed, this,
-            [this](const QVariantList& results, const QVariantList& docResults, qint64 cursor) {
-        applyPushResults(results);
-        applyDocResults(docResults);
+            [this](const QVariantList& results, const QVariantList& docResults, qint64 /*serverCursor*/) {
+        if (!syncCycleCurrent() || !m_pushLog || !m_ctx.db->matchesSessionToken(*m_pushLog)) {
+            m_pushSnapshots.clear(); m_pushLog.reset(); m_cycleLog.reset();
+            finish(tr("Cloud: the log changed during upload; sync again"), QStringLiteral("warning"));
+            return;
+        }
+        const bool pushResultsValid=applyPushResults(results);
+        const bool docResultsValid=applyDocResults(docResults);
+        if (!pushResultsValid || !docResultsValid) {
+            if (m_ctx.logChanged) m_ctx.logChanged();
+            finish(m_stalePush ? tr("Cloud: a newer remote QSO exists; the local edit is retained. Sync again to review it in history")
+                               : tr("Cloud: upload response incomplete or could not be applied; sync again"), QStringLiteral("warning"));
+            return;
+        }
         m_pushSent += static_cast<int>(results.size());
-        m_cursor = qMax(m_cursor, cursor);
+        // The push cursor is the server's high-water mark, not evidence that
+        // this client has pulled all intervening changes. Only pulls advance it.
         m_ctx.db->setSyncState(accountKey(), {{QStringLiteral("lastPush"), nowLabel()},
                                               {QStringLiteral("lastError"), QString()}});
         if (m_ctx.logChanged)
             m_ctx.logChanged();
         // Se ne restano altri in coda si continua.
-        if (queued() > 0) {
+        QString campaignQueueError;
+        const auto remainingCampaigns=m_campaignCapability && m_sharedLog.isEmpty()
+            ? dxcampaign::pendingPortableDocuments(*m_ctx.db,m_server+QLatin1Char('\n')+accountKey(),&campaignQueueError)
+            : QVariantList{};
+        if (!campaignQueueError.isEmpty()) { finish(tr("Cloud: campaign queue requires review"),QStringLiteral("warning")); return; }
+        if (queued() > 0 || !remainingCampaigns.isEmpty()) {
             startPush();
             return;
         }
@@ -198,7 +411,9 @@ CloudController::CloudController(Context context, QObject* parent)
     connect(&m_sync, &CloudSync::failed, this, [this](const CloudError& error) {
         m_busy = false;
         m_pulling = false;
-        m_batch.clear();
+        m_verifyRemoteDeletion = false;
+        m_verifyCampaignConflict = false;
+        m_batch.clear(); m_pushSnapshots.clear(); m_pushLog.reset(); m_cycleLog.reset();
         if (error.unauthorized) {
             // Token scaduto o revocato: si chiede di rientrare, senza insistere.
             m_token.clear();
@@ -362,6 +577,7 @@ void CloudController::note(const QString& text, const QString& level)
 void CloudController::finish(const QString& text, const QString& level)
 {
     m_busy = false;
+    m_campaignCapabilityPending=false;
     m_pushTotal = 0;
     m_pushSent = 0;
     m_status = text;
@@ -554,6 +770,14 @@ void CloudController::logout()
 
 void CloudController::syncNow()
 {
+    m_campaignConflict.clear();
+    m_campaignConflictLog.reset();
+    emit changed();
+    if (!m_pendingSettingsDocument.isEmpty() && (!m_ctx.db || !m_pendingSettingsLog
+        || !m_ctx.db->matchesSessionToken(*m_pendingSettingsLog) || accountKey() != m_pendingSettingsAccount)) {
+        m_pendingSettings.clear(); m_pendingSettingsDocument.clear(); m_pendingSettingsLog.reset();
+        emit changed();
+    }
     if (m_token.isEmpty() && m_storedCloudToken) {
         // Il token e' salvato, ma volutamente non viene letto allo startup:
         // si apre il portachiavi solo quando l'utente chiede davvero il sync.
@@ -569,13 +793,28 @@ void CloudController::syncNow()
     }
     if (m_busy)
         return;
+    m_cycleLog=m_ctx.db ? m_ctx.db->sessionToken() : std::nullopt;
+    if (!m_cycleLog) { finish(tr("Cloud: open the log before syncing"),QStringLiteral("warning")); return; }
+    m_cycleAccount=accountKey(); m_cycleSharedLog=m_sharedLog; m_cycleServer=m_server;
+    m_remoteDeletion.clear(); m_remoteDeletionRecord.clear(); m_remoteDeletionLog.reset();
     m_busy = true;
     m_pushTotal = 0;
     m_pushSent = 0;
     m_cursorCaughtUp = false;
     m_status = tr("Cloud: syncing…");
     emit changed();
-    startPull();
+    m_campaignCapability=false; m_campaignCapabilityPending=false;
+    QString campaignError;
+    const auto pending=m_sharedLog.isEmpty() ? dxcampaign::pendingPortableDocuments(*m_ctx.db,m_server+QLatin1Char('\n')+accountKey(),&campaignError) : QVariantList{};
+    if (!campaignError.isEmpty()) note(tr("Cloud: campaign queue requires review"),QStringLiteral("warning"));
+    if (!pending.isEmpty()) { m_campaignCapabilityPending=true; m_sync.capabilities(QString::number(++m_campaignCapabilitySerial)); }
+    else startPull();
+}
+
+bool CloudController::syncCycleCurrent() const
+{
+    return m_ctx.db && m_cycleLog && m_ctx.db->matchesSessionToken(*m_cycleLog) &&
+           accountKey()==m_cycleAccount && m_sharedLog==m_cycleSharedLog && m_server==m_cycleServer;
 }
 
 void CloudController::startPull()
@@ -586,8 +825,11 @@ void CloudController::startPull()
 
 void CloudController::startPush()
 {
-    if (!m_ctx.db)
-        return;
+    if (!syncCycleCurrent()) {
+        m_cycleLog.reset(); finish(tr("Cloud: the log or account changed; sync again"),QStringLiteral("warning")); return;
+    }
+    m_pushLog=m_ctx.db->sessionToken(); m_pushSnapshots.clear();
+    if (!m_pushLog) { finish(tr("Cloud: the log changed; reopen it and sync again"),QStringLiteral("warning")); return; }
     // Preparare i QSO da mandare costa: ognuno e' una lettura dal log piu' la
     // costruzione del record. Facendolo tutto in un colpo, con la coda piena,
     // la finestra restava ferma per secondi — e a chi opera sembra il
@@ -603,8 +845,10 @@ void CloudController::startPush()
 
 void CloudController::prepareSomeAndPush()
 {
-    if (!m_ctx.db)
-        return;
+    if (!syncCycleCurrent() || !m_pushLog || !m_ctx.db->matchesSessionToken(*m_pushLog)) {
+        m_pushSnapshots.clear(); m_pushLog.reset(); m_cycleLog.reset();
+        finish(tr("Cloud: the log changed during upload preparation; sync again"),QStringLiteral("warning")); return;
+    }
     // Quanti per fetta: abbastanza da non perdere tempo in giri a vuoto, pochi
     // abbastanza da non far ballare l'interfaccia.
     constexpr int kSlice = 20;
@@ -615,6 +859,8 @@ void CloudController::prepareSomeAndPush()
             continue;
         m_prepared << record;
         m_preparedIds << id;
+        m_pushSnapshots.insert(record.value(QStringLiteral("uuid")).toString(),
+                               QVariantMap{{QStringLiteral("id"),id},{QStringLiteral("revision"),record.value(QStringLiteral("revision"))},{QStringLiteral("record"),record}});
     }
     if (!m_toPrepare.isEmpty()) {
         // Il resto al prossimo giro: prima lasciamo disegnare.
@@ -629,7 +875,21 @@ void CloudController::prepareSomeAndPush()
     m_batch = sent;
     // Anche senza QSO in coda ci puo' essere da mandare: un profilo cambiato,
     // il tema, un filtro salvato. Il log non e' solo l'elenco dei collegamenti.
-    const QVariantList docs = pendingDocs();
+    QVariantList docs = pendingDocs();
+    if (m_campaignCapability && m_sharedLog.isEmpty()) {
+        QString error;
+        const auto campaigns=dxcampaign::pendingPortableDocuments(*m_ctx.db,m_server+QLatin1Char('\n')+accountKey(),&error);
+        if (!error.isEmpty()) { finish(tr("Cloud: campaign queue requires review"),QStringLiteral("warning")); return; }
+        int room=qMax(0,kBatch-int(payload.size())-int(docs.size()));
+        for (const auto& campaign : campaigns) { if (room--<=0) break; docs << campaign; }
+    }
+    m_docSnapshots.clear();
+    for (const QVariant& value : docs) {
+        const QVariantMap doc = value.toMap();
+        const QString identity = doc.value(QStringLiteral("kind")).toString() + QChar(0)
+            + doc.value(QStringLiteral("key")).toString();
+        m_docSnapshots.insert(identity, doc);
+    }
     if (payload.isEmpty() && docs.isEmpty()) {
         m_lastSync = nowLabel();
         if (!m_ephemeral)
@@ -642,57 +902,70 @@ void CloudController::prepareSomeAndPush()
         ? tr("Cloud: sending the station settings…")
         : tr("Cloud: sending %n QSO…", nullptr, static_cast<int>(payload.size()));
     emit changed();
-    m_sync.push(payload, docs);
+    QVariantList wireDocs;
+    for (const auto& value : docs) { auto doc=value.toMap(); doc.remove(QStringLiteral("_localBase")); wireDocs << doc; }
+    m_sync.push(payload, wireDocs);
 }
 
-void CloudController::applyPushResults(const QVariantList& results)
+bool CloudController::applyPushResults(const QVariantList& results)
 {
-    if (!m_ctx.db)
-        return;
+    if (!m_ctx.db || !m_pushLog) return false;
+    m_stalePush = false;
+    QSet<QString> seen;
+    bool valid=true;
     int conflicts = 0;
     int duplicates = 0;
     for (const QVariant& value : results) {
         const QVariantMap result = value.toMap();
         const QString uuid = result.value(QStringLiteral("uuid")).toString();
         const QString status = result.value(QStringLiteral("status")).toString();
-        const qint64 id = m_ctx.db->idForUuid(uuid);
-        if (id <= 0)
-            continue;
-
-        if (status == QLatin1String("duplicate")) {
-            m_ctx.db->adoptUuid(id, result.value(QStringLiteral("serverUuid")).toString());
-            ++duplicates;
+        const auto sent=m_pushSnapshots.value(uuid).toMap();
+        const qint64 id=sent.value(QStringLiteral("id")).toLongLong();
+        const int revision=sent.value(QStringLiteral("revision")).toInt();
+        if (id<=0 || revision<=0 || seen.contains(uuid)) { valid=false; continue; }
+        seen.insert(uuid);
+        // A stale response did not store this QSO on the server. Keep it dirty;
+        // the next pull can apply the newer remote version with local history.
+        if (status==QLatin1String("stale")) { m_stalePush=true; valid=false; continue; }
+        if (status!=QLatin1String("applied") && status!=QLatin1String("conflict") && status!=QLatin1String("duplicate")) { valid=false; continue; }
+        const QString duplicateUuid=status==QLatin1String("duplicate") ? result.value(QStringLiteral("serverUuid")).toString() : QString();
+        if (status==QLatin1String("duplicate") && duplicateUuid.isEmpty()) { valid=false; continue; }
+        const int serverRevision=result.value(QStringLiteral("revision")).toInt();
+        if ((status==QLatin1String("applied") || status==QLatin1String("conflict")) && serverRevision<=0) { valid=false; continue; }
+        if (!m_ctx.db->acknowledgeCloudPush(*m_pushLog,id,uuid,revision,serverRevision,duplicateUuid,sent.value(QStringLiteral("record")).toMap())) {
+            // A later local edit remains queued; a failure on an unchanged QSO
+            // must stop this sync instead of spinning on the same response.
+            if (!m_ctx.db->matchesSessionToken(*m_pushLog) || m_ctx.db->syncRecord(id)==sent.value(QStringLiteral("record")).toMap()) valid=false;
             continue;
         }
-        if (status == QLatin1String("stale")) {
-            // Il server ne sa di piu': la sua versione arrivera' col prossimo
-            // pull, questo esce dalla coda per non insistere.
-            m_ctx.db->markSynced(id, 0);
-            continue;
-        }
-        if (status == QLatin1String("conflict"))
-            ++conflicts;
-        m_ctx.db->markSynced(id, result.value(QStringLiteral("revision")).toInt());
+        if (status==QLatin1String("duplicate")) ++duplicates;
+        if (status==QLatin1String("conflict")) ++conflicts;
     }
+    if (seen.size()!=m_pushSnapshots.size()) valid=false;
+    m_pushSnapshots.clear();
     if (conflicts > 0) {
         note(tr("Cloud: %n conflict(s) resolved, the other version is in the history", nullptr, conflicts),
              QStringLiteral("warning"));
     }
     if (duplicates > 0)
         note(tr("Cloud: %n duplicate(s) recognised", nullptr, duplicates), QStringLiteral("info"));
+    return valid;
 }
 
 QVariantList CloudController::pendingDocs()
 {
     QVariantList docs;
+    m_profileSnapshots.clear();
     // In un log condiviso viaggiano solo i QSO: profili, impostazioni e
     // credenziali restano di chi lo tiene (e il server li ignorerebbe).
     if (!m_ctx.db || !m_ctx.db->isOpen() || !m_sharedLog.isEmpty())
         return docs;
 
     // I profili stazione con una modifica ancora da mandare.
-    for (const QVariantMap& profile : m_ctx.db->dirtyProfiles())
+    for (const QVariantMap& profile : m_ctx.db->dirtyProfiles()) {
         docs << profile;
+        m_profileSnapshots.insert(profile.value(QStringLiteral("key")).toString(), profile);
+    }
 
     // Le credenziali dei servizi, chiuse: il server ne vede solo i byte.
     const QVariantMap secrets = sealedSecrets();
@@ -720,10 +993,46 @@ QVariantList CloudController::pendingDocs()
     return docs;
 }
 
-void CloudController::applyDocResults(const QVariantList& results)
+bool CloudController::applyDocResults(const QVariantList& results)
 {
-    if (!m_ctx.db)
-        return;
+    if (!m_ctx.db || !m_pushLog)
+        return false;
+    bool valid = true;
+    QSet<QString> seen;
+    for (const QVariant& value : results) {
+        const QVariantMap result = value.toMap();
+        const QString identity = result.value(QStringLiteral("kind")).toString() + QChar(0)
+            + result.value(QStringLiteral("key")).toString();
+        const auto sent = m_docSnapshots.value(identity).toMap();
+        const QString status = result.value(QStringLiteral("status")).toString();
+        const int revision = result.value(QStringLiteral("revision")).toInt();
+        if (sent.isEmpty() || seen.contains(identity) || revision <= 0
+            || revision < sent.value(QStringLiteral("revision")).toInt()
+            || (status != QLatin1String("applied") && status != QLatin1String("conflict"))
+            || (result.value(QStringLiteral("kind")).toString()==QLatin1String("campaign") &&
+                (status!=QLatin1String("applied") || revision!=sent.value(QStringLiteral("revision")).toInt())))
+            return false;
+        seen.insert(identity);
+    }
+    if (seen.size() != m_docSnapshots.size()) return false;
+    const auto sentDocuments=m_docSnapshots;
+    m_docSnapshots.clear();
+    const auto saveMetadata = [this](const QVariantMap& updates) {
+        QSqlQuery q(m_ctx.db->connection());
+        if (!q.exec(QStringLiteral("SAVEPOINT cloud_document_ack"))) return false;
+        const auto rollback = [&] {
+            QSqlQuery r(m_ctx.db->connection()); r.exec(QStringLiteral("ROLLBACK TO SAVEPOINT cloud_document_ack"));
+            r.exec(QStringLiteral("RELEASE SAVEPOINT cloud_document_ack"));
+        };
+        for (auto it = updates.cbegin(); it != updates.cend(); ++it) {
+            q.prepare(QStringLiteral("INSERT INTO app_setting(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value"));
+            q.addBindValue(it.key()); q.addBindValue(it.value().toString());
+            if (!q.exec()) { rollback(); return false; }
+        }
+        if (!q.exec(QStringLiteral("RELEASE SAVEPOINT cloud_document_ack"))) { rollback(); return false; }
+        return true;
+    };
+    QSet<QString> seenProfiles;
     for (const QVariant& value : results) {
         const QVariantMap result = value.toMap();
         const QString kind = result.value(QStringLiteral("kind")).toString();
@@ -731,25 +1040,44 @@ void CloudController::applyDocResults(const QVariantList& results)
         const QString status = result.value(QStringLiteral("status")).toString();
         const int revision = result.value(QStringLiteral("revision")).toInt();
         if (kind == QLatin1String("profile")) {
-            m_ctx.db->markProfileSynced(key, status == QLatin1String("stale") ? 0 : revision);
-        } else if (kind == QLatin1String("setting") && revision > 0) {
-            m_ctx.db->setSetting(QStringLiteral("cloud.settingsRevision"), QString::number(revision));
-            // "stale" vuol dire che il server ne aveva una piu' avanti: l'impronta
-            // resta quella vecchia, cosi' al giro dopo si riprova piu' in alto.
-            if (status != QLatin1String("stale") && !m_settingsSent.isEmpty()) {
-                m_ctx.db->setSetting(QStringLiteral("cloud.settingsFingerprint"), m_settingsSent);
-                storeSettingsBase(m_settingsSentValues);
-                m_settingsSent.clear();
-                m_settingsSentValues.clear();
+            if (!m_profileSnapshots.contains(key) || seenProfiles.contains(key)
+                || (status != QLatin1String("applied") && status != QLatin1String("conflict"))
+                || revision <= 0) {
+                valid = false;
+                continue;
             }
-        } else if (kind == QLatin1String("secret") && revision > 0) {
-            m_ctx.db->setSetting(QStringLiteral("cloud.secretsRevision"), QString::number(revision));
-            if (status != QLatin1String("stale") && !m_secretsSent.isEmpty()) {
-                m_ctx.db->setSetting(QStringLiteral("cloud.secretsFingerprint"), m_secretsSent);
-                m_secretsSent.clear();
+            seenProfiles.insert(key);
+            const QVariantMap sent = m_profileSnapshots.value(key).toMap();
+            if (!m_ctx.db->acknowledgeCloudProfile(*m_pushLog, sent, revision)) {
+                bool changed = false;
+                for (const auto& current : m_ctx.db->dirtyProfiles()) {
+                    if (current.value(QStringLiteral("key")).toString() == key && current != sent)
+                        changed = true;
+                }
+                if (!changed) valid = false;
             }
+        } else if (kind == QLatin1String("setting")) {
+            QVariantMap updates{{QStringLiteral("cloud.settingsRevision"), QString::number(revision)},
+                                {QStringLiteral("cloud.settingsFingerprint"), m_settingsSent}};
+            if (!m_ephemeral)
+                updates.insert(QStringLiteral("cloud.settingsBase"), QString::fromUtf8(
+                    QJsonDocument(QJsonObject::fromVariantMap(m_settingsSentValues)).toJson(QJsonDocument::Compact)));
+            if (!saveMetadata(updates)) valid = false;
+            else { m_settingsSent.clear(); m_settingsSentValues.clear(); }
+        } else if (kind == QLatin1String("secret")) {
+            const QVariantMap updates{{QStringLiteral("cloud.secretsRevision"), QString::number(revision)},
+                                      {QStringLiteral("cloud.secretsFingerprint"), m_secretsSent}};
+            if (!saveMetadata(updates)) valid = false;
+            else m_secretsSent.clear();
+        } else if (kind == QLatin1String("campaign")) {
+            const auto sent=sentDocuments.value(kind+QChar(0)+key).toMap();
+            QString error;
+            if (!dxcampaign::acknowledgePortableDocument(*m_ctx.db,sent,m_server+QLatin1Char('\n')+accountKey(),&error)) valid=false;
         }
     }
+    if (seenProfiles.size() != m_profileSnapshots.size()) valid = false;
+    m_profileSnapshots.clear();
+    return valid;
 }
 
 QVariantMap CloudController::localSettings() const
@@ -791,7 +1119,15 @@ bool CloudController::applyRemoteSettings(const QVariantMap& document)
     const QVariantMap base = settingsBase();
     const bool haveBase = !base.isEmpty();
     m_pendingSettings = cloudsettings::preview(s, remote, haveBase ? &base : nullptr);
+    if (m_pendingSettings.isEmpty()) {
+        // No applicable change needs confirmation. Keep the revision so this
+        // document does not stop every subsequent download.
+        m_ctx.db->setSetting(QStringLiteral("cloud.settingsRevision"), QString::number(revision));
+        return false;
+    }
     m_pendingSettingsDocument = document;
+    m_pendingSettingsLog = m_cycleLog;
+    m_pendingSettingsAccount = accountKey();
     m_status = tr("Cloud: settings waiting for confirmation (%n change(s))", nullptr,
                   m_pendingSettings.size());
     emit changed();
@@ -851,9 +1187,21 @@ void CloudController::applyPendingSettings()
 {
     if (m_pendingSettingsDocument.isEmpty())
         return;
+    if (!m_ctx.db || !m_pendingSettingsLog || !m_ctx.db->matchesSessionToken(*m_pendingSettingsLog)
+        || accountKey() != m_pendingSettingsAccount) {
+        m_pendingSettings.clear(); m_pendingSettingsDocument.clear(); m_pendingSettingsLog.reset();
+        finish(tr("Cloud: the log or account changed; download settings again"), QStringLiteral("warning"));
+        return;
+    }
+    const int revision = m_pendingSettingsDocument.value(QStringLiteral("revision")).toInt();
     const bool settingsChanged = applyRemoteSettingsNow(m_pendingSettingsDocument);
+    if (revision > 0 && m_ctx.db->setting(QStringLiteral("cloud.settingsRevision")).toInt() < revision) {
+        finish(tr("Cloud: could not save the settings decision; try again"), QStringLiteral("warning"));
+        return;
+    }
     m_pendingSettings.clear();
     m_pendingSettingsDocument.clear();
+    m_pendingSettingsLog.reset();
     if (settingsChanged) {
         note(tr("Cloud: settings updated from another device"), QStringLiteral("success"));
         emit settingsApplied();
@@ -865,11 +1213,22 @@ void CloudController::discardPendingSettings()
 {
     if (m_pendingSettingsDocument.isEmpty())
         return;
+    if (!m_ctx.db || !m_pendingSettingsLog || !m_ctx.db->matchesSessionToken(*m_pendingSettingsLog)
+        || accountKey() != m_pendingSettingsAccount) {
+        m_pendingSettings.clear(); m_pendingSettingsDocument.clear(); m_pendingSettingsLog.reset();
+        finish(tr("Cloud: the log or account changed; download settings again"), QStringLiteral("warning"));
+        return;
+    }
     const int revision = m_pendingSettingsDocument.value(QStringLiteral("revision")).toInt();
-    if (m_ctx.db && revision > 0)
+    if (revision > 0)
         m_ctx.db->setSetting(QStringLiteral("cloud.settingsRevision"), QString::number(revision));
+    if (revision > 0 && m_ctx.db->setting(QStringLiteral("cloud.settingsRevision")).toInt() < revision) {
+        finish(tr("Cloud: could not save the settings decision; try again"), QStringLiteral("warning"));
+        return;
+    }
     m_pendingSettings.clear();
     m_pendingSettingsDocument.clear();
+    m_pendingSettingsLog.reset();
     m_status = tr("Cloud: remote settings discarded on this device");
     emit changed();
 }
@@ -904,10 +1263,117 @@ bool CloudController::syncSecrets() const
     return QSettings().value(QStringLiteral("cloud/syncSecrets"), true).toBool();
 }
 
+void CloudController::requestQsoCloudHistory(qint64 qsoId, qint64 afterId)
+{
+    if (m_historyBusy) return;
+    const auto log = m_ctx.db ? m_ctx.db->sessionToken() : std::nullopt;
+    const auto meta = log ? m_ctx.db->meta(qsoId) : std::nullopt;
+    if (!meta || meta->uuid.isEmpty() || m_token.isEmpty() || afterId < 0) {
+        m_qsoCloudHistory = {{QStringLiteral("error"), tr("Cloud: sign in and select a QSO to view its history")}};
+        emit qsoCloudHistoryChanged(); return;
+    }
+    m_historyLog = log; m_historyQsoId = qsoId; m_historyUuid = meta->uuid; m_historyAccount = accountKey();
+    m_historyBusy = true;
+    m_qsoCloudHistory = {{QStringLiteral("uuid"), meta->uuid}, {QStringLiteral("busy"), true}};
+    emit qsoCloudHistoryChanged();
+    m_sync.qsoHistory(meta->uuid, afterId);
+}
+
+QVariantMap CloudController::campaignConflict() const
+{
+    if (!m_ctx.db || !m_campaignConflictLog || !m_ctx.db->matchesSessionToken(*m_campaignConflictLog)
+        || accountKey() != m_campaignConflictAccount || m_server != m_campaignConflictServer || !linked()) return {};
+    const auto local = dxcampaign::load(*m_ctx.db, m_campaignConflict.value(QStringLiteral("id")).toString());
+    if (!local || local->revision != m_campaignConflict.value(QStringLiteral("localRevision")).toInt()) return {};
+    return m_campaignConflict;
+}
+
+void CloudController::resolveCampaignConflict(bool keepLocal)
+{
+    if (campaignConflict().isEmpty() || m_busy || m_token.isEmpty() || !m_campaignConflictLog) return;
+    m_cycleLog = m_campaignConflictLog;
+    m_cycleAccount = accountKey();
+    m_cycleSharedLog = m_sharedLog;
+    m_campaignKeepLocal = keepLocal;
+    m_campaignScanCursor = m_ctx.db->syncState(accountKey()).value(QStringLiteral("cursor")).toLongLong();
+    m_verifyCampaignConflict = true;
+    m_busy = true;
+    m_pulling = true;
+    m_status = tr("Cloud: checking the remote campaign…");
+    emit changed();
+    m_sync.pull(m_campaignScanCursor);
+}
+
+QVariantMap CloudController::remoteDeletionConflict() const
+{
+    if (!m_ctx.db || !m_remoteDeletionLog || !m_ctx.db->matchesSessionToken(*m_remoteDeletionLog)
+        || accountKey() != m_remoteDeletionAccount) return {};
+    return m_remoteDeletion;
+}
+
+void CloudController::resolveRemoteDeletion(bool keepLocal)
+{
+    const QVariantMap conflict = remoteDeletionConflict();
+    if (conflict.isEmpty() || m_busy || m_token.isEmpty()) return;
+    // Re-read from the last applied cursor. Other pages are scanned without
+    // applying them; the original cursor remains unchanged until a real sync.
+    m_cycleLog = m_remoteDeletionLog; m_cycleAccount = accountKey(); m_cycleSharedLog = m_sharedLog;
+    m_deleteKeepLocal = keepLocal; m_deleteScanCursor = m_cursor;
+    m_verifyRemoteDeletion = true; m_busy = true; m_pulling = true;
+    m_status = tr("Cloud: checking the remote deletion…"); emit changed();
+    m_sync.pull(m_deleteScanCursor);
+}
+
+QString CloudController::passwordImportKey() const
+{
+    return QStringLiteral("cloud.passwordImportPending.") + QString::fromLatin1(
+        QCryptographicHash::hash(accountKey().toUtf8(), QCryptographicHash::Sha256).toHex());
+}
+
+bool CloudController::passwordImportPending() const
+{
+    return !m_secretApplyInFlight && m_ctx.db && m_ctx.db->isOpen()
+        && !m_ctx.db->setting(passwordImportKey()).isEmpty();
+}
+
+void CloudController::retryPasswordImport()
+{
+    if (!passwordImportPending() || m_busy) return;
+    const QString pending = m_ctx.db->setting(passwordImportKey());
+    const int allowedRevision = pending.section(QLatin1Char(':'), 0, 0).toInt();
+    const QString allowedFingerprint = pending.section(QLatin1Char(':'), 1, 1);
+    const auto allowedLog = m_ctx.db->sessionToken();
+    if (allowedRevision <= 0 || !allowedLog) return;
+    m_ctx.db->setSetting(passwordImportKey(), QStringLiteral(""));
+    if (!m_ctx.db->setting(passwordImportKey()).isEmpty()) {
+        finish(tr("Cloud: cannot reset the password import; try again"), QStringLiteral("warning"));
+        return;
+    }
+    m_passwordImportAllowedRevision = allowedRevision;
+    m_passwordImportAllowedKey = passwordImportKey();
+    m_passwordImportAllowedFingerprint = allowedFingerprint;
+    m_passwordImportAllowedLog = allowedLog;
+    finish(tr("Cloud: password import ready to retry; sync again"), QStringLiteral("info"));
+}
+
 void CloudController::setSyncSecrets(bool on)
 {
     if (on == syncSecrets())
         return;
+    if (on && m_busy) {
+        note(tr("Cloud: wait for the current sync before enabling password sync"), QStringLiteral("warning"));
+        emit changed();
+        return;
+    }
+    if (on && m_ctx.db && m_ctx.db->isOpen()) {
+        // Disabled devices may have skipped encrypted documents. Replay from
+        // the start rather than permanently missing those credentials.
+        if (!m_ctx.db->setSyncState(accountKey(), {{QStringLiteral("cursor"), QStringLiteral("0")}})) {
+            finish(tr("Cloud: cannot enable password sync; cursor could not be reset"), QStringLiteral("warning"));
+            return;
+        }
+        m_cursor = 0;
+    }
     QSettings().setValue(QStringLiteral("cloud/syncSecrets"), on);
     if (on)
         readSecrets();
@@ -1021,56 +1487,143 @@ QVariantMap CloudController::sealedSecrets()
                                                             {QStringLiteral("sealed"), sealed}}}};
 }
 
-bool CloudController::applyRemoteSecrets(const QVariantMap& document)
+CloudController::SecretApplyResult CloudController::applyRemoteSecrets(const QVariantMap& document)
 {
+    if (!syncSecrets()) return SecretApplyResult::Skipped;
+    if (passwordImportPending()) {
+        note(tr("Cloud: review the interrupted password import before retrying"), QStringLiteral("warning"));
+        return SecretApplyResult::Failed;
+    }
     if (!m_ctx.db || !m_ctx.credentials)
-        return false;
+        return SecretApplyResult::Failed;
     const int revision = document.value(QStringLiteral("revision")).toInt();
     const int known = m_ctx.db->setting(QStringLiteral("cloud.secretsRevision")).toInt();
+    if (revision <= 0) return SecretApplyResult::Failed;
     if (revision <= known)
-        return false;
+        return SecretApplyResult::Skipped;
 
     if (m_vaultKey.isEmpty()) {
         note(tr("Cloud: the service passwords are waiting for you to sign in on this device"),
              QStringLiteral("info"));
-        return false;
+        return SecretApplyResult::Failed;
     }
-    const auto plain = core::vault::unseal(
-        m_vaultKey, document.value(QStringLiteral("data")).toMap()
-                        .value(QStringLiteral("sealed")).toString());
+    const QString sealed = document.value(QStringLiteral("data")).toMap()
+                               .value(QStringLiteral("sealed")).toString();
+    const QString sealedFingerprint = QString::fromLatin1(
+        QCryptographicHash::hash(sealed.toUtf8(), QCryptographicHash::Sha256).toHex());
+    const auto plain = core::vault::unseal(m_vaultKey, sealed);
     if (!plain) {
         // Chiave sbagliata (la password del Cloud e' cambiata) o blocco toccato:
         // non si indovina, si dice.
         note(tr("Cloud: the service passwords did not open with this password"),
              QStringLiteral("warning"));
-        return false;
+        return SecretApplyResult::Failed;
     }
 
-    const QVariantMap arrived = QJsonDocument::fromJson(*plain).object().toVariantMap();
-    int written = 0;
+    QJsonParseError parseError;
+    const QJsonDocument parsed = QJsonDocument::fromJson(*plain, &parseError);
+    if (parseError.error != QJsonParseError::NoError || !parsed.isObject())
+        return SecretApplyResult::Failed;
+    const QVariantMap arrived = parsed.object().toVariantMap();
+    QVariantMap toWrite;
     for (auto it = arrived.cbegin(); it != arrived.cend(); ++it) {
         const QVariantMap entry = it.value().toMap();
-        const QString account = entry.value(QStringLiteral("account")).toString();
         const QString secret = entry.value(QStringLiteral("secret")).toString();
-        if (secret.isEmpty())
-            continue;
-        const QVariantMap mine = m_secrets.value(it.key()).toMap();
-        if (mine.value(QStringLiteral("account")) == account
-            && mine.value(QStringLiteral("secret")) == secret) {
-            continue;
-        }
-        // Le prove da riga di comando non toccano il portachiavi vero.
-        if (!m_ephemeral)
-            m_ctx.credentials->save(it.key(), account, secret);
-        m_secrets.insert(it.key(), entry);
-        ++written;
+        if (secret.isEmpty()) continue;
+        if (it.key() == QLatin1String("cloud") || it.key() == kVaultService)
+            return SecretApplyResult::Failed;
+        if (m_secrets.value(it.key()).toMap() != entry) toWrite.insert(it.key(), entry);
     }
-
-    m_ctx.db->setSetting(QStringLiteral("cloud.secretsRevision"), QString::number(revision));
-    m_ctx.db->setSetting(QStringLiteral("cloud.secretsFingerprint"),
-                         QString::fromLatin1(QCryptographicHash::hash(*plain,
-                                                                      QCryptographicHash::Sha256).toHex()));
-    return written > 0;
+    const QString fingerprint = QString::fromLatin1(QCryptographicHash::hash(*plain, QCryptographicHash::Sha256).toHex());
+    if (m_ephemeral || toWrite.isEmpty()) {
+        m_ctx.db->setSetting(QStringLiteral("cloud.secretsFingerprint"), fingerprint);
+        if (m_ctx.db->setting(QStringLiteral("cloud.secretsFingerprint")) != fingerprint)
+            return SecretApplyResult::Failed;
+        m_ctx.db->setSetting(QStringLiteral("cloud.secretsRevision"), QString::number(revision));
+        if (m_ctx.db->setting(QStringLiteral("cloud.secretsRevision")).toInt() < revision)
+            return SecretApplyResult::Failed;
+        if (!m_ephemeral) m_secrets = arrived;
+        return toWrite.isEmpty() ? SecretApplyResult::Skipped : SecretApplyResult::Updated;
+    }
+    if (m_secretApplyInFlight || !m_cycleLog) return SecretApplyResult::Failed;
+    bool couldReplaceLocal = false;
+    for (auto it = toWrite.cbegin(); it != toWrite.cend(); ++it) {
+        if (m_ctx.credentials->hasSecret(it.key()) || !m_secrets.value(it.key()).toMap().isEmpty()) {
+            couldReplaceLocal = true;
+            break;
+        }
+    }
+    const bool allowed = m_passwordImportAllowedRevision == revision
+        && m_passwordImportAllowedFingerprint == sealedFingerprint
+        && m_passwordImportAllowedKey == passwordImportKey() && m_passwordImportAllowedLog
+        && m_ctx.db->matchesSessionToken(*m_passwordImportAllowedLog);
+    if (couldReplaceLocal && !allowed) {
+        const QString pendingKey = passwordImportKey(), pendingValue = QString::number(revision) + QLatin1Char(':') + sealedFingerprint;
+        m_ctx.db->setSetting(pendingKey, pendingValue);
+        if (m_ctx.db->setting(pendingKey) != pendingValue) return SecretApplyResult::Failed;
+        note(tr("Cloud: remote passwords may replace local passwords; review before retrying"), QStringLiteral("warning"));
+        emit changed();
+        return SecretApplyResult::Failed;
+    }
+    struct Batch { int remaining; bool failed{false}; QVariantMap arrived; QHash<QString, quint64> generations; };
+    auto batch = std::make_shared<Batch>(); batch->remaining = toWrite.size(); batch->arrived = arrived;
+    const auto log = *m_cycleLog;
+    const QString account = accountKey(), shared = m_sharedLog, token = m_token, pendingKey = passwordImportKey();
+    const QString pendingValue = QString::number(revision) + QLatin1Char(':') + sealedFingerprint;
+    m_ctx.db->setSetting(pendingKey, pendingValue);
+    if (m_ctx.db->setting(pendingKey) != pendingValue) return SecretApplyResult::Failed;
+    m_secretApplyInFlight = true;
+    emit changed();
+    for (auto it = toWrite.cbegin(); it != toWrite.cend(); ++it)
+        batch->generations.insert(it.key(), m_ctx.credentials->generation(it.key()) + 1);
+    QPointer<CloudController> self(this);
+    for (auto it = toWrite.cbegin(); it != toWrite.cend(); ++it) {
+        const QVariantMap entry = it.value().toMap();
+        m_ctx.credentials->saveWithCallback(it.key(), entry.value(QStringLiteral("account")).toString(),
+            entry.value(QStringLiteral("secret")).toString(),
+            [self, batch, log, account, shared, token, revision, fingerprint, pendingKey, pendingValue](bool ok) {
+                if (!self) return;
+                batch->failed |= !ok;
+                if (--batch->remaining != 0) return;
+                self->m_secretApplyInFlight = false;
+                emit self->changed();
+                if (!self->m_ctx.credentials) batch->failed = true;
+                else for (auto it = batch->generations.cbegin(); it != batch->generations.cend(); ++it)
+                    if (self->m_ctx.credentials->generation(it.key()) != it.value()) batch->failed = true;
+                if (batch->failed || !self->m_ctx.db || !self->m_ctx.db->matchesSessionToken(log)
+                    || self->accountKey() != account || self->m_sharedLog != shared || self->m_token != token
+                    || !self->syncSecrets()) {
+                    self->note(self->tr("Cloud: service passwords were not fully saved; sync again"), QStringLiteral("warning"));
+                    return;
+                }
+                self->m_ctx.db->setSetting(QStringLiteral("cloud.secretsFingerprint"), fingerprint);
+                if (self->m_ctx.db->setting(QStringLiteral("cloud.secretsFingerprint")) != fingerprint) {
+                    self->note(self->tr("Cloud: password sync state could not be saved; sync again"), QStringLiteral("warning"));
+                    return;
+                }
+                self->m_ctx.db->setSetting(QStringLiteral("cloud.secretsRevision"), QString::number(revision));
+                if (self->m_ctx.db->setting(QStringLiteral("cloud.secretsRevision")).toInt() < revision) {
+                    self->note(self->tr("Cloud: password sync state could not be saved; sync again"), QStringLiteral("warning"));
+                    return;
+                }
+                if (self->m_ctx.db->setting(pendingKey) != pendingValue) return;
+                self->m_ctx.db->setSetting(pendingKey, QStringLiteral(""));
+                if (!self->m_ctx.db->setting(pendingKey).isEmpty()) {
+                    self->note(self->tr("Cloud: password import checkpoint could not be cleared"), QStringLiteral("warning"));
+                    emit self->changed();
+                    return;
+                }
+                self->m_secrets = batch->arrived;
+                self->m_passwordImportAllowedRevision = 0;
+                self->m_passwordImportAllowedKey.clear();
+                self->m_passwordImportAllowedFingerprint.clear();
+                self->m_passwordImportAllowedLog.reset();
+                emit self->changed();
+                self->note(self->tr("Cloud: service passwords saved; sync again"), QStringLiteral("info"));
+            });
+    }
+    // The pull must retain its cursor until the asynchronous writes complete.
+    return SecretApplyResult::Failed;
 }
 
 void CloudController::qsoLogged()

@@ -54,6 +54,11 @@ DialogFrame {
             if (root.probing)
                 console.warn("PROBE qslOcr success=" + success + " hasCall=" + root.ocr.text.includes("K1ABC")
                              + " count=" + decolog.currentLogInfo().qsos + " words=" + root.ocr.words.length)
+            if (root.probing && success) Qt.callLater(function() {
+                const rows=root.ocr.suggestions.calls || []
+                const index=rows.findIndex(x => x.value === "K1ABC")
+                console.warn("PROBE qslOcr uncertain=" + (index >= 0 && rows[index].uncertain) + " label=" + (index >= 0 ? callChoice.model[index] : "missing"))
+            })
             if (root.probing && root.probeMatches && success) {
                 const rows = root.ocr.suggestions.calls || []
                 const index = rows.findIndex(x => x.value === "K1ABC")

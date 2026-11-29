@@ -55,13 +55,41 @@ def parse_time(value: str | None) -> dt.datetime | None:
     return parsed if parsed.tzinfo else parsed.replace(tzinfo=dt.timezone.utc)
 
 
+def lock_account(db: Session, account: Account) -> None:
+    """Serialize writers for a log before they inspect QSO or document state."""
+    dialect = db.get_bind().dialect.name
+    if dialect == "sqlite":
+        from sqlalchemy.dialects.sqlite import insert
+    elif dialect == "postgresql":
+        from sqlalchemy.dialects.postgresql import insert
+    else:
+        raise RuntimeError(f"Unsupported sync database dialect: {dialect}")
+    db.execute(insert(Counter).values(account_id=account.id, value=0)
+               .on_conflict_do_nothing(index_elements=[Counter.account_id]))
+    from sqlalchemy import update
+    db.execute(update(Counter).where(Counter.account_id == account.id)
+               .values(value=Counter.value))
+
+
 def _next_seq(db: Session, account: Account) -> int:
-    counter = db.get(Counter, account.id)
-    if counter is None:
-        counter = Counter(account_id=account.id, value=0)
-        db.add(counter)
-    counter.value += 1
-    return counter.value
+    # The increment and row creation must be one database operation: two
+    # sessions reading then writing the same value can otherwise reuse a cursor.
+    dialect = db.get_bind().dialect.name
+    if dialect == "sqlite":
+        from sqlalchemy.dialects.sqlite import insert
+    elif dialect == "postgresql":
+        from sqlalchemy.dialects.postgresql import insert
+    else:
+        raise RuntimeError(f"Unsupported sync database dialect: {dialect}")
+    stmt = (insert(Counter).values(account_id=account.id, value=1)
+            .on_conflict_do_update(index_elements=[Counter.account_id],
+                                   set_={"value": Counter.value + 1})
+            .returning(Counter.value))
+    result = db.execute(stmt).scalar_one()
+    cached = db.identity_map.get((Counter, (account.id,), None))
+    if cached is not None:
+        db.expire(cached, ["value"])
+    return result
 
 
 def find_duplicate(db: Session, account: Account, record: dict, manual: bool = False) -> Qso | None:
@@ -105,6 +133,7 @@ def apply_push(db: Session, account: Account, record: dict, device: str) -> dict
     if not uuid:
         return {"uuid": "", "status": "rejected", "reason": "uuid mancante"}
 
+    lock_account(db, account)
     revision = int(record.get("revision") or 1)
     fields = record.get("fields") or {}
     deleted = bool(record.get("deleted"))
@@ -113,7 +142,8 @@ def apply_push(db: Session, account: Account, record: dict, device: str) -> dict
     band = (record.get("band") or "").strip().lower()
     group = mode_group(record.get("mode", ""), record.get("submode", ""))
 
-    row = db.scalar(select(Qso).where(Qso.account_id == account.id, Qso.uuid == uuid))
+    row = db.scalar(select(Qso).where(Qso.account_id == account.id, Qso.uuid == uuid)
+                    .execution_options(populate_existing=True))
     status = "applied"
 
     if row is None:
@@ -134,7 +164,16 @@ def apply_push(db: Session, account: Account, record: dict, device: str) -> dict
         if revision < row.revision:
             # Il client e' indietro: vince quello che c'e' gia'.
             return {"uuid": uuid, "status": "stale", "revision": row.revision, "seq": row.seq}
-        if revision == row.revision and row.fields != fields:
+        # Replaying an identical request is not a new edit or cursor event.
+        # SQLite may return a naive UTC timestamp even for an aware input.
+        existing_start = row.started_at
+        if existing_start is not None and existing_start.tzinfo is None:
+            existing_start = existing_start.replace(tzinfo=dt.timezone.utc)
+        if (revision == row.revision and row.fields == fields and row.deleted == deleted
+                and row.call == call and row.band == band and row.mode_group == group
+                and existing_start == started):
+            return {"uuid": uuid, "status": "applied", "revision": row.revision, "seq": row.seq}
+        if revision == row.revision:
             # Stessa revisione, contenuto diverso: due dispositivi hanno scritto
             # senza sapere l'uno dell'altro. Vince chi arriva adesso, ma la
             # versione di prima resta nello storico.
@@ -144,6 +183,10 @@ def apply_push(db: Session, account: Account, record: dict, device: str) -> dict
                     uuid=uuid,
                     revision=row.revision,
                     fields=row.fields,
+                    deleted=row.deleted,
+                    snapshot_meta={"call": row.call, "band": row.band, "modeGroup": row.mode_group,
+                                   "startedAt": existing_start.isoformat() if existing_start else None,
+                                   "device": row.device, "seq": row.seq},
                     reason="conflict_lost",
                 )
             )
@@ -171,14 +214,27 @@ def apply_doc(db: Session, account: Account, record: dict, device: str) -> dict:
     if not kind or not key:
         return {"kind": kind, "key": key, "status": "rejected", "reason": "kind o key mancante"}
 
+    lock_account(db, account)
     revision = int(record.get("revision") or 1)
     data = record.get("data") or {}
     deleted = bool(record.get("deleted"))
 
     row = db.scalar(
         select(Doc).where(Doc.account_id == account.id, Doc.kind == kind, Doc.key == key)
+        .execution_options(populate_existing=True)
     )
     status = "applied"
+
+    if kind == "campaign":
+        base = record.get("baseRevision")
+        if base is None or deleted or data.get("id") != key or data.get("revision") != revision:
+            return {"kind": kind, "key": key, "status": "rejected", "reason": "invalid campaign precondition"}
+        # Identical retry after a lost response is safe even with the old base.
+        if row is not None and row.revision == revision and row.data == data and not row.deleted:
+            return {"kind": kind, "key": key, "status": "applied", "revision": row.revision, "seq": row.seq}
+        actual = row.revision if row is not None else 0
+        if base != actual or revision <= actual:
+            return {"kind": kind, "key": key, "status": "stale", "revision": actual, "seq": row.seq if row else 0}
 
     if row is None:
         row = Doc(account_id=account.id, kind=kind, key=key)
@@ -186,9 +242,12 @@ def apply_doc(db: Session, account: Account, record: dict, device: str) -> dict:
     else:
         if revision < row.revision:
             return {"kind": kind, "key": key, "status": "stale", "revision": row.revision, "seq": row.seq}
-        if revision == row.revision and row.data != data:
+        if revision == row.revision and row.data == data and row.deleted == deleted:
+            return {"kind": kind, "key": key, "status": "applied", "revision": row.revision, "seq": row.seq}
+        if revision == row.revision:
             db.add(
-                DocHistory(account_id=account.id, kind=kind, key=key, revision=row.revision, data=row.data)
+                DocHistory(account_id=account.id, kind=kind, key=key, revision=row.revision, data=row.data,
+                           deleted=row.deleted)
             )
             status = "conflict"
             revision = row.revision + 1

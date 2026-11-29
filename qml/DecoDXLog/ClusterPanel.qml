@@ -251,6 +251,20 @@ GlassPanel {
     headerTools: [
         Pill {
             anchors.verticalCenter: parent.verticalCenter
+            readonly property var selectedRoute: { const r=root.cluster.bandRadioRoutes; const t=root.cluster.bandRotorRoutes; return root.cluster.routeForSpot(root.selectedKey) }
+            text: selectedRoute.band ? qsTr("%1 · radio %2 · rotor %3").arg(selectedRoute.band).arg(selectedRoute.radio || "—").arg(selectedRoute.rotor || "—")
+                                     : qsTr("No spot selected")
+            tone: Theme.textSecondary
+            pillHeight: 22
+        },
+        Pill {
+            anchors.verticalCenter: parent.verticalCenter
+            visible: !!root.cluster.lastRoute || !!root.cluster.lastRotorRoute
+            text: qsTr("Last: %1").arg([root.cluster.lastRoute || "", root.cluster.lastRotorRoute || ""].filter(s => s.length).join(" · "))
+            tone: Theme.textSecondary; pillHeight: 22
+        },
+        Pill {
+            anchors.verticalCenter: parent.verticalCenter
             text: qsTr("%1/%2 online").arg(root.cluster.onlineCount).arg(root.cluster.sources.length)
             tone: root.cluster.onlineCount > 0 ? Theme.accentColor : Theme.errorColor
             interactive: true
@@ -598,6 +612,10 @@ GlassPanel {
             onTriggered: root.cluster.tune(rowMenu.spot.spotKey)
         }
         StyledMenuItem { text: qsTr("Show in Call info"); onTriggered: root.cluster.lookupSpot(rowMenu.spot.spotKey) }
+        StyledMenuItem { text: qsTr("Tune on radio 1"); onTriggered: root.cluster.tuneOnRadio(rowMenu.spot.spotKey, 1) }
+        StyledMenuItem { text: qsTr("Tune on radio 2"); onTriggered: root.cluster.tuneOnRadio(rowMenu.spot.spotKey, 2) }
+        StyledMenuItem { text: qsTr("Point rotor 1"); onTriggered: root.cluster.pointSpotRotor(rowMenu.spot.spotKey, 1) }
+        StyledMenuItem { text: qsTr("Point rotor 2"); onTriggered: root.cluster.pointSpotRotor(rowMenu.spot.spotKey, 2) }
         StyledMenuItem {
             enabled: decolog.rotor.enabled && rowMenu.spot.azimuth !== undefined && rowMenu.spot.azimuth !== null
             text: rowMenu.spot.azimuth !== undefined && rowMenu.spot.azimuth !== null

@@ -23,7 +23,7 @@ std::optional<RouteCost> routeCost(const LogDatabase& db, const QString& manager
 bool saveRouteCost(LogDatabase& db, const QString& manager, const QString& channel,
                    const RouteCost& cost, QString* error = nullptr);
 bool clearRouteCost(LogDatabase& db, const QString& manager, const QString& channel, QString* error = nullptr);
-struct RouteCostOrigin { QString path, identity; QByteArray fileIdentity; quint64 generation{0}; qint64 dataVersion{-1}; };
+struct RouteCostOrigin { QString path, identity; QByteArray fileIdentity; quint64 generation{0}; qint64 dataVersion{-1}; qint64 localChanges{-1}; };
 RouteCostOrigin routeCostOrigin(const LogDatabase& db);
 bool changeRouteCostGuarded(LogDatabase& db, const RouteCostOrigin& origin, const QString& manager, const QString& channel,
                             const std::optional<RouteCost>& cost, QString* error = nullptr);
@@ -49,6 +49,8 @@ struct Candidate {
     QDateTime managerObservedAt;
     QString paperChannel; // B or D only when explicitly recorded
     QStringList pendingServices;
+    QStringList queuedServices;
+    QStringList requestedServices;
     QStringList receivedServices;
     QList<PendingDetail> pendingDetails;
     QList<Benefit> benefits;

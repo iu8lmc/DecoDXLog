@@ -143,6 +143,82 @@ private slots:
         QVERIFY(r.at(1).value("RST_SENT").isEmpty());
     }
 
+    void csvExplicitOffsetsConvertToUtcAndAmbiguityFailsClosed()
+    {
+        const QByteArray csv="Call,Date,Band,Mode\n"
+            "K1AAA,2026-01-01T00:30:00+02:00,20m,CW\n"
+            "K1BBB,2026-01-01T23:30:00-05:00,20m,CW\n"
+            "K1CCC,2026-01-01T12:34:56Z,20m,CW\n"
+            "K1DDD,2026-01-01 12:34:56,20m,CW\n";
+        QString error; const auto records=migration::readCsv(csv,&error); QVERIFY2(error.isEmpty(),qPrintable(error)); QCOMPARE(records.size(),4);
+        QCOMPARE(records[0].value("QSO_DATE"),QString("20251231")); QCOMPARE(records[0].value("TIME_ON"),QString("223000"));
+        QCOMPARE(records[1].value("QSO_DATE"),QString("20260102")); QCOMPARE(records[1].value("TIME_ON"),QString("043000"));
+        QCOMPARE(records[2].value("TIME_ON"),QString("123456")); QCOMPARE(records[3].value("TIME_ON"),QString("123456"));
+        for (const QByteArray& input : {
+             QByteArray("Call,Date,Time\nK1AAA,2026-01-01T00:30:00+02:00,12:00\n"),
+             QByteArray("Call,Time,Date\nK1AAA,12:00,2026-01-01T00:30:00+02:00\n"),
+             QByteArray("Call,Date\nK1AAA,2026-01-01T00:30:00+02:xx\n"),
+             QByteArray("Call,Date\nK1AAA,2026-01-01T00:30:00+xx\n"),
+             QByteArray("Call,Date,Time\nK1AAA,2026-01-01,00:30:00+xx\n"),
+             QByteArray("Call,Date,Time\nK1AAA,2026-01-01,00:30:00+02:xx\n"),
+             QByteArray("Call,QSO_DATE,TIME_OFF\nK1AAA,20260101,00:30:00-05:00\n"),
+             QByteArray("Call,Date,TIME_OFF\nK1AAA,2026-01-01T00:30:00+02:00,01:00:00\n"),
+             QByteArray("Call,Date,QSO_DATE_OFF\nK1AAA,2026-01-01T00:30:00+02:00,20260101\n"),
+             QByteArray("Call,Date,APP_DECOLOG_CSV_ORIGINAL_DATETIME\nK1AAA,2026-01-01T00:30:00+02:00,other\n")}) {
+            error.clear(); QVERIFY(migration::readCsv(input,&error).isEmpty()); QVERIFY2(!error.isEmpty(),input.constData());
+        }
+        LogDatabase db; QVERIFY(db.open(":memory:"));
+        AdifDocument document; document.records=records; const auto imported=db.importAdif(adif::writeDocument(document));
+        QCOMPARE(imported.inserted,4); const auto roundtrip=adif::parse(db.exportAdif()); QCOMPARE(roundtrip.records.size(),4);
+        bool found=false; for (const auto& row : roundtrip.records) if (row.value("CALL")=="K1AAA") {
+            found=true; QCOMPARE(row.value("APP_DECOLOG_CSV_ORIGINAL_DATETIME"),QString("2026-01-01T00:30:00+02:00")); QCOMPARE(row.value("QSO_DATE"),QString("20251231")); QCOMPARE(row.value("TIME_ON"),QString("223000"));
+        } QVERIFY(found);
+    }
+
+    void csvSeparateDateAndOffsetTime()
+    {
+        QString error;
+        const auto rows = migration::readCsv("Call,Date,Time,Band,Mode\nK1AAA,01/01/2026,00:30:00+02:00,20m,CW\nK1BBB,2026-01-01,23:30:00-05:00,20m,CW\n", &error);
+        QVERIFY2(error.isEmpty(), qPrintable(error)); QCOMPARE(rows.size(), 2);
+        QCOMPARE(rows[0].value("QSO_DATE"), QString("20251231")); QCOMPARE(rows[0].value("TIME_ON"), QString("223000"));
+        QCOMPARE(rows[0].value("APP_DECOLOG_CSV_ORIGINAL_DATETIME"), QString("01/01/2026 00:30:00+02:00"));
+        QCOMPARE(rows[1].value("QSO_DATE"), QString("20260102")); QCOMPARE(rows[1].value("TIME_ON"), QString("043000"));
+        QVERIFY(migration::readCsv("Call,Date,Time,TIME_OFF\nK1AAA,2026-01-01,00:30:00+02:00,01:00\n", &error).isEmpty());
+        QVERIFY(!error.isEmpty());
+    }
+
+    void csvExplicitOffsetStartAndEnd()
+    {
+        QString error;
+        const auto rows = migration::readCsv("Call,Date,QSO_DATE_OFF,TIME_OFF,Band,Mode\nK1AAA,2026-01-01T00:30:00+02:00,2026-01-01,01:15:00+02:00,20m,CW\n", &error);
+        QVERIFY2(error.isEmpty(), qPrintable(error)); QCOMPARE(rows.size(), 1);
+        QCOMPARE(rows[0].value("QSO_DATE"), QString("20251231")); QCOMPARE(rows[0].value("TIME_ON"), QString("223000"));
+        QCOMPARE(rows[0].value("QSO_DATE_OFF"), QString("20251231")); QCOMPARE(rows[0].value("TIME_OFF"), QString("231500"));
+        LogDatabase db; QVERIFY(db.open(":memory:")); AdifDocument doc; doc.records=rows;
+        QCOMPARE(db.importAdif(adif::writeDocument(doc)).inserted, 1);
+        const auto exported=adif::parse(db.exportAdif()); QCOMPARE(exported.records.size(),1);
+        QCOMPARE(exported.records[0].value("QSO_DATE_OFF"), QString("20251231"));
+        QCOMPARE(exported.records[0].value("TIME_OFF"), QString("231500"));
+        QCOMPARE(exported.records[0].value("APP_DECOLOG_CSV_ORIGINAL_DATETIME_OFF"), QString("2026-01-01 01:15:00+02:00"));
+        QVERIFY(migration::readCsv("Call,Date,QSO_DATE_OFF,TIME_OFF\nK1AAA,2026-01-01T00:30:00+02:00,2026-01-01,00:15:00+02:00\n", &error).isEmpty());
+        QVERIFY(!error.isEmpty());
+    }
+
+    void csvExplicitUtcStartAndEnd()
+    {
+        QString error;
+        const auto rows = migration::readCsv("Call,Date,Time,QSO_DATE_OFF,TIME_OFF,Band,Mode\nK1AAA,2026-01-01,22:30:00z,2026-01-02,00:15:00Z,20m,CW\n", &error);
+        QVERIFY2(error.isEmpty(), qPrintable(error)); QCOMPARE(rows.size(), 1);
+        QCOMPARE(rows[0].value("QSO_DATE"), QString("20260101")); QCOMPARE(rows[0].value("TIME_ON"), QString("223000"));
+        QCOMPARE(rows[0].value("QSO_DATE_OFF"), QString("20260102")); QCOMPARE(rows[0].value("TIME_OFF"), QString("001500"));
+        QCOMPARE(rows[0].value("APP_DECOLOG_CSV_ORIGINAL_DATETIME"), QString("2026-01-01 22:30:00z"));
+        LogDatabase db; QVERIFY(db.open(":memory:")); AdifDocument doc; doc.records=rows;
+        QCOMPARE(db.importAdif(adif::writeDocument(doc)).inserted, 1);
+        const auto exported=adif::parse(db.exportAdif()); QCOMPARE(exported.records.size(), 1);
+        QCOMPARE(exported.records[0].value("QSO_DATE_OFF"), QString("20260102"));
+        QCOMPARE(exported.records[0].value("TIME_OFF"), QString("001500"));
+    }
+
     void aSpreadsheetInEnglishWithAdifNames()
     {
         // Data e ora nella stessa colonna, un campo col nome ADIF, un campo

@@ -6,6 +6,7 @@
 #include <QSqlError>
 #include <QFile>
 #include <QJsonDocument>
+#include <QJsonArray>
 #include <QJsonObject>
 #include <QTemporaryDir>
 #include <QElapsedTimer>
@@ -14,6 +15,111 @@ using namespace decolog::core;
 class TestDxCampaign : public QObject {
     Q_OBJECT
 private slots:
+    void portableCampaignQueueAcknowledgesOnlySentSnapshot()
+    {
+        LogDatabase db; QVERIFY(db.open(":memory:")); dxcampaign::Campaign c; c.title="First"; c.calls={"ZZ1AAA"};
+        c.start=QDate(2026,1,1); c.end=QDate(2026,1,7); c.source="fixture";
+        c.verifiedAt=QDateTime::fromString("2025-12-31T10:00:00Z",Qt::ISODate); c.bands={"20m"}; c.modes={"CW"};
+        QString error; QVERIFY(dxcampaign::save(db,c,&error)); auto docs=dxcampaign::pendingPortableDocuments(db,"server/account",&error); QCOMPARE(docs.size(),1);
+        const auto sent=docs.first().toMap(); QCOMPARE(sent.value("baseRevision").toInt(),0);
+        c.title="Edited during upload"; QVERIFY(dxcampaign::save(db,c,&error));
+        QVERIFY2(dxcampaign::acknowledgePortableDocument(db,sent,"server/account",&error),qPrintable(error));
+        docs=dxcampaign::pendingPortableDocuments(db,"server/account",&error); QCOMPARE(docs.size(),1);
+        const auto second=docs.first().toMap(); QCOMPARE(second.value("baseRevision").toInt(),1); QCOMPARE(second.value("revision").toInt(),2);
+        QVERIFY(!dxcampaign::acknowledgePortableDocument(db,second,"another/account",&error));
+        QSqlQuery q(db.connection()); QVERIFY(q.exec("SELECT key,value FROM app_setting WHERE key LIKE 'dx_campaign_cloud_base.%'")); QVERIFY(q.next());
+        const QString key=q.value(0).toString(); auto altered=QJsonDocument::fromJson(q.value(1).toByteArray()).object(); altered.insert("title","Different same revision");
+        q.prepare("UPDATE app_setting SET value=? WHERE key=?"); q.addBindValue(QString::fromUtf8(QJsonDocument(altered).toJson(QJsonDocument::Compact))); q.addBindValue(key); QVERIFY(q.exec());
+        QVERIFY(!dxcampaign::acknowledgePortableDocument(db,second,"server/account",&error));
+        q.prepare("UPDATE app_setting SET value=? WHERE key=?"); q.addBindValue(QString::fromUtf8(QJsonDocument(QJsonObject::fromVariantMap(second.value("_localBase").toMap())).toJson(QJsonDocument::Compact))); q.addBindValue(key); QVERIFY(q.exec());
+        QVERIFY(dxcampaign::acknowledgePortableDocument(db,second,"server/account",&error)); QVERIFY(dxcampaign::pendingPortableDocuments(db,"server/account",&error).isEmpty());
+        QVERIFY(dxcampaign::acknowledgePortableDocument(db,second,"server/account",&error));
+    }
+    void portableCampaignUsesProfileUuidAcrossLogs()
+    {
+        QTemporaryDir dir; LogDatabase source,target; QVERIFY(source.open(dir.filePath("source.sqlite"))); QVERIFY(target.open(dir.filePath("target.sqlite")));
+        StationProfile profile; profile.name="Station"; profile.stationCallsign="K1AAA";
+        const qint64 sourceId=source.saveStationProfile(profile); QVERIFY(sourceId>0);
+        const auto sourceProfile=source.stationProfile(sourceId); QVERIFY(sourceProfile);
+        StationProfile filler; filler.name="Other"; filler.stationCallsign="K1BBB"; QVERIFY(target.saveStationProfile(filler)>0);
+        profile.uuid=sourceProfile->uuid; const qint64 targetId=target.saveStationProfile(profile); QVERIFY(targetId>0); QVERIFY(targetId!=sourceId);
+        dxcampaign::Campaign c; c.title="Expedition"; c.calls={"ZZ1AAA"}; c.start=QDate(2026,1,1); c.end=QDate(2026,1,7);
+        c.source="fixture"; c.verifiedAt=QDateTime::fromString("2025-12-31T10:00:00Z",Qt::ISODate); c.bands={"20m"}; c.modes={"CW"}; c.stationProfileId=sourceId;
+        QString error; QVERIFY2(dxcampaign::save(source,c,&error),qPrintable(error));
+        const auto snapshot=dxcampaign::portableSnapshot(source,c,&error); QVERIFY2(snapshot,qPrintable(error));
+        QVERIFY(!snapshot->contains("stationProfileId")); QCOMPARE(snapshot->value("stationProfileUuid").toString(),sourceProfile->uuid);
+        const auto received=dxcampaign::readPortableSnapshot(target,*snapshot,&error); QVERIFY2(received,qPrintable(error));
+        QCOMPARE(received->stationProfileId,targetId); QCOMPARE(received->id,c.id); QCOMPARE(received->title,c.title); QCOMPARE(received->calls,c.calls);
+        auto invalid=*snapshot; invalid.insert("stationProfileId","1"); QVERIFY(!dxcampaign::readPortableSnapshot(target,invalid,&error));
+        invalid=*snapshot; invalid.insert("basedOnRevision",0); QVERIFY(!dxcampaign::readPortableSnapshot(target,invalid,&error));
+        invalid=*snapshot; invalid.insert("futureField","must not discard"); QVERIFY(!dxcampaign::readPortableSnapshot(target,invalid,&error));
+        invalid=*snapshot; invalid.insert("goals",QJsonArray{QJsonObject{{"band","20m"},{"mode","CW"},{"target","worked"},{"futureField",true}}}); QVERIFY(!dxcampaign::readPortableSnapshot(target,invalid,&error));
+        invalid=*snapshot; invalid.insert("stationProfileUuid","unavailable"); QVERIFY(!dxcampaign::readPortableSnapshot(target,invalid,&error));
+        QVERIFY(!dxcampaign::installPortableSnapshot(target,invalid,"K1TEST",&error)); QVERIFY(!dxcampaign::load(target,c.id));
+        QSqlQuery q(target.connection()); QVERIFY(q.exec("CREATE TRIGGER reject_campaign_import BEFORE INSERT ON app_setting WHEN NEW.key LIKE 'dx_campaign.%' BEGIN SELECT RAISE(ABORT,'import fault'); END"));
+        QVERIFY(!dxcampaign::installPortableSnapshot(target,*snapshot,"K1TEST",&error)); QVERIFY(!dxcampaign::load(target,c.id));
+        QVERIFY(q.exec("DROP TRIGGER reject_campaign_import")); QVERIFY2(dxcampaign::installPortableSnapshot(target,*snapshot,"K1TEST",&error),qPrintable(error));
+        const auto installed=dxcampaign::load(target,c.id); QVERIFY(installed); QCOMPARE(installed->stationProfileId,targetId); QCOMPARE(installed->title,c.title);
+        QVERIFY2(dxcampaign::installPortableSnapshot(target,*snapshot,"K1TEST",&error),qPrintable(error));
+        auto duplicate=*snapshot; duplicate.insert("title","Conflicting title");
+        QVERIFY(!dxcampaign::installPortableSnapshot(target,duplicate,"K1TEST",&error)); QCOMPARE(dxcampaign::load(target,c.id)->title,c.title);
+        auto newer=*snapshot; newer.insert("revision",2); newer.insert("title","Remote update");
+        QVERIFY(!dxcampaign::installPortableSnapshot(target,newer,"OTHER",&error));
+        QVERIFY(q.exec("CREATE TRIGGER reject_campaign_base BEFORE UPDATE ON app_setting WHEN NEW.key LIKE 'dx_campaign_cloud_base.%' BEGIN SELECT RAISE(ABORT,'base fault'); END"));
+        QVERIFY(!dxcampaign::installPortableSnapshot(target,newer,"K1TEST",&error)); QCOMPARE(dxcampaign::load(target,c.id)->revision,1);
+        QCOMPARE(dxcampaign::history(target,c.id,2,10,&error).size(),0); QVERIFY(q.exec("DROP TRIGGER reject_campaign_base"));
+        QVERIFY2(dxcampaign::installPortableSnapshot(target,newer,"K1TEST",&error),qPrintable(error));
+        QCOMPARE(dxcampaign::load(target,c.id)->title,QString("Remote update")); QCOMPARE(dxcampaign::history(target,c.id,2,10,&error).size(),1);
+        auto local=*dxcampaign::load(target,c.id); local.title="Local edit"; QVERIFY(dxcampaign::save(target,local,&error));
+        newer.insert("revision",4); newer.insert("title","Remote concurrent");
+        QVERIFY(!dxcampaign::installPortableSnapshot(target,newer,"K1TEST",&error)); QCOMPARE(dxcampaign::load(target,c.id)->title,QString("Local edit"));
+        QVERIFY(target.deleteStationProfile(targetId)); QVERIFY(!dxcampaign::readPortableSnapshot(target,*snapshot,&error));
+        c.stationProfileId=0; const auto all=dxcampaign::portableSnapshot(source,c,&error); QVERIFY(all); QCOMPARE(all->value("stationProfileUuid").toString(),QString());
+        const auto allReceived=dxcampaign::readPortableSnapshot(target,*all,&error); QVERIFY(allReceived); QCOMPARE(allReceived->stationProfileId,qint64(0));
+    }
+    void conflictResolutionChecksSnapshotAndPreservesBothVersions()
+    {
+        QTemporaryDir dir; LogDatabase db; QVERIFY(db.open(dir.filePath("conflict.sqlite")));
+        dxcampaign::Campaign c; c.title="Original"; c.calls={"ZZ1AAA"}; c.start=QDate(2026,1,1); c.end=QDate(2026,1,7);
+        c.source="fixture"; c.verifiedAt=QDateTime::fromString("2025-12-31T10:00:00Z",Qt::ISODate); c.bands={"20m"}; c.modes={"CW"};
+        QString error; QVERIFY(dxcampaign::save(db,c,&error));
+        auto reviewed=*dxcampaign::portableSnapshot(db,c,&error); auto remote=reviewed;
+        remote.insert("title","Cloud"); remote.insert("revision",3);
+        auto stale=reviewed; stale.insert("title","Stale");
+        QVERIFY(!dxcampaign::resolvePortableConflict(db,stale,remote,"account",false,&error));
+        QCOMPARE(dxcampaign::load(db,c.id)->title,QString("Original"));
+        QSqlQuery q(db.connection()); QVERIFY(q.exec("CREATE TRIGGER reject_base BEFORE INSERT ON app_setting WHEN NEW.key LIKE 'dx_campaign_cloud_base.%' BEGIN SELECT RAISE(ABORT,'fail'); END"));
+        QVERIFY(!dxcampaign::resolvePortableConflict(db,reviewed,remote,"account",false,&error));
+        QCOMPARE(dxcampaign::history(db,c.id,4,10,&error).size(),0);
+        QVERIFY(q.exec("DROP TRIGGER reject_base"));
+        QVERIFY2(dxcampaign::resolvePortableConflict(db,reviewed,remote,"account",false,&error),qPrintable(error));
+        const auto result=dxcampaign::load(db,c.id); QVERIFY(result); QCOMPARE(result->title,QString("Cloud")); QCOMPARE(result->revision,4);
+        QCOMPARE(dxcampaign::history(db,c.id,4,10,&error).first().title,QString("Original"));
+        q.prepare("SELECT value FROM app_setting WHERE key=?"); q.addBindValue("dx_campaign_conflict_remote."+c.id+".4"); QVERIFY(q.exec()); QVERIFY(q.next()); QVERIFY(q.value(0).toString().contains("Cloud"));
+        QVERIFY2(dxcampaign::installPortableSnapshot(db,remote,"account",&error),qPrintable(error));
+        QCOMPARE(dxcampaign::load(db,c.id)->revision,4);
+        auto changedRemote=remote; changedRemote.insert("title","Changed on server"); changedRemote.insert("revision",4);
+        QVERIFY(!dxcampaign::installPortableSnapshot(db,changedRemote,"account",&error));
+        const auto pending=dxcampaign::pendingPortableDocuments(db,"account",&error); QCOMPARE(pending.size(),1); QCOMPARE(pending.first().toMap().value("baseRevision").toInt(),3);
+    }
+    void historicalDraftProvenanceIsValidatedAndPersisted()
+    {
+        QTemporaryDir dir; LogDatabase db; QVERIFY(db.open(dir.filePath("campaign.sqlite")));
+        dxcampaign::Campaign c; c.title="Original"; c.calls={"ZZ1AAA"}; c.start=QDate(2026,1,1); c.end=QDate(2026,1,7);
+        c.bands={"20m"}; c.modes={"CW"}; c.source="fixture";
+        c.verifiedAt=QDateTime::fromString("2025-12-31T10:00:00Z",Qt::ISODate); QString error;
+        QVERIFY(dxcampaign::save(db,c,&error)); c.title="Second"; QVERIFY(dxcampaign::save(db,c,&error));
+        c.title="Edited from original"; QVERIFY(dxcampaign::save(db,c,&error,std::nullopt,1));
+        QCOMPARE(c.revision,3); QCOMPARE(c.basedOnRevision,1); QCOMPARE(dxcampaign::load(db,c.id)->basedOnRevision,1);
+        c.title="Ordinary edit"; QVERIFY(dxcampaign::save(db,c,&error)); QCOMPARE(c.basedOnRevision,0);
+        const auto history=dxcampaign::history(db,c.id,4,10,&error); QCOMPARE(history.size(),3);
+        QCOMPARE(history.first().revision,3); QCOMPARE(history.first().basedOnRevision,1);
+        QSqlQuery q(db.connection()); q.prepare("DELETE FROM app_setting WHERE key=?"); q.addBindValue("dx_campaign_revision."+c.id+".1"); QVERIFY(q.exec());
+        c.title="Missing source"; QVERIFY(!dxcampaign::save(db,c,&error,std::nullopt,1)); QVERIFY(error.contains("unavailable"));
+        const auto unchanged=dxcampaign::load(db,c.id); QVERIFY(unchanged); QCOMPARE(unchanged->revision,4); QCOMPARE(unchanged->title,QString("Ordinary edit"));
+        QVERIFY(!dxcampaign::save(db,c,&error,std::nullopt,4));
+    }
+
     void reviewedProfileIsCheckedInsideCampaignWrite()
     {
         QTemporaryDir dir; LogDatabase db,other; const auto path=dir.filePath("campaign.sqlite"); QVERIFY(db.open(path)); QVERIFY(other.open(path));
@@ -27,9 +133,12 @@ private slots:
         QVERIFY2(dxcampaign::save(db,c,&error,savedProfile->uuid),qPrintable(error)); QCOMPARE(c.revision,2);
         QSqlQuery q(other.connection()); q.prepare("UPDATE station_profile SET deleted=1 WHERE id=?"); q.addBindValue(id); QVERIFY(q.exec()); QCOMPARE(q.numRowsAffected(),qint64(1));
         c.title="Must not save"; QVERIFY(!dxcampaign::save(db,c,&error,savedProfile->uuid)); QCOMPARE(c.revision,2);
+        QVERIFY(!dxcampaign::save(db,c,&error)); QCOMPARE(c.revision,2);
         QCOMPARE(dxcampaign::load(db,c.id)->title,QString("Reviewed"));
         const auto history=dxcampaign::history(db,c.id,3,10,&error); QCOMPARE(history.size(),1); QCOMPARE(history.first().title,QString("Current"));
         c.stationProfileId=0; c.title="All stations"; QVERIFY(dxcampaign::save(db,c,&error,QStringLiteral(""))); QCOMPARE(c.revision,3);
+        dxcampaign::Campaign newCampaign=c; newCampaign.id.clear(); newCampaign.revision=0; newCampaign.stationProfileId=id;
+        QVERIFY(!dxcampaign::save(db,newCampaign,&error)); QVERIFY(newCampaign.id.isEmpty());
     }
 
     void campaignHistoryPagesAndRejectsCorruptRows()
@@ -232,6 +341,8 @@ private slots:
         c.archived=true; QVERIFY(!dxcampaign::watchMatches(c,e,now,4)); c.archived=false;
         c.end=now.date().addDays(-1); e.spot.time=now.addDays(-1); QVERIFY(!dxcampaign::watchMatches(c,e,now,4));
         c.end=now.date().addDays(1); e.spot.time=now.addSecs(-60);
+        StationProfile profile; profile.name="Watch station"; profile.stationCallsign="K1AAA";
+        c.stationProfileId=db.saveStationProfile(profile); QVERIFY(c.stationProfileId>0);
         QString error; QVERIFY2(dxcampaign::save(db,c,&error),qPrintable(error)); const auto saved=dxcampaign::load(db,c.id); QVERIFY(saved); QVERIFY(saved->watched);
         QSqlQuery q(db.connection()); q.prepare("SELECT value FROM app_setting WHERE key=?"); q.addBindValue("dx_campaign."+c.id); QVERIFY(q.exec()); QVERIFY(q.next());
         auto json=QJsonDocument::fromJson(q.value(0).toString().toUtf8()).object(); json.remove("watched"); json.remove("goals");

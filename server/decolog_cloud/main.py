@@ -137,6 +137,7 @@ class DocIn(BaseModel):
     kind: str
     key: str
     revision: int = 1
+    baseRevision: int | None = Field(default=None, ge=0)
     deleted: bool = False
     data: dict = Field(default_factory=dict)
 
@@ -313,6 +314,7 @@ def purge(
     if body.confirm.strip() != "DELETE":
         raise HTTPException(status_code=400, detail="Per cancellare tutto scrivi DELETE.")
 
+    sync.lock_account(db, account)
     counts = {}
     for name, model, column in (("qsos", Qso, Qso.account_id),
                                 ("history", QsoHistory, QsoHistory.account_id),
@@ -390,7 +392,7 @@ def health() -> dict:
     #   purge   — svuotare il Cloud di un nominativo (/v1/account/purge)
     #   approval— chi si registra aspetta il via libera di una persona
     #   team    — un log per piu' operatori, con gli inviti (/v1/team)
-    features = ["qso", "docs", "web", "stats", "contest", "purge", "team"]
+    features = ["qso", "docs", "web", "stats", "contest", "purge", "team", "campaign-cas-v1"]
     if settings.approval_required:
         features.append("approval")
     # Il programma guarda qui per sapere se puo' mandare le QSL da questo Cloud
@@ -404,21 +406,31 @@ def health() -> dict:
 @app.get("/v1/sync/history/{uuid}")
 def qso_history(
     uuid: str,
+    afterId: int = Query(default=0, ge=0),
+    limit: int = Query(default=0, ge=0, le=500),
     access: auth.LogAccess = Depends(auth.current_log),
     db: Session = Depends(auth.session),
 ) -> dict:
-    """Rende recuperabili le versioni perse nei conflitti, senza modificarle."""
-    rows = db.scalars(
-        select(QsoHistory)
-        .where(QsoHistory.account_id == access.log.id, QsoHistory.uuid == uuid.strip())
-        .order_by(QsoHistory.revision, QsoHistory.id)
-    ).all()
+    """Read-only conflict history. Optional paging uses a stable row ID."""
+    statement = select(QsoHistory).where(QsoHistory.account_id == access.log.id,
+                                          QsoHistory.uuid == uuid.strip())
+    paged = limit > 0 or afterId > 0
+    if paged:
+        limit = limit or 100
+        statement = statement.where(QsoHistory.id > afterId).order_by(QsoHistory.id).limit(limit + 1)
+    else:
+        # Preserve the ordering and unbounded response expected by old clients.
+        statement = statement.order_by(QsoHistory.revision, QsoHistory.id)
+    rows = db.scalars(statement).all()
+    more = paged and len(rows) > limit
+    if more:
+        rows = rows[:limit]
     return {"uuid": uuid, "history": [
-        {"revision": row.revision, "reason": row.reason,
+        {"id": row.id, "revision": row.revision, "reason": row.reason,
          "recordedAt": row.recorded_at.isoformat() if row.recorded_at else None,
-         "fields": row.fields or {}}
+         "fields": row.fields or {}, "deleted": row.deleted, "metadata": row.snapshot_meta}
         for row in rows
-    ]}
+    ], "more": more, "nextAfterId": rows[-1].id if paged and rows else afterId}
 
 
 # ── Il log dal browser ────────────────────────────────────────────────────────

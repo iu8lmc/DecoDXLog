@@ -103,10 +103,10 @@ bool QslOcrSearch::startSearch(const QString &rawCall, const QString &dateUtc, c
                     QSqlQuery q(sql);
                     QString query=QStringLiteral("SELECT id,call,qso_datetime_on,band, "
                         "CASE WHEN IFNULL(submode,'')='' OR mode='SSB' THEN mode ELSE submode END,source,uuid,revision,mode,IFNULL(submode,'') "
-                        "FROM qso WHERE call IN (SELECT value FROM json_each(?)) AND deleted=0");
+                        "FROM qso WHERE call COLLATE NOCASE IN (SELECT value FROM json_each(?)) AND deleted=0");
                     if (!dateUtc.isEmpty()) query+=QStringLiteral(" AND strftime('%Y-%m-%d',qso_datetime_on)=?");
                     if (!timeUtc.isEmpty()) query+=QStringLiteral(" AND strftime('%H:%M',qso_datetime_on)=?");
-                    query+=similar ? QStringLiteral(" ORDER BY CASE WHEN call=? THEN 0 ELSE 1 END,id DESC LIMIT 101")
+                    query+=similar ? QStringLiteral(" ORDER BY CASE WHEN call=? COLLATE NOCASE THEN 0 ELSE 1 END,id DESC LIMIT 101")
                                    : QStringLiteral(" ORDER BY id DESC LIMIT 101");
                     q.prepare(query);
                     q.addBindValue(QString::fromUtf8(QJsonDocument(QJsonArray::fromStringList(calls)).toJson(QJsonDocument::Compact)));
@@ -121,7 +121,7 @@ bool QslOcrSearch::startSearch(const QString &rawCall, const QString &dateUtc, c
                             const QString rawAt=q.value(2).toString(); const QDateTime utc=logtime::fromStoredQso(rawAt);
                             const QString at=utc.isValid() ? utc.toString(utc.time().msec()==0 ? Qt::ISODate : Qt::ISODateWithMs) : QString();
                             matches << QVariantMap{{QStringLiteral("id"), q.value(0)}, {QStringLiteral("call"), q.value(1)},
-                                                   {QStringLiteral("similar"), q.value(1).toString() != call},
+                                                   {QStringLiteral("similar"), q.value(1).toString().compare(call,Qt::CaseInsensitive) != 0},
                                                    {QStringLiteral("at"),at}, {QStringLiteral("rawAt"),rawAt}, {QStringLiteral("timeValid"),utc.isValid()}, {QStringLiteral("band"), q.value(3)},
                                                    {QStringLiteral("mode"), q.value(4)}, {QStringLiteral("source"), q.value(5)},
                                                    {QStringLiteral("uuid"), q.value(6)}, {QStringLiteral("revision"), q.value(7)},

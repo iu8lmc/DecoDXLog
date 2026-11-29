@@ -41,7 +41,7 @@ def _verify_credential(manifest, token, port, timeout):
         caps = json.loads(data)
     except (OSError, ValueError, UnicodeError) as exc:
         raise ValueError('cannot verify extension credential') from exc
-    if not isinstance(caps, dict) or caps.get('apiVersion') != 1:
+    if not isinstance(caps, dict) or type(caps.get('apiVersion')) is not int or caps.get('apiVersion') != 1:
         raise ValueError('unsupported API capabilities')
     operations = caps.get('operations')
     if (not isinstance(operations, list) or any(not isinstance(op, str) for op in operations)
@@ -139,9 +139,11 @@ def _regular(path, limit):
     path = pathlib.Path(path)
     if path.is_symlink() or not path.is_file():
         raise ValueError('expected a regular file')
-    flags = os.O_RDONLY | getattr(os, 'O_NOFOLLOW', 0)
+    flags = os.O_RDONLY | getattr(os, 'O_NOFOLLOW', 0) | getattr(os, 'O_NONBLOCK', 0)
     fd = os.open(path, flags)
     with os.fdopen(fd, 'rb') as source:
+        if not stat.S_ISREG(os.fstat(source.fileno()).st_mode):
+            raise ValueError('expected a regular file')
         data = source.read(limit + 1)
     if len(data) > limit:
         raise ValueError('extension file is too large')
@@ -160,8 +162,8 @@ def _atomic_file(path, data):
 
 def install(root, manifest_path, token='', port=None, timeout=10):
     manifest_path = pathlib.Path(manifest_path)
-    _regular(manifest_path, harness.MAX_MANIFEST)
-    manifest = harness.load_manifest(manifest_path)
+    manifest_raw = _regular(manifest_path, harness.MAX_MANIFEST)
+    manifest = harness.load_manifest(manifest_path, raw=manifest_raw)
     harness.supported_scope(manifest)
     files = {name: _regular(manifest_path.parent / name, MAX_ENTRY)
              for name in [manifest['entrypoint']] + manifest.get('dependencies', [])}
@@ -186,7 +188,7 @@ def _install_locked(base, manifest, manifest_bytes, files, token, port, timeout)
             if port is None:
                 return
             _verify_credential(manifest, token, port, timeout)
-            harness.run_extension(directory/'manifest.json', token, port, timeout)
+            harness.run_extension(directory/'manifest.json', token, port, timeout, expected_manifest=manifest, source_files=files)
             if (_regular(directory/'manifest.json', harness.MAX_MANIFEST) != manifest_bytes or
                     any(_regular(directory/name, MAX_ENTRY) != data for name, data in files.items())):
                 raise ValueError('extension changed during preflight')
@@ -235,7 +237,7 @@ def _current(root, identity):
     manifest_bytes = _regular(manifest_path, harness.MAX_MANIFEST)
     if 'manifestSha256' in pointer and hashlib.sha256(manifest_bytes).hexdigest() != pointer['manifestSha256']:
         raise ValueError('extension manifest changed')
-    manifest = harness.load_manifest(manifest_path)
+    manifest = harness.load_manifest(manifest_path, raw=manifest_bytes)
     if manifest['id'] != identity or manifest['version'] != pointer['version']:
         raise ValueError('extension identity or version changed')
     names = [manifest['entrypoint']] + manifest.get('dependencies', [])
@@ -244,7 +246,7 @@ def _current(root, identity):
     files = {name: _regular(version/name, MAX_ENTRY) for name in names}
     if sum(map(len, files.values())) > 4 * MAX_ENTRY or any(hashlib.sha256(data).hexdigest() != pointer['sha256'][name] for name, data in files.items()):
         raise ValueError('extension file changed')
-    return manifest_path, manifest
+    return manifest_path, manifest, files
 
 
 def list_installed(root):
@@ -255,7 +257,7 @@ def list_installed(root):
             if folder.name.startswith('.'):
                 continue
             try:
-                _, manifest = _current(root, folder.name)
+                _, manifest, _ = _current(root, folder.name)
                 entries.append(manifest)
             except (OSError, ValueError, TypeError, UnicodeError, RecursionError):
                 # One broken installation must not prevent the operator from
@@ -268,7 +270,7 @@ def list_installed(root):
 def run(root, identity, token, port, timeout, accept_gap=False):
     root = _root(root)
     with _operation_lock(root):
-        manifest_path, manifest = _current(root, identity)
+        manifest_path, manifest, files = _current(root, identity)
         _verify_credential(manifest, token, port, timeout)
         scope = harness.supported_scope(manifest)
         if accept_gap and scope != 'event_counts':
@@ -277,8 +279,8 @@ def run(root, identity, token, port, timeout, accept_gap=False):
             state_path = _directory(root, identity) / '.event-state.sqlite'
             if state_path.is_symlink() or (state_path.exists() and not state_path.is_file()):
                 raise ValueError('invalid extension state path')
-            return harness.run_extension(manifest_path, token, port, timeout, state_path=state_path, accept_gap=accept_gap)
-        return harness.run_extension(manifest_path, token, port, timeout)
+            return harness.run_extension(manifest_path, token, port, timeout, state_path=state_path, accept_gap=accept_gap, expected_manifest=manifest, source_files=files)
+        return harness.run_extension(manifest_path, token, port, timeout, expected_manifest=manifest, source_files=files)
 
 
 def remove(root, identity):

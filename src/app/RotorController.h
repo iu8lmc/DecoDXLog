@@ -122,6 +122,7 @@ public:
 
     // Punta a gradi. `what` e' quello che si sta puntando, per il registro.
     Q_INVOKABLE void pointTo(double azimuth, const QString& what = {});
+    bool pointToBand(double azimuth, const QString& band, const QString& what = {});
     // Punta al centro di un locatore: lo conta DecoRotor, che sa il proprio QTH.
     Q_INVOKABLE void pointLocator(const QString& locator, bool longPath = false);
     Q_INVOKABLE void stopNow(bool fast = false);
@@ -145,7 +146,7 @@ public:
 
     // Il nominativo che Decodium sta lavorando: se "segui" e' acceso e si sa da
     // che parte sta, l'antenna ci va da sola.
-    void dxBearing(const QString& call, double azimuth);
+    void dxBearing(const QString& call, double azimuth, bool allowFollow);
     QVariantMap dxTarget() const { return m_dxTarget; }
     // Punta al DX scelto adesso.
     Q_INVOKABLE void pointToDx();

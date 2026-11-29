@@ -80,6 +80,7 @@ class TestClusterView : public QObject {
 private slots:
     void initTestCase()
     {
+        qputenv("DECODXLOG_TEST_SILENT", "1");
         QVERIFY(m_settings.isValid());
         QStandardPaths::setTestModeEnabled(true);
         QCoreApplication::setOrganizationName("DecoDXLogTest");

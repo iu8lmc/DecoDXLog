@@ -26,6 +26,24 @@ private slots:
         const auto refreshed=qslplanner::build(db,{}, {"dxcc"}); QVERIFY2(refreshed.error.isEmpty(),qPrintable(refreshed.error));
         QVERIFY(refreshed.unverifiedElectronic.isEmpty()); QVERIFY(refreshed.pendingElectronic.isEmpty()); QVERIFY(refreshed.candidates.isEmpty());
     }
+    void queuedRequestedAndSentRemainDistinct()
+    {
+        LogDatabase db; QVERIFY(db.open(":memory:"));
+        const auto id=db.insertQso({{"CALL","K1ABC"},{"QSO_DATE","20261001"},{"TIME_ON","1200"},{"BAND","20m"},{"MODE","CW"},{"DXCC","291"}},"fixture").id;
+        QVERIFY(id>0);
+        QslState state; state.service="card"; state.sent="Q"; QVERIFY(db.setCardState(id,state));
+        state.service="lotw"; state.sent="R"; QVERIFY(db.setQslState(id,state));
+        state.service="eqsl"; state.sent="Y"; QVERIFY(db.setQslState(id,state));
+        auto plan=qslplanner::build(db,{}, {"dxcc"}); QVERIFY2(plan.error.isEmpty(),qPrintable(plan.error)); QCOMPARE(plan.candidates.size(),1);
+        QCOMPARE(plan.candidates.first().queuedServices,QStringList({"card"}));
+        QCOMPARE(plan.candidates.first().requestedServices,QStringList({"lotw"}));
+        QCOMPARE(plan.candidates.first().pendingServices,QStringList({"eqsl"}));
+        state.service="card"; state.sent="Q"; state.rcvd="Y"; QVERIFY(db.setCardState(id,state));
+        // Exclude card confirmation from this test's selected award evidence.
+        AwardFilter filter; filter.confirmCard=false;
+        plan=qslplanner::build(db,filter, {"dxcc"}); QVERIFY2(plan.error.isEmpty(),qPrintable(plan.error)); QCOMPARE(plan.candidates.size(),1);
+        QVERIFY(plan.candidates.first().queuedServices.isEmpty()); QVERIFY(plan.candidates.first().receivedServices.contains("card"));
+    }
     void rejectsMissingRouteProvenance()
     {
         LogDatabase db; QVERIFY(db.open(":memory:"));
@@ -74,6 +92,21 @@ private slots:
         QString error; QVERIFY(qslplanner::saveRouteCost(db,"M0ABC","B",{"12.50","EUR","estimate","",""},&error));
         QVERIFY(qslplanner::routeCost(db,"M0ABC","B"));
     }
+    void guardedRouteCostRejectsSameConnectionChanges()
+    {
+        QTemporaryDir dir; LogDatabase db; QVERIFY(db.open(dir.filePath("log.sqlite")));
+        QString error; const qslplanner::RouteCost first{"12.50","EUR","estimate","",""};
+        QVERIFY(qslplanner::saveRouteCost(db,"M0ABC","B",first,&error));
+        const auto old=qslplanner::routeCostOrigin(db); QVERIFY(old.localChanges>=0);
+        const qslplanner::RouteCost changed{"20.00","EUR","estimate","",""};
+        QVERIFY(qslplanner::saveRouteCost(db,"M0ABC","B",changed,&error));
+        QVERIFY(!qslplanner::changeRouteCostGuarded(db,old,"M0ABC","B",first,&error));
+        QCOMPARE(qslplanner::routeCost(db,"M0ABC","B")->amount,QString("20.00"));
+        const auto fresh=qslplanner::routeCostOrigin(db);
+        QVERIFY2(qslplanner::changeRouteCostGuarded(db,fresh,"M0ABC","B",first,&error),qPrintable(error));
+        QCOMPARE(qslplanner::routeCost(db,"M0ABC","B")->amount,QString("12.50"));
+    }
+
     void guardedRouteCostRejectsReplacedLogAndExternalChanges()
     {
         QTemporaryDir dir; QVERIFY(dir.isValid()); const auto path=dir.filePath("log.sqlite"), clone=dir.filePath("clone.sqlite"); LogDatabase db; QVERIFY(db.open(path));

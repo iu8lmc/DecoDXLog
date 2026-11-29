@@ -140,6 +140,7 @@ e le coste della mappa stanno nei file del servizio.
 | POST | `/v1/sync/push` | manda i QSO in coda e i documenti (profili, impostazioni) |
 | GET | `/v1/sync/pull` | prende quello che e' cambiato: QSO e documenti |
 | GET | `/v1/sync/status` | quanti QSO ci sono, a che punto e' il cursore |
+| GET | `/v1/sync/history/{uuid}` | storico conflitti QSO del log autorizzato; `limit` (1–500) e `afterId` paginano per ID |
 | GET | `/v1/health` | per il monitoraggio, e dice cosa sa fare (`features`) |
 | GET | `/v1/team` | chi scrive nel mio log, in quali scrivo io, gli inviti aperti |
 | POST | `/v1/team/invite` | un codice per entrare nel mio log (`operator` o `viewer`) |
@@ -234,3 +235,7 @@ confermati per banda, QSL, locatori sulla mappa), la finestra del browser (le tr
 cinque schede, il tema che arriva dalle impostazioni), due account che non si
 vedono fra loro, e il log condiviso (inviti, operatore e osservatore, documenti
 che restano di chi tiene il log, la pagina del browser).
+
+Campaign document uploads are reserved for clients that implement the guarded campaign protocol. A `campaign` document must include `baseRevision` (0 for an absent document), must not be a tombstone, and its key/revision must match `data.id`/`data.revision`. The server accepts a newer revision only if `baseRevision` matches the stored revision; an identical retry returns its original sequence. A mismatch returns `stale` without changing the document. This server-side contract alone does not make desktop campaign synchronization available; clients must verify server capability before sending to avoid an older server silently ignoring the precondition.
+
+The guarded campaign write protocol is advertised as the exact `campaign-cas-v1` entry in `/v1/health`'s `features` array. An absent or malformed capability must be treated as unsupported.

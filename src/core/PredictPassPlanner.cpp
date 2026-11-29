@@ -76,16 +76,16 @@ void PredictPassPlanner::receive()
         return;
     while (m_socket->hasPendingDatagrams()) {
         const qint64 size = m_socket->pendingDatagramSize();
-        if (size < 0 || size > 8192) {
-            fail(QStringLiteral("Invalid pass response size"));
-            return;
-        }
-        QByteArray raw(int(size), Qt::Uninitialized);
+        if (size < 0) { fail(QStringLiteral("Invalid pass response size")); return; }
+        // Read a bounded prefix to identify the sender before rejecting its size.
+        // readDatagram discards the remainder of an oversized UDP datagram.
+        QByteArray raw(int(qMin<qint64>(size,8193)), Qt::Uninitialized);
         QHostAddress from;
         quint16 port;
         m_socket->readDatagram(raw.data(), raw.size(), &from, &port);
         if (from != m_host || port != m_port)
             continue;
+        if (size > 8192) { fail(QStringLiteral("Invalid pass response size")); return; }
         if (m_stage != 1) {
             const auto lines = raw.trimmed().split('\n');
             if (lines.size() < 3 ||
@@ -134,8 +134,8 @@ void PredictPassPlanner::receive()
                     return;
                 }
                 // A server can return an old pass despite the requested start.
-                // Allow a pass already in progress, but never publish one that ended.
-                if (m_points.last().toMap().value(QStringLiteral("time")).toLongLong() < m_start) {
+                // Allow an ongoing pass, but not one ending at the requested instant.
+                if (m_points.last().toMap().value(QStringLiteral("time")).toLongLong() <= m_start) {
                     fail(QStringLiteral("Pass ended before the requested time"));
                     return;
                 }

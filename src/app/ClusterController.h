@@ -51,6 +51,12 @@ class ClusterController : public QObject {
     Q_PROPERTY(QVariantList statusNames READ statusNames CONSTANT)
     Q_PROPERTY(bool sendToDecodium READ sendToDecodium WRITE setSendToDecodium NOTIFY settingsChanged)
     Q_PROPERTY(QVariantMap assistantPreferences READ assistantPreferences WRITE setAssistantPreferences NOTIFY settingsChanged)
+    Q_PROPERTY(QVariantMap bandRadioRoutes READ bandRadioRoutes NOTIFY settingsChanged)
+    Q_PROPERTY(QString lastRoute READ lastRoute NOTIFY settingsChanged)
+    Q_PROPERTY(QVariantMap bandRotorRoutes READ bandRotorRoutes NOTIFY settingsChanged)
+    Q_PROPERTY(bool autoPointRotor READ autoPointRotor WRITE setAutoPointRotor NOTIFY settingsChanged)
+    Q_PROPERTY(bool routeBandChanges READ routeBandChanges WRITE setRouteBandChanges NOTIFY settingsChanged)
+    Q_PROPERTY(QString lastRotorRoute READ lastRotorRoute NOTIFY settingsChanged)
 
     Q_PROPERTY(bool voiceAvailable READ voiceAvailable CONSTANT)
     Q_PROPERTY(QString voiceBackend READ voiceBackend CONSTANT)
@@ -80,10 +86,15 @@ public:
         std::function<QString()> decodiumBand;                // banda su cui e' Decodium, se collegato
         std::function<void(bool& lotw, bool& card, bool& eqsl)> confirmations;
         std::function<void(const QString& category, const QString& text, const QString& level)> activity;
-        std::function<void(const QString& call)> lookup;
+        std::function<void(const QString& text)> testVoiceOutput;
+        std::function<void(const QString& call, const QString& band)> lookup;
         // Porta la radio sulla frequenza e sul modo dello spot. Torna false se
         // la radio non c'e': allora si prova comunque con Decodium.
         std::function<bool(double mhz, const QString& mode)> tuneRadio;
+        // Empty result means dispatched. Failure carries an operator-facing reason.
+        using RouteReply = std::function<void(const QString&)>;
+        std::function<void(int radio, double mhz, const QString& mode, RouteReply)> tuneRadioDirect;
+        std::function<bool(int rotor, double azimuth, const QString& band, const QString& call)> pointRotorDirect;
         // Mette il DX nel riquadro del QSO nuovo: nominativo, banda, modo,
         // frequenza. Da li' il callbook riempie nome, QTH e locatore.
         std::function<void(const QVariantMap& fields)> prepareQso;
@@ -106,7 +117,7 @@ public:
     // Una riga come se arrivasse da un nodo (prove e demo).
     Q_INVOKABLE void injectLine(const QString& line);
     // Silenzio per questa sessione, senza cambiare l'impostazione (schermate di prova).
-    void setMuted(bool muted) { m_muted = muted; }
+    void setMuted(bool muted);
 
     // Lo stato di un nominativo sentito in aria (Decodium, WSJT-X) rispetto al
     // log, con la stessa regola degli spot: entita' nuova, banda nuova,
@@ -193,6 +204,21 @@ public:
 
     // Spot.
     Q_INVOKABLE void tune(const QString& spotKey);
+    Q_INVOKABLE void tuneOnRadio(const QString& spotKey, int radio);
+    Q_INVOKABLE void setBandRadioRoute(const QString& band, int radio);
+    Q_INVOKABLE void setBandRotorRoute(const QString& band, int rotor);
+    Q_INVOKABLE void pointSpotRotor(const QString& spotKey, int rotor);
+    Q_INVOKABLE QVariantMap routeForSpot(const QString& spotKey) const;
+    QVariantMap bandRotorRoutes() const { return m_bandRotorRoutes; }
+    bool autoPointRotor() const { return m_autoPointRotor; }
+    void setAutoPointRotor(bool enabled);
+    QString lastRotorRoute() const { return m_lastRotorRoute; }
+    bool routeBandChanges() const { return m_routeBandChanges; }
+    void setRouteBandChanges(bool enabled);
+    // -1: no rule. 1: handled, including an asynchronous refusal.
+    int routeBandChange(double mhz, const QString& mode);
+    QVariantMap bandRadioRoutes() const { return m_bandRadioRoutes; }
+    QString lastRoute() const { return m_lastRoute; }
     Q_INVOKABLE void lookupSpot(const QString& spotKey);
     Q_INVOKABLE void clearSpots();
     // Gli spot mostrati, con la posizione, per la mappa.
@@ -243,7 +269,7 @@ signals:
     // Emitted only for newly received reports passing the effective cluster filter.
     void filteredSpotObserved(const core::EnrichedSpot& spot);
     // Lo stesso spot, con dove sta: il rotore ne prende la rotta.
-    void spotAimed(const QString& call, bool hasPosition, double lat, double lon, int azimuth);
+    void spotAimed(const QString& call, bool hasPosition, double lat, double lon, int azimuth, const QString& band);
 
 private:
     QVariantList rankVisibleSpots(const QList<core::EnrichedSpot>& spots, const QDateTime& now) const;
@@ -260,11 +286,13 @@ private:
         static AlertRule fromMap(const QVariantMap& map);
     };
 
+    void selectSpot(const core::EnrichedSpot& spot);
     void onSpot(const core::Spot& spot);
     core::EnrichedSpot enrich(const core::Spot& spot) const;
     int statusOf(const core::EnrichedSpot& e) const;
     void checkRules(const core::EnrichedSpot& e, bool isNew);
     QString announcement(const core::EnrichedSpot& e) const;
+    void speak(const core::EnrichedSpot& e);
     void sendSpotToDecodium(const core::EnrichedSpot& e, bool alert);
     void addConsole(const QString& source, const QString& line);
     core::ClusterConnection* connectionFor(const QString& id) const;
@@ -276,6 +304,14 @@ private:
     void loadLotwUsers();
 
     Context m_ctx;
+    QVariantMap m_bandRadioRoutes;
+    QString m_lastRoute;
+    QVariantMap m_bandRotorRoutes;
+    bool m_autoPointRotor{false};
+    void requestRadioRoute(int radio, double mhz, const QString& mode, const QString& spotKey = {});
+    quint64 m_routeRequest{0};
+    bool m_routeBandChanges{false};
+    QString m_lastRotorRoute;
     SpotModel m_model;
     core::LogIndex m_index;
     QThreadPool m_indexPool;

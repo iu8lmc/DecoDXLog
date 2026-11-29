@@ -498,6 +498,16 @@ void RotorController::pointTo(double azimuth, const QString& what)
     emit stateChanged();
 }
 
+bool RotorController::pointToBand(double azimuth,const QString& band,const QString& what)
+{
+    if (!m_enabled || !connected() || !std::isfinite(azimuth) || azimuth<0 || azimuth>360) return false;
+    const auto* antenna=core::rotoroffsets::forBand(m_antennas,band);
+    const double target=rotor::normalize(azimuth);
+    m_link.goTo(core::rotoroffsets::rotorAz(target,antenna ? antenna->offset : 0));
+    m_lastTarget=what.trimmed().isEmpty() ? tr("%1°").arg(qRound(target)) : tr("%1 · %2°").arg(what.trimmed()).arg(qRound(target));
+    note(tr("Rotor to %1").arg(m_lastTarget),QStringLiteral("info")); emit stateChanged(); return true;
+}
+
 void RotorController::pointLocator(const QString& locator, bool longPath)
 {
     if (!m_enabled || locator.trimmed().size() < 4)
@@ -552,7 +562,7 @@ void RotorController::reconnect()
         apply();
 }
 
-void RotorController::dxBearing(const QString& call, double azimuth)
+void RotorController::dxBearing(const QString& call, double azimuth, bool allowFollow)
 {
     if (azimuth < 0.0 || call.trimmed().isEmpty())
         return;
@@ -564,7 +574,7 @@ void RotorController::dxBearing(const QString& call, double azimuth)
         m_dxTarget = target;
         emit dxTargetChanged();
     }
-    if (!m_enabled || !m_followDx)
+    if (!allowFollow || !m_enabled || !m_followDx)
         return;
     const QString who = call.trimmed().toUpper();
     if (who.isEmpty() || who == m_followedCall)

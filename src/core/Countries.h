@@ -49,6 +49,10 @@ public:
     std::optional<DxccEntity> lookup(const QString& callsign) const;
     // Il nome dell'entità dal numero ADIF.
     QString nameFor(int dxcc) const { return m_names.value(dxcc); }
+    // Resolve a callbook country name only when it unambiguously identifies an entity.
+    int dxccForCountryName(const QString& name) const;
+    // Return a differing callbook DXCC, or zero when unknown or consistent.
+    int callbookDxccMismatch(const QString& callsign, int dxcc, const QString& country) const;
     // Una voce per entita' DXCC (senza le voci solo WAE), in ordine di numero.
     QList<DxccEntity> entities() const;
 

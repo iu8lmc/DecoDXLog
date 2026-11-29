@@ -174,21 +174,28 @@ bool clearRouteCost(LogDatabase& db, const QString& manager, const QString& chan
     if (!q.exec()) { if (error) *error=q.lastError().text(); return false; }
     if (error) error->clear(); return true;
 }
+static qint64 localChangeCount(const LogDatabase& db)
+{
+    QSqlQuery q(db.connection());
+    if (!q.exec(QStringLiteral("SELECT total_changes()")) || !q.next()) return -1;
+    bool ok=false; const qint64 count=q.value(0).toLongLong(&ok);
+    return ok && count>=0 ? count : -1;
+}
 RouteCostOrigin routeCostOrigin(const LogDatabase& db)
 {
     if (!db.isOpen() || !db.fileIdentityMatchesOpen()) return {};
-    return {db.path(),db.identity(),db.openFileIdentity(),db.openGeneration(),db.dataVersion()};
+    return {db.path(),db.identity(),db.openFileIdentity(),db.openGeneration(),db.dataVersion(),localChangeCount(db)};
 }
 bool changeRouteCostGuarded(LogDatabase& db, const RouteCostOrigin& origin, const QString& manager, const QString& channel,
                             const std::optional<RouteCost>& cost, QString* error)
 {
     const auto fail=[&](const QString& text) { if (error) *error=text; return false; };
-    if (!db.isOpen() || origin.path.isEmpty() || origin.identity.isEmpty() || origin.fileIdentity.isEmpty() || origin.dataVersion<0)
+    if (!db.isOpen() || origin.path.isEmpty() || origin.identity.isEmpty() || origin.fileIdentity.isEmpty() || origin.dataVersion<0 || origin.localChanges<0)
         return fail(QStringLiteral("The reviewed log or plan changed; reopen the cost editor."));
     QSqlDatabase sql=db.connection(); QSqlQuery begin(sql);
     if (!begin.exec(QStringLiteral("BEGIN IMMEDIATE"))) return fail(begin.lastError().text());
     if (db.path()!=origin.path || db.identity()!=origin.identity || db.openGeneration()!=origin.generation ||
-        db.openFileIdentity()!=origin.fileIdentity || !db.fileIdentityMatchesOpen() || db.dataVersion()!=origin.dataVersion) {
+        db.openFileIdentity()!=origin.fileIdentity || !db.fileIdentityMatchesOpen() || db.dataVersion()!=origin.dataVersion || localChangeCount(db)!=origin.localChanges) {
         sql.rollback(); return fail(QStringLiteral("The reviewed log or plan changed; reopen the cost editor."));
     }
     QString detail;
@@ -256,6 +263,8 @@ Plan build(const LogDatabase& db, const AwardFilter& filter, const QSet<QString>
         }
         for (const QslState& state : std::as_const(states)) {
             if (state.rcvd.compare(QLatin1String("Y"),Qt::CaseInsensitive)==0) candidate.receivedServices.append(state.service);
+            else if (state.sent.compare(QLatin1String("Q"),Qt::CaseInsensitive)==0) candidate.queuedServices.append(state.service);
+            else if (state.sent.compare(QLatin1String("R"),Qt::CaseInsensitive)==0) candidate.requestedServices.append(state.service);
             if (state.sent.compare(QLatin1String("Y"),Qt::CaseInsensitive)==0 && state.rcvd.compare(QLatin1String("Y"),Qt::CaseInsensitive)!=0) {
                 candidate.pendingServices.append(state.service);
                 candidate.pendingDetails.append(pendingSince(state,today));

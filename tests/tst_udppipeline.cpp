@@ -445,6 +445,38 @@ private slots:
             reply->deleteLater();
             return std::pair{status, json};
         };
+        {
+            const QByteArray body="<CALL:6>W8DUPH<QSO_DATE:8>20260917<TIME_ON:4>0849<BAND:3>20m<MODE:3>FT8<EOR>";
+            QTcpSocket socket; socket.connectToHost(QHostAddress::LocalHost,m_apiPort); QVERIFY(socket.waitForConnected(3000));
+            socket.write("POST /api/v1/qso HTTP/1.1\r\nHost: localhost\r\nX-DecoDXLog-Token: 0123456789abcdef0123456789abcdef\r\nIdempotency-Key: one\r\nidempotency-key: two\r\nContent-Length: " + QByteArray::number(body.size()) + "\r\n\r\n" + body);
+            socket.flush(); QTRY_VERIFY_WITH_TIMEOUT(socket.bytesAvailable()>0 || socket.waitForReadyRead(100),3000);
+            const QByteArray reply=socket.readAll(); QVERIFY2(reply.startsWith("HTTP/1.1 400"),reply.constData());
+            QCOMPARE(countCall(QStringLiteral("W8DUPH")),0);
+        }
+        for (const QByteArray context : {QByteArray("Content-Type: text/plain\r\nContent-Type: application/json\r\n"),
+                                         QByteArray("X-App: first\r\nX-App: second\r\n")}) {
+            const QByteArray body="<CALL:6>W8DUPH<QSO_DATE:8>20260917<TIME_ON:4>0849<BAND:3>20m<MODE:3>FT8<EOR>";
+            QTcpSocket socket; socket.connectToHost(QHostAddress::LocalHost,m_apiPort); QVERIFY(socket.waitForConnected(3000));
+            socket.write("POST /api/v1/qso HTTP/1.1\r\nHost: localhost\r\nX-DecoDXLog-Token: 0123456789abcdef0123456789abcdef\r\n" + context +
+                "Idempotency-Key: context-check\r\nContent-Length: " + QByteArray::number(body.size()) + "\r\n\r\n" + body);
+            socket.flush(); QTRY_VERIFY_WITH_TIMEOUT(socket.bytesAvailable()>0 || socket.waitForReadyRead(100),3000);
+            const auto reply=socket.readAll(); QVERIFY2(reply.startsWith("HTTP/1.1 400"),reply.constData());
+            QCOMPARE(countCall(QStringLiteral("W8DUPH")),0);
+        }
+        // Ill-formed UTF-8 byte sequences must not collapse into the same key.
+        const QByteArray malformedBody="<CALL:6>W8UTFX<QSO_DATE:8>20260917<TIME_ON:4>0850<BAND:3>20m<MODE:3>FT8<EOR>";
+        for (const QByteArray key : {QByteArray(1,char(0x80)),QByteArray(1,char(0x81))}) {
+            QCOMPARE(request("POST",QStringLiteral("/api/v1/qso"),malformedBody,key).first,400);
+            QCOMPARE(request("GET",QStringLiteral("/api/v1/idempotency"),{},key).first,400);
+        }
+        QCOMPARE(countCall(QStringLiteral("W8UTFX")),0);
+        const QByteArray validUtf8Key=QByteArray::fromHex("6b6579c3a9");
+        const auto utfFirst=request("POST",QStringLiteral("/api/v1/qso"),malformedBody,validUtf8Key);
+        QCOMPARE(utfFirst.first,201);
+        const auto utfRetry=request("POST",QStringLiteral("/api/v1/qso"),malformedBody,validUtf8Key);
+        QCOMPARE(utfRetry.first,201); QCOMPARE(utfRetry.second,utfFirst.second);
+        QCOMPARE(request("GET",QStringLiteral("/api/v1/idempotency"),{},validUtf8Key).first,200);
+        QCOMPARE(countCall(QStringLiteral("W8UTFX")),1);
         // Un QSO scritto da un altro programma.
         const auto [posted, result] = request("POST", QStringLiteral("/api/v1/qso"),
                                               "<CALL:5>VK2AB<QSO_DATE:8>20260917<TIME_ON:4>0900<BAND:3>20m"
@@ -498,12 +530,34 @@ private slots:
         QCOMPARE(inspected.first,200);
         QCOMPARE(inspected.second.value("state").toString(),QStringLiteral("completed"));
         QCOMPARE(inspected.second.value("responseStatus").toInt(),201);
+        QCOMPARE(inspected.second.value("postCommitDispatchPending").toBool(true),false);
+        QCOMPARE(inspected.second.value("postCommitQsoCount").toInt(-1),0);
         QVERIFY(!inspected.second.contains("requestBody")); QVERIFY(!inspected.second.contains("responseBody"));
         QCOMPARE(request("GET",QStringLiteral("/api/v1/idempotency"),{},"not-found").first,404);
         QCOMPARE(request("POST", QStringLiteral("/api/v1/qso"),
                          "<CALL:5>W8DIFF<QSO_DATE:8>20260917<TIME_ON:4>0911<BAND:3>20m<MODE:3>FT8<EOR>",
                          "retry-1").first, 409);
-        // Simulate a journal write failure after a successful QSO insert.
+        // A failed post-commit marker must roll back the contact and reservation too.
+        {
+            QSqlDatabase db = QSqlDatabase::addDatabase(QStringLiteral("QSQLITE"), QStringLiteral("marker-fault"));
+            db.setDatabaseName(m_db); QVERIFY(db.open()); QSqlQuery q(db);
+            QVERIFY(q.exec(QStringLiteral("CREATE TRIGGER marker_fault BEFORE INSERT ON api_postcommit_pending BEGIN SELECT RAISE(FAIL, 'injected fault'); END")));
+        }
+        QSqlDatabase::removeDatabase(QStringLiteral("marker-fault"));
+        const QByteArray markerBody="<CALL:6>W8MARK<QSO_DATE:8>20260917<TIME_ON:4>0923<BAND:3>20m<MODE:2>CW<EOR>";
+        const auto failedMarker=request("POST",QStringLiteral("/api/v1/qso"),markerBody,"marker-fault");
+        QCOMPARE(failedMarker.first,503); QVERIFY(failedMarker.second.value("retrySafe").toBool());
+        QCOMPARE(countCall(QStringLiteral("W8MARK")),0);
+        QCOMPARE(request("GET",QStringLiteral("/api/v1/idempotency"),{},"marker-fault").first,404);
+        {
+            QSqlDatabase db = QSqlDatabase::addDatabase(QStringLiteral("QSQLITE"), QStringLiteral("marker-fault"));
+            db.setDatabaseName(m_db); QVERIFY(db.open()); QSqlQuery q(db);
+            QVERIFY(q.exec(QStringLiteral("DROP TRIGGER marker_fault")));
+        }
+        QSqlDatabase::removeDatabase(QStringLiteral("marker-fault"));
+        QCOMPARE(request("POST",QStringLiteral("/api/v1/qso"),markerBody,"marker-fault").first,201);
+        QCOMPARE(countCall(QStringLiteral("W8MARK")),1);
+        // Inactive-session atomic path rolls back QSO and journal on a finish failure.
         {
             QSqlDatabase db = QSqlDatabase::addDatabase(QStringLiteral("QSQLITE"), QStringLiteral("fault"));
             db.setDatabaseName(m_db);
@@ -513,17 +567,40 @@ private slots:
         }
         QSqlDatabase::removeDatabase(QStringLiteral("fault"));
         const QByteArray faultBody = "<CALL:5>W8ERR<QSO_DATE:8>20260917<TIME_ON:4>0920<BAND:3>20m<MODE:3>FT8<EOR>";
-        const auto failedJournal = request("POST", QStringLiteral("/api/v1/qso"), faultBody, "fault-1");
+        const auto failedJournal = request("POST", QStringLiteral("/api/v1/qso"), faultBody, "atomic-fault");
         QCOMPARE(failedJournal.first, 503);
-        QVERIFY(failedJournal.second.value(QStringLiteral("error")).toString().contains(QStringLiteral("may have been saved")));
-        QCOMPARE(failedJournal.second.value(QStringLiteral("results")).toArray().at(0).toObject().value(QStringLiteral("status")).toString(), QStringLiteral("logged"));
-        QCOMPARE(countCall(QStringLiteral("W8ERR")), 1);
+        QVERIFY(failedJournal.second.value(QStringLiteral("error")).toString().contains(QStringLiteral("rolled back")));
+        QVERIFY(failedJournal.second.value(QStringLiteral("retrySafe")).toBool());
+        QCOMPARE(countCall(QStringLiteral("W8ERR")), 0);
+        QCOMPARE(request("GET",QStringLiteral("/api/v1/idempotency"),{},"atomic-fault").first,404);
+        const QByteArray multiBody="<CALL:5>W8MUA<QSO_DATE:8>20260917<TIME_ON:4>0921<BAND:3>20m<MODE:2>CW<EOR>"
+                                   "<CALL:5>W8MUB<QSO_DATE:8>20260917<TIME_ON:4>0922<BAND:3>20m<MODE:2>CW<EOR>";
+        const auto multiFailed=request("POST",QStringLiteral("/api/v1/qso"),multiBody,"atomic-multi");
+        QCOMPARE(multiFailed.first,503); QVERIFY(multiFailed.second.value("retrySafe").toBool());
+        QCOMPARE(countCall(QStringLiteral("W8MUA")),0); QCOMPARE(countCall(QStringLiteral("W8MUB")),0);
+        QCOMPARE(request("GET",QStringLiteral("/api/v1/idempotency"),{},"atomic-multi").first,404);
+        QTest::qWait(150);
+        QVERIFY2(!m_output.contains("W8MUA") && !m_output.contains("W8MUB") && !m_output.contains("W8ERR"),m_output.constData());
         {
             QSqlDatabase db = QSqlDatabase::addDatabase(QStringLiteral("QSQLITE"), QStringLiteral("fault"));
             db.setDatabaseName(m_db); QVERIFY(db.open()); QSqlQuery q(db);
             QVERIFY(q.exec(QStringLiteral("DROP TRIGGER api_fault")));
         }
         QSqlDatabase::removeDatabase(QStringLiteral("fault"));
+        const auto multiRetry=request("POST",QStringLiteral("/api/v1/qso"),multiBody,"atomic-multi");
+        QCOMPARE(multiRetry.first,201); QCOMPARE(multiRetry.second.value("results").toArray().size(),2);
+        QCOMPARE(countCall(QStringLiteral("W8MUA")),1); QCOMPARE(countCall(QStringLiteral("W8MUB")),1);
+        QCOMPARE(request("POST",QStringLiteral("/api/v1/qso"),multiBody,"atomic-multi").second,multiRetry.second);
+        QCOMPARE(countCall(QStringLiteral("W8MUA")),1); QCOMPARE(countCall(QStringLiteral("W8MUB")),1);
+        const auto afterAtomicRollback=request("POST",QStringLiteral("/api/v1/qso"),faultBody,"atomic-fault");
+        QCOMPARE(afterAtomicRollback.first,201); QCOMPARE(countCall(QStringLiteral("W8ERR")),1);
+        QCOMPARE(request("POST",QStringLiteral("/api/v1/qso"),faultBody,"atomic-fault").second,afterAtomicRollback.second);
+        // Preserve recovery coverage for reservations left unresolved by older versions.
+        {
+            LogDatabase legacy; QVERIFY(legacy.open(m_db));
+            const ApiIdempotencyRecord pending{faultBody,0,"application/json","legacy-owner",{},QByteArray("adif"),QByteArray("tester")};
+            QVERIFY(legacy.claimApiIdempotency("fault-1",pending));
+        }
         m_app.terminate(); QVERIFY(m_app.waitForFinished(10000)); m_output.clear();
         m_app.start(QStringLiteral(DECODXLOG_APP),
                     {QStringLiteral("--settings"), m_dir.path(), QStringLiteral("--db"), m_db,

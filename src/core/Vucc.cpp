@@ -10,6 +10,7 @@
 #include <QSqlError>
 #include <QSqlQuery>
 #include <algorithm>
+#include <utility>
 
 namespace decolog::core::vucc {
 
@@ -22,6 +23,29 @@ bool validLocator(const QString& grid)
     return value.size() >= 4 && maidenhead::toLatLon(value).has_value();
 }
 
+std::optional<double> adifCoordinate(const QString& text, bool latitude)
+{
+    static const QRegularExpression pattern(QStringLiteral("^([NSEW])(\\d{3}) (\\d{2}\\.\\d{3})$"));
+    const auto match=pattern.match(norm(text)); if (!match.hasMatch()) return {};
+    const QChar direction=match.captured(1).at(0);
+    if (latitude ? (direction!=QLatin1Char('N') && direction!=QLatin1Char('S'))
+                 : (direction!=QLatin1Char('E') && direction!=QLatin1Char('W'))) return {};
+    const int degrees=match.captured(2).toInt(), maximum=latitude ? 90 : 180;
+    const double minutes=match.captured(3).toDouble();
+    if (degrees>maximum || minutes>=60 || (degrees==maximum && minutes>0)) return {};
+    const double magnitude=degrees+minutes/60.0;
+    return (direction==QLatin1Char('S') || direction==QLatin1Char('W')) ? -magnitude : magnitude;
+}
+// Conservative enclosing path radius for a locator: using 112 km per
+// degree for both latitude and longitude overestimates its WGS84 extent.
+double locatorRadiusKm(const QString& locator)
+{
+    const int n=norm(locator).size();
+    if (n==4) return 112.0*1.5;
+    if (n==6) return 112.0*1.5/24.0;
+    if (n==8) return 112.0*1.5/240.0;
+    return -1.0;
+}
 QStringList boundaryGrids(const QString& text, const QString& primary)
 {
     const QStringList values = norm(text).split(QLatin1Char(','), Qt::KeepEmptyParts);
@@ -134,16 +158,19 @@ bool Result::isValid(QString* error) const
     return true;
 }
 
-Result select(const QList<Entry>& entries, const Rules& rules)
+Result select(const QList<Entry>& entries, const Rules& rules, const QMap<QString,qint64>& preferred, const QMap<QString,int>& offsets)
 {
     Result result;
     result.rules = rules;
+    result.alternativeOffsets = offsets;
     QString error;
     if (!result.isValid(&error)) {
         result.exclusions << error;
         return result;
     }
+    const QDateTime evaluatedAt = QDateTime::currentDateTimeUtc();
     QSet<QString> grids;
+    QMap<QString,qsizetype> selectedIndex;
     QList<Entry> sorted = entries;
     std::stable_sort(sorted.begin(), sorted.end(), [](const Entry& a, const Entry& b) {
         return a.qsoId < b.qsoId;
@@ -165,6 +192,9 @@ Result select(const QList<Entry>& entries, const Rules& rules)
         if (!timestamp.isValid() || timestamp.timeSpec()==Qt::LocalTime) {
             result.exclusions << QStringLiteral("QSO %1: valid UTC timestamp required").arg(entry.qsoId); continue;
         }
+        if (timestamp.toUTC() > evaluatedAt) {
+            result.exclusions << QStringLiteral("QSO %1: timestamp is in the future; review clock and date").arg(entry.qsoId); continue;
+        }
         if (timestamp.toUTC().date()<QDate(1983,1,1)) {
             result.exclusions << QStringLiteral("QSO %1: before 1983-01-01 UTC").arg(entry.qsoId); continue;
         }
@@ -173,6 +203,14 @@ Result select(const QList<Entry>& entries, const Rules& rules)
             result.exclusions << QStringLiteral("QSO %1: inconsistent satellite metadata; review propagation mode").arg(entry.qsoId); continue;
         }
         const bool viaSatellite=propagation==QLatin1String("SAT");
+        // ADIF RPT includes repeaters/transponders, but does not establish
+        // whether a particular device is active. Internet-assisted paths also
+        // cannot be treated as ordinary direct radio contacts without review.
+        static const QSet<QString> assisted{QStringLiteral("RPT"),QStringLiteral("ECH"),QStringLiteral("IRL"),QStringLiteral("INTERNET")};
+        if (!viaSatellite && assisted.contains(propagation)) {
+            result.exclusions << QStringLiteral("QSO %1: repeater or network-assisted propagation %2 needs review").arg(entry.qsoId).arg(propagation);
+            continue;
+        }
         if ((rules.scope==QLatin1String("satellite")) != viaSatellite) {
             result.exclusions << QStringLiteral("QSO %1: propagation scope mismatch").arg(entry.qsoId); continue;
         }
@@ -208,10 +246,6 @@ Result select(const QList<Entry>& entries, const Rules& rules)
             continue;
         }
         for (const QString& grid : candidates) {
-            if (grids.contains(grid)) {
-                result.exclusions << QStringLiteral("QSO %1: GRID4 %2 already selected").arg(entry.qsoId).arg(grid);
-                continue;
-            }
             Entry credited = entry;
             credited.grid = grid;
             QJsonArray compared;
@@ -230,9 +264,69 @@ Result select(const QList<Entry>& entries, const Rules& rules)
             credited.evidence=accepted.join(QLatin1Char(',')); credited.otherEvidence=other.join(QLatin1Char(','));
             credited.classification=viaSatellite ? (satelliteName.isEmpty() ? QStringLiteral("satellite-name-missing") : QStringLiteral("satellite"))
                 : propagation.isEmpty() ? QStringLiteral("terrestrial-unreported") : QStringLiteral("terrestrial");
+            if (grids.contains(grid)) {
+                const int index=result.alternativeCounts[grid]++;
+                auto& alternatives=result.alternatives[grid];
+                const bool replace=preferred.value(grid,0)==entry.qsoId;
+                const Entry& omitted=replace ? result.eligible[selectedIndex.value(grid)] : credited;
+                if (index>=qMax(0,offsets.value(grid,0)) && alternatives.size()<10)
+                    alternatives.append({omitted.qsoId,omitted.qsoUuid,omitted.qsoRevision,omitted.qsoUtc,omitted.evidence,omitted.call});
+                result.exclusions << QStringLiteral("QSO %1: GRID4 %2 already selected").arg(omitted.qsoId).arg(grid);
+                if (replace) result.eligible[selectedIndex.value(grid)]=credited;
+                continue;
+            }
+            selectedIndex.insert(grid,result.eligible.size());
             result.eligible << credited;
             grids.insert(grid);
         }
+    }
+    // Compare unique reported locator areas, not assumed exact positions.
+    // Bound quadratic work and report explicitly when the screen is partial.
+    const bool vhf=rules.scope==QLatin1String("satellite") || QSet<QString>{QStringLiteral("6M"),QStringLiteral("2M"),QStringLiteral("1.25M"),QStringLiteral("70CM"),QStringLiteral("33CM"),QStringLiteral("23CM")}.contains(norm(rules.band));
+    result.siteDistanceLimitKm=vhf ? 200.0 : 0.3;
+    struct Site { QString grid; qint64 qsoId; maidenhead::LatLon center; double radius; };
+    constexpr int maxSiteLocators=500;
+    QList<Site> sites; QSet<qint64> inspected; QSet<QString> uniqueLocators;
+    for (const auto& entry : std::as_const(result.eligible)) {
+        if (inspected.contains(entry.qsoId)) continue;
+        inspected.insert(entry.qsoId);
+        QString own=norm(entry.myGrid);
+        if (own.isEmpty() && !entry.myGrids.trimmed().isEmpty()) own=norm(entry.myGrids.split(QLatin1Char(',')).first());
+        auto center=maidenhead::toLatLon(own); double radius=locatorRadiusKm(own);
+        QString siteKey=own, label=own;
+        const bool hasCoordinates=!entry.myLat.trimmed().isEmpty() || !entry.myLon.trimmed().isEmpty();
+        if (hasCoordinates) {
+            const auto lat=adifCoordinate(entry.myLat,true), lon=adifCoordinate(entry.myLon,false);
+            bool compatible=lat && lon;
+            if (compatible && !own.isEmpty()) {
+                const QString coordinateGrid=maidenhead::fromLatLon(*lat,*lon,own.size());
+                compatible=coordinateGrid==own;
+            }
+            if (compatible) {
+                center=maidenhead::LatLon{*lat,*lon};
+                // ADIF precision is thousandths of a minute. Use 10 m per
+                // point only as an explicit assumption, not proof of accuracy.
+                radius=0.01; siteKey=QStringLiteral("coord:")+norm(entry.myLat)+QLatin1Char('|')+norm(entry.myLon);
+                label=QStringLiteral("%1 %2").arg(norm(entry.myLat),norm(entry.myLon));
+            } else ++result.siteCoordinateProblemCount;
+        }
+        if (!center || radius<0) { ++result.siteMissingCount; continue; }
+        if (uniqueLocators.contains(siteKey)) continue;
+        uniqueLocators.insert(siteKey);
+        if (sites.size()<maxSiteLocators) sites.append({label,entry.qsoId,*center,radius});
+    }
+    result.siteUniqueLocators=uniqueLocators.size(); result.siteComparedLocators=sites.size();
+    result.siteScreenTruncated=result.siteUniqueLocators>result.siteComparedLocators;
+    if (!sites.isEmpty()) { result.siteAnchorGrid=sites.first().grid; result.siteAnchorQsoId=sites.first().qsoId; }
+    for (qsizetype i=0;i<sites.size();++i) for (qsizetype j=i+1;j<sites.size();++j) {
+        const auto& a=sites[i]; const auto& b=sites[j];
+        // Conservative spherical lower bound and enclosing cell radii.
+        const double lower=qMax(0.0,maidenhead::distanceKm(a.center,b.center)*0.99-a.radius-b.radius);
+        if (lower<=result.siteDistanceLimitKm) continue;
+        ++result.siteDistantCount;
+        if (result.siteDistanceWarnings.size()<10)
+            result.siteDistanceWarnings << QStringLiteral("QSO %1 (%2) and QSO %3 (%4): conservative lower bound %5 km exceeds %6 km; review sites")
+                .arg(a.qsoId).arg(a.grid).arg(b.qsoId).arg(b.grid).arg(lower,0,'f',1).arg(result.siteDistanceLimitKm,0,'f',1);
     }
     return result;
 }
@@ -254,7 +348,7 @@ QList<Entry> loadEntries(const LogDatabase& db, QString* error)
             "WHERE o.id IN (SELECT id FROM lotw_grid_observation WHERE qso_id=q.id UNION "
             "SELECT observation_id FROM lotw_grid_observation_link WHERE qso_id=q.id) ORDER BY o.id DESC LIMIT 3)), "
             "(SELECT COUNT(*) FROM lotw_grid_observation o WHERE o.id IN (SELECT id FROM lotw_grid_observation WHERE qso_id=q.id UNION "
-            "SELECT observation_id FROM lotw_grid_observation_link WHERE qso_id=q.id)), q.uuid, q.revision "
+            "SELECT observation_id FROM lotw_grid_observation_link WHERE qso_id=q.id)), q.uuid, q.revision, q.call "
             "FROM qso q LEFT JOIN station_profile p ON p.id = q.station_profile_id "
             "WHERE q.deleted = 0 AND (IFNULL(q.gridsquare, '') <> '' OR EXISTS(SELECT 1 FROM json_each("
             "CASE WHEN json_valid(q.adif_extra) THEN q.adif_extra ELSE '{}' END) "
@@ -284,7 +378,7 @@ QList<Entry> loadEntries(const LogDatabase& db, QString* error)
         const auto observations=QJsonDocument::fromJson(query.value(12).toByteArray());
         if (!observations.isArray()) { if (error) *error=QStringLiteral("Cannot read LoTW grid observations"); return {}; }
         entry.lotwGridObservations=observations.array(); entry.lotwGridObservationCount=query.value(13).toInt();
-        entry.qsoUuid=query.value(14).toString(); entry.qsoRevision=query.value(15).toInt();
+        entry.qsoUuid=query.value(14).toString(); entry.qsoRevision=query.value(15).toInt(); entry.call=query.value(16).toString();
         const QByteArray extra = query.value(7).toByteArray();
         if (!extra.isEmpty()) {
             QJsonParseError parseError;
@@ -309,7 +403,7 @@ QList<Entry> loadEntries(const LogDatabase& db, QString* error)
             if (!grid.isUndefined()) entry.grid=grid.toString();
             entry.myGrids = myGrids.toString();
             entry.myGrid = myGrid.toString();
-            for (const auto* name : {"BAND", "PROP_MODE", "SAT_NAME", "BAND_RX", "QSO_DATE", "TIME_ON"}) {
+            for (const auto* name : {"BAND", "PROP_MODE", "SAT_NAME", "BAND_RX", "QSO_DATE", "TIME_ON", "CALL", "MY_LAT", "MY_LON"}) {
                 const auto value=object.value(QLatin1String(name));
                 if (!value.isUndefined() && !value.isString()) {
                     if (error) *error=QStringLiteral("QSO %1: invalid VUCC field type").arg(entry.qsoId);
@@ -319,7 +413,8 @@ QList<Entry> loadEntries(const LogDatabase& db, QString* error)
             const auto overrideValue=[&object](const char* name,QString& value) {
                 const auto v=object.value(QLatin1String(name)); if (!v.isUndefined()) value=v.toString();
             };
-            overrideValue("BAND",entry.band); overrideValue("PROP_MODE",entry.propMode);
+            overrideValue("MY_LAT",entry.myLat); overrideValue("MY_LON",entry.myLon);
+            overrideValue("CALL",entry.call); overrideValue("BAND",entry.band); overrideValue("PROP_MODE",entry.propMode);
             overrideValue("SAT_NAME",entry.satName); overrideValue("BAND_RX",entry.rxBand);
             if (object.contains(QStringLiteral("QSO_DATE")) || object.contains(QStringLiteral("TIME_ON"))) {
                 const auto original=logtime::fromStoredQso(entry.qsoUtc);
@@ -341,8 +436,13 @@ QJsonDocument Result::toJson() const
 {
     QJsonArray rows;
     for (const Entry& entry : eligible) {
-        rows.append(QJsonObject{{QStringLiteral("qsoId"), static_cast<double>(entry.qsoId)},
-                                {QStringLiteral("qsoUuid"),entry.qsoUuid}, {QStringLiteral("qsoRevision"),entry.qsoRevision},
+        QJsonArray choices;
+        for (const auto& alternative : alternatives.value(entry.grid))
+            choices.append(QJsonObject{{QStringLiteral("qsoId"),static_cast<double>(alternative.qsoId)},
+                {QStringLiteral("qsoUuid"),alternative.qsoUuid},{QStringLiteral("qsoRevision"),alternative.qsoRevision},
+                {QStringLiteral("qsoUtc"),alternative.qsoUtc},{QStringLiteral("evidence"),alternative.evidence},{QStringLiteral("call"),alternative.call}});
+        rows.append(QJsonObject{{QStringLiteral("alternatives"),choices},{QStringLiteral("alternativeCount"),alternativeCounts.value(entry.grid)},{QStringLiteral("alternativeOffset"),alternativeOffsets.value(entry.grid)},{QStringLiteral("qsoId"), static_cast<double>(entry.qsoId)},
+                                {QStringLiteral("qsoUuid"),entry.qsoUuid}, {QStringLiteral("qsoRevision"),entry.qsoRevision}, {QStringLiteral("call"),entry.call},
                                 {QStringLiteral("grid4"), entry.grid},
                                 {QStringLiteral("gridEvidence"), QStringLiteral("local-qso-unverified")},
                                 {QStringLiteral("lotwGridObservations"), entry.lotwGridObservations},
@@ -353,6 +453,7 @@ QJsonDocument Result::toJson() const
                                 {QStringLiteral("reportedVuccGrids"), entry.grids},
                                 {QStringLiteral("reportedMyVuccGrids"), entry.myGrids},
                                 {QStringLiteral("reportedMyGrid"), entry.myGrid},
+                                {QStringLiteral("reportedMyLat"),entry.myLat},{QStringLiteral("reportedMyLon"),entry.myLon},
                                 {QStringLiteral("evidence"), entry.evidence},
                                 {QStringLiteral("otherEvidence"), entry.otherEvidence},
                                 {QStringLiteral("propMode"),entry.propMode},{QStringLiteral("satName"),entry.satName},
@@ -362,6 +463,12 @@ QJsonDocument Result::toJson() const
     for (const auto& value : this->exclusions) exclusions.append(value);
     return QJsonDocument(QJsonObject{{QStringLiteral("format"), QStringLiteral("decodxlog-vucc-1")},
                                      {QStringLiteral("officialRulesVerified"), officialRulesVerified},
+                                     {QStringLiteral("siteDistanceLimitKm"),siteDistanceLimitKm},
+                                     {QStringLiteral("siteAnchorGrid"),siteAnchorGrid},{QStringLiteral("siteAnchorQsoId"),static_cast<double>(siteAnchorQsoId)},
+                                     {QStringLiteral("siteMissingCount"),siteMissingCount},{QStringLiteral("siteCoordinateProblemCount"),siteCoordinateProblemCount},{QStringLiteral("siteDistantCount"),siteDistantCount},
+                                     {QStringLiteral("siteUniqueLocators"),siteUniqueLocators},{QStringLiteral("siteComparedLocators"),siteComparedLocators},
+                                     {QStringLiteral("siteScreenTruncated"),siteScreenTruncated},
+                                     {QStringLiteral("siteDistanceWarnings"),QJsonArray::fromStringList(siteDistanceWarnings)},
                                      {QStringLiteral("account"), rules.account},
                                      {QStringLiteral("site"), rules.site},
                                      {QStringLiteral("band"), rules.band},

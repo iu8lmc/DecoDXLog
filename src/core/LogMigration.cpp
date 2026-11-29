@@ -8,6 +8,7 @@
 #include <QFile>
 #include <QFileInfo>
 #include <QHash>
+#include <QRegularExpression>
 #include <QSqlDatabase>
 #include <QSqlError>
 #include <QSqlQuery>
@@ -196,6 +197,8 @@ QString timeToAdif(const QString& text)
 QList<AdifRecord> readCsv(const QByteArray& data, QString* error)
 {
     QList<AdifRecord> out;
+    if (error)
+        error->clear();
     QString text = QString::fromUtf8(data);
     if (text.contains(QChar::ReplacementCharacter))
         text = QString::fromLatin1(data);
@@ -238,13 +241,112 @@ QList<AdifRecord> readCsv(const QByteArray& data, QString* error)
         if (lines.at(l).trimmed().isEmpty())
             continue;
         const QStringList cells = splitCsv(lines.at(l), sep);
+        // Offset-bearing date/time must be converted as one instant.
+        QString zonedDateTime, dateValue, timeValue, endDateValue, endTimeValue;
+        int dateColumns = 0, timeColumns = 0, endDateColumns = 0, endTimeColumns = 0;
+        bool endTime = false, separateZoned = false;
+        static const QRegularExpression zoneSuffix(QStringLiteral("(?:Z|[+-].*)$"), QRegularExpression::CaseInsensitiveOption);
+        static const QRegularExpression numericOffset(QStringLiteral("[+-]"));
+        const auto hasTimeOffset = [&](const QString& value) {
+            const qsizetype separator = qMax(value.lastIndexOf(QLatin1Char('T')), value.lastIndexOf(QLatin1Char(' ')));
+            return numericOffset.match(separator >= 0 ? value.mid(separator + 1) : value).hasMatch();
+        };
+        static const QRegularExpression separateIsoTime(QStringLiteral("^\\d{2}:\\d{2}(?::\\d{2}(?:\\.\\d+)?)?(?:[+-]\\d{2}:\\d{2}|Z)$"), QRegularExpression::CaseInsensitiveOption);
+        const auto hasExplicitTimeZone = [&](const QString& value) {
+            return hasTimeOffset(value) || (value.contains(QLatin1Char(':')) && value.endsWith(QLatin1Char('Z'), Qt::CaseInsensitive));
+        };
+        for (qsizetype i = 0; i < cells.size() && i < fields.size(); ++i) {
+            const QString value = cells.at(i).trimmed();
+            if (value.isEmpty()) continue;
+            const QString field = fields.at(i);
+            if (field == QLatin1String("TIME_ON")) { ++timeColumns; timeValue = value; }
+            if (field == QLatin1String("TIME_OFF")) { endTime = true; ++endTimeColumns; endTimeValue = value; }
+            if (field == QLatin1String("QSO_DATE_OFF")) { endTime = true; ++endDateColumns; endDateValue = value; }
+            if (field == QLatin1String("QSO_DATE")) {
+                ++dateColumns; dateValue = value;
+                if (value.size() > 10 && zoneSuffix.match(value.mid(10)).hasMatch()) zonedDateTime = value;
+            }
+        }
+        QDateTime endInstant;
+        QString originalEnd;
+        if (endTime && (hasExplicitTimeZone(endTimeValue) || !zonedDateTime.isEmpty() || hasExplicitTimeZone(timeValue))) {
+            QDate endDate;
+            for (const char* format : {"yyyy-MM-dd", "yyyyMMdd", "dd/MM/yyyy", "dd.MM.yyyy", "dd-MM-yyyy", "yyyy/MM/dd"}) {
+                endDate = QDate::fromString(endDateValue, QLatin1String(format));
+                if (endDate.isValid()) break;
+            }
+            if (endDateColumns != 1 || endTimeColumns != 1 || !endDate.isValid() || !separateIsoTime.match(endTimeValue).hasMatch()) {
+                if (error) *error = QStringLiteral("row %1: offset end time requires a separate date and explicit offset").arg(l+1);
+                return {};
+            }
+            QString isoEndTime = endTimeValue;
+            if (isoEndTime.endsWith(QLatin1Char('z'))) isoEndTime[isoEndTime.size()-1] = QLatin1Char('Z');
+            endInstant = QDateTime::fromString(endDate.toString(Qt::ISODate) + QLatin1Char('T') + isoEndTime, Qt::ISODateWithMs);
+            if (!endInstant.isValid() || endInstant.timeSpec() == Qt::LocalTime) {
+                if (error) *error = QStringLiteral("row %1: invalid end timestamp or offset").arg(l+1);
+                return {};
+            }
+            endInstant = endInstant.toUTC();
+            originalEnd = endDateValue + QLatin1Char(' ') + endTimeValue;
+        }
+        const bool separateOffset = hasExplicitTimeZone(timeValue);
+        if (separateOffset) {
+            if (!separateIsoTime.match(timeValue).hasMatch() || dateColumns != 1 || timeColumns != 1 || (endTime && !endInstant.isValid()) || !zonedDateTime.isEmpty()) {
+                if (error) *error = QStringLiteral("row %1: unsupported or ambiguous separate timestamp and offset").arg(l+1);
+                return {};
+            }
+            QDate date;
+            for (const char* format : {"yyyy-MM-dd", "yyyyMMdd", "dd/MM/yyyy", "dd.MM.yyyy", "dd-MM-yyyy", "yyyy/MM/dd"}) {
+                date = QDate::fromString(dateValue, QLatin1String(format));
+                if (date.isValid()) break;
+            }
+            if (!date.isValid()) {
+                if (error) *error = QStringLiteral("row %1: separate offset time requires one valid date").arg(l+1);
+                return {};
+            }
+            zonedDateTime = dateValue + QLatin1Char(' ') + timeValue;
+            separateZoned = true;
+        }
+        QDateTime instant;
+        if (!zonedDateTime.isEmpty()) {
+            if ((!separateZoned && timeColumns != 0) || (endTime && !endInstant.isValid()) || dateColumns != 1) {
+                if (error) *error = QStringLiteral("row %1: offset timestamp conflicts with separate date or time, or an end time requiring conversion").arg(l+1);
+                return {};
+            }
+            QString iso = zonedDateTime;
+            if (separateZoned) {
+                QDate date;
+                for (const char* format : {"yyyy-MM-dd", "yyyyMMdd", "dd/MM/yyyy", "dd.MM.yyyy", "dd-MM-yyyy", "yyyy/MM/dd"}) {
+                    date = QDate::fromString(dateValue, QLatin1String(format));
+                    if (date.isValid()) break;
+                }
+                iso = date.toString(Qt::ISODate) + QLatin1Char('T') + timeValue;
+            } else if (iso.size() > 10 && iso[10] == QLatin1Char(' ')) iso[10] = QLatin1Char('T');
+            if (iso.endsWith(QLatin1Char('z'))) iso[iso.size()-1] = QLatin1Char('Z');
+            instant = QDateTime::fromString(iso, Qt::ISODateWithMs);
+            if (!instant.isValid() || instant.timeSpec() == Qt::LocalTime) {
+                if (error) *error = QStringLiteral("row %1: invalid timestamp or UTC offset").arg(l+1);
+                return {};
+            }
+            instant = instant.toUTC();
+        }
+        if (endInstant.isValid() && !instant.isValid()) {
+            if (error) *error = QStringLiteral("row %1: offset end timestamp requires explicit offset on start").arg(l+1);
+            return {};
+        }
+        if (endInstant.isValid() && endInstant < instant) {
+            if (error) *error = QStringLiteral("row %1: end timestamp precedes start").arg(l+1);
+            return {};
+        }
         AdifRecord r;
         for (qsizetype i = 0; i < cells.size() && i < fields.size(); ++i) {
             const QString field = fields.at(i);
             QString value = cells.at(i);
             if (field.isEmpty() || value.isEmpty())
                 continue;
+            if (endInstant.isValid() && (field == QLatin1String("QSO_DATE_OFF") || field == QLatin1String("TIME_OFF"))) continue;
             if (field == QLatin1String("QSO_DATE")) {
+                if (instant.isValid()) continue;
                 // Una colonna "Data" con anche l'ora: l'ora va a TIME_ON se manca.
                 if (!r.contains(QStringLiteral("TIME_ON")) && value.size() > 10) {
                     const QString time = timeToAdif(value);
@@ -253,6 +355,7 @@ QList<AdifRecord> readCsv(const QByteArray& data, QString* error)
                 }
                 value = dateToAdif(value);
             } else if (field == QLatin1String("TIME_ON") || field == QLatin1String("TIME_OFF")) {
+                if (instant.isValid() && field == QLatin1String("TIME_ON")) continue;
                 value = timeToAdif(value);
             } else if (field == QLatin1String("FREQ")) {
                 bool ok = false;
@@ -267,6 +370,26 @@ QList<AdifRecord> readCsv(const QByteArray& data, QString* error)
             }
             if (!value.isEmpty())
                 r.set(field, value);
+        }
+        if (instant.isValid()) {
+            r.set(QStringLiteral("TIME_ON"), instant.time().toString(QStringLiteral("HHmmss")));
+            r.set(QStringLiteral("QSO_DATE"), instant.date().toString(QStringLiteral("yyyyMMdd")));
+            const QString field = QStringLiteral("APP_DECOLOG_CSV_ORIGINAL_DATETIME");
+            if (r.contains(field) && r.value(field) != zonedDateTime) {
+                if (error) *error = QStringLiteral("row %1: original timestamp field conflicts with CSV input").arg(l+1);
+                return {};
+            }
+            r.set(field, zonedDateTime);
+        }
+        if (endInstant.isValid()) {
+            r.set(QStringLiteral("QSO_DATE_OFF"), endInstant.date().toString(QStringLiteral("yyyyMMdd")));
+            r.set(QStringLiteral("TIME_OFF"), endInstant.time().toString(QStringLiteral("HHmmss")));
+            const QString field = QStringLiteral("APP_DECOLOG_CSV_ORIGINAL_DATETIME_OFF");
+            if (r.contains(field) && r.value(field) != originalEnd) {
+                if (error) *error = QStringLiteral("row %1: original end timestamp field conflicts with CSV input").arg(l+1);
+                return {};
+            }
+            r.set(field, originalEnd);
         }
         if (r.value(QStringLiteral("BAND")).isEmpty() && !r.value(QStringLiteral("FREQ")).isEmpty())
             r.set(QStringLiteral("BAND"), bands::fromMhz(r.value(QStringLiteral("FREQ")).toDouble()));

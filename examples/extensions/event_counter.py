@@ -79,7 +79,7 @@ def process_page(state_path, port, token, accept_gap=False):
     if path.is_symlink():
         raise ValueError('state database must not be a symlink')
     caps = _get(port, token, '/api/v1/capabilities?apiVersion=1')
-    if (caps.get('apiVersion') != 1 or caps.get('permissionModel') != 'extension-token'
+    if (type(caps.get('apiVersion')) is not int or caps.get('apiVersion') != 1 or caps.get('permissionModel') != 'extension-token'
             or caps.get('perExtensionPermissions') is not True or caps.get('events') is not True
             or caps.get('extensionId') != EXTENSION_ID
             or caps.get('operations') != ['qso.events']):

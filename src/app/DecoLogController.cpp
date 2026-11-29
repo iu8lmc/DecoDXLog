@@ -40,6 +40,7 @@
 #include <QLocale>
 #include <QJsonArray>
 #include <QScopeGuard>
+#include <QScopedValueRollback>
 #include <QThread>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -58,6 +59,7 @@
 #include <QNetworkAccessManager>
 #include <QNetworkReply>
 #include <QStandardPaths>
+#include <limits>
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
@@ -91,8 +93,8 @@ QVariantMap DecoLogController::dxccZoneSuggestion(const QString& callsign, int s
 QVariantList DecoLogController::dxccZoneSuggestions(const QString& callsign) const
 {
     QVariantList out;
-    for (const auto& item : {qMakePair(&m_countries, QStringLiteral("CTY.CSV")),
-                             qMakePair(&m_countriesDat, QStringLiteral("CTY.DAT"))}) {
+    for (const auto& item : {qMakePair(&m_countriesDat, QStringLiteral("CTY.DAT")),
+                             qMakePair(&m_countriesCsv, QStringLiteral("CTY.CSV"))}) {
         const auto entity = item.first->lookup(callsign);
         if (!entity) continue;
         out << QVariantMap{{QStringLiteral("source"), item.second}, {QStringLiteral("version"), item.first->version()},
@@ -104,6 +106,7 @@ QVariantList DecoLogController::dxccZoneSuggestions(const QString& callsign) con
 }
 
 namespace {
+QString countriesDatPath();
 QString marathonSnapshot(const cqmarathon::Result& result, const QString& identity)
 {
     const QByteArray id=identity.toUtf8();
@@ -496,6 +499,10 @@ DecoLogController::DecoLogController(QObject* parent)
     m_clientWatch.start();
 
     loadCountries();
+    const QFileInfo initialDat(countriesDatPath());
+    if (!initialDat.exists() || m_countriesDat.isEmpty() || m_countriesDat.version()<m_countriesCsv.version()
+        || initialDat.lastModified().daysTo(QDateTime::currentDateTime()) > 30)
+        QTimer::singleShot(initialDat.exists() ? 5000 : 0, this, [this] { updateCountriesDat(); });
 
     m_awardFilter.band = s.value(QStringLiteral("awards/band")).toString();
     m_awardFilter.modeGroup = s.value(QStringLiteral("awards/modeGroup")).toString();
@@ -1066,17 +1073,90 @@ bool DecoLogController::openDatabase(const QString& path)
     ctx.activity = [this](const QString& category, const QString& text, const QString& level) {
         addActivity(category, text, level);
     };
-    ctx.lookup = [this](const QString& call) { setLookupCall(call); };
-    ctx.prepareQso = [this](const QVariantMap& fields) { emit qsoPrepared(fields); };
+    ctx.lookup = [this](const QString& call, const QString& band) { setLookupCallOnBand(call, band); };
+    ctx.prepareQso = [this](const QVariantMap& fields) {
+        // The entry form clears and refills its callsign synchronously. Its lookup
+        // already ran with the spot band, so keep that context during both edits.
+        QScopedValueRollback<bool> applying(m_applyingClusterQso, true);
+        emit qsoPrepared(fields);
+    };
     // Il doppio clic su uno spot porta la radio dove sta il DX: frequenza e
     // modo, tradotto in quello che vuole Hamlib.
     ctx.tuneRadio = [this](double mhz, const QString& mode) {
+        ++m_radioRouteRequest; // supersede a pending routed PTT read
         auto* rig = qobject_cast<RigController*>(m_rig);
         if (!rig || !rig->connected() || mhz <= 0)
             return false;
         rig->tuneTo(static_cast<qint64>(std::llround(mhz * 1e6)),
                     mode.isEmpty() ? QString() : modes::catForClusterSpot(mode, mhz, rig->link()));
         return true;
+    };
+    ctx.tuneRadioDirect = [this](int radio, double mhz, const QString& mode,
+                                 ClusterController::Context::RouteReply done) {
+        const quint64 request = ++m_radioRouteRequest;
+        auto* primary = qobject_cast<RigController*>(m_rig);
+        const auto destination = [this, radio, primary]() -> RigLink* {
+            if (radio == 1)
+                return primary ? primary->activeLink() : nullptr;
+            if (radio != 2 || !m_so2r || !m_so2r->enabled())
+                return nullptr;
+            if (primary && primary->connected() && primary->link() == QLatin1String("network")
+                    && m_so2r->link() == QLatin1String("network")) {
+                const QString address = m_so2r->address();
+                const QString host = address.section(QLatin1Char(':'), 0, 0).trimmed();
+                const int port = address.section(QLatin1Char(':'), 1, 1).toInt();
+                if (host.compare(primary->host().trimmed(), Qt::CaseInsensitive) == 0 && port == primary->port())
+                    return nullptr;
+            }
+            return m_so2r->radio2();
+        };
+        RigLink* target = destination();
+        if (!target || !target->connected() || mhz <= 0) {
+            done(tr("Radio unavailable or duplicate connection"));
+            return;
+        }
+        if (clientConnected() && m_status.transmitting) {
+            done(tr("The digital client is transmitting"));
+            return;
+        }
+        target->readTransmitState([this, self = QPointer<DecoLogController>(this), request, radio, mhz, mode, primary, target, destination,
+                                   done = std::move(done)](RigLink::TxState state) {
+            if (!self || m_shuttingDown)
+                return;
+            if (state == RigLink::TxState::Unknown) {
+                done(tr("CAT cannot confirm that the radio is receiving"));
+                return;
+            }
+            if (request != m_radioRouteRequest || destination() != target || !target->connected()) {
+                done(tr("Radio selection or connection changed"));
+                return;
+            }
+            if ((clientConnected() && m_status.transmitting) || state == RigLink::TxState::Transmit) {
+                done(tr("Transmission in progress"));
+                return;
+            }
+            const auto hz = static_cast<qint64>(std::llround(mhz * 1e6));
+            const QString catMode = mode.isEmpty() ? QString() :
+                modes::catForClusterSpot(mode, mhz, radio == 1 ? primary->link() : m_so2r->link());
+            if (radio == 1) {
+                primary->tuneTo(hz, catMode);
+            } else {
+                target->setFrequency(hz);
+                if (!catMode.isEmpty())
+                    target->setMode(catMode);
+            }
+            done({});
+        });
+    };
+    ctx.pointRotorDirect = [this](int rotor,double azimuth,const QString& band,const QString& call) {
+        if (rotor==1 && m_rotor) return m_rotor->pointToBand(azimuth,band,call);
+        if (rotor==2 && m_so2r) {
+            if (m_rotor && m_rotor->enabled() && m_rotor->backend()==m_so2r->rotor2Backend() &&
+                m_rotor->host().trimmed().compare(m_so2r->rotor2Host().trimmed(),Qt::CaseInsensitive)==0 &&
+                m_rotor->port()==m_so2r->rotor2Port()) return false;
+            return m_so2r->pointRotor2Band(azimuth,band);
+        }
+        return false;
     };
     m_cluster = new ClusterController(std::move(ctx), this);
     reloadDxCampaignWatches();
@@ -1238,9 +1318,9 @@ bool DecoLogController::openDatabase(const QString& path)
     // Uno spot scelto nel cluster: il rotore ne sa subito la rotta, anche se il
     // QTH della stazione non c'e' (allora conta dal QTH del gateway).
     connect(m_cluster, &ClusterController::spotAimed, this,
-            [this](const QString& call, bool hasPosition, double lat, double lon, int azimuth) {
+            [this](const QString& call, bool hasPosition, double lat, double lon, int azimuth, const QString& band) {
                 const double az = azimuth >= 0 ? azimuth : hasPosition ? m_rotor->bearingTo(lat, lon) : -1.0;
-                m_rotor->dxBearing(call, az);
+                updateRotorDxBearing(call, az, band);
             });
     // Il gateway integrato del rotore mette sulla mappa dell'app quello che
     // Decodium sente e che lavora, come faceva DecoRotor ascoltando la 2239.
@@ -1321,6 +1401,7 @@ bool DecoLogController::openDatabase(const QString& path)
     m_cloud = new CloudController(std::move(cloudCtx), this);
     // I profili arrivati dal Cloud vanno riletti come quelli scritti qui.
     connect(m_cloud, &CloudController::profilesChanged, this, [this] { m_profiles->reload(); });
+    connect(m_cloud, &CloudController::campaignsChanged, this, [this] { reloadDxCampaignWatches(); emit dxCampaignChanged(); });
     // Le macro CW arrivate da un altro computer: rilette subito, se no la
     // prossima modifica fatta qui rimetterebbe quelle vecchie.
     connect(m_cloud, &CloudController::settingsApplied, this, [this] {
@@ -2265,21 +2346,28 @@ QString DecoLogController::bandForFrequency(const QString& mhz) const
 
 namespace {
 
+QString countriesDataDirectory()
+{
+    const QString testRoot=qEnvironmentVariable("DECODXLOG_DATA_ROOT");
+    return testRoot.isEmpty() ? QStandardPaths::writableLocation(QStandardPaths::AppDataLocation)
+                              : QDir(testRoot).filePath(QStringLiteral("Decodium/DecoDXLog"));
+}
+
 QString countriesOverridePath()
 {
-    return QDir(QStandardPaths::writableLocation(QStandardPaths::AppDataLocation)).filePath(QStringLiteral("cty.csv"));
+    return QDir(countriesDataDirectory()).filePath(QStringLiteral("cty.csv"));
 }
 
 QString countriesDatPath()
 {
-    return QDir(QStandardPaths::writableLocation(QStandardPaths::AppDataLocation)).filePath(QStringLiteral("cty.dat"));
+    return QDir(countriesDataDirectory()).filePath(QStringLiteral("cty.dat"));
 }
 
 // Le eccezioni dell'utente sopravvivono agli aggiornamenti del cty.csv: stanno
 // in un file a parte, che si crea la prima volta con un esempio.
 QString countriesExceptionsPath()
 {
-    return QDir(QStandardPaths::writableLocation(QStandardPaths::AppDataLocation))
+    return QDir(countriesDataDirectory())
         .filePath(QStringLiteral("cty-eccezioni.txt"));
 }
 
@@ -2314,45 +2402,88 @@ void DecoLogController::loadCountries()
     QFile local(countriesOverridePath());
     if (local.open(QIODevice::ReadOnly) && fromFile.load(local.readAll())
         && fromFile.version() >= fromResources.version()) {
-        m_countries = fromFile;
+        m_countriesCsv = fromFile;
         m_countriesSource = QDir::toNativeSeparators(local.fileName());
     } else {
-        m_countries = fromResources;
+        m_countriesCsv = fromResources;
         m_countriesSource = tr("built-in");
     }
     ensureCountriesExceptionsFile();
     QFile exceptions(countriesExceptionsPath());
     if (exceptions.open(QIODevice::ReadOnly))
-        m_countries.addExceptions(exceptions.readAll());
+        m_countriesCsv.addExceptions(exceptions.readAll());
     m_countriesDat = Countries{};
     QFile dat(countriesDatPath());
     if (dat.exists()) {
         QString error;
         if (!dat.open(QIODevice::ReadOnly)) error = dat.errorString();
-        else if (m_countriesDat.loadDat(dat.readAll(), m_countries, &error))
-            m_countriesDatStatus = tr("%1 (CSV %2)").arg(m_countriesDat.version(), m_countries.version());
+        else if (m_countriesDat.loadDat(dat.readAll(), m_countriesCsv, &error))
+            m_countriesDatStatus = tr("%1 (CSV %2)").arg(m_countriesDat.version(), m_countriesCsv.version());
         if (!error.isEmpty()) m_countriesDatStatus = tr("Not loaded: %1").arg(error);
     } else {
         m_countriesDatStatus = tr("Not installed");
     }
+    if (!m_countriesDat.isEmpty()) {
+        QFile overrides(countriesExceptionsPath());
+        if (overrides.open(QIODevice::ReadOnly)) m_countriesDat.addExceptions(overrides.readAll());
+        m_countries = m_countriesDat;
+        m_countriesSource = tr("CTY.DAT %1 (DXCC mapping: CTY.CSV)").arg(m_countriesDat.version());
+    } else m_countries = m_countriesCsv;
     emit countriesChanged();
 }
 
-QString DecoLogController::installCountriesDat(const QUrl& url)
+void DecoLogController::updateCountriesDat(int sourceIndex)
 {
-    QFile file(url.isLocalFile() ? url.toLocalFile() : url.toString());
-    if (!file.open(QIODevice::ReadOnly)) return file.errorString();
-    const QByteArray data = file.readAll();
-    Countries candidate;
-    QString error;
-    if (!candidate.loadDat(data, m_countries, &error)) return tr("Cannot load CTY.DAT: %1").arg(error);
-    QDir().mkpath(QFileInfo(countriesDatPath()).absolutePath());
-    QSaveFile out(countriesDatPath());
-    if (!out.open(QIODevice::WriteOnly) || out.write(data) != data.size() || !out.commit())
-        return tr("Cannot save CTY.DAT: %1").arg(out.errorString());
-    loadCountries();
-    addActivity(QStringLiteral("LOG"), tr("CTY.DAT %1 loaded as a separate suggestion source").arg(candidate.version()), QStringLiteral("success"));
-    return {};
+    QStringList urls={QStringLiteral("https://www.country-files.com/bigcty/cty.dat"),
+                      QStringLiteral("https://www.country-files.com/cty/cty.dat")};
+    // Isolated integration tests may substitute a loopback server only.
+    const QUrl testUrl(qEnvironmentVariable("DECODXLOG_TEST_CTY_URL"));
+    if (!qEnvironmentVariableIsEmpty("DECODXLOG_DATA_ROOT") && testUrl.scheme()==QLatin1String("http") &&
+        testUrl.host()==QLatin1String("127.0.0.1") && testUrl.port()>0) urls={testUrl.toString()};
+    if (sourceIndex==0) {
+        if (m_countriesDatUpdating) return;
+        m_countriesDatUpdating=true;
+        m_countriesDatStatus=tr("Updating CTY.DAT in the background…"); emit countriesChanged();
+    }
+    if (sourceIndex>=urls.size()) {
+        m_countriesDatUpdating=false; m_countriesDatStatus=tr("Update failed; using the saved country data");
+        emit countriesChanged(); return;
+    }
+    auto* net=new QNetworkAccessManager(this);
+    QNetworkRequest req{QUrl(urls.at(sourceIndex))};
+    req.setAttribute(QNetworkRequest::RedirectPolicyAttribute,QNetworkRequest::NoLessSafeRedirectPolicy);
+    req.setRawHeader("User-Agent","DecoDXLog CTY updater"); req.setTransferTimeout(30000);
+    auto* reply=net->get(req);
+    auto bytes=std::make_shared<QByteArray>();
+    connect(reply,&QNetworkReply::readyRead,this,[reply,bytes] {
+        bytes->append(reply->readAll());
+        if (bytes->size()>5*1024*1024) reply->abort();
+    });
+    connect(reply,&QNetworkReply::finished,this,[this,reply,net,bytes,sourceIndex] {
+        bytes->append(reply->readAll());
+        const bool failed=reply->error()!=QNetworkReply::NoError || bytes->size()>5*1024*1024 || bytes->isEmpty();
+        reply->deleteLater(); net->deleteLater();
+        if (failed) { updateCountriesDat(sourceIndex+1); return; }
+        const Countries reference=m_countriesCsv;
+        QPointer<DecoLogController> self(this);
+        QThreadPool::globalInstance()->start([self,bytes,reference,sourceIndex] {
+            Countries candidate; QString error;
+            const bool valid=candidate.loadDat(*bytes,reference,&error);
+            if (!self) return;
+            QMetaObject::invokeMethod(self.data(),[self,bytes,reference,candidate,valid,sourceIndex] {
+                if (!self) return;
+                if (!valid || reference.version()!=self->m_countriesCsv.version()
+                    || (!self->m_countriesDat.isEmpty() && candidate.version()<self->m_countriesDat.version())) {
+                    self->updateCountriesDat(sourceIndex+1); return;
+                }
+                const QString path=countriesDatPath(); QDir().mkpath(QFileInfo(path).absolutePath()); QSaveFile out(path);
+                if (!out.open(QIODevice::WriteOnly) || out.write(*bytes)!=bytes->size() || !out.commit()) {
+                    self->m_countriesDatUpdating=false; self->m_countriesDatStatus=tr("Could not save CTY.DAT; using saved country data"); emit self->countriesChanged(); return;
+                }
+                self->m_countriesDatUpdating=false; self->loadCountries(); self->refreshCallInfo();
+            },Qt::QueuedConnection);
+        });
+    });
 }
 
 QString DecoLogController::installCountries(const QUrl& url)
@@ -2364,8 +2495,8 @@ QString DecoLogController::installCountries(const QUrl& url)
     Countries candidate;
     if (!candidate.load(data))
         return tr("Not a cty.csv file");
-    if (candidate.version() < m_countries.version())
-        return tr("%1 is older than the one in use (%2)").arg(candidate.version(), m_countries.version());
+    if (candidate.version() < m_countriesCsv.version())
+        return tr("%1 is older than the one in use (%2)").arg(candidate.version(), m_countriesCsv.version());
     QDir().mkpath(QFileInfo(countriesOverridePath()).absolutePath());
     QFile out(countriesOverridePath());
     if (!out.open(QIODevice::WriteOnly | QIODevice::Truncate))
@@ -2483,7 +2614,7 @@ QVariantMap campaignMap(const dxcampaign::Campaign& c)
         {QStringLiteral("source"),c.source},{QStringLiteral("observedAt"),c.verifiedAt.toUTC().toString(Qt::ISODate)},
         {QStringLiteral("supersededAt"),c.supersededAt.isValid() ? c.supersededAt.toUTC().toString(Qt::ISODateWithMs) : QString()},
         {QStringLiteral("bands"),c.bands},{QStringLiteral("modes"),c.modes},{QStringLiteral("goals"),goals},{QStringLiteral("profileId"),c.stationProfileId},
-        {QStringLiteral("archived"),c.archived},{QStringLiteral("watched"),c.watched},{QStringLiteral("watchGoalsOnly"),c.watchGoalsOnly},{QStringLiteral("revision"),c.revision}};
+        {QStringLiteral("archived"),c.archived},{QStringLiteral("watched"),c.watched},{QStringLiteral("watchGoalsOnly"),c.watchGoalsOnly},{QStringLiteral("revision"),c.revision},{QStringLiteral("basedOnRevision"),c.basedOnRevision}};
 }
 }
 
@@ -2657,7 +2788,7 @@ bool DecoLogController::saveDxCampaign(const QVariantMap& values)
     c.revision=values.value(QStringLiteral("revision")).toInt();
     const auto expectedProfile=values.contains(QStringLiteral("_reviewProfileUuid"))
         ? std::optional<QString>(values.value(QStringLiteral("_reviewProfileUuid")).toString()) : std::nullopt;
-    if (!dxcampaign::save(m_db,c,&m_dxCampaignError,expectedProfile)) {
+    if (!dxcampaign::save(m_db,c,&m_dxCampaignError,expectedProfile,values.value(QStringLiteral("_basedOnRevision"),0).toInt())) {
         if (m_dxCampaignError==QLatin1String("Station profile changed; review the campaign again"))
             m_dxCampaignError=tr("The station profile changed; review the campaign again.");
         emit dxCampaignChanged(); return false;
@@ -2852,7 +2983,7 @@ void DecoLogController::buildQslPlan(const QStringList& requested)
                 {QStringLiteral("manager"),candidate.manager},{QStringLiteral("managerSource"),candidate.managerSource},
                 {QStringLiteral("paperChannel"),candidate.paperChannel},
                 {QStringLiteral("managerObservedAt"),candidate.managerObservedAt.toString(Qt::ISODate)},
-                {QStringLiteral("pending"),candidate.pendingServices},{QStringLiteral("received"),candidate.receivedServices},{QStringLiteral("pendingDetails"),pendingDetails},{QStringLiteral("benefits"),benefits},
+                {QStringLiteral("pending"),candidate.pendingServices},{QStringLiteral("queued"),candidate.queuedServices},{QStringLiteral("requested"),candidate.requestedServices},{QStringLiteral("received"),candidate.receivedServices},{QStringLiteral("pendingDetails"),pendingDetails},{QStringLiteral("benefits"),benefits},
                 {QStringLiteral("priorityRank"),candidate.priorityRank},{QStringLiteral("marginalBenefits"),marginal},
                 {QStringLiteral("pendingMarginalCount"),candidate.pendingMarginalCount}};
         }
@@ -2928,7 +3059,7 @@ QString DecoLogController::beginQslRouteCostReview()
     m_qslCostReviewToken.clear();
     if (!qslPlanCurrent()) return {};
     m_qslCostReviewOrigin=qslplanner::routeCostOrigin(m_db);
-    if (m_qslCostReviewOrigin.identity.isEmpty() || m_qslCostReviewOrigin.fileIdentity.isEmpty() || m_qslCostReviewOrigin.dataVersion<0) return {};
+    if (m_qslCostReviewOrigin.identity.isEmpty() || m_qslCostReviewOrigin.fileIdentity.isEmpty() || m_qslCostReviewOrigin.dataVersion<0 || m_qslCostReviewOrigin.localChanges<0) return {};
     m_qslCostReviewPlanGeneration=m_qslPlanGeneration;
     m_qslCostReviewToken=QUuid::createUuid().toString(QUuid::WithoutBraces);
     return m_qslCostReviewToken;
@@ -3006,9 +3137,14 @@ void DecoLogController::updateClubLogCty()
         return;
     }
     m_ctyXmlBusy = true;
+    const quint64 generation = ++m_ctyDownloadGeneration;
+    m_ctyXmlStatus = hasCredential ? tr("Reading the Club Log credential from the system keystore…")
+                                   : tr("Downloading cty.xml from Club Log…");
+    emit ctyChanged();
+    const auto download = [this, key, generation](const QString& credential) {
+    if (generation != m_ctyDownloadGeneration || !m_ctyXmlBusy) return;
     m_ctyXmlStatus = tr("Downloading cty.xml from Club Log…");
     emit ctyChanged();
-    const auto download = [this, key](const QString& credential) {
     const bool personalToken = credential.startsWith(QLatin1String("cl_"));
     if (personalToken) {
         const QString restriction = ClubLogAccessGuard::restriction(credential);
@@ -3028,7 +3164,14 @@ void DecoLogController::updateClubLogCty()
                       QStringLiteral("DecoDXLog/%1").arg(QCoreApplication::applicationVersion()));
     request.setTransferTimeout(120'000);
     QNetworkReply* reply = net->get(request);
-    connect(reply, &QNetworkReply::finished, this, [this, reply, net, key, credential, personalToken] {
+    QTimer::singleShot(120000, reply, [reply] {
+        if (reply->isRunning()) {
+            reply->setProperty("ctyDownloadTimedOut", true);
+            reply->abort();
+        }
+    });
+    connect(reply, &QNetworkReply::finished, this, [this, reply, net, key, credential, personalToken, generation] {
+        if (generation != m_ctyDownloadGeneration) { reply->deleteLater(); net->deleteLater(); return; }
         if (personalToken)
             ClubLogAccessGuard::record(credential, reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt(),
                                        reply->rawHeader("Retry-After"));
@@ -3037,6 +3180,11 @@ void DecoLogController::updateClubLogCty()
         m_ctyXmlBusy = false;
         QByteArray data = reply->readAll();
         if (reply->error() != QNetworkReply::NoError) {
+            if (reply->property("ctyDownloadTimedOut").toBool() || reply->error() == QNetworkReply::TimeoutError) {
+                m_ctyXmlStatus = tr("Club Log: cty.xml download timed out; try again.");
+                emit ctyChanged();
+                return;
+            }
             m_ctyXmlStatus = tr("Club Log: %1").arg(ClubLogAccessGuard::redact(
                 qsl::withoutKey(network::safeErrorString(reply), key), credential));
             emit ctyChanged();
@@ -3067,7 +3215,18 @@ void DecoLogController::updateClubLogCty()
     });
     };
     if (hasCredential) {
-        m_credentials->readSecret(QStringLiteral("clublog"), [this, download, key](const QString& secret, const QString& error) {
+        m_ctyCredentialPending = true;
+        QTimer::singleShot(15000, this, [this, generation] {
+            if (generation != m_ctyDownloadGeneration || !m_ctyXmlBusy || !m_ctyCredentialPending) return;
+            m_ctyCredentialPending = false;
+            ++m_ctyDownloadGeneration;
+            m_ctyXmlBusy = false;
+            m_ctyXmlStatus = tr("Club Log: the system keystore did not respond. Check for a permission request and try again.");
+            emit ctyChanged();
+        });
+        m_credentials->readSecret(QStringLiteral("clublog"), [this, download, key, generation](const QString& secret, const QString& error) {
+            if (generation != m_ctyDownloadGeneration || !m_ctyXmlBusy) return;
+            m_ctyCredentialPending = false;
             if (secret.isEmpty() && key.isEmpty()) {
                 m_ctyXmlBusy = false;
                 m_ctyXmlStatus = tr("Club Log credential unavailable: %1").arg(error);
@@ -3623,7 +3782,7 @@ int DecoLogController::vuccInitialThreshold(const QString& scope,const QString& 
 }
 
 QVariantMap DecoLogController::vuccPreview(const QString& band, const QString& account,
-                                            const QString& site, int target, const QString& scope) const
+                                            const QString& site, int target, const QString& scope, const QVariantMap& preferred, const QVariantMap& offsets) const
 {
     core::vucc::Rules rules{account, site, band, target,scope};
     QString error;
@@ -3631,12 +3790,39 @@ QVariantMap DecoLogController::vuccPreview(const QString& band, const QString& a
     if (!error.isEmpty())
         return QVariantMap{{QStringLiteral("valid"), false}, {QStringLiteral("error"), error},
                            {QStringLiteral("eligible"), QVariantList()}, {QStringLiteral("exclusions"), QStringList()}};
-    const auto result = core::vucc::select(entries, rules);
+    QMap<QString,qint64> choices;
+    QHash<qint64,const core::vucc::Entry*> entriesById;
+    if (!preferred.isEmpty()) for (const auto& entry : entries) entriesById.insert(entry.qsoId,&entry);
+    if (preferred.size()>50000) return {{QStringLiteral("valid"),false},{QStringLiteral("error"),tr("Too many VUCC choices.")}};
+    for (auto it=preferred.cbegin(); it!=preferred.cend(); ++it) {
+        const auto choice=it.value().toMap(); bool idOk=false;
+        const qint64 id=choice.value(QStringLiteral("qsoId")).toLongLong(&idOk);
+        const auto* found=entriesById.value(id,nullptr);
+        if (!idOk || id<=0 || !core::vucc::validGrid4(it.key()) || !found ||
+            found->qsoUuid!=choice.value(QStringLiteral("qsoUuid")).toString() ||
+            found->qsoRevision!=choice.value(QStringLiteral("qsoRevision")).toInt())
+            return {{QStringLiteral("valid"),false},{QStringLiteral("error"),tr("A selected QSO changed; refresh the VUCC review.")}};
+        choices.insert(it.key().trimmed().toUpper(),id);
+    }
+    QMap<QString,int> pages;
+    if (offsets.size()>50000) return {{QStringLiteral("valid"),false},{QStringLiteral("error"),tr("Too many VUCC pages.")}};
+    for (auto it=offsets.cbegin(); it!=offsets.cend(); ++it) {
+        bool ok=false; const int offset=it.value().toInt(&ok);
+        if (!ok || offset<0 || offset%10!=0 || !core::vucc::validGrid4(it.key()))
+            return {{QStringLiteral("valid"),false},{QStringLiteral("error"),tr("Invalid VUCC alternative page.")}};
+        pages.insert(it.key().trimmed().toUpper(),offset);
+    }
+    const auto result = core::vucc::select(entries, rules, choices, pages);
+    QMap<QString,qint64> selectedByGrid;
+    for (const auto& entry : result.eligible) selectedByGrid.insert(entry.grid,entry.qsoId);
+    for (auto it=choices.cbegin(); it!=choices.cend(); ++it) {
+        if (selectedByGrid.value(it.key(),0)!=it.value()) return {{QStringLiteral("valid"),false},{QStringLiteral("error"),tr("A selected QSO no longer qualifies for this preview.")}};
+    }
     QVariantList eligible;
     for (const auto& entry : result.eligible)
         eligible << QVariantMap{{QStringLiteral("qsoId"), entry.qsoId},
                                 {QStringLiteral("qsoUuid"),entry.qsoUuid}, {QStringLiteral("qsoRevision"),entry.qsoRevision},
-                                {QStringLiteral("grid4"), entry.grid},
+                                {QStringLiteral("grid4"), entry.grid}, {QStringLiteral("call"),entry.call},
                                 {QStringLiteral("gridEvidence"), QStringLiteral("local-qso-unverified")},
                                 {QStringLiteral("lotwGridObservations"), entry.lotwGridObservations.toVariantList()},
                                 {QStringLiteral("lotwGridObservationCount"), entry.lotwGridObservationCount},
@@ -3650,18 +3836,132 @@ QVariantMap DecoLogController::vuccPreview(const QString& band, const QString& a
                                 {QStringLiteral("otherEvidence"), entry.otherEvidence}};
     for (qsizetype i=0;i<result.eligible.size();++i) {
         auto row=eligible[i].toMap(); const auto& e=result.eligible[i];
+        QVariantList alternatives;
+        for (const auto& option : result.alternatives.value(e.grid))
+            alternatives << QVariantMap{{QStringLiteral("qsoId"),option.qsoId},{QStringLiteral("qsoUuid"),option.qsoUuid},
+                {QStringLiteral("qsoRevision"),option.qsoRevision},{QStringLiteral("qsoUtc"),option.qsoUtc},{QStringLiteral("evidence"),option.evidence},{QStringLiteral("call"),option.call}};
+        row.insert(QStringLiteral("alternatives"),alternatives);
+        row.insert(QStringLiteral("alternativeCount"),result.alternativeCounts.value(e.grid));
+        row.insert(QStringLiteral("alternativeOffset"),result.alternativeOffsets.value(e.grid));
         row.insert(QStringLiteral("propMode"),e.propMode); row.insert(QStringLiteral("satName"),e.satName);
         row.insert(QStringLiteral("rxBand"),e.rxBand); row.insert(QStringLiteral("classification"),e.classification); row.insert(QStringLiteral("qsoUtc"),e.qsoUtc); eligible[i]=row;
     }
     QString validationError;
+    const QByteArray resultJson=result.toJson().toJson(QJsonDocument::Compact);
+    const QByteArray snapshotData=m_db.identity().toUtf8()+QByteArray("\0",1)+QByteArray::number(m_db.openGeneration())+QByteArray("\0",1)+resultJson;
+    const QString snapshot=QString::fromLatin1(QCryptographicHash::hash(snapshotData,QCryptographicHash::Sha256).toHex());
     return QVariantMap{{QStringLiteral("valid"), result.isValid(&validationError)},
+                       {QStringLiteral("snapshot"),snapshot},
                        {QStringLiteral("logGeneration"),QString::number(m_db.openGeneration())},
                        {QStringLiteral("error"), validationError},
                        {QStringLiteral("officialRulesVerified"), result.officialRulesVerified},{QStringLiteral("scope"),rules.scope},
                        {QStringLiteral("initialThreshold"),core::vucc::initialThreshold(rules.scope,rules.band)},
+                       {QStringLiteral("siteAnchorGrid"),result.siteAnchorGrid},{QStringLiteral("siteAnchorQsoId"),result.siteAnchorQsoId},
+                       {QStringLiteral("siteDistanceLimitKm"),result.siteDistanceLimitKm},{QStringLiteral("siteMissingCount"),result.siteMissingCount},
+                       {QStringLiteral("siteCoordinateProblemCount"),result.siteCoordinateProblemCount},
+                       {QStringLiteral("siteDistantCount"),result.siteDistantCount},{QStringLiteral("siteDistanceWarnings"),result.siteDistanceWarnings},
+                       {QStringLiteral("siteUniqueLocators"),result.siteUniqueLocators},{QStringLiteral("siteComparedLocators"),result.siteComparedLocators},
+                       {QStringLiteral("siteScreenTruncated"),result.siteScreenTruncated},
                        {QStringLiteral("eligible"), eligible},
                        {QStringLiteral("exclusions"), result.exclusions},
                        {QStringLiteral("json"), QString::fromUtf8(result.toJson().toJson(QJsonDocument::Indented))}};
+}
+
+QString DecoLogController::saveVuccReview(const QUrl& file, const QString& band, const QString& account, const QString& site,
+        int target, const QString& scope, const QVariantMap& preferred, const QVariantMap& offsets, const QString& snapshot) const
+{
+    if (!file.isLocalFile() || file.toLocalFile().isEmpty()) return tr("Choose a local JSON file.");
+    if (!m_db.isOpen() || m_db.identity().isEmpty() || !m_db.fileIdentityMatchesOpen() || m_db.openFileIdentity().isEmpty())
+        return tr("The log changed; reopen it.");
+    const QString path=file.toLocalFile();
+    if (marathonTargetIsLog(path,m_db.path())) return tr("Choose a file other than the log database.");
+    const auto destination=core::fileidentity::read(path);
+    for (const auto& suffix : {QString(),QStringLiteral("-wal"),QStringLiteral("-shm"),QStringLiteral("-journal")}) {
+        const auto protectedIdentity=core::fileidentity::read(m_db.path()+suffix);
+        if (!destination.isEmpty() && destination==protectedIdentity) return tr("Choose a file other than the log database.");
+    }
+    const auto displayed=vuccPreview(band,account,site,target,scope,preferred,offsets);
+    if (!displayed.value(QStringLiteral("valid")).toBool() || snapshot.isEmpty() || snapshot!=displayed.value(QStringLiteral("snapshot")).toString())
+        return tr("The VUCC preview changed; refresh it before saving.");
+    const auto normalized=vuccPreview(band,account,site,target,scope,preferred,{});
+    if (!normalized.value(QStringLiteral("valid")).toBool()) return tr("The VUCC preview changed; refresh it before saving.");
+    const QByteArray digest=QCryptographicHash::hash(normalized.value(QStringLiteral("json")).toString().toUtf8(),QCryptographicHash::Sha256).toHex();
+    const QJsonObject data{{QStringLiteral("format"),QStringLiteral("decodxlog-vucc-review-1")},
+        {QStringLiteral("logIdentity"),m_db.identity()},{QStringLiteral("fileIdentity"),QString::fromLatin1(m_db.openFileIdentity().toBase64())},
+        {QStringLiteral("band"),band},{QStringLiteral("account"),account},{QStringLiteral("site"),site},{QStringLiteral("target"),target},
+        {QStringLiteral("scope"),scope},{QStringLiteral("choices"),QJsonObject::fromVariantMap(preferred)},{QStringLiteral("previewDigest"),QString::fromLatin1(digest)}};
+    const auto bytes=QJsonDocument(data).toJson(QJsonDocument::Indented);
+    if (bytes.size()>1024*1024) return tr("The review is too large to save.");
+    QSaveFile output(path); output.setDirectWriteFallback(false);
+    if (!output.open(QIODevice::WriteOnly) || output.write(bytes)!=bytes.size() || !output.commit()) return tr("Could not save the VUCC review.");
+    return {};
+}
+
+QVariantMap DecoLogController::loadVuccReview(const QUrl& file) const
+{
+    const auto fail=[](const QString& message) { return QVariantMap{{QStringLiteral("error"),message}}; };
+    if (!file.isLocalFile() || file.toLocalFile().isEmpty()) return fail(tr("Choose a local JSON file."));
+    if (!m_db.isOpen() || m_db.identity().isEmpty() || !m_db.fileIdentityMatchesOpen() || m_db.openFileIdentity().isEmpty()) return fail(tr("The log changed; reopen it."));
+    QFile input(file.toLocalFile()); if (!input.open(QIODevice::ReadOnly)) return fail(tr("Cannot open the VUCC review."));
+    if (input.size()>1024*1024) return fail(tr("The VUCC review is too large."));
+    QJsonParseError error; const auto json=QJsonDocument::fromJson(input.readAll(),&error);
+    if (error.error!=QJsonParseError::NoError || !json.isObject()) return fail(tr("Invalid VUCC review file."));
+    const auto obj=json.object();
+    if (obj.value(QStringLiteral("format")).toString()!=QLatin1String("decodxlog-vucc-review-1") ||
+        obj.value(QStringLiteral("logIdentity")).toString()!=m_db.identity() ||
+        obj.value(QStringLiteral("fileIdentity")).toString()!=QString::fromLatin1(m_db.openFileIdentity().toBase64()) ||
+        !obj.value(QStringLiteral("choices")).isObject() || !obj.value(QStringLiteral("target")).isDouble() ||
+        !obj.value(QStringLiteral("band")).isString() || !obj.value(QStringLiteral("account")).isString() ||
+        !obj.value(QStringLiteral("site")).isString() || !obj.value(QStringLiteral("scope")).isString())
+        return fail(tr("This VUCC review is invalid or belongs to another log file."));
+    const QString band=obj.value(QStringLiteral("band")).toString(),account=obj.value(QStringLiteral("account")).toString(),
+        site=obj.value(QStringLiteral("site")).toString(),scope=obj.value(QStringLiteral("scope")).toString();
+    const int target=obj.value(QStringLiteral("target")).toInt(); const auto choices=obj.value(QStringLiteral("choices")).toObject().toVariantMap();
+    const auto fresh=vuccPreview(band,account,site,target,scope,choices,{});
+    const auto digest=QCryptographicHash::hash(fresh.value(QStringLiteral("json")).toString().toUtf8(),QCryptographicHash::Sha256).toHex();
+    if (!fresh.value(QStringLiteral("valid")).toBool() || obj.value(QStringLiteral("previewDigest")).toString()!=QString::fromLatin1(digest))
+        return fail(tr("The log or VUCC preview changed; this review cannot be restored."));
+    return {{QStringLiteral("error"),QString()},{QStringLiteral("band"),band},{QStringLiteral("account"),account},
+        {QStringLiteral("site"),site},{QStringLiteral("scope"),scope},{QStringLiteral("target"),target},{QStringLiteral("choices"),choices}};
+}
+
+QString DecoLogController::exportVuccReviewCsv(const QUrl& file, const QString& band, const QString& account,
+        const QString& site, int target, const QString& scope, const QVariantMap& preferred,
+        const QVariantMap& offsets, const QString& snapshot) const
+{
+    if (!file.isLocalFile() || file.toLocalFile().isEmpty()) return tr("Choose a local CSV file.");
+    if (!m_db.isOpen() || !m_db.fileIdentityMatchesOpen() || m_db.openFileIdentity().isEmpty()) return tr("The log changed; reopen it.");
+    const QString path=file.toLocalFile();
+    if (marathonTargetIsLog(path,m_db.path())) return tr("Choose a file other than the log database.");
+    const auto destinationIdentity=core::fileidentity::read(path);
+    for (const auto& suffix : {QString(),QStringLiteral("-wal"),QStringLiteral("-shm"),QStringLiteral("-journal")}) {
+        const auto protectedIdentity=core::fileidentity::read(m_db.path()+suffix);
+        if (!destinationIdentity.isEmpty() && destinationIdentity==protectedIdentity) return tr("Choose a file other than the log database.");
+    }
+    const auto fresh=vuccPreview(band,account,site,target,scope,preferred,offsets);
+    if (!fresh.value(QStringLiteral("valid")).toBool() || snapshot.isEmpty() || snapshot!=fresh.value(QStringLiteral("snapshot")).toString())
+        return tr("The VUCC preview changed; refresh it before exporting.");
+    auto rows=fresh.value(QStringLiteral("eligible")).toList();
+    std::sort(rows.begin(),rows.end(),[](const QVariant& a,const QVariant& b) {
+        return a.toMap().value(QStringLiteral("grid4")).toString()<b.toMap().value(QStringLiteral("grid4")).toString();
+    });
+    const auto csv=[](QString text) {
+        if (!text.isEmpty() && QStringLiteral("=+-@\t\r").contains(text.front())) text.prepend(QLatin1Char('\''));
+        text.replace(QStringLiteral("\""),QStringLiteral("\"\"")); return QStringLiteral("\"")+text+QStringLiteral("\"");
+    };
+    QByteArray bytes("grid,callsign,qso_utc,band,evidence,qso_id,review_status\r\n");
+    for (const auto& value : rows) {
+        const auto row=value.toMap(); const QString call=row.value(QStringLiteral("call")).toString().trimmed();
+        if (call.isEmpty()) return tr("A candidate has no callsign; review it before exporting.");
+        const QStringList cells{row.value(QStringLiteral("grid4")).toString(),call,row.value(QStringLiteral("qsoUtc")).toString(),
+            row.value(QStringLiteral("band")).toString(),row.value(QStringLiteral("evidence")).toString(),row.value(QStringLiteral("qsoId")).toString(),QStringLiteral("local_preview_not_arrl_credit")};
+        QStringList quoted; for (const auto& cell : cells) quoted << csv(cell);
+        bytes+=quoted.join(QLatin1Char(',')).toUtf8()+QByteArray("\r\n");
+    }
+    QSaveFile output(path); output.setDirectWriteFallback(false);
+    if (!output.open(QIODevice::WriteOnly) || output.write(bytes)!=bytes.size() || !output.commit())
+        return tr("Could not write the VUCC review file.");
+    return {};
 }
 
 QVariantMap DecoLogController::vuccLotwObservationPage(qint64 qsoId, const QString& uuid, int revision,
@@ -4012,6 +4312,12 @@ void DecoLogController::applyProfile(AdifRecord& record, qint64 profileId) const
 
 InsertResult DecoLogController::onQsoReceived(const AdifRecord& input, const QString& source, const QString& sourceApp)
 {
+    return receiveIncomingQso(input,source,sourceApp,nullptr);
+}
+
+InsertResult DecoLogController::receiveIncomingQso(const AdifRecord& input, const QString& source, const QString& sourceApp,
+                                                    QList<PendingIncomingQso>* deferred, int localBatchSerial)
+{
     if (input.value(QStringLiteral("APP_DECOLOG_DIAGNOSTIC")) == QLatin1String("1")) {
         InsertResult isolated;
         isolated.status = InsertResult::Status::Invalid;
@@ -4042,9 +4348,23 @@ InsertResult DecoLogController::onQsoReceived(const AdifRecord& input, const QSt
     // conta per l'FT2 Award.
     AdifRecord enriched = input;
     applyEntity(enriched);
-    // Dentro un'attivazione il QSO prende la referenza e il numero progressivo, e
-    // "duplicato" vuol dire "gia' fatto in questa attivazione".
-    m_activation->applyTo(enriched);
+    // Check fields unaffected by activation before asking a shared allocator.
+    // A duplicate must not consume a serial reservation.
+    AdifRecord normalizedForDupe = enriched;
+    adif::normalizeMode(normalizedForDupe);
+    const QString dupeMode = normalizedForDupe.value(QStringLiteral("SUBMODE")).isEmpty()
+                                 ? normalizedForDupe.value(QStringLiteral("MODE"))
+                                 : normalizedForDupe.value(QStringLiteral("SUBMODE"));
+    const bool activationDuplicate=m_activation->isDuplicate(enriched.value(QStringLiteral("CALL")), enriched.value(QStringLiteral("BAND")), dupeMode);
+    // Decorate duplicates without allocating a serial; other records keep the
+    // ordinary or transaction-staged activation behaviour.
+    if (activationDuplicate) m_activation->session().applyTo(enriched,0);
+    else if (localBatchSerial > 0) {
+        if (!m_activation->applyLocalBatchSerial(enriched,localBatchSerial)) {
+            InsertResult failure; failure.status=InsertResult::Status::Error;
+            failure.message=QStringLiteral("local serial session changed"); return failure;
+        }
+    } else m_activation->applyTo(enriched);
     if (m_activation->active() && m_activation->session().stationProfileId > 0)
         profileId = m_activation->session().stationProfileId;
     // Fill the selected profile only when every identity supplied by the
@@ -4072,13 +4392,8 @@ InsertResult DecoLogController::onQsoReceived(const AdifRecord& input, const QSt
                             .arg(input.value(QStringLiteral("CALL")).toUpper()), QStringLiteral("warning"));
         }
     }
-    AdifRecord normalizedForDupe = enriched;
-    adif::normalizeMode(normalizedForDupe);
-    const QString dupeMode = normalizedForDupe.value(QStringLiteral("SUBMODE")).isEmpty()
-                                 ? normalizedForDupe.value(QStringLiteral("MODE"))
-                                 : normalizedForDupe.value(QStringLiteral("SUBMODE"));
     InsertResult r;
-    if (m_activation->isDuplicate(enriched.value(QStringLiteral("CALL")), enriched.value(QStringLiteral("BAND")), dupeMode)) {
+    if (activationDuplicate) {
         r.status = InsertResult::Status::Duplicate;
         r.message = tr("%1 %2 %3: already worked in this activation")
                         .arg(enriched.value(QStringLiteral("CALL")).toUpper(),
@@ -4091,6 +4406,15 @@ InsertResult DecoLogController::onQsoReceived(const AdifRecord& input, const QSt
         r = m_db.insertQso(enriched, source, sourceApp, false, profileId);
     }
 
+    if (deferred) deferred->append(PendingIncomingQso{input,enriched,source,sourceApp,r});
+    else finalizeIncomingQso(input, enriched, source, sourceApp, r);
+    return r;
+}
+
+void DecoLogController::finalizeIncomingQso(const AdifRecord& input, const AdifRecord& enriched,
+                                             const QString& source, const QString& sourceApp, const InsertResult& r,
+                                             bool activationAlreadyUpdated)
+{
     const QString call = input.value(QStringLiteral("CALL")).toUpper();
     AdifRecord normalized = input;
     adif::normalizeMode(normalized);
@@ -4119,7 +4443,7 @@ InsertResult DecoLogController::onQsoReceived(const AdifRecord& input, const QSt
         decoLinkQso(enriched, QStringLiteral("logged"), r.id, source, sourceApp);
         hamHubQso(enriched, r.id);
         m_qsl->qsoLogged(r.id);
-        m_activation->qsoLogged();
+        if (!activationAlreadyUpdated) m_activation->qsoLogged();
         if (m_net)
             m_net->qsoLogged(r.id);
         m_cloud->qsoLogged();
@@ -4168,7 +4492,6 @@ InsertResult DecoLogController::onQsoReceived(const AdifRecord& input, const QSt
 
     if (call == m_lookupCall.toUpper())
         refreshCallInfo();
-    return r;
 }
 
 // ── L'interfaccia HTTP locale ─────────────────────────────────────────────────
@@ -4262,6 +4585,19 @@ QString DecoLogController::revokeApiExtensionCredential(const QString& id)
 QVariantMap DecoLogController::unresolvedApiRequests(const QString& after) const
 {
     return m_db.unresolvedApiRequests(after);
+}
+
+QVariantMap DecoLogController::pendingApiDispatches(const QString& after) const
+{
+    return m_db.pendingApiDispatches(after);
+}
+
+QString DecoLogController::acknowledgeApiDispatch(const QString& rowId, const QString& token, const QString& logPath)
+{
+    if (logPath.isEmpty() || logPath != QDir::toNativeSeparators(m_db.path())) return tr("The log changed; reload the notification.");
+    QString error;
+    if (!m_db.acknowledgeApiDispatch(rowId,token,&error)) return tr("The request is in use, changed, or could not be reviewed; reload and try again.");
+    return {};
 }
 
 QString DecoLogController::markApiRequestReviewed(const QString& rowId, const QString& token, const QString& logPath)
@@ -4454,14 +4790,22 @@ HttpResponse DecoLogController::handleApi(const HttpRequest& request)
 
     if (path == QLatin1String("/api/v1/idempotency")) {
         if (request.method != "GET") return HttpResponse::error(405, QStringLiteral("use GET"));
-        const QString key = QString::fromUtf8(request.headers.value("idempotency-key")).trimmed();
+        const QByteArray rawKey = request.headers.value("idempotency-key");
+        const QString decodedKey = QString::fromUtf8(rawKey);
+        if (decodedKey.toUtf8()!=rawKey) return HttpResponse::error(400, QStringLiteral("idempotency key must be valid UTF-8"));
+        const QString key = decodedKey.trimmed();
         if (key.isEmpty() || key.size() > 128) return HttpResponse::error(400, QStringLiteral("valid idempotency key required"));
         QString lookupError;
         const auto entry = m_db.apiIdempotency(key, &lookupError);
         if (!lookupError.isEmpty()) return HttpResponse::error(503, QStringLiteral("idempotency lookup unavailable"));
         if (!entry) return HttpResponse::error(404, QStringLiteral("idempotency key not found"));
+        QString postCommitError;
+        const int pendingDispatch=m_db.apiPostCommitPendingCount(key,&postCommitError);
+        if (pendingDispatch<0) return HttpResponse::error(503,QStringLiteral("post-commit journal unavailable"));
         QJsonObject answer{{QStringLiteral("state"), entry->status == 0 ? QStringLiteral("unresolved") : entry->status == -1 ? QStringLiteral("reviewed-unknown") : QStringLiteral("completed")},
-                           {QStringLiteral("recordedAt"), entry->createdAt}};
+                           {QStringLiteral("recordedAt"), entry->createdAt},
+                           {QStringLiteral("postCommitDispatchPending"),pendingDispatch>0},
+                           {QStringLiteral("postCommitQsoCount"),pendingDispatch}};
         if (entry->status <= 0) answer.insert(QStringLiteral("retrySafe"), false);
         else answer.insert(QStringLiteral("responseStatus"), entry->status);
         return HttpResponse::json(200, answer);
@@ -4470,7 +4814,10 @@ HttpResponse DecoLogController::handleApi(const HttpRequest& request)
     if (path == QLatin1String("/api/v1/qso")) {
         if (request.method != "POST")
             return HttpResponse::error(405, QStringLiteral("use POST"));
-        const QString idempotencyKey = QString::fromUtf8(request.headers.value("idempotency-key")).trimmed();
+        const QByteArray rawKey = request.headers.value("idempotency-key");
+        const QString decodedKey = QString::fromUtf8(rawKey);
+        if (decodedKey.toUtf8()!=rawKey) return HttpResponse::error(400, QStringLiteral("idempotency key must be valid UTF-8"));
+        const QString idempotencyKey = decodedKey.trimmed();
         if (idempotencyKey.size() > 128)
             return HttpResponse::error(400, QStringLiteral("idempotency key is too long"));
         const QByteArray requestFormat = request.headers.value("content-type").contains("json") ? QByteArray("json") : QByteArray("adif");
@@ -4521,12 +4868,30 @@ HttpResponse DecoLogController::handleApi(const HttpRequest& request)
         const AdifDocument doc = adif::parse(adifText);
         if (doc.records.isEmpty())
             return HttpResponse::error(400, QStringLiteral("no ADIF record in the body"));
+        // Shared serial allocation has external/network effects and remains on
+        // the established path; local serials can be staged in this transaction.
+        const bool localSerial = m_activation->active() && m_activation->session().serialEnabled && !m_activation->session().sharedSerial;
+        const bool atomic = !idempotencyKey.isEmpty() && (!m_activation->session().serialEnabled || localSerial);
+        const int originalSerial = localSerial ? m_activation->session().nextSerial : 0;
+        int nextSerial = originalSerial;
+        const QString serialSession = localSerial ? m_activation->session().sessionUuid : QString();
+        const auto dispatchLogToken=m_db.sessionToken();
+        if (atomic && !dispatchLogToken) return HttpResponse::error(503,QStringLiteral("log identity unavailable; request was not processed"));
+        QSqlDatabase atomicDb = m_db.connection();
+        if (atomic) {
+            QSqlQuery begin(atomicDb);
+            if (!begin.exec(QStringLiteral("BEGIN IMMEDIATE")))
+                return HttpResponse::error(503, QStringLiteral("cannot begin idempotent transaction; request was not processed"));
+        }
+        QList<PendingIncomingQso> deferred;
         QByteArray owner;
         if (!idempotencyKey.isEmpty()) {
             owner = QUuid::createUuid().toString(QUuid::WithoutBraces).toUtf8();
             const ApiIdempotencyRecord pending{request.body,0,"application/json",owner,
                 QDateTime::currentDateTimeUtc().toString(Qt::ISODate),requestFormat,requestApp};
             if (!m_db.claimApiIdempotency(idempotencyKey,pending)) {
+                if (atomic && !atomicDb.rollback())
+                    return HttpResponse::json(503, QJsonObject{{QStringLiteral("error"),QStringLiteral("transaction rollback failed; reconcile before retry")},{QStringLiteral("retrySafe"),false}});
                 if (const auto previous = priorResponse()) return *previous;
                 return HttpResponse::error(503, QStringLiteral("idempotency reservation unavailable; request was not processed"));
             }
@@ -4535,8 +4900,14 @@ HttpResponse DecoLogController::handleApi(const HttpRequest& request)
         int saved = 0;
         for (AdifRecord record : doc.records) {
             adif::normalizeMode(record);
-            const InsertResult r = onQsoReceived(record, QStringLiteral("api"),
-                                                 app.isEmpty() ? QStringLiteral("API") : app.left(60));
+            if (atomic && localSerial && (nextSerial<=0 || nextSerial==std::numeric_limits<int>::max())) {
+                const bool rolledBack=atomicDb.rollback();
+                return HttpResponse::json(503,QJsonObject{{QStringLiteral("error"),QStringLiteral("local serial unavailable; no QSO committed")},{QStringLiteral("retrySafe"),rolledBack}});
+            }
+            const InsertResult r = receiveIncomingQso(record, QStringLiteral("api"),
+                app.isEmpty() ? QStringLiteral("API") : app.left(60), atomic ? &deferred : nullptr,
+                atomic && localSerial ? nextSerial : 0);
+            if (atomic && localSerial && r.status==InsertResult::Status::Inserted) ++nextSerial;
             const QString status = r.status == InsertResult::Status::Inserted    ? QStringLiteral("logged")
                                  : r.status == InsertResult::Status::Duplicate ? QStringLiteral("duplicate")
                                                                                : QStringLiteral("error");
@@ -4547,15 +4918,49 @@ HttpResponse DecoLogController::handleApi(const HttpRequest& request)
         }
         const HttpResponse response = HttpResponse::json(saved > 0 ? 201 : 409,
                                                           QJsonObject{{QStringLiteral("results"), results}});
+        if (atomic && localSerial && nextSerial!=originalSerial &&
+            !m_activation->stageLocalBatchSerial(originalSerial,nextSerial,serialSession)) {
+            const bool rolledBack=atomicDb.rollback();
+            return HttpResponse::json(503,QJsonObject{{QStringLiteral("error"),QStringLiteral("local serial could not be staged; reconcile if rollback failed")},{QStringLiteral("retrySafe"),rolledBack}});
+        }
+        QList<qint64> postCommitIds;
+        if (atomic) {
+            for (const auto& item : deferred)
+                if (item.result.status==InsertResult::Status::Inserted) postCommitIds.append(item.result.id);
+            if (!postCommitIds.isEmpty() && !m_db.stageApiPostCommit(idempotencyKey,owner,postCommitIds)) {
+                const bool rolledBack=atomicDb.rollback();
+                return HttpResponse::json(503,QJsonObject{{QStringLiteral("error"),QStringLiteral("post-commit journal could not be staged; reconcile if rollback failed")},{QStringLiteral("retrySafe"),rolledBack}});
+            }
+        }
         if (!idempotencyKey.isEmpty() &&
             !m_db.finishApiIdempotency(idempotencyKey,owner,
                                      ApiIdempotencyRecord{request.body, response.status, response.contentType,
                                                           response.body, QDateTime::currentDateTimeUtc().toString(Qt::ISODate),
                                                           requestFormat, requestApp})) {
+            if (atomic) {
+                const bool rolledBack = atomicDb.rollback();
+                return HttpResponse::json(503, QJsonObject{
+                    {QStringLiteral("error"), rolledBack ? QStringLiteral("idempotent transaction rolled back; request was not processed") : QStringLiteral("transaction rollback failed; reconcile before retry")},
+                    {QStringLiteral("retrySafe"), rolledBack}});
+            }
             return HttpResponse::json(503, QJsonObject{
                 {QStringLiteral("error"), QStringLiteral("idempotency response could not be saved; QSO may have been saved; reconcile before retry")},
                 {QStringLiteral("results"), results},
                 {QStringLiteral("retrySafe"), false}});
+        }
+        if (atomic) {
+            if (!atomicDb.commit()) {
+                atomicDb.rollback();
+                return HttpResponse::json(503,QJsonObject{{QStringLiteral("error"),QStringLiteral("commit failed; reconcile before retry")},{QStringLiteral("retrySafe"),false}});
+            }
+            if (localSerial && nextSerial!=originalSerial &&
+                !m_activation->adoptCommittedLocalBatchSerial(originalSerial,nextSerial,serialSession))
+                qWarning("Committed API serial session changed; reloaded persisted activation");
+            for (const auto& item : deferred)
+                finalizeIncomingQso(item.input,item.enriched,item.source,item.sourceApp,item.result,localSerial);
+            if (!postCommitIds.isEmpty() && m_db.matchesSessionToken(*dispatchLogToken) &&
+                !m_db.clearApiPostCommit(idempotencyKey,owner))
+                qWarning("API post-commit dispatch remains pending review");
         }
         return response;
     }
@@ -4573,6 +4978,9 @@ HttpResponse DecoLogController::handleApi(const HttpRequest& request)
 void DecoLogController::tuneTo(double mhz, const QString& mode)
 {
     if (mhz <= 0 && mode.isEmpty())
+        return;
+    ++m_radioRouteRequest;
+    if (m_cluster && mhz > 0 && m_cluster->routeBandChange(mhz, mode) >= 0)
         return;
     const double khz = mhz * 1000.0;
     // SO2R: la sintonia va alla radio che ha il fuoco.
@@ -4841,6 +5249,18 @@ QString DecoLogController::logManualQso(const QVariantMap& fields)
         r.set(QStringLiteral("BAND_RX"), bandForFrequency(freqRx));
     }
     const QString derivedBand = bandForFrequency(freq);
+    if (text("prop_mode").compare(QLatin1String("SAT"),Qt::CaseInsensitive)==0) {
+        if (!freq.isEmpty()) {
+            bool valid=false; const double mhz=freq.toDouble(&valid);
+            if (!valid || !std::isfinite(mhz) || mhz<=0 || mhz>1000000)
+                return tr("Enter a valid satellite transmit frequency in MHz.");
+        }
+        if (!freqRx.isEmpty() && freqRx.toDouble()>1000000)
+            return tr("Enter a valid satellite receive frequency in MHz.");
+        const QString selectedBand=text("band").trimmed();
+        if (!inferredSplitTx && !derivedBand.isEmpty() && !selectedBand.isEmpty() && selectedBand.compare(derivedBand,Qt::CaseInsensitive)!=0)
+            return tr("The satellite transmit frequency does not match the selected band.");
+    }
     r.set(QStringLiteral("BAND"), (text("band").isEmpty() || (inferredSplitTx && !derivedBand.isEmpty()))
                                       ? derivedBand : text("band"));
     r.set(QStringLiteral("MODE"), text("mode").toUpper());
@@ -9102,10 +9522,22 @@ QVariantList DecoLogController::gridPoints() const
 
 void DecoLogController::setLookupCall(const QString& call)
 {
+    // Programmatic entry-field changes can echo the spot we just selected.
+    if (!m_applyingClusterQso && call.trimmed().toUpper() != m_lookupCall)
+        setLookupCallOnBand(call, {});
+}
+
+void DecoLogController::setLookupCallOnBand(const QString& call, const QString& band)
+{
     decolog::StartupSpan trace("DecoLogController::setLookupCall");
+    const bool bandChanged = band != m_lookupSpotBand;
+    m_lookupSpotBand = band;
     const QString c = call.trimmed().toUpper();
-    if (c == m_lookupCall)
+    if (c == m_lookupCall) {
+        if (bandChanged)
+            refreshCallInfo();
         return;
+    }
     m_lookupCall = c;
     m_primaryProfileAttempted.clear();
     updateCallbookProfiles();
@@ -9551,6 +9983,13 @@ void DecoLogController::setCallbookAutofill(bool autofill)
     emit callbookChanged();
 }
 
+void DecoLogController::updateRotorDxBearing(const QString& call, double azimuth, const QString& band)
+{
+    const QString targetBand = band.isEmpty() ? bands::fromMhz(shownFrequency().toDouble()) : band;
+    const bool routed = m_cluster && m_cluster->bandRotorRoutes().contains(targetBand);
+    m_rotor->dxBearing(call, azimuth, !routed);
+}
+
 void DecoLogController::refreshCallInfo()
 {
     decolog::StartupSpan trace("DecoLogController::refreshCallInfo");
@@ -9618,6 +10057,14 @@ void DecoLogController::refreshCallInfo()
         info[QStringLiteral("entity")] = e->name;
         info[QStringLiteral("entityDxcc")] = e->dxcc;
         info[QStringLiteral("entityCont")] = e->continent;
+        const auto cb=info.value(QStringLiteral("callbook")).toMap();
+        const int callbookDxcc=m_countries.callbookDxccMismatch(m_lookupCall,cb.value(QStringLiteral("dxcc")).toInt(),
+                                                                cb.value(QStringLiteral("country")).toString());
+        if (callbookDxcc>0) {
+            info[QStringLiteral("entityMismatch")]=true;
+            info[QStringLiteral("callbookDxcc")]=callbookDxcc;
+            info[QStringLiteral("callbookEntity")]=cb.value(QStringLiteral("country")).toString();
+        }
         if (const auto s = entitySummary(e->dxcc)) {
             info[QStringLiteral("entityWorked")] = s->worked.count;
             info[QStringLiteral("entityBands")] = s->worked.bands;
@@ -9673,12 +10120,11 @@ void DecoLogController::refreshCallInfo()
     m_callInfo = info;
     // Se il rotore deve seguire quello che si lavora, questa e' la rotta buona.
     if (m_rotor && info.contains(QStringLiteral("azimuth"))) {
-        m_rotor->dxBearing(info.value(QStringLiteral("call")).toString(),
-                           info.value(QStringLiteral("azimuth")).toDouble());
+        updateRotorDxBearing(m_lookupCall, info.value(QStringLiteral("azimuth")).toDouble(), m_lookupSpotBand);
     } else if (m_rotor && dx) {
         // Senza il QTH della stazione, la rotta si conta da quello del
         // gateway del rotore: "Punta il DX" funziona lo stesso.
-        m_rotor->dxBearing(info.value(QStringLiteral("call")).toString(), m_rotor->bearingTo(dx->lat, dx->lon));
+        updateRotorDxBearing(m_lookupCall, m_rotor->bearingTo(dx->lat, dx->lon), m_lookupSpotBand);
     }
     emit lookupChanged();
 }

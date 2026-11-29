@@ -413,6 +413,8 @@ public:
     Q_INVOKABLE QString createApiExtensionCredential(const QString& id, const QStringList& permissions);
     Q_INVOKABLE QString revokeApiExtensionCredential(const QString& id);
     Q_INVOKABLE QVariantMap unresolvedApiRequests(const QString& after = {}) const;
+    Q_INVOKABLE QVariantMap pendingApiDispatches(const QString& after = {}) const;
+    Q_INVOKABLE QString acknowledgeApiDispatch(const QString& rowId, const QString& token, const QString& logPath);
     Q_INVOKABLE QString markApiRequestReviewed(const QString& rowId, const QString& token, const QString& logPath);
     void startApi();
     void setMulticastGroup(const QString& group);
@@ -593,7 +595,15 @@ public:
     Q_INVOKABLE QString exportCqMarathonReviewAdif(const QUrl& file, int year, qint64 stationProfileId);
     // VUCC resta separato dal conteggio statistico dei locatori.
     Q_INVOKABLE QVariantMap vuccPreview(const QString& band, const QString& account = {},
-                                         const QString& site = {}, int target = 100, const QString& scope = QStringLiteral("terrestrial")) const;
+                                         const QString& site = {}, int target = 100, const QString& scope = QStringLiteral("terrestrial"),
+                                         const QVariantMap& preferred = {}, const QVariantMap& offsets = {}) const;
+    Q_INVOKABLE QString saveVuccReview(const QUrl& file, const QString& band, const QString& account, const QString& site,
+                                       int target, const QString& scope, const QVariantMap& preferred,
+                                       const QVariantMap& offsets, const QString& snapshot) const;
+    Q_INVOKABLE QVariantMap loadVuccReview(const QUrl& file) const;
+    Q_INVOKABLE QString exportVuccReviewCsv(const QUrl& file, const QString& band, const QString& account,
+                                           const QString& site, int target, const QString& scope, const QVariantMap& preferred,
+                                           const QVariantMap& offsets, const QString& snapshot) const;
     Q_INVOKABLE int vuccInitialThreshold(const QString& scope,const QString& band) const;
     Q_INVOKABLE QVariantMap vuccLotwObservationPage(qint64 qsoId, const QString& uuid, int revision,
                                                     const QString& generation, const QString& beforeId = {}) const;
@@ -900,7 +910,6 @@ public:
     Q_INVOKABLE bool fillMissingDxccAsync();
     // Carica un cty.csv scelto dall'operatore e lo copia nella cartella dei dati.
     Q_INVOKABLE QString installCountries(const QUrl& file);
-    Q_INVOKABLE QString installCountriesDat(const QUrl& file);
     Q_INVOKABLE QVariantList dxccChoices() const;
     Q_INVOKABLE QVariantMap dxccZoneSuggestion(const QString& callsign, int selectedDxcc) const;
     Q_INVOKABLE QVariantList dxccZoneSuggestions(const QString& callsign) const;
@@ -985,7 +994,17 @@ signals:
     void recoveryChanged();
 
 private:
+    struct PendingIncomingQso {
+        core::AdifRecord input, enriched;
+        QString source, sourceApp;
+        core::InsertResult result;
+    };
     core::InsertResult onQsoReceived(const core::AdifRecord& record, const QString& source, const QString& sourceApp);
+    core::InsertResult receiveIncomingQso(const core::AdifRecord& record, const QString& source, const QString& sourceApp,
+                                         QList<PendingIncomingQso>* deferred, int localBatchSerial = 0);
+    void finalizeIncomingQso(const core::AdifRecord& input, const core::AdifRecord& enriched,
+                             const QString& source, const QString& sourceApp, const core::InsertResult& result,
+                             bool activationAlreadyUpdated = false);
     core::HttpResponse handleApi(const core::HttpRequest& request);
     void addActivity(const QString& category, const QString& text, const QString& level = QStringLiteral("info"));
 
@@ -1004,6 +1023,8 @@ private:
     void hamHubQso(const core::AdifRecord& record, qint64 id);
     // Applica al QSO quello che il callbook ha detto. Torna i campi riempiti.
     QStringList applyCallbookToQso(qint64 id, const QVariantMap& record);
+    void setLookupCallOnBand(const QString& call, const QString& band);
+    void updateRotorDxBearing(const QString& call, double azimuth, const QString& band);
     void refreshCallInfo();
     void maybeCreateProfileFromDecodium();
     void checkBackupSchedule();
@@ -1012,6 +1033,7 @@ private:
     // Aggiunge DXCC, COUNTRY, CQZ, ITUZ e CONT se mancano. true se ha aggiunto qualcosa.
     bool applyEntity(core::AdifRecord& record) const;
     void loadCountries();
+    void updateCountriesDat(int sourceIndex = 0);
     void onLotwReport(const core::lotw::Report& report);
     void onConfirmationReport(const core::confirmations::Report& report);
     // Le conferme di un servizio segnate sul log, in una transazione: quante
@@ -1099,6 +1121,8 @@ private:
     core::LogDatabase m_db;
     core::Countries   m_countries;
     core::Countries   m_countriesDat;
+    core::Countries   m_countriesCsv;
+    bool m_countriesDatUpdating{false};
     core::CredentialStore* m_credentials{nullptr};
     core::CallbookClient m_callbook;
     core::CallbookProfileVerifier m_qrzProfile;
@@ -1171,6 +1195,8 @@ private:
     core::ClubLogCty m_ctyXml;
     QString m_ctyXmlStatus;
     bool m_ctyXmlBusy{false};
+    quint64 m_ctyDownloadGeneration{0};
+    bool m_ctyCredentialPending{false};
     struct EntityFix {
         qint64 id{0};
         int oldDxcc{0};
@@ -1258,6 +1284,7 @@ private:
     core::UdpReceiver m_udp;
     QsoTableModel*    m_model{nullptr};
     StationProfileModel* m_profiles{nullptr};
+    quint64 m_radioRouteRequest{0};
     ClusterController*   m_cluster{nullptr};
     QslController*       m_qsl{nullptr};
     QslCardController*   m_cards{nullptr};
@@ -1414,6 +1441,8 @@ private:
     void scheduleStatsRefresh() const;
     mutable bool m_statsRefreshScheduled{false};
     QString      m_lookupCall;
+    bool         m_applyingClusterQso{false};
+    QString      m_lookupSpotBand; // Retained for asynchronous callbook updates.
     QVariantMap  m_callInfo;
 
     bool    m_backupEnabled{true};

@@ -184,6 +184,23 @@ private slots:
         values.insert("APP_DECOLOG_DERIVED_V1","not json"); QCOMPARE(newqso::inspectDerivedTrace(values).value("state").toString(),QString("unknown"));
         values.remove("APP_DECOLOG_DERIVED_V1"); QCOMPARE(newqso::inspectDerivedTrace(values).value("state").toString(),QString("none"));
     }
+    void forgedMatchingTraceDoesNotHideIncorrectResult()
+    {
+        const QVariantList defs{QVariantMap{{"name","APP_A"},{"type","number"}},
+            QVariantMap{{"name","APP_B"},{"type","number"},{"formula","{APP_A} * 2"}}};
+        QVariantMap values{{"APP_A","5"}}; const auto computed=newqso::computeDerivedValues(defs,values,QLocale::c());
+        QVERIFY(computed.error.isEmpty()); values.insert("APP_B",computed.values.value("APP_B"));
+        auto trace=QJsonDocument::fromJson(newqso::makeDerivedTrace(defs,values,computed.values,QLocale::c()).toUtf8()).object();
+        auto fields=trace.value("fields").toObject(); auto field=fields.value("APP_B").toObject();
+        field.insert("result","11"); fields.insert("APP_B",field); trace.insert("fields",fields);
+        values.insert("APP_B","11"); values.insert("APP_DECOLOG_DERIVED_V1",QString::fromUtf8(QJsonDocument(trace).toJson(QJsonDocument::Compact)));
+        const auto status=newqso::inspectDerivedTrace(values); QCOMPARE(status.value("state").toString(),QString("stale"));
+        QCOMPARE(status.value("affected").toStringList(),QStringList{"APP_B"});
+        const auto preview=newqso::previewDerivedRecalculation(values); QVERIFY(preview.value("error").toString().isEmpty());
+        QCOMPARE(preview.value("values").toMap().value("APP_B").toString(),QString("10"));
+        QCOMPARE(values.value("APP_B").toString(),QString("11"));
+    }
+
     void explicitDerivedRecalculationUsesRecordedFormulaAndLocale()
     {
         const QVariantList defs{QVariantMap{{"name","APP_A"},{"type","number"}},QVariantMap{{"name","APP_B"},{"type","number"},{"formula","{APP_A} * 2"}},

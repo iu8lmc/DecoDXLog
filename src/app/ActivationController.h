@@ -135,6 +135,12 @@ public:
     Q_INVOKABLE void refresh();
     // Gli id dei QSO della sessione, dal primo.
     Q_INVOKABLE QVariantList qsoIds() const;
+    // Read-only, bounded internal period review for the currently open ARRL-10 session.
+    Q_INVOKABLE QVariantMap arrl10SessionPeriodPreview(const QString& reviewedStartUtc) const;
+    Q_INVOKABLE QString arrl10SuggestedStart(int year) const;
+    Q_INVOKABLE bool isArrl10PeriodRowCurrent(const QVariantMap& row, const QVariantMap& preview) const;
+    Q_INVOKABLE QVariantMap arrl10ReviewedScore(const QVariantMap& preview, const QVariantList& reviews) const;
+    Q_INVOKABLE QVariantMap arrl10OperatingReview(const QVariantMap& preview, const QString& intervals, bool complete) const;
     // Read-only grouped view of QSO reporting the active session UUID.
     Q_INVOKABLE QVariantMap partitionPreview() const;
     // Internal building block for paged review. Callers must compare the
@@ -211,6 +217,13 @@ public:
     bool isDuplicate(const QString& call, const QString& band, const QString& mode) const;
     // Aggiunge al record quello che la sessione impone.
     void applyTo(core::AdifRecord& record, int serialOverride = 0) const;
+    // Prepare a local serial inside a caller-owned batch without consuming it or
+    // changing m_lastSerial. Returns false for shared/inactive sessions.
+    bool applyLocalBatchSerial(core::AdifRecord& record, int serial) const;
+    // Only call stage inside the caller's active write transaction. The in-memory
+    // state is adopted separately after that transaction commits.
+    bool stageLocalBatchSerial(int expectedNext, int newNext, const QString& sessionUuid);
+    bool adoptCommittedLocalBatchSerial(int expectedNext, int newNext, const QString& sessionUuid);
     // Un QSO e' stato scritto: numero progressivo avanti e conteggi aggiornati.
     void qsoLogged();
 

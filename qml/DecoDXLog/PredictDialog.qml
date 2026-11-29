@@ -151,6 +151,7 @@ DialogFrame {
         satelliteQso.initialRxMHz = Number(root.correction.rxMHz).toFixed(6)
         const received = new Date(root.sample.receivedAt)
         satelliteQso.initialTrackerReceivedAt = isNaN(received.getTime()) ? "" : received.toISOString()
+        satelliteQso.initialTrackerElevation = Number(root.sample.elevation)
         satelliteQso.open()
         correctionStatus.text = qsTr("Review the draft before saving; no radio command was sent.")
     }
@@ -327,6 +328,7 @@ DialogFrame {
                         root.probingRigDraft = false
                     }
                     prepareDraftButton.clicked()
+                    console.warn("PROBE predict horizon tracker=" + belowHorizonNotice.visible + " draft=" + satelliteQso.trackerBelowHorizonForProbe)
                     console.warn("PROBE predictDraftPreserved=" + satelliteQso.visible + " notice=" + (correctionStatus.text.length > 0))
                     if (root.probingDraftSave && satelliteQso.visible) {
                         console.warn("PROBE predictDraftBeforeSave count=" + decolog.currentLogInfo().qsos)
@@ -526,6 +528,9 @@ DialogFrame {
         Text { id: status; Layout.fillWidth: true; text: root.tracker.busy ? qsTr("Reading…") : ""; color: Theme.textSecondary; wrapMode: Text.Wrap }
         Text { id: satelliteStatus; visible: root.resultValid && !!root.sample.satellite; text: qsTr("Satellite: %1").arg(root.sample.satellite || ""); color: Theme.textPrimary; font.bold: true }
         Text { visible: root.resultValid && !!root.sample.satellite; text: qsTr("Azimuth: %1° · Elevation: %2°").arg(root.sample.azimuth).arg(root.sample.elevation); color: Theme.textPrimary }
+        Text { id:belowHorizonNotice; Layout.fillWidth:true; visible:root.resultValid && !!root.sample.satellite && Number(root.sample.elevation)<0
+            text:qsTr("Below the tracker station's horizon at this snapshot. Verify the pass and station location before operating.")
+            color:Theme.warningColor; wrapMode:Text.Wrap }
         Text { visible: root.resultValid && !!root.sample.satellite; text: qsTr("Next AOS/LOS (Unix UTC): %1").arg(root.sample.nextEventUnix); color: Theme.textSecondary }
         Text { visible: root.resultValid && !!root.sample.satellite; text: qsTr("Doppler at 100 MHz: %1 Hz").arg(root.sample.doppler100MHz); color: Theme.textSecondary }
         Text { visible: root.resultValid && !!root.sample.satellite; text: qsTr("Received (UTC): %1").arg(root.sample.receivedAt ? new Date(root.sample.receivedAt).toISOString() : "—"); color: Theme.textSecondary }

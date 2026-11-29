@@ -2,6 +2,7 @@
 #include "core/CatShare.h"
 #include "core/RigLink.h"
 
+#include <QPointer>
 #include <QSignalSpy>
 #include <QTcpSocket>
 #include <QTest>
@@ -43,6 +44,15 @@ public:
     void refresh() override {}
     void setFrequency(qint64 h) override { hz = h; }
     void setMode(const QString& mode) override { m = mode; calls << QStringLiteral("mode:%1").arg(mode); }
+    bool pttReadable{true};
+    bool pttRequested{false};
+    int pttDelayMs{10};
+    void queryTransmitState(quint64 id) override {
+        pttRequested = true;
+        QTimer::singleShot(pttDelayMs, this, [this, id] {
+            finishTxRead(id, !pttReadable ? TxState::Unknown : ptt ? TxState::Transmit : TxState::Receive);
+        });
+    }
     void setPtt(bool on) override { ptt = on; calls << QStringLiteral("ptt:%1").arg(on ? 1 : 0); }
     void setSpeedWpm(int wpm) override { keySpeed = wpm; calls << QStringLiteral("speed:%1").arg(wpm); }
     void sendMorse(const QString& text) override { morse << text; calls << QStringLiteral("morse:%1").arg(text); }
@@ -108,7 +118,6 @@ private slots:
         share.configure(false, 4533, true, true);
         QCOMPARE(share.handleLine("T 1"), QString("RPRT 0\n"));
         QVERIFY(rig.ptt);
-        QCOMPARE(share.handleLine("t"), QString("1\n"));
         QCOMPARE(share.handleLine("\\send_morse CQ TEST"), QString("RPRT 0\n"));
         QCOMPARE(rig.m, QString("CW"));
         QCOMPARE(rig.morse, QStringList({QStringLiteral("CQ TEST")}));
@@ -120,7 +129,6 @@ private slots:
         QCOMPARE(share.handleLine("\\stop_morse"), QString("RPRT 0\n"));
         QVERIFY(!rig.ptt);
         QCOMPARE(rig.stops, 1);
-        QCOMPARE(share.handleLine("t"), QString("0\n"));
         // Senza controllo, il PTT non passa neanche se chiesto.
         share.configure(false, 4533, false, true);
         QVERIFY(!share.allowPtt());
@@ -151,6 +159,22 @@ private slots:
         QByteArray got;
         QTRY_VERIFY_WITH_TIMEOUT((got += c.readAll()).count('\n') >= 2, 3000);
         QCOMPARE(got, QByteArray("0\n14074000\n"));
+        // Physical PTT can change without this server ever receiving a set command.
+        rig.ptt = true;
+        c.write("+t\nf\n");
+        got.clear();
+        QTRY_VERIFY_WITH_TIMEOUT((got += c.readAll()).count('\n') >= 4, 3000);
+        QCOMPARE(got, QByteArray("get_ptt:\nPTT: 1\nRPRT 0\n14074000\n"));
+        rig.ptt = false;
+        c.write("t\n");
+        got.clear();
+        QTRY_VERIFY_WITH_TIMEOUT((got += c.readAll()).endsWith('\n'), 3000);
+        QCOMPARE(got, QByteArray("0\n"));
+        rig.pttReadable = false;
+        c.write("t\n");
+        got.clear();
+        QTRY_VERIFY_WITH_TIMEOUT((got += c.readAll()).endsWith('\n'), 3000);
+        QCOMPARE(got, QByteArray("RPRT -11\n"));
         QTRY_COMPARE(share.clientCount(), 1);
         // Una seconda condivisione sulla stessa porta non parte, e dice perche'.
         CatShare second;
@@ -158,6 +182,25 @@ private slots:
         QVERIFY(!second.lastError().isEmpty());
         share.configure(false, port, false, false);
         QVERIFY(!share.listening());
+    }
+
+    void destroyedRadioReleasesPendingPttClient()
+    {
+        CatShare share;
+        QPointer<FakeRig> rig = new FakeRig;
+        share.setRigProvider([&rig]() -> RigLink* { return rig.data(); });
+        QVERIFY(share.configure(true, 45332, false, false));
+        QTcpSocket client;
+        client.connectToHost("127.0.0.1", 45332);
+        QVERIFY(client.waitForConnected(3000));
+        // Keep the hardware answer pending while this link is removed.
+        rig->pttDelayMs = 10000;
+        client.write("+t\nf\n");
+        QTRY_VERIFY(rig->pttRequested);
+        delete rig.data();
+        QByteArray got;
+        QTRY_VERIFY((got += client.readAll()).count('\n') == 2);
+        QCOMPARE(got, QByteArray("RPRT -11\n0\n"));
     }
 
     void cwForwardingOverTcp()

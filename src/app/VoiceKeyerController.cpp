@@ -1,4 +1,5 @@
 #include "app/VoiceKeyerController.h"
+#include "core/TestAudio.h"
 #include "app/AudioDevices.h"
 
 #include <QAudioDevice>
@@ -267,6 +268,10 @@ bool VoiceKeyerController::hasMessage(int slot) const
 
 void VoiceKeyerController::play(int slot)
 {
+    if (core::testAudioSilent()) {
+        stop();
+        return;
+    }
     if (!hasMessage(slot) || m_recording >= 0) {
         if (m_ctx.activity && m_recording < 0)
             m_ctx.activity(QStringLiteral("DVK"), tr("F%1 has no recorded message").arg(slot + 1), QStringLiteral("warning"));

@@ -218,17 +218,29 @@ void LocalApiServer::readFrom(QTcpSocket* socket)
     const QUrl url(QString::fromUtf8(first.at(1)));
     request.path = url.path();
     request.query = QUrlQuery(url);
+    bool duplicateIdempotencyContext = false;
     for (qsizetype i = 1; i < lines.size(); ++i) {
         const QByteArray line = lines.at(i).trimmed();
         const qsizetype colon = line.indexOf(':');
         if (colon > 0) {
             const QByteArray name = line.left(colon).trimmed().toLower();
+            if (name == "idempotency-key" && request.headers.contains(name)) {
+                answer(socket, HttpResponse::error(400, QStringLiteral("duplicate idempotency key header")));
+                return;
+            }
             if ((name == "content-length" && request.headers.contains(name)) || name == "transfer-encoding") {
                 answer(socket, HttpResponse::error(400, QStringLiteral("unsupported request framing")));
                 return;
             }
+            if ((name == "content-type" || name == "x-app") && request.headers.contains(name))
+                duplicateIdempotencyContext = true;
             request.headers.insert(name, line.mid(colon + 1).trimmed());
         }
+    }
+    if (request.method == "POST" && request.path == QLatin1String("/api/v1/qso") &&
+        request.headers.contains("idempotency-key") && duplicateIdempotencyContext) {
+        answer(socket, HttpResponse::error(400, QStringLiteral("ambiguous idempotency request context")));
+        return;
     }
     qsizetype length = 0;
     if (request.headers.contains("content-length")) {

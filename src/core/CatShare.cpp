@@ -3,6 +3,8 @@
 #include "core/RigLink.h"
 
 #include <QHostAddress>
+#include <QPointer>
+#include <QTimer>
 #include <QStringList>
 #include <QTcpServer>
 #include <QTcpSocket>
@@ -56,9 +58,11 @@ bool CatShare::configure(bool enabled, int port, bool allowControl, bool allowPt
     m_port = port;
     if (restart) {
         if (m_server) {
-            for (auto it = m_buffers.begin(); it != m_buffers.end(); ++it)
-                it.key()->disconnectFromHost();
+            const auto sockets = m_buffers.keys();
             m_buffers.clear();
+            m_waitingForPtt.clear();
+            for (auto* socket : sockets)
+                socket->disconnectFromHost();
             m_server->close();
             m_server->deleteLater();
             m_server = nullptr;
@@ -92,6 +96,7 @@ void CatShare::onNewConnection()
         connect(s, &QTcpSocket::readyRead, this, [this, s] { onReadyRead(s); });
         connect(s, &QTcpSocket::disconnected, this, [this, s] {
             m_buffers.remove(s);
+            m_waitingForPtt.remove(s);
             s->deleteLater();
             emit stateChanged();
         });
@@ -110,12 +115,41 @@ void CatShare::onReadyRead(QTcpSocket* s)
         s->disconnectFromHost();
         return;
     }
+    if (m_waitingForPtt.contains(s))
+        return;
     qsizetype nl;
     while ((nl = it.value().indexOf('\n')) >= 0) {
         const QString line = QString::fromLatin1(it.value().left(nl)).trimmed();
         it.value().remove(0, nl + 1);
         if (line.isEmpty())
             continue;
+        QString command = line;
+        while (command.startsWith(QLatin1Char('+')) || command.startsWith(QLatin1Char(';')))
+            command.remove(0, 1);
+        command = command.section(QLatin1Char(' '), 0, 0);
+        if (command == QLatin1String("t") || command == QLatin1String("\\get_ptt")) {
+            auto* rig = m_rig ? m_rig() : nullptr;
+            if (!rig || !rig->connected()) {
+                s->write(kNotImpl);
+                continue;
+            }
+            m_waitingForPtt.insert(s);
+            const bool extended = line.startsWith(QLatin1Char('+'));
+            rig->readTransmitState([self = QPointer<CatShare>(this), socket = QPointer<QTcpSocket>(s),
+                                    rig, extended](RigLink::TxState state) {
+                if (!self || !socket || !self->m_waitingForPtt.remove(socket))
+                    return;
+                if (state == RigLink::TxState::Unknown || !self->m_rig || self->m_rig() != rig)
+                    socket->write(kNotImpl);
+                else {
+                    const int value = state == RigLink::TxState::Transmit ? 1 : 0;
+                    socket->write((extended ? QStringLiteral("get_ptt:\nPTT: %1\nRPRT 0\n")
+                                            : QStringLiteral("%1\n")).arg(value).toLatin1());
+                }
+                QTimer::singleShot(0, self, [self, socket] { if (socket) self->onReadyRead(socket); });
+            });
+            return;   // preserve response order for pipelined clients
+        }
         const QString reply = handleLine(line);
         if (reply.isNull()) {
             s->write(kOk);
@@ -203,7 +237,7 @@ QString CatShare::handleLine(const QString& line)
     if (cmd == QLatin1String("m") || cmd == QLatin1String("\\get_mode"))
         return QStringLiteral("%1\n3000\n").arg(hamlibMode(up ? rig->mode() : QString()));
     if (cmd == QLatin1String("t") || cmd == QLatin1String("\\get_ptt"))
-        return QStringLiteral("%1\n").arg(up && m_pttOn ? 1 : 0);
+        return QString::fromLatin1(kNotImpl); // PTT requires asynchronous hardware readback in onReadyRead().
     if (cmd == QLatin1String("v") || cmd == QLatin1String("\\get_vfo"))
         return QStringLiteral("VFOA\n");
     if (cmd == QLatin1String("s") || cmd == QLatin1String("\\get_split_vfo"))
@@ -274,8 +308,7 @@ QString CatShare::handleLine(const QString& line)
     if (cmd == QLatin1String("T") || cmd == QLatin1String("\\set_ptt")) {
         if (refuseWrite(cmd, true) || parts.size() < 2 || !up)
             return QString::fromLatin1(kRefused);
-        m_pttOn = parts.last().toInt() != 0;
-        rig->setPtt(m_pttOn);
+        rig->setPtt(parts.last().toInt() != 0);
         return QString::fromLatin1(kOk);
     }
     if (cmd == QLatin1String("\\set_powerstat")) {
@@ -316,7 +349,6 @@ QString CatShare::handleLine(const QString& line)
             return QString::fromLatin1(kRefused);
         // Treat a remote keyer stop as a safety stop as well.  This clears the
         // Morse queue and releases any PTT left by the client or radio link.
-        m_pttOn = false;
         rig->emergencyStop();
         return QString::fromLatin1(kOk);
     }
