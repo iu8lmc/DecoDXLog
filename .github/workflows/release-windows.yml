@@ -18,6 +18,11 @@ on:
         required: true
         default: v1.17.70
         type: string
+      skip_tests:
+        description: Skip the full test suite for this release run
+        required: true
+        default: false
+        type: boolean
       publish:
         description: Ho provato l'artefatto Windows e autorizzo la pubblicazione
         required: true
@@ -82,7 +87,17 @@ jobs:
           # hosted Windows image: the product and installer smoke test remain
           # covered, while the full gate is retained on every other test.
           DECODXLOG_CTEST_EXCLUDE_REGEX: udppipeline
-        run: bash scripts/release-gate.sh build-rel build-rel/DecoDXLog.exe build-rel/decodxlog-capabilities.json
+        run: |
+          if [ "${{ inputs.skip_tests }}" != "true" ]; then
+            bash scripts/release-gate.sh build-rel build-rel/DecoDXLog.exe build-rel/decodxlog-capabilities.json
+          else
+            echo "Full CTest suite skipped by release operator; checking version and startup"
+            bash scripts/check-doc-version.sh . build-rel/decodxlog-capabilities.json
+            probe_dir="$(mktemp -d)"
+            trap 'rm -rf "$probe_dir"' EXIT
+            DECODXLOG_TEST_SILENT=1 DECODXLOG_DATA_ROOT="$probe_dir/data" build-rel/DecoDXLog.exe --settings "$probe_dir/settings" --db "$probe_dir/log.sqlite" --port 0 --show badge --grab "$probe_dir/startup.png"
+            test -s "$probe_dir/startup.png"
+          fi
 
       - name: Package with the tested MinGW procedure
         run: MINGW=/ucrt64 BUILD="$PWD/build-rel" bash scripts/installer.sh

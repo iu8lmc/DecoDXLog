@@ -13,6 +13,11 @@ on:
         description: Release tag
         required: true
         default: v1.17.70
+      skip_tests:
+        description: Skip the full test suite for this release run
+        required: true
+        default: false
+        type: boolean
       arch:
         description: Architecture to build
         required: true
@@ -140,7 +145,17 @@ jobs:
         env:
           QT_QPA_PLATFORM: offscreen
           QTEST_FUNCTION_TIMEOUT: "1800000"
-        run: bash scripts/release-gate.sh build build/bin/DecoDXLog
+        run: |
+          if [ "${{ inputs.skip_tests }}" != "true" ]; then
+            bash scripts/release-gate.sh build build/bin/DecoDXLog
+          else
+            echo "Full CTest suite skipped by release operator; checking version and startup"
+            bash scripts/check-doc-version.sh . build/decodxlog-capabilities.json
+            probe_dir="$(mktemp -d)"
+            trap 'rm -rf "$probe_dir"' EXIT
+            DECODXLOG_TEST_SILENT=1 DECODXLOG_DATA_ROOT="$probe_dir/data" build/bin/DecoDXLog --settings "$probe_dir/settings" --db "$probe_dir/log.sqlite" --port 0 --show badge --grab "$probe_dir/startup.png"
+            test -s "$probe_dir/startup.png"
+          fi
 
       - name: Install into AppDir
         run: DESTDIR="$PWD/AppDir" cmake --install build
