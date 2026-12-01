@@ -249,15 +249,14 @@ std::optional<DxccEntity> Countries::lookup(const QString& callsign) const
     if (call.isEmpty() || m_entities.isEmpty())
         return std::nullopt;
 
-    if (const auto it = m_exact.constFind(call); it != m_exact.constEnd())
-        return resolve(*it, true);
-
     QStringList parts = call.split(QLatin1Char('/'), Qt::SkipEmptyParts);
     // In mare e in volo non si e' in nessuna entita'.
     for (const QString& p : parts) {
         if (p == QLatin1String("MM") || p == QLatin1String("AM"))
             return std::nullopt;
     }
+    if (const auto it = m_exact.constFind(call); it != m_exact.constEnd())
+        return resolve(*it, true);
     // Via i suffissi che non cambiano l'entita' e le cifre di area (W1AW/4).
     QStringList kept;
     for (const QString& p : parts) {

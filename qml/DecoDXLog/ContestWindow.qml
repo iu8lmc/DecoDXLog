@@ -13,7 +13,95 @@ import Decodium.UI
 
 RoundedWindow {
     id: root
+    property int serialReviewProbeStage: 0
+    property string serialReviewProbeBefore: ""
+    property bool serialReviewProbeCleared: false
+    property string serialReviewProbeSave: ""
+    Timer { id: serialLayoutProbe; interval: 200; onTriggered: console.warn("PROBE wpx serial layout limited=" + (serialReviewScroll.height<=100) + " scrollable=" + (serialReviewScroll.contentHeight>serialReviewScroll.height) + " height=" + serialReviewScroll.height + " content=" + serialReviewScroll.contentHeight) }
+    function probeWpxSerialReview() {
+        const now=decolog.utcNow(), date=decolog.showDate(now.date)
+        const a=decolog.logManualQso({call:"K1AAA",date:date,time:now.time,band:"20m",mode:"CW"})
+        const b=decolog.logManualQso({call:"K1BBB",date:date,time:now.time,band:"20m",mode:"CW"})
+        cabrilloDialog.openDialog(); contestField.text="CQ-WPX-CW"; opBox.currentIndex=1
+        Qt.callLater(function() {
+            transmitterBox.currentIndex=1
+            Qt.callLater(function() {
+                serialReviewProbeStage=1
+                serialReviewButton.clicked()
+            })
+        })
+    }
+    function probeWpxUnlimited() {
+        cabrilloDialog.openDialog()
+        contestField.text = "CQ-WPX-CW"; opBox.currentIndex = 1
+        Qt.callLater(function() {
+            const available = transmitterBox.model.indexOf("UNLIMITED")
+            transmitterBox.currentIndex = available
+            Qt.callLater(function() {
+                console.warn("PROBE wpx unlimited index=" + available + " selected=" + cabrilloDialog.values().categoryTransmitter + " warning=" + unlimitedSerialWarning.visible)
+                opBox.currentIndex = 0
+                Qt.callLater(function() { console.warn("PROBE wpx single unlimited=" + transmitterBox.model.indexOf("UNLIMITED") + " warning=" + unlimitedSerialWarning.visible) })
+            })
+        })
+    }
     function probeLocalFileUrl(path) { const p=String(path).replace(/\\/g,"/"); return "file://" + (p.startsWith("/") ? "" : "/") + encodeURI(p).replace(/#/g,"%23").replace(/\?/g,"%3F") }
+    function probeArrl10Layout() {
+        cabrilloDialog.openDialog(); cabrilloDialog.width=400; cabrilloDialog.height=360; contestField.text="ARRL-10"; cabrilloDialog.uncertainQso=1
+        Qt.callLater(function() {
+            const scroller=cabrilloDialog.body.contentItem
+            if (scroller && scroller.contentHeight>scroller.height) scroller.contentY=scroller.contentHeight-scroller.height
+            Qt.callLater(function() {
+                const p=arrl10Write.mapToItem(cabrilloDialog.contentItem,0,0)
+                const field=callField2.mapToItem(cabrilloDialog.contentItem,0,0)
+                const review=arrl10OpenUncertain.mapToItem(cabrilloDialog.contentItem,0,0)
+                console.warn("PROBE arrl10 compact layout button="+(p.y>=0 && p.y+arrl10Write.height<=cabrilloDialog.contentItem.height)+" scroll="+(!!scroller && scroller.contentHeight>scroller.height)+" width="+(field.x>=0 && field.x+callField2.width<=cabrilloDialog.contentItem.width)+" actions="+(review.x>=0 && review.x+arrl10OpenUncertain.width<=cabrilloDialog.contentItem.width && review.y>=0 && review.y+arrl10OpenUncertain.height<=cabrilloDialog.contentItem.height && p.x>=0 && p.x+arrl10Write.width<=cabrilloDialog.contentItem.width))
+            })
+        })
+    }
+    function probeArrl10Uncertain(path) {
+        cabrilloDialog.openDialog(); callField2.text="K1XYZ"; arrl10ExportStart.text="2020-12-12T00:00:00Z"; arrl10Reviewed.checked=true
+        const first=cabrilloDialog.completeExport(probeLocalFileUrl(path))
+        const visible=arrl10OpenUncertain.visible; arrl10OpenUncertain.clicked()
+        Qt.callLater(function() {
+            const opened=window.probeQsoDialogOpen(1), resolved=window.probeResolveUncertainActivation()
+            cabrilloDialog.openDialog(); callField2.text="K1XYZ"; arrl10ExportStart.text="2020-12-12T00:00:00Z"; arrl10Reviewed.checked=true
+            const retry=cabrilloDialog.completeExport(probeLocalFileUrl(path))
+            console.warn("PROBE arrl10 uncertain " + JSON.stringify({first:first,visible:visible,opened:opened,resolved:resolved,retry:retry}))
+        })
+    }
+    function probeArrl10Export(path) {
+        const now=decolog.utcNow(), date=decolog.showDate(now.date)
+        const logged=decolog.logManualQso({call:"K1AAA",date:date,time:now.time,band:"10m",mode:"CW"})
+        const detail=decolog.qsoDetail(1)
+        const fields=Object.assign({},detail.fields,{FREQ:"28.025",RST_SENT:"599",RST_RCVD:"599",STX_STRING:"001",SRX_STRING:"CT"})
+        const saved=decolog.saveQso(1,fields,-1,["FREQ","RST_SENT","RST_RCVD","STX_STRING","SRX_STRING"])
+        cabrilloDialog.openDialog(); callField2.text="K1XYZ"
+        arrl10ExportYear.text="2023"; arrl10SuggestExport.clicked(); const suggestionA=arrl10ExportStart.text
+        arrl10ExportYear.text="0000"; arrl10SuggestExport.clicked(); const invalidCleared=arrl10ExportStart.text.length===0 && cabrilloDialog.error.length>0
+        arrl10ExportYear.text="2026"; arrl10SuggestExport.clicked(); const suggestionB=arrl10ExportStart.text
+        arrl10ExportStart.text=new Date().toISOString().slice(0,10)+"T00:00:00Z"
+        Qt.callLater(function() {
+            const before=arrl10Write.enabled
+            arrl10Reviewed.checked=true
+            const after=arrl10Write.enabled
+            modeBox2.currentIndex=1
+            const headerReset=!arrl10Reviewed.checked
+            arrl10Reviewed.checked=true
+            const error=decolog.activation.exportCabrillo(probeLocalFileUrl(path),cabrilloDialog.values())
+            const next=decolog.qsoDetail(1)
+            const edited=decolog.saveQso(1,Object.assign({},next.fields,{COMMENT:"changed"}),-1,["COMMENT"])
+            const reset=!arrl10Reviewed.checked
+            const crossDetail=decolog.qsoDetail(1)
+            const crossSave=decolog.saveQso(1,Object.assign({},crossDetail.fields,{BAND_RX:"20m"}),-1,["BAND_RX"])
+            arrl10Reviewed.checked=true
+            const crossError=decolog.activation.exportCabrillo(probeLocalFileUrl(path),cabrilloDialog.values())
+            const corrected=decolog.qsoDetail(1)
+            const correctSave=decolog.saveQso(1,Object.assign({},corrected.fields,{BAND_RX:"10m"}),-1,["BAND_RX"])
+            arrl10Reviewed.checked=true
+            const retry=decolog.activation.exportCabrillo(probeLocalFileUrl(path),cabrilloDialog.values())
+            console.warn("PROBE arrl10 provisional " + JSON.stringify({logged:logged,saved:saved,suggestionA:suggestionA,suggestionB:suggestionB,invalidCleared:invalidCleared,before:before,after:after,headerReset:headerReset,error:error,edited:edited,reset:reset,crossSave:crossSave,crossError:crossError,correctSave:correctSave,retry:retry}))
+        })
+    }
 
     property int revision: 0
     property int comparisonLogRevision: 0
@@ -235,14 +323,32 @@ RoundedWindow {
     property var experimentalSelection: ({})
     readonly property var experimentalGrant: { const status=decolog.net.durableSerialStatus; return decolog.net.durableSerialGrantForQso() }
     function serialForExchange() { return useExperimentalSerial.checked ? String(experimentalSelection.serial || "") : String(root.session.nextSerial || 1) }
+    function bandGrantMatchesTuning(grantBand, entryBand, connected, frequencyHz, secondFocus) {
+        if (secondFocus) return false
+        if (!grantBand || !entryBand || grantBand.toLowerCase()!==entryBand.toLowerCase()) return false
+        if (!connected) return true
+        const actual=frequencyHz>0 ? decolog.bandForFrequency(String(frequencyHz/1000000)) : ""
+        return !!actual && actual.toLowerCase()===grantBand.toLowerCase()
+    }
     function selectedGrantCurrent() {
         if (!useExperimentalSerial.checked) return true
         const current=decolog.net.durableSerialGrantForQso(), selected=root.experimentalSelection
-        return !!selected.serial && current.serial===selected.serial && current.scope===selected.scope && current.authority===selected.authority && current.requester===selected.requester && current.requestId===selected.requestId
+        const second=decolog.so2r.enabled && decolog.so2r.focus===2
+        return !!selected.serial && current.serial===selected.serial && current.scope===selected.scope && current.authority===selected.authority && current.requester===selected.requester && current.requestId===selected.requestId && current.bandEvent===selected.bandEvent && current.band===selected.band && (!current.bandEvent || root.bandGrantMatchesTuning(current.band,root.band,decolog.rig.connected,decolog.rig.frequencyHz,second))
     }
     function sendContestMacro(index,direct) {
+        if (useExperimentalSerial.checked && experimentalSelection.bandEvent && decolog.so2r.enabled && decolog.so2r.focus===2) {
+            message.text=qsTr("Band-scoped serial macros are unavailable while radio 2 has focus; select radio 1."); return
+        }
         if (!selectedGrantCurrent()) { message.text=qsTr("The selected serial grant changed; review it before transmitting."); return }
         if (direct) decolog.rig.sendMacro(index,cwPanel.cwContext()); else decolog.functionKey(index,cwPanel.cwContext())
+    }
+    function probeBandGrantGuard() {
+        useExperimentalSerial.checked=true
+        root.band="40m"; const wrong=root.selectedGrantCurrent()
+        root.band="20m"; const correct=root.selectedGrantCurrent()
+        useExperimentalSerial.checked=false
+        return {wrong:wrong,correct:correct,grantText:useExperimentalSerial.text,rigMatch:root.bandGrantMatchesTuning("20m","20m",true,14050000,false),rigMismatch:root.bandGrantMatchesTuning("20m","20m",true,7050000,false),rigUnknown:root.bandGrantMatchesTuning("20m","20m",true,0,false),offline:root.bandGrantMatchesTuning("20m","20m",false,0,false),secondFocus:root.bandGrantMatchesTuning("20m","20m",true,14050000,true)}
     }
     function probeExperimentalSerial() {
         useExperimentalSerial.checked=true
@@ -724,7 +830,7 @@ RoundedWindow {
             visible:root.session.serialEnabled && (decolog.net.durableSerialStatus || "").length>0
             property var shownGrant: checked ? root.experimentalSelection : root.experimentalGrant
             onCheckedChanged:root.experimentalSelection=checked ? Object.assign({},root.experimentalGrant) : ({})
-            text:shownGrant.serial ? qsTr("Use experimental serial %1 · scope %2 · authority %3").arg(shownGrant.serial).arg(shownGrant.scope).arg(shownGrant.authority) : qsTr("Use experimental serial: no grant available")
+            text:shownGrant.serial ? (shownGrant.bandEvent ? qsTr("Use experimental serial %1 · band %2 · event %3 · authority %4").arg(shownGrant.serial).arg(shownGrant.band).arg(shownGrant.bandEvent).arg(shownGrant.authority) : qsTr("Use experimental serial %1 · scope %2 · authority %3").arg(shownGrant.serial).arg(shownGrant.scope).arg(shownGrant.authority)) : qsTr("Use experimental serial: no grant available")
             contentItem:Text { text:useExperimentalSerial.text; color:Theme.warningColor; wrapMode:Text.WordWrap; leftPadding:useExperimentalSerial.indicator.width+6 }
         }
         Text { Layout.fillWidth:true; visible:useExperimentalSerial.visible && useExperimentalSerial.checked; color:Theme.warningColor; wrapMode:Text.WordWrap; font.pixelSize:11
@@ -1502,12 +1608,7 @@ RoundedWindow {
         fileMode: FileDialog.SaveFile
         defaultSuffix: "log"
         nameFilters: [qsTr("Cabrillo files (*.log *.cbr)"), qsTr("All files (*)")]
-        onAccepted: {
-            const error = decolog.activation.exportCabrillo(selectedFile, cabrilloDialog.values())
-            cabrilloDialog.error = error
-            if (error.length === 0)
-                cabrilloDialog.close()
-        }
+        onAccepted: cabrilloDialog.completeExport(selectedFile)
     }
 
     CwMacroEditor { id: oneMacroEditor }
@@ -1517,6 +1618,67 @@ RoundedWindow {
     DialogFrame {
         id: cabrilloDialog
         property string error: ""
+        property var uncertainQso: 0
+        property string serialReview: ""
+        property var arrl10Snapshot: ({})
+        function completeExport(url) {
+            const result=decolog.activation.exportCabrillo(url,values())
+            error=result; uncertainQso=result.length ? decolog.activation.firstArrl10UncertainQso() : 0
+            if (result.length && arrl10Reviewed.visible) arrl10Reviewed.checked=false
+            if (!result.length) close()
+            return result
+        }
+        Connections { target: contestField; function onTextChanged() { arrl10Reviewed.checked = false } }
+        Connections { target: callField2; function onTextChanged() { arrl10Reviewed.checked = false } }
+        Connections { target: gridField; function onTextChanged() { arrl10Reviewed.checked = false } }
+        Connections { target: locationField; function onTextChanged() { arrl10Reviewed.checked = false } }
+        Connections { target: operatorsField; function onTextChanged() { arrl10Reviewed.checked = false } }
+        Connections { target: clubField; function onTextChanged() { arrl10Reviewed.checked = false } }
+        Connections { target: soapboxField; function onTextChanged() { arrl10Reviewed.checked = false } }
+        Connections { target: opBox; function onCurrentIndexChanged() { arrl10Reviewed.checked = false } }
+        Connections { target: powerBox; function onCurrentIndexChanged() { arrl10Reviewed.checked = false } }
+        Connections { target: modeBox2; function onCurrentIndexChanged() { arrl10Reviewed.checked = false } }
+        Connections { target: assistedBox; function onCurrentIndexChanged() { arrl10Reviewed.checked = false } }
+        Connections { target: transmitterBox; function onCurrentIndexChanged() { arrl10Reviewed.checked = false } }
+        Connections { target: decolog; function onLogChanged() { cabrilloDialog.serialReview = ""; arrl10Reviewed.checked = false } }
+        Connections { target: decolog.activation; function onChanged() { cabrilloDialog.serialReview = ""; arrl10Reviewed.checked = false } }
+        Connections {
+            target: decolog.activation
+            function onWpxSerialReviewFinished(review) {
+                if (!cabrilloDialog.visible) return
+                if (review.error) cabrilloDialog.serialReview = review.error
+                else {
+                    const rows = review.issues || []
+                    cabrilloDialog.serialReview = rows.length ? qsTr("Repeated sent serials (band / serial / count): %1").arg(rows.slice(0,50).map(x => x.band + " / " + x.serial + " / " + x.count).join(", ")) : qsTr("No repeated valid sent serials found on the same band. Check missing values, sequence and source log before submission.")
+                    if (rows.length > 50) cabrilloDialog.serialReview += " " + qsTr("%1 additional findings are not shown.").arg(rows.length-50)
+                    const regressions = review.regressions || []
+                    if (regressions.length) cabrilloDialog.serialReview += "\n" + qsTr("Sent serials decreasing over time (band / earlier maximum / later / call): %1").arg(regressions.slice(0,50).map(x => x.band + " / " + x.earlier + " / " + x.later + " / " + x.call).join(", "))
+                    if (regressions.length > 50) cabrilloDialog.serialReview += " " + qsTr("%1 additional findings are not shown.").arg(regressions.length-50)
+                    cabrilloDialog.serialReview += "\n" + qsTr("Review is advisory: check missing or invalid values, equal timestamps and the source log.")
+                }
+                if (root.serialReviewProbeStage===1) {
+                    root.serialReviewProbeBefore=cabrilloDialog.serialReview
+                    const detail=decolog.qsoDetail(2), fields=Object.assign({},detail.fields,{STX_STRING:"1"})
+                    root.serialReviewProbeSave=decolog.saveQso(2,fields,-1,["STX_STRING"])
+                    root.serialReviewProbeCleared=cabrilloDialog.serialReview.length===0
+                    root.serialReviewProbeStage=2
+                    serialReviewButton.clicked()
+                } else if (root.serialReviewProbeStage===2) {
+                    console.warn("PROBE wpx serial review " + JSON.stringify({before:root.serialReviewProbeBefore,saved:root.serialReviewProbeSave,cleared:root.serialReviewProbeCleared,after:cabrilloDialog.serialReview}))
+                    const first=decolog.qsoDetail(1), second=decolog.qsoDetail(2)
+                    const savedA=decolog.saveQso(1,Object.assign({},first.fields,{STX_STRING:"2",TIME_ON:"000001"}),-1,["STX_STRING","TIME_ON"])
+                    const savedB=decolog.saveQso(2,Object.assign({},second.fields,{STX_STRING:"1",TIME_ON:"000002"}),-1,["STX_STRING","TIME_ON"])
+                    root.serialReviewProbeSave=String(savedA)+String(savedB)
+                    root.serialReviewProbeStage=3
+                    serialReviewButton.clicked()
+                } else if (root.serialReviewProbeStage===3) {
+                    console.warn("PROBE wpx serial regression " + JSON.stringify({saved:root.serialReviewProbeSave,review:cabrilloDialog.serialReview}))
+                    root.serialReviewProbeStage=0
+                    cabrilloDialog.serialReview = ("20m / 123 / 2, ").repeat(100)
+                    serialLayoutProbe.start()
+                }
+            }
+        }
         dialogKey: "cabrillo"
         width: 680
         height: 640
@@ -1531,6 +1693,11 @@ RoundedWindow {
             operatorsField.text = d.operators || ""
             locationField.text = d.location || ""
             error = ""
+            uncertainQso = 0
+            serialReview = ""
+            arrl10Reviewed.checked = false
+            arrl10ExportStart.text = ""
+            arrl10ExportYear.text = String(new Date().getUTCFullYear())
             open()
         }
         function values() {
@@ -1540,17 +1707,28 @@ RoundedWindow {
                 operators: operatorsField.text, club: clubField.text,
                 categoryOperator: opBox.currentText, categoryPower: powerBox.currentText,
                 categoryMode: modeBox2.currentText, categoryAssisted: assistedBox.currentText,
-                claimedScore: scoreField.text, soapbox: soapboxField.text
+                categoryTransmitter: transmitterBox.currentText, rttySentExchange: rttySentField.text,
+                claimedScore: contestField.text.trim().toUpperCase() === "ARRL-10" ? 0 : scoreField.text, soapbox: soapboxField.text,
+                arrl10ProvisionalExport: contestField.text.trim().toUpperCase() === "ARRL-10" && arrl10Reviewed.checked,
+                arrl10ReviewSnapshot: arrl10Snapshot, arrl10ContestStart: arrl10ExportStart.text
             }
         }
 
-        body: ColumnLayout {
-            anchors.margins: 14
+        body: ScrollView {
+            id: cabrilloScroll
+            clip: true
+            contentWidth: availableWidth
+            contentHeight: cabrilloContent.implicitHeight + 28
+            ScrollBar.horizontal.policy: ScrollBar.AlwaysOff
+            ColumnLayout {
+            id: cabrilloContent
+            x: 14; y: 14
+            width: Math.max(0, cabrilloScroll.availableWidth - 28)
             spacing: 10
 
             GridLayout {
                 Layout.fillWidth: true
-                columns: 2
+                columns: cabrilloContent.width < 560 ? 1 : 2
                 columnSpacing: 12
                 rowSpacing: 8
 
@@ -1576,6 +1754,11 @@ RoundedWindow {
                     StyledTextField { id: locationField; Layout.preferredWidth: 260; uppercase: true }
                 }
                 LabeledField {
+                    visible: contestField.text.trim().toUpperCase() === "CQ-WW-RTTY"
+                    label: qsTr("Sent zone and location")
+                    StyledTextField { id: rttySentField; Layout.preferredWidth: 260; uppercase: true; placeholderText: "15 DX" }
+                }
+                LabeledField {
                     label: qsTr("Operators")
                     StyledTextField { id: operatorsField; Layout.preferredWidth: 260; uppercase: true }
                 }
@@ -1592,6 +1775,17 @@ RoundedWindow {
                     }
                 }
                 LabeledField {
+                    visible: opBox.currentText === "MULTI-OP"
+                    label: qsTr("Transmitters")
+                    StyledComboBox { id: transmitterBox; Layout.preferredWidth: 260; model: contestField.text.trim().toUpperCase().startsWith("CQ-WPX-") && opBox.currentText === "MULTI-OP" ? ["ONE", "TWO", "UNLIMITED"] : ["ONE", "TWO"] }
+                }
+                Text {
+                    visible: opBox.currentText === "MULTI-OP" && transmitterBox.currentText === "UNLIMITED"
+                    id: unlimitedSerialWarning
+                    Layout.fillWidth: true; wrapMode: Text.Wrap; color: Theme.warningColor
+                    text: qsTr("Review sent serial numbers separately for each band before export. Automatic serial allocation does not manage unlimited-transmitter sequences.")
+                }
+                LabeledField {
                     label: qsTr("Power")
                     StyledComboBox {
                         id: powerBox
@@ -1604,7 +1798,7 @@ RoundedWindow {
                     StyledComboBox {
                         id: modeBox2
                         Layout.preferredWidth: 260
-                        model: ["MIXED", "CW", "SSB", "RTTY", "DIGI", "FM"]
+                        model: contestField.text.trim().toUpperCase() === "ARRL-10" ? ["MIXED", "CW", "SSB"] : ["MIXED", "CW", "SSB", "RTTY", "DIGI", "FM"]
                     }
                 }
                 LabeledField {
@@ -1617,12 +1811,48 @@ RoundedWindow {
                 }
                 LabeledField {
                     label: qsTr("Claimed score")
+                    visible: contestField.text.trim().toUpperCase() !== "ARRL-10"
                     StyledTextField { id: scoreField; Layout.preferredWidth: 260 }
                 }
                 LabeledField {
                     label: qsTr("Soapbox")
                     StyledTextField { id: soapboxField; Layout.preferredWidth: 260; mono: false }
                 }
+            }
+
+            Text {
+                visible: contestField.text.trim().toUpperCase() === "ARRL-10"
+                Layout.fillWidth: true; wrapMode: Text.Wrap; color: Theme.warningColor
+                text: qsTr("Provisional ARRL 10-Meter export: review all QSO, category, dates and exchanges before submission. No score is claimed. SSB is the phone category and may include FM contacts.")
+            }
+            RowLayout {
+                visible: contestField.text.trim().toUpperCase() === "ARRL-10"
+                Layout.fillWidth: true
+                StyledTextField { id: arrl10ExportYear; objectName: "arrl10ExportYear"; Layout.preferredWidth: 100
+                    placeholderText: qsTr("Year"); maximumLength: 4; inputMethodHints: Qt.ImhDigitsOnly }
+                GlassButton { id: arrl10SuggestExport; objectName: "arrl10SuggestExport"; text: qsTr("Suggest start")
+                    enabled: /^[0-9]{4}$/.test(arrl10ExportYear.text)
+                    onClicked: {
+                        const suggestion=decolog.activation.arrl10SuggestedStart(Number(arrl10ExportYear.text))
+                        if (suggestion.length) { arrl10ExportStart.text=suggestion; cabrilloDialog.error="" }
+                        else { arrl10ExportStart.text=""; arrl10Reviewed.checked=false; cabrilloDialog.error=qsTr("Enter a year between 1900 and 9998.") }
+                    } }
+                Item { Layout.fillWidth: true }
+            }
+            StyledTextField {
+                id: arrl10ExportStart; objectName: "arrl10ExportStart"
+                visible: contestField.text.trim().toUpperCase() === "ARRL-10"
+                Layout.fillWidth: true
+                placeholderText: qsTr("Verified contest start UTC, e.g. 2026-12-12T00:00:00Z")
+                onTextChanged: arrl10Reviewed.checked=false
+            }
+            CheckBox {
+                id: arrl10Reviewed
+                objectName: "arrl10ProvisionalExportReview"
+                visible: contestField.text.trim().toUpperCase() === "ARRL-10"
+                Layout.fillWidth: true
+                text: qsTr("I will review the provisional log before submission")
+                onCheckedChanged: cabrilloDialog.arrl10Snapshot = checked ? decolog.activation.arrl10ExportSnapshot() : ({})
             }
 
             Text {
@@ -1636,8 +1866,41 @@ RoundedWindow {
                 font.pixelSize: 11
             }
 
+            ScrollView {
+                id: serialReviewScroll
+                Layout.fillWidth: true; Layout.preferredHeight: Math.min(100, serialReviewText.implicitHeight)
+                visible: cabrilloDialog.serialReview.length > 0; clip: true
+                contentWidth: availableWidth
+                contentHeight: serialReviewText.implicitHeight
+                ScrollBar.horizontal.policy: ScrollBar.AlwaysOff
+                Text { id: serialReviewText; width: serialReviewScroll.availableWidth; wrapMode: Text.Wrap; color: Theme.warningColor; text: cabrilloDialog.serialReview }
+            }
+
+            GlassButton {
+                    id: arrl10OpenUncertain
+                    objectName: "arrl10OpenUncertainQso"
+                    visible: cabrilloDialog.uncertainQso > 0
+                    text: qsTr("Open QSO to review")
+                    Layout.alignment: Qt.AlignLeft
+                    onClicked: {
+                        const id=decolog.activation.firstArrl10UncertainQso()
+                        if (id !== cabrilloDialog.uncertainQso) { cabrilloDialog.uncertainQso=id; return }
+                        if (id > 0) { cabrilloDialog.close(); window.openQso(id); window.raise(); window.requestActivate() }
+                    }
+            }
             RowLayout {
                 Layout.fillWidth: true
+                GlassButton {
+                    id: serialReviewButton
+                    visible: contestField.text.trim().toUpperCase().startsWith("CQ-WPX-") && opBox.currentText === "MULTI-OP" && (transmitterBox.currentText === "TWO" || transmitterBox.currentText === "UNLIMITED")
+                    text: decolog.activation.wpxSerialReviewBusy ? qsTr("Reviewing sent serials…") : qsTr("Review sent serials")
+                    buttonHeight: 28
+                    enabled: !decolog.activation.wpxSerialReviewBusy
+                    onClicked: {
+                        cabrilloDialog.serialReview = ""
+                        if (!decolog.activation.requestWpxSerialReview()) cabrilloDialog.serialReview = qsTr("Cannot start serial review; reopen the log and retry.")
+                    }
+                }
                 Item { Layout.fillWidth: true }
                 GlassButton {
                     text: qsTr("Close")
@@ -1645,13 +1908,15 @@ RoundedWindow {
                     onClicked: cabrilloDialog.close()
                 }
                 GlassButton {
+                    id: arrl10Write
                     text: qsTr("Write the file…")
                     tone: Theme.primaryColor
                     filled: true
                     buttonHeight: 28
-                    enabled: contestField.text.trim().length > 0 && callField2.text.trim().length > 0
+                    enabled: contestField.text.trim().length > 0 && callField2.text.trim().length > 0 && (!arrl10Reviewed.visible || arrl10Reviewed.checked)
                     onClicked: cabrilloFile.open()
                 }
+            }
             }
         }
     }

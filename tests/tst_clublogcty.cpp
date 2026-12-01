@@ -30,6 +30,7 @@ const QByteArray kCty = R"(<?xml version="1.0" encoding="UTF-8"?>
 <exceptions>
   <exception record="1"><call>TX5K</call><entity>FRENCH POLYNESIA</entity><adif>175</adif><cqz>32</cqz><cont>OC</cont>
             <start>2013-03-01T00:00:00+00:00</start><end>2013-03-20T23:59:59+00:00</end></exception>
+  <exception record="2"><call>OH2XX/MM</call><entity>FINLAND</entity><adif>224</adif><cqz>15</cqz><cont>EU</cont></exception>
 </exceptions>
 <prefixes>
   <prefix record="1"><call>VE</call><entity>CANADA</entity><adif>1</adif><cqz>5</cqz><cont>NA</cont></prefix>
@@ -142,6 +143,7 @@ private slots:
         const CtyMatch mm = m_cty.lookup("OH2XX/MM", at(2020, 1, 1));
         QVERIFY(!mm.found);
         QVERIFY(mm.noEntity);
+        const CtyMatch airborne=m_cty.lookup("OH2XX/AM", at(2020,1,1)); QVERIFY(!airborne.found); QVERIFY(airborne.noEntity);
         QVERIFY(!m_cty.lookup("ZZ9ZZ", at(2020, 1, 1)).found);
     }
 

@@ -11,6 +11,7 @@
 #include <QSqlQuery>
 #include <QJsonArray>
 #include <QJsonDocument>
+#include <QDataStream>
 #include <QTest>
 #include <QUdpSocket>
 #include <QTemporaryDir>
@@ -21,6 +22,15 @@ class TestContestNet : public QObject {
     Q_OBJECT
 
 private slots:
+    void handoffIdentifiersRejectTrailingNewline()
+    {
+        contesthandoff::Offer base{"8f3b7450-8e62-4dbd-8671-001122334455","event","sender","receiver","K1ABC",14025000,"2026-11-24T12:00:00Z"};
+        QVERIFY(!contesthandoff::offerFrame(base).isEmpty());
+        auto bad=base; bad.sender+="\n"; QVERIFY(contesthandoff::offerFrame(bad).isEmpty());
+        bad=base; bad.scope+="\n"; QVERIFY(contesthandoff::offerFrame(bad).isEmpty());
+        bad=base; bad.call+="\n"; QVERIFY(contesthandoff::offerFrame(bad).isEmpty());
+        bad=base; bad.id+="\n"; QVERIFY(contesthandoff::offerFrame(bad).isEmpty());
+    }
     void handoffHistoryIsAtomicAndPersistent()
     {
         QTemporaryDir dir; QVERIFY(dir.isValid()); const auto path=dir.filePath("history.sqlite"); LogDatabase db; QVERIFY(db.open(path));
@@ -165,6 +175,7 @@ private slots:
             return contestserial::handleRequest(server,"event","authority",from,body);
         };
         const auto ga=send(qa), gb=send(qb), gc=send(qc); QVERIFY2(ga.ok,qPrintable(ga.error)); QVERIFY(gb.ok && gc.ok);
+        QCOMPARE(ga.body.value("serial").toInt(),1); QCOMPARE(gb.body.value("serial").toInt(),2); QCOMPARE(gc.body.value("serial").toInt(),3);
         auto accept=[&](LogDatabase& client,const QString& requester,const QString& sender,const QJsonObject& grant) {
             QString from,type; QJsonObject body; const auto datagram=ContestNet::pack("FIELD",sender,"serial_grant_v3",grant);
             if (!ContestNet::unpack(datagram,"FIELD",&from,&type,&body) || type!="serial_grant_v3") return ContestSerialRequest{};
@@ -177,10 +188,75 @@ private slots:
         a.close(); server.close(); QVERIFY(a.open(dir.filePath("a.sqlite"))); QVERIFY(server.open(dir.filePath("server.sqlite")));
         qa=a.activeContestSerialRequest("event","a"); QVERIFY(qa.ok);
         const auto retry=send(qa); QVERIFY(retry.ok && retry.replayed); QCOMPARE(retry.body.value("serial"),ga.body.value("serial"));
+        const auto nextRequest=a.beginContestSerialRequest("event","a","a2","authority",1);
+        QVERIFY(!nextRequest.ok); // a1 must be consumed before a new request can start.
         QVERIFY(accept(a,"a","authority",retry.body).ok);
         QCOMPARE(a.activeContestSerialRequest("event","a").serial,1);
         QVERIFY(a.consumeContestSerialGrant("event","a","a1","intent-a").ok);
         QVERIFY(accept(a,"a","authority",retry.body).replayed);
+        const auto next=a.beginContestSerialRequest("event","a","a2","authority",1); QVERIFY2(next.ok,qPrintable(next.error));
+        const auto nextGrant=send(next); QVERIFY2(nextGrant.ok,qPrintable(nextGrant.error)); QCOMPARE(nextGrant.body.value("serial").toInt(),4);
+    }
+    void durableSerialScopesRemainIndependentAcrossRestart()
+    {
+        QTemporaryDir dir; QVERIFY(dir.isValid()); LogDatabase server,client;
+        QVERIFY(server.open(dir.filePath("authority.sqlite"))); QVERIFY(client.open(dir.filePath("client.sqlite")));
+        const auto a=client.beginContestSerialRequest("event/20m","node","request-20","authority",1);
+        const auto b=client.beginContestSerialRequest("event/40m","node","request-40","authority",1); QVERIFY(a.ok && b.ok);
+        const auto grant20=contestserial::handleRequest(server,"event/20m","authority","node",contestserial::requestFrame(a));
+        const auto grant40=contestserial::handleRequest(server,"event/40m","authority","node",contestserial::requestFrame(b));
+        QVERIFY(grant20.ok && grant40.ok); QCOMPARE(grant20.body.value("serial").toInt(),1); QCOMPARE(grant40.body.value("serial").toInt(),1);
+        QVERIFY(!contestserial::acceptGrant(client,"event/40m","node","authority","authority",grant20.body).ok);
+        QVERIFY(contestserial::acceptGrant(client,"event/20m","node","authority","authority",grant20.body).ok);
+        server.close(); client.close(); QVERIFY(server.open(dir.filePath("authority.sqlite"))); QVERIFY(client.open(dir.filePath("client.sqlite")));
+        const auto retry=contestserial::handleRequest(server,"event/40m","authority","node",contestserial::requestFrame(b));
+        QVERIFY(retry.ok && retry.replayed); QCOMPARE(retry.body.value("serial").toInt(),1);
+        QVERIFY(contestserial::acceptGrant(client,"event/40m","node","authority","authority",retry.body).ok);
+        QCOMPARE(client.activeContestSerialRequest("event/20m","node").serial,1);
+        QCOMPARE(client.activeContestSerialRequest("event/40m","node").serial,1);
+        AdifRecord first{{"CALL","K1AAA"},{"QSO_DATE","20260101"},{"TIME_ON","1200"},{"BAND","20m"},{"MODE","CW"},{"APP_DECOLOG_ACTIVATION_UUID","session"}};
+        auto second=first; second.set("CALL","K1BBB"); second.set("BAND","40m");
+        QCOMPARE(client.insertQsoWithContestSerial(first,"fixture","event/20m","node","request-20","authority").status,InsertResult::Status::Inserted);
+        const auto rejected=client.insertQsoWithContestSerial(second,"fixture","event/40m","node","request-40","authority");
+        QVERIFY(rejected.status!=InsertResult::Status::Inserted); QVERIFY(rejected.message.contains("already used"));
+        QCOMPARE(client.contestSerialRequest("event/40m","node","request-40").state,QString("granted"));
+    }
+    void bandSerialFramesAndAtomicConsumption()
+    {
+        QTemporaryDir dir; QVERIFY(dir.isValid()); LogDatabase server,client;
+        QVERIFY(server.open(dir.filePath("authority.sqlite"))); QVERIFY(client.open(dir.filePath("client.sqlite")));
+        QSqlQuery q(client.connection()); const QString state=QStringLiteral("{\"active\":true,\"kind\":\"contest\",\"contestId\":\"CQ-WPX-CW\",\"serialEnabled\":true}");
+        q.prepare("INSERT INTO activation_run(uuid,started_at,initial_json,last_json) VALUES('session','2026-01-01',?,?)");
+        q.addBindValue(state); q.addBindValue(state); QVERIFY(q.exec());
+        const auto scope20=LogDatabase::contestSerialBandScope("event","20m"), scope40=LogDatabase::contestSerialBandScope("event","40m");
+        QUdpSocket clientSocket,authoritySocket;
+        QVERIFY(clientSocket.bind(QHostAddress::LocalHost,0)); QVERIFY(authoritySocket.bind(QHostAddress::LocalHost,0));
+        for (const auto& band : {QString("20m"),QString("40m")}) {
+            const auto scope=band=="20m" ? scope20 : scope40; const auto id=QString("request-")+band;
+            const auto request=client.beginContestSerialRequest(scope,"node",id,"authority",1,"session","CQ-WPX-CW","event"); QVERIFY2(request.ok,qPrintable(request.error));
+            QString from,type; QJsonObject body;
+            const auto requestWire=ContestNet::pack("FIELD","node","serial_request_v3",contestserial::requestFrame(request));
+            QCOMPARE(clientSocket.writeDatagram(requestWire,QHostAddress::LocalHost,authoritySocket.localPort()),qint64(requestWire.size()));
+            QVERIFY(authoritySocket.waitForReadyRead(2000)); QByteArray received; received.resize(int(authoritySocket.pendingDatagramSize()));
+            QCOMPARE(authoritySocket.readDatagram(received.data(),received.size()),qint64(received.size()));
+            QVERIFY(ContestNet::unpack(received,"FIELD",&from,&type,&body)); QCOMPARE(type,QString("serial_request_v3"));
+            const auto grant=contestserial::handleRequest(server,scope,"authority",from,body); QVERIFY2(grant.ok,qPrintable(grant.error));
+            QCOMPARE(grant.body.value("serial").toInt(),1);
+            const auto grantWire=ContestNet::pack("FIELD","authority","serial_grant_v3",grant.body);
+            QCOMPARE(authoritySocket.writeDatagram(grantWire,QHostAddress::LocalHost,clientSocket.localPort()),qint64(grantWire.size()));
+            QVERIFY(clientSocket.waitForReadyRead(2000)); received.resize(int(clientSocket.pendingDatagramSize()));
+            QCOMPARE(clientSocket.readDatagram(received.data(),received.size()),qint64(received.size()));
+            QVERIFY(ContestNet::unpack(received,"FIELD",&from,&type,&body)); QCOMPARE(type,QString("serial_grant_v3"));
+            QVERIFY(!contestserial::acceptGrant(client,band=="20m"?scope40:scope20,"node","authority",from,body).ok);
+            QVERIFY(contestserial::acceptGrant(client,scope,"node","authority",from,body).ok);
+            AdifRecord row{{"CALL",band=="20m"?"K1AAA":"K1BBB"},{"QSO_DATE","20260101"},{"TIME_ON","1200"},{"BAND",band},{"MODE","CW"},{"APP_DECOLOG_ACTIVATION_UUID","session"}};
+            const auto result=client.insertQsoWithContestSerial(row,"fixture",scope,"node",id,"authority",{},true,0,false,0,0,{},"event");
+            QCOMPARE(result.status,InsertResult::Status::Inserted);
+            QCOMPARE(client.contestSerialRequest(scope,"node",id).state,QString("consumed"));
+        }
+        QCOMPARE(client.qsoCount(),qint64(2)); client.close(); QVERIFY(client.open(dir.filePath("client.sqlite")));
+        QCOMPARE(client.contestSerialRequest(scope20,"node","request-20m").state,QString("consumed"));
+        QCOMPARE(client.contestSerialRequest(scope40,"node","request-40m").state,QString("consumed"));
     }
     void serialFramesRejectMalformedAndMisroutedMessages()
     {
@@ -201,6 +277,8 @@ private slots:
         altered=granted.body; altered.insert("minimum",9);
         QVERIFY(!contestserial::acceptGrant(client,"event","node","server","server",altered).ok);
         altered=granted.body; altered.insert("serial",1.25);
+        QVERIFY(!contestserial::acceptGrant(client,"event","node","server","server",altered).ok);
+        altered=granted.body; altered.insert("serial",9);
         QVERIFY(!contestserial::acceptGrant(client,"event","node","server","server",altered).ok);
         QCOMPARE(client.activeContestSerialRequest("event","node").state,QString("pending"));
         QVERIFY(contestserial::acceptGrant(client,"event","node","server","server",granted.body).ok);
@@ -508,6 +586,66 @@ private slots:
         QVERIFY(!r.accept("node",f)); QVERIFY(!r.complete()); QVERIFY(r.accept("node",encoder.frame(1))); QVERIFY(r.complete());
         row.adifPayload=QByteArray(4*1024*1024+1,'x'); contestqso::Encoder large("transfer","log",row); QVERIFY(!large.ok()); QCOMPARE(large.count(),0);
     }
+    void qsoTransferRejectsAmbiguousAdifEvenWithMatchingHash()
+    {
+        AdifRecord record{{"CALL","9H1SR"},{"BAND","20m"},{"MODE","CW"}};
+        ContestNetInventoryRow row; row.uuid="qso"; row.revision=1; row.adifPayload=adif::writeRecord(record).toUtf8();
+        row.contentHash=ContestNetInventory::fingerprint(record);
+        contestqso::Encoder valid("transfer","log",row); QVERIFY(valid.ok()); QCOMPARE(valid.count(),1);
+        const QByteArray malformed=QByteArray("<CALL:5>9H1SR<CALL:5>K1ABC<BAND:3>20m<MODE:2>CW<EOR>");
+        const auto parsed=adif::parse(malformed); QVERIFY(parsed.conflictingRecordFields); QCOMPARE(parsed.records.size(),1);
+        row.adifPayload=malformed; row.contentHash=ContestNetInventory::fingerprint(parsed.records.first());
+        contestqso::Encoder sender("transfer","log",row); QVERIFY(!sender.ok());
+        auto frame=valid.frame(0); frame.insert("size",malformed.size()); frame.insert("data",QString::fromLatin1(malformed.toBase64()));
+        frame.insert("sha256",QString::fromLatin1(QCryptographicHash::hash(malformed,QCryptographicHash::Sha256).toHex()));
+        frame.insert("fingerprint",QString::fromLatin1(row.contentHash.toHex()));
+        contestqso::Receiver receiver("node","transfer"); QVERIFY(!receiver.accept("node",frame)); QVERIFY(!receiver.complete());
+        contestqso::Receiver clean("node","transfer"); QVERIFY(clean.accept("node",valid.frame(0))); QVERIFY(clean.complete());
+        QByteArray invalidUtf8("<CALL:5>9H1SR<BAND:3>20m<MODE:2>CW<COMMENT:1>"); invalidUtf8.append(char(0xff)); invalidUtf8.append("<EOR>");
+        const auto decoded=adif::parse(invalidUtf8); QCOMPARE(decoded.records.size(),1);
+        row.adifPayload=invalidUtf8; row.contentHash=ContestNetInventory::fingerprint(decoded.records.first());
+        contestqso::Encoder invalidText("transfer","log",row); QVERIFY(!invalidText.ok());
+        auto badText=valid.frame(0); badText.insert("size",invalidUtf8.size()); badText.insert("data",QString::fromLatin1(invalidUtf8.toBase64()));
+        badText.insert("sha256",QString::fromLatin1(QCryptographicHash::hash(invalidUtf8,QCryptographicHash::Sha256).toHex()));
+        badText.insert("fingerprint",QString::fromLatin1(row.contentHash.toHex()));
+        contestqso::Receiver badTextReceiver("node","transfer"); QVERIFY(!badTextReceiver.accept("node",badText)); QVERIFY(!badTextReceiver.complete());
+        for (const QByteArray& suffix : {QByteArray("<COMMENT:999>short"),QByteArray("<COMMENT:4")}) {
+            const QByteArray broken=adif::writeRecord(record).toUtf8()+suffix;
+            const auto checked=adif::parse(broken); QVERIFY(checked.invalidFieldLength || checked.unterminatedTag); QVERIFY(!checked.records.isEmpty());
+            row.adifPayload=broken; row.contentHash=ContestNetInventory::fingerprint(checked.records.first());
+            contestqso::Encoder invalid("transfer","log",row); QVERIFY(!invalid.ok());
+            auto bad=valid.frame(0); bad.insert("size",broken.size()); bad.insert("data",QString::fromLatin1(broken.toBase64()));
+            bad.insert("sha256",QString::fromLatin1(QCryptographicHash::hash(broken,QCryptographicHash::Sha256).toHex()));
+            bad.insert("fingerprint",QString::fromLatin1(row.contentHash.toHex()));
+            contestqso::Receiver receiving("node","transfer"); QVERIFY(!receiving.accept("node",bad)); QVERIFY(!receiving.complete());
+        }
+    }
+    void ambiguousTransferCannotReachLogOverLoopback()
+    {
+        QTemporaryDir dir; QVERIFY(dir.isValid()); LogDatabase source,target; QVERIFY(source.open(dir.filePath("source.sqlite"))); QVERIFY(target.open(dir.filePath("target.sqlite")));
+        AdifRecord record{{"CALL","K1AAA"},{"QSO_DATE","20260101"},{"TIME_ON","1200"},{"BAND","20m"},{"MODE","CW"}};
+        QVERIFY(source.insertQso(record,"fixture").id>0); ContestNetInventory inventory; QVERIFY(inventory.begin(source.path()));
+        const auto page=inventory.next(10); QVERIFY(page.ok); QCOMPARE(page.rows.size(),1); const auto row=page.rows.first();
+        contestqso::Encoder encoder("transfer","log",row); QVERIFY(encoder.ok()); QCOMPARE(encoder.count(),1);
+        const QByteArray malformed("<CALL:5>K1AAA<CALL:5>K1BBB<QSO_DATE:8>20260101<TIME_ON:4>1200<BAND:3>20m<MODE:2>CW<EOR>");
+        const auto parsed=adif::parse(malformed); QVERIFY(parsed.conflictingRecordFields); QCOMPARE(parsed.records.size(),1);
+        auto bad=encoder.frame(0); bad.insert("size",malformed.size()); bad.insert("data",QString::fromLatin1(malformed.toBase64()));
+        bad.insert("sha256",QString::fromLatin1(QCryptographicHash::hash(malformed,QCryptographicHash::Sha256).toHex()));
+        bad.insert("fingerprint",QString::fromLatin1(ContestNetInventory::fingerprint(parsed.records.first()).toHex()));
+        QUdpSocket portProbe; QVERIFY(portProbe.bind(QHostAddress::LocalHost,0)); const quint16 port=portProbe.localPort(); portProbe.close();
+        ContestNet net; QVERIFY(net.start(port,"FIELD","receiver")); QUdpSocket sender;
+        contestqso::Receiver invalid("node","transfer"), clean("node","transfer"); int received=0; bool acceptedBad=true, acceptedGood=false;
+        connect(&net,&ContestNet::received,&net,[&](const QString& from,const QString& type,const QJsonObject& body,const QHostAddress&) {
+            if (type!="qso_chunk_v1") return;
+            if (++received==1) acceptedBad=invalid.accept(from,body); else acceptedGood=clean.accept(from,body);
+        });
+        auto send=[&](const QJsonObject& frame) { const auto packet=ContestNet::pack("FIELD","node","qso_chunk_v1",frame); return sender.writeDatagram(packet,QHostAddress::LocalHost,port)==packet.size(); };
+        QVERIFY(send(bad)); QTRY_COMPARE(received,1); QVERIFY(!acceptedBad); QVERIFY(!contestqso::applyMissing(target,target.identity(),invalid).ok); QCOMPARE(target.qsoCount(),qint64(0));
+        QVERIFY(send(encoder.frame(0))); QTRY_COMPARE(received,2); QVERIFY(acceptedGood); QVERIFY(clean.complete());
+        const auto first=contestqso::applyMissing(target,target.identity(),clean); QVERIFY2(first.ok,qPrintable(first.error)); QVERIFY(first.inserted); QCOMPARE(target.qsoCount(),qint64(1));
+        QVERIFY(send(encoder.frame(0))); QTRY_COMPARE(received,3); QVERIFY(acceptedGood);
+        const auto replay=contestqso::applyMissing(target,target.identity(),clean); QVERIFY(replay.ok); QVERIFY(!replay.inserted); QCOMPARE(target.qsoCount(),qint64(1));
+    }
     void monocypherXchachaMatchesPublishedVector()
     {
         // IRTF XChaCha draft-03, section A.3.1 (expired Internet-Draft).
@@ -538,7 +676,25 @@ private slots:
         altered=sealed.frame; altered.insert("tag","!!!!"); QVERIFY(!contestsecure::open(key,"FIELD","sender","receiver",altered).ok);
         QVERIFY(!contestsecure::seal(QByteArray(31,'k'),"FIELD","sender","receiver","qso_chunk_v1",body).ok);
         QVERIFY(!contestsecure::seal(key,"FIELD","sender","other","qso_chunk_v1",body).ok);
+        QVERIFY(!contestsecure::seal(key,"FIELD","sender\n","receiver","qso_chunk_v1",body).ok);
+        auto badRecipient=body; badRecipient.insert("to","receiver\n");
+        QVERIFY(!contestsecure::seal(key,"FIELD","sender","receiver\n","qso_chunk_v1",badRecipient).ok);
         const auto again=contestsecure::seal(key,"FIELD","sender","receiver","qso_chunk_v1",body); QVERIFY(again.ok); QVERIFY(again.frame.value("nonce")!=sealed.frame.value("nonce"));
+    }
+    void secureQsoRejectsAmbiguousAuthenticatedContents()
+    {
+        const QByteArray key(32,'k'), nonce(24,'n'); QByteArray associated; QDataStream stream(&associated,QIODevice::WriteOnly);
+        stream.setVersion(QDataStream::Qt_6_0); stream << QByteArray("DecoDXLog-QSO-secure-v1") << QByteArray("field") << QByteArray("sender") << QByteArray("receiver");
+        const auto makeFrame=[&](const QByteArray& plain) {
+            QByteArray cipher(plain.size(),Qt::Uninitialized), tag(16,Qt::Uninitialized);
+            const auto p=[](const QByteArray& bytes) { return reinterpret_cast<const uint8_t*>(bytes.constData()); };
+            crypto_aead_lock(reinterpret_cast<uint8_t*>(cipher.data()),reinterpret_cast<uint8_t*>(tag.data()),p(key),p(nonce),p(associated),size_t(associated.size()),p(plain),size_t(plain.size()));
+            return QJsonObject{{"v",1},{"to","receiver"},{"nonce",QString::fromLatin1(nonce.toBase64())},{"box",QString::fromLatin1(cipher.toBase64())},{"tag",QString::fromLatin1(tag.toBase64())}};
+        };
+        const QByteArray valid="{\"type\":\"qso_chunk_v1\",\"body\":{\"to\":\"receiver\",\"data\":\"ok\"}}";
+        const QByteArray duplicate="{\"type\":\"qso_chunk_v1\",\"body\":{\"to\":\"other\",\"to\":\"receiver\",\"data\":\"ok\"}}";
+        QVERIFY(contestsecure::open(key,"FIELD","sender","receiver",makeFrame(valid)).ok);
+        QVERIFY(!contestsecure::open(key,"FIELD","sender","receiver",makeFrame(duplicate)).ok);
     }
     void packUnpack()
     {
@@ -555,6 +711,17 @@ private slots:
         QVERIFY(!ContestNet::unpack("hello world", "FIELDDAY", &from, &type, &body));
     }
 
+    void duplicatePacketFieldsAreRejected()
+    {
+        const auto valid=ContestNet::pack("FIELD","sender","handoff_offer_v1",QJsonObject{{"offer",QJsonObject{{"sender","sender"}}}});
+        QString from,type; QJsonObject body; QVERIFY(ContestNet::unpack(valid,"FIELD",&from,&type,&body));
+        auto nested=valid; nested.replace("\"sender\":\"sender\"","\"sender\":\"other\",\"sender\":\"sender\"");
+        QVERIFY(nested!=valid); from="untouched"; type="untouched"; body={{"untouched",true}};
+        QVERIFY(!ContestNet::unpack(nested,"FIELD",&from,&type,&body));
+        QCOMPARE(from,QString("untouched")); QCOMPARE(type,QString("untouched")); QVERIFY(body.value("untouched").toBool());
+        auto envelope=valid; envelope.replace("\"_from\":\"sender\"","\"_from\":\"other\",\"_from\":\"sender\"");
+        QVERIFY(envelope!=valid); QVERIFY(!ContestNet::unpack(envelope,"FIELD",&from,&type,&body));
+    }
     void receiveFromAnotherPc()
     {
         ContestNet net;

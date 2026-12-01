@@ -204,6 +204,29 @@ private slots:
         QVERIFY(!lotw::parseReport(malformed).ok);
         QVERIFY(lotw::parseReport(kReport).ok);
     }
+    void rejectsConflictingRepeatedFields()
+    {
+        QByteArray conflicting=kReport; conflicting.replace("<STATE:2>MA","<STATE:2>MA<STATE:2>CT");
+        const auto report=lotw::parseReport(conflicting); QVERIFY(!report.ok); QVERIFY(report.confirmations.isEmpty()); QVERIFY(report.error.contains("STATE"));
+        QByteArray identical=kReport; identical.replace("<STATE:2>MA","<STATE:2>MA<STATE:2>MA");
+        const auto valid=lotw::parseReport(identical); QVERIFY2(valid.ok,qPrintable(valid.error)); QCOMPARE(valid.confirmations.size(),3);
+        for (const QByteArray& replacement : {QByteArray("<STATE:0><STATE:2>MA"),QByteArray("<STATE:2>MA<STATE:0>")}) {
+            QByteArray emptyConflict=kReport; emptyConflict.replace("<STATE:2>MA",replacement);
+            const auto rejected=lotw::parseReport(emptyConflict); QVERIFY(!rejected.ok); QVERIFY(rejected.confirmations.isEmpty()); QVERIFY(rejected.error.contains("STATE"));
+        }
+    }
+    void downloadedConflictHasNoPartialConfirmations()
+    {
+        FakeLotw server; server.body=kReport; server.body.replace("<STATE:2>MA","<STATE:2>MA<STATE:2>CT");
+        LotwClient client; client.setEndpoint(server.url()); QSignalSpy done(&client,&LotwClient::finished);
+        client.download("fixture","fixture",{}); QVERIFY(done.wait(5000));
+        const auto bad=qvariant_cast<lotw::Report>(done.takeFirst().at(0)); QVERIFY(!bad.ok); QVERIFY(bad.confirmations.isEmpty()); QVERIFY(bad.error.contains("STATE"));
+        server.body=kReport; server.body.replace("<STATE:2>MA","<STATE:0><STATE:2>MA");
+        client.download("fixture","fixture",{}); QVERIFY(done.wait(5000));
+        const auto emptyConflict=qvariant_cast<lotw::Report>(done.takeFirst().at(0)); QVERIFY(!emptyConflict.ok); QVERIFY(emptyConflict.confirmations.isEmpty()); QVERIFY(emptyConflict.error.contains("STATE"));
+        server.body=kReport; client.download("fixture","fixture",{}); QVERIFY(done.wait(5000));
+        const auto good=qvariant_cast<lotw::Report>(done.takeFirst().at(0)); QVERIFY2(good.ok,qPrintable(good.error)); QCOMPARE(good.confirmations.size(),3);
+    }
 
     void parseMixedCaseHeaderAndPreserveConfirmationGrid()
     {

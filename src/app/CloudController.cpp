@@ -143,7 +143,7 @@ CloudController::CloudController(Context context, QObject* parent)
             const auto local = QJsonDocument::fromJson(conflict.value(QStringLiteral("localDetails")).toString().toUtf8());
             const auto actual = QJsonObject::fromVariantMap(remote.value(QStringLiteral("data")).toMap());
             QString error;
-            if (conflict.isEmpty() || matches != 1 || remote.value(QStringLiteral("deleted")).toBool() ||
+            if ((more && cursor <= m_campaignScanCursor) || conflict.isEmpty() || matches != 1 || remote.value(QStringLiteral("deleted")).toBool() ||
                 !expected.isObject() || !local.isObject() || actual != expected.object() ||
                 remote.value(QStringLiteral("revision")).toInt() != conflict.value(QStringLiteral("remoteRevision")).toInt() ||
                 !dxcampaign::resolvePortableConflict(*m_ctx.db, local.object(), actual,
@@ -171,7 +171,7 @@ CloudController::CloudController(Context context, QObject* parent)
                 m_deleteScanCursor = cursor; m_sync.pull(cursor); return;
             }
             m_verifyRemoteDeletion = false; m_pulling = false;
-            if (conflict.isEmpty() || matches != 1 || !remote.value(QStringLiteral("deleted")).toBool()
+            if ((more && cursor <= m_deleteScanCursor) || conflict.isEmpty() || matches != 1 || !remote.value(QStringLiteral("deleted")).toBool()
                 || remote.value(QStringLiteral("revision")).toInt() != conflict.value(QStringLiteral("remoteRevision")).toInt()) {
                 m_remoteDeletion.clear(); m_remoteDeletionRecord.clear(); m_remoteDeletionLog.reset();
                 finish(tr("Cloud: the remote QSO changed; sync again before resolving the deletion"), QStringLiteral("warning"));
@@ -187,6 +187,11 @@ CloudController::CloudController(Context context, QObject* parent)
             m_remoteDeletion.clear(); m_remoteDeletionRecord.clear(); m_remoteDeletionLog.reset();
             if (m_ctx.logChanged) m_ctx.logChanged();
             finish(tr("Cloud: deletion decision saved; sync again"), QStringLiteral("info"));
+            return;
+        }
+        if (cursor < m_cursor || (more && cursor == m_cursor)) {
+            m_pulling = false;
+            finish(tr("Cloud: download could not be fully saved; sync again"), QStringLiteral("warning"));
             return;
         }
         int written = 0;
@@ -405,10 +410,13 @@ CloudController::CloudController(Context context, QObject* parent)
     });
     connect(&m_sync, &CloudSync::statusReady, this, [this](const QVariantMap& status) {
         m_remote = status;
-        m_busy = false;
         emit changed();
     });
     connect(&m_sync, &CloudSync::failed, this, [this](const CloudError& error) {
+        if (error.operation == QLatin1String("status")) {
+            note(tr("Cloud: status could not be refreshed: %1").arg(error.message), QStringLiteral("warning"));
+            return;
+        }
         m_busy = false;
         m_pulling = false;
         m_verifyRemoteDeletion = false;
@@ -620,6 +628,7 @@ void CloudController::loadToken()
 
 void CloudController::saveToken(const QString& token, const QString& callsign)
 {
+    if (m_token != token || m_callsign.compare(callsign, Qt::CaseInsensitive) != 0) m_remote.clear();
     m_token = token;
     m_storedCloudToken = true;
     m_callsign = callsign;
@@ -647,6 +656,7 @@ void CloudController::setServer(const QString& url)
     const QString value = url.trimmed();
     if (value == m_server)
         return;
+    m_remote.clear();
     m_server = value;
     m_sync.setServer(QUrl(value));
     QSettings().setValue(QStringLiteral("cloud/server"), value);
@@ -658,6 +668,7 @@ void CloudController::overrideServer(const QString& url)
     // Una prova non deve poter scollegare la stazione vera: da qui in poi il
     // token vive solo in memoria.
     m_ephemeral = true;
+    m_remote.clear();
     m_token.clear();
     m_storedCloudToken = false;
     m_sync.setToken(QString());
@@ -1290,7 +1301,15 @@ QVariantMap CloudController::campaignConflict() const
 
 void CloudController::resolveCampaignConflict(bool keepLocal)
 {
-    if (campaignConflict().isEmpty() || m_busy || m_token.isEmpty() || !m_campaignConflictLog) return;
+    if (m_busy || m_token.isEmpty()) return;
+    if (campaignConflict().isEmpty() || !m_campaignConflictLog) {
+        if (!m_campaignConflict.isEmpty()) {
+            m_campaignConflict.clear();
+            m_campaignConflictLog.reset();
+            finish(tr("Cloud: campaign changed or could not be saved; sync and review again"), QStringLiteral("warning"));
+        }
+        return;
+    }
     m_cycleLog = m_campaignConflictLog;
     m_cycleAccount = accountKey();
     m_cycleSharedLog = m_sharedLog;

@@ -42,6 +42,9 @@ struct AdifDocument {
     bool              unterminatedRecord{false};
     bool              unterminatedTag{false};
     bool              invalidFieldLength{false};
+    bool              conflictingRecordFields{false};
+    int               firstConflictingRecord{0}; // 1-based, zero when absent
+    QString           firstConflictingField;
 };
 
 namespace adif {

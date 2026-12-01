@@ -1,10 +1,15 @@
 #include "app/NetController.h"
+#include "app/ActivationController.h"
 #include "core/ContestSerialProtocol.h"
 #include "core/ContestNetSecure.h"
 #include "core/ContestHandoff.h"
 #include "core/LogDatabase.h"
 
 #include <QTest>
+#include <QProcess>
+#include <QProcessEnvironment>
+#include <QSemaphore>
+#include <atomic>
 #include <QSignalSpy>
 #include <QTemporaryDir>
 #include <QSettings>
@@ -15,10 +20,436 @@
 #include <QElapsedTimer>
 #include <QUdpSocket>
 #include <memory>
+#include <limits>
 
 class TestNetController : public QObject {
     Q_OBJECT
 private slots:
+    void loggedExternalSerialAdvancesVolatileAllocator()
+    {
+        using namespace decolog::core; using decolog::app::NetController;
+        QTemporaryDir dir; QVERIFY(dir.isValid()); QSettings::setDefaultFormat(QSettings::IniFormat);
+        QSettings::setPath(QSettings::IniFormat,QSettings::UserScope,dir.path());
+        QCoreApplication::setOrganizationName("ExternalSerialTest"); QCoreApplication::setApplicationName("SerialNote"); QSettings().setValue("net/enabled",false);
+        LogDatabase db; QVERIFY(db.open(dir.filePath("serial.sqlite")));
+        const AdifRecord qso{{"CALL","K1ABC"},{"QSO_DATE","20261212"},{"TIME_ON","120000"},{"BAND","20m"},{"MODE","CW"},{"STX","77"}};
+        const auto saved=db.insertQso(qso,"fixture"); QVERIFY(saved.id>0);
+        NetController::Context ctx; ctx.db=&db; NetController net(ctx);
+        net.setSerialSharing(true); net.qsoLogged(saved.id);
+        QCOMPARE(net.takeSerial(1),78); QCOMPARE(db.qsoCount(),qint64(1));
+    }
+    void peerSerialRequestAdvancesPastLoggedExternalSerial()
+    {
+        using namespace decolog::core; using decolog::app::NetController;
+        QTemporaryDir dir; QVERIFY(dir.isValid()); QSettings::setDefaultFormat(QSettings::IniFormat);
+        QSettings::setPath(QSettings::IniFormat,QSettings::UserScope,dir.path());
+        QCoreApplication::setOrganizationName("ExternalSerialPeerTest"); QCoreApplication::setApplicationName("SerialPeer"); QSettings().setValue("net/enabled",false);
+        LogDatabase db; QVERIFY(db.open(dir.filePath("serial-peer.sqlite")));
+        const AdifRecord qso{{"CALL","K1ABC"},{"QSO_DATE","20261212"},{"TIME_ON","120000"},{"BAND","20m"},{"MODE","CW"},{"STX","77"}};
+        const auto saved=db.insertQso(qso,"fixture"); QVERIFY(saved.id>0);
+        QUdpSocket portProbe; QVERIFY(portProbe.bind(QHostAddress::LocalHost,0)); const auto port=portProbe.localPort(); portProbe.close();
+        NetController::Context ctx; ctx.db=&db; NetController net(ctx); net.setIdForTests("authority");
+        net.setGroup("FIELD"); net.setPort(port); net.setTarget(QHostAddress::LocalHost); net.qsoLogged(saved.id);
+        net.setSerialSharing(true); net.setEnabled(true); QTRY_VERIFY_WITH_TIMEOUT(net.running(),4000);
+        QUdpSocket peer; QJsonObject body{{"seq",1},{"session","peer-fixture"}};
+        const auto request=ContestNet::pack("FIELD","client","serialreq",body);
+        QCOMPARE(peer.writeDatagram(request,QHostAddress::LocalHost,port),qint64(request.size()));
+        QTRY_VERIFY_WITH_TIMEOUT(net.received()>=1,4000);
+        QCOMPARE(net.takeSerial(1),79); QCOMPARE(db.qsoCount(),qint64(1)); net.setEnabled(false);
+    }
+    void peerAcceptsAddressedVolatileSerialGrant()
+    {
+        using namespace decolog::core; using decolog::app::NetController;
+        QTemporaryDir dir; QVERIFY(dir.isValid()); QSettings::setDefaultFormat(QSettings::IniFormat);
+        QSettings::setPath(QSettings::IniFormat,QSettings::UserScope,dir.path());
+        QCoreApplication::setOrganizationName("ExternalSerialPeerTest"); QCoreApplication::setApplicationName("SerialRecipient"); QSettings().setValue("net/enabled",false);
+        LogDatabase db; QVERIFY(db.open(dir.filePath("recipient.sqlite")));
+        QUdpSocket portProbe; QVERIFY(portProbe.bind(QHostAddress::LocalHost,0)); const auto port=portProbe.localPort(); portProbe.close();
+        NetController::Context ctx; ctx.db=&db; NetController client(ctx); client.setIdForTests("client");
+        client.setGroup("FIELD"); client.setPort(port); client.setTarget(QHostAddress::LocalHost);
+        client.setSerialSharing(true); client.setEnabled(true); QTRY_VERIFY_WITH_TIMEOUT(client.running(),4000);
+        QUdpSocket relay; const QJsonObject body{{"seq",1},{"session","authority-fixture"},{"to","client"},{"n",78}};
+        const auto grant=ContestNet::pack("FIELD","authority","serialgrant",body);
+        QCOMPARE(relay.writeDatagram(grant,QHostAddress::LocalHost,port),qint64(grant.size()));
+        QTRY_VERIFY_WITH_TIMEOUT(client.received()>=1,4000);
+        int sequence=1;
+        QJsonObject later{{"seq",++sequence},{"session","authority-fixture"},{"to","client"},{"n",79}};
+        const auto laterPacket=ContestNet::pack("FIELD","authority","serialgrant",later);
+        QCOMPARE(relay.writeDatagram(laterPacket,QHostAddress::LocalHost,port),qint64(laterPacket.size()));
+        for (const int invalid : {0,-1,std::numeric_limits<int>::max()}) {
+            QJsonObject bad{{"seq",++sequence},{"session","authority-fixture"},{"to","client"},{"n",invalid}};
+            const auto packet=ContestNet::pack("FIELD","authority","serialgrant",bad);
+            QCOMPARE(relay.writeDatagram(packet,QHostAddress::LocalHost,port),qint64(packet.size()));
+        }
+        QTRY_VERIFY_WITH_TIMEOUT(client.received()>=5,4000);
+        QCOMPARE(client.takeSerial(1),78);
+        QJsonObject repeated{{"seq",++sequence},{"session","authority-fixture"},{"to","client"},{"n",78}};
+        const auto repeatedPacket=ContestNet::pack("FIELD","authority","serialgrant",repeated);
+        QCOMPARE(relay.writeDatagram(repeatedPacket,QHostAddress::LocalHost,port),qint64(repeatedPacket.size()));
+        QTRY_VERIFY_WITH_TIMEOUT(client.received()>=6,4000);
+        QCOMPARE(client.takeSerial(1),80); QCOMPARE(db.qsoCount(),qint64(0)); client.setEnabled(false);
+    }
+    void authorityHonoursActivationCounterForPeer()
+    {
+        using namespace decolog::core; using decolog::app::NetController;
+        QTemporaryDir dir; QVERIFY(dir.isValid()); QSettings::setDefaultFormat(QSettings::IniFormat);
+        QSettings::setPath(QSettings::IniFormat,QSettings::UserScope,dir.path());
+        QCoreApplication::setOrganizationName("RestartedSerialAuthority"); QCoreApplication::setApplicationName("SerialFloor"); QSettings().setValue("net/enabled",false);
+        const QString path=dir.filePath("authority.sqlite");
+        { LogDatabase initial; QVERIFY(initial.open(path)); decolog::app::ActivationController::Context activationCtx; activationCtx.db=&initial;
+          decolog::app::ActivationController activation(std::move(activationCtx));
+          QVERIFY(activation.start({{"kind","contest"},{"contestId","TEST"},{"serialEnabled",true},{"sharedSerial",true},{"nextSerial",78}}).isEmpty()); }
+        LogDatabase db; QVERIFY(db.open(path)); decolog::app::ActivationController::Context activationCtx; activationCtx.db=&db;
+        decolog::app::ActivationController activation(std::move(activationCtx)); activation.load();
+        QVERIFY(activation.active()); QCOMPARE(activation.nextSerial(),78);
+        QUdpSocket portProbe; QVERIFY(portProbe.bind(QHostAddress::LocalHost,0)); const auto port=portProbe.localPort(); portProbe.close();
+        bool exhaustedFloor=false; QString activity;
+        NetController::Context ctx; ctx.db=&db; ctx.nextContestSerial=[&] { return exhaustedFloor ? std::numeric_limits<int>::max() : activation.nextSerial(); };
+        ctx.activity=[&](const QString&,const QString& message,const QString& level) { if (level=="error") activity=message; };
+        NetController authority(ctx); authority.setIdForTests("authority"); authority.setGroup("FIELD");
+        authority.setPort(port); authority.setTarget(QHostAddress::LocalHost); authority.setSerialSharing(true); authority.setEnabled(true);
+        QTRY_VERIFY_WITH_TIMEOUT(authority.running(),4000);
+        QUdpSocket peer; const QJsonObject body{{"seq",1},{"session","peer-fixture"}};
+        const auto request=ContestNet::pack("FIELD","client","serialreq",body);
+        QCOMPARE(peer.writeDatagram(request,QHostAddress::LocalHost,port),qint64(request.size()));
+        QTRY_VERIFY_WITH_TIMEOUT(authority.received()>=1,4000);
+        QCOMPARE(authority.takeSerial(1),79);
+        exhaustedFloor=true; QJsonObject exhausted{{"seq",2},{"session","peer-fixture"}};
+        const auto exhaustedRequest=ContestNet::pack("FIELD","client","serialreq",exhausted);
+        QCOMPARE(peer.writeDatagram(exhaustedRequest,QHostAddress::LocalHost,port),qint64(exhaustedRequest.size()));
+        QTRY_VERIFY_WITH_TIMEOUT(!activity.isEmpty(),4000); QVERIFY(activity.contains("no grant sent"));
+        QCOMPARE(authority.takeSerial(1),80); authority.setEnabled(false);
+    }
+    void sharedSerialRecoveryGatesAllocationAndRestoresWatermark()
+    {
+        using namespace decolog::core; using decolog::app::NetController;
+        QTemporaryDir dir; QVERIFY(dir.isValid()); QSettings::setDefaultFormat(QSettings::IniFormat);
+        QSettings::setPath(QSettings::IniFormat,QSettings::UserScope,dir.path());
+        QCoreApplication::setOrganizationName("LegacySerialRecovery"); QCoreApplication::setApplicationName("Recover"); QSettings().setValue("net/enabled",false);
+        const QString path=dir.filePath("authority.sqlite");
+        { LogDatabase old; QVERIFY(old.open(path)); QVERIFY(old.reserveContestSerial("legacy:activation-fixture:authority","client","request",78).ok); }
+        LogDatabase db; QVERIFY(db.open(path)); NetController::Context ctx; ctx.db=&db;
+        ctx.sharedSerialSession=[] { return QStringLiteral("activation-fixture"); };
+        NetController authority(ctx); authority.setIdForTests("authority"); authority.setSerialSharing(true);
+        QCOMPARE(authority.takeSerial(1),0);
+        QTRY_VERIFY_WITH_TIMEOUT(authority.serialRecoveryReady(),10000);
+        QCOMPARE(authority.takeSerial(1),79); QCOMPARE(db.qsoCount(),qint64(0));
+    }
+    void sharedSerialRecoveryReadFailureBlocksAndRetries()
+    {
+        using namespace decolog::core; using decolog::app::NetController;
+        QTemporaryDir dir; QVERIFY(dir.isValid()); QSettings::setDefaultFormat(QSettings::IniFormat);
+        QSettings::setPath(QSettings::IniFormat,QSettings::UserScope,dir.path());
+        QCoreApplication::setOrganizationName("LegacySerialRecoveryFailure"); QCoreApplication::setApplicationName("Recover"); QSettings().setValue("net/enabled",false);
+        LogDatabase db; QVERIFY(db.open(dir.filePath("authority.sqlite"))); QSqlQuery q(db.connection());
+        QVERIFY(q.exec("ALTER TABLE contest_serial_reservation RENAME TO hidden_serial_reservation"));
+        QString activity; NetController::Context ctx; ctx.db=&db; ctx.sharedSerialSession=[] { return QStringLiteral("activation-fixture"); };
+        ctx.activity=[&](const QString&,const QString& message,const QString& level) { if (level=="error") activity=message; };
+        NetController authority(ctx); authority.setIdForTests("authority"); authority.setSerialSharing(true);
+        QTRY_VERIFY_WITH_TIMEOUT(!activity.isEmpty(),10000); QVERIFY(!authority.serialRecoveryReady());
+        QVERIFY(q.exec("ALTER TABLE hidden_serial_reservation RENAME TO contest_serial_reservation"));
+        QCOMPARE(authority.takeSerial(1),0); QTRY_VERIFY_WITH_TIMEOUT(authority.serialRecoveryReady(),10000);
+        QCOMPARE(authority.takeSerial(1),1); QCOMPARE(db.qsoCount(),qint64(0));
+    }
+    void peerRequestDuringSerialRecoveryUsesRecoveredWatermark()
+    {
+        using namespace decolog::core; using decolog::app::NetController;
+        QTemporaryDir dir; QVERIFY(dir.isValid()); QSettings::setDefaultFormat(QSettings::IniFormat);
+        QSettings::setPath(QSettings::IniFormat,QSettings::UserScope,dir.path());
+        QCoreApplication::setOrganizationName("LegacySerialRecoveryPeer"); QCoreApplication::setApplicationName("Recover"); QSettings().setValue("net/enabled",false);
+        LogDatabase db; QVERIFY(db.open(dir.filePath("authority.sqlite")));
+        QVERIFY(db.reserveContestSerial("legacy:activation-fixture:authority","client","old",78).ok);
+        QUdpSocket portProbe; QVERIFY(portProbe.bind(QHostAddress::LocalHost,0)); const auto port=portProbe.localPort(); portProbe.close();
+        NetController::Context ctx; ctx.db=&db; ctx.sharedSerialSession=[] { return QStringLiteral("activation-fixture"); };
+        NetController authority(ctx); authority.setIdForTests("authority"); authority.setGroup("FIELD"); authority.setPort(port);
+        authority.setTarget(QHostAddress::LocalHost); authority.setEnabled(true); QTRY_VERIFY_WITH_TIMEOUT(authority.running(),4000);
+        authority.setSerialSharing(true); QUdpSocket peer; const QJsonObject body{{"seq",1},{"session","peer-fixture"}};
+        const auto request=ContestNet::pack("FIELD","client","serialreq",body);
+        QCOMPARE(peer.writeDatagram(request,QHostAddress::LocalHost,port),qint64(request.size()));
+        QTRY_VERIFY_WITH_TIMEOUT(authority.serialRecoveryReady() && authority.received()>=1,10000);
+        QTRY_VERIFY_WITH_TIMEOUT(!authority.serialReservationBusy(),10000);
+        QCOMPARE(authority.takeSerial(1),80); QCOMPARE(db.qsoCount(),qint64(0)); authority.setEnabled(false);
+    }
+    void legacyPeerGrantsSurviveAuthorityRecreation()
+    {
+        using namespace decolog::core; using decolog::app::NetController;
+        QTemporaryDir dir; QVERIFY(dir.isValid()); QSettings::setDefaultFormat(QSettings::IniFormat);
+        QSettings::setPath(QSettings::IniFormat,QSettings::UserScope,dir.path());
+        QCoreApplication::setOrganizationName("LegacySerialPersistence"); QCoreApplication::setApplicationName("Authority"); QSettings().setValue("net/enabled",false);
+        LogDatabase db; QVERIFY(db.open(dir.filePath("authority.sqlite")));
+        QUdpSocket portProbe; QVERIFY(portProbe.bind(QHostAddress::LocalHost,0)); const auto port=portProbe.localPort(); portProbe.close();
+        NetController::Context ctx; ctx.db=&db; ctx.nextContestSerial=[] { return 78; }; ctx.sharedSerialSession=[] { return QStringLiteral("activation-fixture"); };
+        const auto savedSerials=[&] { QList<int> values; QSqlQuery q(db.connection());
+            if (q.exec("SELECT serial FROM contest_serial_reservation WHERE scope LIKE 'legacy:%' ORDER BY serial")) while (q.next()) values << q.value(0).toInt(); return values; };
+        QUdpSocket peer;
+        for (int cycle=0;cycle<2;++cycle) {
+            QSettings().setValue("net/enabled",false); NetController authority(ctx); authority.setIdForTests("authority");
+            authority.setGroup("FIELD"); authority.setPort(port); authority.setTarget(QHostAddress::LocalHost);
+            authority.setSerialSharing(true); authority.setEnabled(true); QTRY_VERIFY_WITH_TIMEOUT(authority.running(),4000);
+            const QJsonObject body{{"seq",cycle+1},{"session","peer-fixture"}};
+            const auto request=ContestNet::pack("FIELD","client","serialreq",body);
+            QCOMPARE(peer.writeDatagram(request,QHostAddress::LocalHost,port),qint64(request.size()));
+            QTRY_COMPARE_WITH_TIMEOUT(savedSerials().size(),cycle+1,10000);
+            QTRY_VERIFY_WITH_TIMEOUT(!authority.serialReservationBusy(),10000);
+            QCOMPARE(authority.takeSerial(1),79+cycle);
+            authority.setEnabled(false); QCoreApplication::processEvents();
+        }
+        QCOMPARE(savedSerials(),QList<int>({78,79})); QCOMPARE(db.qsoCount(),qint64(0));
+    }
+    void pendingLegacyGrantBlocksLocalSerialUntilCommit()
+    {
+        using namespace decolog::core; using decolog::app::NetController;
+        QTemporaryDir dir; QVERIFY(dir.isValid()); QSettings::setDefaultFormat(QSettings::IniFormat);
+        QSettings::setPath(QSettings::IniFormat,QSettings::UserScope,dir.path());
+        QCoreApplication::setOrganizationName("LegacySerialPending"); QCoreApplication::setApplicationName("Authority"); QSettings().setValue("net/enabled",false);
+        LogDatabase db; QVERIFY(db.open(dir.filePath("authority.sqlite"))); QUdpSocket portProbe;
+        QVERIFY(portProbe.bind(QHostAddress::LocalHost,0)); const auto port=portProbe.localPort(); portProbe.close();
+        NetController::Context ctx; ctx.db=&db; ctx.nextContestSerial=[] { return 78; }; ctx.sharedSerialSession=[] { return QStringLiteral("activation-fixture"); };
+        NetController authority(ctx); authority.setIdForTests("authority"); authority.setGroup("FIELD"); authority.setPort(port);
+        authority.setTarget(QHostAddress::LocalHost); authority.setSerialSharing(true); authority.setEnabled(true);
+        QTRY_VERIFY_WITH_TIMEOUT(authority.running() && authority.serialRecoveryReady(),10000);
+        QSqlQuery lock(db.connection()); QVERIFY(lock.exec("BEGIN IMMEDIATE"));
+        QUdpSocket peer; const QJsonObject body{{"seq",1},{"session","peer-fixture"}};
+        const auto request=ContestNet::pack("FIELD","client","serialreq",body);
+        QCOMPARE(peer.writeDatagram(request,QHostAddress::LocalHost,port),qint64(request.size()));
+        QTRY_VERIFY_WITH_TIMEOUT(authority.serialReservationBusy(),4000);
+        QCOMPARE(authority.takeSerial(1),0); QVERIFY(db.connection().commit());
+        QTRY_VERIFY_WITH_TIMEOUT(!authority.serialReservationBusy(),10000);
+        QSqlQuery verify(db.connection()); QVERIFY(verify.exec("SELECT serial FROM contest_serial_reservation")); QVERIFY(verify.next()); QCOMPARE(verify.value(0).toInt(),78);
+        QCOMPARE(authority.takeSerial(1),79); QCOMPARE(db.qsoCount(),qint64(0)); authority.setEnabled(false);
+    }
+    void legacyGrantWriteFailureDoesNotSendOrConsume()
+    {
+        using namespace decolog::core; using decolog::app::NetController;
+        QTemporaryDir dir; QVERIFY(dir.isValid()); QSettings::setDefaultFormat(QSettings::IniFormat);
+        QSettings::setPath(QSettings::IniFormat,QSettings::UserScope,dir.path());
+        QCoreApplication::setOrganizationName("LegacySerialWriteFailure"); QCoreApplication::setApplicationName("Authority"); QSettings().setValue("net/enabled",false);
+        LogDatabase db; QVERIFY(db.open(dir.filePath("authority.sqlite"))); QUdpSocket portProbe;
+        QVERIFY(portProbe.bind(QHostAddress::LocalHost,0)); const auto port=portProbe.localPort(); portProbe.close();
+        QString activity; NetController::Context ctx; ctx.db=&db; ctx.nextContestSerial=[] { return 78; };
+        ctx.sharedSerialSession=[] { return QStringLiteral("activation-fixture"); };
+        ctx.activity=[&](const QString&,const QString& message,const QString& level) { if (level=="error") activity=message; };
+        NetController authority(ctx); authority.setIdForTests("authority"); authority.setGroup("FIELD"); authority.setPort(port);
+        authority.setTarget(QHostAddress::LocalHost); authority.setSerialSharing(true); authority.setEnabled(true);
+        QTRY_VERIFY_WITH_TIMEOUT(authority.running() && authority.serialRecoveryReady(),10000);
+        QSqlQuery q(db.connection()); QVERIFY(q.exec("CREATE TRIGGER fail_legacy_grant BEFORE INSERT ON contest_serial_reservation BEGIN SELECT RAISE(FAIL,'injected'); END"));
+        QUdpSocket peer; const auto sendRequest=[&](int seq) { const auto packet=ContestNet::pack("FIELD","client","serialreq",QJsonObject{{"seq",seq},{"session","peer-fixture"}}); return peer.writeDatagram(packet,QHostAddress::LocalHost,port)==packet.size(); };
+        const int sentBefore=authority.sent(); QVERIFY(sendRequest(1)); QTRY_VERIFY_WITH_TIMEOUT(!activity.isEmpty(),10000);
+        QCOMPARE(authority.sent(),sentBefore); QVERIFY(q.exec("SELECT COUNT(*) FROM contest_serial_reservation")); QVERIFY(q.next()); QCOMPARE(q.value(0).toInt(),0); q.finish();
+        QVERIFY(q.exec("DROP TRIGGER fail_legacy_grant")); QVERIFY(sendRequest(2));
+        QTRY_VERIFY_WITH_TIMEOUT(authority.sent()>sentBefore && !authority.serialReservationBusy(),10000);
+        QVERIFY(q.exec("SELECT serial FROM contest_serial_reservation")); QVERIFY(q.next()); QCOMPARE(q.value(0).toInt(),78);
+        QCOMPARE(authority.takeSerial(1),79); authority.setEnabled(false);
+    }
+    void sessionChangeDuringLegacyReservationDiscardsReply()
+    {
+        using namespace decolog::core; using decolog::app::NetController;
+        QTemporaryDir dir; QVERIFY(dir.isValid()); QSettings::setDefaultFormat(QSettings::IniFormat);
+        QSettings::setPath(QSettings::IniFormat,QSettings::UserScope,dir.path());
+        QCoreApplication::setOrganizationName("LegacySerialSwitch"); QCoreApplication::setApplicationName("Authority"); QSettings().setValue("net/enabled",false);
+        LogDatabase db; QVERIFY(db.open(dir.filePath("authority.sqlite"))); QUdpSocket probe;
+        QVERIFY(probe.bind(QHostAddress::LocalHost,0)); const auto port=probe.localPort(); probe.close();
+        QString session="first"; NetController::Context ctx; ctx.db=&db; ctx.nextContestSerial=[] { return 78; };
+        ctx.sharedSerialSession=[&] { return session; };
+        NetController authority(ctx); authority.setIdForTests("authority"); authority.setGroup("FIELD"); authority.setPort(port);
+        authority.setTarget(QHostAddress::LocalHost); authority.setSerialSharing(true); authority.setEnabled(true);
+        QTRY_VERIFY_WITH_TIMEOUT(authority.running() && authority.serialRecoveryReady(),10000);
+        QSqlQuery lock(db.connection()); QVERIFY(lock.exec("BEGIN IMMEDIATE"));
+        QUdpSocket peer; const auto packet=ContestNet::pack("FIELD","client","serialreq",QJsonObject{{"seq",1},{"session","peer-fixture"}});
+        const int before=authority.sent(); QCOMPARE(peer.writeDatagram(packet,QHostAddress::LocalHost,port),qint64(packet.size()));
+        QTRY_VERIFY_WITH_TIMEOUT(authority.serialReservationBusy(),4000); session="second";
+        QVERIFY(db.connection().commit()); QTRY_VERIFY_WITH_TIMEOUT(!authority.serialReservationBusy(),10000);
+        QCOMPARE(authority.sent(),before);
+        QSqlQuery q(db.connection()); QVERIFY(q.exec("SELECT scope,serial FROM contest_serial_reservation"));
+        QVERIFY(q.next()); QCOMPARE(q.value(0).toString(),QString("legacy:first:authority")); QCOMPARE(q.value(1).toInt(),78); QVERIFY(!q.next());
+        QCOMPARE(authority.takeSerial(78),0); QTRY_VERIFY_WITH_TIMEOUT(authority.serialRecoveryReady(),10000);
+        QCOMPARE(authority.takeSerial(78),78); authority.setEnabled(false);
+    }
+    void sharingRestartDuringLegacyReservationDiscardsReply()
+    {
+        using namespace decolog::core; using decolog::app::NetController;
+        QTemporaryDir dir; QVERIFY(dir.isValid()); QSettings::setDefaultFormat(QSettings::IniFormat);
+        QSettings::setPath(QSettings::IniFormat,QSettings::UserScope,dir.path());
+        QCoreApplication::setOrganizationName("LegacySerialRestartSharing"); QCoreApplication::setApplicationName("Authority"); QSettings().setValue("net/enabled",false);
+        LogDatabase db; QVERIFY(db.open(dir.filePath("authority.sqlite"))); QUdpSocket probe;
+        QVERIFY(probe.bind(QHostAddress::LocalHost,0)); const auto port=probe.localPort(); probe.close();
+        NetController::Context ctx; ctx.db=&db; ctx.nextContestSerial=[] { return 78; }; ctx.sharedSerialSession=[] { return QStringLiteral("session"); };
+        NetController authority(ctx); authority.setIdForTests("authority"); authority.setGroup("FIELD"); authority.setPort(port);
+        authority.setTarget(QHostAddress::LocalHost); authority.setSerialSharing(true); authority.setEnabled(true);
+        QTRY_VERIFY_WITH_TIMEOUT(authority.running() && authority.serialRecoveryReady(),10000);
+        QSqlQuery lock(db.connection()); QVERIFY(lock.exec("BEGIN IMMEDIATE"));
+        QUdpSocket peer; const auto packet=ContestNet::pack("FIELD","client","serialreq",QJsonObject{{"seq",1},{"session","peer-fixture"}});
+        const int before=authority.sent(); QCOMPARE(peer.writeDatagram(packet,QHostAddress::LocalHost,port),qint64(packet.size()));
+        QTRY_VERIFY_WITH_TIMEOUT(authority.serialReservationBusy(),4000);
+        authority.setSerialSharing(false); authority.setSerialSharing(true);
+        QVERIFY(db.connection().commit()); QTRY_VERIFY_WITH_TIMEOUT(!authority.serialReservationBusy(),10000);
+        QCOMPARE(authority.sent(),before); QTRY_VERIFY_WITH_TIMEOUT(authority.serialRecoveryReady(),10000);
+        QCOMPARE(authority.takeSerial(1),79); authority.setEnabled(false);
+    }
+    void networkRestartDuringLegacyReservationDiscardsReply()
+    {
+        using namespace decolog::core; using decolog::app::NetController;
+        QTemporaryDir dir; QVERIFY(dir.isValid()); QSettings::setDefaultFormat(QSettings::IniFormat);
+        QSettings::setPath(QSettings::IniFormat,QSettings::UserScope,dir.path());
+        QCoreApplication::setOrganizationName("LegacySerialRestartNetwork"); QCoreApplication::setApplicationName("Authority"); QSettings().setValue("net/enabled",false);
+        LogDatabase db; QVERIFY(db.open(dir.filePath("authority.sqlite"))); QUdpSocket probe;
+        QVERIFY(probe.bind(QHostAddress::LocalHost,0)); const auto port=probe.localPort(); probe.close();
+        NetController::Context ctx; ctx.db=&db; ctx.nextContestSerial=[] { return 78; }; ctx.sharedSerialSession=[] { return QStringLiteral("session"); };
+        NetController authority(ctx); authority.setIdForTests("authority"); authority.setGroup("FIELD"); authority.setPort(port);
+        authority.setTarget(QHostAddress::LocalHost); authority.setSerialSharing(true); authority.setEnabled(true);
+        QTRY_VERIFY_WITH_TIMEOUT(authority.running() && authority.serialRecoveryReady(),10000);
+        QSqlQuery lock(db.connection()); QVERIFY(lock.exec("BEGIN IMMEDIATE"));
+        QUdpSocket peer; const auto packet=ContestNet::pack("FIELD","client","serialreq",QJsonObject{{"seq",1},{"session","peer-fixture"}});
+        QCOMPARE(peer.writeDatagram(packet,QHostAddress::LocalHost,port),qint64(packet.size()));
+        QTRY_VERIFY_WITH_TIMEOUT(authority.serialReservationBusy(),4000);
+        authority.setEnabled(false); authority.setEnabled(true); QTRY_VERIFY_WITH_TIMEOUT(authority.running(),4000);
+        const int before=authority.sent(); QVERIFY(db.connection().commit());
+        QTRY_VERIFY_WITH_TIMEOUT(!authority.serialReservationBusy(),10000); QCOMPARE(authority.sent(),before);
+        QTRY_VERIFY_WITH_TIMEOUT(authority.serialRecoveryReady(),10000);
+        QCOMPARE(authority.takeSerial(1),79); authority.setEnabled(false);
+    }
+    void automaticLegacyGrantThroughLocalRelay()
+    {
+        using namespace decolog::core; using decolog::app::NetController;
+        QTemporaryDir dir; QVERIFY(dir.isValid()); QSettings::setDefaultFormat(QSettings::IniFormat);
+        QSettings::setPath(QSettings::IniFormat,QSettings::UserScope,dir.path());
+        QCoreApplication::setOrganizationName("LegacyAutoRelay"); QCoreApplication::setApplicationName("Controllers"); QSettings().setValue("net/enabled",false);
+        LogDatabase authorityDb, clientDb; QVERIFY(authorityDb.open(dir.filePath("authority.sqlite"))); QVERIFY(clientDb.open(dir.filePath("client.sqlite")));
+        QUdpSocket pa,pb,relay; QVERIFY(pa.bind(QHostAddress::LocalHost,0)); QVERIFY(pb.bind(QHostAddress::LocalHost,0)); QVERIFY(relay.bind(QHostAddress::LocalHost,0));
+        const auto authorityPort=pa.localPort(), clientPort=pb.localPort(), relayPort=relay.localPort(); pa.close(); pb.close();
+        NetController::Context aCtx; aCtx.db=&authorityDb; aCtx.nextContestSerial=[] { return 78; }; aCtx.sharedSerialSession=[] { return QStringLiteral("session"); };
+        NetController::Context bCtx; bCtx.db=&clientDb; NetController authority(aCtx), client(bCtx);
+        authority.setIdForTests("a-authority"); client.setIdForTests("z-client"); authority.setGroup("FIELD"); client.setGroup("FIELD");
+        authority.setPort(authorityPort); client.setPort(clientPort);
+        for (auto* node : {&authority,&client}) { node->setTarget(QHostAddress::LocalHost); node->setTargetPortForTests(relayPort); node->setSerialSharing(true); node->setEnabled(true); }
+        QByteArray grant; bool requested=false, allocated=false; int fallback=0; QElapsedTimer timer; timer.start();
+        while (grant.isEmpty() && timer.elapsed()<12000) {
+            QCoreApplication::processEvents();
+            if (!allocated && client.running() && !client.isSerialServer()) { fallback=client.takeSerial(1); allocated=true; }
+            while (relay.hasPendingDatagrams()) {
+                QByteArray packet(relay.pendingDatagramSize(),Qt::Uninitialized); relay.readDatagram(packet.data(),packet.size());
+                QString from,type; QJsonObject body; if (!ContestNet::unpack(packet,"FIELD",&from,&type,&body)) continue;
+                if (from=="z-client" && type=="serialreq") requested=true;
+                if (from=="a-authority" && type=="serialgrant" && body.value("to").toString()=="z-client") { grant=packet; continue; }
+                if (from=="a-authority" || from=="z-client") relay.writeDatagram(packet,QHostAddress::LocalHost,from=="a-authority" ? clientPort : authorityPort);
+            }
+            if (grant.isEmpty()) QTest::qWait(10);
+        }
+        QVERIFY(requested); QVERIFY(!grant.isEmpty()); QVERIFY(!client.isSerialServer()); QVERIFY(authority.isSerialServer());
+        QCOMPARE(authorityDb.contestSerialHighWater("legacy:session:a-authority").value_or(0),78);
+        QVERIFY(allocated); QCOMPARE(fallback,1);
+        const int receivedBefore=client.received(); QCOMPARE(relay.writeDatagram(grant,QHostAddress::LocalHost,clientPort),qint64(grant.size()));
+        QTRY_VERIFY_WITH_TIMEOUT(client.received()>receivedBefore,4000); QCOMPARE(client.takeSerial(1),78);
+        authority.setEnabled(false); client.setEnabled(false);
+    }
+    void legacyGrantDeliveredThroughLocalRelay()
+    {
+        using namespace decolog::core; using decolog::app::NetController;
+        QTemporaryDir dir; QVERIFY(dir.isValid()); QSettings::setDefaultFormat(QSettings::IniFormat);
+        QSettings::setPath(QSettings::IniFormat,QSettings::UserScope,dir.path());
+        QCoreApplication::setOrganizationName("LegacySerialRelay"); QCoreApplication::setApplicationName("Controllers"); QSettings().setValue("net/enabled",false);
+        LogDatabase authorityDb, clientDb; QVERIFY(authorityDb.open(dir.filePath("authority.sqlite"))); QVERIFY(clientDb.open(dir.filePath("client.sqlite")));
+        QUdpSocket probeA, probeB, relay; QVERIFY(probeA.bind(QHostAddress::LocalHost,0)); QVERIFY(probeB.bind(QHostAddress::LocalHost,0)); QVERIFY(relay.bind(QHostAddress::LocalHost,0));
+        const auto authorityPort=probeA.localPort(), clientPort=probeB.localPort(), relayPort=relay.localPort(); probeA.close(); probeB.close();
+        NetController::Context aCtx; aCtx.db=&authorityDb; aCtx.nextContestSerial=[] { return 78; }; aCtx.sharedSerialSession=[] { return QStringLiteral("session"); };
+        NetController::Context bCtx; bCtx.db=&clientDb; NetController authority(aCtx), client(bCtx);
+        authority.setIdForTests("authority"); client.setIdForTests("client"); authority.setGroup("FIELD"); client.setGroup("FIELD");
+        authority.setPort(authorityPort); client.setPort(clientPort); authority.setTarget(QHostAddress::LocalHost); client.setTarget(QHostAddress::LocalHost);
+        authority.setTargetPortForTests(relayPort); authority.setSerialSharing(true); client.setSerialSharing(true); authority.setEnabled(true); client.setEnabled(true);
+        QTRY_VERIFY_WITH_TIMEOUT(authority.running() && client.running() && authority.serialRecoveryReady(),10000);
+        QCOMPARE(client.takeSerial(1),1);
+        QUdpSocket requestSocket; const auto request=ContestNet::pack("FIELD","client","serialreq",QJsonObject{{"seq",1},{"session","fixture"}});
+        QCOMPARE(requestSocket.writeDatagram(request,QHostAddress::LocalHost,authorityPort),qint64(request.size()));
+        QByteArray grant; QElapsedTimer timer; timer.start();
+        while (grant.isEmpty() && timer.elapsed()<5000) {
+            QCoreApplication::processEvents();
+            while (relay.hasPendingDatagrams()) {
+                QByteArray packet(relay.pendingDatagramSize(),Qt::Uninitialized); relay.readDatagram(packet.data(),packet.size());
+                QString from,type; QJsonObject body;
+                if (ContestNet::unpack(packet,"FIELD",&from,&type,&body) && type=="serialgrant" && body.value("to").toString()=="client") grant=packet;
+            }
+            if (grant.isEmpty()) QTest::qWait(10);
+        }
+        QVERIFY(!grant.isEmpty()); QCOMPARE(authorityDb.contestSerialHighWater("legacy:session:authority").value_or(0),78);
+        QCOMPARE(relay.writeDatagram(grant,QHostAddress::LocalHost,clientPort),qint64(grant.size()));
+        QTRY_VERIFY_WITH_TIMEOUT(client.received()>0,4000); QCOMPARE(client.takeSerial(1),78);
+        authority.setEnabled(false); client.setEnabled(false);
+    }
+    void newPeerRequestDuringNetworkRestartIsServed()
+    {
+        using namespace decolog::core; using decolog::app::NetController;
+        QTemporaryDir dir; QVERIFY(dir.isValid()); QSettings::setDefaultFormat(QSettings::IniFormat);
+        QSettings::setPath(QSettings::IniFormat,QSettings::UserScope,dir.path());
+        QCoreApplication::setOrganizationName("LegacySerialRestartQueue"); QCoreApplication::setApplicationName("Authority"); QSettings().setValue("net/enabled",false);
+        LogDatabase db; QVERIFY(db.open(dir.filePath("authority.sqlite"))); QUdpSocket probe;
+        QVERIFY(probe.bind(QHostAddress::LocalHost,0)); const auto port=probe.localPort(); probe.close();
+        NetController::Context ctx; ctx.db=&db; ctx.nextContestSerial=[] { return 78; }; ctx.sharedSerialSession=[] { return QStringLiteral("session"); };
+        NetController authority(ctx); authority.setIdForTests("authority"); authority.setGroup("FIELD"); authority.setPort(port);
+        authority.setTarget(QHostAddress::LocalHost); authority.setSerialSharing(true); authority.setEnabled(true);
+        QTRY_VERIFY_WITH_TIMEOUT(authority.running() && authority.serialRecoveryReady(),10000);
+        QSqlQuery lock(db.connection()); QVERIFY(lock.exec("BEGIN IMMEDIATE")); QUdpSocket peer;
+        const auto oldRequest=ContestNet::pack("FIELD","old-client","serialreq",QJsonObject{{"seq",1},{"session","old"}});
+        QCOMPARE(peer.writeDatagram(oldRequest,QHostAddress::LocalHost,port),qint64(oldRequest.size()));
+        QTRY_VERIFY_WITH_TIMEOUT(authority.serialReservationBusy(),4000);
+        authority.setEnabled(false); authority.setEnabled(true); QVERIFY(authority.running());
+        const auto newRequest=ContestNet::pack("FIELD","new-client","serialreq",QJsonObject{{"seq",1},{"session","new"}});
+        QCOMPARE(peer.writeDatagram(newRequest,QHostAddress::LocalHost,port),qint64(newRequest.size()));
+        QTest::qWait(100); QVERIFY(db.connection().commit());
+        QTRY_VERIFY_WITH_TIMEOUT(!authority.serialReservationBusy() && authority.serialRecoveryReady(),10000);
+        QTRY_COMPARE_WITH_TIMEOUT(db.contestSerialHighWater("legacy:session:authority").value_or(0),79,5000);
+        QSqlQuery q(db.connection()); QVERIFY(q.exec("SELECT serial, requester FROM contest_serial_reservation ORDER BY serial"));
+        QVERIFY(q.next()); QCOMPARE(q.value(0).toInt(),78); QVERIFY(q.next()); QCOMPARE(q.value(0).toInt(),79);
+        QCOMPARE(q.value(1).toString(),QString("new-client")); QVERIFY(!q.next()); authority.setEnabled(false);
+    }
+    void networkRestartInvalidatesPendingSerialRecovery()
+    {
+        using namespace decolog::core; using decolog::app::NetController;
+        QTemporaryDir dir; QVERIFY(dir.isValid()); QSettings::setDefaultFormat(QSettings::IniFormat);
+        QSettings::setPath(QSettings::IniFormat,QSettings::UserScope,dir.path());
+        QCoreApplication::setOrganizationName("LegacySerialRecoveryRestart"); QCoreApplication::setApplicationName("Authority"); QSettings().setValue("net/enabled",false);
+        LogDatabase db; QVERIFY(db.open(dir.filePath("authority.sqlite"))); QUdpSocket probe;
+        QVERIFY(probe.bind(QHostAddress::LocalHost,0)); const auto port=probe.localPort(); probe.close();
+        QSemaphore readDone, continueRead; std::atomic<int> reads{0};
+        NetController::Context ctx; ctx.db=&db; ctx.sharedSerialSession=[] { return QStringLiteral("session"); };
+        ctx.serialRecoveryReadForTests=[&] { if (reads.fetch_add(1)==0) { readDone.release(); continueRead.tryAcquire(1,5000); } };
+        NetController authority(ctx); authority.setIdForTests("authority"); authority.setGroup("FIELD"); authority.setPort(port);
+        authority.setTarget(QHostAddress::LocalHost); authority.setSerialSharing(true);
+        QVERIFY(readDone.tryAcquire(1,4000));
+        QVERIFY(db.reserveContestSerial("legacy:session:authority","client","request",78).ok);
+        authority.setEnabled(true); QVERIFY(authority.running());
+        continueRead.release();
+        QTRY_VERIFY_WITH_TIMEOUT(authority.serialRecoveryReady(),10000);
+        QCOMPARE(authority.takeSerial(1),79); QCOMPARE(reads.load(),2); authority.setEnabled(false);
+    }
+    void legacyPeerGrantSurvivesProcessRestart()
+    {
+        using namespace decolog::core; using decolog::app::NetController;
+        const QString childPath=qEnvironmentVariable("DECOLOG_LEGACY_SERIAL_RESTART_DB");
+        if (!childPath.isEmpty()) {
+            QSettings::setDefaultFormat(QSettings::IniFormat); QSettings::setPath(QSettings::IniFormat,QSettings::UserScope,QFileInfo(childPath).absolutePath());
+            QCoreApplication::setOrganizationName("LegacySerialProcess"); QCoreApplication::setApplicationName("Authority"); QSettings().setValue("net/enabled",false);
+            LogDatabase db; QVERIFY(db.open(childPath)); QUdpSocket probe; QVERIFY(probe.bind(QHostAddress::LocalHost,0)); const auto port=probe.localPort(); probe.close();
+            NetController::Context ctx; ctx.db=&db; ctx.nextContestSerial=[] { return 78; }; ctx.sharedSerialSession=[] { return QStringLiteral("activation-fixture"); };
+            NetController authority(ctx); authority.setIdForTests("authority"); authority.setGroup("FIELD"); authority.setPort(port);
+            authority.setTarget(QHostAddress::LocalHost); authority.setSerialSharing(true); authority.setEnabled(true);
+            QTRY_VERIFY_WITH_TIMEOUT(authority.running() && authority.serialRecoveryReady(),10000);
+            QUdpSocket peer; const auto packet=ContestNet::pack("FIELD","client","serialreq",QJsonObject{{"seq",1},{"session","peer-fixture"}});
+            const int before=authority.sent(); QCOMPARE(peer.writeDatagram(packet,QHostAddress::LocalHost,port),qint64(packet.size()));
+            QTRY_VERIFY_WITH_TIMEOUT(authority.sent()>before && !authority.serialReservationBusy(),10000);
+            authority.setEnabled(false); return;
+        }
+        QTemporaryDir dir; QVERIFY(dir.isValid()); const QString path=dir.filePath("authority.sqlite");
+        for (int iteration=0;iteration<2;++iteration) {
+            QProcess child; auto env=QProcessEnvironment::systemEnvironment(); env.insert("DECOLOG_LEGACY_SERIAL_RESTART_DB",path); child.setProcessEnvironment(env);
+            child.start(QCoreApplication::applicationFilePath(),{"legacyPeerGrantSurvivesProcessRestart"}); QVERIFY(child.waitForStarted(10000));
+            QVERIFY(child.waitForFinished(30000)); QVERIFY2(child.exitStatus()==QProcess::NormalExit && child.exitCode()==0,child.readAllStandardOutput().constData());
+        }
+        LogDatabase db; QVERIFY(db.open(path)); QSqlQuery q(db.connection());
+        QVERIFY(q.exec("SELECT serial FROM contest_serial_reservation WHERE scope LIKE 'legacy:%' ORDER BY serial"));
+        QVERIFY(q.next()); QCOMPARE(q.value(0).toInt(),78); QVERIFY(q.next()); QCOMPARE(q.value(0).toInt(),79); QVERIFY(!q.next());
+        QCOMPARE(db.qsoCount(),qint64(0));
+    }
+
     void skedBacklogDoesNotSpinWhenAllClaimsFail()
     {
         using namespace decolog::core; using decolog::app::NetController;
@@ -159,8 +590,14 @@ private slots:
         QVERIFY(deliverStatus(0,1)>0); QTRY_COMPARE_WITH_TIMEOUT(a.handoffOutbox().first().toMap().value("state").toString(),QString("pending"),3000);
         QCOMPARE(b.handoffInbox().first().toMap().value("state").toString(),QString("pending"));
         QVERIFY(!b.setHandoffState(offerId,"completed").isEmpty()); QVERIFY(b.setHandoffState(offerId,"accepted").isEmpty());
-        QCOMPARE(statuses.size(),2); QVERIFY(deliverStatus(1,2)>0); QTRY_COMPARE_WITH_TIMEOUT(a.handoffOutbox().first().toMap().value("state").toString(),QString("accepted"),3000);
-        QVERIFY(deliver(2)>0); QTest::qWait(100); QCOMPARE(b.handoffInbox().size(),1);
+        // Drop the first accepted status, as can happen with UDP. Retrying the
+        // same offer must elicit the stored status without creating another.
+        QCOMPARE(statuses.size(),2);
+        QCOMPARE(a.handoffOutbox().first().toMap().value("state").toString(),QString("pending"));
+        QVERIFY(deliver(2)>0); QTRY_COMPARE_WITH_TIMEOUT(statuses.size(),3,3000);
+        QCOMPARE(b.handoffInbox().size(),1);
+        QCOMPARE(statuses.last().at(1).toString(),QString("accepted"));
+        QVERIFY(deliverStatus(2,2)>0); QTRY_COMPARE_WITH_TIMEOUT(a.handoffOutbox().first().toMap().value("state").toString(),QString("accepted"),3000);
         QCOMPARE(b.handoffInbox().first().toMap().value("call").toString(),QString("K1ABC"));
         QSqlQuery corrupt(target.connection()); QVERIFY(corrupt.exec("INSERT INTO app_setting(key,value) VALUES('contest_handoff.in.bad','broken')"));
         QVERIFY(!b.handoffError().isEmpty()); QVERIFY(b.handoffInbox().isEmpty());
@@ -596,6 +1033,256 @@ private slots:
         QCOMPARE(aSaved.serial,heldA.value("serial").toInt()); QCOMPARE(bSaved.serial,heldB.value("serial").toInt());
         QCOMPARE(aSaved.requestId,heldA.value("requestId").toString()); QCOMPARE(bSaved.requestId,heldB.value("requestId").toString());
     }
+    void legacyReviewRejectsContestEditedInPlace()
+    {
+        using namespace decolog::core; using decolog::app::NetController; using decolog::app::ActivationController;
+        QTemporaryDir dir; QVERIFY(dir.isValid()); QSettings::setDefaultFormat(QSettings::IniFormat);
+        QSettings::setPath(QSettings::IniFormat,QSettings::UserScope,dir.path()); QCoreApplication::setOrganizationName("DecoNetReviewContest"); QCoreApplication::setApplicationName("Review"); QSettings().setValue("net/enabled",false);
+        LogDatabase db; QVERIFY(db.open(dir.filePath("review.sqlite"))); ActivationController::Context actCtx; actCtx.db=&db; ActivationController act(std::move(actCtx));
+        QVERIFY(act.start({{"kind","contest"},{"contestId","CQ-WW-CW"},{"serialEnabled",true}}).isEmpty());
+        QVERIFY(db.beginContestSerialRequest("event","self","old","self",20).ok); QVERIFY(db.acceptContestSerialGrant("event","self","old","self",20).ok);
+        NetController::Context ctx; ctx.db=&db; ctx.durableSerialSession=[&] { return act.session().sessionUuid; }; ctx.durableSerialContestId=[&] { return act.session().contestId; };
+        NetController net(ctx); net.setIdForTests("self"); QVERIFY(net.configureDurableSerialAuthority("event","self").isEmpty());
+        const auto review=net.legacySerialReview(); QVERIFY(!review.isEmpty());
+        auto state=act.state(); state.insert("contestId","ARRL-10"); QVERIFY(act.update(state).isEmpty());
+        QVERIFY(!net.bindReviewedLegacySerial(review).isEmpty()); QVERIFY(db.contestSerialActivationSession("event","self","old").isEmpty());
+        const auto revised=net.legacySerialReview(); QVERIFY(!revised.isEmpty()); QVERIFY(net.bindReviewedLegacySerial(revised).isEmpty());
+    }
+    void durableBandRequestsFollowConfiguredScope()
+    {
+        using namespace decolog::core; using decolog::app::NetController;
+        QTemporaryDir dir; QVERIFY(dir.isValid()); LogDatabase db; QVERIFY(db.open(dir.filePath("bands.sqlite")));
+        QSqlQuery q(db.connection()); const QString state=QStringLiteral("{\"active\":true,\"kind\":\"contest\",\"contestId\":\"CQ-WPX-CW\",\"serialEnabled\":true}");
+        q.prepare("INSERT INTO activation_run(uuid,started_at,initial_json,last_json) VALUES('session','2026-01-01',?,?)"); q.addBindValue(state); q.addBindValue(state); QVERIFY(q.exec());
+        QUdpSocket probe; QVERIFY(probe.bind(QHostAddress::LocalHost,0)); const int port=probe.localPort(); probe.close();
+        NetController::Context ctx; ctx.db=&db; ctx.durableSerialSession=[] { return QString("session"); }; ctx.durableSerialContestId=[] { return QString("CQ-WPX-CW"); };
+        NetController net(ctx); net.setIdForTests("self"); net.setGroup("FIELD"); net.setPort(port); net.setTarget(QHostAddress::LocalHost);
+        QVERIFY(!net.configureDurableBandSerialAuthority("event","invalid","self").isEmpty());
+        QVERIFY(net.configureDurableBandSerialAuthority("first","20m","self").isEmpty()); QCOMPARE(db.setting("contest.bandSerialEvent.session"),QString("first"));
+        QVERIFY(net.configureDurableBandSerialAuthority("event","20m","self").isEmpty()); QCOMPARE(db.setting("contest.bandSerialEvent.session"),QString("event")); net.setEnabled(true);
+        QVERIFY(net.requestDurableSerial(1).isEmpty()); QTRY_VERIFY_WITH_TIMEOUT(!net.durableSerialGrantForQso().isEmpty(),5000);
+        auto grant=net.durableSerialGrantForQso(); QCOMPARE(grant.value("scope").toString(),LogDatabase::contestSerialBandScope("event","20m")); QCOMPARE(grant.value("serial").toInt(),1); QCOMPARE(grant.value("bandEvent").toString(),QString("event")); QCOMPARE(grant.value("band").toString(),QString("20m"));
+        const auto review=net.bandSerialEventReview(); QCOMPARE(review.value("event").toString(),QString("event"));
+        QVERIFY(!net.bandSerialEventReview(50,"event","other-session").value("error").toString().isEmpty());
+        QCOMPARE(review.value("requests").toList().size(),1); QCOMPARE(review.value("requests").toList().first().toMap().value("state").toString(),QString("granted"));
+        QVERIFY(!net.configureDurableBandSerialAuthority("other","20m","self").isEmpty());
+        QCOMPARE(net.durableSerialGrantForQso().value("requestId").toString(),grant.value("requestId").toString());
+        AdifRecord row{{"CALL","K1AAA"},{"QSO_DATE","20260101"},{"TIME_ON","1200"},{"BAND","20m"},{"MODE","CW"},{"APP_DECOLOG_ACTIVATION_UUID","session"}};
+        auto wrong=row; wrong.set("BAND","40m");
+        QVERIFY(db.insertQsoWithContestSerial(wrong,"fixture",grant.value("scope").toString(),"self",grant.value("requestId").toString(),"self",{},true,0,false,0,0,{},grant.value("bandEvent").toString()).status!=InsertResult::Status::Inserted);
+        QCOMPARE(db.contestSerialRequest(grant.value("scope").toString(),"self",grant.value("requestId").toString()).state,QString("granted"));
+        QCOMPARE(db.insertQsoWithContestSerial(row,"fixture",grant.value("scope").toString(),"self",grant.value("requestId").toString(),"self",{},true,0,false,0,0,{},grant.value("bandEvent").toString()).status,InsertResult::Status::Inserted);
+        QVERIFY(net.configureDurableBandSerialAuthority("event","40m","self").isEmpty());
+        QVERIFY(net.requestDurableSerial(1).isEmpty()); QTRY_VERIFY_WITH_TIMEOUT(!net.durableSerialGrantForQso().isEmpty(),5000);
+        grant=net.durableSerialGrantForQso(); QCOMPARE(grant.value("scope").toString(),LogDatabase::contestSerialBandScope("event","40m")); QCOMPARE(grant.value("serial").toInt(),1);
+        net.setEnabled(false);
+    }
+    void reviewedPendingBandRequestCanBeRetired()
+    {
+        using namespace decolog::core; using decolog::app::NetController;
+        QTemporaryDir dir; QVERIFY(dir.isValid()); LogDatabase db; QVERIFY(db.open(dir.filePath("retire.sqlite")));
+        QSqlQuery q(db.connection()); const QString state=QStringLiteral("{\"active\":true,\"kind\":\"contest\",\"contestId\":\"CQ-WPX-CW\",\"serialEnabled\":true}");
+        q.prepare("INSERT INTO activation_run(uuid,started_at,initial_json,last_json) VALUES('session','2026',?,?)"); q.addBindValue(state); q.addBindValue(state); QVERIFY(q.exec());
+        NetController::Context ctx; ctx.db=&db; ctx.durableSerialSession=[] { return QString("session"); }; ctx.durableSerialContestId=[] { return QString("CQ-WPX-CW"); };
+        NetController net(ctx); net.setIdForTests("client"); QVERIFY(net.configureDurableBandSerialAuthority("event","20m","authority").isEmpty());
+        const auto scope=LogDatabase::contestSerialBandScope("event","20m");
+        QVERIFY(db.beginContestSerialRequest(scope,"client","req","authority",1,"session","CQ-WPX-CW","event").ok);
+        const auto review=net.bandSerialEventReview(); const auto request=review.value("requests").toList().first().toMap();
+        QVERIFY(!net.retireReviewedBandRequest(request,"other","event").isEmpty());
+        QVERIFY(!net.retireReviewedBandRequest(request,"session","other").isEmpty());
+        auto wrong=request; wrong.insert("requester","other"); QVERIFY(!net.retireReviewedBandRequest(wrong,"session","event").isEmpty());
+        wrong=request; wrong.insert("logGeneration",qulonglong(db.openGeneration()+1)); QVERIFY(!net.retireReviewedBandRequest(wrong,"session","event").isEmpty());
+        QVERIFY(net.retireReviewedBandRequest(request,"session","event").isEmpty());
+        QVERIFY(!net.retireReviewedBandRequest(request,"session","event").isEmpty());
+        QVERIFY(!db.acceptContestSerialGrant(scope,"client","req","authority",1).ok);
+        QVERIFY(net.configureDurableBandSerialAuthority("new-event","20m","authority").isEmpty());
+    }
+    void retiredBandRequestRejectsLateUdpGrant()
+    {
+        using namespace decolog::core; using decolog::app::NetController;
+        QTemporaryDir dir; QVERIFY(dir.isValid()); LogDatabase db; QVERIFY(db.open(dir.filePath("late.sqlite")));
+        QSqlQuery q(db.connection()); const QString state=QStringLiteral("{\"active\":true,\"kind\":\"contest\",\"contestId\":\"CQ-WPX-CW\",\"serialEnabled\":true}");
+        q.prepare("INSERT INTO activation_run(uuid,started_at,initial_json,last_json) VALUES('session','2026',?,?)"); q.addBindValue(state); q.addBindValue(state); QVERIFY(q.exec());
+        QUdpSocket probe; QVERIFY(probe.bind(QHostAddress::LocalHost,0)); const int port=probe.localPort(); probe.close();
+        NetController::Context ctx; ctx.db=&db; ctx.durableSerialSession=[] { return QString("session"); }; ctx.durableSerialContestId=[] { return QString("CQ-WPX-CW"); };
+        NetController net(ctx); net.setIdForTests("client"); net.setGroup("FIELD"); net.setPort(port); net.setTarget(QHostAddress::LocalHost);
+        QVERIFY(net.configureDurableBandSerialAuthority("event","20m","authority").isEmpty());
+        QSignalSpy sent(&net,&NetController::durableSerialRequestSent), accepted(&net,&NetController::durableSerialGrantAccepted);
+        net.setEnabled(true); QVERIFY(net.requestDurableSerial(1).isEmpty()); QTRY_VERIFY_WITH_TIMEOUT(sent.size()>=1,4000);
+        const auto request=net.bandSerialEventReview().value("requests").toList().first().toMap();
+        QVERIFY(net.retireReviewedBandRequest(request,"session","event").isEmpty());
+        auto body=sent.first().first().toJsonObject(); body.insert("serial",7); body.insert("session","late-relay"); QUdpSocket relay;
+        auto send=[&](int sequence) { body.insert("seq",sequence); const auto packet=ContestNet::pack("FIELD","authority","serial_grant_v3",body);
+            return relay.writeDatagram(packet,QHostAddress::LocalHost,quint16(port))==packet.size(); };
+        auto before=net.received(); QVERIFY(send(1)); QTRY_VERIFY_WITH_TIMEOUT(net.received()>before,4000); QTest::qWait(300); QCOMPARE(accepted.size(),0);
+        QVERIFY(net.configureDurableBandSerialAuthority("other","20m","authority").isEmpty());
+        before=net.received(); QVERIFY(send(2)); QTRY_VERIFY_WITH_TIMEOUT(net.received()>before,4000); QTest::qWait(300); QCOMPARE(accepted.size(),0);
+        QVERIFY(net.durableSerialGrantForQso().isEmpty());
+        QVERIFY(!db.contestSerialRequest(request.value("scope").toString(),"client",request.value("requestId").toString()).ok);
+        const auto history=net.bandSerialEventReview().value("requests").toList(); QCOMPARE(history.size(),1);
+        QCOMPARE(history.first().toMap().value("state").toString(),QString("retired"));
+        net.setEnabled(false);
+    }
+    void retiredSerialReissueReportsErrorAndCanRecover()
+    {
+        using namespace decolog::core; using decolog::app::NetController;
+        QTemporaryDir dir; QVERIFY(dir.isValid()); LogDatabase db; QVERIFY(db.open(dir.filePath("reissue.sqlite")));
+        QSqlQuery q(db.connection()); const QString state=QStringLiteral("{\"active\":true,\"kind\":\"contest\",\"contestId\":\"CQ-WPX-CW\",\"serialEnabled\":true}");
+        q.prepare("INSERT INTO activation_run(uuid,started_at,initial_json,last_json) VALUES('session','2026',?,?)"); q.addBindValue(state); q.addBindValue(state); QVERIFY(q.exec());
+        const auto scope=LogDatabase::contestSerialBandScope("event","20m"); QString error;
+        QVERIFY(db.setContestBandEventBeforeRequests("session",{},"event",&error));
+        QVERIFY(db.beginContestSerialRequest(scope,"client","old","authority",1,"session","CQ-WPX-CW","event").ok);
+        QVERIFY(db.acceptContestSerialGrant(scope,"client","old","authority",7).ok);
+        QVERIFY(db.retireReviewedBandSerialRequest("session",scope,"client","old","authority","granted",7,&error));
+        QUdpSocket probe; QVERIFY(probe.bind(QHostAddress::LocalHost,0)); const int port=probe.localPort(); probe.close();
+        NetController::Context ctx; ctx.db=&db; ctx.durableSerialSession=[] { return QString("session"); }; ctx.durableSerialContestId=[] { return QString("CQ-WPX-CW"); };
+        NetController net(ctx); net.setIdForTests("client"); net.setGroup("FIELD"); net.setPort(port); net.setTarget(QHostAddress::LocalHost);
+        QVERIFY(net.configureDurableBandSerialAuthority("event","20m","authority").isEmpty());
+        QSignalSpy sent(&net,&NetController::durableSerialRequestSent), accepted(&net,&NetController::durableSerialGrantAccepted);
+        net.setEnabled(true); QVERIFY(net.requestDurableSerial(1).isEmpty()); QTRY_VERIFY_WITH_TIMEOUT(sent.size()>=1,4000);
+        auto body=sent.first().first().toJsonObject(); body.insert("session","relay"); QUdpSocket relay;
+        auto send=[&](int sequence,int serial) { body.insert("seq",sequence); body.insert("serial",serial); const auto p=ContestNet::pack("FIELD","authority","serial_grant_v3",body); return relay.writeDatagram(p,QHostAddress::LocalHost,quint16(port))==p.size(); };
+        QVERIFY(q.exec("ALTER TABLE contest_serial_request RENAME TO hidden_serial_request"));
+        QVERIFY(send(1,7)); QTRY_VERIFY_WITH_TIMEOUT(net.durableSerialStatus().contains("Unable to save serial grant"),4000);
+        QVERIFY(q.exec("ALTER TABLE hidden_serial_request RENAME TO contest_serial_request"));
+        QVERIFY(net.requestDurableSerial(1).isEmpty()); QTRY_VERIFY_WITH_TIMEOUT(sent.size()>=2,4000);
+        QVERIFY(q.exec("ALTER TABLE contest_serial_block RENAME TO hidden_serial_block"));
+        QVERIFY(send(2,7)); QTRY_VERIFY_WITH_TIMEOUT(net.durableSerialStatus().contains("Unable to save serial grant"),4000);
+        QVERIFY(q.exec("ALTER TABLE hidden_serial_block RENAME TO contest_serial_block"));
+        QVERIFY(net.requestDurableSerial(1).isEmpty()); QTRY_VERIFY_WITH_TIMEOUT(sent.size()>=3,4000);
+        QVERIFY(q.exec("CREATE TRIGGER block_write_fault BEFORE INSERT ON contest_serial_block BEGIN SELECT RAISE(FAIL,'injected block failure'); END"));
+        QVERIFY(send(3,7)); QTRY_VERIFY_WITH_TIMEOUT(net.durableSerialStatus().contains("Unable to save serial grant"),4000);
+        QVERIFY(!db.activeContestSerialRequest(scope,"client").blocked);
+        const auto failedCount=sent.size(); QTest::qWait(2500); QCOMPARE(sent.size(),failedCount);
+        QVERIFY(q.exec("DROP TRIGGER block_write_fault"));
+        QVERIFY(send(4,7)); QTRY_VERIFY_WITH_TIMEOUT(net.durableSerialStatus().contains("already retired"),4000);
+        QVERIFY(db.activeContestSerialRequest(scope,"client").blocked);
+        const auto reviewed=net.bandSerialEventReview().value("requests").toList(); bool foundBlocked=false;
+        for (const auto& entry:reviewed) { const auto row=entry.toMap(); if (row.value("state").toString()==QLatin1String("pending")) {
+            foundBlocked=true; QCOMPARE(row.value("blockedSerial").toInt(),7); } } QVERIFY(foundBlocked);
+        net.setEnabled(false); db.close(); QVERIFY(db.open(dir.filePath("reissue.sqlite")));
+        QVERIFY(net.configureDurableBandSerialAuthority("event","20m","authority").isEmpty());
+        const auto count=sent.size(); net.setEnabled(true);
+        QTRY_VERIFY_WITH_TIMEOUT(net.durableSerialStatus().contains("already retired"),4000);
+        QTest::qWait(2500); QCOMPARE(sent.size(),count); QVERIFY(net.durableSerialGrantForQso().isEmpty());
+        QVERIFY(net.requestDurableSerial(1).isEmpty()); QTest::qWait(500); QCOMPARE(sent.size(),count);
+        QVERIFY(net.durableSerialStatus().contains("already retired"));
+        QVERIFY(send(5,8)); QTRY_COMPARE_WITH_TIMEOUT(accepted.size(),1,4000); QCOMPARE(net.durableSerialGrantForQso().value("serial").toInt(),8);
+        QVERIFY(!db.activeContestSerialRequest(scope,"client").blocked);
+        const auto resolved=net.bandSerialEventReview().value("requests").toList();
+        for (const auto& entry:resolved) { const auto row=entry.toMap(); if (row.value("state").toString()==QLatin1String("granted")) QVERIFY(row.value("blockedSerial").isNull()); }
+        net.setEnabled(false);
+    }
+    void crossAuthorityCollisionPausesAndSurvivesReopen()
+    {
+        using namespace decolog::core; using decolog::app::NetController;
+        QTemporaryDir dir; QVERIFY(dir.isValid()); LogDatabase db; QVERIFY(db.open(dir.filePath("collision.sqlite")));
+        QSqlQuery q(db.connection()); const QString state=QStringLiteral("{\"active\":true,\"kind\":\"contest\",\"contestId\":\"CQ-WPX-CW\",\"serialEnabled\":true}");
+        q.prepare("INSERT INTO activation_run(uuid,started_at,initial_json,last_json) VALUES('session','2026',?,?)"); q.addBindValue(state); q.addBindValue(state); QVERIFY(q.exec());
+        const auto scope=LogDatabase::contestSerialBandScope("event","20m"); QString error;
+        QVERIFY(db.setContestBandEventBeforeRequests("session",{},"event",&error));
+        QVERIFY(db.beginContestSerialRequest(scope,"other-node","old","authority-a",1,"session","CQ-WPX-CW","event").ok);
+        QVERIFY(db.acceptContestSerialGrant(scope,"other-node","old","authority-a",7).ok);
+        QUdpSocket probe; QVERIFY(probe.bind(QHostAddress::LocalHost,0)); const int port=probe.localPort(); probe.close();
+        NetController::Context ctx; ctx.db=&db; ctx.durableSerialSession=[] { return QString("session"); }; ctx.durableSerialContestId=[] { return QString("CQ-WPX-CW"); };
+        NetController net(ctx); net.setIdForTests("client"); net.setGroup("FIELD"); net.setPort(port); net.setTarget(QHostAddress::LocalHost);
+        QVERIFY(net.configureDurableBandSerialAuthority("event","20m","authority-b").isEmpty());
+        QSignalSpy sent(&net,&NetController::durableSerialRequestSent), accepted(&net,&NetController::durableSerialGrantAccepted);
+        net.setEnabled(true); QVERIFY(net.requestDurableSerial(1).isEmpty()); QTRY_VERIFY_WITH_TIMEOUT(sent.size()>=1,4000);
+        auto body=sent.first().first().toJsonObject(); body.insert("session","relay"); QUdpSocket relay;
+        auto send=[&](int sequence,int serial) { body.insert("seq",sequence); body.insert("serial",serial); const auto p=ContestNet::pack("FIELD","authority-b","serial_grant_v3",body); return relay.writeDatagram(p,QHostAddress::LocalHost,quint16(port))==p.size(); };
+        QVERIFY(send(1,7)); QTRY_VERIFY_WITH_TIMEOUT(net.durableSerialStatus().contains("already assigned"),4000);
+        QCOMPARE(db.activeContestSerialRequest(scope,"client").blockReason,QString("assigned"));
+        bool reviewed=false; for (const auto& item:net.bandSerialEventReview().value("requests").toList()) { const auto row=item.toMap();
+            if (row.value("requester").toString()==QLatin1String("client")) { reviewed=true; QCOMPARE(row.value("blockReason").toString(),QString("assigned")); QCOMPARE(row.value("blockedSerial").toInt(),7); } } QVERIFY(reviewed);
+        net.setEnabled(false); db.close(); QVERIFY(db.open(dir.filePath("collision.sqlite")));
+        QVERIFY(net.configureDurableBandSerialAuthority("event","20m","authority-b").isEmpty()); const auto count=sent.size(); net.setEnabled(true);
+        QTRY_VERIFY_WITH_TIMEOUT(net.durableSerialStatus().contains("already assigned"),4000); QTest::qWait(2500); QCOMPARE(sent.size(),count);
+        QVERIFY(send(2,8)); QTRY_COMPARE_WITH_TIMEOUT(accepted.size(),1,4000); QCOMPARE(net.durableSerialGrantForQso().value("serial").toInt(),8);
+        net.setEnabled(false);
+    }
+    void bandAuthorityServesSameEventBandsOnly()
+    {
+        using namespace decolog::core; using decolog::app::NetController;
+        QTemporaryDir dir; QVERIFY(dir.isValid()); LogDatabase db; QVERIFY(db.open(dir.filePath("authority.sqlite")));
+        QUdpSocket probe; QVERIFY(probe.bind(QHostAddress::LocalHost,0)); const int port=probe.localPort(); probe.close();
+        NetController::Context ctx; ctx.db=&db; NetController net(ctx); net.setIdForTests("authority"); net.setGroup("FIELD"); net.setPort(port); net.setTarget(QHostAddress::LocalHost);
+        QVERIFY(net.configureDurableBandSerialAuthority("event","20m","authority").isEmpty());
+        QSignalSpy grants(&net,&NetController::durableSerialGrantReady); net.setEnabled(true); QVERIFY(net.running());
+        QTRY_VERIFY_WITH_TIMEOUT(net.durableSerialStatus().contains("No saved serial request"),5000);
+        QUdpSocket sender; int seq=0;
+        auto send=[&](const QString& scope,const QString& id) {
+            QJsonObject body{{"serialProtocol",1},{"scope",scope},{"requester","client"},{"authority","authority"},{"requestId",id},{"minimum",1},{"session","test"},{"seq",++seq}};
+            const auto wire=ContestNet::pack("FIELD","client","serial_request_v3",body);
+            return sender.writeDatagram(wire,QHostAddress::LocalHost,quint16(port))==wire.size();
+        };
+        const auto band20=LogDatabase::contestSerialBandScope("event","20m"), band40=LogDatabase::contestSerialBandScope("event","40m");
+        QVERIFY(send(band20,"a")); QTRY_COMPARE_WITH_TIMEOUT(grants.size(),1,5000); QCOMPARE(grants.at(0).at(0).toJsonObject().value("serial").toInt(),1);
+        QVERIFY(send(band40,"b")); QTRY_COMPARE_WITH_TIMEOUT(grants.size(),2,5000); QCOMPARE(grants.at(1).at(0).toJsonObject().value("serial").toInt(),1);
+        QVERIFY(send(LogDatabase::contestSerialBandScope("other","40m"),"c")); QTest::qWait(300); QCOMPARE(grants.size(),2);
+        QVERIFY(send("band-v1:event:invalid","d")); QTest::qWait(300); QCOMPARE(grants.size(),2);
+        QCOMPARE(db.contestSerialHighWater(band20),1); QCOMPARE(db.contestSerialHighWater(band40),1);
+        net.setEnabled(false);
+    }
+    void bandRequesterRejectsMisroutedUdpGrant()
+    {
+        using namespace decolog::core; using decolog::app::NetController;
+        QTemporaryDir dir; QVERIFY(dir.isValid()); LogDatabase db; QVERIFY(db.open(dir.filePath("requester.sqlite")));
+        const QString state=QStringLiteral("{\"active\":true,\"kind\":\"contest\",\"contestId\":\"CQ-WPX-CW\",\"serialEnabled\":true}");
+        QSqlQuery q(db.connection()); q.prepare("INSERT INTO activation_run(uuid,started_at,initial_json,last_json) VALUES('session','2026',?,?)"); q.addBindValue(state); q.addBindValue(state); QVERIFY(q.exec());
+        QUdpSocket probe; QVERIFY(probe.bind(QHostAddress::LocalHost,0)); const int port=probe.localPort(); probe.close();
+        NetController::Context ctx; ctx.db=&db; ctx.durableSerialSession=[] { return QString("session"); }; ctx.durableSerialContestId=[] { return QString("CQ-WPX-CW"); };
+        NetController net(ctx); net.setIdForTests("client"); net.setGroup("FIELD"); net.setPort(port); net.setTarget(QHostAddress::LocalHost);
+        QVERIFY(net.configureDurableBandSerialAuthority("event","20m","authority").isEmpty());
+        QSignalSpy sent(&net,&NetController::durableSerialRequestSent), accepted(&net,&NetController::durableSerialGrantAccepted);
+        net.setEnabled(true); QVERIFY(net.requestDurableSerial(1).isEmpty()); QTRY_VERIFY_WITH_TIMEOUT(sent.size()>=1,4000);
+        auto body=sent.first().first().toJsonObject(); body.insert("serial",7); body.insert("session","relay");
+        QUdpSocket relay; int seq=0;
+        auto send=[&](QJsonObject frame) { frame.insert("seq",++seq); const auto bytes=ContestNet::pack("FIELD","authority","serial_grant_v3",frame); return relay.writeDatagram(bytes,QHostAddress::LocalHost,quint16(port))==bytes.size(); };
+        auto wrong=body; wrong.insert("scope",LogDatabase::contestSerialBandScope("other","20m")); QVERIFY(send(wrong));
+        QTest::qWait(300); QCOMPARE(accepted.size(),0); QVERIFY(net.durableSerialGrantForQso().isEmpty());
+        QVERIFY(!net.configureDurableBandSerialAuthority("other","20m","authority").isEmpty());
+        QVERIFY(send(body)); QTRY_COMPARE_WITH_TIMEOUT(accepted.size(),1,4000);
+        const auto grant=net.durableSerialGrantForQso(); QCOMPARE(grant.value("bandEvent").toString(),QString("event")); QCOMPARE(grant.value("serial").toInt(),7);
+        net.setEnabled(false);
+    }
+    void durableGrantFollowsTrackedActivation()
+    {
+        using namespace decolog::core; using decolog::app::NetController;
+        QTemporaryDir dir; QVERIFY(dir.isValid()); QSettings::setDefaultFormat(QSettings::IniFormat);
+        QSettings::setPath(QSettings::IniFormat,QSettings::UserScope,dir.path()); QCoreApplication::setOrganizationName("DecoNetBoundTest"); QCoreApplication::setApplicationName("Bound"); QSettings().setValue("net/enabled",false);
+        LogDatabase db; QVERIFY(db.open(dir.filePath("bound.sqlite"))); QUdpSocket probe; QVERIFY(probe.bind(QHostAddress::LocalHost,0)); const int port=probe.localPort(); probe.close();
+        QString session="session-a"; NetController::Context ctx; ctx.db=&db; ctx.durableSerialSession=[&] { return session; };
+        NetController net(ctx); net.setIdForTests("self"); net.setGroup("FIELD"); net.setPort(port); net.setTarget(QHostAddress::LocalHost);
+        QVERIFY(net.configureDurableSerialAuthority("event","self").isEmpty()); net.setEnabled(true);
+        QVERIFY(net.requestDurableSerial(10).isEmpty()); QTRY_VERIFY_WITH_TIMEOUT(!net.durableSerialGrantForQso().isEmpty(),5000);
+        const auto grant=net.durableSerialGrantForQso(); const QString requestId=grant.value("requestId").toString();
+        QCOMPARE(db.contestSerialActivationSession("event","self",requestId),QString("session-a"));
+        session="session-b"; QVERIFY(net.durableSerialGrantForQso().isEmpty());
+        QString requestError;
+        QElapsedTimer retryTimer; retryTimer.start();
+        do {
+            requestError=net.requestDurableSerial(10);
+            if (requestError.isEmpty() || !requestError.contains("operation in progress")) break;
+            QTest::qWait(20);
+        } while (retryTimer.elapsed()<5000);
+        QVERIFY2(requestError.isEmpty(),qPrintable(requestError)); QTRY_VERIFY_WITH_TIMEOUT(net.durableSerialStatus().contains("another activation"),5000);
+        session="session-a"; QCOMPARE(net.durableSerialGrantForQso().value("requestId").toString(),requestId);
+        QVERIFY(db.beginContestSerialRequest("legacy","self","old","self",20).ok);
+        QVERIFY(db.acceptContestSerialGrant("legacy","self","old","self",20).ok);
+        QVERIFY(net.configureDurableSerialAuthority("legacy","self").isEmpty());
+        QVERIFY(net.durableSerialGrantForQso().isEmpty());
+        QTRY_VERIFY_WITH_TIMEOUT(net.durableSerialStatus().contains("needs review"),5000);
+        QCOMPARE(db.contestSerialRequest("legacy","self","old").state,QString("granted"));
+        const auto review=net.legacySerialReview(); QCOMPARE(review.value("requestId").toString(),QString("old"));
+        session="session-b"; QVERIFY(!net.bindReviewedLegacySerial(review).isEmpty());
+        QVERIFY(db.contestSerialActivationSession("legacy","self","old").isEmpty());
+        session="session-a"; QVERIFY(net.bindReviewedLegacySerial(review).isEmpty());
+        QCOMPARE(db.contestSerialActivationSession("legacy","self","old"),QString("session-a"));
+        QCOMPARE(net.durableSerialGrantForQso().value("serial").toInt(),20);
+        QVERIFY(!net.bindReviewedLegacySerial(review).isEmpty());
+        net.setEnabled(false);
+    }
     void selfAuthoritySharesDurableSequenceAndRecovers()
     {
         using namespace decolog::core; using decolog::app::NetController;
@@ -659,8 +1346,17 @@ private slots:
         QVERIFY(net.configureDurableSerialAuthority("new-event","authority").isEmpty()); const auto count=sent.size(); QTest::qWait(800); QCOMPARE(sent.size(),count);
         QVERIFY(!db.activeContestSerialRequest("new-event","client-a").ok); net.setEnabled(false);
     }
+    void twoControllersRecoverRequestAfterAuthorityStarts_data()
+    {
+        QTest::addColumn<bool>("loseFirstGrant");
+        QTest::addColumn<bool>("restartAuthority");
+        QTest::newRow("normal delivery") << false << false;
+        QTest::newRow("first grant lost") << true << false;
+        QTest::newRow("grant lost and authority reopened") << true << true;
+    }
     void twoControllersRecoverRequestAfterAuthorityStarts()
     {
+        QFETCH(bool,loseFirstGrant); QFETCH(bool,restartAuthority);
         using namespace decolog::core; using decolog::app::NetController;
         QTemporaryDir dir; QVERIFY(dir.isValid()); QSettings::setDefaultFormat(QSettings::IniFormat);
         QSettings::setPath(QSettings::IniFormat,QSettings::UserScope,dir.path()); QCoreApplication::setOrganizationName("DecoNetPairTest"); QCoreApplication::setApplicationName("Pair");
@@ -679,15 +1375,130 @@ private slots:
             relay.writeDatagram(bytes,QHostAddress::LocalHost,quint16(targetPort));
         };
         connect(&requester,&NetController::durableSerialRequestSent,&requester,[&](const QJsonObject& body) { if (authority.running()) forward("client-a","serial_request_v3",body,authorityPort); });
-        connect(&authority,&NetController::durableSerialGrantReady,&authority,[&](const QJsonObject& body) { forward("authority","serial_grant_v3",body,port); });
+        int grantCount=0; QList<int> allocated;
+        connect(&authority,&NetController::durableSerialGrantReady,&authority,[&](const QJsonObject& body) {
+            ++grantCount; allocated << body.value("serial").toInt();
+            if (restartAuthority && grantCount==1) {
+                QTimer::singleShot(0,&authority,[&] {
+                    authority.setEnabled(false); authorityDb.close();
+                    QVERIFY(authorityDb.open(dir.filePath("authority.sqlite"))); authority.setEnabled(true);
+                });
+            }
+            if (!loseFirstGrant || grantCount>1) forward("authority","serial_grant_v3",body,port);
+        });
         QSignalSpy sent(&requester,&NetController::durableSerialRequestSent), accepted(&requester,&NetController::durableSerialGrantAccepted);
         requester.setEnabled(true); QVERIFY(requester.running()); QVERIFY(requester.requestDurableSerial(11).isEmpty()); QTRY_COMPARE_WITH_TIMEOUT(sent.size(),1,10000);
         QTest::qWait(200); QCOMPARE(accepted.size(),0); auto pending=requesterDb.activeContestSerialRequest("event","client-a"); QVERIFY(pending.ok); QCOMPARE(pending.state,QString("pending"));
         authority.setEnabled(true); QVERIFY(authority.running());
-        QTRY_COMPARE_WITH_TIMEOUT(accepted.size(),1,4000); QVERIFY(sent.size()>=2); auto granted=requesterDb.activeContestSerialRequest("event","client-a");
+        QTRY_COMPARE_WITH_TIMEOUT(accepted.size(),1,10000); QVERIFY(sent.size()>=2); auto granted=requesterDb.activeContestSerialRequest("event","client-a");
         QCOMPARE(granted.requestId,pending.requestId); QCOMPARE(granted.state,QString("granted")); QCOMPARE(granted.serial,11);
+        QVERIFY(grantCount >= (loseFirstGrant ? 2 : 1));
+        for (const int serial : allocated) QCOMPARE(serial,11);
+        QSqlQuery reservations(authorityDb.connection()); QVERIFY(reservations.exec("SELECT COUNT(*) FROM contest_serial_reservation WHERE scope='event'"));
+        QVERIFY(reservations.next()); QCOMPARE(reservations.value(0).toInt(),1);
+        reservations.finish(); const auto next=authorityDb.reserveContestSerial("event","client-b","new-request",1);
+        QVERIFY(next.ok); QCOMPARE(next.serial,12);
         const auto count=sent.size(); QTest::qWait(2500); QCOMPARE(sent.size(),count);
         requester.setEnabled(false); authority.setEnabled(false);
+    }
+    void bandAuthorityServesTwoControllerStations_data()
+    {
+        QTest::addColumn<QString>("secondBand");
+        QTest::addColumn<bool>("restartAuthority");
+        QTest::newRow("different bands") << QString("40m") << false;
+        QTest::newRow("same band") << QString("20m") << false;
+        QTest::newRow("different bands after authority restart") << QString("40m") << true;
+    }
+    void bandAuthorityServesTwoControllerStations()
+    {
+        QFETCH(QString,secondBand);
+        QFETCH(bool,restartAuthority);
+        using namespace decolog::core; using decolog::app::NetController;
+        QTemporaryDir dir; QVERIFY(dir.isValid()); QSettings::setDefaultFormat(QSettings::IniFormat);
+        QSettings::setPath(QSettings::IniFormat,QSettings::UserScope,dir.path()); QCoreApplication::setOrganizationName("DecoBandPair"); QCoreApplication::setApplicationName("Pair"); QSettings().setValue("net/enabled",false);
+        LogDatabase authorityDb,aDb,bDb; QVERIFY(authorityDb.open(dir.filePath("authority.sqlite"))); QVERIFY(aDb.open(dir.filePath("a.sqlite"))); QVERIFY(bDb.open(dir.filePath("b.sqlite")));
+        const QString state=QStringLiteral("{\"active\":true,\"kind\":\"contest\",\"contestId\":\"CQ-WPX-CW\",\"serialEnabled\":true}");
+        for (auto* db : {&aDb,&bDb}) { QSqlQuery q(db->connection()); q.prepare("INSERT INTO activation_run(uuid,started_at,initial_json,last_json) VALUES('session','2026',?,?)"); q.addBindValue(state); q.addBindValue(state); QVERIFY(q.exec()); }
+        QUdpSocket p1,p2,p3; QVERIFY(p1.bind(QHostAddress::LocalHost,0)); QVERIFY(p2.bind(QHostAddress::LocalHost,0)); QVERIFY(p3.bind(QHostAddress::LocalHost,0));
+        const int authorityPort=p1.localPort(),aPort=p2.localPort(),bPort=p3.localPort(); p1.close(); p2.close(); p3.close();
+        NetController::Context ac; ac.db=&authorityDb; NetController authority(ac);
+        NetController::Context ca; ca.db=&aDb; ca.durableSerialSession=[] { return QString("session"); }; ca.durableSerialContestId=[] { return QString("CQ-WPX-CW"); }; NetController a(ca);
+        NetController::Context cb; cb.db=&bDb; cb.durableSerialSession=ca.durableSerialSession; cb.durableSerialContestId=ca.durableSerialContestId; NetController b(cb);
+        authority.setIdForTests("authority"); a.setIdForTests("a"); b.setIdForTests("b"); authority.setPort(authorityPort); a.setPort(aPort); b.setPort(bPort);
+        for (auto* net : {&authority,&a,&b}) { net->setGroup("FIELD"); net->setTarget(QHostAddress::LocalHost); }
+        QVERIFY(authority.configureDurableBandSerialAuthority("event","20m","authority").isEmpty());
+        QVERIFY(a.configureDurableBandSerialAuthority("event","20m","authority").isEmpty()); QVERIFY(b.configureDurableBandSerialAuthority("event",secondBand,"authority").isEmpty());
+        QUdpSocket relay; int seq=0, bGrants=0; bool authorityRestarted=false;
+        auto forward=[&](const QString& from,const QString& type,QJsonObject body,int port) { body.insert("seq",++seq); body.insert("session","relay"); const auto bytes=ContestNet::pack("FIELD",from,type,body); relay.writeDatagram(bytes,QHostAddress::LocalHost,quint16(port)); };
+        connect(&a,&NetController::durableSerialRequestSent,&a,[&](const QJsonObject& body){ forward("a","serial_request_v3",body,authorityPort); });
+        connect(&b,&NetController::durableSerialRequestSent,&b,[&](const QJsonObject& body){ forward("b","serial_request_v3",body,authorityPort); });
+        connect(&authority,&NetController::durableSerialGrantReady,&authority,[&](const QJsonObject& body){
+            const bool isB=body.value("requester").toString()=="b";
+            if (isB && ++bGrants==1) {
+                if (restartAuthority) QTimer::singleShot(0,&authority,[&] {
+                    authority.setEnabled(false); authorityDb.close();
+                    QVERIFY(authorityDb.open(dir.filePath("authority.sqlite"))); authority.setEnabled(true); authorityRestarted=true;
+                });
+                return;
+            }
+            forward("authority","serial_grant_v3",body,isB?bPort:aPort);
+        });
+        authority.setEnabled(true); a.setEnabled(true); b.setEnabled(true);
+        QTRY_VERIFY_WITH_TIMEOUT(authority.durableSerialStatus().contains("No saved serial request"),5000);
+        QTRY_VERIFY_WITH_TIMEOUT(a.durableSerialStatus().contains("No saved serial request"),5000);
+        QTRY_VERIFY_WITH_TIMEOUT(b.durableSerialStatus().contains("No saved serial request"),5000);
+        QVERIFY(a.requestDurableSerial(1).isEmpty()); QVERIFY(b.requestDurableSerial(1).isEmpty());
+        QTRY_VERIFY_WITH_TIMEOUT(!a.durableSerialGrantForQso().isEmpty(),12000);
+        QTRY_VERIFY_WITH_TIMEOUT(!b.durableSerialGrantForQso().isEmpty(),12000);
+        const int aSerial=a.durableSerialGrantForQso().value("serial").toInt(), bSerial=b.durableSerialGrantForQso().value("serial").toInt();
+        if (secondBand=="20m") { QCOMPARE(qMin(aSerial,bSerial),1); QCOMPARE(qMax(aSerial,bSerial),2); }
+        else { QCOMPARE(aSerial,1); QCOMPARE(bSerial,1); }
+        QVERIFY(bGrants>=2);
+        QCOMPARE(authorityRestarted,restartAuthority);
+        QCOMPARE(a.durableSerialGrantForQso().value("band").toString(),QString("20m")); QCOMPARE(b.durableSerialGrantForQso().value("band").toString(),secondBand);
+        QCOMPARE(authorityDb.contestSerialHighWater(LogDatabase::contestSerialBandScope("event","20m")),secondBand=="20m"?2:1);
+        QCOMPARE(authorityDb.contestSerialHighWater(LogDatabase::contestSerialBandScope("event","40m")),secondBand=="20m"?0:1);
+        authority.setEnabled(false); a.setEnabled(false); b.setEnabled(false);
+    }
+    void bandAuthorityRecoversAfterProcessKill()
+    {
+        using namespace decolog::core; using decolog::app::NetController;
+        const QString path=qEnvironmentVariable("DECOLOG_BAND_AUTHORITY_DB");
+        if (!path.isEmpty()) {
+            QSettings::setDefaultFormat(QSettings::IniFormat); QSettings::setPath(QSettings::IniFormat,QSettings::UserScope,QFileInfo(path).absolutePath());
+            QCoreApplication::setOrganizationName("BandAuthorityChild"); QCoreApplication::setApplicationName("Authority"); QSettings().setValue("net/enabled",false);
+            LogDatabase db; QVERIFY(db.open(path)); NetController::Context ctx; ctx.db=&db; NetController net(ctx);
+            net.setIdForTests("authority"); net.setGroup("FIELD"); net.setPort(qEnvironmentVariableIntValue("DECOLOG_BAND_AUTHORITY_PORT")); net.setTarget(QHostAddress::LocalHost);
+            QVERIFY(net.configureDurableBandSerialAuthority("event","20m","authority").isEmpty()); net.setEnabled(true);
+            QTRY_VERIFY_WITH_TIMEOUT(net.running() && net.durableSerialStatus().contains("No saved serial request"),5000);
+            connect(&net,&NetController::durableSerialGrantReady,&net,[](const QJsonObject& body) {
+                const auto msg=QString("BAND_GRANT %1 %2\n").arg(body.value("scope").toString()).arg(body.value("serial").toInt()).toUtf8();
+                fwrite(msg.constData(),1,size_t(msg.size()),stdout); fflush(stdout);
+            });
+            fputs("BAND_READY\n",stdout); fflush(stdout); QEventLoop loop; QTimer::singleShot(30000,&loop,&QEventLoop::quit); loop.exec(); return;
+        }
+        QTemporaryDir dir; QVERIFY(dir.isValid()); const QString dbPath=dir.filePath("authority.sqlite");
+        QUdpSocket probe; QVERIFY(probe.bind(QHostAddress::LocalHost,0)); const quint16 port=probe.localPort(); probe.close();
+        QProcess child; auto env=QProcessEnvironment::systemEnvironment(); env.insert("DECOLOG_BAND_AUTHORITY_DB",dbPath); env.insert("DECOLOG_BAND_AUTHORITY_PORT",QString::number(port)); child.setProcessEnvironment(env); child.setProcessChannelMode(QProcess::MergedChannels);
+        auto start=[&] { child.start(QCoreApplication::applicationFilePath(),{"bandAuthorityRecoversAfterProcessKill"}); return child.waitForStarted(5000); };
+        QByteArray output;
+        auto waitFor=[&](const QByteArray& marker) { QElapsedTimer timer; timer.start(); while(timer.elapsed()<10000) { output+=child.readAll(); if(output.contains(marker)) return true; if(child.state()==QProcess::NotRunning) break; child.waitForReadyRead(100); } return false; };
+        QUdpSocket sender; int seq=0;
+        auto request=[&](const QString& band,const QString& requester,const QString& id) {
+            const auto scope=LogDatabase::contestSerialBandScope("event",band);
+            QJsonObject body{{"serialProtocol",1},{"scope",scope},{"requester",requester},{"requestId",id},{"authority","authority"},{"minimum",1},{"session","peer"},{"seq",++seq}};
+            const auto packet=ContestNet::pack("FIELD",requester,"serial_request_v3",body);
+            return sender.writeDatagram(packet,QHostAddress::LocalHost,port)==packet.size();
+        };
+        QVERIFY(start()); QVERIFY2(waitFor("BAND_READY"),output.constData()); output.clear(); QVERIFY(request("20m","client","request"));
+        QVERIFY2(waitFor("BAND_GRANT band-v1:event:20m 1"),output.constData()); child.kill(); QVERIFY(child.waitForFinished(5000));
+        output.clear(); QVERIFY(start()); QVERIFY2(waitFor("BAND_READY"),output.constData()); output.clear();
+        QVERIFY(request("20m","client","request")); QVERIFY2(waitFor("BAND_GRANT band-v1:event:20m 1"),output.constData()); output.clear();
+        QVERIFY(request("40m","client","other-band")); QVERIFY2(waitFor("BAND_GRANT band-v1:event:40m 1"),output.constData()); output.clear();
+        QVERIFY(request("20m","other","next")); QVERIFY2(waitFor("BAND_GRANT band-v1:event:20m 2"),output.constData());
+        child.kill(); QVERIFY(child.waitForFinished(5000)); LogDatabase db; QVERIFY(db.open(dbPath));
+        QCOMPARE(db.contestSerialHighWater(LogDatabase::contestSerialBandScope("event","20m")),2);
+        QCOMPARE(db.contestSerialHighWater(LogDatabase::contestSerialBandScope("event","40m")),1);
     }
     void requesterRetriesSamePersistedRequestWithoutAuthority()
     {
@@ -723,14 +1534,34 @@ private slots:
         NetController::Context ctx; ctx.db=&db; NetController net(ctx); net.setIdForTests("client-a"); net.setGroup("FIELD"); net.setPort(port); net.setTarget(QHostAddress::LocalHost);
         QVERIFY(net.configureDurableSerialAuthority("event","authority").isEmpty()); QSignalSpy accepted(&net,&NetController::durableSerialGrantAccepted);
         net.setEnabled(true); QVERIFY(net.running()); QUdpSocket sender;
-        auto transmit=[&](const QString& from,int seq) { auto body=reply.body; body.insert("seq",seq); body.insert("session","authority-session");
+        auto transmit=[&](const QString& from,int seq,const QJsonObject& payload) { auto body=payload; body.insert("seq",seq); body.insert("session","authority-session");
             const auto bytes=ContestNet::pack("FIELD",from,"serial_grant_v3",body); return sender.writeDatagram(bytes,QHostAddress::LocalHost,quint16(port))==bytes.size(); };
-        QVERIFY(transmit("impostor",1)); QTest::qWait(150); QCOMPARE(accepted.size(),0);
+        QVERIFY(transmit("impostor",1,reply.body)); QTest::qWait(150); QCOMPARE(accepted.size(),0);
         QCOMPARE(db.contestSerialRequest("event","client-a","request-a").state,QString("pending"));
-        QVERIFY(transmit("authority",2)); QTRY_COMPARE_WITH_TIMEOUT(accepted.size(),1,10000);
+        auto wrongScope=reply.body; wrongScope.insert("scope","another-event");
+        QVERIFY(transmit("authority",2,wrongScope)); QTest::qWait(150); QCOMPARE(accepted.size(),0);
+        QCOMPARE(db.contestSerialRequest("event","client-a","request-a").state,QString("pending"));
+        auto belowMinimum=reply.body; belowMinimum.insert("serial",6);
+        QVERIFY(transmit("authority",3,belowMinimum)); QTest::qWait(150); QCOMPARE(accepted.size(),0);
+        QCOMPARE(db.contestSerialRequest("event","client-a","request-a").state,QString("pending"));
+        QVERIFY(transmit("authority",4,reply.body)); QTRY_COMPARE_WITH_TIMEOUT(accepted.size(),1,10000);
         auto saved=db.contestSerialRequest("event","client-a","request-a"); QVERIFY(saved.ok); QCOMPARE(saved.state,QString("granted")); QCOMPARE(saved.serial,7);
+        QVERIFY(db.consumeContestSerialGrant("event", "client-a", "request-a", "qso-a").ok);
+        const auto next = db.beginContestSerialRequest("event", "client-a", "request-b", "authority", 7);
+        QVERIFY(next.ok);
+        const auto nextReply = contestserial::handleRequest(authority, "event", "authority", "client-a", contestserial::requestFrame(next));
+        QVERIFY(nextReply.ok);
+        QCOMPARE(nextReply.body.value("serial").toInt(), 8);
+        QVERIFY(transmit("authority",5,reply.body));
+        QTest::qWait(300);
+        QCOMPARE(accepted.size(),1);
+        QCOMPARE(db.activeContestSerialRequest("event","client-a").state,QString("pending"));
+        QVERIFY(transmit("authority",6,nextReply.body));
+        QTRY_COMPARE_WITH_TIMEOUT(accepted.size(),2,10000);
+        QCOMPARE(db.activeContestSerialRequest("event","client-a").serial,8);
         net.setEnabled(false); db.close(); QVERIFY(db.open(dir.filePath("requester.sqlite")));
-        saved=db.contestSerialRequest("event","client-a","request-a"); QCOMPARE(saved.state,QString("granted")); QCOMPARE(saved.serial,7);
+        saved=db.contestSerialRequest("event","client-a","request-a"); QCOMPARE(saved.state,QString("consumed")); QCOMPARE(saved.serial,7);
+        saved=db.contestSerialRequest("event","client-a","request-b"); QCOMPARE(saved.state,QString("granted")); QCOMPARE(saved.serial,8);
     }
     void explicitAuthorityPersistsRequestsAcrossUdpRetryAndRestart()
     {

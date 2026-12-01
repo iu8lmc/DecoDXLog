@@ -225,6 +225,11 @@ CtyMatch ClubLogCty::lookup(const QString& callsign, const QDateTime& when) cons
         none.invalid = true;
         return none;
     }
+    const QStringList mobileParts = call.split(QLatin1Char('/'), Qt::SkipEmptyParts);
+    if (mobileParts.contains(QLatin1String("MM")) || mobileParts.contains(QLatin1String("AM"))) {
+        none.noEntity = true;
+        return none;
+    }
     CtyMatch match;
     if (const Rule* r = matchRule(m_exceptions.value(call), when)) {
         match = fromRule(*r);
@@ -232,12 +237,6 @@ CtyMatch ClubLogCty::lookup(const QString& callsign, const QDateTime& when) cons
         // Il pezzo del nominativo che dice l'entita': "EA8/OH2XX" → EA8,
         // "OH2XX/EA8" → EA8, "W1AW/4" e "IU8LMC/P" → il nominativo stesso.
         QStringList parts = call.split(QLatin1Char('/'), Qt::SkipEmptyParts);
-        for (const QString& p : std::as_const(parts)) {
-            if (p == QLatin1String("MM") || p == QLatin1String("AM")) {
-                none.noEntity = true;
-                return none;
-            }
-        }
         parts.erase(std::remove_if(parts.begin(), parts.end(),
                                    [](const QString& p) {
                                        static const QRegularExpression digit(QStringLiteral("^\\d$"));

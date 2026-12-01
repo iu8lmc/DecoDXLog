@@ -1,15 +1,18 @@
 #include "core/Vucc.h"
 #include "core/Maidenhead.h"
 #include "core/LogTime.h"
+#include "core/Bands.h"
 
 #include <QJsonArray>
 #include <QJsonObject>
 #include <QJsonParseError>
 #include <QDateTime>
+#include <QCoreApplication>
 #include <QRegularExpression>
 #include <QSqlError>
 #include <QSqlQuery>
 #include <algorithm>
+#include <cmath>
 #include <utility>
 
 namespace decolog::core::vucc {
@@ -158,7 +161,8 @@ bool Result::isValid(QString* error) const
     return true;
 }
 
-Result select(const QList<Entry>& entries, const Rules& rules, const QMap<QString,qint64>& preferred, const QMap<QString,int>& offsets)
+Result select(const QList<Entry>& entries, const Rules& rules, const QMap<QString,qint64>& preferred, const QMap<QString,int>& offsets,
+              const QMap<qint64,QPair<QString,int>>& groundedAeronautical)
 {
     Result result;
     result.rules = rules;
@@ -176,6 +180,13 @@ Result select(const QList<Entry>& entries, const Rules& rules, const QMap<QStrin
         return a.qsoId < b.qsoId;
     });
     for (const Entry& entry : sorted) {
+        const bool grounded = !entry.qsoUuid.isEmpty() && entry.qsoRevision > 0 &&
+            groundedAeronautical.contains(entry.qsoId) &&
+            groundedAeronautical.value(entry.qsoId) == qMakePair(entry.qsoUuid,entry.qsoRevision);
+        if (norm(entry.call).split(QLatin1Char('/')).contains(QStringLiteral("AM")) && !grounded) {
+            result.exclusions << QStringLiteral("QSO %1: aeronautical mobile callsign requires review; contacts in flight are not eligible").arg(entry.qsoId);
+            continue;
+        }
         if ((!entry.myGrid.trimmed().isEmpty() && !validLocator(entry.myGrid)) ||
             (!entry.myGrids.trimmed().isEmpty() && boundaryGrids(entry.myGrids, entry.myGrid).isEmpty())) {
             result.exclusions << QStringLiteral("QSO %1: invalid or inconsistent operating locator data").arg(entry.qsoId);
@@ -213,6 +224,19 @@ Result select(const QList<Entry>& entries, const Rules& rules, const QMap<QStrin
         }
         if ((rules.scope==QLatin1String("satellite")) != viaSatellite) {
             result.exclusions << QStringLiteral("QSO %1: propagation scope mismatch").arg(entry.qsoId); continue;
+        }
+        if (!viaSatellite && !entry.rxFrequency.trimmed().isEmpty()) {
+            bool ok=false; const double frequency=entry.rxFrequency.trimmed().toDouble(&ok);
+            if (!ok || !std::isfinite(frequency) || frequency<=0) {
+                result.exclusions << QCoreApplication::translate("Vucc", "QSO %1: invalid receive frequency needs review").arg(entry.qsoId); continue;
+            }
+            const QString frequencyBand=bands::fromMhz(frequency);
+            if (frequencyBand.isEmpty()) {
+                result.exclusions << QCoreApplication::translate("Vucc", "QSO %1: unrecognized receive frequency needs review").arg(entry.qsoId); continue;
+            }
+            if ((!entry.rxBand.trimmed().isEmpty() && norm(entry.rxBand)!=norm(frequencyBand)) || norm(entry.band)!=norm(frequencyBand)) {
+                result.exclusions << QCoreApplication::translate("Vucc", "QSO %1: recorded crossband or inconsistent receive frequency needs review").arg(entry.qsoId); continue;
+            }
         }
         if (!viaSatellite && !entry.rxBand.trimmed().isEmpty() && norm(entry.band)!=norm(entry.rxBand)) {
             result.exclusions << QStringLiteral("QSO %1: recorded crossband contact needs review").arg(entry.qsoId); continue;
@@ -340,15 +364,15 @@ QList<Entry> loadEntries(const LogDatabase& db, QString* error)
     if (!query.exec(QStringLiteral(
             "SELECT q.id, q.gridsquare, q.band, IFNULL(p.award_account, ''), "
             "IFNULL(p.operating_location, ''), "
-            "EXISTS(SELECT 1 FROM qsl_status s WHERE s.qso_id = q.id AND s.rcvd = 'Y'), "
-            "(SELECT group_concat(s.service, ',') FROM qsl_status s WHERE s.qso_id = q.id AND s.rcvd = 'Y'), "
+            "EXISTS(SELECT 1 FROM qsl_status s WHERE s.qso_id = q.id AND (UPPER(TRIM(s.rcvd)) = 'Y' OR (LOWER(TRIM(s.service)) = 'card' AND UPPER(TRIM(s.rcvd)) = 'V'))), "
+            "(SELECT group_concat(s.service, ',') FROM qsl_status s WHERE s.qso_id = q.id AND (UPPER(TRIM(s.rcvd)) = 'Y' OR (LOWER(TRIM(s.service)) = 'card' AND UPPER(TRIM(s.rcvd)) = 'V'))), "
             "IFNULL(q.adif_extra, ''), IFNULL(q.prop_mode,''), IFNULL(q.sat_name,''), IFNULL(q.band_rx,''), q.qso_datetime_on, "
             "(SELECT json_group_array(json_object('grid',grid,'vuccGrids',vucc_grids,'observedAt',observed_at,'sourceQsoId',source_id)) "
             "FROM (SELECT o.grid,o.vucc_grids,o.observed_at,o.qso_id AS source_id FROM lotw_grid_observation o "
             "WHERE o.id IN (SELECT id FROM lotw_grid_observation WHERE qso_id=q.id UNION "
             "SELECT observation_id FROM lotw_grid_observation_link WHERE qso_id=q.id) ORDER BY o.id DESC LIMIT 3)), "
             "(SELECT COUNT(*) FROM lotw_grid_observation o WHERE o.id IN (SELECT id FROM lotw_grid_observation WHERE qso_id=q.id UNION "
-            "SELECT observation_id FROM lotw_grid_observation_link WHERE qso_id=q.id)), q.uuid, q.revision, q.call "
+            "SELECT observation_id FROM lotw_grid_observation_link WHERE qso_id=q.id)), q.uuid, q.revision, q.call, q.freq_rx "
             "FROM qso q LEFT JOIN station_profile p ON p.id = q.station_profile_id "
             "WHERE q.deleted = 0 AND (IFNULL(q.gridsquare, '') <> '' OR EXISTS(SELECT 1 FROM json_each("
             "CASE WHEN json_valid(q.adif_extra) THEN q.adif_extra ELSE '{}' END) "
@@ -379,6 +403,7 @@ QList<Entry> loadEntries(const LogDatabase& db, QString* error)
         if (!observations.isArray()) { if (error) *error=QStringLiteral("Cannot read LoTW grid observations"); return {}; }
         entry.lotwGridObservations=observations.array(); entry.lotwGridObservationCount=query.value(13).toInt();
         entry.qsoUuid=query.value(14).toString(); entry.qsoRevision=query.value(15).toInt(); entry.call=query.value(16).toString();
+        entry.rxFrequency=query.value(17).toString();
         const QByteArray extra = query.value(7).toByteArray();
         if (!extra.isEmpty()) {
             QJsonParseError parseError;
@@ -387,6 +412,15 @@ QList<Entry> loadEntries(const LogDatabase& db, QString* error)
                 if (error) *error = QStringLiteral("QSO %1: invalid ADIF extra data").arg(entry.qsoId);
                 return {};
             }
+            QSqlQuery members(db.connection()); members.prepare(QStringLiteral("SELECT key FROM json_each(?)")); members.addBindValue(QString::fromUtf8(extra));
+            if (!members.exec()) { if (error) *error=members.lastError().text(); return {}; }
+            QSet<QString> seen;
+            while (members.next()) {
+                const QString key=members.value(0).toString().toUpper();
+                if (seen.contains(key)) { if (error) *error=QCoreApplication::translate("Vucc", "QSO %1: ambiguous ADIF extra fields").arg(entry.qsoId); return {}; }
+                seen.insert(key);
+            }
+            if (members.lastError().isValid()) { if (error) *error=members.lastError().text(); return {}; }
             QJsonObject object;
             const auto rawObject=doc.object();
             for (auto it=rawObject.constBegin(); it!=rawObject.constEnd(); ++it) object.insert(it.key().toUpper(),it.value());
@@ -403,7 +437,7 @@ QList<Entry> loadEntries(const LogDatabase& db, QString* error)
             if (!grid.isUndefined()) entry.grid=grid.toString();
             entry.myGrids = myGrids.toString();
             entry.myGrid = myGrid.toString();
-            for (const auto* name : {"BAND", "PROP_MODE", "SAT_NAME", "BAND_RX", "QSO_DATE", "TIME_ON", "CALL", "MY_LAT", "MY_LON"}) {
+            for (const auto* name : {"BAND", "PROP_MODE", "SAT_NAME", "BAND_RX", "FREQ_RX", "QSO_DATE", "TIME_ON", "CALL", "MY_LAT", "MY_LON"}) {
                 const auto value=object.value(QLatin1String(name));
                 if (!value.isUndefined() && !value.isString()) {
                     if (error) *error=QStringLiteral("QSO %1: invalid VUCC field type").arg(entry.qsoId);
@@ -416,6 +450,7 @@ QList<Entry> loadEntries(const LogDatabase& db, QString* error)
             overrideValue("MY_LAT",entry.myLat); overrideValue("MY_LON",entry.myLon);
             overrideValue("CALL",entry.call); overrideValue("BAND",entry.band); overrideValue("PROP_MODE",entry.propMode);
             overrideValue("SAT_NAME",entry.satName); overrideValue("BAND_RX",entry.rxBand);
+            overrideValue("FREQ_RX",entry.rxFrequency);
             if (object.contains(QStringLiteral("QSO_DATE")) || object.contains(QStringLiteral("TIME_ON"))) {
                 const auto original=logtime::fromStoredQso(entry.qsoUtc);
                 QString date=original.isValid() ? original.toString(QStringLiteral("yyyyMMdd")) : QString();

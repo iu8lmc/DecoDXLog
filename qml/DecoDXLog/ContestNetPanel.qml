@@ -11,6 +11,54 @@ GlassPanel {
     id: root
 
     readonly property var net: decolog.net
+    function probeBandEventReview() {
+        serialAuthorityDialog.open(); bandEventReviewButton.clicked()
+        bandEventReviewDialog.page(50); const nextOffset=bandEventReviewDialog.review.offset
+        bandEventReviewDialog.page(0)
+        grantedReviewUiProbe.start()
+        return {visible:bandEventReviewDialog.visible,event:bandEventReviewDialog.review.event || "",
+                rows:(bandEventReviewDialog.review.requests || []).length,notice:bandReviewNotice.text,nextOffset:nextOffset}
+    }
+    Timer { id:grantedReviewUiProbe; interval:250; repeat:false; onTriggered: {
+        const row=bandReviewList.itemAtIndex(0)
+        console.warn("PROBE granted retire button " + JSON.stringify({row:!!row,visible:row ? row.retireButton.visible : false}))
+    } }
+    function probePendingBandRetirement() {
+        serialAuthorityDialog.open(); bandEventReviewButton.clicked()
+        retirementUiProbe.start()
+    }
+    Timer { id:retirementUiProbe; interval:250; repeat:false; onTriggered: {
+        const row=bandReviewList.itemAtIndex(0)
+        if (!row || !row.retireButton.visible) { console.warn("PROBE band retirement " + JSON.stringify({error:"retire button unavailable"})); return }
+        row.retireButton.clicked(); const wasVisible=retireBandRequestDialog.visible, warning=retireWarning.text
+        retireConfirmButton.clicked()
+        const after=bandEventReviewDialog.review.requests || []
+        console.warn("PROBE band retirement " + JSON.stringify({confirmationVisible:wasVisible,remaining:after.filter(function(r) { return r.state === "pending" }).length,
+            retired:after.filter(function(r) { return r.state === "retired" }).length,retiredSerial:after.length ? after[0].serial : 0,
+            warning:warning,result:bandEventReviewDialog.actionResult}))
+    } }
+    function probeBandSerialDialog() {
+        serialAuthorityDialog.height=360
+        serialAuthorityDialog.open()
+        bandSerialMode.checked=false
+        const global={bandVisible:serialBand.visible, label:serialBandLabel.visible}
+        bandSerialMode.checked=true
+        Qt.callLater(function() {
+            serialAuthorityScroll.contentItem.contentY=Math.max(0,serialAuthorityScroll.contentHeight-serialAuthorityScroll.availableHeight)
+            console.warn("PROBE band serial dialog " + JSON.stringify({global:global, bandVisible:serialBand.visible,
+                viewport:serialAuthorityScroll.availableHeight, content:serialAuthorityScroll.contentHeight,
+                contentWidth:serialAuthorityScroll.contentWidth, scrollY:serialAuthorityScroll.contentItem.contentY, italian:bandSerialMode.text}))
+        })
+    }
+    function probeLegacySerialReview() {
+        serialAuthorityDialog.open()
+        legacyReviewButton.clicked()
+        const before={visible:serialAuthorityDialog.visible, shown:!!serialAuthorityDialog.legacyReview.requestId,
+                      enabled:legacyBindButton.enabled, text:legacyReviewText.text, button:legacyBindButton.text,
+                      available:!!root.net.durableSerialGrantForQso().requestId}
+        legacyBindButton.clicked()
+        return {before:before, result:serialAuthorityDialog.result, available:!!root.net.durableSerialGrantForQso().requestId}
+    }
     function handoffStateName(value) {
         if (value === "none") return qsTr("None")
         if (value === "offered") return qsTr("Offered")
@@ -341,13 +389,89 @@ GlassPanel {
     }
 
     DialogFrame {
+        id:bandEventReviewDialog
+        transientParent: root.Window.window
+        title: qsTr("Contest serial event review")
+        width: 720; height: 520
+        property var review: ({})
+        property string actionResult: ""
+        function page(offset) { review=root.net.bandSerialEventReview(offset,review.event || "",review.session || "") }
+        body: ColumnLayout {
+            spacing: 8
+            Text { Layout.fillWidth: true; visible: !bandEventReviewDialog.review.error; wrapMode: Text.Wrap; color: Theme.textSecondary
+                text: bandEventReviewDialog.review.event ? qsTr("Event: %1 · session: %2").arg(bandEventReviewDialog.review.event).arg(bandEventReviewDialog.review.session) : qsTr("No band serial event is bound to this session.") }
+            Text { id:bandReviewNotice; Layout.fillWidth: true; wrapMode: Text.Wrap; color: Theme.warningColor
+                text: bandEventReviewDialog.review.error || bandEventReviewDialog.actionResult || qsTr("Pending or unused granted requests from this station can be retired. Check whether a granted number was already sent on air; never reuse a retired number.") }
+            ListView { id: bandReviewList; Layout.fillWidth: true; Layout.fillHeight: true; clip: true
+                model: bandEventReviewDialog.review.requests || []; ScrollBar.vertical: PanelScrollBar {}
+                delegate: RowLayout { required property var modelData; width: bandReviewList.width
+                    property alias retireButton: retirementButton
+                    Text { Layout.fillWidth:true; wrapMode: Text.Wrap; color: Theme.textPrimary
+                        text: qsTr("%1 · %2 · serial %3 · authority %4 · requester %5 · request %6")
+                            .arg(modelData.scope).arg(modelData.state === "retired" ? qsTr("retired") : modelData.state).arg(modelData.serial || "—").arg(modelData.authority).arg(modelData.requester).arg(modelData.requestId)
+                            + (modelData.retiredAt ? " · " + modelData.retiredAt : "")
+                            + (modelData.blockedSerial ? " · " + (modelData.blockReason === "assigned" ? qsTr("paused: serial %1 already assigned").arg(modelData.blockedSerial) : qsTr("paused: retired serial %1 returned").arg(modelData.blockedSerial)) : "") }
+                    GlassButton { id:retirementButton; text:qsTr("Retire…"); visible:(modelData.state === "pending" || modelData.state === "granted") && modelData.requester === root.net.nodeId
+                        onClicked: { retireBandRequestDialog.request=modelData; retireBandRequestDialog.session=bandEventReviewDialog.review.session;
+                            retireBandRequestDialog.event=bandEventReviewDialog.review.event; retireBandRequestDialog.open() } }
+                }
+            }
+            Text { Layout.fillWidth:true; color:Theme.warningColor; wrapMode:Text.Wrap
+                text:qsTr("Requests may change while you browse. Refresh before making decisions.") }
+            RowLayout { Item { Layout.fillWidth:true }
+                GlassButton { text:qsTr("Previous"); enabled:(bandEventReviewDialog.review.offset || 0)>0; onClicked:bandEventReviewDialog.page(Math.max(0,bandEventReviewDialog.review.offset-50)) }
+                Text { color:Theme.textSecondary; text:qsTr("Page %1").arg(Math.floor((bandEventReviewDialog.review.offset || 0)/50)+1) }
+                GlassButton { text:qsTr("Next"); enabled:!!bandEventReviewDialog.review.hasMore; onClicked:bandEventReviewDialog.page(bandEventReviewDialog.review.offset+50) }
+                GlassButton { text:qsTr("Refresh"); onClicked:bandEventReviewDialog.review=root.net.bandSerialEventReview() }
+                GlassButton { text:qsTr("Close"); onClicked:bandEventReviewDialog.close() }
+            }
+        }
+    }
+
+    DialogFrame {
+        id:retireBandRequestDialog
+        transientParent:root.Window.window
+        title:qsTr("Retire serial request?")
+        width:620; height:300
+        property var request: ({})
+        property string session: ""
+        property string event: ""
+        function confirmRetire() {
+            const error=root.net.retireReviewedBandRequest(request,session,event)
+            bandEventReviewDialog.actionResult=error || qsTr("Serial request retired. The authority may have reserved a serial; do not reuse it.")
+            bandEventReviewDialog.review=root.net.bandSerialEventReview()
+            close()
+        }
+        body:ColumnLayout {
+            spacing:12
+            Text { id:retireWarning; Layout.fillWidth:true; wrapMode:Text.Wrap; color:Theme.warningColor
+                text:retireBandRequestDialog.request.state === "granted"
+                    ? qsTr("Retire granted serial %1 for %2? Check whether it was sent on air. It will be permanently unavailable for this request; never reuse it. A QSO already logged cannot be retired this way.").arg(retireBandRequestDialog.request.serial).arg(retireBandRequestDialog.request.scope || "")
+                    : qsTr("Retire request %1 for %2? The authority may already have reserved a serial. Never reuse that number.").arg(retireBandRequestDialog.request.requestId || "").arg(retireBandRequestDialog.request.scope || "") }
+            Item { Layout.fillHeight:true }
+            RowLayout { Item { Layout.fillWidth:true }
+                GlassButton { text:qsTr("Cancel"); onClicked:retireBandRequestDialog.close() }
+                GlassButton { id:retireConfirmButton; text:qsTr("Retire request"); onClicked:retireBandRequestDialog.confirmRetire() }
+            }
+        }
+    }
+
+    DialogFrame {
         id: serialAuthorityDialog
         transientParent: root.Window.window
         title: qsTr("Experimental serial authority")
         info: qsTr("Test only · configured for this session")
-        width: 620; height: 510
+        width: 620; height: 770
         property string result: ""
-        body: ColumnLayout {
+        property var legacyReview: ({})
+        onClosed: legacyReview = ({})
+        body: ScrollView {
+          id: serialAuthorityScroll
+          clip: true
+          contentWidth: availableWidth
+          ScrollBar.vertical: PanelScrollBar {}
+          ColumnLayout {
+            width: serialAuthorityScroll.availableWidth
             spacing: 10
             Text {
                 Layout.fillWidth: true; wrapMode: Text.Wrap; color: Theme.warningColor
@@ -357,10 +481,19 @@ GlassPanel {
                 Layout.fillWidth: true; wrapMode: Text.Wrap; color: Theme.textSecondary
                 text: qsTr("This station ID: %1. Select one authority for the contest. Configuration is cleared on restart; after reconfiguration a saved request resumes when the network is on. Leave both fields empty to disable.").arg(root.net.nodeId)
             }
+            CheckBox { id: bandSerialMode; text: qsTr("CQ WPX serials by band (experimental)"); onToggled: serialAuthorityDialog.result = "" }
             LabeledField {
-                label: qsTr("Contest scope")
+                label: bandSerialMode.checked ? qsTr("Event ID") : qsTr("Contest scope")
                 StyledTextField { id: serialScope; Layout.fillWidth: true; placeholderText: qsTr("Same scope on every station") }
             }
+            LabeledField {
+                id: serialBandLabel
+                visible: bandSerialMode.checked
+                label: qsTr("Band for this station")
+                StyledTextField { id: serialBand; Layout.fillWidth: true; placeholderText: qsTr("For example: 20m") }
+            }
+            Text { visible: bandSerialMode.checked; Layout.fillWidth: true; wrapMode: Text.Wrap; color: Theme.warningColor
+                text: qsTr("Use the same event ID and one authority on every station. Apply the new band before requesting a serial. Check the QSO band before transmitting.") }
             LabeledField {
                 label: qsTr("Authority station ID")
                 StyledTextField { id: serialAuthority; Layout.fillWidth: true; placeholderText: qsTr("Explicit authority ID") }
@@ -370,11 +503,36 @@ GlassPanel {
                 StyledTextField { id: serialMinimum; Layout.fillWidth: true; text: "1"; validator: IntValidator { bottom: 1 } }
             }
             Text { Layout.fillWidth: true; wrapMode: Text.Wrap; color: Theme.textSecondary; text: root.net.durableSerialStatus }
+            Text {
+                id: legacyReviewText
+                Layout.fillWidth: true; wrapMode: Text.Wrap; color: Theme.warningColor
+                visible: !!serialAuthorityDialog.legacyReview.requestId
+                text: qsTr("Review the old request before associating it with the current contest. Verify scope and authority with the other stations. Scope: %1 · authority: %2 · state: %3 · serial: %4 · request: %5 · contest session: %6 · contest: %7")
+                    .arg(serialAuthorityDialog.legacyReview.scope || "").arg(serialAuthorityDialog.legacyReview.authority || "")
+                    .arg(serialAuthorityDialog.legacyReview.state || "").arg(serialAuthorityDialog.legacyReview.serial || "—")
+                    .arg(serialAuthorityDialog.legacyReview.requestId || "").arg(serialAuthorityDialog.legacyReview.session || "").arg(serialAuthorityDialog.legacyReview.contestId || "")
+            }
             Text { Layout.fillWidth: true; wrapMode: Text.Wrap; color: Theme.warningColor; text: serialAuthorityDialog.result }
             Item { Layout.fillHeight: true }
             RowLayout {
+                GlassButton { id:bandEventReviewButton; text: qsTr("Review band event"); onClicked: {
+                    bandEventReviewDialog.actionResult=""; bandEventReviewDialog.review=root.net.bandSerialEventReview(); bandEventReviewDialog.open()
+                } }
+                GlassButton { id:legacyReviewButton; text: qsTr("Review old request"); onClicked: {
+                    serialAuthorityDialog.legacyReview=root.net.legacySerialReview()
+                    serialAuthorityDialog.result=serialAuthorityDialog.legacyReview.requestId ? "" : qsTr("No unbound request is available for review.")
+                } }
+                GlassButton { id:legacyBindButton; text: qsTr("Associate with this contest"); enabled: !!serialAuthorityDialog.legacyReview.requestId; onClicked: {
+                    const error=root.net.bindReviewedLegacySerial(serialAuthorityDialog.legacyReview)
+                    serialAuthorityDialog.result=error || qsTr("Request associated with this contest.")
+                    serialAuthorityDialog.legacyReview=({})
+                } }
+            }
+            RowLayout {
                 GlassButton { text: qsTr("Apply"); onClicked: {
-                    const error = root.net.configureDurableSerialAuthority(serialScope.text, serialAuthority.text)
+                    const error = bandSerialMode.checked
+                        ? root.net.configureDurableBandSerialAuthority(serialScope.text, serialBand.text, serialAuthority.text)
+                        : root.net.configureDurableSerialAuthority(serialScope.text, serialAuthority.text)
                     serialAuthorityDialog.result = error || qsTr("Applied for this session.")
                 } }
                 GlassButton { text: qsTr("Request / retry"); onClicked: {
@@ -383,6 +541,7 @@ GlassPanel {
                 } }
                 GlassButton { text: qsTr("Close"); onClicked: serialAuthorityDialog.close() }
             }
+          }
         }
     }
 

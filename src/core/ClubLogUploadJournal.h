@@ -25,7 +25,8 @@ public:
     static QString recordsFingerprint(const QByteArray& adif, int expectedCount)
     {
         AdifDocument document = adif::parse(adif);
-        if (expectedCount <= 0 || document.records.size() != expectedCount) return {};
+        if (expectedCount <= 0 || document.records.size() != expectedCount || document.conflictingRecordFields ||
+            document.invalidFieldLength || document.unterminatedTag) return {};
         document.header = AdifRecord();
         // The remote result can be committed immediately before a crash. Its
         // local upload flags may then differ when the checkpoint is resumed.

@@ -13,10 +13,12 @@
 #include <QRandomGenerator>
 #include <QSettings>
 #include <QRegularExpression>
+#include <QSqlError>
 #include <QSqlQuery>
 #include <QUuid>
 #include <algorithm>
 #include <limits>
+#include <utility>
 
 namespace decolog::app {
 
@@ -45,6 +47,7 @@ NetController::NetController(Context context, QObject* parent)
     m_skedContinuationTimer.setSingleShot(true); m_skedContinuationTimer.setInterval(25);
     connect(&m_skedContinuationTimer,&QTimer::timeout,this,[this] { checkSkedReminders(QDateTime::currentDateTimeUtc()); });
     m_durablePool.setMaxThreadCount(1);
+    m_serialRecoveryPool.setMaxThreadCount(1);
     m_qsoWirePool.setMaxThreadCount(1);
     m_qsoWireExpiry.setSingleShot(true); m_qsoWireExpiry.setInterval(300000);
     connect(&m_qsoWireExpiry,&QTimer::timeout,this,&NetController::clearExperimentalQso);
@@ -129,6 +132,8 @@ NetController::~NetController()
     m_qsoComparisonPool.clear(); m_qsoComparisonPool.waitForDone();
     m_durablePool.clear();
     m_durablePool.waitForDone();
+    m_serialRecoveryPool.clear();
+    m_serialRecoveryPool.waitForDone();
 }
 
 bool NetController::startQsoComparison(const QUrl& remoteFile)
@@ -594,11 +599,37 @@ QString NetController::configureDurableSerialAuthority(const QString& scope, con
     m_durableRetryRequestId.clear();
     m_durablePool.clear();
     m_durableBusy = false;
+    m_durableBandEvent.clear();
     m_durableScope = s;
     m_durableAuthority = a;
     m_durableStatus = s.isEmpty() ? tr("Experimental serials disabled.") : tr("Configured; no request checked yet.");
     emit durableSerialStatusChanged();
     if (m_net.running() && !s.isEmpty()) QTimer::singleShot(0,this,&NetController::resumeDurableSerialRequest);
+    return {};
+}
+
+QString NetController::configureDurableBandSerialAuthority(const QString& eventId, const QString& band, const QString& authority)
+{
+    const QString scope=LogDatabase::contestSerialBandScope(eventId,band);
+    if (scope.isEmpty() || authority.trimmed().isEmpty() || authority.trimmed().size()>256) return tr("Enter a valid contest event, band and authority ID.");
+    const QString session=m_ctx.durableSerialSession ? m_ctx.durableSerialSession() : QString();
+    if (!session.isEmpty()) {
+        if (!m_ctx.db || !m_ctx.db->isOpen() || !m_ctx.db->fileIdentityMatchesOpen()) return tr("Open the original log before configuring band serials.");
+        QSqlQuery q(m_ctx.db->connection());
+        q.prepare(QStringLiteral("SELECT value FROM app_setting WHERE key=?")); q.addBindValue(QStringLiteral("contest.bandSerialEvent.")+session);
+        if (!q.exec()) return tr("Cannot check the contest event in the log.");
+        const bool found=q.next();
+        if (!found && q.lastError().isValid()) return tr("Cannot check the contest event in the log.");
+        const QString current=found ? q.value(0).toString() : QString(); q.finish();
+        if (current!=eventId) {
+            QString error;
+            if (!m_ctx.db->setContestBandEventBeforeRequests(session,current,eventId,&error))
+                return tr("Could not set the contest event: %1").arg(error);
+        }
+    }
+    const QString error=configureDurableSerialAuthority(scope,authority);
+    if (!error.isEmpty()) return error;
+    m_durableBandEvent=eventId;
     return {};
 }
 
@@ -615,21 +646,26 @@ QString NetController::requestDurableSerialImpl(int minimum, const QString& expe
     if (m_durableBusy) return tr("Serial operation in progress; retry shortly.");
     if (!m_ctx.db || !m_ctx.db->isOpen() || !m_ctx.db->fileIdentityMatchesOpen())
         return tr("Open the original file-backed log before requesting a serial.");
+    const QString activationSession=m_ctx.durableSerialSession ? m_ctx.durableSerialSession() : QString();
+    const QString contestId=m_ctx.durableSerialContestId ? m_ctx.durableSerialContestId() : QString();
+    if (m_ctx.durableSerialSession && activationSession.isEmpty())
+        return tr("Open a tracked serial-enabled contest session first.");
+    if (m_ctx.durableSerialContestId && contestId.isEmpty()) return tr("Open a tracked serial-enabled contest session first.");
     const QString path=m_ctx.db->path(), identity=m_ctx.db->identity();
     const QByteArray fileIdentity=m_ctx.db->openFileIdentity();
     if (fileIdentity.isEmpty()) return tr("A file-backed log is required.");
     const quint64 dbGeneration=m_ctx.db->openGeneration(), configGeneration=m_durableGeneration;
-    const QString scope=m_durableScope, authority=m_durableAuthority, requester=m_id;
+    const QString scope=m_durableScope, authority=m_durableAuthority, requester=m_id, bandEvent=m_durableBandEvent;
     const QString requestId=QUuid::createUuid().toString(QUuid::WithoutBraces);
     m_durableBusy=true;
     QPointer<NetController> self(this);
-    m_durablePool.start([self,path,identity,fileIdentity,dbGeneration,configGeneration,scope,authority,requester,requestId,minimum,expectedRequestId] {
+    m_durablePool.start([self,path,identity,fileIdentity,dbGeneration,configGeneration,scope,authority,requester,requestId,minimum,expectedRequestId,activationSession,contestId,bandEvent] {
         ContestSerialRequest request;
         LogDatabase db;
         if (db.openExistingReadWrite(path) && db.openFileIdentity()==fileIdentity && db.fileIdentityMatchesOpen() && db.identity()==identity) {
             request=db.activeContestSerialRequest(scope,requester);
             if (!request.ok && request.error==QLatin1String("No active serial request") && expectedRequestId.isEmpty())
-                request=db.beginContestSerialRequest(scope,requester,requestId,authority,minimum);
+                request=db.beginContestSerialRequest(scope,requester,requestId,authority,minimum,activationSession,contestId,bandEvent);
             else if (!request.ok && request.error==QLatin1String("No active serial request") && !expectedRequestId.isEmpty())
                 request.error=QStringLiteral("The pending request is no longer active");
             else if (request.ok && !expectedRequestId.isEmpty() && request.requestId!=expectedRequestId) {
@@ -638,6 +674,14 @@ QString NetController::requestDurableSerialImpl(int minimum, const QString& expe
             else if (request.ok && (request.authority!=authority || request.minimum!=minimum)) {
                 request.ok=false; request.error=QStringLiteral("An active request has different authority or minimum");
             }
+            if (request.ok && !activationSession.isEmpty()) {
+                QString error; const auto bound=db.contestSerialActivationSession(scope,requester,request.requestId,&error);
+                if (!error.isEmpty() || bound!=activationSession) {
+                    request.ok=false; request.error=error.isEmpty() ? QStringLiteral("Serial request belongs to another activation or needs review") : error;
+                }
+            }
+            if (request.ok && request.blocked) { request.ok=false; request.error=request.blockReason==QLatin1String("assigned")
+                ? QStringLiteral("Serial grant conflicts with another request") : QStringLiteral("Serial grant was already retired"); }
             if (request.ok && request.state==QLatin1String("pending") && authority==requester) {
                 const auto reservation=db.reserveContestSerial(scope,requester,request.requestId,request.minimum);
                 if (!reservation.ok) { request.ok=false; request.error=reservation.error; }
@@ -645,12 +689,21 @@ QString NetController::requestDurableSerialImpl(int minimum, const QString& expe
             }
         } else request.error=QStringLiteral("Cannot open the original log");
         if (!self) return;
-        QMetaObject::invokeMethod(self,[self,request,identity,fileIdentity,dbGeneration,configGeneration,expectedRequestId] {
+        QMetaObject::invokeMethod(self,[self,request,identity,fileIdentity,dbGeneration,configGeneration,expectedRequestId,activationSession,contestId] {
             if (!self || self->m_durableGeneration!=configGeneration) return;
             self->m_durableBusy=false;
             if (!self->m_ctx.db || self->m_ctx.db->openGeneration()!=dbGeneration || self->m_ctx.db->identity()!=identity ||
                 self->m_ctx.db->openFileIdentity()!=fileIdentity || !self->m_ctx.db->fileIdentityMatchesOpen()) return;
+            if (self->m_ctx.durableSerialSession && self->m_ctx.durableSerialSession()!=activationSession) return;
+            if (self->m_ctx.durableSerialContestId && self->m_ctx.durableSerialContestId()!=contestId) return;
             if (!request.ok) {
+                if (request.error==QLatin1String("Serial grant was already retired") || request.error==QLatin1String("Serial grant conflicts with another request")) {
+                    self->m_durableRetry.stop();
+                    self->m_durableStatus=request.error==QLatin1String("Serial grant conflicts with another request")
+                        ? tr("Authority returned a serial already assigned for this band. Request paused; review the authorities and request.")
+                        : tr("Authority returned a serial already retired for this band. Request paused; review the authority and request.");
+                    emit self->durableSerialStatusChanged(); return;
+                }
                 if (!expectedRequestId.isEmpty() && (request.error==QLatin1String("The pending request is no longer active") || request.error==QLatin1String("A different serial request is active")))
                     self->m_durableRetry.stop();
                 self->m_durableStatus=tr("Request failed: %1").arg(request.error);
@@ -664,6 +717,17 @@ QString NetController::requestDurableSerialImpl(int minimum, const QString& expe
                 else self->m_durableStatus=tr("Experimental grant: %1; select it explicitly for a manual QSO.").arg(request.serial);
             }
             else if (self->m_net.running()) {
+                const auto active=self->m_ctx.db->activeContestSerialRequest(request.scope,request.requester);
+                if (!active.ok || active.requestId!=request.requestId || active.authority!=request.authority ||
+                    active.minimum!=request.minimum || active.state!=QLatin1String("pending") || active.blocked) {
+                    self->m_durableRetry.stop();
+                    self->m_durableStatus=active.ok && active.blocked
+                        ? (active.blockReason==QLatin1String("assigned")
+                            ? tr("Authority returned a serial already assigned for this band. Request paused; review the authorities and request.")
+                            : tr("Authority returned a serial already retired for this band. Request paused; review the authority and request."))
+                        : tr("The serial request or contest changed; review it again.");
+                    emit self->durableSerialStatusChanged(); return;
+                }
                 const QJsonObject body=contestserial::requestFrame(request);
                 if (!body.isEmpty()) {
                     self->send(QStringLiteral("serial_request_v3"),body);
@@ -706,10 +770,24 @@ void NetController::resumeDurableSerialRequest()
             if (!self->m_net.running() || !self->m_ctx.db || self->m_ctx.db->openGeneration()!=dbGeneration ||
                 self->m_ctx.db->identity()!=identity || self->m_ctx.db->openFileIdentity()!=fileIdentity ||
                 !self->m_ctx.db->fileIdentityMatchesOpen()) return;
+            if (request.ok && self->m_ctx.durableSerialSession) {
+                QString error;
+                const QString bound=self->m_ctx.db->contestSerialActivationSession(request.scope,request.requester,request.requestId,&error);
+                const QString current=self->m_ctx.durableSerialSession();
+                if (!error.isEmpty() || current.isEmpty() || bound!=current) {
+                    self->m_durableStatus=tr("Saved serial request belongs to another activation or needs review.");
+                    self->m_durableRetry.stop(); emit self->durableSerialStatusChanged(); return;
+                }
+            }
             if (!request.ok) {
                 self->m_durableStatus=request.error==QLatin1String("No active serial request") ? tr("No saved serial request for this scope.") : tr("Cannot recover serial request: %1").arg(request.error);
             } else if (request.authority!=authority) {
                 self->m_durableStatus=tr("The saved serial request names a different authority; review the configuration.");
+            } else if (request.blocked) {
+                self->m_durableRetry.stop();
+                self->m_durableStatus=request.blockReason==QLatin1String("assigned")
+                    ? tr("Authority returned a serial already assigned for this band. Request paused; review the authorities and request.")
+                    : tr("Authority returned a serial already retired for this band. Request paused; review the authority and request.");
             } else if (request.state==QLatin1String("pending")) {
                 self->requestDurableSerialImpl(request.minimum,request.requestId); return;
             } else {
@@ -726,13 +804,119 @@ void NetController::resumeDurableSerialRequest()
 
 QVariantMap NetController::durableSerialGrantForQso() const
 {
-    if (m_durableScope.isEmpty() || m_durableAuthority.isEmpty() || !m_ctx.db ||
-        !m_ctx.db->isOpen() || m_ctx.db->openFileIdentity().isEmpty() || !m_ctx.db->fileIdentityMatchesOpen()) return {};
+    return durableSerialGrantForQsoChecked(nullptr);
+}
+
+QVariantMap NetController::legacySerialReview() const
+{
+    if (!m_ctx.durableSerialSession || !m_ctx.db || !m_ctx.db->isOpen() || !m_ctx.db->fileIdentityMatchesOpen() ||
+        m_durableScope.isEmpty() || m_durableAuthority.isEmpty()) return {};
+    const QString session=m_ctx.durableSerialSession();
+    if (session.isEmpty()) return {};
+    const QString contestId=m_ctx.durableSerialContestId ? m_ctx.durableSerialContestId() : QString();
+    if (m_ctx.durableSerialContestId && contestId.isEmpty()) return {};
     const auto request=m_ctx.db->activeContestSerialRequest(m_durableScope,m_id);
-    if (!request.ok || request.state!=QLatin1String("granted") || request.authority!=m_durableAuthority || request.serial<1) return {};
+    if (!request.ok || request.authority!=m_durableAuthority) return {};
+    QString error;
+    if (!m_ctx.db->contestSerialActivationSession(request.scope,request.requester,request.requestId,&error).isEmpty() || !error.isEmpty()) return {};
     return {{QStringLiteral("scope"),request.scope},{QStringLiteral("requester"),request.requester},
             {QStringLiteral("requestId"),request.requestId},{QStringLiteral("authority"),request.authority},
+            {QStringLiteral("minimum"),request.minimum},{QStringLiteral("serial"),request.serial},{QStringLiteral("state"),request.state},
+            {QStringLiteral("session"),session},{QStringLiteral("contestId"),contestId},{QStringLiteral("logGeneration"),qulonglong(m_ctx.db->openGeneration())}};
+}
+
+QVariantMap NetController::bandSerialEventReview(int offset, const QString& expectedEvent, const QString& expectedSession) const
+{
+    if (!m_ctx.db || !m_ctx.db->isOpen() || !m_ctx.db->fileIdentityMatchesOpen())
+        return {{QStringLiteral("error"),tr("Open the original log before reviewing contest serials.")}};
+    const QString session=m_ctx.durableSerialSession ? m_ctx.durableSerialSession() : QString();
+    if (session.isEmpty()) return {{QStringLiteral("error"),tr("Open a tracked serial-enabled contest session first.")}};
+    if (!expectedSession.isEmpty() && expectedSession!=session) return {{QStringLiteral("error"),tr("The contest session changed; refresh the review.")}};
+    auto review=m_ctx.db->contestBandEventReview(session,offset,expectedEvent);
+    if (review.contains(QStringLiteral("requests"))) {
+        QVariantList rows=review.value(QStringLiteral("requests")).toList();
+        for (auto& row : rows) {
+            QVariantMap item=row.toMap(); item.insert(QStringLiteral("logGeneration"),qulonglong(m_ctx.db->openGeneration()));
+            item.insert(QStringLiteral("logIdentity"),m_ctx.db->identity()); row=item;
+        }
+        review.insert(QStringLiteral("requests"),rows);
+    }
+    return review;
+}
+
+QString NetController::retireReviewedBandRequest(const QVariantMap& request, const QString& session, const QString& event)
+{
+    if (m_durableBusy) return tr("Serial operation in progress; retry shortly.");
+    if (!m_ctx.db || !m_ctx.db->isOpen() || !m_ctx.db->fileIdentityMatchesOpen()) return tr("Open the original log before reviewing contest serials.");
+    if (!m_ctx.durableSerialSession || session.isEmpty() || m_ctx.durableSerialSession()!=session)
+        return tr("The contest session changed; refresh the review.");
+    const QString scope=request.value(QStringLiteral("scope")).toString();
+    const QString prefix=QStringLiteral("band-v1:")+event+QLatin1Char(':');
+    const QString band=scope.startsWith(prefix) ? scope.mid(prefix.size()) : QString();
+    const QString state=request.value(QStringLiteral("state")).toString();
+    const int serial=request.value(QStringLiteral("serial")).toInt();
+    if (request.value(QStringLiteral("logGeneration")).toULongLong()!=m_ctx.db->openGeneration() ||
+        request.value(QStringLiteral("logIdentity")).toString()!=m_ctx.db->identity() ||
+        !((state==QLatin1String("pending") && serial==0) || (state==QLatin1String("granted") && serial>0)) ||
+        request.value(QStringLiteral("requester")).toString()!=m_id ||
+        LogDatabase::contestSerialBandScope(event,band)!=scope)
+        return tr("The serial request or contest changed; review it again.");
+    QString error;
+    if (!m_ctx.db->retireReviewedBandSerialRequest(session,scope,m_id,request.value(QStringLiteral("requestId")).toString(),request.value(QStringLiteral("authority")).toString(),state,serial,&error))
+        return tr("Could not retire the serial request: %1").arg(error);
+    ++m_durableGeneration; m_durableRetry.stop(); m_durableRetryRequestId.clear(); m_durablePool.clear();
+    m_durableStatus=tr("Serial request retired. The authority may have reserved a serial; do not reuse it.");
+    emit durableSerialStatusChanged();
+    if (m_net.running()) QTimer::singleShot(0,this,&NetController::resumeDurableSerialRequest);
+    return {};
+}
+
+QString NetController::bindReviewedLegacySerial(const QVariantMap& review)
+{
+    if (review.isEmpty() || review!=legacySerialReview()) return tr("The serial request or contest changed; review it again.");
+    ContestSerialRequest request; request.ok=true;
+    request.scope=review.value(QStringLiteral("scope")).toString(); request.requester=review.value(QStringLiteral("requester")).toString();
+    request.requestId=review.value(QStringLiteral("requestId")).toString(); request.authority=review.value(QStringLiteral("authority")).toString();
+    request.minimum=review.value(QStringLiteral("minimum")).toInt(); request.serial=review.value(QStringLiteral("serial")).toInt();
+    request.state=review.value(QStringLiteral("state")).toString();
+    QString error;
+    if (!m_ctx.db->bindLegacyContestSerialRequest(request,review.value(QStringLiteral("session")).toString(),&error,review.value(QStringLiteral("contestId")).toString()))
+        return tr("Could not bind the reviewed serial request: %1").arg(error);
+    m_durableStatus=tr("Serial request associated with the current contest; verify the authority before use.");
+    emit durableSerialStatusChanged();
+    if (m_net.running()) QTimer::singleShot(0,this,&NetController::resumeDurableSerialRequest);
+    return {};
+}
+
+QVariantMap NetController::durableSerialGrantForQsoChecked(QString* error) const
+{
+    if (error) error->clear();
+    if (m_durableScope.isEmpty() || m_durableAuthority.isEmpty()) return {};
+    if (!m_ctx.db || !m_ctx.db->isOpen() || m_ctx.db->openFileIdentity().isEmpty() || !m_ctx.db->fileIdentityMatchesOpen()) {
+        if (error) *error=QStringLiteral("durable serial log unavailable");
+        return {};
+    }
+    const auto request=m_ctx.db->activeContestSerialRequest(m_durableScope,m_id);
+    if (!request.ok) {
+        if (error && request.error!=QLatin1String("No active serial request")) *error=QStringLiteral("durable serial lookup unavailable");
+        return {};
+    }
+    if (request.state!=QLatin1String("granted") || request.authority!=m_durableAuthority || request.serial<1) return {};
+    if (m_ctx.durableSerialSession) {
+        const QString session=m_ctx.durableSerialSession(); QString lookupError;
+        const QString bound=m_ctx.db->contestSerialActivationSession(request.scope,request.requester,request.requestId,&lookupError);
+        if (!lookupError.isEmpty()) { if (error) *error=QStringLiteral("durable serial lookup unavailable"); return {}; }
+        if (session.isEmpty() || bound!=session) return {};
+    }
+    QVariantMap grant{{QStringLiteral("scope"),request.scope},{QStringLiteral("requester"),request.requester},
+            {QStringLiteral("requestId"),request.requestId},{QStringLiteral("authority"),request.authority},
             {QStringLiteral("serial"),request.serial}};
+    if (!m_durableBandEvent.isEmpty()) {
+        grant.insert(QStringLiteral("bandEvent"),m_durableBandEvent);
+        const QString prefix=QStringLiteral("band-v1:")+m_durableBandEvent+QLatin1Char(':');
+        grant.insert(QStringLiteral("band"),request.scope.mid(prefix.size()));
+    }
+    return grant;
 }
 
 void NetController::durableSerialQsoSaved()
@@ -752,7 +936,13 @@ void NetController::serveDurableSerialRequest(const QString& from, const QJsonOb
     const QByteArray fileIdentity = m_ctx.db->openFileIdentity();
     const quint64 dbGeneration = m_ctx.db->openGeneration();
     const quint64 configGeneration = m_durableGeneration;
-    const QString scope = m_durableScope;
+    QString scope = m_durableScope;
+    if (!m_durableBandEvent.isEmpty()) {
+        const QString candidate=body.value(QStringLiteral("scope")).toString();
+        const QString prefix=QStringLiteral("band-v1:")+m_durableBandEvent+QLatin1Char(':');
+        if (!candidate.startsWith(prefix) || LogDatabase::contestSerialBandScope(m_durableBandEvent,candidate.mid(prefix.size()))!=candidate) return;
+        scope=candidate;
+    }
     const QString authority = m_id;
     m_durableBusy = true;
     QPointer<NetController> self(this);
@@ -799,9 +989,28 @@ void NetController::acceptDurableSerialGrant(const QString& from, const QJsonObj
         QMetaObject::invokeMethod(self, [self, grant, body, identity, fileIdentity, dbGeneration, configGeneration] {
             if (!self || self->m_durableGeneration != configGeneration) return;
             self->m_durableBusy = false;
-            if (!grant.ok || !self->m_ctx.db || self->m_ctx.db->openGeneration() != dbGeneration ||
+            if (!self->m_ctx.db || self->m_ctx.db->openGeneration() != dbGeneration ||
                 self->m_ctx.db->identity() != identity || self->m_ctx.db->openFileIdentity() != fileIdentity ||
                 !self->m_ctx.db->fileIdentityMatchesOpen()) return;
+            if (!grant.ok) {
+                if (grant.matchedGrant) {
+                    const auto active=self->m_ctx.db->activeContestSerialRequest(self->m_durableScope,self->m_id);
+                    const QString requestId=body.value(QStringLiteral("requestId")).toString();
+                    const bool matches=active.ok && active.state==QLatin1String("pending") && active.authority==self->m_durableAuthority && active.requestId==requestId;
+                    const bool cannotRead=!active.ok && active.error!=QLatin1String("No active serial request") &&
+                        !requestId.isEmpty() && self->m_durableRetryRequestId==requestId;
+                    if (matches || cannotRead) {
+                        self->m_durableRetry.stop();
+                        self->m_durableStatus=grant.error==QLatin1String("Serial grant was already retired")
+                            ? tr("Authority returned a serial already retired for this band. Request paused; review the authority and request.")
+                            : grant.error==QLatin1String("Serial grant conflicts with another request")
+                                ? tr("Authority returned a serial already assigned for this band. Request paused; review the authorities and request.")
+                                : tr("Unable to save serial grant. Request paused; check the log before retrying.");
+                        emit self->durableSerialStatusChanged();
+                    }
+                }
+                return;
+            }
             const auto active=self->m_ctx.db->activeContestSerialRequest(grant.scope,grant.requester);
             if (grant.state!=QLatin1String("granted") || !active.ok || active.state!=QLatin1String("granted") ||
                 active.requestId!=grant.requestId || active.authority!=grant.authority || active.serial!=grant.serial) return;
@@ -865,6 +1074,9 @@ void NetController::setPort(int port)
 
 void NetController::restart()
 {
+    ++m_serialNetworkGeneration;
+    if (m_ctx.sharedSerialSession) m_serialRecoveryReady=false;
+    m_serialRecoveryWaiters.clear();
     clearExperimentalQso();
     ++m_durableGeneration;
     m_durableRetry.stop();
@@ -1027,7 +1239,7 @@ void NetController::noteSerial(const QString& stx)
     bool ok = false;
     const int n = stx.trimmed().toInt(&ok);
     if (ok)
-        m_serials.note(n);
+        m_serials.markUsed(n);
 }
 
 bool NetController::isSerialServer() const
@@ -1054,12 +1266,131 @@ void NetController::setSerialSharing(bool on)
     if (on == m_serialSharing)
         return;
     m_serialSharing = on;
-    if (on)
+    ++m_serialSharingGeneration;
+    m_serialRecoveryReady=!m_ctx.sharedSerialSession;
+    if (!on) m_serialRecoveryWaiters.clear();
+    if (on) {
+        ensureSerialRecovery();
         requestSerial();
+    }
+}
+
+bool NetController::ensureSerialRecovery()
+{
+    if (!m_ctx.sharedSerialSession) return true;
+    if (!m_serialSharing || !m_ctx.db || !m_ctx.db->isOpen() || !m_ctx.db->fileIdentityMatchesOpen()) return false;
+    const QString session=m_ctx.sharedSerialSession(), identity=m_ctx.db->identity();
+    const QByteArray file=m_ctx.db->openFileIdentity(); const quint64 generation=m_ctx.db->openGeneration();
+    if (session.isEmpty() || identity.isEmpty() || file.isEmpty()) return false;
+    const QString scope=QStringLiteral("legacy:")+session+QLatin1Char(':')+m_id;
+    if (m_serialRecoveryReady && m_serialRecoveryScope==scope && m_serialRecoveryIdentity==identity &&
+        m_serialRecoveryFile==file && m_serialRecoveryGeneration==generation) return true;
+    m_serialRecoveryReady=false;
+    if (m_serialRecoveryBusy) return false;
+    m_serialRecoveryBusy=true; const QString path=m_ctx.db->path(); QPointer<NetController> self(this);
+    const quint64 sharingGeneration=m_serialSharingGeneration, networkGeneration=m_serialNetworkGeneration;
+    const auto afterRead=m_ctx.serialRecoveryReadForTests;
+    m_serialRecoveryPool.start([self,path,scope,identity,file,generation,session,sharingGeneration,networkGeneration,afterRead] {
+        QString error; std::optional<int> high; LogDatabase db;
+        if (db.openReadOnly(path,1000) && db.openFileIdentity()==file && db.fileIdentityMatchesOpen() && db.identity()==identity)
+            high=db.contestSerialHighWater(scope,&error);
+        if (afterRead) afterRead();
+        if (!self) return;
+        QMetaObject::invokeMethod(self,[self,scope,identity,file,generation,session,sharingGeneration,networkGeneration,high] {
+            if (!self) return;
+            self->m_serialRecoveryBusy=false;
+            if (self->m_serialSharingGeneration!=sharingGeneration || self->m_serialNetworkGeneration!=networkGeneration) {
+                self->m_serialRecoveryReady=false;
+                if (self->m_serialSharing) self->ensureSerialRecovery();
+                return;
+            }
+            if (!high) {
+                self->m_serialRecoveryReady=false; self->m_serialRecoveryWaiters.clear();
+                if (self->m_ctx.activity) self->m_ctx.activity(QStringLiteral("NET"),self->tr("Cannot recover shared serials; allocation is paused."),QStringLiteral("error"));
+                return;
+            }
+            if (!self->m_serialSharing || !self->m_ctx.sharedSerialSession || self->m_ctx.sharedSerialSession()!=session ||
+                !self->m_ctx.db || self->m_ctx.db->openGeneration()!=generation || self->m_ctx.db->identity()!=identity ||
+                self->m_ctx.db->openFileIdentity()!=file || !self->m_ctx.db->fileIdentityMatchesOpen() ||
+                scope!=QStringLiteral("legacy:")+session+QLatin1Char(':')+self->m_id) {
+                self->m_serialRecoveryReady=false; self->m_serialRecoveryWaiters.clear(); return;
+            }
+            self->m_serials.restorePersistedHighWater(*high);
+            self->m_serialRecoveryScope=scope; self->m_serialRecoveryIdentity=identity;
+            self->m_serialRecoveryFile=file; self->m_serialRecoveryGeneration=generation; self->m_serialRecoveryReady=true;
+            const auto waiters=std::exchange(self->m_serialRecoveryWaiters,QStringList{});
+            if (self->m_net.running() && self->isSerialServer()) for (const auto& peer:waiters) self->serveLegacySerial(peer);
+            self->requestSerial(); emit self->stateChanged();
+        },Qt::QueuedConnection);
+    });
+    return false;
+}
+
+void NetController::serveLegacySerial(const QString& from)
+{
+    const int floor=m_ctx.nextContestSerial ? m_ctx.nextContestSerial() : 1;
+    if (m_ctx.sharedSerialSession) {
+        if (m_serialReservationBusy) {
+            if (m_serialRecoveryWaiters.size()<32 && !m_serialRecoveryWaiters.contains(from)) m_serialRecoveryWaiters << from;
+            return;
+        }
+        if (!ensureSerialRecovery() || floor<=0 || floor>=std::numeric_limits<int>::max() ||
+            m_serials.highest()>=std::numeric_limits<int>::max()-1 || !m_ctx.db) {
+            if (m_ctx.activity) m_ctx.activity(QStringLiteral("NET"),tr("Contest serial unavailable or exhausted; no grant sent."),QStringLiteral("error"));
+            return;
+        }
+        const QString path=m_ctx.db->path(), identity=m_ctx.db->identity(), scope=m_serialRecoveryScope;
+        const QString session=m_ctx.sharedSerialSession(), group=m_group, authority=m_id;
+        const QByteArray file=m_ctx.db->openFileIdentity(); const quint64 generation=m_ctx.db->openGeneration();
+        const quint64 sharingGeneration=m_serialSharingGeneration, networkGeneration=m_serialNetworkGeneration;
+        const int minimum=qMax(floor,m_serials.highest()+1);
+        const QString requestId=QUuid::createUuid().toString(QUuid::WithoutBraces);
+        m_serialReservationBusy=true; QPointer<NetController> self(this);
+        m_serialRecoveryPool.start([self,path,identity,scope,session,group,authority,file,generation,sharingGeneration,networkGeneration,minimum,requestId,from] {
+            ContestSerialReservation reservation; LogDatabase db;
+            if (db.openExistingReadWrite(path) && db.openFileIdentity()==file && db.fileIdentityMatchesOpen() && db.identity()==identity)
+                reservation=db.reserveContestSerial(scope,from,requestId,minimum);
+            if (!self) return;
+            QMetaObject::invokeMethod(self,[self,reservation,identity,scope,session,group,authority,file,generation,sharingGeneration,networkGeneration,from] {
+                if (!self) return;
+                self->m_serialReservationBusy=false;
+                const bool current=self->m_serialSharing && self->m_serialSharingGeneration==sharingGeneration &&
+                    self->m_serialNetworkGeneration==networkGeneration && self->m_net.running() && self->isSerialServer() &&
+                    self->m_group==group && self->m_id==authority && self->m_ctx.sharedSerialSession &&
+                    self->m_ctx.sharedSerialSession()==session && self->m_serialRecoveryScope==scope && self->m_ctx.db &&
+                    self->m_ctx.db->openGeneration()==generation && self->m_ctx.db->identity()==identity &&
+                    self->m_ctx.db->openFileIdentity()==file && self->m_ctx.db->fileIdentityMatchesOpen();
+                if (!current) {
+                    if (self->m_serialSharingGeneration!=sharingGeneration || self->m_serialNetworkGeneration!=networkGeneration) {
+                        if (self->m_serialSharing) self->ensureSerialRecovery();
+                    } else self->m_serialRecoveryWaiters.clear();
+                    return;
+                }
+                if (!reservation.ok || reservation.serial<=0) {
+                    self->m_serialRecoveryWaiters.clear();
+                    if (self->m_ctx.activity) self->m_ctx.activity(QStringLiteral("NET"),self->tr("Contest serial unavailable or exhausted; no grant sent."),QStringLiteral("error"));
+                    return;
+                }
+                const int currentFloor=self->m_ctx.nextContestSerial ? self->m_ctx.nextContestSerial() : 1;
+                const bool available=reservation.serial<std::numeric_limits<int>::max() && currentFloor>0 &&
+                    currentFloor<=reservation.serial && self->m_serials.highest()<reservation.serial;
+                self->m_serials.restorePersistedHighWater(reservation.serial);
+                if (available) self->send(QStringLiteral("serialgrant"),QJsonObject{{QStringLiteral("to"),from},{QStringLiteral("n"),reservation.serial}});
+                else if (self->m_ctx.activity) self->m_ctx.activity(QStringLiteral("NET"),self->tr("Contest serial unavailable or exhausted; no grant sent."),QStringLiteral("error"));
+                if (!self->m_serialRecoveryWaiters.isEmpty()) self->serveLegacySerial(self->m_serialRecoveryWaiters.takeFirst());
+            },Qt::QueuedConnection);
+        });
+        return;
+    }
+    if (floor>0 && floor<std::numeric_limits<int>::max()) m_serials.note(floor-1);
+    const int serial=(floor>0 && floor<std::numeric_limits<int>::max()) ? m_serials.serve() : 0;
+    if (serial>0) send(QStringLiteral("serialgrant"), QJsonObject{{QStringLiteral("to"),from},{QStringLiteral("n"),serial}});
+    else if (m_ctx.activity) m_ctx.activity(QStringLiteral("NET"),tr("Contest serial unavailable or exhausted; no grant sent."),QStringLiteral("error"));
 }
 
 int NetController::takeSerial(int localNext)
 {
+    if (m_serialSharing && (!ensureSerialRecovery() || m_serialReservationBusy)) return 0;
     const bool online = m_serialSharing && m_net.running();
     const bool server = online && isSerialServer();
     const int n = m_serials.take(localNext, server, online);
@@ -1350,9 +1681,13 @@ void NetController::onReceived(const QString& from, const QString& type, const Q
     } else if (type == QLatin1String("serial_grant_v3")) {
         acceptDurableSerialGrant(from, body);
     } else if (type == QLatin1String("serialreq")) {
-        if (m_serialSharing && isSerialServer())
-            send(QStringLiteral("serialgrant"), QJsonObject{{QStringLiteral("to"), from},
-                                                            {QStringLiteral("n"), m_serials.serve()}});
+        if (m_serialSharing && isSerialServer()) {
+            if (!ensureSerialRecovery()) {
+                if (m_serialRecoveryBusy && m_serialRecoveryWaiters.size()<32 && !m_serialRecoveryWaiters.contains(from)) m_serialRecoveryWaiters << from;
+                return;
+            }
+            serveLegacySerial(from);
+        }
     } else if (type == QLatin1String("serialgrant")) {
         const int n = body.value(QStringLiteral("n")).toInt();
         // Anche quelli dati agli altri sono gia' presi.

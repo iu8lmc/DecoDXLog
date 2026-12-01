@@ -1,4 +1,5 @@
 #include "core/TesseractOcr.h"
+#include "core/Bands.h"
 #include <QFileInfo>
 #include <QImageReader>
 #include <QStandardPaths>
@@ -10,6 +11,7 @@
 #include <QCryptographicHash>
 #include <QPointer>
 #include <QUuid>
+#include <cmath>
 
 namespace decolog::core {
 namespace {
@@ -162,13 +164,16 @@ void TesseractOcr::parse()
         const QString word = QString::fromUtf8(cells[11]).trimmed();
         if (word.isEmpty()) continue;
         bool ok = false;
-        const double confidence = cells[10].toDouble(&ok);
+        const double parsedConfidence = cells[10].toDouble(&ok);
+        ok = ok && std::isfinite(parsedConfidence) && parsedConfidence >= 0.0 && parsedConfidence <= 100.0;
+        const double confidence = ok ? parsedConfidence : -1.0;
         const QByteArray key = cells[1] + '/' + cells[2] + '/' + cells[3] + '/' + cells[4];
         if (!m_text.isEmpty()) m_text += key == previous ? QLatin1Char(' ') : QLatin1Char('\n');
         m_text += word;
         previous = key;
-        m_words << QVariantMap{{QStringLiteral("text"), word}, {QStringLiteral("confidence"), ok ? confidence : -1.0},
-                               {QStringLiteral("uncertain"), !ok || confidence < 75.0}};
+        m_words << QVariantMap{{QStringLiteral("text"), word}, {QStringLiteral("confidence"), confidence},
+                               {QStringLiteral("uncertain"), !ok || confidence < 75.0},
+                               {QStringLiteral("lineKey"),QString::fromLatin1(key)}};
     }
     m_suggestions = suggestionsFromWords(m_words);
 }
@@ -177,18 +182,29 @@ QVariantMap TesseractOcr::suggestionsFromWords(const QVariantList &words)
     QVariantList calls, dates, times, bands, modes;
     QHash<QString,qsizetype> seen;
     bool truncated = false;
-    const QSet<QString> validBands{QStringLiteral("160M"), QStringLiteral("80M"), QStringLiteral("60M"),
-        QStringLiteral("40M"), QStringLiteral("30M"), QStringLiteral("20M"), QStringLiteral("17M"),
-        QStringLiteral("15M"), QStringLiteral("12M"), QStringLiteral("10M"), QStringLiteral("6M"),
-        QStringLiteral("4M"), QStringLiteral("2M"), QStringLiteral("70CM"), QStringLiteral("23CM")};
+    QSet<QString> validBands;
+    for (const auto& band : bands::all()) validBands.insert(band.toUpper());
     const QSet<QString> validModes{QStringLiteral("CW"), QStringLiteral("SSB"), QStringLiteral("USB"),
-        QStringLiteral("LSB"), QStringLiteral("AM"), QStringLiteral("FM"), QStringLiteral("FT8"),
-        QStringLiteral("FT4"), QStringLiteral("RTTY")};
-    static const QRegularExpression callRe(QStringLiteral("^(?=.{3,15}$)(?=.*[A-Z])(?=.*[0-9])[A-Z0-9]+(?:/[A-Z0-9]+)*$"));
+        QStringLiteral("LSB"), QStringLiteral("AM"), QStringLiteral("FM"), QStringLiteral("FT2"), QStringLiteral("FT8"),
+        QStringLiteral("FT4"), QStringLiteral("FST4"), QStringLiteral("FST4W"), QStringLiteral("Q65"),
+        QStringLiteral("JTTY"), QStringLiteral("RTTY")};
+    static const QRegularExpression callRe(QStringLiteral("^(?=.{3,24}$)(?=.*[A-Z])(?=.*[0-9])[A-Z0-9]+(?:/[A-Z0-9]+)*$"));
     static const QRegularExpression isoRe(QStringLiteral("^(\\d{4})[-/.](\\d{1,2})[-/.](\\d{1,2})$"));
+    static const QRegularExpression compactDateRe(QStringLiteral("^(\\d{4})(\\d{2})(\\d{2})$"));
+    static const QRegularExpression dayRe(QStringLiteral("^\\d{1,2}$"));
+    static const QRegularExpression yearRe(QStringLiteral("^\\d{4}$"));
+    static const QStringList monthNames{QStringLiteral("JAN"),QStringLiteral("FEB"),QStringLiteral("MAR"),QStringLiteral("APR"),
+        QStringLiteral("MAY"),QStringLiteral("JUN"),QStringLiteral("JUL"),QStringLiteral("AUG"),QStringLiteral("SEP"),
+        QStringLiteral("OCT"),QStringLiteral("NOV"),QStringLiteral("DEC")};
     static const QRegularExpression localRe(QStringLiteral("^(\\d{1,2})[-/.](\\d{1,2})[-/.](\\d{4})$"));
     static const QRegularExpression timeRe(QStringLiteral("^([01]\\d|2[0-3]):([0-5]\\d)$"));
+    static const QRegularExpression twelveHourRe(QStringLiteral("^(\\d{1,2}):([0-5]\\d)$"));
     static const QRegularExpression compactTimeRe(QStringLiteral("^([01]\\d|2[0-3])([0-5]\\d)$"));
+    static const QRegularExpression zuluTimeRe(QStringLiteral("^([01]\\d|2[0-3]):?([0-5]\\d)Z$"));
+    const auto sameLine=[](const QVariantMap& a,const QVariantMap& b) {
+        const QString first=a.value(QStringLiteral("lineKey")).toString(), second=b.value(QStringLiteral("lineKey")).toString();
+        return first.isEmpty() || second.isEmpty() || first==second;
+    };
     const auto append = [&](QVariantList &list, const QString &kind, const QString &value,
                             const QString &raw, bool uncertain, bool ambiguous = false) {
         const QString key = kind + QLatin1Char('|') + value + QLatin1Char('|') + raw;
@@ -210,12 +226,31 @@ QVariantMap TesseractOcr::suggestionsFromWords(const QVariantList &words)
         const QString raw = item.value(QStringLiteral("text")).toString();
         const QString token = raw.trimmed().toUpper();
         const bool uncertain = item.value(QStringLiteral("uncertain"), true).toBool();
+        if (dayRe.match(token).hasMatch() && i+2<words.size()
+            && sameLine(item,words.at(i+1).toMap()) && sameLine(item,words.at(i+2).toMap())) {
+            const auto monthWord=words.at(i+1).toMap(), yearWord=words.at(i+2).toMap();
+            const QString monthRaw=monthWord.value(QStringLiteral("text")).toString();
+            const QString yearRaw=yearWord.value(QStringLiteral("text")).toString();
+            const int month=monthNames.indexOf(monthRaw.trimmed().toUpper())+1;
+            if (month>0 && yearRe.match(yearRaw.trimmed()).hasMatch()) {
+                const QDate d(yearRaw.trimmed().toInt(),month,token.toInt());
+                if (d.isValid()) append(dates,"date",d.toString(Qt::ISODate),raw+QLatin1Char(' ')+monthRaw+QLatin1Char(' ')+yearRaw,
+                    uncertain || monthWord.value(QStringLiteral("uncertain"),true).toBool() || yearWord.value(QStringLiteral("uncertain"),true).toBool(),true);
+                i+=2; continue;
+            }
+        }
         if (validBands.contains(token)) { append(bands, "band", token.toLower(), raw, uncertain); continue; }
         if (validModes.contains(token)) { append(modes, "mode", token, raw, uncertain); continue; }
         auto date = isoRe.match(token);
         if (date.hasMatch()) {
             const QDate d(date.captured(1).toInt(), date.captured(2).toInt(), date.captured(3).toInt());
             if (d.isValid()) append(dates, "date", d.toString(Qt::ISODate), raw, uncertain);
+            continue;
+        }
+        date = compactDateRe.match(token);
+        if (date.hasMatch()) {
+            const QDate d(date.captured(1).toInt(), date.captured(2).toInt(), date.captured(3).toInt());
+            if (d.isValid()) append(dates, "date", d.toString(Qt::ISODate), raw, uncertain, true);
             continue;
         }
         date = localRe.match(token);
@@ -227,14 +262,68 @@ QVariantMap TesseractOcr::suggestionsFromWords(const QVariantList &words)
             if (monthFirst.isValid() && monthFirst != dayFirst) append(dates, "date", monthFirst.toString(Qt::ISODate), raw, uncertain, ambiguous);
             continue;
         }
-        auto time = timeRe.match(token);
-        if (!time.hasMatch()) {
-            const QString previous = i > 0 ? words.at(i - 1).toMap().value("text").toString().toUpper() : QString();
-            const QString next = i + 1 < words.size() ? words.at(i + 1).toMap().value("text").toString().toUpper() : QString();
-            if (previous == QLatin1String("TIME") || previous == QLatin1String("UTC") || next == QLatin1String("UTC"))
-                time = compactTimeRe.match(token);
+        const QVariantMap following=i+1<words.size() && sameLine(item,words.at(i+1).toMap()) ? words.at(i+1).toMap() : QVariantMap{};
+        const QVariantMap preceding=i>0 && sameLine(item,words.at(i-1).toMap()) ? words.at(i-1).toMap() : QVariantMap{};
+        const QVariantMap earlier=i>1 && sameLine(item,words.at(i-2).toMap()) ? words.at(i-2).toMap() : QVariantMap{};
+        const QString previous=preceding.value(QStringLiteral("text")).toString().trimmed().toUpper();
+        const QString earlierText=earlier.value(QStringLiteral("text")).toString().trimmed().toUpper();
+        const auto localLabel=[](const QString& text) { return text==QLatin1String("LOCAL") || text==QLatin1String("LOCAL:") || text==QLatin1String("LT") || text==QLatin1String("LT:"); };
+        const bool timeLabel=previous==QLatin1String("TIME") || previous==QLatin1String("TIME:");
+        const bool prefixLocal=localLabel(previous) || (timeLabel && localLabel(earlierText));
+        const QString marker=following.value(QStringLiteral("text")).toString().trimmed().toUpper();
+        const auto zulu=zuluTimeRe.match(token);
+        if (zulu.hasMatch()) {
+            const bool suffixLocal=localLabel(marker), local=prefixLocal || suffixLocal;
+            QString displayRaw=raw;
+            if (prefixLocal) displayRaw=(localLabel(previous) ? preceding.value("text").toString()
+                : earlier.value("text").toString()+QLatin1Char(' ')+preceding.value("text").toString())+QLatin1Char(' ')+displayRaw;
+            if (suffixLocal) displayRaw+=QLatin1Char(' ')+following.value("text").toString();
+            const bool labelUncertain=(suffixLocal && following.value("uncertain",true).toBool())
+                || (prefixLocal && (preceding.value("uncertain",true).toBool()
+                    || (!localLabel(previous) && earlier.value("uncertain",true).toBool())));
+            append(times,"time",zulu.captured(1)+QLatin1Char(':')+zulu.captured(2),displayRaw,uncertain || labelUncertain,local);
+            continue;
         }
-        if (time.hasMatch()) { append(times, "time", time.captured(1) + ':' + time.captured(2), raw, uncertain); continue; }
+        const bool am=marker==QLatin1String("AM") || marker==QLatin1String("A.M.");
+        const bool pm=marker==QLatin1String("PM") || marker==QLatin1String("P.M.");
+        const auto twelve=twelveHourRe.match(token);
+        if ((am || pm) && twelve.hasMatch()) {
+            const int hour=twelve.captured(1).toInt();
+            if (hour>=1 && hour<=12) {
+                const int converted=(hour%12)+(pm ? 12 : 0);
+                append(times,"time",QStringLiteral("%1:%2").arg(converted,2,10,QLatin1Char('0')).arg(twelve.captured(2)),
+                       raw+QLatin1Char(' ')+following.value(QStringLiteral("text")).toString(),
+                       uncertain || following.value(QStringLiteral("uncertain"),true).toBool(),true);
+            }
+            ++i; continue;
+        }
+        auto time = timeRe.match(token);
+        bool timeUncertain=uncertain;
+        if (!time.hasMatch()) {
+            const QVariantMap before=preceding, after=following;
+            const QString next=after.value("text").toString().toUpper();
+            const bool beforeLabel=previous==QLatin1String("TIME") || previous==QLatin1String("TIME:")
+                || previous==QLatin1String("UTC") || previous==QLatin1String("UTC:") || localLabel(previous);
+            const bool afterLabel=next==QLatin1String("UTC") || next==QLatin1String("UTC:");
+            if (beforeLabel || afterLabel) {
+                time = compactTimeRe.match(token);
+                if (beforeLabel) timeUncertain |= before.value(QStringLiteral("uncertain"),true).toBool();
+                if (afterLabel) timeUncertain |= after.value(QStringLiteral("uncertain"),true).toBool();
+            }
+        }
+        if (time.hasMatch()) {
+            const bool suffixLocal=localLabel(marker), local=prefixLocal || suffixLocal;
+            QString displayRaw=raw;
+            if (prefixLocal) displayRaw=(localLabel(previous) ? preceding.value("text").toString()
+                : earlier.value("text").toString()+QLatin1Char(' ')+preceding.value("text").toString())+QLatin1Char(' ')+displayRaw;
+            if (suffixLocal) displayRaw+=QLatin1Char(' ')+following.value("text").toString();
+            append(times, "time", time.captured(1) + ':' + time.captured(2),
+                   displayRaw,timeUncertain || (suffixLocal && following.value(QStringLiteral("uncertain"),true).toBool())
+                       || (prefixLocal && (preceding.value(QStringLiteral("uncertain"),true).toBool()
+                           || (!localLabel(previous) && earlier.value(QStringLiteral("uncertain"),true).toBool()))),local);
+            if (suffixLocal) ++i;
+            continue;
+        }
         if (callRe.match(token).hasMatch()) append(calls, "call", token, raw, uncertain);
     }
     return {{QStringLiteral("calls"), calls}, {QStringLiteral("dates"), dates}, {QStringLiteral("times"), times},

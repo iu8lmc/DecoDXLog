@@ -102,6 +102,20 @@ private slots:
         QCOMPARE(tail.records.first().value("CALL"), QString("K0AA"));
     }
 
+    void conflictingAndMalformedTailAreNotRecovered()
+    {
+        QTemporaryDir dir; QVERIFY(dir.isValid()); const QString path=dir.filePath("decodium_log.adi");
+        const QByteArray first="<CALL:5>K1ABC<QSO_DATE:8>20261101<TIME_ON:4>1200<BAND:3>20m<MODE:2>CW<EOR>\n";
+        const QByteArray second="<CALL:5>K1XYZ<QSO_DATE:8>20261101<TIME_ON:4>1300<BAND:3>20m<MODE:2>CW";
+        const auto write=[&](const QByteArray& data) { QFile f(path); return f.open(QIODevice::WriteOnly|QIODevice::Truncate) && f.write(data)==data.size(); };
+        QVERIFY(write(first+second+"<CALL:5>K1BAD<EOR>"));
+        auto tail=decodiumlog::recent(path,{},{}); QVERIFY(!tail.ok); QVERIFY(!tail.error.isEmpty()); QVERIFY(tail.records.isEmpty());
+        QVERIFY(write(first+second+"<COMMENT:999>bad<EOR>"));
+        tail=decodiumlog::recent(path,{},{}); QVERIFY(!tail.ok); QVERIFY(!tail.error.isEmpty()); QVERIFY(tail.records.isEmpty());
+        QVERIFY(write(first+second+"<CALL:5>K1XYZ<EOR>"));
+        tail=decodiumlog::recent(path,{},{}); QVERIFY2(tail.ok,qPrintable(tail.error)); QCOMPARE(tail.records.size(),2);
+    }
+
     void missingFile()
     {
         const decodiumlog::Tail tail = decodiumlog::recent(QStringLiteral("Z:/nowhere/decodium_log.adi"), {}, {});

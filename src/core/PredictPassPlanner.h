@@ -33,6 +33,7 @@ class PredictPassPlanner : public QObject {
     QTimer m_timeout;
     int m_stage{0};
     bool m_busy{false};
+    quint64 m_generation{0};
     QByteArray m_tle;
     QByteArray m_stream;
     QVariantList m_points;

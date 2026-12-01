@@ -1,8 +1,10 @@
 #include "core/LogDatabase.h"
+#include <cmath>
 #include "../StartupTrace.h"
 
 #include "core/Modes.h"
 #include "core/FileIdentity.h"
+#include "core/LogTime.h"
 
 #include "core/Bands.h"
 #include "core/LogMigration.h"
@@ -36,6 +38,31 @@
 namespace decolog::core {
 
 namespace {
+
+constexpr int kCurrentSchemaVersion = 48;
+
+bool hasEssentialLogTables(const QSqlDatabase& db, QString* error)
+{
+    QSqlQuery q(db);
+    if (!q.exec(QStringLiteral("SELECT count(*) FROM sqlite_master WHERE type='table' AND name IN ('qso','qsl_status')")) || !q.next()) {
+        if (error) *error=q.lastError().text(); return false;
+    }
+    if (q.value(0).toInt()!=2) {
+        if (error) *error=QCoreApplication::translate("LogDatabase","Incomplete log database: essential QSO or QSL tables are missing."); return false;
+    }
+    for (const auto& check : {qMakePair(QStringLiteral("qso"),QSet<QString>{QStringLiteral("id"),QStringLiteral("call")}),
+                              qMakePair(QStringLiteral("qsl_status"),QSet<QString>{QStringLiteral("qso_id"),QStringLiteral("service"),QStringLiteral("sent"),QStringLiteral("rcvd")})}) {
+        q.prepare(QStringLiteral("SELECT name FROM pragma_table_info(?)")); q.addBindValue(check.first);
+        if (!q.exec()) { if (error) *error=q.lastError().text(); return false; }
+        QSet<QString> columns; while (q.next()) columns.insert(q.value(0).toString().toLower());
+        if (q.lastError().isValid()) { if (error) *error=q.lastError().text(); return false; }
+        QSet<QString> missing=check.second; missing.subtract(columns);
+        if (!missing.isEmpty()) {
+            if (error) *error=QCoreApplication::translate("LogDatabase","Incomplete log database: essential QSO or QSL columns are missing."); return false;
+        }
+    }
+    return true;
+}
 
 enum class Kind { Text, Upper, Lower, Real, Integer };
 
@@ -120,12 +147,7 @@ QString nowIso()
 
 QDateTime parseIso(const QString& iso)
 {
-    QDateTime dt = QDateTime::fromString(iso, Qt::ISODate);
-    if (!dt.isValid()) return dt;
-    // Unzoned legacy database values are UTC wall time; zoned values denote an instant.
-    if (dt.timeSpec() == Qt::LocalTime) dt.setTimeZone(QTimeZone::UTC);
-    else dt = dt.toUTC();
-    return dt;
+    return logtime::fromStoredQso(iso);
 }
 
 // Il valore nella forma che va in colonna. nullopt = non rappresentabile (es.
@@ -266,6 +288,8 @@ bool LogDatabase::open(const QString& path)
     }
 
     if (!applySchema()) {
+        // Release this local handle before close() removes the named connection.
+        db = QSqlDatabase();
         close();
         return false;
     }
@@ -307,8 +331,16 @@ bool LogDatabase::openExistingReadWrite(const QString& path)
     if (!db.open()) { m_lastError=db.lastError().text(); return false; }
     m_path=path;
     m_openFileIdentity=(path.isEmpty() || path==QLatin1String(":memory:")) ? QByteArray() : fileidentity::read(path);
-    QSqlQuery pragma(db);
-    if (!pragma.exec(QStringLiteral("PRAGMA foreign_keys=ON"))) { m_lastError=pragma.lastError().text(); close(); return false; }
+    { QSqlQuery pragma(db);
+      if (!pragma.exec(QStringLiteral("PRAGMA foreign_keys=ON"))) { m_lastError=pragma.lastError().text(); pragma=QSqlQuery(); db=QSqlDatabase(); close(); return false; } }
+    const int schema=schemaVersion();
+    if (schema<=0 || schema>kCurrentSchemaVersion) {
+        if (schema<=0) m_lastError=QCoreApplication::translate("LogDatabase","Invalid or unreadable database schema version.");
+        else
+        m_lastError=QCoreApplication::translate("LogDatabase","This log uses a newer database schema. Open it with a newer version of DecoDXLog.");
+        db=QSqlDatabase(); close(); return false;
+    }
+    if (!hasEssentialLogTables(db,&m_lastError)) { db=QSqlDatabase(); close(); return false; }
     return true;
 }
 
@@ -349,6 +381,15 @@ qint64 LogDatabase::dataVersion() const
     return ok ? version : -1;
 }
 
+qint64 LogDatabase::connectionChanges() const
+{
+    if (!isOpen()) return -1;
+    QSqlQuery q(connection());
+    if (!q.exec(QStringLiteral("SELECT total_changes()")) || !q.next()) return -1;
+    bool ok=false; const qint64 changes=q.value(0).toLongLong(&ok);
+    return ok ? changes : -1;
+}
+
 void LogDatabase::close()
 {
     m_openFileIdentity.clear();
@@ -365,8 +406,11 @@ void LogDatabase::close()
 int LogDatabase::schemaVersion() const
 {
     QSqlQuery q(connection());
-    if (q.exec(QStringLiteral("SELECT MAX(version) FROM schema_version")) && q.next())
-        return q.value(0).toInt();
+    if (q.exec(QStringLiteral("SELECT MAX(version),COUNT(*),SUM(CASE WHEN typeof(version)!='integer' OR version<1 THEN 1 ELSE 0 END) FROM schema_version")) && q.next()
+        && q.value(1).toLongLong()>0 && q.value(2).toLongLong()==0) {
+        bool ok=false; const qlonglong version=q.value(0).toLongLong(&ok);
+        if (ok && version>0) return version>std::numeric_limits<int>::max() ? std::numeric_limits<int>::max() : int(version);
+    }
     return 0;
 }
 
@@ -380,10 +424,24 @@ bool LogDatabase::applySchema()
 {
     QSqlDatabase db = connection();
     QSqlQuery q(db);
-    if (q.exec(QStringLiteral("SELECT 1 FROM sqlite_master WHERE type='table' AND name='schema_version'"))
-        && q.next()) {
+    if (!q.exec(QStringLiteral("SELECT 1 FROM sqlite_master WHERE type='table' AND name='schema_version'"))) {
+        m_lastError=q.lastError().text(); return false;
+    }
+    const bool hasSchema=q.next();
+    if (!hasSchema && q.lastError().isValid()) { m_lastError=q.lastError().text(); return false; }
+    q.finish();
+    if (hasSchema) {
+        const int version=schemaVersion();
+        if (version<=0 || version>kCurrentSchemaVersion) return migrate();
+        if (!hasEssentialLogTables(db,&m_lastError)) return false;
         return migrate();
     }
+    if (!q.exec(QStringLiteral("SELECT 1 FROM sqlite_master WHERE name NOT LIKE 'sqlite_%' AND type IN ('table','view','trigger','index') LIMIT 1"))) {
+        m_lastError=q.lastError().text(); return false;
+    }
+    if (q.next()) { m_lastError=QCoreApplication::translate("LogDatabase","Existing database has no DecoDXLog schema; it was not initialized."); return false; }
+    if (q.lastError().isValid()) { m_lastError=q.lastError().text(); return false; }
+    q.finish();
 
     QFile file(QStringLiteral(":/decolog/schema.sql"));
     if (!file.open(QIODevice::ReadOnly)) {
@@ -433,12 +491,16 @@ bool LogDatabase::applySchema()
 }
 
 // Un log creato da una versione precedente si porta avanti un passo alla volta,
-// ogni passo nella sua transazione. Mai all'indietro: una versione vecchia di
-// DecoDXLog che apre un log nuovo trova solo colonne in piu'.
+// ogni passo nella sua transazione. Gli schemi successivi non si aprono in scrittura.
 bool LogDatabase::migrate()
 {
     QSqlDatabase db = connection();
     const int version = schemaVersion();
+    if (version<=0) { m_lastError=QCoreApplication::translate("LogDatabase","Invalid or unreadable database schema version."); return false; }
+    if (version>kCurrentSchemaVersion) {
+        m_lastError=QCoreApplication::translate("LogDatabase","This log uses a newer database schema. Open it with a newer version of DecoDXLog.");
+        return false;
+    }
     struct Step {
         int to;
         QStringList statements;
@@ -616,7 +678,22 @@ bool LogDatabase::migrate()
                              "WHERE operator_profile_id IS NOT (SELECT id FROM operator_profile WHERE callsign=station_profile.operator) "
                              "OR operating_location_id IS NOT (SELECT id FROM operating_location WHERE location_key=station_profile.operating_location) "
                              "OR dxcc_entity_id IS NOT (SELECT id FROM dxcc_entity WHERE id=station_profile.my_dxcc)")}, nullptr},
+        {39, {QStringLiteral("CREATE TABLE IF NOT EXISTS contest_serial_activation (scope TEXT NOT NULL, requester TEXT NOT NULL, request_id TEXT NOT NULL, activation_session TEXT NOT NULL CHECK(length(activation_session)>0), PRIMARY KEY(scope,requester,request_id), FOREIGN KEY(scope,requester,request_id) REFERENCES contest_serial_request(scope,requester,request_id))")}, nullptr},
+        {40, {QStringLiteral("CREATE TABLE IF NOT EXISTS qso_extra_repair (id INTEGER PRIMARY KEY, qso_uuid TEXT NOT NULL, prior_revision INTEGER NOT NULL, original_extra TEXT NOT NULL, resolved_extra TEXT NOT NULL, chosen_keys TEXT NOT NULL, recorded_at TEXT NOT NULL)")}, nullptr},
+        {41, {QStringLiteral("CREATE INDEX IF NOT EXISTS idx_band_serial_activation_session ON contest_serial_activation(activation_session,scope,requester,request_id)"),
+              QStringLiteral("CREATE INDEX IF NOT EXISTS idx_band_serial_use ON contest_serial_request(use_id) WHERE state='consumed'")}, nullptr},
+        {42, {QStringLiteral("CREATE TABLE IF NOT EXISTS contest_serial_retired (scope TEXT NOT NULL, requester TEXT NOT NULL, request_id TEXT NOT NULL, authority TEXT NOT NULL, minimum INTEGER NOT NULL, activation_session TEXT NOT NULL, retired_at TEXT NOT NULL, PRIMARY KEY(scope,requester,request_id))")}, nullptr},
+        {43, {QStringLiteral("CREATE INDEX IF NOT EXISTS idx_band_serial_retired_session ON contest_serial_retired(activation_session,scope,requester,request_id)")}, nullptr},
+        {44, {QStringLiteral("ALTER TABLE contest_serial_retired ADD COLUMN retired_serial INTEGER"),
+              QStringLiteral("ALTER TABLE contest_serial_retired ADD COLUMN original_state TEXT NOT NULL DEFAULT 'pending'")}, nullptr},
+        {45, {QStringLiteral("CREATE INDEX IF NOT EXISTS idx_band_serial_retired_grant ON contest_serial_retired(scope,authority,retired_serial) WHERE retired_serial IS NOT NULL")}, nullptr},
+        {46, {QStringLiteral("CREATE TABLE IF NOT EXISTS contest_serial_block (scope TEXT NOT NULL, requester TEXT NOT NULL, request_id TEXT NOT NULL, serial INTEGER NOT NULL, blocked_at TEXT NOT NULL, PRIMARY KEY(scope,requester,request_id))")}, nullptr},
+        {47, {QStringLiteral("ALTER TABLE contest_serial_block ADD COLUMN reason TEXT NOT NULL DEFAULT 'retired'")}, nullptr},
+        {48, {QStringLiteral("CREATE TABLE IF NOT EXISTS contest_serial_repair (id INTEGER PRIMARY KEY, qso_uuid TEXT NOT NULL, qso_revision INTEGER NOT NULL, scope TEXT NOT NULL, requester TEXT NOT NULL, request_id TEXT NOT NULL, authority TEXT NOT NULL, activation_session TEXT NOT NULL, serial INTEGER NOT NULL, recorded_at TEXT NOT NULL)")}, nullptr},
     };
+    if (steps.isEmpty() || steps.constLast().to!=kCurrentSchemaVersion) {
+        m_lastError=QStringLiteral("Database schema version does not match the migration list"); return false;
+    }
     for (const Step& step : steps) {
         if (version >= step.to)
             continue;
@@ -626,6 +703,21 @@ bool LogDatabase::migrate()
         }
         QSqlQuery q(db);
         QStringList statements = step.statements;
+        if (step.to == 47) {
+            QSqlQuery columns(db);
+            if (!columns.exec(QStringLiteral("PRAGMA table_info(contest_serial_block)"))) { m_lastError=columns.lastError().text(); db.rollback(); return false; }
+            bool found=false; while (columns.next()) if (columns.value(1).toString()==QLatin1String("reason")) found=true;
+            if (columns.lastError().isValid()) { m_lastError=columns.lastError().text(); db.rollback(); return false; }
+            if (found) statements.clear();
+        }
+        if (step.to == 44) {
+            QSqlQuery columns(db);
+            if (!columns.exec(QStringLiteral("PRAGMA table_info(contest_serial_retired)"))) { m_lastError=columns.lastError().text(); db.rollback(); return false; }
+            QSet<QString> names; while (columns.next()) names.insert(columns.value(1).toString());
+            if (columns.lastError().isValid()) { m_lastError=columns.lastError().text(); db.rollback(); return false; }
+            if (names.contains(QStringLiteral("retired_serial"))) statements.removeAll(QStringLiteral("ALTER TABLE contest_serial_retired ADD COLUMN retired_serial INTEGER"));
+            if (names.contains(QStringLiteral("original_state"))) statements.removeAll(QStringLiteral("ALTER TABLE contest_serial_retired ADD COLUMN original_state TEXT NOT NULL DEFAULT 'pending'"));
+        }
         if (step.to == 30) {
             QSqlQuery columns(db);
             if (!columns.exec(QStringLiteral("PRAGMA table_info(api_idempotency)"))) {
@@ -795,13 +887,40 @@ std::optional<ApiIdempotencyRecord> LogDatabase::apiIdempotency(const QString& k
 
 namespace {
 constexpr int kApiReviewCallLength=32, kApiReviewDateLength=16, kApiReviewTimeLength=16,
-    kApiReviewBandLength=16, kApiReviewModeLength=32;
+    kApiReviewBandLength=16, kApiReviewModeLength=32, kApiReviewSerialLength=32, kApiReviewExchangeLength=128;
 QString apiReviewToken(const QString& key, const QString& created, const QByteArray& app,
                        const QByteArray& format, const QByteArray& body, const QByteArray& owner)
 {
     QByteArray bytes; QDataStream stream(&bytes,QIODevice::WriteOnly);
     stream << key << created << app << format << body << owner;
     return QString::fromLatin1(QCryptographicHash::hash(bytes,QCryptographicHash::Sha256).toHex());
+}
+
+QString apiDispatchSnapshot(QSqlDatabase db, const QString& key, const QString& created,
+                            const QByteArray& body, const QByteArray& owner)
+{
+    QJsonParseError parse; const auto doc=QJsonDocument::fromJson(body,&parse);
+    if (parse.error!=QJsonParseError::NoError || !doc.isArray() || doc.array().isEmpty()) return {};
+    for (const auto& value : doc.array()) {
+        const auto item=value.toObject(); bool ok=false;
+        const qint64 id=item.value(QStringLiteral("id")).toString().toLongLong(&ok);
+        const QString uuid=item.value(QStringLiteral("uuid")).toString();
+        if (!ok || id<=0 || uuid.isEmpty()) return {};
+    }
+    QSqlQuery q(db); q.setForwardOnly(true);
+    q.prepare(QStringLiteral("SELECT json_extract(j.value,'$.id'),json_extract(j.value,'$.uuid'),q.id,"
+                             "q.call,q.qso_datetime_on,q.band,q.mode,q.revision,q.deleted FROM json_each(?) j "
+                             "LEFT JOIN qso q ON q.id=CAST(json_extract(j.value,'$.id') AS INTEGER) "
+                             "AND q.uuid=json_extract(j.value,'$.uuid') ORDER BY CAST(j.key AS INTEGER)"));
+    q.addBindValue(QString::fromUtf8(body)); if (!q.exec()) return {};
+    QByteArray state; QDataStream stream(&state,QIODevice::WriteOnly); qsizetype seen=0;
+    while (q.next()) {
+        const bool found=!q.value(2).isNull(); stream << q.value(0).toLongLong() << q.value(1).toString() << found;
+        if (found) for (int column=3;column<9;++column) stream << q.value(column);
+        ++seen;
+    }
+    if (q.lastError().isValid() || seen!=doc.array().size()) return {};
+    return apiReviewToken(key,created,QCryptographicHash::hash(state,QCryptographicHash::Sha256),{},body,owner);
 }
 
 bool apiReviewDocument(const QByteArray& body, const QByteArray& format, AdifDocument* document)
@@ -814,11 +933,12 @@ bool apiReviewDocument(const QByteArray& body, const QByteArray& format, AdifDoc
     } else if (format!=QByteArray("adif")) return false;
     *document=adif::parse(input);
     if (document->records.isEmpty() || document->records.size()>10 || document->unterminatedRecord ||
-        document->unterminatedTag || document->invalidFieldLength) return false;
+        document->unterminatedTag || document->invalidFieldLength || document->conflictingRecordFields) return false;
     for (const auto& record : document->records) {
         if (record.value(QStringLiteral("CALL")).size()>kApiReviewCallLength || record.value(QStringLiteral("QSO_DATE")).size()>kApiReviewDateLength ||
             record.value(QStringLiteral("TIME_ON")).size()>kApiReviewTimeLength || record.value(QStringLiteral("BAND")).size()>kApiReviewBandLength ||
-            record.value(QStringLiteral("MODE")).size()>kApiReviewModeLength) return false;
+            record.value(QStringLiteral("MODE")).size()>kApiReviewModeLength || record.value(QStringLiteral("STX")).size()>kApiReviewSerialLength ||
+            record.value(QStringLiteral("STX_STRING")).size()>kApiReviewExchangeLength) return false;
     }
     return true;
 }
@@ -856,19 +976,25 @@ QVariantMap LogDatabase::unresolvedApiRequests(const QString& after) const
         const bool oversized=q.value(4).toLongLong()>65536;
         AdifDocument document;
         const bool complete=!oversized && apiReviewDocument(q.value(5).toByteArray(),q.value(3).toByteArray(),&document);
-        for (qsizetype i=0; i<qMin(qsizetype(10),document.records.size()); ++i) {
+        for (qsizetype i=0; !document.conflictingRecordFields && i<qMin(qsizetype(10),document.records.size()); ++i) {
             const auto& record=document.records.at(i);
+            const auto match=preflightQso(record);
+            const QString matchState=!match ? QStringLiteral("none") : match->status==InsertResult::Status::Duplicate ? QStringLiteral("possible") : QStringLiteral("unknown");
             contacts << QVariantMap{{QStringLiteral("call"),record.value(QStringLiteral("CALL")).left(kApiReviewCallLength)},
                 {QStringLiteral("date"),record.value(QStringLiteral("QSO_DATE")).left(kApiReviewDateLength)},
                 {QStringLiteral("time"),record.value(QStringLiteral("TIME_ON")).left(kApiReviewTimeLength)},
                 {QStringLiteral("band"),record.value(QStringLiteral("BAND")).left(kApiReviewBandLength)},
-                {QStringLiteral("mode"),record.value(QStringLiteral("MODE")).left(kApiReviewModeLength)}};
+                {QStringLiteral("mode"),record.value(QStringLiteral("MODE")).left(kApiReviewModeLength)},
+                {QStringLiteral("sentSerial"),record.value(QStringLiteral("STX")).left(kApiReviewSerialLength)},
+                {QStringLiteral("sentExchange"),record.value(QStringLiteral("STX_STRING")).left(kApiReviewExchangeLength)},
+                {QStringLiteral("matchState"),matchState}};
         }
         const QByteArray owner=q.value(7).toByteArray();
         const QString token=complete && !owner.isEmpty() ? apiReviewToken(q.value(0).toString(),q.value(1).toString(),q.value(2).toByteArray(),q.value(3).toByteArray(),q.value(5).toByteArray(),owner) : QString();
         rows << QVariantMap{{QStringLiteral("fingerprint"),QString::fromLatin1(QCryptographicHash::hash(q.value(0).toString().toUtf8(),QCryptographicHash::Sha256).toHex())},
             {QStringLiteral("recordedAt"),q.value(1).toString()}, {QStringLiteral("source"),q.value(2).toString().left(60)},
             {QStringLiteral("contacts"),contacts}, {QStringLiteral("truncated"),!complete},
+            {QStringLiteral("conflictingField"),document.conflictingRecordFields ? document.firstConflictingField.left(64) : QString()},
             {QStringLiteral("rowId"),QString::number(q.value(6).toLongLong())},{QStringLiteral("reviewToken"),token}};
         result[QStringLiteral("nextCursor")]=QString::number(q.value(6).toLongLong());
     }
@@ -920,7 +1046,10 @@ QVariantMap LogDatabase::pendingApiDispatches(const QString& after) const
             ids << contact;
         }
         const QString token=contacts.size()<=10 && !q.value(4).toByteArray().isEmpty()
-            ? apiReviewToken(q.value(1).toString(),q.value(2).toString(),{}, {},q.value(3).toByteArray(),q.value(4).toByteArray()) : QString();
+            ? apiDispatchSnapshot(connection(),q.value(1).toString(),q.value(2).toString(),q.value(3).toByteArray(),q.value(4).toByteArray()) : QString();
+        if (contacts.size()<=10 && !q.value(4).toByteArray().isEmpty() && token.isEmpty()) {
+            result[QStringLiteral("error")]=QStringLiteral("Cannot read pending contact details"); return result;
+        }
         rows << QVariantMap{{QStringLiteral("fingerprint"),QString::fromLatin1(QCryptographicHash::hash(q.value(1).toString().toUtf8(),QCryptographicHash::Sha256).toHex())},
             {QStringLiteral("rowId"),QString::number(q.value(0).toLongLong())},{QStringLiteral("reviewToken"),token},
             {QStringLiteral("recordedAt"),q.value(2).toString()},{QStringLiteral("contacts"),ids},
@@ -929,6 +1058,58 @@ QVariantMap LogDatabase::pendingApiDispatches(const QString& after) const
     }
     if (q.lastError().isValid()) { result[QStringLiteral("error")]=QStringLiteral("Cannot read pending API dispatches"); return result; }
     result[QStringLiteral("rows")]=rows; return result;
+}
+
+QVariantMap LogDatabase::pendingApiDispatchContacts(const QString& rowId, int offset, const QString& snapshot) const
+{
+    const auto fail=[](const QString& message) { return QVariantMap{{QStringLiteral("error"),message}}; };
+    bool ok=false; const qint64 id=rowId.toLongLong(&ok);
+    if (!isOpen() || !ok || id<=0 || offset<0 || (offset>0 && snapshot.isEmpty()))
+        return fail(QStringLiteral("Invalid notification or page"));
+    QSqlDatabase db=connection(); QSqlQuery scope(db);
+    if (!scope.exec(QStringLiteral("SAVEPOINT api_dispatch_page"))) return fail(QStringLiteral("Cannot start notification read"));
+    struct ReleasePage { QSqlDatabase db; ~ReleasePage() { QSqlQuery q(db); q.exec(QStringLiteral("RELEASE SAVEPOINT api_dispatch_page")); } } release{db};
+    QSqlQuery q(db);
+    q.prepare(QStringLiteral("SELECT key,created_at,qso_json,dispatch_token FROM api_postcommit_pending WHERE rowid=?"));
+    q.addBindValue(id);
+    if (!q.exec() || !q.next()) return fail(QStringLiteral("Notification no longer pending"));
+    const auto key=q.value(0).toString(), created=q.value(1).toString();
+    const auto data=q.value(2).toByteArray(), owner=q.value(3).toByteArray();
+    if (owner.isEmpty()) return fail(QStringLiteral("Invalid pending API dispatch record"));
+    const QString current=apiDispatchSnapshot(connection(),key,created,data,owner);
+    if (current.isEmpty()) return fail(QStringLiteral("Cannot read pending contact details"));
+    if (!snapshot.isEmpty() && snapshot!=current) return fail(QStringLiteral("Notification changed; reload"));
+    QJsonParseError parse; const auto doc=QJsonDocument::fromJson(data,&parse);
+    if (parse.error!=QJsonParseError::NoError || !doc.isArray() || doc.array().isEmpty() || offset>=doc.array().size())
+        return fail(QStringLiteral("Invalid pending API dispatch record or page"));
+    const auto contacts=doc.array(); QVariantList rows;
+    for (int i=offset; i<qMin(offset+10, int(contacts.size())); ++i) {
+        const auto item=contacts.at(i).toObject(); bool idOk=false;
+        const qint64 qsoId=item.value(QStringLiteral("id")).toString().toLongLong(&idOk);
+        const QString uuid=item.value(QStringLiteral("uuid")).toString();
+        if (!idOk || qsoId<=0 || uuid.isEmpty()) return fail(QStringLiteral("Invalid pending API dispatch record"));
+        QVariantMap contact{{QStringLiteral("id"),QString::number(qsoId)},{QStringLiteral("uuid"),uuid},
+                            {QStringLiteral("revision"),item.value(QStringLiteral("revision")).toInt()}};
+        QSqlQuery detail(connection()); detail.prepare(QStringLiteral("SELECT call,qso_datetime_on,band,mode,revision,deleted FROM qso WHERE id=? AND uuid=?"));
+        detail.addBindValue(qsoId); detail.addBindValue(uuid);
+        if (!detail.exec()) return fail(QStringLiteral("Cannot read pending contact details"));
+        if (detail.next()) {
+            contact[QStringLiteral("call")]=detail.value(0).toString().left(32);
+            contact[QStringLiteral("dateTime")]=detail.value(1).toString().left(32);
+            contact[QStringLiteral("band")]=detail.value(2).toString().left(16);
+            contact[QStringLiteral("mode")]=detail.value(3).toString().left(32);
+            contact[QStringLiteral("currentRevision")]=detail.value(4).toInt();
+            contact[QStringLiteral("state")]=detail.value(5).toBool() ? QStringLiteral("deleted")
+                : detail.value(4).toInt()!=item.value(QStringLiteral("revision")).toInt() ? QStringLiteral("changed") : QStringLiteral("current");
+        } else {
+            if (detail.lastError().isValid()) return fail(QStringLiteral("Cannot read pending contact details"));
+            contact[QStringLiteral("state")]=QStringLiteral("missing");
+        }
+        rows << contact;
+    }
+    return {{QStringLiteral("contacts"),rows},{QStringLiteral("snapshot"),current},
+            {QStringLiteral("offset"),offset},{QStringLiteral("contactCount"),contacts.size()},
+            {QStringLiteral("hasMore"),offset+rows.size()<contacts.size()}};
 }
 
 bool LogDatabase::acknowledgeApiDispatch(const QString& rowId, const QString& reviewToken, QString* error)
@@ -948,12 +1129,21 @@ bool LogDatabase::acknowledgeApiDispatch(const QString& rowId, const QString& re
     QSqlQuery begin(db); if (!begin.exec(QStringLiteral("BEGIN IMMEDIATE"))) return fail(QStringLiteral("Cannot start review"));
     QSqlQuery check(db); check.prepare(QStringLiteral("SELECT key,created_at,qso_json,dispatch_token FROM api_postcommit_pending WHERE rowid=?")); check.addBindValue(id);
     if (!fileIdentityMatchesOpen() || !check.exec() || !check.next() || check.value(0).toString()!=key ||
-        check.value(3).toByteArray().isEmpty() || apiReviewToken(key,check.value(1).toString(),{}, {},check.value(2).toByteArray(),check.value(3).toByteArray())!=reviewToken) {
+        check.value(3).toByteArray().isEmpty()) {
         db.rollback(); return fail(QStringLiteral("Notification changed; reload"));
     }
     QJsonParseError parseError; const auto json=QJsonDocument::fromJson(check.value(2).toByteArray(),&parseError);
-    if (parseError.error!=QJsonParseError::NoError || !json.isArray() || json.array().isEmpty() || json.array().size()>10) {
+    if (parseError.error!=QJsonParseError::NoError || !json.isArray() || json.array().isEmpty()) {
         db.rollback(); return fail(QStringLiteral("Notification details incomplete"));
+    }
+    const QString expected=apiDispatchSnapshot(db,key,check.value(1).toString(),check.value(2).toByteArray(),check.value(3).toByteArray());
+    if (expected.isEmpty() || expected!=reviewToken) { db.rollback(); return fail(QStringLiteral("Notification changed; reload")); }
+    for (const auto& value : json.array()) {
+        const auto contact=value.toObject(); bool idOk=false;
+        const qint64 contactId=contact.value(QStringLiteral("id")).toString().toLongLong(&idOk);
+        if (!idOk || contactId<=0 || contact.value(QStringLiteral("uuid")).toString().isEmpty()) {
+            db.rollback(); return fail(QStringLiteral("Notification details incomplete"));
+        }
     }
     check.finish(); QSqlQuery update(db);
     update.prepare(QStringLiteral("UPDATE api_idempotency SET created_at=? WHERE key=? AND status>0"));
@@ -1132,8 +1322,9 @@ QString LogDatabase::isoFromAdif(const QString& date, const QString& time)
 
 std::optional<qint64> LogDatabase::findDuplicate(const QString& call, const QString& band,
                                                  const QString& mode, const QString& submode,
-                                                 const QDateTime& on, int windowSeconds) const
+                                                 const QDateTime& on, int windowSeconds, QString* error) const
 {
+    if (error) error->clear();
     // Keep the indexed prefilter bounded, including ISO timezone offsets.
     // The final window comparison uses UTC instants rather than text.
     QSqlQuery q(connection());
@@ -1150,11 +1341,16 @@ std::optional<qint64> LogDatabase::findDuplicate(const QString& call, const QStr
     const auto lower=on.addSecs(-qint64(windowSeconds)).addDays(-1), upper=on.addSecs(qint64(windowSeconds)).addDays(1);
     q.addBindValue(lower.isValid()?lower.toString(Qt::ISODate):QString());
     q.addBindValue(upper.isValid()?upper.toString(Qt::ISODate):QString(QChar(0xffff)));
-    if (q.exec()) while (q.next()) {
+    if (!q.exec()) { if (error) *error=q.lastError().text().isEmpty() ? QStringLiteral("duplicate query failed") : q.lastError().text(); return std::nullopt; }
+    bool invalidTimestamp=false;
+    while (q.next()) {
         const auto recorded=parseIso(q.value(1).toString());
+        if (!recorded.isValid()) { invalidTimestamp=true; continue; }
         if (recorded.isValid() && qAbs(recorded.msecsTo(on))<=qint64(windowSeconds)*1000)
             return q.value(0).toLongLong();
     }
+    if (q.lastError().isValid() && error) *error=q.lastError().text().isEmpty() ? QStringLiteral("duplicate query failed") : q.lastError().text();
+    else if (invalidTimestamp && error) *error=QStringLiteral("duplicate candidate has an invalid timestamp");
     return std::nullopt;
 }
 
@@ -1441,10 +1637,37 @@ bool LogDatabase::writeQsl(qint64 qsoId, const QList<QslState>& states, bool kee
     return true;
 }
 
+std::optional<InsertResult> LogDatabase::preflightQso(const AdifRecord& record, bool manual) const
+{
+    InsertResult error;
+    if (!isOpen()) { error.message=QStringLiteral("database not open"); return error; }
+    const auto prepared=prepare(record,error);
+    if (!prepared) return error;
+    QString duplicateError;
+    const auto duplicate=findDuplicate(prepared->call,prepared->band,prepared->mode,prepared->submode,
+                                       parseIso(prepared->on),dedupWindowSeconds(manual),&duplicateError);
+    if (!duplicateError.isEmpty()) { error.message=QStringLiteral("Cannot check duplicate QSO: %1").arg(duplicateError); return error; }
+    if (duplicate) {
+        error.status=InsertResult::Status::Duplicate; error.id=*duplicate;
+        error.message=QStringLiteral("%1 %2 %3: already in log")
+            .arg(prepared->call,prepared->band,displayMode(prepared->mode,prepared->submode));
+        return error;
+    }
+    return std::nullopt;
+}
+
 InsertResult LogDatabase::insertQso(const AdifRecord& input, const QString& source,
                                     const QString& sourceApp, bool manual, qint64 stationProfileId,
                                     bool checkDuplicate, qint64 radioSessionId, qint64 radioMemberId,
                                     std::optional<RoverInsertGuard> roverGuard)
+{
+    return insertQsoImpl(input,source,sourceApp,manual,stationProfileId,checkDuplicate,radioSessionId,radioMemberId,roverGuard,false);
+}
+
+InsertResult LogDatabase::insertQsoImpl(const AdifRecord& input, const QString& source,
+                                    const QString& sourceApp, bool manual, qint64 stationProfileId,
+                                    bool checkDuplicate, qint64 radioSessionId, qint64 radioMemberId,
+                                    std::optional<RoverInsertGuard> roverGuard, bool verifiedBandGrant)
 {
     InsertResult result;
     if (!isOpen()) {
@@ -1495,6 +1718,17 @@ InsertResult LogDatabase::insertQso(const AdifRecord& input, const QString& sour
         rollback.exec(QStringLiteral("ROLLBACK TO SAVEPOINT decolog_insert_qso"));
         rollback.exec(QStringLiteral("RELEASE SAVEPOINT decolog_insert_qso"));
     };
+    const QString contestSession=input.value(QStringLiteral("APP_DECOLOG_ACTIVATION_UUID")).trimmed();
+    if (!verifiedBandGrant && !contestSession.isEmpty()) {
+        QSqlQuery mode(db);
+        if (!mode.exec(QStringLiteral("UPDATE app_setting SET value=value WHERE 0"))) {
+            result.message=mode.lastError().text(); rollbackInsert(); return result;
+        }
+        mode.prepare(QStringLiteral("SELECT 1 FROM app_setting WHERE key=?"));
+        mode.addBindValue(QStringLiteral("contest.bandSerialEvent.")+contestSession);
+        if (!mode.exec()) { result.message=mode.lastError().text(); rollbackInsert(); return result; }
+        if (mode.next()) { result.message=QStringLiteral("This contest requires a band-scoped serial grant"); rollbackInsert(); return result; }
+    }
     if (roverGuard) {
         const auto reject=[&] { rollbackInsert(); result.message=QCoreApplication::translate("LogDatabase", "Rover session or position changed; review the locator before saving."); m_lastError=result.message; return result; };
         QSqlQuery rover(db);
@@ -1562,21 +1796,232 @@ InsertResult LogDatabase::insertQso(const AdifRecord& input, const QString& sour
     return result;
 }
 
+std::optional<bool> LogDatabase::contestSerialUsedInSession(const QString& sessionUuid, int serial, QString* error) const
+{
+    if (error) error->clear();
+    if (!isOpen() || sessionUuid.isEmpty() || serial<=0) { if (error) *error=QStringLiteral("Invalid contest serial query"); return std::nullopt; }
+    QSqlQuery used(connection());
+    used.prepare(QStringLiteral("SELECT 1 FROM qso WHERE deleted=0 AND "
+        "(CASE WHEN json_valid(adif_extra) THEN json_extract(adif_extra,'$.APP_DECOLOG_ACTIVATION_UUID') END)=? "
+        "AND trim(COALESCE(CASE WHEN json_valid(adif_extra) THEN json_extract(adif_extra,'$.STX') END,''))<>'' "
+        "AND trim(COALESCE(CASE WHEN json_valid(adif_extra) THEN json_extract(adif_extra,'$.STX') END,'')) NOT GLOB '*[^0-9]*' "
+        "AND CAST(json_extract(adif_extra,'$.STX') AS INTEGER)=? LIMIT 1"));
+    used.addBindValue(sessionUuid); used.addBindValue(serial);
+    if (!used.exec()) { if (error) *error=used.lastError().text(); return std::nullopt; }
+    const bool found=used.next();
+    if (used.lastError().isValid()) { if (error) *error=used.lastError().text(); return std::nullopt; }
+    return found;
+}
+
+std::optional<bool> LogDatabase::contestSerialUsedInSessionBand(const QString& sessionUuid, int serial, const QString& band, QString* error, qint64 excludeQsoId, bool includeDeleted) const
+{
+    if (error) error->clear();
+    const QString target=band.trimmed().toLower();
+    if (!isOpen() || sessionUuid.isEmpty() || serial<=0 || !bands::all().contains(target)) {
+        if (error) *error=QStringLiteral("Invalid contest serial band query"); return std::nullopt;
+    }
+    QSqlQuery query(connection());
+    query.prepare(QStringLiteral("SELECT id FROM qso WHERE ") + (includeDeleted ? QString() : QStringLiteral("deleted=0 AND ")) + QStringLiteral("id<>? AND "
+        "(CASE WHEN json_valid(adif_extra) THEN json_extract(adif_extra,'$.APP_DECOLOG_ACTIVATION_UUID') END)=? "
+        "AND EXISTS(SELECT 1 FROM json_each(CASE WHEN json_valid(qso.adif_extra) THEN qso.adif_extra ELSE '{}' END) e "
+        "WHERE UPPER(e.key) IN ('STX','STX_STRING') AND e.type IN ('text','integer','real') AND trim(e.value)<>'' "
+        "AND trim(e.value) NOT GLOB '*[^0-9]*' AND CAST(e.value AS INTEGER)=?)"));
+    query.addBindValue(excludeQsoId); query.addBindValue(sessionUuid); query.addBindValue(serial);
+    if (!query.exec()) { if (error) *error=query.lastError().text(); return std::nullopt; }
+    bool found=false;
+    while (query.next()) {
+        QString reason; const auto record=recordChecked(query.value(0).toLongLong(),&reason);
+        if (!record) { if (error) *error=reason; return std::nullopt; }
+        const QString stx=record->value(QStringLiteral("STX")).trimmed(), exchange=record->value(QStringLiteral("STX_STRING")).trimmed();
+        static const QRegularExpression digits(QStringLiteral("^[0-9]+$"));
+        if (digits.match(stx).hasMatch() && digits.match(exchange).hasMatch()) {
+            bool a=false,b=false; const qlonglong first=stx.toLongLong(&a), second=exchange.toLongLong(&b);
+            if (!a || !b || first!=second) { if (error) *error=QStringLiteral("Existing contest serial fields disagree"); return std::nullopt; }
+        }
+        const QString candidate=record->value(QStringLiteral("BAND")).trimmed().toLower();
+        if (!bands::all().contains(candidate)) { if (error) *error=QStringLiteral("Existing contest serial has an unknown band"); return std::nullopt; }
+        if (candidate==target) found=true;
+    }
+    if (query.lastError().isValid()) { if (error) *error=query.lastError().text(); return std::nullopt; }
+    return found;
+}
+
+QString LogDatabase::contestSerialBandScope(const QString& eventId, const QString& band)
+{
+    static const QRegularExpression eventPattern(QStringLiteral("^[A-Za-z0-9._-]{1,160}$"));
+    const QString target=band.trimmed().toLower();
+    if (!eventPattern.match(eventId).hasMatch() || !bands::all().contains(target)) return {};
+    return QStringLiteral("band-v1:")+eventId+QLatin1Char(':')+target;
+}
+
+QVariantMap LogDatabase::contestBandEventReview(const QString& sessionUuid, int offset, const QString& expectedEvent) const
+{
+    if (!isOpen() || sessionUuid.trimmed().isEmpty() || offset<0 || offset>1000000) return {{QStringLiteral("error"),QStringLiteral("Invalid contest session or review page")}};
+    const auto db=connection(); QSqlQuery tx(db);
+    if (!tx.exec(QStringLiteral("SAVEPOINT contest_band_review"))) return {{QStringLiteral("error"),tx.lastError().text()}};
+    const auto fail=[&](const QString& error) { QSqlQuery undo(db); undo.exec(QStringLiteral("ROLLBACK TO SAVEPOINT contest_band_review")); undo.exec(QStringLiteral("RELEASE SAVEPOINT contest_band_review")); return QVariantMap{{QStringLiteral("error"),error}}; };
+    QSqlQuery q(db); q.prepare(QStringLiteral("SELECT value FROM app_setting WHERE key=?"));
+    q.addBindValue(QStringLiteral("contest.bandSerialEvent.")+sessionUuid);
+    if (!q.exec()) return fail(q.lastError().text());
+    if (!q.next()) {
+        if (q.lastError().isValid()) return fail(q.lastError().text());
+        if (!expectedEvent.isEmpty()) return fail(QCoreApplication::translate("LogDatabase", "Contest event changed; refresh the review"));
+        q.finish(); if (!tx.exec(QStringLiteral("RELEASE SAVEPOINT contest_band_review"))) return fail(tx.lastError().text());
+        return {};
+    }
+    const QString event=q.value(0).toString(); q.finish();
+    if (!expectedEvent.isEmpty() && event!=expectedEvent) return fail(QCoreApplication::translate("LogDatabase", "Contest event changed; refresh the review"));
+    q.prepare(QStringLiteral("SELECT 1 FROM contest_serial_activation a LEFT JOIN contest_serial_request r "
+        "ON r.scope=a.scope AND r.requester=a.requester AND r.request_id=a.request_id "
+        "WHERE a.activation_session=? AND r.scope IS NULL LIMIT 1"));
+    q.addBindValue(sessionUuid); if (!q.exec()) return fail(q.lastError().text());
+    if (q.next()) return fail(QCoreApplication::translate("LogDatabase", "A contest serial request is missing; the review is incomplete."));
+    if (q.lastError().isValid()) return fail(q.lastError().text());
+    q.finish();
+    q.prepare(QStringLiteral("SELECT scope,requester,request_id,authority,minimum,serial,state,use_id,retired_at,original_state,blocked_serial,blocked_reason FROM ("
+                             "SELECT r.scope AS scope,r.requester AS requester,r.request_id AS request_id,r.authority AS authority,r.minimum AS minimum,r.serial AS serial,r.state AS state,r.use_id AS use_id,'' AS retired_at,'' AS original_state,b.serial AS blocked_serial,b.reason AS blocked_reason "
+                             "FROM contest_serial_activation a JOIN contest_serial_request r ON r.scope=a.scope AND r.requester=a.requester AND r.request_id=a.request_id LEFT JOIN contest_serial_block b ON b.scope=r.scope AND b.requester=r.requester AND b.request_id=r.request_id WHERE a.activation_session=? "
+                             "UNION ALL SELECT scope,requester,request_id,authority,minimum,retired_serial,'retired',NULL,retired_at,original_state,NULL,NULL FROM contest_serial_retired WHERE activation_session=?"
+                             ") ORDER BY scope,requester,request_id LIMIT 51 OFFSET ?"));
+    q.addBindValue(sessionUuid); q.addBindValue(sessionUuid); q.addBindValue(offset); if (!q.exec()) return fail(q.lastError().text());
+    QVariantList rows; bool more=false;
+    while (q.next()) {
+        if (rows.size()==50) { more=true; break; }
+        rows.append(QVariantMap{{QStringLiteral("scope"),q.value(0)},{QStringLiteral("requester"),q.value(1)},
+            {QStringLiteral("requestId"),q.value(2)},{QStringLiteral("authority"),q.value(3)},
+            {QStringLiteral("minimum"),q.value(4)},{QStringLiteral("serial"),q.value(5)},
+            {QStringLiteral("state"),q.value(6)},{QStringLiteral("useId"),q.value(7)},{QStringLiteral("retiredAt"),q.value(8)},{QStringLiteral("originalState"),q.value(9)},
+            {QStringLiteral("blockedSerial"),q.value(10)},{QStringLiteral("blockReason"),q.value(11)}});
+    }
+    if (q.lastError().isValid()) return fail(q.lastError().text());
+    q.finish(); if (!tx.exec(QStringLiteral("RELEASE SAVEPOINT contest_band_review"))) return fail(tx.lastError().text());
+    return {{QStringLiteral("session"),sessionUuid},{QStringLiteral("event"),event},{QStringLiteral("requests"),rows},{QStringLiteral("offset"),offset},{QStringLiteral("hasMore"),more}};
+}
+
+bool LogDatabase::setContestBandEventBeforeRequests(const QString& sessionUuid, const QString& expectedEvent, const QString& newEvent, QString* error)
+{
+    if (error) error->clear();
+    if (!isOpen() || sessionUuid.trimmed().isEmpty() || contestSerialBandScope(newEvent,QStringLiteral("20m")).isEmpty()) {
+        if (error) *error=QStringLiteral("Invalid contest event selection"); return false;
+    }
+    auto db=connection(); QSqlQuery q(db);
+    if (!q.exec(QStringLiteral("BEGIN IMMEDIATE"))) { if (error) *error=q.lastError().text(); return false; }
+    const auto fail=[&](const QString& message) { db.rollback(); if (error) *error=message; return false; };
+    q.prepare(QStringLiteral("SELECT last_json FROM activation_run WHERE uuid=? AND ended_at IS NULL")); q.addBindValue(sessionUuid);
+    if (!q.exec()) return fail(q.lastError().text());
+    if (!q.next()) return fail(QStringLiteral("Contest session changed"));
+    const auto doc=QJsonDocument::fromJson(q.value(0).toByteArray()); const auto state=doc.object(); q.finish();
+    const QString contest=state.value(QStringLiteral("contestId")).toString().trimmed().toUpper();
+    if (!doc.isObject() || !state.value(QStringLiteral("active")).toBool() || !state.value(QStringLiteral("serialEnabled")).toBool()
+        || state.value(QStringLiteral("kind")).toString()!=QLatin1String("contest")
+        || (contest!=QLatin1String("CQ-WPX-CW") && contest!=QLatin1String("CQ-WPX-SSB") && contest!=QLatin1String("CQ-WPX-RTTY")))
+        return fail(QStringLiteral("Band serial event requires an active serial-enabled CQ WPX contest"));
+    const QString key=QStringLiteral("contest.bandSerialEvent.")+sessionUuid;
+    q.prepare(QStringLiteral("SELECT value FROM app_setting WHERE key=?")); q.addBindValue(key);
+    if (!q.exec()) return fail(q.lastError().text());
+    const bool foundEvent=q.next();
+    if (!foundEvent && q.lastError().isValid()) return fail(q.lastError().text());
+    const QString current=foundEvent ? q.value(0).toString() : QString(); q.finish();
+    if (current!=expectedEvent) return fail(QStringLiteral("Band serial event changed; review it again"));
+    if (current!=newEvent) {
+        q.prepare(QStringLiteral("SELECT 1 FROM contest_serial_activation WHERE activation_session=? LIMIT 1")); q.addBindValue(sessionUuid);
+        if (!q.exec()) return fail(q.lastError().text());
+        if (q.next()) return fail(QStringLiteral("Serial requests already exist for this session; reconciliation is required"));
+        if (q.lastError().isValid()) return fail(q.lastError().text());
+        q.finish();
+        q.prepare(QStringLiteral("SELECT 1 FROM qso WHERE (CASE WHEN json_valid(adif_extra) THEN json_extract(adif_extra,'$.APP_DECOLOG_ACTIVATION_UUID') END)=? LIMIT 1"));
+        q.addBindValue(sessionUuid);
+        if (!q.exec()) return fail(q.lastError().text());
+        if (q.next()) return fail(QStringLiteral("Contest QSOs already exist for this session; reconciliation is required"));
+        if (q.lastError().isValid()) return fail(q.lastError().text());
+        q.finish();
+        q.prepare(QStringLiteral("INSERT INTO app_setting(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value"));
+        q.addBindValue(key); q.addBindValue(newEvent); if (!q.exec()) return fail(q.lastError().text());
+    }
+    if (!db.commit()) return fail(db.lastError().text());
+    return true;
+}
+
+InsertResult LogDatabase::insertManualQsoWithSessionSerial(const AdifRecord& record, const QString& sourceApp,
+                                                          qint64 stationProfileId, qint64 radioSessionId, qint64 radioMemberId,
+                                                          std::optional<RoverInsertGuard> roverGuard)
+{
+    InsertResult result; QSqlDatabase db=connection(); QSqlQuery tx(db);
+    if (!isOpen() || !tx.exec(QStringLiteral("SAVEPOINT manual_contest_serial"))) { result.message=QStringLiteral("Cannot start contest serial check"); return result; }
+    const auto fail=[&](const QString& message) { QSqlQuery undo(db); undo.exec(QStringLiteral("ROLLBACK TO SAVEPOINT manual_contest_serial"));
+        undo.exec(QStringLiteral("RELEASE SAVEPOINT manual_contest_serial")); InsertResult failed; failed.message=message; return failed; };
+    bool valid=false; const int serial=record.value(QStringLiteral("STX")).trimmed().toInt(&valid);
+    const QString session=record.value(QStringLiteral("APP_DECOLOG_ACTIVATION_UUID")).trimmed();
+    if (!valid || serial<=0 || session.isEmpty()) return fail(QStringLiteral("Tracked contest session or serial is unavailable"));
+    QSqlQuery mode(db); mode.prepare(QStringLiteral("SELECT 1 FROM app_setting WHERE key=?"));
+    mode.addBindValue(QStringLiteral("contest.bandSerialEvent.")+session);
+    if (!mode.exec()) return fail(mode.lastError().text());
+    if (mode.next()) return fail(QStringLiteral("This contest requires a band-scoped serial grant"));
+    mode.finish();
+    QString error; const auto used=contestSerialUsedInSession(session,serial,&error);
+    if (!used) return fail(QStringLiteral("Cannot check contest serials: %1").arg(error));
+    if (*used) return fail(QStringLiteral("Contest serial is already used in this session"));
+    result=insertQso(record,QStringLiteral("manual"),sourceApp,true,stationProfileId,false,radioSessionId,radioMemberId,roverGuard);
+    if (result.status!=InsertResult::Status::Inserted) { const QString message=result.message; auto failed=fail(message); failed.status=result.status; return failed; }
+    if (!tx.exec(QStringLiteral("RELEASE SAVEPOINT manual_contest_serial"))) return fail(QStringLiteral("Cannot commit contest QSO"));
+    return result;
+}
+
 InsertResult LogDatabase::insertQsoWithContestSerial(const AdifRecord& input, const QString& source,
                                                      const QString& scope, const QString& requester,
                                                      const QString& requestId, const QString& authority,
                                                      const QString& sourceApp, bool manual,
                                                      qint64 stationProfileId, bool checkDuplicate,
                                                      qint64 radioSessionId, qint64 radioMemberId,
-                                                     std::optional<RoverInsertGuard> roverGuard)
+                                                     std::optional<RoverInsertGuard> roverGuard, const QString& bandEventId)
 {
     InsertResult result;
     if (!isOpen()) { result.message=QStringLiteral("database not open"); return result; }
     QSqlDatabase db=connection(); QSqlQuery q(db);
-    if (!q.exec(QStringLiteral("BEGIN IMMEDIATE"))) { result.message=q.lastError().text(); return result; }
-    const auto fail=[&](const QString& error) {
-        db.rollback(); InsertResult r; r.message=error; return r;
+    if (!q.exec(QStringLiteral("SAVEPOINT contest_serial_insert"))) { result.message=q.lastError().text(); return result; }
+    const auto rollback=[&] {
+        QSqlQuery undo(db); undo.exec(QStringLiteral("ROLLBACK TO SAVEPOINT contest_serial_insert"));
+        undo.exec(QStringLiteral("RELEASE SAVEPOINT contest_serial_insert"));
     };
+    const auto fail=[&](const QString& error) {
+        rollback(); InsertResult r; r.message=error; return r;
+    };
+    const QString band=input.value(QStringLiteral("BAND")).trimmed().toLower();
+    if (!bandEventId.isEmpty()) {
+        const QString expected=contestSerialBandScope(bandEventId,band);
+        if (expected.isEmpty() || scope!=expected || input.value(QStringLiteral("APP_DECOLOG_ACTIVATION_UUID")).trimmed().isEmpty())
+            return fail(QStringLiteral("Band serial grant does not match the contest session and band"));
+        const QString frequency=input.value(QStringLiteral("FREQ")).trimmed();
+        if (!frequency.isEmpty()) {
+            bool ok=false; const double mhz=frequency.toDouble(&ok);
+            if (!ok || !std::isfinite(mhz) || mhz<=0 || bands::fromMhz(mhz)!=band)
+                return fail(QStringLiteral("QSO frequency does not match the serial band"));
+        }
+        // Acquire the SQLite write reservation before reading the grant. A
+        // deferred read followed by a write cannot be upgraded reliably when
+        // another connection commits in between. WHERE 0 changes no rows.
+        if (!q.exec(QStringLiteral("UPDATE contest_serial_request SET state=state WHERE 0")))
+            return fail(q.lastError().text());
+        q.prepare(QStringLiteral("SELECT r.last_json FROM contest_serial_activation a JOIN activation_run r ON r.uuid=a.activation_session "
+                                 "WHERE a.scope=? AND a.requester=? AND a.request_id=? AND a.activation_session=? AND r.ended_at IS NULL"));
+        q.addBindValue(scope); q.addBindValue(requester); q.addBindValue(requestId);
+        q.addBindValue(input.value(QStringLiteral("APP_DECOLOG_ACTIVATION_UUID")).trimmed());
+        if (!q.exec()) return fail(q.lastError().text());
+        if (!q.next()) return fail(QStringLiteral("Band serial grant is not bound to the active contest session"));
+        const QJsonDocument doc=QJsonDocument::fromJson(q.value(0).toByteArray()); const QJsonObject state=doc.object(); q.finish();
+        const QString contest=state.value(QStringLiteral("contestId")).toString().trimmed().toUpper();
+        if (!doc.isObject() || !state.value(QStringLiteral("active")).toBool() || !state.value(QStringLiteral("serialEnabled")).toBool()
+            || state.value(QStringLiteral("kind")).toString()!=QLatin1String("contest")
+            || (contest!=QLatin1String("CQ-WPX-CW") && contest!=QLatin1String("CQ-WPX-SSB") && contest!=QLatin1String("CQ-WPX-RTTY")))
+            return fail(QStringLiteral("Band serial grant requires an active serial-enabled CQ WPX contest"));
+        const QString eventKey=QStringLiteral("contest.bandSerialEvent.")+input.value(QStringLiteral("APP_DECOLOG_ACTIVATION_UUID")).trimmed();
+        q.prepare(QStringLiteral("INSERT OR IGNORE INTO app_setting(key,value) VALUES(?,?)")); q.addBindValue(eventKey); q.addBindValue(bandEventId);
+        if (!q.exec()) return fail(q.lastError().text());
+        q.prepare(QStringLiteral("SELECT value FROM app_setting WHERE key=?")); q.addBindValue(eventKey);
+        if (!q.exec()) return fail(q.lastError().text());
+        if (!q.next() || q.value(0).toString()!=bandEventId) return fail(QStringLiteral("Band serial event differs from the event already bound to this session"));
+        q.finish();
+    }
     q.prepare(QStringLiteral("SELECT authority,serial,state FROM contest_serial_request WHERE scope=? AND requester=? AND request_id=?"));
     q.addBindValue(scope); q.addBindValue(requester); q.addBindValue(requestId);
     if (!q.exec()) return fail(q.lastError().text());
@@ -1584,6 +2029,19 @@ InsertResult LogDatabase::insertQsoWithContestSerial(const AdifRecord& input, co
     const QString storedAuthority=q.value(0).toString(); const int serial=q.value(1).toInt(); const QString state=q.value(2).toString(); q.finish();
     if (storedAuthority!=authority || state!=QLatin1String("granted") || serial<1)
         return fail(QStringLiteral("The requested serial grant is unavailable or does not match the authority"));
+    const QString session=input.value(QStringLiteral("APP_DECOLOG_ACTIVATION_UUID")).trimmed();
+    if (!session.isEmpty()) {
+        if (bandEventId.isEmpty()) {
+            q.prepare(QStringLiteral("SELECT 1 FROM app_setting WHERE key=?"));
+            q.addBindValue(QStringLiteral("contest.bandSerialEvent.")+session);
+            if (!q.exec()) return fail(q.lastError().text());
+            if (q.next()) return fail(QStringLiteral("This contest requires a band-scoped serial grant"));
+            q.finish();
+        }
+        QString error; const auto used=bandEventId.isEmpty() ? contestSerialUsedInSession(session,serial,&error) : contestSerialUsedInSessionBand(session,serial,band,&error);
+        if (!used) return fail(QStringLiteral("Cannot check contest serials: %1").arg(error));
+        if (*used) return fail(QStringLiteral("Contest serial is already used in this session"));
+    }
     const QString existing=input.value(QStringLiteral("STX")).trimmed();
     if (!existing.isEmpty()) {
         bool ok=false; const int number=existing.toInt(&ok);
@@ -1596,14 +2054,14 @@ InsertResult LogDatabase::insertQsoWithContestSerial(const AdifRecord& input, co
         if (!ok || number!=serial) return fail(QStringLiteral("The numeric sent exchange differs from the granted serial"));
     }
     AdifRecord record=input; if (existing.isEmpty()) record.set(QStringLiteral("STX"),QString::number(serial));
-    result=insertQso(record,source,sourceApp,manual,stationProfileId,checkDuplicate,radioSessionId,radioMemberId,roverGuard);
-    if (result.status!=InsertResult::Status::Inserted) { db.rollback(); return result; }
+    result=insertQsoImpl(record,source,sourceApp,manual,stationProfileId,checkDuplicate,radioSessionId,radioMemberId,roverGuard,!bandEventId.isEmpty());
+    if (result.status!=InsertResult::Status::Inserted) { rollback(); return result; }
     const auto qso=meta(result.id);
     if (!qso || qso->uuid.isEmpty()) return fail(QStringLiteral("Cannot identify the inserted QSO"));
     q.prepare(QStringLiteral("UPDATE contest_serial_request SET state='consumed',use_id=?,updated_at=? WHERE scope=? AND requester=? AND request_id=? AND authority=? AND state='granted' AND serial=?"));
     q.addBindValue(qso->uuid); q.addBindValue(nowIso()); q.addBindValue(scope); q.addBindValue(requester); q.addBindValue(requestId); q.addBindValue(authority); q.addBindValue(serial);
     if (!q.exec() || q.numRowsAffected()!=1) return fail(q.lastError().text().isEmpty()?QStringLiteral("Could not bind the serial to the QSO"):q.lastError().text());
-    if (!db.commit()) return fail(db.lastError().text());
+    if (!q.exec(QStringLiteral("RELEASE SAVEPOINT contest_serial_insert"))) return fail(q.lastError().text());
     return result;
 }
 
@@ -1744,6 +2202,61 @@ QString LogDatabase::mergeReviewFingerprint(qint64 id) const
 /* Fingerprints retain the schema-13 JSON representation; only SQL statements
  * are reused. Older stored hashes therefore remain valid. */
 
+InsertResult LogDatabase::resolveAmbiguousExtra(qint64 id,const QString& expectedUuid,int expectedRevision,
+                                                const QString& expectedRaw,const QMap<QString,QString>& chosenKeys)
+{
+    InsertResult result; result.id=id;
+    if (!isOpen() || !fileIdentityMatchesOpen() || id<=0 || expectedUuid.isEmpty() || expectedRevision<1 || expectedRaw.isEmpty() || chosenKeys.isEmpty()) {
+        result.message=QStringLiteral("Invalid reviewed QSO or selection"); return result;
+    }
+    QSqlDatabase db=connection(); QSqlQuery q(db);
+    if (!q.exec(QStringLiteral("BEGIN IMMEDIATE"))) { result.message=q.lastError().text(); return result; }
+    auto fail=[&](const QString& message) { db.rollback(); result.message=message; return result; };
+    if (!fileIdentityMatchesOpen()) return fail(QStringLiteral("Log file changed; reopen it"));
+    q.prepare(QStringLiteral("SELECT uuid,revision,adif_extra FROM qso WHERE id=? AND deleted=0")); q.addBindValue(id);
+    if (!q.exec()) return fail(q.lastError().text());
+    if (!q.next() || q.value(0).toString()!=expectedUuid || q.value(1).toInt()!=expectedRevision || q.value(2).toString()!=expectedRaw)
+        return fail(QStringLiteral("QSO changed; review it again"));
+    q.finish(); QJsonParseError parse; const auto doc=QJsonDocument::fromJson(expectedRaw.toUtf8(),&parse);
+    if (parse.error!=QJsonParseError::NoError || !doc.isObject()) return fail(QStringLiteral("Invalid ADIF extra fields"));
+    const QJsonObject original=doc.object(); QMap<QString,QStringList> groups;
+    // Qt's object parser discards repeated identical JSON keys. Do not rewrite
+    // an object unless every original string pair survived parsing.
+    static const QRegularExpression pairPattern(QStringLiteral(R"re(\s*"(?:[^"\\]|\\.)*"\s*:\s*"(?:[^"\\]|\\.)*"\s*(?:,|(?=\})))re"));
+    qsizetype pos=expectedRaw.indexOf(QLatin1Char('{'))+1; int pairCount=0;
+    while (pos>0) {
+        const auto match=pairPattern.match(expectedRaw,pos,QRegularExpression::NormalMatch,QRegularExpression::AnchoredMatchOption);
+        if (!match.hasMatch()) break;
+        ++pairCount; pos=match.capturedEnd();
+    }
+    if (pairCount!=original.size()) return fail(QStringLiteral("ADIF extra contains repeated or unsupported raw fields"));
+    for (auto it=original.constBegin();it!=original.constEnd();++it) {
+        if (!it.value().isString()) return fail(QStringLiteral("Invalid ADIF extra field value"));
+        groups[it.key().toUpper()].append(it.key());
+    }
+    QJsonObject resolved=original, choices;
+    int conflicts=0;
+    for (auto it=groups.cbegin();it!=groups.cend();++it) {
+        if (it.value().size()<2) continue;
+        ++conflicts; const QString chosen=chosenKeys.value(it.key());
+        if (!it.value().contains(chosen)) return fail(QStringLiteral("Choose one original value for every conflicting field"));
+        choices.insert(it.key(),chosen);
+        for (const QString& key : it.value()) if (key!=chosen) resolved.remove(key);
+    }
+    if (!conflicts || conflicts!=chosenKeys.size()) return fail(QStringLiteral("Conflicting fields changed; review them again"));
+    const QString updated=QString::fromUtf8(QJsonDocument(resolved).toJson(QJsonDocument::Compact));
+    QSqlQuery journal(db); journal.prepare(QStringLiteral("INSERT INTO qso_extra_repair(qso_uuid,prior_revision,original_extra,resolved_extra,chosen_keys,recorded_at) VALUES(?,?,?,?,?,?)"));
+    journal.addBindValue(expectedUuid); journal.addBindValue(expectedRevision); journal.addBindValue(expectedRaw); journal.addBindValue(updated);
+    journal.addBindValue(QString::fromUtf8(QJsonDocument(choices).toJson(QJsonDocument::Compact))); journal.addBindValue(nowIso());
+    if (!journal.exec()) return fail(journal.lastError().text());
+    q.prepare(QStringLiteral("UPDATE qso SET adif_extra=?,revision=revision+1,updated_at=?,dirty=1 WHERE id=? AND uuid=? AND revision=? AND deleted=0 AND adif_extra=?"));
+    q.addBindValue(updated); q.addBindValue(nowIso()); q.addBindValue(id); q.addBindValue(expectedUuid); q.addBindValue(expectedRevision); q.addBindValue(expectedRaw);
+    if (!q.exec() || q.numRowsAffected()!=1) return fail(q.lastError().isValid()?q.lastError().text():QStringLiteral("QSO changed; review it again"));
+    if (!fileIdentityMatchesOpen()) return fail(QStringLiteral("Log file changed; reopen it"));
+    if (!db.commit()) return fail(db.lastError().text());
+    result.status=InsertResult::Status::Inserted; return result;
+}
+
 InsertResult LogDatabase::updateQso(qint64 id, const AdifRecord& input, qint64 stationProfileId,
                                     const QString& reason)
 {
@@ -1767,6 +2280,59 @@ InsertResult LogDatabase::updateQso(qint64 id, const AdifRecord& input, qint64 s
         rollback.exec(QStringLiteral("ROLLBACK TO SAVEPOINT decolog_update_qso"));
         rollback.exec(QStringLiteral("RELEASE SAVEPOINT decolog_update_qso"));
     };
+
+    // A consumed per-band grant binds the QSO to its session, band and
+    // serial. Ordinary corrections stay available; changing that identity
+    // requires an explicit reconciliation workflow.
+    QSqlQuery bandGrant(db);
+    if (!bandGrant.exec(QStringLiteral("UPDATE contest_serial_request SET state=state WHERE 0"))) {
+        result.message=bandGrant.lastError().text(); rollbackUpdate(); return result;
+    }
+    bandGrant.prepare(QStringLiteral("SELECT r.scope,r.serial,a.activation_session,s.value FROM contest_serial_request r "
+        "LEFT JOIN contest_serial_activation a ON a.scope=r.scope AND a.requester=r.requester AND a.request_id=r.request_id "
+        "LEFT JOIN app_setting s ON s.key='contest.bandSerialEvent.' || a.activation_session "
+        "WHERE r.use_id=? AND r.state='consumed' AND r.scope LIKE 'band-v1:%'"));
+    bandGrant.addBindValue(m->uuid);
+    if (!bandGrant.exec()) { result.message=bandGrant.lastError().text(); rollbackUpdate(); return result; }
+    if (bandGrant.next()) {
+        const QString scope=bandGrant.value(0).toString(), session=bandGrant.value(2).toString(), event=bandGrant.value(3).toString();
+        const int serial=bandGrant.value(1).toInt();
+        const auto previous=recordChecked(id,nullptr); bool serialOk=false;
+        const int editedSerial=input.value(QStringLiteral("STX")).trimmed().toInt(&serialOk);
+        const QString band=input.value(QStringLiteral("BAND")).trimmed().toLower();
+        const QString frequency=input.value(QStringLiteral("FREQ")).trimmed(); bool frequencyOk=true;
+        if (!frequency.isEmpty()) { bool ok=false; const double mhz=frequency.toDouble(&ok); frequencyOk=ok && std::isfinite(mhz) && mhz>0 && bands::fromMhz(mhz)==band; }
+        if (!previous || session.isEmpty() || event.isEmpty() || bandGrant.next() || bandGrant.lastError().isValid() || scope!=contestSerialBandScope(event,band) ||
+            input.value(QStringLiteral("APP_DECOLOG_ACTIVATION_UUID")).trimmed()!=session || !serialOk || editedSerial!=serial || !frequencyOk ||
+            input.value(QStringLiteral("STX_STRING")).trimmed()!=previous->value(QStringLiteral("STX_STRING")).trimmed()) {
+            result.message=QCoreApplication::translate("LogDatabase", "This QSO has a consumed band serial; reconcile it before changing its session, band or sent serial.");
+            rollbackUpdate(); return result;
+        }
+    }
+    else {
+        if (bandGrant.lastError().isValid()) { result.message=bandGrant.lastError().text(); rollbackUpdate(); return result; }
+        const auto previous=recordChecked(id,nullptr);
+        if (previous) {
+            const QString session=previous->value(QStringLiteral("APP_DECOLOG_ACTIVATION_UUID")).trimmed();
+            if (!session.isEmpty()) {
+                QSqlQuery bound(db); bound.prepare(QStringLiteral("SELECT 1 FROM app_setting WHERE key=?"));
+                bound.addBindValue(QStringLiteral("contest.bandSerialEvent.")+session);
+                if (!bound.exec()) { result.message=bound.lastError().text(); rollbackUpdate(); return result; }
+                if (bound.next()) {
+                    result.message=QCoreApplication::translate("LogDatabase","Contest serial history is incomplete; review this QSO before editing.");
+                    rollbackUpdate(); return result;
+                }
+                if (bound.lastError().isValid()) { result.message=bound.lastError().text(); rollbackUpdate(); return result; }
+            }
+        }
+    }
+    bandGrant.finish();
+
+    QString integrityError;
+    if (!recordChecked(id,&integrityError)) {
+        result.message=QStringLiteral("Cannot safely update QSO %1: %2").arg(id).arg(integrityError);
+        rollbackUpdate(); m_lastError=result.message; return result;
+    }
 
     AdifRecord edited=input;
     const QString trackerKey=QStringLiteral("APP_DECOLOG_TRACKER_SNAPSHOT_UTC");
@@ -1889,7 +2455,8 @@ QString LogDatabase::activationRunToken(const QString& uuid, bool includeHistory
 
 InsertResult LogDatabase::updateQsoGuarded(qint64 id, AdifRecord record, qint64 stationProfileId,
                                           const QString& expectedUuid, int expectedRevision,
-                                          const QSet<QString>& touchedFields, const QString& activationToken)
+                                          const QSet<QString>& touchedFields, const QString& activationToken,
+                                          const std::optional<AdifRecord>& expectedQsl)
 {
     InsertResult result;
     result.id = id;
@@ -1911,6 +2478,20 @@ InsertResult LogDatabase::updateQsoGuarded(qint64 id, AdifRecord record, qint64 
         db.rollback();
         result.message = QStringLiteral("The QSO changed; reload and review before saving.");
         return result;
+    }
+    if (expectedQsl) {
+        QSet<QString> qslFields{QStringLiteral("QSL_SENT_VIA")};
+        for (const auto& f : kQslFields)
+            for (const char* name : {f.sent, f.sentDate, f.rcvd, f.rcvdDate})
+                if (*name) qslFields.insert(QLatin1String(name));
+        for (const QString& field : touchedFields) {
+            if (qslFields.contains(field) && current->value(field) != expectedQsl->value(field)
+                && current->value(field) != record.value(field)) {
+                db.rollback();
+                result.message = QStringLiteral("The QSL status changed; reload and review before saving.");
+                return result;
+            }
+        }
     }
     const QString activationKey = QStringLiteral("APP_DECOLOG_ACTIVATION_UUID");
     const QString activationUuid = record.value(activationKey).trimmed();
@@ -1988,6 +2569,28 @@ QByteArray LogDatabase::contestReportBytes(qint64 id) const
     q.addBindValue(id); return q.exec() && q.next() ? q.value(0).toByteArray() : QByteArray();
 }
 
+std::optional<int> LogDatabase::contestSerialHighWater(const QString& scope, QString* error) const
+{
+    if (error) error->clear();
+    if (!isOpen() || scope.trimmed().isEmpty() || scope.size()>256) {
+        if (error) *error=QStringLiteral("Invalid serial reservation scope or log");
+        return std::nullopt;
+    }
+    QSqlQuery q(connection());
+    q.prepare(QStringLiteral("SELECT COALESCE(MAX(serial),0) FROM contest_serial_reservation WHERE scope=?"));
+    q.addBindValue(scope);
+    if (!q.exec() || !q.next()) {
+        if (error) *error=q.lastError().text().isEmpty() ? QStringLiteral("Cannot read serial reservations") : q.lastError().text();
+        return std::nullopt;
+    }
+    bool ok=false; const qint64 high=q.value(0).toLongLong(&ok);
+    if (!ok || high<0 || high>std::numeric_limits<int>::max()) {
+        if (error) *error=QStringLiteral("Invalid serial reservation high-water mark");
+        return std::nullopt;
+    }
+    return int(high);
+}
+
 ContestSerialReservation LogDatabase::reserveContestSerial(const QString& scope, const QString& requester,
                                                               const QString& requestId, int minimum)
 {
@@ -2061,8 +2664,14 @@ ContestSerialRequest LogDatabase::activeContestSerialRequest(const QString& scop
         QStringLiteral(" FROM contest_serial_request WHERE scope=? AND requester=? AND state IN ('pending','granted')"));
     q.addBindValue(scope); q.addBindValue(requester);
     if (!q.exec()) result.error=q.lastError().text();
-    else if (!q.next()) result.error=QStringLiteral("No active serial request");
-    else result=serialRequestRow(q);
+    else if (!q.next()) result.error=q.lastError().isValid()?q.lastError().text():QStringLiteral("No active serial request");
+    else {
+        result=serialRequestRow(q); q.finish();
+        q.prepare(QStringLiteral("SELECT reason FROM contest_serial_block WHERE scope=? AND requester=? AND request_id=?"));
+        q.addBindValue(scope); q.addBindValue(requester); q.addBindValue(result.requestId);
+        if (!q.exec()) { result.ok=false; result.error=q.lastError().text(); }
+        else { result.blocked=q.next(); if (result.blocked) result.blockReason=q.value(0).toString(); else if (q.lastError().isValid()) { result.ok=false; result.error=q.lastError().text(); } }
+    }
     return result;
 }
 
@@ -2074,35 +2683,304 @@ ContestSerialRequest LogDatabase::contestSerialRequest(const QString& scope,cons
         QStringLiteral(" FROM contest_serial_request WHERE scope=? AND requester=? AND request_id=?"));
     q.addBindValue(scope); q.addBindValue(requester); q.addBindValue(requestId);
     if (!q.exec()) result.error=q.lastError().text();
-    else if (!q.next()) result.error=QStringLiteral("Unknown serial request");
+    else if (!q.next()) result.error=q.lastError().isValid()?q.lastError().text():QStringLiteral("Unknown serial request");
     else result=serialRequestRow(q);
     return result;
 }
 
+QVariantMap LogDatabase::consumedBandSerialForQso(const QString& qsoUuid) const
+{
+    if (qsoUuid.isEmpty()) return {};
+    QSqlQuery q(connection());
+    q.prepare(QStringLiteral("SELECT r.scope,r.serial,r.authority,a.activation_session,s.value FROM contest_serial_request r "
+        "LEFT JOIN contest_serial_activation a ON a.scope=r.scope AND a.requester=r.requester AND a.request_id=r.request_id "
+        "LEFT JOIN app_setting s ON s.key='contest.bandSerialEvent.' || a.activation_session "
+        "WHERE r.use_id=? AND r.state='consumed' AND r.scope LIKE 'band-v1:%'"));
+    q.addBindValue(qsoUuid);
+    if (!q.exec()) return {{QStringLiteral("error"),q.lastError().text()}};
+    if (!q.next()) {
+        if (q.lastError().isValid()) return {{QStringLiteral("error"),q.lastError().text()}};
+        q.finish(); q.prepare(QStringLiteral("SELECT 1 FROM qso JOIN app_setting s ON s.key='contest.bandSerialEvent.' || "
+            "(CASE WHEN json_valid(qso.adif_extra) THEN json_extract(qso.adif_extra,'$.APP_DECOLOG_ACTIVATION_UUID') END) WHERE qso.uuid=? LIMIT 1"));
+        q.addBindValue(qsoUuid); if (!q.exec()) return {{QStringLiteral("error"),q.lastError().text()}};
+        if (q.next()) return {{QStringLiteral("error"),QCoreApplication::translate("LogDatabase","Contest serial history is incomplete; review this QSO before editing.")}};
+        return q.lastError().isValid() ? QVariantMap{{QStringLiteral("error"),q.lastError().text()}} : QVariantMap{};
+    }
+    const QString scope=q.value(0).toString(),event=q.value(4).toString();
+    const QString prefix=QStringLiteral("band-v1:")+event+QLatin1Char(':');
+    const QString band=scope.startsWith(prefix) ? scope.mid(prefix.size()) : QString();
+    QVariantMap result{{QStringLiteral("event"),event},{QStringLiteral("band"),band},{QStringLiteral("serial"),q.value(1).toInt()},
+                       {QStringLiteral("authority"),q.value(2).toString()},{QStringLiteral("session"),q.value(3).toString()}};
+    if (q.value(3).toString().isEmpty() || contestSerialBandScope(event,band)!=scope || q.next() || q.lastError().isValid())
+        return {{QStringLiteral("error"),QStringLiteral("Cannot identify a unique band serial grant")}};
+    return result;
+}
+
+QVariantMap LogDatabase::reviewMissingConsumedBandAssociation(qint64 qsoId) const
+{
+    const auto fail=[](const QString& message) { return QVariantMap{{QStringLiteral("error"),message}}; };
+    if (!isOpen() || !fileIdentityMatchesOpen() || qsoId<=0) return fail(QStringLiteral("Log or QSO unavailable"));
+    QSqlDatabase db=connection(); QSqlQuery tx(db);
+    if (!tx.exec(QStringLiteral("SAVEPOINT band_repair_review"))) return fail(tx.lastError().text());
+    const auto done=[&](QVariantMap value) { QSqlQuery release(db); if (!release.exec(QStringLiteral("RELEASE SAVEPOINT band_repair_review"))) return fail(release.lastError().text()); return value; };
+    QString error; const auto current=meta(qsoId); const auto record=recordChecked(qsoId,&error);
+    if (!current || current->deleted || !record) return done(fail(error.isEmpty()?QStringLiteral("QSO unavailable"):error));
+    const QString session=record->value(QStringLiteral("APP_DECOLOG_ACTIVATION_UUID")).trimmed();
+    if (session.isEmpty()) return done({});
+    QSqlQuery q(db); q.prepare(QStringLiteral("SELECT r.scope,r.requester,r.request_id,r.authority,r.serial,s.value FROM contest_serial_request r "
+        "LEFT JOIN contest_serial_activation a ON a.scope=r.scope AND a.requester=r.requester AND a.request_id=r.request_id "
+        "JOIN app_setting s ON s.key='contest.bandSerialEvent.' || ? WHERE r.use_id=? AND r.state='consumed' "
+        "AND r.scope LIKE 'band-v1:%' AND a.scope IS NULL LIMIT 2"));
+    q.addBindValue(session); q.addBindValue(current->uuid); if (!q.exec()) return done(fail(q.lastError().text()));
+    if (!q.next()) return done(q.lastError().isValid()?fail(q.lastError().text()):QVariantMap{});
+    const QString scope=q.value(0).toString(),requester=q.value(1).toString(),requestId=q.value(2).toString(),authority=q.value(3).toString(),event=q.value(5).toString();
+    const int serial=q.value(4).toInt();
+    if (q.next() || q.lastError().isValid()) return done(fail(QStringLiteral("Multiple or unreadable serial repair candidates")));
+    const QString band=record->value(QStringLiteral("BAND")).trimmed().toLower(); bool valid=false;
+    const int recorded=record->value(QStringLiteral("STX")).trimmed().toInt(&valid);
+    if (!valid || recorded!=serial || scope!=contestSerialBandScope(event,band)) return done(fail(QStringLiteral("QSO and serial candidate do not match")));
+    return done({{QStringLiteral("id"),qsoId},{QStringLiteral("uuid"),current->uuid},{QStringLiteral("revision"),current->revision},
+                 {QStringLiteral("scope"),scope},{QStringLiteral("requester"),requester},{QStringLiteral("requestId"),requestId},
+                 {QStringLiteral("authority"),authority},{QStringLiteral("session"),session},{QStringLiteral("event"),event},
+                 {QStringLiteral("band"),band},{QStringLiteral("serial"),serial},{QStringLiteral("call"),record->value(QStringLiteral("CALL"))}});
+}
+
+bool LogDatabase::repairConsumedBandAssociation(qint64 qsoId,const QString& expectedUuid,int expectedRevision,
+                                                 const QString& scope,const QString& requester,const QString& requestId,
+                                                 const QString& authority,const QString& session,QString* error)
+{
+    if (error) error->clear();
+    if (!isOpen() || !fileIdentityMatchesOpen() || qsoId<=0 || expectedUuid.isEmpty() || expectedRevision<1 ||
+        scope.isEmpty() || requester.isEmpty() || requestId.isEmpty() || authority.isEmpty() || session.isEmpty()) {
+        if (error) *error=QStringLiteral("Invalid contest serial repair selection"); return false;
+    }
+    QSqlDatabase db=connection(); QSqlQuery q(db);
+    if (!q.exec(QStringLiteral("BEGIN IMMEDIATE"))) { if (error) *error=q.lastError().text(); return false; }
+    const auto fail=[&](const QString& message) { db.rollback(); if (error) *error=message; return false; };
+    const auto current=meta(qsoId); QString detail; const auto record=recordChecked(qsoId,&detail);
+    if (!current || current->deleted || current->uuid!=expectedUuid || current->revision!=expectedRevision || !record)
+        return fail(detail.isEmpty()?QStringLiteral("QSO changed; review it again"):detail);
+    if (record->value(QStringLiteral("APP_DECOLOG_ACTIVATION_UUID")).trimmed()!=session)
+        return fail(QStringLiteral("QSO contest session differs"));
+    q.prepare(QStringLiteral("SELECT r.serial,s.value,a.activation_session FROM contest_serial_request r "
+        "LEFT JOIN contest_serial_activation a ON a.scope=r.scope AND a.requester=r.requester AND a.request_id=r.request_id "
+        "JOIN app_setting s ON s.key='contest.bandSerialEvent.' || ? "
+        "WHERE r.scope=? AND r.requester=? AND r.request_id=? AND r.authority=? AND r.state='consumed' AND r.use_id=? "
+        "AND EXISTS(SELECT 1 FROM activation_run WHERE uuid=?)"));
+    q.addBindValue(session); q.addBindValue(scope); q.addBindValue(requester); q.addBindValue(requestId); q.addBindValue(authority); q.addBindValue(expectedUuid); q.addBindValue(session);
+    if (!q.exec()) return fail(q.lastError().text());
+    if (!q.next()) return fail(q.lastError().isValid()?q.lastError().text():QStringLiteral("Consumed request or session changed"));
+    const int serial=q.value(0).toInt(); const QString event=q.value(1).toString(); const bool alreadyBound=!q.value(2).isNull(); q.finish();
+    bool serialOk=false; const int recorded=record->value(QStringLiteral("STX")).trimmed().toInt(&serialOk);
+    const QString band=record->value(QStringLiteral("BAND")).trimmed().toLower(),freq=record->value(QStringLiteral("FREQ")).trimmed();
+    bool freqOk=true; if (!freq.isEmpty()) { bool ok=false; const double mhz=freq.toDouble(&ok); freqOk=ok && std::isfinite(mhz) && mhz>0 && bands::fromMhz(mhz)==band; }
+    if (alreadyBound || serial<1 || !serialOk || recorded!=serial || !freqOk || scope!=contestSerialBandScope(event,band))
+        return fail(QStringLiteral("QSO or consumed serial does not match the reviewed event"));
+    QString usedError; const auto used=contestSerialUsedInSessionBand(session,serial,band,&usedError,qsoId,true);
+    if (!used) return fail(usedError.isEmpty()?QStringLiteral("Cannot check existing contest serials"):usedError);
+    if (*used) return fail(QStringLiteral("Contest serial is already used by another QSO"));
+    q.prepare(QStringLiteral("SELECT count(*) FROM contest_serial_request WHERE scope=? AND serial=? AND state IN ('granted','consumed')")); q.addBindValue(scope); q.addBindValue(serial);
+    if (!q.exec() || !q.next()) return fail(q.lastError().text());
+    if (q.value(0).toInt()!=1) return fail(QStringLiteral("Serial number is ambiguous in this log")); q.finish();
+    q.prepare(QStringLiteral("SELECT 1 FROM contest_serial_retired WHERE scope=? AND retired_serial=? LIMIT 1")); q.addBindValue(scope); q.addBindValue(serial);
+    if (!q.exec()) return fail(q.lastError().text()); if (q.next()) return fail(QStringLiteral("Serial number was also retired"));
+    if (q.lastError().isValid()) return fail(q.lastError().text()); q.finish();
+    q.prepare(QStringLiteral("INSERT INTO contest_serial_activation(scope,requester,request_id,activation_session) VALUES(?,?,?,?)"));
+    q.addBindValue(scope); q.addBindValue(requester); q.addBindValue(requestId); q.addBindValue(session); if (!q.exec()) return fail(q.lastError().text());
+    q.prepare(QStringLiteral("INSERT INTO contest_serial_repair(qso_uuid,qso_revision,scope,requester,request_id,authority,activation_session,serial,recorded_at) VALUES(?,?,?,?,?,?,?,?,?)"));
+    q.addBindValue(expectedUuid); q.addBindValue(expectedRevision); q.addBindValue(scope); q.addBindValue(requester); q.addBindValue(requestId); q.addBindValue(authority); q.addBindValue(session); q.addBindValue(serial); q.addBindValue(nowIso());
+    if (!q.exec()) return fail(q.lastError().text());
+    if (!fileIdentityMatchesOpen()) return fail(QStringLiteral("Log file changed; reopen it"));
+    if (!db.commit()) return fail(db.lastError().text()); return true;
+}
+
+QString LogDatabase::contestSerialActivationSession(const QString& scope,const QString& requester,const QString& requestId,QString* error) const
+{
+    if (error) error->clear();
+    QSqlQuery q(connection());
+    q.prepare(QStringLiteral("SELECT activation_session FROM contest_serial_activation WHERE scope=? AND requester=? AND request_id=?"));
+    q.addBindValue(scope); q.addBindValue(requester); q.addBindValue(requestId);
+    if (!q.exec()) { if (error) *error=q.lastError().text(); return {}; }
+    if (q.next()) return q.value(0).toString();
+    if (q.lastError().isValid() && error) *error=q.lastError().text();
+    return {};
+}
+
+bool LogDatabase::bindLegacyContestSerialRequest(const ContestSerialRequest& expected,const QString& activationSession,QString* error,const QString& expectedContestId)
+{
+    if (error) error->clear();
+    if (!expected.ok || !validSerialKey(expected.scope) || !validSerialKey(expected.requester) ||
+        !validSerialKey(expected.requestId) || !validSerialKey(expected.authority) || !validSerialKey(activationSession) ||
+        (expected.state!=QLatin1String("pending") && expected.state!=QLatin1String("granted"))) {
+        if (error) *error=QStringLiteral("Invalid serial request review"); return false;
+    }
+    QSqlDatabase db=connection(); QSqlQuery q(db);
+    if (!q.exec(QStringLiteral("BEGIN IMMEDIATE"))) { if (error) *error=q.lastError().text(); return false; }
+    q.prepare(QStringLiteral("SELECT 1 FROM app_setting WHERE key=?"));
+    q.addBindValue(QStringLiteral("contest.bandSerialEvent.")+activationSession);
+    if (!q.exec()) { if (error) *error=q.lastError().text(); db.rollback(); return false; }
+    if (q.next()) { if (error) *error=QStringLiteral("This contest requires a band-scoped serial request"); db.rollback(); return false; }
+    q.finish();
+    if (!expectedContestId.isEmpty()) {
+        q.prepare(QStringLiteral("SELECT last_json FROM activation_run WHERE uuid=? AND ended_at IS NULL")); q.addBindValue(activationSession);
+        if (!q.exec() || !q.next()) { if (error) *error=QStringLiteral("Contest session changed or is unavailable"); db.rollback(); return false; }
+        const QJsonDocument doc=QJsonDocument::fromJson(q.value(0).toString().toUtf8()); const QJsonObject state=doc.object(); q.finish();
+        if (!doc.isObject() || !state.value(QStringLiteral("active")).toBool() ||
+            state.value(QStringLiteral("kind")).toString()!=QLatin1String("contest") || !state.value(QStringLiteral("serialEnabled")).toBool() ||
+            state.value(QStringLiteral("contestId")).toString().compare(expectedContestId,Qt::CaseInsensitive)!=0) {
+            if (error) *error=QStringLiteral("Contest session changed"); db.rollback(); return false;
+        }
+    }
+    q.prepare(QStringLiteral("INSERT INTO contest_serial_activation(scope,requester,request_id,activation_session) "
+        "SELECT scope,requester,request_id,? FROM contest_serial_request "
+        "WHERE scope=? AND requester=? AND request_id=? AND authority=? AND minimum=? AND state=? "
+        "AND coalesce(serial,0)=? AND NOT EXISTS (SELECT 1 FROM contest_serial_activation a WHERE a.scope=contest_serial_request.scope AND a.requester=contest_serial_request.requester AND a.request_id=contest_serial_request.request_id)"));
+    q.addBindValue(activationSession); q.addBindValue(expected.scope); q.addBindValue(expected.requester); q.addBindValue(expected.requestId);
+    q.addBindValue(expected.authority); q.addBindValue(expected.minimum); q.addBindValue(expected.state); q.addBindValue(expected.serial);
+    if (!q.exec() || q.numRowsAffected()!=1) {
+        if (error) *error=q.lastError().isValid()?q.lastError().text():QStringLiteral("Serial request changed or is already bound");
+        db.rollback(); return false;
+    }
+    if (!db.commit()) { if (error) *error=db.lastError().text(); db.rollback(); return false; }
+    return true;
+}
+
 ContestSerialRequest LogDatabase::beginContestSerialRequest(const QString& scope,const QString& requester,const QString& requestId,
-                                                             const QString& authority,int minimum)
+                                                             const QString& authority,int minimum,const QString& activationSession,const QString& expectedContestId,const QString& bandEventId)
 {
     ContestSerialRequest result;
-    if (!validSerialKey(scope) || !validSerialKey(requester) || !validSerialKey(requestId) || !validSerialKey(authority) || minimum<1) {
+    if (!validSerialKey(scope) || !validSerialKey(requester) || !validSerialKey(requestId) || !validSerialKey(authority) || minimum<1 ||
+        (!activationSession.isEmpty() && !validSerialKey(activationSession))) {
         result.error=QStringLiteral("Invalid serial request"); return result;
     }
     QSqlDatabase db=connection(); QSqlQuery q(db);
     if (!q.exec(QStringLiteral("BEGIN IMMEDIATE"))) { result.error=q.lastError().text(); return result; }
     const auto fail=[&](const QString& error) { db.rollback(); ContestSerialRequest r; r.error=error; return r; };
+    q.prepare(QStringLiteral("SELECT 1 FROM contest_serial_retired WHERE scope=? AND requester=? AND request_id=?"));
+    q.addBindValue(scope); q.addBindValue(requester); q.addBindValue(requestId);
+    if (!q.exec()) return fail(q.lastError().text());
+    if (q.next()) return fail(QStringLiteral("Serial request was retired"));
+    if (q.lastError().isValid()) return fail(q.lastError().text());
+    q.finish();
+    if (!expectedContestId.isEmpty()) {
+        q.prepare(QStringLiteral("SELECT last_json FROM activation_run WHERE uuid=? AND ended_at IS NULL"));
+        q.addBindValue(activationSession);
+        if (!q.exec()) return fail(q.lastError().text());
+        if (!q.next()) return fail(QStringLiteral("Contest session changed"));
+        const QJsonDocument doc=QJsonDocument::fromJson(q.value(0).toString().toUtf8());
+        const QJsonObject state=doc.object(); q.finish();
+        if (!doc.isObject() || !state.value(QStringLiteral("active")).toBool() ||
+            state.value(QStringLiteral("kind")).toString()!=QLatin1String("contest") ||
+            !state.value(QStringLiteral("serialEnabled")).toBool() ||
+            state.value(QStringLiteral("contestId")).toString().compare(expectedContestId,Qt::CaseInsensitive)!=0)
+            return fail(QStringLiteral("Contest session changed"));
+    }
+    if (bandEventId.isEmpty() && !activationSession.isEmpty()) {
+        q.prepare(QStringLiteral("SELECT 1 FROM app_setting WHERE key=?")); q.addBindValue(QStringLiteral("contest.bandSerialEvent.")+activationSession);
+        if (!q.exec()) return fail(q.lastError().text());
+        if (q.next()) return fail(QStringLiteral("Band serial event identity is required for this session"));
+        q.finish();
+    }
+    if (!bandEventId.isEmpty()) {
+        const QString contest=expectedContestId.trimmed().toUpper();
+        if (activationSession.isEmpty() || (contest!=QLatin1String("CQ-WPX-CW") && contest!=QLatin1String("CQ-WPX-SSB") && contest!=QLatin1String("CQ-WPX-RTTY")))
+            return fail(QStringLiteral("Band serial requests require an active CQ WPX contest"));
+        const QString prefix=QStringLiteral("band-v1:")+bandEventId+QLatin1Char(':');
+        const QString band=scope.startsWith(prefix) ? scope.mid(prefix.size()) : QString();
+        if (contestSerialBandScope(bandEventId,band)!=scope) return fail(QStringLiteral("Band serial request scope is invalid"));
+        const QString eventKey=QStringLiteral("contest.bandSerialEvent.")+activationSession;
+        q.prepare(QStringLiteral("SELECT value FROM app_setting WHERE key=?")); q.addBindValue(eventKey);
+        if (!q.exec()) return fail(q.lastError().text());
+        const bool alreadyBound=q.next();
+        if (!alreadyBound && q.lastError().isValid()) return fail(q.lastError().text());
+        q.finish();
+        if (!alreadyBound) {
+            q.prepare(QStringLiteral("SELECT 1 FROM contest_serial_activation WHERE activation_session=? LIMIT 1")); q.addBindValue(activationSession);
+            if (!q.exec()) return fail(q.lastError().text());
+            if (q.next()) return fail(QStringLiteral("Existing serial requests require reconciliation before choosing a band event"));
+            if (q.lastError().isValid()) return fail(q.lastError().text());
+            q.finish();
+            q.prepare(QStringLiteral("SELECT 1 FROM qso WHERE (CASE WHEN json_valid(adif_extra) THEN json_extract(adif_extra,'$.APP_DECOLOG_ACTIVATION_UUID') END)=? LIMIT 1")); q.addBindValue(activationSession);
+            if (!q.exec()) return fail(q.lastError().text());
+            if (q.next()) return fail(QStringLiteral("Existing contest QSOs require reconciliation before choosing a band event"));
+            if (q.lastError().isValid()) return fail(q.lastError().text());
+            q.finish();
+        }
+        q.prepare(QStringLiteral("INSERT OR IGNORE INTO app_setting(key,value) VALUES(?,?)")); q.addBindValue(eventKey); q.addBindValue(bandEventId);
+        if (!q.exec()) return fail(q.lastError().text());
+        q.prepare(QStringLiteral("SELECT value FROM app_setting WHERE key=?")); q.addBindValue(eventKey);
+        if (!q.exec()) return fail(q.lastError().text());
+        if (!q.next() || q.value(0).toString()!=bandEventId) return fail(QStringLiteral("Band serial event differs from the event already bound to this session"));
+        q.finish();
+    }
     q.prepare(QStringLiteral("SELECT ")+QLatin1String(serialRequestColumns)+QStringLiteral(" FROM contest_serial_request WHERE scope=? AND requester=? AND request_id=?"));
     q.addBindValue(scope); q.addBindValue(requester); q.addBindValue(requestId);
     if (!q.exec()) return fail(q.lastError().text());
     if (q.next()) {
         result=serialRequestRow(q); q.finish();
         if (result.authority!=authority || result.minimum!=minimum) return fail(QStringLiteral("Serial request identity reused with different parameters"));
+        QString error; const QString bound=contestSerialActivationSession(scope,requester,requestId,&error);
+        if (!error.isEmpty()) return fail(error);
+        if (bound!=activationSession) return fail(QStringLiteral("Serial request activation differs or is unbound"));
         result.replayed=true;
     } else {
         q.finish(); q.prepare(QStringLiteral("INSERT INTO contest_serial_request(scope,requester,request_id,authority,minimum,state,created_at,updated_at) VALUES(?,?,?,?,?,'pending',?,?)"));
         q.addBindValue(scope); q.addBindValue(requester); q.addBindValue(requestId); q.addBindValue(authority); q.addBindValue(minimum);
         q.addBindValue(nowIso()); q.addBindValue(nowIso()); if (!q.exec()) return fail(q.lastError().text());
+        if (!activationSession.isEmpty()) {
+            q.finish(); q.prepare(QStringLiteral("INSERT INTO contest_serial_activation(scope,requester,request_id,activation_session) VALUES(?,?,?,?)"));
+            q.addBindValue(scope); q.addBindValue(requester); q.addBindValue(requestId); q.addBindValue(activationSession);
+            if (!q.exec()) return fail(q.lastError().text());
+        }
         result.ok=true; result.scope=scope; result.requester=requester; result.requestId=requestId; result.authority=authority; result.minimum=minimum; result.state=QStringLiteral("pending");
     }
     if (!db.commit()) return fail(db.lastError().text()); return result;
+}
+
+bool LogDatabase::retirePendingBandSerialRequest(const QString& session,const QString& scope,const QString& requester,
+                                                 const QString& requestId,const QString& authority,QString* error)
+{
+    return retireReviewedBandSerialRequest(session,scope,requester,requestId,authority,QStringLiteral("pending"),0,error);
+}
+
+bool LogDatabase::retireReviewedBandSerialRequest(const QString& session,const QString& scope,const QString& requester,
+                                                  const QString& requestId,const QString& authority,const QString& expectedState,
+                                                  int expectedSerial,QString* error)
+{
+    if (error) error->clear();
+    if (!isOpen() || !validSerialKey(session) || !validSerialKey(scope) || !validSerialKey(requester) ||
+        !validSerialKey(requestId) || !validSerialKey(authority) ||
+        !((expectedState==QLatin1String("pending") && expectedSerial==0) || (expectedState==QLatin1String("granted") && expectedSerial>0))) {
+        if (error) *error=QStringLiteral("Invalid serial request identity"); return false;
+    }
+    QSqlDatabase db=connection(); QSqlQuery q(db);
+    if (!q.exec(QStringLiteral("BEGIN IMMEDIATE"))) { if (error) *error=q.lastError().text(); return false; }
+    const auto fail=[&](const QString& message) { db.rollback(); if (error) *error=message; return false; };
+    q.prepare(QStringLiteral("SELECT r.minimum,s.value FROM contest_serial_request r JOIN contest_serial_activation a "
+                             "ON a.scope=r.scope AND a.requester=r.requester AND a.request_id=r.request_id "
+                             "JOIN app_setting s ON s.key='contest.bandSerialEvent.' || a.activation_session "
+                             "WHERE r.scope=? AND r.requester=? AND r.request_id=? AND r.authority=? "
+                             "AND r.state=? AND coalesce(r.serial,0)=? AND a.activation_session=?"));
+    q.addBindValue(scope); q.addBindValue(requester); q.addBindValue(requestId); q.addBindValue(authority); q.addBindValue(expectedState); q.addBindValue(expectedSerial); q.addBindValue(session);
+    if (!q.exec()) return fail(q.lastError().text());
+    if (!q.next()) return fail(q.lastError().isValid()?q.lastError().text():QStringLiteral("Pending band request changed or is unavailable"));
+    const int minimum=q.value(0).toInt(); const QString event=q.value(1).toString(); q.finish();
+    const QString prefix=QStringLiteral("band-v1:")+event+QLatin1Char(':');
+    const QString band=scope.startsWith(prefix) ? scope.mid(prefix.size()) : QString();
+    if (contestSerialBandScope(event,band)!=scope) return fail(QStringLiteral("Band request event does not match the session"));
+    q.prepare(QStringLiteral("INSERT INTO contest_serial_retired(scope,requester,request_id,authority,minimum,activation_session,retired_at,retired_serial,original_state) VALUES(?,?,?,?,?,?,?,?,?)"));
+    q.addBindValue(scope); q.addBindValue(requester); q.addBindValue(requestId); q.addBindValue(authority); q.addBindValue(minimum); q.addBindValue(session); q.addBindValue(nowIso()); q.addBindValue(expectedSerial>0 ? QVariant(expectedSerial) : QVariant()); q.addBindValue(expectedState);
+    if (!q.exec()) return fail(q.lastError().text());
+    q.prepare(QStringLiteral("DELETE FROM contest_serial_block WHERE scope=? AND requester=? AND request_id=?"));
+    q.addBindValue(scope); q.addBindValue(requester); q.addBindValue(requestId); if (!q.exec()) return fail(q.lastError().text());
+    q.prepare(QStringLiteral("DELETE FROM contest_serial_activation WHERE scope=? AND requester=? AND request_id=? AND activation_session=?"));
+    q.addBindValue(scope); q.addBindValue(requester); q.addBindValue(requestId); q.addBindValue(session);
+    if (!q.exec() || q.numRowsAffected()!=1) return fail(QStringLiteral("Could not retire serial request association"));
+    q.prepare(QStringLiteral("DELETE FROM contest_serial_request WHERE scope=? AND requester=? AND request_id=? AND authority=? AND state=? AND coalesce(serial,0)=?"));
+    q.addBindValue(scope); q.addBindValue(requester); q.addBindValue(requestId); q.addBindValue(authority); q.addBindValue(expectedState); q.addBindValue(expectedSerial);
+    if (!q.exec() || q.numRowsAffected()!=1) return fail(QStringLiteral("Could not retire pending serial request"));
+    if (!db.commit()) return fail(db.lastError().text());
+    return true;
 }
 
 ContestSerialRequest LogDatabase::acceptContestSerialGrant(const QString& scope,const QString& requester,const QString& requestId,
@@ -2121,6 +2999,30 @@ ContestSerialRequest LogDatabase::acceptContestSerialGrant(const QString& scope,
     if (!q.next()) return fail(QStringLiteral("Unknown serial request"));
     result=serialRequestRow(q); q.finish();
     if (result.authority!=authority || serial<result.minimum) return fail(QStringLiteral("Serial grant authority or minimum mismatch"));
+    const auto block=[&](const QString& reason,const QString& message) {
+        if (result.state!=QLatin1String("pending")) return fail(message);
+        q.finish(); q.prepare(QStringLiteral("INSERT INTO contest_serial_block(scope,requester,request_id,serial,blocked_at,reason) VALUES(?,?,?,?,?,?) ON CONFLICT(scope,requester,request_id) DO UPDATE SET serial=excluded.serial,blocked_at=excluded.blocked_at,reason=excluded.reason"));
+        q.addBindValue(scope); q.addBindValue(requester); q.addBindValue(requestId); q.addBindValue(serial); q.addBindValue(nowIso()); q.addBindValue(reason);
+        if (!q.exec()) return fail(q.lastError().text());
+        if (!db.commit()) return fail(db.lastError().text());
+        ContestSerialRequest rejected; rejected.error=message; return rejected;
+    };
+    const bool bandScope=scope.startsWith(QLatin1String("band-v1:"));
+    if (bandScope) {
+        q.prepare(QStringLiteral("SELECT 1 FROM contest_serial_request WHERE scope=? AND serial=? AND state IN ('granted','consumed') AND NOT (requester=? AND request_id=?) LIMIT 1"));
+        q.addBindValue(scope); q.addBindValue(serial); q.addBindValue(requester); q.addBindValue(requestId);
+        if (!q.exec()) return fail(q.lastError().text());
+        if (q.next()) return block(QStringLiteral("assigned"),QStringLiteral("Serial grant conflicts with another request"));
+        if (q.lastError().isValid()) return fail(q.lastError().text());
+        q.finish();
+    }
+    q.prepare(bandScope ? QStringLiteral("SELECT 1 FROM contest_serial_retired WHERE scope=? AND retired_serial=? LIMIT 1")
+                        : QStringLiteral("SELECT 1 FROM contest_serial_retired WHERE scope=? AND retired_serial=? AND authority=? LIMIT 1"));
+    q.addBindValue(scope); q.addBindValue(serial); if (!bandScope) q.addBindValue(authority);
+    if (!q.exec()) return fail(q.lastError().text());
+    if (q.next()) return block(QStringLiteral("retired"),QStringLiteral("Serial grant was already retired"));
+    if (q.lastError().isValid()) return fail(q.lastError().text());
+    q.finish();
     if (result.state!=QLatin1String("pending")) {
         if (result.serial!=serial) return fail(QStringLiteral("Conflicting serial grant"));
         result.replayed=true;
@@ -2130,6 +3032,8 @@ ContestSerialRequest LogDatabase::acceptContestSerialGrant(const QString& scope,
         if (!q.exec() || q.numRowsAffected()!=1) return fail(q.lastError().text().isEmpty()?QStringLiteral("Could not save serial grant"):q.lastError().text());
         result.serial=serial; result.state=QStringLiteral("granted");
     }
+    q.prepare(QStringLiteral("DELETE FROM contest_serial_block WHERE scope=? AND requester=? AND request_id=?"));
+    q.addBindValue(scope); q.addBindValue(requester); q.addBindValue(requestId); if (!q.exec()) return fail(q.lastError().text());
     if (!db.commit()) return fail(db.lastError().text()); return result;
 }
 
@@ -2945,6 +3849,29 @@ std::optional<AdifRecord> LogDatabase::record(qint64 id) const
     return adifFromRow(q, RowLayout::of(q.record()), qslStatus(id));
 }
 
+namespace {
+bool validateAdifExtra(const QSqlDatabase& db, const QString& raw, QString* error)
+{
+    if (raw.isEmpty()) return true;
+    QJsonParseError parseError;
+    const auto extra=QJsonDocument::fromJson(raw.toUtf8(),&parseError);
+    if (parseError.error!=QJsonParseError::NoError || !extra.isObject()) {
+        if (error) *error=QStringLiteral("Invalid ADIF extra fields"); return false;
+    }
+    QSqlQuery members(db); members.prepare(QStringLiteral("SELECT key,type FROM json_each(?)")); members.addBindValue(raw);
+    if (!members.exec()) { if (error) *error=members.lastError().text(); return false; }
+    QSet<QString> names;
+    while (members.next()) {
+        if (members.value(1).toString()!=QLatin1String("text")) { if (error) *error=QStringLiteral("Invalid ADIF extra field value"); return false; }
+        const QString name=members.value(0).toString().toUpper();
+        if (names.contains(name)) { if (error) *error=QStringLiteral("Ambiguous ADIF extra fields"); return false; }
+        names.insert(name);
+    }
+    if (members.lastError().isValid()) { if (error) *error=members.lastError().text(); return false; }
+    return true;
+}
+}
+
 std::optional<AdifRecord> LogDatabase::recordChecked(qint64 id, QString* error) const
 {
     if (error) error->clear();
@@ -2953,17 +3880,7 @@ std::optional<AdifRecord> LogDatabase::recordChecked(qint64 id, QString* error) 
     if (!q.exec()) { if (error) *error=q.lastError().text(); return std::nullopt; }
     if (!q.next()) { if (error) *error=QStringLiteral("QSO not found"); return std::nullopt; }
     const int extraColumn=q.record().indexOf(QStringLiteral("adif_extra"));
-    if (extraColumn>=0 && !q.value(extraColumn).toString().isEmpty()) {
-        QJsonParseError parseError;
-        const auto extra=QJsonDocument::fromJson(q.value(extraColumn).toString().toUtf8(),&parseError);
-        if (parseError.error!=QJsonParseError::NoError || !extra.isObject()) {
-            if (error) *error=QStringLiteral("Invalid ADIF extra fields"); return std::nullopt;
-        }
-        const QJsonObject values=extra.object();
-        for (auto it=values.constBegin();it!=values.constEnd();++it) {
-            if (!it.value().isString()) { if (error) *error=QStringLiteral("Invalid ADIF extra field value"); return std::nullopt; }
-        }
-    }
+    if (extraColumn>=0 && !validateAdifExtra(connection(),q.value(extraColumn).toString(),error)) return std::nullopt;
     QSqlQuery s(connection()); s.prepare(QStringLiteral("SELECT %1 FROM qsl_status WHERE qso_id = ?").arg(QLatin1String(kQslColumns))); s.addBindValue(id);
     if (!s.exec()) { if (error) *error=s.lastError().text(); return std::nullopt; }
     QList<QslState> states;
@@ -3147,6 +4064,25 @@ ConfirmationResult LogDatabase::applyConfirmation(const QString& service, const 
 
     const QString call = c.value(QStringLiteral("CALL")).trimmed().toUpper();
     QString band = c.value(QStringLiteral("BAND")).trimmed().toLower();
+    bool frequencyOk=false;
+    const QString frequencyText=c.value(QStringLiteral("FREQ")).trimmed();
+    const double frequencyMhz=frequencyText.toDouble(&frequencyOk);
+    if (!frequencyText.isEmpty() && (!frequencyOk || !std::isfinite(frequencyMhz) || frequencyMhz<=0)) {
+        res.status=ConfirmationResult::Status::Invalid;
+        res.message=QCoreApplication::translate("LogDatabase", "Confirmation has an invalid frequency; review it before matching");
+        return res;
+    }
+    const QString frequencyBand=frequencyOk ? bands::fromMhz(frequencyMhz) : QString();
+    if (!frequencyText.isEmpty() && frequencyBand.isEmpty()) {
+        res.status=ConfirmationResult::Status::Invalid;
+        res.message=QCoreApplication::translate("LogDatabase", "Confirmation has an unrecognized frequency; review it before matching");
+        return res;
+    }
+    if (!band.isEmpty() && !frequencyBand.isEmpty() && frequencyBand!=band) {
+        res.status=ConfirmationResult::Status::Invalid;
+        res.message=QCoreApplication::translate("LogDatabase", "Confirmation frequency and band disagree; review it before matching");
+        return res;
+    }
     if (band.isEmpty()) {
         bool ok = false;
         const double mhz = c.value(QStringLiteral("FREQ")).toDouble(&ok);
@@ -3155,6 +4091,30 @@ ConfirmationResult LogDatabase::applyConfirmation(const QString& service, const 
     }
     const QString iso = isoFromAdif(c.value(QStringLiteral("QSO_DATE")), c.value(QStringLiteral("TIME_ON")));
     const QString group = adif::modeGroup(c.value(QStringLiteral("MODE")), c.value(QStringLiteral("SUBMODE")));
+    const QString propagation = c.value(QStringLiteral("PROP_MODE")).trimmed().toUpper();
+    const bool satelliteConfirmation = propagation==QLatin1String("SAT");
+    const QString satelliteName = c.value(QStringLiteral("SAT_NAME")).trimmed().toUpper();
+    QString receivedBand = c.value(QStringLiteral("BAND_RX")).trimmed().toLower();
+    const QString receivedFrequencyText=c.value(QStringLiteral("FREQ_RX")).trimmed();
+    bool receivedFrequencyOk=false;
+    const double receivedFrequency=receivedFrequencyText.toDouble(&receivedFrequencyOk);
+    if (!receivedFrequencyText.isEmpty() && (!receivedFrequencyOk || !std::isfinite(receivedFrequency) || receivedFrequency<=0)) {
+        res.status=ConfirmationResult::Status::Invalid;
+        res.message=QCoreApplication::translate("LogDatabase", "Confirmation has an invalid receive frequency; review it before matching");
+        return res;
+    }
+    const QString receivedFrequencyBand=receivedFrequencyOk ? bands::fromMhz(receivedFrequency) : QString();
+    if (!receivedFrequencyText.isEmpty() && receivedFrequencyBand.isEmpty()) {
+        res.status=ConfirmationResult::Status::Invalid;
+        res.message=QCoreApplication::translate("LogDatabase", "Confirmation has an unrecognized receive frequency; review it before matching");
+        return res;
+    }
+    if (!receivedBand.isEmpty() && !receivedFrequencyBand.isEmpty() && receivedBand!=receivedFrequencyBand) {
+        res.status=ConfirmationResult::Status::Invalid;
+        res.message=QCoreApplication::translate("LogDatabase", "Confirmation receive frequency and band disagree; review it before matching");
+        return res;
+    }
+    if (receivedBand.isEmpty()) receivedBand=receivedFrequencyBand;
     QString lotwStation;
     if (service == QLatin1String("lotw")) {
         lotwStation = c.value(QStringLiteral("STATION_CALLSIGN")).trimmed().toUpper();
@@ -3162,6 +4122,21 @@ ConfirmationResult LogDatabase::applyConfirmation(const QString& service, const 
             lotwStation = c.value(QStringLiteral("APP_LOTW_OWNCALL")).trimmed().toUpper();
     }
     res.message = QStringLiteral("%1 %2 %3 %4").arg(call, band, c.value(QStringLiteral("MODE")), iso.left(16));
+    if (c.value(QStringLiteral("MODE")).trimmed().isEmpty() || group.isEmpty()) {
+        res.status = ConfirmationResult::Status::Invalid;
+        res.message = QCoreApplication::translate("LogDatabase", "Confirmation has no mode; review it before matching");
+        return res;
+    }
+    if (satelliteConfirmation && satelliteName.isEmpty()) {
+        res.status = ConfirmationResult::Status::Invalid;
+        res.message = QCoreApplication::translate("LogDatabase", "Satellite confirmation has no satellite name; review it before matching");
+        return res;
+    }
+    if (!satelliteConfirmation && !satelliteName.isEmpty()) {
+        res.status = ConfirmationResult::Status::Invalid;
+        res.message = QCoreApplication::translate("LogDatabase", "Confirmation names a satellite without satellite propagation; review it before matching");
+        return res;
+    }
     if (call.isEmpty() || band.isEmpty() || iso.isEmpty()) {
         res.status = ConfirmationResult::Status::Invalid;
         return res;
@@ -3183,7 +4158,7 @@ ConfirmationResult LogDatabase::applyConfirmation(const QString& service, const 
     QSqlQuery q(connection());
     q.prepare(QStringLiteral(
         "SELECT id, mode, IFNULL(submode, ''), qso_datetime_on, "
-        "(SELECT rcvd FROM qsl_status s WHERE s.qso_id = qso.id AND s.service = ?), adif_extra "
+        "(SELECT rcvd FROM qsl_status s WHERE s.qso_id = qso.id AND s.service = ?), adif_extra, IFNULL(prop_mode, ''), IFNULL(sat_name, ''), IFNULL(band_rx, ''), freq_rx "
         "FROM qso WHERE deleted = 0 AND call = ? AND band = ? AND qso_datetime_on BETWEEN ? AND ?")
               + profiles);
     q.addBindValue(service);
@@ -3204,7 +4179,62 @@ ConfirmationResult LogDatabase::applyConfirmation(const QString& service, const 
     qint64 bestDistance = std::numeric_limits<qint64>::max();
     QList<QPair<qint64, bool>> bestMatches;
     QList<qint64> knownStationCandidates, unknownStationCandidates;
+    QList<qint64> propagationCandidates;
+    QSet<QString> candidateReceiveBands;
+    bool unknownCandidateReceiveBand=false;
+    bool unknownPropagationSatellite=false;
+    bool incompleteSatelliteContext=false;
+    bool contradictoryLocalSatellite=false;
+    bool incompleteReceiveBand=false;
+    bool contradictoryReceiveBand=false;
     while (q.next()) {
+        const QString localPropagation=q.value(6).toString().trimmed().toUpper();
+        const QString localSatelliteName=q.value(7).toString().trimmed().toUpper();
+        QString localReceiveBand=q.value(8).toString().trimmed().toLower();
+        QString localFrequencyText=q.value(9).toString().trimmed();
+        bool extraReceiveConflict=false;
+        const QString extraText=q.value(5).toString();
+        if (!extraText.trimmed().isEmpty()) {
+            QSqlQuery extraFields(connection());
+            extraFields.prepare(QStringLiteral("SELECT UPPER(key),type,value FROM json_each(CASE WHEN json_valid(?) THEN ? ELSE '{}' END) WHERE UPPER(key) IN ('FREQ_RX','BAND_RX')"));
+            extraFields.addBindValue(extraText); extraFields.addBindValue(extraText);
+            if (!extraFields.exec()) { res.status=ConfirmationResult::Status::Error; res.message=extraFields.lastError().text(); return res; }
+            QSet<QString> seenReceiveFields;
+            while (extraFields.next()) {
+                const QString key=extraFields.value(0).toString();
+                if (seenReceiveFields.contains(key) || extraFields.value(1).toString()!=QLatin1String("text")) { extraReceiveConflict=true; continue; }
+                seenReceiveFields.insert(key);
+                const QString value=extraFields.value(2).toString().trimmed();
+                if (key==QLatin1String("BAND_RX")) {
+                    if (!localReceiveBand.isEmpty() && localReceiveBand!=value.toLower()) extraReceiveConflict=true;
+                    localReceiveBand=value.toLower();
+                } else {
+                    bool oldOk=false,newOk=false; const double oldValue=localFrequencyText.toDouble(&oldOk), newValue=value.toDouble(&newOk);
+                    if (!localFrequencyText.isEmpty() && (!oldOk || !newOk || oldValue!=newValue)) extraReceiveConflict=true;
+                    localFrequencyText=value;
+                }
+            }
+            if (extraFields.lastError().isValid()) { res.status=ConfirmationResult::Status::Error; res.message=extraFields.lastError().text(); return res; }
+        }
+        bool localFrequencyOk=false;
+        const double localFrequency=localFrequencyText.toDouble(&localFrequencyOk);
+        localFrequencyOk=localFrequencyOk && std::isfinite(localFrequency) && localFrequency>0;
+        const QString inferredReceiveBand=localFrequencyOk ? bands::fromMhz(localFrequency) : QString();
+        const bool localReceiveConflict=extraReceiveConflict || (!localFrequencyText.isEmpty() && (!localFrequencyOk || inferredReceiveBand.isEmpty()))
+            || (!localReceiveBand.isEmpty() && !inferredReceiveBand.isEmpty() && localReceiveBand!=inferredReceiveBand);
+        if (localReceiveBand.isEmpty()) localReceiveBand=inferredReceiveBand;
+        const bool localSatellite=localPropagation==QLatin1String("SAT");
+        bool incompleteSatellite=false;
+        if (satelliteConfirmation) {
+            if (!localSatelliteName.isEmpty() && localSatelliteName!=satelliteName) continue;
+            if (localSatellite && localSatelliteName==satelliteName) {
+                // Complete satellite identity.
+            } else if ((localSatellite && localSatelliteName.isEmpty()) || localSatelliteName==satelliteName) {
+                incompleteSatellite=true;
+            } else continue;
+        }
+        if (!satelliteConfirmation && !propagation.isEmpty() && localSatellite) continue;
+        if (!receivedBand.isEmpty() && !localReceiveBand.isEmpty() && receivedBand!=localReceiveBand && !localReceiveConflict) continue;
         if (!group.isEmpty() && adif::modeGroup(q.value(1).toString(), q.value(2).toString()) != group)
             continue;
         bool stationKnown=false;
@@ -3219,6 +4249,16 @@ ConfirmationResult LogDatabase::applyConfirmation(const QString& service, const 
         if (!recorded.isValid()) continue;
         const qint64 distanceMs=qAbs(recorded.msecsTo(on));
         if (distanceMs>qint64(windowSeconds)*1000) continue;
+        propagationCandidates.append(q.value(0).toLongLong());
+        if (satelliteConfirmation && receivedBand.isEmpty() && !localReceiveBand.isEmpty())
+            candidateReceiveBands.insert(localReceiveBand);
+        if (satelliteConfirmation && receivedBand.isEmpty() && (localReceiveBand.isEmpty() || localReceiveConflict))
+            unknownCandidateReceiveBand=true;
+        contradictoryReceiveBand |= (satelliteConfirmation || !receivedBand.isEmpty()) && localReceiveConflict;
+        incompleteReceiveBand |= !receivedBand.isEmpty() && localReceiveBand.isEmpty() && receivedBand!=band;
+        unknownPropagationSatellite |= propagation.isEmpty() && (localSatellite || !localSatelliteName.isEmpty());
+        incompleteSatelliteContext |= incompleteSatellite;
+        contradictoryLocalSatellite |= !localPropagation.isEmpty() && !localSatellite && !localSatelliteName.isEmpty();
         if (!lotwStation.isEmpty()) (stationKnown ? knownStationCandidates : unknownStationCandidates).append(q.value(0).toLongLong());
         const qint64 distance=distanceMs/1000;
         if (distance < bestDistance) {
@@ -3229,14 +4269,59 @@ ConfirmationResult LogDatabase::applyConfirmation(const QString& service, const 
             bestMatches.append({q.value(0).toLongLong(), q.value(4).toString() == QLatin1String("Y")});
     }
     if (q.lastError().isValid()) { res.status=ConfirmationResult::Status::Error; res.message=q.lastError().text(); return res; }
+    if (candidateReceiveBands.size()>1) {
+        res.candidates=propagationCandidates;
+        res.status=ConfirmationResult::Status::Ambiguous;
+        res.message=QCoreApplication::translate("LogDatabase", "Confirmation has no receive band and matching satellite QSOs have different receive bands");
+        return res;
+    }
+    if (unknownCandidateReceiveBand && propagationCandidates.size()>1) {
+        res.candidates=propagationCandidates;
+        res.status=ConfirmationResult::Status::Ambiguous;
+        res.message=QCoreApplication::translate("LogDatabase", "Confirmation and a possible satellite QSO lack a reliable receive band");
+        return res;
+    }
+    if (contradictoryReceiveBand) {
+        res.candidates=propagationCandidates;
+        res.status=ConfirmationResult::Status::Ambiguous;
+        res.message=QCoreApplication::translate("LogDatabase", "A possible matching QSO has invalid or inconsistent receive frequency and band");
+        return res;
+    }
+    if (incompleteReceiveBand) {
+        res.candidates=propagationCandidates;
+        res.status=ConfirmationResult::Status::Ambiguous;
+        res.message=QCoreApplication::translate("LogDatabase", "A possible matching QSO has no receive band; review it before matching");
+        return res;
+    }
+    if (contradictoryLocalSatellite) {
+        res.candidates=propagationCandidates;
+        res.status=ConfirmationResult::Status::Ambiguous;
+        res.message=QCoreApplication::translate("LogDatabase", "A possible matching QSO has contradictory satellite information");
+        return res;
+    }
+    if (incompleteSatelliteContext) {
+        res.candidates=propagationCandidates;
+        res.status=ConfirmationResult::Status::Ambiguous;
+        res.message=QCoreApplication::translate("LogDatabase", "A possible matching QSO has incomplete satellite information");
+        return res;
+    }
+    if (unknownPropagationSatellite) {
+        res.candidates=propagationCandidates;
+        res.status=ConfirmationResult::Status::Ambiguous;
+        res.message=QCoreApplication::translate("LogDatabase", "Confirmation lacks propagation information for a possible satellite QSO");
+        return res;
+    }
     if (!knownStationCandidates.isEmpty() && !unknownStationCandidates.isEmpty()) {
         res.candidates=knownStationCandidates+unknownStationCandidates;
         res.status=ConfirmationResult::Status::Ambiguous;
         res.message=QStringLiteral("Matching QSOs include both known and unknown station callsigns");
         return res;
     }
-    if (bestMatches.isEmpty())
+    if (bestMatches.isEmpty()) {
+        if (satelliteConfirmation)
+            res.message=QCoreApplication::translate("LogDatabase", "No matching QSO for satellite %1").arg(satelliteName);
         return res;
+    }
     if (bestMatches.size() > 1) {
         for (const auto& match : bestMatches)
             res.candidates << match.first;
@@ -3357,11 +4442,22 @@ ImportResult LogDatabase::importAdif(const QByteArray& data, const QString& sour
 }
 
 ImportResult LogDatabase::importAdif(const QByteArray& data, const QString& source, qint64 stationProfileId,
-                                     const ImportProgress& progress, int batchSize, const std::function<bool()>& cancelled)
+                                     const ImportProgress& progress, int batchSize, const std::function<bool()>& cancelled,
+                                     bool keepPossibleDuplicates, const QByteArray& expectedFileIdentity)
 {
     ImportResult result;
     if (cancelled && cancelled()) { result.cancelled=true; return result; }
     const AdifDocument doc = adif::parse(data);
+    if (doc.invalidFieldLength || doc.unterminatedTag) {
+        result.read=static_cast<int>(doc.records.size()); result.invalid=result.read;
+        result.errors << QCoreApplication::translate("LogDatabase", "ADIF contains an invalid field length or incomplete tag; review the source before importing.");
+        return result;
+    }
+    if (doc.conflictingRecordFields) {
+        result.read=static_cast<int>(doc.records.size()); result.invalid=result.read;
+        result.errors << QCoreApplication::translate("LogDatabase", "ADIF record %1 has conflicting values for repeated field %2; review the source before importing.").arg(doc.firstConflictingRecord).arg(doc.firstConflictingField);
+        return result;
+    }
     const QString programId = doc.header.value(QStringLiteral("PROGRAMID"));
     const int total = static_cast<int>(doc.records.size());
     const int batch = qMax(1, batchSize);
@@ -3382,6 +4478,10 @@ ImportResult LogDatabase::importAdif(const QByteArray& data, const QString& sour
     }
     int done = 0;
     while (done < total) {
+        if (!expectedFileIdentity.isEmpty() && (openFileIdentity()!=expectedFileIdentity || !fileIdentityMatchesOpen())) {
+            result.errors << QCoreApplication::translate("LogDatabase", "The log file changed during import; remaining QSO were not imported.");
+            break;
+        }
         const int end = total - done > batch ? done + batch : total;
         if (!db.transaction()) {
             m_lastError = db.lastError().text();
@@ -3439,7 +4539,7 @@ ImportResult LogDatabase::importAdif(const QByteArray& data, const QString& sour
                 result.errors << QStringLiteral("Cannot start import item: %1").arg(m_lastError);
                 return result;
             }
-            InsertResult r = insertQso(record, source, programId, false, stationProfileId);
+            InsertResult r = insertQso(record, source, programId, false, stationProfileId, !keepPossibleDuplicates);
             if (r.status == InsertResult::Status::Inserted && !importUuid.isEmpty()) {
                 batchJournal.bindValue(0, importUuid);
                 batchJournal.bindValue(1, nowIso());
@@ -3497,6 +4597,12 @@ ImportResult LogDatabase::importAdif(const QByteArray& data, const QString& sour
                     result.errors << r.message;
                 break;
             }
+        }
+        if (!expectedFileIdentity.isEmpty() && (openFileIdentity()!=expectedFileIdentity || !fileIdentityMatchesOpen())) {
+            db.rollback(); result.inserted=insertedBeforeBatch; result.duplicates=duplicatesBeforeBatch;
+            result.insertedIds.resize(idsBeforeBatch);
+            result.errors << QCoreApplication::translate("LogDatabase", "The log file changed during import; remaining QSO were not imported.");
+            break;
         }
         if (!db.commit()) {
             m_lastError = db.lastError().text();
@@ -3714,6 +4820,70 @@ AdifDocument exportHeader(const QString& programVersion)
 }
 
 } // namespace
+
+QByteArray LogDatabase::exportAdifChecked(const QList<qint64>& ids, bool all, const QString& programVersion, QString* error) const
+{
+    if (error) error->clear();
+    if (!isOpen()) { if (error) *error=QStringLiteral("database not open"); return {}; }
+    QSqlDatabase db=connection();
+    QSqlQuery scope(db);
+    if (!scope.exec(QStringLiteral("SAVEPOINT checked_adif_export"))) { if (error) *error=scope.lastError().text(); return {}; }
+    auto fail=[&](const QString& message) { QSqlQuery undo(db); undo.exec(QStringLiteral("ROLLBACK TO SAVEPOINT checked_adif_export"));
+        undo.exec(QStringLiteral("RELEASE SAVEPOINT checked_adif_export")); if (error) *error=message; return QByteArray(); };
+    AdifDocument document=exportHeader(programVersion);
+    if (all) {
+        QHash<qint64,QList<QslState>> statuses;
+        QSqlQuery s(db); s.setForwardOnly(true);
+        if (!s.exec(QStringLiteral("SELECT qso_id, %1 FROM qsl_status").arg(QLatin1String(kQslColumns)))) return fail(s.lastError().text());
+        while (s.next()) statuses[s.value(0).toLongLong()].append(qslFromQuery(s,1));
+        if (s.lastError().isValid()) return fail(s.lastError().text());
+        QSqlQuery q(db); q.setForwardOnly(true);
+        if (!q.exec(QStringLiteral("SELECT * FROM qso NOT INDEXED WHERE deleted=0 ORDER BY qso_datetime_on,id"))) return fail(q.lastError().text());
+        const RowLayout layout=RowLayout::of(q.record());
+        const int idColumn=q.record().indexOf(QStringLiteral("id"));
+        const int extraColumn=q.record().indexOf(QStringLiteral("adif_extra"));
+        while (q.next()) {
+            const qint64 id=q.value(idColumn).toLongLong(); QString reason;
+            if (extraColumn>=0 && !validateAdifExtra(db,q.value(extraColumn).toString(),&reason)) return fail(QStringLiteral("QSO %1: %2").arg(id).arg(reason));
+            document.records.append(adifFromRow(q,layout,statuses.value(id)));
+        }
+        if (q.lastError().isValid()) return fail(q.lastError().text());
+    } else {
+        QHash<qint64,AdifRecord> records;
+        for (qsizetype from=0;from<ids.size();from+=500) {
+            const auto chunk=ids.mid(from,500); QStringList marks;
+            for (qsizetype i=0;i<chunk.size();++i) marks.append(QStringLiteral("?"));
+            const QString in=marks.join(QLatin1Char(',')); QHash<qint64,QList<QslState>> statuses;
+            QSqlQuery s(db); s.setForwardOnly(true);
+            if (!s.prepare(QStringLiteral("SELECT qso_id, %1 FROM qsl_status WHERE qso_id IN (%2)").arg(QLatin1String(kQslColumns),in))) return fail(s.lastError().text());
+            for (qint64 id : chunk) s.addBindValue(id);
+            if (!s.exec()) return fail(s.lastError().text());
+            while (s.next()) statuses[s.value(0).toLongLong()].append(qslFromQuery(s,1));
+            if (s.lastError().isValid()) return fail(s.lastError().text());
+            QSqlQuery q(db); q.setForwardOnly(true);
+            if (!q.prepare(QStringLiteral("SELECT * FROM qso WHERE id IN (%1)").arg(in))) return fail(q.lastError().text());
+            for (qint64 id : chunk) q.addBindValue(id);
+            if (!q.exec()) return fail(q.lastError().text());
+            const RowLayout layout=RowLayout::of(q.record());
+            const int idColumn=q.record().indexOf(QStringLiteral("id")); const int extraColumn=q.record().indexOf(QStringLiteral("adif_extra"));
+            while (q.next()) {
+                const qint64 id=q.value(idColumn).toLongLong(); QString reason;
+                if (extraColumn>=0 && !validateAdifExtra(db,q.value(extraColumn).toString(),&reason)) return fail(QStringLiteral("QSO %1: %2").arg(id).arg(reason));
+                records.insert(id,adifFromRow(q,layout,statuses.value(id)));
+            }
+            if (q.lastError().isValid()) return fail(q.lastError().text());
+        }
+        for (qint64 id : ids) {
+            const auto it=records.constFind(id);
+            if (it==records.cend()) return fail(QStringLiteral("QSO %1: QSO not found").arg(id));
+            document.records.append(*it);
+        }
+    }
+    const QByteArray result=adif::writeDocument(document);
+    if (result.isEmpty()) return fail(QStringLiteral("ADIF export failed"));
+    if (!scope.exec(QStringLiteral("RELEASE SAVEPOINT checked_adif_export"))) return fail(scope.lastError().text());
+    return result;
+}
 
 QByteArray LogDatabase::exportAdif(const QString& programVersion) const
 {
@@ -4080,17 +5250,17 @@ QSet<qint64> LogDatabase::confirmedIds(bool lotw, bool card, bool eqsl) const
     return out;
 }
 
-QSet<qint64> LogDatabase::confirmedIds(const QString& service) const
+QSet<qint64> LogDatabase::confirmedIds(const QString& service, QString* error) const
 {
+    if (error) error->clear();
     QSet<qint64> out;
     QSqlQuery q(connection());
     q.setForwardOnly(true);
     q.prepare(QStringLiteral("SELECT qso_id FROM qsl_status WHERE rcvd = 'Y' AND service = ?"));
     q.addBindValue(service);
-    if (q.exec()) {
-        while (q.next())
-            out.insert(q.value(0).toLongLong());
-    }
+    if (!q.exec()) { if (error) *error=q.lastError().text(); return out; }
+    while (q.next()) out.insert(q.value(0).toLongLong());
+    if (q.lastError().isValid()) { out.clear(); if (error) *error=q.lastError().text(); }
     return out;
 }
 
@@ -4638,20 +5808,39 @@ bool LogDatabase::setCardState(qint64 id, const QslState& state)
 }
 
 qint64 LogDatabase::addQslAttachment(const QByteArray& data, const QString& filename, const QString& mime,
-                                      const QList<qint64>& qsoIds)
+                                      const QList<qint64>& qsoIds, QslAttachmentError* error)
 {
+    if (error) *error=QslAttachmentError::StorageFailure;
     if (data.isEmpty() || qsoIds.isEmpty())
         return 0;
     const QString hash = QString::fromLatin1(QCryptographicHash::hash(data, QCryptographicHash::Sha256).toHex());
     QSqlDatabase db = connection();
-    const bool ownTransaction = db.transaction();
+    QSqlQuery scope(db);
+    if (!scope.exec(QStringLiteral("SAVEPOINT add_qsl_attachment"))) return 0;
+    const auto fail=[&db] { QSqlQuery rollback(db); rollback.exec(QStringLiteral("ROLLBACK TO SAVEPOINT add_qsl_attachment"));
+                            rollback.exec(QStringLiteral("RELEASE SAVEPOINT add_qsl_attachment")); return qint64(0); };
+    QSet<qint64> checked;
+    QSqlQuery qso(db); qso.prepare(QStringLiteral("SELECT 1 FROM qso WHERE id=? AND deleted=0"));
+    for (const qint64 qsoId : qsoIds) {
+        if (qsoId<=0 || checked.contains(qsoId)) { if (error) *error=QslAttachmentError::QsoUnavailable; return fail(); }
+        checked.insert(qsoId); qso.bindValue(0,qsoId);
+        if (!qso.exec()) return fail();
+        if (!qso.next()) { if (error) *error=QslAttachmentError::QsoUnavailable; return fail(); }
+        qso.finish();
+    }
     QSqlQuery find(db);
-    find.prepare(QStringLiteral("SELECT id FROM qsl_attachment WHERE sha256 = ?"));
+    find.prepare(QStringLiteral("SELECT id,size,data FROM qsl_attachment WHERE sha256 = ?"));
     find.addBindValue(hash);
     qint64 id = 0;
-    if (find.exec() && find.next()) {
+    if (!find.exec()) return fail();
+    if (find.next()) {
+        if (find.value(1).toLongLong()!=data.size() || find.value(2).toByteArray()!=data) {
+            if (error) *error=QslAttachmentError::InconsistentExisting;
+            return fail();
+        }
         id = find.value(0).toLongLong();
     } else {
+        if (find.lastError().isValid()) return fail();
         QSqlQuery insert(db);
         insert.prepare(QStringLiteral("INSERT INTO qsl_attachment (sha256, filename, mime, size, data, created_at) VALUES (?, ?, ?, ?, ?, ?)"));
         insert.addBindValue(hash);
@@ -4660,11 +5849,7 @@ qint64 LogDatabase::addQslAttachment(const QByteArray& data, const QString& file
         insert.addBindValue(data.size());
         insert.addBindValue(data);
         insert.addBindValue(nowIso());
-        if (!insert.exec()) {
-            if (ownTransaction)
-                db.rollback();
-            return 0;
-        }
+        if (!insert.exec()) return fail();
         id = insert.lastInsertId().toLongLong();
     }
     QSqlQuery link(db);
@@ -4673,14 +5858,10 @@ qint64 LogDatabase::addQslAttachment(const QByteArray& data, const QString& file
     for (const qint64 qsoId : qsoIds) {
         link.bindValue(0, id);
         link.bindValue(1, qsoId);
-        if (!link.exec()) {
-            if (ownTransaction)
-                db.rollback();
-            return 0;
-        }
+        if (!link.exec()) return fail();
     }
-    if (ownTransaction && !db.commit())
-        return 0;
+    if (!scope.exec(QStringLiteral("RELEASE SAVEPOINT add_qsl_attachment"))) return fail();
+    if (error) *error=QslAttachmentError::None;
     return id;
 }
 
@@ -4699,12 +5880,22 @@ QList<QslAttachment> LogDatabase::qslAttachments(qint64 qsoId) const
     return out;
 }
 
-QByteArray LogDatabase::qslAttachmentData(qint64 attachmentId) const
+QByteArray LogDatabase::qslAttachmentData(qint64 attachmentId, QslAttachmentError* error) const
 {
+    if (error) *error=QslAttachmentError::StorageFailure;
     QSqlQuery q(connection());
-    q.prepare(QStringLiteral("SELECT data FROM qsl_attachment WHERE id = ?"));
+    q.prepare(QStringLiteral("SELECT data,size,sha256 FROM qsl_attachment WHERE id = ?"));
     q.addBindValue(attachmentId);
-    return q.exec() && q.next() ? q.value(0).toByteArray() : QByteArray();
+    if (!q.exec()) return {};
+    if (!q.next()) { if (error) *error=q.lastError().isValid() ? QslAttachmentError::StorageFailure : QslAttachmentError::AttachmentNotFound; return {}; }
+    const QByteArray data=q.value(0).toByteArray();
+    const QByteArray actual=QCryptographicHash::hash(data,QCryptographicHash::Sha256).toHex();
+    if (data.isEmpty() || q.value(1).toLongLong()!=data.size() || actual.compare(q.value(2).toByteArray(),Qt::CaseInsensitive)!=0) {
+        if (error) *error=QslAttachmentError::InconsistentExisting;
+        return {};
+    }
+    if (error) *error=QslAttachmentError::None;
+    return data;
 }
 
 bool LogDatabase::setQslState(qint64 id, const QslState& st)
@@ -5796,14 +6987,38 @@ QString LogDatabase::setting(const QString& key, const QString& fallback) const
     return fallback;
 }
 
+QString LogDatabase::adifStorageColumn(const QString& name)
+{
+    const Column* column = columnFor(name);
+    return column ? QLatin1String(column->column) : QString();
+}
+
+QPair<QString, QString> LogDatabase::adifQslStorage(const QString& name)
+{
+    if (name == QLatin1String("QSL_SENT_VIA"))
+        return {QStringLiteral("card"), QStringLiteral("via")};
+    for (const auto& field : kQslFields) {
+        if (*field.sent && name == QLatin1String(field.sent)) return {QLatin1String(field.service), QStringLiteral("sent")};
+        if (*field.sentDate && name == QLatin1String(field.sentDate)) return {QLatin1String(field.service), QStringLiteral("sent_date")};
+        if (*field.rcvd && name == QLatin1String(field.rcvd)) return {QLatin1String(field.service), QStringLiteral("rcvd")};
+        if (*field.rcvdDate && name == QLatin1String(field.rcvdDate)) return {QLatin1String(field.service), QStringLiteral("rcvd_date")};
+    }
+    return {};
+}
+
 void LogDatabase::setSetting(const QString& key, const QString& value)
+{
+    setSettingChecked(key, value);
+}
+
+bool LogDatabase::setSettingChecked(const QString& key, const QString& value)
 {
     QSqlQuery q(connection());
     q.prepare(QStringLiteral("INSERT INTO app_setting (key, value) VALUES (?, ?) "
                              "ON CONFLICT(key) DO UPDATE SET value = excluded.value"));
     q.addBindValue(key);
     q.addBindValue(value);
-    q.exec();
+    return q.exec();
 }
 
 bool LogDatabase::backupTo(const QString& filePath)

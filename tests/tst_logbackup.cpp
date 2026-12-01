@@ -47,6 +47,24 @@ class TestLogBackup : public QObject {
     QString m_backup;
 
 private slots:
+    void repairedExtraJournalSurvivesBackupAndRestore()
+    {
+        QTemporaryDir dir; QVERIFY(dir.isValid()); const QString sourcePath=dir.filePath("source.sqlite"), before=dir.filePath("before.sqlite"), after=dir.filePath("after.sqlite");
+        const QString beforeTarget=dir.filePath("before-target.sqlite"), afterTarget=dir.filePath("after-target.sqlite"), safety=dir.filePath("safety"); QVERIFY(QDir().mkpath(safety));
+        QString original,uuid; int revision=0;
+        { LogDatabase db; QVERIFY(db.open(sourcePath)); addQso(db,"K1ABC","20261001"); QSqlQuery q(db.connection());
+          QVERIFY(q.exec("UPDATE qso SET adif_extra=json_object('QSL_VIA','M0ABC','qsl_via','M0XYZ')")); QVERIFY(q.exec("SELECT uuid,revision,adif_extra FROM qso")); QVERIFY(q.next()); uuid=q.value(0).toString(); revision=q.value(1).toInt(); original=q.value(2).toString(); q.finish();
+          QVERIFY(db.backupTo(before)); QCOMPARE(db.resolveAmbiguousExtra(1,uuid,revision,original,{{"QSL_VIA","QSL_VIA"}}).status,InsertResult::Status::Inserted); QVERIFY(db.backupTo(after)); }
+        for (const auto& pair : {qMakePair(before,beforeTarget),qMakePair(after,afterTarget)}) {
+            LogDatabase target; QVERIFY(target.open(pair.second)); addQso(target,"K9OLD","20260101"); target.close();
+            const auto restored=logbackup::restore(pair.first,pair.second,safety); QVERIFY2(restored.ok,qPrintable(restored.error));
+            LogDatabase db; QVERIFY(db.open(pair.second)); QCOMPARE(db.qsoCount(),qint64(1)); QCOMPARE(db.meta(1)->uuid,uuid);
+            QSqlQuery q(db.connection()); QVERIFY(q.exec("SELECT adif_extra,revision FROM qso")); QVERIFY(q.next()); const QString current=q.value(0).toString(); const int currentRevision=q.value(1).toInt(); q.finish();
+            QVERIFY(q.exec("SELECT original_extra,resolved_extra FROM qso_extra_repair"));
+            if (pair.first==before) { QCOMPARE(current,original); QCOMPARE(currentRevision,revision); QVERIFY(!q.next()); }
+            else { QCOMPARE(currentRevision,revision+1); QVERIFY(q.next()); QCOMPARE(q.value(0).toString(),original); QCOMPARE(q.value(1).toString(),current); QVERIFY(!q.next()); }
+        }
+    }
     void initTestCase()
     {
         QVERIFY(m_dir.isValid());

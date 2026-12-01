@@ -111,6 +111,23 @@ class TestBulkResponsiveness : public QObject {
     }
 
 private slots:
+    void checkedExportPreservesExistingFile()
+    {
+        QTemporaryDir dir; QVERIFY(dir.isValid());
+        QFile marker(dir.filePath(".decodxlog-bulk-test")); QVERIFY(marker.open(QIODevice::WriteOnly)); marker.write("synthetic-test-only\n"); marker.close();
+        { LogDatabase db; QVERIFY(db.open(dir.filePath("log.sqlite")));
+          QVERIFY(db.insertQso({{"CALL","K1ABC"},{"QSO_DATE","20260101"},{"TIME_ON","1200"},{"BAND","20m"},{"MODE","CW"}},"fixture").id>0);
+          QSqlQuery q(db.connection()); QVERIFY(q.exec("UPDATE qso SET adif_extra=json_object('QSL_VIA','A','qsl_via','B')")); }
+        const QString path=dir.filePath("one.adi"); QFile file(path); QVERIFY(file.open(QIODevice::WriteOnly)); QCOMPARE(file.write("keep original"),qint64(13)); file.close();
+        QByteArray output; qint64 gap=0,elapsed=0; int rows=0;
+        QVERIFY2(runProbe(dir,"export",output,gap,elapsed,rows),output.constData());
+        QVERIFY2(output.contains("Ambiguous ADIF extra fields"),output.constData());
+        QVERIFY(file.open(QIODevice::ReadOnly)); QCOMPARE(file.readAll(),QByteArray("keep original")); file.close();
+        { LogDatabase db; QVERIFY(db.open(dir.filePath("log.sqlite"))); QSqlQuery q(db.connection()); QVERIFY(q.exec("UPDATE qso SET adif_extra=json_object('QSL_VIA','A')")); }
+        QVERIFY2(runProbe(dir,"export",output,gap,elapsed,rows),output.constData());
+        QVERIFY(file.open(QIODevice::ReadOnly)); const auto exported=adif::parse(file.readAll()); QCOMPARE(exported.records.size(),1); QCOMPARE(exported.records.first().value("CALL"),QString("K1ABC"));
+    }
+
     void inferredStateConfirmationIsReachable()
     {
         QTemporaryDir dir; QVERIFY(dir.isValid());

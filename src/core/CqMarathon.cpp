@@ -15,6 +15,16 @@
 
 namespace decolog::core::cqmarathon {
 
+namespace {
+bool rawMembersMatch(const QSqlDatabase& db,const QByteArray& raw,int parsedSize,QString* error)
+{
+    QSqlQuery members(db); members.prepare(QStringLiteral("SELECT count(*) FROM json_each(?)")); members.addBindValue(QString::fromUtf8(raw));
+    if (!members.exec() || !members.next()) { if (error) *error=members.lastError().isValid()?members.lastError().text():QStringLiteral("cannot read ADIF extra fields"); return false; }
+    if (members.value(0).toInt()!=parsedSize) { if (error) *error=QStringLiteral("ambiguous repeated ADIF fields"); return false; }
+    return true;
+}
+}
+
 ReviewAdif reviewAdif(const LogDatabase& database,int year,qint64 stationProfileId,const QString& expectedIdentity,const QByteArray& expectedFileIdentity)
 {
     ReviewAdif out;
@@ -27,27 +37,61 @@ ReviewAdif reviewAdif(const LogDatabase& database,int year,qint64 stationProfile
     if (!expectedIdentity.isEmpty() && database.identity()!=expectedIdentity) { db.rollback(); out.error=QStringLiteral("Log identity changed"); return out; }
     if (!database.stationProfile(stationProfileId)) { db.rollback(); out.error=QStringLiteral("Station profile unavailable"); return out; }
     QSqlQuery q(db); q.setForwardOnly(true);
-    q.prepare(QStringLiteral("SELECT id,qso_datetime_on,qso_datetime_off FROM qso WHERE deleted=0 AND station_profile_id=? ORDER BY id")); q.addBindValue(stationProfileId);
+    q.prepare(QStringLiteral("SELECT id,qso_datetime_on,qso_datetime_off,adif_extra FROM qso WHERE deleted=0 AND station_profile_id=? ORDER BY id")); q.addBindValue(stationProfileId);
     if (!q.exec()) { out.error=q.lastError().text(); db.rollback(); return out; }
     QList<qint64> ids; QList<QDateTime> starts,ends;
     while (q.next()) {
-        const auto timestamp=logtime::fromStoredQso(q.value(1).toString());
+        auto timestamp=logtime::fromStoredQso(q.value(1).toString());
+        const QString rawEnd=q.value(2).toString(); QDateTime end=logtime::fromStoredQso(rawEnd);
+        bool hasEnd=!rawEnd.isEmpty();
+        const QByteArray extra=q.value(3).toByteArray();
+        if (!extra.isEmpty()) {
+            QJsonParseError parseError; const auto document=QJsonDocument::fromJson(extra,&parseError);
+            if (parseError.error!=QJsonParseError::NoError || !document.isObject()) { q.finish(); db.rollback(); out.error=QStringLiteral("Invalid ADIF extra fields"); return out; }
+            if (!rawMembersMatch(db,extra,document.object().size(),&out.error)) { q.finish(); db.rollback(); return out; }
+            QJsonObject fields; const auto raw=document.object();
+            for (auto it=raw.constBegin();it!=raw.constEnd();++it) {
+                const QString key=it.key().toUpper();
+                if (fields.contains(key)) { q.finish(); db.rollback(); out.error=QStringLiteral("A QSO has ambiguous ADIF fields differing only by case"); return out; }
+                fields.insert(key,it.value());
+            }
+            for (const char* key : {"QSO_DATE","TIME_ON","QSO_DATE_OFF","TIME_OFF"}) {
+                const auto value=fields.value(QLatin1String(key));
+                if (!value.isUndefined() && !value.isString()) { q.finish(); db.rollback(); out.error=QStringLiteral("Invalid ADIF timestamp field type"); return out; }
+            }
+            const auto applyTime=[&fields](QDateTime original,const char* dateKey,const char* timeKey) {
+                QString date=original.isValid()?original.toUTC().toString(QStringLiteral("yyyyMMdd")):QString();
+                QString time=original.isValid()?original.toUTC().toString(QStringLiteral("HHmmss")):QString();
+                const auto dateValue=fields.value(QLatin1String(dateKey)),timeValue=fields.value(QLatin1String(timeKey));
+                if (!dateValue.isUndefined()) date=dateValue.toString();
+                if (!timeValue.isUndefined()) time=timeValue.toString();
+                return logtime::fromStoredQso(LogDatabase::isoFromAdif(date,time));
+            };
+            if (fields.contains(QStringLiteral("QSO_DATE")) || fields.contains(QStringLiteral("TIME_ON"))) timestamp=applyTime(timestamp,"QSO_DATE","TIME_ON");
+            if (fields.contains(QStringLiteral("QSO_DATE_OFF")) || fields.contains(QStringLiteral("TIME_OFF"))) {
+                hasEnd=true;
+                const bool implicitDate=rawEnd.isEmpty() && !fields.contains(QStringLiteral("QSO_DATE_OFF")) && fields.contains(QStringLiteral("TIME_OFF"));
+                end=applyTime(implicitDate ? timestamp : end,"QSO_DATE_OFF","TIME_OFF");
+                if (implicitDate && end.isValid() && timestamp.isValid() && end<timestamp) end=end.addDays(1);
+            }
+        }
         if (!timestamp.isValid()) { ++out.invalidTimestamp; continue; }
         if (timestamp.toUTC().date().year()==year) {
-            const QString rawEnd=q.value(2).toString(); QDateTime end;
-            if (!rawEnd.isEmpty()) {
-                end=logtime::fromStoredQso(rawEnd);
-                if (!end.isValid()) { q.finish(); db.rollback(); out.error=QStringLiteral("A selected QSO has an invalid end timestamp"); return out; }
-            }
+            if (hasEnd && !end.isValid()) { q.finish(); db.rollback(); out.error=QStringLiteral("A selected QSO has an invalid end timestamp"); return out; }
+            if (end.isValid() && end<timestamp) { q.finish(); db.rollback(); out.error=QStringLiteral("A selected QSO ends before it starts"); return out; }
             ids.append(q.value(0).toLongLong()); starts.append(timestamp.toUTC()); ends.append(end.isValid()?end.toUTC():QDateTime());
         }
     }
     if (q.lastError().isValid()) { out.error=q.lastError().text(); q.finish(); db.rollback(); return out; }
     q.finish();
     if (ids.isEmpty()) { db.rollback(); out.error=QStringLiteral("No QSO found for this profile and year"); return out; }
-    const QByteArray bytes=database.exportAdif(ids);
+    QString exportError;
+    const QByteArray bytes=database.exportAdifChecked(ids,false,{},&exportError);
+    if (!exportError.isEmpty() || bytes.isEmpty()) { db.rollback(); out.error=exportError.isEmpty() ? QStringLiteral("Could not export selected QSO") : exportError; return out; }
     auto parsed=adif::parse(bytes);
-    if (parsed.records.size()!=ids.size()) { db.rollback(); out.error=QStringLiteral("Could not export all selected QSO"); return out; }
+    if (parsed.invalidFieldLength || parsed.unterminatedTag || parsed.conflictingRecordFields || parsed.records.size()!=ids.size()) {
+        db.rollback(); out.error=QStringLiteral("Could not export all selected QSO"); return out;
+    }
     for (qsizetype i=0;i<parsed.records.size();++i) {
         auto& record=parsed.records[i];
         record.set(QStringLiteral("QSO_DATE"),starts[i].toString(QStringLiteral("yyyyMMdd"))); record.set(QStringLiteral("TIME_ON"),starts[i].toString(QStringLiteral("HHmmss")));
@@ -183,9 +227,23 @@ Result select(const QList<Entry>& entries, const Rules& rules)
                 result.exclusions << QStringLiteral("QSO %1: outside supported 2026 bands").arg(entry.qsoId); continue;
             }
             const QString prop=entry.propMode.trimmed().toUpper();
+            if (!entry.satName.trimmed().isEmpty() && prop!=QLatin1String("SAT")) {
+                result.exclusions << QStringLiteral("QSO %1: inconsistent satellite metadata; review propagation mode").arg(entry.qsoId);
+                continue;
+            }
             static const QSet<QString> assisted{QStringLiteral("RPT"),QStringLiteral("ECH"),QStringLiteral("IRL"),QStringLiteral("INTERNET"),QStringLiteral("SAT")};
             if (assisted.contains(prop)) {
                 result.exclusions << QStringLiteral("QSO %1: recorded propagation %2; relay or assisted path requires review").arg(entry.qsoId).arg(prop);
+                continue;
+            }
+            // ADIF 3.1.8 propagation values that do not themselves denote a
+            // satellite or relay. An unfamiliar value cannot establish that
+            // the path meets the edition's restrictions.
+            static const QSet<QString> direct{QStringLiteral("AS"),QStringLiteral("AUE"),QStringLiteral("AUR"),QStringLiteral("BS"),
+                QStringLiteral("EME"),QStringLiteral("ES"),QStringLiteral("F2"),QStringLiteral("FAI"),QStringLiteral("GWAVE"),
+                QStringLiteral("ION"),QStringLiteral("LOS"),QStringLiteral("MS"),QStringLiteral("RS"),QStringLiteral("TEP"),QStringLiteral("TR")};
+            if (!prop.isEmpty() && !direct.contains(prop)) {
+                result.exclusions << QStringLiteral("QSO %1: unrecognised propagation %2; review recorded path").arg(entry.qsoId).arg(prop.left(80));
                 continue;
             }
             const QString call=entry.call.trimmed().toUpper();
@@ -356,7 +414,45 @@ QList<Entry> loadEntries(const LogDatabase& db, QString* error)
             QJsonParseError parseError; const auto doc=QJsonDocument::fromJson(extra,&parseError);
             if (parseError.error!=QJsonParseError::NoError || !doc.isObject()) entry.invalidExtra=true;
             else {
-                const auto object=doc.object(); const auto grid=object.value(QStringLiteral("MY_GRIDSQUARE"));
+                QString rawError;
+                if (!rawMembersMatch(db.connection(),extra,doc.object().size(),&rawError)) {
+                    if (error) *error=QStringLiteral("QSO %1: %2").arg(entry.qsoId).arg(rawError); return {};
+                }
+                QJsonObject object; const auto raw=doc.object();
+                for (auto it=raw.constBegin();it!=raw.constEnd();++it) {
+                    const QString key=it.key().toUpper();
+                    if (object.contains(key)) { if (error) *error=QStringLiteral("QSO %1: ambiguous ADIF fields differing only by case").arg(entry.qsoId); return {}; }
+                    object.insert(key,it.value());
+                }
+                for (const char* name : {"PROP_MODE","SAT_NAME","CALL","BAND","MODE","DXCC","CQZ","FREQ","QSO_DATE","TIME_ON"}) {
+                    const auto value=object.value(QLatin1String(name));
+                    if (!value.isUndefined() && !value.isString()) {
+                        if (error) *error=QStringLiteral("QSO %1: invalid Marathon field type").arg(entry.qsoId);
+                        return {};
+                    }
+                }
+                const auto overrideString=[&object](const char* name,QString& target) {
+                    const auto value=object.value(QLatin1String(name)); if (!value.isUndefined()) target=value.toString();
+                };
+                overrideString("PROP_MODE",entry.propMode); overrideString("SAT_NAME",entry.satName);
+                overrideString("CALL",entry.call); overrideString("BAND",entry.band); overrideString("MODE",entry.mode);
+                for (const auto pair : {qMakePair("DXCC",&entry.dxcc),qMakePair("CQZ",&entry.cqZone)}) {
+                    const auto value=object.value(QLatin1String(pair.first));
+                    if (!value.isUndefined()) { bool ok=false; const int parsed=value.toString().toInt(&ok); *pair.second=ok ? parsed : 0; }
+                }
+                const auto frequency=object.value(QStringLiteral("FREQ"));
+                if (!frequency.isUndefined()) {
+                    bool ok=false; const double mhz=frequency.toString().toDouble(&ok);
+                    entry.invalidFrequency=!ok || !std::isfinite(mhz) || mhz<=0;
+                    entry.frequencyMhz=entry.invalidFrequency ? std::optional<double>{} : std::optional<double>{mhz};
+                }
+                if (object.contains(QStringLiteral("QSO_DATE")) || object.contains(QStringLiteral("TIME_ON"))) {
+                    QString date=entry.timestamp.isValid() ? entry.timestamp.toUTC().toString(QStringLiteral("yyyyMMdd")) : QString();
+                    QString time=entry.timestamp.isValid() ? entry.timestamp.toUTC().toString(QStringLiteral("HHmmss")) : QString();
+                    overrideString("QSO_DATE",date); overrideString("TIME_ON",time);
+                    entry.timestamp=logtime::fromStoredQso(LogDatabase::isoFromAdif(date,time));
+                }
+                const auto grid=object.value(QStringLiteral("MY_GRIDSQUARE"));
                 entry.region=object.value(QStringLiteral("REGION")).toString();
                 if (!grid.isUndefined() && !grid.isString()) entry.invalidExtra=true;
                 else entry.myGrid=grid.toString();

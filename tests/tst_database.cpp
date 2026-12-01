@@ -3,6 +3,7 @@
 #include "core/ContestNetInventory.h"
 #include "core/ContestNetReconcile.h"
 #include "core/Maidenhead.h"
+#include "core/LogTime.h"
 
 #include <QCoreApplication>
 #include <QDir>
@@ -12,6 +13,8 @@
 #include <QFile>
 #include <QNetworkAccessManager>
 #include <QNetworkRequest>
+#include <QProcess>
+#include <QProcessEnvironment>
 #include <QSqlDatabase>
 #include <QSqlError>
 #include <QUrl>
@@ -21,6 +24,7 @@
 #include <QJsonDocument>
 #include <QLockFile>
 #include <QSqlDriver>
+#include <QSemaphore>
 #include <QLibrary>
 #include <cstring>
 #include <QTemporaryDir>
@@ -28,6 +32,8 @@
 #include <QTest>
 #include <atomic>
 #include <thread>
+#include <memory>
+#include <vector>
 #include <limits>
 
 using namespace decolog::core;
@@ -37,7 +43,7 @@ namespace {
 // La versione dello schema, che sta in db/schema.sql. Sta qui una volta sola:
 // chi aggiunge una colonna cambia il file, l'ultimo passo di migrate() e questo
 // numero, e non va a caccia di tre QCOMPARE sparsi.
-constexpr int kSchemaVersion = 38;
+constexpr int kSchemaVersion = 48;
 
 // Confronto semantico: i numeri come numeri (14.074 == 14.074000), le ore a
 // quattro cifre come le stesse ore con i secondi a zero.
@@ -72,7 +78,1067 @@ QMap<QString, QString> fieldMap(const AdifRecord& r)
 class TestDatabase : public QObject {
     Q_OBJECT
 
+    static bool seedBandContest(LogDatabase& db)
+    {
+        QSqlQuery q(db.connection()); const QString state=QStringLiteral("{\"active\":true,\"kind\":\"contest\",\"contestId\":\"CQ-WPX-CW\",\"serialEnabled\":true}");
+        q.prepare("INSERT INTO activation_run(uuid,started_at,initial_json,last_json) VALUES('session','2026-01-01T00:00:00Z',?,?)");
+        q.addBindValue(state); q.addBindValue(state); return q.exec();
+    }
 private slots:
+    void contestSerialBandLookupIsExplicitAndFailsClosed()
+    {
+        LogDatabase db; QVERIFY(db.open(":memory:"));
+        AdifRecord row{{"CALL","K1AAA"},{"QSO_DATE","20260101"},{"TIME_ON","1200"},{"BAND","20m"},{"MODE","CW"},
+                       {"STX","001"},{"APP_DECOLOG_ACTIVATION_UUID","session"}};
+        const auto id=db.insertQso(row,"fixture",{},true,0,false).id; QVERIFY(id>0); QString error;
+        const auto global=db.contestSerialUsedInSession("session",1,&error); QVERIFY2(global.has_value(),qPrintable(error)); QVERIFY(*global);
+        const auto same=db.contestSerialUsedInSessionBand("session",1,"20M",&error); QVERIFY2(same.has_value(),qPrintable(error)); QVERIFY(*same);
+        const auto other=db.contestSerialUsedInSessionBand("session",1,"40m",&error); QVERIFY2(other.has_value(),qPrintable(error)); QVERIFY(!*other);
+        AdifRecord exchange=row; exchange.set("CALL","K1BBB"); exchange.set("BAND","40m"); exchange.remove("STX"); exchange.set("STX_STRING","002");
+        const auto second=db.insertQso(exchange,"fixture",{},true,0,false).id; QVERIFY(second>0);
+        const auto stringOnly=db.contestSerialUsedInSessionBand("session",2,"40m",&error); QVERIFY2(stringOnly.has_value(),qPrintable(error)); QVERIFY(*stringOnly);
+        exchange=*db.record(second); exchange.set("STX","3"); QCOMPARE(db.updateQso(second,exchange).status,InsertResult::Status::Inserted);
+        QVERIFY(!db.contestSerialUsedInSessionBand("session",2,"40m",&error).has_value()); QVERIFY(error.contains("disagree"));
+        QVERIFY(!db.contestSerialUsedInSessionBand("session",1,"bogus",&error).has_value()); QVERIFY(!error.isEmpty());
+        QSqlQuery q(db.connection()); QVERIFY(q.exec("UPDATE qso SET band='' WHERE id="+QString::number(id)));
+        QVERIFY(!db.contestSerialUsedInSessionBand("session",1,"40m",&error).has_value()); QVERIFY(error.contains("unknown band"));
+    }
+    void contestBandGrantAndQsoCommitAtomically()
+    {
+        LogDatabase db; QVERIFY(db.open(":memory:")); QVERIFY(seedBandContest(db));
+        const auto scope20=LogDatabase::contestSerialBandScope("event","20m"), scope40=LogDatabase::contestSerialBandScope("event","40m");
+        QVERIFY(!scope20.isEmpty() && !scope40.isEmpty() && scope20!=scope40);
+        QVERIFY(LogDatabase::contestSerialBandScope("bad:event","20m").isEmpty()); QVERIFY(LogDatabase::contestSerialBandScope("event","unknown").isEmpty());
+        for (const auto& scope : {scope20,scope40}) {
+            QVERIFY(db.beginContestSerialRequest(scope,"node","request","authority",1,"session","CQ-WPX-CW","event").ok);
+            QVERIFY(db.acceptContestSerialGrant(scope,"node","request","authority",1).ok);
+        }
+        AdifRecord a{{"CALL","K1AAA"},{"QSO_DATE","20260101"},{"TIME_ON","1200"},{"BAND","20m"},{"FREQ","14.025"},{"MODE","CW"},
+                     {"APP_DECOLOG_ACTIVATION_UUID","session"}};
+        auto b=a; b.set("CALL","K1BBB"); b.set("BAND","40m"); b.set("FREQ","7.025");
+        auto save=[&](const AdifRecord& row,const QString& scope,const QString& event) {
+            return db.insertQsoWithContestSerial(row,"fixture",scope,"node","request","authority",{},true,0,false,0,0,{},event);
+        };
+        QVERIFY(save(b,scope20,"event").status!=InsertResult::Status::Inserted); QCOMPARE(db.qsoCount(),qint64(0));
+        QCOMPARE(db.contestSerialRequest(scope20,"node","request").state,QString("granted"));
+        QSqlQuery failFirst(db.connection()); QVERIFY(failFirst.exec("CREATE TRIGGER deny_first_band BEFORE UPDATE ON contest_serial_request WHEN NEW.state='consumed' BEGIN SELECT RAISE(ABORT,'injected'); END"));
+        QVERIFY(save(a,scope20,"event").status!=InsertResult::Status::Inserted);
+        QSqlQuery eventCheck(db.connection()); QVERIFY(eventCheck.exec("SELECT value FROM app_setting WHERE key='contest.bandSerialEvent.session'")); QVERIFY(eventCheck.next()); QCOMPARE(eventCheck.value(0).toString(),QString("event")); eventCheck.finish();
+        QVERIFY(failFirst.exec("DROP TRIGGER deny_first_band"));
+        const auto firstSaved=save(a,scope20,"event"); QCOMPARE(firstSaved.status,InsertResult::Status::Inserted);
+        const auto otherEventScope=LogDatabase::contestSerialBandScope("other-event","40m");
+        QVERIFY(!db.beginContestSerialRequest(otherEventScope,"other-event-node","other-event-request","authority",1,"session","CQ-WPX-CW","other-event").ok);
+        QSqlQuery legacy(db.connection()); legacy.prepare("INSERT INTO contest_serial_request(scope,requester,request_id,authority,minimum,serial,state,created_at,updated_at) VALUES(?,'other-event-node','other-event-request','authority',1,1,'granted','2026','2026')");
+        legacy.addBindValue(otherEventScope); QVERIFY(legacy.exec());
+        legacy.prepare("INSERT INTO contest_serial_activation(scope,requester,request_id,activation_session) VALUES(?,'other-event-node','other-event-request','session')"); legacy.addBindValue(otherEventScope); QVERIFY(legacy.exec());
+        const auto otherEvent=db.insertQsoWithContestSerial(b,"fixture",otherEventScope,"other-event-node","other-event-request","authority",{},true,0,false,0,0,{},"other-event");
+        QVERIFY(otherEvent.status!=InsertResult::Status::Inserted);
+        QCOMPARE(db.contestSerialRequest(otherEventScope,"other-event-node","other-event-request").state,QString("granted"));
+        auto bad=b; bad.set("FREQ","14.025"); QVERIFY(save(bad,scope40,"event").status!=InsertResult::Status::Inserted);
+        QCOMPARE(db.contestSerialRequest(scope40,"node","request").state,QString("granted"));
+        QSqlQuery trigger(db.connection()); QVERIFY(trigger.exec("CREATE TRIGGER deny_band_grant BEFORE UPDATE ON contest_serial_request WHEN NEW.state='consumed' BEGIN SELECT RAISE(ABORT,'injected'); END"));
+        QVERIFY(save(b,scope40,"event").status!=InsertResult::Status::Inserted); QCOMPARE(db.qsoCount(),qint64(1));
+        QCOMPARE(db.contestSerialRequest(scope40,"node","request").state,QString("granted")); QVERIFY(trigger.exec("DROP TRIGGER deny_band_grant"));
+        QCOMPARE(save(b,scope40,"event").status,InsertResult::Status::Inserted); QCOMPARE(db.qsoCount(),qint64(2));
+        QCOMPARE(db.contestSerialRequest(scope40,"node","request").state,QString("consumed"));
+        QSqlQuery legacyEdit(db.connection()); legacyEdit.prepare("UPDATE qso SET adif_extra=json_set(adif_extra,'$.STX','2') WHERE id=?"); legacyEdit.addBindValue(firstSaved.id); QVERIFY(legacyEdit.exec());
+        QVERIFY(db.beginContestSerialRequest(scope20,"other","next","authority",2,"session","CQ-WPX-CW","event").ok);
+        QVERIFY(db.acceptContestSerialGrant(scope20,"other","next","authority",2).ok);
+        auto sameBand=a; sameBand.set("CALL","K1CCC");
+        const auto repeated=db.insertQsoWithContestSerial(sameBand,"fixture",scope20,"other","next","authority",{},true,0,false,0,0,{},"event");
+        QVERIFY(repeated.status!=InsertResult::Status::Inserted); QVERIFY(repeated.message.contains("already used"));
+        QCOMPARE(db.contestSerialRequest(scope20,"other","next").state,QString("granted")); QCOMPARE(db.qsoCount(),qint64(2));
+    }
+    void bandGrantQsoAllowsMetadataButRejectsSerialIdentityEdits()
+    {
+        LogDatabase db; QVERIFY(db.open(":memory:")); QVERIFY(seedBandContest(db));
+        const auto scope=LogDatabase::contestSerialBandScope("event","20m");
+        QVERIFY(db.beginContestSerialRequest(scope,"node","req","authority",1,"session","CQ-WPX-CW","event").ok);
+        QVERIFY(db.acceptContestSerialGrant(scope,"node","req","authority",1).ok);
+        AdifRecord row{{"CALL","K1AAA"},{"QSO_DATE","20260101"},{"TIME_ON","1200"},{"BAND","20m"},{"FREQ","14.025"},{"MODE","CW"},{"APP_DECOLOG_ACTIVATION_UUID","session"}};
+        const auto saved=db.insertQsoWithContestSerial(row,"fixture",scope,"node","req","authority",{},true,0,false,0,0,{},"event"); QCOMPARE(saved.status,InsertResult::Status::Inserted);
+        auto current=*db.record(saved.id); current.set("COMMENT","corrected"); QCOMPARE(db.updateQso(saved.id,current).status,InsertResult::Status::Inserted);
+        for (const auto& change : {qMakePair(QString("STX"),QString("2")),qMakePair(QString("BAND"),QString("40m")),qMakePair(QString("APP_DECOLOG_ACTIVATION_UUID"),QString("other")),qMakePair(QString("FREQ"),QString("7.025"))}) {
+            auto edited=*db.record(saved.id); edited.set(change.first,change.second);
+            QVERIFY2(db.updateQso(saved.id,edited).status!=InsertResult::Status::Inserted,qPrintable(change.first));
+        }
+        QCOMPARE(db.record(saved.id)->value("COMMENT"),QString("corrected")); QCOMPARE(db.contestSerialRequest(scope,"node","req").state,QString("consumed"));
+    }
+    void orphanedBandGrantRejectsIdentityEdit()
+    {
+        for (const bool removeAssociation : {false,true}) {
+            LogDatabase db; QVERIFY(db.open(":memory:")); QVERIFY(seedBandContest(db));
+            const auto scope=LogDatabase::contestSerialBandScope("event","20m");
+            QVERIFY(db.beginContestSerialRequest(scope,"node","req","authority",1,"session","CQ-WPX-CW","event").ok);
+            QVERIFY(db.acceptContestSerialGrant(scope,"node","req","authority",1).ok);
+            AdifRecord row{{"CALL","K1AAA"},{"QSO_DATE","20260101"},{"TIME_ON","1200"},{"BAND","20m"},{"MODE","CW"},{"APP_DECOLOG_ACTIVATION_UUID","session"}};
+            const auto saved=db.insertQsoWithContestSerial(row,"fixture",scope,"node","req","authority",{},true,0,false,0,0,{},"event"); QCOMPARE(saved.status,InsertResult::Status::Inserted);
+            QSqlQuery damage(db.connection()); QVERIFY(damage.exec(removeAssociation ? "DELETE FROM contest_serial_activation" : "DELETE FROM app_setting WHERE key='contest.bandSerialEvent.session'"));
+            auto changed=*db.record(saved.id); changed.set("STX","2"); QVERIFY(db.updateQso(saved.id,changed).status!=InsertResult::Status::Inserted);
+            QCOMPARE(db.record(saved.id)->value("STX"),QString("1"));
+            QVERIFY(!db.consumedBandSerialForQso(db.meta(saved.id)->uuid).value("error").toString().isEmpty());
+        }
+    }
+    void repairMissingConsumedBandAssociationIsGuarded()
+    {
+        QTemporaryDir dir; QVERIFY(dir.isValid()); const auto path=dir.filePath("repair.sqlite"); QString error;
+        LogDatabase db; QVERIFY(db.open(path)); QVERIFY(seedBandContest(db)); const auto scope=LogDatabase::contestSerialBandScope("event","20m");
+        QVERIFY(db.beginContestSerialRequest(scope,"node","req","authority",1,"session","CQ-WPX-CW","event").ok);
+        QVERIFY(db.acceptContestSerialGrant(scope,"node","req","authority",7).ok);
+        AdifRecord row{{"CALL","K1AAA"},{"QSO_DATE","20260101"},{"TIME_ON","1200"},{"BAND","20m"},{"MODE","CW"},{"APP_DECOLOG_ACTIVATION_UUID","session"}};
+        const auto saved=db.insertQsoWithContestSerial(row,"fixture",scope,"node","req","authority",{},true,0,false,0,0,{},"event"); QCOMPARE(saved.status,InsertResult::Status::Inserted);
+        const auto meta=*db.meta(saved.id); QVERIFY(db.reviewMissingConsumedBandAssociation(saved.id).isEmpty());
+        QSqlQuery q(db.connection()); QVERIFY(q.exec("DELETE FROM contest_serial_activation"));
+        const auto preview=db.reviewMissingConsumedBandAssociation(saved.id);
+        QCOMPARE(preview.value("id").toLongLong(),saved.id); QCOMPARE(preview.value("serial").toInt(),7);
+        QCOMPARE(preview.value("event").toString(),QString("event")); QCOMPARE(preview.value("authority").toString(),QString("authority"));
+        q.prepare("UPDATE qso SET freq=7.1 WHERE id=?"); q.addBindValue(saved.id); QVERIFY(q.exec());
+        QVERIFY(!db.repairConsumedBandAssociation(saved.id,meta.uuid,meta.revision,scope,"node","req","authority","session",&error));
+        QVERIFY(error.contains("does not match"));
+        q.prepare("UPDATE qso SET freq=NULL WHERE id=?"); q.addBindValue(saved.id); QVERIFY(q.exec());
+        QVERIFY(q.exec("DELETE FROM app_setting WHERE key='contest.bandSerialEvent.session'"));
+        QVERIFY(db.reviewMissingConsumedBandAssociation(saved.id).isEmpty());
+        QVERIFY(!db.repairConsumedBandAssociation(saved.id,meta.uuid,meta.revision,scope,"node","req","authority","session",&error));
+        q.prepare("INSERT INTO app_setting(key,value) VALUES('contest.bandSerialEvent.session','event')"); QVERIFY(q.exec());
+        QVERIFY(!db.repairConsumedBandAssociation(saved.id,meta.uuid,meta.revision+1,scope,"node","req","authority","session",&error));
+        QVERIFY(!db.repairConsumedBandAssociation(saved.id,meta.uuid,meta.revision,scope,"node","req","wrong","session",&error));
+        q.prepare("INSERT INTO qso(uuid,call,band,mode,qso_datetime_on,source,created_at,updated_at,adif_extra) SELECT 'duplicate-qso','K2BBB',band,mode,qso_datetime_on,source,created_at,updated_at,adif_extra FROM qso WHERE id=?"); q.addBindValue(saved.id); QVERIFY(q.exec());
+        QVERIFY(!db.repairConsumedBandAssociation(saved.id,meta.uuid,meta.revision,scope,"node","req","authority","session",&error));
+        QVERIFY(error.contains("already used")); QVERIFY(q.exec("UPDATE qso SET deleted=1 WHERE uuid='duplicate-qso'"));
+        QVERIFY(!db.repairConsumedBandAssociation(saved.id,meta.uuid,meta.revision,scope,"node","req","authority","session",&error));
+        QVERIFY(error.contains("already used")); QVERIFY(q.exec("DELETE FROM qso WHERE uuid='duplicate-qso'"));
+        q.prepare("INSERT INTO contest_serial_request(scope,requester,request_id,authority,minimum,serial,state,created_at,updated_at) VALUES(?,'other','duplicate','other-authority',1,7,'granted','2026','2026')"); q.addBindValue(scope); QVERIFY(q.exec());
+        QVERIFY(!db.repairConsumedBandAssociation(saved.id,meta.uuid,meta.revision,scope,"node","req","authority","session",&error));
+        QVERIFY(error.contains("ambiguous")); QVERIFY(q.exec("DELETE FROM contest_serial_request WHERE request_id='duplicate'"));
+        QVERIFY(q.exec("CREATE TRIGGER repair_fault BEFORE INSERT ON contest_serial_repair BEGIN SELECT RAISE(FAIL,'injected'); END"));
+        QVERIFY(!db.repairConsumedBandAssociation(saved.id,meta.uuid,meta.revision,scope,"node","req","authority","session",&error));
+        QVERIFY(q.exec("SELECT count(*) FROM contest_serial_activation")); QVERIFY(q.next()); QCOMPARE(q.value(0).toInt(),0); q.finish(); QVERIFY(q.exec("DROP TRIGGER repair_fault"));
+        QVERIFY2(db.repairConsumedBandAssociation(saved.id,meta.uuid,meta.revision,scope,"node","req","authority","session",&error),qPrintable(error));
+        QVERIFY(db.reviewMissingConsumedBandAssociation(saved.id).isEmpty());
+        QVERIFY(!db.repairConsumedBandAssociation(saved.id,meta.uuid,meta.revision,scope,"node","req","authority","session",&error));
+        QCOMPARE(db.consumedBandSerialForQso(meta.uuid).value("serial").toInt(),7);
+        auto edit=*db.record(saved.id); edit.set("COMMENT","checked"); QCOMPARE(db.updateQso(saved.id,edit).status,InsertResult::Status::Inserted);
+        edit=*db.record(saved.id); edit.set("STX","8"); QVERIFY(db.updateQso(saved.id,edit).status!=InsertResult::Status::Inserted);
+        db.close(); QVERIFY(db.open(path)); QCOMPARE(db.consumedBandSerialForQso(meta.uuid).value("serial").toInt(),7);
+        QSqlQuery history(db.connection()); QVERIFY(history.exec("SELECT count(*) FROM contest_serial_repair")); QVERIFY(history.next()); QCOMPARE(history.value(0).toInt(),1);
+    }
+    void missingConsumedBandRequestRejectsIdentityEdit()
+    {
+        LogDatabase db; QVERIFY(db.open(":memory:")); QVERIFY(seedBandContest(db));
+        const auto scope=LogDatabase::contestSerialBandScope("event","20m");
+        QVERIFY(db.beginContestSerialRequest(scope,"node","req","authority",1,"session","CQ-WPX-CW","event").ok);
+        QVERIFY(db.acceptContestSerialGrant(scope,"node","req","authority",1).ok);
+        AdifRecord row{{"CALL","K1AAA"},{"QSO_DATE","20260101"},{"TIME_ON","1200"},{"BAND","20m"},{"MODE","CW"},{"APP_DECOLOG_ACTIVATION_UUID","session"}};
+        const auto saved=db.insertQsoWithContestSerial(row,"fixture",scope,"node","req","authority",{},true,0,false,0,0,{},"event"); QCOMPARE(saved.status,InsertResult::Status::Inserted);
+        QSqlQuery damage(db.connection()); QVERIFY(damage.exec("DELETE FROM contest_serial_activation")); QVERIFY(damage.exec("DELETE FROM contest_serial_request"));
+        auto changed=*db.record(saved.id); changed.set("STX","2"); QVERIFY(db.updateQso(saved.id,changed).status!=InsertResult::Status::Inserted);
+        QCOMPARE(db.record(saved.id)->value("STX"),QString("1"));
+        QVERIFY(!db.consumedBandSerialForQso(db.meta(saved.id)->uuid).value("error").toString().isEmpty());
+    }
+    void bandGrantBulkEditAndHistoryRespectIdentity()
+    {
+        LogDatabase db; QVERIFY(db.open(":memory:")); QVERIFY(seedBandContest(db));
+        AdifRecord legacy{{"CALL","K1OLD"},{"QSO_DATE","20260101"},{"TIME_ON","1200"},{"BAND","20m"},{"MODE","CW"}};
+        const auto old=db.insertQso(legacy,"fixture",{},true,0,false); QCOMPARE(old.status,InsertResult::Status::Inserted);
+        const auto scope=LogDatabase::contestSerialBandScope("event","20m");
+        QVERIFY(db.beginContestSerialRequest(scope,"node","req","authority",1,"session","CQ-WPX-CW","event").ok);
+        QVERIFY(db.acceptContestSerialGrant(scope,"node","req","authority",1).ok);
+        auto bound=legacy; bound.set("CALL","K1NEW"); bound.set("APP_DECOLOG_ACTIVATION_UUID","session");
+        const auto saved=db.insertQsoWithContestSerial(bound,"fixture",scope,"node","req","authority",{},true,0,false,0,0,{},"event"); QCOMPARE(saved.status,InsertResult::Status::Inserted);
+        QVERIFY(db.consumedBandSerialForQso(db.meta(old.id)->uuid).isEmpty());
+        const auto grantInfo=db.consumedBandSerialForQso(db.meta(saved.id)->uuid);
+        QCOMPARE(grantInfo.value("event").toString(),QString("event")); QCOMPARE(grantInfo.value("band").toString(),QString("20m"));
+        QCOMPARE(grantInfo.value("serial").toInt(),1); QCOMPARE(grantInfo.value("authority").toString(),QString("authority"));
+        const auto comment=db.bulkEdit({old.id,saved.id},"COMMENT","checked",false); QCOMPARE(comment.changed,2); QCOMPARE(comment.failed,0);
+        const auto change=db.bulkEdit({old.id,saved.id},"BAND","40m",false); QCOMPARE(change.changed,1); QCOMPARE(change.failed,1);
+        QCOMPARE(db.record(old.id)->value("BAND"),QString("40m")); QCOMPARE(db.record(saved.id)->value("BAND"),QString("20m"));
+        const auto history=db.history(saved.id); QVERIFY(!history.isEmpty());
+        const auto good=history.first().id; QCOMPARE(db.restoreRevision(saved.id,good).status,InsertResult::Status::Inserted);
+        QSqlQuery q(db.connection()); q.prepare("SELECT snapshot FROM qso_history WHERE id=?"); q.addBindValue(good); QVERIFY(q.exec()); QVERIFY(q.next());
+        auto snapshot=QJsonDocument::fromJson(q.value(0).toByteArray()).object(); auto fields=snapshot.value("fields").toArray();
+        for (int i=0;i<fields.size();++i) { auto field=fields.at(i).toArray(); if (field.at(0).toString()=="BAND") { field[1]="40m"; fields[i]=field; } }
+        snapshot.insert("fields",fields); q.finish();
+        q.prepare("INSERT INTO qso_history(qso_uuid,revision,snapshot,reason,recorded_at) VALUES(?,999,?,'fixture','2026')");
+        q.addBindValue(db.meta(saved.id)->uuid); q.addBindValue(QString::fromUtf8(QJsonDocument(snapshot).toJson(QJsonDocument::Compact))); QVERIFY(q.exec());
+        const auto bad=q.lastInsertId().toLongLong(); QVERIFY(db.restoreRevision(saved.id,bad).status!=InsertResult::Status::Inserted);
+        QCOMPARE(db.record(saved.id)->value("BAND"),QString("20m")); QCOMPARE(db.contestSerialRequest(scope,"node","req").state,QString("consumed"));
+        QVERIFY(q.exec("ALTER TABLE contest_serial_request RENAME TO contest_serial_request_hidden"));
+        QVERIFY(!db.consumedBandSerialForQso(db.meta(saved.id)->uuid).value("error").toString().isEmpty());
+    }
+    void contestBandGrantRequiresActiveBoundContestSession()
+    {
+        LogDatabase db; QVERIFY(db.open(":memory:")); QSqlQuery q(db.connection());
+        const QString active=QStringLiteral("{\"active\":true,\"kind\":\"contest\",\"contestId\":\"CQ-WPX-CW\",\"serialEnabled\":true}");
+        q.prepare("INSERT INTO activation_run(uuid,started_at,initial_json,last_json) VALUES('session','2026-01-01T00:00:00Z',?,?)");
+        q.addBindValue(active); q.addBindValue(active); QVERIFY(q.exec());
+        const auto scope=LogDatabase::contestSerialBandScope("event","20m");
+        QVERIFY(db.beginContestSerialRequest(scope,"node","req","authority",1,"session","CQ-WPX-CW","event").ok);
+        QVERIFY(db.acceptContestSerialGrant(scope,"node","req","authority",1).ok);
+        AdifRecord row{{"CALL","K1AAA"},{"QSO_DATE","20260101"},{"TIME_ON","1200"},{"BAND","20m"},{"MODE","CW"},
+                       {"APP_DECOLOG_ACTIVATION_UUID","other"}};
+        auto save=[&] { return db.insertQsoWithContestSerial(row,"fixture",scope,"node","req","authority",{},true,0,false,0,0,{},"event"); };
+        QVERIFY(save().status!=InsertResult::Status::Inserted); QCOMPARE(db.contestSerialRequest(scope,"node","req").state,QString("granted"));
+        row.set("APP_DECOLOG_ACTIVATION_UUID","session"); QVERIFY(q.exec("UPDATE activation_run SET ended_at='2026-01-02T00:00:00Z' WHERE uuid='session'"));
+        QVERIFY(save().status!=InsertResult::Status::Inserted); QCOMPARE(db.qsoCount(),qint64(0));
+        QVERIFY(q.exec("UPDATE activation_run SET ended_at=NULL WHERE uuid='session'"));
+        for (const QString& altered : {QStringLiteral("{\"active\":true,\"kind\":\"contest\",\"contestId\":\"CQ-WW-CW\",\"serialEnabled\":true}"),
+                                      QStringLiteral("{\"active\":true,\"kind\":\"contest\",\"contestId\":\"CQ-WPX-CW\",\"serialEnabled\":false}")}) {
+            q.prepare("UPDATE activation_run SET last_json=? WHERE uuid='session'"); q.addBindValue(altered); QVERIFY(q.exec());
+            QVERIFY(save().status!=InsertResult::Status::Inserted); QCOMPARE(db.contestSerialRequest(scope,"node","req").state,QString("granted"));
+        }
+        q.prepare("UPDATE activation_run SET last_json=? WHERE uuid='session'"); q.addBindValue(active); QVERIFY(q.exec());
+        QSqlQuery unbound(db.connection()); unbound.prepare("INSERT INTO contest_serial_request(scope,requester,request_id,authority,minimum,serial,state,created_at,updated_at) VALUES(?,'unbound','other','authority',2,2,'granted','2026','2026')"); unbound.addBindValue(scope); QVERIFY(unbound.exec());
+        QVERIFY(db.insertQsoWithContestSerial(row,"fixture",scope,"unbound","other","authority",{},true,0,false,0,0,{},"event").status!=InsertResult::Status::Inserted);
+        QCOMPARE(db.contestSerialRequest(scope,"unbound","other").state,QString("granted"));
+        QCOMPARE(save().status,InsertResult::Status::Inserted); QCOMPARE(db.contestSerialRequest(scope,"node","req").state,QString("consumed"));
+    }
+    void bandScopedRequestsBindEventBeforeGrant()
+    {
+        QTemporaryDir dir; QVERIFY(dir.isValid()); const QString path=dir.filePath("log.sqlite"); LogDatabase db; QVERIFY(db.open(path)); QVERIFY(seedBandContest(db));
+        const auto band20=LogDatabase::contestSerialBandScope("event","20m"), band40=LogDatabase::contestSerialBandScope("event","40m");
+        { LogDatabase legacy; QVERIFY(legacy.open(":memory:")); QVERIFY(legacy.beginContestSerialRequest(band20,"node","legacy","authority",1).ok); }
+        QVERIFY(!db.beginContestSerialRequest(band20,"node","bad","authority",1,"session","CQ-WW-CW","event").ok);
+        QVERIFY(!db.beginContestSerialRequest(band20,"node","bad","authority",1,"session","CQ-WPX-CW","wrong-event").ok);
+        QSqlQuery check(db.connection()); QVERIFY(check.exec("SELECT COUNT(*) FROM app_setting WHERE key='contest.bandSerialEvent.session'")); QVERIFY(check.next()); QCOMPARE(check.value(0).toInt(),0); check.finish();
+        const auto first=db.beginContestSerialRequest(band20,"node","first","authority",1,"session","CQ-WPX-CW","event"); QVERIFY(first.ok);
+        QVERIFY(!db.beginContestSerialRequest(band20,"other","bypass","authority",1,"session","CQ-WPX-CW").ok);
+        QVERIFY(!db.beginContestSerialRequest("legacy-global","other","global-bypass","authority",1,"session","CQ-WPX-CW").ok);
+        QVERIFY(db.beginContestSerialRequest(band40,"node","second","authority",1,"session","CQ-WPX-CW","event").ok);
+        const auto other=LogDatabase::contestSerialBandScope("other","40m");
+        QVERIFY(!db.beginContestSerialRequest(other,"node","wrong","authority",1,"session","CQ-WPX-CW","other").ok);
+        db.close(); QVERIFY(db.open(path));
+        const auto replay=db.beginContestSerialRequest(band20,"node","first","authority",1,"session","CQ-WPX-CW","event"); QVERIFY(replay.ok && replay.replayed);
+        QVERIFY(!db.beginContestSerialRequest(other,"node","wrong","authority",1,"session","CQ-WPX-CW","other").ok);
+        QCOMPARE(db.contestSerialRequest(band20,"node","first").state,QString("pending"));
+        LogDatabase legacy; QVERIFY(legacy.open(":memory:")); QVERIFY(seedBandContest(legacy));
+        QVERIFY(legacy.beginContestSerialRequest("legacy-global","node","old","authority",1,"session","CQ-WPX-CW").ok);
+        const auto mixed=legacy.beginContestSerialRequest(band20,"node","new","authority",1,"session","CQ-WPX-CW","event");
+        QVERIFY(!mixed.ok); QVERIFY(mixed.error.contains("reconciliation"));
+        QCOMPARE(legacy.contestSerialRequest("legacy-global","node","old").state,QString("pending"));
+    }
+    void bandSerialReviewIndexesMigrateFromVersion40()
+    {
+        QTemporaryDir dir; QVERIFY(dir.isValid()); const auto path=dir.filePath("index.sqlite");
+        { LogDatabase db; QVERIFY(db.open(path)); QVERIFY(seedBandContest(db));
+          const auto scope=LogDatabase::contestSerialBandScope("event","20m"); QVERIFY(db.beginContestSerialRequest(scope,"node","req","authority",1,"session","CQ-WPX-CW","event").ok);
+          const auto granted=LogDatabase::contestSerialBandScope("event","40m"), consumed=LogDatabase::contestSerialBandScope("event","15m");
+          QVERIFY(db.beginContestSerialRequest(granted,"node","grant","authority",1,"session","CQ-WPX-CW","event").ok); QVERIFY(db.acceptContestSerialGrant(granted,"node","grant","authority",7).ok);
+          QVERIFY(db.beginContestSerialRequest(consumed,"node","used","authority",1,"session","CQ-WPX-CW","event").ok); QVERIFY(db.acceptContestSerialGrant(consumed,"node","used","authority",9).ok);
+          AdifRecord row{{"CALL","K1AAA"},{"QSO_DATE","20260101"},{"TIME_ON","1200"},{"BAND","15m"},{"MODE","CW"},{"APP_DECOLOG_ACTIVATION_UUID","session"}};
+          QCOMPARE(db.insertQsoWithContestSerial(row,"fixture",consumed,"node","used","authority",{},true,0,false,0,0,{},"event").status,InsertResult::Status::Inserted);
+          QSqlQuery q(db.connection()); QVERIFY(q.exec("DROP INDEX IF EXISTS idx_band_serial_activation_session")); QVERIFY(q.exec("DROP INDEX IF EXISTS idx_band_serial_use")); QVERIFY(q.exec("DELETE FROM schema_version WHERE version>=41")); }
+        { LogDatabase db; QVERIFY(db.open(path)); QCOMPARE(db.schemaVersion(),kSchemaVersion);
+          QCOMPARE(db.contestBandEventReview("session").value("requests").toList().size(),3); QCOMPARE(db.qsoCount(),qint64(1));
+          QCOMPARE(db.contestSerialRequest(LogDatabase::contestSerialBandScope("event","20m"),"node","req").state,QString("pending"));
+          QCOMPARE(db.contestSerialRequest(LogDatabase::contestSerialBandScope("event","40m"),"node","grant").state,QString("granted"));
+          const auto used=db.contestSerialRequest(LogDatabase::contestSerialBandScope("event","15m"),"node","used"); QCOMPARE(used.state,QString("consumed"));
+          QVERIFY(!used.useId.isEmpty()); QCOMPARE(db.consumedBandSerialForQso(used.useId).value("serial").toInt(),9);
+          QSqlQuery indices(db.connection()); QVERIFY(indices.exec("SELECT name FROM sqlite_master WHERE type='index' AND name LIKE 'idx_band_serial%'")); QStringList names; while(indices.next()) names << indices.value(0).toString(); QVERIFY2(names.contains("idx_band_serial_activation_session"),qPrintable(names.join(",")));
+          QVERIFY(indices.exec("WITH RECURSIVE n(i) AS (VALUES(1) UNION ALL SELECT i+1 FROM n WHERE i<3000) INSERT INTO contest_serial_request(scope,requester,request_id,authority,minimum,state,created_at,updated_at) SELECT 'scope','node-'||i,'req','authority',1,'pending','2026','2026' FROM n"));
+          QVERIFY(indices.exec("INSERT INTO contest_serial_activation(scope,requester,request_id,activation_session) SELECT scope,requester,request_id,'other-'||requester FROM contest_serial_request WHERE scope='scope'"));
+          QVERIFY(indices.exec("ANALYZE"));
+          QSqlQuery q(db.connection()); QVERIFY(q.exec("EXPLAIN QUERY PLAN SELECT scope,requester,request_id FROM contest_serial_activation WHERE activation_session='session'"));
+          QString plan; while(q.next()) plan+=q.value(3).toString(); QVERIFY2(plan.contains("idx_band_serial_activation_session"),qPrintable(plan));
+          QVERIFY(q.exec("EXPLAIN QUERY PLAN SELECT r.scope,r.requester,r.request_id,r.authority,r.minimum,r.serial,r.state,r.use_id FROM contest_serial_activation a JOIN contest_serial_request r ON r.scope=a.scope AND r.requester=a.requester AND r.request_id=a.request_id WHERE a.activation_session='session' ORDER BY a.scope,a.requester,a.request_id LIMIT 51 OFFSET 0"));
+          plan.clear(); while(q.next()) plan+=q.value(3).toString()+"; "; QVERIFY2(!plan.contains("TEMP B-TREE"),qPrintable(plan));
+          QVERIFY(q.exec("EXPLAIN QUERY PLAN SELECT scope FROM contest_serial_request WHERE use_id='uuid' AND state='consumed'")); plan.clear(); while(q.next()) plan+=q.value(3).toString(); QVERIFY2(plan.contains("idx_band_serial_use"),qPrintable(plan)); q.finish();
+          AdifRecord row{{"CALL","K1BBB"},{"QSO_DATE","20260101"},{"TIME_ON","1201"},{"BAND","40m"},{"MODE","CW"},{"APP_DECOLOG_ACTIVATION_UUID","session"}};
+          const auto scope=LogDatabase::contestSerialBandScope("event","40m"); QCOMPARE(db.insertQsoWithContestSerial(row,"fixture",scope,"node","grant","authority",{},true,0,false,0,0,{},"event").status,InsertResult::Status::Inserted);
+          QCOMPARE(db.contestSerialRequest(scope,"node","grant").state,QString("consumed")); }
+    }
+    void bandSerialIndexMigrationRollsBackOnFailure()
+    {
+        QTemporaryDir dir; QVERIFY(dir.isValid()); const auto path=dir.filePath("migration.sqlite");
+        { LogDatabase db; QVERIFY(db.open(path)); QVERIFY(seedBandContest(db));
+          const auto scope=LogDatabase::contestSerialBandScope("event","20m"); QVERIFY(db.beginContestSerialRequest(scope,"node","req","authority",1,"session","CQ-WPX-CW","event").ok);
+          QSqlQuery q(db.connection()); QVERIFY(q.exec("DROP INDEX idx_band_serial_activation_session")); QVERIFY(q.exec("DROP INDEX idx_band_serial_use"));
+          QVERIFY(q.exec("DELETE FROM schema_version WHERE version>=41")); QVERIFY(q.exec("CREATE TABLE idx_band_serial_use(blocker INTEGER)")); }
+        { LogDatabase db; QVERIFY(!db.open(path)); }
+        { LogDatabase raw; QVERIFY(raw.openExistingReadWrite(path)); QCOMPARE(raw.schemaVersion(),40);
+          QSqlQuery q(raw.connection()); QVERIFY(q.exec("SELECT count(*) FROM sqlite_master WHERE type='index' AND name='idx_band_serial_activation_session'")); QVERIFY(q.next()); QCOMPARE(q.value(0).toInt(),0); q.finish();
+          QCOMPARE(raw.contestBandEventReview("session").value("requests").toList().size(),1);
+          QVERIFY(q.exec("DROP TABLE idx_band_serial_use")); }
+        { LogDatabase db; QVERIFY(db.open(path)); QCOMPARE(db.schemaVersion(),kSchemaVersion); QCOMPARE(db.contestBandEventReview("session").value("requests").toList().size(),1); }
+    }
+    void bandEventReviewShowsPendingAndGrantedRequests()
+    {
+        QTemporaryDir dir; QVERIFY(dir.isValid()); const auto path=dir.filePath("review.sqlite"); LogDatabase db; QVERIFY(db.open(path)); QVERIFY(seedBandContest(db));
+        QVERIFY(db.contestBandEventReview("session").isEmpty());
+        const auto band20=LogDatabase::contestSerialBandScope("event","20m"), band40=LogDatabase::contestSerialBandScope("event","40m");
+        QVERIFY(db.beginContestSerialRequest(band20,"a","req-a","authority",1,"session","CQ-WPX-CW","event").ok);
+        QVERIFY(db.beginContestSerialRequest(band40,"b","req-b","authority",1,"session","CQ-WPX-CW","event").ok);
+        QVERIFY(db.acceptContestSerialGrant(band40,"b","req-b","authority",7).ok);
+        const auto review=db.contestBandEventReview("session"); QCOMPARE(review.value("event").toString(),QString("event"));
+        const auto requests=review.value("requests").toList(); QCOMPARE(requests.size(),2); QVERIFY(!review.value("hasMore").toBool());
+        QSet<QString> states; for (const auto& entry : requests) states.insert(entry.toMap().value("state").toString());
+        QCOMPARE(states,QSet<QString>({"pending","granted"}));
+        for (int i=0;i<49;++i) QVERIFY(db.beginContestSerialRequest(band20,QString("extra-%1").arg(i),"req","authority",1,"session","CQ-WPX-CW","event").ok);
+        const auto limited=db.contestBandEventReview("session"); QCOMPARE(limited.value("requests").toList().size(),50); QVERIFY(limited.value("hasMore").toBool());
+        const auto next=db.contestBandEventReview("session",50,"event"); QCOMPARE(next.value("requests").toList().size(),1); QVERIFY(!next.value("hasMore").toBool());
+        QVERIFY(!db.contestBandEventReview("session",50,"other").value("error").toString().isEmpty());
+        QVERIFY(!db.contestBandEventReview("session",-1).value("error").toString().isEmpty());
+        { QSqlQuery q(db.connection()); QVERIFY(q.exec("DELETE FROM app_setting WHERE key='contest.bandSerialEvent.session'"));
+          QVERIFY(!db.contestBandEventReview("session",50,"event").value("error").toString().isEmpty());
+          QVERIFY(q.exec("INSERT INTO app_setting(key,value) VALUES('contest.bandSerialEvent.session','event')")); }
+        db.close(); QVERIFY(db.open(path)); QCOMPARE(db.contestBandEventReview("session").value("requests").toList().size(),50);
+        { QSqlQuery broken(db.connection()); QVERIFY(broken.exec("PRAGMA foreign_keys=OFF")); QVERIFY(broken.exec("DELETE FROM contest_serial_request WHERE requester='a' AND request_id='req-a'"));
+          QVERIFY(!db.contestBandEventReview("session").value("error").toString().isEmpty()); QVERIFY(broken.exec("PRAGMA foreign_keys=ON")); }
+        QSqlQuery q(db.connection()); QVERIFY(q.exec("ALTER TABLE contest_serial_request RENAME TO request_hidden"));
+        QVERIFY(!db.contestBandEventReview("session").value("error").toString().isEmpty());
+    }
+    void bandEventCanChangeOnlyBeforeRequests()
+    {
+        QTemporaryDir dir; QVERIFY(dir.isValid()); LogDatabase db; QVERIFY(db.open(dir.filePath("log.sqlite"))); QVERIFY(seedBandContest(db)); QString error;
+        QVERIFY2(db.setContestBandEventBeforeRequests("session",{},"event-a",&error),qPrintable(error));
+        QVERIFY(!db.setContestBandEventBeforeRequests("session",{},"event-b",&error)); QVERIFY(error.contains("changed"));
+        QVERIFY2(db.setContestBandEventBeforeRequests("session","event-a","event-b",&error),qPrintable(error));
+        const QString scope=LogDatabase::contestSerialBandScope("event-b","20m");
+        QVERIFY(db.beginContestSerialRequest(scope,"node","request","authority",1,"session","CQ-WPX-CW","event-b").ok);
+        QVERIFY(!db.setContestBandEventBeforeRequests("session","event-b","event-c",&error)); QVERIFY(error.contains("reconciliation"));
+        QVERIFY2(db.setContestBandEventBeforeRequests("session","event-b","event-b",&error),qPrintable(error));
+        db.close(); QVERIFY(db.open(dir.filePath("log.sqlite")));
+        QVERIFY(!db.setContestBandEventBeforeRequests("session","event-b","event-c",&error)); QVERIFY(error.contains("reconciliation"));
+        QCOMPARE(db.contestSerialRequest(scope,"node","request").state,QString("pending"));
+        // A delayed response must remain attached to the original event, even
+        // after the operator attempted to change the session's event.
+        QVERIFY(db.acceptContestSerialGrant(scope,"node","request","authority",7).ok);
+        QCOMPARE(db.setting("contest.bandSerialEvent.session"),QString("event-b"));
+        QVERIFY(!db.setContestBandEventBeforeRequests("session","event-b","event-c",&error));
+        auto wrongEvent=LogDatabase::contestSerialBandScope("event-c","20m");
+        QVERIFY(!db.acceptContestSerialGrant(wrongEvent,"node","request","authority",7).ok);
+        QVERIFY(db.acceptContestSerialGrant(scope,"node","request","authority",7).replayed);
+        QVERIFY(!db.acceptContestSerialGrant(scope,"node","request","authority",8).ok);
+        QCOMPARE(db.contestSerialRequest(scope,"node","request").serial,7);
+        LogDatabase logged; QVERIFY(logged.open(":memory:")); QVERIFY(seedBandContest(logged));
+        AdifRecord row{{"CALL","K1AAA"},{"QSO_DATE","20260101"},{"TIME_ON","1200"},{"BAND","20m"},{"MODE","CW"},
+                       {"APP_DECOLOG_ACTIVATION_UUID","session"}};
+        QVERIFY(logged.insertQso(row,"fixture",{},true,0,false).id>0);
+        QVERIFY(!logged.setContestBandEventBeforeRequests("session",{},"event-a",&error)); QVERIFY(error.contains("QSOs"));
+        LogDatabase broken; QVERIFY(broken.open(":memory:")); QVERIFY(seedBandContest(broken));
+        QVERIFY2(broken.setContestBandEventBeforeRequests("session",{},"event-a",&error),qPrintable(error));
+        QSqlQuery damage(broken.connection()); QVERIFY(damage.exec("DROP TABLE contest_serial_activation"));
+        QVERIFY(!broken.setContestBandEventBeforeRequests("session","event-a","event-b",&error));
+        QVERIFY(!error.isEmpty()); QCOMPARE(broken.setting("contest.bandSerialEvent.session"),QString("event-a"));
+    }
+    void bandEventReviewPaginatesActiveAndRetiredRequests()
+    {
+        LogDatabase db; QVERIFY(db.open(":memory:")); QVERIFY(seedBandContest(db)); QString error;
+        QVERIFY(db.setContestBandEventBeforeRequests("session",{},"event",&error));
+        const auto scope=LogDatabase::contestSerialBandScope("event","20m");
+        QVERIFY(db.beginContestSerialRequest(scope,"node","active","authority",1,"session","CQ-WPX-CW","event").ok);
+        QSqlQuery q(db.connection()); QVERIFY(db.connection().transaction());
+        q.prepare("INSERT INTO contest_serial_retired(scope,requester,request_id,authority,minimum,activation_session,retired_at) VALUES(?,'node',?,'authority',1,'session','2026-01-01T00:00:00Z')");
+        for (int i=0;i<51;++i) { q.bindValue(0,scope); q.bindValue(1,QString("retired-%1").arg(i,3,10,QLatin1Char('0'))); QVERIFY(q.exec()); }
+        QVERIFY(db.connection().commit());
+        const auto first=db.contestBandEventReview("session"),second=db.contestBandEventReview("session",50,"event");
+        const auto a=first.value("requests").toList(),b=second.value("requests").toList();
+        QCOMPARE(a.size(),50); QVERIFY(first.value("hasMore").toBool()); QCOMPARE(b.size(),2); QVERIFY(!second.value("hasMore").toBool());
+        QSet<QString> ids; int active=0,retired=0; for (const auto& item : a+b) { const auto row=item.toMap(); ids.insert(row.value("requestId").toString());
+            if (row.value("state").toString()==QLatin1String("pending")) ++active; if (row.value("state").toString()==QLatin1String("retired")) ++retired; }
+        QCOMPARE(ids.size(),52); QCOMPARE(active,1); QCOMPARE(retired,51);
+    }
+    void missingSchemaDoesNotInitializeAnExistingDatabase()
+    {
+        QTemporaryDir dir; QVERIFY(dir.isValid()); const auto path=dir.filePath("existing.sqlite");
+        { auto db=QSqlDatabase::addDatabase("QSQLITE","foreign-fixture"); db.setDatabaseName(path); QVERIFY(db.open());
+          QSqlQuery q(db); QVERIFY(q.exec("CREATE TABLE original_data(value TEXT)")); QVERIFY(q.exec("INSERT INTO original_data VALUES('preserve')")); db.close(); }
+        QSqlDatabase::removeDatabase("foreign-fixture");
+        QFile source(path); QVERIFY(source.open(QIODevice::ReadOnly)); const QByteArray before=source.readAll(); source.close();
+        LogDatabase db; QVERIFY(!db.open(path)); QVERIFY2(db.lastError().contains("schema",Qt::CaseInsensitive),qPrintable(db.lastError()));
+        QVERIFY(source.open(QIODevice::ReadOnly)); QCOMPARE(source.readAll(),before); source.close();
+        QVERIFY(db.openReadOnly(path)); QSqlQuery check(db.connection()); QVERIFY(check.exec("SELECT value FROM original_data")); QVERIFY(check.next()); QCOMPARE(check.value(0).toString(),QString("preserve"));
+        QVERIFY(check.exec("SELECT count(*) FROM sqlite_master WHERE type='table' AND name='schema_version'")); QVERIFY(check.next()); QCOMPARE(check.value(0).toInt(),0);
+    }
+    void incompleteSchemaCannotOpenAsLog()
+    {
+        QTemporaryDir dir; QVERIFY(dir.isValid()); const auto path=dir.filePath("incomplete.sqlite");
+        { auto db=QSqlDatabase::addDatabase("QSQLITE","incomplete-fixture"); db.setDatabaseName(path); QVERIFY(db.open());
+          QSqlQuery q(db); QVERIFY(q.exec("CREATE TABLE schema_version(version INTEGER NOT NULL)"));
+          QVERIFY(q.exec(QStringLiteral("INSERT INTO schema_version VALUES(%1)").arg(kSchemaVersion))); db.close(); }
+        QSqlDatabase::removeDatabase("incomplete-fixture"); QFile file(path); QVERIFY(file.open(QIODevice::ReadOnly)); const auto before=file.readAll(); file.close();
+        LogDatabase db; QVERIFY(!db.open(path)); QVERIFY2(db.lastError().contains("incomplete",Qt::CaseInsensitive),qPrintable(db.lastError()));
+        LogDatabase worker; QVERIFY(!worker.openExistingReadWrite(path)); QVERIFY2(worker.lastError().contains("incomplete",Qt::CaseInsensitive),qPrintable(worker.lastError()));
+        QVERIFY(file.open(QIODevice::ReadOnly)); QCOMPARE(file.readAll(),before);
+    }
+    void missingCoreColumnsCannotOpenAsLog()
+    {
+        QTemporaryDir dir; QVERIFY(dir.isValid()); const auto path=dir.filePath("missing-columns.sqlite");
+        { auto db=QSqlDatabase::addDatabase("QSQLITE","columns-fixture"); db.setDatabaseName(path); QVERIFY(db.open()); QSqlQuery q(db);
+          QVERIFY(q.exec("CREATE TABLE schema_version(version INTEGER NOT NULL)")); QVERIFY(q.exec(QStringLiteral("INSERT INTO schema_version VALUES(%1)").arg(kSchemaVersion)));
+          QVERIFY(q.exec("CREATE TABLE qso(id INTEGER PRIMARY KEY)")); QVERIFY(q.exec("CREATE TABLE qsl_status(qso_id INTEGER,service TEXT,sent TEXT,rcvd TEXT)")); db.close(); }
+        QSqlDatabase::removeDatabase("columns-fixture"); QFile file(path); QVERIFY(file.open(QIODevice::ReadOnly)); const auto before=file.readAll(); file.close();
+        LogDatabase db; QVERIFY(!db.open(path)); QVERIFY2(db.lastError().contains("incomplete",Qt::CaseInsensitive),qPrintable(db.lastError()));
+        LogDatabase worker; QVERIFY(!worker.openExistingReadWrite(path)); QVERIFY2(worker.lastError().contains("incomplete",Qt::CaseInsensitive),qPrintable(worker.lastError()));
+        QVERIFY(file.open(QIODevice::ReadOnly)); QCOMPARE(file.readAll(),before);
+    }
+    void malformedSchemaCannotOpenForWriting()
+    {
+        QTemporaryDir dir; QVERIFY(dir.isValid());
+        for (const QString value : {QStringLiteral("'invalid'"),QStringLiteral("2147483648")}) {
+            const auto path=dir.filePath(value.startsWith(QLatin1Char('\''))?"bad.sqlite":"huge.sqlite");
+            { LogDatabase db; QVERIFY(db.open(path)); QSqlQuery q(db.connection()); QVERIFY(q.exec("DELETE FROM schema_version"));
+              QVERIFY(q.exec(QStringLiteral("INSERT INTO schema_version(version) VALUES(%1)").arg(value))); }
+            const QString expected=value.startsWith(QLatin1Char('\''))?QStringLiteral("invalid"):QStringLiteral("newer");
+            LogDatabase normal; QVERIFY(!normal.open(path)); QVERIFY2(normal.lastError().contains(expected,Qt::CaseInsensitive),qPrintable(normal.lastError()));
+            LogDatabase worker; QVERIFY(!worker.openExistingReadWrite(path)); QVERIFY2(worker.lastError().contains(expected,Qt::CaseInsensitive),qPrintable(worker.lastError()));
+        }
+    }
+    void futureSchemaCannotOpenForWriting()
+    {
+        QTemporaryDir dir; QVERIFY(dir.isValid()); const auto path=dir.filePath("future.sqlite");
+        { LogDatabase db; QVERIFY(db.open(path));
+          QVERIFY(db.insertQso({{"CALL","K1AAA"},{"QSO_DATE","20260101"},{"TIME_ON","1200"},{"BAND","20m"},{"MODE","CW"}},"fixture").id>0);
+          QSqlQuery q(db.connection()); QVERIFY(q.exec(QStringLiteral("INSERT INTO schema_version(version) VALUES(%1)").arg(kSchemaVersion+1))); }
+        LogDatabase normal; QVERIFY(!normal.open(path)); QVERIFY(normal.lastError().contains("newer",Qt::CaseInsensitive));
+        LogDatabase worker; QVERIFY(!worker.openExistingReadWrite(path)); QVERIFY(worker.lastError().contains("newer",Qt::CaseInsensitive));
+        LogDatabase read; QVERIFY(read.openReadOnly(path)); QCOMPARE(read.schemaVersion(),kSchemaVersion+1); QCOMPARE(read.qsoCount(),qint64(1));
+    }
+    void retirementSchemaMigrationPreservesPendingRequest()
+    {
+        QTemporaryDir dir; QVERIFY(dir.isValid()); const auto path=dir.filePath("old.sqlite");
+        const auto scope=LogDatabase::contestSerialBandScope("event","20m");
+        { LogDatabase db; QVERIFY(db.open(path)); QVERIFY(seedBandContest(db)); QString error;
+          QVERIFY(db.setContestBandEventBeforeRequests("session",{},"event",&error));
+          QVERIFY(db.beginContestSerialRequest(scope,"node","req","authority",1,"session","CQ-WPX-CW","event").ok);
+          QSqlQuery q(db.connection()); QVERIFY(q.exec("DROP TABLE contest_serial_retired")); QVERIFY(q.exec("DELETE FROM schema_version WHERE version>=42")); }
+        LogDatabase upgraded; QVERIFY(upgraded.open(path)); QCOMPARE(upgraded.schemaVersion(),kSchemaVersion);
+        QCOMPARE(upgraded.contestSerialRequest(scope,"node","req").state,QString("pending")); QString error;
+        QVERIFY2(upgraded.retirePendingBandSerialRequest("session",scope,"node","req","authority",&error),qPrintable(error));
+    }
+    void retiredPendingBandRequestRejectsLateGrantAndIdentityReuse()
+    {
+        QTemporaryDir dir; QVERIFY(dir.isValid()); const QString path=dir.filePath("retired.sqlite"); QString error;
+        LogDatabase db; QVERIFY(db.open(path)); QVERIFY(seedBandContest(db));
+        QVERIFY2(db.setContestBandEventBeforeRequests("session",{},"event",&error),qPrintable(error));
+        const auto scope=LogDatabase::contestSerialBandScope("event","20m");
+        QVERIFY(db.beginContestSerialRequest(scope,"node","req","authority",1,"session","CQ-WPX-CW","event").ok);
+        QVERIFY(!db.retirePendingBandSerialRequest("session",scope,"node","req","other",&error));
+        QCOMPARE(db.contestSerialRequest(scope,"node","req").state,QString("pending"));
+        { QSqlQuery fault(db.connection()); QVERIFY(fault.exec("CREATE TRIGGER retirement_fault BEFORE DELETE ON contest_serial_request BEGIN SELECT RAISE(FAIL,'injected'); END"));
+          QVERIFY(!db.retirePendingBandSerialRequest("session",scope,"node","req","authority",&error));
+          QCOMPARE(db.contestSerialRequest(scope,"node","req").state,QString("pending"));
+          QVERIFY(fault.exec("SELECT count(*) FROM contest_serial_retired")); QVERIFY(fault.next()); QCOMPARE(fault.value(0).toInt(),0); fault.finish();
+          QVERIFY(fault.exec("DROP TRIGGER retirement_fault")); }
+        QVERIFY2(db.retirePendingBandSerialRequest("session",scope,"node","req","authority",&error),qPrintable(error));
+        const auto history=db.contestBandEventReview("session").value("requests").toList(); QCOMPARE(history.size(),1);
+        QCOMPARE(history.first().toMap().value("state").toString(),QString("retired"));
+        QVERIFY(!history.first().toMap().value("retiredAt").toString().isEmpty());
+        QVERIFY(!db.acceptContestSerialGrant(scope,"node","req","authority",1).ok);
+        QVERIFY(!db.beginContestSerialRequest(scope,"node","req","authority",1,"session","CQ-WPX-CW","event").ok);
+        db.close(); QVERIFY(db.open(path));
+        QVERIFY(!db.acceptContestSerialGrant(scope,"node","req","authority",1).ok);
+        QVERIFY(!db.beginContestSerialRequest(scope,"node","req","authority",1,"session","CQ-WPX-CW","event").ok);
+        QVERIFY2(db.setContestBandEventBeforeRequests("session","event","next",&error),qPrintable(error));
+        QCOMPARE(db.contestBandEventReview("session").value("requests").toList().first().toMap().value("scope").toString(),scope);
+        const auto next=LogDatabase::contestSerialBandScope("next","20m");
+        QVERIFY(db.beginContestSerialRequest(next,"node","req-next","authority",1,"session","CQ-WPX-CW","next").ok);
+        QVERIFY(db.acceptContestSerialGrant(next,"node","req-next","authority",1).ok);
+        QVERIFY(!db.retirePendingBandSerialRequest("session",next,"node","req-next","authority",&error));
+        QCOMPARE(db.contestSerialRequest(next,"node","req-next").state,QString("granted"));
+        QVERIFY(!db.retireReviewedBandSerialRequest("session",next,"node","req-next","authority","granted",2,&error));
+        QVERIFY2(db.retireReviewedBandSerialRequest("session",next,"node","req-next","authority","granted",1,&error),qPrintable(error));
+        QVERIFY(!db.acceptContestSerialGrant(next,"node","req-next","authority",1).ok);
+        const auto rows=db.contestBandEventReview("session").value("requests").toList(); QCOMPARE(rows.size(),2);
+        bool grantedHistory=false; for (const auto& entry:rows) { const auto row=entry.toMap();
+            if (row.value("requestId").toString()==QLatin1String("req-next")) { grantedHistory=true; QCOMPARE(row.value("serial").toInt(),1); QCOMPARE(row.value("originalState").toString(),QString("granted")); } }
+        QVERIFY(grantedHistory);
+        QVERIFY(db.beginContestSerialRequest(next,"node","reused","authority",1,"session","CQ-WPX-CW","next").ok);
+        QVERIFY(!db.acceptContestSerialGrant(next,"node","reused","authority",1).ok);
+        QCOMPARE(db.contestSerialRequest(next,"node","reused").state,QString("pending"));
+        const auto otherBand=LogDatabase::contestSerialBandScope("next","40m");
+        QVERIFY(db.beginContestSerialRequest(otherBand,"other-node","other-band","authority",1,"session","CQ-WPX-CW","next").ok);
+        QVERIFY(db.acceptContestSerialGrant(otherBand,"other-node","other-band","authority",1).ok);
+        QVERIFY2(db.retirePendingBandSerialRequest("session",next,"node","reused","authority",&error),qPrintable(error));
+        QVERIFY(db.beginContestSerialRequest(next,"node","consumed","authority",2,"session","CQ-WPX-CW","next").ok);
+        QVERIFY(db.acceptContestSerialGrant(next,"node","consumed","authority",2).ok); QVERIFY(db.consumeContestSerialGrant(next,"node","consumed","qso-id").ok);
+        QVERIFY(!db.retireReviewedBandSerialRequest("session",next,"node","consumed","authority","granted",2,&error));
+        QCOMPARE(db.contestSerialRequest(next,"node","consumed").state,QString("consumed"));
+        QSqlQuery q(db.connection()); QVERIFY(q.exec("SELECT count(*) FROM contest_serial_retired")); QVERIFY(q.next()); QCOMPARE(q.value(0).toInt(),3);
+    }
+    void blockReasonMigrationPreservesPausedRequest()
+    {
+        QTemporaryDir dir; QVERIFY(dir.isValid()); const auto path=dir.filePath("block-v46.sqlite"); const auto scope=LogDatabase::contestSerialBandScope("event","20m");
+        { LogDatabase db; QVERIFY(db.open(path)); QVERIFY(seedBandContest(db)); QString error;
+          QVERIFY(db.setContestBandEventBeforeRequests("session",{},"event",&error));
+          QVERIFY(db.beginContestSerialRequest(scope,"node","req","authority",1,"session","CQ-WPX-CW","event").ok);
+          QSqlQuery q(db.connection()); q.prepare("INSERT INTO contest_serial_block(scope,requester,request_id,serial,blocked_at) VALUES(?,'node','req',7,'2026')"); q.addBindValue(scope); QVERIFY(q.exec());
+          QVERIFY(q.exec("ALTER TABLE contest_serial_block DROP COLUMN reason")); QVERIFY(q.exec("DELETE FROM schema_version WHERE version>=47")); }
+        LogDatabase upgraded; QVERIFY(upgraded.open(path)); QCOMPARE(upgraded.schemaVersion(),kSchemaVersion);
+        const auto request=upgraded.activeContestSerialRequest(scope,"node"); QVERIFY(request.ok && request.blocked); QCOMPARE(request.blockReason,QString("retired"));
+    }
+    void bandGrantsRejectCrossAuthorityCollisions()
+    {
+        LogDatabase db; QVERIFY(db.open(":memory:")); QVERIFY(seedBandContest(db)); QString error;
+        QVERIFY(db.setContestBandEventBeforeRequests("session",{},"event",&error));
+        const auto band20=LogDatabase::contestSerialBandScope("event","20m"),band40=LogDatabase::contestSerialBandScope("event","40m");
+        QVERIFY(db.beginContestSerialRequest(band20,"a","one","authority-a",1,"session","CQ-WPX-CW","event").ok);
+        QVERIFY(db.beginContestSerialRequest(band20,"b","two","authority-b",1,"session","CQ-WPX-CW","event").ok);
+        QVERIFY(db.acceptContestSerialGrant(band20,"a","one","authority-a",7).ok);
+        QVERIFY(!db.acceptContestSerialGrant(band20,"b","two","authority-b",7).ok);
+        QCOMPARE(db.contestSerialRequest(band20,"b","two").state,QString("pending"));
+        const auto blocked=db.activeContestSerialRequest(band20,"b"); QVERIFY(blocked.blocked); QCOMPARE(blocked.blockReason,QString("assigned"));
+        QVERIFY(db.acceptContestSerialGrant(band20,"b","two","authority-b",8).ok);
+        QVERIFY(!db.activeContestSerialRequest(band20,"b").blocked);
+        QVERIFY(db.acceptContestSerialGrant(band20,"a","one","authority-a",7).replayed);
+        QVERIFY(db.beginContestSerialRequest(band40,"c","other-band","authority-b",1,"session","CQ-WPX-CW","event").ok);
+        QVERIFY(db.acceptContestSerialGrant(band40,"c","other-band","authority-b",7).ok);
+        QVERIFY(db.retireReviewedBandSerialRequest("session",band20,"a","one","authority-a","granted",7,&error));
+        QVERIFY(db.beginContestSerialRequest(band20,"c","three","authority-b",1,"session","CQ-WPX-CW","event").ok);
+        QVERIFY(!db.acceptContestSerialGrant(band20,"c","three","authority-b",7).ok);
+        QCOMPARE(db.activeContestSerialRequest(band20,"c").blockReason,QString("retired"));
+        QVERIFY(db.acceptContestSerialGrant(band20,"c","three","authority-b",9).ok);
+    }
+    void crossAuthorityGrantsSerializeAcrossConnections()
+    {
+        for (int attempt=0;attempt<5;++attempt) {
+            QTemporaryDir dir; QVERIFY(dir.isValid()); const auto path=dir.filePath("authority-race.sqlite");
+            const auto scope=LogDatabase::contestSerialBandScope("event","20m");
+            { LogDatabase db; QVERIFY(db.open(path)); QVERIFY(seedBandContest(db)); QString error;
+              QVERIFY(db.setContestBandEventBeforeRequests("session",{},"event",&error));
+              QVERIFY(db.beginContestSerialRequest(scope,"a","one","authority-a",1,"session","CQ-WPX-CW","event").ok);
+              QVERIFY(db.beginContestSerialRequest(scope,"b","two","authority-b",1,"session","CQ-WPX-CW","event").ok); }
+            QSemaphore ready,start; bool opened[2]={false,false},accepted[2]={false,false};
+            auto grant=[&](int i) { LogDatabase db; opened[i]=db.openExistingReadWrite(path); ready.release(); start.acquire();
+                if (opened[i]) accepted[i]=db.acceptContestSerialGrant(scope,i?"b":"a",i?"two":"one",i?"authority-b":"authority-a",7).ok; };
+            std::thread a(grant,0),b(grant,1); ready.acquire(2); start.release(2); a.join(); b.join();
+            QVERIFY(opened[0] && opened[1]); QVERIFY(accepted[0]!=accepted[1]);
+            LogDatabase db; QVERIFY(db.openExistingReadWrite(path)); const auto rejected=db.activeContestSerialRequest(scope,accepted[0]?"b":"a");
+            QVERIFY(rejected.ok && rejected.blocked); QCOMPARE(rejected.blockReason,QString("assigned"));
+        }
+    }
+    void retirementAndLateGrantSerializeAcrossConnections()
+    {
+        for (int attempt=0;attempt<5;++attempt) {
+            QTemporaryDir dir; QVERIFY(dir.isValid()); const auto path=dir.filePath("race.sqlite");
+            const auto scope=LogDatabase::contestSerialBandScope("event","20m");
+            { LogDatabase db; QVERIFY(db.open(path)); QVERIFY(seedBandContest(db)); QString error;
+              QVERIFY(db.setContestBandEventBeforeRequests("session",{},"event",&error));
+              QVERIFY(db.beginContestSerialRequest(scope,"node","req","authority",1,"session","CQ-WPX-CW","event").ok); }
+            QSemaphore ready,start; bool opened[2]={false,false},retired=false,granted=false; QString error;
+            std::thread a([&] { LogDatabase db; opened[0]=db.openExistingReadWrite(path); ready.release(); start.acquire();
+                if (opened[0]) retired=db.retirePendingBandSerialRequest("session",scope,"node","req","authority",&error); });
+            std::thread b([&] { LogDatabase db; opened[1]=db.openExistingReadWrite(path); ready.release(); start.acquire();
+                if (opened[1]) granted=db.acceptContestSerialGrant(scope,"node","req","authority",7).ok; });
+            ready.acquire(2); start.release(2); a.join(); b.join(); QVERIFY(opened[0] && opened[1]); QVERIFY(retired!=granted);
+            LogDatabase db; QVERIFY(db.openExistingReadWrite(path)); const auto request=db.contestSerialRequest(scope,"node","req");
+            QCOMPARE(request.ok,granted); if (granted) QCOMPARE(request.state,QString("granted"));
+            else QVERIFY(!db.acceptContestSerialGrant(scope,"node","req","authority",7).ok);
+        }
+    }
+    void retirementAndGrantedQsoSerializeAcrossConnections()
+    {
+        for (int attempt=0;attempt<5;++attempt) {
+            QTemporaryDir dir; QVERIFY(dir.isValid()); const auto path=dir.filePath("grant-race.sqlite");
+            const auto scope=LogDatabase::contestSerialBandScope("event","20m");
+            { LogDatabase db; QVERIFY(db.open(path)); QVERIFY(seedBandContest(db)); QString error;
+              QVERIFY(db.setContestBandEventBeforeRequests("session",{},"event",&error));
+              QVERIFY(db.beginContestSerialRequest(scope,"node","req","authority",1,"session","CQ-WPX-CW","event").ok);
+              QVERIFY(db.acceptContestSerialGrant(scope,"node","req","authority",7).ok); }
+            QSemaphore ready,start; bool opened[2]={false,false},retired=false,inserted=false; QString error;
+            std::thread a([&] { LogDatabase db; opened[0]=db.openExistingReadWrite(path); ready.release(); start.acquire();
+                if (opened[0]) retired=db.retireReviewedBandSerialRequest("session",scope,"node","req","authority","granted",7,&error); });
+            std::thread b([&] { LogDatabase db; opened[1]=db.openExistingReadWrite(path); ready.release(); start.acquire();
+                if (opened[1]) { AdifRecord row{{"CALL","K1AAA"},{"QSO_DATE","20260101"},{"TIME_ON","1200"},{"BAND","20m"},{"MODE","CW"},{"APP_DECOLOG_ACTIVATION_UUID","session"}};
+                    inserted=db.insertQsoWithContestSerial(row,"fixture",scope,"node","req","authority",{},true,0,false,0,0,{},"event").status==InsertResult::Status::Inserted; } });
+            ready.acquire(2); start.release(2); a.join(); b.join(); QVERIFY(opened[0] && opened[1]); QVERIFY(retired!=inserted);
+            LogDatabase db; QVERIFY(db.openExistingReadWrite(path)); QCOMPARE(db.qsoCount(),qint64(inserted?1:0));
+            if (inserted) QCOMPARE(db.contestSerialRequest(scope,"node","req").state,QString("consumed"));
+            else QVERIFY(!db.contestSerialRequest(scope,"node","req").ok);
+        }
+    }
+    void bandModeRejectsGlobalSerialInsertion()
+    {
+        for (const bool bandMode : {false,true}) {
+            LogDatabase db; QVERIFY(db.open(":memory:")); QVERIFY(seedBandContest(db)); QString error;
+            if (bandMode) QVERIFY(db.setContestBandEventBeforeRequests("session",{},"event",&error));
+            AdifRecord row{{"CALL","K1AAA"},{"QSO_DATE","20260101"},{"TIME_ON","1200"},{"BAND","20m"},{"MODE","CW"},
+                           {"STX","1"},{"APP_DECOLOG_ACTIVATION_UUID","session"}};
+            const auto result=db.insertManualQsoWithSessionSerial(row,"fixture",0,0,0);
+            QCOMPARE(result.status==InsertResult::Status::Inserted,!bandMode);
+            QCOMPARE(db.qsoCount(),qint64(bandMode ? 0 : 1));
+            if (bandMode) {
+                QSqlQuery q(db.connection()); QVERIFY(q.exec("INSERT INTO contest_serial_request(scope,requester,request_id,authority,minimum,serial,state,created_at,updated_at) VALUES('legacy-global','node','request','authority',1,1,'granted','2026','2026')"));
+                QVERIFY(q.exec("INSERT INTO contest_serial_activation(scope,requester,request_id,activation_session) VALUES('legacy-global','node','request','session')"));
+                const auto global=db.insertQsoWithContestSerial(row,"fixture","legacy-global","node","request","authority",{},true,0,false);
+                QVERIFY(global.status!=InsertResult::Status::Inserted); QCOMPARE(db.contestSerialRequest("legacy-global","node","request").state,QString("granted"));
+            }
+        }
+    }
+    void bandModeRejectsUnscopedDatabaseInsert()
+    {
+        for (const bool bandMode : {false,true}) {
+            LogDatabase db; QVERIFY(db.open(":memory:")); QVERIFY(seedBandContest(db)); QString error;
+            if (bandMode) QVERIFY(db.setContestBandEventBeforeRequests("session",{},"event",&error));
+            AdifRecord row{{"CALL","K1AAA"},{"QSO_DATE","20260101"},{"TIME_ON","1200"},{"BAND","20m"},{"MODE","CW"},
+                           {"STX","1"},{"APP_DECOLOG_ACTIVATION_UUID","session"}};
+            QCOMPARE(db.insertQso(row,"fixture",{},true,0,false).status==InsertResult::Status::Inserted,!bandMode);
+            QCOMPARE(db.qsoCount(),qint64(bandMode?0:1));
+        }
+    }
+    void bandEventAndUnscopedInsertSerializeAcrossConnections()
+    {
+        for (int attempt=0;attempt<5;++attempt) {
+            QTemporaryDir dir; QVERIFY(dir.isValid()); const QString path=dir.filePath("race.sqlite");
+            { LogDatabase db; QVERIFY(db.open(path)); QVERIFY(seedBandContest(db)); }
+            QSemaphore ready, start; bool openedMode=false,openedInsert=false,selected=false,inserted=false; QString modeError,insertError;
+            std::thread mode([&] {
+                LogDatabase db; openedMode=db.openExistingReadWrite(path); ready.release(); start.acquire();
+                if (openedMode) selected=db.setContestBandEventBeforeRequests("session",{},"event",&modeError);
+            });
+            std::thread writer([&] {
+                LogDatabase db; openedInsert=db.openExistingReadWrite(path); ready.release(); start.acquire();
+                if (openedInsert) {
+                    AdifRecord row{{"CALL","K1AAA"},{"QSO_DATE","20260101"},{"TIME_ON","1200"},{"BAND","20m"},{"MODE","CW"},
+                                   {"STX","1"},{"APP_DECOLOG_ACTIVATION_UUID","session"}};
+                    const auto result=db.insertQso(row,"fixture",{},true,0,false); inserted=result.status==InsertResult::Status::Inserted; insertError=result.message;
+                }
+            });
+            ready.acquire(2); start.release(2); mode.join(); writer.join(); QVERIFY(openedMode && openedInsert);
+            QVERIFY2(selected!=inserted,qPrintable(QString("mode=%1 insert=%2 modeError=%3 insertError=%4").arg(selected).arg(inserted).arg(modeError,insertError)));
+            LogDatabase verify; QVERIFY(verify.openExistingReadWrite(path));
+            QCOMPARE(verify.qsoCount(),qint64(inserted?1:0));
+            QCOMPARE(!verify.setting("contest.bandSerialEvent.session").isEmpty(),selected);
+        }
+    }
+    void competingBandEventCorrectionsAreSerialized()
+    {
+        for (int attempt=0;attempt<5;++attempt) {
+            QTemporaryDir dir; QVERIFY(dir.isValid()); const QString path=dir.filePath("events.sqlite");
+            { LogDatabase db; QVERIFY(db.open(path)); QVERIFY(seedBandContest(db)); QString error;
+              QVERIFY2(db.setContestBandEventBeforeRequests("session",{},"initial",&error),qPrintable(error)); }
+            QSemaphore ready,start; bool opened[2]={false,false},changed[2]={false,false}; QString errors[2];
+            auto change=[&](int i) {
+                LogDatabase db; opened[i]=db.openExistingReadWrite(path); ready.release(); start.acquire();
+                if (opened[i]) changed[i]=db.setContestBandEventBeforeRequests("session","initial",i==0?"event-a":"event-b",&errors[i]);
+            };
+            std::thread a(change,0),b(change,1); ready.acquire(2); start.release(2); a.join(); b.join();
+            QVERIFY(opened[0] && opened[1]);
+            QVERIFY2(changed[0]!=changed[1],qPrintable(errors[0]+" / "+errors[1]));
+            LogDatabase verify; QVERIFY(verify.openExistingReadWrite(path));
+            QCOMPARE(verify.setting("contest.bandSerialEvent.session"),changed[0]?QString("event-a"):QString("event-b"));
+            QString error; const QString winner=changed[0]?QString("event-a"):QString("event-b");
+            QVERIFY2(verify.setContestBandEventBeforeRequests("session",winner,"final",&error),qPrintable(error));
+            QCOMPARE(verify.setting("contest.bandSerialEvent.session"),QString("final"));
+        }
+    }
+    void bandEventCorrectionAndRequestSerializeAcrossConnections()
+    {
+        for (int attempt=0;attempt<5;++attempt) {
+            QTemporaryDir dir; QVERIFY(dir.isValid()); const QString path=dir.filePath("request-race.sqlite");
+            { LogDatabase db; QVERIFY(db.open(path)); QVERIFY(seedBandContest(db)); QString error;
+              QVERIFY2(db.setContestBandEventBeforeRequests("session",{},"initial",&error),qPrintable(error)); }
+            QSemaphore ready,start; bool opened[2]={false,false},changed=false,requested=false; QString errors[2];
+            const auto scope=LogDatabase::contestSerialBandScope("initial","20m");
+            std::thread change([&] { LogDatabase db; opened[0]=db.openExistingReadWrite(path); ready.release(); start.acquire();
+                if (opened[0]) changed=db.setContestBandEventBeforeRequests("session","initial","new",&errors[0]); });
+            std::thread request([&] { LogDatabase db; opened[1]=db.openExistingReadWrite(path); ready.release(); start.acquire();
+                if (opened[1]) { const auto result=db.beginContestSerialRequest(scope,"node","req","authority",1,"session","CQ-WPX-CW","initial"); requested=result.ok; errors[1]=result.error; } });
+            ready.acquire(2); start.release(2); change.join(); request.join();
+            QVERIFY(opened[0] && opened[1]);
+            QVERIFY2(changed!=requested,qPrintable(errors[0]+" / "+errors[1]));
+            LogDatabase verify; QVERIFY(verify.openExistingReadWrite(path));
+            QCOMPARE(verify.setting("contest.bandSerialEvent.session"),changed?QString("new"):QString("initial"));
+            QCOMPARE(verify.contestSerialRequest(scope,"node","req").ok,requested);
+        }
+    }
+    void bandModeRejectsLegacyRequestBinding()
+    {
+        for (const bool bandMode : {false,true}) {
+            LogDatabase db; QVERIFY(db.open(":memory:")); QVERIFY(seedBandContest(db)); QString error;
+            const auto request=db.beginContestSerialRequest("legacy-global","node","old","authority",1);
+            QVERIFY(request.ok);
+            if (bandMode) QVERIFY(db.setContestBandEventBeforeRequests("session",{},"event",&error));
+            QCOMPARE(db.bindLegacyContestSerialRequest(request,"session",&error,"CQ-WPX-CW"),!bandMode);
+            QCOMPARE(db.contestSerialActivationSession("legacy-global","node","old"),bandMode ? QString() : QString("session"));
+            QCOMPARE(db.contestSerialRequest("legacy-global","node","old").state,QString("pending"));
+        }
+    }
+    void unzonedStoredUtcDoesNotFollowLocalDaylightSaving()
+    {
+        const QString timestamp=QStringLiteral("2024-03-31T02:30:00");
+        const auto instant=logtime::fromStoredQso(timestamp);
+        QVERIFY(instant.isValid()); QCOMPARE(instant.toString(Qt::ISODate),QString("2024-03-31T02:30:00Z"));
+        QCOMPARE(logtime::fromStoredQso("2024-03-31T04:30:00+02:00").toString(Qt::ISODate),QString("2024-03-31T02:30:00Z"));
+        QCOMPARE(logtime::fromStoredQso("2024-03-31T02:30:00Z").toString(Qt::ISODate),QString("2024-03-31T02:30:00Z"));
+        QVERIFY(!logtime::fromStoredQso("2024-02-30T02:30:00").isValid());
+        LogDatabase db; QVERIFY(db.open(":memory:"));
+        const auto qso=db.insertQso({{"CALL","K1AAA"},{"QSO_DATE","20240331"},{"TIME_ON","0230"},{"BAND","20m"},{"MODE","CW"}},"fixture"); QVERIFY(qso.id>0);
+        QSqlQuery q(db.connection()); QVERIFY(q.exec(QStringLiteral("UPDATE qso SET qso_datetime_on='%1' WHERE id=%2").arg(timestamp).arg(qso.id)));
+        const auto record=db.record(qso.id); QVERIFY(record);
+        QCOMPARE(record->value("QSO_DATE"),QString("20240331")); QCOMPARE(record->value("TIME_ON"),QString("023000"));
+    }
+    void contestSerialConcurrentProcesses()
+    {
+        const QString path = qEnvironmentVariable("DECOLOG_SERIAL_PROCESS_DB");
+        if (!path.isEmpty()) {
+            const QString node = qEnvironmentVariable("DECOLOG_SERIAL_PROCESS_NODE");
+            const bool same = qEnvironmentVariable("DECOLOG_SERIAL_PROCESS_SAME") == QLatin1String("1");
+            LogDatabase db;
+            QVERIFY(db.open(path));
+            QFile ready(path + ".ready-" + node);
+            QVERIFY(ready.open(QIODevice::WriteOnly));
+            ready.close();
+            QTRY_VERIFY_WITH_TIMEOUT(QFile::exists(path + ".go"), 10000);
+            const auto result = db.reserveContestSerial("event", same ? "shared" : node, "request", 1);
+            QVERIFY2(result.ok, qPrintable(result.error));
+            QFile output(path + ".result-" + node);
+            QVERIFY(output.open(QIODevice::WriteOnly));
+            output.write(QByteArray::number(result.serial) + ":" + (result.replayed ? "1" : "0"));
+            output.close();
+            return;
+        }
+        QTemporaryDir dir;
+        QVERIFY(dir.isValid());
+        constexpr int count = 4;
+        for (const bool same : {true, false}) {
+            const QString database = dir.filePath(same ? "replay.sqlite" : "distinct.sqlite");
+            { LogDatabase db; QVERIFY(db.open(database)); }
+            std::vector<std::unique_ptr<QProcess>> processes;
+            for (int i = 0; i < count; ++i) {
+                auto child = std::make_unique<QProcess>();
+                QProcessEnvironment env = QProcessEnvironment::systemEnvironment();
+                env.insert("DECOLOG_SERIAL_PROCESS_DB", database);
+                env.insert("DECOLOG_SERIAL_PROCESS_NODE", QString::number(i));
+                env.insert("DECOLOG_SERIAL_PROCESS_SAME", same ? "1" : "0");
+                env.insert("DECODXLOG_TEST_SILENT", "1");
+                child->setProcessEnvironment(env);
+                child->start(QCoreApplication::applicationFilePath(), {QStringLiteral("contestSerialConcurrentProcesses")});
+                QVERIFY(child->waitForStarted(10000));
+                processes.push_back(std::move(child));
+            }
+            for (int i = 0; i < count; ++i)
+                QTRY_VERIFY_WITH_TIMEOUT(QFile::exists(database + ".ready-" + QString::number(i)), 10000);
+            QFile go(database + ".go");
+            QVERIFY(go.open(QIODevice::WriteOnly));
+            go.close();
+            QSet<int> serials;
+            int replayed = 0;
+            for (int i = 0; i < count; ++i) {
+                QVERIFY(processes[i]->waitForFinished(10000));
+                QCOMPARE(processes[i]->exitCode(), 0);
+                QFile result(database + ".result-" + QString::number(i));
+                QVERIFY(result.open(QIODevice::ReadOnly));
+                const auto fields = result.readAll().split(':');
+                QCOMPARE(fields.size(), 2);
+                serials.insert(fields.at(0).toInt());
+                replayed += fields.at(1).toInt();
+            }
+            QCOMPARE(serials.size(), same ? 1 : count);
+            QCOMPARE(replayed, same ? count - 1 : 0);
+            if (same) QVERIFY(serials.contains(1));
+            else for (int serial = 1; serial <= count; ++serial) QVERIFY(serials.contains(serial));
+        }
+    }
+    void contestBandGrantConcurrentProcesses()
+    {
+        const QString path=qEnvironmentVariable("DECODXLOG_BAND_SERIAL_PROCESS_DB");
+        if (!path.isEmpty()) {
+            const QString node=qEnvironmentVariable("DECODXLOG_BAND_SERIAL_PROCESS_NODE");
+            const QString band=qEnvironmentVariable("DECODXLOG_BAND_SERIAL_PROCESS_BAND");
+            LogDatabase db; QVERIFY(db.open(path));
+            QFile ready(path+".ready-"+node); QVERIFY(ready.open(QIODevice::WriteOnly)); ready.close();
+            QTRY_VERIFY_WITH_TIMEOUT(QFile::exists(path+".go"),10000);
+            AdifRecord row{{"CALL",QStringLiteral("K1NODE")+node},{"QSO_DATE","20260101"},{"TIME_ON","1200"},
+                           {"BAND",band},{"MODE","CW"},{"APP_DECOLOG_ACTIVATION_UUID","session"}};
+            const QString scope=LogDatabase::contestSerialBandScope("event",band);
+            const auto result=db.insertQsoWithContestSerial(row,"fixture",scope,"node","request","authority",{},true,0,false,0,0,{},"event");
+            QFile output(path+".result-"+node); QVERIFY(output.open(QIODevice::WriteOnly));
+            output.write((result.status==InsertResult::Status::Inserted ? QByteArray("inserted") : QByteArray("rejected")) + ':' + result.message.toUtf8()); output.close(); return;
+        }
+        QTemporaryDir dir; QVERIFY(dir.isValid());
+        for (const bool same : {true,false}) {
+            const QString database=dir.filePath(same ? "same.sqlite" : "bands.sqlite");
+            { LogDatabase db; QVERIFY(db.open(database)); QVERIFY(seedBandContest(db));
+              for (const QString& band : (same ? QStringList{"20m"} : QStringList{"20m","40m"})) {
+                  const QString scope=LogDatabase::contestSerialBandScope("event",band);
+                  QVERIFY(db.beginContestSerialRequest(scope,"node","request","authority",1,"session","CQ-WPX-CW","event").ok);
+                  QVERIFY(db.acceptContestSerialGrant(scope,"node","request","authority",1).ok);
+              } }
+            std::vector<std::unique_ptr<QProcess>> processes;
+            for (int i=0;i<2;++i) {
+                auto child=std::make_unique<QProcess>(); auto env=QProcessEnvironment::systemEnvironment();
+                env.insert("DECODXLOG_BAND_SERIAL_PROCESS_DB",database); env.insert("DECODXLOG_BAND_SERIAL_PROCESS_NODE",QString::number(i));
+                env.insert("DECODXLOG_BAND_SERIAL_PROCESS_BAND",same || i==0 ? "20m" : "40m"); env.insert("DECODXLOG_TEST_SILENT","1");
+                child->setProcessEnvironment(env); child->start(QCoreApplication::applicationFilePath(),{"contestBandGrantConcurrentProcesses"});
+                QVERIFY(child->waitForStarted(10000)); processes.push_back(std::move(child));
+            }
+            for (int i=0;i<2;++i) QTRY_VERIFY_WITH_TIMEOUT(QFile::exists(database+".ready-"+QString::number(i)),10000);
+            QFile go(database+".go"); QVERIFY(go.open(QIODevice::WriteOnly)); go.close(); int inserted=0;
+            for (int i=0;i<2;++i) {
+                QVERIFY(processes[i]->waitForFinished(10000)); QCOMPARE(processes[i]->exitCode(),0);
+                QFile result(database+".result-"+QString::number(i)); QVERIFY(result.open(QIODevice::ReadOnly));
+                const auto outcome=result.readAll(); inserted+=outcome.startsWith("inserted:");
+                qInfo().noquote() << "BAND_SERIAL_CHILD same=" << same << "node=" << i << "outcome=" << outcome;
+            }
+            LogDatabase verify; QVERIFY(verify.open(database)); QCOMPARE(verify.qsoCount(),qint64(inserted));
+            qInfo("BAND_SERIAL_PROCESS same=%d inserted=%d",same,inserted);
+            QCOMPARE(inserted,same ? 1 : 2);
+            for (const QString& band : (same ? QStringList{"20m"} : QStringList{"20m","40m"})) {
+                const auto grant=verify.contestSerialRequest(LogDatabase::contestSerialBandScope("event",band),"node","request");
+                QVERIFY(grant.state=="granted" || grant.state=="consumed");
+                QSqlQuery count(verify.connection()); count.prepare("SELECT COUNT(*) FROM qso WHERE band=? AND deleted=0"); count.addBindValue(band);
+                QVERIFY(count.exec()); QVERIFY(count.next()); QCOMPARE(count.value(0).toInt(),grant.state=="consumed" ? 1 : 0);
+                count.finish();
+                if (!same && grant.state=="granted") {
+                    AdifRecord retry{{"CALL","K1RETRY"},{"QSO_DATE","20260101"},{"TIME_ON","1200"},{"BAND",band},{"MODE","CW"},
+                                     {"APP_DECOLOG_ACTIVATION_UUID","session"}};
+                    QCOMPARE(verify.insertQsoWithContestSerial(retry,"fixture",grant.scope,"node","request","authority",{},true,0,false,0,0,{},"event").status,InsertResult::Status::Inserted);
+                }
+            }
+            QCOMPARE(verify.qsoCount(),qint64(same ? 1 : 2));
+        }
+    }
+    void contestBandGrantSurvivesProcessInterruption()
+    {
+        const QString path=qEnvironmentVariable("DECODXLOG_BAND_CRASH_DB");
+        if (!path.isEmpty()) {
+            const bool commit=qEnvironmentVariable("DECODXLOG_BAND_CRASH_COMMIT")=="1";
+            LogDatabase db; QVERIFY(db.open(path)); QSqlQuery outer(db.connection()); QVERIFY(outer.exec("BEGIN IMMEDIATE"));
+            AdifRecord row{{"CALL","K1AAA"},{"QSO_DATE","20260101"},{"TIME_ON","1200"},{"BAND","20m"},{"MODE","CW"},
+                           {"APP_DECOLOG_ACTIVATION_UUID","session"}};
+            const QString scope=LogDatabase::contestSerialBandScope("event","20m");
+            QCOMPARE(db.insertQsoWithContestSerial(row,"fixture",scope,"node","request","authority",{},true,0,false,0,0,{},"event").status,InsertResult::Status::Inserted);
+            if (commit) QVERIFY(outer.exec("COMMIT"));
+            QFile ready(path+".ready"); QVERIFY(ready.open(QIODevice::WriteOnly)); ready.close();
+            for (;;) QThread::msleep(50);
+        }
+        QTemporaryDir dir; QVERIFY(dir.isValid());
+        for (const bool commit : {false,true}) {
+            const QString file=dir.filePath(commit ? "committed.sqlite" : "uncommitted.sqlite");
+            const QString scope=LogDatabase::contestSerialBandScope("event","20m");
+            { LogDatabase db; QVERIFY(db.open(file)); QVERIFY(seedBandContest(db)); QVERIFY(db.beginContestSerialRequest(scope,"node","request","authority",1,"session","CQ-WPX-CW","event").ok);
+              QVERIFY(db.acceptContestSerialGrant(scope,"node","request","authority",1).ok); }
+            QProcess child; auto env=QProcessEnvironment::systemEnvironment(); env.insert("DECODXLOG_BAND_CRASH_DB",file);
+            env.insert("DECODXLOG_BAND_CRASH_COMMIT",commit ? "1" : "0"); env.insert("DECODXLOG_TEST_SILENT","1");
+            child.setProcessEnvironment(env); child.start(QCoreApplication::applicationFilePath(),{"contestBandGrantSurvivesProcessInterruption"}); QVERIFY(child.waitForStarted(10000));
+            QElapsedTimer wait; wait.start(); while (!QFile::exists(file+".ready") && child.state()!=QProcess::NotRunning && wait.elapsed()<10000) QTest::qWait(10);
+            const bool ready=QFile::exists(file+".ready"); child.kill(); QVERIFY(child.waitForFinished(10000)); QVERIFY2(ready,child.readAllStandardError().constData());
+            LogDatabase verify; QVERIFY(verify.open(file)); QCOMPARE(verify.qsoCount(),qint64(commit ? 1 : 0));
+            QCOMPARE(verify.contestSerialRequest(scope,"node","request").state,commit ? QString("consumed") : QString("granted"));
+            if (!commit) {
+                AdifRecord retry{{"CALL","K1AAA"},{"QSO_DATE","20260101"},{"TIME_ON","1200"},{"BAND","20m"},{"MODE","CW"},
+                                 {"APP_DECOLOG_ACTIVATION_UUID","session"}};
+                QCOMPARE(verify.insertQsoWithContestSerial(retry,"fixture",scope,"node","request","authority",{},true,0,false,0,0,{},"event").status,InsertResult::Status::Inserted);
+                QCOMPARE(verify.qsoCount(),qint64(1)); QCOMPARE(verify.contestSerialRequest(scope,"node","request").state,QString("consumed"));
+            }
+        }
+    }
+
+    void contestSerialConcurrentRequestersAndRetries()
+    {
+        QTemporaryDir dir;
+        QVERIFY(dir.isValid());
+        const QString path = dir.filePath("authority.sqlite");
+        { LogDatabase db; QVERIFY(db.open(path)); }
+        constexpr int count = 8;
+        for (const bool sameRequest : {true, false}) {
+            QSemaphore ready, start;
+            std::vector<std::thread> workers;
+            std::vector<ContestSerialReservation> results(count);
+            std::vector<int> opened(count, 0);
+            for (int i = 0; i < count; ++i) {
+                workers.emplace_back([&, i] {
+                    LogDatabase db;
+                    opened[i] = db.open(path) ? 1 : 0;
+                    ready.release();
+                    start.acquire();
+                    if (opened[i]) {
+                        const QString requester = sameRequest ? QStringLiteral("same") : QStringLiteral("node-%1").arg(i);
+                        results[i] = db.reserveContestSerial(sameRequest ? "replay" : "distinct", requester, "request", 1);
+                    }
+                });
+            }
+            ready.acquire(count);
+            start.release(count);
+            for (auto& worker : workers) worker.join();
+            QSet<int> serials;
+            int replayed = 0;
+            for (int i = 0; i < count; ++i) {
+                QVERIFY(opened[i]);
+                QVERIFY2(results[i].ok, qPrintable(results[i].error));
+                serials.insert(results[i].serial);
+                replayed += results[i].replayed ? 1 : 0;
+            }
+            QCOMPARE(serials.size(), sameRequest ? 1 : count);
+            QCOMPARE(replayed, sameRequest ? count - 1 : 0);
+            if (sameRequest) QVERIFY(serials.contains(1));
+            else for (int serial = 1; serial <= count; ++serial) QVERIFY(serials.contains(serial));
+        }
+    }
+
+    void contestSerialReservationSurvivesKilledAuthority()
+    {
+        const QString childPath = qEnvironmentVariable("DECOLOG_SERIAL_KILL_FIXTURE");
+        if (!childPath.isEmpty()) {
+            LogDatabase db;
+            QVERIFY(db.open(childPath));
+            const auto reserved = db.reserveContestSerial("event", "station-a", "request-a", 11);
+            QVERIFY2(reserved.ok, qPrintable(reserved.error));
+            QCOMPARE(reserved.serial, 11);
+            QFile marker(childPath + ".ready");
+            QVERIFY(marker.open(QIODevice::WriteOnly));
+            QCOMPARE(marker.write("ready"), qint64(5));
+            marker.close();
+            for (;;) QThread::msleep(50);
+        }
+        QTemporaryDir dir;
+        QVERIFY(dir.isValid());
+        const QString path = dir.filePath("authority.sqlite");
+        QProcess child;
+        QProcessEnvironment env = QProcessEnvironment::systemEnvironment();
+        env.insert("DECOLOG_SERIAL_KILL_FIXTURE", path);
+        env.insert("DECODXLOG_TEST_SILENT", "1");
+        child.setProcessEnvironment(env);
+        child.start(QCoreApplication::applicationFilePath(), {QStringLiteral("contestSerialReservationSurvivesKilledAuthority")});
+        QVERIFY(child.waitForStarted(10000));
+        QTRY_VERIFY_WITH_TIMEOUT(QFile::exists(path + ".ready"), 10000);
+        child.kill();
+        QVERIFY(child.waitForFinished(10000));
+        LogDatabase db;
+        QVERIFY(db.open(path));
+        const auto repeated = db.reserveContestSerial("event", "station-a", "request-a", 11);
+        QVERIFY2(repeated.ok, qPrintable(repeated.error));
+        QVERIFY(repeated.replayed);
+        QCOMPARE(repeated.serial, 11);
+        const auto next = db.reserveContestSerial("event", "station-b", "request-b", 11);
+        QVERIFY2(next.ok, qPrintable(next.error));
+        QVERIFY(!next.replayed);
+        QCOMPARE(next.serial, 12);
+    }
+
+    void contestSerialReservationKilledBeforeCommit()
+    {
+#ifndef Q_OS_MACOS
+        QSKIP("Fixture requires a verified system SQLite driver on macOS");
+#endif
+        if (!qEnvironmentVariableIsSet("DECOLOG_TEST_SYSTEM_SQLITE_AUTHORIZER"))
+            QSKIP("Opt in only for the verified system SQLite driver");
+        const QString path = qEnvironmentVariable("DECOLOG_SERIAL_COMMIT_FIXTURE");
+        if (!path.isEmpty()) {
+            LogDatabase db;
+            QVERIFY(db.open(path));
+            QLibrary sqlite(QStringLiteral("sqlite3"));
+            using Authorizer = int (*)(void*, int, const char*, const char*, const char*, const char*);
+            using SetAuthorizer = int (*)(void*, Authorizer, void*);
+            const auto install = reinterpret_cast<SetAuthorizer>(sqlite.resolve("sqlite3_set_authorizer"));
+            QVariant handle = db.connection().driver()->handle();
+            QVERIFY(install);
+            QVERIFY(QByteArray(handle.typeName()) == "sqlite3*" && handle.data());
+            void* native = *static_cast<void**>(handle.data());
+            QVERIFY(native);
+            struct Gate { QString path; } gate{path + ".ready"};
+            const auto blockCommit = +[](void* context, int action, const char* operation, const char*, const char*, const char*) {
+                if (action == 22 && operation && std::strcmp(operation, "COMMIT") == 0) {
+                    auto* g = static_cast<Gate*>(context);
+                    QFile marker(g->path);
+                    if (!marker.open(QIODevice::WriteOnly) || marker.write("ready") != 5) return 1;
+                    marker.close();
+                    for (;;) QThread::msleep(50);
+                }
+                return 0;
+            };
+            QCOMPARE(install(native, blockCommit, &gate), 0);
+            db.reserveContestSerial(qEnvironmentVariable("DECOLOG_SERIAL_COMMIT_SCOPE","event"), "station-a", "request-a", 11);
+            QFAIL("Expected the commit barrier");
+        }
+        QTemporaryDir dir;
+        QVERIFY(dir.isValid());
+        for (const QString& scope : {QString("event"),LogDatabase::contestSerialBandScope("event","20m")}) {
+            const QString database = dir.filePath(scope=="event" ? "authority.sqlite" : "band-authority.sqlite");
+            QProcess child; QProcessEnvironment env = QProcessEnvironment::systemEnvironment();
+            env.insert("DECOLOG_SERIAL_COMMIT_FIXTURE", database); env.insert("DECOLOG_SERIAL_COMMIT_SCOPE",scope);
+            env.insert("DECODXLOG_TEST_SILENT", "1"); child.setProcessEnvironment(env);
+            child.start(QCoreApplication::applicationFilePath(), {QStringLiteral("contestSerialReservationKilledBeforeCommit")});
+            QVERIFY(child.waitForStarted(10000)); QTRY_VERIFY_WITH_TIMEOUT(QFile::exists(database + ".ready"), 10000);
+            child.kill(); QVERIFY(child.waitForFinished(10000)); LogDatabase db; QVERIFY(db.open(database));
+            const auto repeated = db.reserveContestSerial(scope, "station-a", "request-a", 11);
+            QVERIFY2(repeated.ok, qPrintable(repeated.error)); QVERIFY(!repeated.replayed); QCOMPARE(repeated.serial, 11);
+            const auto next = db.reserveContestSerial(scope, "station-b", "request-b", 11);
+            QVERIFY2(next.ok, qPrintable(next.error)); QCOMPARE(next.serial, 12);
+        }
+    }
+
+    void ambiguousRepairSurvivesProcessInterruption()
+    {
+#ifndef Q_OS_MACOS
+        QSKIP("Fixture requires a verified system SQLite driver on macOS");
+#endif
+        if (!qEnvironmentVariableIsSet("DECOLOG_TEST_SYSTEM_SQLITE_AUTHORIZER")) QSKIP("Opt in only for the verified system SQLite driver");
+        const QString childPath=qEnvironmentVariable("DECOLOG_REPAIR_CRASH_DB"), phase=qEnvironmentVariable("DECOLOG_REPAIR_CRASH_PHASE");
+        if (!childPath.isEmpty()) {
+            LogDatabase db; QVERIFY(db.open(childPath)); QSqlQuery q(db.connection()); QVERIFY(q.exec("SELECT uuid,revision,adif_extra FROM qso WHERE id=1")); QVERIFY(q.next());
+            const QString uuid=q.value(0).toString(),raw=q.value(2).toString(); const int revision=q.value(1).toInt(); q.finish();
+            QLibrary sqlite(QStringLiteral("sqlite3")); using Authorizer=int (*)(void*,int,const char*,const char*,const char*,const char*); using SetAuthorizer=int (*)(void*,Authorizer,void*);
+            struct Gate { QString path; } gate{childPath+".ready"};
+            if (phase==QLatin1String("before")) {
+                const auto install=reinterpret_cast<SetAuthorizer>(sqlite.resolve("sqlite3_set_authorizer")); QVariant handle=db.connection().driver()->handle();
+                QVERIFY(install); QVERIFY(QByteArray(handle.typeName())=="sqlite3*" && handle.data()); void* native=*static_cast<void**>(handle.data()); QVERIFY(native);
+                const auto pause=+[](void* opaque,int action,const char* table,const char* column,const char*,const char*) {
+                    if (action==23 && table && column && std::strcmp(table,"qso")==0 && std::strcmp(column,"adif_extra")==0) {
+                        auto* g=static_cast<Gate*>(opaque); QFile marker(g->path); if (!marker.open(QIODevice::WriteOnly) || marker.write("ready")!=5) return 1;
+                        marker.close(); for (;;) QThread::msleep(50);
+                    } return 0;
+                };
+                QCOMPARE(install(native,pause,&gate),0);
+            }
+            const auto saved=db.resolveAmbiguousExtra(1,uuid,revision,raw,{{"QSL_VIA","QSL_VIA"}});
+            if (phase==QLatin1String("before")) QFAIL("Expected the update barrier");
+            QCOMPARE(saved.status,InsertResult::Status::Inserted); QFile marker(gate.path); QVERIFY(marker.open(QIODevice::WriteOnly)); QVERIFY(marker.write("ready")==5); marker.close();
+            for (;;) QThread::msleep(50);
+        }
+        for (const QString& stage : {QStringLiteral("before"),QStringLiteral("after")}) {
+            QTemporaryDir dir; QVERIFY(dir.isValid()); const QString path=dir.filePath("repair.sqlite"); QString original; int revision=0;
+            { LogDatabase db; QVERIFY(db.open(path)); QVERIFY(db.insertQso({{"CALL","K1ABC"},{"QSO_DATE","20261001"},{"TIME_ON","1200"},{"BAND","20m"},{"MODE","CW"}},"fixture").id>0);
+              QSqlQuery q(db.connection()); QVERIFY(q.exec("UPDATE qso SET adif_extra=json_object('QSL_VIA','M0ABC','qsl_via','M0XYZ')")); QVERIFY(q.exec("SELECT adif_extra,revision FROM qso")); QVERIFY(q.next()); original=q.value(0).toString(); revision=q.value(1).toInt(); }
+            QProcess child; auto env=QProcessEnvironment::systemEnvironment(); env.insert("DECOLOG_REPAIR_CRASH_DB",path); env.insert("DECOLOG_REPAIR_CRASH_PHASE",stage); child.setProcessEnvironment(env);
+            child.start(QCoreApplication::applicationFilePath(),{QStringLiteral("ambiguousRepairSurvivesProcessInterruption")}); QVERIFY(child.waitForStarted(10000));
+            QElapsedTimer timer; timer.start(); while (!QFile::exists(path+".ready") && child.state()!=QProcess::NotRunning && timer.elapsed()<10000) QTest::qWait(10);
+            const bool reached=QFile::exists(path+".ready"); child.kill(); QVERIFY(child.waitForFinished(10000)); QVERIFY2(reached,child.readAllStandardError().constData());
+            LogDatabase db; QVERIFY(db.open(path)); QSqlQuery q(db.connection()); QVERIFY(q.exec("SELECT adif_extra,revision FROM qso")); QVERIFY(q.next());
+            const QString after=q.value(0).toString(); QCOMPARE(q.value(1).toInt(),revision+(stage==QLatin1String("after")?1:0)); q.finish();
+            QVERIFY(q.exec("SELECT original_extra,resolved_extra FROM qso_extra_repair"));
+            if (stage==QLatin1String("before")) { QVERIFY(!q.next()); QCOMPARE(after,original); }
+            else { QVERIFY(q.next()); QCOMPARE(q.value(0).toString(),original); QCOMPARE(q.value(1).toString(),after); QVERIFY(!q.next()); }
+        }
+    }
+    void ambiguousRepairMigrationPreservesQso()
+    {
+        QTemporaryDir dir; const auto path=dir.filePath("old.sqlite");
+        { LogDatabase db; QVERIFY(db.open(path)); QVERIFY(db.insertQso({{"CALL","K1ABC"},{"QSO_DATE","20261001"},{"TIME_ON","1200"},{"BAND","20m"},{"MODE","CW"}},"fixture").id>0);
+          QSqlQuery q(db.connection()); QVERIFY(q.exec("DROP TABLE qso_extra_repair")); QVERIFY(q.exec("DELETE FROM schema_version WHERE version>=40")); }
+        { LogDatabase db; QVERIFY(db.open(path)); QCOMPARE(db.schemaVersion(),kSchemaVersion); QCOMPARE(db.qsoCount(),qint64(1));
+          QSqlQuery q(db.connection()); QVERIFY(q.exec("SELECT count(*) FROM qso_extra_repair")); QVERIFY(q.next()); QCOMPARE(q.value(0).toInt(),0); }
+    }
+    void resolveAmbiguousExtraIsGuardedAndJournaled()
+    {
+        QTemporaryDir dir; LogDatabase db; QVERIFY(db.open(dir.filePath("repair.sqlite")));
+        const auto inserted=db.insertQso({{"CALL","K1ABC"},{"QSO_DATE","20261001"},{"TIME_ON","1200"},{"BAND","20m"},{"MODE","CW"}},"fixture"); QVERIFY(inserted.id>0);
+        QSqlQuery q(db.connection()); QVERIFY(q.exec("UPDATE qso SET adif_extra=json_object('CREDIT_GRANTED','DXCC:CARD','credit_granted','','OTHER','keep')"));
+        QVERIFY(q.exec("SELECT adif_extra FROM qso WHERE id=1")); QVERIFY(q.next()); const QString original=q.value(0).toString(); q.finish();
+        const auto meta=db.meta(inserted.id); QVERIFY(meta); const QMap<QString,QString> choose{{"CREDIT_GRANTED","credit_granted"}};
+        QVERIFY(db.resolveAmbiguousExtra(inserted.id,meta->uuid,meta->revision,original+" ",choose).status!=InsertResult::Status::Inserted);
+        QVERIFY(db.resolveAmbiguousExtra(inserted.id,meta->uuid,meta->revision,original,{{"CREDIT_GRANTED","missing"}}).status!=InsertResult::Status::Inserted);
+        QVERIFY(q.exec("CREATE TRIGGER repair_failure BEFORE INSERT ON qso_extra_repair BEGIN SELECT RAISE(FAIL,'injected'); END"));
+        QVERIFY(db.resolveAmbiguousExtra(inserted.id,meta->uuid,meta->revision,original,choose).status!=InsertResult::Status::Inserted);
+        QVERIFY(q.exec("SELECT adif_extra,revision FROM qso WHERE id=1")); QVERIFY(q.next()); QCOMPARE(q.value(0).toString(),original); QCOMPARE(q.value(1).toInt(),meta->revision); q.finish();
+        QVERIFY(q.exec("DROP TRIGGER repair_failure"));
+        QCOMPARE(db.resolveAmbiguousExtra(inserted.id,meta->uuid,meta->revision,original,choose).status,InsertResult::Status::Inserted);
+        QVERIFY(q.exec("SELECT original_extra,resolved_extra,chosen_keys FROM qso_extra_repair")); QVERIFY(q.next()); QCOMPARE(q.value(0).toString(),original);
+        const auto resolved=QJsonDocument::fromJson(q.value(1).toByteArray()).object(); QVERIFY(!resolved.contains("CREDIT_GRANTED")); QCOMPARE(resolved.value("credit_granted").toString(),QString()); QCOMPARE(resolved.value("OTHER").toString(),QString("keep")); q.finish();
+        QVERIFY(db.resolveAmbiguousExtra(inserted.id,meta->uuid,meta->revision,original,choose).status!=InsertResult::Status::Inserted);
+        QCOMPARE(db.meta(inserted.id)->revision,meta->revision+1); QString error; QVERIFY(db.recordChecked(inserted.id,&error)); QVERIFY(error.isEmpty());
+    }
+    void ambiguousRepairRejectsRepeatedExactJsonKeys()
+    {
+        QTemporaryDir dir; LogDatabase db; QVERIFY(db.open(dir.filePath("repair.sqlite")));
+        const auto inserted=db.insertQso({{"CALL","K1ABC"},{"QSO_DATE","20261001"},{"TIME_ON","1200"},{"BAND","20m"},{"MODE","CW"}},"fixture"); QVERIFY(inserted.id>0);
+        const QString raw=QStringLiteral(R"({"DUP":"one","DUP":"two","QSL_VIA":"A","qsl_via":"B"})");
+        QSqlQuery q(db.connection()); q.prepare("UPDATE qso SET adif_extra=? WHERE id=?"); q.addBindValue(raw); q.addBindValue(inserted.id); QVERIFY(q.exec());
+        const auto meta=db.meta(inserted.id); QVERIFY(meta);
+        const auto result=db.resolveAmbiguousExtra(inserted.id,meta->uuid,meta->revision,raw,{{"QSL_VIA","QSL_VIA"}});
+        QVERIFY(result.status!=InsertResult::Status::Inserted); QVERIFY(result.message.contains("repeated"));
+        QVERIFY(q.exec("SELECT adif_extra FROM qso")); QVERIFY(q.next()); QCOMPARE(q.value(0).toString(),raw);
+    }
     void extensionEventJournalIsAtomicAndClassifiesQsoChanges()
     {
         QTemporaryDir dir; QVERIFY(dir.isValid()); LogDatabase db; QVERIFY(db.open(dir.filePath("events.sqlite")));
@@ -525,6 +1591,36 @@ private slots:
         LogDatabase db; QVERIFY(db.open(path)); QSqlQuery q(db.connection()); QVERIFY(q.exec("SELECT COUNT(*) FROM qso")); QVERIFY(q.next()); QCOMPARE(q.value(0).toInt(),1);
         QCOMPARE(db.contestSerialRequest("event","node","req").state,QString("consumed"));
     }
+    void manualSharedContestSerialRejectsExistingSerial()
+    {
+        QTemporaryDir dir; QVERIFY(dir.isValid()); LogDatabase db; QVERIFY(db.open(dir.filePath("manual-serial.sqlite")));
+        AdifRecord a{{"CALL","K1AAA"},{"QSO_DATE","20260101"},{"TIME_ON","1200"},{"BAND","20m"},{"MODE","CW"},
+                     {"STX","0077"},{"APP_DECOLOG_ACTIVATION_UUID","session-a"}};
+        QVERIFY(db.insertQso(a,"fixture",{},true,0,false).id>0);
+        AdifRecord b=a; b.set("CALL","K1BBB"); b.set("STX","77");
+        const auto collision=db.insertManualQsoWithSessionSerial(b,"test",0,0,0);
+        QVERIFY(collision.status!=InsertResult::Status::Inserted); QVERIFY(collision.message.contains("already used")); QCOMPARE(db.qsoCount(),qint64(1));
+        b.set("STX","78"); QCOMPARE(db.insertManualQsoWithSessionSerial(b,"test",0,0,0).status,InsertResult::Status::Inserted);
+        QCOMPARE(db.qsoCount(),qint64(2));
+    }
+    void contestGrantDoesNotReuseSerialInSameSession()
+    {
+        QTemporaryDir dir; QVERIFY(dir.isValid()); LogDatabase db; QVERIFY(db.open(dir.filePath("serial.sqlite")));
+        const QString session="session-a";
+        AdifRecord old{{"CALL","K1AAA"},{"QSO_DATE","20260101"},{"TIME_ON","1200"},{"BAND","20m"},{"MODE","CW"},
+                       {"STX","0077"},{"APP_DECOLOG_ACTIVATION_UUID",session}};
+        const auto previous=db.insertQso(old,"fixture",{},true,0,false); QVERIFY(previous.id>0);
+        QVERIFY(db.beginContestSerialRequest("event","node","req","authority",77).ok);
+        QVERIFY(db.acceptContestSerialGrant("event","node","req","authority",77).ok);
+        AdifRecord next{{"CALL","K1BBB"},{"QSO_DATE","20260101"},{"TIME_ON","1201"},{"BAND","20m"},{"MODE","CW"},
+                        {"APP_DECOLOG_ACTIVATION_UUID",session}};
+        auto failed=db.insertQsoWithContestSerial(next,"manual","event","node","req","authority");
+        QVERIFY(failed.status!=InsertResult::Status::Inserted); QVERIFY(failed.message.contains("already used"));
+        QCOMPARE(db.qsoCount(),qint64(1)); QCOMPARE(db.contestSerialRequest("event","node","req").state,QString("granted"));
+        next.set("APP_DECOLOG_ACTIVATION_UUID","session-b");
+        QCOMPARE(db.insertQsoWithContestSerial(next,"manual","event","node","req","authority").status,InsertResult::Status::Inserted);
+        QCOMPARE(db.qsoCount(),qint64(2)); QCOMPARE(db.contestSerialRequest("event","node","req").state,QString("consumed"));
+    }
     void contestSerialAndQsoCommitTogether()
     {
         QTemporaryDir dir; QVERIFY(dir.isValid()); const QString path=dir.filePath("contest.sqlite");
@@ -547,6 +1643,195 @@ private slots:
         QVERIFY(db.insertQsoWithContestSerial(qso,"manual","event","node","req-1","authority").status != InsertResult::Status::Inserted);
         db.close(); QVERIFY(db.open(path)); used=db.contestSerialRequest("event","node","req-1"); QCOMPARE(used.state,QString("consumed")); QCOMPARE(used.useId,meta->uuid);
         QSqlQuery after(db.connection()); QVERIFY(after.exec("SELECT COUNT(*) FROM qso")); QVERIFY(after.next()); QCOMPARE(after.value(0).toInt(),1);
+    }
+    void contestSerialCanStageInsideOuterTransaction()
+    {
+        QTemporaryDir dir; LogDatabase db; QVERIFY(db.open(dir.filePath("nested.sqlite")));
+        QVERIFY(db.beginContestSerialRequest("event","node","request","authority",7).ok);
+        QVERIFY(db.acceptContestSerialGrant("event","node","request","authority",7).ok);
+        const AdifRecord qso{{"CALL","K1ABC"},{"QSO_DATE","20260101"},{"TIME_ON","120000"},{"BAND","20m"},{"MODE","CW"}};
+        QVERIFY(db.connection().transaction());
+        const auto result=db.insertQsoWithContestSerial(qso,"api","event","node","request","authority");
+        QCOMPARE(result.status,InsertResult::Status::Inserted); QCOMPARE(db.contestSerialRequest("event","node","request").state,QString("consumed"));
+        QVERIFY(db.connection().rollback()); QCOMPARE(db.qsoCount(),qint64(0)); QCOMPARE(db.contestSerialRequest("event","node","request").state,QString("granted"));
+        QSqlQuery q(db.connection()); QVERIFY(q.exec("CREATE TRIGGER nested_serial_fault BEFORE UPDATE ON contest_serial_request WHEN NEW.state='consumed' BEGIN SELECT RAISE(ABORT,'injected'); END"));
+        QVERIFY(db.connection().transaction()); db.setSetting("nested-unrelated","retained");
+        QVERIFY(db.insertQsoWithContestSerial(qso,"api","event","node","request","authority").status!=InsertResult::Status::Inserted);
+        QCOMPARE(db.qsoCount(),qint64(0)); QCOMPARE(db.contestSerialRequest("event","node","request").state,QString("granted"));
+        QVERIFY(db.connection().commit()); QCOMPARE(db.setting("nested-unrelated"),QString("retained"));
+        QVERIFY(q.exec("DROP TRIGGER nested_serial_fault")); QVERIFY(db.connection().transaction());
+        QCOMPARE(db.insertQsoWithContestSerial(qso,"api","event","node","request","authority").status,InsertResult::Status::Inserted);
+        QVERIFY(db.connection().commit()); QCOMPARE(db.qsoCount(),qint64(1)); QCOMPARE(db.contestSerialRequest("event","node","request").state,QString("consumed"));
+    }
+    void mixedSuppliedAndDurableGrantCanShareApiTransaction()
+    {
+        QTemporaryDir dir; const QString path=dir.filePath("mixed.sqlite"); LogDatabase db; QVERIFY(db.open(path));
+        QVERIFY(db.beginContestSerialRequest("event","node","request","authority",78).ok);
+        QVERIFY(db.acceptContestSerialGrant("event","node","request","authority",78).ok);
+        const QByteArray body="request-body", owner="owner";
+        const ApiIdempotencyRecord pending{body,0,"application/json",owner,{},QByteArray("adif"),QByteArray("fixture")};
+        const ApiIdempotencyRecord finished{body,201,"application/json","response",{},QByteArray("adif"),QByteArray("fixture")};
+        const AdifRecord supplied{{"CALL","K1AAA"},{"QSO_DATE","20260101"},{"TIME_ON","120000"},{"BAND","20m"},{"MODE","CW"},{"STX","77"}};
+        const AdifRecord needsGrant{{"CALL","K1BBB"},{"QSO_DATE","20260101"},{"TIME_ON","120100"},{"BAND","20m"},{"MODE","CW"}};
+        for (bool commit : {false,true}) {
+            QVERIFY(db.connection().transaction()); QVERIFY(db.claimApiIdempotency("mixed-key",pending));
+            const auto first=db.insertQso(supplied,"api"); QCOMPARE(first.status,InsertResult::Status::Inserted);
+            const auto second=db.insertQsoWithContestSerial(needsGrant,"api","event","node","request","authority");
+            QCOMPARE(second.status,InsertResult::Status::Inserted); QCOMPARE(db.record(second.id)->value("STX"),QString("78"));
+            QVERIFY(db.stageApiPostCommit("mixed-key",owner,{first.id,second.id})); QVERIFY(db.finishApiIdempotency("mixed-key",owner,finished));
+            if (commit) QVERIFY(db.connection().commit()); else QVERIFY(db.connection().rollback());
+            QCOMPARE(db.qsoCount(),qint64(commit ? 2 : 0));
+            QCOMPARE(db.contestSerialRequest("event","node","request").state,QString(commit ? "consumed" : "granted"));
+            QCOMPARE(bool(db.apiIdempotency("mixed-key")),commit);
+            QCOMPARE(db.apiPostCommitPendingCount("mixed-key"),commit ? 2 : 0);
+        }
+        db.close(); QVERIFY(db.open(path)); QCOMPARE(db.qsoCount(),qint64(2)); QCOMPARE(db.apiIdempotency("mixed-key")->status,201);
+        QCOMPARE(db.contestSerialRequest("event","node","request").state,QString("consumed")); QCOMPARE(db.apiPostCommitPendingCount("mixed-key"),2);
+    }
+    void contestSerialCommitFailureLeavesGrantAvailable()
+    {
+        QTemporaryDir dir; QVERIFY(dir.isValid()); const QString path=dir.filePath("contest.sqlite");
+        LogDatabase db; QVERIFY(db.open(path));
+        QVERIFY(db.beginContestSerialRequest("event","node","req","authority",7).ok);
+        QVERIFY(db.acceptContestSerialGrant("event","node","req","authority",7).ok);
+        QSqlQuery q(db.connection()); QVERIFY(q.exec("CREATE TABLE serial_test_parent(id INTEGER PRIMARY KEY)"));
+        QVERIFY(q.exec("CREATE TABLE serial_test_child(parent INTEGER REFERENCES serial_test_parent(id) DEFERRABLE INITIALLY DEFERRED)"));
+        QVERIFY(q.exec("CREATE TRIGGER serial_commit_fault AFTER UPDATE OF state ON contest_serial_request WHEN NEW.state='consumed' BEGIN INSERT INTO serial_test_child VALUES(999); END"));
+        const AdifRecord contact{{"CALL","K1ABC"},{"QSO_DATE","20260101"},{"TIME_ON","1200"},{"BAND","20m"},{"MODE","CW"}};
+        QVERIFY(db.insertQsoWithContestSerial(contact,"manual","event","node","req","authority").status!=InsertResult::Status::Inserted);
+        QCOMPARE(db.qsoCount(),qint64(0)); QCOMPARE(db.contestSerialRequest("event","node","req").state,QString("granted"));
+        QVERIFY(q.exec("DROP TRIGGER serial_commit_fault"));
+        const auto saved=db.insertQsoWithContestSerial(contact,"manual","event","node","req","authority");
+        QCOMPARE(saved.status,InsertResult::Status::Inserted); QCOMPARE(db.record(saved.id)->value("STX"),QString("7"));
+        db.close(); QVERIFY(db.open(path)); QCOMPARE(db.qsoCount(),qint64(1)); QCOMPARE(db.contestSerialRequest("event","node","req").state,QString("consumed"));
+    }
+    void retiredSerialBlockSurvivesProcessDeath()
+    {
+        const auto scope=LogDatabase::contestSerialBandScope("event","20m");
+        const QString childPath=qEnvironmentVariable("DECOLOG_RETIRED_BLOCK_CRASH_DB");
+        if (!childPath.isEmpty()) {
+            LogDatabase db; QVERIFY(db.open(childPath));
+            const auto rejected=db.acceptContestSerialGrant(scope,"node","new","authority",7); QVERIFY(!rejected.ok);
+            QCOMPARE(rejected.error,QString("Serial grant was already retired"));
+            QFile marker(childPath+".blocked"); QVERIFY(marker.open(QIODevice::WriteOnly)); QVERIFY(marker.write("blocked")>0); marker.close();
+            for (;;) QThread::msleep(50);
+        }
+        QTemporaryDir dir; QVERIFY(dir.isValid()); const QString path=dir.filePath("block.sqlite");
+        { LogDatabase db; QVERIFY(db.open(path)); QVERIFY(seedBandContest(db)); QString error;
+          QVERIFY(db.setContestBandEventBeforeRequests("session",{},"event",&error));
+          QVERIFY(db.beginContestSerialRequest(scope,"node","old","authority",1,"session","CQ-WPX-CW","event").ok);
+          QVERIFY(db.acceptContestSerialGrant(scope,"node","old","authority",7).ok);
+          QVERIFY(db.retireReviewedBandSerialRequest("session",scope,"node","old","authority","granted",7,&error));
+          QVERIFY(db.beginContestSerialRequest(scope,"node","new","authority",1,"session","CQ-WPX-CW","event").ok);
+          QVERIFY(!db.activeContestSerialRequest(scope,"node").blocked); }
+        QProcess child; auto env=QProcessEnvironment::systemEnvironment(); env.insert("DECOLOG_RETIRED_BLOCK_CRASH_DB",path); child.setProcessEnvironment(env);
+        child.start(QCoreApplication::applicationFilePath(),{QStringLiteral("retiredSerialBlockSurvivesProcessDeath")}); QVERIFY(child.waitForStarted(10000));
+        QElapsedTimer timer; timer.start(); while (!QFile::exists(path+".blocked") && child.state()!=QProcess::NotRunning && timer.elapsed()<10000) QTest::qWait(10);
+        const bool reached=QFile::exists(path+".blocked"); child.kill(); QVERIFY(child.waitForFinished(10000)); QVERIFY2(reached,child.readAllStandardError().constData());
+        LogDatabase db; QVERIFY(db.open(path)); const auto blocked=db.activeContestSerialRequest(scope,"node"); QVERIFY(blocked.ok); QVERIFY(blocked.blocked); QCOMPARE(blocked.state,QString("pending"));
+        QVERIFY(db.acceptContestSerialGrant(scope,"node","new","authority",8).ok); QVERIFY(!db.activeContestSerialRequest(scope,"node").blocked);
+    }
+    void contestSerialSurvivesProcessDeathAfterCommit()
+    {
+        const QString childPath=qEnvironmentVariable("DECOLOG_SERIAL_CRASH_TEST_DB");
+        if (!childPath.isEmpty()) {
+            LogDatabase db; QVERIFY(db.open(childPath));
+            const AdifRecord contact{{"CALL","K1ABC"},{"QSO_DATE","20260101"},{"TIME_ON","1200"},{"BAND","20m"},{"MODE","CW"}};
+            const auto saved=db.insertQsoWithContestSerial(contact,"manual","event","node","req","authority");
+            QCOMPARE(saved.status,InsertResult::Status::Inserted);
+            QFile signal(childPath+".committed"); QVERIFY(signal.open(QIODevice::WriteOnly)); QVERIFY(signal.write("committed")>0); signal.close();
+            for (;;) QThread::msleep(50);
+        }
+        QTemporaryDir dir; QVERIFY(dir.isValid()); const QString path=dir.filePath("contest.sqlite");
+        { LogDatabase db; QVERIFY(db.open(path)); QVERIFY(db.beginContestSerialRequest("event","node","req","authority",7).ok);
+          QVERIFY(db.acceptContestSerialGrant("event","node","req","authority",7).ok); }
+        QProcess child; auto env=QProcessEnvironment::systemEnvironment(); env.insert("DECOLOG_SERIAL_CRASH_TEST_DB",path); child.setProcessEnvironment(env);
+        child.start(QCoreApplication::applicationFilePath(),{QStringLiteral("contestSerialSurvivesProcessDeathAfterCommit")}); QVERIFY(child.waitForStarted(10000));
+        QElapsedTimer timer; timer.start(); while (!QFile::exists(path+".committed") && child.state()!=QProcess::NotRunning && timer.elapsed()<10000) QTest::qWait(10);
+        const bool committed=QFile::exists(path+".committed"); child.kill(); QVERIFY(child.waitForFinished(10000)); QVERIFY2(committed,child.readAllStandardError().constData());
+        LogDatabase db; QVERIFY(db.open(path)); QCOMPARE(db.qsoCount(),qint64(1));
+        const auto grant=db.contestSerialRequest("event","node","req"); QCOMPARE(grant.state,QString("consumed"));
+        const auto ids=db.latestIds(QString(),10); QCOMPARE(ids.size(),1); QCOMPARE(db.record(ids.first())->value("STX"),QString("7"));
+        QCOMPARE(db.meta(ids.first())->uuid,grant.useId);
+    }
+    void contestSerialProcessDeathBeforeCommit()
+    {
+#ifndef Q_OS_MACOS
+        QSKIP("Fixture requires a verified system SQLite driver on macOS");
+#endif
+        if (!qEnvironmentVariableIsSet("DECOLOG_TEST_SYSTEM_SQLITE_AUTHORIZER")) QSKIP("Opt in only for the verified system SQLite driver");
+        const QString childPath=qEnvironmentVariable("DECOLOG_SERIAL_PRECOMMIT_TEST_DB");
+        if (!childPath.isEmpty()) {
+            LogDatabase db; QVERIFY(db.open(childPath)); QLibrary sqlite(QStringLiteral("sqlite3"));
+            using Authorizer=int (*)(void*,int,const char*,const char*,const char*,const char*); using SetAuthorizer=int (*)(void*,Authorizer,void*);
+            const auto install=reinterpret_cast<SetAuthorizer>(sqlite.resolve("sqlite3_set_authorizer"));
+            QVariant handle=db.connection().driver()->handle(); QVERIFY(install); QVERIFY(QByteArray(handle.typeName())=="sqlite3*" && handle.data());
+            void* native=*static_cast<void**>(handle.data()); QVERIFY(native);
+            struct Gate { QString path; } gate{childPath+".beforecommit"};
+            const auto pause=+[](void* opaque,int action,const char* table,const char* column,const char*,const char*) {
+                if (action==23 && table && column && std::strcmp(table,"contest_serial_request")==0 && std::strcmp(column,"state")==0) {
+                    auto* g=static_cast<Gate*>(opaque); QFile marker(g->path); if (!marker.open(QIODevice::WriteOnly) || marker.write("ready")!=5) return 1;
+                    marker.close(); for (;;) QThread::msleep(50);
+                } return 0;
+            };
+            QCOMPARE(install(native,pause,&gate),0);
+            const AdifRecord contact{{"CALL","K1ABC"},{"QSO_DATE","20260101"},{"TIME_ON","1200"},{"BAND","20m"},{"MODE","CW"}};
+            db.insertQsoWithContestSerial(contact,"manual","event","node","req","authority");
+            QFAIL("Expected the authorizer to hold the serial state update");
+        }
+        QTemporaryDir dir; QVERIFY(dir.isValid()); const QString path=dir.filePath("contest.sqlite");
+        { LogDatabase db; QVERIFY(db.open(path)); QVERIFY(db.beginContestSerialRequest("event","node","req","authority",7).ok); QVERIFY(db.acceptContestSerialGrant("event","node","req","authority",7).ok); }
+        QProcess child; auto env=QProcessEnvironment::systemEnvironment(); env.insert("DECOLOG_SERIAL_PRECOMMIT_TEST_DB",path); child.setProcessEnvironment(env);
+        child.start(QCoreApplication::applicationFilePath(),{QStringLiteral("contestSerialProcessDeathBeforeCommit")}); QVERIFY(child.waitForStarted(10000));
+        QElapsedTimer timer; timer.start(); while (!QFile::exists(path+".beforecommit") && child.state()!=QProcess::NotRunning && timer.elapsed()<10000) QTest::qWait(10);
+        const bool reached=QFile::exists(path+".beforecommit"); child.kill(); QVERIFY(child.waitForFinished(10000)); QVERIFY2(reached,child.readAllStandardError().constData());
+        LogDatabase db; QVERIFY(db.open(path)); QCOMPARE(db.qsoCount(),qint64(0)); QCOMPARE(db.contestSerialRequest("event","node","req").state,QString("granted"));
+        const AdifRecord contact{{"CALL","K1ABC"},{"QSO_DATE","20260101"},{"TIME_ON","1200"},{"BAND","20m"},{"MODE","CW"}};
+        const auto saved=db.insertQsoWithContestSerial(contact,"manual","event","node","req","authority"); QCOMPARE(saved.status,InsertResult::Status::Inserted);
+        QCOMPARE(db.record(saved.id)->value("STX"),QString("7")); QCOMPARE(db.contestSerialRequest("event","node","req").state,QString("consumed"));
+    }
+    void contestSerialActivationBindingSurvivesRestart()
+    {
+        QTemporaryDir dir; QVERIFY(dir.isValid()); const auto path=dir.filePath("binding.sqlite");
+        { LogDatabase db; QVERIFY(db.open(path));
+          QVERIFY(db.beginContestSerialRequest("event","node","old","authority",1).ok);
+          QVERIFY(db.contestSerialActivationSession("event","node","old").isEmpty());
+          QVERIFY(!db.beginContestSerialRequest("event","node","old","authority",1,"session-a").ok);
+          QVERIFY(db.acceptContestSerialGrant("event","node","old","authority",1).ok);
+          QVERIFY(db.consumeContestSerialGrant("event","node","old","legacy-use").ok);
+          QVERIFY(db.beginContestSerialRequest("event","node","new","authority",2,"session-a").ok);
+          QCOMPARE(db.contestSerialActivationSession("event","node","new"),QString("session-a"));
+          QVERIFY(!db.beginContestSerialRequest("event","node","new","authority",2,"session-b").ok); }
+        { LogDatabase db; QVERIFY(db.open(path));
+          QCOMPARE(db.contestSerialActivationSession("event","node","new"),QString("session-a"));
+          QVERIFY(db.beginContestSerialRequest("event","node","new","authority",2,"session-a").replayed);
+          QVERIFY(!db.beginContestSerialRequest("event","node","new","authority",2).ok); }
+    }
+    void contestSerialActivationMigrationLeavesLegacyUnbound()
+    {
+        QTemporaryDir dir; QVERIFY(dir.isValid()); const auto path=dir.filePath("old.sqlite");
+        { LogDatabase db; QVERIFY(db.open(path));
+          QVERIFY(db.beginContestSerialRequest("event","node","old","authority",1).ok);
+          QVERIFY(db.acceptContestSerialGrant("event","node","old","authority",1).ok);
+          QSqlQuery q(db.connection()); QVERIFY(q.exec("DROP TABLE contest_serial_activation"));
+          QVERIFY(q.exec("DELETE FROM schema_version WHERE version>=39")); }
+        { LogDatabase db; QVERIFY(db.open(path)); QCOMPARE(db.schemaVersion(),kSchemaVersion);
+          QCOMPARE(db.contestSerialRequest("event","node","old").state,QString("granted"));
+          QString error; QVERIFY(db.contestSerialActivationSession("event","node","old",&error).isEmpty()); QVERIFY(error.isEmpty());
+          QVERIFY(!db.beginContestSerialRequest("event","node","old","authority",1,"session-a").ok); }
+    }
+    void reviewedLegacySerialBindingRejectsStaleState()
+    {
+        QTemporaryDir dir; QVERIFY(dir.isValid()); LogDatabase db; QVERIFY(db.open(dir.filePath("review.sqlite")));
+        QVERIFY(db.beginContestSerialRequest("event","node","old","authority",7).ok);
+        const auto pending=db.activeContestSerialRequest("event","node"); QVERIFY(pending.ok);
+        QVERIFY(db.acceptContestSerialGrant("event","node","old","authority",7).ok);
+        QString error; QVERIFY(!db.bindLegacyContestSerialRequest(pending,"session-a",&error)); QVERIFY(!error.isEmpty());
+        QVERIFY(db.contestSerialActivationSession("event","node","old").isEmpty());
+        const auto granted=db.activeContestSerialRequest("event","node"); QVERIFY(granted.ok);
+        QVERIFY(db.bindLegacyContestSerialRequest(granted,"session-a",&error));
+        QCOMPARE(db.contestSerialActivationSession("event","node","old"),QString("session-a"));
+        QVERIFY(!db.bindLegacyContestSerialRequest(granted,"session-b",&error));
     }
     void contestSerialRequesterSurvivesLostReplyAndRestart()
     {
@@ -700,6 +1985,22 @@ private slots:
             QCOMPARE(db.qsoCount(),qint64(0));
         }
     }
+    void contestSerialHighWaterIsScopedAndSurvivesReopen()
+    {
+        QTemporaryDir dir; QVERIFY(dir.isValid()); const QString path=dir.filePath("serial-water.sqlite");
+        { LogDatabase db; QVERIFY(db.open(path)); QString error;
+          QCOMPARE(db.contestSerialHighWater("event-a",&error),std::optional<int>(0));
+          QVERIFY(db.reserveContestSerial("event-a","peer-a","first",78).ok);
+          QVERIFY(db.reserveContestSerial("event-a","peer-b","second",1).ok);
+          QVERIFY(db.reserveContestSerial("event-b","peer-a","first",500).ok);
+          QCOMPARE(db.contestSerialHighWater("event-a",&error),std::optional<int>(79));
+          QCOMPARE(db.contestSerialHighWater("event-b",&error),std::optional<int>(500)); }
+        { LogDatabase db; QVERIFY(db.open(path)); QString error;
+          QCOMPARE(db.contestSerialHighWater("event-a",&error),std::optional<int>(79));
+          QVERIFY(!db.contestSerialHighWater("",&error).has_value()); QVERIFY(!error.isEmpty());
+          QSqlQuery q(db.connection()); QVERIFY(q.exec("ALTER TABLE contest_serial_reservation RENAME TO serials_hidden"));
+          QVERIFY(!db.contestSerialHighWater("event-a",&error).has_value()); QVERIFY(!error.isEmpty()); QCOMPARE(db.qsoCount(),qint64(0)); }
+    }
     void contestSerialReservationsSerializeConcurrentConnections()
     {
         QTemporaryDir dir; QVERIFY(dir.isValid()); const QString path=dir.filePath("concurrent.sqlite");
@@ -782,6 +2083,7 @@ private slots:
         const auto fresh=editor.meta(inserted.id); QVERIFY(fresh);
         auto draft=*editor.record(inserted.id); draft.set("COMMENT","reviewed");
         QslState eqsl; eqsl.service="eqsl"; eqsl.sent="Y"; eqsl.sentDate="20260102";
+        eqsl.rcvd="Y"; eqsl.rcvdDate="20260103";
         QVERIFY(other.setQslState(inserted.id,eqsl));
         QCOMPARE(other.meta(inserted.id)->revision,fresh->revision);
         QCOMPARE(editor.updateQsoGuarded(inserted.id,draft,-1,fresh->uuid,fresh->revision,{}).status,InsertResult::Status::Inserted);
@@ -789,10 +2091,51 @@ private slots:
         QCOMPARE(saved->value("COMMENT"),QString("reviewed"));
         QCOMPARE(saved->value("EQSL_QSL_SENT"),QString("Y"));
         QCOMPARE(saved->value("EQSL_QSLSDATE"),QString("20260102"));
+        QCOMPARE(saved->value("EQSL_QSL_RCVD"),QString("Y"));
+        QCOMPARE(saved->value("EQSL_QSLRDATE"),QString("20260103"));
         const auto next=editor.meta(inserted.id); QVERIFY(next);
         auto explicitEdit=*saved; explicitEdit.set("EQSL_QSL_SENT","N");
         QCOMPARE(editor.updateQsoGuarded(inserted.id,explicitEdit,-1,next->uuid,next->revision,{"EQSL_QSL_SENT"}).status,InsertResult::Status::Inserted);
         QCOMPARE(editor.record(inserted.id)->value("EQSL_QSL_SENT"),QString("N"));
+        QCOMPARE(editor.record(inserted.id)->value("EQSL_QSL_RCVD"),QString("Y"));
+        QCOMPARE(editor.record(inserted.id)->value("EQSL_QSLRDATE"),QString("20260103"));
+    }
+    void guardedEditDetectsConcurrentChangeToTouchedQsl()
+    {
+        QTemporaryDir dir; QVERIFY(dir.isValid()); LogDatabase editor, other;
+        const QString path=dir.filePath("guard.sqlite"); QVERIFY(editor.open(path)); QVERIFY(other.open(path));
+        const auto id=editor.insertQso({{"CALL","K1ABC"},{"QSO_DATE","20260101"},{"TIME_ON","1200"},
+                                        {"BAND","20m"},{"MODE","CW"}},"fixture",{},true).id; QVERIFY(id>0);
+        const auto meta=*editor.meta(id); const auto baseline=*editor.record(id); auto draft=baseline;
+        draft.set("EQSL_QSL_RCVD","N");
+        QslState state; state.service="eqsl"; state.rcvd="Y"; QVERIFY(other.setQslState(id,state));
+        const auto rejected=editor.updateQsoGuarded(id,draft,-1,meta.uuid,meta.revision,{"EQSL_QSL_RCVD"},{},baseline);
+        QVERIFY(rejected.status!=InsertResult::Status::Inserted);
+        QCOMPARE(editor.record(id)->value("EQSL_QSL_RCVD"),QString("Y"));
+        auto matching=baseline; matching.set("EQSL_QSL_RCVD","Y"); matching.set("COMMENT","agreed");
+        QCOMPARE(editor.updateQsoGuarded(id,matching,-1,meta.uuid,meta.revision,{"EQSL_QSL_RCVD","COMMENT"},{},baseline).status,InsertResult::Status::Inserted);
+        QCOMPARE(editor.record(id)->value("EQSL_QSL_RCVD"),QString("Y"));
+        QCOMPARE(editor.record(id)->value("COMMENT"),QString("agreed"));
+        const auto latest=*editor.record(id); draft=latest; draft.set("EQSL_QSL_RCVD","N");
+        const auto revised=*editor.meta(id);
+        QCOMPARE(editor.updateQsoGuarded(id,draft,-1,revised.uuid,revised.revision,{"EQSL_QSL_RCVD"},{},latest).status,InsertResult::Status::Inserted);
+        QCOMPARE(editor.record(id)->value("EQSL_QSL_RCVD"),QString("N"));
+    }
+    void guardedEditDetectsConcurrentQslDateChange()
+    {
+        QTemporaryDir dir; QVERIFY(dir.isValid()); LogDatabase editor, other; const QString path=dir.filePath("date.sqlite");
+        QVERIFY(editor.open(path)); QVERIFY(other.open(path));
+        const auto id=editor.insertQso({{"CALL","K1ABC"},{"QSO_DATE","20260101"},{"TIME_ON","1200"},
+            {"BAND","20m"},{"MODE","CW"},{"EQSL_QSL_RCVD","Y"},{"EQSL_QSLRDATE","20260102"}},"fixture",{},true).id; QVERIFY(id>0);
+        const auto before=*editor.meta(id); const auto baseline=*editor.record(id); auto draft=baseline;
+        draft.set("EQSL_QSLRDATE","20260103");
+        QSqlQuery q(other.connection()); q.prepare("UPDATE qsl_status SET rcvd_date=? WHERE qso_id=? AND service='eqsl'");
+        q.addBindValue("20260104"); q.addBindValue(id); QVERIFY(q.exec()); QCOMPARE(q.numRowsAffected(),qint64(1));
+        const auto rejected=editor.updateQsoGuarded(id,draft,-1,before.uuid,before.revision,{"EQSL_QSLRDATE"},{},baseline);
+        QVERIFY(rejected.status!=InsertResult::Status::Inserted); QCOMPARE(editor.record(id)->value("EQSL_QSLRDATE"),QString("20260104"));
+        draft.set("EQSL_QSLRDATE","20260104");
+        QCOMPARE(editor.updateQsoGuarded(id,draft,-1,before.uuid,before.revision,{"EQSL_QSLRDATE"},{},baseline).status,InsertResult::Status::Inserted);
+        QCOMPARE(editor.record(id)->value("EQSL_QSLRDATE"),QString("20260104"));
     }
     void guardedQsoSessionAssignmentRequiresTrackedRun()
     {
@@ -1234,6 +2577,21 @@ private slots:
         QVERIFY(!second.meta(independent.id)->deleted);
     }
 
+    void importStopsWhenLogFileChangesBetweenBatches()
+    {
+#ifndef Q_OS_UNIX
+        QSKIP("Open-file replacement fixture requires Unix rename semantics");
+#else
+        QTemporaryDir dir; QVERIFY(dir.isValid()); const QString path=dir.filePath("log.sqlite"), original=dir.filePath("original.sqlite"), clone=dir.filePath("clone.sqlite");
+        LogDatabase db; QVERIFY(db.open(path));
+        { QSqlQuery q(db.connection()); q.prepare("VACUUM INTO ?"); q.addBindValue(clone); QVERIFY2(q.exec(),qPrintable(q.lastError().text())); }
+        const auto token=db.openFileIdentity(); QVERIFY(!token.isEmpty()); bool replaced=false;
+        const auto result=db.importAdif("<CALL:5>K1AAA<QSO_DATE:8>20260101<TIME_ON:4>0900<BAND:3>20m<MODE:2>CW<EOR>"
+                                        "<CALL:5>K1BBB<QSO_DATE:8>20260101<TIME_ON:4>1000<BAND:3>20m<MODE:2>CW<EOR>","import",0,
+            [&](int done,int) { if (done==1) replaced=QFile::rename(path,original) && QFile::rename(clone,path); },1,{},false,token);
+        QVERIFY(replaced); QCOMPARE(result.inserted,1); QVERIFY(result.errors.join(' ').contains("log file changed during import",Qt::CaseInsensitive));
+#endif
+    }
     void cancelUndoKeepsUnprocessedItemsForRetry()
     {
         LogDatabase db;
@@ -2228,10 +3586,177 @@ private slots:
         QVERIFY(!db.acknowledgeApiDispatch(id,token,&error)); QCOMPARE(db.apiPostCommitPendingCount("secret"),1);
         lock.unlock(); QVERIFY(!db.acknowledgeApiDispatch(id,QString(64,'0'),&error));
         QCOMPARE(db.apiPostCommitPendingCount("secret"),1); QVERIFY(db.apiIdempotency("secret"));
-        QVERIFY(db.acknowledgeApiDispatch(id,token,&error)); QCOMPARE(db.apiPostCommitPendingCount("secret"),0);
+        QSqlQuery edit(db.connection()); QVERIFY(edit.exec(QString("UPDATE qso SET call='K1NEW',revision=revision+1 WHERE id=%1").arg(inserted.id)));
+        QVERIFY(!db.acknowledgeApiDispatch(id,token,&error)); QCOMPARE(db.apiPostCommitPendingCount("secret"),1);
+        const auto updated=db.pendingApiDispatches().value("rows").toList().first().toMap();
+        const QString updatedToken=updated.value("reviewToken").toString(); QVERIFY(!updatedToken.isEmpty()); QVERIFY(updatedToken!=token);
+        QCOMPARE(updated.value("contacts").toList().first().toMap().value("call").toString(),QString("K1NEW"));
+        QVERIFY(db.acknowledgeApiDispatch(id,updatedToken,&error)); QCOMPARE(db.apiPostCommitPendingCount("secret"),0);
         const auto retained=db.apiIdempotency("secret"); QVERIFY(retained); QCOMPARE(retained->status,201);
         QVERIFY(retained->createdAt>QStringLiteral("2020-01-01T00:00:00Z"));
         QVERIFY(!db.acknowledgeApiDispatch(id,token,&error)); QCOMPARE(db.qsoCount(),qint64(1));
+    }
+
+    void largePendingApiDispatchCannotBeAcknowledgedWithIncompleteList()
+    {
+        QTemporaryDir dir; QVERIFY(dir.isValid()); LogDatabase db; QVERIFY(db.open(dir.filePath("review-large.sqlite")));
+        QList<qint64> ids;
+        for (int i=0;i<11;++i) {
+            const AdifRecord contact{{"CALL",QString("K1AA%1").arg(QChar('A'+i))}, {"QSO_DATE","20261212"},
+                                     {"TIME_ON","120000"}, {"BAND","20m"}, {"MODE","CW"}};
+            const auto inserted=db.insertQso(contact,"api"); QVERIFY(inserted.id>0); ids << inserted.id;
+        }
+        const ApiIdempotencyRecord saved{"body",201,"application/json","{}",QStringLiteral("2020-01-01T00:00:00Z")};
+        QVERIFY(db.saveApiIdempotency("large-review",saved)); QVERIFY(db.stageApiPostCommit("large-review","owner",ids));
+        const auto result=db.pendingApiDispatches(); QVERIFY(result.value("error").toString().isEmpty());
+        const auto rows=result.value("rows").toList(); QCOMPARE(rows.size(),1);
+        const auto row=rows.first().toMap(); QCOMPARE(row.value("contactCount").toInt(),11);
+        QCOMPARE(row.value("contacts").toList().size(),10); QVERIFY(row.value("truncated").toBool());
+        QVERIFY(row.value("reviewToken").toString().isEmpty());
+        const QString rowId=row.value("rowId").toString();
+        const auto first=db.pendingApiDispatchContacts(rowId,0);
+        QVERIFY(first.value("error").toString().isEmpty()); QCOMPARE(first.value("contacts").toList().size(),10);
+        QVERIFY(first.value("hasMore").toBool()); const QString snapshot=first.value("snapshot").toString(); QVERIFY(!snapshot.isEmpty());
+        const auto second=db.pendingApiDispatchContacts(rowId,10,snapshot);
+        QVERIFY(second.value("error").toString().isEmpty()); QCOMPARE(second.value("contacts").toList().size(),1);
+        QCOMPARE(second.value("contacts").toList().first().toMap().value("id").toString(),QString::number(ids.last()));
+        QVERIFY(!second.value("hasMore").toBool());
+        QVERIFY(!db.pendingApiDispatchContacts(rowId,10).value("error").toString().isEmpty());
+        QVERIFY(!db.pendingApiDispatchContacts(rowId,11,snapshot).value("error").toString().isEmpty());
+        QSqlQuery mutation(db.connection());
+        QVERIFY(mutation.exec("UPDATE api_postcommit_pending SET dispatch_token='new-owner' WHERE key='large-review'"));
+        QVERIFY(!db.pendingApiDispatchContacts(rowId,10,snapshot).value("error").toString().isEmpty());
+        QVERIFY(!db.pendingApiDispatchContacts(rowId,10,QString(64,'0')).value("error").toString().isEmpty());
+        QString staleError; QVERIFY(!db.acknowledgeApiDispatch(rowId,snapshot,&staleError));
+        QCOMPARE(db.apiPostCommitPendingCount("large-review"),11);
+        const auto refreshed=db.pendingApiDispatchContacts(rowId,0);
+        QVERIFY(refreshed.value("error").toString().isEmpty());
+        const QString newSnapshot=refreshed.value("snapshot").toString(); QVERIFY(newSnapshot!=snapshot);
+        QVERIFY(db.pendingApiDispatchContacts(rowId,10,newSnapshot).value("error").toString().isEmpty());
+        QVERIFY(mutation.exec(QString("UPDATE qso SET call='K1NEW',revision=revision+1 WHERE id=%1").arg(ids.first())));
+        QVERIFY(!db.pendingApiDispatchContacts(rowId,10,newSnapshot).value("error").toString().isEmpty());
+        QVERIFY(!db.acknowledgeApiDispatch(rowId,newSnapshot,&staleError));
+        const auto finalPage=db.pendingApiDispatchContacts(rowId,0); QVERIFY(finalPage.value("error").toString().isEmpty());
+        const QString finalSnapshot=finalPage.value("snapshot").toString(); QVERIFY(finalSnapshot!=newSnapshot);
+        QCOMPARE(finalPage.value("contacts").toList().first().toMap().value("call").toString(),QString("K1NEW"));
+        QString error; QVERIFY(!db.acknowledgeApiDispatch(row.value("rowId").toString(),QString(64,'0'),&error));
+        QCOMPARE(db.apiPostCommitPendingCount("large-review"),11); QCOMPARE(db.qsoCount(),qint64(11));
+        QVERIFY(db.apiIdempotency("large-review"));
+        QVERIFY(db.acknowledgeApiDispatch(rowId,finalSnapshot,&error));
+        QCOMPARE(db.apiPostCommitPendingCount("large-review"),0); QCOMPARE(db.qsoCount(),qint64(11));
+        QCOMPARE(db.apiIdempotency("large-review")->status,201);
+    }
+
+    void pendingApiDispatchPageFailsWhenReadSnapshotCannotStart()
+    {
+#ifndef Q_OS_MACOS
+        QSKIP("Fixture requires a verified system SQLite driver on macOS");
+#endif
+        if (!qEnvironmentVariableIsSet("DECOLOG_TEST_SYSTEM_SQLITE_AUTHORIZER")) QSKIP("Opt in only for the verified system SQLite driver");
+        QTemporaryDir dir; QVERIFY(dir.isValid()); LogDatabase db; QVERIFY(db.open(dir.filePath("page.sqlite")));
+        const AdifRecord contact{{"CALL","K1ABC"},{"QSO_DATE","20261212"},{"TIME_ON","120000"},{"BAND","20m"},{"MODE","CW"}};
+        const auto inserted=db.insertQso(contact,"api"); QVERIFY(inserted.id>0);
+        QVERIFY(db.stageApiPostCommit("page-test","owner",{inserted.id}));
+        const QString rowId=db.pendingApiDispatches().value("rows").toList().first().toMap().value("rowId").toString();
+        QLibrary sqlite(QStringLiteral("sqlite3"));
+        using Authorizer=int (*)(void*,int,const char*,const char*,const char*,const char*); using SetAuthorizer=int (*)(void*,Authorizer,void*);
+        const auto install=reinterpret_cast<SetAuthorizer>(sqlite.resolve("sqlite3_set_authorizer"));
+        QVariant handle=db.connection().driver()->handle(); QVERIFY(install); QVERIFY(QByteArray(handle.typeName())=="sqlite3*" && handle.data());
+        void* native=*static_cast<void**>(handle.data()); QVERIFY(native);
+        const auto deny=+[](void*,int action,const char*,const char* name,const char*,const char*) {
+            return action==32 && name && std::strcmp(name,"api_dispatch_page")==0 ? 1 : 0;
+        };
+        QCOMPARE(install(native,deny,nullptr),0);
+        const auto rejected=db.pendingApiDispatchContacts(rowId,0);
+        QCOMPARE(install(native,nullptr,nullptr),0);
+        QVERIFY(!rejected.value("error").toString().isEmpty()); QVERIFY(rejected.value("contacts").toList().isEmpty());
+        const auto retry=db.pendingApiDispatchContacts(rowId,0); QVERIFY(retry.value("error").toString().isEmpty());
+        QCOMPARE(retry.value("contacts").toList().size(),1); QCOMPARE(db.apiPostCommitPendingCount("page-test"),1);
+    }
+
+    void pendingApiDispatchPageUsesConsistentConcurrentSnapshot()
+    {
+#ifndef Q_OS_MACOS
+        QSKIP("Fixture requires a verified system SQLite driver on macOS");
+#endif
+        if (!qEnvironmentVariableIsSet("DECOLOG_TEST_SYSTEM_SQLITE_AUTHORIZER")) QSKIP("Opt in only for the verified system SQLite driver");
+        QTemporaryDir dir; QVERIFY(dir.isValid()); const QString path=dir.filePath("concurrent-page.sqlite");
+        LogDatabase db; QVERIFY(db.open(path)); QSqlQuery wal(db.connection()); QVERIFY(wal.exec("PRAGMA journal_mode=WAL")); QVERIFY(wal.next()); QCOMPARE(wal.value(0).toString().toLower(),QString("wal")); wal.finish();
+        const AdifRecord contact{{"CALL","K1ABC"},{"QSO_DATE","20261212"},{"TIME_ON","120000"},{"BAND","20m"},{"MODE","CW"}};
+        const auto inserted=db.insertQso(contact,"api"); QVERIFY(inserted.id>0); QVERIFY(db.stageApiPostCommit("page-race","owner",{inserted.id}));
+        const QString rowId=db.pendingApiDispatches().value("rows").toList().first().toMap().value("rowId").toString();
+        LogDatabase writer; QVERIFY(writer.open(path));
+        QLibrary sqlite(QStringLiteral("sqlite3"));
+        using Authorizer=int (*)(void*,int,const char*,const char*,const char*,const char*); using SetAuthorizer=int (*)(void*,Authorizer,void*);
+        const auto install=reinterpret_cast<SetAuthorizer>(sqlite.resolve("sqlite3_set_authorizer"));
+        QVariant handle=db.connection().driver()->handle(); QVERIFY(install); QVERIFY(QByteArray(handle.typeName())=="sqlite3*" && handle.data());
+        void* native=*static_cast<void**>(handle.data()); QVERIFY(native);
+        struct Gate { QSqlDatabase writer; qint64 id; int reads=0; bool updated=false; } gate{writer.connection(),inserted.id};
+        const auto mutate=+[](void* opaque,int action,const char* table,const char* column,const char*,const char*) {
+            auto* g=static_cast<Gate*>(opaque);
+            if (action==20 && table && column && std::strcmp(table,"qso")==0 && std::strcmp(column,"call")==0 && ++g->reads==2) {
+                QSqlQuery q(g->writer); q.prepare("UPDATE qso SET call='K1NEW',revision=revision+1 WHERE id=?"); q.addBindValue(g->id); g->updated=q.exec() && q.numRowsAffected()==1;
+            }
+            return 0;
+        };
+        QCOMPARE(install(native,mutate,&gate),0);
+        const auto page=db.pendingApiDispatchContacts(rowId,0);
+        QCOMPARE(install(native,nullptr,nullptr),0);
+        QVERIFY(gate.updated); QVERIFY2(page.value("error").toString().isEmpty(),qPrintable(page.value("error").toString()));
+        QCOMPARE(page.value("contacts").toList().first().toMap().value("call").toString(),QString("K1ABC"));
+        const auto refreshed=db.pendingApiDispatchContacts(rowId,0);
+        QCOMPARE(refreshed.value("contacts").toList().first().toMap().value("call").toString(),QString("K1NEW"));
+        QVERIFY(refreshed.value("snapshot").toString()!=page.value("snapshot").toString());
+    }
+
+    void pendingApiDispatchSnapshotUsesBoundedQueries()
+    {
+#ifndef Q_OS_MACOS
+        QSKIP("Fixture requires a verified system SQLite driver on macOS");
+#endif
+        if (!qEnvironmentVariableIsSet("DECOLOG_TEST_SYSTEM_SQLITE_AUTHORIZER")) QSKIP("Opt in only for the verified system SQLite driver");
+        QTemporaryDir dir; QVERIFY(dir.isValid()); LogDatabase db; QVERIFY(db.open(dir.filePath("query-count.sqlite"))); QList<qint64> ids;
+        for (int i=0;i<11;++i) {
+            const AdifRecord contact{{"CALL",QString("K1AA%1").arg(QChar('A'+i))},{"QSO_DATE","20261212"},{"TIME_ON","120000"},{"BAND","20m"},{"MODE","CW"}};
+            const auto inserted=db.insertQso(contact,"api"); QVERIFY(inserted.id>0); ids << inserted.id;
+        }
+        QVERIFY(db.stageApiPostCommit("query-count","owner",ids));
+        const QString rowId=db.pendingApiDispatches().value("rows").toList().first().toMap().value("rowId").toString();
+        QLibrary sqlite(QStringLiteral("sqlite3"));
+        using Authorizer=int (*)(void*,int,const char*,const char*,const char*,const char*); using SetAuthorizer=int (*)(void*,Authorizer,void*);
+        const auto install=reinterpret_cast<SetAuthorizer>(sqlite.resolve("sqlite3_set_authorizer"));
+        QVariant handle=db.connection().driver()->handle(); QVERIFY(install); QVERIFY(QByteArray(handle.typeName())=="sqlite3*" && handle.data());
+        void* native=*static_cast<void**>(handle.data()); QVERIFY(native); int reads=0;
+        const auto count=+[](void* opaque,int action,const char* table,const char* column,const char*,const char*) {
+            if (action==20 && table && column && std::strcmp(table,"qso")==0 && std::strcmp(column,"call")==0) ++*static_cast<int*>(opaque);
+            return 0;
+        };
+        QCOMPARE(install(native,count,&reads),0); const auto page=db.pendingApiDispatchContacts(rowId,0);
+        QCOMPARE(install(native,nullptr,nullptr),0);
+        QVERIFY(page.value("error").toString().isEmpty()); QCOMPARE(page.value("contacts").toList().size(),10);
+        QVERIFY2(reads<=11,qPrintable(QString("%1 QSO queries for one page").arg(reads)));
+    }
+
+    void sharedSerialPreflightRejectsDuplicateReadFailure()
+    {
+#ifndef Q_OS_MACOS
+        QSKIP("Fixture requires a verified system SQLite driver on macOS");
+#endif
+        if (!qEnvironmentVariableIsSet("DECOLOG_TEST_SYSTEM_SQLITE_AUTHORIZER")) QSKIP("Opt in only for the verified system SQLite driver");
+        LogDatabase db; QVERIFY(db.open(":memory:"));
+        const AdifRecord contact{{"CALL","K1ABC"},{"QSO_DATE","20261212"},{"TIME_ON","120000"},{"BAND","20m"},{"MODE","CW"}};
+        QLibrary sqlite(QStringLiteral("sqlite3"));
+        using Authorizer=int (*)(void*,int,const char*,const char*,const char*,const char*); using SetAuthorizer=int (*)(void*,Authorizer,void*);
+        const auto install=reinterpret_cast<SetAuthorizer>(sqlite.resolve("sqlite3_set_authorizer"));
+        QVariant handle=db.connection().driver()->handle(); QVERIFY(install); QVERIFY(QByteArray(handle.typeName())=="sqlite3*" && handle.data());
+        void* native=*static_cast<void**>(handle.data()); QVERIFY(native);
+        const auto deny=+[](void*,int action,const char* table,const char*,const char*,const char*) {
+            return action==20 && table && std::strcmp(table,"qso")==0 ? 1 : 0;
+        };
+        QCOMPARE(install(native,deny,nullptr),0); const auto rejected=db.preflightQso(contact);
+        QCOMPARE(install(native,nullptr,nullptr),0);
+        QVERIFY(rejected.has_value()); QCOMPARE(rejected->status,InsertResult::Status::Error);
+        QVERIFY(!rejected->message.isEmpty()); QVERIFY(!db.preflightQso(contact).has_value()); QCOMPARE(db.qsoCount(),qint64(0));
     }
 
     void unresolvedApiReviewDoesNotExposeKeysOrBodies()
@@ -2258,6 +3783,88 @@ private slots:
         QVERIFY(sawJson && sawLarge);
         QSqlQuery q(db.connection()); QVERIFY(q.exec("ALTER TABLE api_idempotency RENAME TO api_idempotency_missing"));
         QVERIFY(!db.unresolvedApiRequests().value("error").toString().isEmpty());
+    }
+
+    void unresolvedContestReviewRejectsConflictingAdif()
+    {
+        QTemporaryDir dir; QVERIFY(dir.isValid()); LogDatabase db; QVERIFY(db.open(dir.filePath("contest.sqlite")));
+        const QByteArray good="<CALL:5>K1ABC<STX:2>77<EOR>";
+        const QByteArray bad="<CALL:5>K1ABC<STX:2>77<STX:2>78<EOR>";
+        QVERIFY(db.claimApiIdempotency("bad",{bad,0,"application/json","owner",{},QByteArray("adif"),QByteArray("contest")}));
+        QVERIFY(db.claimApiIdempotency("good",{good,0,"application/json","owner",{},QByteArray("adif"),QByteArray("contest")}));
+        const auto rows=db.unresolvedApiRequests().value("rows").toList(); QCOMPARE(rows.size(),2);
+        const auto conflict=rows.first().toMap(), valid=rows.last().toMap();
+        QVERIFY(conflict.value("truncated").toBool()); QVERIFY(conflict.value("reviewToken").toString().isEmpty());
+        QCOMPARE(conflict.value("conflictingField").toString(),QString("STX"));
+        QVERIFY(conflict.value("contacts").toList().isEmpty());
+        QVERIFY(!valid.value("truncated").toBool()); QVERIFY(!valid.value("reviewToken").toString().isEmpty());
+        QCOMPARE(valid.value("contacts").toList().first().toMap().value("sentSerial").toString(),QString("77"));
+        QCOMPARE(db.apiIdempotency("bad")->status,0);
+    }
+
+    void unresolvedApiReviewShowsSuppliedContestSerial()
+    {
+        LogDatabase db; QVERIFY(db.open(":memory:"));
+        const QByteArray body="<CALL:5>K1ABC<STX:2>77<STX_STRING:2>77<EOR><CALL:5>K1DEF<EOR>";
+        QVERIFY(db.claimApiIdempotency("serial-key",{body,0,"application/json","owner",{},QByteArray("adif"),QByteArray("test")}));
+        const auto row=db.unresolvedApiRequests().value("rows").toList().first().toMap(); const auto contacts=row.value("contacts").toList();
+        QCOMPARE(contacts.size(),2); QCOMPARE(contacts[0].toMap().value("sentSerial").toString(),QString("77"));
+        QCOMPARE(contacts[0].toMap().value("sentExchange").toString(),QString("77")); QVERIFY(contacts[1].toMap().value("sentSerial").toString().isEmpty());
+        QVERIFY(!row.value("truncated").toBool());
+        const QByteArray longBody="<CALL:5>K1ABC<STX:33>"+QByteArray(33,'1')+"<EOR>";
+        QVERIFY(db.claimApiIdempotency("long-serial",{longBody,0,"application/json","owner",{},QByteArray("adif"),QByteArray("test")}));
+        QVERIFY(db.unresolvedApiRequests().value("rows").toList().last().toMap().value("truncated").toBool());
+    }
+    void unresolvedApiReviewFindsPossibleExistingQso()
+    {
+        LogDatabase db; QVERIFY(db.open(":memory:"));
+        const AdifRecord existing{{"CALL","K1ABC"},{"QSO_DATE","20260101"},{"TIME_ON","120000"},{"BAND","20m"},{"MODE","CW"}};
+        QVERIFY(db.insertQso(existing,"fixture").id>0);
+        const QByteArray body="<CALL:5>K1ABC<QSO_DATE:8>20260101<TIME_ON:6>120000<BAND:3>20m<MODE:2>CW<EOR><CALL:5>K1DEF<QSO_DATE:8>20260101<TIME_ON:6>120000<BAND:3>20m<MODE:2>CW<EOR><CALL:5>K1BAD<EOR>";
+        QVERIFY(db.claimApiIdempotency("review-match",{body,0,"application/json","owner",{},QByteArray("adif"),QByteArray("test")}));
+        const auto contacts=db.unresolvedApiRequests().value("rows").toList().first().toMap().value("contacts").toList();
+        QCOMPARE(contacts.size(),3); QCOMPARE(contacts[0].toMap().value("matchState").toString(),QString("possible"));
+        QCOMPARE(contacts[1].toMap().value("matchState").toString(),QString("none"));
+        QCOMPARE(contacts[2].toMap().value("matchState").toString(),QString("unknown"));
+        QCOMPARE(db.qsoCount(),qint64(1)); QCOMPARE(db.apiIdempotency("review-match")->status,0);
+        QSqlQuery q(db.connection()); QVERIFY(q.exec("UPDATE qso SET qso_datetime_on='2026-01-01T12:00:BADZ' WHERE call='K1ABC'"));
+        const auto malformed=db.unresolvedApiRequests().value("rows").toList().first().toMap().value("contacts").toList();
+        QCOMPARE(malformed[0].toMap().value("matchState").toString(),QString("unknown"));
+        QVERIFY(db.insertQso(existing,"fixture").id>0);
+        const auto withValid=db.unresolvedApiRequests().value("rows").toList().first().toMap().value("contacts").toList();
+        QCOMPARE(withValid[0].toMap().value("matchState").toString(),QString("possible"));
+        QVERIFY(q.exec("ALTER TABLE qso RENAME TO unavailable_qso"));
+        const auto unreadable=db.unresolvedApiRequests().value("rows").toList().first().toMap().value("contacts").toList();
+        QCOMPARE(unreadable.size(),3); QCOMPARE(unreadable[0].toMap().value("matchState").toString(),QString("unknown"));
+        QCOMPARE(unreadable[1].toMap().value("matchState").toString(),QString("unknown"));
+    }
+    void benchmarkUnresolvedApiReviewWithLargeLog()
+    {
+        if (!qEnvironmentVariableIsSet("DECOLOG_BENCH_API_REVIEW")) QSKIP("Opt-in synthetic benchmark");
+        QTemporaryDir dir; QVERIFY(dir.isValid()); LogDatabase db; QVERIFY(db.open(dir.filePath("bench.sqlite")));
+        QVERIFY(db.connection().transaction()); QSqlQuery insert(db.connection());
+        QVERIFY(insert.prepare("INSERT INTO qso(uuid,call,band,mode,qso_datetime_on,source,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?)"));
+        for (int i=0;i<100000;++i) {
+            insert.bindValue(0,QString("bench-%1").arg(i)); insert.bindValue(1,QString("K%1ABC").arg(i));
+            insert.bindValue(2,"20m"); insert.bindValue(3,"CW"); insert.bindValue(4,"2026-01-01T12:00:00Z");
+            insert.bindValue(5,"fixture"); insert.bindValue(6,"2026-01-01T12:00:00Z"); insert.bindValue(7,"2026-01-01T12:00:00Z");
+            QVERIFY2(insert.exec(),qPrintable(insert.lastError().text()));
+        }
+        QVERIFY(db.connection().commit());
+        for (int i=0;i<50;++i) {
+            QByteArray body;
+            for (int j=0;j<10;++j) {
+                const QByteArray call=QString("K%1ABC").arg((i*10+j)*311).toLatin1();
+                body+="<CALL:"+QByteArray::number(call.size())+">"+call+"<QSO_DATE:8>20260101<TIME_ON:6>120000<BAND:3>20m<MODE:2>CW<EOR>";
+            }
+            QVERIFY(db.claimApiIdempotency(QString("bench-%1").arg(i),{body,0,"application/json","owner",{},QByteArray("adif"),QByteArray("bench")}));
+        }
+        for (int i=0;i<5;++i) { QElapsedTimer timer; timer.start(); const auto page=db.unresolvedApiRequests(); const qint64 ms=timer.elapsed();
+            const auto rows=page.value("rows").toList(); QCOMPARE(rows.size(),50); int possible=0, absent=0;
+            for (const auto& row : rows) for (const auto& contact : row.toMap().value("contacts").toList()) {
+                const auto state=contact.toMap().value("matchState").toString(); possible+=state==QLatin1String("possible"); absent+=state==QLatin1String("none"); }
+            QVERIFY(possible>0); QVERIFY(absent>0);
+            qInfo("API_REVIEW_BENCH qsos=100000 requests=50 contacts=500 possible=%d absent=%d ms=%lld",possible,absent,static_cast<long long>(ms)); }
     }
 
     void unresolvedApiReviewSupportsStablePagination()
@@ -2366,6 +3973,9 @@ private slots:
                        {"FREQ","145.998596"},{"FREQ_RX","435.004184"},{"PROP_MODE","SAT"},{"SAT_NAME","FO-29"},{field,stamp}};
         const auto added=db.insertQso(qso,"fixture",{},true); QVERIFY(added.id>0);
         auto current=*db.record(added.id); current.set("COMMENT","corrected");
+        QVERIFY(db.updateQso(added.id,current).status==InsertResult::Status::Inserted);
+        QCOMPARE(db.record(added.id)->value(field),stamp);
+        current=*db.record(added.id); current.set("FREQ","145.9985960");
         QVERIFY(db.updateQso(added.id,current).status==InsertResult::Status::Inserted);
         QCOMPARE(db.record(added.id)->value(field),stamp);
         current=*db.record(added.id); current.set("FREQ_RX","435.005000");
@@ -2959,6 +4569,96 @@ private slots:
         QCOMPARE(db.qsoCount(), 4);
     }
 
+    void bulkEditSkipsAmbiguousQsoWithoutLosingValidChanges()
+    {
+        LogDatabase db; QVERIFY(db.open(":memory:"));
+        const auto make=[&](const QString& call) { return db.insertQso({{"CALL",call},{"QSO_DATE","20260101"},{"TIME_ON","1200"},{"BAND","20m"},{"MODE","CW"}},"fixture"); };
+        const auto a=make("K1AAA"), b=make("K1BBB"); QVERIFY(a.id>0 && b.id>0);
+        QSqlQuery q(db.connection()); q.prepare("UPDATE qso SET adif_extra=json_object('QSL_VIA','A','qsl_via','B') WHERE id=?"); q.addBindValue(b.id); QVERIFY(q.exec());
+        const auto result=db.bulkEdit({a.id,b.id},"COMMENT","batch",false);
+        QCOMPARE(result.changed,1); QCOMPARE(result.failed,1); QCOMPARE(db.record(a.id)->value("COMMENT"),QString("batch"));
+        QVERIFY(db.record(b.id)->value("COMMENT").isEmpty()); QVERIFY(!result.errors.isEmpty());
+        q.prepare("SELECT adif_extra FROM qso WHERE id=?"); q.addBindValue(b.id); QVERIFY(q.exec()); QVERIFY(q.next()); QVERIFY(q.value(0).toString().contains("qsl_via")); q.finish();
+        q.prepare("UPDATE qso SET adif_extra=json_object('QSL_VIA','A') WHERE id=?"); q.addBindValue(b.id); QVERIFY(q.exec());
+        const auto retry=db.bulkEdit({b.id},"COMMENT","batch",false); QCOMPARE(retry.changed,1); QCOMPARE(retry.failed,0);
+    }
+
+    void guardedUpdateRejectsChangedAmbiguousExtra()
+    {
+        LogDatabase db; QVERIFY(db.open(":memory:"));
+        const auto inserted=db.insertQso({{"CALL","K1AAA"},{"QSO_DATE","20260101"},{"TIME_ON","1200"},{"BAND","20m"},{"MODE","CW"}},"fixture"); QVERIFY(inserted.id>0);
+        const auto meta=db.meta(inserted.id); QVERIFY(meta); auto edited=*db.record(inserted.id); edited.set("COMMENT","reviewed");
+        QSqlQuery q(db.connection()); QVERIFY(q.exec("UPDATE qso SET adif_extra=json_object('QSL_VIA','A','qsl_via','B')"));
+        const auto denied=db.updateQsoGuarded(inserted.id,edited,-1,meta->uuid,meta->revision,{"COMMENT"});
+        QVERIFY(denied.status!=InsertResult::Status::Inserted); QVERIFY(denied.message.contains("ambiguous",Qt::CaseInsensitive));
+        QCOMPARE(db.meta(inserted.id)->revision,meta->revision);
+        QVERIFY(q.exec("SELECT adif_extra,(SELECT count(*) FROM qso_history) FROM qso")); QVERIFY(q.next()); QVERIFY(q.value(0).toString().contains("qsl_via")); QCOMPARE(q.value(1).toInt(),0); q.finish();
+        QVERIFY(q.exec("UPDATE qso SET adif_extra=json_object('QSL_VIA','A')"));
+        QCOMPARE(db.updateQsoGuarded(inserted.id,edited,-1,meta->uuid,meta->revision,{"COMMENT"}).status,InsertResult::Status::Inserted);
+        QCOMPARE(db.record(inserted.id)->value("COMMENT"),QString("reviewed"));
+    }
+
+    void checkedExportRejectsAmbiguousExtra()
+    {
+        LogDatabase db; QVERIFY(db.open(":memory:"));
+        QCOMPARE(db.importAdif("<CALL:4>K1AA<QSO_DATE:8>20260101<TIME_ON:4>1200<BAND:3>20m<MODE:3>FT8<EOR>").inserted,1);
+        QSqlQuery q(db.connection()); QVERIFY(q.exec("SELECT id FROM qso")); QVERIFY(q.next()); const qint64 id=q.value(0).toLongLong();
+        QString error;
+        QVERIFY(!db.exportAdifChecked({id},false,{},&error).isEmpty()); QVERIFY(error.isEmpty());
+        QVERIFY(q.exec("UPDATE qso SET adif_extra='{\"QSL_VIA\":\"A\",\"qsl_via\":\"B\"}'"));
+        QVERIFY(db.exportAdifChecked({id},false,{},&error).isEmpty()); QVERIFY(error.contains("ambiguous",Qt::CaseInsensitive));
+        QVERIFY(db.exportAdifChecked({},true,{},&error).isEmpty()); QVERIFY(error.contains(QString::number(id)));
+        QVERIFY(!db.exportAdif({id}).isEmpty()); // Baseline: legacy path silently normalizes the conflict.
+        QVERIFY(q.exec("UPDATE qso SET adif_extra='{\"QSL_VIA\":\"A\",\"QSL_VIA\":\"B\"}'"));
+        QVERIFY(db.exportAdifChecked({id},false,{},&error).isEmpty()); QVERIFY(error.contains("ambiguous",Qt::CaseInsensitive));
+        q.prepare("UPDATE qso SET adif_extra=?"); q.addBindValue(QStringLiteral(R"({"QSL_VIA":"A","QSL_\u0056IA":"B"})")); QVERIFY(q.exec());
+        QVERIFY(db.exportAdifChecked({id},false,{},&error).isEmpty()); QVERIFY(error.contains("ambiguous",Qt::CaseInsensitive));
+        q.prepare("UPDATE qso SET adif_extra=?"); q.addBindValue(QStringLiteral(R"({"QSL_VIA":17})")); QVERIFY(q.exec());
+        QVERIFY(db.exportAdifChecked({id},false,{},&error).isEmpty()); QVERIFY(error.contains("invalid",Qt::CaseInsensitive));
+        q.prepare("UPDATE qso SET adif_extra=?"); q.addBindValue(QStringLiteral("{broken")); QVERIFY(q.exec());
+        QVERIFY(db.exportAdifChecked({id},false,{},&error).isEmpty()); QVERIFY(error.contains("invalid",Qt::CaseInsensitive));
+        QVERIFY(q.exec("UPDATE qso SET adif_extra='{\"QSL_VIA\":\"A\",\"qsl_via\":\"B\"}'"));
+        QVERIFY(!db.recordChecked(id,&error));
+        QVERIFY(q.exec("UPDATE qso SET adif_extra='{\"QSL_VIA\":\"A\",\"OTHER\":\"B\"}'"));
+        QVERIFY(db.recordChecked(id,&error)); QVERIFY(!db.exportAdifChecked({id},false,{},&error).isEmpty());
+        QVERIFY(q.exec("DROP TABLE qsl_status"));
+        QVERIFY(db.exportAdifChecked({id},false,{},&error).isEmpty()); QVERIFY(error.contains("qsl_status"));
+        QVERIFY(db.exportAdifChecked({},true,{},&error).isEmpty()); QVERIFY(!error.isEmpty());
+    }
+
+    void checkedExportWorksInsideCallerTransaction()
+    {
+        LogDatabase db; QVERIFY(db.open(":memory:"));
+        const auto id=db.insertQso({{"CALL","K1AAA"},{"QSO_DATE","20260101"},{"TIME_ON","1200"},{"BAND","20m"},{"MODE","CW"}},"fixture").id; QVERIFY(id>0);
+        auto connection=db.connection(); QVERIFY(connection.transaction()); QSqlQuery q(connection);
+        QVERIFY(q.exec("UPDATE qso SET comment='outer-change' WHERE id="+QString::number(id)));
+        QString error; const auto bytes=db.exportAdifChecked({id},false,{},&error); QVERIFY2(error.isEmpty(),qPrintable(error));
+        QCOMPARE(adif::parse(bytes).records.first().value("COMMENT"),QString("outer-change"));
+        QVERIFY(db.exportAdifChecked({id,999999},false,{},&error).isEmpty()); QVERIFY(!error.isEmpty());
+        QVERIFY(connection.commit()); QCOMPARE(db.record(id)->value("COMMENT"),QString("outer-change"));
+    }
+
+    void checkedExportTwentyThousandRecords()
+    {
+        LogDatabase db; QVERIFY(db.open(":memory:")); QByteArray input;
+        for (int i=0;i<20000;++i) {
+            const QByteArray call="K1"+QByteArray::number(i);
+            input+="<CALL:"+QByteArray::number(call.size())+">"+call+"<QSO_DATE:8>20260101<TIME_ON:4>1200<BAND:3>20m<MODE:2>CW<EOR>\n";
+        }
+        QCOMPARE(db.importAdif(input).inserted,20000);
+        QElapsedTimer timer; timer.start(); const auto old=adif::parse(db.exportAdif()); const qint64 oldMs=timer.elapsed();
+        QString error; timer.restart(); const auto checked=adif::parse(db.exportAdifChecked({},true,{},&error)); const qint64 checkedMs=timer.elapsed();
+        QVERIFY2(error.isEmpty(),qPrintable(error)); QCOMPARE(old.records.size(),20000); QCOMPARE(checked.records.size(),old.records.size());
+        for (qsizetype i=0;i<old.records.size();++i) QCOMPARE(fieldMap(checked.records.at(i)),fieldMap(old.records.at(i)));
+        qInfo() << "Synthetic 20k ADIF export plus parse ms: legacy" << oldMs << "checked" << checkedMs;
+        QList<qint64> ids; QSqlQuery q(db.connection()); QVERIFY(q.exec("SELECT id FROM qso WHERE deleted=0 ORDER BY qso_datetime_on,id")); while (q.next()) ids.append(q.value(0).toLongLong());
+        timer.restart(); const auto selected=adif::parse(db.exportAdifChecked(ids,false,{},&error)); const qint64 selectedMs=timer.elapsed();
+        QVERIFY2(error.isEmpty(),qPrintable(error)); QCOMPARE(selected.records.size(),old.records.size());
+        for (qsizetype i=0;i<old.records.size();++i) QCOMPARE(fieldMap(selected.records.at(i)),fieldMap(old.records.at(i)));
+        qInfo() << "Synthetic 20k selected checked ADIF export plus parse ms" << selectedMs;
+        ids.append(-1); QVERIFY(db.exportAdifChecked(ids,false,{},&error).isEmpty()); QVERIFY(error.contains("not found"));
+    }
+
     void aSelectionExportsLikeTheWholeLog()
     {
         // L'esportazione di una selezione va a blocchi di cinquecento: con 1203
@@ -2987,11 +4687,22 @@ private slots:
             ids << q.value(0).toLongLong();
         const AdifDocument chosen = adif::parse(db.exportAdif(ids));
         QCOMPARE(chosen.records.size(), 1203);
+        QString checkedError;
+        const AdifDocument checked=adif::parse(db.exportAdifChecked(ids,false,{},&checkedError));
+        QVERIFY2(checkedError.isEmpty(),qPrintable(checkedError)); QCOMPARE(checked.records.size(),1203);
+        const AdifDocument checkedAll=adif::parse(db.exportAdifChecked({},true,{},&checkedError));
+        QVERIFY2(checkedError.isEmpty(),qPrintable(checkedError)); QCOMPARE(checkedAll.records.size(),1203);
         for (int i = 0; i < 1203; ++i)
-            QCOMPARE(fieldMap(chosen.records.at(i)), fieldMap(all.records.at(i)));
+        { QCOMPARE(fieldMap(chosen.records.at(i)), fieldMap(all.records.at(i)));
+          QCOMPARE(fieldMap(checked.records.at(i)),fieldMap(all.records.at(i)));
+          QCOMPARE(fieldMap(checkedAll.records.at(i)),fieldMap(all.records.at(i))); }
         // All'incontrario, e l'ordine resta quello chiesto.
         std::reverse(ids.begin(), ids.end());
         const AdifDocument reversed = adif::parse(db.exportAdif(ids));
+        const AdifDocument checkedReversed=adif::parse(db.exportAdifChecked(ids,false,{},&checkedError));
+        QVERIFY2(checkedError.isEmpty(),qPrintable(checkedError)); QCOMPARE(checkedReversed.records.size(),reversed.records.size());
+        QCOMPARE(fieldMap(checkedReversed.records.first()),fieldMap(reversed.records.first()));
+        QCOMPARE(fieldMap(checkedReversed.records.last()),fieldMap(reversed.records.last()));
         QCOMPARE(fieldMap(reversed.records.first()), fieldMap(all.records.last()));
         QCOMPARE(fieldMap(reversed.records.last()), fieldMap(all.records.first()));
         // Un QSO come record() lo restituisce da solo.

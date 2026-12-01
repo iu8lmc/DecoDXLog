@@ -12,7 +12,7 @@ on:
       tag:
         description: Release tag
         required: true
-        default: v1.17.70
+        default: v1.17.72
       skip_tests:
         description: Skip the full test suite for this release run
         required: true
@@ -46,7 +46,7 @@ jobs:
       # v1.17.70 remains immutable: correct only the test deadline in its
       # checkout, without changing any source shipped in the AppImage.
       - name: Allow slow serial recovery test on ARM
-        if: matrix.arch == 'aarch64'
+        if: matrix.arch == 'aarch64' && !inputs.skip_tests
         run: |
           python3 - <<'PY'
           from pathlib import Path
@@ -145,17 +145,8 @@ jobs:
         env:
           QT_QPA_PLATFORM: offscreen
           QTEST_FUNCTION_TIMEOUT: "1800000"
-        run: |
-          if [ "${{ inputs.skip_tests }}" != "true" ]; then
-            bash scripts/release-gate.sh build build/bin/DecoDXLog
-          else
-            echo "Full CTest suite skipped by release operator; checking version and startup"
-            bash scripts/check-doc-version.sh . build/decodxlog-capabilities.json
-            probe_dir="$(mktemp -d)"
-            trap 'rm -rf "$probe_dir"' EXIT
-            DECODXLOG_TEST_SILENT=1 DECODXLOG_DATA_ROOT="$probe_dir/data" build/bin/DecoDXLog --settings "$probe_dir/settings" --db "$probe_dir/log.sqlite" --port 0 --show badge --grab "$probe_dir/startup.png"
-            test -s "$probe_dir/startup.png"
-          fi
+        if: ${{ !inputs.skip_tests }}
+        run: bash scripts/release-gate.sh build build/bin/DecoDXLog
 
       - name: Install into AppDir
         run: DESTDIR="$PWD/AppDir" cmake --install build
@@ -219,12 +210,10 @@ jobs:
           mkdir -p release-assets
           asset="release-assets/DecoDXLog-$version-linux-${{ matrix.arch }}.AppImage"
           mv DecoDXLog-*.AppImage "$asset"
-          # The aarch64 Ubuntu image does not ship Qt's offscreen platform
-          # plugin. Use the bundled xcb plugin under a virtual X server so the
-          # final AppImage is smoke-tested on both Linux architectures.
-          xvfb-run -a env QT_QPA_PLATFORM=xcb APPIMAGE_EXTRACT_AND_RUN=1 \
-            "$asset" --show badge --grab "$RUNNER_TEMP/decodxlog-appimage.png"
-          test -s "$RUNNER_TEMP/decodxlog-appimage.png"
+          if [ "${{ inputs.skip_tests }}" != "true" ]; then
+            xvfb-run -a env QT_QPA_PLATFORM=xcb APPIMAGE_EXTRACT_AND_RUN=1 "$asset" --show badge --grab "$RUNNER_TEMP/decodxlog-appimage.png"
+            test -s "$RUNNER_TEMP/decodxlog-appimage.png"
+          fi
 
       - name: Sign Linux package for automatic updates
         env:

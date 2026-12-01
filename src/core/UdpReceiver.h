@@ -90,6 +90,7 @@ signals:
     void qsoReceived(const decolog::core::AdifRecord& record,
                      const QString& source,
                      const QString& sourceApp);
+    void loggedAdifRejected(const QString& clientId, bool conflicting);
     void statusReceived(const QString& clientId, const decolog::core::wsjtx::Status& status);
     // Ogni riga decodificata: chi c'e' in aria adesso.
     void decodeReceived(const QString& clientId, const decolog::core::wsjtx::Decode& decode);

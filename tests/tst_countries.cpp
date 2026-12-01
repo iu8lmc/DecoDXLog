@@ -65,6 +65,14 @@ private slots:
         QVERIFY(!m_countries.lookup("/P"));
     }
 
+    void mobileSuffixDoesNotInheritExactException()
+    {
+        Countries copy=m_countries;
+        QCOMPARE(copy.addExceptions("=DL2ABC/MM 230\n=DL2ABC/AM 230\n"),2);
+        QVERIFY(!copy.lookup("DL2ABC/MM")); QVERIFY(!copy.lookup("DL2ABC/AM"));
+        QVERIFY(copy.lookup("DL2ABC/P"));
+    }
+
     void vp0sgExactExceptionKeepsOtherVp0s()
     {
         const auto expedition=m_countries.lookup("VP0SG"); const auto other=m_countries.lookup("VP0SZZ");

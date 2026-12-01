@@ -44,6 +44,18 @@ class TrackerAdapterTests(unittest.TestCase):
             with self.assertRaises(ValueError): tracker.read_tracker(12345, "secret")
             self.assertEqual(fetch.call_count, 1)
 
+    def test_expected_tle_gates_fresh_review(self):
+        expected = "a" * 64
+        for actual, match in ((expected, True), ("b" * 64, False), (None, False)):
+            state = {**self.state, "tleFingerprint": actual}
+            with self.subTest(actual=actual), patch.object(tracker, "fetch_json", side_effect=[self.caps, state]):
+                result = tracker.read_tracker(12345, "read-only", expected)
+                self.assertEqual(result["tleMatchesExpected"], match)
+                self.assertEqual(result["freshForReview"], match)
+        with patch.object(tracker, "fetch_json") as fetch:
+            with self.assertRaises(ValueError): tracker.read_tracker(12345, "read-only", "invalid")
+            fetch.assert_not_called()
+
     def test_rejects_privileged_or_malformed_status(self):
         for caps in ({**self.caps, "permissionModel": "shared-token"}, {**self.caps, "apiVersion": 2}, {**self.caps, "apiVersion": True}, {**self.caps, "apiVersion": 1.0},
                      {**self.caps, "permissionModel": "extension-token", "perExtensionPermissions": False},
@@ -54,6 +66,7 @@ class TrackerAdapterTests(unittest.TestCase):
                 self.assertEqual(fetch.call_count, 1)
         for state in ({**self.state, "fresh": 1}, {**self.state, "azimuth": float("nan")},
                       {**self.state, "satellite": ""}, {**self.state, "receivedAt": "not-a-time"},
+                      {**self.state, "receivedAt": "2026-01-01Z"},
                       {**self.state, "azimuth": 361}, {**self.state, "elevation": -91}):
             with self.subTest(state=state), patch.object(tracker, "fetch_json", side_effect=[self.caps, state]):
                 with self.assertRaises(ValueError): tracker.read_tracker(12345, "read-only")

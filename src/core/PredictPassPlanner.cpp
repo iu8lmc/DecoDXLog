@@ -32,8 +32,9 @@ bool PredictPassPlanner::request(const QString &host, int port, const QString &s
     m_pass.clear();
     m_tle.clear();
     m_busy = true;
+    const quint64 generation=++m_generation;
     emit changed();
-    sendNext();
+    if (m_busy && generation==m_generation) sendNext();
     return true;
 }
 void PredictPassPlanner::sendNext()
@@ -53,8 +54,9 @@ void PredictPassPlanner::sendNext()
         m_pass.insert(QStringLiteral("maxElevation"), maximum);
         m_pass.insert(QStringLiteral("points"), m_points);
         m_busy = false;
-        emit changed();
+        const quint64 generation=m_generation;
         emit finished(true, {});
+        if (generation==m_generation) emit changed();
         return;
     }
     const QByteArray command = m_stage == 1 ? QByteArrayLiteral("PREDICT \"") + m_satellite.toLatin1() +
@@ -76,16 +78,18 @@ void PredictPassPlanner::receive()
         return;
     while (m_socket->hasPendingDatagrams()) {
         const qint64 size = m_socket->pendingDatagramSize();
-        if (size < 0) { fail(QStringLiteral("Invalid pass response size")); return; }
+        if (size < 0) { fail(tr("Invalid pass response size")); return; }
         // Read a bounded prefix to identify the sender before rejecting its size.
         // readDatagram discards the remainder of an oversized UDP datagram.
-        QByteArray raw(int(qMin<qint64>(size,8193)), Qt::Uninitialized);
+        QByteArray raw(int(qMax<qint64>(1,qMin<qint64>(size,8193))), Qt::Uninitialized);
         QHostAddress from;
         quint16 port;
-        m_socket->readDatagram(raw.data(), raw.size(), &from, &port);
+        const qint64 read=m_socket->readDatagram(raw.data(), raw.size(), &from, &port);
+        if (read<0) { fail(tr("Invalid pass response size")); return; }
         if (from != m_host || port != m_port)
             continue;
-        if (size > 8192) { fail(QStringLiteral("Invalid pass response size")); return; }
+        if (size==0 || size > 8192 || read!=size) { fail(tr("Invalid pass response size")); return; }
+        raw.resize(int(read));
         if (m_stage != 1) {
             const auto lines = raw.trimmed().split('\n');
             if (lines.size() < 3 ||
@@ -102,7 +106,8 @@ void PredictPassPlanner::receive()
                 }
                 m_pass.insert(QStringLiteral("tleEpoch"),checked.epoch);
                 m_pass.insert(QStringLiteral("tleCatalogue"),checked.catalogue);
-                m_pass.insert(QStringLiteral("tleFingerprint"), QString::fromLatin1(QCryptographicHash::hash(raw.trimmed(), QCryptographicHash::Sha256).toHex()));
+                const QByteArray tleLines=lines[1].trimmed()+'\n'+lines[2].trimmed();
+                m_pass.insert(QStringLiteral("tleFingerprint"), QString::fromLatin1(QCryptographicHash::hash(tleLines, QCryptographicHash::Sha256).toHex()));
                 m_tle = raw.trimmed();
             } else if (raw.trimmed() != m_tle) {
                 fail(QStringLiteral("Orbital data changed during prediction"));
@@ -182,7 +187,8 @@ void PredictPassPlanner::fail(const QString &error)
     m_points.clear();
     m_pass.clear();
     m_busy = false;
-    emit changed();
+    const quint64 generation=++m_generation;
     emit finished(false, error);
+    if (generation==m_generation) emit changed();
 }
 } // namespace decolog::core

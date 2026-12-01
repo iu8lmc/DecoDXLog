@@ -266,6 +266,38 @@ class TestPredictTracker : public QObject {
         QVERIFY2(done.first().at(0).toBool(), qPrintable(done.first().at(1).toString()));
         QCOMPARE(tracker.snapshot().value("satellite").toString(), QString("OSCAR-7"));
         QCOMPARE(tracker.snapshot().value("tleEpoch").toDateTime().date().year(), 2018);
+        QVERIFY(tracker.publicStatus().value("fresh").toBool());
+        QVERIFY(!tracker.publicStatus().value("orbitalFresh").toBool());
+        QVERIFY(!tracker.correctedFrequencies(145.9,435.1).value("ok").toBool());
+        QVERIFY(!tracker.rotorTarget("OSCAR-7").value("ok").toBool());
+    }
+    void actualPredictListInvalidatesPreviousSnapshot()
+    {
+        const QByteArray value=qgetenv("DECOLOG_TEST_PREDICT_PORT");
+        if (value.isEmpty()) QSKIP("Set DECOLOG_TEST_PREDICT_PORT for a running isolated PREDICT server");
+        bool ok=false; const uint port=value.toUInt(&ok); QVERIFY(ok && port>0 && port<65536);
+        PredictTracker tracker; QSignalSpy done(&tracker,&PredictTracker::finished);
+        QVERIFY(tracker.request("127.0.0.1",int(port),"OSCAR-7")); QTRY_COMPARE_WITH_TIMEOUT(done.size(),1,6000);
+        QVERIFY2(done.first().at(0).toBool(),qPrintable(done.first().at(1).toString())); QVERIFY(tracker.publicStatus().value("available").toBool());
+        QSignalSpy listed(&tracker,&PredictTracker::satellitesFinished); QVERIFY(tracker.requestSatellites("127.0.0.1",int(port)));
+        QTRY_COMPARE_WITH_TIMEOUT(listed.size(),1,6000); QVERIFY2(listed.first().at(0).toBool(),qPrintable(listed.first().at(1).toString()));
+        QVERIFY(tracker.satellites().contains("OSCAR-7")); QVERIFY(!tracker.publicStatus().value("available").toBool());
+    }
+    void actualPredictCurrentElementsWhenConfigured()
+    {
+        const QByteArray value=qgetenv("DECOLOG_TEST_PREDICT_CURRENT_PORT");
+        if (value.isEmpty()) QSKIP("Set DECOLOG_TEST_PREDICT_CURRENT_PORT for an isolated PREDICT server with current TLE");
+        bool ok=false; const uint port=value.toUInt(&ok); QVERIFY(ok && port>0 && port<65536);
+        PredictTracker tracker; QSignalSpy done(&tracker,&PredictTracker::finished);
+        QVERIFY(tracker.request("127.0.0.1",int(port),"OSCAR-7")); QTRY_COMPARE_WITH_TIMEOUT(done.size(),1,6000);
+        QVERIFY2(done.first().at(0).toBool(),qPrintable(done.first().at(1).toString()));
+        const auto status=tracker.publicStatus(); QVERIFY(status.value("fresh").toBool()); QVERIFY(status.value("orbitalFresh").toBool());
+        const auto pointing=tracker.rotorTarget("OSCAR-7");
+        QCOMPARE(pointing.value("ok").toBool(),tracker.snapshot().value("elevation").toDouble()>=0);
+        const auto corrected=tracker.correctedFrequencies(145.9,435.1); QVERIFY2(corrected.value("ok").toBool(),qPrintable(corrected.value("error").toString()));
+        const double shift=tracker.snapshot().value("doppler100MHz").toDouble();
+        QVERIFY(qAbs(corrected.value("txMHz").toDouble()-(145.9-shift*145.9/100.0/1000000.0))<1e-9);
+        QVERIFY(qAbs(corrected.value("rxMHz").toDouble()-(435.1+shift*435.1/100.0/1000000.0))<1e-9);
     }
     void trackerReadsLiveSnapshotWithoutControlCommands()
     {
@@ -278,6 +310,7 @@ class TestPredictTracker : public QObject {
                                .arg(epochDate.dayOfYear(), 3, 10, QLatin1Char('0'))
                                .toLatin1();
         QByteArray doppler = "961.742249\n";
+        QByteArray elevation = "-60.01";
         connect(&server, &QUdpSocket::readyRead, &server, [&] {
             while (server.hasPendingDatagrams()) {
                 QByteArray request;
@@ -290,7 +323,7 @@ class TestPredictTracker : public QObject {
                 if (request.startsWith("GET_MODE"))
                     reply = "MULTI\n";
                 else if (request.startsWith("GET_SAT "))
-                    reply = "FO-29\n151.79\n-70.04\n203.75\n-60.01\n1800000000\n5988.49\n11881.33\n773.71\n7."
+                    reply = QByteArray("FO-29\n151.79\n-70.04\n203.75\n") + elevation + "\n1800000000\n5988.49\n11881.33\n773.71\n7."
                             "47\n6292\nD\n279.37\n-32.42\n360.00\n";
                 else if (request.startsWith("GET_DOPPLER "))
                     reply = doppler;
@@ -312,27 +345,51 @@ class TestPredictTracker : public QObject {
         QVERIFY(tracker.publicStatus().value("fresh").toBool());
         QVERIFY(tracker.publicStatus().value("orbitalFresh").toBool());
         QCOMPARE(tracker.publicStatus().value("tleCatalogue").toString(),QString("24278"));
+        QCOMPARE(tracker.publicStatus().value("tleFingerprint"),snapshot.value("tleFingerprint"));
+        QCOMPARE(tracker.publicStatus().value("tleFingerprint").toString().size(),64);
         QCOMPARE(snapshot.value("azimuth").toDouble(), 203.75);
         QCOMPARE(snapshot.value("elevation").toDouble(), -60.01);
+        QVERIFY(!tracker.rotorTarget("FO-29").value("ok").toBool());
         QCOMPARE(snapshot.value("doppler100MHz").toDouble(), 961.742249);
         QVERIFY(snapshot.value("tleEpoch").toDateTime().isValid());
         const QVariantMap corrected = tracker.correctedFrequencies(146.0, 435.0);
         QVERIFY2(corrected.value("ok").toBool(), qPrintable(corrected.value("error").toString()));
         QVERIFY(qAbs(corrected.value("txMHz").toDouble() - 145.99859585631646) < 1e-9);
         QVERIFY(qAbs(corrected.value("rxMHz").toDouble() - 435.00418357878315) < 1e-9);
+        QVERIFY(!tracker.correctedFrequencies(146,1000000).value("ok").toBool());
+        QVERIFY(tracker.correctedFrequencies(146,999000).value("ok").toBool());
         QVERIFY(!tracker.correctedFrequencies(-1, 435).value("ok").toBool());
         QCOMPARE(commands,
                  QStringList({"GET_MODE", "GET_TLE FO-29", "GET_SAT FO-29", "GET_DOPPLER FO-29", "GET_TLE FO-29", "GET_MODE"}));
         doppler = "-961.742249\n";
+        elevation = "35.25";
         done.clear();
         QVERIFY(tracker.request("127.0.0.1", server.localPort(), "FO-29"));
         QTRY_COMPARE_WITH_TIMEOUT(done.size(), 1, 3000);
         QVERIFY(done.first().at(0).toBool());
+        const auto target=tracker.rotorTarget("FO-29"); QVERIFY(target.value("ok").toBool());
+        QCOMPARE(target.value("azimuth").toDouble(),203.75); QCOMPARE(target.value("elevation").toDouble(),35.25);
+        QVERIFY(!tracker.rotorTarget("OSCAR-7").value("ok").toBool());
         const QVariantMap receding = tracker.correctedFrequencies(146.0, 435.0);
         QVERIFY(receding.value("ok").toBool());
         QVERIFY(qAbs(receding.value("txMHz").toDouble() - 146.00140414368354) < 1e-9);
         QVERIFY(qAbs(receding.value("rxMHz").toDouble() - 434.99581642121685) < 1e-9);
+        QVERIFY(!tracker.correctedFrequencies(1000000,435).value("ok").toBool());
+        QVERIFY(tracker.correctedFrequencies(999000,435).value("ok").toBool());
+        tracker.discardSnapshot(); QVERIFY(!tracker.publicStatus().value("available").toBool());
+        QVERIFY(!tracker.correctedFrequencies(146,435).value("ok").toBool());
+        done.clear(); QVERIFY(tracker.request("127.0.0.1",server.localPort(),"FO-29"));
+        QTRY_COMPARE_WITH_TIMEOUT(done.size(),1,3000); QVERIFY(done.first().at(0).toBool());
+        QUdpSocket unavailable; QVERIFY(unavailable.bind(QHostAddress::LocalHost,0)); const quint16 unavailablePort=unavailable.localPort(); unavailable.close();
+        QSignalSpy listDone(&tracker,&PredictTracker::satellitesFinished);
+        QVERIFY(tracker.requestSatellites("127.0.0.1",unavailablePort));
+        QTRY_COMPARE_WITH_TIMEOUT(listDone.size(),1,3000); QVERIFY(!listDone.first().at(0).toBool());
+        QVERIFY(!tracker.publicStatus().value("available").toBool());
+        QVERIFY(!tracker.correctedFrequencies(146,435).value("ok").toBool());
+        done.clear(); QVERIFY(tracker.request("127.0.0.1",server.localPort(),"FO-29"));
+        QTRY_COMPARE_WITH_TIMEOUT(done.size(),1,3000); QVERIFY(done.first().at(0).toBool());
         QTest::qWait(10500);
+        QVERIFY(!tracker.rotorTarget("FO-29").value("ok").toBool());
         QVERIFY(!tracker.correctedFrequencies(146, 435).value("ok").toBool());
         QVERIFY(!tracker.publicStatus().value("fresh").toBool());
         epoch = "18001.00000000";

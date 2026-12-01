@@ -85,6 +85,42 @@ class TestCloud : public QObject {
     Q_OBJECT
 
 private slots:
+    void staleStatusDoesNotCrossAccountOrReplaceNewerResult()
+    {
+        QTcpServer server; QVERIFY(server.listen(QHostAddress::LocalHost, 0));
+        QList<QTcpSocket*> pending;
+        connect(&server, &QTcpServer::newConnection, &server, [&] {
+            while (auto* socket = server.nextPendingConnection()) {
+                connect(socket, &QTcpSocket::readyRead, socket, [&, socket] {
+                    const auto bytes = socket->property("request").toByteArray() + socket->readAll();
+                    socket->setProperty("request", bytes);
+                    if (bytes.contains("\r\n\r\n") && !pending.contains(socket)) pending << socket;
+                });
+            }
+        });
+        CloudSync sync; sync.setServer(QUrl(QStringLiteral("http://127.0.0.1:%1").arg(server.serverPort())));
+        sync.setToken("token-a"); QSignalSpy received(&sync, &CloudSync::statusReady);
+        sync.status(); QTRY_COMPARE_WITH_TIMEOUT(pending.size(), 1, 3000);
+        sync.setToken("token-b");
+        pending[0]->write(okJson("{\"qsos\":10}")); pending[0]->disconnectFromHost();
+        QTest::qWait(200); QCOMPARE(received.size(), 0);
+        sync.status(); QTRY_COMPARE_WITH_TIMEOUT(pending.size(), 2, 3000);
+        sync.status(); QTRY_COMPARE_WITH_TIMEOUT(pending.size(), 3, 3000);
+        pending[2]->write(okJson("{\"qsos\":30}")); pending[2]->disconnectFromHost();
+        QTRY_COMPARE_WITH_TIMEOUT(received.size(), 1, 3000);
+        pending[1]->write(okJson("{\"qsos\":20}")); pending[1]->disconnectFromHost();
+        QTest::qWait(200); QCOMPARE(received.size(), 1);
+        QCOMPARE(received.first().first().toMap().value("qsos").toInt(), 30);
+        QSignalSpy failures(&sync, &CloudSync::failed);
+        sync.status(); QTRY_COMPARE_WITH_TIMEOUT(pending.size(), 4, 3000);
+        sync.setSharedLog("K2CLUB");
+        pending[3]->write("HTTP/1.1 500 Server Error\r\nContent-Length: 0\r\nConnection: close\r\n\r\n");
+        pending[3]->disconnectFromHost(); QTest::qWait(200); QCOMPARE(failures.size(), 0);
+        sync.status(); QTRY_COMPARE_WITH_TIMEOUT(pending.size(), 5, 3000);
+        sync.setServer(QUrl("http://127.0.0.1:1"));
+        pending[4]->write(okJson("{\"qsos\":40}")); pending[4]->disconnectFromHost();
+        QTest::qWait(200); QCOMPARE(received.size(), 1);
+    }
     void cloudQsoHistoryIsScopedAndReadOnly()
     {
         for (bool switchLog : {false,true}) {
@@ -149,7 +185,7 @@ private slots:
 
     void remoteDeletionConflictRequiresExplicitGuardedChoice()
     {
-        for (int choice : {0,1,2,3,4}) {
+        for (int choice : {0,1,2,3,4,5}) {
             QTemporaryDir dir; QVERIFY(dir.isValid()); LogDatabase db; QVERIFY(db.open(dir.filePath("log.sqlite")));
             const auto id=db.insertQso(qso("K1CONFLICT","120000","Local edit"),"manual").id; QVERIFY(id>0); const QString uuid=db.meta(id)->uuid;
             QTcpServer server; QVERIFY(server.listen(QHostAddress::LocalHost,0)); int pulls=0;
@@ -163,8 +199,9 @@ private slots:
                         const QByteArray line=request.left(request.indexOf("\r\n")); QJsonObject response;
                         if(line.contains("/v1/auth/token")) response={{"token","fake-token"},{"callsign","K1TEST"}};
                         else if(line.contains("/v1/sync/pull")) { ++pulls; const bool changed=choice==3 && pulls>1;
-                            if (choice==4 && pulls==2) response={{"qsos",QJsonArray{}},{"docs",QJsonArray{}},{"cursor",5},{"more",true}};
-                            else response={{"qsos",QJsonArray{QJsonObject{{"uuid",uuid},{"revision",changed?10:9},{"deleted",!changed}}}},{"docs",QJsonArray{}},{"cursor",changed?10:9},{"more",false}}; }
+                            if (choice==5 && pulls==2) response={{"qsos",QJsonArray{QJsonObject{{"uuid",uuid},{"revision",9},{"deleted",true}}}},{"docs",QJsonArray{}},{"cursor",0},{"more",true}};
+                            else if (choice==4 && pulls==2) response={{"qsos",QJsonArray{}},{"docs",QJsonArray{}},{"cursor",5},{"more",true}};
+                            else response={{"qsos",QJsonArray{QJsonObject{{"uuid",uuid},{"revision",changed?10:9},{"deleted",!changed},{"fields",QJsonObject{}}}}},{"docs",QJsonArray{}},{"cursor",changed?10:9},{"more",false}}; }
                         client->write(okJson(QJsonDocument(response).toJson(QJsonDocument::Compact))); client->disconnectFromHost();
                     }); connect(client,&QTcpSocket::disconnected,client,&QObject::deleteLater);
                 }
@@ -185,8 +222,56 @@ private slots:
             if(choice==0 || choice==4) { if(choice==4) QCOMPARE(pulls,3); QVERIFY(!db.meta(id)->deleted); QVERIFY(db.meta(id)->dirty); QCOMPARE(db.meta(id)->revision,10); QCOMPARE(db.record(id)->value("NAME"),QString("Local edit")); }
             else if(choice==1) { QVERIFY(db.meta(id)->deleted); QVERIFY(!db.meta(id)->dirty); QCOMPARE(db.meta(id)->revision,9); QCOMPARE(db.qsoCount(),qint64(0)); bool preserved=false; for(const auto& h:db.history(id)) if(h.record.value("NAME")=="Local edit") preserved=true; QVERIFY(preserved); }
             else if(choice==2) { QVERIFY(!db.meta(id)->deleted); QVERIFY(db.meta(id)->dirty); QCOMPARE(db.record(id)->value("NAME"),QString("Later edit")); QVERIFY(controller.status().contains("changed")); }
-            else { QVERIFY(!db.meta(id)->deleted); QVERIFY(db.meta(id)->dirty); QCOMPARE(db.record(id)->value("NAME"),QString("Local edit")); QVERIFY(controller.status().contains("remote QSO changed")); }
+            else { QVERIFY(!db.meta(id)->deleted); QVERIFY(db.meta(id)->dirty); QCOMPARE(db.record(id)->value("NAME"),QString("Local edit")); QVERIFY(controller.status().contains("remote QSO changed")); if(choice==5) QCOMPARE(pulls,2); }
         }
+    }
+
+    void pullRejectsMalformedPages()
+    {
+        for (const QByteArray &body : {QByteArray("{}"), QByteArray("{\"qsos\":[],\"docs\":[],\"cursor\":0}"),
+                QByteArray("{\"qsos\":{},\"docs\":[],\"cursor\":0,\"more\":false}"),
+                QByteArray("{\"qsos\":[],\"docs\":[],\"cursor\":-1,\"more\":false}"),
+                QByteArray("{\"qsos\":[],\"docs\":[],\"cursor\":1.5,\"more\":false}"),
+                QByteArray("{\"qsos\":[42],\"docs\":[],\"cursor\":1,\"more\":false}"),
+                QByteArray("{\"qsos\":[{\"uuid\":\"x\",\"deleted\":true}],\"docs\":[],\"cursor\":1,\"more\":false}"),
+                QByteArray("{\"qsos\":[{\"uuid\":\"x\",\"revision\":2147483648,\"deleted\":true}],\"docs\":[],\"cursor\":1,\"more\":false}"),
+                QByteArray("{\"qsos\":[{\"uuid\":\"x\",\"revision\":1,\"deleted\":false,\"fields\":[]}],\"docs\":[],\"cursor\":1,\"more\":false}"),
+                QByteArray("{\"qsos\":[{\"uuid\":\"x\",\"revision\":1,\"deleted\":\"false\",\"fields\":{}}],\"docs\":[],\"cursor\":1,\"more\":false}")}) {
+            FakeServer server(okJson(body)); CloudSync sync; sync.setServer(server.url()); sync.setToken("synthetic");
+            QSignalSpy received(&sync,&CloudSync::pulled); QSignalSpy failures(&sync,&CloudSync::failed);
+            sync.pull(0); QTRY_COMPARE_WITH_TIMEOUT(failures.size(),1,3000); QCOMPARE(received.size(),0);
+        }
+        FakeServer server(okJson("{\"qsos\":[],\"docs\":[],\"cursor\":0,\"more\":false}"));
+        CloudSync sync; sync.setServer(server.url()); sync.setToken("synthetic");
+        QSignalSpy received(&sync,&CloudSync::pulled); QSignalSpy failures(&sync,&CloudSync::failed);
+        sync.pull(0); QTRY_COMPARE_WITH_TIMEOUT(received.size(),1,3000); QCOMPARE(failures.size(),0);
+    }
+
+    void stalledPullPageDoesNotApplyOrAdvance()
+    {
+        QTemporaryDir dir; QVERIFY(dir.isValid()); LogDatabase db; QVERIFY(db.open(dir.filePath("log.sqlite")));
+        QTcpServer server; QVERIFY(server.listen(QHostAddress::LocalHost,0)); int pulls=0;
+        connect(&server,&QTcpServer::newConnection,&server,[&] { while (auto *client=server.nextPendingConnection()) {
+            connect(client,&QTcpSocket::readyRead,client,[&,client] {
+                QByteArray request=client->property("request").toByteArray()+client->readAll(); client->setProperty("request",request);
+                const int end=request.indexOf("\r\n\r\n"); if(end<0) return;
+                const auto match=QRegularExpression(QStringLiteral("(?i)content-length: ([0-9]+)")).match(QString::fromLatin1(request.left(end)));
+                const int length=match.hasMatch()?match.captured(1).toInt():0; if(request.size()<end+4+length) return;
+                const QByteArray line=request.left(request.indexOf("\r\n")); QJsonObject response;
+                if(line.contains("/v1/auth/token")) response={{"token","fake-token"},{"callsign","K1TEST"}};
+                else if(line.contains("/v1/sync/pull")) { ++pulls;
+                    const QJsonObject fields{{"CALL","K1PAGE"},{"QSO_DATE","20260918"},{"TIME_ON","120000"},{"BAND","20m"},{"MODE","CW"}};
+                    response={{"qsos",QJsonArray{QJsonObject{{"uuid","stalled-page"},{"revision",1},{"deleted",false},{"fields",fields}}}},{"docs",QJsonArray{}},{"cursor",0},{"more",pulls==1}};
+                } else response={{"results",QJsonArray{}},{"docResults",QJsonArray{}},{"cursor",0}};
+                client->write(okJson(QJsonDocument(response).toJson(QJsonDocument::Compact))); client->disconnectFromHost();
+            }); connect(client,&QTcpSocket::disconnected,client,&QObject::deleteLater);
+        }});
+        decolog::app::CloudController::Context ctx; ctx.db=&db; decolog::app::CloudController controller(std::move(ctx));
+        controller.overrideServer(QStringLiteral("http://127.0.0.1:%1").arg(server.serverPort())); controller.login("K1TEST","password123");
+        QTRY_VERIFY_WITH_TIMEOUT(pulls>=1 && !controller.busy(),10000);
+        QCOMPARE(pulls,1); QCOMPARE(db.qsoCount(),qint64(0));
+        QVERIFY(db.syncState("K1TEST").value("cursor").toLongLong()==0);
+        QVERIFY(controller.status().contains("download could not be fully saved"));
     }
 
     void remoteRestoreMakesDeletedQsoVisibleAndPreservesHistory()
@@ -394,8 +479,8 @@ private slots:
             decolog::app::CloudController::Context ctx; ctx.db=&db; decolog::app::CloudController controller(std::move(ctx));
             controller.overrideServer(QStringLiteral("http://127.0.0.1:%1").arg(server.serverPort())); controller.login("K1TEST","password123");
             QTRY_VERIFY_WITH_TIMEOUT(pulls==1 && !controller.busy(),10000);
-            QVERIFY2(controller.status().contains("could not be fully saved"), qPrintable(controller.status()));
-            QVERIFY(db.syncState("K1TEST").value("cursor").toString() != "42"); QCOMPARE(db.qsoCount(),qint64(1));
+            QVERIFY2(controller.status().contains(failure==0 ? "Invalid Cloud download response" : "could not be fully saved"), qPrintable(controller.status()));
+            QVERIFY(db.syncState("K1TEST").value("cursor").toString() != "42"); QCOMPARE(db.qsoCount(),qint64(failure==0 ? 0 : 1));
             if (failure==2) QVERIFY(query.exec(QStringLiteral("DROP TRIGGER reject_cursor")));
             controller.syncNow(); QTRY_VERIFY_WITH_TIMEOUT(pulls>=2 && !controller.busy(),10000);
             QCOMPARE(db.syncState("K1TEST").value("cursor").toString(),QString("42")); QCOMPARE(db.qsoCount(),qint64(1));
@@ -559,6 +644,50 @@ private slots:
         c.title="First edit"; QVERIFY(dxcampaign::save(first,c,&error)); auto local=*received; local.title="Second edit"; QVERIFY(dxcampaign::save(second,local,&error));
         a.syncNow(); QTRY_VERIFY_WITH_TIMEOUT(!a.busy(),15000); b.syncNow(); QTRY_VERIFY_WITH_TIMEOUT(!b.busy(),15000);
         QCOMPARE(dxcampaign::load(second,c.id)->title,QString("Second edit")); QVERIFY(b.status().contains("campaign Second edit needs review"));
+        const QString cursorBefore=second.syncState("K1TEST").value("cursor").toString();
+        QVERIFY(!b.campaignConflict().isEmpty());
+        c.title="First edit after review"; QVERIFY(dxcampaign::save(first,c,&error));
+        a.syncNow(); QTRY_VERIFY_WITH_TIMEOUT(!a.busy(),15000);
+        QVERIFY2(dxcampaign::pendingPortableDocuments(first,url+"\nK1TEST",&error).isEmpty(),qPrintable(a.status()));
+        b.resolveCampaignConflict(true); QTRY_VERIFY_WITH_TIMEOUT(!b.busy(),15000);
+        QVERIFY2(b.status().contains("campaign changed"),qPrintable(b.status()));
+        QCOMPARE(dxcampaign::load(second,c.id)->title,QString("Second edit"));
+        QCOMPARE(second.syncState("K1TEST").value("cursor").toString(),cursorBefore);
+        b.syncNow(); QTRY_VERIFY_WITH_TIMEOUT(!b.busy(),15000);
+        QCOMPARE(b.campaignConflict().value("remoteTitle").toString(),QString("First edit after review"));
+        b.resolveCampaignConflict(true); QTRY_VERIFY_WITH_TIMEOUT(!b.busy(),15000);
+        QVERIFY2(b.status().contains("campaign decision saved"),qPrintable(b.status()));
+        QCOMPARE(dxcampaign::load(second,c.id)->title,QString("Second edit"));
+        QCOMPARE(second.syncState("K1TEST").value("cursor").toString(),cursorBefore);
+        b.syncNow(); QTRY_VERIFY_WITH_TIMEOUT(!b.busy(),15000);
+        QVERIFY2(dxcampaign::pendingPortableDocuments(second,url+"\nK1TEST",&error).isEmpty(),qPrintable(b.status()));
+        a.syncNow(); QTRY_VERIFY_WITH_TIMEOUT(!a.busy(),15000);
+        QCOMPARE(dxcampaign::load(first,c.id)->title,QString("Second edit"));
+        QCOMPARE(dxcampaign::history(first,c.id,100,10,&error).first().title,QString("First edit after review"));
+        auto firstEdit=*dxcampaign::load(first,c.id); auto secondEdit=*dxcampaign::load(second,c.id);
+        firstEdit.title="Remote choice"; secondEdit.title="Other local edit";
+        QVERIFY(dxcampaign::save(first,firstEdit,&error)); QVERIFY(dxcampaign::save(second,secondEdit,&error));
+        a.syncNow(); QTRY_VERIFY_WITH_TIMEOUT(!a.busy(),15000);
+        b.syncNow(); QTRY_VERIFY_WITH_TIMEOUT(!b.busy(),15000);
+        QVERIFY2(!b.campaignConflict().isEmpty(),qPrintable(b.status()));
+        auto laterLocal=*dxcampaign::load(second,c.id); laterLocal.title="Edited during review";
+        QVERIFY(dxcampaign::save(second,laterLocal,&error));
+        const QString localCursor=second.syncState("K1TEST").value("cursor").toString();
+        b.resolveCampaignConflict(false);
+        QVERIFY2(b.status().contains("campaign changed"),qPrintable(b.status()));
+        QCOMPARE(dxcampaign::load(second,c.id)->title,QString("Edited during review"));
+        QCOMPARE(second.syncState("K1TEST").value("cursor").toString(),localCursor);
+        b.syncNow(); QTRY_VERIFY_WITH_TIMEOUT(!b.busy(),15000);
+        QVERIFY2(!b.campaignConflict().isEmpty(),qPrintable(b.status()));
+        QCOMPARE(b.campaignConflict().value("localTitle").toString(),QString("Edited during review"));
+        b.resolveCampaignConflict(false); QTRY_VERIFY_WITH_TIMEOUT(!b.busy(),15000);
+        QVERIFY2(b.status().contains("campaign decision saved"),qPrintable(b.status()));
+        QCOMPARE(dxcampaign::load(second,c.id)->title,QString("Remote choice"));
+        b.syncNow(); QTRY_VERIFY_WITH_TIMEOUT(!b.busy(),15000);
+        QVERIFY2(dxcampaign::pendingPortableDocuments(second,url+"\nK1TEST",&error).isEmpty(),qPrintable(b.status()));
+        a.syncNow(); QTRY_VERIFY_WITH_TIMEOUT(!a.busy(),15000);
+        QCOMPARE(dxcampaign::load(first,c.id)->title,QString("Remote choice"));
+        QCOMPARE(dxcampaign::history(second,c.id,100,10,&error).first().title,QString("Edited during review"));
     }
     void campaignUploadRequiresServerCapability()
     {
@@ -605,7 +734,7 @@ private slots:
         dxcampaign::Campaign campaign; campaign.title="Expedition"; campaign.calls={"ZZ1AAA"}; campaign.start=QDate(2026,1,1); campaign.end=QDate(2026,1,7);
         campaign.source="fixture"; campaign.verifiedAt=QDateTime::fromString("2025-12-31T10:00:00Z",Qt::ISODate); campaign.bands={"20m"}; campaign.modes={"CW"};
         QString error; QVERIFY(dxcampaign::save(source,campaign,&error)); const auto snapshot=dxcampaign::portableSnapshot(source,campaign,&error); QVERIFY(snapshot);
-        QTcpServer server; QVERIFY(server.listen(QHostAddress::LocalHost,0)); int pulls=0; bool conflicting=false; bool changedDuringReview=false;
+        QTcpServer server; QVERIFY(server.listen(QHostAddress::LocalHost,0)); int pulls=0; bool conflicting=false; bool changedDuringReview=false; bool paginatedReview=false; bool stagnantReview=false;
         connect(&server,&QTcpServer::newConnection,&server,[&] { while (auto *client=server.nextPendingConnection()) {
             connect(client,&QTcpSocket::readyRead,client,[&,client] {
                 QByteArray request=client->property("request").toByteArray()+client->readAll(); client->setProperty("request",request);
@@ -617,7 +746,12 @@ private slots:
                 else if (line.contains("/v1/sync/pull")) {
                     ++pulls; auto data=*snapshot; if (conflicting) data.insert("title",changedDuringReview ? "Changed during review" : "Remote conflict");
                     const QJsonObject doc{{"kind","campaign"},{"key",campaign.id},{"revision",campaign.revision},{"data",data}};
-                    response={{"qsos",QJsonArray{}},{"docs",QJsonArray{doc}},{"cursor",42},{"more",false}};
+                    if (stagnantReview)
+                        response={{"qsos",QJsonArray{}},{"docs",QJsonArray{doc}},{"cursor",0},{"more",true}};
+                    else if (paginatedReview && line.contains("since=0"))
+                        response={{"qsos",QJsonArray{}},{"docs",QJsonArray{}},{"cursor",21},{"more",true}};
+                    else
+                        response={{"qsos",QJsonArray{}},{"docs",QJsonArray{doc}},{"cursor",42},{"more",false}};
                 } else if (line.contains("/v1/sync/push")) {
                     QJsonArray results; for (const auto& v:QJsonDocument::fromJson(request.mid(end+4,length)).object().value("docs").toArray()) {
                         const auto d=v.toObject(); results.append(QJsonObject{{"kind",d.value("kind")},{"key",d.value("key")},{"revision",d.value("revision")},{"status","applied"}});
@@ -651,9 +785,23 @@ private slots:
         controller.syncNow();
         QTRY_VERIFY_WITH_TIMEOUT(pulls>retryPull && !controller.busy(),10000);
         QVERIFY(!controller.campaignConflict().isEmpty());
+        stagnantReview=true;
+        const int stagnantPull=pulls;
+        controller.resolveCampaignConflict(false);
+        QTRY_VERIFY_WITH_TIMEOUT(pulls>stagnantPull && !controller.busy(),10000);
+        QCOMPARE(pulls,stagnantPull+1);
+        QCOMPARE(dxcampaign::load(db,campaign.id)->title,QString("Expedition"));
+        QCOMPARE(db.syncState("K1TEST").value("cursor").toString(),QString("0"));
+        QVERIFY(controller.status().contains("campaign changed"));
+        stagnantReview=false;
+        const int refreshPull=pulls;
+        controller.syncNow(); QTRY_VERIFY_WITH_TIMEOUT(pulls>refreshPull && !controller.busy(),10000);
+        QVERIFY(!controller.campaignConflict().isEmpty());
         const int verificationPull = pulls;
+        paginatedReview=true;
         controller.resolveCampaignConflict(false);
         QTRY_VERIFY_WITH_TIMEOUT(pulls>verificationPull && !controller.busy(),10000);
+        QCOMPARE(pulls,verificationPull+2);
         QCOMPARE(dxcampaign::load(db,campaign.id)->title,QString("Remote conflict"));
         QCOMPARE(dxcampaign::load(db,campaign.id)->revision,2);
         QVERIFY(controller.campaignConflict().isEmpty());
@@ -723,7 +871,16 @@ private slots:
         controller.overrideServer(QStringLiteral("http://127.0.0.1:%1").arg(server.serverPort())); controller.login("K1TEST","password123");
         QTRY_VERIFY_WITH_TIMEOUT(pulls==1 && !controller.busy(),10000);
         QVERIFY(controller.status().contains("could not be fully saved")); QVERIFY(db.syncState("K1TEST").value("cursor").toString()!="42");
-        controller.setSyncSecrets(false); controller.syncNow(); QTRY_VERIFY_WITH_TIMEOUT(pulls>=2 && !controller.busy(),10000);
+        controller.setSyncSecrets(false); controller.syncNow();
+        QVERIFY(controller.busy());
+        QVERIFY(QMetaObject::invokeMethod(&controller.m_sync, "statusReady", Qt::DirectConnection,
+                                         Q_ARG(QVariantMap, QVariantMap{})));
+        QVERIFY2(controller.busy(), "A delayed status response must not end an active sync");
+        CloudError statusError; statusError.ok=false; statusError.operation=QStringLiteral("status");
+        statusError.message=QStringLiteral("delayed status failure");
+        controller.m_sync.failed(statusError);
+        QVERIFY2(controller.busy(), "A delayed status failure must not end an active sync");
+        QTRY_VERIFY_WITH_TIMEOUT(pulls>=2 && !controller.busy(),10000);
         QCOMPARE(db.syncState("K1TEST").value("cursor").toString(),QString("42"));
         controller.setSyncSecrets(true); QCOMPARE(db.syncState("K1TEST").value("cursor").toString(),QString("0"));
         controller.syncNow(); const int expected=pulls+1; QTRY_VERIFY_WITH_TIMEOUT(pulls>=expected && !controller.busy(),10000);

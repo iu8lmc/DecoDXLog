@@ -3,6 +3,9 @@
 #include <QSettings>
 #include <QPointer>
 #include <QTimer>
+#include <QUuid>
+#include <QDir>
+#include <QFileInfo>
 #include <memory>
 #include <utility>
 
@@ -11,6 +14,16 @@
 #endif
 
 namespace decolog::core {
+
+namespace {
+bool markWavelogCredentialChange()
+{
+    QSettings settings;
+    settings.setValue(QStringLiteral("credentialRevisions/wavelog"), QUuid::createUuid().toString(QUuid::WithoutBraces));
+    settings.sync();
+    return settings.status()==QSettings::NoError;
+}
+}
 
 CredentialStore::CredentialStore(const QString& keychainService, QObject* parent)
     : QObject(parent)
@@ -84,6 +97,18 @@ QString CredentialStore::account(const QString& service) const
     return QSettings().value(settingsKey(service, "account")).toString();
 }
 
+QString CredentialStore::sharedRevision(const QString& service) const
+{
+    QSettings settings; settings.sync();
+    return settings.value(QStringLiteral("credentialRevisions/") + service).toString();
+}
+
+QString CredentialStore::wavelogWriteLockPath()
+{
+    const QString file=QSettings().fileName();
+    return file.isEmpty() ? QString() : file + QStringLiteral(".wavelog-credential.lock");
+}
+
 bool CredentialStore::hasSecret(const QString& service) const
 {
     QSettings settings;
@@ -151,6 +176,7 @@ QVariantList CredentialStore::services() const
             {QStringLiteral("hint"), s.hint},
             {QStringLiteral("account"), account(s.id)},
             {QStringLiteral("stored"), hasSecret(s.id)},
+            {QStringLiteral("recoveryRequired"), s.id == QLatin1String("wavelog") && QSettings().value(settingsKey(s.id, "replacementPending"), false).toBool()},
             {QStringLiteral("busy"), m_busy.value(s.id, false)},
             {QStringLiteral("error"), m_errors.value(s.id)},
         };
@@ -186,7 +212,7 @@ void CredentialStore::saveWithCallback(const QString& service, const QString& ac
         return;
     }
     ++m_secretGeneration[service];
-    if (m_writeBackendForTest) {
+    if (m_writeBackendForTest && service != QLatin1String("wavelog")) {
         setBusy(service, true);
         QPointer<CredentialStore> self(this);
         m_writeBackendForTest(service, accountName, secret, [self, service, done = std::move(done)](bool ok) {
@@ -195,8 +221,25 @@ void CredentialStore::saveWithCallback(const QString& service, const QString& ac
         });
         return;
     }
+    if (service == QLatin1String("wavelog")) {
+        const QString path=wavelogWriteLockPath();
+        if (!path.isEmpty()) QDir().mkpath(QFileInfo(path).absolutePath());
+        m_wavelogWriteLock=path.isEmpty() ? nullptr : std::make_unique<QLockFile>(path);
+        if (!m_wavelogWriteLock || !m_wavelogWriteLock->tryLock(0)) {
+            m_wavelogWriteLock.reset(); setError(service, tr("Wavelog credentials are being changed by another process"));
+            emit changed(); emit finished(service, false, m_errors.value(service)); if (done) done(false); return;
+        }
+    }
+    if (service == QLatin1String("wavelog") && !markWavelogCredentialChange()) {
+        m_wavelogWriteLock.reset();
+        setError(service, tr("Cannot record the credential change"));
+        emit changed(); emit finished(service, false, m_errors.value(service));
+        if (done) done(false);
+        return;
+    }
     QSettings().setValue(settingsKey(service, "account"), accountName.trimmed());
     if (secret.isEmpty()) {
+        if (service == QLatin1String("wavelog")) m_wavelogWriteLock.reset();
         setError(service, {});
         emit changed();
         emit finished(service, true, tr("Account saved"));
@@ -205,18 +248,30 @@ void CredentialStore::saveWithCallback(const QString& service, const QString& ac
     }
 
     m_secretCache.remove(service);
-    if (service == QLatin1String("clublog")) {
+    if (service == QLatin1String("clublog") || service == QLatin1String("wavelog")) {
         // A failed replacement must not silently reactivate an older token.
         QSettings settings;
         settings.setValue(settingsKey(service, "replacementPending"), true);
         settings.sync();
         if (settings.status() != QSettings::NoError) {
             setError(service, tr("Cannot save the credential replacement checkpoint"));
+            if (service == QLatin1String("wavelog")) m_wavelogWriteLock.reset();
             emit changed();
             emit finished(service, false, m_errors.value(service));
             if (done) done(false);
             return;
         }
+    }
+    if (m_writeBackendForTest && service == QLatin1String("wavelog")) {
+        setBusy(service, true); QPointer<CredentialStore> self(this);
+        m_writeBackendForTest(service,accountName,secret,[self,service,done=std::move(done)](bool ok) {
+            if (self) {
+                if (ok) { QSettings settings; settings.setValue(self->settingsKey(service,"stored"),true); settings.remove(self->settingsKey(service,"replacementPending")); settings.sync(); ok=settings.status()==QSettings::NoError; }
+                self->m_wavelogWriteLock.reset(); self->setBusy(service,false);
+            }
+            if (done) done(ok);
+        });
+        return;
     }
 #ifdef DECODXLOG_HAVE_KEYCHAIN
     auto* job = new QKeychain::WritePasswordJob(m_keychainService, this);
@@ -231,7 +286,7 @@ void CredentialStore::saveWithCallback(const QString& service, const QString& ac
         if (ok) {
             QSettings settings;
             settings.setValue(settingsKey(service, "stored"), true);
-            if (service == QLatin1String("clublog"))
+            if (service == QLatin1String("clublog") || service == QLatin1String("wavelog"))
                 settings.remove(settingsKey(service, "replacementPending"));
             settings.sync();
             if (settings.status() != QSettings::NoError) {
@@ -245,6 +300,7 @@ void CredentialStore::saveWithCallback(const QString& service, const QString& ac
             m_secretCache.remove(service);
         }
         setError(service, ok ? QString() : error);
+        if (service == QLatin1String("wavelog")) m_wavelogWriteLock.reset();
         setBusy(service, false);
         emit finished(service, ok, ok ? tr("Stored in the system keystore") : error);
         if (done) done(ok);
@@ -252,6 +308,7 @@ void CredentialStore::saveWithCallback(const QString& service, const QString& ac
     setBusy(service, true);
     job->start();
 #else
+    if (service == QLatin1String("wavelog")) m_wavelogWriteLock.reset();
     setError(service, tr("No system keystore in this build: the secret was not saved"));
     emit changed();
     emit finished(service, false, m_errors.value(service));
@@ -268,13 +325,29 @@ void CredentialStore::remove(const QString& service)
     m_secretCache.remove(service);
     ++m_secretGeneration[service];
 
+    if (service == QLatin1String("wavelog")) {
+        const QString path=wavelogWriteLockPath();
+        if (!path.isEmpty()) QDir().mkpath(QFileInfo(path).absolutePath());
+        m_wavelogWriteLock=path.isEmpty() ? nullptr : std::make_unique<QLockFile>(path);
+        if (!m_wavelogWriteLock || !m_wavelogWriteLock->tryLock(0)) {
+            m_wavelogWriteLock.reset(); setError(service, tr("Wavelog credentials are being changed by another process"));
+            emit changed(); emit finished(service, false, m_errors.value(service)); return;
+        }
+    }
+    if (service == QLatin1String("wavelog") && !markWavelogCredentialChange()) {
+        m_wavelogWriteLock.reset();
+        setError(service, tr("Cannot record the credential change"));
+        emit changed(); emit finished(service, false, m_errors.value(service)); return;
+    }
+
     QSettings s;
-    if (service == QLatin1String("clublog")) {
+    if (service == QLatin1String("clublog") || service == QLatin1String("wavelog")) {
         // Do not reactivate a token if the keystore deletion fails or the
         // process exits before its asynchronous completion.
         s.setValue(settingsKey(service, "replacementPending"), true);
         s.sync();
         if (s.status() != QSettings::NoError) {
+            if (service == QLatin1String("wavelog")) m_wavelogWriteLock.reset();
             setError(service, tr("Cannot save the credential replacement checkpoint"));
             emit changed();
             emit finished(service, false, m_errors.value(service));
@@ -292,7 +365,7 @@ void CredentialStore::remove(const QString& service)
         // Un segreto che non c'era gia' e' comunque tolto.
         bool ok = j->error() == QKeychain::NoError || j->error() == QKeychain::EntryNotFound;
         QString error = j->errorString();
-        if (ok && service == QLatin1String("clublog")) {
+        if (ok && (service == QLatin1String("clublog") || service == QLatin1String("wavelog"))) {
             QSettings settings;
             settings.remove(QStringLiteral("credentials/%1").arg(service));
             settings.sync();
@@ -302,13 +375,15 @@ void CredentialStore::remove(const QString& service)
             }
         }
         setError(service, ok ? QString() : error);
+        if (service == QLatin1String("wavelog")) m_wavelogWriteLock.reset();
         setBusy(service, false);
         emit finished(service, ok, ok ? tr("Removed") : error);
     });
     setBusy(service, true);
     job->start();
 #else
-    if (service == QLatin1String("clublog")) {
+    if (service == QLatin1String("wavelog")) m_wavelogWriteLock.reset();
+    if (service == QLatin1String("clublog") || service == QLatin1String("wavelog")) {
         setError(service, tr("No system keystore in this build: the secret could not be removed"));
         emit changed();
         emit finished(service, false, m_errors.value(service));

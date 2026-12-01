@@ -304,6 +304,24 @@ private slots:
         QVERIFY(waitFor([&] { return m_output.contains("[activity] UDP|") && m_output.contains("DL1AB"); }, 5000));
     }
 
+    void conflictingAdifUsesStructuredQsoAndWarns()
+    {
+        const QString call=QStringLiteral("K7BAD");
+        QByteArray bad=adifFor(call,QStringLiteral("FN20"),QStringLiteral("102000"),"Decodium");
+        bad.replace("<EOR>","<band:3>40m <EOR>");
+        send(wsjtx::buildQsoLogged(QStringLiteral("Decodium"),qsoFor(call,"FN20","FT8",QTime(10,20))));
+        send(wsjtx::buildLoggedAdif(QStringLiteral("Decodium"),bad));
+        QVERIFY(waitFor([&] { return countCall(call)==1; },15000));
+        QCOMPARE(field(call,"band"),QStringLiteral("20m"));
+        QVERIFY2(waitFor([&] { return m_output.contains("repeated fields have different values") ||
+                                      m_output.contains("campi ripetuti contengono valori diversi"); },5000),m_output.constData());
+        QTest::qWait(500); QCOMPARE(countCall(call),1);
+        QByteArray standalone=adifFor(QStringLiteral("K7ERR"),QStringLiteral("FN20"),QStringLiteral("102100"),"Decodium");
+        standalone.replace("<EOR>","<band:3>40m <EOR>");
+        send(wsjtx::buildLoggedAdif(QStringLiteral("Decodium"),standalone)); QTest::qWait(800);
+        QCOMPARE(countCall(QStringLiteral("K7ERR")),0);
+    }
+
     void jtdxSendsOnlyQsoLogged()
     {
         // JTDX manda solo QSOLogged: si usa dopo la finestra dell'abbinamento.
@@ -705,6 +723,8 @@ private slots:
         QCOMPARE(request("GET", QStringLiteral("/api/v1/capabilities?apiVersion=2")).first,400);
         QVERIFY(!capabilities.second.value("perExtensionPermissions").toBool());
         QVERIFY(!capabilities.second.value("durableAtomicIdempotency").toBool());
+        QVERIFY(capabilities.second.value("experimentalDurableGrantBatchV1").toBool());
+        QVERIFY(capabilities.second.value("experimentalDurableGrantReadV1").toBool());
 
         auto readRequest = [&](const QByteArray& method, const QString& path) {
             QNetworkRequest r(QUrl(QStringLiteral("http://127.0.0.1:%1%2").arg(m_apiPort).arg(path)));
@@ -717,6 +737,9 @@ private slots:
         };
         const auto readCaps=readRequest("GET",QStringLiteral("/api/v1/capabilities"));
         QCOMPARE(readCaps.first,200); QCOMPARE(readCaps.second.value("permissionModel").toString(),QString("read-only-token"));
+        QVERIFY(!readCaps.second.value("experimentalDurableGrantBatchV1").toBool());
+        QVERIFY(!readCaps.second.value("experimentalDurableGrantReadV1").toBool());
+        QCOMPARE(readRequest("GET",QStringLiteral("/api/v1/contest/serial-grant")).first,403);
         QVERIFY(!readCaps.second.value("operations").toArray().contains("qso.write"));
         QVERIFY(!readCaps.second.value("operations").toArray().contains("idempotency.inspect"));
         QVERIFY(readCaps.second.value("operations").toArray().contains("tracker.read"));
@@ -803,6 +826,9 @@ private slots:
         const QByteArray fullToken("0123456789abcdef0123456789abcdef");
         const auto caps=request("GET",QStringLiteral("/api/v1/capabilities"),eventToken);
         QCOMPARE(caps.first,200); QVERIFY(caps.second.value("events").toBool());
+        QVERIFY(!caps.second.value("experimentalDurableGrantBatchV1").toBool());
+        QVERIFY(!caps.second.value("experimentalDurableGrantReadV1").toBool());
+        QCOMPARE(request("GET",QStringLiteral("/api/v1/contest/serial-grant"),eventToken).first,403);
         const QString logId=caps.second.value("eventLogIdentity").toString(); QVERIFY(!logId.isEmpty());
         const auto baseline=request("GET",QStringLiteral("/api/v1/events?log=%1&after=0&limit=500").arg(logId),eventToken);
         QCOMPARE(baseline.first,200); QVERIFY(!baseline.second.value("hasMore").toBool());
@@ -953,6 +979,22 @@ private slots:
         QVERIFY2(manager.exitCode() == 0, manager.readAllStandardError().constData());
         QCOMPARE(QJsonDocument::fromJson(managedOutput).object().value("scope").toString(),QStringLiteral("recent_sample"));
         QVERIFY(!managedOutput.contains("11111111111111111111111111111111"));
+    }
+
+    void incomingContestExchangeAndTransmitterArePreserved()
+    {
+        for (const bool assigned : {false,true}) {
+            const QString call=assigned ? QStringLiteral("K1TXB") : QStringLiteral("K1TXA");
+            QByteArray record=adifFor(call,QStringLiteral("FN20"),assigned ? QStringLiteral("101700") : QStringLiteral("101600"),"Decodium");
+            QByteArray fields("<CONTEST_ID:10>CQ-WW-RTTY <SRX_STRING:5>05 MA ");
+            if (assigned) fields += "<APP_DECOLOG_CONTEST_TX_ID:1>1 ";
+            record.replace("<EOR>",fields+"<EOR>");
+            send(wsjtx::buildLoggedAdif(assigned ? QStringLiteral("Decodium") : QStringLiteral("WSJT-X"),record));
+            QVERIFY(waitFor([&] { return countCall(call)==1; },10000));
+            const auto extra=QJsonDocument::fromJson(field(call,"adif_extra").toUtf8()).object();
+            QCOMPARE(extra.value("SRX_STRING").toString(),QString("05 MA"));
+            QCOMPARE(extra.value("APP_DECOLOG_CONTEST_TX_ID").toString(),assigned ? QString("1") : QString());
+        }
     }
 
     void aBurstIsAllLogged()

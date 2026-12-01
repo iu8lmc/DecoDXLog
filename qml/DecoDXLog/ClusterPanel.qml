@@ -1090,6 +1090,39 @@ GlassPanel {
                                 font.bold: true
                             }
                         }
+                        Text {
+                            objectName: "clusterContestOutsideRules"
+                            anchors.verticalCenter: parent.verticalCenter
+                            visible: root.contestMode && !!line.contestValue.outsideContest
+                            text: qsTr("Outside contest")
+                            color: Theme.textSecondary
+                            font.family: Theme.monoFamily
+                            font.pixelSize: 10
+                            elide: Text.ElideRight
+                            width: parent.width
+                        }
+                        Text {
+                            objectName: "clusterContestOutsideBand"
+                            anchors.verticalCenter: parent.verticalCenter
+                            visible: root.contestMode && !!line.contestValue.outsideCategory
+                            text: qsTr("Outside band")
+                            color: Theme.textSecondary
+                            font.family: Theme.monoFamily
+                            font.pixelSize: 10
+                            elide: Text.ElideRight
+                            width: parent.width
+                        }
+                        Text {
+                            objectName: "clusterContestUnknown"
+                            anchors.verticalCenter: parent.verticalCenter
+                            visible: root.contestMode && !line.newMultiplier && line.contestValue.pointsKnown === false
+                            text: qsTr("Points ?")
+                            color: Theme.warningColor
+                            font.family: Theme.monoFamily
+                            font.pixelSize: 10
+                            elide: Text.ElideRight
+                            width: parent.width
+                        }
                         Rectangle {
                             visible: !root.contestMode && !line.newMultiplier && line.statusLabel.length > 0
                             anchors.verticalCenter: parent.verticalCenter

@@ -272,6 +272,51 @@ GlassPanel {
     function sourceColor(src) {
         return src === "udp" || src === "rec" ? Theme.secondaryColor : src === "cld" ? Theme.warningColor : Theme.textSecondary
     }
+    property string probeCustomKey: "custom:APP_MY_ANTENNA"
+    property string probeCustomValue: "Dipole"
+    function probeCustomFilter(key, value) {
+        probeCustomKey=key || "custom:APP_MY_ANTENNA"; probeCustomValue=value || "Dipole"
+        const options = root.model.fieldFilterChoices()
+        const choice = options.find(x => x.key === root.probeCustomKey)
+        console.warn("PROBE custom filter choice=" + (choice ? choice.label : "missing"))
+        fieldPicker.openFor(probeCustomKey)
+        customFilterProbeWait.start()
+    }
+    property bool probingCrossCustomFilter: false
+    function probeCrossCustomFilter(otherLog) {
+        const error = decolog.logs.addExisting(otherLog)
+        if (error.length) { console.warn("PROBE cross custom add error=" + error); return }
+        root.model.setFieldFilter("custom:APP_MY_ANTENNA", "Dipole")
+        probingCrossCustomFilter = true
+        logsSearch.openSearch()
+    }
+    function probeFieldValueFailure() {
+        fieldPicker.openFor("pfx")
+        fieldValueFailureProbe.start()
+    }
+    Timer {
+        id: fieldValueFailureProbe; interval: 100; repeat: true; property int attempts: 0
+        onTriggered: {
+            if (fieldPicker.loading && ++attempts < 100) return
+            stop()
+            console.warn("PROBE field values failure open=" + fieldPicker.visible + " failed=" + fieldPicker.loadFailed
+                         + " values=" + fieldPicker.values.length + " message=" + fieldValueMessage.text)
+        }
+    }
+    Timer {
+        id: customFilterProbeWait; interval: 100; repeat: true; property int attempts: 0
+        onTriggered: {
+            if (fieldPicker.loading && ++attempts < 100) return
+            stop()
+            console.warn("PROBE custom filter values=" + JSON.stringify(fieldPicker.values))
+            if (!fieldPicker.loading) fieldPicker.pick(root.probeCustomValue)
+            customFilterProbeResult.start()
+        }
+    }
+    Timer {
+        id: customFilterProbeResult; interval: 500
+        onTriggered: console.warn("PROBE custom filter result count=" + root.model.count + " call=" + (root.model.count ? root.model.callAt(0) : ""))
+    }
     // Per le schermate di prova (--show menu:<nome>).
     function showMenu(name) {
         if (name === "columns") columnsDialog.open()
@@ -618,7 +663,7 @@ GlassPanel {
             id: fieldMenu
             title: qsTr("Other field")
             Repeater {
-                model: root.model.fieldFilterChoices()
+                model: fieldMenu.opened ? root.model.fieldFilterChoices() : []
                 StyledMenuItem {
                     required property var modelData
                     text: modelData.label + "…"
@@ -764,6 +809,10 @@ GlassPanel {
                 logsSearch.rows = rows
                 logsSearch.perLog = perLog
                 logsSearch.searching = false
+                if (root.probingCrossCustomFilter) {
+                    root.probingCrossCustomFilter = false
+                    console.warn("PROBE cross custom open=" + logsSearch.visible + " rows=" + JSON.stringify(rows) + " logs=" + JSON.stringify(perLog))
+                }
             }
         }
 
@@ -896,6 +945,7 @@ GlassPanel {
         property string key: ""
         property var values: []
         property bool loading: false
+        property bool loadFailed: false
         readonly property var shown: {
             const f = fieldSearch.text.trim().toUpperCase()
             return f.length === 0 ? values
@@ -905,6 +955,7 @@ GlassPanel {
             key = k
             values = []
             loading = true
+            loadFailed = false
             open()
             root.model.requestFieldValues(k)
         }
@@ -925,6 +976,12 @@ GlassPanel {
                 fieldPicker.values = list
                 fieldPicker.loading = false
             }
+            function onFieldValuesUnavailable(k) {
+                if (k !== fieldPicker.key) return
+                fieldPicker.values = []
+                fieldPicker.loading = false
+                fieldPicker.loadFailed = true
+            }
         }
 
         contentItem: ColumnLayout {
@@ -944,12 +1001,14 @@ GlassPanel {
                 Keys.onEnterPressed: if (fieldPicker.shown.length === 1) fieldPicker.pick(fieldPicker.shown[0].value)
             }
             Text {
+                id: fieldValueMessage
                 Layout.fillWidth: true
-                visible: fieldPicker.loading || fieldPicker.values.length === 0
+                visible: fieldPicker.loading || fieldPicker.loadFailed || fieldPicker.values.length === 0
                 wrapMode: Text.Wrap
                 color: Theme.textSecondary
                 font.pixelSize: 12
                 text: fieldPicker.loading ? qsTr("Counting the log…")
+                     : fieldPicker.loadFailed ? qsTr("The log changed or values could not be loaded. Reopen this filter.")
                                           : qsTr("No QSO in the log has this field filled in.")
             }
             ListView {

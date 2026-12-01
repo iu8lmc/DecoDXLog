@@ -10,6 +10,7 @@
 #include <QNetworkInterface>
 #include <QSettings>
 #include <QStandardPaths>
+#include <QUuid>
 
 #include <algorithm>
 #include <cmath>
@@ -142,9 +143,15 @@ void RotorController::apply()
         // collega come si collegherebbe l'app.
         if (!m_gateway) {
             m_gateway = new core::RotorGateway(this);
+            m_internalGatewayClientId=QUuid::createUuid().toString(QUuid::WithoutBraces);
+            m_gateway->setInternalClientId(m_internalGatewayClientId);
             connect(m_gateway, &core::RotorGateway::note, this,
                     [this](const QString& text, const QString& level) { note(tr("Rotor: %1").arg(text), level); });
             connect(m_gateway, &core::RotorGateway::liveChanged, this, &RotorController::saveGateway);
+            connect(m_gateway, &core::RotorGateway::externalCommandStarting, this, &RotorController::manualCommandStarting);
+            connect(m_gateway, &core::RotorGateway::externalLimitsChanging, this, [this] {
+                emit limitsChanging(); m_link.invalidateLimits(); m_link.requestConfig();
+            });
         }
         core::GatewaySettings settings = m_gw;
         settings.token = token;
@@ -157,7 +164,7 @@ void RotorController::apply()
             live.callsign = m_ctx.stationCall().trimmed().toUpper();
         live.beamwidth = m_beamwidth;
         m_gateway->start(settings, live);
-        m_link.start(RotorLink::Backend::DecoRotor, QStringLiteral("127.0.0.1"), m_gw.wsPort, token);
+        m_link.start(RotorLink::Backend::DecoRotor, QStringLiteral("127.0.0.1"), m_gw.wsPort, token, m_internalGatewayClientId);
         emit changed();
         emit stateChanged();
         return;
@@ -352,6 +359,7 @@ void RotorController::setSetting(const QString& key, const QVariant& value)
 {
     if (!m_enabled || key.isEmpty())
         return;
+    if (key==QLatin1String("limits")) { emit limitsChanging(); m_link.invalidateLimits(); }
     m_link.setConfig(QVariantMap{{key, value}});
     note(tr("Rotor: %1 set on the gateway").arg(key), QStringLiteral("info"));
 }
@@ -364,6 +372,7 @@ void RotorController::setLimit(const QString& key, double value)
     const core::RotorState& s = m_link.state();
     QVariantMap limits{{QStringLiteral("az_min"), s.azMin}, {QStringLiteral("az_max"), s.azMax}};
     limits.insert(key, value);
+    emit limitsChanging(); m_link.invalidateLimits();
     m_link.setConfig(QVariantMap{{QStringLiteral("limits"), limits}});
 }
 
@@ -371,6 +380,7 @@ void RotorController::recallPreset(const QString& name)
 {
     if (!m_enabled)
         return;
+    emit manualCommandStarting();
     m_link.recallPreset(name);
     m_lastTarget = name;
     note(tr("Rotor to %1").arg(name), QStringLiteral("info"));
@@ -402,10 +412,46 @@ void RotorController::gotoPosition(double az, double el)
 {
     if (!m_enabled)
         return;
-    if (az >= 0.0)
+    if (el >= 0.0 && m_backend == QLatin1String("arco")) {
+        note(tr("Elevation control is unavailable with the ARCO connection."), QStringLiteral("warning"));
+        return;
+    }
+    if (el >= 0.0 && (!connected() || !std::isfinite(el))) {
+        note(tr("Connect the rotor before sending elevation."), QStringLiteral("warning"));
+        return;
+    }
+    if (az >= 0.0 && el >= 0.0) {
+        // A live connection is required before a combined pointing request.
+        if (!std::isfinite(az)) {
+            note(tr("Enter a valid azimuth."), QStringLiteral("warning"));
+            return;
+        }
+        const double target = rotor::normalize(az);
+        emit manualCommandStarting();
+        m_link.goTo(core::rotoroffsets::rotorAz(target, offset()), el);
+        m_lastTarget = tr("%1°").arg(qRound(target));
+        note(tr("Rotor to %1").arg(m_lastTarget), QStringLiteral("info"));
+        emit stateChanged();
+    } else if (az >= 0.0)
         pointTo(az, QString());
-    else if (el >= 0.0)
+    else if (el >= 0.0) {
+        emit manualCommandStarting();
         m_link.goTo(m_link.state().az, el);
+    }
+}
+
+bool RotorController::pointSatellite(double az, double el)
+{
+    const auto& state=m_link.state();
+    if (!m_enabled || !connected() || m_followDx || m_backend==QLatin1String("arco") || !state.hasAz || !state.hasEl || !state.error.isEmpty() ||
+        !std::isfinite(az) || !std::isfinite(el) || az<0 || az>360 || el<0 || el>90) return false;
+    const double target=rotor::normalize(az);
+    const double rotorTarget=core::rotoroffsets::rotorAz(target,offset());
+    if (state.limitsInvalid || (state.azLimitsKnown && (rotorTarget<state.azMin || rotorTarget>state.azMax)) ||
+        (state.elLimitsKnown && (el<state.elMin || el>state.elMax))) return false;
+    m_link.goTo(rotorTarget,el);
+    m_lastTarget=tr("%1°").arg(qRound(target));
+    note(tr("Rotor to %1").arg(m_lastTarget),QStringLiteral("info")); emit stateChanged(); return true;
 }
 
 void RotorController::setFollowDx(bool follow)
@@ -489,6 +535,7 @@ void RotorController::pointTo(double azimuth, const QString& what)
         note(tr("The rotor is off: Setup → Rotor"), QStringLiteral("warning"));
         return;
     }
+    emit manualCommandStarting();
     const double target = rotor::normalize(azimuth);
     // L'antenna deve guardare li': il rotore va dove serve perche' lo faccia.
     m_link.goTo(core::rotoroffsets::rotorAz(target, offset()));
@@ -501,6 +548,7 @@ void RotorController::pointTo(double azimuth, const QString& what)
 bool RotorController::pointToBand(double azimuth,const QString& band,const QString& what)
 {
     if (!m_enabled || !connected() || !std::isfinite(azimuth) || azimuth<0 || azimuth>360) return false;
+    emit manualCommandStarting();
     const auto* antenna=core::rotoroffsets::forBand(m_antennas,band);
     const double target=rotor::normalize(azimuth);
     m_link.goTo(core::rotoroffsets::rotorAz(target,antenna ? antenna->offset : 0));
@@ -525,6 +573,7 @@ void RotorController::pointLocator(const QString& locator, bool longPath)
         note(tr("rotctld does not do locators: point in degrees"), QStringLiteral("warning"));
         return;
     }
+    emit manualCommandStarting();
     m_link.goToLocator(locator, longPath);
     m_lastTarget = locator.trimmed().toUpper();
     note(tr("Rotor to %1").arg(m_lastTarget), QStringLiteral("info"));
@@ -535,6 +584,7 @@ void RotorController::stopNow(bool fast)
 {
     if (!m_enabled)
         return;
+    emit manualCommandStarting();
     m_link.halt(fast);
     note(fast ? tr("Rotor: quick stop") : tr("Rotor: stop"), QStringLiteral("warning"));
 }
@@ -543,6 +593,7 @@ void RotorController::park()
 {
     if (!m_enabled)
         return;
+    emit manualCommandStarting();
     m_link.park();
     note(tr("Rotor: park"), QStringLiteral("info"));
 }
@@ -551,6 +602,7 @@ void RotorController::nudge(double degrees)
 {
     if (!m_enabled || !m_link.state().connected)
         return;
+    emit manualCommandStarting();
     const RotorState& s = m_link.state();
     const double from = s.azTarget >= 0.0 ? s.azTarget : s.az;
     m_link.goTo(rotor::normalize(from + degrees));

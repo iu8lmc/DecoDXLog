@@ -1,6 +1,7 @@
 #include "core/QslDownload.h"
 
 #include "core/NetworkError.h"
+#include "core/LogDatabase.h"
 
 #include <QCoreApplication>
 #include <QCryptographicHash>
@@ -13,7 +14,10 @@
 #include <QNetworkReply>
 #include <QNetworkRequest>
 #include <QRegularExpression>
+#include <QSet>
+#include <QSqlQuery>
 #include <QUrlQuery>
+#include <limits>
 
 namespace decolog::core {
 
@@ -23,6 +27,20 @@ QVariantMap ambiguousCandidateSummary(const QList<qint64>& candidates)
     QVariantList ids;
     for (const qint64 id : candidates) { if (ids.size() >= 50) break; ids << id; }
     return {{QStringLiteral("candidateIds"),ids},{QStringLiteral("candidateCount"),candidates.size()}};
+}
+
+QVariantMap ambiguousCandidateSummary(LogDatabase& db, const QList<qint64>& candidates)
+{
+    QVariantMap summary=ambiguousCandidateSummary(candidates);
+    QVariantMap identities;
+    for (const QVariant& candidate : summary.value(QStringLiteral("candidateIds")).toList()) {
+        const qint64 id=candidate.toLongLong();
+        const auto meta=db.meta(id);
+        if (meta && !meta->deleted)
+            identities.insert(QString::number(id),QVariantMap{{QStringLiteral("uuid"),meta->uuid},{QStringLiteral("revision"),meta->revision}});
+    }
+    summary.insert(QStringLiteral("candidateIdentities"),identities);
+    return summary;
 }
 
 namespace {
@@ -100,10 +118,24 @@ QUrl eqslCardImage(const QByteArray& html, const QUrl& page, QString* error)
     return {};
 }
 
-QList<AdifRecord> eqslConfirmations(const QByteArray& adif)
+QList<AdifRecord> eqslConfirmations(const QByteArray& adif, QString* error)
 {
+    if (error)
+        error->clear();
+    const auto document = adif::parse(adif);
+    if (document.conflictingRecordFields) {
+        if (error)
+            *error = Tr::tr("eQSL: conflicting repeated field %1 in record %2; review the response")
+                         .arg(document.firstConflictingField).arg(document.firstConflictingRecord);
+        return {};
+    }
+    if (document.invalidFieldLength || document.unterminatedTag || document.unterminatedRecord) {
+        if (error)
+            *error = Tr::tr("eQSL: invalid or incomplete ADIF response");
+        return {};
+    }
     QList<AdifRecord> out;
-    for (AdifRecord r : adif::parse(adif).records) {
+    for (AdifRecord r : document.records) {
         if (r.value(QStringLiteral("APP_EQSL_SWL")).trimmed().toUpper() == QLatin1String("Y"))
             continue;
         // Nella casella: QSL_SENT = Y e' l'eQSL che l'altro ha mandato.
@@ -128,10 +160,27 @@ QrzPage parseQrzFetch(const QByteArray& body)
     QHash<QString, QString> fields;
     for (const QByteArray& pair : head.split('&')) {
         const qsizetype eq = pair.indexOf('=');
-        if (eq > 0)
-            fields.insert(QString::fromUtf8(pair.left(eq)).trimmed().toUpper(), QString::fromUtf8(pair.mid(eq + 1)).trimmed());
+        if (eq > 0) {
+            const QString key = QString::fromUtf8(pair.left(eq)).trimmed().toUpper();
+            const QString value = QString::fromUtf8(pair.mid(eq + 1)).trimmed();
+            if ((key == QLatin1String("RESULT") || key == QLatin1String("COUNT"))
+                && fields.contains(key) && fields.value(key) != value) {
+                page.error = Tr::tr("QRZ: invalid or incomplete ADIF response");
+                return page;
+            }
+            fields.insert(key, value);
+        }
     }
-    page.count = fields.value(QStringLiteral("COUNT")).toInt();
+    const QString countText = fields.value(QStringLiteral("COUNT"));
+    if (fields.contains(QStringLiteral("COUNT"))) {
+        page.countPresent = true;
+        bool countOk = false;
+        page.count = countText.toInt(&countOk);
+        if (!countOk || page.count < 0) {
+            page.error = Tr::tr("QRZ: invalid or incomplete ADIF response");
+            return page;
+        }
+    }
     const QString result = fields.value(QStringLiteral("RESULT")).toUpper();
     const QString reason = fields.value(QStringLiteral("REASON"));
     if (result != QLatin1String("OK")) {
@@ -152,9 +201,28 @@ QrzPage parseQrzFetch(const QByteArray& body)
         QByteArray adif = body.mid(at + 5);
         adif.replace("&lt;", "<").replace("&gt;", ">").replace("&amp;", "&");
         const qsizetype end = adif.toLower().lastIndexOf("<eor>");
-        if (end >= 0)
+        if (end >= 0) {
+            const QByteArray tail = adif.mid(end + 5).trimmed();
+            if (tail.startsWith('<')) {
+                page.error = Tr::tr("QRZ: invalid or incomplete ADIF response");
+                return page;
+            }
             adif.truncate(end + 5);
-        page.records = adif::parse(adif).records;
+        }
+        const auto document=adif::parse(adif);
+        if (document.conflictingRecordFields) {
+            page.error=Tr::tr("QRZ: conflicting repeated field %1 in record %2; review the response")
+                .arg(document.firstConflictingField).arg(document.firstConflictingRecord);
+            return page;
+        }
+        if (document.invalidFieldLength || document.unterminatedTag || document.unterminatedRecord) {
+            page.error=Tr::tr("QRZ: invalid or incomplete ADIF response"); return page;
+        }
+        page.records = document.records;
+    }
+    if (page.count > 0 && page.records.isEmpty()) {
+        page.error = Tr::tr("QRZ: invalid or incomplete ADIF response");
+        return page;
     }
     for (const AdifRecord& r : std::as_const(page.records))
         page.lastLogId = qMax(page.lastLogId, r.value(QStringLiteral("APP_QRZLOG_LOGID")).toLongLong());
@@ -184,14 +252,41 @@ QList<AdifRecord> qrzConfirmations(const QList<AdifRecord>& records)
     return out;
 }
 
-bool mayAdvanceCursor(bool ranged, int databaseErrors)
+bool mayAdvanceCursor(bool ranged, int databaseErrors, int ambiguous, int invalid)
 {
-    return !ranged && databaseErrors == 0;
+    return !ranged && databaseErrors == 0 && ambiguous == 0 && invalid == 0;
+}
+
+bool syncHasUnresolvedRecords(int databaseErrors, int ambiguous, int invalid)
+{
+    return databaseErrors > 0 || ambiguous > 0 || invalid > 0;
+}
+
+QString SyncAccountIssues::appendToStatus(const QString& status) const
+{
+    if (m_labels.isEmpty()) return status;
+    return status + QCoreApplication::translate("decolog::app::DecoLogController", "; accounts requiring review: %1")
+                        .arg(m_labels.join(QStringLiteral(", ")));
+}
+
+bool saveSuccessfulSync(LogDatabase& db, const QString& accountKey, const QString& timestamp)
+{
+    QSqlQuery savepoint(db.connection());
+    if (!savepoint.exec(QStringLiteral("SAVEPOINT confirmation_cursor")))
+        return false;
+    const bool saved = db.setSettingChecked(accountKey + QStringLiteral(".last_sync_at"), timestamp)
+        && db.setSettingChecked(accountKey + QStringLiteral(".retry_full"), QString())
+        && savepoint.exec(QStringLiteral("RELEASE SAVEPOINT confirmation_cursor"));
+    if (!saved) {
+        savepoint.exec(QStringLiteral("ROLLBACK TO SAVEPOINT confirmation_cursor"));
+        savepoint.exec(QStringLiteral("RELEASE SAVEPOINT confirmation_cursor"));
+    }
+    return saved;
 }
 
 bool mayAdvanceLotwCursor(bool ranged, int databaseErrors, int ambiguous, int invalid)
 {
-    return mayAdvanceCursor(ranged, databaseErrors) && ambiguous == 0 && invalid == 0;
+    return mayAdvanceCursor(ranged, databaseErrors, ambiguous, invalid);
 }
 
 QString lotwCursorAfterSync(const QString& previous, const QString& lastQsl, bool full, bool ranged,
@@ -255,15 +350,18 @@ void ConfirmationDownloader::cancel()
         m_reply->abort();
 }
 
-QList<AdifRecord> confirmations::inPeriod(const QList<AdifRecord>& records, const QDate& from, const QDate& to)
+QList<AdifRecord> confirmations::inPeriod(const QList<AdifRecord>& records, const QDate& from, const QDate& to,
+                                         bool retainInvalidForReview)
 {
     if (!from.isValid() && !to.isValid())
         return records;
     QList<AdifRecord> out;
     for (const AdifRecord& r : records) {
         const QDate day = QDate::fromString(r.value(QStringLiteral("QSO_DATE")).trimmed(), QStringLiteral("yyyyMMdd"));
-        if (!day.isValid())
+        if (!day.isValid()) {
+            if (retainInvalidForReview) out.append(r);
             continue;
+        }
         if ((from.isValid() && day < from) || (to.isValid() && day > to))
             continue;
         out.append(r);
@@ -352,7 +450,12 @@ void ConfirmationDownloader::downloadEqsl(const QString& user, const QString& pa
                 finish(report);
                 return;
             }
-            report.confirmations = confirmations::inPeriod(confirmations::eqslConfirmations(adi->readAll()), from, to);
+            const auto records = confirmations::eqslConfirmations(adi->readAll(), &report.error);
+            if (!report.error.isEmpty()) {
+                finish(report);
+                return;
+            }
+            report.confirmations = confirmations::inPeriod(records, from, to, true);
             report.ok = true;
             finish(report);
         });
@@ -423,17 +526,45 @@ void ConfirmationDownloader::fetchQrzPage()
             finish(report);
             return;
         }
+        // COUNT is the number matching these FETCH options; ADIF is limited by MAX.
+        // Reject a short but syntactically complete page that omits matching rows.
+        if (page.countPresent && page.records.size() != qMin(page.count, kQrzPage)) {
+            report.error = Tr::tr("QRZ: pagination could not continue safely; no confirmations were imported");
+            m_qrzConfirmations.clear();
+            finish(report);
+            return;
+        }
+        QSet<qint64> ids;
+        static const QRegularExpression logIdPattern(QStringLiteral("^[0-9]+$"));
+        for (const AdifRecord& record : page.records) {
+            const QString text=record.value(QStringLiteral("APP_QRZLOG_LOGID")).trimmed();
+            bool ok=false; const qint64 id=text.toLongLong(&ok);
+            if (!logIdPattern.match(text).hasMatch() || !ok || id<=0 || id<m_qrzAfter || ids.contains(id)) {
+                report.error = Tr::tr("QRZ: pagination could not continue safely; no confirmations were imported");
+                m_qrzConfirmations.clear();
+                finish(report);
+                return;
+            }
+            ids.insert(id);
+        }
         m_qrzConfirmations << confirmations::qrzConfirmations(page.records);
         ++m_qrzPages;
         // Un'altra pagina se questa era piena, e se ci si puo' spostare avanti
         // (AFTERLOGID vale "da questo in poi": si parte dal successivo). Un
         // limite, per non girare per sempre se il server risponde strano.
-        if (page.records.size() >= kQrzPage && page.lastLogId >= m_qrzAfter && m_qrzPages < 2000) {
+        if (page.records.size() >= kQrzPage) {
+            if (page.lastLogId <= 0 || page.lastLogId < m_qrzAfter
+                || page.lastLogId == std::numeric_limits<qint64>::max() || m_qrzPages >= 2000) {
+                report.error = Tr::tr("QRZ: pagination could not continue safely; no confirmations were imported");
+                m_qrzConfirmations.clear();
+                finish(report);
+                return;
+            }
             m_qrzAfter = page.lastLogId + 1;
             fetchQrzPage();
             return;
         }
-        report.confirmations = confirmations::inPeriod(m_qrzConfirmations, m_qrzFrom, m_qrzTo);
+        report.confirmations = confirmations::inPeriod(m_qrzConfirmations, m_qrzFrom, m_qrzTo, true);
         m_qrzConfirmations.clear();
         report.ok = true;
         finish(report);

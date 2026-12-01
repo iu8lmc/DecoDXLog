@@ -1,6 +1,7 @@
 // SO2R: i comandi OTRSP e la radio 2 su un rigctld finto.
 #include "app/So2rController.h"
 #include "app/RotorController.h"
+#include "core/RotorGateway.h"
 
 #include <QSettings>
 #include <QSignalSpy>
@@ -8,6 +9,9 @@
 #include <QTcpSocket>
 #include <QWebSocketServer>
 #include <QWebSocket>
+#include <QTimer>
+#include <QProcess>
+#include <QStandardPaths>
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <limits>
@@ -33,6 +37,155 @@ private slots:
         QCOMPARE(core::otrsp::commands(2, true), QStringList({"TX2", "RX2S"}));
     }
 
+    void builtinGatewayForwardsExternalRotorCommand()
+    {
+        auto freePort=[] { QTcpServer s; if (!s.listen(QHostAddress::LocalHost,0)) return 0; return int(s.serverPort()); };
+        app::RotorController rotor({}); const int http=freePort(), rotctld=freePort(), ws=freePort(); QVERIFY(http>0 && rotctld>0 && ws>0);
+        rotor.setHttpPort(http); rotor.setGatewayRotctldPort(rotctld); rotor.overrideConnection("builtin","sim",ws);
+        QVERIFY(rotor.gateway()); QTRY_VERIFY_WITH_TIMEOUT(rotor.gateway()->snapshot().value("connected").toBool(),5000);
+        QSignalSpy manual(&rotor,&app::RotorController::manualCommandStarting);
+        rotor.gateway()->rotctldLine("p"); QCOMPARE(manual.size(),0);
+        QCOMPARE(rotor.gateway()->rotctldLine("P 120 10"),QByteArray("RPRT 0\n")); QCOMPARE(manual.size(),1);
+        QSignalSpy external(rotor.gateway(),&core::RotorGateway::externalCommandStarting);
+        QTRY_VERIFY_WITH_TIMEOUT(rotor.connected(),5000); rotor.pointTo(45);
+        QTRY_VERIFY_WITH_TIMEOUT(rotor.gateway()->snapshot().value("az_target").toDouble()==45,3000);
+        QCOMPARE(external.size(),0);
+        rotor.setEnabled(false);
+    }
+    void rotorExtendedPositionHandlesDelayedFragments()
+    {
+        QTcpServer server; QVERIFY(server.listen(QHostAddress::LocalHost)); int extended=0;
+        connect(&server,&QTcpServer::newConnection,&server,[&] { auto* socket=server.nextPendingConnection();
+            connect(socket,&QTcpSocket::readyRead,socket,[&,socket] { while (socket->canReadLine()) {
+                const auto line=socket->readLine().trimmed();
+                if (line=="+p") { ++extended; socket->write("get_pos:\nAzimuth: 90.00\n");
+                    QTimer::singleShot(700,socket,[socket] { socket->write("Elevation: 5.00\nRPRT 0\n"); }); }
+                else if (line=="p") socket->write("90\n5\n");
+                else socket->write("RPRT 0\n");
+            } }); });
+        app::RotorController rotor({}); rotor.overrideConnection("rotctld","127.0.0.1",server.serverPort());
+        QTRY_VERIFY_WITH_TIMEOUT(extended>0,3000); QTRY_VERIFY_WITH_TIMEOUT(rotor.state().value("hasEl").toBool(),4000);
+        QCOMPARE(rotor.state().value("az").toDouble(),90.0); QCOMPARE(rotor.state().value("el").toDouble(),5.0);
+    }
+    void rotorExtendedTimeoutInvalidatesAndReconnects()
+    {
+        QTcpServer server; QVERIFY(server.listen(QHostAddress::LocalHost)); int connections=0, polls=0; bool lostElevation=false;
+        connect(&server,&QTcpServer::newConnection,&server,[&] { const int session=++connections; auto* socket=server.nextPendingConnection();
+            connect(socket,&QTcpSocket::readyRead,socket,[&,socket,session] { while (socket->canReadLine()) {
+                const auto line=socket->readLine().trimmed(); if (line!="+p") { socket->write("RPRT 0\n"); continue; }
+                ++polls;
+                if (session==1 && polls>1) socket->write("get_pos:\nAzimuth: 180.00\n");
+                else socket->write(session==1 ? "get_pos:\nAzimuth: 90.00\nElevation: 5.00\nRPRT 0\n" : "get_pos:\nAzimuth: 90.00\nElevation: 6.00\nRPRT 0\n");
+            } }); });
+        app::RotorController rotor({}); connect(&rotor,&app::RotorController::stateChanged,&rotor,[&] { if (polls>1 && !rotor.state().value("hasEl").toBool()) lostElevation=true; });
+        rotor.overrideConnection("rotctld","127.0.0.1",server.serverPort());
+        QTRY_VERIFY_WITH_TIMEOUT(rotor.state().value("hasEl").toBool(),4000);
+        QTRY_VERIFY_WITH_TIMEOUT(lostElevation && connections>=2 && rotor.state().value("hasEl").toBool() && rotor.state().value("el").toDouble()==6,12000);
+        QCOMPARE(rotor.state().value("az").toDouble(),90.0);
+    }
+    void rotorExtendedFallbackWhenProbeIgnored()
+    {
+        QTcpServer server; QVERIFY(server.listen(QHostAddress::LocalHost)); int connections=0, legacy=0;
+        connect(&server,&QTcpServer::newConnection,&server,[&] { ++connections; auto* socket=server.nextPendingConnection();
+            connect(socket,&QTcpSocket::readyRead,socket,[&,socket] { while (socket->canReadLine()) {
+                const auto line=socket->readLine().trimmed(); if (line=="p") { ++legacy; socket->write("90\n5\n"); }
+            } }); });
+        app::RotorController rotor({}); rotor.overrideConnection("rotctld","127.0.0.1",server.serverPort());
+        QTRY_VERIFY_WITH_TIMEOUT(connections>=2 && legacy>0 && rotor.state().value("hasEl").toBool(),5000);
+        QCOMPARE(rotor.state().value("az").toDouble(),90.0); QCOMPARE(rotor.state().value("el").toDouble(),5.0);
+    }
+    void rotorExtendedRealHamlibDummy()
+    {
+        const QString executable=QStandardPaths::findExecutable("rotctld"); if (executable.isEmpty()) QSKIP("rotctld not installed");
+        QTcpServer port; QVERIFY(port.listen(QHostAddress::LocalHost)); const auto number=port.serverPort(); port.close();
+        QProcess process; process.start(executable,{"-m","1","-T","127.0.0.1","-t",QString::number(number)}); QVERIFY(process.waitForStarted(5000));
+        app::RotorController rotor({}); rotor.overrideConnection("rotctld","127.0.0.1",number);
+        QTRY_VERIFY_WITH_TIMEOUT(rotor.connected() && rotor.state().value("hasEl").toBool(),8000);
+        rotor.gotoPosition(12,5); QTRY_VERIFY_WITH_TIMEOUT(qAbs(rotor.state().value("az").toDouble()-12)<0.2 && qAbs(rotor.state().value("el").toDouble()-5)<0.2,12000);
+        rotor.setEnabled(false); process.terminate(); if (!process.waitForFinished(3000)) { process.kill(); QVERIFY(process.waitForFinished(3000)); }
+    }
+    void rotorCombinedAzimuthElevation()
+    {
+        QTcpServer server; QVERIFY(server.listen(QHostAddress::LocalHost)); QByteArray received;
+        connect(&server,&QTcpServer::newConnection,&server,[&] { auto* socket=server.nextPendingConnection();
+            connect(socket,&QTcpSocket::readyRead,socket,[&,socket] { while (socket->canReadLine()) { const auto line=socket->readLine(); received+=line; if (line.trimmed()=="p") socket->write("90\n5\n"); else socket->write("RPRT 0\n"); } }); });
+        app::RotorController rotor({}); rotor.overrideConnection("rotctld","127.0.0.1",server.serverPort()); QTRY_VERIFY_WITH_TIMEOUT(rotor.connected(),5000);
+        rotor.gotoPosition(123,35); QTRY_VERIFY_WITH_TIMEOUT(received.contains("P 123.0 35.0"),3000);
+        received.clear(); rotor.gotoPosition(125,-1); QTRY_VERIFY_WITH_TIMEOUT(received.contains("P 125.0 5.0"),3000);
+    }
+    void rotorInvalidPositionClearsElevationCapability()
+    {
+        QTcpServer server; QVERIFY(server.listen(QHostAddress::LocalHost)); int polls=0;
+        connect(&server,&QTcpServer::newConnection,&server,[&] { auto* socket=server.nextPendingConnection();
+            connect(socket,&QTcpSocket::readyRead,socket,[&,socket] { while (socket->canReadLine()) { const auto line=socket->readLine();
+                if (line.trimmed()=="p") { ++polls; socket->write(polls==1 ? "90\n5\n" : "invalid\ninvalid\n"); } else socket->write("RPRT 0\n"); } }); });
+        app::RotorController rotor({}); rotor.overrideConnection("rotctld","127.0.0.1",server.serverPort());
+        QTRY_VERIFY_WITH_TIMEOUT(rotor.state().value("hasEl").toBool(),3000);
+        QTRY_VERIFY_WITH_TIMEOUT(polls>=2 && !rotor.state().value("hasEl").toBool(),4000);
+    }
+    void rotorSilentPeerExpiresElevationCapability()
+    {
+        QTcpServer server; QVERIFY(server.listen(QHostAddress::LocalHost)); int polls=0; bool respond=false;
+        connect(&server,&QTcpServer::newConnection,&server,[&] { auto* socket=server.nextPendingConnection();
+            connect(socket,&QTcpSocket::readyRead,socket,[&,socket] { while (socket->canReadLine()) { const auto line=socket->readLine();
+                if (line.trimmed()=="p") { ++polls; if (polls==1 || respond) socket->write("90\n5\n"); } else socket->write("RPRT 0\n"); } }); });
+        app::RotorController rotor({}); rotor.overrideConnection("rotctld","127.0.0.1",server.serverPort());
+        QTRY_VERIFY_WITH_TIMEOUT(rotor.state().value("hasEl").toBool(),3000);
+        QTRY_VERIFY_WITH_TIMEOUT(polls>=3 && !rotor.state().value("hasEl").toBool(),6000);
+        QVERIFY(rotor.connected()); respond=true; QTRY_VERIFY_WITH_TIMEOUT(rotor.state().value("hasEl").toBool(),3000);
+    }
+    void satellitePointingHonoursReportedRotorLimits()
+    {
+        QWebSocketServer server("fixture",QWebSocketServer::NonSecureMode); QVERIFY(server.listen(QHostAddress::LocalHost)); QList<QJsonObject> commands;
+        connect(&server,&QWebSocketServer::newConnection,&server,[&] { auto* socket=server.nextPendingConnection();
+            connect(socket,&QWebSocket::textMessageReceived,socket,[&,socket](const QString& text) { const auto command=QJsonDocument::fromJson(text.toUtf8()).object(); commands << command;
+                if (command.value("cmd")=="state") socket->sendTextMessage("{\"type\":\"state\",\"connected\":true,\"has_az\":true,\"has_el\":true,\"az\":90,\"el\":20}");
+                if (command.value("cmd")=="config") socket->sendTextMessage("{\"type\":\"ack\",\"cmd\":\"config\",\"config\":{\"limits\":{\"az_min\":0,\"az_max\":180,\"el_min\":10,\"el_max\":50}}}"); }); });
+        app::RotorController rotor({}); rotor.setBand("2m"); rotor.addBandAntenna(); rotor.setBandAntenna(0,"2m","VHF",30);
+        rotor.overrideConnection("decorotor","127.0.0.1",server.serverPort());
+        QTRY_VERIFY_WITH_TIMEOUT(rotor.connected() && rotor.state().value("hasConfig").toBool(),5000);
+        QVERIFY(!rotor.pointSatellite(211,30)); QVERIFY(!rotor.pointSatellite(120,60));
+        QVERIFY(rotor.pointSatellite(120,30)); QTRY_VERIFY_WITH_TIMEOUT(std::any_of(commands.cbegin(),commands.cend(),[](const auto& c) { return c.value("cmd")=="goto" && c.value("az").toDouble()==90 && c.value("el").toDouble()==30; }),5000);
+        QCOMPARE(std::count_if(commands.cbegin(),commands.cend(),[](const auto& c) { return c.value("cmd")=="goto"; }),1);
+        rotor.removeBandAntenna(0);
+    }
+    void satellitePointingRejectsGatewayErrorsEvenWithoutMessage()
+    {
+        for (const bool empty : {false,true}) {
+            QWebSocketServer server("fixture",QWebSocketServer::NonSecureMode); QVERIFY(server.listen(QHostAddress::LocalHost)); int moves=0;
+            connect(&server,&QWebSocketServer::newConnection,&server,[&] { auto* socket=server.nextPendingConnection();
+                connect(socket,&QWebSocket::textMessageReceived,socket,[&,socket](const QString& text) {
+                    const auto cmd=QJsonDocument::fromJson(text.toUtf8()).object().value("cmd").toString();
+                    if (cmd=="state") socket->sendTextMessage("{\"type\":\"state\",\"connected\":true,\"has_az\":true,\"has_el\":true,\"az\":90,\"el\":5}");
+                    if (cmd=="goto") { ++moves; socket->sendTextMessage(empty ? "{\"type\":\"error\",\"message\":\"\"}" : "{\"type\":\"error\",\"message\":\"motor fault\"}"); }
+                }); });
+            app::RotorController rotor({}); rotor.overrideConnection("decorotor","127.0.0.1",server.serverPort());
+            QTRY_VERIFY_WITH_TIMEOUT(rotor.connected() && rotor.state().value("hasEl").toBool(),5000);
+            QVERIFY(rotor.pointSatellite(120,30)); QTRY_COMPARE_WITH_TIMEOUT(moves,1,3000);
+            QTRY_VERIFY_WITH_TIMEOUT(!rotor.state().value("error").toString().isEmpty(),3000);
+            QVERIFY(!rotor.pointSatellite(130,35)); QCOMPARE(moves,1);
+        }
+    }
+
+    void rotorCombinedDecoRotorAndOffset()
+    {
+        QWebSocketServer server("fixture",QWebSocketServer::NonSecureMode); QVERIFY(server.listen(QHostAddress::LocalHost)); QList<QJsonObject> commands;
+        connect(&server,&QWebSocketServer::newConnection,&server,[&] { auto* socket=server.nextPendingConnection();
+            connect(socket,&QWebSocket::textMessageReceived,socket,[&,socket](const QString& text) { const auto command=QJsonDocument::fromJson(text.toUtf8()).object(); commands << command;
+                if (command.value("cmd")=="state") socket->sendTextMessage("{\"type\":\"state\",\"connected\":true,\"has_az\":true,\"has_el\":true,\"az\":90,\"el\":5}"); }); });
+        app::RotorController rotor({}); rotor.setBand("2m"); rotor.addBandAntenna(); rotor.setBandAntenna(0,"2m","VHF",30);
+        rotor.overrideConnection("decorotor","127.0.0.1",server.serverPort()); QTRY_VERIFY_WITH_TIMEOUT(rotor.connected(),5000); rotor.gotoPosition(123,35);
+        QTRY_VERIFY_WITH_TIMEOUT(std::any_of(commands.cbegin(),commands.cend(),[](const auto& c) { return c.value("cmd")=="goto" && c.value("az").toDouble()==93 && c.value("el").toDouble()==35; }),5000);
+        rotor.removeBandAntenna(0);
+    }
+    void arcoDoesNotSilentlyDiscardElevation()
+    {
+        QTcpServer server; QVERIFY(server.listen(QHostAddress::LocalHost)); QByteArray received;
+        connect(&server,&QTcpServer::newConnection,&server,[&] { auto* socket=server.nextPendingConnection(); connect(socket,&QTcpSocket::readyRead,socket,[&,socket] { received+=socket->readAll(); }); });
+        app::RotorController rotor({}); rotor.overrideConnection("arco","127.0.0.1",server.serverPort()); QTRY_VERIFY_WITH_TIMEOUT(rotor.connected(),5000);
+        received.clear(); rotor.gotoPosition(123,35); QTest::qWait(250); QVERIFY(!received.contains("W123"));
+        rotor.gotoPosition(123,-1); QTRY_VERIFY_WITH_TIMEOUT(received.contains("W123"),5000);
+    }
     void secondRotorIsIndependentAndRequiresConnection()
     {
         QTcpServer server; QVERIFY(server.listen(QHostAddress::LocalHost)); QByteArray received;

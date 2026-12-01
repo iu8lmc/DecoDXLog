@@ -43,6 +43,10 @@ class QslController : public QObject {
     Q_PROPERTY(bool tqslReady READ tqslReady NOTIFY changed)
     Q_PROPERTY(QString clubLogApiKey READ clubLogApiKey WRITE setClubLogApiKey NOTIFY changed)
     Q_PROPERTY(QVariantMap lotwPendingInfo READ lotwPendingInfo NOTIFY changed)
+    Q_PROPERTY(QVariantMap crxPendingInfo READ crxPendingInfo NOTIFY changed)
+    Q_PROPERTY(QVariantMap hrdLogPendingInfo READ hrdLogPendingInfo NOTIFY changed)
+    Q_PROPERTY(QVariantMap wavelogPendingInfo READ wavelogPendingInfo NOTIFY changed)
+    Q_PROPERTY(QVariantList crxRecoveryHistory READ crxRecoveryHistory NOTIFY changed)
     Q_PROPERTY(QString clubLogPendingState READ clubLogPendingState NOTIFY changed)
     Q_PROPERTY(QVariantMap clubLogPendingInfo READ clubLogPendingInfo NOTIFY changed)
     Q_PROPERTY(QVariantList clubLogOqrsRequests READ clubLogOqrsRequests NOTIFY changed)
@@ -91,6 +95,14 @@ public:
     void setClubLogApiKey(const QString& key);
     QVariantMap lotwPendingInfo() const;
     Q_INVOKABLE bool acknowledgeLotwPending(const QString& nonce);
+    QVariantMap crxPendingInfo() const;
+    QVariantMap hrdLogPendingInfo() const;
+    Q_INVOKABLE bool acknowledgeHrdLogPending(const QString& nonce);
+    QVariantMap wavelogPendingInfo() const;
+    Q_INVOKABLE bool acknowledgeWavelogPending(const QString& nonce);
+    QVariantList crxRecoveryHistory() const;
+    Q_INVOKABLE bool acknowledgeCrxPending(const QString& nonce);
+    Q_INVOKABLE bool recoverCrxPendingWithoutOriginal(const QString& nonce);
     QString clubLogPendingState() const;
     QVariantMap clubLogPendingInfo() const;
     Q_INVOKABLE void resumeClubLogPendingUpload();
@@ -155,6 +167,12 @@ private:
     void uploadNextWeb();
     void finishBatch(const core::QslUploadResult& result);
     bool markSent(qint64 id, const QString& service, const core::QslUploadResult& result);
+    bool beginCrxCheckpoint(qint64 id, const QString& operation, qint64 remoteId, qint64 remoteLogId);
+    bool clearCrxCheckpoint();
+    bool crxSnapshotCurrent(qint64 id) const;
+    bool beginHrdLogCheckpoint(qint64 id, bool wavelog=false);
+    bool hrdLogSnapshotCurrent(qint64 id) const;
+    bool clearHrdLogCheckpoint();
     bool saveBatchStates(const QString& service, const core::QslUploadResult& state);
     void publishUploadChanges();
     bool reconcileClubLogBatch(const QHash<qint64, QString>& identities, const QVariantList& rows);
@@ -162,10 +180,42 @@ private:
     bool clubLogCheckpointMatches() const;
     void note(const QString& text, const QString& level);
     void readSecret(const QString& service, std::function<void(const QString&, const QString&)> done);
+    bool wavelogStationFetchCurrent() const;
+    void reconcileWavelogStationServer();
 
     Context m_ctx;
     // Declared before the uploader so its subprocess is destroyed before the lock.
     std::unique_ptr<QLockFile> m_lotwFlightLock;
+    std::unique_ptr<QLockFile> m_crxFlightLock;
+    std::unique_ptr<QLockFile> m_hrdLogFlightLock;
+    bool m_hrdLogCancelAfterRequest{false};
+    bool m_checkpointIsWavelog{false};
+    QString m_wavelogStationSnapshot, m_wavelogServerSnapshot, m_wavelogCredentialAccountSnapshot;
+    QString m_wavelogCredentialSharedRevision;
+    QString m_wavelogStationSharedRevision;
+    QString m_wavelogSecretRevision, m_wavelogSecretAccount;
+    QString m_wavelogFetchAccount, m_wavelogFetchRevision;
+    QString m_wavelogFetchStationId, m_wavelogFetchStationRevision;
+    quint64 m_wavelogFetchGeneration{0}, m_wavelogFetchStationGeneration{0};
+    bool m_wavelogFetchBusy{false};
+    bool m_wavelogBindingMismatch{false};
+    quint64 m_wavelogSecretGeneration{0};
+    bool m_wavelogSecretBound{false};
+    quint64 m_wavelogStationGeneration{0}, m_wavelogStationSnapshotGeneration{0}, m_wavelogCredentialGeneration{0};
+    QString m_hrdLogCheckpointNonce, m_hrdLogQsoUuid, m_hrdLogIdentity, m_hrdLogPath;
+    QByteArray m_hrdLogFileIdentity;
+    quint64 m_hrdLogOpenGeneration{0};
+    int m_hrdLogQsoRevision{0};
+    bool m_hrdLogQsoDeleted{false};
+    QVariantList m_hrdLogQslSnapshot;
+    QString m_crxCheckpointNonce;
+    bool m_crxCancelAfterRequest{false};
+    QString m_crxQsoUuid, m_crxLogIdentity, m_crxLogPath;
+    QByteArray m_crxFileIdentity;
+    quint64 m_crxOpenGeneration{0};
+    int m_crxQsoRevision{0};
+    bool m_crxQsoDeleted{false};
+    QVariantList m_crxQslSnapshot;
     core::TqslUploader m_tqsl;
     core::WebQslUploader m_web;
     core::ClubLogOqrsClient m_oqrs;

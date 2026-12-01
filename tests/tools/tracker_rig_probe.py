@@ -67,6 +67,8 @@ with tempfile.TemporaryDirectory(prefix='decolog-tracker-rig-') as tmp, RigServe
             assert abs((datetime.datetime.now(datetime.timezone.utc)-at).total_seconds()) < 60, at
             assert 'PROBE predictDraftInvalid kept=true' in output and 'PROBE predictDraftSaved=true' in output, output
         else: assert not rows, rows
+    if 'PROBE trackerDraft age fresh=false expired=true' not in output:
+        raise SystemExit(f'Tracker expiry warning did not switch: {output}')
     if 'PROBE trackerRig selections=true tracker=true connected=true tx=145.998596 rx=435.004184' not in output:
         raise SystemExit(f'Tracker draft frequencies changed: {output}')
     print(f'PASS tracker draft: rig queries={len(rig.commands)}; writes=0; QSO={len(rows)}; PREDICT read-only; foreign oversized={foreign_oversize}')

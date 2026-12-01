@@ -2,6 +2,7 @@
 from contextlib import closing
 """Run the tracker adapter against an isolated app and simulated PREDICT UDP server."""
 import datetime
+import hashlib
 import json
 import os
 import pathlib
@@ -41,6 +42,7 @@ class Fixture(socketserver.BaseRequestHandler):
             value = f"{epoch.year % 100:02}{epoch.timetuple().tm_yday:03}.00000000"
             first = checksummed(f"1 07530U 74089B   {value} -.00000043  00000-0  11708-4 0  9999")
             second = checksummed("2 07530 101.6842  94.8539 0012518  56.0919 329.7963 12.53632314989425")
+            self.server.expected_fingerprint = hashlib.sha256(f"{first}\n{second}".encode("ascii")).hexdigest()
             reply = f"OSCAR-7\n{first}\n{second}\n"
         else:
             reply = "Huh?\n"
@@ -84,11 +86,18 @@ with tempfile.TemporaryDirectory(prefix="decolog-tracker-extension-") as tmp:
                     pass
                 time.sleep(0.1)
             assert state.get("satellite") == "OSCAR-7" and state.get("fresh") and state.get("orbitalFresh"), state
+            assert state.get("tleFingerprint") == server.expected_fingerprint, state
             adapter = pathlib.Path(ROOT) / "examples/extensions/tracker_status.py"
             proc = subprocess.run([sys.executable, str(adapter), "--port", str(port)], env=env, capture_output=True, text=True, timeout=8)
             assert proc.returncode == 0, proc.stderr
             result = json.loads(proc.stdout)
             assert result["freshForReview"] and result["control"] == "none" and result["snapshot"]["satellite"] == "OSCAR-7", result
+            assert result["snapshot"].get("tleFingerprint") == server.expected_fingerprint, result
+            for expected, matches in ((server.expected_fingerprint, True), ("0" * 64, False)):
+                compared = subprocess.run([sys.executable, str(adapter), "--port", str(port), "--expect-tle", expected], env=env, capture_output=True, text=True, timeout=8)
+                assert compared.returncode == 0, compared.stderr
+                comparison = json.loads(compared.stdout)
+                assert comparison["tleMatchesExpected"] is matches and comparison["freshForReview"] is matches, comparison
             harness = pathlib.Path(ROOT) / "tools/extension_harness.py"
             manifest = pathlib.Path(ROOT) / "examples/extensions/tracker_status.manifest.json"
             check = subprocess.run([sys.executable, str(harness), str(manifest), "--port", str(port)], env=env, capture_output=True, text=True, timeout=12)

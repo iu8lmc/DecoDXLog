@@ -133,6 +133,16 @@ AdifDocument parse(const QByteArray& data)
     const QString text = decode(data);
     AdifDocument doc;
     AdifRecord current;
+    QHash<QString, QString> seenValues;
+    bool currentConflict=false;
+    QString currentConflictField;
+    const auto rememberConflict=[&] {
+        if (currentConflict && !doc.conflictingRecordFields) {
+            doc.firstConflictingRecord=static_cast<int>(doc.records.size())+1;
+            doc.firstConflictingField=currentConflictField;
+        }
+        doc.conflictingRecordFields |= currentConflict;
+    };
 
     // Tutto quello che precede il primo '<' e' testo libero d'intestazione. Se il
     // file comincia subito con un tag non c'e' intestazione.
@@ -161,11 +171,18 @@ AdifDocument parse(const QByteArray& data)
             if (name == QLatin1String("EOH")) {
                 doc.header = current;
                 current = {};
+                seenValues.clear();
+                currentConflict=false;
+                currentConflictField.clear();
                 inHeader = false;
             } else if (name == QLatin1String("EOR")) {
+                rememberConflict();
                 if (!current.isEmpty())
                     doc.records.append(current);
                 current = {};
+                seenValues.clear();
+                currentConflict=false;
+                currentConflictField.clear();
             }
             continue;
         }
@@ -176,6 +193,8 @@ AdifDocument parse(const QByteArray& data)
             doc.invalidFieldLength = true;
             continue;
         }
+
+        if (length > text.size() - pos && charsForUtf8Bytes(text,pos,length)<0) doc.invalidFieldLength = true;
 
         qsizetype take = qMin(length, text.size() - pos);
         // Lunghezza in caratteri o in byte? Con solo ASCII coincidono. Altrimenti
@@ -194,8 +213,14 @@ AdifDocument parse(const QByteArray& data)
         const QString value = text.mid(pos, take);
         pos += take;
 
-        if (!value.isEmpty())
-            current.set(name, value);
+        {
+            if (seenValues.contains(name) && seenValues.value(name)!=value) {
+                currentConflict=true;
+                if (currentConflictField.isEmpty()) currentConflictField=name;
+            }
+            seenValues.insert(name,value);
+            if (!value.isEmpty()) current.set(name, value);
+        }
     }
 
     // Un record senza <EOR> finale (capita nei messaggi UDP troncati) vale lo
@@ -205,6 +230,7 @@ AdifDocument parse(const QByteArray& data)
             doc.header = current;
         else {
             doc.unterminatedRecord = true;
+            rememberConflict();
             doc.records.append(current);
         }
     }

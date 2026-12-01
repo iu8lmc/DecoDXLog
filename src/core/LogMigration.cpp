@@ -1,14 +1,20 @@
 #include "core/LogMigration.h"
+#include <QStringDecoder>
 
 #include "core/Bands.h"
 #include "core/LogDatabase.h"
 
+#include <QCoreApplication>
 #include <QDate>
 #include <QDateTime>
 #include <QFile>
 #include <QFileInfo>
 #include <QHash>
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QJsonObject>
 #include <QRegularExpression>
+#include <QSet>
 #include <QSqlDatabase>
 #include <QSqlError>
 #include <QSqlQuery>
@@ -16,6 +22,7 @@
 #include <QThread>
 #include <QTime>
 #include <QUuid>
+#include <cmath>
 
 namespace decolog::core::migration {
 
@@ -84,10 +91,16 @@ const QHash<QString, QString>& csvColumns()
         {QStringLiteral("timeoff"), QStringLiteral("TIME_OFF")},
         {QStringLiteral("band"), QStringLiteral("BAND")},
         {QStringLiteral("banda"), QStringLiteral("BAND")},
+        {QStringLiteral("bandrx"), QStringLiteral("BAND_RX")},
+        {QStringLiteral("rxband"), QStringLiteral("BAND_RX")},
         {QStringLiteral("freq"), QStringLiteral("FREQ")},
         {QStringLiteral("frequency"), QStringLiteral("FREQ")},
         {QStringLiteral("frequenza"), QStringLiteral("FREQ")},
         {QStringLiteral("mhz"), QStringLiteral("FREQ")},
+        {QStringLiteral("freqrx"), QStringLiteral("FREQ_RX")},
+        {QStringLiteral("rxfreq"), QStringLiteral("FREQ_RX")},
+        {QStringLiteral("rxfrequency"), QStringLiteral("FREQ_RX")},
+        {QStringLiteral("receivefrequency"), QStringLiteral("FREQ_RX")},
         {QStringLiteral("mode"), QStringLiteral("MODE")},
         {QStringLiteral("modo"), QStringLiteral("MODE")},
         {QStringLiteral("submode"), QStringLiteral("SUBMODE")},
@@ -130,7 +143,7 @@ const QHash<QString, QString>& csvColumns()
 }
 
 // Una riga CSV con le virgolette: "a, b",c → [a, b] [c].
-QStringList splitCsv(const QString& line, QChar sep)
+QStringList splitCsv(const QString& line, QChar sep, bool trim = true)
 {
     QStringList out;
     QString cell;
@@ -151,19 +164,38 @@ QStringList splitCsv(const QString& line, QChar sep)
         } else if (c == QLatin1Char('"')) {
             quoted = true;
         } else if (c == sep) {
-            out << cell.trimmed();
+            out << (trim ? cell.trimmed() : cell);
             cell.clear();
         } else {
             cell += c;
         }
     }
-    out << cell.trimmed();
+    out << (trim ? cell.trimmed() : cell);
     return out;
+}
+
+bool validCsvQuotes(const QString& line,QChar sep)
+{
+    enum class State { Start, Unquoted, Quoted, Closed } state=State::Start;
+    for (qsizetype i=0;i<line.size();++i) {
+        const QChar c=line.at(i);
+        if (state==State::Quoted) {
+            if (c==QLatin1Char('"')) {
+                if (i+1<line.size() && line.at(i+1)==QLatin1Char('"')) ++i; else state=State::Closed;
+            }
+        } else if (c==sep) state=State::Start;
+        else if (state==State::Start && c==QLatin1Char('"')) state=State::Quoted;
+        else if (c==QLatin1Char('"')) return false;
+        else if (state==State::Closed && !c.isSpace()) return false;
+        else if (state==State::Start && !c.isSpace()) state=State::Unquoted;
+    }
+    return state!=State::Quoted;
 }
 
 QString dateToAdif(const QString& text)
 {
     const QString t = text.trimmed();
+    if (t.size()>10 && t.at(10)!=QLatin1Char('T') && t.at(10)!=QLatin1Char(' ')) return {};
     for (const char* format : {"yyyy-MM-dd", "yyyyMMdd", "dd/MM/yyyy", "dd.MM.yyyy", "dd-MM-yyyy", "yyyy/MM/dd"}) {
         const QDate d = QDate::fromString(t.left(10), QLatin1String(format));
         if (d.isValid())
@@ -177,18 +209,19 @@ QString dateToAdif(const QString& text)
 QString timeToAdif(const QString& text)
 {
     QString t = text.trimmed();
-    // Un orario dentro una data completa: "2026-09-28 12:03:00".
-    const qsizetype space = t.lastIndexOf(QLatin1Char(' '));
-    if (space > 0 && t.left(space).contains(QLatin1Char('-')))
-        t = t.mid(space + 1);
-    const qsizetype tee = t.indexOf(QLatin1Char('T'));
-    if (tee > 0)
-        t = t.mid(tee + 1);
+    // When a date is included, validate it before extracting the time.
+    if (t.contains(QLatin1Char('T')) || t.contains(QLatin1Char(' '))) {
+        if (t.size()<=11 || (t.at(10)!=QLatin1Char('T') && t.at(10)!=QLatin1Char(' ')) || dateToAdif(t.left(10)).isEmpty()) return {};
+        t=t.mid(11).trimmed();
+        if (t.contains(QLatin1Char('T')) || t.contains(QLatin1Char(' '))) return {};
+    }
     for (const char* format : {"HH:mm:ss", "HH:mm", "HHmmss", "HHmm", "H:mm"}) {
-        const QTime h = QTime::fromString(t.left(8).remove(QLatin1Char('Z')), QLatin1String(format));
+        const QTime h = QTime::fromString(t, QLatin1String(format));
         if (h.isValid())
             return h.toString(QStringLiteral("HHmmss"));
     }
+    const QTime iso = QTime::fromString(t, Qt::ISODateWithMs);
+    if (iso.isValid()) return iso.toString(QStringLiteral("HHmmss"));
     return {};
 }
 
@@ -199,14 +232,62 @@ QList<AdifRecord> readCsv(const QByteArray& data, QString* error)
     QList<AdifRecord> out;
     if (error)
         error->clear();
-    QString text = QString::fromUtf8(data);
-    if (text.contains(QChar::ReplacementCharacter))
-        text = QString::fromLatin1(data);
+    QString text;
+    if (data.startsWith(QByteArray::fromHex("fffe0000")) || data.startsWith(QByteArray::fromHex("0000feff"))) {
+        if (error) *error = QCoreApplication::translate("LogMigration", "UTF-32 CSV is not supported");
+        return {};
+    }
+    const bool little = data.startsWith(QByteArray::fromHex("fffe"));
+    const bool big = data.startsWith(QByteArray::fromHex("feff"));
+    if (little || big) {
+        const auto encoding = little ? QStringConverter::Utf16LE : QStringConverter::Utf16BE;
+        const QByteArray payload = data.mid(2);
+        QStringDecoder decoder(encoding);
+        text = decoder(payload);
+        QStringEncoder encoder(encoding);
+        bool unpaired = false;
+        for (qsizetype i = 0; i < text.size(); ++i) {
+            if (text.at(i).isHighSurrogate()) {
+                if (i + 1 >= text.size() || !text.at(i + 1).isLowSurrogate()) { unpaired = true; break; }
+                ++i;
+            } else if (text.at(i).isLowSurrogate()) { unpaired = true; break; }
+        }
+        if (decoder.hasError() || unpaired || encoder(text) != payload) {
+            if (error) *error = QCoreApplication::translate("LogMigration", "CSV declares UTF-16 but contains invalid or incomplete data");
+            return {};
+        }
+    } else {
+        QStringDecoder decoder(QStringDecoder::Utf8);
+        text = decoder(data);
+        if (decoder.hasError() && data.startsWith("\xef\xbb\xbf")) {
+            if (error)
+                *error = QCoreApplication::translate("LogMigration", "CSV declares UTF-8 but contains invalid byte sequences");
+            return {};
+        }
+        if (decoder.hasError())
+            text = QString::fromLatin1(data);
+    }
     if (text.startsWith(QChar(0xFEFF)))
         text.remove(0, 1);
-    QStringList lines = text.split(QLatin1Char('\n'));
-    while (!lines.isEmpty() && lines.first().trimmed().isEmpty())
-        lines.removeFirst();
+    // A quoted CSV field may contain line breaks. Keep logical records intact
+    // and retain their physical start line for diagnostics.
+    QStringList lines; QList<int> lineNumbers; QString line; bool quoted=false;
+    int physicalLine=1, recordStart=1;
+    for (qsizetype i=0;i<text.size();++i) {
+        const QChar c=text.at(i);
+        if (c==QLatin1Char('"')) {
+            line+=c;
+            if (quoted && i+1<text.size() && text.at(i+1)==QLatin1Char('"')) line+=text.at(++i);
+            else quoted=!quoted;
+        } else if (c==QLatin1Char('\n')) {
+            if (quoted) line+=c;
+            else { if (line.endsWith(QLatin1Char('\r'))) line.chop(1); lines.append(line); lineNumbers.append(recordStart); line.clear(); recordStart=physicalLine+1; }
+            ++physicalLine;
+        } else line+=c;
+    }
+    if (quoted) { if (error) *error=QCoreApplication::translate("LogMigration","row %1: unclosed quoted field").arg(recordStart); return {}; }
+    if (!line.isEmpty()) { lines.append(line); lineNumbers.append(recordStart); }
+    while (!lines.isEmpty() && lines.first().trimmed().isEmpty()) { lines.removeFirst(); lineNumbers.removeFirst(); }
     if (lines.isEmpty()) {
         if (error)
             *error = QStringLiteral("empty file");
@@ -215,22 +296,48 @@ QList<AdifRecord> readCsv(const QByteArray& data, QString* error)
     // Il separatore: quello che nella prima riga c'e' di piu'.
     const QString head = lines.first();
     QChar sep = QLatin1Char(',');
-    int best = head.count(QLatin1Char(','));
+    const auto unquotedCount=[&head](QChar separator) {
+        int count=0; bool inside=false;
+        for (qsizetype i=0;i<head.size();++i) {
+            if (head.at(i)==QLatin1Char('"')) {
+                if (inside && i+1<head.size() && head.at(i+1)==QLatin1Char('"')) ++i; else inside=!inside;
+            } else if (!inside && head.at(i)==separator) ++count;
+        }
+        return count;
+    };
+    int best = unquotedCount(QLatin1Char(','));
     for (const QChar c : {QChar(QLatin1Char(';')), QChar(QLatin1Char('\t'))}) {
-        if (head.count(c) > best) {
-            best = head.count(c);
+        if (unquotedCount(c) > best) {
+            best = unquotedCount(c);
             sep = c;
         }
     }
-    QStringList fields;
-    for (const QString& column : splitCsv(head, sep)) {
-        QString field = csvColumns().value(squash(column));
+    for (qsizetype i=0;i<lines.size();++i) {
+        if (!validCsvQuotes(lines.at(i),sep)) {
+            if (error) *error=QCoreApplication::translate("LogMigration","row %1: invalid CSV quoting").arg(lineNumbers.at(i));
+            return {};
+        }
+    }
+    QStringList fields, frequencyUnits;
+    const QStringList headers=splitCsv(head,sep);
+    for (const QString& column : headers) {
+        const QString normalized=squash(column);
+        QString field = csvColumns().value(normalized);
+        QString unit;
+        for (const QString& suffix : {QStringLiteral("mhz"),QStringLiteral("khz"),QStringLiteral("hz")}) {
+            if (!normalized.endsWith(suffix)) continue;
+            const QString base=normalized.left(normalized.size()-suffix.size());
+            const QString mapped=base.isEmpty() && suffix==QLatin1String("mhz") ? QStringLiteral("FREQ") : csvColumns().value(base);
+            if (mapped==QLatin1String("FREQ") || mapped==QLatin1String("FREQ_RX")) { field=mapped; unit=suffix; }
+            break;
+        }
         // Una colonna che ha gia' il nome ADIF resta com'e'.
         if (field.isEmpty() && column.trimmed().contains(QLatin1Char('_')))
             field = column.trimmed().toUpper();
         if (field.isEmpty() && squash(column) == QLatin1String("call"))
             field = QStringLiteral("CALL");
         fields << field;
+        frequencyUnits << unit;
     }
     if (!fields.contains(QStringLiteral("CALL"))) {
         if (error)
@@ -241,6 +348,22 @@ QList<AdifRecord> readCsv(const QByteArray& data, QString* error)
         if (lines.at(l).trimmed().isEmpty())
             continue;
         const QStringList cells = splitCsv(lines.at(l), sep);
+        const QStringList sourceCells = splitCsv(lines.at(l), sep, false);
+        QHash<QString,QString> recordedBands;
+        for (qsizetype i=0;i<cells.size() && i<fields.size();++i)
+            if ((fields.at(i)==QLatin1String("BAND") || fields.at(i)==QLatin1String("BAND_RX")) && !cells.at(i).trimmed().isEmpty()) {
+                const QString band=cells.at(i).trimmed().toLower();
+                if (!recordedBands.contains(fields.at(i))) recordedBands.insert(fields.at(i),band);
+                else if (recordedBands.value(fields.at(i))!=band) {
+                    if (error) *error=QCoreApplication::translate("LogMigration","row %1: conflicting values for mapped field %2").arg(lineNumbers.at(l)).arg(fields.at(i)); return {};
+                }
+            }
+        for (qsizetype i=fields.size(); i<cells.size(); ++i) {
+            if (!sourceCells.at(i).isEmpty()) {
+                if (error) *error=QCoreApplication::translate("LogMigration","row %1: extra CSV values have no column header").arg(lineNumbers.at(l));
+                return {};
+            }
+        }
         // Offset-bearing date/time must be converted as one instant.
         QString zonedDateTime, dateValue, timeValue, endDateValue, endTimeValue;
         int dateColumns = 0, timeColumns = 0, endDateColumns = 0, endTimeColumns = 0;
@@ -276,23 +399,34 @@ QList<AdifRecord> readCsv(const QByteArray& data, QString* error)
                 if (endDate.isValid()) break;
             }
             if (endDateColumns != 1 || endTimeColumns != 1 || !endDate.isValid() || !separateIsoTime.match(endTimeValue).hasMatch()) {
-                if (error) *error = QStringLiteral("row %1: offset end time requires a separate date and explicit offset").arg(l+1);
+                if (error) *error = QCoreApplication::translate("LogMigration", "row %1: offset end time requires a separate date and explicit offset").arg(lineNumbers.at(l));
                 return {};
             }
             QString isoEndTime = endTimeValue;
             if (isoEndTime.endsWith(QLatin1Char('z'))) isoEndTime[isoEndTime.size()-1] = QLatin1Char('Z');
             endInstant = QDateTime::fromString(endDate.toString(Qt::ISODate) + QLatin1Char('T') + isoEndTime, Qt::ISODateWithMs);
             if (!endInstant.isValid() || endInstant.timeSpec() == Qt::LocalTime) {
-                if (error) *error = QStringLiteral("row %1: invalid end timestamp or offset").arg(l+1);
+                if (error) *error = QCoreApplication::translate("LogMigration", "row %1: invalid end timestamp or offset").arg(lineNumbers.at(l));
                 return {};
             }
             endInstant = endInstant.toUTC();
             originalEnd = endDateValue + QLatin1Char(' ') + endTimeValue;
         }
-        const bool separateOffset = hasExplicitTimeZone(timeValue);
+        const bool combinedTimeZoned = timeColumns==1 && hasExplicitTimeZone(timeValue)
+            && timeValue.size()>10 && (timeValue.at(10)==QLatin1Char('T') || timeValue.at(10)==QLatin1Char(' '));
+        if (combinedTimeZoned) {
+            const QString embeddedDate=dateToAdif(timeValue.left(10));
+            if (dateColumns>1 || !zonedDateTime.isEmpty() || embeddedDate.isEmpty() ||
+                (dateColumns==1 && (dateValue.size()>10 || dateToAdif(dateValue)!=embeddedDate))) {
+                if (error) *error=QCoreApplication::translate("LogMigration", "row %1: combined start date conflicts with separate start date").arg(lineNumbers.at(l));
+                return {};
+            }
+            zonedDateTime=timeValue;
+        }
+        const bool separateOffset = hasExplicitTimeZone(timeValue) && !combinedTimeZoned;
         if (separateOffset) {
             if (!separateIsoTime.match(timeValue).hasMatch() || dateColumns != 1 || timeColumns != 1 || (endTime && !endInstant.isValid()) || !zonedDateTime.isEmpty()) {
-                if (error) *error = QStringLiteral("row %1: unsupported or ambiguous separate timestamp and offset").arg(l+1);
+                if (error) *error = QCoreApplication::translate("LogMigration", "row %1: unsupported or ambiguous separate timestamp and offset").arg(lineNumbers.at(l));
                 return {};
             }
             QDate date;
@@ -301,7 +435,7 @@ QList<AdifRecord> readCsv(const QByteArray& data, QString* error)
                 if (date.isValid()) break;
             }
             if (!date.isValid()) {
-                if (error) *error = QStringLiteral("row %1: separate offset time requires one valid date").arg(l+1);
+                if (error) *error = QCoreApplication::translate("LogMigration", "row %1: separate offset time requires one valid date").arg(lineNumbers.at(l));
                 return {};
             }
             zonedDateTime = dateValue + QLatin1Char(' ') + timeValue;
@@ -309,8 +443,8 @@ QList<AdifRecord> readCsv(const QByteArray& data, QString* error)
         }
         QDateTime instant;
         if (!zonedDateTime.isEmpty()) {
-            if ((!separateZoned && timeColumns != 0) || (endTime && !endInstant.isValid()) || dateColumns != 1) {
-                if (error) *error = QStringLiteral("row %1: offset timestamp conflicts with separate date or time, or an end time requiring conversion").arg(l+1);
+            if ((!separateZoned && !combinedTimeZoned && timeColumns != 0) || (endTime && !endInstant.isValid()) || (combinedTimeZoned ? dateColumns>1 : dateColumns!=1)) {
+                if (error) *error = QCoreApplication::translate("LogMigration", "row %1: offset timestamp conflicts with separate date or time, or an end time requiring conversion").arg(lineNumbers.at(l));
                 return {};
             }
             QString iso = zonedDateTime;
@@ -325,58 +459,158 @@ QList<AdifRecord> readCsv(const QByteArray& data, QString* error)
             if (iso.endsWith(QLatin1Char('z'))) iso[iso.size()-1] = QLatin1Char('Z');
             instant = QDateTime::fromString(iso, Qt::ISODateWithMs);
             if (!instant.isValid() || instant.timeSpec() == Qt::LocalTime) {
-                if (error) *error = QStringLiteral("row %1: invalid timestamp or UTC offset").arg(l+1);
+                if (error) *error = QCoreApplication::translate("LogMigration", "row %1: invalid timestamp or UTC offset").arg(lineNumbers.at(l));
                 return {};
             }
             instant = instant.toUTC();
         }
         if (endInstant.isValid() && !instant.isValid()) {
-            if (error) *error = QStringLiteral("row %1: offset end timestamp requires explicit offset on start").arg(l+1);
+            if (error) *error = QCoreApplication::translate("LogMigration", "row %1: offset end timestamp requires explicit offset on start").arg(lineNumbers.at(l));
             return {};
         }
         if (endInstant.isValid() && endInstant < instant) {
-            if (error) *error = QStringLiteral("row %1: end timestamp precedes start").arg(l+1);
+            if (error) *error = QCoreApplication::translate("LogMigration", "row %1: end timestamp precedes start").arg(lineNumbers.at(l));
             return {};
         }
         AdifRecord r;
+        QJsonArray unmapped;
+        QHash<QString,QString> mappedValues;
         for (qsizetype i = 0; i < cells.size() && i < fields.size(); ++i) {
             const QString field = fields.at(i);
             QString value = cells.at(i);
+            if (field.isEmpty() && !sourceCells.at(i).isEmpty())
+                unmapped.append(QJsonObject{{QStringLiteral("column"),int(i+1)},{QStringLiteral("header"),headers.at(i)},{QStringLiteral("value"),sourceCells.at(i)}});
             if (field.isEmpty() || value.isEmpty())
                 continue;
             if (endInstant.isValid() && (field == QLatin1String("QSO_DATE_OFF") || field == QLatin1String("TIME_OFF"))) continue;
             if (field == QLatin1String("QSO_DATE")) {
                 if (instant.isValid()) continue;
                 // Una colonna "Data" con anche l'ora: l'ora va a TIME_ON se manca.
-                if (!r.contains(QStringLiteral("TIME_ON")) && value.size() > 10) {
-                    const QString time = timeToAdif(value);
-                    if (!time.isEmpty())
-                        r.set(QStringLiteral("TIME_ON"), time);
+                if (value.size() > 10) {
+                    const QString timePart=value.mid(11).trimmed();
+                    const QString time = (value.at(10)==QLatin1Char('T') || value.at(10)==QLatin1Char(' '))
+                        && !timePart.contains(QLatin1Char('T')) && !timePart.contains(QLatin1Char(' '))
+                        ? timeToAdif(timePart) : QString();
+                    if (time.isEmpty()) { if (error) *error=QCoreApplication::translate("LogMigration","row %1: invalid start time").arg(lineNumbers.at(l)); return {}; }
+                    if (r.contains(QStringLiteral("TIME_ON")) && r.value(QStringLiteral("TIME_ON"))!=time) {
+                        if (error) *error=QCoreApplication::translate("LogMigration","row %1: conflicting values for mapped field %2").arg(lineNumbers.at(l)).arg(QStringLiteral("TIME_ON")); return {};
+                    }
+                    r.set(QStringLiteral("TIME_ON"),time); mappedValues.insert(QStringLiteral("TIME_ON"),time);
                 }
                 value = dateToAdif(value);
+                if (value.isEmpty()) { if (error) *error=QCoreApplication::translate("LogMigration","row %1: invalid start date").arg(lineNumbers.at(l)); return {}; }
+            } else if (field == QLatin1String("QSO_DATE_OFF")) {
+                QDate endDate;
+                for (const char* format : {"yyyy-MM-dd", "yyyyMMdd", "dd/MM/yyyy", "dd.MM.yyyy", "dd-MM-yyyy", "yyyy/MM/dd"}) {
+                    endDate = QDate::fromString(value.trimmed(), QLatin1String(format));
+                    if (endDate.isValid()) break;
+                }
+                if (!endDate.isValid()) {
+                    if (error) *error = QCoreApplication::translate("LogMigration", "row %1: invalid end date").arg(lineNumbers.at(l));
+                    return {};
+                }
+                value = endDate.toString(QStringLiteral("yyyyMMdd"));
             } else if (field == QLatin1String("TIME_ON") || field == QLatin1String("TIME_OFF")) {
                 if (instant.isValid() && field == QLatin1String("TIME_ON")) continue;
-                value = timeToAdif(value);
-            } else if (field == QLatin1String("FREQ")) {
+                if (field == QLatin1String("TIME_OFF")) {
+                    const QString raw=value.trimmed(); QTime time;
+                    for (const char* format : {"HH:mm:ss", "HH:mm", "HHmmss", "HHmm", "H:mm"}) {
+                        time=QTime::fromString(raw, QLatin1String(format));
+                        if (time.isValid()) break;
+                    }
+                    if (!time.isValid()) {
+                        QString iso=raw;
+                        if (iso.size()>10 && iso[10]==QLatin1Char(' ')) iso[10]=QLatin1Char('T');
+                        const auto datetime=QDateTime::fromString(iso, Qt::ISODateWithMs);
+                        if (datetime.isValid() && datetime.timeSpec()==Qt::LocalTime) {
+                            const QString combinedDate=datetime.date().toString(QStringLiteral("yyyyMMdd"));
+                            if (endDateColumns>1 || (endDateColumns==1 && dateToAdif(endDateValue)!=combinedDate)) {
+                                if (error) *error=QCoreApplication::translate("LogMigration", "row %1: combined end date conflicts with separate end date").arg(lineNumbers.at(l));
+                                return {};
+                            }
+                            r.set(QStringLiteral("QSO_DATE_OFF"),combinedDate);
+                            time=datetime.time();
+                        }
+                    }
+                    if (!time.isValid()) {
+                        if (error) *error=QCoreApplication::translate("LogMigration", "row %1: invalid end time").arg(lineNumbers.at(l));
+                        return {};
+                    }
+                    value=time.toString(QStringLiteral("HHmmss"));
+                } else {
+                    const QString raw=value.trimmed();
+                    if (raw.size()>10 && (raw.at(10)==QLatin1Char('T') || raw.at(10)==QLatin1Char(' '))
+                        && !dateValue.isEmpty() && dateToAdif(raw.left(10))!=dateToAdif(dateValue)) {
+                        if (error) *error=QCoreApplication::translate("LogMigration", "row %1: combined start date conflicts with separate start date").arg(lineNumbers.at(l));
+                        return {};
+                    }
+                    value = timeToAdif(value);
+                    if (value.isEmpty()) { if (error) *error=QCoreApplication::translate("LogMigration","row %1: invalid start time").arg(lineNumbers.at(l)); return {}; }
+                    if (raw.size()>10 && (raw.at(10)==QLatin1Char('T') || raw.at(10)==QLatin1Char(' '))) {
+                        const QString combinedDate=dateToAdif(raw.left(10));
+                        if (r.contains(QStringLiteral("QSO_DATE")) && r.value(QStringLiteral("QSO_DATE"))!=combinedDate) {
+                            if (error) *error=QCoreApplication::translate("LogMigration", "row %1: combined start date conflicts with separate start date").arg(lineNumbers.at(l));
+                            return {};
+                        }
+                        r.set(QStringLiteral("QSO_DATE"),combinedDate); mappedValues.insert(QStringLiteral("QSO_DATE"),combinedDate);
+                    }
+                }
+            } else if (field == QLatin1String("FREQ") || field == QLatin1String("FREQ_RX")) {
+                const QString recordedBand=recordedBands.value(field==QLatin1String("FREQ") ? QStringLiteral("BAND") : QStringLiteral("BAND_RX"));
                 bool ok = false;
                 double mhz = value.replace(QLatin1Char(','), QLatin1Char('.')).toDouble(&ok);
-                // Chi scrive i kHz: 14074 → 14.074.
-                if (ok && mhz > 1000)
-                    mhz /= 1000.0;
-                value = ok ? QString::number(mhz, 'f', 6) : QString();
+                if (!ok || !std::isfinite(mhz) || mhz<=0) { if (error) *error=QCoreApplication::translate("LogMigration","row %1: invalid frequency").arg(lineNumbers.at(l)); return {}; }
+                const QString unit=frequencyUnits.at(i);
+                if (unit==QLatin1String("khz")) mhz/=1000.0;
+                else if (unit==QLatin1String("hz")) mhz/=1000000.0;
+                if (!unit.isEmpty()) {
+                    if (!recordedBand.isEmpty() && bands::all().contains(recordedBand) && bands::fromMhz(mhz)!=recordedBand) {
+                        if (error) *error=QCoreApplication::translate("LogMigration","row %1: frequency does not match the stated band").arg(lineNumbers.at(l)); return {};
+                    }
+                } else if (mhz>1000) {
+                    const QString direct=bands::fromMhz(mhz), converted=bands::fromMhz(mhz/1000.0);
+                    if (!recordedBand.isEmpty() && recordedBand==direct && recordedBand!=converted) { /* MHz */ }
+                    else if (!recordedBand.isEmpty() && recordedBand==converted && recordedBand!=direct) mhz/=1000.0;
+                    else if (!recordedBand.isEmpty() && bands::all().contains(recordedBand)) {
+                        if (error) *error=QCoreApplication::translate("LogMigration","row %1: frequency does not match the stated band").arg(lineNumbers.at(l)); return {};
+                    }
+                    else if (!direct.isEmpty() && converted.isEmpty()) { /* MHz */ }
+                    else if (direct.isEmpty() && !converted.isEmpty()) mhz/=1000.0;
+                    else { if (error) *error=QCoreApplication::translate("LogMigration","row %1: frequency unit is ambiguous; specify a matching band").arg(lineNumbers.at(l)); return {}; }
+                } else if (!recordedBand.isEmpty() && bands::all().contains(recordedBand) && bands::fromMhz(mhz)!=recordedBand) {
+                    if (bands::fromMhz(mhz/1000.0)==recordedBand) mhz/=1000.0;
+                    else { if (error) *error=QCoreApplication::translate("LogMigration","row %1: frequency does not match the stated band").arg(lineNumbers.at(l)); return {}; }
+                }
+                value = QString::number(mhz, 'f', 6);
             } else if (field == QLatin1String("CALL") || field == QLatin1String("MODE")
                        || field == QLatin1String("GRIDSQUARE")) {
                 value = value.toUpper();
             }
-            if (!value.isEmpty())
+            if (!value.isEmpty()) {
+                const auto previous=mappedValues.constFind(field);
+                if (previous!=mappedValues.cend() && previous.value()!=value) {
+                    if (error) *error=QCoreApplication::translate("LogMigration", "row %1: conflicting values for mapped field %2").arg(lineNumbers.at(l)).arg(field);
+                    return {};
+                }
+                mappedValues.insert(field,value);
                 r.set(field, value);
+            }
+        }
+        if (!unmapped.isEmpty()) {
+            const QString field=QStringLiteral("APP_DECOLOG_CSV_UNMAPPED_V1");
+            const QString preserved=QString::fromUtf8(QJsonDocument(unmapped).toJson(QJsonDocument::Compact));
+            if (r.contains(field) && r.value(field)!=preserved) {
+                if (error) *error=QCoreApplication::translate("LogMigration","row %1: unmapped CSV data conflicts with a supplied preservation field").arg(lineNumbers.at(l));
+                return {};
+            }
+            r.set(field,preserved);
         }
         if (instant.isValid()) {
             r.set(QStringLiteral("TIME_ON"), instant.time().toString(QStringLiteral("HHmmss")));
             r.set(QStringLiteral("QSO_DATE"), instant.date().toString(QStringLiteral("yyyyMMdd")));
             const QString field = QStringLiteral("APP_DECOLOG_CSV_ORIGINAL_DATETIME");
             if (r.contains(field) && r.value(field) != zonedDateTime) {
-                if (error) *error = QStringLiteral("row %1: original timestamp field conflicts with CSV input").arg(l+1);
+                if (error) *error = QCoreApplication::translate("LogMigration", "row %1: original timestamp field conflicts with CSV input").arg(lineNumbers.at(l));
                 return {};
             }
             r.set(field, zonedDateTime);
@@ -386,15 +620,28 @@ QList<AdifRecord> readCsv(const QByteArray& data, QString* error)
             r.set(QStringLiteral("TIME_OFF"), endInstant.time().toString(QStringLiteral("HHmmss")));
             const QString field = QStringLiteral("APP_DECOLOG_CSV_ORIGINAL_DATETIME_OFF");
             if (r.contains(field) && r.value(field) != originalEnd) {
-                if (error) *error = QStringLiteral("row %1: original end timestamp field conflicts with CSV input").arg(l+1);
+                if (error) *error = QCoreApplication::translate("LogMigration", "row %1: original end timestamp field conflicts with CSV input").arg(lineNumbers.at(l));
                 return {};
             }
             r.set(field, originalEnd);
         }
+        if (!instant.isValid() && r.contains(QStringLiteral("QSO_DATE_OFF")) && r.contains(QStringLiteral("TIME_OFF"))) {
+            const QDate startDate=QDate::fromString(r.value(QStringLiteral("QSO_DATE")),QStringLiteral("yyyyMMdd"));
+            const QTime startTime=QTime::fromString(r.value(QStringLiteral("TIME_ON")),QStringLiteral("HHmmss"));
+            const QDate endDate=QDate::fromString(r.value(QStringLiteral("QSO_DATE_OFF")),QStringLiteral("yyyyMMdd"));
+            const QTime endTimeValue=QTime::fromString(r.value(QStringLiteral("TIME_OFF")),QStringLiteral("HHmmss"));
+            if (startDate.isValid() && startTime.isValid() && endDate.isValid() && endTimeValue.isValid()
+                && (endDate<startDate || (endDate==startDate && endTimeValue<startTime))) {
+                if (error) *error=QCoreApplication::translate("LogMigration", "row %1: end timestamp precedes start").arg(lineNumbers.at(l));
+                return {};
+            }
+        }
         if (r.value(QStringLiteral("BAND")).isEmpty() && !r.value(QStringLiteral("FREQ")).isEmpty())
             r.set(QStringLiteral("BAND"), bands::fromMhz(r.value(QStringLiteral("FREQ")).toDouble()));
-        if (!r.value(QStringLiteral("CALL")).isEmpty())
-            out << r;
+        if (r.value(QStringLiteral("CALL")).isEmpty()) {
+            bool hasData=false; for (const auto& cell : cells) if (!cell.trimmed().isEmpty()) { hasData=true; break; }
+            if (hasData) { if (error) *error=QCoreApplication::translate("LogMigration","row %1: callsign is missing; review the source before importing").arg(lineNumbers.at(l)); return {}; }
+        } else out << r;
     }
     return out;
 }
@@ -402,6 +649,7 @@ QList<AdifRecord> readCsv(const QByteArray& data, QString* error)
 QList<AdifRecord> readN1mmDatabase(const QString& path, QString* error)
 {
     QList<AdifRecord> out;
+    if (error) error->clear();
     // Una connessione sua, con un nome che nessun altro usa.
     const QString name = QStringLiteral("n1mm-%1").arg(QUuid::createUuid().toString(QUuid::Id128));
     {
@@ -413,9 +661,14 @@ QList<AdifRecord> readN1mmDatabase(const QString& path, QString* error)
                 *error = db.lastError().text();
         } else {
             QSqlQuery q(db);
-            if (!q.exec(QStringLiteral("SELECT * FROM DXLOG ORDER BY TS"))) {
+            const QSqlRecord schema=db.record(QStringLiteral("DXLOG"));
+            if (schema.isEmpty()) {
                 if (error)
                     *error = QStringLiteral("no DXLOG table: is it an N1MM Logger+ database?");
+            } else if (schema.indexOf(QStringLiteral("TS"))<0) {
+                if (error) *error=QCoreApplication::translate("LogMigration","N1MM DXLOG is missing the TS timestamp column; review the source before importing");
+            } else if (!q.exec(QStringLiteral("SELECT * FROM DXLOG ORDER BY TS"))) {
+                if (error) *error=q.lastError().text();
             } else {
                 const QSqlRecord columns = q.record();
                 auto col = [&columns](const char* n) { return columns.indexOf(QLatin1String(n)); };
@@ -424,17 +677,43 @@ QList<AdifRecord> readN1mmDatabase(const QString& path, QString* error)
                           exch = col("Exchange1"), sect = col("Sect"), zn = col("Zn"), nameCol = col("Name"),
                           comment = col("Comment"), grid = col("GridSquare"), op = col("Operator"),
                           contest = col("ContestName"), id = col("ID"), station = col("StationPrefix");
+                const QSet<int> mapped{ts,call,freq,mode,snt,rcv,sntnr,rcvnr,exch,sect,zn,nameCol,comment,grid,op,contest,id,station};
                 auto text = [&q](int i) { return i >= 0 ? q.value(i).toString().trimmed() : QString(); };
                 while (q.next()) {
+                    const QString rowId=text(id).isEmpty() ? QStringLiteral("?") : text(id).left(100);
+                    if (text(call).isEmpty()) {
+                        if (error) *error=QCoreApplication::translate("LogMigration","N1MM record %1 has no callsign; review the source before importing").arg(rowId);
+                        out.clear(); break;
+                    }
                     AdifRecord r;
                     r.set(QStringLiteral("CALL"), text(call).toUpper());
-                    const QDateTime when = QDateTime::fromString(text(ts), QStringLiteral("yyyy-MM-dd HH:mm:ss"));
+                    const QString timestamp=text(ts);
+                    QDateTime when;
+                    if (!timestamp.isEmpty()) {
+                        QString iso=timestamp;
+                        if (iso.size()>10 && iso.at(10)==QLatin1Char(' ')) iso[10]=QLatin1Char('T');
+                        // Qt accepts date-only ISO strings as midnight. Do not invent a
+                        // contact time when the source omitted it.
+                        static const QRegularExpression completeTimestamp(QStringLiteral("^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:?\\d{2})?$"),QRegularExpression::CaseInsensitiveOption);
+                        static const QRegularExpression explicitZone(QStringLiteral("(?:Z|[+-]\\d{2}:?\\d{2})$"),QRegularExpression::CaseInsensitiveOption);
+                        if (completeTimestamp.match(iso).hasMatch()) {
+                            // Unqualified N1MM times have always been treated as UTC;
+                            // parse them as such, independent of the computer's DST.
+                            if (!explicitZone.match(iso).hasMatch()) iso+=QLatin1Char('Z');
+                            when=QDateTime::fromString(iso,Qt::ISODateWithMs);
+                            if (when.isValid()) when=when.toUTC();
+                        }
+                    }
                     if (when.isValid()) {
                         r.set(QStringLiteral("QSO_DATE"), when.toString(QStringLiteral("yyyyMMdd")));
                         r.set(QStringLiteral("TIME_ON"), when.toString(QStringLiteral("HHmmss")));
                     }
                     // Freq in kHz nella tabella di N1MM.
-                    const double khz = freq >= 0 ? q.value(freq).toDouble() : 0.0;
+                    bool freqOk=false; const double khz = freq >= 0 ? q.value(freq).toDouble(&freqOk) : 0.0;
+                    if (freq>=0 && !text(freq).isEmpty() && (!freqOk || !std::isfinite(khz) || khz<0)) {
+                        if (error) *error=QCoreApplication::translate("LogMigration","N1MM record %1 has an invalid frequency").arg(rowId);
+                        out.clear(); break;
+                    }
                     if (khz > 0) {
                         r.set(QStringLiteral("FREQ"), QString::number(khz / 1000.0, 'f', 6));
                         r.set(QStringLiteral("BAND"), bands::fromMhz(khz / 1000.0));
@@ -451,9 +730,18 @@ QList<AdifRecord> readN1mmDatabase(const QString& path, QString* error)
                     r.set(QStringLiteral("RST_RCVD"), text(rcv));
                     if (text(sntnr).toInt() > 0)
                         r.set(QStringLiteral("STX"), text(sntnr));
+                    bool sentNumeric=false; const int sentNumber=text(sntnr).toInt(&sentNumeric);
+                    if (!text(sntnr).isEmpty() && (!sentNumeric || sentNumber>0))
+                        r.set(QStringLiteral("STX_STRING"), text(sntnr));
                     if (text(rcvnr).toInt() > 0)
                         r.set(QStringLiteral("SRX"), text(rcvnr));
-                    r.set(QStringLiteral("SRX_STRING"), text(exch));
+                    QString receivedExchange=text(exch);
+                    if (receivedExchange.isEmpty()) {
+                        const QString receivedNumber=text(rcvnr);
+                        bool numeric=false; const int number=receivedNumber.toInt(&numeric);
+                        if (!receivedNumber.isEmpty() && (!numeric || number>0)) receivedExchange=receivedNumber;
+                    }
+                    r.set(QStringLiteral("SRX_STRING"), receivedExchange);
                     r.set(QStringLiteral("ARRL_SECT"), text(sect));
                     if (text(zn).toInt() > 0)
                         r.set(QStringLiteral("CQZ"), text(zn));
@@ -464,15 +752,28 @@ QList<AdifRecord> readN1mmDatabase(const QString& path, QString* error)
                     r.set(QStringLiteral("CONTEST_ID"), text(contest));
                     r.set(QStringLiteral("STATION_CALLSIGN"), text(station).toUpper());
                     r.set(QStringLiteral("APP_N1MM_ID"), text(id));
+                    QJsonArray unmapped, source;
+                    for (int i=0;i<columns.count();++i) {
+                        if (q.value(i).isNull()) continue;
+                        const QVariant value=q.value(i);
+                        const bool binary=value.metaType().id()==QMetaType::QByteArray;
+                        const QJsonObject original{{QStringLiteral("column"),i+1},{QStringLiteral("name"),columns.fieldName(i)},
+                            {QStringLiteral("type"),QString::fromLatin1(value.typeName() ? value.typeName() : "unknown")},
+                            {QStringLiteral("encoding"),binary ? QStringLiteral("base64") : QStringLiteral("text")},
+                            {QStringLiteral("value"),binary ? QString::fromLatin1(value.toByteArray().toBase64()) : value.toString()}};
+                        if (mapped.contains(i)) source.append(original); else unmapped.append(original);
+                    }
+                    if (!source.isEmpty()) r.set(QStringLiteral("APP_DECOLOG_N1MM_SOURCE_V1"),QString::fromUtf8(QJsonDocument(source).toJson(QJsonDocument::Compact)));
+                    if (!unmapped.isEmpty()) r.set(QStringLiteral("APP_DECOLOG_N1MM_UNMAPPED_V1"),QString::fromUtf8(QJsonDocument(unmapped).toJson(QJsonDocument::Compact)));
                     // I campi vuoti non si portano.
                     AdifRecord clean;
                     for (const auto& f : r.fields()) {
                         if (!f.value.isEmpty())
                             clean.set(f.name, f.value);
                     }
-                    if (!clean.value(QStringLiteral("CALL")).isEmpty())
-                        out << clean;
+                    out << clean;
                 }
+                if (q.lastError().isValid()) { if (error) *error=q.lastError().text(); out.clear(); }
             }
             db.close();
         }

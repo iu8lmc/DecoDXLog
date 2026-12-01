@@ -18,6 +18,27 @@ DialogFrame {
     minimumHeight: 480
 
     property var options: []
+    property var originalCustomFields: []
+    property var repairState: ({})
+    property var recoveryRows: []
+    property int recoveryOffset: 0
+    property int recoveryTotal: 0
+    property bool recoveryHasMore: false
+    property var recoveryChunk: ({})
+    property var recoveryChunkHistory: []
+    function loadRecoveryChunk(offset, history) {
+        if (recoveryPicker.currentIndex < 0 || recoveryPicker.currentIndex >= recoveryRows.length) { recoveryChunk=({}); recoveryChunkHistory=[]; return }
+        const chunk=decolog.customFieldSettingsRecoveryChunk(recoveryRows[recoveryPicker.currentIndex].id,offset)
+        if (!chunk.ok) { recoveryChunk=({}); recoveryChunkHistory=[]; return }
+        recoveryChunk=chunk; recoveryChunkHistory=history
+    }
+    function loadRecovery(offset) {
+        const page=decolog.customFieldSettingsRecoveryPage(offset)
+        if (!page.ok) return false
+        recoveryRows=page.rows; recoveryOffset=page.offset; recoveryTotal=page.total; recoveryHasMore=page.hasMore
+        loadRecoveryChunk(0,[])
+        return true
+    }
 
     ListModel { id: customModel }
 
@@ -54,13 +75,91 @@ DialogFrame {
             if (item)
                 custom.push({ name: item.fieldNameText, label: item.fieldLabelText, type:item.selectedType, unit:item.unitText, choices:item.choicesText.split(",").map(x => x.trim()).filter(x => x.length), requiredIf:{field:item.dependsText, equals:item.expectedText},formula:item.formulaText })
         }
-        const error = decolog.saveNewQsoPanelSettings(visible, custom, enterToLogToggle.checked)
+        const error = decolog.saveNewQsoPanelSettingsGuarded(visible, custom, enterToLogToggle.checked, originalCustomFields)
         settingsError.text = error
         if (error.length === 0)
             root.accept()
     }
 
-    onOpened: reload()
+    onOpened: { repairState = decolog.customFieldSettingsForRepair(); loadRecovery(0); originalCustomFields = decolog.newQsoCustomFields; reload() }
+    DialogFrame {
+        id: recoveryDialog; title: qsTr("Custom field recovery archive"); dialogKey: "custom-fields-recovery"
+        width: 650; height: 480
+        body: ColumnLayout {
+            anchors.margins: 16
+            Text { Layout.fillWidth: true; wrapMode: Text.Wrap; color: Theme.textPrimary
+                text: qsTr("Read-only originals saved during repair. Showing %1 of %2, starting at %3.").arg(root.recoveryRows.length).arg(root.recoveryTotal).arg(root.recoveryTotal ? root.recoveryOffset+1 : 0) }
+            ComboBox { id: recoveryPicker; Layout.fillWidth: true; model: root.recoveryRows.map(x => x.id); onCurrentIndexChanged: root.loadRecoveryChunk(0,[]) }
+            ScrollView { Layout.fillWidth: true; Layout.fillHeight: true; clip: true
+                TextArea { id: recoveryText; readOnly: true; selectByMouse: true; wrapMode: TextEdit.Wrap; color: Theme.textPrimary
+                    text: root.recoveryChunk.text || "" } }
+            Text { id: recoveryTruncated; Layout.fillWidth: true; visible: recoveryPicker.currentIndex >= 0 && recoveryPicker.currentIndex < root.recoveryRows.length && !!root.recoveryRows[recoveryPicker.currentIndex].truncated
+                text: qsTr("This entry is truncated in the viewer."); color: Theme.warningColor; wrapMode: Text.Wrap }
+            RowLayout { Layout.fillWidth: true
+                GlassButton { id: chunkPrevious; text: qsTr("Previous part"); enabled: root.recoveryChunkHistory.length>0; onClicked: {
+                    const history=root.recoveryChunkHistory.slice(); const offset=history.pop(); root.loadRecoveryChunk(offset,history)
+                } }
+                GlassButton { id: chunkNext; text: qsTr("Next part"); enabled: !!root.recoveryChunk.hasMore; onClicked: root.loadRecoveryChunk(root.recoveryChunk.nextOffset,root.recoveryChunkHistory.concat([root.recoveryChunk.offset])) }
+                Text { color: Theme.textPrimary; text: qsTr("Characters %1–%2 of %3").arg(root.recoveryChunk.total ? root.recoveryChunk.offset+1 : 0).arg(root.recoveryChunk.nextOffset || 0).arg(root.recoveryChunk.total || 0) }
+            }
+            RowLayout { Layout.fillWidth: true
+                GlassButton { text: qsTr("Previous"); enabled: root.recoveryOffset>0; onClicked: root.loadRecovery(Math.max(0,root.recoveryOffset-100)) }
+                GlassButton { id: recoveryNext; text: qsTr("Next"); enabled: root.recoveryHasMore; onClicked: root.loadRecovery(root.recoveryOffset+100) }
+                Item { Layout.fillWidth: true } GlassButton { text: qsTr("Close"); onClicked: recoveryDialog.close() } }
+        }
+    }
+    DialogFrame {
+        id: repairDialog
+        title: qsTr("Repair custom fields")
+        dialogKey: "repair-custom-fields"
+        width: 650; height: 480
+        body: ColumnLayout {
+            anchors.margins: 16
+            Text { Layout.fillWidth: true; wrapMode: Text.Wrap; color: Theme.textPrimary
+                text: qsTr("Correct the JSON array below. The original invalid text will be kept in the settings recovery archive.") }
+            ScrollView { Layout.fillWidth: true; Layout.fillHeight: true; clip: true
+                TextArea { id: repairText; wrapMode: TextEdit.Wrap; selectByMouse: true; color: Theme.textPrimary } }
+            Text { id: repairError; Layout.fillWidth: true; wrapMode: Text.Wrap; color: Theme.errorColor }
+            RowLayout { Layout.fillWidth: true; Item { Layout.fillWidth: true }
+                GlassButton { text: qsTr("Cancel"); onClicked: repairDialog.reject() }
+                GlassButton { id: repairSave; text: qsTr("Save correction"); onClicked: {
+                    const error=decolog.repairCustomFieldSettings(root.repairState.raw || "",repairText.text)
+                    repairError.text=error
+                    if (!error.length) { repairDialog.accept(); root.repairState=decolog.customFieldSettingsForRepair(); root.loadRecovery(0); root.originalCustomFields=decolog.newQsoCustomFields; root.reload() }
+                } }
+            }
+        }
+    }
+    function probeRepairDefinitions() {
+        const original=repairState.raw || ""
+        const invalid=decolog.repairCustomFieldSettings(original,"[{broken")
+        const stale=decolog.repairCustomFieldSettings(original+"x","[]")
+        repairText.text='[{"name":"APP_FIXED","label":"Fixed"}]'; repairError.text=""; repairDialog.open()
+        repairSave.clicked()
+        console.warn("PROBE custom repair invalid=" + (invalid.length>0) + " stale=" + (stale.length>0) + " saved=" + (repairError.text.length===0) + " valid=" + root.repairState.valid)
+        recoveryDialog.open(); console.warn("PROBE custom recovery visible=" + recoveryDialog.visible + " count=" + recoveryRows.length + " original=" + (recoveryText.text===original))
+    }
+    function probeRecoveryArchive() {
+        recoveryDialog.open()
+        console.warn("PROBE custom recovery reopened=" + recoveryDialog.visible + " count=" + recoveryRows.length + " text=" + recoveryText.text)
+        if (recoveryRows.length >= 2) {
+            recoveryPicker.currentIndex=0
+            const firstLength=recoveryText.text.length, firstTruncated=recoveryTruncated.visible
+            recoveryPicker.currentIndex=1
+            console.warn("PROBE custom recovery boundary first="+firstLength+" firstTruncated="+firstTruncated+" second="+recoveryText.text.length+" secondTruncated="+recoveryTruncated.visible+" title="+recoveryDialog.title+" warning="+recoveryTruncated.text)
+            if (chunkNext.enabled) { chunkNext.clicked(); console.warn("PROBE custom recovery part offset="+root.recoveryChunk.offset+" text="+recoveryText.text+" more="+root.recoveryChunk.hasMore); chunkPrevious.clicked(); console.warn("PROBE custom recovery part back="+root.recoveryChunk.offset+" length="+recoveryText.text.length) }
+        }
+        if (recoveryHasMore) { recoveryNext.clicked(); console.warn("PROBE custom recovery next offset="+recoveryOffset+" count="+recoveryRows.length+" first="+recoveryText.text+" more="+recoveryHasMore) }
+    }
+    function probeStaleDefinitions(name) {
+        if (name) { customModel.clear(); customModel.append({fieldName:name,fieldLabel:name,fieldType:"text",fieldUnit:"",fieldChoices:"",fieldDepends:"",fieldExpected:"",fieldFormula:""}) }
+        console.warn("PROBE custom settings ready=true")
+        staleSettingsTimer.start()
+    }
+    Timer { id: staleSettingsTimer; interval: 1800; onTriggered: {
+        root.save()
+        console.warn("PROBE custom settings rejected=" + (settingsError.text.length>0) + " error=" + settingsError.text)
+    } }
     function probeTyped() {
         customModel.clear(); customModel.append({fieldName:"APP_TYPED_POWER",fieldLabel:"Power",fieldType:"number",fieldUnit:"W",fieldChoices:"",fieldDepends:"",fieldExpected:"",fieldFormula:""})
         customModel.append({fieldName:"APP_TYPED_NOTE",fieldLabel:"Note",fieldType:"text",fieldUnit:"",fieldChoices:"",fieldDepends:"APP_TYPED_POWER",fieldExpected:"12",fieldFormula:""})
@@ -119,6 +218,7 @@ DialogFrame {
 
         RowLayout {
             Layout.fillWidth: true
+            GlassButton { text: qsTr("Recovery archive…"); visible: root.recoveryRows.length>0; onClicked: recoveryDialog.open() }
             Text {
                 Layout.fillWidth: true
                 text: qsTr("CUSTOM ADIF FIELDS")
@@ -256,6 +356,11 @@ DialogFrame {
 
         RowLayout {
             Layout.fillWidth: true
+            GlassButton {
+                text: qsTr("Repair invalid definitions…")
+                visible: root.repairState.available === true && root.repairState.valid === false
+                onClicked: { repairText.text=root.repairState.raw || ""; repairError.text=""; repairDialog.open() }
+            }
             GlassButton {
                 text: qsTr("Restore defaults")
                 onClicked: root.reload(true)

@@ -23,8 +23,8 @@ PredictPassSchedule::PredictPassSchedule(QObject *parent) : QObject(parent)
         if (m_passes.size() == m_count) { finish(true, {}); return; }
         const qint64 next = pass.value(QStringLiteral("los")).toLongLong() + 1;
         m_status = QStringLiteral("Predicting %1 of %2").arg(m_passes.size() + 1).arg(m_count);
-        emit changed();
         const quint64 generation = m_generation;
+        emit changed();
         QTimer::singleShot(0, this, [this, generation, next] {
             if (!m_busy || generation != m_generation) return;
             if (!m_planner.request(m_host, m_port, m_satellite, next))

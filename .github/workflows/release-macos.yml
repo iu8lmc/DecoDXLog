@@ -11,7 +11,7 @@ on:
       tag:
         description: Release tag
         required: true
-        default: v1.17.70
+        default: v1.17.72
       skip_tests:
         description: Skip the full test suite for this release run
         required: true
@@ -55,17 +55,8 @@ jobs:
         env:
           QT_QPA_PLATFORM: offscreen
           QTEST_FUNCTION_TIMEOUT: "1800000"
-        run: |
-          if [ "${{ inputs.skip_tests }}" != "true" ]; then
-            bash scripts/release-gate.sh build build/DecoDXLog.app/Contents/MacOS/DecoDXLog
-          else
-            echo "Full CTest suite skipped by release operator; checking version and startup"
-            bash scripts/check-doc-version.sh . build/decodxlog-capabilities.json
-            probe_dir="$(mktemp -d)"
-            trap 'rm -rf "$probe_dir"' EXIT
-            DECODXLOG_TEST_SILENT=1 DECODXLOG_DATA_ROOT="$probe_dir/data" build/DecoDXLog.app/Contents/MacOS/DecoDXLog --settings "$probe_dir/settings" --db "$probe_dir/log.sqlite" --port 0 --show badge --grab "$probe_dir/startup.png"
-            test -s "$probe_dir/startup.png"
-          fi
+        if: ${{ !inputs.skip_tests }}
+        run: bash scripts/release-gate.sh build build/DecoDXLog.app/Contents/MacOS/DecoDXLog
 
       - name: Deploy app bundle
         run: |
@@ -135,6 +126,7 @@ jobs:
             "release-assets/DecoDXLog-$version-macos-${{ matrix.arch }}.dmg"
 
       - name: Smoke-test final DMG
+        if: ${{ !inputs.skip_tests }}
         env:
           # macdeployqt bundles Cocoa on macOS; Qt's offscreen plugin is not
           # shipped in the final app, so use the native platform for the

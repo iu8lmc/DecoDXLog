@@ -14,12 +14,37 @@
 #include <QCryptographicHash>
 #include <QRegularExpression>
 #include <QSqlQuery>
+#include <QSqlError>
 #include <QTimeZone>
 #include <algorithm>
 
 namespace decolog::core {
 
 namespace awards {
+
+bool openStatsDatabase(LogDatabase& db, const QString& path)
+{
+    if (qEnvironmentVariableIsSet("DECOLOG_TEST_AWARDS_OPEN_FAIL")) return false;
+    return path == QLatin1String(":memory:") ? db.open(path) : db.openReadOnly(path,3000);
+}
+
+std::optional<QHash<QString,QSet<QString>>> parseGrantedCredits(const QString& raw)
+{
+    if (raw.size()>16384) return std::nullopt;
+    QHash<QString,QSet<QString>> result;
+    if (raw.trimmed().isEmpty()) return result;
+    static const QRegularExpression name(QStringLiteral("^[A-Z][A-Z0-9_]*$"));
+    for (const QString& rawItem : raw.split(QLatin1Char(','),Qt::KeepEmptyParts)) {
+        const QStringList parts=rawItem.trimmed().toUpper().split(QLatin1Char(':'),Qt::KeepEmptyParts);
+        if (parts.size()>2 || !name.match(parts.first()).hasMatch()) return std::nullopt;
+        if (parts.size()==1) { result[parts.first()].insert(QString()); continue; }
+        for (const QString& medium : parts.at(1).split(QLatin1Char('&'),Qt::KeepEmptyParts)) {
+            if (medium!=QLatin1String("CARD") && medium!=QLatin1String("LOTW") && medium!=QLatin1String("EQSL")) return std::nullopt;
+            result[parts.first()].insert(medium);
+        }
+    }
+    return result;
+}
 
 QString AwardClaim::stateName(State state)
 {
@@ -425,7 +450,7 @@ namespace {
 
 const QSet<QString> kIgnoredSuffixes{
     QStringLiteral("P"), QStringLiteral("M"), QStringLiteral("MM"), QStringLiteral("AM"),
-    QStringLiteral("QRP"), QStringLiteral("QRPP"), QStringLiteral("A"), QStringLiteral("B"),
+    QStringLiteral("QRP"), QStringLiteral("QRPP"), QStringLiteral("A"), QStringLiteral("B"), QStringLiteral("E"),
     QStringLiteral("LH"), QStringLiteral("J"), QStringLiteral("R"), QStringLiteral("T")};
 
 // Il prefisso di un nominativo senza barre: tutto fino all'ultima cifra seguita
@@ -473,10 +498,14 @@ QString wpxPrefix(const QString& callsign)
 
     QString prefix;
     if (parts.size() >= 2) {
-        // EA8/OH2XX o OH2XX/EA8: il prefisso e' la parte piu' corta. Se non ha
-        // cifre (LX/DL1ABC) si aggiunge lo zero.
-        const QString shortPart = parts.at(0).size() <= parts.at(1).size() ? parts.at(0) : parts.at(1);
-        prefix = shortPart;
+        // A numeric portable designator can be longer than the home call
+        // (e.g. LY1000/N8BJQ), so do not select by length alone.
+        const bool firstEndsDigit = parts.at(0).back().isDigit();
+        const bool secondEndsDigit = parts.at(1).back().isDigit();
+        if (firstEndsDigit != secondEndsDigit)
+            prefix = firstEndsDigit ? parts.at(0) : parts.at(1);
+        else
+            prefix = parts.at(0).size() <= parts.at(1).size() ? parts.at(0) : parts.at(1);
         if (!std::any_of(prefix.begin(), prefix.end(), [](QChar c) { return c.isDigit(); }))
             prefix += QLatin1Char('0');
     } else {
@@ -699,20 +728,26 @@ QString japanPrefecture(const QString& state)
 {
     // Nei log si trova "12", "JA12", "12 Chiba": conta il numero.
     const QString text = state.trimmed().toUpper();
-    QString digits;
-    for (const QChar c : text) {
-        if (c.isDigit())
-            digits += c;
-        else if (!digits.isEmpty())
-            break;
-    }
-    if (digits.isEmpty())
+    static const QRegularExpression form(QStringLiteral("^(?:JA[- ]?)?([0-9]{1,2})(?:\\s+([A-Z]+)(?:-KEN)?)?$"));
+    static const QRegularExpression namedForm(QStringLiteral("^([A-Z]+)(?:-KEN)?\\s*\\(([0-9]{1,2})\\)$"));
+    const auto match=form.match(text);
+    const auto named=match.hasMatch() ? QRegularExpressionMatch() : namedForm.match(text);
+    if (!match.hasMatch() && !named.hasMatch()) {
+        QString plain=text;
+        if (plain.endsWith(QLatin1String("-KEN"))) plain.chop(4);
+        for (auto it=japanPrefectures().cbegin();it!=japanPrefectures().cend();++it)
+            if (plain.compare(it.value(),Qt::CaseInsensitive)==0) return it.key();
         return {};
-    const int number = digits.toInt();
+    }
+    const int number = (match.hasMatch() ? match.captured(1) : named.captured(2)).toInt();
     if (number < 1 || number > 47)
         return {};
     const QString key = QStringLiteral("%1").arg(number, 2, 10, QLatin1Char('0'));
-    return japanPrefectures().contains(key) ? key : QString();
+    const auto prefecture=japanPrefectures().constFind(key);
+    if (prefecture==japanPrefectures().cend()) return {};
+    const QString name=match.hasMatch() ? match.captured(2) : named.captured(1);
+    if (!name.isEmpty() && name.compare(*prefecture,Qt::CaseInsensitive)!=0) return {};
+    return key;
 }
 
 QString japanDistrict(const QString& callsign)
@@ -916,9 +951,10 @@ bool keyLess(const AwardItem& a, const AwardItem& b)
 } // namespace
 
 QList<AwardResult> AwardCalculator::compute(const LogDatabase& db, const AwardFilter& filter,
-                                            AwardContributions* contributions) const
+                                            AwardContributions* contributions, QString* error) const
 {
     decolog::StartupSpan trace("AwardCalculator::compute");
+    if (error) error->clear();
     if (contributions) contributions->qsoIds.clear();
     struct Builder {
         AwardResult result;
@@ -1003,25 +1039,58 @@ QList<AwardResult> AwardCalculator::compute(const LogDatabase& db, const AwardFi
 
     QSqlQuery q(db.connection());
     q.setForwardOnly(true);
-    q.exec(QStringLiteral(
+    if (!q.exec(QStringLiteral(
         "SELECT qso.id, qso.call, qso.band, qso.mode, IFNULL(qso.submode, ''), qso.dxcc, qso.cqz, qso.state, qso.gridsquare, qso.iota, qso.pota_ref, qso.sota_ref, "
         "wwff_ref, qso_datetime_on, IFNULL(station_profile_id, 0), IFNULL(tags, ''), "
         "IFNULL(cont, ''), IFNULL(cnty, ''), "
         "IFNULL(sig, ''), IFNULL(sig_info, ''), IFNULL(comment, ''), IFNULL(notes, ''), "
         "IFNULL(prop_mode, ''), IFNULL(sat_name, ''), IFNULL(station_profile.uuid, ''), "
         "IFNULL(station_profile.valid_from, ''), IFNULL(station_profile.valid_to, ''), "
-        "IFNULL(station_profile.award_account, '') "
+        "IFNULL(station_profile.award_account, ''), IFNULL(qso.adif_extra, '') "
         "FROM qso LEFT JOIN station_profile ON station_profile.id = qso.station_profile_id "
-        "WHERE qso.deleted = 0 ORDER BY qso.qso_datetime_on"));
+        "WHERE qso.deleted = 0 ORDER BY qso.qso_datetime_on"))) {
+        if (error) *error=q.lastError().text().isEmpty() ? QStringLiteral("QSO query failed") : q.lastError().text();
+        return {};
+    }
     // Le conferme in un insieme per servizio, non una sottoquery per ogni QSO:
     // su un log da un milione era la meta' del tempo. Solo i servizi che
     // qualche diploma accetta.
     QHash<QString, QSet<qint64>> confirmedBy;
     QHash<QString, QList<const QSet<qint64>*>> creditSets;
+    QSet<qint64> dxccVerified, wazVerified;
+    const QStringList dxccServices=awards::creditsFor(QStringLiteral("dxcc"),filter);
+    const QStringList satelliteServices=awards::creditsFor(QStringLiteral("dxcc_sat"),filter);
+    const QStringList wazServices=awards::creditsFor(QStringLiteral("waz"),filter);
+    const QStringList wasServices=awards::creditsFor(QStringLiteral("was"),filter);
+    const QStringList waipServices=awards::creditsFor(QStringLiteral("waip"),filter);
+    const QStringList wacServices=awards::creditsFor(QStringLiteral("wac"),filter);
+    const QStringList wpxServices=awards::creditsFor(QStringLiteral("wpx"),filter);
+    QSqlQuery verified(db.connection()); verified.setForwardOnly(true);
+    if (!verified.prepare(QStringLiteral("SELECT qso_id FROM qsl_status WHERE UPPER(TRIM(rcvd))='V' AND service=?"))) {
+        if (error) *error=verified.lastError().text(); return {};
+    }
+    for (const QString& service : {QStringLiteral("card"),QStringLiteral("lotw")}) {
+        if (!dxccServices.contains(service)) continue;
+        verified.bindValue(0,service);
+        if (!verified.exec()) { if (error) *error=verified.lastError().text(); return {}; }
+        while (verified.next()) dxccVerified.insert(verified.value(0).toLongLong());
+        if (verified.lastError().isValid()) { if (error) *error=verified.lastError().text(); return {}; }
+        verified.finish();
+    }
+    if (wazServices.contains(QStringLiteral("eqsl"))) {
+        verified.bindValue(0,QStringLiteral("eqsl"));
+        if (!verified.exec()) { if (error) *error=verified.lastError().text(); return {}; }
+        while (verified.next()) wazVerified.insert(verified.value(0).toLongLong());
+        if (verified.lastError().isValid()) { if (error) *error=verified.lastError().text(); return {}; }
+        verified.finish();
+    }
     for (const QString& award : allAwardIds) {
         for (const QString& service : awards::creditsFor(award, filter)) {
-            if (!confirmedBy.contains(service))
-                confirmedBy.insert(service, db.confirmedIds(service));
+            if (!confirmedBy.contains(service)) {
+                QString readError; const auto ids=db.confirmedIds(service,&readError);
+                if (!readError.isEmpty()) { if (error) *error=readError; return {}; }
+                confirmedBy.insert(service,ids);
+            }
         }
     }
     for (const QString& award : allAwardIds) {
@@ -1030,7 +1099,9 @@ QList<AwardResult> AwardCalculator::compute(const LogDatabase& db, const AwardFi
             sets << &confirmedBy[service];
         creditSets.insert(award, sets);
     }
-    auto confirmedFor = [&creditSets](const QString& award, qint64 id) {
+    auto confirmedFor = [&creditSets,&dxccVerified,&wazVerified](const QString& award, qint64 id) {
+        if (award==QLatin1String("dxcc") && dxccVerified.contains(id)) return true;
+        if (award==QLatin1String("waz") && wazVerified.contains(id)) return true;
         for (const QSet<qint64>* set : creditSets.value(award)) {
             if (set->contains(id))
                 return true;
@@ -1079,6 +1150,89 @@ QList<AwardResult> AwardCalculator::compute(const LogDatabase& db, const AwardFi
         }
 
         const qint64 id = q.value(0).toLongLong();
+        bool dxccMixedCredit=false, dxccBandCredit=false, dxccModeCredit=false, dxccBandModeCredit=false;
+        bool satelliteCredit=false;
+        bool wazMixedCredit=false, wazBandCredit=false, wazModeCredit=false, wazBandModeCredit=false;
+        bool wasMixedCredit=false, wasBandCredit=false, wasModeCredit=false, wasBandModeCredit=false;
+        bool waipMixedCredit=false, waipBandCredit=false, waipModeCredit=false, waipBandModeCredit=false;
+        bool wacMixedCredit=false, wacBandCredit=false;
+        bool wpxMixedCredit=false, wpxBandCredit=false, wpxModeCredit=false, wpxBandModeCredit=false;
+        const QString extra=q.value(28).toString();
+        if (!extra.isEmpty()) {
+            QJsonParseError parseError; const auto document=QJsonDocument::fromJson(extra.toUtf8(),&parseError);
+            if (parseError.error!=QJsonParseError::NoError || !document.isObject()) {
+                if (error) *error=QCoreApplication::translate("Awards","QSO %1: invalid ADIF extra fields").arg(id); return {};
+            }
+            const auto values=document.object(); QJsonValue granted; bool found=false;
+            for (auto it=values.constBegin();it!=values.constEnd();++it) {
+                if (it.key().compare(QLatin1String("CREDIT_GRANTED"),Qt::CaseInsensitive)!=0) continue;
+                if (found || !it.value().isString()) {
+                    if (error) *error=QCoreApplication::translate("Awards","QSO %1: ambiguous or invalid CREDIT_GRANTED field").arg(id);
+                    return {};
+                }
+                found=true; granted=it.value();
+            }
+            if (found) {
+                QSqlQuery raw(db.connection()); raw.prepare(QStringLiteral("SELECT count(*) FROM json_each(?) WHERE upper(key)='CREDIT_GRANTED'")); raw.addBindValue(extra);
+                if (!raw.exec() || !raw.next() || raw.value(0).toInt()!=1) {
+                    if (error) *error=QCoreApplication::translate("Awards","QSO %1: ambiguous or invalid CREDIT_GRANTED field").arg(id); return {};
+                }
+            }
+            const auto credits=awards::parseGrantedCredits(granted.toString());
+            if (credits) for (const QString& service : {QStringLiteral("card"),QStringLiteral("lotw")})
+                if (satelliteServices.contains(service) && credits->value(QStringLiteral("DXCC_SATELLITE")).contains(service.toUpper())) satelliteCredit=true;
+            if (credits) for (const QString& service : {QStringLiteral("card"),QStringLiteral("lotw")}) {
+                const QString medium=service.toUpper();
+                if (!dxccServices.contains(service)) continue;
+                const bool mixed=credits->value(QStringLiteral("DXCC")).contains(medium);
+                const bool bandCredit=credits->value(QStringLiteral("DXCC_BAND")).contains(medium);
+                const bool modeCredit=credits->value(QStringLiteral("DXCC_MODE")).contains(medium);
+                dxccMixedCredit |= mixed; dxccBandCredit |= bandCredit; dxccModeCredit |= modeCredit;
+                dxccBandModeCredit |= bandCredit && modeCredit;
+            }
+            if (credits) for (const QString& service : {QStringLiteral("card"),QStringLiteral("lotw"),QStringLiteral("eqsl")}) {
+                if (!wazServices.contains(service)) continue;
+                const QString medium=service.toUpper();
+                const bool mixed=credits->value(QStringLiteral("CQWAZ_MIXED")).contains(medium) || credits->value(QStringLiteral("CQWAZ")).contains(medium);
+                const bool bandCredit=credits->value(QStringLiteral("CQWAZ_BAND")).contains(medium);
+                const bool modeCredit=credits->value(QStringLiteral("CQWAZ_MODE")).contains(medium);
+                wazMixedCredit |= mixed; wazBandCredit |= bandCredit; wazModeCredit |= modeCredit;
+                wazBandModeCredit |= bandCredit && modeCredit;
+            }
+            if (credits) for (const QString& service : {QStringLiteral("card"),QStringLiteral("lotw")}) {
+                if (!wasServices.contains(service)) continue;
+                const QString medium=service.toUpper();
+                const bool mixed=credits->value(QStringLiteral("WAS")).contains(medium);
+                const bool bandCredit=credits->value(QStringLiteral("WAS_BAND")).contains(medium);
+                const bool modeCredit=credits->value(QStringLiteral("WAS_MODE")).contains(medium);
+                wasMixedCredit |= mixed; wasBandCredit |= bandCredit; wasModeCredit |= modeCredit;
+                wasBandModeCredit |= bandCredit && modeCredit;
+            }
+            if (credits) for (const QString& service : {QStringLiteral("card"),QStringLiteral("lotw"),QStringLiteral("eqsl")}) {
+                if (!waipServices.contains(service)) continue;
+                const QString medium=service.toUpper();
+                const bool mixed=credits->value(QStringLiteral("WAIP")).contains(medium);
+                const bool bandCredit=credits->value(QStringLiteral("WAIP_BAND")).contains(medium);
+                const bool modeCredit=credits->value(QStringLiteral("WAIP_MODE")).contains(medium);
+                waipMixedCredit |= mixed; waipBandCredit |= bandCredit; waipModeCredit |= modeCredit;
+                waipBandModeCredit |= bandCredit && modeCredit;
+            }
+            if (credits) for (const QString& service : {QStringLiteral("card"),QStringLiteral("lotw"),QStringLiteral("eqsl")}) {
+                if (!wacServices.contains(service)) continue;
+                const QString medium=service.toUpper();
+                wacMixedCredit |= credits->value(QStringLiteral("WAC")).contains(medium);
+                wacBandCredit |= credits->value(QStringLiteral("WAC_BAND")).contains(medium);
+            }
+            if (credits) for (const QString& service : {QStringLiteral("card"),QStringLiteral("lotw"),QStringLiteral("eqsl")}) {
+                if (!wpxServices.contains(service)) continue;
+                const QString medium=service.toUpper();
+                const bool mixed=credits->value(QStringLiteral("CQWPX")).contains(medium);
+                const bool bandCredit=credits->value(QStringLiteral("CQWPX_BAND")).contains(medium);
+                const bool modeCredit=credits->value(QStringLiteral("CQWPX_MODE")).contains(medium);
+                wpxMixedCredit |= mixed; wpxBandCredit |= bandCredit; wpxModeCredit |= modeCredit;
+                wpxBandModeCredit |= bandCredit && modeCredit;
+            }
+        }
         const QString call = q.value(1).toString();
         const QSet<QString> inferred = inferredFields.value(id);
         const int dxcc = inferred.contains(QStringLiteral("DXCC")) ? 0 : q.value(5).toInt();
@@ -1122,11 +1276,55 @@ QList<AwardResult> AwardCalculator::compute(const LogDatabase& db, const AwardFi
             item.last = on;
             ++item.qsoCount;
             item.bandsWorked.insert(band);
+            item.confirmedInScope |= isConfirmed;
             if (isConfirmed)
                 item.bandsConfirmed.insert(band);
         };
         auto add = [&](const char* award, const QString& key, const QString& name, bool countsForAward = true) {
             addAs(award, key, name, confirmedFor(QLatin1String(award), id), countsForAward);
+            if (QLatin1String(award)==QLatin1String("dxcc") && !key.isEmpty()) {
+                auto& item=builders[QLatin1String(award)].items[key];
+                const bool bandFilter=!filter.band.isEmpty(), modeFilter=!filter.modeGroup.isEmpty();
+                item.confirmedInScope |= bandFilter ? (modeFilter ? dxccBandModeCredit : dxccBandCredit)
+                                                    : (modeFilter ? dxccModeCredit : dxccMixedCredit);
+                if (dxccBandCredit && (!modeFilter || dxccBandModeCredit)) item.bandsConfirmed.insert(band);
+            }
+            if (QLatin1String(award)==QLatin1String("waz") && !key.isEmpty()) {
+                auto& item=builders[QLatin1String(award)].items[key];
+                const bool bandFilter=!filter.band.isEmpty(), modeFilter=!filter.modeGroup.isEmpty();
+                item.confirmedInScope |= bandFilter ? (modeFilter ? wazBandModeCredit : wazBandCredit)
+                                                    : (modeFilter ? wazModeCredit : wazMixedCredit);
+                if (wazBandCredit && (!modeFilter || wazBandModeCredit)) item.bandsConfirmed.insert(band);
+            }
+            if (QLatin1String(award)==QLatin1String("was") && !key.isEmpty()) {
+                auto& item=builders[QLatin1String(award)].items[key];
+                const bool bandFilter=!filter.band.isEmpty(), modeFilter=!filter.modeGroup.isEmpty();
+                item.confirmedInScope |= bandFilter ? (modeFilter ? wasBandModeCredit : wasBandCredit)
+                                                    : (modeFilter ? wasModeCredit : wasMixedCredit);
+                if (wasBandCredit && (!modeFilter || wasBandModeCredit)) item.bandsConfirmed.insert(band);
+            }
+            if (QLatin1String(award)==QLatin1String("waip") && !key.isEmpty()) {
+                auto& item=builders[QLatin1String(award)].items[key];
+                const bool bandFilter=!filter.band.isEmpty(), modeFilter=!filter.modeGroup.isEmpty();
+                item.confirmedInScope |= bandFilter ? (modeFilter ? waipBandModeCredit : waipBandCredit)
+                                                    : (modeFilter ? waipModeCredit : waipMixedCredit);
+                if (waipBandCredit && (!modeFilter || waipBandModeCredit)) item.bandsConfirmed.insert(band);
+            }
+            if (QLatin1String(award)==QLatin1String("wac") && !key.isEmpty() && filter.modeGroup.isEmpty()) {
+                auto& item=builders[QLatin1String(award)].items[key];
+                item.confirmedInScope |= filter.band.isEmpty() ? wacMixedCredit : wacBandCredit;
+                if (wacBandCredit) item.bandsConfirmed.insert(band);
+            }
+            if (QLatin1String(award)==QLatin1String("wpx") && !key.isEmpty()) {
+                auto& item=builders[QLatin1String(award)].items[key];
+                const bool bandFilter=!filter.band.isEmpty(), modeFilter=!filter.modeGroup.isEmpty();
+                item.confirmedInScope |= bandFilter ? (modeFilter ? wpxBandModeCredit : wpxBandCredit)
+                                                    : (modeFilter ? wpxModeCredit : wpxMixedCredit);
+                if (wpxBandCredit && (!modeFilter || wpxBandModeCredit)) item.bandsConfirmed.insert(band);
+            }
+            if (QLatin1String(award)==QLatin1String("dxcc_sat") && !key.isEmpty() &&
+                filter.band.isEmpty() && filter.modeGroup.isEmpty() && satelliteCredit)
+                builders[QLatin1String(award)].items[key].confirmedInScope=true;
         };
 
         auto addRulePackage = [&](const awards::AwardRulePackage& package) {
@@ -1256,6 +1454,11 @@ QList<AwardResult> AwardCalculator::compute(const LogDatabase& db, const AwardFi
             addRulePackage(package);
     }
 
+    if (q.lastError().isValid()) {
+        if (contributions) contributions->qsoIds.clear();
+        if (error) *error=q.lastError().text().isEmpty() ? QStringLiteral("QSO read failed") : q.lastError().text();
+        return {};
+    }
     QList<AwardResult> out;
     for (const QString& id : allAwardIds) {
         Builder& b = builders[id];

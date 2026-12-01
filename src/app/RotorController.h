@@ -138,6 +138,7 @@ public:
     Q_INVOKABLE void askBearing(const QString& locator);
     // Azimut ed elevazione insieme (il pannello di puntamento).
     Q_INVOKABLE void gotoPosition(double az, double el);
+    Q_INVOKABLE bool pointSatellite(double az, double el);
     // Diagnostica: il gateway manda i frame e lo storico solo se glieli chiedi.
     Q_INVOKABLE void refreshDiagnostics();
     // Configurazione a caldo del gateway (finisce nel suo config.json).
@@ -187,6 +188,8 @@ public:
     core::RotorGateway* gateway() const { return m_gateway; }
 
 signals:
+    void manualCommandStarting();
+    void limitsChanging();
     void changed();
     void stateChanged();
     void presetsChanged();
@@ -203,6 +206,7 @@ private:
 
     Context m_ctx;
     core::RotorLink m_link;
+    QString m_internalGatewayClientId;
     bool    m_enabled{false};
     QString m_backend{QStringLiteral("decorotor")};
     QString m_host{QStringLiteral("127.0.0.1")};

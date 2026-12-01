@@ -53,7 +53,14 @@ ContestSerialRequest acceptGrant(LogDatabase& db,const QString& configuredScope,
         result.error=QStringLiteral("Invalid or misrouted serial grant"); return result;
     }
     const auto stored=db.contestSerialRequest(scope,requester,id);
-    if (!stored.ok || stored.authority!=authority || stored.minimum!=minimum) { result.error=QStringLiteral("Grant does not match the recorded request"); return result; }
-    return db.acceptContestSerialGrant(scope,requester,id,authority,serial);
+    if (!stored.ok) {
+        if (stored.error!=QLatin1String("Unknown serial request")) { result.error=stored.error; result.matchedGrant=true; }
+        else result.error=QStringLiteral("Grant does not match the recorded request");
+        return result;
+    }
+    if (stored.authority!=authority || stored.minimum!=minimum) { result.error=QStringLiteral("Grant does not match the recorded request"); return result; }
+    result=db.acceptContestSerialGrant(scope,requester,id,authority,serial);
+    result.matchedGrant=true;
+    return result;
 }
 }

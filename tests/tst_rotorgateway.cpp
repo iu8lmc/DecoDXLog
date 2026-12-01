@@ -251,12 +251,18 @@ private slots:
         RotorGateway gw;
         gw.start(simulated(), GatewayLive());
         QVERIFY(waitFor([&] { return !gw.snapshot().value("az").isNull(); }));
+        QSignalSpy commands(&gw,&RotorGateway::externalCommandStarting);
         QCOMPARE(gw.rotctldLine("p"), QByteArray("0.00\n0.00\n"));
+        QCOMPARE(commands.size(),0);
         QCOMPARE(gw.rotctldLine("+p"), QByteArray("Azimuth: 0.00\nElevation: 0.00\n"));
         QCOMPARE(gw.rotctldLine("P 45 10"), QByteArray("RPRT 0\n"));
+        QCOMPARE(commands.size(),1);
         QCOMPARE(gw.rotctldLine("P abc"), QByteArray("RPRT -1\n"));
+        QCOMPARE(commands.size(),1);
         QCOMPARE(gw.rotctldLine("S"), QByteArray("RPRT 0\n"));
+        QCOMPARE(commands.size(),2);
         QCOMPARE(gw.rotctldLine("K"), QByteArray("RPRT 0\n"));
+        QCOMPARE(commands.size(),3);
         QCOMPARE(gw.rotctldLine("zz"), QByteArray("RPRT -8\n"));
         QVERIFY(gw.rotctldLine("\\dump_state").endsWith("rot_type=AzEl\ndone\n"));
         bool quit = false;
@@ -283,6 +289,7 @@ private slots:
         live.locator = QStringLiteral("JN70");
         gw.start(simulated(), live);
         QVERIFY(waitFor([&] { return gw.snapshot().value("connected").toBool(); }));
+        QSignalSpy external(&gw,&RotorGateway::externalCommandStarting);
 
         QWebSocket app;
         QStringList received;
@@ -311,9 +318,11 @@ private slots:
         };
 
         QJsonObject a = ask({{"cmd", "goto"}, {"az", 200}});
+        QCOMPARE(external.size(),1);
         QCOMPARE(a.value("type").toString(), QString("ack"));
         QCOMPARE(a.value("applied").toObject().value("az").toDouble(), 200.0);
         a = ask({{"cmd", "bearing"}, {"locator", "FN42"}});
+        QCOMPARE(external.size(),1);
         QVERIFY(a.value("bearing").toObject().value("short_path").toDouble() > 290.0);
         a = ask({{"cmd", "goto_locator"}, {"locator", "FN42"}, {"long_path", true}});
         QCOMPARE(a.value("applied").toObject().value("locator").toString(), QString("FN42"));
@@ -346,6 +355,7 @@ private slots:
         GatewaySettings s = simulated();
         s.token = QStringLiteral("secret");
         gw.start(s, GatewayLive());
+        QSignalSpy external(&gw,&RotorGateway::externalCommandStarting);
         QWebSocket app;
         QStringList received;
         connect(&app, &QWebSocket::textMessageReceived, this, [&](const QString& t) { received << t; });
@@ -358,6 +368,7 @@ private slots:
             return waitFor([&] { return received.filter(QString::fromLatin1(text)).size() > 0; });
         };
         QVERIFY(seen("token mancante o errato"));
+        QCOMPARE(external.size(),0);
         received.clear();
         app.sendTextMessage(R"({"cmd":"auth","token":"secret"})");
         QVERIFY(seen("\"ok\":true"));
@@ -372,13 +383,17 @@ private slots:
         gw.start(simulated(), live);
         QVERIFY(waitFor([&] { return gw.snapshot().value("connected").toBool(); }));
         const QString base = QStringLiteral("http://127.0.0.1:%1").arg(gw.settings().httpPort);
+        QSignalSpy commands(&gw,&RotorGateway::externalCommandStarting);
 
         QJsonObject info = httpJson("GET", base + "/api/info");
         QCOMPARE(info.value("product").toString(), QString("DecoRotor"));
         QCOMPARE(info.value("ws_port").toInt(), gw.settings().wsPort);
         QCOMPARE(httpJson("GET", base + "/api/state").value("type").toString(), QString("state"));
+        QCOMPARE(commands.size(),0);
         QCOMPARE(httpJson("POST", base + "/api/goto", R"({"az": 33})").value("applied").toObject().value("az").toDouble(), 33.0);
+        QCOMPARE(commands.size(),1);
         QVERIFY(httpJson("POST", base + "/api/park").value("ok").toBool());
+        QCOMPARE(commands.size(),2);
 
         gw.noteDecode("CQ EA8ABC IL18", -12, "FT8", 14074000);
         gw.noteDecode("IU8LMC K1ABC FN42", -5, "FT8", 14074000);

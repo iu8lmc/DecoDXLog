@@ -1,4 +1,5 @@
 import importlib.util
+import io
 import pathlib
 import unittest
 from unittest.mock import patch
@@ -52,6 +53,15 @@ class RecentActivityTests(unittest.TestCase):
             with self.subTest(rows=rows), patch.object(report, "fetch_json", side_effect=[self.caps, {"qsos": rows}]):
                 with self.assertRaises(ValueError):
                     report.build_report(12345, 1, "secret")
+
+    def test_rejects_excessively_nested_json_as_invalid_response(self):
+        class Opener:
+            def open(self, request, timeout):
+                return io.BytesIO(b'{"nested":[]}')
+        with patch.object(report.urllib.request, "build_opener", return_value=Opener()), \
+             patch.object(report.json, "loads", side_effect=RecursionError("nested JSON")):
+            with self.assertRaises(ValueError):
+                report.fetch_json(12345, "/api/v1/capabilities", "secret")
 
 
 if __name__ == "__main__":

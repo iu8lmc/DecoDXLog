@@ -138,6 +138,18 @@ private slots:
                 QCOMPARE(adifText.contains("my_antenna"), includeAntenna);
             }
         }
+        for (const bool changed : {false,true}) {
+            auto record=doc.records.first();
+            if (changed) { record.set("OPERATOR","SALVO"); record.set("COMMENT","test; A&B + / ="); }
+            const QString adifText=adif::writeRecord(record); server.request.clear(); server.body.clear();
+            const int previous=done.size(); web.uploadHrdLog("TESTCALL","test-code",adifText);
+            QTRY_COMPARE_WITH_TIMEOUT(done.size(),previous+1,3000);
+            const QUrlQuery form(QString::fromUtf8(server.body)); const QString decoded=form.queryItemValue("ADIFData",QUrl::FullyDecoded);
+            QCOMPARE(decoded,adifText);
+            if (changed) { const auto parsed=adif::parse(decoded.toUtf8()); QCOMPARE(parsed.records.size(),1);
+                QCOMPARE(parsed.records.first().value("OPERATOR"),QString("SALVO"));
+                QCOMPARE(parsed.records.first().value("COMMENT"),QString("test; A&B + / =")); }
+        }
     }
 
     void unconfiguredUploadServicesDoNotConnect()
@@ -397,6 +409,18 @@ private slots:
         QVERIFY(server.request.startsWith("POST /api/logs/K1TEST/qsos/query "));
         QVERIFY(hasBearerAuthorization(server.request, "cl_test"));
         QVERIFY(!server.request.left(server.request.indexOf("\r\n")).contains("cl_test"));
+        const QByteArray clean=server.answer;
+        server.answer.replace("\"qsoid\":101","\"qsoid\":999,\"qsoid\":101");
+        done=false; resolved.clear(); error.clear();
+        web.resolveClubLogBatchIdentities("K1TEST", "cl_test", {first, second}, {101, 102},
+            [&](const QList<QString>& ids, const QString& message) { resolved=ids; error=message; done=true; });
+        QTRY_VERIFY_WITH_TIMEOUT(done,5000); QVERIFY(resolved.isEmpty()); QVERIFY(!error.isEmpty());
+        server.answer=clean;
+        server.answer.replace("\"qsoid\":101","\"qsoid\":100.6");
+        done=false; resolved.clear(); error.clear();
+        web.resolveClubLogBatchIdentities("K1TEST", "cl_test", {first, second}, {101, 102},
+            [&](const QList<QString>& ids, const QString& message) { resolved=ids; error=message; done=true; });
+        QTRY_VERIFY_WITH_TIMEOUT(done,5000); QVERIFY(resolved.isEmpty()); QVERIFY(!error.isEmpty());
     }
 
     void clubLogIdentityQueryRejectsAmbiguousMatches()
@@ -659,6 +683,14 @@ private slots:
 
     void hrdLogAnswers()
     {
+        for (const QByteArray& response : {QByteArray("<RobotRequest><insert>1</insert>"),
+                                           QByteArray("<html><insert>1</insert></html>"),
+                                           QByteArray("<RobotRequest><insert>1</insert><insert>0</insert></RobotRequest>")}) {
+            const auto incomplete=qsl::parseHrdLogResponse(response);
+            QVERIFY(!incomplete.ok); QVERIFY(incomplete.retryLater); QVERIFY(incomplete.requiresReconciliation);
+        }
+        const auto mixed=qsl::parseHrdLogResponse("<RobotRequest><insert>1</insert><error>Upload failed</error></RobotRequest>");
+        QVERIFY(!mixed.ok); QVERIFY(mixed.retryLater); QVERIFY(mixed.requiresReconciliation);
         auto r = qsl::parseHrdLogResponse(R"(<?xml version="1.0"?><RobotRequest><insert>1</insert></RobotRequest>)");
         QVERIFY(r.ok);
         QCOMPARE(r.accepted, 1);
@@ -769,8 +801,73 @@ private slots:
         QCOMPARE(qsl::crxRemoteQso("", 7), 0);
     }
 
+    void crxUtcTimeSurvivesLocalDaylightSavingGap()
+    {
+        AdifRecord r{{"CALL","W1AW"},{"QSO_DATE","20240331"},{"TIME_ON","023000"},{"BAND","20m"},{"MODE","CW"}};
+        const auto data=qsl::crxQsoData(r,123,0);
+        const QDateTime expected(QDate(2024,3,31),QTime(2,30),QTimeZone::UTC);
+        QVERIFY(data.contains("logentry_date"));
+        QCOMPARE(data.value("logentry_date").toInteger(),expected.toSecsSinceEpoch());
+    }
+
+    void crxUtcTimeIsPreservedInHttpRequest()
+    {
+        FakeCrx server; QVERIFY(server.listen(QHostAddress::LocalHost));
+        server.answer=R"({"success":true,"qso_id":457})";
+        WebQslUploader web; web.setCrxEndpoint(server.url()); QSignalSpy done(&web,&WebQslUploader::finished);
+        for (const auto &fixture : {qMakePair(QStringLiteral("20240331"),QStringLiteral("023000")),
+                                    qMakePair(QStringLiteral("20240331"),QStringLiteral("043000"))}) {
+            server.body.clear(); server.request.clear(); const int previous=done.size();
+            AdifRecord r{{"CALL","W1AW"},{"QSO_DATE",fixture.first},{"TIME_ON",fixture.second},{"BAND","20m"},{"MODE","CW"},{"FREQ","14.074123"}};
+            web.uploadCrx("TEST-KEY",qsl::crxQsoData(r,123,0));
+            QTRY_COMPARE_WITH_TIMEOUT(done.size(),previous+1,5000);
+            QVERIFY(done.last().first().value<QslUploadResult>().ok);
+            const auto sent=QJsonDocument::fromJson(server.body).object().value("req").toObject().value("qsoData").toObject();
+            const QDateTime utc(QDate::fromString(fixture.first,"yyyyMMdd"),QTime::fromString(fixture.second,"HHmmss"),QTimeZone::UTC);
+            QCOMPARE(sent.value("logentry_date").toInteger(),utc.toSecsSinceEpoch());
+            QCOMPARE(sent.value("logentry_frequency").toString(),QString("14074.123"));
+        }
+    }
+
+    void crxFrequencyRetainsAdifHertzPrecision()
+    {
+        AdifRecord r{{"CALL","W1AW"},{"QSO_DATE","20240331"},{"TIME_ON","023000"},{"BAND","20m"},{"MODE","FT8"},{"FREQ","14.074123"}};
+        QCOMPARE(qsl::crxQsoData(r,123,0).value("logentry_frequency").toString(),QString("14074.123"));
+        r.set("FREQ","7.025"); QCOMPARE(qsl::crxQsoData(r,123,0).value("logentry_frequency").toString(),QString("7025"));
+        r.set("FREQ","14.2745"); QCOMPARE(qsl::crxQsoData(r,123,0).value("logentry_frequency").toString(),QString("14274.5"));
+    }
+
+    void crxRejectsMissingTimestampBeforeSending()
+    {
+        FakeCrx server; QVERIFY(server.listen(QHostAddress::LocalHost)); server.answer=R"({"success":true,"qso_id":457})";
+        WebQslUploader web; web.setCrxEndpoint(server.url()); QSignalSpy done(&web,&WebQslUploader::finished);
+        AdifRecord invalid{{"CALL","W1AW"},{"QSO_DATE","20240230"},{"TIME_ON","1200"},{"BAND","20m"},{"MODE","CW"}};
+        web.uploadCrx("TEST-KEY",qsl::crxQsoData(invalid,123,0));
+        QTRY_COMPARE_WITH_TIMEOUT(done.size(),1,5000);
+        const auto failed=done.first().first().value<QslUploadResult>();
+        QVERIFY(!failed.ok); QVERIFY(!failed.retryLater); QCOMPARE(failed.rejected,1);
+        QVERIFY(server.request.isEmpty());
+        invalid.set("QSO_DATE","20240229"); web.uploadCrx("TEST-KEY",qsl::crxQsoData(invalid,123,0));
+        QTRY_COMPARE_WITH_TIMEOUT(done.size(),2,5000);
+        QVERIFY(done.last().first().value<QslUploadResult>().ok); QVERIFY(!server.request.isEmpty());
+    }
+
     void crxAnswers()
     {
+        const auto contradictory=qsl::parseCrxResponse(500, R"({"success":true,"qso_id":457})");
+        for (const QByteArray& response : {QByteArray("{}"),QByteArray("{\"unexpected\":1}"),QByteArray("not-json")}) {
+            const auto unclear=qsl::parseCrxResponse(200,response); QVERIFY(!unclear.ok); QVERIFY(unclear.requiresReconciliation);
+        }
+        for (const QByteArray& response : {QByteArray("{\"success\":false,\"success\":true,\"qso_id\":457}"),QByteArray("{\"success\":true,\"error\":\"failed\",\"error\":\"\",\"qso_id\":457}"),QByteArray("{\"success\":true,\"qso_id\":456,\"qso_id\":457}"),QByteArray("{\"success\":false,\"suc\\u0063ess\":true,\"qso_id\":457}")}) {
+            const auto unclear=qsl::parseCrxResponse(200,response); QVERIFY(!unclear.ok); QVERIFY(unclear.requiresReconciliation);
+        }
+        const QByteArray nested="{\"success\":true,\"qso_id\":457,\"note\":\"success: \\\"quoted\\\"\",\"nested\":{\"success\":false}}";
+        QVERIFY(qsl::parseCrxResponse(200,nested).ok);
+        QVERIFY(!contradictory.ok); QVERIFY(contradictory.retryLater);
+        const auto mixed=qsl::parseCrxResponse(200, R"({"success":true,"error":"Operation failed","qso_id":457})");
+        QVERIFY(!mixed.ok); QVERIFY(mixed.requiresReconciliation); QVERIFY(mixed.retryLater);
+        const auto duplicate=qsl::parseCrxResponse(403, R"({"error":"duplicate request"})");
+        QVERIFY(!duplicate.ok); QVERIFY(duplicate.requiresReconciliation); QVERIFY(duplicate.retryLater);
         auto r = qsl::parseCrxResponse(200, R"({"success": true, "message": "QSO created successfully", "qso_id": 457})");
         QVERIFY(r.ok);
         QCOMPARE(r.accepted, 1);
@@ -891,6 +988,9 @@ private slots:
 
     void wavelogAnswers()
     {
+        for (const auto& pair : {qMakePair(500,QByteArray("{\"status\":\"created\",\"adif_count\":1}")),qMakePair(200,QByteArray("{}"))}) {
+            const auto unclear=qsl::parseWavelogResponse(pair.first,pair.second); QVERIFY(!unclear.ok); QVERIFY(unclear.requiresReconciliation);
+        }
         QslUploadResult r = qsl::parseWavelogResponse(201, R"({"status":"created","type":"adif","adif_count":1,"adif_errors":0})");
         QVERIFY(r.ok);
         QCOMPARE(r.accepted, 1);
@@ -898,6 +998,7 @@ private slots:
         QVERIFY(r.ok);
         QCOMPARE(r.duplicates, 1);
         r = qsl::parseWavelogResponse(201, R"({"status":"created","adif_errors":1,"messages":["Missing mode"]})");
+        QVERIFY(!r.ok);
         QCOMPARE(r.rejected, 1);
         QVERIFY(r.message.contains("Missing mode"));
         r = qsl::parseWavelogResponse(401, R"({"status":"failed","reason":"missing api key"})");
@@ -961,6 +1062,25 @@ private slots:
         QVERIFY(listed.wait(5000));
         QCOMPARE(listed.first().at(0).toList().size(), 1);
         QVERIFY(stations.request.startsWith("GET /index.php/api/station_info/wl64key "));
+    }
+
+    void clubLogLegacyRejectsAmbiguousAdifBeforeNetwork()
+    {
+        FakeCrx realtime,batch; QVERIFY(realtime.listen(QHostAddress::LocalHost)); QVERIFY(batch.listen(QHostAddress::LocalHost));
+        realtime.answer="OK"; batch.answer="OK"; WebQslUploader web; web.setClubLogEndpoints(realtime.url(),batch.url());
+        QSignalSpy done(&web,&WebQslUploader::finished); ClubLogAuth auth;
+        auth.callsign="K1TEST"; auth.email="fixture@example.org"; auth.password="legacy_integrity_pw"; auth.apiKey="legacy_integrity_key";
+        const QByteArray bad="<CALL:5>K1ABC<BAND:3>20m<BAND:3>40m<EOR>";
+        web.uploadClubLog(auth,bad,1); QTest::qWait(100); QCOMPARE(done.count(),1);
+        QVERIFY(!done.takeFirst().first().value<QslUploadResult>().ok); QVERIFY(realtime.request.isEmpty());
+        web.uploadClubLog(auth,"<CALL:5>K1AAA<EOR>"+bad,2); QTest::qWait(100); QCOMPARE(done.count(),1);
+        QVERIFY(!done.takeFirst().first().value<QslUploadResult>().ok); QVERIFY(batch.request.isEmpty());
+        web.uploadClubLog(auth,"<CALL:5>K1ABC<COMMENT:999>bad<EOR>",1); QCOMPARE(done.count(),1);
+        QVERIFY(!done.takeFirst().first().value<QslUploadResult>().ok); QVERIFY(realtime.request.isEmpty());
+        web.uploadClubLog(auth,"<CALL:5>K1ABC<BAND:3>20m<BAND:3>20m<EOR>",1);
+        QVERIFY(done.wait(5000)); QVERIFY(done.takeFirst().first().value<QslUploadResult>().ok); QVERIFY(!realtime.request.isEmpty());
+        web.uploadClubLog(auth,"<CALL:5>K1AAA<EOR><CALL:5>K1BBB<EOR>",2);
+        QVERIFY(done.wait(5000)); QVERIFY(done.first().first().value<QslUploadResult>().ok); QVERIFY(!batch.request.isEmpty());
     }
 
     void clubLogLegacySingleOverWire()
@@ -1050,6 +1170,28 @@ private slots:
         QVERIFY(!batch.request.toLower().contains("authorization: bearer"));
     }
 
+    void clubLogRestRejectsAmbiguousAdifBeforeNetwork()
+    {
+        FakeCrx server; QVERIFY(server.listen(QHostAddress::LocalHost)); server.status=201;
+        server.answer=R"({"status":"created","qsoid":101})";
+        WebQslUploader web; web.setClubLogRestEndpoint(server.url()); web.setClubLogRestBatchBaseUrl(server.url());
+        QSignalSpy done(&web,&WebQslUploader::finished);
+        ClubLogAuth auth; auth.callsign="K1TEST"; auth.password="cl_integrity_single";
+        const QByteArray bad="<CALL:5>K1ABC<BAND:3>20m<BAND:3>40m<EOR>";
+        web.uploadClubLog(auth,bad,1); QTest::qWait(100);
+        QCOMPARE(done.count(),1); QVERIFY(!done.takeFirst().first().value<QslUploadResult>().ok); QVERIFY(server.request.isEmpty());
+        const QByteArray batch="<CALL:5>K1AAA<EOR>"+bad;
+        web.submitClubLogRealtimeBatch("K1TEST","cl_integrity_batch",batch,2); QTest::qWait(100);
+        QCOMPARE(done.count(),1); QVERIFY(!done.takeFirst().first().value<QslUploadResult>().ok); QVERIFY(server.request.isEmpty());
+        bool checkpointCalled=false;
+        web.submitClubLogRestBatch("K1TEST","cl_integrity_file",batch,[&](const QString&) { checkpointCalled=true; return true; }); QTest::qWait(100);
+        QCOMPARE(done.count(),1); QVERIFY(!done.takeFirst().first().value<QslUploadResult>().ok); QVERIFY(server.request.isEmpty()); QVERIFY(!checkpointCalled);
+        web.uploadClubLog(auth,"<CALL:5>K1ABC<COMMENT:999>bad<EOR>",1); QTest::qWait(100);
+        QCOMPARE(done.count(),1); QVERIFY(!done.takeFirst().first().value<QslUploadResult>().ok); QVERIFY(server.request.isEmpty());
+        web.uploadClubLog(auth,"<CALL:5>K1ABC<BAND:3>20m<BAND:3>20m<EOR>",1);
+        QVERIFY(done.wait(5000)); QVERIFY(done.first().first().value<QslUploadResult>().ok); QVERIFY(!server.request.isEmpty());
+    }
+
     void clubLogRealtimeBatchSendsOneRequestAndPreservesResults()
     {
         FakeCrx server;
@@ -1072,6 +1214,17 @@ private slots:
         QCOMPARE(qsos.at(0).toObject().value("call").toString(), QStringLiteral("K1TEST"));
         QVERIFY(qsos.at(0).toObject().value("adif").toString().contains("K1AAA"));
         QVERIFY(qsos.at(1).toObject().value("adif").toString().contains("K1BBB"));
+        server.answer="{\"results\":[{\"status\":\"created\",\"qsoid\":101},{\"status\":\"rejected\",\"status\":\"created\",\"qsoid\":102}]}";
+        web.submitClubLogRealtimeBatch("K1TEST", "cl_fixture_batch", contacts, 2); QVERIFY(done.wait(5000));
+        const auto repeated=done.takeFirst().first().value<QslUploadResult>();
+        QVERIFY(repeated.requiresReconciliation); QVERIFY(repeated.clubLogBatchRecords.isEmpty());
+        server.answer="{\"results\":[{\"status\":\"created\",\"qsoid\":101},{\"status\":\"created\",\"qsoid\":101.6}]}";
+        web.submitClubLogRealtimeBatch("K1TEST", "cl_fixture_batch", contacts, 2); QVERIFY(done.wait(5000));
+        const auto fractional=done.takeFirst().first().value<QslUploadResult>();
+        QVERIFY(fractional.requiresReconciliation); QVERIFY(fractional.clubLogBatchRecords.isEmpty());
+        server.status=302; server.answer="{}";
+        web.submitClubLogRealtimeBatch("K1TEST", "cl_fixture_batch", contacts, 2); QVERIFY(done.wait(5000));
+        const auto redirect=done.takeFirst().first().value<QslUploadResult>(); QVERIFY(redirect.requiresReconciliation);
         server.request.clear(); server.body.clear();
         server.status = 500; server.answer = R"({"error":{"message":"failure"}})";
         web.submitClubLogRealtimeBatch("K1TEST", "cl_fixture_batch", contacts, 2);
@@ -1106,6 +1259,19 @@ private slots:
         QVERIFY(!server.request.left(server.request.indexOf("\r\n")).contains("cl_test_fixture"));
 
         server.request.clear(); server.body.clear();
+        server.answer = R"({"status":"rejected","status":"created","qsoid":123456})";
+        web.uploadClubLog(auth, "<CALL:5>K1ABC <EOR>", 1); QVERIFY(done.wait(5000));
+        const auto repeatedStatus=done.takeFirst().first().value<QslUploadResult>();
+        QVERIFY(!repeatedStatus.ok); QVERIFY(repeatedStatus.requiresReconciliation); QVERIFY(repeatedStatus.remoteId.isEmpty());
+        for (const QByteArray& response : {QByteArray("{\"status\":\"created\",\"qsoid\":9007199254740992}"),QByteArray("{\"status\":\"created\",\"qsoid\":101.5}"),QByteArray("{\"status\":\"created\",\"qsoid\":true}"),QByteArray("{\"status\":\"created\",\"qsoid\":\"+101\"}")}) {
+            server.answer=response; web.uploadClubLog(auth,"<CALL:5>K1ABC <EOR>",1); QVERIFY(done.wait(5000));
+            const auto badId=done.takeFirst().first().value<QslUploadResult>(); QVERIFY(!badId.ok); QVERIFY(badId.requiresReconciliation); QVERIFY(badId.remoteId.isEmpty());
+        }
+        server.answer="{\"status\":\"created\",\"qsoid\":\"9007199254740992\"}";
+        web.uploadClubLog(auth,"<CALL:5>K1ABC <EOR>",1); QVERIFY(done.wait(5000));
+        const auto stringId=done.takeFirst().first().value<QslUploadResult>(); QVERIFY(stringId.ok); QCOMPARE(stringId.remoteId,QString("9007199254740992"));
+
+        server.request.clear(); server.body.clear();
         server.status = 200;
         server.answer = R"({"status":"created","qsoid":null})";
         web.uploadClubLog(auth, "<CALL:5>K1ABC <EOR>", 1);
@@ -1113,6 +1279,10 @@ private slots:
         const auto unconfirmed = done.takeFirst().first().value<QslUploadResult>();
         QVERIFY(!unconfirmed.ok);
         QVERIFY(unconfirmed.requiresReconciliation);
+
+        server.status=302; server.answer="{}";
+        web.uploadClubLog(auth,"<CALL:5>K1ABC <EOR>",1); QVERIFY(done.wait(5000));
+        const auto redirect=done.takeFirst().first().value<QslUploadResult>(); QVERIFY(!redirect.ok); QVERIFY(redirect.requiresReconciliation);
 
         server.request.clear(); server.body.clear();
         server.status = 401;
@@ -1185,6 +1355,25 @@ private slots:
         }
     }
 
+    void clubLogRestPollingRejectsAmbiguousLaterPageAndCanResume()
+    {
+        FakeClubLogPoll server; QVERIFY(server.listen(QHostAddress::LocalHost));
+        const QByteArray first="{\"status\":\"finished\",\"records\":[{\"index\":0,\"status\":\"created\",\"qsoid\":101}],\"next_cursor\":\"abc\"}";
+        const QByteArray bad="{\"status\":\"finished\",\"records\":[{\"index\":1,\"status\":\"rejected\",\"status\":\"created\",\"qsoid\":102}]}";
+        const QByteArray good="{\"status\":\"finished\",\"records\":[{\"index\":1,\"status\":\"created\",\"qsoid\":102}],\"next_cursor\":null}";
+        const QByteArray fractional="{\"status\":\"finished\",\"records\":[{\"index\":1,\"status\":\"created\",\"qsoid\":101.6}],\"next_cursor\":null}";
+        server.answers={first,bad,first,good,first,fractional}; WebQslUploader web; web.setClubLogRestBatchBaseUrl(server.url());
+        QSignalSpy done(&web,&WebQslUploader::finished);
+        web.pollClubLogRestBatch("9H1SR","cl_test_fixture","123",2); QVERIFY(done.wait(5000));
+        const auto rejected=done.takeFirst().first().value<QslUploadResult>();
+        QVERIFY(!rejected.ok); QVERIFY(rejected.requiresReconciliation); QCOMPARE(rejected.remoteId,QString("123")); QVERIFY(rejected.clubLogBatchRecords.isEmpty());
+        web.pollClubLogRestBatch("9H1SR","cl_test_fixture","123",2); QVERIFY(done.wait(5000));
+        const auto resumed=done.takeFirst().first().value<QslUploadResult>();
+        QVERIFY(resumed.requiresReconciliation); QCOMPARE(resumed.clubLogBatchRecords.size(),2); QCOMPARE(server.requests.size(),4);
+        web.pollClubLogRestBatch("9H1SR","cl_test_fixture","123",2); QVERIFY(done.wait(5000));
+        const auto invalidId=done.takeFirst().first().value<QslUploadResult>();
+        QVERIFY(invalidId.requiresReconciliation); QVERIFY(invalidId.clubLogBatchRecords.isEmpty()); QCOMPARE(invalidId.remoteId,QString("123"));
+    }
     void clubLogRestPollingRejectsMissingRecords()
     {
         FakeClubLogPoll server;
@@ -1284,6 +1473,21 @@ private slots:
         QVERIFY(!server.request.left(server.request.indexOf("\r\n")).contains("cl_test_fixture"));
 
         server.request.clear(); server.body.clear();
+        server.answer="{\"status\":\"queued\",\"upload_id\":9007199254740992}";
+        savedId.clear(); bool checkpointCalled=false;
+        web.submitClubLogRestBatch("9H1SR","cl_test_fixture","<CALL:5>K1ABC <EOR>",
+                                  [&](const QString& id) { checkpointCalled=true; savedId=id; return true; });
+        QVERIFY(done.wait(5000)); const auto invalidId=done.takeFirst().first().value<QslUploadResult>();
+        QVERIFY(!invalidId.ok); QVERIFY(invalidId.requiresReconciliation); QVERIFY(invalidId.remoteId.isEmpty());
+        QVERIFY(!checkpointCalled); QVERIFY(savedId.isEmpty());
+
+        server.status=302; server.answer="{}";
+        web.submitClubLogRestBatch("9H1SR","cl_test_fixture","<CALL:5>K1ABC <EOR>",
+                                  [&](const QString& id) { savedId=id; return true; });
+        QVERIFY(done.wait(5000)); const auto redirect=done.takeFirst().first().value<QslUploadResult>();
+        QVERIFY(redirect.requiresReconciliation); QVERIFY(savedId.isEmpty());
+
+        server.request.clear(); server.body.clear();
         server.status = 409;
         server.answer = R"({"message":"identical file already processed"})";
         savedId.clear();
@@ -1316,8 +1520,18 @@ private slots:
         QCOMPARE(queued.state, State::Queued);
         QCOMPARE(queued.uploadId, QStringLiteral("123"));
         QCOMPARE(parseClubLogBatchEnvelope(202, R"({"status":"queued"})", true).state, State::Invalid);
+        const QByteArray unsafeUploadId="{\"status\":\"queued\",\"upload_id\":9007199254740992}";
+        QCOMPARE(parseClubLogBatchEnvelope(202,unsafeUploadId,true).state,State::Invalid);
+        const QByteArray fractionalUploadId="{\"status\":\"queued\",\"upload_id\":123.5}";
+        QCOMPARE(parseClubLogBatchEnvelope(202,fractionalUploadId,true).state,State::Invalid);
+        const QByteArray exactStringUploadId="{\"status\":\"queued\",\"upload_id\":\"9007199254740992\"}";
+        QCOMPARE(parseClubLogBatchEnvelope(202,exactStringUploadId,true).uploadId,QString("9007199254740992"));
         QCOMPARE(parseClubLogBatchEnvelope(200, R"({"status":"queued","records":[]})", false).state, State::Queued);
         QCOMPARE(parseClubLogBatchEnvelope(200, R"({"status":"finished"})", false).state, State::Finished);
+        const QByteArray duplicateStatus="{\"status\":\"queued\",\"status\":\"finished\",\"records\":[]}";
+        const QByteArray duplicateRecord="{\"status\":\"finished\",\"records\":[{\"status\":\"rejected\",\"status\":\"created\",\"qsoid\":101}]}";
+        QCOMPARE(parseClubLogBatchEnvelope(200,duplicateStatus,false).state,State::Invalid);
+        QCOMPARE(parseClubLogBatchEnvelope(200,duplicateRecord,false).state,State::Invalid);
         QCOMPARE(parseClubLogBatchEnvelope(200, "not-json", false).state, State::Invalid);
         QCOMPARE(parseClubLogBatchEnvelope(409, R"({"message":"already processed"})", true).state, State::Rejected);
         QCOMPARE(parseClubLogBatchEnvelope(429, R"({"message":"rate limit"})", true).state, State::RateLimited);
@@ -1581,6 +1795,44 @@ private slots:
         QCOMPARE(db.qslAttachments(b).size(), 1);
         QCOMPARE(db.qslAttachmentData(first), image);
         QCOMPARE(db.record(a)->value("LOTW_QSL_RCVD"), QString());
+    }
+
+    void attachmentReuseRejectsCorruptionAndNestedFailureIsAtomic()
+    {
+        LogDatabase db; QVERIFY(db.open(":memory:"));
+        const auto a=db.insertQso({{"CALL","K1AAA"},{"QSO_DATE","20260101"},{"TIME_ON","1200"},{"BAND","20m"},{"MODE","CW"}},"fixture").id;
+        const auto b=db.insertQso({{"CALL","K1BBB"},{"QSO_DATE","20260101"},{"TIME_ON","1201"},{"BAND","20m"},{"MODE","CW"}},"fixture").id;
+        QVERIFY(a>0 && b>0); const QByteArray image("qsl-image");
+        const qint64 attachment=db.addQslAttachment(image,"card.png","image/png",{a}); QVERIFY(attachment>0);
+        LogDatabase::QslAttachmentError reason=LogDatabase::QslAttachmentError::None;
+        QSqlQuery q(db.connection()); QVERIFY(q.exec("UPDATE qsl_attachment SET data=X'00'"));
+        QVERIFY(db.qslAttachmentData(attachment,&reason).isEmpty()); QVERIFY(reason==LogDatabase::QslAttachmentError::InconsistentExisting);
+        QCOMPARE(db.addQslAttachment(image,"card.png","image/png",{b},&reason),qint64(0));
+        QVERIFY(reason==LogDatabase::QslAttachmentError::InconsistentExisting); QCOMPARE(db.qslAttachments(b).size(),0);
+        q.prepare("UPDATE qsl_attachment SET data=?"); q.addBindValue(image); QVERIFY(q.exec());
+        QVERIFY(q.exec("UPDATE qsl_attachment SET size=1")); QCOMPARE(db.addQslAttachment(image,"card.png","image/png",{b}),qint64(0));
+        QVERIFY(db.qslAttachmentData(attachment,&reason).isEmpty()); QVERIFY(reason==LogDatabase::QslAttachmentError::InconsistentExisting);
+        q.prepare("UPDATE qsl_attachment SET size=?"); q.addBindValue(image.size()); QVERIFY(q.exec());
+        QCOMPARE(db.addQslAttachment(image,"card.png","image/png",{b},&reason),attachment);
+        QVERIFY(reason==LogDatabase::QslAttachmentError::None);
+        QCOMPARE(db.qslAttachmentData(attachment,&reason),image); QVERIFY(reason==LogDatabase::QslAttachmentError::None);
+        QVERIFY(db.qslAttachmentData(999999,&reason).isEmpty()); QVERIFY(reason==LogDatabase::QslAttachmentError::AttachmentNotFound);
+        QVERIFY(q.exec("CREATE TRIGGER reject_qsl_link BEFORE INSERT ON qsl_attachment_qso WHEN NEW.qso_id="+QString::number(b)+" BEGIN SELECT RAISE(ABORT,'reject'); END"));
+        QVERIFY(db.connection().transaction());
+        QCOMPARE(db.addQslAttachment(QByteArray("second-image"),"second.png","image/png",{a,b},&reason),qint64(0));
+        QVERIFY(reason==LogDatabase::QslAttachmentError::StorageFailure);
+        QVERIFY(db.connection().commit());
+        QCOMPARE(db.qslAttachments(a).size(),1); QCOMPARE(db.qslAttachments(b).size(),1);
+        QVERIFY(q.exec("SELECT COUNT(*) FROM qsl_attachment")); QVERIFY(q.next()); QCOMPARE(q.value(0).toInt(),1);
+        QVERIFY(q.exec("DROP TRIGGER reject_qsl_link"));
+        QCOMPARE(db.addQslAttachment("third-image","third.png","image/png",{a,999999},&reason),qint64(0));
+        QVERIFY(reason==LogDatabase::QslAttachmentError::QsoUnavailable);
+        QVERIFY(q.exec("UPDATE qso SET deleted=1 WHERE id="+QString::number(b)));
+        QCOMPARE(db.addQslAttachment("third-image","third.png","image/png",{a,b},&reason),qint64(0));
+        QVERIFY(reason==LogDatabase::QslAttachmentError::QsoUnavailable);
+        QVERIFY(q.exec("UPDATE qso SET deleted=0 WHERE id="+QString::number(b)));
+        QVERIFY(db.addQslAttachment("third-image","third.png","image/png",{a,b},&reason)>0);
+        QCOMPARE(db.qslAttachments(a).size(),2); QCOMPARE(db.qslAttachments(b).size(),2);
     }
 
     void theCertificateIsTheOneOfTheCallsign()

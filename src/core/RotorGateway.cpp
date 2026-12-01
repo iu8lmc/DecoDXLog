@@ -840,6 +840,7 @@ void RotorGateway::stopServers()
     }
     m_wsClients.clear();
     m_wsAuthorized.clear();
+    m_internalWs.clear();
     m_clients = 0;
     for (QTcpServer** server : {&m_rotctld, &m_http}) {
         if (*server) {
@@ -867,6 +868,9 @@ void RotorGateway::onWsConnection()
         m_wsClients.insert(socket);
         if (authorized(token))
             m_wsAuthorized.insert(socket);
+        const QString clientId=QUrlQuery(socket->requestUrl()).queryItemValue(QStringLiteral("client_id"));
+        if (!m_internalClientId.isEmpty() && clientId==m_internalClientId && socket->peerAddress().isLoopback() && authorized(token))
+            m_internalWs.insert(socket);
         clientAttached();
         socket->sendTextMessage(QString::fromUtf8(QJsonDocument(QJsonObject{
             {QStringLiteral("type"), QStringLiteral("hello")},
@@ -879,6 +883,7 @@ void RotorGateway::onWsConnection()
         connect(socket, &QWebSocket::disconnected, this, [this, socket] {
             if (m_wsClients.remove(socket)) {
                 m_wsAuthorized.remove(socket);
+                m_internalWs.remove(socket);
                 clientDetached();
             }
             socket->deleteLater();
@@ -913,6 +918,12 @@ void RotorGateway::onWsMessage(QWebSocket* socket, const QString& text)
               {QStringLiteral("message"), QStringLiteral("token mancante o errato")}});
         return;
     }
+    if (!m_internalWs.contains(socket) && (command==QLatin1String("goto") || command==QLatin1String("goto_locator") ||
+        command==QLatin1String("stop") || command==QLatin1String("park") || command==QLatin1String("preset_recall")))
+        emit externalCommandStarting();
+    if (!m_internalWs.contains(socket) && command==QLatin1String("config_set") &&
+        request.value(QStringLiteral("values")).toObject().contains(QStringLiteral("limits")))
+        emit externalLimitsChanging();
     bool sendState = false;
     const QJsonObject reply = dispatch(command, request, &sendState);
     if (sendState)
@@ -1144,19 +1155,23 @@ QByteArray RotorGateway::rotctldLine(const QString& input, bool* quit)
             return einval;
         const bool hasAz = state.value(QStringLiteral("has_az")).toBool();
         const bool hasEl = state.value(QStringLiteral("has_el")).toBool();
+        if (hasAz || (hasEl && args.size()>1)) emit externalCommandStarting();
         gotoPosition(hasAz ? std::optional<double>(az) : std::nullopt,
                      hasEl && args.size() > 1 ? std::optional<double>(el) : std::nullopt, &error);
         return error.isEmpty() ? ok : einval;
     }
     if (command == QLatin1String("S") || command == QLatin1String("stop")) {
+        emit externalCommandStarting();
         halt();
         return ok;
     }
     if (command == QLatin1String("K") || command == QLatin1String("park")) {
+        emit externalCommandStarting();
         park(&error);
         return error.isEmpty() ? ok : einval;
     }
     if (command == QLatin1String("R") || command == QLatin1String("reset")) {
+        emit externalCommandStarting();
         halt(QStringLiteral("all"), true);
         return ok;
     }
@@ -1169,6 +1184,8 @@ QByteArray RotorGateway::rotctldLine(const QString& input, bool* quit)
             return einval;
         const QJsonValue az = state.value(QStringLiteral("az"));
         const QJsonValue el = state.value(QStringLiteral("el"));
+        if ((direction==16 || direction==8) ? !az.isNull() : (direction==2 || direction==4) && !el.isNull())
+            emit externalCommandStarting();
         if (direction == 16 && !az.isNull())
             gotoPosition(az.toDouble() + kJogStep, std::nullopt, &error);
         else if (direction == 8 && !az.isNull())
@@ -1346,11 +1363,14 @@ void RotorGateway::handleHttp(QTcpSocket* socket, const QByteArray& request)
         };
         QJsonObject reply{{QStringLiteral("ok"), true}};
         if (route == QLatin1String("/api/goto")) {
+            emit externalCommandStarting();
             reply.insert(QStringLiteral("applied"), gotoPosition(num("az"), num("el"), &error));
         } else if (route == QLatin1String("/api/stop")) {
+            emit externalCommandStarting();
             halt(payload.value(QStringLiteral("axis")).toString(QStringLiteral("all")),
                  payload.value(QStringLiteral("fast")).toBool());
         } else if (route == QLatin1String("/api/park")) {
+            emit externalCommandStarting();
             reply.insert(QStringLiteral("applied"), park(&error));
         } else {
             sendJson(socket, {{QStringLiteral("error"), QStringLiteral("endpoint sconosciuto")}}, 404);

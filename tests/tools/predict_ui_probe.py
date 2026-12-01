@@ -36,7 +36,8 @@ class Fixture(socketserver.BaseRequestHandler):
             now = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=1)
             epoch = f'{now.year % 100:02}{now.timetuple().tm_yday:03}.00000000' if getattr(self.server, 'fresh', False) else '18126.90857181'
             first = checksummed(f'1 07530U 74089B   {epoch} -.00000043  00000-0  11708-4 0  9999')
-            if getattr(self.server, 'change_tle', False) and self.server.commands.count('GET_TLE OSCAR-7') > 2:
+            if ((getattr(self.server, 'change_tle', False) and self.server.commands.count('GET_TLE OSCAR-7') > 2)
+                    or (getattr(self.server, 'change_after_schedule', False) and self.server.commands.count('GET_TLE OSCAR-7') > 6)):
                 first = checksummed(first[:25] + ('2' if first[25] != '2' else '3') + first[26:])
             second = checksummed('2 07530 101.6842  94.8539 0012518  56.0919 329.7963 12.53632314989425')
             reply = f'OSCAR-7\n{first}\n{second}\n'
@@ -162,7 +163,7 @@ with tempfile.TemporaryDirectory(prefix='decolog-predict-pass-') as tmp:
         server.shutdown()
         print(f'PASS pass: {server.commands}')
 
-for change_tle, overlap in ((False, False), (True, False), (False, True)):
+for change_tle, overlap, change_after_schedule in ((False, False, False), (True, False, False), (False, True, False), (False, False, True)):
     with tempfile.TemporaryDirectory(prefix='decolog-predict-schedule-') as tmp:
         root = pathlib.Path(tmp)
         with socketserver.ThreadingUDPServer(('127.0.0.1', 0), Fixture) as server:
@@ -171,6 +172,7 @@ for change_tle, overlap in ((False, False), (True, False), (False, True)):
             server.schedule = True
             server.change_tle = change_tle
             server.overlap = overlap
+            server.change_after_schedule = change_after_schedule
             threading.Thread(target=server.serve_forever, daemon=True).start()
             env = os.environ.copy()
             env.update(QT_QPA_PLATFORM='offscreen', QT_QUICK_BACKEND='software',
@@ -182,10 +184,12 @@ for change_tle, overlap in ((False, False), (True, False), (False, True)):
             output = result.stdout + result.stderr
             expected = ('PROBE predictSchedule success=false count=1 rendered=1 old=true' if change_tle or overlap
                         else 'PROBE predictSchedule success=true count=3 rendered=3 old=true')
+            if change_tle or overlap:
+                expected += '\nPROBE incomplete schedule blocked=true'
             if overlap:
                 expected += '\nPROBE predictSchedule status=Incomplete schedule: Tracker returned overlapping passes'
             if not change_tle and not overlap:
-                expected += '\nPROBE schedule invalid rejected=true\nPROBE schedule start valid=1800000000 invalid=true\nPROBE schedule count changed cleared=true\nPROBE schedule filter hidden=3 restored=3 cleared=true blocked=true\nPROBE selectedSchedule aos=1800000600 next=true\nPROBE selectedScheduleNext success=true aos=1800001200\nPROBE schedule start changed cleared=true'
+                expected += '\nPROBE schedule invalid rejected=true\nPROBE schedule start valid=1800000000 invalid=true\nPROBE schedule count changed cleared=true\nPROBE schedule filter hidden=3 restored=3 cleared=true blocked=true\nPROBE selectedSchedule aos=1800000600 next=true\nPROBE selectedScheduleNext success=true aos=1800001200\nPROBE following pass schedule consistent=true\nPROBE schedule start changed cleared=true'
             if result.returncode or 'RangeError' in output or 'TypeError' in output or any(line not in output for line in expected.split('\n')):
                 raise SystemExit(f'FAIL schedule change_tle={change_tle}: {output}; requests={server.commands}')
             if 'PREDICT "OSCAR-7" 1800000000' not in server.commands:

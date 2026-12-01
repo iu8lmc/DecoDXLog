@@ -301,7 +301,8 @@ QVariantList RadioNet::reportedQsoPage(qint64 beforeId) const
         out << QVariantMap{{QStringLiteral("id"), q.value(0)}, {QStringLiteral("uuid"), q.value(1)},
                            {QStringLiteral("call"), q.value(2)}, {QStringLiteral("at"), q.value(3)},
                            {QStringLiteral("band"), q.value(4)}, {QStringLiteral("mode"), q.value(5)},
-                           {QStringLiteral("source"), q.value(6)}, {QStringLiteral("reportedCall"), q.value(7)}};
+                           {QStringLiteral("source"), q.value(6)}, {QStringLiteral("reportedCall"), q.value(7)},
+                           {QStringLiteral("participantCallMismatch"), !q.value(7).toString().isEmpty() && q.value(2).toString().compare(q.value(7).toString(),Qt::CaseInsensitive)!=0}};
     return out;
 }
 bool RadioNet::appendEvent(qint64 memberId, const QString &kind, const QString &detail)
@@ -752,7 +753,9 @@ bool RadioNet::exportSession(const QUrl &file)
                             if (ok)
                                 ok = rows(QByteArrayLiteral("reported_qsos"),
                                           QStringLiteral("SELECT q.id,q.uuid,q.call,q.qso_datetime_on,q.band,q.mode,q.source,"
-                                                         "CASE WHEN json_valid(q.adif_extra) THEN json_extract(q.adif_extra,'$.APP_DECOLOG_RADIO_NET_CALL') END AS reported_member_call "
+                                                         "CASE WHEN json_valid(q.adif_extra) THEN json_extract(q.adif_extra,'$.APP_DECOLOG_RADIO_NET_CALL') END AS reported_member_call,"
+                                                         "CASE WHEN json_valid(q.adif_extra) AND COALESCE(json_extract(q.adif_extra,'$.APP_DECOLOG_RADIO_NET_CALL'),'')<>'' "
+                                                         "AND q.call<>json_extract(q.adif_extra,'$.APP_DECOLOG_RADIO_NET_CALL') COLLATE NOCASE THEN 1 ELSE 0 END AS participant_call_mismatch "
                                                          "FROM qso q WHERE q.deleted=0 AND "
                              "(CASE WHEN json_valid(q.adif_extra) THEN json_extract(q.adif_extra,'$.APP_DECOLOG_RADIO_NET_SESSION') END) IS NOT NULL AND "
                                                          "(CASE WHEN json_valid(q.adif_extra) THEN json_extract(q.adif_extra,'$.APP_DECOLOG_RADIO_NET_SESSION') END)="

@@ -14,6 +14,12 @@ DialogFrame {
     property string previewLogPath: ""
     property bool probeOpenExcluded: false
     property bool probeStaleExcluded: false
+    function probeSharedSerialWarning(capturePath) {
+        root.openDialog("contest"); root.set("serialEnabled", false); root.set("sharedSerial", false)
+        Qt.callLater(() => { const before = serialWarning.visible; root.set("serialEnabled", true); root.set("sharedSerial", true)
+            Qt.callLater(() => { console.warn("PROBE activation serial warning " + JSON.stringify({before:before, visible:serialWarning.visible, text:serialWarning.text, width:serialWarning.width, height:serialWarning.height, implicitHeight:serialWarning.implicitHeight}))
+                if (capturePath) serialWarning.grabToImage(result => result.saveToFile(capturePath)) }) })
+    }
 
     readonly property var act: decolog.activation
     readonly property var state: act.state
@@ -27,6 +33,7 @@ DialogFrame {
     property bool probeExclusionMode: false
     property bool probeExclusionNavigation: false
     property int previewPage: 0
+    property int potaDuplicatePage: 0
     property int excludedPage: 0
     property var excludedRows: []
     property var excludedCursors: [0]
@@ -49,6 +56,19 @@ DialogFrame {
     property string potaMessage: ""
     property var potaLookup: ({})
     property bool probeStationSplit: false
+    property bool probeRealPartitionExport: false
+    property bool probeRealPartitionPending: false
+    property bool probeDuplicatePages: false
+    property bool probeDuplicateReopen: false
+    function probePotaDuplicatePages() {
+        root.openDialog("pota"); root.probeDuplicatePages = true
+        root.act.startRunPartitionPreview("duplicate-page-fixture")
+    }
+    function probeRealPartitionStatus() {
+        root.openDialog("pota")
+        root.probeRealPartitionExport = true
+        root.act.startRunPartitionPreview("status-fixture")
+    }
     function probeStationPartition() {
         root.openDialog("pota"); root.probeStationSplit=true
         Qt.callLater(() => { const row=historyRepeater.itemAt(0); if (row) row.probeClick(); else console.warn("PROBE station split no history") })
@@ -103,6 +123,13 @@ DialogFrame {
         const c = decolog.logManualQso({call: "K1SCC", date: decolog.showDate(now.date), time: now.time, band: "20m", mode: "CW"})
         console.warn("PROBE siteProfiles first=" + first + " second=" + second + " start=" + startError + " update=" + updateError + " errors=" + a + "," + b + "," + c)
         root.act.stop()
+    }
+    function probePartitionStatus() {
+        root.openDialog("pota")
+        root.act.partitionExportFinished(false, "TEST-EXPORT-ERROR")
+        console.warn("PROBE partition error visible=" + partitionStatus.visible + " text=" + partitionStatus.text)
+        root.act.partitionExportFinished(true, "")
+        console.warn("PROBE partition success visible=" + partitionStatus.visible + " text=" + partitionStatus.text)
     }
     function probePotaCatalogue() {
         root.openDialog("pota")
@@ -238,6 +265,7 @@ DialogFrame {
                 root.partitionPreview = root.act.previewResult
                 root.previewShown = Object.keys(root.partitionPreview).length > 0
                 root.previewPage = 0
+                root.potaDuplicatePage = 0
                 root.excludedPage = 0
                 root.excludedRows = root.partitionPreview.excluded || []
                 root.excludedHasMore = !!root.partitionPreview.excludedHasMore
@@ -300,7 +328,11 @@ DialogFrame {
         }
         function onPartitionExportFinished(success, message) {
             errorText.text = success ? "" : message
-            root.partitionMessage = success ? qsTr("Partition file saved. Review it before submission.") : ""
+            root.partitionMessage = success ? qsTr("Partition file saved. Review it before submission.") : message
+            if (root.probeRealPartitionPending) {
+                root.probeRealPartitionPending = false
+                console.warn("PROBE real partition success=" + success + " visible=" + partitionStatus.visible + " text=" + partitionStatus.text)
+            }
             if (root.probeClosedMode) {
                 console.warn("PROBE closedExport success=" + success + " error=" + message)
                 root.probeClosedMode = false
@@ -324,6 +356,41 @@ DialogFrame {
         }
         function onPreviewFinished(success) {
             if (success) root.previewLogPath = String(decolog.currentLogInfo().path || "")
+            if (root.probeDuplicatePages) {
+                root.probeDuplicatePages = false
+                Qt.callLater(() => {
+                    const first=duplicateRepeater.itemAt(0)
+                    const firstId=first ? first.modelData.id : -1
+                    duplicateNext.clicked()
+                    Qt.callLater(() => {
+                        const second=duplicateRepeater.itemAt(0)
+                        console.warn("PROBE duplicate pages success=" + success + " first=" + firstId + " second=" + (second ? second.modelData.id : -1) + " page=" + root.potaDuplicatePage)
+                        duplicatePrevious.clicked()
+                        Qt.callLater(() => {
+                            const again=duplicateRepeater.itemAt(0)
+                            console.warn("PROBE duplicate back first=" + (again ? again.modelData.id : -1) + " page=" + root.potaDuplicatePage)
+                            if (again) {
+                                const edit=decolog.editQsoField(again.modelData.id,"comment","changed after preview")
+                                const opened=root.openExcludedQso(again.modelData)
+                                console.warn("PROBE duplicate stale edit=" + edit + " opened=" + opened + " warning=" + root.partitionMessage)
+                                root.probeDuplicateReopen = true
+                                root.act.startRunPartitionPreview("duplicate-page-fixture")
+                            }
+                        })
+                    })
+                })
+            }
+            if (root.probeDuplicateReopen) {
+                root.probeDuplicateReopen = false
+                Qt.callLater(() => { const row=duplicateRepeater.itemAt(0); console.warn("PROBE duplicate refreshed opened=" + (!!row && root.openExcludedQso(row.modelData))) })
+            }
+            if (root.probeRealPartitionExport) {
+                root.probeRealPartitionExport = false
+                const groups = root.partitionPreview.groups || []
+                root.probeRealPartitionPending = success && groups.length > 0
+                if (root.probeRealPartitionPending && !root.act.startPartitionExport(groups[0],root.probeLocalFileUrl(decolog.currentLogInfo().path + ".status.adi")))
+                    console.warn("PROBE real partition start failed")
+            }
             if (root.probeStationSplit) {
                 root.probeStationSplit=false
                 Qt.callLater(() => {
@@ -464,8 +531,10 @@ DialogFrame {
         defaultSuffix: "adi"
         nameFilters: [qsTr("ADIF files (*.adi)")]
         onAccepted: {
-            if (!root.act.startPartitionExport(root.exportGroup, selectedFile))
+            if (!root.act.startPartitionExport(root.exportGroup, selectedFile)) {
                 errorText.text = qsTr("Cannot start the export. Recalculate the preview and choose a different file.")
+                root.partitionMessage = errorText.text
+            }
         }
     }
 
@@ -766,9 +835,10 @@ DialogFrame {
         }
 
         Text {
+            id: serialWarning
             Layout.fillWidth: true
             visible: !!root.draft.serialEnabled && !!root.draft.sharedSerial
-            text: qsTr("Shared serials are assigned on save. A network split, restart or lost reply can duplicate numbers; uniqueness is not guaranteed.")
+            text: qsTr("Shared serials are assigned on save. Without a received grant, a local number may be used; a network split or lost reply can cause duplicates. Uniqueness is not guaranteed.")
             color: Theme.warningColor
             wrapMode: Text.WordWrap
             font.pixelSize: 11
@@ -997,6 +1067,27 @@ DialogFrame {
             GlassButton { id: exclusionPrevious; text: qsTr("Previous exclusions"); enabled: !root.act.potaPageBusy && root.excludedPage > 0; onClicked: root.requestExcludedPage(root.excludedPage - 1) }
             Text { color: Theme.textSecondary; text: qsTr("Page %1").arg(root.excludedPage + 1) }
             GlassButton { id: exclusionNext; text: qsTr("Next exclusions"); enabled: !root.act.potaPageBusy && root.excludedHasMore; onClicked: root.requestExcludedPage(root.excludedPage + 1) }
+        }
+        Note {
+            visible: root.previewShown && (root.partitionPreview.potaPossibleDuplicateTotal || 0) > 0
+            color: Theme.warningColor
+            text: qsTr("Possible POTA duplicates: %1 QSO. Account and location are not verified and other duplicates may be missed.").arg(root.partitionPreview.potaPossibleDuplicateTotal || 0)
+        }
+        Repeater {
+            id: duplicateRepeater
+            model: root.previewShown && !root.partitionPreview.error ? (root.partitionPreview.potaPossibleDuplicateRows || []).slice(root.potaDuplicatePage * 100, (root.potaDuplicatePage + 1) * 100) : []
+            RowLayout {
+                required property var modelData
+                Layout.fillWidth: true
+                Note { Layout.fillWidth: true; text: qsTr("Possible duplicate QSO #%1 · %2 · %3 · %4").arg(modelData.id).arg(modelData.call).arg(modelData.at).arg(modelData.reference) }
+                GlassButton { text: qsTr("Open QSO…"); onClicked: root.openExcludedQso(modelData) }
+            }
+        }
+        RowLayout {
+            visible: root.previewShown && (root.partitionPreview.potaPossibleDuplicateTotal || 0) > 100
+            GlassButton { id: duplicatePrevious; text: qsTr("Previous duplicates"); enabled: root.potaDuplicatePage > 0; onClicked: root.potaDuplicatePage-- }
+            Text { color: Theme.textSecondary; text: qsTr("Page %1").arg(root.potaDuplicatePage + 1) }
+            GlassButton { id: duplicateNext; text: qsTr("Next duplicates"); enabled: (root.potaDuplicatePage + 1) * 100 < (root.partitionPreview.potaPossibleDuplicateRows || []).length; onClicked: root.potaDuplicatePage++ }
         }
         Note {
             visible: root.previewShown && (root.partitionPreview.potaCorrespondentTotal || 0) > 0

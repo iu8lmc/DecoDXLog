@@ -4,6 +4,7 @@
 #include "core/LogDatabase.h"
 #include "core/Awards.h"
 #include "core/QslDownload.h"
+#include "core/Lotw.h"
 
 #include <QSignalSpy>
 #include <QSqlQuery>
@@ -12,6 +13,8 @@
 #include <QTcpSocket>
 #include <QTest>
 #include <QUrlQuery>
+#include <QTranslator>
+#include <QElapsedTimer>
 
 using namespace decolog::core;
 
@@ -115,6 +118,42 @@ class TestQslDownload : public QObject {
     Q_OBJECT
 
 private slots:
+    void realSatelliteConfirmationReceiveFrequencyOptIn()
+    {
+        const QString path=qEnvironmentVariable("DECODXLOG_QSL_SAT_ADIF");
+        if (path.isEmpty()) QSKIP("explicit satellite ADIF source required");
+        QFile source(path); QVERIFY(source.open(QIODevice::ReadOnly)); const QByteArray bytes=source.readAll(); source.close();
+        const auto records=adif::parse(bytes).records; QVERIFY(!records.isEmpty());
+        LogDatabase db; QVERIFY(db.open(":memory:")); const auto imported=db.importAdif(bytes,"fixture"); QVERIFY(imported.inserted>0);
+        int checked=0;
+        for (auto record:records) {
+            if (record.value("PROP_MODE").trimmed().toUpper()!="SAT" || record.value("SAT_NAME").trimmed().isEmpty() ||
+                record.value("LOTW_QSL_RCVD").trimmed().toUpper()!="Y") continue;
+            auto bad=record; bad.set("FREQ_RX","75");
+            QCOMPARE(db.applyConfirmation("lotw",bad).status,ConfirmationResult::Status::Invalid);
+            record.remove("FREQ_RX"); record.remove("BAND_RX");
+            const auto result=db.applyConfirmation("lotw",record);
+            QVERIFY(result.status==ConfirmationResult::Status::AlreadyConfirmed || result.status==ConfirmationResult::Status::Confirmed);
+            ++checked;
+        }
+        QVERIFY(checked>0); qInfo() << "Satellite confirmations checked" << checked;
+        QVERIFY(source.open(QIODevice::ReadOnly)); QCOMPARE(source.readAll(),bytes);
+    }
+    void benchmarkConfirmationReceiveExtraOptIn()
+    {
+        if (!qEnvironmentVariableIsSet("DECODXLOG_BENCH_QSL_EXTRAS")) QSKIP("opt-in synthetic benchmark");
+        for (const bool extras : {false,true}) {
+            LogDatabase db; QVERIFY(db.open(":memory:")); QList<AdifRecord> incoming;
+            for (int i=0;i<1000;++i) {
+                AdifRecord row{{"CALL",QStringLiteral("K%1AA").arg(i)},{"QSO_DATE","20261101"},{"TIME_ON","1200"},{"BAND","20m"},{"MODE","CW"}};
+                if (extras) row.set("APP_TEST_NOTE","synthetic");
+                QVERIFY(db.insertQso(row,"fixture",{},true,0,false).id>0); incoming.append(row);
+            }
+            QElapsedTimer timer; timer.start();
+            for (const auto& row:incoming) QCOMPARE(db.applyConfirmation("lotw",row).status,ConfirmationResult::Status::Confirmed);
+            qInfo() << "QSL synthetic benchmark extras" << extras << "confirmations" << incoming.size() << "ms" << timer.elapsed();
+        }
+    }
     void alreadyConfirmedLotwCanFillMissingState()
     {
         LogDatabase db; QVERIFY(db.open(":memory:"));
@@ -156,6 +195,29 @@ private slots:
         QCOMPARE(ids.first().toLongLong(),qint64(1)); QCOMPARE(ids.last().toLongLong(),qint64(50));
         QCOMPARE(confirmations::ambiguousCandidateSummary({}).value("candidateCount").toInt(),0);
     }
+    void ambiguousSummaryCapturesCandidateIdentity()
+    {
+        LogDatabase db; QVERIFY(db.open(":memory:"));
+        AdifRecord a{{"CALL","K1ABC"},{"QSO_DATE","20261101"},{"TIME_ON","1200"},{"BAND","13cm"},{"MODE","CW"},
+            {"PROP_MODE","SAT"},{"SAT_NAME","QO-100"},{"BAND_RX","3cm"}};
+        const auto first=db.insertQso(a,"fixture",{},true,0,false); QVERIFY(first.id>0);
+        auto b=a; b.set("TIME_ON","120100"); b.set("BAND_RX","6cm");
+        const auto second=db.insertQso(b,"fixture",{},true,0,false); QVERIFY(second.id>0);
+        a.remove("BAND_RX"); const auto match=db.applyConfirmation("lotw",a);
+        QCOMPARE(match.status,ConfirmationResult::Status::Ambiguous);
+        QVERIFY(!confirmations::ambiguousCandidateSummary(match.candidates).contains("candidateIdentities"));
+        const auto saved=confirmations::ambiguousCandidateSummary(db,match.candidates);
+        const auto restored=QJsonDocument::fromJson(QJsonDocument(QJsonObject::fromVariantMap(saved)).toJson()).object().toVariantMap();
+        const auto identities=restored.value("candidateIdentities").toMap();
+        for (const qint64 id : {first.id,second.id}) {
+            const auto meta=db.meta(id); QVERIFY(meta.has_value());
+            const auto identity=identities.value(QString::number(id)).toMap();
+            QCOMPARE(identity.value("uuid").toString(),meta->uuid);
+            QCOMPARE(identity.value("revision").toInt(),meta->revision);
+        }
+        const auto missing=confirmations::ambiguousCandidateSummary(db,{first.id,9999}).value("candidateIdentities").toMap();
+        QVERIFY(missing.contains(QString::number(first.id))); QVERIFY(!missing.contains("9999"));
+    }
     void cursorRequiresCompleteDatabaseSuccess()
     {
         QVERIFY(confirmations::mayAdvanceCursor(false,0));
@@ -174,6 +236,373 @@ private slots:
         QCOMPARE(confirmations::lotwCursorAfterSync("2026-09-01 00:00:00","2026-10-01 00:00:00",true,false,1,0,0),QString("1900-01-01"));
         QCOMPARE(confirmations::lotwCursorAfterSync("2026-09-01 00:00:00","",true,false,0,0,0),QString("2026-09-01 00:00:00"));
         QCOMPARE(confirmations::lotwCursorAfterSync("","2026-10-01 00:00:00",false,false,0,0,1),QString(""));
+    }
+
+    void qslCursorMustNotAdvanceForUnresolvedConfirmation()
+    {
+        QVERIFY(!confirmations::mayAdvanceCursor(false, 0, 1, 0));
+        QVERIFY(!confirmations::mayAdvanceCursor(false, 0, 0, 1));
+        QVERIFY(confirmations::mayAdvanceCursor(false, 0, 0, 0));
+    }
+
+    void servicePreparationPreservesSatelliteContext()
+    {
+        for (const QString& service : {QStringLiteral("lotw"),QStringLiteral("eqsl"),QStringLiteral("qrz")}) {
+            for (const bool withPropagation : {false,true}) {
+                LogDatabase db; QVERIFY(db.open(":memory:"));
+                AdifRecord ground{{"CALL","K1ABC"},{"QSO_DATE","20261101"},{"TIME_ON","1200"},{"BAND","20m"},{"MODE","CW"}};
+                const auto first=db.insertQso(ground,"fixture",{},true,0,false); QVERIFY(first.id>0);
+                auto satellite=ground; satellite.set("TIME_ON","120100"); satellite.set("PROP_MODE","SAT"); satellite.set("SAT_NAME","AO-7");
+                const auto second=db.insertQso(satellite,"fixture",{},true,0,false); QVERIFY(second.id>0);
+                auto record=ground; if (withPropagation) { record.set("PROP_MODE","SAT"); record.set("SAT_NAME","AO-7"); }
+                record.set("QSL_RCVD","Y"); record.set("QSL_SENT","Y"); record.set("APP_QRZLOG_STATUS","C");
+                QList<AdifRecord> prepared;
+                if (service==QLatin1String("lotw")) { const auto report=lotw::parseReport(QByteArray("header\n<eoh>\n")+adif::writeRecord(record).toUtf8()); QVERIFY2(report.ok,qPrintable(report.error)); prepared=report.confirmations; }
+                else if (service==QLatin1String("eqsl")) { QString error; prepared=confirmations::eqslConfirmations(adif::writeRecord(record).toUtf8(),&error); QVERIFY2(error.isEmpty(),qPrintable(error)); }
+                else prepared=confirmations::qrzConfirmations({record});
+                QCOMPARE(prepared.size(),1);
+                const auto result=db.applyConfirmation(service,prepared.first());
+                QCOMPARE(result.status,withPropagation ? ConfirmationResult::Status::Confirmed : ConfirmationResult::Status::Ambiguous);
+                if (withPropagation) QCOMPARE(result.id,second.id); else QVERIFY(db.qslStatus(first.id).isEmpty());
+                const int ambiguous=result.status==ConfirmationResult::Status::Ambiguous ? 1 : 0;
+                const int invalid=result.status==ConfirmationResult::Status::Invalid ? 1 : 0;
+                if (service==QLatin1String("lotw"))
+                    QCOMPARE(confirmations::lotwCursorAfterSync("2026-09-01 00:00:00","2026-10-01 00:00:00",false,false,0,ambiguous,invalid),
+                             withPropagation ? QString("2026-10-01 00:00:00") : QString("2026-09-01 00:00:00"));
+                else QCOMPARE(confirmations::mayAdvanceCursor(false,0,ambiguous,invalid),withPropagation);
+            }
+        }
+    }
+    void satelliteConfirmationMatchesSatelliteContact()
+    {
+        LogDatabase db; QVERIFY(db.open(":memory:"));
+        AdifRecord terrestrial{{"CALL","K1ABC"},{"QSO_DATE","20261101"},{"TIME_ON","1200"},{"BAND","20m"},{"MODE","CW"}};
+        const auto first=db.insertQso(terrestrial,"fixture",{},true,0,false); QVERIFY(first.id>0);
+        auto satellite=terrestrial; satellite.set("TIME_ON","120100"); satellite.set("PROP_MODE","SAT"); satellite.set("SAT_NAME","AO-7");
+        const auto second=db.insertQso(satellite,"fixture",{},true,0,false); QVERIFY(second.id>0);
+        auto incoming=satellite; incoming.set("TIME_ON","120000");
+        const auto result=db.applyConfirmation("lotw",incoming);
+        QCOMPARE(result.status,ConfirmationResult::Status::Confirmed); QCOMPARE(result.id,second.id);
+        QVERIFY(db.qslStatus(first.id).isEmpty());
+        incoming.set("SAT_NAME","FO-29"); const auto missing=db.applyConfirmation("lotw",incoming);
+        QCOMPARE(missing.status,ConfirmationResult::Status::NotFound); QVERIFY(missing.message.contains("satellite",Qt::CaseInsensitive));
+        incoming.remove("SAT_NAME"); QCOMPARE(db.applyConfirmation("lotw",incoming).status,ConfirmationResult::Status::Invalid);
+        QVERIFY(db.qslStatus(first.id).isEmpty());
+    }
+    void confirmationWithoutPropagationDoesNotGuessSatellite()
+    {
+        for (const bool includeSatellite : {false,true}) {
+            LogDatabase db; QVERIFY(db.open(":memory:"));
+            AdifRecord terrestrial{{"CALL","K1ABC"},{"QSO_DATE","20261101"},{"TIME_ON","1200"},{"BAND","20m"},{"MODE","CW"}};
+            const auto first=db.insertQso(terrestrial,"fixture",{},true,0,false); QVERIFY(first.id>0);
+            if (includeSatellite) { auto satellite=terrestrial; satellite.set("TIME_ON","120100"); satellite.set("PROP_MODE","SAT"); satellite.set("SAT_NAME","AO-7");
+                QVERIFY(db.insertQso(satellite,"fixture",{},true,0,false).id>0); }
+            const auto result=db.applyConfirmation("lotw",terrestrial);
+            QCOMPARE(result.status,includeSatellite ? ConfirmationResult::Status::Ambiguous : ConfirmationResult::Status::Confirmed);
+            if (includeSatellite) {
+                QCOMPARE(result.candidates.size(),2); QVERIFY(db.qslStatus(first.id).isEmpty());
+                auto explicitTerrestrial=terrestrial; explicitTerrestrial.set("PROP_MODE","TR");
+                const auto resolved=db.applyConfirmation("lotw",explicitTerrestrial);
+                QCOMPARE(resolved.status,ConfirmationResult::Status::Confirmed); QCOMPARE(resolved.id,first.id);
+            }
+        }
+    }
+    void satelliteConfirmationWithIncompleteLocalContextNeedsReview()
+    {
+        for (const int variant : {0,1,2,3}) {
+            LogDatabase db; QVERIFY(db.open(":memory:"));
+            AdifRecord contact{{"CALL","K1ABC"},{"QSO_DATE","20261101"},{"TIME_ON","1200"},{"BAND","20m"},{"MODE","CW"},{"SAT_NAME","AO-7"}};
+            if (variant!=0) contact.set("PROP_MODE","SAT");
+            if (variant==1) contact.remove("SAT_NAME");
+            if (variant==3) contact.set("PROP_MODE","TR");
+            const auto inserted=db.insertQso(contact,"fixture",{},true,0,false); QVERIFY(inserted.id>0);
+            auto incoming=contact; incoming.set("PROP_MODE","SAT"); incoming.set("SAT_NAME","AO-7");
+            const auto result=db.applyConfirmation("lotw",incoming);
+            QCOMPARE(result.status,variant==2 ? ConfirmationResult::Status::Confirmed : ConfirmationResult::Status::Ambiguous);
+            if (variant!=2) { QVERIFY(result.candidates.contains(inserted.id)); QVERIFY(db.qslStatus(inserted.id).isEmpty()); }
+        }
+    }
+    void contradictorySatelliteConfirmationNeedsReview()
+    {
+        for (const bool contradictory : {false,true}) {
+            LogDatabase db; QVERIFY(db.open(":memory:"));
+            AdifRecord contact{{"CALL","K1ABC"},{"QSO_DATE","20261101"},{"TIME_ON","1200"},{"BAND","20m"},{"MODE","CW"}};
+            const auto inserted=db.insertQso(contact,"fixture",{},true,0,false); QVERIFY(inserted.id>0);
+            auto incoming=contact; incoming.set("PROP_MODE","TR"); if (contradictory) incoming.set("SAT_NAME","AO-7");
+            const auto result=db.applyConfirmation("lotw",incoming);
+            QCOMPARE(result.status,contradictory ? ConfirmationResult::Status::Invalid : ConfirmationResult::Status::Confirmed);
+            if (contradictory) {
+                QVERIFY(db.qslStatus(inserted.id).isEmpty()); incoming.remove("PROP_MODE");
+                QCOMPARE(db.applyConfirmation("lotw",incoming).status,ConfirmationResult::Status::Invalid);
+                QVERIFY(db.qslStatus(inserted.id).isEmpty());
+            }
+        }
+    }
+    void contradictoryLocalSatelliteContextNeedsReview()
+    {
+        for (const bool conflicting : {false,true}) {
+            LogDatabase db; QVERIFY(db.open(":memory:"));
+            AdifRecord contact{{"CALL","K1ABC"},{"QSO_DATE","20261101"},{"TIME_ON","1200"},{"BAND","20m"},{"MODE","CW"},{"PROP_MODE","TR"}};
+            if (conflicting) contact.set("SAT_NAME","AO-7");
+            const auto inserted=db.insertQso(contact,"fixture",{},true,0,false); QVERIFY(inserted.id>0);
+            auto incoming=contact; incoming.remove("SAT_NAME");
+            const auto result=db.applyConfirmation("lotw",incoming);
+            QCOMPARE(result.status,conflicting ? ConfirmationResult::Status::Ambiguous : ConfirmationResult::Status::Confirmed);
+            if (conflicting) { QVERIFY(result.candidates.contains(inserted.id)); QVERIFY(db.qslStatus(inserted.id).isEmpty()); }
+        }
+    }
+    void missingModeReasonCanBeTranslated()
+    {
+        LogDatabase db; QVERIFY(db.open(":memory:"));
+        const AdifRecord incoming{{"CALL","K1ABC"},{"QSO_DATE","20261101"},{"TIME_ON","1200"},{"BAND","20m"}};
+        const auto english=db.applyConfirmation("lotw",incoming); QVERIFY(english.message.contains("mode"));
+        const char* summary="  %1 records need review because required data is missing or inconsistent";
+        const QString englishSummary=QCoreApplication::translate("decolog::app::DecoLogController",summary).arg(2);
+        QTranslator translator;
+        if (!translator.load(QCoreApplication::applicationDirPath()+QStringLiteral("/decodxlog_it.qm"))) QSKIP("Italian translation not built");
+        QVERIFY(QCoreApplication::installTranslator(&translator));
+        const auto italian=db.applyConfirmation("lotw",incoming);
+        const QString italianSummary=QCoreApplication::translate("decolog::app::DecoLogController",summary).arg(2);
+        QCoreApplication::removeTranslator(&translator);
+        QVERIFY(italian.message.contains(QStringLiteral("modo"))); QVERIFY(italian.message!=english.message);
+        QVERIFY(englishSummary.contains("missing or inconsistent")); QVERIFY(italianSummary.contains("mancanti o incoerenti"));
+    }
+    void unrecognizedFrequenciesHaveTranslatedReviewReasons()
+    {
+        LogDatabase db; QVERIFY(db.open(":memory:"));
+        AdifRecord incoming{{"CALL","K1ABC"},{"QSO_DATE","20261101"},{"TIME_ON","1200"},{"BAND","20m"},{"MODE","CW"}};
+        incoming.set("FREQ","75"); const auto englishTx=db.applyConfirmation("lotw",incoming);
+        incoming.remove("FREQ"); incoming.set("FREQ_RX","75"); const auto englishRx=db.applyConfirmation("lotw",incoming);
+        QCOMPARE(englishTx.status,ConfirmationResult::Status::Invalid); QCOMPARE(englishRx.status,ConfirmationResult::Status::Invalid);
+        QVERIFY(englishTx.message.contains("unrecognized frequency")); QVERIFY(englishRx.message.contains("unrecognized receive frequency"));
+        QTranslator translator;
+        if (!translator.load(QCoreApplication::applicationDirPath()+QStringLiteral("/decodxlog_it.qm"))) QSKIP("Italian translation not built");
+        QVERIFY(QCoreApplication::installTranslator(&translator));
+        const auto italianRx=db.applyConfirmation("lotw",incoming);
+        incoming.remove("FREQ_RX"); incoming.set("FREQ","75"); const auto italianTx=db.applyConfirmation("lotw",incoming);
+        QCoreApplication::removeTranslator(&translator);
+        QVERIFY(italianTx.message.contains(QStringLiteral("frequenza non riconosciuta")));
+        QVERIFY(italianRx.message.contains(QStringLiteral("frequenza di ricezione non riconosciuta")));
+        QVERIFY(italianTx.message!=englishTx.message); QVERIFY(italianRx.message!=englishRx.message);
+    }
+    void confirmationWithoutModeDoesNotConfirmArbitraryContact()
+    {
+        for (const QString& service : {QStringLiteral("lotw"),QStringLiteral("eqsl"),QStringLiteral("qrz")}) {
+            LogDatabase db; QVERIFY(db.open(":memory:"));
+            AdifRecord contact{{"CALL","K1ABC"},{"QSO_DATE","20261101"},{"TIME_ON","1200"},{"BAND","20m"},{"MODE","CW"}};
+            const auto inserted=db.insertQso(contact,"fixture",{},true); QVERIFY(inserted.id>0);
+            auto incoming=contact; incoming.remove("MODE");
+            QCOMPARE(db.applyConfirmation(service,incoming).status,ConfirmationResult::Status::Invalid);
+            QVERIFY(db.qslStatus(inserted.id).isEmpty());
+            incoming.set("SUBMODE","SSB"); QCOMPARE(db.applyConfirmation(service,incoming).status,ConfirmationResult::Status::Invalid);
+            incoming.remove("SUBMODE");
+            incoming.set("MODE","CW"); QCOMPARE(db.applyConfirmation(service,incoming).status,ConfirmationResult::Status::Confirmed);
+        }
+    }
+    void confirmationFrequencyMustAgreeWithBand()
+    {
+        for (const bool conflicting : {false,true}) {
+            LogDatabase db; QVERIFY(db.open(":memory:"));
+            AdifRecord contact{{"CALL","K1ABC"},{"QSO_DATE","20261101"},{"TIME_ON","1200"},{"BAND","20m"},{"MODE","CW"}};
+            const auto inserted=db.insertQso(contact,"fixture",{},true,0,false); QVERIFY(inserted.id>0);
+            auto incoming=contact; incoming.set("FREQ",conflicting ? "7.025" : "14.025");
+            const auto result=db.applyConfirmation("lotw",incoming);
+            QCOMPARE(result.status,conflicting ? ConfirmationResult::Status::Invalid : ConfirmationResult::Status::Confirmed);
+            if (conflicting) QVERIFY(db.qslStatus(inserted.id).isEmpty());
+        }
+    }
+    void confirmationUnrecognizedFrequencyRequiresReview()
+    {
+        for (const QString& frequency : {QStringLiteral("14.025"),QStringLiteral("75.000")}) {
+            LogDatabase db; QVERIFY(db.open(":memory:"));
+            AdifRecord contact{{"CALL","K1ABC"},{"QSO_DATE","20261101"},{"TIME_ON","1200"},{"BAND","20m"},{"MODE","CW"}};
+            const auto inserted=db.insertQso(contact,"fixture",{},true,0,false); QVERIFY(inserted.id>0);
+            auto incoming=contact; incoming.set("FREQ",frequency);
+            const auto result=db.applyConfirmation("lotw",incoming);
+            QCOMPARE(result.status,frequency=="14.025" ? ConfirmationResult::Status::Confirmed : ConfirmationResult::Status::Invalid);
+            if (frequency=="75.000") QVERIFY(db.qslStatus(inserted.id).isEmpty());
+        }
+    }
+    void confirmationFrequencyHandlesBandEdgesAndSatelliteReceiveBand()
+    {
+        for (const QString& frequency : {QStringLiteral("14.000"),QStringLiteral("14.350")}) {
+            LogDatabase db; QVERIFY(db.open(":memory:"));
+            AdifRecord contact{{"CALL","K1ABC"},{"QSO_DATE","20261101"},{"TIME_ON","1200"},{"BAND","20m"},{"MODE","CW"}};
+            QVERIFY(db.insertQso(contact,"fixture",{},true,0,false).id>0);
+            auto incoming=contact; incoming.set("FREQ",frequency);
+            QCOMPARE(db.applyConfirmation("lotw",incoming).status,ConfirmationResult::Status::Confirmed);
+        }
+        LogDatabase db; QVERIFY(db.open(":memory:"));
+        AdifRecord satellite{{"CALL","K1ABC"},{"QSO_DATE","20261101"},{"TIME_ON","1200"},{"BAND","13cm"},{"MODE","CW"},
+            {"PROP_MODE","SAT"},{"SAT_NAME","QO-100"},{"BAND_RX","3cm"},{"FREQ_RX","10489.5"}};
+        const auto inserted=db.insertQso(satellite,"fixture",{},true,0,false); QVERIFY(inserted.id>0);
+        auto incoming=satellite; incoming.set("FREQ","2400.2");
+        QCOMPARE(db.applyConfirmation("lotw",incoming).status,ConfirmationResult::Status::Confirmed);
+    }
+    void crossbandConfirmationUsesReceiveBand()
+    {
+        LogDatabase db; QVERIFY(db.open(":memory:"));
+        AdifRecord a{{"CALL","K1ABC"},{"QSO_DATE","20261101"},{"TIME_ON","1200"},{"BAND","13cm"},{"MODE","CW"},
+            {"PROP_MODE","SAT"},{"SAT_NAME","QO-100"},{"BAND_RX","3cm"}};
+        const auto first=db.insertQso(a,"fixture",{},true,0,false); QVERIFY(first.id>0);
+        auto b=a; b.set("TIME_ON","120100"); b.set("BAND_RX","6cm");
+        const auto second=db.insertQso(b,"fixture",{},true,0,false); QVERIFY(second.id>0);
+        auto incoming=b; incoming.set("TIME_ON","120000");
+        const auto result=db.applyConfirmation("lotw",incoming);
+        QCOMPARE(result.status,ConfirmationResult::Status::Confirmed); QCOMPARE(result.id,second.id);
+        QVERIFY(db.qslStatus(first.id).isEmpty());
+    }
+    void crossbandMissingReceiveBandRequiresReview()
+    {
+        for (const bool complete : {false,true}) {
+            LogDatabase db; QVERIFY(db.open(":memory:"));
+            AdifRecord contact{{"CALL","K1ABC"},{"QSO_DATE","20261101"},{"TIME_ON","1200"},{"BAND","13cm"},{"MODE","CW"},
+                {"PROP_MODE","SAT"},{"SAT_NAME","QO-100"}};
+            if (complete) contact.set("BAND_RX","3cm");
+            const auto inserted=db.insertQso(contact,"fixture",{},true,0,false); QVERIFY(inserted.id>0);
+            auto incoming=contact; incoming.set("BAND_RX","3cm");
+            const auto result=db.applyConfirmation("lotw",incoming);
+            QCOMPARE(result.status,complete ? ConfirmationResult::Status::Confirmed : ConfirmationResult::Status::Ambiguous);
+            if (!complete) { QVERIFY(result.candidates.contains(inserted.id)); QVERIFY(db.qslStatus(inserted.id).isEmpty()); }
+        }
+    }
+    void crossbandReceiveFrequencyRequiresCoherentData()
+    {
+        for (const int variant : {0,1,2,3,4}) {
+            LogDatabase db; QVERIFY(db.open(":memory:"));
+            AdifRecord contact{{"CALL","K1ABC"},{"QSO_DATE","20261101"},{"TIME_ON","1200"},{"BAND","13cm"},{"MODE","CW"},
+                {"PROP_MODE","SAT"},{"SAT_NAME","QO-100"},{"BAND_RX","3cm"}};
+            const auto inserted=db.insertQso(contact,"fixture",{},true,0,false); QVERIFY(inserted.id>0);
+            auto incoming=contact;
+            if (variant==0) incoming.set("FREQ_RX","10489.5");
+            if (variant==1) { incoming.remove("BAND_RX"); incoming.set("FREQ_RX","10489.5"); }
+            if (variant==2) incoming.set("FREQ_RX","2400.2");
+            if (variant==3) incoming.set("FREQ_RX","bad");
+            if (variant==4) incoming.set("FREQ_RX","75.000");
+            const auto result=db.applyConfirmation("lotw",incoming);
+            QCOMPARE(result.status,variant<2 ? ConfirmationResult::Status::Confirmed : ConfirmationResult::Status::Invalid);
+            if (variant>=2) QVERIFY(db.qslStatus(inserted.id).isEmpty());
+        }
+    }
+    void crossbandLocalReceiveFrequencyCanResolveBand()
+    {
+        for (const int variant : {0,1,2}) {
+            LogDatabase db; QVERIFY(db.open(":memory:"));
+            AdifRecord contact{{"CALL","K1ABC"},{"QSO_DATE","20261101"},{"TIME_ON","1200"},{"BAND","13cm"},{"MODE","CW"},
+                {"PROP_MODE","SAT"},{"SAT_NAME","QO-100"},{"FREQ_RX",variant==0 ? "10489.5" : variant==1 ? "2400.2" : "75.0"}};
+            if (variant) contact.set("BAND_RX","3cm");
+            const auto inserted=db.insertQso(contact,"fixture",{},true,0,false); QVERIFY(inserted.id>0);
+            auto incoming=contact; incoming.set("BAND_RX","3cm"); incoming.remove("FREQ_RX");
+            const auto result=db.applyConfirmation("lotw",incoming);
+            QCOMPARE(result.status,variant ? ConfirmationResult::Status::Ambiguous : ConfirmationResult::Status::Confirmed);
+            if (variant) { QVERIFY(result.candidates.contains(inserted.id)); QVERIFY(db.qslStatus(inserted.id).isEmpty()); }
+        }
+    }
+    void crossbandLocalReceiveFrequencyExtraRequiresReviewIfConflicting()
+    {
+        for (const int variant : {0,1,2,3,4,5,6}) {
+            LogDatabase db; QVERIFY(db.open(":memory:"));
+            AdifRecord contact{{"CALL","K1ABC"},{"QSO_DATE","20261101"},{"TIME_ON","1200"},{"BAND","13cm"},{"MODE","CW"},
+                {"PROP_MODE","SAT"},{"SAT_NAME","QO-100"},{"BAND_RX","3cm"},{"FREQ_RX","10489.5"}};
+            const auto inserted=db.insertQso(contact,"fixture",{},true,0,false); QVERIFY(inserted.id>0);
+            const QString extra=variant==0 ? "{\"FREQ_RX\":\"10489.5\"}" : variant==1 ? "{\"FREQ_RX\":\"2400.2\"}" :
+                variant==2 ? "{\"BAND_RX\":\"13cm\"}" : variant==3 ? "{\"FREQ_RX\":10489.5}" :
+                variant==4 ? "{\"FREQ_RX\":\"10489.5\",\"freq_rx\":\"10489.5\"}" : variant==5 ? "{\"FREQ_RX\":" : "[]";
+            QSqlQuery q(db.connection()); q.prepare("UPDATE qso SET adif_extra=? WHERE id=?");
+            q.addBindValue(extra); q.addBindValue(inserted.id); QVERIFY(q.exec());
+            auto incoming=contact; incoming.remove("FREQ_RX");
+            const auto result=db.applyConfirmation("lotw",incoming);
+            QCOMPARE(result.status,variant==0 ? ConfirmationResult::Status::Confirmed : variant>=5 ? ConfirmationResult::Status::Error : ConfirmationResult::Status::Ambiguous);
+            if (variant) QVERIFY(db.qslStatus(inserted.id).isEmpty());
+        }
+    }
+    void crossbandLocalConflictingReceiveDataNeedsReviewEvenIfIncomingBandMissing()
+    {
+        for (const bool conflicting : {false,true}) {
+            LogDatabase db; QVERIFY(db.open(":memory:"));
+            AdifRecord contact{{"CALL","K1ABC"},{"QSO_DATE","20261101"},{"TIME_ON","1200"},{"BAND","13cm"},{"MODE","CW"},
+                {"PROP_MODE","SAT"},{"SAT_NAME","QO-100"},{"BAND_RX","3cm"},{"FREQ_RX",conflicting ? "2400.2" : "10489.5"}};
+            const auto inserted=db.insertQso(contact,"fixture",{},true,0,false); QVERIFY(inserted.id>0);
+            auto incoming=contact; incoming.remove("BAND_RX"); incoming.remove("FREQ_RX");
+            const auto result=db.applyConfirmation("lotw",incoming);
+            QCOMPARE(result.status,conflicting ? ConfirmationResult::Status::Ambiguous : ConfirmationResult::Status::Confirmed);
+            if (conflicting) QVERIFY(db.qslStatus(inserted.id).isEmpty());
+        }
+    }
+    void crossbandMissingIncomingBandWithDifferentCandidatesRequiresReview()
+    {
+        for (const bool different : {false,true}) {
+            LogDatabase db; QVERIFY(db.open(":memory:"));
+            AdifRecord a{{"CALL","K1ABC"},{"QSO_DATE","20261101"},{"TIME_ON","1200"},{"BAND","13cm"},{"MODE","CW"},
+                {"PROP_MODE","SAT"},{"SAT_NAME","QO-100"},{"BAND_RX","3cm"}};
+            const auto first=db.insertQso(a,"fixture",{},true,0,false); QVERIFY(first.id>0);
+            auto b=a; b.set("TIME_ON","120100"); if (different) b.set("BAND_RX","6cm");
+            const auto second=db.insertQso(b,"fixture",{},true,0,false); QVERIFY(second.id>0);
+            auto incoming=a; incoming.remove("BAND_RX");
+            const auto result=db.applyConfirmation("lotw",incoming);
+            QCOMPARE(result.status,different ? ConfirmationResult::Status::Ambiguous : ConfirmationResult::Status::Confirmed);
+            if (different) { QVERIFY(result.candidates.contains(first.id)); QVERIFY(result.candidates.contains(second.id)); QVERIFY(db.qslStatus(first.id).isEmpty()); QVERIFY(db.qslStatus(second.id).isEmpty()); }
+            else QCOMPARE(result.id,first.id);
+        }
+    }
+    void crossbandMissingIncomingAndCandidateReceiveBandRequiresReview()
+    {
+        for (const bool multiple : {false,true}) {
+            LogDatabase db; QVERIFY(db.open(":memory:"));
+            AdifRecord a{{"CALL","K1ABC"},{"QSO_DATE","20261101"},{"TIME_ON","1200"},{"BAND","13cm"},{"MODE","CW"},
+                {"PROP_MODE","SAT"},{"SAT_NAME","QO-100"}};
+            const auto first=db.insertQso(a,"fixture",{},true,0,false); QVERIFY(first.id>0);
+            qint64 secondId=0;
+            if (multiple) { auto b=a; b.set("TIME_ON","120100"); b.set("BAND_RX","3cm"); secondId=db.insertQso(b,"fixture",{},true,0,false).id; QVERIFY(secondId>0); }
+            const auto result=db.applyConfirmation("lotw",a);
+            QCOMPARE(result.status,multiple ? ConfirmationResult::Status::Ambiguous : ConfirmationResult::Status::Confirmed);
+            if (multiple) { QVERIFY(result.candidates.contains(first.id)); QVERIFY(result.candidates.contains(secondId)); QVERIFY(db.qslStatus(first.id).isEmpty()); QVERIFY(db.qslStatus(secondId).isEmpty()); }
+            else QCOMPARE(result.id,first.id);
+        }
+    }
+    void malformedConfirmationFrequencyRequiresReview()
+    {
+        for (const QString& frequency : {QString(),QStringLiteral("14.025"),QStringLiteral("bad"),QStringLiteral("nan"),QStringLiteral("-1"),QStringLiteral("0")}) {
+            LogDatabase db; QVERIFY(db.open(":memory:"));
+            AdifRecord contact{{"CALL","K1ABC"},{"QSO_DATE","20261101"},{"TIME_ON","1200"},{"BAND","20m"},{"MODE","CW"}};
+            const auto inserted=db.insertQso(contact,"fixture",{},true,0,false); QVERIFY(inserted.id>0);
+            auto incoming=contact; incoming.set("FREQ",frequency);
+            const auto result=db.applyConfirmation("lotw",incoming);
+            const bool valid=frequency.isEmpty() || frequency==QLatin1String("14.025");
+            QCOMPARE(result.status,valid ? ConfirmationResult::Status::Confirmed : ConfirmationResult::Status::Invalid);
+            if (!valid) QVERIFY(db.qslStatus(inserted.id).isEmpty());
+        }
+    }
+    void unresolvedServiceConfirmationCanBeRetried()
+    {
+        const auto eqsl = confirmations::eqslConfirmations(kEqslAdif);
+        const auto qrzPage = confirmations::parseQrzFetch("RESULT=OK&COUNT=1&ADIF=" + qrzRecord(101, "K1ABC", "C"));
+        QVERIFY(qrzPage.ok);
+        const auto qrz = confirmations::qrzConfirmations(qrzPage.records);
+        QCOMPARE(eqsl.size(), 2);
+        QCOMPARE(qrz.size(), 1);
+        for (const QString& service : {QStringLiteral("eqsl"), QStringLiteral("qrz")}) {
+            LogDatabase db;
+            QVERIFY(db.open(":memory:"));
+            const AdifRecord incoming = service == QLatin1String("eqsl") ? eqsl.first() : qrz.first();
+            const QTime on = QTime::fromString(incoming.value("TIME_ON"), "HHmm");
+            QVERIFY(on.isValid());
+            AdifRecord first = incoming;
+            first.set("TIME_ON", on.addSecs(-60).toString("HHmmss"));
+            AdifRecord second = incoming;
+            second.set("TIME_ON", on.addSecs(60).toString("HHmmss"));
+            const auto one = db.insertQso(first, "fixture", {}, true, 0, false);
+            const auto two = db.insertQso(second, "fixture", {}, true, 0, false);
+            QVERIFY(one.id > 0 && two.id > 0);
+            const auto ambiguous = db.applyConfirmation(service, incoming);
+            QCOMPARE(ambiguous.status, ConfirmationResult::Status::Ambiguous);
+            QVERIFY(!confirmations::mayAdvanceCursor(false, 0, 1, 0));
+            QVERIFY(db.softDeleteQso(two.id));
+            const auto confirmed = db.applyConfirmation(service, incoming);
+            QCOMPARE(confirmed.status, ConfirmationResult::Status::Confirmed);
+            QVERIFY(confirmations::mayAdvanceCursor(false, 0, 0, 0));
+            QCOMPARE(db.applyConfirmation(service, incoming).status, ConfirmationResult::Status::AlreadyConfirmed);
+        }
     }
 
     void changedLogRejectsDownloadedConfirmations()
@@ -200,6 +629,35 @@ private slots:
             if (service=="eqsl") QVERIFY(db.record(id)->value(field).isEmpty());
             QSqlQuery q(db.connection()); q.prepare("SELECT COUNT(*) FROM qsl_status WHERE qso_id=? AND service=? AND rcvd='Y'"); q.addBindValue(id); q.addBindValue(service);
             QVERIFY(q.exec()); QVERIFY(q.next()); QCOMPARE(q.value(0).toInt(),0);
+        }
+    }
+    void downloadedAmbiguityIdentitySurvivesLogReopen()
+    {
+        for (const QString service : {QStringLiteral("eqsl"),QStringLiteral("qrz")}) {
+            QTemporaryDir dir; QVERIFY(dir.isValid()); FakeServer server;
+            server.answer=[](const FakeServer::Request& r) -> QByteArray {
+                if (r.path=="/api") return "RESULT=OK&COUNT=1&ADIF=" + qrzRecord(7,"K1ABC","C");
+                return r.path.endsWith(".adi") ? kEqslAdif : kEqslPage;
+            };
+            ConfirmationDownloader downloader; downloader.setEndpoints(server.url("/qslcard/DownloadInBox.cfm"),server.url("/api"));
+            QSignalSpy done(&downloader,&ConfirmationDownloader::finished);
+            if (service=="eqsl") downloader.downloadEqsl("fixture","fixture"); else downloader.downloadQrz("fixture");
+            QVERIFY(done.wait(5000)); const auto report=done.first().first().value<confirmations::Report>(); QVERIFY2(report.ok,qPrintable(report.error));
+            const auto incoming=report.confirmations.first(); const auto on=QTime::fromString(incoming.value("TIME_ON"),"HHmm"); QVERIFY(on.isValid());
+            const QString path=dir.filePath("temporary.sqlite"); LogDatabase db; QVERIFY(db.open(path));
+            auto first=incoming; first.set("TIME_ON",on.addSecs(-60).toString("HHmmss"));
+            auto second=incoming; second.set("TIME_ON",on.addSecs(60).toString("HHmmss"));
+            const auto a=db.insertQso(first,"fixture",{},true,0,false); const auto b=db.insertQso(second,"fixture",{},true,0,false); QVERIFY(a.id>0 && b.id>0);
+            const auto match=db.applyConfirmation(service,incoming); QCOMPARE(match.status,ConfirmationResult::Status::Ambiguous);
+            const auto summary=confirmations::ambiguousCandidateSummary(db,match.candidates);
+            const auto identity=summary.value("candidateIdentities").toMap().value(QString::number(a.id)).toMap();
+            QVERIFY(!identity.value("uuid").toString().isEmpty());
+            db.setSetting("fixture.qsl.summary",QString::fromUtf8(QJsonDocument(QJsonObject::fromVariantMap(summary)).toJson(QJsonDocument::Compact)));
+            db.close(); QVERIFY(db.open(path));
+            const auto saved=QJsonDocument::fromJson(db.setting("fixture.qsl.summary").toUtf8()).object().toVariantMap();
+            QCOMPARE(saved.value("candidateIdentities").toMap().value(QString::number(a.id)).toMap().value("uuid").toString(),db.meta(a.id)->uuid);
+            QCOMPARE(saved.value("candidateIdentities").toMap().value(QString::number(a.id)).toMap().value("revision").toInt(),db.meta(a.id)->revision);
+            QVERIFY(db.softDeleteQso(b.id)); QCOMPARE(db.applyConfirmation(service,incoming).status,ConfirmationResult::Status::Confirmed);
         }
     }
     void missingCredentialsNeverOpenConnection()
@@ -274,6 +732,11 @@ private slots:
         QCOMPARE(list.at(0).value("CALL"), QString("K1ABC"));
         QCOMPARE(list.at(0).value("QSLRDATE"), QString("20260915"));
         QCOMPARE(list.at(1).value("CALL"), QString("JA1XX"));
+        QByteArray repeated = kEqslAdif;
+        repeated.replace("<CALL:5>K1ABC", "<CALL:5>K1ABC<CALL:5>K1ABC");
+        QString error = QStringLiteral("stale");
+        QCOMPARE(confirmations::eqslConfirmations(repeated, &error).size(), 2);
+        QVERIFY(error.isEmpty());
     }
 
     void qrzPage()
@@ -290,6 +753,32 @@ private slots:
         QCOMPARE(confirmed.at(0).value("CALL"), QString("K1ABC"));
         QCOMPARE(confirmed.at(0).value("QSLRDATE"), QString("20260920"));
     }
+    void qrzRejectsConflictingRepeatedFields()
+    {
+        QByteArray record=qrzRecord(101,"K1ABC","C");
+        record.replace("&lt;call:5&gt;K1ABC","&lt;call:5&gt;K1ABC&lt;call:5&gt;K1XYZ");
+        const auto bad=confirmations::parseQrzFetch("RESULT=OK&COUNT=1&ADIF="+record);
+        QVERIFY(!bad.ok); QVERIFY(bad.records.isEmpty()); QVERIFY(bad.error.contains("CALL"));
+        record=qrzRecord(101,"K1ABC","C");
+        record.replace("&lt;call:5&gt;K1ABC","&lt;call:5&gt;K1ABC&lt;call:5&gt;K1ABC");
+        const auto good=confirmations::parseQrzFetch("RESULT=OK&COUNT=1&ADIF="+record);
+        QVERIFY2(good.ok,qPrintable(good.error)); QCOMPARE(good.records.size(),1);
+    }
+
+    void qrzRejectsTruncatedResponse()
+    {
+        const QByteArray complete = qrzRecord(101, "K1ABC", "C");
+        const auto truncated = confirmations::parseQrzFetch(
+            "RESULT=OK&COUNT=2&ADIF=" + complete + "&lt;call:5&gt;K1");
+        QVERIFY(!truncated.ok);
+        QVERIFY(truncated.records.isEmpty());
+        QVERIFY(!truncated.error.isEmpty());
+        const auto missing = confirmations::parseQrzFetch("RESULT=OK&COUNT=1");
+        QVERIFY(!missing.ok);
+        const auto valid = confirmations::parseQrzFetch("RESULT=OK&COUNT=1&ADIF=" + complete);
+        QVERIFY2(valid.ok, qPrintable(valid.error));
+        QCOMPARE(valid.records.size(), 1);
+    }
 
     void qrzEmptyAndErrors()
     {
@@ -305,6 +794,30 @@ private slots:
 
         page = confirmations::parseQrzFetch("<html>502 Bad Gateway</html>");
         QVERIFY(!page.ok);
+    }
+
+    void qrzRejectsInvalidCount()
+    {
+        for (const QByteArray count : {QByteArray("invalid"), QByteArray("-1"), QByteArray("999999999999999999999")}) {
+            const auto page = confirmations::parseQrzFetch("RESULT=OK&COUNT=" + count + "&ADIF=");
+            QVERIFY(!page.ok);
+            QVERIFY(!page.error.isEmpty());
+        }
+        const auto empty = confirmations::parseQrzFetch("RESULT=OK&COUNT=0&ADIF=");
+        QVERIFY2(empty.ok, qPrintable(empty.error));
+        QVERIFY(empty.records.isEmpty());
+    }
+
+    void qrzRejectsContradictoryHeaders()
+    {
+        for (const QByteArray body : {QByteArray("RESULT=OK&COUNT=1&COUNT=0&ADIF="),
+                                      QByteArray("RESULT=FAIL&RESULT=OK&COUNT=0&ADIF=")}) {
+            const auto page = confirmations::parseQrzFetch(body);
+            QVERIFY(!page.ok);
+            QVERIFY(!page.error.isEmpty());
+        }
+        const auto valid = confirmations::parseQrzFetch("RESULT=OK&COUNT=0&COUNT=0&ADIF=");
+        QVERIFY2(valid.ok, qPrintable(valid.error));
     }
 
     void whenToDownload()
@@ -327,6 +840,89 @@ private slots:
         // l'ultimo riuscito e' di ieri.
         QVERIFY(!confirmations::autoDownloadDue(now.addDays(-1), now.addSecs(-3600), now, 6));
         QVERIFY(confirmations::autoDownloadDue(now.addDays(-1), now.addSecs(-7 * 3600), now, 6));
+    }
+
+    void unresolvedConfirmationStatus()
+    {
+        QVERIFY(!confirmations::syncHasUnresolvedRecords(0,0,0));
+        QVERIFY(confirmations::syncHasUnresolvedRecords(1,0,0));
+        QVERIFY(confirmations::syncHasUnresolvedRecords(0,1,0));
+        QVERIFY(confirmations::syncHasUnresolvedRecords(0,0,1));
+        QVERIFY(!confirmations::mayAdvanceCursor(false,0,1,0));
+        QVERIFY(!confirmations::mayAdvanceCursor(false,0,0,1));
+        QVERIFY(!confirmations::mayAdvanceCursor(true,0,1,0));
+    }
+
+    void syncSummaryRetainsEarlierAccountProblems()
+    {
+        confirmations::SyncAccountIssues issues;
+        const QString secondResult=QStringLiteral("eQSL second: 2 new confirmations");
+        QCOMPARE(issues.appendToStatus(secondResult),secondResult);
+        issues.record(QStringLiteral("eQSL first"));
+        QCOMPARE(issues.appendToStatus(secondResult),secondResult+QStringLiteral("; accounts requiring review: eQSL first"));
+        issues.record(QStringLiteral("eQSL third"));
+        QVERIFY(issues.appendToStatus(secondResult).contains(QStringLiteral("eQSL first, eQSL third")));
+        issues.clear(); QVERIFY(issues.empty()); QCOMPARE(issues.appendToStatus(secondResult),secondResult);
+    }
+
+    void interruptedFullSyncMustRetryFullHistory()
+    {
+        const QDateTime previous(QDate(2026, 9, 28), QTime(15, 0), QTimeZone::UTC);
+        QTemporaryDir dir;
+        QVERIFY(dir.isValid());
+        const QString path = dir.filePath("log.sqlite");
+        {
+            LogDatabase db;
+            QVERIFY(db.open(path));
+            db.setSetting("eqsl.last_sync_at", previous.toString(Qt::ISODate));
+            db.setSetting("eqsl.retry_full", "1");
+        }
+        {
+            LogDatabase db;
+            QVERIFY(db.open(path));
+            const auto saved = QDateTime::fromString(db.setting("eqsl.last_sync_at"), Qt::ISODate);
+            const bool retryFull = db.setting("eqsl.retry_full") == QLatin1String("1");
+            QVERIFY(!confirmations::downloadSince(saved, retryFull).isValid());
+            db.setSetting("eqsl.retry_full", "");
+            QCOMPARE(confirmations::downloadSince(saved, false), previous.addDays(-1));
+        }
+    }
+
+    void fullRetryMarkerWriteFailureMustBeVisible()
+    {
+        LogDatabase db;
+        QVERIFY(db.open(":memory:"));
+        QSqlQuery guard(db.connection());
+        QVERIFY(guard.exec("CREATE TRIGGER reject_retry BEFORE INSERT ON app_setting "
+                           "WHEN NEW.key='eqsl.retry_full' BEGIN SELECT RAISE(FAIL,'blocked'); END"));
+        QVERIFY(!db.setSettingChecked("eqsl.retry_full", "1"));
+        QVERIFY(db.setting("eqsl.retry_full").isEmpty());
+        QVERIFY(guard.exec("DROP TRIGGER reject_retry"));
+        QVERIFY(db.setSettingChecked("eqsl.retry_full", "1"));
+        QCOMPARE(db.setting("eqsl.retry_full"), QString("1"));
+    }
+
+    void cursorAndRetryMarkerChangeTogether()
+    {
+        LogDatabase db;
+        QVERIFY(db.open(":memory:"));
+        db.setSetting("eqsl.last_sync_at", "old");
+        db.setSetting("eqsl.retry_full", "1");
+        QSqlQuery guard(db.connection());
+        QVERIFY(guard.exec("CREATE TRIGGER reject_clear BEFORE INSERT ON app_setting "
+                           "WHEN NEW.key='eqsl.retry_full' AND coalesce(NEW.value,'')='' "
+                           "BEGIN SELECT RAISE(FAIL,'blocked'); END"));
+        QVERIFY(!confirmations::saveSuccessfulSync(db, "eqsl", "new"));
+        QCOMPARE(db.setting("eqsl.last_sync_at"), QString("old"));
+        QCOMPARE(db.setting("eqsl.retry_full"), QString("1"));
+        QVERIFY(guard.exec("DROP TRIGGER reject_clear"));
+        QVERIFY(confirmations::saveSuccessfulSync(db, "eqsl", "new"));
+        QCOMPARE(db.setting("eqsl.last_sync_at"), QString("new"));
+        QVERIFY(db.setting("eqsl.retry_full").isEmpty());
+        QVERIFY(db.connection().transaction());
+        QVERIFY(confirmations::saveSuccessfulSync(db, "eqsl", "later"));
+        QVERIFY(db.connection().rollback());
+        QCOMPARE(db.setting("eqsl.last_sync_at"), QString("new"));
     }
 
     void confirmationsMarkTheLog()
@@ -474,6 +1070,72 @@ private slots:
     }
 
     // Un periodo di QSO, come per LoTW: gli estremi compresi, una data si puo' lasciare vuota.
+    void downloadEqslRejectsConflictingFields()
+    {
+        FakeServer server;
+        int conflict = 1;
+        server.answer = [&conflict](const FakeServer::Request& r) {
+            if (!r.path.endsWith(".adi"))
+                return kEqslPage;
+            QByteArray response = kEqslAdif;
+            if (conflict==1)
+                response.replace("<CALL:5>K1ABC", "<CALL:5>K1ABC<CALL:5>K1XYZ");
+            else if (conflict==2)
+                response.replace("<CALL:5>K1ABC", "<CALL:0><CALL:5>K1ABC");
+            return response;
+        };
+        ConfirmationDownloader d;
+        d.setEndpoints(server.url("/qslcard/DownloadInBox.cfm"), server.url("/api"));
+        QSignalSpy done(&d, &ConfirmationDownloader::finished);
+        d.downloadEqsl("IU8LMC", "fixture");
+        QVERIFY(done.wait(5000));
+        const auto bad = done.takeFirst().at(0).value<confirmations::Report>();
+        QVERIFY(!bad.ok);
+        QVERIFY(bad.confirmations.isEmpty());
+        QVERIFY(bad.error.contains("CALL"));
+        conflict = 2;
+        d.downloadEqsl("IU8LMC", "fixture"); QVERIFY(done.wait(5000));
+        const auto emptyConflict=done.takeFirst().at(0).value<confirmations::Report>();
+        QVERIFY(!emptyConflict.ok); QVERIFY(emptyConflict.confirmations.isEmpty()); QVERIFY(emptyConflict.error.contains("CALL"));
+        conflict = 0;
+        d.downloadEqsl("IU8LMC", "fixture");
+        QVERIFY(done.wait(5000));
+        const auto good = done.takeFirst().at(0).value<confirmations::Report>();
+        QVERIFY2(good.ok, qPrintable(good.error));
+        QCOMPARE(good.confirmations.size(), 2);
+    }
+
+    void downloadEqslRejectsTruncatedAdif()
+    {
+        FakeServer server;
+        QByteArray payload = kEqslAdif;
+        server.answer = [&payload](const FakeServer::Request& r) {
+            return r.path.endsWith(".adi") ? payload : kEqslPage;
+        };
+        ConfirmationDownloader d;
+        d.setEndpoints(server.url("/qslcard/DownloadInBox.cfm"), server.url("/api"));
+        QSignalSpy done(&d, &ConfirmationDownloader::finished);
+        payload += "<CALL:5>K1";
+        d.downloadEqsl("IU8LMC", "fixture");
+        QVERIFY(done.wait(5000));
+        const auto bad = done.takeFirst().at(0).value<confirmations::Report>();
+        QVERIFY(!bad.ok);
+        QVERIFY(bad.confirmations.isEmpty());
+        QVERIFY(!bad.error.isEmpty());
+        for (const QByteArray& suffix : {QByteArray("<CALL:bad>K1ABC<EOR>"),
+                                         QByteArray("<CALL:5>K1ABC"), QByteArray("<CALL:5")}) {
+            QString error;
+            QVERIFY(confirmations::eqslConfirmations(kEqslAdif + suffix, &error).isEmpty());
+            QVERIFY(!error.isEmpty());
+        }
+        payload = kEqslAdif;
+        d.downloadEqsl("IU8LMC", "fixture");
+        QVERIFY(done.wait(5000));
+        const auto good = done.takeFirst().at(0).value<confirmations::Report>();
+        QVERIFY2(good.ok, qPrintable(good.error));
+        QCOMPARE(good.confirmations.size(), 2);
+    }
+
     void periodFiltersTheQsoDate()
     {
         const QList<AdifRecord> all{qso("A1AA", "20m", "FT8", "", "20260831", "2359"),
@@ -536,6 +1198,37 @@ private slots:
         QVERIFY(other.at(0).at(0).value<confirmations::Report>().confirmations.isEmpty());
         // Il periodo non mette MODSINCE: si chiede per intero.
         QVERIFY(!server.requests.at(0).form.queryItemValue("OPTION", QUrl::FullyDecoded).contains("MODSINCE"));
+    }
+
+    void rangedDownloadsRetainInvalidDatesForReview()
+    {
+        const QByteArray invalidEqsl="<CALL:5>K1BAD<QSO_DATE:8>20260231<TIME_ON:4>1200<BAND:3>20M<MODE:3>FT8<EOR>\n";
+        const QByteArray outsideEqsl="<CALL:5>K1OUT<QSO_DATE:8>20261001<TIME_ON:4>1200<BAND:3>20M<MODE:3>FT8<EOR>\n";
+        QByteArray invalidQrz=qrzRecord(1002,"K1BAD","C"); invalidQrz.replace("20260910","20260231");
+        QByteArray outsideQrz=qrzRecord(1003,"K1OUT","C"); outsideQrz.replace("20260910","20261001");
+        FakeServer server;
+        server.answer=[&](const FakeServer::Request& r) {
+            if (r.path.endsWith(".adi")) return kEqslAdif+invalidEqsl+outsideEqsl;
+            if (r.path.endsWith("DownloadInBox.cfm")) return kEqslPage;
+            return QByteArray("RESULT=OK&COUNT=3&ADIF=")+qrzRecord(1001,"K1AAA","C")+invalidQrz+outsideQrz;
+        };
+        ConfirmationDownloader d; d.setEndpoints(server.url("/qslcard/DownloadInBox.cfm"),server.url("/api"));
+        const QDate from(2026,9,1), to(2026,9,30);
+        for (const QString service : {QStringLiteral("eqsl"),QStringLiteral("qrz")}) {
+            QSignalSpy done(&d,&ConfirmationDownloader::finished);
+            if (service==QLatin1String("eqsl")) d.downloadEqsl("IU8LMC","fixture",{},from,to);
+            else d.downloadQrz("fixture",{},from,to);
+            QVERIFY(done.wait(5000)); const auto report=done.first().first().value<confirmations::Report>();
+            QVERIFY2(report.ok,qPrintable(report.error));
+            QStringList calls; LogDatabase db; QVERIFY(db.open(":memory:")); bool invalidFound=false;
+            for (const auto& record : report.confirmations) {
+                calls << record.value("CALL");
+                if (record.value("CALL")==QLatin1String("K1BAD"))
+                    invalidFound=db.applyConfirmation(service,record).status==ConfirmationResult::Status::Invalid;
+            }
+            QVERIFY(calls.contains("K1BAD")); QVERIFY(!calls.contains("K1OUT")); QVERIFY(invalidFound);
+            QVERIFY(calls.contains(service==QLatin1String("eqsl") ? QStringLiteral("K1ABC") : QStringLiteral("K1AAA")));
+        }
     }
 
     void eqslNothingNewAndWrongPassword()
@@ -607,6 +1300,187 @@ private slots:
                  qPrintable(second));
         // Solo quelle con stato C: meta' della prima pagina, due della seconda.
         QCOMPARE(report.confirmations.size(), ConfirmationDownloader::kQrzPage / 2 + 2);
+    }
+
+    void qrzDownloadRejectsNonAdvancingPage()
+    {
+        FakeServer server;
+        bool badIds = true;
+        server.answer = [&badIds](const FakeServer::Request& r) {
+            const bool second = r.form.queryItemValue("OPTION").contains("AFTERLOGID:");
+            const int count = second && !badIds ? 1 : ConfirmationDownloader::kQrzPage;
+            QByteArray body = "RESULT=OK&COUNT=" + QByteArray::number(count) + "&ADIF=";
+            for (int i = 0; i < count; ++i)
+                body += qrzRecord(badIds ? 0 : (second ? 1250 : 1000 + i), "K1ABC", "C");
+            return body;
+        };
+        ConfirmationDownloader d;
+        d.setEndpoints(server.url("/qslcard/DownloadInBox.cfm"), server.url("/api"));
+        QSignalSpy done(&d, &ConfirmationDownloader::finished);
+        d.downloadQrz("fixture");
+        QVERIFY(done.wait(5000));
+        const auto bad = done.takeFirst().at(0).value<confirmations::Report>();
+        QVERIFY(!bad.ok);
+        QVERIFY(bad.confirmations.isEmpty());
+        QVERIFY(!bad.error.isEmpty());
+        badIds = false;
+        d.downloadQrz("fixture");
+        QVERIFY(done.wait(5000));
+        const auto good = done.takeFirst().at(0).value<confirmations::Report>();
+        QVERIFY2(good.ok, qPrintable(good.error));
+        QCOMPARE(good.confirmations.size(), ConfirmationDownloader::kQrzPage + 1);
+    }
+
+    void qrzDownloadRejectsTruncatedSecondPage()
+    {
+        FakeServer server;
+        bool truncate = true;
+        server.answer = [&truncate](const FakeServer::Request& r) {
+            const bool second = r.form.queryItemValue("OPTION").contains("AFTERLOGID:");
+            QByteArray body = "RESULT=OK&COUNT=" + QByteArray::number(second ? 1 : ConfirmationDownloader::kQrzPage)
+                              + "&ADIF=";
+            const int count = second ? 1 : ConfirmationDownloader::kQrzPage;
+            for (int i = 0; i < count; ++i)
+                body += qrzRecord(second ? 1250 : 1000 + i, "K1ABC", "C");
+            if (second && truncate)
+                body += "&lt;call:5&gt;K1";
+            return body;
+        };
+        ConfirmationDownloader d;
+        d.setEndpoints(server.url("/qslcard/DownloadInBox.cfm"), server.url("/api"));
+        QSignalSpy done(&d, &ConfirmationDownloader::finished);
+        d.downloadQrz("fixture");
+        QVERIFY(done.wait(5000));
+        const auto bad = done.takeFirst().at(0).value<confirmations::Report>();
+        QVERIFY(!bad.ok);
+        QVERIFY(bad.confirmations.isEmpty());
+        truncate = false;
+        d.downloadQrz("fixture");
+        QVERIFY(done.wait(5000));
+        const auto good = done.takeFirst().at(0).value<confirmations::Report>();
+        QVERIFY2(good.ok, qPrintable(good.error));
+        QCOMPARE(good.confirmations.size(), ConfirmationDownloader::kQrzPage + 1);
+    }
+
+    void qrzDownloadRejectsInvalidCountOnSecondPage()
+    {
+        FakeServer server;
+        bool invalid = true;
+        server.answer = [&invalid](const FakeServer::Request& r) {
+            const bool second = r.form.queryItemValue("OPTION").contains("AFTERLOGID:");
+            if (second && invalid)
+                return QByteArray("RESULT=OK&COUNT=invalid&ADIF=");
+            const int count = second ? 1 : ConfirmationDownloader::kQrzPage;
+            QByteArray body = "RESULT=OK&COUNT=" + QByteArray::number(count) + "&ADIF=";
+            for (int i = 0; i < count; ++i)
+                body += qrzRecord(second ? 1250 : 1000 + i, "K1ABC", "C");
+            return body;
+        };
+        ConfirmationDownloader d;
+        d.setEndpoints(server.url("/eqsl"), server.url("/api"));
+        QSignalSpy done(&d, &ConfirmationDownloader::finished);
+        d.downloadQrz("fixture");
+        QVERIFY(done.wait(5000));
+        const auto bad = done.takeFirst().at(0).value<confirmations::Report>();
+        QVERIFY(!bad.ok);
+        QVERIFY(!bad.error.isEmpty());
+        QVERIFY(bad.confirmations.isEmpty());
+        QCOMPARE(server.requests.size(), 2);
+        invalid = false;
+        d.downloadQrz("fixture");
+        QVERIFY(done.wait(5000));
+        const auto good = done.takeFirst().at(0).value<confirmations::Report>();
+        QVERIFY2(good.ok, qPrintable(good.error));
+        QCOMPARE(good.confirmations.size(), ConfirmationDownloader::kQrzPage + 1);
+        QCOMPARE(server.requests.size(), 4);
+    }
+
+    void qrzDownloadRejectsShortCompletePageWhenCountIsLarger()
+    {
+        bool bad=true; FakeServer server;
+        server.answer=[&](const FakeServer::Request& r) {
+            const bool second=r.form.queryItemValue("OPTION",QUrl::FullyDecoded).contains("AFTERLOGID:");
+            const int n=second ? 1 : ConfirmationDownloader::kQrzPage;
+            QByteArray body="RESULT=OK&COUNT="+QByteArray::number(second ? (bad ? 2 : 1) : 251)+"&ADIF=";
+            for (int i=0;i<n;++i) body+=qrzRecord((second ? 1250 : 1000)+i,"K1ABC","C");
+            return body;
+        };
+        ConfirmationDownloader d; d.setEndpoints(server.url("/eqsl"),server.url("/api"));
+        QSignalSpy first(&d,&ConfirmationDownloader::finished); d.downloadQrz("fixture"); QVERIFY(first.wait(5000));
+        const auto rejected=first.first().first().value<confirmations::Report>();
+        QVERIFY(!rejected.ok); QVERIFY(rejected.confirmations.isEmpty());
+        bad=false; QSignalSpy second(&d,&ConfirmationDownloader::finished); d.downloadQrz("fixture"); QVERIFY(second.wait(5000));
+        const auto accepted=second.first().first().value<confirmations::Report>();
+        QVERIFY2(accepted.ok,qPrintable(accepted.error)); QCOMPARE(accepted.confirmations.size(),ConfirmationDownloader::kQrzPage+1);
+    }
+
+    void qrzDownloadRejectsUnsafeIndividualLogIds()
+    {
+        int scenario=0; FakeServer server;
+        server.answer=[&](const FakeServer::Request& r) {
+            const bool second=r.form.queryItemValue("OPTION",QUrl::FullyDecoded).contains("AFTERLOGID:");
+            const int n=second ? 2 : ConfirmationDownloader::kQrzPage;
+            QByteArray body="RESULT=OK&COUNT="+QByteArray::number(second ? 2 : 252)+"&ADIF=";
+            for (int i=0;i<n;++i) {
+                qint64 id=second ? 1250+i : 1000+i;
+                if (!second && scenario==0 && i==1) id=1000;
+                if (second && scenario==2 && i==0) id=1000;
+                QByteArray record=qrzRecord(id,"K1ABC","C");
+                if (!second && scenario==1 && i==1) record.replace("&lt;app_qrzlog_logid:4&gt;1001","");
+                body+=record;
+            }
+            return body;
+        };
+        ConfirmationDownloader d; d.setEndpoints(server.url("/eqsl"),server.url("/api"));
+        for (scenario=0; scenario<4; ++scenario) {
+            QSignalSpy done(&d,&ConfirmationDownloader::finished); d.downloadQrz("fixture"); QVERIFY(done.wait(5000));
+            const auto report=done.first().first().value<confirmations::Report>();
+            if (scenario<3) { QVERIFY(!report.ok); QVERIFY(report.confirmations.isEmpty()); }
+            else { QVERIFY2(report.ok,qPrintable(report.error)); QCOMPARE(report.confirmations.size(),252); }
+        }
+    }
+
+    void qrzDownloadAllowsPaddedIdsButDetectsNumericDuplicates()
+    {
+        bool duplicate=false; FakeServer server;
+        server.answer=[&](const FakeServer::Request&) {
+            QByteArray one=qrzRecord(1000,"K1AAA","C");
+            one.replace("&lt;app_qrzlog_logid:4&gt;1000","&lt;app_qrzlog_logid:6&gt;001000");
+            return QByteArray("RESULT=OK&COUNT=2&ADIF=")+one+qrzRecord(duplicate?1000:1001,"K1BBB","C");
+        };
+        ConfirmationDownloader d; d.setEndpoints(server.url("/eqsl"),server.url("/api"));
+        QSignalSpy good(&d,&ConfirmationDownloader::finished); d.downloadQrz("fixture"); QVERIFY(good.wait(5000));
+        const auto accepted=good.first().first().value<confirmations::Report>();
+        QVERIFY2(accepted.ok,qPrintable(accepted.error)); QCOMPARE(accepted.confirmations.size(),2);
+        duplicate=true; QSignalSpy bad(&d,&ConfirmationDownloader::finished); d.downloadQrz("fixture"); QVERIFY(bad.wait(5000));
+        const auto rejected=bad.first().first().value<confirmations::Report>(); QVERIFY(!rejected.ok); QVERIFY(rejected.confirmations.isEmpty());
+    }
+
+    void qrzDownloadRejectsConflictingFields()
+    {
+        FakeServer server;
+        bool conflict = true;
+        server.answer = [&conflict](const FakeServer::Request&) {
+            QByteArray record = qrzRecord(101, "K1ABC", "C");
+            if (conflict)
+                record.replace("&lt;eor&gt;", "&lt;call:5&gt;K1XYZ&lt;eor&gt;");
+            return QByteArray("RESULT=OK&COUNT=1&ADIF=") + record;
+        };
+        ConfirmationDownloader d;
+        d.setEndpoints(server.url("/qslcard/DownloadInBox.cfm"), server.url("/api"));
+        QSignalSpy done(&d, &ConfirmationDownloader::finished);
+        d.downloadQrz("fixture");
+        QVERIFY(done.wait(5000));
+        const auto bad = done.takeFirst().at(0).value<confirmations::Report>();
+        QVERIFY(!bad.ok);
+        QVERIFY(bad.confirmations.isEmpty());
+        QVERIFY(bad.error.contains("CALL"));
+        conflict = false;
+        d.downloadQrz("fixture");
+        QVERIFY(done.wait(5000));
+        const auto good = done.takeFirst().at(0).value<confirmations::Report>();
+        QVERIFY2(good.ok, qPrintable(good.error));
+        QCOMPARE(good.confirmations.size(), 1);
     }
 
     void qrzWrongKey()

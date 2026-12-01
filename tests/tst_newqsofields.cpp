@@ -4,6 +4,7 @@
 #include <QTest>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QTemporaryDir>
 
 using namespace decolog::core;
 
@@ -93,6 +94,89 @@ private slots:
         QVERIFY(stored);
         QCOMPARE(stored->value(QStringLiteral("RDA")), QStringLiteral("MO-01"));
         QVERIFY(db.exportAdif(QList<qint64>{inserted.id}).contains("<rda:5>MO-01"));
+    }
+
+    void customFieldsSurviveEditExportAndImport()
+    {
+        LogDatabase source; QVERIFY(source.open(":memory:"));
+        const QString value=QString::fromUtf8("Antenna José <north> & south");
+        AdifRecord input{{"CALL","K1ABC"},{"QSO_DATE","20260101"},{"TIME_ON","1200"},
+                         {"BAND","20m"},{"MODE","CW"},{"APP_MY_ANTENNA",value}};
+        const auto id=source.insertQso(input,"manual",{},true).id; QVERIFY(id>0);
+        auto edited=*source.record(id); edited.set("COMMENT","Edited");
+        QCOMPARE(source.updateQso(id,edited).status,InsertResult::Status::Inserted);
+        QCOMPARE(source.record(id)->value("APP_MY_ANTENNA"),value);
+        const auto exported=source.exportAdif(QList<qint64>{id});
+        LogDatabase target; QVERIFY(target.open(":memory:"));
+        const auto imported=target.importAdif(exported); QCOMPARE(imported.inserted,1);
+        QCOMPARE(target.record(1)->value("APP_MY_ANTENNA"),value);
+        QCOMPARE(target.record(1)->value("COMMENT"),QString("Edited"));
+        edited=*source.record(id); edited.set("APP_MY_ANTENNA", "");
+        QCOMPARE(source.updateQso(id,edited).status,InsertResult::Status::Inserted);
+        QVERIFY(source.record(id)->value("APP_MY_ANTENNA").isEmpty());
+        QCOMPARE(target.record(1)->value("APP_MY_ANTENNA"),value);
+        LogDatabase cleared; QVERIFY(cleared.open(":memory:"));
+        QCOMPARE(cleared.importAdif(source.exportAdif(QList<qint64>{id})).inserted,1);
+        QVERIFY(cleared.record(1)->value("APP_MY_ANTENNA").isEmpty());
+        QCOMPARE(cleared.record(1)->value("COMMENT"),QString("Edited"));
+    }
+
+    void derivedTraceSurvivesAdifMigrationAndDetectsChange()
+    {
+        const QVariantList defs{QVariantMap{{"name","APP_A"},{"type","number"}},QVariantMap{{"name","APP_B"},{"type","number"},{"formula","{APP_A} * 2"}}};
+        const auto checked=newqso::validateCustomFields(defs); QVERIFY(checked.ok()); QVariantMap values{{"APP_A","5"}};
+        const auto computed=newqso::computeDerivedValues(checked.fields,values,QLocale::c()); QVERIFY(computed.error.isEmpty());
+        for (auto it=computed.values.cbegin();it!=computed.values.cend();++it) values.insert(it.key(),it.value());
+        values.insert("APP_DECOLOG_DERIVED_V1",newqso::makeDerivedTrace(checked.fields,values,computed.values,QLocale::c()));
+        LogDatabase source,target; QVERIFY(source.open(":memory:")); QVERIFY(target.open(":memory:"));
+        AdifRecord input{{"CALL","K1ABC"},{"QSO_DATE","20260101"},{"TIME_ON","1200"},{"BAND","20m"},{"MODE","CW"}};
+        for (auto it=values.cbegin();it!=values.cend();++it) input.set(it.key(),it.value().toString());
+        const auto id=source.insertQso(input,"fixture",{},true).id; QVERIFY(id>0);
+        QCOMPARE(target.importAdif(source.exportAdif(QList<qint64>{id})).inserted,1);
+        auto stored=target.record(1); QVERIFY(stored); QVariantMap restored;
+        for (const auto& key : {"APP_A","APP_B","APP_DECOLOG_DERIVED_V1"}) restored.insert(key,stored->value(key));
+        QCOMPARE(restored.value("APP_DECOLOG_DERIVED_V1"),values.value("APP_DECOLOG_DERIVED_V1"));
+        QCOMPARE(newqso::inspectDerivedTrace(restored).value("state").toString(),QString("matches"));
+        stored->set("APP_A","6"); QCOMPARE(target.updateQso(1,*stored).status,InsertResult::Status::Inserted);
+        restored["APP_A"]=target.record(1)->value("APP_A");
+        QCOMPARE(newqso::inspectDerivedTrace(restored).value("state").toString(),QString("stale"));
+        QCOMPARE(source.record(id)->value("APP_A"),QString("5"));
+    }
+    void importedUnsupportedDerivedTraceIsPreservedButNotRecalculated()
+    {
+        LogDatabase db; QVERIFY(db.open(":memory:"));
+        const QString unknown=QStringLiteral("{\"version\":99,\"fields\":{\"APP_B\":{\"result\":\"10\"}}}");
+        AdifRecord input{{"CALL","K1ABC"},{"QSO_DATE","20260101"},{"TIME_ON","1200"},{"BAND","20m"},{"MODE","CW"},
+                         {"APP_A","5"},{"APP_B","10"},{"APP_DECOLOG_DERIVED_V1",unknown}};
+        LogDatabase source; QVERIFY(source.open(":memory:")); const auto id=source.insertQso(input,"fixture",{},true).id; QVERIFY(id>0);
+        QCOMPARE(db.importAdif(source.exportAdif(QList<qint64>{id})).inserted,1);
+        const auto row=db.record(1); QVERIFY(row); QCOMPARE(row->value("APP_DECOLOG_DERIVED_V1"),unknown); QCOMPARE(row->value("APP_B"),QString("10"));
+        QVariantMap values{{"APP_A",row->value("APP_A")},{"APP_B",row->value("APP_B")},{"APP_DECOLOG_DERIVED_V1",row->value("APP_DECOLOG_DERIVED_V1")}};
+        QCOMPARE(newqso::inspectDerivedTrace(values).value("state").toString(),QString("unknown"));
+        QVERIFY(newqso::previewDerivedRecalculation(values).contains("error"));
+        values.remove("APP_DECOLOG_DERIVED_V1"); QCOMPARE(newqso::inspectDerivedTrace(values).value("state").toString(),QString("none"));
+        QCOMPARE(db.record(1)->value("APP_DECOLOG_DERIVED_V1"),unknown); QCOMPARE(db.record(1)->value("APP_B"),QString("10"));
+    }
+    void customFieldEditRejectsStaleRevisionAcrossConnections()
+    {
+        QTemporaryDir dir; QVERIFY(dir.isValid()); LogDatabase first, second;
+        const QString path=dir.filePath("shared.sqlite"); QVERIFY(first.open(path));
+        const auto id=first.insertQso({{"CALL","K1ABC"},{"QSO_DATE","20260101"},{"TIME_ON","1200"},
+            {"BAND","20m"},{"MODE","CW"},{"APP_MY_ANTENNA","Dipole"}},"fixture",{},true).id;
+        QVERIFY(id>0); QVERIFY(second.open(path));
+        auto stale=*first.record(id); const auto old=*first.meta(id);
+        auto fresh=*second.record(id); const auto current=*second.meta(id);
+        fresh.set("APP_MY_ANTENNA","Yagi");
+        QCOMPARE(second.updateQsoGuarded(id,fresh,-1,current.uuid,current.revision,{"APP_MY_ANTENNA"}).status,InsertResult::Status::Inserted);
+        stale.set("COMMENT","stale edit");
+        const auto rejected=first.updateQsoGuarded(id,stale,-1,old.uuid,old.revision,{"COMMENT"});
+        QVERIFY(rejected.status!=InsertResult::Status::Inserted);
+        QCOMPARE(first.record(id)->value("APP_MY_ANTENNA"),QString("Yagi"));
+        QVERIFY(first.record(id)->value("COMMENT").isEmpty());
+        fresh=*first.record(id); const auto revised=*first.meta(id); fresh.set("COMMENT","reviewed edit");
+        QCOMPARE(first.updateQsoGuarded(id,fresh,-1,revised.uuid,revised.revision,{"COMMENT"}).status,InsertResult::Status::Inserted);
+        QCOMPARE(second.record(id)->value("APP_MY_ANTENNA"),QString("Yagi"));
+        QCOMPARE(second.record(id)->value("COMMENT"),QString("reviewed edit"));
     }
     void typedDefinitionsAndValuesKeepOriginalAdifText()
     {

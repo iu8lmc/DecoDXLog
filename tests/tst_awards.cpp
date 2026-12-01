@@ -1,11 +1,14 @@
 // Award: prefissi WPX e conteggi lavorati/confermati per banda, modo e conferma.
 #include "core/Awards.h"
 #include "core/LogDatabase.h"
+#include "core/Lotw.h"
 
 #include <QElapsedTimer>
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QJsonArray>
+#include <QSqlQuery>
+#include <QSqlError>
 #include <QDir>
 #include <QFile>
 #include <QTemporaryDir>
@@ -28,6 +31,239 @@ class TestAwards : public QObject {
     }
 
 private slots:
+    void realWasRoundTripOptIn()
+    {
+        const QString path=qEnvironmentVariable("DECODXLOG_WAS_ROUNDTRIP_ADIF");
+        if (path.isEmpty()) QSKIP("explicit ADIF source required");
+        QFile source(path); QVERIFY(source.open(QIODevice::ReadOnly)); const QByteArray bytes=source.readAll(); source.close();
+        QTemporaryDir dir; QVERIFY(dir.isValid()); LogDatabase before,after;
+        QVERIFY(before.open(dir.filePath("before.sqlite"))); QVERIFY(after.open(dir.filePath("after.sqlite")));
+        const auto first=before.importAdif(bytes,"fixture",0,{},1000,{},true); QVERIFY(first.inserted>0); QCOMPARE(first.invalid,0);
+        QString error; const auto exported=before.exportAdifChecked({},true,"fixture",&error); QVERIFY2(error.isEmpty(),qPrintable(error));
+        const auto second=after.importAdif(exported,"fixture",0,{},1000,{},true); QCOMPARE(second.inserted,first.inserted); QCOMPARE(second.invalid,0);
+        const AwardCalculator calc;
+        for (const QString& band : {QString(),QStringLiteral("20m"),QStringLiteral("40m"),QStringLiteral("6m")}) {
+            AwardFilter filter; filter.band=band;
+            const auto a=find(calc.compute(before,filter),"was"), b=find(calc.compute(after,filter),"was");
+            QCOMPARE(a.worked(),b.worked()); QCOMPARE(a.confirmed(),b.confirmed());
+            QMap<QString,QPair<bool,bool>> left,right;
+            for (const auto& item:a.items) left.insert(item.key,{item.qsoCount>0,item.confirmed()});
+            for (const auto& item:b.items) right.insert(item.key,{item.qsoCount>0,item.confirmed()});
+            QCOMPARE(left,right);
+            qInfo() << "WAS band" << (band.isEmpty() ? QStringLiteral("all") : band) << "worked" << a.worked() << "confirmed" << a.confirmed();
+        }
+        QVERIFY(source.open(QIODevice::ReadOnly)); QCOMPARE(source.readAll(),bytes);
+    }
+    void realHawaiiWasStateEvidenceOptIn()
+    {
+        const QString path=qEnvironmentVariable("DECODXLOG_WAS_REAL_ADIF"); if (path.isEmpty()) QSKIP("explicit ADIF source required");
+        QFile input(path); QVERIFY(input.open(QIODevice::ReadOnly)); const QByteArray bytes=input.readAll(); input.close();
+        QTemporaryDir dir; QVERIFY(dir.isValid()); LogDatabase db; QVERIFY(db.open(dir.filePath("isolated.sqlite")));
+        const auto imported=db.importAdif(bytes,"fixture"); QCOMPARE(imported.inserted,1); QCOMPARE(imported.invalid,0);
+        const qint64 id=imported.insertedIds.first(); const auto record=db.record(id); QVERIFY(record);
+        QCOMPARE(record->value("STATE"),QString("HI")); QCOMPARE(record->value("LOTW_QSL_RCVD"),QString("Y"));
+        AwardFilter filter; filter.band="20m"; const AwardCalculator calc;
+        auto was=find(calc.compute(db,filter),"was"); QCOMPARE(was.worked(),1); QCOMPARE(was.confirmed(),1);
+        QVERIFY(db.recordEnrichment({EnrichmentEntry{id,QStringLiteral("STATE"),{},QStringLiteral("HI"),QStringLiteral("callbook"),QStringLiteral("inferred"),QStringLiteral("2026-11-13T17:03:00Z"),{},{}}}));
+        was=find(calc.compute(db,filter),"was"); QCOMPARE(was.worked(),0); QCOMPARE(was.confirmed(),0);
+        QVERIFY(db.confirmInferredState(id)); was=find(calc.compute(db,filter),"was"); QCOMPARE(was.worked(),1); QCOMPARE(was.confirmed(),1);
+        filter.confirmLotw=false; was=find(calc.compute(db,filter),"was"); QCOMPARE(was.worked(),1); QCOMPARE(was.confirmed(),0);
+        filter.confirmLotw=true;
+        auto satellite=*db.record(id); satellite.set("PROP_MODE","SAT");
+        QCOMPARE(db.updateQso(id,satellite).status,InsertResult::Status::Inserted);
+        was=find(calc.compute(db,filter),"was"); QCOMPARE(was.worked(),0); QCOMPARE(was.confirmed(),0);
+        satellite.remove("PROP_MODE"); QCOMPARE(db.updateQso(id,satellite).status,InsertResult::Status::Inserted);
+        was=find(calc.compute(db,filter),"was"); QCOMPARE(was.worked(),1); QCOMPARE(was.confirmed(),1);
+        QVERIFY(input.open(QIODevice::ReadOnly)); QCOMPARE(input.readAll(),bytes);
+    }
+    void awardStatsConnectionIsReadOnlyAndDoesNotCreateFiles()
+    {
+        QTemporaryDir dir; QVERIFY(dir.isValid()); const QString missing=dir.filePath("missing.sqlite");
+        { LogDatabase db; QVERIFY(!awards::openStatsDatabase(db,missing)); QVERIFY(!QFile::exists(missing)); }
+        const QString path=dir.filePath("log.sqlite");
+        { LogDatabase db; QVERIFY(db.open(path)); QVERIFY(db.insertQso({{"CALL","K1ABC"},{"QSO_DATE","20261001"},{"TIME_ON","1200"},{"BAND","20m"},{"MODE","CW"},{"DXCC","291"}},"fixture").id>0); }
+        { LogDatabase db; QVERIFY(awards::openStatsDatabase(db,path)); QString error;
+          QCOMPARE(find(AwardCalculator().compute(db,{},nullptr,&error),"dxcc").worked(),1); QVERIFY2(error.isEmpty(),qPrintable(error));
+          QSqlQuery q(db.connection()); QVERIFY(!q.exec("DELETE FROM qso")); }
+    }
+    void globalAwardReuseRespectsAccountScope()
+    {
+        AwardFilter filter; QVERIFY(filter.canReuseForGlobal());
+        filter.awardAccountUuid="account-A"; QVERIFY(!filter.canReuseForGlobal());
+        filter.awardAccountUuid.clear(); filter.band="20m"; QVERIFY(!filter.canReuseForGlobal());
+    }
+    void globalAwardCacheRejectsChangedConfirmationSettings()
+    {
+        AwardFilter original, changed; QVERIFY(original.hasSameGlobalSettings(changed));
+        changed.band="20m"; changed.awardAccountUuid="A"; QVERIFY(original.hasSameGlobalSettings(changed));
+        changed.confirmLotw=false; QVERIFY(!original.hasSameGlobalSettings(changed));
+        changed.confirmLotw=true; changed.credits.insert("dxcc", {"card"}); QVERIFY(!original.hasSameGlobalSettings(changed));
+        changed.credits.clear(); changed.count60m=true; QVERIFY(!original.hasSameGlobalSettings(changed));
+    }
+    void awardStatsRejectChangedLogOrigin()
+    {
+        AwardStatsOrigin a{"/tmp/log.sqlite","log-id",QByteArray("file-id"),2,4}, b=a;
+        QVERIFY(a.matches(b)); b.logVersion++; QVERIFY(!a.matches(b));
+        b=a; b.openGeneration++; QVERIFY(!a.matches(b));
+        b=a; b.identity="other"; QVERIFY(!a.matches(b));
+        b=a; b.fileIdentity="replacement"; QVERIFY(!a.matches(b));
+        b=a; b.path="/tmp/other.sqlite"; QVERIFY(!a.matches(b));
+    }
+    void benchmarkExplicitCreditsOnFileLog()
+    {
+        if (!qEnvironmentVariableIsSet("DECOLOG_BENCH_CREDIT_AWARDS")) QSKIP("Opt-in synthetic benchmark");
+        QTemporaryDir dir; QVERIFY(dir.isValid()); LogDatabase db; QVERIFY(db.open(dir.filePath("bench.sqlite")));
+        auto sql=db.connection(); QVERIFY(sql.transaction()); QSqlQuery insert(sql);
+        QVERIFY(insert.prepare("INSERT INTO qso(uuid,call,band,mode,dxcc,qso_datetime_on,source,created_at,updated_at,adif_extra) VALUES(?,?,?,?,?,?,?,?,?,?)"));
+        const QString padding(512,QLatin1Char('x'));
+        for (int i=0;i<20000;++i) {
+            insert.bindValue(0,QString("fixture-%1").arg(i)); insert.bindValue(1,QString("K1%1").arg(i)); insert.bindValue(2,"20m"); insert.bindValue(3,"CW"); insert.bindValue(4,291);
+            insert.bindValue(5,"2026-10-01T12:00:00Z"); insert.bindValue(6,"fixture"); insert.bindValue(7,"2026-10-01T12:00:00Z"); insert.bindValue(8,"2026-10-01T12:00:00Z");
+            QJsonObject extra{{"NOTE",padding}}; if (i%10==0) extra.insert("CREDIT_GRANTED","DXCC:CARD");
+            insert.bindValue(9,QString::fromUtf8(QJsonDocument(extra).toJson(QJsonDocument::Compact))); QVERIFY2(insert.exec(),qPrintable(insert.lastError().text()));
+        }
+        QVERIFY(sql.commit()); const AwardCalculator calc;
+        for (int i=0;i<3;++i) { QElapsedTimer timer; timer.start(); const auto all=calc.compute(db,{}); const auto elapsed=timer.elapsed();
+            qInfo().noquote() << "CREDIT_BENCH sample=" << i << "ms=" << elapsed << "confirmed=" << find(all,"dxcc").confirmed(); }
+    }
+    void creditListKeepsFacetsAndMediaDistinct()
+    {
+        const auto parsed=awards::parseGrantedCredits("IOTA,WAS:LOTW&CARD,DXCC:CARD,DXCC_BAND:LOTW,DXCC:LOTW"); QVERIFY(parsed);
+        QCOMPARE(parsed->value("IOTA"),QSet<QString>({QString()}));
+        QCOMPARE(parsed->value("WAS"),QSet<QString>({"LOTW","CARD"}));
+        QCOMPARE(parsed->value("DXCC"),QSet<QString>({"CARD","LOTW"})); QCOMPARE(parsed->value("DXCC_BAND"),QSet<QString>({"LOTW"}));
+        QVERIFY(!parsed->contains("DXCC_MODE"));
+        const auto lower=awards::parseGrantedCredits("dxcc:card&lotw"); QVERIFY(lower); QCOMPARE(lower->value("DXCC"),QSet<QString>({"CARD","LOTW"}));
+        for (const QString& bad : {QString("DXCC:"),QString("DXCC:CARD&"),QString("DXCC:CARD,,WAS"),QString("DXCC:QRZ"),QString("DXCC:CARD:LOTW")})
+            QVERIFY(!awards::parseGrantedCredits(bad));
+    }
+    void repeatedGrantedCreditCannotBecomeAwardEvidence()
+    {
+        LogDatabase db; QVERIFY(db.open(":memory:"));
+        const auto qso=db.insertQso({{"CALL","K1AAA"},{"QSO_DATE","20261001"},{"TIME_ON","1200"},{"BAND","20m"},{"MODE","CW"},{"DXCC","291"}},"fixture"); QVERIFY(qso.id>0);
+        QSqlQuery sql(db.connection()); QVERIFY(sql.exec("UPDATE qso SET adif_extra='{\"CREDIT_GRANTED\":\"DXCC:CARD\",\"CREDIT_GRANTED\":\"\"}'"));
+        QString error; QVERIFY(AwardCalculator().compute(db,{},nullptr,&error).isEmpty()); QVERIFY(error.contains("ambiguous",Qt::CaseInsensitive));
+        sql.prepare("UPDATE qso SET adif_extra=?"); sql.addBindValue(QStringLiteral(R"({"CREDIT_\u0047RANTED":"DXCC:CARD"})")); QVERIFY(sql.exec());
+        const auto awards=AwardCalculator().compute(db,{},nullptr,&error); QVERIFY2(error.isEmpty(),qPrintable(error)); QCOMPARE(find(awards,"dxcc").confirmed(),1);
+    }
+
+    void importedCreditListSurvivesDatabaseAndExport()
+    {
+        const QByteArray text="<CALL:5>K1ABC<QSO_DATE:8>20261001<TIME_ON:4>1200<BAND:3>20m<MODE:2>CW<DXCC:3>291<CREDIT_GRANTED:9>DXCC:CARD<EOR>";
+        const auto doc=adif::parse(text); QCOMPARE(doc.records.size(),1); QCOMPARE(doc.records.first().value("CREDIT_GRANTED"),QString("DXCC:CARD"));
+        LogDatabase db; QVERIFY(db.open(":memory:")); const auto q=db.insertQso(doc.records.first(),"import"); QVERIFY(q.id>0);
+        const auto stored=db.record(q.id); QVERIFY(stored); QCOMPARE(stored->value("CREDIT_GRANTED"),QString("DXCC:CARD"));
+        const auto exported=adif::parse(adif::writeRecord(*stored).toUtf8()); QCOMPARE(exported.records.size(),1);
+        QCOMPARE(exported.records.first().value("CREDIT_GRANTED"),QString("DXCC:CARD"));
+        const auto dxcc=find(AwardCalculator().compute(db,{}),"dxcc"); QCOMPARE(dxcc.confirmed(),1); QCOMPARE(dxcc.bandTotals({"20m"}).first().confirmed,0);
+    }
+    void explicitDxccCreditFacetsRemainIndependent()
+    {
+        LogDatabase db; QVERIFY(db.open(":memory:")); const AwardCalculator calc; AwardFilter filter;
+        const auto q=db.insertQso({{"CALL","K1AAA"},{"QSO_DATE","20261001"},{"TIME_ON","1200"},{"BAND","20m"},{"MODE","CW"},{"DXCC","291"},{"CREDIT_GRANTED","DXCC:CARD"}},"import"); QVERIFY(q.id>0);
+        auto count=[&] { return find(calc.compute(db,filter),"dxcc"); };
+        QCOMPARE(count().confirmed(),1); QCOMPARE(count().bandTotals({"20m"}).first().confirmed,0);
+        filter.band="20m"; QCOMPARE(count().confirmed(),0); filter.band.clear();
+        QSqlQuery edit(db.connection()); edit.prepare("UPDATE qso SET adif_extra=json_set(adif_extra,'$.CREDIT_GRANTED',?) WHERE id=?");
+        auto setCredit=[&](const QString& value) { edit.bindValue(0,value); edit.bindValue(1,q.id); return edit.exec(); };
+        QVERIFY(setCredit("DXCC_BAND:LOTW")); QCOMPARE(count().confirmed(),0); QCOMPARE(count().bandTotals({"20m"}).first().confirmed,1);
+        filter.band="20m"; QCOMPARE(count().confirmed(),1); filter.band.clear();
+        QVERIFY(setCredit("DXCC_MODE:CARD")); QCOMPARE(count().confirmed(),0); filter.modeGroup="CW"; QCOMPARE(count().confirmed(),1);
+        filter.band="20m"; QCOMPARE(count().confirmed(),0); filter.band.clear(); filter.modeGroup.clear();
+        QVERIFY(setCredit("DXCC:CARD,DXCC_BAND:LOTW,DXCC_MODE:CARD")); QCOMPARE(count().confirmed(),1);
+        filter.band="20m"; filter.modeGroup="CW"; QCOMPARE(count().confirmed(),0); filter.band.clear(); filter.modeGroup.clear();
+        QVERIFY(setCredit("DXCC:CARD,DXCC_BAND:CARD,DXCC_MODE:CARD")); QCOMPARE(count().confirmed(),1); QCOMPARE(count().bandTotals({"20m"}).first().confirmed,1);
+        filter.confirmCard=false; QCOMPARE(count().confirmed(),0);
+    }
+    void explicitWazCreditFacetsRemainIndependent()
+    {
+        LogDatabase db; QVERIFY(db.open(":memory:")); const AwardCalculator calc; AwardFilter filter; filter.confirmEqsl=true;
+        const auto q=db.insertQso({{"CALL","K1AAA"},{"QSO_DATE","20261001"},{"TIME_ON","1200"},{"BAND","20m"},{"MODE","CW"},{"DXCC","291"},{"CQZ","5"},{"CREDIT_GRANTED","CQWAZ_MIXED:EQSL"}},"import"); QVERIFY(q.id>0);
+        auto count=[&] { return find(calc.compute(db,filter),"waz"); };
+        QCOMPARE(count().confirmed(),1); QCOMPARE(count().bandTotals({"20m"}).first().confirmed,0);
+        filter.band="20m"; QCOMPARE(count().confirmed(),0); filter.band.clear();
+        QSqlQuery edit(db.connection()); edit.prepare("UPDATE qso SET adif_extra=json_set(adif_extra,'$.CREDIT_GRANTED',?) WHERE id=?");
+        auto setCredit=[&](const QString& value) { edit.bindValue(0,value); edit.bindValue(1,q.id); return edit.exec(); };
+        QVERIFY(setCredit("CQWAZ_BAND:EQSL")); QCOMPARE(count().confirmed(),0); QCOMPARE(count().bandTotals({"20m"}).first().confirmed,1);
+        filter.band="20m"; QCOMPARE(count().confirmed(),1); filter.band.clear();
+        QVERIFY(setCredit("CQWAZ_MODE:EQSL")); filter.modeGroup="CW"; QCOMPARE(count().confirmed(),1); filter.modeGroup.clear();
+        QVERIFY(setCredit("CQWAZ:EQSL,CQWAZ_BAND:EQSL,CQWAZ_MODE:EQSL")); QCOMPARE(count().confirmed(),1);
+        filter.band="20m"; filter.modeGroup="CW"; QCOMPARE(count().confirmed(),1); filter.confirmEqsl=false; QCOMPARE(count().confirmed(),0);
+        QCOMPARE(find(calc.compute(db,filter),"dxcc").confirmed(),0);
+    }
+    void explicitWasCreditFacetsRemainIndependent()
+    {
+        LogDatabase db; QVERIFY(db.open(":memory:")); const AwardCalculator calc; AwardFilter filter;
+        const auto q=db.insertQso({{"CALL","AH6U"},{"QSO_DATE","20261001"},{"TIME_ON","1200"},{"BAND","20m"},{"MODE","CW"},{"DXCC","110"},{"STATE","HI"},{"CREDIT_GRANTED","WAS:LOTW"}},"import"); QVERIFY(q.id>0);
+        auto count=[&] { return find(calc.compute(db,filter),"was"); };
+        QCOMPARE(count().confirmed(),1); QCOMPARE(count().bandTotals({"20m"}).first().confirmed,0);
+        filter.band="20m"; QCOMPARE(count().confirmed(),0); filter.band.clear();
+        QSqlQuery edit(db.connection()); edit.prepare("UPDATE qso SET adif_extra=json_set(adif_extra,'$.CREDIT_GRANTED',?) WHERE id=?");
+        auto setCredit=[&](const QString& value) { edit.bindValue(0,value); edit.bindValue(1,q.id); return edit.exec(); };
+        QVERIFY(setCredit("WAS_BAND:LOTW")); QCOMPARE(count().confirmed(),0); QCOMPARE(count().bandTotals({"20m"}).first().confirmed,1);
+        filter.band="20m"; QCOMPARE(count().confirmed(),1); filter.band.clear();
+        QVERIFY(setCredit("WAS_MODE:LOTW")); filter.modeGroup="CW"; QCOMPARE(count().confirmed(),1); filter.modeGroup.clear();
+        QVERIFY(setCredit("WAS:LOTW,WAS_BAND:LOTW,WAS_MODE:LOTW")); QCOMPARE(count().confirmed(),1);
+        filter.band="20m"; filter.modeGroup="CW"; QCOMPARE(count().confirmed(),1); filter.confirmLotw=false; QCOMPARE(count().confirmed(),0);
+        QCOMPARE(find(calc.compute(db,filter),"dxcc").confirmed(),0);
+    }
+    void explicitWasCreditDoesNotVerifyInferredState()
+    {
+        LogDatabase db; QVERIFY(db.open(":memory:")); const AwardCalculator calc; AwardFilter filter; filter.band="20m";
+        const auto q=db.insertQso({{"CALL","AH6U"},{"QSO_DATE","20261113"},{"TIME_ON","170215"},{"BAND","20m"},{"MODE","FT8"},{"DXCC","110"},{"STATE","HI"},{"CREDIT_GRANTED","WAS:LOTW,WAS_BAND:LOTW"}},"import"); QVERIFY(q.id>0);
+        QVERIFY(db.recordEnrichment({EnrichmentEntry{q.id,QStringLiteral("STATE"),{},QStringLiteral("HI"),QStringLiteral("callbook"),QStringLiteral("inferred"),QStringLiteral("2026-11-13T17:03:00Z"),{},{}}}));
+        auto was=find(calc.compute(db,filter),"was"); QCOMPARE(was.worked(),0); QCOMPARE(was.confirmed(),0);
+        QVERIFY(db.confirmInferredState(q.id)); was=find(calc.compute(db,filter),"was"); QCOMPARE(was.worked(),1); QCOMPARE(was.confirmed(),1);
+    }
+    void explicitWacCreditsKeepMixedAndBandSeparate()
+    {
+        LogDatabase db; QVERIFY(db.open(":memory:")); const AwardCalculator calc; AwardFilter filter;
+        const auto q=db.insertQso({{"CALL","K1AAA"},{"QSO_DATE","20261001"},{"TIME_ON","1200"},{"BAND","20m"},{"MODE","CW"},{"DXCC","291"},{"CONT","NA"},{"CREDIT_GRANTED","WAC:LOTW"}},"import"); QVERIFY(q.id>0);
+        auto count=[&] { return find(calc.compute(db,filter),"wac"); };
+        QCOMPARE(count().confirmed(),1); QCOMPARE(count().bandTotals({"20m"}).first().confirmed,0);
+        filter.band="20m"; QCOMPARE(count().confirmed(),0); filter.band.clear(); filter.modeGroup="CW"; QCOMPARE(count().confirmed(),0); filter.modeGroup.clear();
+        QSqlQuery edit(db.connection()); edit.prepare("UPDATE qso SET adif_extra=json_set(adif_extra,'$.CREDIT_GRANTED',?) WHERE id=?");
+        edit.addBindValue("WAC_BAND:LOTW"); edit.addBindValue(q.id); QVERIFY(edit.exec());
+        QCOMPARE(count().confirmed(),0); QCOMPARE(count().bandTotals({"20m"}).first().confirmed,1);
+        filter.band="20m"; QCOMPARE(count().confirmed(),1); filter.modeGroup="CW"; QCOMPARE(count().confirmed(),0);
+        filter.modeGroup.clear(); filter.confirmLotw=false; QCOMPARE(count().confirmed(),0);
+        QCOMPARE(find(calc.compute(db,filter),"dxcc").confirmed(),0);
+    }
+    void explicitWpxCreditFacetsRemainIndependent()
+    {
+        LogDatabase db; QVERIFY(db.open(":memory:")); const AwardCalculator calc; AwardFilter filter;
+        const auto q=db.insertQso({{"CALL","K1AAA"},{"QSO_DATE","20261001"},{"TIME_ON","1200"},{"BAND","20m"},{"MODE","CW"},{"DXCC","291"},{"CREDIT_GRANTED","CQWPX:LOTW"}},"import"); QVERIFY(q.id>0);
+        auto count=[&] { return find(calc.compute(db,filter),"wpx"); };
+        QCOMPARE(count().confirmed(),1); QCOMPARE(count().bandTotals({"20m"}).first().confirmed,0);
+        filter.band="20m"; QCOMPARE(count().confirmed(),0); filter.band.clear();
+        QSqlQuery edit(db.connection()); edit.prepare("UPDATE qso SET adif_extra=json_set(adif_extra,'$.CREDIT_GRANTED',?) WHERE id=?");
+        auto setCredit=[&](const QString& value) { edit.bindValue(0,value); edit.bindValue(1,q.id); return edit.exec(); };
+        QVERIFY(setCredit("CQWPX_BAND:LOTW")); QCOMPARE(count().confirmed(),0); QCOMPARE(count().bandTotals({"20m"}).first().confirmed,1);
+        filter.band="20m"; QCOMPARE(count().confirmed(),1); filter.band.clear();
+        QVERIFY(setCredit("CQWPX_MODE:LOTW")); filter.modeGroup="CW"; QCOMPARE(count().confirmed(),1); filter.modeGroup.clear();
+        QVERIFY(setCredit("CQWPX:LOTW,CQWPX_BAND:LOTW,CQWPX_MODE:LOTW")); QCOMPARE(count().confirmed(),1);
+        filter.band="20m"; filter.modeGroup="CW"; QCOMPARE(count().confirmed(),1); filter.confirmLotw=false; QCOMPARE(count().confirmed(),0);
+        QCOMPARE(find(calc.compute(db,filter),"dxcc").confirmed(),0);
+    }
+    void importedVerifiedStatusesCreditDxccOnly()
+    {
+        LogDatabase db; QVERIFY(db.open(":memory:"));
+        const auto card=db.insertQso({{"CALL","K1AAA"},{"QSO_DATE","20261001"},{"TIME_ON","1200"},{"BAND","20m"},{"MODE","CW"},{"DXCC","291"},{"STATE","NY"},{"QSL_RCVD","V"}},"import");
+        const auto lotw=db.insertQso({{"CALL","AH6U"},{"QSO_DATE","20261001"},{"TIME_ON","1201"},{"BAND","20m"},{"MODE","CW"},{"DXCC","110"},{"STATE","HI"},{"LOTW_QSL_RCVD","V"}},"import");
+        QVERIFY(card.id>0 && lotw.id>0); const AwardCalculator calc; AwardFilter filter;
+        auto all=calc.compute(db,filter); QCOMPARE(find(all,"dxcc").confirmed(),2); QCOMPARE(find(all,"was").confirmed(),0);
+        filter.confirmCard=false; all=calc.compute(db,filter); QCOMPARE(find(all,"dxcc").confirmed(),1);
+        filter.confirmLotw=false; all=calc.compute(db,filter); QCOMPARE(find(all,"dxcc").confirmed(),0);
+        filter.confirmCard=true; all=calc.compute(db,filter); QCOMPARE(find(all,"dxcc").confirmed(),1);
+    }
+    void importedVerifiedEqslCreditsWazOnly()
+    {
+        LogDatabase db; QVERIFY(db.open(":memory:"));
+        const auto q=db.insertQso({{"CALL","K1AAA"},{"QSO_DATE","20261001"},{"TIME_ON","1200"},{"BAND","20m"},{"MODE","CW"},{"DXCC","291"},{"CQZ","5"},{"STATE","NY"},{"EQSL_QSL_RCVD","V"}},"import");
+        QVERIFY(q.id>0); const AwardCalculator calc; AwardFilter filter; filter.confirmEqsl=true;
+        auto all=calc.compute(db,filter); QCOMPARE(find(all,"waz").confirmed(),1); QCOMPARE(find(all,"dxcc").confirmed(),0); QCOMPARE(find(all,"was").confirmed(),0);
+        filter.confirmEqsl=false; all=calc.compute(db,filter); QCOMPARE(find(all,"waz").confirmed(),0);
+    }
     void wazUsesExplicitZoneForSameDxcc()
     {
         LogDatabase db;
@@ -98,8 +334,11 @@ private slots:
         QTest::newRow("uk") << "2E0ABC" << "2E0";
         QTest::newRow("two digits") << "S57AB" << "S57";
         QTest::newRow("italy portable") << "IU8LMC/P" << "IU8";
+        QTest::newRow("license class E") << "N8BJQ/E" << "N8";
         QTest::newRow("prefix first") << "EA8/OH2XX" << "EA8";
         QTest::newRow("prefix last") << "N8BJQ/KH6" << "KH6";
+        QTest::newRow("long portable prefix first") << "LY1000/N8BJQ" << "LY1000";
+        QTest::newRow("long portable prefix last") << "N8BJQ/LY1000" << "LY1000";
         QTest::newRow("no digit") << "LX/DL1ABC" << "LX0";
         QTest::newRow("area change") << "W1AW/4" << "W4";
         QTest::newRow("lowercase") << "ja1zzz" << "JA1";
@@ -368,6 +607,15 @@ private slots:
         QCOMPARE(db.qsoCount(), 1);
     }
 
+    void explicitSatelliteDxccCreditIsScoped()
+    {
+        LogDatabase db; QVERIFY(db.open(":memory:"));
+        const auto q=db.insertQso({{"CALL","C50A"},{"QSO_DATE","20261113"},{"TIME_ON","1200"},{"BAND","13cm"},{"MODE","FT8"},{"DXCC","422"},{"PROP_MODE","SAT"},{"SAT_NAME","QO-100"},{"CREDIT_GRANTED","DXCC_SATELLITE:LOTW"}},"import"); QVERIFY(q.id>0);
+        AwardFilter f; auto all=AwardCalculator().compute(db,f); QCOMPARE(find(all,"dxcc_sat").confirmed(),1);
+        QCOMPARE(find(all,"dxcc_sat").bandTotals({"13cm"}).first().confirmed,0); QCOMPARE(find(all,"dxcc").confirmed(),0);
+        f.band="13cm"; QCOMPARE(find(AwardCalculator().compute(db,f),"dxcc_sat").confirmed(),0);
+        f.band.clear(); f.confirmLotw=false; QCOMPARE(find(AwardCalculator().compute(db,f),"dxcc_sat").confirmed(),0);
+    }
     void satelliteDxccSeparatesConfirmedAndTerrestrial()
     {
         LogDatabase db; QVERIFY(db.open(":memory:"));
@@ -416,14 +664,31 @@ private slots:
     {
         const QString path = qEnvironmentVariable("DECODXLOG_TEST_SAT_ADIF");
         if (path.isEmpty()) QSKIP("set DECODXLOG_TEST_SAT_ADIF to an isolated ADIF fixture");
-        QFile file(path); QVERIFY(file.open(QIODevice::ReadOnly));
+        QFile file(path); QVERIFY(file.open(QIODevice::ReadOnly)); const QByteArray source=file.readAll(); file.close();
         LogDatabase db; QVERIFY(db.open(":memory:"));
-        const auto imported = db.importAdif(file.readAll());
+        const auto imported = db.importAdif(source);
         QCOMPARE(imported.inserted, 15);
         const auto results = AwardCalculator().compute(db, AwardFilter{});
         QCOMPARE(find(results, "dxcc").worked(), 0);
         QCOMPARE(find(results, "dxcc_sat").worked(), 12);
         QCOMPARE(find(results, "dxcc_sat").confirmed(), 4);
+        AwardFilter noLotw; noLotw.confirmLotw=false;
+        const auto disabled=AwardCalculator().compute(db,noLotw);
+        QCOMPARE(find(disabled,"dxcc_sat").worked(),12); QCOMPARE(find(disabled,"dxcc_sat").confirmed(),0);
+        const auto restored=AwardCalculator().compute(db,AwardFilter{});
+        QCOMPARE(find(restored,"dxcc_sat").confirmed(),4);
+        QString error; const auto exported=db.exportAdifChecked({},true,"fixture",&error); QVERIFY2(error.isEmpty(),qPrintable(error));
+        LogDatabase reimported; QVERIFY(reimported.open(":memory:")); QCOMPARE(reimported.importAdif(exported).inserted,15);
+        const auto after=AwardCalculator().compute(reimported,AwardFilter{});
+        for (const QString& award : {QStringLiteral("dxcc"),QStringLiteral("dxcc_sat")}) {
+            const auto before=find(results,award), roundtrip=find(after,award);
+            QCOMPARE(before.worked(),roundtrip.worked()); QCOMPARE(before.confirmed(),roundtrip.confirmed());
+            QMap<QString,QPair<bool,bool>> left,right;
+            for (const auto& item:before.items) left.insert(item.key,{item.qsoCount>0,item.confirmed()});
+            for (const auto& item:roundtrip.items) right.insert(item.key,{item.qsoCount>0,item.confirmed()});
+            QCOMPARE(left,right);
+        }
+        QVERIFY(file.open(QIODevice::ReadOnly)); QCOMPARE(file.readAll(),source);
     }
 
     void filterByProfileAndTag()
@@ -627,10 +892,65 @@ private slots:
         QCOMPARE(awards::japanPrefecture(QStringLiteral("12 Chiba")), QStringLiteral("12"));
         QCOMPARE(awards::japanPrefecture(QStringLiteral("01")), QStringLiteral("01"));
         QCOMPARE(awards::japanPrefecture(QStringLiteral("7")), QStringLiteral("07"));
+        QCOMPARE(awards::japanPrefecture(QStringLiteral("11 Kanagawa")), QStringLiteral("11"));
+        QCOMPARE(awards::japanPrefecture(QStringLiteral("Kanagawa-ken (11)")), QStringLiteral("11"));
+        QCOMPARE(awards::japanPrefecture(QStringLiteral("Kanagawa (11)")), QStringLiteral("11"));
+        QCOMPARE(awards::japanPrefecture(QStringLiteral("Kanagawa")), QStringLiteral("11"));
+        QCOMPARE(awards::japanPrefecture(QStringLiteral("kanagawa-ken")), QStringLiteral("11"));
+        QVERIFY(awards::japanPrefecture(QStringLiteral("Kanagawa 11 extra")).isEmpty());
+        QVERIFY(awards::japanPrefecture(QStringLiteral("Tokyo (11)")).isEmpty());
+        QVERIFY(awards::japanPrefecture(QStringLiteral("7K2COL")).isEmpty());
+        QVERIFY(awards::japanPrefecture(QStringLiteral("11 Tokyo")).isEmpty());
+        QVERIFY(awards::japanPrefecture(QStringLiteral("prefix11")).isEmpty());
         // Fuori dai 47 non e' una prefettura.
         QVERIFY(awards::japanPrefecture(QStringLiteral("48")).isEmpty());
         QVERIFY(awards::japanPrefecture(QStringLiteral("SN")).isEmpty());
         QVERIFY(awards::japanPrefecture(QString()).isEmpty());
+    }
+    void wajaDoesNotTreatCallsignOrConflictingNameAsPrefecture()
+    {
+        LogDatabase db; QVERIFY(db.open(":memory:"));
+        const auto inserted=db.insertQso({{"CALL","7K2COL"},{"QSO_DATE","20260722"},{"TIME_ON","0929"},{"BAND","6m"},
+            {"MODE","FT8"},{"DXCC","339"},{"STATE","7K2COL"},{"LOTW_QSL_RCVD","Y"}},"fixture"); QVERIFY(inserted.id>0);
+        const AwardCalculator calc; auto count=[&] { return find(calc.compute(db,{}),"waja"); };
+        QCOMPARE(count().worked(),0); QCOMPARE(count().confirmed(),0);
+        auto record=*db.record(inserted.id); record.set("STATE","11 Tokyo"); QVERIFY(db.updateQso(inserted.id,record).status==InsertResult::Status::Inserted);
+        QCOMPARE(count().worked(),0); QCOMPARE(count().confirmed(),0);
+        record.set("STATE","11"); QVERIFY(db.updateQso(inserted.id,record).status==InsertResult::Status::Inserted);
+        QCOMPARE(count().worked(),1); QCOMPARE(count().confirmed(),1);
+        record.set("STATE","Kanagawa-ken (11)"); QVERIFY(db.updateQso(inserted.id,record).status==InsertResult::Status::Inserted);
+        QCOMPARE(count().worked(),1); QCOMPARE(count().confirmed(),1);
+        record.set("STATE","Kanagawa"); QVERIFY(db.updateQso(inserted.id,record).status==InsertResult::Status::Inserted);
+        QCOMPARE(count().worked(),1); QCOMPARE(count().confirmed(),1);
+        record.set("STATE","Tokyo (11)"); QVERIFY(db.updateQso(inserted.id,record).status==InsertResult::Status::Inserted);
+        QCOMPARE(count().worked(),0); QCOMPARE(count().confirmed(),0);
+    }
+    void wajaUsesPrefectureFromMatchedLotwConfirmation()
+    {
+        LogDatabase db; QVERIFY(db.open(":memory:"));
+        auto make=[](const char* call) { return AdifRecord{{"CALL",call},{"QSO_DATE","20260722"},{"TIME_ON","092900"},
+            {"BAND","6m"},{"MODE","FT8"},{"DXCC","339"}}; };
+        const auto first=db.insertQso(make("7K2COL"),"fixture"); const auto second=db.insertQso(make("JA1ZZZ"),"fixture");
+        QVERIFY(first.id>0 && second.id>0);
+        const auto reportRecord=[](AdifRecord qso) {
+            qso.set("QSL_RCVD","Y"); AdifDocument doc; doc.header.set("APP_LOTW_NUMREC","1"); doc.records.append(qso);
+            const auto report=lotw::parseReport(adif::writeDocument(doc)); return report.ok && report.confirmations.size()==1 ? report.confirmations.first() : AdifRecord();
+        };
+        auto confirmed=make("7K2COL"); confirmed.set("STATE","11");
+        QCOMPARE(db.applyConfirmation("lotw",reportRecord(confirmed)).status,ConfirmationResult::Status::Confirmed);
+        auto incomplete=make("JA1ZZZ"); QCOMPARE(db.applyConfirmation("lotw",reportRecord(incomplete)).status,ConfirmationResult::Status::Confirmed);
+        const AwardCalculator calc; auto result=find(calc.compute(db,{}),"waja");
+        QCOMPARE(result.worked(),1); QCOMPARE(result.confirmed(),1);
+        QVERIFY(db.record(second.id)->value("STATE").isEmpty());
+        incomplete.set("STATE","12"); const auto enriched=db.applyConfirmation("lotw",reportRecord(incomplete));
+        QCOMPARE(enriched.status,ConfirmationResult::Status::AlreadyConfirmed); QVERIFY(enriched.detailsUpdated);
+        result=find(calc.compute(db,{}),"waja"); QCOMPARE(result.worked(),2); QCOMPARE(result.confirmed(),2);
+        QCOMPARE(db.applyConfirmation("lotw",reportRecord(incomplete)).status,ConfirmationResult::Status::AlreadyConfirmed);
+        QCOMPARE(find(calc.compute(db,{}),"waja").confirmed(),2);
+        const auto third=db.insertQso(make("JA1YYY"),"fixture"); QVERIFY(third.id>0);
+        auto named=make("JA1YYY"); named.set("STATE","Saitama");
+        QCOMPARE(db.applyConfirmation("lotw",reportRecord(named)).status,ConfirmationResult::Status::Confirmed);
+        QCOMPARE(find(calc.compute(db,{}),"waja").confirmed(),3);
     }
 
     void theDistrictIsTheDigitOfTheCallsign()
@@ -747,6 +1067,22 @@ private slots:
         QCOMPARE(totals.at(1).worked, 1);
     }
 
+    void explicitWaipCreditFacetsRemainIndependent()
+    {
+        LogDatabase db; QVERIFY(db.open(":memory:")); const AwardCalculator calc; AwardFilter filter;
+        const auto q=db.insertQso({{"CALL","IT9AAA"},{"QSO_DATE","20261001"},{"TIME_ON","1200"},{"BAND","20m"},{"MODE","CW"},{"DXCC","248"},{"STATE","PA"},{"CREDIT_GRANTED","WAIP:CARD"}},"import"); QVERIFY(q.id>0);
+        auto count=[&] { return find(calc.compute(db,filter),"waip"); };
+        QCOMPARE(count().confirmed(),1); QCOMPARE(count().bandTotals({"20m"}).first().confirmed,0);
+        filter.band="20m"; QCOMPARE(count().confirmed(),0); filter.band.clear();
+        QSqlQuery edit(db.connection()); edit.prepare("UPDATE qso SET adif_extra=json_set(adif_extra,'$.CREDIT_GRANTED',?) WHERE id=?");
+        auto setCredit=[&](const QString& value) { edit.bindValue(0,value); edit.bindValue(1,q.id); return edit.exec(); };
+        QVERIFY(setCredit("WAIP_BAND:CARD")); QCOMPARE(count().confirmed(),0); QCOMPARE(count().bandTotals({"20m"}).first().confirmed,1);
+        filter.band="20m"; QCOMPARE(count().confirmed(),1); filter.band.clear();
+        QVERIFY(setCredit("WAIP_MODE:CARD")); filter.modeGroup="CW"; QCOMPARE(count().confirmed(),1); filter.modeGroup.clear();
+        QVERIFY(setCredit("WAIP:CARD,WAIP_BAND:CARD,WAIP_MODE:CARD")); QCOMPARE(count().confirmed(),1);
+        filter.band="20m"; filter.modeGroup="CW"; QCOMPARE(count().confirmed(),1); filter.confirmCard=false; QCOMPARE(count().confirmed(),0);
+        QCOMPARE(find(calc.compute(db,filter),"wair").confirmed(),0);
+    }
     void italianProvincesAreCountedForWaip()
     {
         LogDatabase db;

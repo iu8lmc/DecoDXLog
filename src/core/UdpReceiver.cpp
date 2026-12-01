@@ -239,6 +239,10 @@ void UdpReceiver::handleDatagram(const QByteArray& data, const QHostAddress& fro
         if (!m_preferAdif)
             return;
         AdifDocument doc = adif::parse(la->adif);
+        if (doc.conflictingRecordFields || doc.invalidFieldLength || doc.unterminatedTag) {
+            emit loggedAdifRejected(msg->clientId, doc.conflictingRecordFields);
+            return;
+        }
         const QString programId = doc.header.value(QStringLiteral("PROGRAMID"));
         QString programVersion = doc.header.value(QStringLiteral("PROGRAMVERSION"));
         const QString sourceApp = programVersion.isEmpty() ? programId

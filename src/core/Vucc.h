@@ -29,6 +29,7 @@ struct Entry {
     int qsoRevision{0};
     QString call;
     QString myLat, myLon;
+    QString rxFrequency;
 };
 
 struct Rules {
@@ -69,7 +70,8 @@ struct Result {
     QJsonDocument toJson() const;
 };
 
-Result select(const QList<Entry>& entries, const Rules& rules, const QMap<QString,qint64>& preferred = {}, const QMap<QString,int>& offsets = {});
+Result select(const QList<Entry>& entries, const Rules& rules, const QMap<QString,qint64>& preferred = {}, const QMap<QString,int>& offsets = {},
+              const QMap<qint64,QPair<QString,int>>& groundedAeronautical = {});
 QList<Entry> loadEntries(const LogDatabase& db, QString* error = nullptr);
 bool validGrid4(const QString& grid);
 // Initial category threshold from the January 2026 VUCC rules; zero if unsupported.

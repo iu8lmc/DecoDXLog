@@ -12,6 +12,74 @@ using namespace decolog::core::cqmarathon;
 class TestCqMarathon : public QObject {
     Q_OBJECT
 private slots:
+    void reviewExportFailsIfQslStatesCannotBeRead()
+    {
+        using namespace decolog::core; LogDatabase db; QVERIFY(db.open(":memory:"));
+        StationProfile p; p.name="A"; p.stationCallsign="K1ABC"; const auto profile=db.saveStationProfile(p); QVERIFY(profile>0);
+        AdifRecord qso{{"CALL","K1AAA"},{"QSO_DATE","20260101"},{"TIME_ON","1200"},{"BAND","20m"},{"MODE","CW"}};
+        const auto id=db.insertQso(qso,"fixture",{},true,profile,false).id; QVERIFY(id>0);
+        QslState state; state.service="lotw"; state.rcvd="Y"; QVERIFY(db.setQslState(id,state));
+        const auto good=reviewAdif(db,2026,profile); QVERIFY2(good.error.isEmpty(),qPrintable(good.error));
+        QCOMPARE(adif::parse(good.bytes).records.first().value("LOTW_QSL_RCVD"),QString("Y"));
+        QSqlQuery query(db.connection()); QVERIFY(query.exec("ALTER TABLE qsl_status RENAME TO qsl_status_unavailable"));
+        const auto failed=reviewAdif(db,2026,profile); QVERIFY(!failed.error.isEmpty()); QVERIFY(failed.bytes.isEmpty());
+        QVERIFY(query.exec("ALTER TABLE qsl_status_unavailable RENAME TO qsl_status"));
+        const auto recovered=reviewAdif(db,2026,profile); QVERIFY2(recovered.error.isEmpty(),qPrintable(recovered.error));
+        QCOMPARE(adif::parse(recovered.bytes).records.first().value("LOTW_QSL_RCVD"),QString("Y"));
+    }
+    void effectiveAdifFieldsDriveSelection()
+    {
+        using namespace decolog::core; LogDatabase db; QVERIFY(db.open(":memory:"));
+        AdifRecord q{{"CALL","K1AAA"},{"QSO_DATE","20260301"},{"TIME_ON","120000"},{"BAND","20m"},
+                     {"MODE","CW"},{"DXCC","291"},{"CQZ","5"},{"FREQ","14.1"}};
+        const auto id=db.insertQso(q,"fixture",{},true,0,false).id; QVERIFY(id>0);
+        QSqlQuery sql(db.connection()); QVERIFY(sql.exec("UPDATE qso SET adif_extra=json_object('call','DL1AAA','band','40m','mode','SSB','dxcc','230','cqz','14','freq','7.1','qso_date','20260402','time_on','130100')"));
+        QString error; const auto entries=loadEntries(db,&error); QVERIFY2(error.isEmpty(),qPrintable(error)); QCOMPARE(entries.size(),1);
+        const auto& e=entries.first(); QCOMPARE(e.call,QString("DL1AAA")); QCOMPARE(e.band,QString("40m")); QCOMPARE(e.mode,QString("SSB"));
+        QCOMPARE(e.dxcc,230); QCOMPARE(e.cqZone,14); QVERIFY(e.frequencyMhz); QCOMPARE(*e.frequencyMhz,7.1);
+        QCOMPARE(e.timestamp.toUTC().toString(Qt::ISODate),QString("2026-04-02T13:01:00Z"));
+        const auto result=select(entries,{2026,"phone",1}); QCOMPARE(result.selected.size(),1); QCOMPARE(result.zoneCandidates.first().cqZone,14);
+        QCOMPARE(db.record(id)->value("CALL"),QString("DL1AAA"));
+        QVERIFY(sql.exec("UPDATE qso SET adif_extra=json_object('band',7)"));
+        QVERIFY(loadEntries(db,&error).isEmpty()); QVERIFY(error.contains("field type"));
+    }
+    void reviewAdifUsesEffectiveUtcYear()
+    {
+        using namespace decolog::core; LogDatabase db; QVERIFY(db.open(":memory:"));
+        StationProfile p; p.name="A"; p.stationCallsign="K1ABC"; const auto profile=db.saveStationProfile(p); QVERIFY(profile>0);
+        for (const QString& call : {QStringLiteral("K1AAA"),QStringLiteral("K1BBB")}) {
+            AdifRecord q{{"CALL",call},{"QSO_DATE","20260101"},{"TIME_ON","120000"},{"BAND","20m"},{"MODE","CW"}};
+            QVERIFY(db.insertQso(q,"fixture",{},true,profile,false).id>0);
+        }
+        QSqlQuery sql(db.connection()); QVERIFY(sql.exec("UPDATE qso SET adif_extra=json_object('qso_date','20251231','time_on','235959','qso_date_off','20260101','time_off','000100') WHERE call='K1AAA'"));
+        const auto report=reviewAdif(db,2025,profile); QVERIFY2(report.error.isEmpty(),qPrintable(report.error)); QCOMPARE(report.count,1);
+        const auto parsed=adif::parse(report.bytes); QCOMPARE(parsed.records.size(),1); QCOMPARE(parsed.records.first().value("CALL"),QString("K1AAA"));
+        QCOMPARE(parsed.records.first().value("QSO_DATE"),QString("20251231")); QCOMPARE(parsed.records.first().value("TIME_ON"),QString("235959"));
+        QCOMPARE(parsed.records.first().value("QSO_DATE_OFF"),QString("20260101")); QCOMPARE(parsed.records.first().value("TIME_OFF"),QString("000100"));
+        const auto current=reviewAdif(db,2026,profile); QVERIFY2(current.error.isEmpty(),qPrintable(current.error)); QCOMPARE(current.count,1);
+        QCOMPARE(adif::parse(current.bytes).records.first().value("CALL"),QString("K1BBB"));
+        QVERIFY(sql.exec("UPDATE qso SET adif_extra=json_object('qso_date','20251231','time_on','235500','time_off','0100') WHERE call='K1AAA'"));
+        const auto overnight=reviewAdif(db,2025,profile); QVERIFY2(overnight.error.isEmpty(),qPrintable(overnight.error));
+        const auto overnightQso=adif::parse(overnight.bytes).records.first();
+        QCOMPARE(overnightQso.value("QSO_DATE_OFF"),QString("20260101")); QCOMPARE(overnightQso.value("TIME_OFF"),QString("010000"));
+        QVERIFY(sql.exec("UPDATE qso SET adif_extra=json_object('qso_date','20251231','time_on','120000','time_off','1210') WHERE call='K1AAA'"));
+        const auto sameDay=reviewAdif(db,2025,profile); QVERIFY2(sameDay.error.isEmpty(),qPrintable(sameDay.error));
+        QCOMPARE(adif::parse(sameDay.bytes).records.first().value("QSO_DATE_OFF"),QString("20251231"));
+        QVERIFY(sql.exec("UPDATE qso SET adif_extra=json_object('qso_date','20251231','time_on','120000','qso_date_off','20251230','time_off','1300') WHERE call='K1AAA'"));
+        QVERIFY(reviewAdif(db,2025,profile).error.contains("ends before"));
+        QVERIFY(sql.exec("UPDATE qso SET adif_extra=json_object('qso_date','20251231','time_on','235959','time_off',42) WHERE call='K1AAA'"));
+        QVERIFY(!reviewAdif(db,2025,profile).error.isEmpty());
+        QVERIFY(sql.exec("UPDATE qso SET adif_extra=json_object('QSO_DATE','20251231','qso_date','20260101','TIME_ON','120000') WHERE call='K1AAA'"));
+        const auto ambiguous=reviewAdif(db,2025,profile); QVERIFY(!ambiguous.error.isEmpty()); QVERIFY(ambiguous.bytes.isEmpty());
+        const auto ambiguousCurrent=reviewAdif(db,2026,profile); QVERIFY(ambiguousCurrent.error.contains("ambiguous")); QVERIFY(ambiguousCurrent.bytes.isEmpty());
+        QString error; QVERIFY(loadEntries(db,&error).isEmpty()); QVERIFY(error.contains("ambiguous"));
+        QVERIFY(sql.exec("UPDATE qso SET adif_extra='{\"QSO_DATE\":\"20251231\",\"QSO_DATE\":\"20260101\"}' WHERE call='K1AAA'"));
+        const auto repeated=reviewAdif(db,2026,profile); QVERIFY(repeated.error.contains("ambiguous")); QVERIFY(repeated.bytes.isEmpty());
+        QVERIFY(loadEntries(db,&error).isEmpty()); QVERIFY(error.contains("ambiguous"));
+        QVERIFY(sql.exec("UPDATE qso SET adif_extra=json_object('QSO_DATE','20251231') WHERE call='K1AAA'"));
+        QVERIFY2(reviewAdif(db,2025,profile).error.isEmpty(),"single field should remain usable");
+        QVERIFY2(!loadEntries(db,&error).isEmpty(),qPrintable(error));
+    }
     void unknownModeIsNotAssumedDigitalIn2026()
     {
         const QDateTime when(QDate(2026,3,1),QTime(12,0),QTimeZone::UTC);
@@ -34,6 +102,47 @@ private slots:
         QCOMPARE(filtered.toJson().object().value("selected").toArray().first().toObject().value("propMode").toString(),QString("LOS"));
         repeater.timestamp=QDateTime(QDate(2025,3,1),QTime(12,0),QTimeZone::UTC);
         QCOMPARE(select({repeater},{2025,"mixed",1}).selected.size(),1);
+    }
+    void unknownPropagationNeedsReview()
+    {
+        const QDateTime when(QDate(2026,3,1),QTime(12,0),QTimeZone::UTC);
+        Entry unknown{1,"K1AAA",291,5,"20m","CW",when}; unknown.propMode="satellite";
+        Entry known{2,"DL1AAA",230,14,"20m","CW",when}; known.propMode="es";
+        Entry unspecified{3,"JA1AAA",339,25,"20m","CW",when};
+        const auto result=select({unknown,known,unspecified},{2026,"mixed",1});
+        QCOMPARE(result.selected.size(),2); QCOMPARE(result.zoneCandidates.size(),2);
+        QVERIFY(result.exclusions.join('\n').contains("unrecognised propagation"));
+        unknown.propMode="SAT";
+        const auto satellite=select({unknown},{2026,"mixed",1});
+        QVERIFY(satellite.selected.isEmpty()); QVERIFY(satellite.exclusions.join('\n').contains("relay or assisted"));
+    }
+    void recordedSatelliteNameRequiresPropagationReview()
+    {
+        const QDateTime when(QDate(2026,3,1),QTime(12,0),QTimeZone::UTC);
+        Entry satellite{1,"K1AAA",291,5,"20m","FT8",when}; satellite.satName="QO-100";
+        Entry inconsistent{2,"DL1AAA",230,14,"20m","CW",when}; inconsistent.satName="AO-91"; inconsistent.propMode="LOS";
+        Entry direct{3,"JA1AAA",339,25,"20m","CW",when};
+        const auto result=select({satellite,inconsistent,direct},{2026,"mixed",1});
+        QCOMPARE(result.selected.size(),1); QCOMPARE(result.selected.first().qsoId,qint64(3));
+        QCOMPARE(result.zoneCandidates.size(),1); QCOMPARE(result.zoneCandidates.first().qsoId,qint64(3));
+        QVERIFY(result.exclusions.join('\n').contains("satellite metadata"));
+        satellite.satName.clear(); QCOMPARE(select({satellite},{2026,"mixed",1}).selected.size(),1);
+        satellite.satName="QO-100"; satellite.timestamp=QDateTime(QDate(2025,3,1),QTime(12,0),QTimeZone::UTC);
+        QCOMPARE(select({satellite},{2025,"mixed",1}).selected.size(),1);
+        using namespace decolog::core; LogDatabase db; QVERIFY(db.open(":memory:"));
+        AdifRecord q{{"CALL","K1AAA"},{"QSO_DATE","20260301"},{"TIME_ON","120000"},{"BAND","20m"},
+                     {"MODE","FT8"},{"DXCC","291"},{"CQZ","5"},{"SAT_NAME","QO-100"}};
+        const auto id=db.insertQso(q,"fixture",{},true,0,false).id; QVERIFY(id>0);
+        QString error; const auto loaded=loadEntries(db,&error); QVERIFY2(error.isEmpty(),qPrintable(error));
+        const auto dbResult=select(loaded,{2026,"mixed",1}); QVERIFY(dbResult.selected.isEmpty());
+        QVERIFY(dbResult.zoneCandidates.isEmpty()); QCOMPARE(db.record(id)->value("SAT_NAME"),QString("QO-100"));
+        QSqlQuery change(db.connection());
+        QVERIFY(change.exec("UPDATE qso SET sat_name='',prop_mode='',adif_extra=json_set(COALESCE(adif_extra,'{}'),'$.sat_name','QO-100')"));
+        const auto effective=loadEntries(db,&error); QVERIFY2(error.isEmpty(),qPrintable(error));
+        QCOMPARE(effective.first().satName,QString("QO-100")); QVERIFY(select(effective,{2026,"mixed",1}).selected.isEmpty());
+        QCOMPARE(db.record(id)->value("SAT_NAME"),QString("QO-100"));
+        QVERIFY(change.exec("UPDATE qso SET adif_extra=json_set(adif_extra,'$.sat_name',42)"));
+        QVERIFY(loadEntries(db,&error).isEmpty()); QVERIFY(error.contains("field type"));
     }
     void edition2026RequiresOneCandidatePerEntity()
     {

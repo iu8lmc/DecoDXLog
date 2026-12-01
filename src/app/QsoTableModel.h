@@ -209,6 +209,7 @@ signals:
     void sortChanged();
     void busyChanged();
     void fieldValuesReady(const QString& key, const QVariantList& values);
+    void fieldValuesUnavailable(const QString& key);
     // [{log, utc, call, band, mode, country, qsl}] dal piu' recente, e per ogni
     // log {name, path, count, truncated, error}.
     void logsSearched(const QVariantList& rows, const QVariantList& perLog);
@@ -302,6 +303,8 @@ private:
     static constexpr int kBackgroundRows = 10000;
     QThreadPool m_reloadPool;
     int m_reloadGeneration{0};
+    quint64 m_fieldValuesGeneration{0};
+    quint64 m_logSearchGeneration{0};
     std::shared_ptr<std::atomic<int>> m_reloadLatest{std::make_shared<std::atomic<int>>(0)};
     bool m_busy{false};
     QString idsSql(QVariantList& binds, bool scan) const;

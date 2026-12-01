@@ -32,6 +32,7 @@ struct Info {
     QString categoryOverlay;
     QString gridLocator;
     QString location;           // la sezione o la zona, secondo il contest
+    QString rttySentExchange;   // operatore: zona e localita' effettivamente trasmesse
     QString club;
     QString name;
     QStringList address;
@@ -47,6 +48,22 @@ QString modeCode(const QString& mode, const QString& submode);
 QString frequencyField(const QString& freqMhz, const QString& band);
 // Una riga QSO: torna vuota se al QSO manca qualcosa di indispensabile.
 QString qsoLine(const Info& info, const AdifRecord& record);
+
+struct SerialReuse {
+    QString band;
+    int serial{0};
+    int count{0};
+};
+// Review only: duplicate sent serials on the same band are never modified.
+QList<SerialReuse> wpxSerialReuse(const QList<AdifRecord>& records);
+struct SerialRegression {
+    QString band;
+    int earlierSerial{0};
+    int laterSerial{0};
+    QString laterCall;
+};
+// Review chronological decreases; identical timestamps are not ordered.
+QList<SerialRegression> wpxSerialRegressions(const QList<AdifRecord>& records);
 
 // Il file intero. `error` dice cosa manca quando torna vuoto.
 QByteArray write(const Info& info, const QList<AdifRecord>& qsos, QString* error = nullptr);

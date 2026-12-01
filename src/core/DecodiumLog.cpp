@@ -1,6 +1,7 @@
 #include "core/DecodiumLog.h"
 
 #include <QDir>
+#include <QCoreApplication>
 #include <QFile>
 #include <QFileInfo>
 #include <QSettings>
@@ -95,7 +96,16 @@ Tail recent(const QString& path, const QDateTime& from, const QDateTime& to, qin
         data.truncate(last + 5);
         if (start > 0)
             data.remove(0, first + 5);
-        records = adif::parse(data).records;
+        const auto document=adif::parse(data);
+        if (document.conflictingRecordFields) {
+            tail.error=QCoreApplication::translate("DecodiumLog","Conflicting repeated field %1 in the recovered ADIF segment; review the source log.").arg(document.firstConflictingField);
+            return tail;
+        }
+        if (document.invalidFieldLength || document.unterminatedTag || document.unterminatedRecord) {
+            tail.error=QCoreApplication::translate("DecodiumLog","Malformed ADIF in the recovered segment; review the source log.");
+            return tail;
+        }
+        records = document.records;
         if (start == 0)
             break;
         // Basta se il QSO piu' vecchio letto e' gia' prima di "da quando".

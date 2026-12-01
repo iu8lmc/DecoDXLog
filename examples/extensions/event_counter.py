@@ -2,6 +2,7 @@
 """Count QSO events through the API using a separately chosen client database."""
 import argparse
 from contextlib import closing
+from datetime import datetime
 import json
 import os
 import pathlib
@@ -36,6 +37,16 @@ def _number(value):
             or len(value) > 19 or str(int(value)) != value or int(value) > MAX_SEQUENCE):
         raise ValueError('invalid event sequence')
     return int(value)
+
+
+def _utc_time(value):
+    if not isinstance(value, str) or len(value) > 32 or not value.endswith('Z') or 'T' not in value:
+        return False
+    try:
+        datetime.fromisoformat(value[:-1] + '+00:00')
+    except ValueError:
+        return False
+    return True
 
 
 def _get(port, token, path):
@@ -127,7 +138,7 @@ def process_page(state_path, port, token, accept_gap=False):
                 sequence = _number(event.get('sequence'))
                 if (sequence <= last or event.get('kind') not in KINDS or not isinstance(event.get('qsoUuid'), str)
                         or not event['qsoUuid'] or type(event.get('revision')) is not int or event['revision'] < 0
-                        or not isinstance(event.get('recordedAt'), str) or not event['recordedAt']):
+                        or not _utc_time(event.get('recordedAt'))):
                     raise ValueError('invalid or repeated event')
                 changes[event['kind']] += 1
                 last = sequence

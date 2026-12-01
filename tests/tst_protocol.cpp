@@ -129,6 +129,27 @@ private slots:
         QCOMPARE(spy.at(0).at(2).toString(), QString("Decodium FT2 1.0.637"));
     }
 
+    void conflictingLoggedAdifLeavesStructuredQsoPending()
+    {
+        UdpReceiver rx; rx.setPairingWindowMs(100); QSignalSpy spy(&rx,&UdpReceiver::qsoReceived);
+        QSignalSpy rejected(&rx,&UdpReceiver::loggedAdifRejected);
+        QByteArray bad=sampleAdif(); bad.replace("<EOR>","<band:3>40m <EOR>");
+        rx.handleDatagram(wsjtx::buildQsoLogged("Decodium",sampleQso()));
+        rx.handleDatagram(wsjtx::buildLoggedAdif("Decodium",bad));
+        QCOMPARE(rejected.count(),1); QCOMPARE(rejected.first().at(0).toString(),QString("Decodium")); QVERIFY(rejected.first().at(1).toBool());
+        QCOMPARE(spy.count(),0); QVERIFY(spy.wait(1000)); QCOMPARE(spy.count(),1);
+        QCOMPARE(spy.first().at(0).value<AdifRecord>().value("BAND"),QString("20m"));
+        QTest::qWait(150); QCOMPARE(spy.count(),1);
+        spy.clear(); rx.handleDatagram(wsjtx::buildLoggedAdif("Decodium",bad)); QTest::qWait(150); QCOMPARE(spy.count(),0);
+        QByteArray malformed=sampleAdif(); malformed.replace("<EOR>","<COMMENT:999>bad<EOR>");
+        rx.handleDatagram(wsjtx::buildLoggedAdif("Decodium",malformed)); QCOMPARE(spy.count(),0);
+        QCOMPARE(rejected.count(),3); QVERIFY(!rejected.last().at(1).toBool());
+        QByteArray valid=sampleAdif(); valid.replace("<EOR>","<band:3>20m <EOR>");
+        rx.handleDatagram(wsjtx::buildLoggedAdif("Decodium",valid)); QCOMPARE(spy.count(),1);
+        spy.clear(); QByteArray noEor=sampleAdif(); noEor.replace("<EOR>","");
+        rx.handleDatagram(wsjtx::buildLoggedAdif("Decodium",noEor)); QCOMPARE(spy.count(),1);
+    }
+
     // Un client che manda solo QSOLogged non perde il QSO.
     void qsoLoggedAloneIsUsedAfterWindow()
     {

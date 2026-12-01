@@ -10,6 +10,7 @@
 
 #include <QTest>
 #include <QTimeZone>
+#include <limits>
 
 using namespace decolog::core;
 using namespace decolog::core::contestrules;
@@ -44,6 +45,76 @@ class TestContestRules : public QObject {
     Q_OBJECT
 
 private slots:
+    void arrl10PublishesReferenceWithoutEnablingScoring()
+    {
+        const auto rules=forId("ARRL-10"); QVERIFY(!rules.valid);
+        QCOMPARE(rules.bands,QStringList{"10m"}); QCOMPARE(rules.submitDays,7);
+        QCOMPARE(rules.submitUrl,QString("https://contest-log-submission.arrl.org/"));
+        QVERIFY(!rules.source.isEmpty());
+        const auto unknown=forId("AL-QSO-PARTY"); QVERIFY(!unknown.valid); QVERIFY(unknown.submitUrl.isEmpty());
+    }
+    void cqWwMaritimeMobileOnlyMultipliesZone()
+    {
+        for (const auto& id : {QStringLiteral("CQ-WW-CW"), QStringLiteral("CQ-WW-SSB"), QStringLiteral("CQ-WW-RTTY")}) {
+            const auto rules=forId(id);
+            const auto ordinary=qso("W1AW",291,"NA","20m","RTTY","05 CT",5);
+            auto maritime=ordinary; maritime.call="W1AW/MM";
+            const auto normal=multipliers(rules,ordinary,me());
+            const auto mobile=multipliers(rules,maritime,me());
+            QVERIFY(normal.size()>=2);
+            QCOMPARE(mobile,QStringList{QStringLiteral("zona 5|20m")});
+            maritime.call="w1aw/mm/p"; QCOMPARE(multipliers(rules,maritime,me()),mobile);
+            maritime.call="MM0ABC"; QCOMPARE(multipliers(rules,maritime,me()),normal);
+        }
+    }
+    void conflictingGeographyRequiresReviewInGeographicContests()
+    {
+        auto contact=qso("K1ABC",291,"EU","20m","CW","8"); contact.geographyConflict=true;
+        for (const QString& id : {QStringLiteral("CQ-WW-CW"),QStringLiteral("CQ-WPX-CW"),QStringLiteral("IARU-HF"),QStringLiteral("ARI-DX")}) {
+            const auto rules=forId(id); QVERIFY(rules.valid); QVERIFY(!pointsGeographyKnown(rules,contact,me())); QCOMPARE(points(rules,contact,me()),0);
+            QVERIFY2(multipliers(rules,contact,me()).isEmpty(),qPrintable(id));
+        }
+        contact.geographyConflict=false; const auto rules=forId("CQ-WW-CW");
+        QVERIFY(pointsGeographyKnown(rules,contact,me())); QCOMPARE(points(rules,contact,me()),1); QVERIFY(!multipliers(rules,contact,me()).isEmpty());
+    }
+    void iaruUnknownLocationRequiresReview()
+    {
+        const auto rules = forId(QStringLiteral("IARU-HF"));
+        auto unknown = qso("K1ABC", 291, "", "20m", "CW", "8");
+        QVERIFY(!pointsGeographyKnown(rules, unknown, me()));
+        QCOMPARE(points(rules, unknown, me()), 0);
+        auto located = unknown; located.continent = "NA";
+        QVERIFY(pointsGeographyKnown(rules, located, me()));
+        QCOMPARE(points(rules, located, me()), 5);
+        auto sameZone = unknown; sameZone.exchange = "28";
+        QVERIFY(pointsGeographyKnown(rules, sameZone, me()));
+        QCOMPARE(points(rules, sameZone, me()), 1);
+        auto missingZone = located; missingZone.exchange.clear();
+        QVERIFY(!pointsGeographyKnown(rules, missingZone, me()));
+        QCOMPARE(points(rules, missingZone, me()), 0);
+        auto hq = unknown; hq.exchange = "ARRL";
+        QVERIFY(pointsGeographyKnown(rules, hq, me()));
+        QCOMPARE(points(rules, hq, me()), 1);
+    }
+
+    void iaruMalformedExchangeDoesNotCreateHqMultiplier()
+    {
+        const auto rules = forId(QStringLiteral("IARU-HF"));
+        for (const QString text : {QStringLiteral("??"), QStringLiteral("28!"), QStringLiteral("99")}) {
+            const auto contact = qso("K1ABC", 291, "NA", "20m", "CW", text, 5, 8);
+            QVERIFY(!checkExchange(rules, text).isEmpty());
+            QVERIFY(!pointsGeographyKnown(rules, contact, me()));
+            QCOMPARE(points(rules, contact, me()), 0);
+            QVERIFY(multipliers(rules, contact, me()).isEmpty());
+        }
+        for (const QString text : {QStringLiteral("ARRL"), QStringLiteral("R1")}) {
+            const auto contact = qso("K1ABC", 291, "NA", "20m", "CW", text);
+            QVERIFY(checkExchange(rules, text).isEmpty());
+            QCOMPARE(points(rules, contact, me()), 1);
+            QCOMPARE(multipliers(rules, contact, me()).size(), 1);
+        }
+    }
+
     void arrl10UnusualReceivedReportNeedsReview()
     {
         Arrl10Contact contact; contact.call="K1ABC"; contact.contestCallIdentity="K1ABC";
@@ -61,6 +132,39 @@ private slots:
         contact.mode="SSB"; contact.signalReport="5NN"; contact.frequencyHz=28400000;
         QCOMPARE(arrl10ScoreCandidates({contact}).review,1);
         QCOMPARE(contact.signalReport,QString("5NN"));
+    }
+
+    void arrl10ReviewedRegionConflictingWithRecordedDxccRequiresReview()
+    {
+        Arrl10Contact c; c.call="K1ABC"; c.contestCallIdentity="K1ABC"; c.band="10m"; c.mode="CW";
+        c.frequencyHz=28025000; c.signalReport="599"; c.locationReviewed=true;
+        struct Case { Arrl10Origin origin; const char* exchange; int matching; int conflicting; };
+        for (const Case test : {Case{Arrl10Origin::UnitedStates,"CT",291,50},
+                                Case{Arrl10Origin::UnitedStates,"AK",6,248},
+                                Case{Arrl10Origin::UnitedStates,"HI",110,1},
+                                Case{Arrl10Origin::Canada,"ON",1,291},
+                                Case{Arrl10Origin::Mexico,"JAL",50,291}}) {
+            c.origin=test.origin; c.exchange=QString::fromLatin1(test.exchange); c.dxcc=test.conflicting;
+            auto result=arrl10ScoreCandidates({c}); QCOMPARE(result.review,1); QCOMPARE(result.score,qint64(0));
+            QCOMPARE(result.decisions.first().reason,QString("dxcc_unverified_or_conflicting"));
+            c.dxcc=test.matching; result=arrl10ScoreCandidates({c}); QCOMPARE(result.usable,1); QCOMPARE(result.score,qint64(4));
+            c.dxcc=0; QCOMPARE(arrl10ScoreCandidates({c}).usable,1);
+        }
+    }
+
+    void arrl10UsStateAndRecordedDxccMustAgree()
+    {
+        Arrl10Contact c; c.call="K1ABC"; c.contestCallIdentity="K1ABC"; c.band="10m"; c.mode="CW";
+        c.frequencyHz=28025000; c.signalReport="599"; c.locationReviewed=true; c.origin=Arrl10Origin::UnitedStates;
+        for (const auto& test : {qMakePair(QStringLiteral("AK"),6),qMakePair(QStringLiteral("HI"),110),qMakePair(QStringLiteral("GA"),291)}) {
+            c.exchange=test.first;
+            for (int dxcc : {6,110,291}) {
+                c.dxcc=dxcc; const auto score=arrl10ScoreCandidates({c});
+                if (dxcc==test.second) { QCOMPARE(score.usable,1); QCOMPARE(score.score,qint64(4)); }
+                else { QCOMPARE(score.review,1); QCOMPARE(score.score,qint64(0)); QCOMPARE(score.decisions.first().reason,QString("dxcc_unverified_or_conflicting")); }
+            }
+            c.dxcc=0; QCOMPARE(arrl10ScoreCandidates({c}).usable,1);
+        }
     }
 
     void arrl10CwCutNumberSerialIsInterpretedWithoutChangingSource()
@@ -103,6 +207,9 @@ private slots:
         QCOMPARE(arrl10DeclaredOperatingTime(start,{interval(-1,hour)}).error,QString("invalid_interval"));
         QCOMPARE(arrl10DeclaredOperatingTime(start,{interval(47*hour,48*hour+1)}).error,QString("invalid_interval"));
         QCOMPARE(arrl10DeclaredOperatingTime(QDateTime(),{}).error,QString("invalid_period"));
+        const QDateTime local(QDate(2026,12,12),QTime(0,0),Qt::LocalTime);
+        QCOMPARE(arrl10DeclaredOperatingTime(local,{}).error,QString("invalid_period"));
+        QCOMPARE(arrl10DeclaredOperatingTime(start,{{local,local.addSecs(3600)}}).error,QString("invalid_interval"));
     }
 
     void arrl10ConflictingDuplicatesAreOrderIndependent()
@@ -125,10 +232,15 @@ private slots:
         b.exchange="CT";
         const auto same=arrl10ScoreCandidates({a,b});
         QCOMPARE(same.usable,1); QCOMPARE(same.duplicates,1); QCOMPARE(same.points,qint64(4));
+        b.mode="CW-R"; const auto reverseCw=arrl10ScoreCandidates({a,b});
+        QCOMPARE(reverseCw.usable,1); QCOMPARE(reverseCw.duplicates,1); QCOMPARE(reverseCw.points,qint64(4));
         b.exchange="MA"; b.mode="SSB"; b.frequencyHz=28350000;
         const auto differentMode=arrl10ScoreCandidates({a,b});
         QCOMPARE(differentMode.usable,2); QCOMPARE(differentMode.review,0);
         QCOMPARE(differentMode.multiplierCount,2);
+        a.mode="PHONE"; a.frequencyHz=28350000; b.exchange="CT";
+        const auto samePhone=arrl10ScoreCandidates({a,b});
+        QCOMPARE(samePhone.usable,1); QCOMPARE(samePhone.duplicates,1); QCOMPARE(samePhone.points,qint64(2));
     }
 
     void arrl10RecurringStartMatchesPublishedCalendar()
@@ -171,7 +283,39 @@ private slots:
         QCOMPARE(missingPeriod.decisions[0].reason,QString("period_unreviewed"));
         const QDateTime nonUtc=QDateTime::fromString(QStringLiteral("2026-12-12T00:00:00+01:00"),Qt::ISODate);
         QCOMPARE(arrl10ScoreCandidatesForPeriod({start},nonUtc).decisions[0].reason,QString("period_unreviewed"));
+        const QDateTime local(QDate(2026,12,12),QTime(0,0),Qt::LocalTime);
+        QCOMPARE(arrl10ScoreCandidatesForPeriod({start},local).decisions[0].reason,QString("period_unreviewed"));
+        auto ambiguous=start; ambiguous.timeOnUtc=local;
+        QCOMPARE(arrl10ScoreCandidatesForPeriod({ambiguous},period).decisions[0].reason,QString("time_unavailable"));
         auto badTime=parse("20261212","246000"); QVERIFY(!badTime.timeOnUtc.isValid());
+    }
+
+    void arrl10PeriodReviewChecksRecordedEnd()
+    {
+        const QDateTime start(QDate(2026,12,12),QTime(0,0),QTimeZone::UTC);
+        Arrl10Contact c; c.call="K1ABC"; c.contestCallIdentity="K1ABC"; c.band="10m"; c.mode="CW";
+        c.frequencyHz=28025000; c.signalReport="599"; c.locationReviewed=true; c.origin=Arrl10Origin::UnitedStates; c.exchange="CT";
+        c.timeOnUtc=start.addSecs(48*3600-120); c.timeOffUtc=start.addSecs(48*3600-1);
+        QCOMPARE(arrl10ScoreCandidatesForPeriod({c},start).usable,1);
+        c.timeOffUtc=start.addSecs(48*3600);
+        auto boundary=arrl10ScoreCandidatesForPeriod({c},start); QCOMPARE(boundary.review,1); QCOMPARE(boundary.score,qint64(0));
+        QCOMPARE(boundary.decisions.first().reason,QString("end_outside_contest_period"));
+        c.timeOffUtc=start.addSecs(48*3600+60); QCOMPARE(arrl10ScoreCandidatesForPeriod({c},start).review,1);
+        c.timeOffUtc=QDateTime(); c.timeOffInvalid=true;
+        QCOMPARE(arrl10ScoreCandidatesForPeriod({c},start).decisions.first().reason,QString("end_time_invalid"));
+        c.timeOffInvalid=false; QCOMPARE(arrl10ScoreCandidatesForPeriod({c},start).usable,1);
+    }
+
+    void arrl10ContactCrossingStartRequiresReview()
+    {
+        const QDateTime start(QDate(2026,12,12),QTime(0,0),QTimeZone::UTC);
+        Arrl10Contact c; c.call="K1ABC"; c.contestCallIdentity="K1ABC"; c.band="10m"; c.mode="CW";
+        c.frequencyHz=28025000; c.signalReport="599"; c.locationReviewed=true; c.origin=Arrl10Origin::UnitedStates; c.exchange="CT";
+        c.timeOnUtc=start.addSecs(-60); c.timeOffUtc=start.addSecs(60);
+        auto score=arrl10ScoreCandidatesForPeriod({c},start); QCOMPARE(score.review,1); QCOMPARE(score.decisions.first().reason,QString("crosses_period_start"));
+        c.timeOffUtc=start; score=arrl10ScoreCandidatesForPeriod({c},start); QCOMPARE(score.excluded,1);
+        c.timeOffUtc=start.addSecs(-1); score=arrl10ScoreCandidatesForPeriod({c},start); QCOMPARE(score.excluded,1);
+        c.timeOnUtc=start; c.timeOffUtc=start.addSecs(60); score=arrl10ScoreCandidatesForPeriod({c},start); QCOMPARE(score.usable,1);
     }
 
     void arrl10EndTimeUsesAdifDateRules()
@@ -220,6 +364,14 @@ private slots:
         QCOMPARE(result.usable,3); QCOMPARE(result.duplicates,1); QCOMPARE(result.review,1); QCOMPARE(result.excluded,1);
         QCOMPARE(result.decisions.at(1).status,Arrl10Status::Duplicate);
         QCOMPARE(result.decisions.at(4).status,Arrl10Status::Review);
+        const auto start=QDateTime::fromString(QStringLiteral("2026-12-12T00:00:00Z"),Qt::ISODate);
+        a.timeOnUtc=start.addSecs(10); phone.timeOnUtc=start.addSecs(20);
+        const auto mixed=arrl10ScoreCandidatesForPeriod({a,phone},start,QStringLiteral("MIXED"));
+        const auto cw=arrl10ScoreCandidatesForPeriod({a,phone},start,QStringLiteral("CW"));
+        const auto ph=arrl10ScoreCandidatesForPeriod({a,phone},start,QStringLiteral("PH"));
+        QCOMPARE(mixed.score,qint64(12)); QCOMPARE(cw.score,qint64(4)); QCOMPARE(ph.score,qint64(2));
+        QCOMPARE(cw.decisions.at(1).reason,QString("outside_category_mode"));
+        QCOMPARE(ph.decisions.at(0).reason,QString("outside_category_mode"));
         QVERIFY(!forId("ARRL-10").valid);
     }
     void arrl10CandidateScoreMatchesPublishedArithmetic()
@@ -273,10 +425,32 @@ private slots:
         c.exchange="4"; QCOMPARE(arrl10EvaluateContact(c).status,Arrl10Status::Review);
         QVERIFY(!forId("ARRL-10").valid);
     }
+    void arrl10PropagationAndCrossBandAreNotAutomaticallyScored()
+    {
+        AdifRecord r{{"CALL","W1AW"},{"BAND","10m"},{"MODE","CW"},{"FREQ","28.025"},
+                     {"RST_RCVD","599"},{"SRX_STRING","CT"}};
+        auto evaluate=[&] { auto c=arrl10ContactFromAdif(r); c.origin=Arrl10Origin::UnitedStates;
+                             c.locationReviewed=true; return arrl10EvaluateContact(c); };
+        QCOMPARE(evaluate().status,Arrl10Status::Usable);
+        r.set("PROP_MODE","RPT"); QCOMPARE(evaluate().reason,QString("relayed_contact"));
+        r.set("PROP_MODE","ECH"); QCOMPARE(evaluate().reason,QString("relayed_contact"));
+        r.set("PROP_MODE","irl"); QCOMPARE(evaluate().reason,QString("relayed_contact"));
+        r.set("PROP_MODE","INTERNET"); QCOMPARE(evaluate().reason,QString("internet_path_requires_review"));
+        r.set("PROP_MODE","UNKNOWN"); QCOMPARE(evaluate().reason,QString("propagation_requires_review"));
+        r.set("PROP_MODE","ES"); QCOMPARE(evaluate().status,Arrl10Status::Usable);
+        r.set("PROP_MODE","SAT"); QCOMPARE(evaluate().reason,QString("satellite_requires_rule_review"));
+        r.set("PROP_MODE",""); r.set("SAT_NAME","AO-7"); QCOMPARE(evaluate().status,Arrl10Status::Review);
+        r.set("SAT_NAME",""); r.set("BAND_RX","2m"); QCOMPARE(evaluate().reason,QString("cross_band"));
+        r.set("BAND_RX","10M"); QCOMPARE(evaluate().status,Arrl10Status::Usable);
+        r.set("BAND_RX",""); r.set("FREQ_RX","145.900000"); QCOMPARE(evaluate().reason,QString("cross_band"));
+        r.set("FREQ_RX","28.500000"); QCOMPARE(evaluate().status,Arrl10Status::Usable);
+        r.set("FREQ_RX","invalid"); QCOMPARE(evaluate().reason,QString("invalid_receive_frequency"));
+    }
     void arrl10MultiplierFoundationUsesOfficialCategories()
     {
         using Origin=Arrl10Origin;
         QCOMPARE(arrl10Points("CW"),4); QCOMPARE(arrl10Points("SSB"),2);
+        QCOMPARE(arrl10Points("CW-R"),4); QCOMPARE(arrl10Points("CWR"),4); QCOMPARE(arrl10Points("PHONE"),2);
         QCOMPARE(arrl10Points("FM"),2); QCOMPARE(arrl10Points("FT8"),0);
         const auto ct=arrl10Multiplier(Origin::UnitedStates,"CT",0,"SSB");
         QVERIFY(!ct.isEmpty()); QCOMPARE(arrl10Multiplier(Origin::UnitedStates,"ct",0,"USB"),ct);
@@ -392,6 +566,24 @@ private slots:
         QCOMPARE(first.size(), 1);
         QCOMPARE(first, again);
         QVERIFY(first.first().contains(QStringLiteral("DL9")));
+        QCOMPARE(multipliers(r, qso("N8BJQ/E", 291, "NA", "20m"), me()),
+                 multipliers(r, qso("N8BJQ", 291, "NA", "20m"), me()));
+        QVERIFY(multipliers(r, qso("LY1000/N8BJQ", 146, "EU", "20m"), me()).first().contains("LY1000"));
+    }
+
+    void cqPointsRequireKnownGeography()
+    {
+        for (const QString& id : {QStringLiteral("CQ-WW-CW"), QStringLiteral("CQ-WPX-CW"),
+                                  QStringLiteral("CQ-WW-RTTY"), QStringLiteral("CQ-WPX-RTTY")}) {
+            const auto rules = forId(id);
+            QCOMPARE(points(rules, qso("K1ABC", 0, "", "20m"), me()), 0);
+            QVERIFY(!pointsGeographyKnown(rules, qso("K1ABC", 0, "", "20m"), me()));
+            QVERIFY(pointsGeographyKnown(rules, qso("K1ABC", 291, "NA", "20m"), me()));
+            QCOMPARE(points(rules, qso("K1ABC", 291, "NA", "20m"), me()), 3);
+            QVERIFY(!pointsGeographyKnown(rules, qso("K1ABC", 291, "XX", "20m"), me()));
+        }
+        const auto wpx = forId("CQ-WPX-CW");
+        QCOMPARE(points(wpx, qso("DL9ZZT", 230, " eu ", "20m"), me()), 1);
     }
 
     void cqWorldWideRttyHasItsOwnRules()
@@ -438,6 +630,7 @@ private slots:
 
         // Lo scambio: la zona, e per W/VE anche il QTH.
         QVERIFY(checkExchange(r, QStringLiteral("15")).isEmpty());
+        QVERIFY(checkExchange(r, QStringLiteral("14 DX")).isEmpty());
         QVERIFY(checkExchange(r, QStringLiteral("05 MA")).isEmpty());
         QVERIFY(checkExchange(r, QStringLiteral("04 PEI")).isEmpty());
         QVERIFY(!checkExchange(r, QStringLiteral("05 XX")).isEmpty());
@@ -462,6 +655,19 @@ private slots:
         const ContestStation american{291, QStringLiteral("NA"), 5, 8};
         QCOMPARE(points(r, qso("VE3ABC", 1, "NA", "20m", "RTTY", "001"), american), 2);
         QCOMPARE(points(r, qso("W1AW", 291, "NA", "160m", "RTTY", "001"), me()), 0);
+    }
+    void cqWpxRttyAndCwScoreGeographyDifferently()
+    {
+        const auto rtty=forId("CQ-WPX-RTTY"), cw=forId("CQ-WPX-CW");
+        for (const QString& band : {QStringLiteral("20m"),QStringLiteral("40m")}) {
+            const bool low=band=="40m";
+            const auto own=qso("IK0ABC",248,"EU",band,"CW","001");
+            const auto europe=qso("DL9ZZT",230,"EU",band,"CW","001");
+            const auto other=qso("W1AW",291,"NA",band,"CW","001");
+            QCOMPARE(points(rtty,own,me()),low ? 2 : 1); QCOMPARE(points(cw,own,me()),1);
+            QCOMPARE(points(rtty,europe,me()),low ? 4 : 2); QCOMPARE(points(cw,europe,me()),low ? 2 : 1);
+            QCOMPARE(points(rtty,other,me()),low ? 6 : 3); QCOMPARE(points(cw,other,me()),low ? 6 : 3);
+        }
     }
 
     void allCqContestsWantTheLogWithin48Hours()
@@ -556,6 +762,67 @@ private slots:
         const QStringList b = multipliers(r, qso("IK2DEF", 248, "EU", "40m", "SSB", "MI"), me());
         QCOMPARE(a.size(), 1);
         QVERIFY(a != b);
+    }
+
+    void ariModeAliasesUseTheSamePointsAndMultipliers()
+    {
+        const auto fortyEighty=forId(QStringLiteral("ARI-40-80"));
+        const auto sections=forId(QStringLiteral("ARI-SEZIONI"));
+        for (const QString &alias : {QStringLiteral("CW-R"), QStringLiteral("CWR"), QStringLiteral(" cw-r ")}) {
+            QCOMPARE(points(fortyEighty,qso("IK2ABC",248,"EU","40m",alias,"MI"),me()),3);
+            QCOMPARE(multipliers(fortyEighty,qso("IK2ABC",248,"EU","40m",alias,"MI"),me()),
+                     multipliers(fortyEighty,qso("IK2ABC",248,"EU","40m","CW","MI"),me()));
+            QCOMPARE(multipliers(sections,qso("IK2ABC",248,"EU","20m",alias,"L01"),me()),
+                     multipliers(sections,qso("IK2ABC",248,"EU","20m","CW","L01"),me()));
+        }
+        for (const QString &alias : {QStringLiteral("USB"),QStringLiteral("LSB"),QStringLiteral("PH"),QStringLiteral("PHONE")}) {
+            QCOMPARE(points(fortyEighty,qso("IK2ABC",248,"EU","40m",alias,"MI"),me()),1);
+            QCOMPARE(multipliers(fortyEighty,qso("IK2ABC",248,"EU","40m",alias,"MI"),me()),
+                     multipliers(fortyEighty,qso("IK2ABC",248,"EU","40m","SSB","MI"),me()));
+        }
+    }
+
+    void ari4080RejectsModesOutsideTheRuleSheet()
+    {
+        const auto rules=forId(QStringLiteral("ARI-40-80"));
+        for (const QString &mode : {QStringLiteral("FT8"),QStringLiteral("FT4"),QStringLiteral("AM"),QStringLiteral("FM"),QStringLiteral(""),QStringLiteral("UNKNOWN")}) {
+            const auto contact=qso("IK2ABC",248,"EU","40m",mode,"MI");
+            QCOMPARE(points(rules,contact,me()),0);
+            QVERIFY(multipliers(rules,contact,me()).isEmpty());
+        }
+        const auto reverse=qso("IK2ABC",248,"EU","40m","RTTY-R","MI");
+        QCOMPARE(points(rules,reverse,me()),2);
+        QCOMPARE(multipliers(rules,reverse,me()),multipliers(rules,qso("IK2ABC",248,"EU","40m","RTTY","MI"),me()));
+    }
+
+    void ari4080RequiresProvinceExchange()
+    {
+        const auto rules=forId(QStringLiteral("ARI-40-80"));
+        QVERIFY(checkExchange(rules,"MI").isEmpty());
+        QVERIFY(!checkExchange(rules,"123").isEmpty());
+        QVERIFY(!checkExchange(rules,"").isEmpty());
+        for (const QString &exchange : {QStringLiteral(""),QStringLiteral("123"),QStringLiteral("ZZ")}) {
+            const auto contact=qso("IK2ABC",248,"EU","40m","CW",exchange);
+            QCOMPARE(points(rules,contact,me()),0);
+            QVERIFY(multipliers(rules,contact,me()).isEmpty());
+        }
+        QCOMPARE(points(rules,qso("IK2ABC",248,"EU","40m","CW","MI"),me()),3);
+        QVERIFY(checkExchange(forId(QStringLiteral("ARI-DX")),"123").isEmpty());
+    }
+
+    void ari4080RequiresItalianEntityForPreliminaryScore()
+    {
+        const auto rules=forId(QStringLiteral("ARI-40-80"));
+        const auto italy=qso("IK2ABC",248,"EU","40m","CW","MI");
+        const auto sardinia=qso("IS0ABC",225,"EU","40m","CW","CA");
+        const auto foreign=qso("DL1ABC",230,"EU","40m","CW","MI");
+        const auto unknown=qso("K1ABC",0,"","40m","CW","MI");
+        QCOMPARE(points(rules,italy,me()),3); QCOMPARE(points(rules,sardinia,me()),3);
+        for (const auto &contact : {foreign,unknown}) {
+            QVERIFY(!pointsGeographyKnown(rules,contact,me()));
+            QCOMPARE(points(rules,contact,me()),0);
+            QVERIFY(multipliers(rules,contact,me()).isEmpty());
+        }
     }
 
     void theExchangeIsCheckedBeforeItGoesInTheLog()
@@ -724,6 +991,53 @@ private slots:
         QVERIFY(first.collisionDetected());
         QVERIFY(!second.noteRemote(2));
         QVERIFY(!second.collisionDetected());
+    }
+
+    void sharedSerialExhaustionDoesNotWrap()
+    {
+        const int max=std::numeric_limits<int>::max();
+        SharedSerials allocator; allocator.note(max-1);
+        QCOMPARE(allocator.serve(),0); QCOMPARE(allocator.highest(),max-1);
+        QCOMPARE(allocator.take(1,false,false),0);
+        SharedSerials invalid; QCOMPARE(invalid.take(max,true,true),0); QCOMPARE(invalid.highest(),0);
+        SharedSerials last; last.reserve(max-1); QCOMPARE(last.take(1,false,true),max-1); QCOMPARE(last.take(1,false,true),0);
+    }
+
+    void invalidSharedGrantDoesNotDiscardReservation()
+    {
+        SharedSerials client; client.reserve(78); QVERIFY(client.hasReserved());
+        client.reserve(0); client.reserve(-1); client.reserve(std::numeric_limits<int>::max());
+        QVERIFY(client.hasReserved()); QCOMPARE(client.highest(),78); QCOMPARE(client.take(1,false,true),78);
+        QCOMPARE(client.take(1,false,true),79);
+    }
+
+    void repeatedUsedSharedGrantCannotBeReused()
+    {
+        SharedSerials client; client.reserve(78); QCOMPARE(client.take(1,false,true),78);
+        client.reserve(78); QVERIFY(!client.hasReserved());
+        QCOMPARE(client.take(1,false,true),79);
+        SharedSerials external; external.reserve(77); external.markUsed(77);
+        QVERIFY(!external.hasReserved()); external.reserve(77); QVERIFY(!external.hasReserved());
+        QCOMPARE(external.take(1,false,true),78);
+    }
+
+    void laterSharedGrantDoesNotReplaceUnusedReservation()
+    {
+        SharedSerials client; client.reserve(78); client.reserve(79);
+        QCOMPARE(client.take(1,false,true),78);
+        QCOMPARE(client.take(1,false,true),80);
+    }
+
+    void restoredSerialWatermarkRejectsOldGrants()
+    {
+        SharedSerials allocator; QVERIFY(allocator.restorePersistedHighWater(78));
+        QCOMPARE(allocator.highest(),78); allocator.reserve(78); QVERIFY(!allocator.hasReserved());
+        QCOMPARE(allocator.take(1,true,true),79);
+        allocator.reserve(80); QVERIFY(allocator.hasReserved());
+        QVERIFY(allocator.restorePersistedHighWater(80)); QVERIFY(!allocator.hasReserved());
+        QVERIFY(!allocator.restorePersistedHighWater(-1)); QCOMPARE(allocator.highest(),80);
+        QVERIFY(allocator.restorePersistedHighWater(20)); QCOMPARE(allocator.highest(),80);
+        QCOMPARE(allocator.take(1,false,false),81);
     }
 };
 

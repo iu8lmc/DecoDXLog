@@ -39,7 +39,7 @@ bool QslOcrSearch::startSearch(const QString &rawCall, const QString &dateUtc, c
         (!timeUtc.isEmpty() && (!time.isValid() || time.toString(QStringLiteral("HH:mm"))!=timeUtc))) {
         m_error=tr("Choose a valid UTC date and time"); emit changed(); return false;
     }
-    static const QRegularExpression valid(QStringLiteral("^(?=.{3,15}$)(?=.*[A-Z])(?=.*[0-9])[A-Z0-9]+(?:/[A-Z0-9]+)*$"));
+    static const QRegularExpression valid(QStringLiteral("^(?=.{3,24}$)(?=.*[A-Z])(?=.*[0-9])[A-Z0-9]+(?:/[A-Z0-9]+)*$"));
     if (!m_db || !m_db->isOpen() || m_db->path().isEmpty() || m_db->path() == QLatin1String(":memory:") || !valid.match(call).hasMatch()) {
         m_error = tr("Choose a callsign and an open file-backed log"); emit changed(); return false;
     }
@@ -60,7 +60,7 @@ bool QslOcrSearch::startSearch(const QString &rawCall, const QString &dateUtc, c
             QString shorter=call; shorter.remove(i,1);
             if (valid.match(shorter).hasMatch()) variants.insert(shorter);
         }
-        if (call.size() < 15) {
+        if (call.size() < 24) {
             for (qsizetype i=0; i<=call.size(); ++i) {
                 QString slash=call; slash.insert(i,QLatin1Char('/'));
                 if (valid.match(slash).hasMatch()) variants.insert(slash);

@@ -11,6 +11,7 @@
 #include <QNetworkRequest>
 #include <QStringList>
 #include <QUrlQuery>
+#include <limits>
 
 namespace decolog::core {
 
@@ -177,11 +178,12 @@ void CloudSync::teamLeave(const QString& log)
               QStringLiteral("leave"));
 }
 
-void CloudSync::watch(QNetworkReply* reply, const QString& what)
+void CloudSync::watch(QNetworkReply* reply, const QString& what, quint64 statusGeneration)
 {
     m_busy = true;
-    connect(reply, &QNetworkReply::finished, this, [this, reply, what] {
+    connect(reply, &QNetworkReply::finished, this, [this, reply, what, statusGeneration] {
         reply->deleteLater();
+        if (what == QLatin1String("status") && statusGeneration != m_statusGeneration) return;
         m_busy = false;
         const int code = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
         const QByteArray body = reply->readAll();
@@ -189,6 +191,7 @@ void CloudSync::watch(QNetworkReply* reply, const QString& what)
 
         if (reply->error() != QNetworkReply::NoError || code >= 400) {
             CloudError error;
+            error.operation = what;
             error.ok = false;
             error.unauthorized = code == 401;
             error.forbidden = code == 403;
@@ -224,9 +227,30 @@ void CloudSync::watch(QNetworkReply* reply, const QString& what)
             return;
         }
         if (what == QLatin1String("pull")) {
+            const auto qsos = answer.value(QStringLiteral("qsos"));
+            const auto docs = answer.value(QStringLiteral("docs"));
+            const auto cursor = answer.value(QStringLiteral("cursor"));
+            const auto more = answer.value(QStringLiteral("more"));
+            bool valid = qsos.isArray() && docs.isArray() && cursor.isDouble() && cursor.toInteger(-1) >= 0 && more.isBool();
+            for (const auto& value : qsos.toArray()) {
+                const auto qso = value.toObject();
+                const auto revision = qso.value(QStringLiteral("revision"));
+                const auto deleted = qso.value(QStringLiteral("deleted"));
+                valid = valid && value.isObject() && qso.value(QStringLiteral("uuid")).isString()
+                    && !qso.value(QStringLiteral("uuid")).toString().trimmed().isEmpty()
+                    && revision.isDouble() && revision.toInteger(-1) > 0
+                    && revision.toInteger(-1) <= std::numeric_limits<int>::max() && deleted.isBool()
+                    && (deleted.toBool() || qso.value(QStringLiteral("fields")).isObject());
+            }
+            for (const auto& value : docs.toArray()) valid = valid && value.isObject();
+            if (!valid) {
+                CloudError error; error.ok = false; error.operation = what;
+                error.message = tr("Invalid Cloud download response");
+                emit failed(error);
+                return;
+            }
             emit pulled(list("qsos"), list("docs"),
-                        static_cast<qint64>(answer.value(QStringLiteral("cursor")).toDouble()),
-                        answer.value(QStringLiteral("more")).toBool());
+                        cursor.toInteger(), more.toBool());
             return;
         }
         if (what == QLatin1String("purge")) {
@@ -302,7 +326,7 @@ void CloudSync::qsoHistory(const QString& uuid, qint64 afterId)
 
 void CloudSync::status()
 {
-    watch(get(QStringLiteral("/v1/sync/status"), {}), QStringLiteral("status"));
+    watch(get(QStringLiteral("/v1/sync/status"), {}), QStringLiteral("status"), ++m_statusGeneration);
 }
 
 void CloudSync::cancel()

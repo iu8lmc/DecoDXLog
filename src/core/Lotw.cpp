@@ -38,6 +38,11 @@ Report parseReport(const QByteArray& data)
         report.error = QCoreApplication::translate("Lotw", "LoTW: invalid ADIF field length in report");
         return report;
     }
+    if (doc.conflictingRecordFields) {
+        report.error = QCoreApplication::translate("Lotw", "LoTW: conflicting repeated field %1 in record %2; review the report")
+            .arg(doc.firstConflictingField).arg(doc.firstConflictingRecord);
+        return report;
+    }
     report.lastQsl = doc.header.value(QStringLiteral("APP_LOTW_LASTQSL")).trimmed();
     bool ok = false;
     const int declared = doc.header.value(QStringLiteral("APP_LOTW_NUMREC")).trimmed().toInt(&ok);

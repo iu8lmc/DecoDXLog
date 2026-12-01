@@ -113,6 +113,29 @@ private:
     QTemporaryDir m_dir;
 
 private slots:
+    void cacheRefreshesAfterReopeningSameLog()
+    {
+        QTemporaryDir dir; QVERIFY(dir.isValid()); const QString path=dir.filePath("cards.sqlite");
+        core::LogDatabase db; QVERIFY(db.open(path));
+        const auto insert=[&](const char* call) {
+            const auto result=db.insertQso({{"CALL",call},{"QSO_DATE","20260101"},{"TIME_ON","1200"},{"BAND","20m"},{"MODE","CW"}},"fixture",{},true,0,false);
+            if (result.id<=0) return false; core::QslState state; state.service="card"; state.sent="Q";
+            return db.setQslState(result.id,state);
+        };
+        QVERIFY(insert("K1AAA")); QslCardController::Context ctx; ctx.db=&db; QslCardController cards(ctx);
+        QTRY_COMPARE_WITH_TIMEOUT(cards.counts().value("queue").toInt(),1,5000);
+        QTRY_COMPARE_WITH_TIMEOUT(cards.rows("queue").size(),1,5000);
+        db.close(); QVERIFY(db.open(path)); QVERIFY(insert("K1BBB"));
+        // The same path and database UUID are a new open session: old cached rows must not leak.
+        QVERIFY(cards.rows("queue").isEmpty());
+        QTRY_COMPARE_WITH_TIMEOUT(cards.counts().value("queue").toInt(),2,5000);
+        QTRY_COMPARE_WITH_TIMEOUT(cards.rows("queue").size(),2,5000);
+        const QString replacement=dir.filePath("replacement.sqlite");
+        { core::LogDatabase other; QVERIFY(other.open(replacement)); }
+        if (!QFile::rename(path,dir.filePath("original.sqlite"))) QSKIP("Platform does not permit renaming an open SQLite log");
+        QVERIFY(QFile::rename(replacement,path));
+        QVERIFY(cards.rows("queue").isEmpty()); QVERIFY(cards.counts().isEmpty());
+    }
     void plannerQueueRefusesQslReadFailure()
     {
 #ifndef Q_OS_MACOS
@@ -155,17 +178,27 @@ private slots:
     {
         core::LogDatabase db; QVERIFY(db.open(":memory:"));
         auto add=[&](const char* call) { return db.insertQso(core::AdifRecord{{"CALL",call},{"QSO_DATE","20261001"},{"TIME_ON","1200"},{"BAND","20m"},{"MODE","CW"}},"import").id; };
-        const qint64 fresh=add("K1AAA"), sent=add("K1BBB"), received=add("K1CCC"), changed=add("K1DDD");
-        QVERIFY(fresh && sent && received && changed);
+        const qint64 fresh=add("K1AAA"), sent=add("K1BBB"), received=add("K1CCC"), changed=add("K1DDD"), ignoredSent=add("K1EEE"), ignoredReceived=add("K1FFF"), requestedByStation=add("K1GGG"), bothRequested=add("K1HHH"), requestedByYou=add("K1III");
+        QVERIFY(fresh && sent && received && changed && ignoredSent && ignoredReceived && requestedByStation && bothRequested && requestedByYou);
         core::QslState state; state.service="card"; state.sent="Y"; state.via="B"; QVERIFY(db.setCardState(sent,state));
         state.sent="N"; state.rcvd="Y"; QVERIFY(db.setCardState(received,state));
         state.rcvd="N"; state.via="D"; QVERIFY(db.setCardState(changed,state));
+        state.via="B"; state.sent="I"; QVERIFY(db.setCardState(ignoredSent,state));
+        state.sent="N"; state.rcvd="I"; QVERIFY(db.setCardState(ignoredReceived,state));
+        state.sent="R"; state.rcvd="N"; QVERIFY(db.setCardState(requestedByStation,state));
+        state.rcvd="R"; QVERIFY(db.setCardState(bothRequested,state));
+        state.sent="N"; QVERIFY(db.setCardState(requestedByYou,state));
         QslCardController::Context ctx; ctx.db=&db; QslCardController cards(ctx);
         const auto run=[&](qint64 id,const QString& uuid,const QString& route) { return cards.enqueueIfUnsent(id,uuid,db.meta(id)->revision,route,db.path()); };
         QVERIFY(run(fresh,db.meta(fresh)->uuid,"B")); QCOMPARE(db.qslStatus(fresh).first().sent,QString("Q"));
         QVERIFY(!run(fresh,db.meta(fresh)->uuid,"B"));
         QVERIFY(!run(sent,db.meta(sent)->uuid,"B")); QCOMPARE(db.qslStatus(sent).first().sent,QString("Y"));
         QVERIFY(!run(received,db.meta(received)->uuid,"B")); QCOMPARE(db.qslStatus(received).first().rcvd,QString("Y"));
+        QVERIFY(!run(ignoredSent,db.meta(ignoredSent)->uuid,"B")); QCOMPARE(db.qslStatus(ignoredSent).first().sent,QString("I"));
+        QVERIFY(!run(ignoredReceived,db.meta(ignoredReceived)->uuid,"B")); QCOMPARE(db.qslStatus(ignoredReceived).first().rcvd,QString("I"));
+        QVERIFY(run(requestedByStation,db.meta(requestedByStation)->uuid,"B")); QCOMPARE(db.qslStatus(requestedByStation).first().sent,QString("Q"));
+        QVERIFY(run(bothRequested,db.meta(bothRequested)->uuid,"B")); QCOMPARE(db.qslStatus(bothRequested).first().sent,QString("Q")); QCOMPARE(db.qslStatus(bothRequested).first().rcvd,QString("R"));
+        QVERIFY(!run(requestedByYou,db.meta(requestedByYou)->uuid,"B")); QCOMPARE(db.qslStatus(requestedByYou).first().rcvd,QString("R"));
         QVERIFY(!run(changed,db.meta(changed)->uuid,"B")); QCOMPARE(db.qslStatus(changed).first().via,QString("D"));
         QVERIFY(!run(changed,"different-uuid","D")); QVERIFY(!cards.enqueueIfUnsent(changed,db.meta(changed)->uuid,db.meta(changed)->revision+1,"D",db.path()));
         QVERIFY(!cards.enqueueIfUnsent(changed,db.meta(changed)->uuid,db.meta(changed)->revision,"D","other-log"));

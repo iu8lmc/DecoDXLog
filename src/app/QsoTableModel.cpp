@@ -5,6 +5,7 @@
 #include "core/Bands.h"
 #include "core/Dates.h"
 #include "core/LogDatabase.h"
+#include "core/NewQsoFields.h"
 
 #include <QCoreApplication>
 #include <QDateTime>
@@ -12,6 +13,7 @@
 #include <QMetaObject>
 #include <QPointer>
 #include <QRegularExpression>
+#include <QSettings>
 
 #include <algorithm>
 #include <QSet>
@@ -252,10 +254,57 @@ const FieldFilterDef* fieldFilterDef(const QString& key)
     return nullptr;
 }
 
+QString customFilterName(const QString& key)
+{
+    if (!key.startsWith(QLatin1String("custom:"))) return {};
+    const QString name = key.mid(7);
+    if (name != core::newqso::normalizeAdifName(name) || !core::newqso::isValidAdifName(name)) return {};
+    return name;
+}
+
+bool validFieldFilter(const QString& key)
+{
+    return fieldFilterDef(key) || !customFilterName(key).isEmpty();
+}
+
 // L'espressione SQL del valore di un campo: lo stesso testo per contare i
 // valori e per filtrare, cosi' i conti tornano con le righe.
 QString fieldSql(const QString& key)
 {
+    const QString custom = customFilterName(key);
+    if (!custom.isEmpty()) {
+        const QString extra = QStringLiteral("CASE WHEN json_valid(adif_extra) THEN CASE WHEN json_type(adif_extra, '$.%1')='text' THEN NULLIF(TRIM(json_extract(adif_extra, '$.%1')), '') END END").arg(custom);
+        if (custom == QLatin1String("QSO_DATE") || custom == QLatin1String("TIME_ON") ||
+            custom == QLatin1String("QSO_DATE_OFF") || custom == QLatin1String("TIME_OFF")) {
+            const bool off=custom == QLatin1String("QSO_DATE_OFF") || custom == QLatin1String("TIME_OFF");
+            const bool date=custom == QLatin1String("QSO_DATE") || custom == QLatin1String("QSO_DATE_OFF");
+            const QString timestamp=off ? QStringLiteral("qso.qso_datetime_off") : QStringLiteral("qso.qso_datetime_on");
+            const QString hasExtra=QStringLiteral("CASE WHEN json_valid(adif_extra) THEN json_type(adif_extra, '$.%1') IS NOT NULL ELSE 0 END").arg(custom);
+            // SQLite normalizes invalid dates; reject those as the ADIF reader does.
+            // Qt accepts 24:00 as the next day, but not later times in hour 24.
+            const QString valid=QStringLiteral("length(%1)>=16 AND CAST(substr(%1,1,4) AS INTEGER)>0 AND date(substr(%1,1,10),'+0 days')=substr(%1,1,10) AND (CAST(substr(%1,12,2) AS INTEGER)<24 OR (substr(%1,12,5)='24:00' AND (length(%1)=16 OR substr(%1,17,3)=':00' OR substr(%1,17,1) IN ('Z','+','-'))))").arg(timestamp);
+            // Qt rounds fractional seconds to milliseconds when parsing ISO dates.
+            // SQLite formats the preceding second for .9995 and above.
+            const QString instant = QStringLiteral("CASE WHEN instr(%1,'.')>0 AND substr(%1,instr(%1,'.')+1,4)>='9995' AND substr(%1,instr(%1,'.')+4,1) BETWEEN '5' AND '9' THEN datetime(%1,'+1 second') ELSE datetime(%1,'+0 seconds') END").arg(timestamp);
+            return QStringLiteral("CASE WHEN (%1) THEN (%2) WHEN (%3) THEN strftime('%4',%5) END")
+                .arg(hasExtra,extra,valid,date ? QStringLiteral("%Y%m%d") : QStringLiteral("%H%M%S"),instant);
+        }
+        const auto qsl = LogDatabase::adifQslStorage(custom);
+        if (!qsl.first.isEmpty()) {
+            const QString selected = QStringLiteral("(SELECT s.%1 FROM qsl_status s WHERE s.qso_id=qso.id AND s.service='%2')").arg(qsl.second, qsl.first);
+            if (qsl.second == QLatin1String("via"))
+                return QStringLiteral("COALESCE(NULLIF(TRIM(%1), ''), (%2))").arg(selected, extra);
+            const QString exists = QStringLiteral("EXISTS (SELECT 1 FROM qsl_status s WHERE s.qso_id=qso.id AND s.service='%1')").arg(qsl.first);
+            if (qsl.second == QLatin1String("sent") || qsl.second == QLatin1String("rcvd"))
+                return QStringLiteral("CASE WHEN %1 THEN CASE WHEN %2='N' THEN CASE WHEN UPPER(%3)='N' THEN (%3) END ELSE NULLIF(TRIM(%2),'') END ELSE (%3) END")
+                    .arg(exists, selected, extra);
+            return QStringLiteral("CASE WHEN %1 THEN NULLIF(TRIM(%2),'') ELSE (%3) END").arg(exists, selected, extra);
+        }
+        const QString column = LogDatabase::adifStorageColumn(custom);
+        if (column.isEmpty()) return extra;
+        const QString hasExtra = QStringLiteral("CASE WHEN json_valid(adif_extra) THEN json_type(adif_extra, '$.%1') IS NOT NULL ELSE 0 END").arg(custom);
+        return QStringLiteral("CASE WHEN (%1) THEN (%2) ELSE NULLIF(TRIM(CAST(qso.%3 AS TEXT)), '') END").arg(hasExtra, extra, column);
+    }
     if (key == QLatin1String("cont")) return upperRef("cont");
     if (key == QLatin1String("qth")) return QStringLiteral("NULLIF(TRIM(IFNULL(qth, '')), '')");
     if (key == QLatin1String("state")) return upperRef("state");
@@ -1620,7 +1669,7 @@ void QsoTableModel::applyFilterState(const QVariantMap& state)
     m_fields.clear();
     const QVariantMap fields = state.value(QStringLiteral("fields")).toMap();
     for (auto it = fields.cbegin(); it != fields.cend(); ++it) {
-        if (fieldFilterDef(it.key()) && !it.value().toString().isEmpty())
+        if (validFieldFilter(it.key()) && !it.value().toString().isEmpty())
             m_fields.insert(it.key(), it.value().toString());
     }
     emit filtersChanged();
@@ -1629,7 +1678,7 @@ void QsoTableModel::applyFilterState(const QVariantMap& state)
 
 void QsoTableModel::setFieldFilter(const QString& key, const QString& value)
 {
-    if (!fieldFilterDef(key))
+    if (!validFieldFilter(key))
         return;
     const QString clean = value.trimmed();
     if (clean.isEmpty() ? !m_fields.contains(key) : m_fields.value(key).toString() == clean)
@@ -1648,13 +1697,30 @@ QVariantList QsoTableModel::fieldFilterChoices() const
     for (const FieldFilterDef& d : fieldFilterDefs())
         out << QVariantMap{{QStringLiteral("key"), QLatin1String(d.key)},
                            {QStringLiteral("label"), QCoreApplication::translate("QsoTableModel", d.label)}};
+    const auto custom = core::newqso::decodeCustomFields(QSettings().value(QStringLiteral("ui/newQso/customFields")).toString());
+    for (const auto& value : custom) {
+        const auto definition = value.toMap();
+        const QString name = definition.value(QStringLiteral("name")).toString();
+        const QString label = definition.value(QStringLiteral("label"), name).toString();
+        out << QVariantMap{{QStringLiteral("key"), QStringLiteral("custom:") + name},
+                           {QStringLiteral("label"), label == name ? name : label + QStringLiteral(" · ") + name}};
+    }
     return out;
 }
 
 QString QsoTableModel::fieldFilterLabel(const QString& key) const
 {
     const FieldFilterDef* d = fieldFilterDef(key);
-    return d ? QCoreApplication::translate("QsoTableModel", d->label) : key;
+    if (d) return QCoreApplication::translate("QsoTableModel", d->label);
+    const QString name = customFilterName(key);
+    if (!name.isEmpty()) {
+        for (const auto& choice : fieldFilterChoices()) {
+            const auto item = choice.toMap();
+            if (item.value(QStringLiteral("key")).toString() == key) return item.value(QStringLiteral("label")).toString();
+        }
+        return name;
+    }
+    return key;
 }
 
 QString QsoTableModel::fieldValueLabel(const QString& key, const QString& value) const
@@ -1668,49 +1734,51 @@ QString QsoTableModel::fieldValueLabel(const QString& key, const QString& value)
 namespace {
 
 // I valori di un campo con i loro QSO, su una connessione qualsiasi.
-QVariantList countFieldValues(QSqlDatabase db, const QString& key)
+QVariantList countFieldValues(QSqlDatabase db, const QString& key, bool* ok = nullptr)
 {
+    if (ok) *ok = false;
     const FieldFilterDef* d = fieldFilterDef(key);
-    if (!d)
+    if (!d && customFilterName(key).isEmpty())
         return {};
     QList<QPair<QString, int>> counted;
     if (key == QLatin1String("pfx")) {
         QHash<QString, int> counts;
         QSqlQuery q(db);
         q.setForwardOnly(true);
-        if (q.exec(QStringLiteral("SELECT call, CAST(json_extract(adif_extra, '$.PFX') AS TEXT) "
-                                  "FROM qso NOT INDEXED WHERE deleted = 0"))) {
-            while (q.next()) {
-                const QString p = filterPrefix(q.value(0).toString(), q.value(1).toString());
-                if (!p.isEmpty())
-                    ++counts[p];
-            }
+        if (!q.exec(QStringLiteral("SELECT call, CAST(json_extract(adif_extra, '$.PFX') AS TEXT) "
+                                   "FROM qso NOT INDEXED WHERE deleted = 0"))) return {};
+        while (q.next()) {
+            const QString p = filterPrefix(q.value(0).toString(), q.value(1).toString());
+            if (!p.isEmpty())
+                ++counts[p];
         }
+        if (q.lastError().isValid()) return {};
         for (auto it = counts.cbegin(); it != counts.cend(); ++it)
             counted << qMakePair(it.key(), it.value());
     } else {
         const QString sql = fieldSql(key);
         QSqlQuery q(db);
         q.setForwardOnly(true);
-        if (q.exec(QStringLiteral("SELECT CAST((%1) AS TEXT) AS v, COUNT(*) FROM qso NOT INDEXED "
-                                  "WHERE deleted = 0 AND (%1) IS NOT NULL GROUP BY v").arg(sql))) {
-            while (q.next()) {
-                const QString v = q.value(0).toString();
-                if (!v.isEmpty())
-                    counted << qMakePair(v, q.value(1).toInt());
-            }
+        if (!q.exec(QStringLiteral("SELECT CAST((%1) AS TEXT) AS v, COUNT(*) FROM qso NOT INDEXED "
+                                   "WHERE deleted = 0 AND (%1) IS NOT NULL GROUP BY v").arg(sql))) return {};
+        while (q.next()) {
+            const QString v = q.value(0).toString();
+            if (!v.isEmpty())
+                counted << qMakePair(v, q.value(1).toInt());
         }
+        if (q.lastError().isValid()) return {};
     }
     std::sort(counted.begin(), counted.end(), [d](const auto& a, const auto& b) {
-        if (d->numeric)
+        if (d && d->numeric)
             return a.first.toInt() < b.first.toInt();
-        if (d->month)
+        if (d && d->month)
             return a.first > b.first;
         return QString::localeAwareCompare(a.first, b.first) < 0;
     });
     QVariantList out;
     for (const auto& [value, count] : std::as_const(counted))
         out << QVariantMap{{QStringLiteral("value"), value}, {QStringLiteral("count"), count}};
+    if (ok) *ok = true;
     return out;
 }
 
@@ -1745,6 +1813,7 @@ void searchOneLog(const LogSearch& search, const QString& name, const QString& p
     static std::atomic<int> serial{0};
     const QString connection = QStringLiteral("decolog-search-%1").arg(++serial);
     int found = 0;
+    bool truncated = false;
     QString error;
     {
         QSqlDatabase db = QSqlDatabase::addDatabase(QStringLiteral("QSQLITE"), connection);
@@ -1762,6 +1831,10 @@ void searchOneLog(const LogSearch& search, const QString& name, const QString& p
                 error = q.lastError().text();
             } else {
                 while (q.next()) {
+                    if (found == QsoTableModel::kSearchLimit) {
+                        truncated = true;
+                        break;
+                    }
                     const QString on = q.value(0).toString();
                     rows->append(QVariantMap{
                         {QStringLiteral("log"), name},
@@ -1776,6 +1849,8 @@ void searchOneLog(const LogSearch& search, const QString& name, const QString& p
                     });
                     ++found;
                 }
+                if (q.lastError().isValid())
+                    error = q.lastError().text();
             }
             q.finish();
         }
@@ -1785,7 +1860,7 @@ void searchOneLog(const LogSearch& search, const QString& name, const QString& p
     perLog->append(QVariantMap{{QStringLiteral("name"), name},
                                {QStringLiteral("path"), path},
                                {QStringLiteral("count"), found},
-                               {QStringLiteral("truncated"), found >= QsoTableModel::kSearchLimit},
+                               {QStringLiteral("truncated"), truncated},
                                {QStringLiteral("error"), error}});
 }
 
@@ -1807,7 +1882,7 @@ QString QsoTableModel::searchSql(QVariantList& binds) const
                "(SELECT group_concat(service || ':' || sent || ':' || rcvd) FROM qsl_status s WHERE s.qso_id = qso.id) "
                "FROM qso WHERE deleted = 0 %1 ORDER BY qso_datetime_on DESC LIMIT %2")
         .arg(whereSql(binds, true))
-        .arg(kSearchLimit);
+        .arg(kSearchLimit + 1);
 }
 
 void QsoTableModel::searchLogsNow(const QVariantList& logs, QVariantList* rows, QVariantList* perLog) const
@@ -1824,10 +1899,11 @@ void QsoTableModel::searchLogsNow(const QVariantList& logs, QVariantList* rows, 
 
 void QsoTableModel::searchLogs(const QVariantList& logs)
 {
+    const quint64 generation = ++m_logSearchGeneration;
     LogSearch search;
     search.sql = searchSql(search.binds);
     QPointer<QsoTableModel> self(this);
-    m_reloadPool.start([self, search, logs] {
+    m_reloadPool.start([self, search, logs, generation] {
         QVariantList rows;
         QVariantList perLog;
         for (const QVariant& v : logs) {
@@ -1838,8 +1914,8 @@ void QsoTableModel::searchLogs(const QVariantList& logs)
         sortByTime(&rows);
         QMetaObject::invokeMethod(
             self.data(),
-            [self, rows = std::move(rows), perLog = std::move(perLog)] {
-                if (self)
+            [self, generation, rows = std::move(rows), perLog = std::move(perLog)] {
+                if (self && self->m_logSearchGeneration == generation)
                     emit self->logsSearched(rows, perLog);
             },
             Qt::QueuedConnection);
@@ -1848,25 +1924,46 @@ void QsoTableModel::searchLogs(const QVariantList& logs)
 
 void QsoTableModel::requestFieldValues(const QString& key)
 {
+    const quint64 request = ++m_fieldValuesGeneration;
     const QString path = m_db && m_db->isOpen() ? m_db->path() : QString();
     // Un log in memoria (le prove) non si apre da un altro filo: si conta qui.
     if (path.isEmpty() || path == QLatin1String(":memory:")) {
-        emit fieldValuesReady(key, fieldValues(key));
+        bool ok = false;
+        QVariantList values = m_db && m_db->isOpen() ? countFieldValues(m_db->connection(), key, &ok) : QVariantList{};
+        if (!ok) { emit fieldValuesUnavailable(key); return; }
+        for (QVariant& v : values) {
+            QVariantMap item = v.toMap();
+            item.insert(QStringLiteral("label"), fieldValueLabel(key, item.value(QStringLiteral("value")).toString()));
+            v = item;
+        }
+        emit fieldValuesReady(key, values);
         return;
     }
+    const QString identity = m_db->identity();
+    const QByteArray fileIdentity = m_db->openFileIdentity();
+    const quint64 openGeneration = m_db->openGeneration();
     QPointer<QsoTableModel> self(this);
-    m_reloadPool.start([self, path, key] {
+    m_reloadPool.start([self, path, key, identity, fileIdentity, openGeneration, request] {
         QVariantList values;
+        bool opened = false;
         {
             core::LogDatabase db;
-            if (db.openReadOnly(path,3000))
-                values = countFieldValues(db.connection(), key);
+            if (db.openReadOnly(path,3000) && db.identity() == identity && db.openFileIdentity() == fileIdentity
+                && db.fileIdentityMatchesOpen()) {
+                values = countFieldValues(db.connection(), key, &opened);
+            }
         }
         QMetaObject::invokeMethod(
             self.data(),
-            [self, key, values = std::move(values)]() mutable {
-                if (!self)
+            [self, key, path, identity, fileIdentity, openGeneration, request, opened, values = std::move(values)]() mutable {
+                if (!self || self->m_fieldValuesGeneration != request)
                     return;
+                if (!opened || !self->m_db || !self->m_db->isOpen() || self->m_db->path() != path
+                    || self->m_db->identity() != identity || self->m_db->openGeneration() != openGeneration
+                    || self->m_db->openFileIdentity() != fileIdentity || !self->m_db->fileIdentityMatchesOpen()) {
+                    emit self->fieldValuesUnavailable(key);
+                    return;
+                }
                 for (QVariant& v : values) {
                     QVariantMap m = v.toMap();
                     m.insert(QStringLiteral("label"),

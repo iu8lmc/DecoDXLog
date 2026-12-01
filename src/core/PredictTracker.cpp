@@ -1,6 +1,7 @@
 #include "core/PredictTracker.h"
 #include "core/Tle.h"
 #include <QDateTime>
+#include <QCryptographicHash>
 #include <QRegularExpression>
 #include <QTimeZone>
 #include <QUdpSocket>
@@ -11,6 +12,12 @@ PredictTracker::PredictTracker(QObject *parent) : QObject(parent)
     m_timeout.setSingleShot(true);
     m_timeout.setInterval(1200);
     connect(&m_timeout, &QTimer::timeout, this, [this] { fail(QStringLiteral("PREDICT request timed out")); });
+}
+void PredictTracker::discardSnapshot()
+{
+    if (m_snapshot.isEmpty()) return;
+    m_snapshot.clear();
+    emit changed();
 }
 QVariantMap PredictTracker::publicStatus() const
 {
@@ -31,8 +38,24 @@ QVariantMap PredictTracker::publicStatus() const
         result.insert(QStringLiteral("receivedAt"),received.toUTC().toString(Qt::ISODateWithMs));
         result.insert(QStringLiteral("tleEpoch"),epoch.toUTC().toString(Qt::ISODateWithMs));
         result.insert(QStringLiteral("tleCatalogue"),m_snapshot.value(QStringLiteral("tleCatalogue")));
+        result.insert(QStringLiteral("tleFingerprint"),m_snapshot.value(QStringLiteral("tleFingerprint")));
     }
     return result;
+}
+
+QVariantMap PredictTracker::rotorTarget(const QString& satellite) const
+{
+    const auto fail=[](const QString& message) { return QVariantMap{{QStringLiteral("ok"),false},{QStringLiteral("error"),message}}; };
+    const auto status=publicStatus();
+    if (!status.value(QStringLiteral("fresh")).toBool() || !status.value(QStringLiteral("orbitalFresh")).toBool())
+        return fail(tr("A current tracker reading and current orbital data are required."));
+    const QString selected=satellite.trimmed();
+    if (selected.isEmpty() || selected.compare(status.value(QStringLiteral("satellite")).toString(),Qt::CaseInsensitive)!=0)
+        return fail(tr("Read the selected satellite before pointing the rotor."));
+    const double az=status.value(QStringLiteral("azimuth")).toDouble(), el=status.value(QStringLiteral("elevation")).toDouble();
+    if (!std::isfinite(az) || !std::isfinite(el) || az<0 || az>360 || el<0 || el>90)
+        return fail(tr("The satellite is below the horizon or its position is invalid."));
+    return {{QStringLiteral("ok"),true},{QStringLiteral("satellite"),selected},{QStringLiteral("azimuth"),az},{QStringLiteral("elevation"),el}};
 }
 
 QVariantMap PredictTracker::nominalTransponderPair(double txCenterMHz, double rxCenterMHz,
@@ -77,7 +100,8 @@ QVariantMap PredictTracker::correctedFrequencies(double txMHz, double rxMHz) con
     const double doppler = m_snapshot.value(QStringLiteral("doppler100MHz")).toDouble();
     const double correctedTx = txMHz - (doppler * txMHz / 100.0) / 1000000.0;
     const double correctedRx = rxMHz + (doppler * rxMHz / 100.0) / 1000000.0;
-    if (!std::isfinite(correctedTx) || !std::isfinite(correctedRx) || correctedTx <= 0 || correctedRx <= 0)
+    if (!std::isfinite(correctedTx) || !std::isfinite(correctedRx) || correctedTx <= 0 || correctedRx <= 0 ||
+        correctedTx > 1000000 || correctedRx > 1000000)
         return failResult(tr("Doppler correction produced an invalid frequency"));
     return {{QStringLiteral("ok"), true},
             {QStringLiteral("txMHz"), correctedTx},
@@ -113,6 +137,7 @@ bool PredictTracker::requestSatellites(const QString &host, int port)
     m_stage = 0;
     m_listing = true;
     m_satellites.clear();
+    m_snapshot.clear();
     m_pendingSatellites.clear();
     m_listMode.clear();
     m_busy = true;
@@ -262,6 +287,7 @@ void PredictTracker::receive()
                 m_pendingTle=currentTle;
                 m_pending.insert(QStringLiteral("tleEpoch"),checked.epoch);
                 m_pending.insert(QStringLiteral("tleCatalogue"),checked.catalogue);
+                m_pending.insert(QStringLiteral("tleFingerprint"),QString::fromLatin1(QCryptographicHash::hash(currentTle,QCryptographicHash::Sha256).toHex()));
             } else if (currentTle!=m_pendingTle) {
                 fail(QStringLiteral("Orbital data changed during tracker reading"));
                 return;

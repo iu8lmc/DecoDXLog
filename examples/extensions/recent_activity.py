@@ -27,7 +27,10 @@ def fetch_json(port, path, token):
         data = response.read(MAX_RESPONSE + 1)
     if len(data) > MAX_RESPONSE:
         raise ValueError("API response exceeds the report size limit")
-    value = json.loads(data)
+    try:
+        value = json.loads(data)
+    except (ValueError, UnicodeError, RecursionError) as exc:
+        raise ValueError("API returned an unsupported response") from exc
     if not isinstance(value, dict):
         raise ValueError("API returned an unsupported response")
     return value

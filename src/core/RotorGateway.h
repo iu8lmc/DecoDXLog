@@ -102,6 +102,7 @@ public:
     void start(const GatewaySettings& settings, const GatewayLive& live);
     void stop();
     bool running() const { return m_running; }
+    void setInternalClientId(const QString& id) { m_internalClientId=id; }
     const GatewaySettings& settings() const { return m_settings; }
     const GatewayLive& live() const { return m_live; }
     // Il QTH e il nominativo cambiano con il profilo della stazione.
@@ -133,6 +134,8 @@ public:
     QByteArray rotctldLine(const QString& line, bool* quit = nullptr);
 
 signals:
+    void externalCommandStarting();
+    void externalLimitsChanging();
     void stateChanged();
     // L'app ha cambiato configurazione o memorie: da salvare.
     void liveChanged();
@@ -264,6 +267,8 @@ private:
     QWebSocketServer* m_ws{nullptr};
     QSet<QWebSocket*> m_wsClients;
     QSet<QWebSocket*> m_wsAuthorized;
+    QSet<QWebSocket*> m_internalWs;
+    QString m_internalClientId;
     QTcpServer* m_rotctld{nullptr};
     QTcpServer* m_http{nullptr};
     QNetworkAccessManager* m_net{nullptr};

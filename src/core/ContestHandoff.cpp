@@ -36,11 +36,11 @@ bool appendHistory(QSqlDatabase db,const QString& id,bool outgoing,const QString
     return true;
 }
 bool identifier(const QString& value) {
-    static const QRegularExpression re(QStringLiteral("^[A-Za-z0-9_.:-]{1,128}$")); return re.match(value).hasMatch();
+    static const QRegularExpression re(QStringLiteral("\\A[A-Za-z0-9_.:-]{1,128}\\z")); return re.match(value).hasMatch();
 }
 bool valid(const Offer& o) {
-    static const QRegularExpression uuid(QStringLiteral("^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"));
-    static const QRegularExpression call(QStringLiteral("^(?=.{3,24}$)(?=.*[A-Z])(?=.*[0-9])[A-Z0-9]+(?:/[A-Z0-9]+)*$"));
+    static const QRegularExpression uuid(QStringLiteral("\\A[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\\z"));
+    static const QRegularExpression call(QStringLiteral("\\A(?=.{3,24}\\z)(?=.*[A-Z])(?=.*[0-9])[A-Z0-9]+(?:/[A-Z0-9]+)*\\z"));
     const auto when=QDateTime::fromString(o.createdUtc,Qt::ISODate);
     const auto scheduled=QDateTime::fromString(o.scheduledUtc,Qt::ISODate);
     return uuid.match(o.id).hasMatch() && identifier(o.scope) && identifier(o.sender) && identifier(o.recipient) && o.sender!=o.recipient

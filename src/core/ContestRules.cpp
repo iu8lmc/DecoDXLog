@@ -14,6 +14,11 @@
 namespace decolog::core {
 namespace contestrules {
 
+bool isMaritimeMobile(const QString& call)
+{
+    return call.trimmed().toUpper().split(QLatin1Char('/')).contains(QStringLiteral("MM"));
+}
+
 namespace {
 
 // lupdate non segue una funzione d'aiuto: cosi' vede il contesto e le frasi
@@ -29,6 +34,12 @@ bool cqWwId(const QString& id)
 bool cqWpxId(const QString& id)
 {
     return id==QLatin1String("CQ-WPX-CW") || id==QLatin1String("CQ-WPX-SSB") || id==QLatin1String("CQ-WPX-RTTY");
+}
+
+bool iaruHqExchange(const QString& exchange)
+{
+    static const QRegularExpression abbreviation(QStringLiteral("^[A-Z][A-Z0-9]{0,5}$"));
+    return abbreviation.match(exchange.trimmed().toUpper()).hasMatch();
 }
 
 // Le bande basse del CQ WPX, dove un QSO vale il doppio.
@@ -78,14 +89,14 @@ bool sameCountry(const ContestQso& qso, const ContestStation& me)
 
 bool sameContinent(const ContestQso& qso, const ContestStation& me)
 {
-    return !qso.continent.isEmpty() && !me.continent.isEmpty()
-           && qso.continent.compare(me.continent, Qt::CaseInsensitive) == 0;
+    return !qso.continent.trimmed().isEmpty() && !me.continent.trimmed().isEmpty()
+           && qso.continent.trimmed().compare(me.continent.trimmed(), Qt::CaseInsensitive) == 0;
 }
 
 bool bothInNorthAmerica(const ContestQso& qso, const ContestStation& me)
 {
-    return qso.continent.compare(QLatin1String("NA"), Qt::CaseInsensitive) == 0
-           && me.continent.compare(QLatin1String("NA"), Qt::CaseInsensitive) == 0;
+    return qso.continent.trimmed().compare(QLatin1String("NA"), Qt::CaseInsensitive) == 0
+           && me.continent.trimmed().compare(QLatin1String("NA"), Qt::CaseInsensitive) == 0;
 }
 
 // Italia (248) e Sardegna (225): due entita' DXCC, un paese solo.
@@ -96,12 +107,22 @@ bool italianEntity(int dxcc)
 
 QString modeGroup(const QString& mode)
 {
-    const QString m = mode.toUpper();
-    if (m == QLatin1String("CW"))
+    const QString m = mode.trimmed().toUpper();
+    if (m == QLatin1String("CW") || m == QLatin1String("CW-R") || m == QLatin1String("CWR"))
         return QStringLiteral("CW");
-    if (m == QLatin1String("SSB") || m == QLatin1String("AM") || m == QLatin1String("FM"))
+    if (m == QLatin1String("SSB") || m == QLatin1String("AM") || m == QLatin1String("FM") ||
+        m == QLatin1String("USB") || m == QLatin1String("LSB") || m == QLatin1String("PH") || m == QLatin1String("PHONE"))
         return QStringLiteral("SSB");
     return QStringLiteral("RTTY");   // per i contest ARI il resto e' digitale
+}
+
+QString ari4080Mode(const QString& mode)
+{
+    const QString m=mode.trimmed().toUpper();
+    if (m==QLatin1String("CW") || m==QLatin1String("CW-R") || m==QLatin1String("CWR")) return QStringLiteral("CW");
+    if (m==QLatin1String("SSB") || m==QLatin1String("USB") || m==QLatin1String("LSB") || m==QLatin1String("PH") || m==QLatin1String("PHONE")) return QStringLiteral("SSB");
+    if (m==QLatin1String("RTTY") || m==QLatin1String("RTTY-R")) return QStringLiteral("RTTY");
+    return {};
 }
 
 } // namespace
@@ -110,9 +131,9 @@ namespace {
 QString arrl10Mode(const QString& value)
 {
     const QString mode=value.trimmed().toUpper();
-    if (mode==QLatin1String("CW")) return QStringLiteral("CW");
+    if (mode==QLatin1String("CW") || mode==QLatin1String("CW-R") || mode==QLatin1String("CWR")) return QStringLiteral("CW");
     if (mode==QLatin1String("SSB") || mode==QLatin1String("USB") || mode==QLatin1String("LSB") ||
-        mode==QLatin1String("AM") || mode==QLatin1String("FM") || mode==QLatin1String("PH")) return QStringLiteral("PH");
+        mode==QLatin1String("AM") || mode==QLatin1String("FM") || mode==QLatin1String("PH") || mode==QLatin1String("PHONE")) return QStringLiteral("PH");
     return {};
 }
 }
@@ -158,12 +179,13 @@ Arrl10DeclaredOperatingTime arrl10DeclaredOperatingTime(const QDateTime& contest
 {
     Arrl10DeclaredOperatingTime result;
     const auto fail=[&](const char* reason) { result.error=QLatin1String(reason); return result; };
-    if (!contestStart.isValid() || contestStart.offsetFromUtc()!=0 || !contestStart.addSecs(48*60*60).isValid())
+    if (!contestStart.isValid() || contestStart.timeSpec()==Qt::LocalTime || contestStart.offsetFromUtc()!=0 || !contestStart.addSecs(48*60*60).isValid())
         return fail("invalid_period");
     if (intervals.size()>100) return fail("too_many_intervals");
     const QDateTime contestEnd=contestStart.addSecs(48*60*60);
     for (const auto& interval : intervals) {
         if (!interval.beginUtc.isValid() || !interval.endUtc.isValid() ||
+            interval.beginUtc.timeSpec()==Qt::LocalTime || interval.endUtc.timeSpec()==Qt::LocalTime ||
             interval.beginUtc.offsetFromUtc()!=0 || interval.endUtc.offsetFromUtc()!=0 ||
             interval.beginUtc>=interval.endUtc || interval.beginUtc<contestStart || interval.endUtc>contestEnd)
             return fail("invalid_interval");
@@ -192,6 +214,21 @@ Arrl10Decision arrl10EvaluateContact(const Arrl10Contact& c)
     const QString band=c.band.trimmed().toLower();
     if (band.isEmpty()) return review("missing_band");
     if (band!=QLatin1String("10m")) return excluded("wrong_band");
+    if (!c.receiveBand.trimmed().isEmpty() && c.receiveBand.trimmed().compare(c.band.trimmed(), Qt::CaseInsensitive)!=0)
+        return excluded("cross_band");
+    if (c.receiveFrequencyInvalid) return review("invalid_receive_frequency");
+    if (c.receiveFrequencyHz>0 && (c.receiveFrequencyHz<28000000 || c.receiveFrequencyHz>=29700000))
+        return excluded("cross_band");
+    const QString propagation=c.propagationMode.trimmed().toUpper();
+    if (propagation==QLatin1String("RPT") || propagation==QLatin1String("ECH") || propagation==QLatin1String("IRL"))
+        return excluded("relayed_contact");
+    if (!c.satelliteName.trimmed().isEmpty() || propagation==QLatin1String("SAT"))
+        return review("satellite_requires_rule_review");
+    if (propagation==QLatin1String("INTERNET")) return review("internet_path_requires_review");
+    static const QSet<QString> directPropagation{QStringLiteral("AS"),QStringLiteral("AUE"),QStringLiteral("AUR"),QStringLiteral("BS"),
+        QStringLiteral("EME"),QStringLiteral("ES"),QStringLiteral("F2"),QStringLiteral("FAI"),QStringLiteral("GWAVE"),
+        QStringLiteral("ION"),QStringLiteral("LOS"),QStringLiteral("MS"),QStringLiteral("RS"),QStringLiteral("TEP"),QStringLiteral("TR")};
+    if (!propagation.isEmpty() && !directPropagation.contains(propagation)) return review("propagation_requires_review");
     const QString group=arrl10Mode(c.mode);
     if (group.isEmpty()) return c.mode.trimmed().isEmpty() ? review("missing_mode") : excluded("unsupported_mode");
     if (c.signalReport.trimmed().isEmpty()) return review("missing_signal_report");
@@ -208,6 +245,16 @@ Arrl10Decision arrl10EvaluateContact(const Arrl10Contact& c)
     if (c.frequencyHz<28000000 || c.frequencyHz>=29700000) return excluded("frequency_outside_band");
     if (group==QLatin1String("CW") && c.frequencyHz>=28300000) return excluded("cw_above_limit");
     if (!c.locationReviewed || c.origin==Arrl10Origin::Unspecified) return review("location_unreviewed");
+    if (c.dxcc>0 && ((c.origin==Arrl10Origin::UnitedStates && c.dxcc!=291 && c.dxcc!=6 && c.dxcc!=110)
+        || (c.origin==Arrl10Origin::Canada && c.dxcc!=1)
+        || (c.origin==Arrl10Origin::Mexico && c.dxcc!=50)))
+        return review("dxcc_unverified_or_conflicting");
+    if (c.origin==Arrl10Origin::UnitedStates && c.dxcc>0) {
+        const QString state=c.exchange.trimmed().toUpper();
+        if ((state==QLatin1String("AK") && c.dxcc!=6) || (state==QLatin1String("HI") && c.dxcc!=110)
+            || (state!=QLatin1String("AK") && state!=QLatin1String("HI") && c.dxcc!=291))
+            return review("dxcc_unverified_or_conflicting");
+    }
     if (c.origin==Arrl10Origin::Dx) {
         static const QRegularExpression serial(QStringLiteral("^[0-9]+$"));
         QString value=c.exchange.trimmed().toUpper();
@@ -256,6 +303,9 @@ Arrl10Contact arrl10ContactFromAdif(const AdifRecord& record)
     }
     contact.call=record.value(QStringLiteral("CALL")).trimmed().toUpper();
     contact.band=record.value(QStringLiteral("BAND")).trimmed().toLower();
+    contact.receiveBand=record.value(QStringLiteral("BAND_RX")).trimmed();
+    contact.propagationMode=record.value(QStringLiteral("PROP_MODE")).trimmed();
+    contact.satelliteName=record.value(QStringLiteral("SAT_NAME")).trimmed();
     contact.mode=record.value(QStringLiteral("MODE")).trimmed().toUpper();
     const QString submode=record.value(QStringLiteral("SUBMODE")).trimmed().toUpper();
     if (contact.mode==QLatin1String("MFSK") && !submode.isEmpty()) contact.mode=submode;
@@ -279,10 +329,23 @@ Arrl10Contact arrl10ContactFromAdif(const AdifRecord& record)
             }
         }
     }
+    const QString receiveFrequency=record.value(QStringLiteral("FREQ_RX")).trimmed();
+    if (!receiveFrequency.isEmpty()) {
+        static const QRegularExpression decimalRx(QStringLiteral("^([0-9]{1,6})(?:\\.([0-9]{1,12}))?$"));
+        const auto match=decimalRx.match(receiveFrequency);
+        contact.receiveFrequencyInvalid=true;
+        if (match.hasMatch()) {
+            const QString fraction=match.captured(2), tail=fraction.mid(6);
+            if (tail.isEmpty() || tail.count(QLatin1Char('0'))==tail.size()) {
+                contact.receiveFrequencyHz=match.captured(1).toLongLong()*1000000+fraction.left(6).leftJustified(6,QLatin1Char('0')).toLongLong();
+                contact.receiveFrequencyInvalid=contact.receiveFrequencyHz<=0;
+            }
+        }
+    }
     return contact;
 }
 
-static Arrl10CandidateScore scoreArrl10(const QList<Arrl10Contact>& contacts, const QDateTime* startUtc)
+static Arrl10CandidateScore scoreArrl10(const QList<Arrl10Contact>& contacts, const QDateTime* startUtc, const QString& category = QStringLiteral("MIXED"))
 {
     Arrl10CandidateScore result; QSet<QString> worked, multipliers;
     QHash<QString,QSet<QString>> candidateMultipliers;
@@ -293,13 +356,24 @@ static Arrl10CandidateScore scoreArrl10(const QList<Arrl10Contact>& contacts, co
         auto decision=contact.excludedByOperator
             ? Arrl10Decision{Arrl10Status::Excluded,0,{},QStringLiteral("operator_excluded")}
             : arrl10EvaluateContact(contact);
+        const QString mode=arrl10Mode(contact.mode);
+        if (!contact.excludedByOperator && !mode.isEmpty() && category != QLatin1String("MIXED") && mode != category)
+            decision={Arrl10Status::Excluded,0,{},QStringLiteral("outside_category_mode")};
         if (decision.status==Arrl10Status::Usable && startUtc) {
-            if (!startUtc->isValid() || startUtc->offsetFromUtc()!=0)
+            if (!startUtc->isValid() || startUtc->timeSpec()==Qt::LocalTime || startUtc->offsetFromUtc()!=0 || !startUtc->addSecs(48*60*60).isValid())
                 decision={Arrl10Status::Review,0,{},QStringLiteral("period_unreviewed")};
-            else if (!contact.timeOnUtc.isValid() || contact.timeOnUtc.offsetFromUtc()!=0)
+            else if (!contact.timeOnUtc.isValid() || contact.timeOnUtc.timeSpec()==Qt::LocalTime || contact.timeOnUtc.offsetFromUtc()!=0)
                 decision={Arrl10Status::Review,0,{},QStringLiteral("time_unavailable")};
+            else if (contact.timeOnUtc < *startUtc && !contact.timeOffInvalid && contact.timeOffUtc.isValid()
+                     && contact.timeOffUtc.timeSpec()!=Qt::LocalTime && contact.timeOffUtc.offsetFromUtc()==0 && contact.timeOffUtc>*startUtc)
+                decision={Arrl10Status::Review,0,{},QStringLiteral("crosses_period_start")};
             else if (contact.timeOnUtc < *startUtc || contact.timeOnUtc >= startUtc->addSecs(48*60*60))
                 decision={Arrl10Status::Excluded,0,{},QStringLiteral("outside_contest_period")};
+            else if (contact.timeOffInvalid || (contact.timeOffUtc.isValid() &&
+                     (contact.timeOffUtc.timeSpec()==Qt::LocalTime || contact.timeOffUtc.offsetFromUtc()!=0 || contact.timeOffUtc<contact.timeOnUtc)))
+                decision={Arrl10Status::Review,0,{},QStringLiteral("end_time_invalid")};
+            else if (contact.timeOffUtc.isValid() && contact.timeOffUtc>=startUtc->addSecs(48*60*60))
+                decision={Arrl10Status::Review,0,{},QStringLiteral("end_outside_contest_period")};
         }
         QString key;
         if (decision.status==Arrl10Status::Usable) {
@@ -339,9 +413,9 @@ Arrl10CandidateScore arrl10ScoreCandidates(const QList<Arrl10Contact>& contacts)
     return scoreArrl10(contacts,nullptr);
 }
 
-Arrl10CandidateScore arrl10ScoreCandidatesForPeriod(const QList<Arrl10Contact>& contacts, const QDateTime& startUtc)
+Arrl10CandidateScore arrl10ScoreCandidatesForPeriod(const QList<Arrl10Contact>& contacts, const QDateTime& startUtc, const QString& mode)
 {
-    return scoreArrl10(contacts,&startUtc);
+    return scoreArrl10(contacts,&startUtc,mode);
 }
 
 ContestRules forId(const QString& contestId)
@@ -350,6 +424,17 @@ ContestRules forId(const QString& contestId)
     ContestRules r;
     r.id = id;
     r.valid = true;
+
+    if (id == QLatin1String("ARRL-10")) {
+        // Reference metadata only. The reviewed scoring/export workflow remains
+        // provisional and must not be enabled by marking this rule sheet valid.
+        r.valid = false;
+        r.source = QStringLiteral("contests.arrl.org/ContestRules/10M-Rules.pdf");
+        r.submitUrl = QStringLiteral("https://contest-log-submission.arrl.org/");
+        r.submitDays = 7;
+        r.bands = {QStringLiteral("10m")};
+        return r;
+    }
 
     // I CQ in RTTY hanno un regolamento loro, un sito loro e un portale loro:
     // stessi nomi, conti diversi. Tutti i CQ vogliono il log entro 48 ore.
@@ -502,9 +587,41 @@ QStringList known()
             QStringLiteral("ARI-SEZIONI"), QStringLiteral("ARI-40-80")};
 }
 
-int points(const ContestRules& rules, const ContestQso& qso, const ContestStation& me)
+bool pointsGeographyKnown(const ContestRules& rules, const ContestQso& qso, const ContestStation& me)
 {
     if (!rules.valid || offContestBand(rules, qso.band))
+        return true;
+    if (rules.id == QLatin1String("ARI-40-80"))
+        return italianEntity(qso.dxcc) && !qso.geographyConflict;
+    if (qso.geographyConflict && (cqWwId(rules.id) || cqWpxId(rules.id) || rules.id==QLatin1String("IARU-HF")
+                                  || rules.id==QLatin1String("ARI-DX")))
+        return false;
+    static const QSet<QString> continents{QStringLiteral("AF"), QStringLiteral("AN"), QStringLiteral("AS"),
+        QStringLiteral("EU"), QStringLiteral("NA"), QStringLiteral("OC"), QStringLiteral("SA")};
+    if (rules.id == QLatin1String("IARU-HF")) {
+        const QString exchange = qso.exchange.trimmed();
+        if (iaruHqExchange(exchange))
+            return true;
+        const int sent = exchange.toInt();
+        const int zone = exchange.isEmpty() ? qso.ituZone : sent;
+        if (zone < 1 || zone > 90 || me.ituZone < 1 || me.ituZone > 90)
+            return false;
+        if (zone == me.ituZone)
+            return true;
+        return continents.contains(qso.continent.trimmed().toUpper()) && continents.contains(me.continent.trimmed().toUpper());
+    }
+    if (!(cqWwId(rules.id) || cqWpxId(rules.id)))
+        return true;
+    if (qso.dxcc <= 0 || me.dxcc <= 0)
+        return false;
+    if (qso.dxcc == me.dxcc)
+        return true;
+    return continents.contains(qso.continent.trimmed().toUpper()) && continents.contains(me.continent.trimmed().toUpper());
+}
+
+int points(const ContestRules& rules, const ContestQso& qso, const ContestStation& me)
+{
+    if (!rules.valid || offContestBand(rules, qso.band) || !pointsGeographyKnown(rules, qso, me))
         return 0;
     const QString id = rules.id;
 
@@ -553,9 +670,7 @@ int points(const ContestRules& rules, const ContestQso& qso, const ContestStatio
     // stessa zona ma altro continente 1, stesso continente altra zona 3,
     // continente e zona diversi 5.
     if (id == QLatin1String("IARU-HF")) {
-        static const QRegularExpression onlyDigits(QStringLiteral("^\\d+$"));
-        const bool headquarters = !qso.exchange.isEmpty()
-                                  && !onlyDigits.match(qso.exchange.trimmed()).hasMatch();
+        const bool headquarters = iaruHqExchange(qso.exchange);
         if (headquarters)
             return 1;
         // La zona che la stazione ha mandato; quella del cty.csv solo se manca.
@@ -595,12 +710,13 @@ int points(const ContestRules& rules, const ContestQso& qso, const ContestStatio
 
     // Contest 40/80: i punti stanno nel modo.
     if (id == QLatin1String("ARI-40-80")) {
-        const QString m = modeGroup(qso.mode);
+        if (awards::italianProvince(qso.exchange).isEmpty()) return 0;
+        const QString m = ari4080Mode(qso.mode);
         if (m == QLatin1String("CW"))
             return 3;
         if (m == QLatin1String("RTTY"))
             return 2;
-        return 1;
+        return m == QLatin1String("SSB") ? 1 : 0;
     }
 
     return 0;
@@ -609,6 +725,11 @@ int points(const ContestRules& rules, const ContestQso& qso, const ContestStatio
 QStringList multipliers(const ContestRules& rules, const ContestQso& qso, const ContestStation& me)
 {
     if (!rules.valid || offContestBand(rules, qso.band))
+        return {};
+    if (rules.id == QLatin1String("ARI-40-80") && !pointsGeographyKnown(rules,qso,me))
+        return {};
+    if (qso.geographyConflict && (cqWwId(rules.id) || cqWpxId(rules.id) || rules.id==QLatin1String("IARU-HF")
+                                  || rules.id==QLatin1String("ARI-DX")))
         return {};
     const QString id = rules.id;
     const QString band = qso.band.toLower();
@@ -623,6 +744,9 @@ QStringList multipliers(const ContestRules& rules, const ContestQso& qso, const 
         const int zone = sent >= 1 && sent <= 40 ? sent : qso.cqZone;
         if (zone >= 1 && zone <= 40)
             out << QStringLiteral("zona %1|%2").arg(zone).arg(band);
+        // A maritime-mobile station counts only for a zone multiplier in CQ WW.
+        if (isMaritimeMobile(qso.call))
+            return out;
         if (qso.dxcc > 0)
             out << QStringLiteral("paese %1|%2").arg(qso.dxcc).arg(band);
         if (id == QLatin1String("CQ-WW-RTTY")) {
@@ -641,12 +765,11 @@ QStringList multipliers(const ContestRules& rules, const ContestQso& qso, const 
 
     // IARU HF (5.2): zone ITU e stazioni HQ, per banda. Una HQ non porta la zona.
     if (id == QLatin1String("IARU-HF")) {
-        static const QRegularExpression onlyDigits(QStringLiteral("^\\d+$"));
         const QString exchange = qso.exchange.trimmed().toUpper();
-        if (!exchange.isEmpty() && !onlyDigits.match(exchange).hasMatch())
+        if (iaruHqExchange(exchange))
             return {QStringLiteral("hq %1|%2").arg(exchange, band)};
         const int sent = exchange.toInt();
-        const int zone = sent >= 1 && sent <= 90 ? sent : qso.ituZone;
+        const int zone = exchange.isEmpty() ? qso.ituZone : sent;
         if (zone >= 1 && zone <= 90)
             return {QStringLiteral("zona %1|%2").arg(zone).arg(band)};
         return {};
@@ -678,9 +801,10 @@ QStringList multipliers(const ContestRules& rules, const ContestQso& qso, const 
     // Contest 40/80: le province, fino a tre volte per banda (una per modo).
     if (id == QLatin1String("ARI-40-80")) {
         const QString province = awards::italianProvince(qso.exchange);
-        return province.isEmpty() ? QStringList{}
+        const QString mode = ari4080Mode(qso.mode);
+        return province.isEmpty() || mode.isEmpty() ? QStringList{}
                                   : QStringList{QStringLiteral("prov %1|%2|%3")
-                                                    .arg(province, band, modeGroup(qso.mode))};
+                                                    .arg(province, band, mode)};
     }
 
     Q_UNUSED(me);
@@ -713,7 +837,7 @@ QString checkExchange(const ContestRules& rules, const QString& exchange)
         if (zone < 1 || zone > 40)
             return Tr::tr("A CQ zone goes from 1 to 40.");
         const QString qth = match.captured(2);
-        if (!qth.isEmpty() && !wveQths().contains(qth) && !wveQths().contains(canadianArea(qth)))
+        if (!qth.isEmpty() && qth != QLatin1String("DX") && !wveQths().contains(qth) && !wveQths().contains(canadianArea(qth)))
             return Tr::tr("%1 is not a US state or a Canadian area.").arg(qth);
         return {};
     }
@@ -721,14 +845,14 @@ QString checkExchange(const ContestRules& rules, const QString& exchange)
         // Una stazione HQ manda la sigla della societa' invece della zona.
         static const QRegularExpression digits(QStringLiteral("^\\d+$"));
         if (!digits.match(text).hasMatch())
-            return text.size() <= 6 ? QString() : Tr::tr("An ITU zone or a society abbreviation.");
+            return iaruHqExchange(text) ? QString() : Tr::tr("An ITU zone or a society abbreviation.");
         const int zone = text.toInt();
         return zone >= 1 && zone <= 90 ? QString() : Tr::tr("An ITU zone goes from 1 to 90.");
     }
     case ContestRules::Exchange::Province: {
         // Le stazioni non italiane mandano il progressivo: va bene lo stesso.
         static const QRegularExpression digits(QStringLiteral("^\\d{1,6}$"));
-        if (digits.match(text).hasMatch())
+        if (rules.id != QLatin1String("ARI-40-80") && digits.match(text).hasMatch())
             return {};
         return awards::italianProvince(text).isEmpty()
                    ? Tr::tr("%1 is not an Italian province.").arg(text) : QString();

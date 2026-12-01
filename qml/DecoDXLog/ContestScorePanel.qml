@@ -20,6 +20,67 @@ GlassPanel {
     property var provisionalScore: ({})
     property var selectedReview: ({})
     property var operatingResult: ({})
+    property var geographyPage: ({rows:[],offset:0,total:0,hasMore:false,version:""})
+    property bool geographyStale: false
+    property var duplicatePage: ({rows:[],offset:0,total:0,hasMore:false,version:""})
+    property bool duplicateStale: false
+    property var exchangePage: ({rows:[],offset:0,total:0,hasMore:false,version:""})
+    property bool exchangeStale: false
+    property var eligibilityPage: ({rows:[],offset:0,total:0,hasMore:false,version:""})
+    property bool eligibilityStale: false
+    function loadEligibilityPage(offset, version) {
+        const page=root.act.eligibilityReviewPage(offset,version)
+        if (!page.ok) { eligibilityStale=true; eligibilityError.text=qsTr("The contest score changed. Reopen this list to refresh it."); return }
+        eligibilityPage=page; eligibilityStale=false; eligibilityError.text=""
+    }
+    function openEligibilityQso(row) {
+        if (root.eligibilityStale || !root.act.eligibilityReviewPage(root.eligibilityPage.offset,root.eligibilityPage.version).ok || !root.act.isGeographyReviewCurrent(row)) {
+            root.eligibilityStale=true; eligibilityError.text=qsTr("The QSO or session changed. Refresh the contest score."); return
+        }
+        eligibilityDialog.close(); root.openQso(row.id)
+    }
+    function probeEligibilityPages() {
+        root.loadEligibilityPage(0,"")
+        const first=(root.eligibilityPage.rows || []).length, version=root.eligibilityPage.version
+        root.loadEligibilityPage(100,version)
+        console.warn("PROBE eligibilityPages first=" + first + " second=" + (root.eligibilityPage.rows || []).length + " total=" + root.eligibilityPage.total + " stale=" + root.eligibilityStale)
+    }
+    function loadExchangePage(offset, version) {
+        const page=root.act.exchangeReviewPage(offset,version)
+        if (!page.ok) { exchangeStale=true; exchangeError.text=qsTr("The contest score changed. Reopen this list to refresh it."); return }
+        exchangePage=page; exchangeStale=false; exchangeError.text=""
+    }
+    function openExchangeQso(row) {
+        if (root.exchangeStale || !root.act.exchangeReviewPage(root.exchangePage.offset,root.exchangePage.version).ok || !root.act.isGeographyReviewCurrent(row)) {
+            root.exchangeStale=true; exchangeError.text=qsTr("The QSO or session changed. Refresh the contest score."); return
+        }
+        exchangeDialog.close(); root.openQso(row.id)
+    }
+    function loadDuplicatePage(offset, version) {
+        const page=root.act.duplicateReviewPage(offset,version)
+        if (!page.ok) { duplicateStale=true; duplicateError.text=qsTr("The contest score changed. Reopen this list to refresh it."); return }
+        duplicatePage=page; duplicateStale=false; duplicateError.text=""
+    }
+    function openDuplicateQso(row, first) {
+        const item={id:first ? row.firstId : row.otherId, uuid:first ? row.firstUuid : row.otherUuid,
+                    revision:first ? row.firstRevision : row.otherRevision}
+        const counterpart={id:first ? row.otherId : row.firstId, uuid:first ? row.otherUuid : row.firstUuid,
+                           revision:first ? row.otherRevision : row.firstRevision}
+        if (root.duplicateStale || !root.act.duplicateReviewPage(root.duplicatePage.offset,root.duplicatePage.version).ok ||
+            !root.act.isGeographyReviewCurrent(item) || !root.act.isGeographyReviewCurrent(counterpart)) {
+            root.duplicateStale=true; duplicateError.text=qsTr("The QSO or session changed. Refresh the contest score."); return
+        }
+        duplicateDialog.close(); root.openQso(item.id)
+    }
+    function probeDuplicateReview() {
+        console.warn("PROBE duplicateReview count=" + Number(root.scoring.duplicateReview || 0) + " visible=" + contestDuplicateReview.visible + " text=" + contestDuplicateReview.text)
+    }
+    property var geographyAcceptance: ({})
+    function loadGeographyPage(offset, version) {
+        const page=root.act.geographyReviewPage(offset,version)
+        if (!page.ok) { geographyStale=true; geographyError.text=qsTr("The contest score changed. Reopen this list to refresh it."); return }
+        geographyPage=page; geographyStale=false; geographyError.text=""
+    }
     function clearReviews() {
         reviewedContacts = ({}); provisionalScore = ({}); selectedReview = ({}); operatingResult = ({})
         operatingIntervals.text = ""; operatingComplete.checked = false
@@ -47,6 +108,12 @@ GlassPanel {
         case "missing_frequency": return qsTr("frequency missing")
         case "frequency_outside_band": return qsTr("frequency outside 10 metres")
         case "cw_above_limit": return qsTr("CW frequency outside contest limit")
+        case "cross_band": return qsTr("cross-band contact")
+        case "invalid_receive_frequency": return qsTr("receive frequency invalid; review the contact")
+        case "relayed_contact": return qsTr("contact through a repeater or gateway")
+        case "internet_path_requires_review": return qsTr("internet-assisted path requires review; remote control alone may be permitted")
+        case "propagation_requires_review": return qsTr("unrecognised propagation requires review")
+        case "satellite_requires_rule_review": return qsTr("satellite contact requires rule review")
         case "location_unreviewed": return qsTr("station origin not reviewed")
         case "invalid_serial": return qsTr("received serial invalid")
         case "dxcc_unverified_or_conflicting": return qsTr("DXCC not verified or conflicts with origin")
@@ -54,9 +121,13 @@ GlassPanel {
         case "period_unreviewed": return qsTr("contest period not reviewed")
         case "time_unavailable": return qsTr("QSO time unavailable")
         case "outside_contest_period": return qsTr("outside contest period")
+        case "crosses_period_start": return qsTr("QSO crosses contest start; review timing")
+        case "end_time_invalid": return qsTr("recorded QSO end time is invalid")
+        case "end_outside_contest_period": return qsTr("QSO end is at or beyond contest end; review timing")
         case "identity_unreviewed": return qsTr("contest-call identity not reviewed")
         case "duplicate_conflicting_multiplier": return qsTr("duplicate contacts have different multipliers; review both")
         case "operator_excluded": return qsTr("excluded by operator from this preview")
+        case "outside_category_mode": return qsTr("outside the selected mode category")
         default: return qsTr("needs review")
         }
     }
@@ -79,7 +150,7 @@ GlassPanel {
 
     Connections {
         target: decolog
-        function onLogChanged() { root.revision++; root.invalidatePeriodReview() }
+        function onLogChanged() { root.revision++; geographyDialog.close(); duplicateDialog.close(); exchangeDialog.close(); root.invalidatePeriodReview() }
     }
     Connections {
         target: decolog.activation
@@ -175,6 +246,10 @@ GlassPanel {
                     .arg(root.selectedReview.band || "—").arg(root.selectedReview.mode || "—")
                     .arg(root.selectedReview.frequency || "—").arg(root.selectedReview.report || "—")
                     .arg(root.selectedReview.exchange || "—").arg(root.selectedReview.dxcc || "—") }
+            Text { objectName: "arrl10RecordedPropagation"; Layout.fillWidth: true; wrapMode: Text.Wrap; color: Theme.textSecondary
+                text: qsTr("Propagation: %1 · satellite: %2 · receive band: %3 · receive frequency: %4 MHz")
+                    .arg(root.selectedReview.propagationMode || "—").arg(root.selectedReview.satelliteName || "—")
+                    .arg(root.selectedReview.receiveBand || "—").arg(root.selectedReview.receiveFrequency || "—") }
             Text { Layout.fillWidth: true; wrapMode: Text.Wrap; color: Theme.textSecondary; font.pixelSize: 11
                 text: qsTr("Review the station's actual operating location and its contest-call identity. These are your assertions, not automatic verification. Edit the QSO separately if recorded data is wrong.") }
             StyledComboBox { id: reviewOrigin; objectName: "arrl10ReviewOrigin"; Layout.fillWidth: true
@@ -268,7 +343,7 @@ GlassPanel {
                     required property var modelData
                     width: ListView.view.width; height: 34
                     property string text: (modelData.call || "—") + " · " + (modelData.timeUtc || qsTr("time unavailable")) + " · "
-                          + (modelData.status === "inside" ? qsTr("inside") : modelData.status === "outside" ? qsTr("outside") : modelData.status === "assignment_uncertain" ? qsTr("uncertain assignment") : qsTr("check time"))
+                          + (modelData.status === "inside" ? qsTr("inside") : modelData.status === "outside" ? qsTr("outside") : modelData.status === "period_boundary" ? qsTr("crosses contest start") : modelData.status === "assignment_uncertain" ? qsTr("uncertain assignment") : qsTr("check time"))
                           + (root.reviewedContacts[String(modelData.id)] ? " · " + (root.reviewedContacts[String(modelData.id)].action === "exclude" ? qsTr("excluded by you") : qsTr("reviewed")) : "")
                           + (root.decisionFor(modelData.id) ? " · " + root.decisionText(root.decisionFor(modelData.id)) : "")
                     Text { anchors.left: parent.left; anchors.right: reviewButton.left; anchors.verticalCenter: parent.verticalCenter
@@ -290,7 +365,7 @@ GlassPanel {
                     }
                     GlassButton {
                         id: reviewButton; objectName: "arrl10ReviewRow"; anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter
-                        text: qsTr("Review"); buttonHeight: 26; enabled: modelData.status === "inside"
+                        text: qsTr("Review"); buttonHeight: 26; enabled: modelData.status === "inside" || modelData.status === "period_boundary"
                         onClicked: {
                             if (!root.act.isArrl10PeriodRowCurrent(modelData,root.periodResult)) {
                                 root.clearReviews(); root.periodResult=({error:qsTr("The QSO or log changed. Run the review again.")}); return
@@ -303,8 +378,8 @@ GlassPanel {
             }
             Text { objectName: "arrl10ScoreMessage"; Layout.fillWidth: true; wrapMode: Text.Wrap; color: root.provisionalScore.error ? Theme.errorColor : Theme.textSecondary; font.pixelSize: 11
                 text: root.provisionalScore.error || (root.provisionalScore.provisional
-                    ? qsTr("Provisional: %1 points × %2 multipliers = %3 · usable %4 · review %5 · excluded %6 · duplicates %7. Not an official score.")
-                        .arg(root.provisionalScore.points).arg(root.provisionalScore.multipliers).arg(root.provisionalScore.score).arg(root.provisionalScore.usable).arg(root.provisionalScore.review).arg(root.provisionalScore.excluded).arg(root.provisionalScore.duplicates)
+                    ? qsTr("Provisional %1 score: %2 points × %3 multipliers = %4 · usable %5 · review %6 · excluded %7 · duplicates %8. Not an official score.")
+                        .arg(root.provisionalScore.modeCategory).arg(root.provisionalScore.points).arg(root.provisionalScore.multipliers).arg(root.provisionalScore.score).arg(root.provisionalScore.usable).arg(root.provisionalScore.review).arg(root.provisionalScore.excluded).arg(root.provisionalScore.duplicates)
                     : qsTr("Reviews are temporary. Only explicitly reviewed QSO can contribute; category, operating time and official eligibility are not checked.")) }
             Text { objectName: "arrl10OperatingSummary"; Layout.fillWidth: true; wrapMode: Text.Wrap; color: Theme.textSecondary; font.pixelSize: 11
                 text: root.operatingResult.provisional
@@ -314,9 +389,11 @@ GlassPanel {
                     : qsTr("Declared operating time not reviewed. Category and eligibility remain unchecked.") }
             RowLayout {
                 Layout.fillWidth: true
+                StyledComboBox { id: arrl10Mode; objectName: "arrl10ScoreMode"; model: [qsTr("Mixed"), qsTr("CW only"), qsTr("Phone only")]
+                    onCurrentIndexChanged: root.provisionalScore=({}) }
                 GlassButton { objectName: "arrl10CalculateScore"; text: qsTr("Calculate provisional score")
                     enabled: root.periodResult.rows !== undefined
-                    onClicked: root.provisionalScore=root.act.arrl10ReviewedScore(root.periodResult,Object.values(root.reviewedContacts)) }
+                    onClicked: root.provisionalScore=root.act.arrl10ReviewedScoreForMode(root.periodResult,Object.values(root.reviewedContacts),["MIXED","CW","PH"][arrl10Mode.currentIndex]) }
                 GlassButton { objectName: "arrl10OperatingOpen"; text: qsTr("Operating time…")
                     enabled: root.periodResult.rows !== undefined
                     onClicked: {
@@ -333,6 +410,150 @@ GlassPanel {
         }
     }
 
+    DialogFrame {
+        id: duplicateDialog; objectName: "contestDuplicateDialog"; title: qsTr("Repeated QSO with conflicting details")
+        dialogKey: "contest-duplicate-review"; width: 650; height: 440
+        body: ColumnLayout {
+            anchors.margins: 12
+            Text { Layout.fillWidth: true; color: Theme.textSecondary; wrapMode: Text.Wrap
+                text: qsTr("Showing %1 of %2 conflicts. Open either QSO to review its exchange.").arg((root.duplicatePage.rows || []).length).arg(root.duplicatePage.total || 0) }
+            ListView {
+                objectName: "contestDuplicateRows"; Layout.fillWidth: true; Layout.fillHeight: true; clip: true
+                model: root.duplicatePage.rows || []; ScrollBar.vertical: PanelScrollBar {}
+                delegate: Item {
+                    required property var modelData
+                    width: ListView.view.width; height: Math.max(42,duplicateLabel.implicitHeight+8)
+                    Text { id: duplicateLabel; anchors.left: parent.left; anchors.right: firstButton.left; anchors.rightMargin: 8; anchors.verticalCenter: parent.verticalCenter
+                        color: Theme.textPrimary; wrapMode: Text.Wrap
+                        text: (modelData.call || "—") + " · " + (modelData.band || "—") + " · " + (modelData.mode || "—") + " · " + (modelData.firstExchange || "—") + "/" + (modelData.otherExchange || "—") }
+                    GlassButton { id:firstButton; objectName:"contestDuplicateFirst"; anchors.right: secondButton.left; anchors.rightMargin: 8; anchors.verticalCenter: parent.verticalCenter
+                        text: "#" + modelData.firstId; onClicked: root.openDuplicateQso(modelData,true) }
+                    GlassButton { id:secondButton; objectName:"contestDuplicateOther"; anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter
+                        text: "#" + modelData.otherId; onClicked: root.openDuplicateQso(modelData,false) }
+                }
+            }
+            Text { id:duplicateError; objectName:"contestDuplicateError"; Layout.fillWidth:true; color:Theme.errorColor; wrapMode:Text.Wrap }
+            RowLayout { Layout.fillWidth:true
+                GlassButton { objectName:"contestDuplicatePrevious"; text:qsTr("Previous"); enabled:!root.duplicateStale && root.duplicatePage.offset>0
+                    onClicked:root.loadDuplicatePage(Math.max(0,root.duplicatePage.offset-100),root.duplicatePage.version) }
+                GlassButton { objectName:"contestDuplicateNext"; text:qsTr("Next"); enabled:!root.duplicateStale && !!root.duplicatePage.hasMore
+                    onClicked:root.loadDuplicatePage(root.duplicatePage.offset+100,root.duplicatePage.version) }
+                Item { Layout.fillWidth:true } GlassButton { text:qsTr("Close"); onClicked:duplicateDialog.close() }
+            }
+        }
+    }
+
+    DialogFrame {
+        id: eligibilityDialog; objectName: "contestEligibilityDialog"; title: qsTr("QSO outside contest rules")
+        dialogKey: "contest-eligibility-review"; width: 580; height: 440
+        body: ColumnLayout {
+            anchors.margins: 12
+            Text { Layout.fillWidth: true; color: Theme.textSecondary; wrapMode: Text.Wrap
+                text: qsTr("Showing %1 of %2 QSO. Review the mode, band and date/time in each QSO.").arg((root.eligibilityPage.rows || []).length).arg(root.eligibilityPage.total || 0) }
+            ListView {
+                objectName: "contestEligibilityRows"; Layout.fillWidth: true; Layout.fillHeight: true; clip: true
+                model: root.eligibilityPage.rows || []; ScrollBar.vertical: PanelScrollBar {}
+                delegate: RowLayout {
+                    required property var modelData
+                    width: ListView.view.width; height: 40
+                    Text { Layout.fillWidth: true; color: Theme.textPrimary; text: (modelData.call || "—") + " · " + (modelData.band || "—") + " · " + (modelData.mode || "—") + " · #" + modelData.id + (modelData.invalidTime ? " · " + qsTr("invalid date/time") : "") }
+                    GlassButton { text: qsTr("Open QSO"); onClicked: root.openEligibilityQso(modelData) }
+                }
+            }
+            Text { id: eligibilityError; Layout.fillWidth: true; color: Theme.errorColor; wrapMode: Text.Wrap }
+            RowLayout { Layout.fillWidth: true
+                GlassButton { text: qsTr("Previous"); enabled: !root.eligibilityStale && root.eligibilityPage.offset>0; onClicked: root.loadEligibilityPage(Math.max(0,root.eligibilityPage.offset-100),root.eligibilityPage.version) }
+                GlassButton { text: qsTr("Next"); enabled: !root.eligibilityStale && !!root.eligibilityPage.hasMore; onClicked: root.loadEligibilityPage(root.eligibilityPage.offset+100,root.eligibilityPage.version) }
+                Item { Layout.fillWidth: true } GlassButton { text: qsTr("Close"); onClicked: eligibilityDialog.close() }
+            }
+        }
+    }
+
+    DialogFrame {
+        id: exchangeDialog; objectName: "contestExchangeDialog"; title: qsTr("QSO needing exchange review")
+        dialogKey: "contest-exchange-review"; width: 580; height: 440
+        body: ColumnLayout {
+            anchors.margins: 12
+            Text { Layout.fillWidth: true; color: Theme.textSecondary; wrapMode: Text.Wrap
+                text: qsTr("Showing %1 of %2 QSO. Review the received exchange in each QSO.").arg((root.exchangePage.rows || []).length).arg(root.exchangePage.total || 0) }
+            ListView {
+                objectName: "contestExchangeRows"; Layout.fillWidth: true; Layout.fillHeight: true; clip: true
+                model: root.exchangePage.rows || []; ScrollBar.vertical: PanelScrollBar {}
+                delegate: RowLayout {
+                    required property var modelData
+                    width: ListView.view.width; height: 40
+                    Text { Layout.fillWidth: true; color: Theme.textPrimary; text: (modelData.call || "—") + " · " + (modelData.band || "—") + " · #" + modelData.id }
+                    GlassButton { text: qsTr("Open QSO"); onClicked: root.openExchangeQso(modelData) }
+                }
+            }
+            Text { id: exchangeError; Layout.fillWidth: true; color: Theme.errorColor; wrapMode: Text.Wrap }
+            RowLayout { Layout.fillWidth: true
+                GlassButton { objectName: "contestExchangePrevious"; text: qsTr("Previous"); enabled: !root.exchangeStale && root.exchangePage.offset>0; onClicked: root.loadExchangePage(Math.max(0,root.exchangePage.offset-100),root.exchangePage.version) }
+                GlassButton { objectName: "contestExchangeNext"; text: qsTr("Next"); enabled: !root.exchangeStale && !!root.exchangePage.hasMore; onClicked: root.loadExchangePage(root.exchangePage.offset+100,root.exchangePage.version) }
+                Item { Layout.fillWidth: true } GlassButton { text: qsTr("Close"); onClicked: exchangeDialog.close() }
+            }
+        }
+    }
+
+    DialogFrame {
+        id: geographyDialog; objectName: "contestGeographyDialog"; title: qsTr("QSO needing geography review")
+        dialogKey: "contest-geography-review"; width: 580; height: 440
+        body: ColumnLayout {
+            anchors.margins: 12
+            Text { Layout.fillWidth: true; color: Theme.textSecondary; wrapMode: Text.Wrap
+                text: qsTr("Showing %1 of %2 QSO. Review the saved data and lookup; neither is automatically assumed correct.")
+                    .arg((root.geographyPage.rows || []).length).arg(root.geographyPage.total || 0) }
+            ListView {
+                objectName: "contestGeographyRows"; Layout.fillWidth: true; Layout.fillHeight: true; clip: true
+                model: root.geographyPage.rows || []; ScrollBar.vertical: PanelScrollBar {}
+                delegate: Item {
+                    required property var modelData
+                    width: ListView.view.width; height: Math.max(38, rowLabel.implicitHeight + 8)
+                    property string rowText: (modelData.call || "—") + " · " + (modelData.band || "—") + " · " +
+                              (modelData.conflict ? qsTr("saved continent: %1; lookup: %2").arg(modelData.recordedContinent || "—").arg(modelData.lookupContinent || "—") : qsTr("country, continent or zone needs review"))
+                    Text { id: rowLabel; anchors.left: parent.left; anchors.right: useSaved.left; anchors.rightMargin: 8; anchors.verticalCenter: parent.verticalCenter
+                        color: Theme.textPrimary; wrapMode: Text.Wrap
+                        text: parent.rowText }
+                    GlassButton { id: useSaved; objectName: "contestGeographyUseSaved"; anchors.right: openButton.left; anchors.rightMargin: 8; anchors.verticalCenter: parent.verticalCenter
+                        visible: !!modelData.conflict; text: qsTr("Use saved…"); onClicked: {
+                            root.geographyAcceptance=modelData; geographyAcceptDialog.open()
+                        } }
+                    GlassButton { id: openButton; objectName: "contestGeographyOpenQso"; anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter
+                        text: qsTr("Open QSO"); onClicked: {
+                            if (!root.act.isGeographyReviewCurrent(modelData)) { geographyError.text=qsTr("The QSO or session changed. Refresh the contest score."); return }
+                            geographyDialog.close(); root.openQso(modelData.id)
+                        } }
+                }
+            }
+            Text { id: geographyError; objectName: "contestGeographyError"; Layout.fillWidth: true; color: Theme.errorColor; wrapMode: Text.Wrap }
+            RowLayout { Layout.fillWidth: true
+                GlassButton { objectName: "contestGeographyPrevious"; text: qsTr("Previous"); enabled: !root.geographyStale && root.geographyPage.offset>0
+                    onClicked: root.loadGeographyPage(Math.max(0,root.geographyPage.offset-100),root.geographyPage.version) }
+                GlassButton { objectName: "contestGeographyNext"; text: qsTr("Next"); enabled: !root.geographyStale && !!root.geographyPage.hasMore
+                    onClicked: root.loadGeographyPage(root.geographyPage.offset+100,root.geographyPage.version) }
+                Item { Layout.fillWidth: true } GlassButton { text: qsTr("Close"); onClicked: geographyDialog.close() } }
+        }
+    }
+
+    DialogFrame {
+        id: geographyAcceptDialog; objectName: "contestGeographyAcceptDialog"
+        title: qsTr("Confirm saved continent"); width: 540; height: 230
+        body: ColumnLayout {
+            anchors.margins: 12
+            Text { Layout.fillWidth: true; Layout.fillHeight: true; wrapMode: Text.Wrap; color: Theme.textPrimary
+                text: qsTr("Use the saved continent %1 for %2 in this contest, despite lookup suggesting %3? Confirm only after checking the contact. This affects the provisional score.")
+                    .arg(root.geographyAcceptance.recordedContinent || "—").arg(root.geographyAcceptance.call || "—").arg(root.geographyAcceptance.lookupContinent || "—") }
+            RowLayout { Layout.alignment: Qt.AlignRight
+                GlassButton { text: qsTr("Cancel"); onClicked: geographyAcceptDialog.close() }
+                GlassButton { objectName: "contestGeographyAccept"; text: qsTr("Confirm saved continent"); onClicked: {
+                    const error=root.act.acceptContestGeography(root.geographyAcceptance,root.geographyPage.version)
+                    geographyAcceptDialog.close()
+                    if (error) geographyError.text=error
+                    else geographyDialog.close()
+                } }
+            }
+        }
+    }
     ColumnLayout {
         anchors.fill: parent
         anchors.margins: 10
@@ -346,8 +567,9 @@ GlassPanel {
             visible: !root.scoring.valid
             wrapMode: Text.Wrap
             text: root.scoring.contestId
-                  ? qsTr("The rules of %1 are not in the program: QSO remain in the log, but scoring and Cabrillo export require a verified rule sheet.")
-                        .arg(root.scoring.contestId)
+                  ? (String(root.scoring.contestId || "").toUpperCase() === "ARRL-10"
+                     ? qsTr("ARRL 10-Meter scoring is provisional. The Cabrillo header offers a provisional export for operator review.")
+                     : qsTr("The rules of %1 are not in the program: QSO remain in the log, but scoring and Cabrillo export require a verified rule sheet.").arg(root.scoring.contestId))
                   : qsTr("No contest session open.")
             color: Theme.textSecondary
             font.pixelSize: 12
@@ -358,6 +580,61 @@ GlassPanel {
             visible: !root.scoring.valid && String(root.scoring.contestId || "").toUpperCase() === "ARRL-10"
             text: qsTr("Review contest period…")
             onClicked: { root.periodResult = ({}); root.clearReviews(); periodStart.text = ""; periodDialog.open() }
+        }
+
+        Text {
+            objectName: "contestEligibilityReview"
+            Layout.fillWidth: true
+            visible: root.scoring.valid && Number(root.scoring.eligibilityReview || 0) > 0
+            wrapMode: Text.Wrap; color: Theme.warningColor
+            text: qsTr("%1 QSO excluded from the score need mode, band or date/time review: %2")
+                  .arg(root.scoring.eligibilityReview || 0)
+                  .arg((root.scoring.eligibilityReviewRows || []).map(r => r.call + " " + r.band + " " + r.mode + " #" + r.id).join(", "))
+        }
+        GlassButton {
+            objectName: "contestEligibilityReviewOpen"; visible: root.scoring.valid && Number(root.scoring.eligibilityReview || 0)>0
+            text: qsTr("Review QSO…"); onClicked: { root.loadEligibilityPage(0,""); eligibilityDialog.open() }
+        }
+        Text {
+            objectName: "contestExchangeReview"
+            Layout.fillWidth: true
+            visible: root.scoring.valid && Number(root.scoring.exchangeReview || 0) > 0
+            wrapMode: Text.Wrap; color: Theme.warningColor
+            text: qsTr("%1 QSO have a missing or invalid received exchange; review them in the log: %2")
+                  .arg(root.scoring.exchangeReview || 0)
+                  .arg((root.scoring.exchangeReviewRows || []).map(r => r.call + " " + r.band + " #" + r.id).join(", "))
+        }
+        GlassButton {
+            objectName: "contestExchangeReviewOpen"; visible: root.scoring.valid && Number(root.scoring.exchangeReview || 0)>0
+            text: qsTr("Review QSO…"); onClicked: { root.loadExchangePage(0,""); exchangeDialog.open() }
+        }
+        Text {
+            objectName: "contestGeographyReview"
+            Layout.fillWidth: true
+            visible: root.scoring.valid && Number(root.scoring.geographyReview || 0) > 0
+            wrapMode: Text.Wrap
+            color: Theme.warningColor
+            text: qsTr("%1 QSO need country, continent or zone review; their points are not included.")
+                  .arg(root.scoring.geographyReview || 0)
+        }
+        GlassButton {
+            objectName: "contestGeographyReviewOpen"; visible: root.scoring.valid && Number(root.scoring.geographyReview || 0)>0
+            text: qsTr("Review QSO…"); onClicked: { root.loadGeographyPage(0,""); geographyDialog.open() }
+        }
+        Text {
+            id: contestDuplicateReview
+            objectName: "contestDuplicateReview"
+            Layout.fillWidth: true
+            visible: root.scoring.valid && Number(root.scoring.duplicateReview || 0)>0
+            wrapMode: Text.Wrap; color: Theme.warningColor
+            text: qsTr("%1 repeated QSO have conflicting details; review them in the log: %2")
+                  .arg(root.scoring.duplicateReview || 0)
+                  .arg((root.scoring.duplicateReviewRows || []).slice(0,3).map(r =>
+                      r.call + " " + r.band + " " + r.mode + " #" + r.firstId + "/#" + r.otherId + " (" + r.firstExchange + "/" + r.otherExchange + ")").join(", "))
+        }
+        GlassButton {
+            objectName:"contestDuplicateReviewOpen"; visible:root.scoring.valid && Number(root.scoring.duplicateReview || 0)>0
+            text:qsTr("Review conflicting QSO…"); onClicked:{ root.loadDuplicatePage(0,""); duplicateDialog.open() }
         }
 
         RowLayout {

@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 import json
 import math
 import os
+import re
 import sys
 import urllib.error
 
@@ -15,9 +16,11 @@ def utc_now():
     return datetime.now(timezone.utc)
 
 
-def read_tracker(port, token):
+def read_tracker(port, token, expected_tle=None):
     if not 1 <= port <= 65535 or not token or not token.isascii() or any(c in token for c in "\r\n"):
         raise ValueError("invalid port or read-only token")
+    if expected_tle is not None and not re.fullmatch(r"[0-9a-f]{64}", expected_tle):
+        raise ValueError("invalid expected TLE fingerprint")
     caps = fetch_json(port, "/api/v1/capabilities?apiVersion=1", token)
     operations = caps.get("operations")
     if (type(caps.get("apiVersion")) is not int or caps.get("apiVersion") != 1 or (caps.get("permissionModel") not in ("read-only-token", "extension-token")
@@ -42,9 +45,12 @@ def read_tracker(port, token):
             if not isinstance(value, str) or not value.endswith("Z"):
                 raise ValueError("invalid UTC tracker time")
             try:
-                times.append(datetime.fromisoformat(value[:-1] + "+00:00"))
+                parsed = datetime.fromisoformat(value[:-1] + "+00:00")
             except ValueError as exc:
                 raise ValueError("invalid UTC tracker time") from exc
+            if parsed.tzinfo is None or parsed.utcoffset() != timezone.utc.utcoffset(parsed):
+                raise ValueError("invalid UTC tracker time")
+            times.append(parsed)
         now = utc_now()
         received_age = (now - times[0]).total_seconds()
         orbital_age = (now - times[1]).total_seconds()
@@ -52,15 +58,18 @@ def read_tracker(port, token):
     else:
         locally_fresh = False
     usable = state["available"] and state["fresh"] and state["orbitalFresh"] and not state["busy"] and locally_fresh
-    return {"scope": "tracker_snapshot", "freshForReview": usable, "control": "none", "snapshot": state}
+    match = None if expected_tle is None else state.get("tleFingerprint") == expected_tle
+    return {"scope": "tracker_snapshot", "freshForReview": usable and match is not False,
+            "tleMatchesExpected": match, "control": "none", "snapshot": state}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, required=True)
+    parser.add_argument("--expect-tle", help="expected lowercase SHA-256 fingerprint for the reviewed pass")
     args = parser.parse_args()
     try:
-        result = read_tracker(args.port, os.environ.get("DECODXLOG_READ_TOKEN", ""))
+        result = read_tracker(args.port, os.environ.get("DECODXLOG_READ_TOKEN", ""), args.expect_tle)
     except (ValueError, OSError, urllib.error.URLError) as exc:
         print(f"Tracker unavailable: {type(exc).__name__}", file=sys.stderr)
         return 1

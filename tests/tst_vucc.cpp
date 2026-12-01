@@ -13,6 +13,55 @@ using namespace decolog::core::vucc;
 class TestVucc : public QObject {
     Q_OBJECT
 private slots:
+    void rejectsAmbiguousExtraBeforeSelectingGrid()
+    {
+        using namespace decolog::core; LogDatabase db; QVERIFY(db.open(":memory:"));
+        const auto qso=db.insertQso({{"CALL","K1AAA"},{"QSO_DATE","20260101"},{"TIME_ON","1200"},{"BAND","6m"},{"MODE","CW"},{"GRIDSQUARE","EM11"},{"QSL_RCVD","Y"}},"fixture"); QVERIFY(qso.id>0);
+        QSqlQuery q(db.connection()); QVERIFY(q.exec("UPDATE qso SET adif_extra=json_object('GRIDSQUARE','EM11','gridsquare','EM12')"));
+        QString error; QVERIFY(loadEntries(db,&error).isEmpty()); QVERIFY(error.contains("ambiguous",Qt::CaseInsensitive));
+        QVERIFY(q.exec("UPDATE qso SET adif_extra='{\"GRIDSQUARE\":\"EM11\",\"GRIDSQUARE\":\"EM12\"}'"));
+        QVERIFY(loadEntries(db,&error).isEmpty()); QVERIFY(error.contains("ambiguous",Qt::CaseInsensitive));
+        QVERIFY(q.exec("UPDATE qso SET adif_extra=json_object('GRIDSQUARE','EM11')"));
+        const auto entries=loadEntries(db,&error); QVERIFY2(error.isEmpty(),qPrintable(error)); QCOMPARE(entries.size(),1);
+        QCOMPARE(select(entries,Rules{{}, {}, "6m", 100}).eligible.size(),1);
+    }
+
+    void aeronauticalSuffixRequiresReview()
+    {
+        QList<Entry> entries;
+        for (const QString& call : {QStringLiteral("K1AAA/AM"),QStringLiteral("K1BBB/MM"),QStringLiteral("K1AM")}) {
+            Entry e; e.qsoId=entries.size()+1; e.call=call; e.grid=QStringLiteral("EM1%1").arg(e.qsoId);
+            e.band="6m"; e.qsoUtc="2026-01-01T12:00:00Z"; e.confirmed=true; e.evidence="lotw"; entries.append(e);
+        }
+        const auto result=select(entries,Rules{{},{},"6m",100});
+        QCOMPARE(result.eligible.size(),2); QVERIFY(result.exclusions.join('\n').contains("aeronautical"));
+        QCOMPARE(result.eligible[0].call,QString("K1BBB/MM")); QCOMPARE(result.eligible[1].call,QString("K1AM"));
+    }
+    void aeronauticalSuffixIsReadFromStoredQso()
+    {
+        using namespace decolog::core; LogDatabase db; QVERIFY(db.open(":memory:"));
+        AdifRecord air{{"CALL","K1AAA/AM"},{"QSO_DATE","20260101"},{"TIME_ON","1200"},{"BAND","6m"},{"MODE","CW"},{"GRIDSQUARE","EM11"},{"QSL_RCVD","Y"}};
+        AdifRecord sea=air; sea.set("CALL","K1BBB/MM"); sea.set("GRIDSQUARE","EM12");
+        const auto airId=db.insertQso(air,"fixture",{},true,0,false).id; QVERIFY(airId>0);
+        const auto seaId=db.insertQso(sea,"fixture",{},true,0,false).id; QVERIFY(seaId>0);
+        QString error; const auto entries=loadEntries(db,&error); QVERIFY2(error.isEmpty(),qPrintable(error));
+        const auto result=select(entries,Rules{{},{},"6m",100}); QCOMPARE(result.eligible.size(),1);
+        QCOMPARE(result.eligible.first().call,QString("K1BBB/MM"));
+        QVERIFY(result.exclusions.join('\n').contains(QStringLiteral("QSO %1: aeronautical").arg(airId)));
+        QCOMPARE(db.qsoCount(),qint64(2)); QCOMPARE(db.record(airId)->value("CALL"),QString("K1AAA/AM"));
+    }
+    void groundedAeronauticalReviewRequiresMatchingRevision()
+    {
+        Entry e{1,"EM11","6m",{},{},true,"lotw"}; e.call="K1AAA/AM"; e.qsoUtc="2026-01-01T12:00:00Z";
+        e.qsoUuid="synthetic-uuid"; e.qsoRevision=3;
+        const Rules rules{{},{},"6m",100};
+        QVERIFY(select({e},rules).eligible.isEmpty());
+        const QMap<qint64,QPair<QString,int>> approved{{1,{"synthetic-uuid",3}}};
+        QCOMPARE(select({e},rules,{},{},approved).eligible.size(),1);
+        e.qsoRevision=4; QVERIFY(select({e},rules,{},{},approved).eligible.isEmpty());
+        e.qsoRevision=3; e.qsoUuid="other-uuid"; QVERIFY(select({e},rules,{},{},approved).eligible.isEmpty());
+        e.qsoUuid="synthetic-uuid"; e.evidence="eqsl"; QVERIFY(select({e},rules,{},{},approved).eligible.isEmpty());
+    }
     void readsEscapedAndMixedCaseAdifKeys()
     {
         using namespace decolog::core; LogDatabase db; QVERIFY(db.open(":memory:"));
@@ -79,6 +128,25 @@ private slots:
         QCOMPARE(obs[2].toObject().value("comparison").toString(),QString("included"));
         QCOMPARE(obs[3].toObject().value("comparison").toString(),QString("unusable"));
         QVERIFY(!result.officialRulesVerified);
+    }
+    void terrestrialReceiveFrequencyIdentifiesCrossband()
+    {
+        using namespace decolog::core;
+        LogDatabase db; QVERIFY(db.open(":memory:"));
+        for (const auto& pair : {qMakePair(QStringLiteral("K1AAA"),QStringLiteral("50.150")),qMakePair(QStringLiteral("K1BBB"),QStringLiteral("145.900"))}) {
+            AdifRecord r{{"CALL",pair.first},{"QSO_DATE","20260101"},{"TIME_ON","1200"},{"BAND","6m"},{"FREQ","50.150"},
+                {"FREQ_RX",pair.second},{"MODE","CW"},{"GRIDSQUARE",pair.first=="K1AAA" ? "EM10" : "EM11"},{"QSL_RCVD","Y"}};
+            QVERIFY(db.insertQso(r,"fixture",{},true,0,false).id>0);
+        }
+        QString error; const auto entries=loadEntries(db,&error); QVERIFY2(error.isEmpty(),qPrintable(error));
+        const auto result=select(entries,Rules{{},{},"6m",100}); QCOMPARE(result.eligible.size(),1);
+        QCOMPARE(result.eligible.first().grid,QString("EM10")); QVERIFY(result.exclusions.join('\n').contains("crossband"));
+        QSqlQuery q(db.connection()); QVERIFY(q.exec("UPDATE qso SET adif_extra=json_set(COALESCE(adif_extra,'{}'),'$.FREQ_RX','bad') WHERE call='K1AAA'"));
+        const auto invalid=loadEntries(db,&error); QVERIFY2(error.isEmpty(),qPrintable(error));
+        const auto reviewed=select(invalid,Rules{{},{},"6m",100}); QVERIFY(reviewed.eligible.isEmpty()); QVERIFY(reviewed.exclusions.join('\n').contains("invalid receive frequency"));
+        QVERIFY(q.exec("UPDATE qso SET adif_extra=json_set(COALESCE(adif_extra,'{}'),'$.FREQ_RX','75.000') WHERE call='K1AAA'"));
+        const auto unknown=select(loadEntries(db,&error),Rules{{},{},"6m",100}); QVERIFY2(error.isEmpty(),qPrintable(error));
+        QVERIFY(unknown.eligible.isEmpty()); QVERIFY(unknown.exclusions.join('\n').contains("unrecognized receive frequency"));
     }
     void sameGridAlternativesRequireEligibleEvidenceAndRemainBounded()
     {
@@ -297,6 +365,31 @@ private slots:
         QCOMPARE(selected.eligible.size(),1); QCOMPARE(selected.eligible.first().evidence,QString("lotw")); QCOMPARE(selected.eligible.first().otherEvidence,QString("eqsl"));
         QVERIFY(!result.officialRulesVerified); QCOMPARE(db.qsoCount(),qint64(4));
     }
+    void legacyVerifiedCardIsConfirmationNotVuccCredit()
+    {
+        using namespace decolog::core; LogDatabase db; QVERIFY(db.open(":memory:"));
+        const QByteArray data="<CALL:5>K1AAA<QSO_DATE:8>20260101<TIME_ON:4>1200<BAND:2>6m<MODE:2>CW<GRIDSQUARE:4>EM10<QSL_RCVD:1>V<EOR>"
+            "<CALL:5>K1BBB<QSO_DATE:8>20260101<TIME_ON:4>1201<BAND:2>6m<MODE:2>CW<GRIDSQUARE:4>EM11<QSL_RCVD:1>N<EOR>";
+        QCOMPARE(db.importAdif(data).inserted,2);
+        QString error; const auto entries=loadEntries(db,&error); QVERIFY2(error.isEmpty(),qPrintable(error));
+        const auto result=select(entries,Rules{{},{},"6m",100});
+        QCOMPARE(result.eligible.size(),1); QCOMPARE(result.eligible.first().grid,QString("EM10"));
+        QCOMPARE(result.eligible.first().evidence,QString("card")); QVERIFY(!result.officialRulesVerified);
+        QCOMPARE(db.record(1)->value("QSL_RCVD"),QString("V")); QCOMPARE(db.qsoCount(),qint64(2));
+        QSqlQuery q(db.connection()); QVERIFY(q.exec("UPDATE qsl_status SET rcvd=' v ' WHERE qso_id=1 AND service='card'"));
+        const auto legacy=loadEntries(db,&error); QVERIFY2(error.isEmpty(),qPrintable(error));
+        const auto normalized=select(legacy,Rules{{},{},"6m",100});
+        QCOMPARE(normalized.eligible.size(),1); QCOMPARE(normalized.eligible.first().evidence,QString("card"));
+        QVERIFY(q.exec("UPDATE qsl_status SET service=' CARD ',rcvd=' v ' WHERE qso_id=1 AND service='card'"));
+        QslState second; second.service="card"; second.rcvd="N"; QVERIFY(db.setCardState(2,second));
+        QVERIFY(q.exec("UPDATE qsl_status SET service=' LoTW ',rcvd=' y ' WHERE qso_id=2 AND service='card'"));
+        const auto mixed=select(loadEntries(db,&error),Rules{{},{},"6m",100}); QVERIFY2(error.isEmpty(),qPrintable(error));
+        QCOMPARE(mixed.eligible.size(),2);
+        QCOMPARE(mixed.eligible.at(0).evidence,QString("card")); QCOMPARE(mixed.eligible.at(1).evidence,QString("lotw"));
+        QVERIFY(q.exec("SELECT service,rcvd FROM qsl_status WHERE qso_id=1")); QVERIFY(q.next());
+        QCOMPARE(q.value(0).toString(),QString(" CARD ")); QCOMPARE(q.value(1).toString(),QString(" v "));
+    }
+
     void boundaryQsoLoadsAndCreditsEachAdjacentGrid()
     {
         decolog::core::LogDatabase db;
@@ -343,6 +436,21 @@ private slots:
         check("IO83UA", "IO83UG,IO83UF", 0);
         check("", "RJ90,AJ00", 2); // adjacent across the antimeridian
         check("JN52GZ", "", 0); // valid first four characters, invalid subsquare
+    }
+
+    void boundaryAcrossAntimeridianIsIndependentOfOrder()
+    {
+        Entry entry{1,"","6m",{},{},true,"lotw"}; entry.qsoUtc="2026-01-01T12:00:00Z";
+        const Rules rules{{},{},"6m",100};
+        QStringList grids{"RJ90","RJ91","AJ00","AJ01"};
+        std::sort(grids.begin(),grids.end());
+        do {
+            entry.grids=grids.join(',');
+            const auto result=select({entry},rules);
+            QCOMPARE(result.eligible.size(),4);
+        } while (std::next_permutation(grids.begin(),grids.end()));
+        entry.grids="RJ90,RJ91,AJ00,AJ02";
+        QVERIFY(select({entry},rules).eligible.isEmpty());
     }
 
     void rejectsInvalidOwnLocatorClaims()

@@ -9,6 +9,9 @@ std::optional<QStringList> loadGoalSelection(const LogDatabase& db, int profileI
 bool saveGoalSelection(LogDatabase& db, int profileId, const QStringList& goals, QString* error = nullptr);
 std::optional<QStringList> loadGoalSelectionForAccount(const LogDatabase& db, int profileId, const QString& account, QString* error = nullptr);
 bool saveGoalSelectionForAccount(LogDatabase& db, int profileId, const QString& account, const QStringList& goals, QString* error = nullptr);
+QString goalSelectionToken(const LogDatabase& db, int profileId, const QString& account, QString* error = nullptr);
+bool saveGoalSelectionGuarded(LogDatabase& db, int profileId, const QString& account, const QStringList& goals,
+                              const QString& expectedToken, QString* error = nullptr);
 
 struct PendingDetail { QString service, date, rawDate, dateStatus; int days{-1}; };
 PendingDetail pendingSince(const QslState& state, QDate today);
@@ -19,7 +22,7 @@ struct RouteCost {
     QString source;
     QString observedDate; // ISO date, optional for estimates
 };
-std::optional<RouteCost> routeCost(const LogDatabase& db, const QString& manager, const QString& channel);
+std::optional<RouteCost> routeCost(const LogDatabase& db, const QString& manager, const QString& channel, QString* error = nullptr);
 bool saveRouteCost(LogDatabase& db, const QString& manager, const QString& channel,
                    const RouteCost& cost, QString* error = nullptr);
 bool clearRouteCost(LogDatabase& db, const QString& manager, const QString& channel, QString* error = nullptr);
@@ -51,10 +54,14 @@ struct Candidate {
     QStringList pendingServices;
     QStringList queuedServices;
     QStringList requestedServices;
+    QStringList requestedByStationServices;
+    QStringList ignoredReceivedServices;
+    QStringList ignoredSentServices;
     QStringList receivedServices;
     QList<PendingDetail> pendingDetails;
     QList<Benefit> benefits;
     int priorityRank{0}; // zero means an alternative after the greedy coverage pass
+    int usableBenefitCount{0};
     QList<QPair<QString,QString>> marginalBenefits;
     int pendingMarginalCount{0};
 };
@@ -64,11 +71,14 @@ struct PaperRoute {
     QList<qint64> qsoIds;
     int uniqueBenefits{0};
     std::optional<RouteCost> cost;
+    QString costError;
 };
 struct PendingElectronic {
     QString service;
     QList<qint64> qsoIds;
     int uniqueBenefits{0};
+    int queuedCount{0};
+    int requestedCount{0};
 };
 struct Plan {
     QList<Candidate> candidates;

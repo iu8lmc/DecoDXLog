@@ -28,8 +28,10 @@ using decolog::app::SpotModel;
 class ContestFixture : public QObject {
     Q_OBJECT
 public:
-    Q_INVOKABLE QVariantMap spotValue(const QString&, const QString&, const QString&) const
-    { return {}; }
+    Q_INVOKABLE QVariantMap spotValue(const QString& call, const QString&, const QString&) const
+    { return {{QStringLiteral("pointsKnown"),call != QLatin1String("K1UNKNOWN")},
+              {QStringLiteral("outsideCategory"),call == QLatin1String("4O4A")},
+              {QStringLiteral("outsideContest"),call == QLatin1String("K1BAD")}}; }
 };
 
 class ViewContext : public QQmlPropertyMap {
@@ -61,6 +63,27 @@ QList<QQuickItem*> badges(QQuickItem* root)
     for (auto* child : root->childItems())
         result.append(badges(child));
     return result;
+}
+
+int unknownContestBadges(QQuickItem* root)
+{
+    int count = root->objectName() == QLatin1String("clusterContestUnknown") && root->isVisible() ? 1 : 0;
+    for (auto* child : root->childItems()) count += unknownContestBadges(child);
+    return count;
+}
+
+int outsideBandBadges(QQuickItem* root)
+{
+    int count = root->objectName() == QLatin1String("clusterContestOutsideBand") && root->isVisible() ? 1 : 0;
+    for (auto* child : root->childItems()) count += outsideBandBadges(child);
+    return count;
+}
+
+int outsideContestBadges(QQuickItem* root)
+{
+    int count = root->objectName() == QLatin1String("clusterContestOutsideRules") && root->isVisible() ? 1 : 0;
+    for (auto* child : root->childItems()) count += outsideContestBadges(child);
+    return count;
 }
 
 QString badgeCall(QQuickItem* badge)
@@ -195,6 +218,7 @@ private slots:
         cluster.setMuted(true);
         auto* model = qobject_cast<SpotModel*>(cluster.spots());
         QVERIFY(model);
+        model->add(spot("K1BAD", StatusNewDxcc), nullptr);
         model->add(spot("K1UNKNOWN", StatusNewDxcc), nullptr);
         model->add(spot("4O4A", StatusLotwUser | StatusWorkedBand | StatusUnconfirmed), nullptr);
         auto repeated = spot("4O4A", StatusLotwUser | StatusWorkedBand | StatusUnconfirmed);
@@ -227,9 +251,12 @@ private slots:
         view.show();
         QVERIFY(QTest::qWaitForWindowExposed(&view));
         QQuickItem* panel = view.rootObject();
+        if (contest) QTRY_COMPARE(unknownContestBadges(panel), 1);
+        QTRY_COMPARE(outsideBandBadges(panel), contest ? 1 : 0);
+        QTRY_COMPARE(outsideContestBadges(panel), contest ? 1 : 0);
         QTRY_COMPARE(badges(panel).size(), 1);
         QCOMPARE(badgeCall(badges(panel).first()), QStringLiteral("4O4A"));
-        QCOMPARE(model->count(), 2); // No automatic LoTW-only filtering.
+        QCOMPARE(model->count(), 3); // No automatic LoTW-only filtering.
         QVERIFY(panel->property("lotwHint").toString().contains("not a QSO confirmation"));
         QQuickItem* badge = badges(panel).first();
         QCOMPARE(badge->width(), 16.0);
@@ -276,7 +303,7 @@ private slots:
         QTRY_COMPARE(badges(panel).size(), 0);
         filter["onlyLotw"] = false;
         cluster.setFilter(filter);
-        QTRY_COMPARE(model->count(), 2);
+        QTRY_COMPARE(model->count(), 3);
         QTRY_COMPARE(badges(panel).size(), 0);
         QVERIFY2(qmlWarnings.isEmpty(), qPrintable(qmlWarnings.join('\n')));
     }

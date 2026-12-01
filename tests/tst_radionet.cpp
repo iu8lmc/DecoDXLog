@@ -121,6 +121,19 @@ class TestRadioNet : public QObject {
         QVERIFY(net.session().isEmpty()); QVERIFY(!net.checkIn("K3ABC","Carol",{}));
         QVERIFY(net.selectSession(1)); QVERIFY(net.checkIn("K3ABC","Carol",{})); QCOMPARE(net.members().size(),3);
     }
+    void guardedDraftRejectsChangedParticipantCall()
+    {
+        LogDatabase db; QVERIFY(db.open(":memory:")); RadioNet net(&db); QVERIFY(net.start("Net")); QVERIFY(net.checkIn("K1ABC","Alice",""));
+        const auto session=net.session(); const qint64 sid=session.value("id").toLongLong();
+        QSqlQuery q(db.connection()); q.prepare("SELECT s.uuid,m.id FROM radio_net_session s JOIN radio_net_member m ON m.session_id=s.id WHERE s.id=?"); q.addBindValue(sid); QVERIFY(q.exec()); QVERIFY(q.next()); const QString uuid=q.value(0).toString(); const qint64 member=q.value(1).toLongLong(); q.finish();
+        AdifRecord record{{"CALL","K1ABD"},{"QSO_DATE","20261101"},{"TIME_ON","1200"},{"BAND","20m"},{"MODE","CW"},{"APP_DECOLOG_RADIO_NET_SESSION",uuid},{"APP_DECOLOG_RADIO_NET_CALL","K1ABC"}};
+        QVERIFY(db.insertQso(record,"manual",{},true,0,false,sid,member).status!=InsertResult::Status::Inserted); QCOMPARE(db.qsoCount(),qint64(0));
+        record.set("CALL","K1ABC"); QCOMPARE(db.insertQso(record,"manual",{},true,0,false,sid,member).status,InsertResult::Status::Inserted);
+        QCOMPARE(db.qsoCount(),qint64(1)); auto page=net.reportedQsoPage(0); QCOMPARE(page.size(),1); QCOMPARE(page.first().toMap().value("reportedCall").toString(),QString("K1ABC")); QVERIFY(!page.first().toMap().value("participantCallMismatch").toBool());
+        const auto id=page.first().toMap().value("id").toLongLong(); auto edited=*db.record(id); edited.set("CALL","K1ABD"); QCOMPARE(db.updateQso(id,edited).status,InsertResult::Status::Inserted);
+        page=net.reportedQsoPage(0); QCOMPARE(page.size(),1); QVERIFY(page.first().toMap().value("participantCallMismatch").toBool()); QCOMPARE(page.first().toMap().value("reportedCall").toString(),QString("K1ABC"));
+    }
+
     void guardedManualInsertRejectsSessionClosedByAnotherConnection()
     {
         QTemporaryDir dir; QVERIFY(dir.isValid()); const QString path=dir.filePath("log.sqlite"); LogDatabase first,other; QVERIFY(first.open(path)); QVERIFY(other.open(path));
@@ -541,6 +554,8 @@ class TestRadioNet : public QObject {
                           {"BAND", "20m"}, {"MODE", "CW"}, {"APP_DECOLOG_RADIO_NET_SESSION", uuid},
                           {"APP_DECOLOG_RADIO_NET_CALL", "K1BBB"}};
         QCOMPARE(db.insertQso(record, "import", {}, true, 0, false).status, InsertResult::Status::Inserted);
+        record.set("CALL","K1BBB"); record.set("TIME_ON","120100");
+        QCOMPARE(db.insertQso(record, "import", {}, true, 0, false).status, InsertResult::Status::Inserted);
         const QString path = dir.filePath("net.json");
         QSignalSpy finished(&net, &RadioNet::exportFinished);
         QVERIFY(net.exportSession(QUrl::fromLocalFile(path)));
@@ -549,10 +564,12 @@ class TestRadioNet : public QObject {
         QFile file(path);
         QVERIFY(file.open(QIODevice::ReadOnly));
         const auto array = QJsonDocument::fromJson(file.readAll()).object().value("reported_qsos").toArray();
-        QCOMPARE(array.size(), 1);
+        QCOMPARE(array.size(), 2);
         QCOMPARE(array.first().toObject().value("call").toString(), QString("K1AAA"));
         QCOMPARE(array.first().toObject().value("reported_member_call").toString(), QString("K1BBB"));
         QCOMPARE(array.first().toObject().value("source").toString(), QString("import"));
+        QCOMPARE(array.first().toObject().value("participant_call_mismatch").toInt(),1);
+        QCOMPARE(array.last().toObject().value("participant_call_mismatch").toInt(-1),0);
     }
 
     void exportsCompleteHistoryAndProtectsOpenLog()

@@ -228,6 +228,7 @@ class DecoLogController : public QObject {
 
     // ── Award ──────────────────────────────────────────────────────────────
     Q_PROPERTY(QVariantList awardSummary READ awardSummary NOTIFY awardsChanged)
+    Q_PROPERTY(QString awardCalculationError READ awardCalculationError NOTIFY awardsChanged)
     Q_PROPERTY(QStringList awardBands READ awardBands NOTIFY awardsChanged)
     Q_PROPERTY(QString awardBand READ awardBand WRITE setAwardBand NOTIFY awardsChanged)
     Q_PROPERTY(QString awardModeGroup READ awardModeGroup WRITE setAwardModeGroup NOTIFY awardsChanged)
@@ -372,6 +373,7 @@ public:
     QObject* contestAudio() const { return m_contestAudio; }
     // Si opera in fonia (SSB, AM, FM)? Allora i tasti funzione sono il DVK.
     Q_INVOKABLE bool phoneMode() const;
+    Q_INVOKABLE QVariantMap visibleNotificationPosition(int x, int y, int width, int height, int fallbackX, int fallbackY) const;
     // Un tasto funzione: in fonia il messaggio registrato, altrimenti la macro CW.
     Q_INVOKABLE void functionKey(int index, const QVariantMap& context);
     // Esc: ferma CW e voce.
@@ -414,6 +416,7 @@ public:
     Q_INVOKABLE QString revokeApiExtensionCredential(const QString& id);
     Q_INVOKABLE QVariantMap unresolvedApiRequests(const QString& after = {}) const;
     Q_INVOKABLE QVariantMap pendingApiDispatches(const QString& after = {}) const;
+    Q_INVOKABLE QVariantMap pendingApiDispatchContacts(const QString& rowId, int offset, const QString& snapshot = {}) const;
     Q_INVOKABLE QString acknowledgeApiDispatch(const QString& rowId, const QString& token, const QString& logPath);
     Q_INVOKABLE QString markApiRequestReviewed(const QString& rowId, const QString& token, const QString& logPath);
     void startApi();
@@ -516,6 +519,7 @@ public:
     void timed(const QString& what, const std::function<void()>& work);
 
     QVariantList awardSummary() const;
+    QString awardCalculationError() const { return m_awardCalculationError; }
     QStringList awardBands() const;
     // Quante entita' DXCC stanno in Africa, secondo il cty.csv in uso: e' il
     // traguardo del WAAC, e non lo decidiamo noi.
@@ -568,7 +572,7 @@ public:
     QVariantMap qslPlan() const { return m_qslPlan; }
     bool qslPlanBusy() const { return m_qslPlanBusy; }
     Q_INVOKABLE QVariantMap qslGoalSelection() const;
-    Q_INVOKABLE QString saveQslGoalSelection(const QStringList& goals);
+    Q_INVOKABLE QString saveQslGoalSelection(const QStringList& goals, const QString& expectedToken);
     Q_INVOKABLE void buildQslPlan(const QStringList& goals);
     Q_INVOKABLE bool qslPlanCurrent() const;
     Q_INVOKABLE QVariantMap qslPlanAlternativePage(qint64 id, const QString& award, const QString& key, int offset) const;
@@ -596,14 +600,14 @@ public:
     // VUCC resta separato dal conteggio statistico dei locatori.
     Q_INVOKABLE QVariantMap vuccPreview(const QString& band, const QString& account = {},
                                          const QString& site = {}, int target = 100, const QString& scope = QStringLiteral("terrestrial"),
-                                         const QVariantMap& preferred = {}, const QVariantMap& offsets = {}) const;
+                                         const QVariantMap& preferred = {}, const QVariantMap& offsets = {}, const QVariantMap& groundedAeronautical = {}) const;
     Q_INVOKABLE QString saveVuccReview(const QUrl& file, const QString& band, const QString& account, const QString& site,
                                        int target, const QString& scope, const QVariantMap& preferred,
-                                       const QVariantMap& offsets, const QString& snapshot) const;
+                                       const QVariantMap& offsets, const QString& snapshot, const QVariantMap& groundedAeronautical = {}) const;
     Q_INVOKABLE QVariantMap loadVuccReview(const QUrl& file) const;
     Q_INVOKABLE QString exportVuccReviewCsv(const QUrl& file, const QString& band, const QString& account,
                                            const QString& site, int target, const QString& scope, const QVariantMap& preferred,
-                                           const QVariantMap& offsets, const QString& snapshot) const;
+                                           const QVariantMap& offsets, const QString& snapshot, const QVariantMap& groundedAeronautical = {}) const;
     Q_INVOKABLE int vuccInitialThreshold(const QString& scope,const QString& band) const;
     Q_INVOKABLE QVariantMap vuccLotwObservationPage(qint64 qsoId, const QString& uuid, int revision,
                                                     const QString& generation, const QString& beforeId = {}) const;
@@ -800,6 +804,13 @@ public:
                                                 const QVariantList& customFields);
     Q_INVOKABLE QString saveNewQsoPanelSettings(const QStringList& visibleFields,
                                                 const QVariantList& customFields, bool enterToLog);
+    Q_INVOKABLE QString saveNewQsoPanelSettingsGuarded(const QStringList& visibleFields,
+        const QVariantList& customFields, bool enterToLog, const QVariantList& originalCustomFields);
+    Q_INVOKABLE QVariantMap customFieldSettingsForRepair() const;
+    Q_INVOKABLE QVariantList customFieldSettingsRecovery() const;
+    Q_INVOKABLE QVariantMap customFieldSettingsRecoveryPage(int offset) const;
+    Q_INVOKABLE QVariantMap customFieldSettingsRecoveryChunk(const QString& id, int offset) const;
+    Q_INVOKABLE QString repairCustomFieldSettings(const QString& original, const QString& replacement);
     Q_INVOKABLE void resetNewQsoPanelSettings();
     Q_INVOKABLE QVariantMap utcNow() const;
     // Le date davanti all'operatore, nella forma della sua lingua (in
@@ -825,6 +836,10 @@ public:
 
     // Scheda di un QSO: campi ADIF, dati di sync, QSL, storico, effetto sugli award.
     Q_INVOKABLE QVariantMap qsoDetail(qint64 id) const;
+    Q_INVOKABLE QVariantMap reviewBandSerialRepair(qint64 id) const;
+    Q_INVOKABLE QString restoreReviewedBandSerial(const QVariantMap& review);
+    Q_INVOKABLE QString resolveQsoExtraConflicts(qint64 id, const QString& uuid, int revision,
+                                               const QString& logGeneration, const QString& raw, const QVariantMap& choices);
     Q_INVOKABLE QVariantMap inspectDerivedQso(const QVariantMap& fields) const;
     Q_INVOKABLE QVariantMap previewDerivedQso(const QVariantMap& fields) const;
     // `fields` e' la mappa ADIF completa (come in qsoDetail().fields).
@@ -832,10 +847,10 @@ public:
                                 const QStringList& touchedFields);
     Q_INVOKABLE QString saveQsoGuarded(qint64 id, const QVariantMap& fields, qint64 stationProfileId,
                                        const QStringList& touchedFields, const QString& uuid, int revision,
-                                       const QString& logPath);
+                                       const QString& logPath, const QVariantMap& originalFields);
     Q_INVOKABLE QString saveQsoActivationGuarded(qint64 id, const QVariantMap& fields, qint64 stationProfileId,
                                        const QStringList& touchedFields, const QString& uuid, int revision,
-                                       const QString& logPath, const QString& activationToken);
+                                       const QString& logPath, const QString& activationToken, const QVariantMap& originalFields);
     Q_INVOKABLE bool deleteQso(qint64 id);
     Q_INVOKABLE int deleteQsos(const QVariantList& ids);
     Q_INVOKABLE bool deleteQsosAsync(const QVariantList& ids);
@@ -867,6 +882,7 @@ public:
     Q_INVOKABLE QString subdivisionName(const QString& code, int dxcc) const;
 
     Q_INVOKABLE void importAdif(const QUrl& file);
+    Q_INVOKABLE void importAdifKeepingPossibleDuplicates(const QUrl& file);
     Q_INVOKABLE void previewImport(const QUrl& file, bool fromClubLog = false, const QString& stationCall = {});
     Q_INVOKABLE void cancelImportPreview();
     Q_INVOKABLE bool undoLastImport(qint64 expectedBatchId = 0, const QString& expectedBatchUuid = {},
@@ -994,6 +1010,7 @@ signals:
     void recoveryChanged();
 
 private:
+    void importAdifWithOptions(const QUrl& file, bool keepPossibleDuplicates);
     struct PendingIncomingQso {
         core::AdifRecord input, enriched;
         QString source, sourceApp;
@@ -1001,7 +1018,7 @@ private:
     };
     core::InsertResult onQsoReceived(const core::AdifRecord& record, const QString& source, const QString& sourceApp);
     core::InsertResult receiveIncomingQso(const core::AdifRecord& record, const QString& source, const QString& sourceApp,
-                                         QList<PendingIncomingQso>* deferred, int localBatchSerial = 0);
+                                         QList<PendingIncomingQso>* deferred, int localBatchSerial = 0, const QVariantMap* durableGrant = nullptr);
     void finalizeIncomingQso(const core::AdifRecord& input, const core::AdifRecord& enriched,
                              const QString& source, const QString& sourceApp, const core::InsertResult& result,
                              bool activationAlreadyUpdated = false);
@@ -1111,7 +1128,7 @@ private:
     void awardFilterChanged();
     void reloadDxCampaignWatches();
     void noteDxCampaignSpot(const core::EnrichedSpot& spot);
-    void noteDxCampaignSpotImpl(const core::EnrichedSpot& spot, const QString& onlyCampaign, bool retried);
+    void noteDxCampaignSpotImpl(const core::EnrichedSpot& spot, const QString& onlyCampaign, int retryCount);
     void emitDxCampaignAlert(const core::dxcampaign::Campaign& campaign, const core::EnrichedSpot& spot);
     QJsonObject decoLinkAward() const;
     QJsonArray decoLinkQuery(const QJsonObject& query) const;
@@ -1155,6 +1172,7 @@ private:
     quint64 m_qslCostReviewPlanGeneration{0};
     core::qslplanner::RouteCostOrigin m_qslCostReviewOrigin;
     qint64 m_qslPlanDataVersion{-1};
+    qint64 m_qslPlanConnectionChanges{-1};
     quint64 m_qslPlanOpenGeneration{0};
     QString m_qslPlanIdentity;
     QTimer m_qslPlanVersionTimer;
@@ -1188,6 +1206,7 @@ private:
     void startConfirmations(const QString& service, bool full, const QDate& from, const QDate& to);
     void abortConfirmationsForChangedLog();
     bool m_confirmFailed{false};   // l'ultimo stato e' un errore
+    core::confirmations::SyncAccountIssues m_confirmIssues;
     bool m_recoveryEnabled{true};
     QString m_decodiumLogPath;     // scelto a mano; vuoto = quello di Decodium
     QString m_recoveryStatus;
@@ -1248,6 +1267,7 @@ private:
     int           m_freezeCount{0};
     QStringList   m_freezeDiagnostics;
     mutable QList<core::AwardResult> m_awardCache;
+    mutable QString m_awardCalculationError;
     mutable bool m_awardsDirty{true};
     mutable QList<core::AwardResult> m_globalAwardCache;
     mutable bool m_globalAwardsDirty{true};
@@ -1362,10 +1382,12 @@ private:
     QUrl m_importPreviewFile;
     QByteArray m_importPreviewAdif;
     QString m_importPreviewIdentity;
+    QByteArray m_importPreviewFileIdentity;
     quint64 m_importPreviewLogGeneration{0};
     qint64 m_importPreviewProfile{0};
     quint64 m_importPreviewLogVersion{0};
     qint64 m_importPreviewDataVersion{-1};
+    qint64 m_importPreviewConnectionChanges{-1};
     bool m_importPreviewBusy{false};
     std::shared_ptr<std::atomic_bool> m_importPreviewCancel;
     QThreadPool m_statsViewPool;
@@ -1428,7 +1450,10 @@ private:
     // nazione e zone si rifanno dal nuovo, e i servizi che avevano il vecchio lo rimandano.
     QString saveRecord(qint64 id, core::AdifRecord record, qint64 stationProfileId,
                        const QString& expectedUuid = {}, int expectedRevision = 0,
-                       const QSet<QString>& touchedFields = {}, const QString& activationToken = {});
+                       const QSet<QString>& touchedFields = {}, const QString& activationToken = {},
+                       const std::optional<core::AdifRecord>& expectedQsl = std::nullopt);
+    QString saveNewQsoPanelSettingsLocked(const QStringList& visibleFields, const QVariantList& customFields,
+                                         bool enterToLog, const std::optional<QVariantList>& originalCustomFields);
     void exportInBackground(const QList<qint64>& ids, bool all, const QString& path,
                             const std::optional<std::pair<QString, QString>>& period = std::nullopt);
     bool m_backupRunning{false};

@@ -23,11 +23,16 @@ class AdifRecord;
 
 // Il QSO come serve al conto: dove sta il corrispondente e cosa ha mandato.
 struct ContestQso {
+    qint64  id{0};
+    QString uuid;
+    int     revision{0};
     QString band;        // "20m"
     QString mode;        // "CW", "SSB", "RTTY"...
     QString call;
     int     dxcc{0};
     QString continent;   // "EU", "NA"...
+    bool    geographyConflict{false}; // recorded and lookup data disagree; do not silently select one
+    QString lookupContinent; // lookup proposal retained for operator review
     int     cqZone{0};
     int     ituZone{0};
     QString exchange;    // lo scambio ricevuto: "14", "NA", "L01", "059", "05 MA"
@@ -91,6 +96,7 @@ struct OperatingTime {
 };
 
 namespace contestrules {
+bool isMaritimeMobile(const QString& call);
 
 // ARRL 10-Meter building blocks only: the caller supplies the operator-reviewed
 // category and must independently verify DXCC, location and QSO eligibility.
@@ -122,11 +128,14 @@ struct Arrl10Contact {
     bool endDateInferred{false};
     qint64 frequencyHz{0};
     bool frequencyInvalid{false};
+    qint64 receiveFrequencyHz{0};
+    bool receiveFrequencyInvalid{false};
     Arrl10Origin origin{Arrl10Origin::Unspecified};
     int dxcc{0};
     bool locationReviewed{false};
     bool dxccVerified{false};
     bool excludedByOperator{false}; // preview only; never deletes or modifies the QSO
+    QString propagationMode, satelliteName, receiveBand;
 };
 // Read only: never infers or confirms origin, DXCC eligibility or call identity.
 Arrl10Contact arrl10ContactFromAdif(const AdifRecord& record);
@@ -148,7 +157,7 @@ struct Arrl10CandidateScore {
 Arrl10CandidateScore arrl10ScoreCandidates(const QList<Arrl10Contact>& contacts);
 // startUtc must be an operator-reviewed contest start. End is exclusive at
 // start + 48 hours; an invalid/non-UTC start leaves every contact for review.
-Arrl10CandidateScore arrl10ScoreCandidatesForPeriod(const QList<Arrl10Contact>& contacts, const QDateTime& startUtc);
+Arrl10CandidateScore arrl10ScoreCandidatesForPeriod(const QList<Arrl10Contact>& contacts, const QDateTime& startUtc, const QString& mode = QStringLiteral("MIXED"));
 
 // La scheda di un contest, o una scheda vuota (valid = false) se non c'e'.
 ContestRules forId(const QString& contestId);
@@ -167,6 +176,7 @@ QStringList known();
 // Quanto vale questo QSO. Zero e' una risposta buona: nel CQ WW un QSO con il
 // proprio paese vale zero punti e conta lo stesso per i moltiplicatori.
 int points(const ContestRules& rules, const ContestQso& qso, const ContestStation& me);
+bool pointsGeographyKnown(const ContestRules& rules, const ContestQso& qso, const ContestStation& me);
 
 // La chiave del moltiplicatore, o vuota se questo QSO non ne porta. Due QSO con
 // la stessa chiave sono lo stesso moltiplicatore: e' la chiave a dire se conta

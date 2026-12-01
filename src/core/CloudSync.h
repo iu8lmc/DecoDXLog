@@ -29,6 +29,7 @@ struct CloudError {
     // serve a niente — si aspetta, e il token si tiene.
     bool    forbidden{false};
     QString message;
+    QString operation;
 };
 
 namespace cloudsync {
@@ -52,15 +53,15 @@ class CloudSync : public QObject {
 public:
     explicit CloudSync(QObject* parent = nullptr);
 
-    void setServer(const QUrl& base) { m_base = base; }
+    void setServer(const QUrl& base) { if (m_base != base) ++m_statusGeneration; m_base = base; }
     QUrl server() const { return m_base; }
-    void setToken(const QString& token) { m_token = token; }
+    void setToken(const QString& token) { if (m_token != token) ++m_statusGeneration; m_token = token; }
     QString token() const { return m_token; }
     void setDevice(const QString& device) { m_device = device; }
     QString device() const { return m_device; }
     // Il log condiviso (un club, una gara multi-operatore) su cui lavora il
     // sync: va al server in X-DecoLog-Log. Vuoto: il log dell'account.
-    void setSharedLog(const QString& callsign) { m_sharedLog = callsign.trimmed().toUpper(); }
+    void setSharedLog(const QString& callsign) { const QString value = callsign.trimmed().toUpper(); if (m_sharedLog != value) ++m_statusGeneration; m_sharedLog = value; }
     QString sharedLog() const { return m_sharedLog; }
     bool busy() const { return m_busy; }
 
@@ -111,7 +112,7 @@ signals:
 private:
     QNetworkReply* send(const QString& path, const QVariantMap& body, bool authenticated);
     QNetworkReply* get(const QString& path, const QVariantMap& query);
-    void watch(QNetworkReply* reply, const QString& what);
+    void watch(QNetworkReply* reply, const QString& what, quint64 statusGeneration = 0);
     void watchTeam(QNetworkReply* reply, const QString& what);
     QNetworkReply* remove(const QString& path);
     void addHeaders(QNetworkRequest& request) const;
@@ -122,6 +123,7 @@ private:
     QString m_device;
     QString m_sharedLog;
     bool    m_busy{false};
+    quint64 m_statusGeneration{0};
 };
 
 } // namespace decolog::core

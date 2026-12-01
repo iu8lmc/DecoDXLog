@@ -215,7 +215,7 @@ QVariantMap Activation::toMap() const
         {QStringLiteral("sharedSerial"), sharedSerial},
         {QStringLiteral("rules"), rules},
         {QStringLiteral("callHistory"), callHistory},
-        {QStringLiteral("startedAt"), startedAt.isValid() ? startedAt.toString(Qt::ISODate) : QString()},
+        {QStringLiteral("startedAt"), startedAt.isValid() ? startedAt.toString(startedAt.time().msec() ? Qt::ISODateWithMs : Qt::ISODate) : QString()},
         {QStringLiteral("requiredQsos"), requiredQsos()},
         {QStringLiteral("title"), title()},
     };
@@ -242,8 +242,12 @@ Activation Activation::fromMap(const QVariantMap& m)
     a.rules = m.value(QStringLiteral("rules")).toMap();
     a.callHistory = m.value(QStringLiteral("callHistory")).toString();
     a.startedAt = QDateTime::fromString(m.value(QStringLiteral("startedAt")).toString(), Qt::ISODate);
-    if (a.startedAt.isValid())
-        a.startedAt.setTimeZone(QTimeZone::UTC);
+    if (a.startedAt.isValid()) {
+        if (a.startedAt.timeSpec() == Qt::LocalTime)
+            a.startedAt.setTimeZone(QTimeZone::UTC);
+        else
+            a.startedAt = a.startedAt.toUTC();
+    }
     return a;
 }
 

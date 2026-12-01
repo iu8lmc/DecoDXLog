@@ -14,6 +14,8 @@
 #include <QStringList>
 #include <QVariantList>
 #include <functional>
+#include <memory>
+#include <QLockFile>
 
 class TestCredentials;
 class TestCloud;
@@ -54,6 +56,8 @@ public:
     QString account(const QString& service) const;
     bool hasSecret(const QString& service) const;
     quint64 generation(const QString& service) const { return m_secretGeneration.value(service); }
+    QString sharedRevision(const QString& service) const;
+    static QString wavelogWriteLockPath();
 
     // Un profilo di stazione puo' avere i suoi account per QRZ Logbook ed eQSL
     // (un nominativo speciale ha il suo logbook e la sua casella): stanno sotto
@@ -100,6 +104,7 @@ private:
     QHash<QString, bool> m_busy;
     QHash<QString, QString> m_secretCache;
     QHash<QString, quint64> m_secretGeneration;
+    std::unique_ptr<QLockFile> m_wavelogWriteLock;
     using ReadCallback = std::function<void(const QString&, const QString&)>;
     QHash<QString, QList<ReadCallback>> m_pendingReads;
     int m_readTimeoutMs{14000};

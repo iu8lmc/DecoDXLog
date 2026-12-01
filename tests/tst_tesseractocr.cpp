@@ -40,6 +40,50 @@ class TestTesseractOcr : public QObject {
         return path;
     }
   private slots:
+    void compactAdifDateIsSuggestedForReview()
+    {
+        const auto result = TesseractOcr::suggestionsFromWords({
+            QVariantMap{{"text","20261130"},{"uncertain",false}},
+            QVariantMap{{"text","20260230"},{"uncertain",false}},
+            QVariantMap{{"text","2026-11-30"},{"uncertain",false}}});
+        const auto dates=result.value("dates").toList();
+        QCOMPARE(dates.size(),2);
+        QCOMPARE(dates.at(0).toMap().value("value").toString(),QString("2026-11-30"));
+        QVERIFY(dates.at(0).toMap().value("ambiguous").toBool());
+        QCOMPARE(dates.at(1).toMap().value("value").toString(),QString("2026-11-30"));
+        QVERIFY(!dates.at(1).toMap().value("ambiguous").toBool());
+    }
+
+    void ocrSuggestsSpelledMonthDatesForReview()
+    {
+        const auto result=TesseractOcr::suggestionsFromWords({
+            QVariantMap{{"text","23"},{"uncertain",false}}, QVariantMap{{"text","SEP"},{"uncertain",false}}, QVariantMap{{"text","2026"},{"uncertain",false}},
+            QVariantMap{{"text","31"},{"uncertain",false}}, QVariantMap{{"text","FEB"},{"uncertain",false}}, QVariantMap{{"text","2026"},{"uncertain",false}}});
+        const auto dates=result.value("dates").toList(); QCOMPARE(dates.size(),1);
+        QCOMPARE(dates.first().toMap().value("value").toString(),QString("2026-09-23"));
+        QCOMPARE(dates.first().toMap().value("raw").toString(),QString("23 SEP 2026"));
+        QVERIFY(dates.first().toMap().value("ambiguous").toBool());
+    }
+
+    void realOcrReadsSpelledMonthDateFromSyntheticImage()
+    {
+        TesseractOcr ocr; if (ocr.executable().isEmpty()) QSKIP("Tesseract is not installed");
+        QTemporaryDir dir; QVERIFY(dir.isValid()); QSignalSpy done(&ocr,&TesseractOcr::finished);
+        for (const bool valid : {true,false}) {
+            QImage image(1600,600,QImage::Format_RGB32); image.fill(Qt::white);
+            QPainter p(&image); p.setPen(Qt::black); p.setFont(QFont("Arial",52,QFont::Bold));
+            p.drawText(80,140,"QSL FROM K1ABC"); p.drawText(80,280,valid ? "DATE 23 SEP 2026" : "DATE 31 FEB 2026");
+            p.drawText(80,420,"TIME 1430 UTC 20M CW"); p.end();
+            const QString path=dir.filePath(valid ? "valid.png" : "invalid.png"); QVERIFY(image.save(path));
+            QVERIFY(ocr.start(QUrl::fromLocalFile(path))); QTRY_COMPARE_WITH_TIMEOUT(done.size(),valid ? 1 : 2,30000);
+            QVERIFY2(done.last().first().toBool(),qPrintable(ocr.error()));
+            bool found=false; for (const auto& item:ocr.suggestions().value("dates").toList())
+                if (item.toMap().value("value").toString()=="2026-09-23") found=true;
+            QCOMPARE(found,valid);
+            if (!valid) QVERIFY(ocr.suggestions().value("dates").toList().isEmpty());
+        }
+    }
+
     void acquisitionOffersGuardedUndo()
     {
         LogDatabase db; QVERIFY(db.open(":memory:"));
@@ -90,6 +134,177 @@ class TestTesseractOcr : public QObject {
         QCOMPARE(result.value("times").toList().first().toMap().value("value").toString(), QString("14:30"));
         QCOMPARE(result.value("bands").toList().first().toMap().value("value").toString(), QString("20m"));
         QCOMPARE(result.value("modes").toList().first().toMap().value("value").toString(), QString("SSB"));
+    }
+    void twelveHourAndLocalTimesRequireReview()
+    {
+        const auto result=TesseractOcr::suggestionsFromWords({
+            QVariantMap{{"text","02:30"},{"uncertain",false},{"lineKey","1"}}, QVariantMap{{"text","PM"},{"uncertain",false},{"lineKey","1"}},
+            QVariantMap{{"text","12:00"},{"uncertain",false},{"lineKey","2"}}, QVariantMap{{"text","AM"},{"uncertain",false},{"lineKey","2"}},
+            QVariantMap{{"text","13:15"},{"uncertain",false},{"lineKey","3"}}, QVariantMap{{"text","PM"},{"uncertain",false},{"lineKey","3"}},
+            QVariantMap{{"text","14:30"},{"uncertain",false},{"lineKey","4"}}, QVariantMap{{"text","LOCAL"},{"uncertain",false},{"lineKey","4"}},
+            QVariantMap{{"text","15:00"},{"uncertain",false},{"lineKey","5"}}, QVariantMap{{"text","UTC"},{"uncertain",false},{"lineKey","5"}}});
+        const auto times=result.value("times").toList(); QCOMPARE(times.size(),4);
+        QCOMPARE(times.at(0).toMap().value("value").toString(),QString("14:30")); QVERIFY(times.at(0).toMap().value("ambiguous").toBool());
+        QCOMPARE(times.at(0).toMap().value("raw").toString(),QString("02:30 PM"));
+        QCOMPARE(times.at(1).toMap().value("value").toString(),QString("00:00")); QVERIFY(times.at(1).toMap().value("ambiguous").toBool());
+        QCOMPARE(times.at(2).toMap().value("value").toString(),QString("14:30")); QVERIFY(times.at(2).toMap().value("ambiguous").toBool());
+        QCOMPARE(times.at(3).toMap().value("value").toString(),QString("15:00")); QVERIFY(!times.at(3).toMap().value("ambiguous").toBool());
+    }
+
+    void attachedZuluTimesAreSuggested()
+    {
+        const auto result=TesseractOcr::suggestionsFromWords({
+            QVariantMap{{"text","14:30Z"},{"uncertain",false},{"lineKey","1"}},
+            QVariantMap{{"text","1535Z"},{"uncertain",false},{"lineKey","2"}},
+            QVariantMap{{"text","25:90Z"},{"uncertain",false},{"lineKey","3"}},
+            QVariantMap{{"text","16:20"},{"uncertain",false},{"lineKey","4"}},
+            QVariantMap{{"text","LOCAL"},{"uncertain",false},{"lineKey","4"}}});
+        const auto times=result.value("times").toList(); QCOMPARE(times.size(),3);
+        QCOMPARE(times.at(0).toMap().value("value").toString(),QString("14:30"));
+        QCOMPARE(times.at(0).toMap().value("raw").toString(),QString("14:30Z"));
+        QCOMPARE(times.at(1).toMap().value("value").toString(),QString("15:35"));
+        QVERIFY(!times.at(0).toMap().value("ambiguous").toBool());
+        QVERIFY(times.at(2).toMap().value("ambiguous").toBool());
+    }
+
+    void attachedZuluWithLocalLabelShowsConflict()
+    {
+        const auto result=TesseractOcr::suggestionsFromWords({
+            QVariantMap{{"text","LOCAL"},{"uncertain",true},{"lineKey","1"}},
+            QVariantMap{{"text","14:30Z"},{"uncertain",false},{"lineKey","1"}},
+            QVariantMap{{"text","1535Z"},{"uncertain",false},{"lineKey","2"}},
+            QVariantMap{{"text","LOCAL"},{"uncertain",false},{"lineKey","2"}}});
+        const auto times=result.value("times").toList(); QCOMPARE(times.size(),2);
+        QCOMPARE(times.at(0).toMap().value("raw").toString(),QString("LOCAL 14:30Z"));
+        QVERIFY(times.at(0).toMap().value("uncertain").toBool()); QVERIFY(times.at(0).toMap().value("ambiguous").toBool());
+        QCOMPARE(times.at(1).toMap().value("raw").toString(),QString("1535Z LOCAL"));
+        QVERIFY(times.at(1).toMap().value("ambiguous").toBool());
+    }
+
+    void precedingLocalTimeLabelsRequireUtcReview()
+    {
+        const auto result=TesseractOcr::suggestionsFromWords({
+            QVariantMap{{"text","LOCAL"},{"uncertain",false},{"lineKey","1"}}, QVariantMap{{"text","TIME"},{"uncertain",false},{"lineKey","1"}}, QVariantMap{{"text","14:30"},{"uncertain",false},{"lineKey","1"}},
+            QVariantMap{{"text","LT"},{"uncertain",true},{"lineKey","2"}}, QVariantMap{{"text","15:00"},{"uncertain",false},{"lineKey","2"}},
+            QVariantMap{{"text","LOCAL"},{"uncertain",false},{"lineKey","3"}}, QVariantMap{{"text","TIME:"},{"uncertain",false},{"lineKey","3"}}, QVariantMap{{"text","1600"},{"uncertain",false},{"lineKey","3"}},
+            QVariantMap{{"text","LOCAL"},{"uncertain",false},{"lineKey","4"}}, QVariantMap{{"text","17:00"},{"uncertain",false},{"lineKey","5"}}});
+        const auto times=result.value("times").toList(); QCOMPARE(times.size(),4);
+        for (int i=0;i<3;++i) QVERIFY(times.at(i).toMap().value("ambiguous").toBool());
+        QCOMPARE(times.at(0).toMap().value("raw").toString(),QString("LOCAL TIME 14:30"));
+        QVERIFY(times.at(1).toMap().value("uncertain").toBool());
+        QCOMPARE(times.at(2).toMap().value("value").toString(),QString("16:00"));
+        QVERIFY(!times.at(3).toMap().value("ambiguous").toBool());
+    }
+
+    void realOcrReadsTwelveHourAndUtcTimes()
+    {
+        TesseractOcr ocr; if (ocr.executable().isEmpty()) QSKIP("Tesseract is not installed");
+        QTemporaryDir dir; QVERIFY(dir.isValid()); QSignalSpy done(&ocr,&TesseractOcr::finished);
+        for (const bool twelveHour : {true,false}) {
+            QImage image(1600,500,QImage::Format_RGB32); image.fill(Qt::white);
+            QPainter p(&image); p.setPen(Qt::black); p.setFont(QFont("Arial",52,QFont::Bold));
+            p.drawText(80,140,"QSL FROM K1ABC"); p.drawText(80,280,twelveHour ? "TIME 02:30 PM" : "TIME 14:30 UTC"); p.end();
+            const QString path=dir.filePath(twelveHour ? "pm.png" : "utc.png"); QVERIFY(image.save(path));
+            QVERIFY(ocr.start(QUrl::fromLocalFile(path))); QVERIFY(done.wait(15000)); QVERIFY(done.takeFirst().at(0).toBool());
+            const auto times=ocr.suggestions().value("times").toList(); bool found=false;
+            for (const auto& value : times) { const auto item=value.toMap();
+                if (item.value("value").toString()==QLatin1String("14:30") && item.value("ambiguous").toBool()==twelveHour) found=true; }
+            QVERIFY2(found,qPrintable(ocr.text()));
+        }
+    }
+
+    void realOcrReadsAttachedZuluTimes()
+    {
+        TesseractOcr ocr; if (ocr.executable().isEmpty()) QSKIP("Tesseract is not installed");
+        QTemporaryDir dir; QVERIFY(dir.isValid()); QSignalSpy done(&ocr,&TesseractOcr::finished);
+        for (const bool compact : {false,true}) {
+            QImage image(1600,500,QImage::Format_RGB32); image.fill(Qt::white);
+            QPainter p(&image); p.setPen(Qt::black); p.setFont(QFont("Arial",52,QFont::Bold));
+            p.drawText(80,140,"QSL FROM K1ABC"); p.drawText(80,280,compact ? "TIME 1430Z" : "TIME 14:30Z"); p.end();
+            const QString path=dir.filePath(compact ? "compact.png" : "colon.png"); QVERIFY(image.save(path));
+            QVERIFY(ocr.start(QUrl::fromLocalFile(path))); QVERIFY(done.wait(15000)); QVERIFY(done.takeFirst().at(0).toBool());
+            bool found=false; for (const auto& value : ocr.suggestions().value("times").toList()) {
+                const auto item=value.toMap();
+                if (item.value("value").toString()==QLatin1String("14:30") && !item.value("ambiguous").toBool()) found=true;
+            }
+            QVERIFY2(found,qPrintable(ocr.text()));
+        }
+    }
+
+    void compactUtcTimeWithPunctuatedLabel()
+    {
+        const auto suggestions = TesseractOcr::suggestionsFromWords({
+            QVariantMap{{"text", "TIME:"}, {"uncertain", false}},
+            QVariantMap{{"text", "1430"}, {"uncertain", true}},
+            QVariantMap{{"text", "2026"}, {"uncertain", false}},
+            QVariantMap{{"text", "K1ABC"}, {"uncertain", false}}});
+        const auto times = suggestions.value("times").toList();
+        QCOMPARE(times.size(), 1);
+        QCOMPARE(times.first().toMap().value("value").toString(), QString("14:30"));
+        QVERIFY(times.first().toMap().value("uncertain").toBool());
+        QCOMPARE(suggestions.value("calls").toList().size(), 1);
+    }
+
+    void compactTimeIncludesLabelUncertainty()
+    {
+        const auto suggestions=TesseractOcr::suggestionsFromWords({
+            QVariantMap{{"text","TIME:"},{"uncertain",true},{"lineKey","1"}},
+            QVariantMap{{"text","1430"},{"uncertain",false},{"lineKey","1"}},
+            QVariantMap{{"text","1500"},{"uncertain",false},{"lineKey","2"}},
+            QVariantMap{{"text","UTC"},{"uncertain",true},{"lineKey","2"}},
+            QVariantMap{{"text","TIME"},{"uncertain",false},{"lineKey","3"}},
+            QVariantMap{{"text","1600"},{"uncertain",false},{"lineKey","3"}},
+            QVariantMap{{"text","17:00"},{"uncertain",false},{"lineKey","4"}}});
+        const auto times=suggestions.value("times").toList(); QCOMPARE(times.size(),4);
+        QCOMPARE(times.at(0).toMap().value("value").toString(),QString("14:30")); QVERIFY(times.at(0).toMap().value("uncertain").toBool());
+        QCOMPARE(times.at(1).toMap().value("value").toString(),QString("15:00")); QVERIFY(times.at(1).toMap().value("uncertain").toBool());
+        QCOMPARE(times.at(2).toMap().value("value").toString(),QString("16:00")); QVERIFY(!times.at(2).toMap().value("uncertain").toBool());
+        QCOMPARE(times.at(3).toMap().value("value").toString(),QString("17:00")); QVERIFY(!times.at(3).toMap().value("uncertain").toBool());
+    }
+
+    void recognizesSupportedSatelliteBandsAndFt2()
+    {
+        const QVariantList words{QVariantMap{{"text","13cm"},{"uncertain",false}},
+                                 QVariantMap{{"text","FT2"},{"uncertain",true}},
+                                 QVariantMap{{"text","K1ABC"},{"uncertain",false}}};
+        const auto suggestions=TesseractOcr::suggestionsFromWords(words);
+        QCOMPARE(suggestions.value("bands").toList().first().toMap().value("value").toString(),QString("13cm"));
+        const auto modes=suggestions.value("modes").toList(); QCOMPARE(modes.size(),1);
+        QCOMPARE(modes.first().toMap().value("value").toString(),QString("FT2"));
+        QVERIFY(modes.first().toMap().value("uncertain").toBool());
+        const auto calls=suggestions.value("calls").toList(); QCOMPARE(calls.size(),1);
+        QCOMPARE(calls.first().toMap().value("value").toString(),QString("K1ABC"));
+    }
+    void recognizesSupportedDigitalSubmodesAsModes()
+    {
+        QVariantList words;
+        for (const auto& mode : {"FT2","FT4","FST4","FST4W","Q65","JTTY"})
+            words << QVariantMap{{"text",mode},{"uncertain",false}};
+        words << QVariantMap{{"text","K1ABC"},{"uncertain",false}};
+        const auto result=TesseractOcr::suggestionsFromWords(words);
+        QCOMPARE(result.value("modes").toList().size(),6);
+        const auto calls=result.value("calls").toList(); QCOMPARE(calls.size(),1);
+        QCOMPARE(calls.first().toMap().value("value").toString(),QString("K1ABC"));
+    }
+    void recognizesSatelliteBandAndFt2FromLocalImage()
+    {
+        TesseractOcr ocr; if (ocr.executable().isEmpty()) QSKIP("Tesseract is not installed");
+        QTemporaryDir dir; QVERIFY(dir.isValid());
+        QImage image(1600,600,QImage::Format_RGB32); image.fill(Qt::white);
+        QPainter painter(&image); painter.setPen(Qt::black); painter.setFont(QFont("Arial",52,QFont::Bold));
+        painter.drawText(80,140,"QSL FROM K1ABC"); painter.drawText(80,280,"BAND 13CM MODE FT2");
+        painter.drawText(80,420,"DATE 2026-09-23 TIME 1430 UTC"); painter.end();
+        const QString path=dir.filePath("satellite-card.png"); QVERIFY(image.save(path));
+        QSignalSpy done(&ocr,&TesseractOcr::finished); QVERIFY(ocr.start(QUrl::fromLocalFile(path)));
+        QTRY_COMPARE_WITH_TIMEOUT(done.size(),1,30000); QVERIFY2(done.first().first().toBool(),qPrintable(ocr.error()));
+        const auto contains=[](const QVariantList& items,const QString& value) {
+            for (const auto& item : items) if (item.toMap().value("value").toString()==value) return true;
+            return false;
+        };
+        QVERIFY2(contains(ocr.suggestions().value("bands").toList(),"13cm"),qPrintable(ocr.text()));
+        QVERIFY2(contains(ocr.suggestions().value("modes").toList(),"FT2"),qPrintable(ocr.text()));
+        QVERIFY2(contains(ocr.suggestions().value("calls").toList(),"K1ABC"),qPrintable(ocr.text()));
+        QVERIFY(!contains(ocr.suggestions().value("calls").toList(),"FT2"));
     }
     void duplicateSuggestionsKeepUncertaintyInEitherOrder()
     {
@@ -157,6 +372,24 @@ class TestTesseractOcr : public QObject {
         QVERIFY(done.at(4).first().toBool());
         QCOMPARE(search.matches().size(), 1);
         QCOMPARE(db.qsoCount(), 105);
+    }
+    void longStoredCallCanBeSuggestedAndSearched()
+    {
+        QTemporaryDir dir; QVERIFY(dir.isValid()); LogDatabase db; QVERIFY(db.open(dir.filePath("longcall.sqlite")));
+        const QString call=QStringLiteral("K1ABC/ABCDEFGHIJKLMN/PQR"); QCOMPARE(call.size(),24);
+        const auto inserted=db.insertQso(AdifRecord{{"CALL",call},{"QSO_DATE","20261101"},{"TIME_ON","1200"},{"BAND","20m"},{"MODE","CW"}},"fixture",{},true,0,false);
+        QVERIFY(inserted.id>0);
+        const QVariantList words{QVariantMap{{"text",call},{"uncertain",false}},QVariantMap{{"text",call+"X"},{"uncertain",false}}};
+        const auto calls=TesseractOcr::suggestionsFromWords(words).value("calls").toList();
+        QCOMPARE(calls.size(),1); QCOMPARE(calls.first().toMap().value("value").toString(),call);
+        QslOcrSearch search(&db); QSignalSpy done(&search,&QslOcrSearch::finished);
+        QVERIFY(!search.start(call+"X")); QVERIFY(search.start(call)); QTRY_COMPARE_WITH_TIMEOUT(done.size(),1,5000);
+        QVERIFY(done.first().first().toBool()); QCOMPARE(search.matches().size(),1);
+        QCOMPARE(search.matches().first().toMap().value("id").toLongLong(),inserted.id);
+        const QString shorter=call.left(23); QVERIFY(search.startSimilar(shorter,{},{})); QTRY_COMPARE_WITH_TIMEOUT(done.size(),2,5000);
+        QVERIFY(done.last().first().toBool()); QCOMPARE(search.matches().size(),1);
+        QCOMPARE(search.matches().first().toMap().value("id").toLongLong(),inserted.id);
+        QCOMPARE(db.qsoCount(),qint64(1));
     }
     void searchRejectsReopenedLogAtSamePath()
     {
@@ -323,6 +556,36 @@ class TestTesseractOcr : public QObject {
         QVERIFY(search.startFiltered("K1ABC","2026-03-04","14:30")); QTRY_COMPARE_WITH_TIMEOUT(done.size(),2,5000); QCOMPARE(search.matches().size(),2);
     }
 
+    void ocrSearchUsesUtcAcrossDateBoundary()
+    {
+        QTemporaryDir dir; QVERIFY(dir.isValid()); LogDatabase db; QVERIFY(db.open(dir.filePath("rollover.sqlite")));
+        for (int i=0;i<3;++i) QVERIFY(db.insertQso(AdifRecord{{"CALL","K1ABC"},{"QSO_DATE","20260304"},{"TIME_ON",QString("23300%1").arg(i)},{"BAND","20m"},{"MODE","CW"}},"fixture",{},true,0,false).id>0);
+        QSqlQuery q(db.connection()); QVERIFY(q.exec("UPDATE qso SET qso_datetime_on=CASE id WHEN 1 THEN '2026-03-05T00:30:00+01:00' WHEN 2 THEN '2026-03-04T23:30:00' ELSE '2026-03-05T00:30:00Z' END"));
+        QslOcrSearch search(&db); QSignalSpy done(&search,&QslOcrSearch::finished);
+        QVERIFY(search.startFiltered("K1ABC","2026-03-04","23:30")); QTRY_COMPARE_WITH_TIMEOUT(done.size(),1,5000); QVERIFY(done.last().first().toBool());
+        QSet<qint64> ids; for (const auto& row:search.matches()) { ids.insert(row.toMap().value("id").toLongLong()); QCOMPARE(row.toMap().value("at").toString(),QString("2026-03-04T23:30:00Z")); }
+        QCOMPARE(ids,QSet<qint64>({1,2}));
+        QVERIFY(search.startFiltered("K1ABC","2026-03-05","00:30")); QTRY_COMPARE_WITH_TIMEOUT(done.size(),2,5000); QVERIFY(done.last().first().toBool());
+        QCOMPARE(search.matches().size(),1); QCOMPARE(search.matches().first().toMap().value("id").toLongLong(),qint64(3));
+    }
+    void ocrSearchLimitDistinguishesCompleteAndTruncated()
+    {
+        QTemporaryDir dir; QVERIFY(dir.isValid()); LogDatabase db; QVERIFY(db.open(dir.filePath("limit.sqlite")));
+        QVERIFY(db.connection().transaction());
+        for (int i=0; i<100; ++i)
+            QVERIFY(db.insertQso(AdifRecord{{"CALL","K1ABC"},{"QSO_DATE","20260304"},{"TIME_ON","1430"},
+                                            {"BAND","20m"},{"MODE","CW"}},"fixture",{},true,0,false).id>0);
+        QVERIFY(db.connection().commit());
+        QslOcrSearch search(&db); QSignalSpy done(&search,&QslOcrSearch::finished);
+        QVERIFY(search.start("K1ABC")); QTRY_COMPARE_WITH_TIMEOUT(done.size(),1,5000);
+        QVERIFY(done.last().first().toBool()); QCOMPARE(search.matches().size(),100); QVERIFY(!search.truncated());
+        QVERIFY(db.insertQso(AdifRecord{{"CALL","K1ABC"},{"QSO_DATE","20260304"},{"TIME_ON","1430"},
+                                        {"BAND","20m"},{"MODE","CW"}},"fixture",{},true,0,false).id>0);
+        QVERIFY(search.start("K1ABC")); QTRY_COMPARE_WITH_TIMEOUT(done.size(),2,5000);
+        QVERIFY(done.last().first().toBool()); QCOMPARE(search.matches().size(),100); QVERIFY(search.truncated());
+        QCOMPARE(db.qsoCount(),qint64(101));
+    }
+
     void searchesDateAndTimeBeforeApplyingResultLimit()
     {
         QTemporaryDir dir; QVERIFY(dir.isValid()); LogDatabase db; QVERIFY(db.open(dir.filePath("dated.sqlite")));
@@ -369,6 +632,17 @@ class TestTesseractOcr : public QObject {
         const QVariantList duplicate{ids.at(0), ids.at(0)};
         QVERIFY(!QslOcrAcquisition::execute(dbPath, image, hash, "card.png", "duplicate", duplicate, &cancelled).value("ok").toBool());
         QVERIFY(!QslOcrAcquisition::execute(dbPath, image, hash, "card.png", "wrong origin", selection, &cancelled, db.identity(), QByteArray("different-file")).value("ok").toBool());
+        {
+            QSqlQuery corrupt(db.connection()); QVERIFY(corrupt.exec("UPDATE qsl_attachment SET data=X'00' WHERE id="+QString::number(attachment)));
+            const auto refused=QslOcrAcquisition::execute(dbPath,image,hash,"card.png","ocr",selection,&cancelled,db.identity(),db.openFileIdentity());
+            QVERIFY(!refused.value("ok").toBool()); QVERIFY(refused.value("error").toString().contains("does not match"));
+            QVERIFY(corrupt.exec("SELECT COUNT(*) FROM qsl_ocr_acquisition")); QVERIFY(corrupt.next()); QCOMPARE(corrupt.value(0).toInt(),0);
+            QCOMPARE(db.qslAttachments(secondId).size(),0);
+            corrupt.prepare("UPDATE qsl_attachment SET data=? WHERE id=?"); corrupt.addBindValue(bytes); corrupt.addBindValue(attachment); QVERIFY(corrupt.exec());
+            QVERIFY(corrupt.exec("UPDATE qsl_attachment SET size=1 WHERE id="+QString::number(attachment)));
+            QVERIFY(!QslOcrAcquisition::execute(dbPath,image,hash,"card.png","ocr",selection,&cancelled,db.identity(),db.openFileIdentity()).value("ok").toBool());
+            corrupt.prepare("UPDATE qsl_attachment SET size=? WHERE id=?"); corrupt.addBindValue(bytes.size()); corrupt.addBindValue(attachment); QVERIFY(corrupt.exec());
+        }
         const auto saved = QslOcrAcquisition::execute(dbPath, image, hash, "card.png", "K1AAA K1BBB", selection, &cancelled, db.identity(), db.openFileIdentity());
         QVERIFY2(saved.value("ok").toBool(), qPrintable(saved.value("error").toString()));
         QCOMPARE(saved.value("attachmentId").toLongLong(), attachment);
@@ -461,9 +735,15 @@ class TestTesseractOcr : public QObject {
         QslOcrAcquisition acquisition(&db, &ocr);
         QVERIFY(!acquisition.start(selection, QUrl::fromLocalFile(dir.filePath("different.png"))));
         QSignalSpy saved(&acquisition, &QslOcrAcquisition::finished);
+        { LogDatabase other; QVERIFY(other.open(dir.filePath("log.sqlite"))); auto edited=other.record(inserted.id); QVERIFY(edited);
+          edited->set("COMMENT","Changed by another editor"); QCOMPARE(other.updateQso(inserted.id,*edited).status,InsertResult::Status::Inserted); }
         QVERIFY(acquisition.start(selection, QUrl::fromLocalFile(path)));
         QTRY_COMPARE_WITH_TIMEOUT(saved.size(), 1, 5000);
-        QVERIFY(saved.first().first().toBool());
+        QVERIFY(!saved.first().first().toBool()); QVERIFY(db.qslAttachments(inserted.id).isEmpty());
+        const auto fresh=db.meta(inserted.id); QVERIFY(fresh);
+        const QVariantList reviewedAgain{QVariantMap{{"id",inserted.id},{"uuid",fresh->uuid},{"revision",fresh->revision}}};
+        QVERIFY(acquisition.start(reviewedAgain,QUrl::fromLocalFile(path)));
+        QTRY_COMPARE_WITH_TIMEOUT(saved.size(),2,5000); QVERIFY(saved.last().first().toBool());
         const auto result = acquisition.result();
         QVERIFY2(result.value("ok").toBool(), qPrintable(result.value("error").toString()));
         QCOMPARE(db.qslAttachmentData(result.value("attachmentId").toLongLong()), original);
@@ -639,6 +919,28 @@ class TestTesseractOcr : public QObject {
         }
     }
 #ifndef Q_OS_WIN
+    void suggestionsDoNotJoinDifferentOcrLines()
+    {
+        QTemporaryDir dir; QVERIFY(dir.isValid()); const QString image=makeImage(dir,"card.png",false); QVERIFY(!image.isEmpty());
+        QFile script(dir.filePath("line-ocr")); QVERIFY(script.open(QIODevice::WriteOnly));
+        script.write("#!/bin/sh\nprintf '5\\t1\\t1\\t1\\t1\\t1\\t0\\t0\\t10\\t10\\t90\\t23\\n5\\t1\\t1\\t1\\t2\\t1\\t0\\t0\\t10\\t10\\t90\\tSEP\\n5\\t1\\t1\\t1\\t2\\t2\\t0\\t0\\t10\\t10\\t90\\t2026\\n5\\t1\\t1\\t1\\t3\\t1\\t0\\t0\\t10\\t10\\t90\\tTIME:\\n5\\t1\\t1\\t1\\t4\\t1\\t0\\t0\\t10\\t10\\t90\\t1430\\n5\\t1\\t1\\t1\\t5\\t1\\t0\\t0\\t10\\t10\\t90\\t24\\n5\\t1\\t1\\t1\\t5\\t2\\t0\\t0\\t10\\t10\\t90\\tSEP\\n5\\t1\\t1\\t1\\t5\\t3\\t0\\t0\\t10\\t10\\t90\\t2026\\n5\\t1\\t1\\t1\\t6\\t1\\t0\\t0\\t10\\t10\\t90\\tTIME:\\n5\\t1\\t1\\t1\\t6\\t2\\t0\\t0\\t10\\t10\\t90\\t1500\\n'\n");
+        script.close(); QVERIFY(script.setPermissions(QFile::ReadOwner|QFile::WriteOwner|QFile::ExeOwner));
+        TesseractOcr ocr(script.fileName()); QSignalSpy done(&ocr,&TesseractOcr::finished);
+        QVERIFY(ocr.start(QUrl::fromLocalFile(image))); QTRY_COMPARE_WITH_TIMEOUT(done.size(),1,5000); QVERIFY(done.first().first().toBool());
+        const auto dates=ocr.suggestions().value("dates").toList(), times=ocr.suggestions().value("times").toList();
+        QCOMPARE(dates.size(),1); QCOMPARE(dates.first().toMap().value("value").toString(),QString("2026-09-24"));
+        QCOMPARE(times.size(),1); QCOMPARE(times.first().toMap().value("value").toString(),QString("15:00"));
+    }
+    void invalidConfidenceIsAlwaysUncertain()
+    {
+        QTemporaryDir dir; QVERIFY(dir.isValid()); const QString image=makeImage(dir,"card.png",false); QVERIFY(!image.isEmpty());
+        QFile script(dir.filePath("invalid-confidence-ocr")); QVERIFY(script.open(QIODevice::WriteOnly));
+        script.write("#!/bin/sh\nprintf '5\\t1\\t1\\t1\\t1\\t1\\t0\\t0\\t10\\t10\\t999\\tK1AAA\\n5\\t1\\t1\\t1\\t1\\t2\\t0\\t0\\t10\\t10\\tnan\\tK1BBB\\n5\\t1\\t1\\t1\\t1\\t3\\t0\\t0\\t10\\t10\\t-2\\tK1CCC\\n'\n");
+        script.close(); QVERIFY(script.setPermissions(QFile::ReadOwner|QFile::WriteOwner|QFile::ExeOwner));
+        TesseractOcr ocr(script.fileName()); QSignalSpy done(&ocr,&TesseractOcr::finished); QVERIFY(ocr.start(QUrl::fromLocalFile(image)));
+        QTRY_COMPARE_WITH_TIMEOUT(done.size(),1,5000); QVERIFY(done.first().first().toBool()); QCOMPARE(ocr.words().size(),3);
+        for (const auto& word:ocr.words()) { QVERIFY(word.toMap().value("uncertain").toBool()); QCOMPARE(word.toMap().value("confidence").toDouble(),-1.0); }
+    }
     void engineReceivesSnapshotPath()
     {
         QTemporaryDir dir; QVERIFY(dir.isValid());
@@ -669,6 +971,21 @@ class TestTesseractOcr : public QObject {
         QVERIFY(!ocr.words().at(0).toMap().value("uncertain").toBool());
         QVERIFY(ocr.words().at(1).toMap().value("uncertain").toBool());
         QVERIFY(ocr.words().at(2).toMap().value("uncertain").toBool());
+    }
+    void immediateCancellationAllowsNewRecognition()
+    {
+        QTemporaryDir dir; QVERIFY(dir.isValid());
+        const QString image=makeImage(dir,"card.png",false); QVERIFY(!image.isEmpty());
+        QFile script(dir.filePath("fixture-ocr")); QVERIFY(script.open(QIODevice::WriteOnly));
+        script.write("#!/bin/sh\nprintf '5\\t1\\t1\\t1\\t1\\t1\\t0\\t0\\t10\\t10\\t91\\tK1ABC\\n'\n"); script.close();
+        QVERIFY(script.setPermissions(QFile::ReadOwner|QFile::WriteOwner|QFile::ExeOwner));
+        TesseractOcr ocr(script.fileName()); QSignalSpy done(&ocr,&TesseractOcr::finished);
+        QVERIFY(ocr.start(QUrl::fromLocalFile(image))); ocr.cancel();
+        QTRY_COMPARE_WITH_TIMEOUT(done.size(),1,5000); QVERIFY(!done.first().first().toBool());
+        QVERIFY(!ocr.busy()); QVERIFY(ocr.snapshotPath().isEmpty()); QVERIFY(ocr.text().isEmpty());
+        QVERIFY(ocr.start(QUrl::fromLocalFile(image)));
+        QTRY_COMPARE_WITH_TIMEOUT(done.size(),2,5000); QVERIFY(done.at(1).first().toBool());
+        QCOMPARE(ocr.text(),QString("K1ABC")); QVERIFY(!ocr.snapshotPath().isEmpty());
     }
     void cancellationKillsRunningEngine()
     {

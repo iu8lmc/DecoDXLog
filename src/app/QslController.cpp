@@ -8,6 +8,8 @@
 #include "core/LogDatabase.h"
 #include "core/Adif.h"
 #include "core/LotwUploadJournal.h"
+#include "core/CrxUploadJournal.h"
+#include "core/HrdLogUploadJournal.h"
 #include <QJsonArray>
 #include <QDateTime>
 #include <QUuid>
@@ -63,11 +65,12 @@ constexpr int kClubLogBatch = 1000;
 
 // QSL state changes do not increment the QSO revision. Include row presence so
 // that a newly inserted, otherwise empty state also invalidates the snapshot.
-std::optional<QVariantList> lotwQslSnapshot(QSqlDatabase db, qint64 id)
+std::optional<QVariantList> serviceQslSnapshot(QSqlDatabase db, qint64 id, const QString& service)
 {
     QSqlQuery q(db);
-    q.prepare(QStringLiteral("SELECT sent, sent_date, rcvd, rcvd_date, remote_id, last_error, via FROM qsl_status WHERE qso_id = ? AND service = 'lotw'"));
+    q.prepare(QStringLiteral("SELECT sent, sent_date, rcvd, rcvd_date, remote_id, last_error, via FROM qsl_status WHERE qso_id = ? AND service = ?"));
     q.addBindValue(id);
+    q.addBindValue(service);
     if (!q.exec()) return std::nullopt;
     QVariantList values;
     if (q.next()) {
@@ -78,6 +81,11 @@ std::optional<QVariantList> lotwQslSnapshot(QSqlDatabase db, qint64 id)
         values.append(false);
     }
     return values;
+}
+
+std::optional<QVariantList> lotwQslSnapshot(QSqlDatabase db, qint64 id)
+{
+    return serviceQslSnapshot(db,id,QStringLiteral("lotw"));
 }
 
 bool isBatchService(const QString& service)
@@ -149,7 +157,19 @@ QslController::QslController(Context context, QObject* parent)
     m_crxLogName = s.value(QStringLiteral("qsl/crxLogName")).toString();
     m_crxSince = QDate::fromString(s.value(QStringLiteral("qsl/crxSince")).toString(), Qt::ISODate);
     m_wavelogStationId = s.value(QStringLiteral("qsl/wavelogStationId")).toString();
+    if (m_ctx.credentials) {
+        reconcileWavelogStationServer();
+        connect(m_ctx.credentials, &CredentialStore::changed, this, [this] { reconcileWavelogStationServer(); });
+    }
     connect(&m_web, &WebQslUploader::wavelogStationsListed, this, [this](const QVariantList& stations, const QString& error) {
+        if (!m_wavelogFetchBusy) return;
+        const bool current=wavelogStationFetchCurrent();
+        m_wavelogFetchBusy=false;
+        if (!current) {
+            m_wavelogStations.clear();
+            m_wavelogStatus=tr("Wavelog: settings changed; request the stations again");
+            emit changed(); return;
+        }
         m_wavelogStations = stations;
         m_wavelogStatus = !error.isEmpty()     ? tr("Wavelog: %1").arg(error)
                         : stations.isEmpty()   ? tr("Wavelog: no station on the site yet")
@@ -190,6 +210,17 @@ QslController::QslController(Context context, QObject* parent)
         s.setValue(QStringLiteral("qsl/auto/lotw"),false); s.sync();
         note(tr("LoTW automatic upload paused: review the previous batch before retrying"),QStringLiteral("warning"));
     }
+    if (CrxUploadJournal(s).pending() && m_auto.value(QStringLiteral("crx"))) {
+        m_auto.insert(QStringLiteral("crx"),false); s.setValue(QStringLiteral("qsl/auto/crx"),false); s.sync();
+        note(tr("CRX: a previous request needs review before another upload"),QStringLiteral("warning"));
+    }
+    if (HrdLogUploadJournal(s).pending() && m_auto.value(QStringLiteral("hrdlog"))) {
+        m_auto.insert(QStringLiteral("hrdlog"),false); s.setValue(QStringLiteral("qsl/auto/hrdlog"),false); s.sync();
+        note(tr("HRDLog: a previous request needs review before another upload"),QStringLiteral("warning"));
+    }
+    if (HrdLogUploadJournal(s,HrdLogUploadJournal::Kind::Wavelog).pending() && m_auto.value(QStringLiteral("wavelog"))) {
+        m_auto.insert(QStringLiteral("wavelog"),false); s.setValue(QStringLiteral("qsl/auto/wavelog"),false); s.sync();
+    }
     m_tqsl.setProgram(m_tqslPath);
 
     connect(&m_tqsl, &TqslUploader::finished, this, &QslController::finishBatch);
@@ -199,16 +230,56 @@ QslController::QslController(Context context, QObject* parent)
             const qint64 id = m_deletingId;
             m_deletingId = 0;
             if (result.retryLater) {
+                if (!result.requiresReconciliation && !clearCrxCheckpoint()) {
+                    QslUploadResult failed; failed.requiresReconciliation=true;
+                    failed.message=tr("CRX: cannot clear the recovery checkpoint; review the request"); finishBatch(failed); return;
+                }
+                if (result.requiresReconciliation && m_auto.value(m_busyService)) setAutoUpload(m_busyService,false);
                 note(tr("%1: stopped, %2").arg(m_busyService, result.message), QStringLiteral("warning"));
                 finishBatch(result);
                 return;
             }
-            // Tolto, o CRX non l'aveva piu': in tutti e due i casi li' non c'e'.
-            if (!result.ok)
-                note(tr("CRX Logbook: deleting QSO %1: %2").arg(id).arg(result.message), QStringLiteral("warning"));
-            if (m_ctx.db->forgetRemote(id, m_busyService))
-                m_uploadChanges.insert(id);
+            // Only confirmed deletion, or an explicit not-found response,
+            // allows discarding the local link to the remote record.
+            static const QRegularExpression qsoAbsent(QStringLiteral("^(?:[^:]*:\\s*)?qso (?:not found|already deleted|not found or already deleted)[.!]?$"),QRegularExpression::CaseInsensitiveOption);
+            const bool absent=result.httpStatus==404 && qsoAbsent.match(result.message.trimmed()).hasMatch();
+            const bool confirmed=result.ok && result.duplicates==0 && result.httpStatus>=200 && result.httpStatus<300;
+            if (!confirmed && !absent) {
+                if (!clearCrxCheckpoint()) {
+                    QslUploadResult failed; failed.requiresReconciliation=true;
+                    failed.message=tr("CRX: cannot clear the recovery checkpoint; review the request"); finishBatch(failed); return;
+                }
+                if (m_auto.value(m_busyService)) setAutoUpload(m_busyService,false);
+                QslUploadResult failed=result;
+                failed.message=tr("CRX: could not confirm deletion of QSO %1. The remote link was kept; check the remote log before retrying. %2").arg(id).arg(result.message);
+                finishBatch(failed);
+                return;
+            }
+            bool forgotten=false;
+            if (!m_crxCheckpointNonce.isEmpty()) {
+                QSqlDatabase db=m_ctx.db->connection();
+                if (db.transaction()) {
+                    forgotten=crxSnapshotCurrent(id) && m_ctx.db->forgetRemote(id,m_busyService);
+                    if (forgotten) forgotten=db.commit();
+                    if (!forgotten) db.rollback();
+                }
+            } else forgotten=m_ctx.db->forgetRemote(id,m_busyService);
+            if (!forgotten) {
+                if (m_auto.value(m_busyService)) setAutoUpload(m_busyService,false);
+                QslUploadResult failed;
+                failed.message=tr("CRX: deletion of QSO %1 was confirmed, but the local status could not be saved. Check the remote log before retrying.").arg(id);
+                finishBatch(failed);
+                return;
+            }
+            m_uploadChanges.insert(id);
+            if (!clearCrxCheckpoint()) {
+                QslUploadResult failed; failed.requiresReconciliation=true;
+                failed.message=tr("CRX: cannot clear the recovery checkpoint; review the request"); finishBatch(failed); return;
+            }
             ++m_removed;
+            if (m_crxCancelAfterRequest) {
+                QslUploadResult stopped; stopped.message=tr("CRX: upload stopped after the current request"); finishBatch(stopped); return;
+            }
             uploadNextWeb();
             return;
         }
@@ -324,14 +395,58 @@ QslController::QslController(Context context, QObject* parent)
             return;
         }
         const qint64 id = m_batch.takeFirst();
-        markSent(id, m_busyService, result);
+        bool saved=false;
+        if (m_busyService == QLatin1String("crx") && !m_crxCheckpointNonce.isEmpty()) {
+            QSqlDatabase db=m_ctx.db->connection();
+            if (db.transaction()) {
+                const int accepted=m_accepted, duplicates=m_duplicates, rejected=m_rejected;
+                const auto changes=m_uploadChanges;
+                saved=crxSnapshotCurrent(id) && markSent(id,m_busyService,result);
+                if (saved) saved=db.commit();
+                if (!saved) { db.rollback(); m_accepted=accepted; m_duplicates=duplicates; m_rejected=rejected; m_uploadChanges=changes; }
+            }
+        } else if ((m_busyService == QLatin1String("hrdlog") || m_busyService == QLatin1String("wavelog")) && !m_hrdLogCheckpointNonce.isEmpty()) {
+            QSqlDatabase db=m_ctx.db->connection();
+            if (db.transaction()) {
+                const int accepted=m_accepted, duplicates=m_duplicates, rejected=m_rejected;
+                const auto changes=m_uploadChanges;
+                saved=hrdLogSnapshotCurrent(id) && markSent(id,m_busyService,result);
+                if (saved) saved=db.commit();
+                if (!saved) { db.rollback(); m_accepted=accepted; m_duplicates=duplicates; m_rejected=rejected; m_uploadChanges=changes; }
+            }
+        } else saved=markSent(id,m_busyService,result);
+        if (!saved) {
+            const QString service=m_busyService;
+            if (m_auto.value(service)) setAutoUpload(service,false);
+            QslUploadResult failed;
+            failed.requiresReconciliation=true;
+            failed.message=tr("%1: could not save the status of QSO %2 locally. Check the remote log before retrying; automatic upload was stopped.").arg(service).arg(id);
+            finishBatch(failed);
+            return;
+        }
+        if (m_busyService == QLatin1String("crx") && !result.requiresReconciliation && !clearCrxCheckpoint()) {
+            QslUploadResult failed; failed.requiresReconciliation=true;
+            failed.message=tr("CRX: cannot clear the recovery checkpoint; review the request"); finishBatch(failed); return;
+        }
+        if ((m_busyService == QLatin1String("hrdlog") || m_busyService == QLatin1String("wavelog")) && !result.requiresReconciliation && !clearHrdLogCheckpoint()) {
+            QslUploadResult failed; failed.requiresReconciliation=true;
+            failed.message=m_busyService==QLatin1String("wavelog") ? tr("Wavelog: cannot clear the recovery checkpoint; review the request") : tr("HRDLog: cannot clear the recovery checkpoint; review the request"); finishBatch(failed); return;
+        }
         if (!result.ok && !result.message.isEmpty())
             note(tr("QSO %1: %2").arg(id).arg(result.message), QStringLiteral("warning"));
         if (result.retryLater) {
+            if ((m_busyService == QLatin1String("crx") || m_busyService == QLatin1String("hrdlog")) && result.requiresReconciliation && m_auto.value(m_busyService))
+                setAutoUpload(m_busyService,false);
             // Rete o servizio giu': si ferma qui, il resto resta in coda per dopo.
             note(tr("%1: stopped, %2").arg(m_busyService, result.message), QStringLiteral("warning"));
             finishBatch(result);
             return;
+        }
+        if (m_busyService == QLatin1String("crx") && m_crxCancelAfterRequest) {
+            QslUploadResult stopped; stopped.message=tr("CRX: upload stopped after the current request"); finishBatch(stopped); return;
+        }
+        if ((m_busyService == QLatin1String("hrdlog") || m_busyService == QLatin1String("wavelog")) && m_hrdLogCancelAfterRequest) {
+            QslUploadResult stopped; stopped.message=m_busyService==QLatin1String("wavelog") ? tr("Wavelog: upload stopped after the current request") : tr("HRDLog: upload stopped after the current request"); finishBatch(stopped); return;
         }
         uploadNextWeb();
     });
@@ -656,7 +771,12 @@ void QslController::resumeClubLogPendingUpload()
         }
         unique.insert(id); ids.append(id);
     }
-    const QByteArray document = m_ctx.db->exportAdif(ids, QCoreApplication::applicationVersion());
+    QString exportError;
+    const QByteArray document = m_ctx.db->exportAdifChecked(ids, false, QCoreApplication::applicationVersion(), &exportError);
+    if (!exportError.isEmpty() || document.isEmpty()) {
+        note(tr("Club Log: cannot review pending QSO data: %1").arg(exportError), QStringLiteral("warning"));
+        return;
+    }
     const QString hash = ClubLogUploadJournal::recordsFingerprint(document, static_cast<int>(ids.size()));
     if (ids.isEmpty() || hash != journal.payloadSha256()) {
         note(tr("Club Log: local QSO data changed; review the pending upload before resuming"), QStringLiteral("warning"));
@@ -749,17 +869,69 @@ void QslController::setWavelogStationId(const QString& id)
     if (id == m_wavelogStationId)
         return;
     m_wavelogStationId = id;
-    QSettings().setValue(QStringLiteral("qsl/wavelogStationId"), id);
+    ++m_wavelogStationGeneration;
+    QSettings stationSettings;
+    stationSettings.setValue(QStringLiteral("qsl/wavelogStationId"), id);
+    stationSettings.setValue(QStringLiteral("qsl/wavelogStationRevision"),QUuid::createUuid().toString(QUuid::WithoutBraces));
+    if (m_ctx.credentials) {
+        const QString account=m_ctx.credentials->account(QStringLiteral("wavelog")).trimmed();
+        const auto hash=account.isEmpty() || id.isEmpty() ? QString() : QString::fromLatin1(QCryptographicHash::hash(account.toUtf8(),QCryptographicHash::Sha256).toHex());
+        stationSettings.setValue(QStringLiteral("qsl/wavelogStationServerHash"),hash);
+    }
+    stationSettings.sync();
     emit changed();
+}
+
+void QslController::reconcileWavelogStationServer()
+{
+    if (!m_ctx.credentials || m_wavelogStationId.isEmpty()) return;
+    const QString account=m_ctx.credentials->account(QStringLiteral("wavelog")).trimmed();
+    const QString current=account.isEmpty() ? QString() : QString::fromLatin1(QCryptographicHash::hash(account.toUtf8(),QCryptographicHash::Sha256).toHex());
+    QSettings settings; const QString recorded=settings.value(QStringLiteral("qsl/wavelogStationServerHash")).toString();
+    if (settings.value(QStringLiteral("qsl/wavelogStationRevision")).toString().isEmpty())
+        settings.setValue(QStringLiteral("qsl/wavelogStationRevision"),QUuid::createUuid().toString(QUuid::WithoutBraces));
+    if (recorded.isEmpty() && !current.isEmpty()) { settings.setValue(QStringLiteral("qsl/wavelogStationServerHash"),current); return; }
+    if (recorded!=current) {
+        m_wavelogStations.clear(); setWavelogStationId({});
+        m_wavelogStatus=tr("Wavelog: server changed; choose the station again"); emit changed();
+    }
+}
+
+bool QslController::wavelogStationFetchCurrent() const
+{
+    const auto* credentials=m_ctx.credentials;
+    QSettings settings; settings.sync();
+    return credentials && credentials->account(QStringLiteral("wavelog"))==m_wavelogFetchAccount
+        && credentials->generation(QStringLiteral("wavelog"))==m_wavelogFetchGeneration
+        && credentials->sharedRevision(QStringLiteral("wavelog"))==m_wavelogFetchRevision
+        && settings.status()==QSettings::NoError
+        && settings.value(QStringLiteral("qsl/wavelogStationId")).toString()==m_wavelogFetchStationId
+        && settings.value(QStringLiteral("qsl/wavelogStationRevision")).toString()==m_wavelogFetchStationRevision
+        && m_wavelogStationGeneration==m_wavelogFetchStationGeneration;
 }
 
 void QslController::fetchWavelogStations()
 {
+    if (m_wavelogFetchBusy) return;
+    if (!m_ctx.credentials) { m_wavelogStatus=tr("Wavelog: address and API key are needed (%1)").arg(tr("add them below")); emit changed(); return; }
+    m_wavelogFetchBusy=true;
+    m_wavelogFetchAccount=m_ctx.credentials ? m_ctx.credentials->account(QStringLiteral("wavelog")) : QString();
+    m_wavelogFetchGeneration=m_ctx.credentials ? m_ctx.credentials->generation(QStringLiteral("wavelog")) : 0;
+    m_wavelogFetchRevision=m_ctx.credentials ? m_ctx.credentials->sharedRevision(QStringLiteral("wavelog")) : QString();
+    m_wavelogFetchStationGeneration=m_wavelogStationGeneration;
+    { QSettings settings; settings.sync();
+      m_wavelogFetchStationId=settings.value(QStringLiteral("qsl/wavelogStationId")).toString();
+      m_wavelogFetchStationRevision=settings.value(QStringLiteral("qsl/wavelogStationRevision")).toString(); }
     m_wavelogStatus = tr("Wavelog: asking for the stations…");
     emit changed();
     const QString server = m_ctx.credentials ? m_ctx.credentials->account(QStringLiteral("wavelog")) : QString();
     readSecret(QStringLiteral("wavelog"), [this, server](const QString& secret, const QString& error) {
+        if (!wavelogStationFetchCurrent()) {
+            m_wavelogFetchBusy=false; m_wavelogStations.clear();
+            m_wavelogStatus=tr("Wavelog: settings changed; request the stations again"); emit changed(); return;
+        }
         if (secret.isEmpty() || server.isEmpty()) {
+            m_wavelogFetchBusy=false;
             m_wavelogStatus = tr("Wavelog: address and API key are needed (%1)")
                                   .arg(error.isEmpty() ? tr("add them below") : error);
             emit changed();
@@ -794,6 +966,24 @@ void QslController::setTqslLocation(const QString& location)
 
 void QslController::setAutoUpload(const QString& service, bool automatic)
 {
+    if (service==QLatin1String("wavelog") && automatic) {
+        QSettings settings; settings.sync();
+        if (settings.status()!=QSettings::NoError || HrdLogUploadJournal(settings,HrdLogUploadJournal::Kind::Wavelog).pending()) {
+            note(tr("Wavelog: a previous request needs review before another upload"),QStringLiteral("warning")); return;
+        }
+    }
+    if (service == QLatin1String("hrdlog") && automatic) {
+        QSettings settings; settings.sync();
+        if (settings.status()!=QSettings::NoError || HrdLogUploadJournal(settings).pending()) {
+            note(tr("HRDLog: a previous request needs review before another upload"),QStringLiteral("warning")); return;
+        }
+    }
+    if (service == QLatin1String("crx") && automatic) {
+        QSettings settings; settings.sync();
+        if (settings.status()!=QSettings::NoError || CrxUploadJournal(settings).pending()) {
+            note(tr("CRX: a previous request needs review before another upload"),QStringLiteral("warning")); return;
+        }
+    }
     if (service == QLatin1String("lotw") && automatic) {
         QSettings settings; LotwUploadJournal journal(settings);
         if (journal.pending() || settings.status()!=QSettings::NoError) {
@@ -914,6 +1104,98 @@ QVariantMap QslController::lotwPendingInfo() const
             {QStringLiteral("contacts"),obj.value(QStringLiteral("contacts")).toArray().toVariantList()},
             {QStringLiteral("count"),obj.value(QStringLiteral("contacts")).toArray().size()}};
 }
+
+QVariantMap QslController::crxPendingInfo() const
+{
+    QSettings settings; CrxUploadJournal journal(settings);
+    if (!journal.pending()) return {};
+    QVariantMap result=journal.info().toVariantMap();
+    result.insert(QStringLiteral("pending"),true);
+    return result;
+}
+
+QVariantMap QslController::hrdLogPendingInfo() const
+{
+    QSettings settings; HrdLogUploadJournal journal(settings);
+    if (!journal.pending()) return {};
+    QVariantMap result=journal.info().toVariantMap();
+    result.insert(QStringLiteral("pending"),true);
+    return result;
+}
+
+QVariantMap QslController::wavelogPendingInfo() const
+{
+    QSettings settings; HrdLogUploadJournal journal(settings,HrdLogUploadJournal::Kind::Wavelog);
+    if (!journal.pending()) return {};
+    QVariantMap result=journal.info().toVariantMap(); result.insert(QStringLiteral("pending"),true); return result;
+}
+
+bool QslController::acknowledgeWavelogPending(const QString& nonce)
+{
+    QSettings settings; HrdLogUploadJournal journal(settings,HrdLogUploadJournal::Kind::Wavelog); const auto entry=journal.info();
+    QLockFile flight(settings.fileName()+QStringLiteral(".wavelog-flight.lock"));
+    if (!flight.tryLock(0) || busy() || !m_ctx.db || !m_ctx.db->isOpen() || !m_ctx.db->fileIdentityMatchesOpen()
+        || entry.value(QStringLiteral("logIdentity")).toString().isEmpty() || entry.value(QStringLiteral("logIdentity")).toString()!=m_ctx.db->identity()
+        || entry.value(QStringLiteral("logPath")).toString()!=m_ctx.db->path()
+        || entry.value(QStringLiteral("fileIdentity")).toString().isEmpty()
+        || entry.value(QStringLiteral("fileIdentity")).toString()!=QString::fromLatin1(m_ctx.db->openFileIdentity().toBase64()) || !journal.clear(nonce)) {
+        note(tr("Wavelog: cannot clear the checkpoint; open its original log and review the remote QSO"),QStringLiteral("warning")); return false;
+    }
+    note(tr("Wavelog: checkpoint cleared after operator review; QSO statuses were not changed"),QStringLiteral("warning")); emit changed(); return true;
+}
+
+bool QslController::acknowledgeHrdLogPending(const QString& nonce)
+{
+    QSettings settings; HrdLogUploadJournal journal(settings); const QJsonObject entry=journal.info();
+    QLockFile flight(settings.fileName()+QStringLiteral(".hrdlog-flight.lock"));
+    if (!flight.tryLock(0) || busy() || !m_ctx.db || !m_ctx.db->isOpen() || !m_ctx.db->fileIdentityMatchesOpen() ||
+        entry.value(QStringLiteral("logIdentity")).toString().isEmpty() || entry.value(QStringLiteral("logIdentity")).toString()!=m_ctx.db->identity() ||
+        entry.value(QStringLiteral("logPath")).toString()!=m_ctx.db->path() ||
+        entry.value(QStringLiteral("fileIdentity")).toString().isEmpty() ||
+        entry.value(QStringLiteral("fileIdentity")).toString()!=QString::fromLatin1(m_ctx.db->openFileIdentity().toBase64()) || !journal.clear(nonce)) {
+        note(tr("HRDLog: cannot clear the checkpoint; open its original log and review the remote QSO"),QStringLiteral("warning"));
+        return false;
+    }
+    note(tr("HRDLog: checkpoint cleared after operator review; QSO statuses were not changed"),QStringLiteral("warning"));
+    emit changed(); return true;
+}
+
+QVariantList QslController::crxRecoveryHistory() const
+{
+    QSettings settings;
+    const QJsonDocument document=QJsonDocument::fromJson(settings.value(QStringLiteral("crxPendingUpload/reviewHistory")).toByteArray());
+    if (!document.isArray()) return {};
+    QVariantList result=document.array().toVariantList();
+    std::reverse(result.begin(),result.end());
+    return result;
+}
+
+bool QslController::acknowledgeCrxPending(const QString& nonce)
+{
+    QSettings settings; CrxUploadJournal journal(settings); const QJsonObject entry=journal.info();
+    QLockFile flight(settings.fileName()+QStringLiteral(".crx-flight.lock"));
+    if (!flight.tryLock(0) || busy() || !m_ctx.db || !m_ctx.db->isOpen() || !m_ctx.db->fileIdentityMatchesOpen() ||
+        entry.value(QStringLiteral("logIdentity")).toString().isEmpty() || entry.value(QStringLiteral("logIdentity")).toString()!=m_ctx.db->identity() ||
+        entry.value(QStringLiteral("logPath")).toString()!=m_ctx.db->path() ||
+        entry.value(QStringLiteral("fileIdentity")).toString().isEmpty() ||
+        entry.value(QStringLiteral("fileIdentity")).toString()!=QString::fromLatin1(m_ctx.db->openFileIdentity().toBase64()) || !journal.clear(nonce)) {
+        note(tr("CRX: cannot clear the checkpoint; open its original log and review the remote QSO"),QStringLiteral("warning"));
+        return false;
+    }
+    note(tr("CRX: checkpoint cleared after operator review; QSO statuses were not changed"),QStringLiteral("warning"));
+    emit changed(); return true;
+}
+
+bool QslController::recoverCrxPendingWithoutOriginal(const QString& nonce)
+{
+    QSettings settings; CrxUploadJournal journal(settings);
+    QLockFile flight(settings.fileName()+QStringLiteral(".crx-flight.lock"));
+    if (busy() || !flight.tryLock(0) || !journal.archiveAfterReview(nonce)) {
+        note(tr("CRX: cannot complete recovery; the request may have changed or still be running"),QStringLiteral("warning")); return false;
+    }
+    note(tr("CRX: operator review recorded; local QSO statuses were not changed"),QStringLiteral("warning"));
+    emit changed(); return true;
+}
 bool QslController::acknowledgeLotwPending(const QString& nonce)
 {
     QSettings settings; LotwUploadJournal journal(settings); const QJsonObject obj=journal.info();
@@ -1030,6 +1312,31 @@ void QslController::startNext()
     m_batchMode = isBatchService(m_busyService);
     emit changed();
 
+    if (m_busyService==QLatin1String("wavelog")) {
+        reconcileWavelogStationServer();
+        QSettings settings; settings.sync();
+        if (settings.status()!=QSettings::NoError || HrdLogUploadJournal(settings,HrdLogUploadJournal::Kind::Wavelog).pending()) {
+            QslUploadResult failed; failed.requiresReconciliation=true;
+            failed.message=tr("Wavelog: a previous request needs review before another upload"); finishBatch(failed); return;
+        }
+    }
+
+    if (m_busyService == QLatin1String("hrdlog")) {
+        QSettings settings; settings.sync();
+        if (settings.status()!=QSettings::NoError || HrdLogUploadJournal(settings).pending()) {
+            QslUploadResult failed; failed.requiresReconciliation=true;
+            failed.message=tr("HRDLog: a previous request needs review before another upload"); finishBatch(failed); return;
+        }
+    }
+
+    if (m_busyService == QLatin1String("crx")) {
+        QSettings settings; settings.sync();
+        if (settings.status()!=QSettings::NoError || CrxUploadJournal(settings).pending()) {
+            QslUploadResult failed; failed.requiresReconciliation=true;
+            failed.message=tr("CRX: a previous request needs review before another upload"); finishBatch(failed); return;
+        }
+    }
+
     if (m_busyService == QLatin1String("lotw")) {
         QSettings settings; LotwUploadJournal journal(settings);
         if (journal.pending() || settings.status()!=QSettings::NoError) {
@@ -1055,17 +1362,22 @@ void QslController::startNext()
         if (!snapshotDb.transaction()) {
             QslUploadResult failed; failed.message=tr("LoTW: cannot prepare the batch"); finishBatch(failed); return;
         }
-        const QByteArray adif=m_ctx.db->exportAdif(m_batch,QCoreApplication::applicationVersion());
-        const AdifDocument document=adif::parse(adif);
+        AdifDocument document;
+        document.header.set(QStringLiteral("ADIF_VER"),QStringLiteral("3.1.5"));
+        document.header.set(QStringLiteral("PROGRAMID"),QStringLiteral("DecoDXLog"));
+        document.header.set(QStringLiteral("PROGRAMVERSION"),QCoreApplication::applicationVersion());
+        document.header.set(QStringLiteral("CREATED_TIMESTAMP"),QDateTime::currentDateTimeUtc().toString(QStringLiteral("yyyyMMdd HHmmss")));
         QJsonArray contacts; QHash<qint64,QPair<QString,int>> versions; QHash<qint64,QVariantList> qslSnapshots;
-        bool snapshotOk=!adif.isEmpty() && !m_batch.isEmpty() && document.records.size()==m_batch.size();
+        bool snapshotOk=!m_batch.isEmpty(); QString snapshotError;
         for (qsizetype i=0; snapshotOk && i<m_batch.size(); ++i) {
             const qint64 id=m_batch.at(i); const auto meta=m_ctx.db->meta(id);
             if (!meta || meta->deleted || meta->uuid.isEmpty()) { snapshotOk=false; break; }
+            QString reason; const auto checked=m_ctx.db->recordChecked(id,&reason);
+            if (!checked) { snapshotOk=false; snapshotError=tr("QSO %1: %2").arg(id).arg(reason); break; }
             const auto qsl=lotwQslSnapshot(snapshotDb,id);
             if (!qsl) { snapshotOk=false; break; }
             qslSnapshots.insert(id,*qsl);
-            const auto& record=document.records.at(i);
+            document.records.append(*checked); const auto& record=document.records.last();
             versions.insert(id,qMakePair(meta->uuid,meta->revision));
             contacts.append(QJsonObject{{QStringLiteral("id"),QString::number(id)},{QStringLiteral("uuid"),meta->uuid},{QStringLiteral("revision"),meta->revision},
                 {QStringLiteral("call"),record.value(QStringLiteral("CALL"))},{QStringLiteral("date"),record.value(QStringLiteral("QSO_DATE"))},
@@ -1073,8 +1385,9 @@ void QslController::startNext()
                 {QStringLiteral("mode"),record.value(QStringLiteral("MODE"))},{QStringLiteral("submode"),record.value(QStringLiteral("SUBMODE"))}});
         }
         if (!snapshotOk || contacts.isEmpty()) {
-            snapshotDb.rollback(); QslUploadResult failed; failed.message=tr("LoTW: cannot prepare the batch"); finishBatch(failed); return;
+            snapshotDb.rollback(); QslUploadResult failed; failed.message=snapshotError.isEmpty()?tr("LoTW: cannot prepare the batch"):tr("LoTW: cannot prepare the batch: %1").arg(snapshotError); finishBatch(failed); return;
         }
+        const QByteArray adif=adif::writeDocument(document);
         if (!snapshotDb.commit()) {
             snapshotDb.rollback(); QslUploadResult failed; failed.message=tr("LoTW: cannot prepare the batch"); finishBatch(failed); return;
         }
@@ -1150,13 +1463,22 @@ void QslController::startNext()
             auth.password = secret;
             auth.callsign = call;
             auth.apiKey = m_clubLogApiKey;
-            const QByteArray document = m_ctx.db->exportAdif(m_batch, QCoreApplication::applicationVersion());
+            QString exportError;
+            const QByteArray document = m_ctx.db->exportAdifChecked(m_batch, false, QCoreApplication::applicationVersion(), &exportError);
+            if (!exportError.isEmpty() || document.isEmpty()) {
+                QslUploadResult failed; failed.message=tr("Club Log: cannot prepare batch: %1").arg(exportError);
+                finishBatch(failed); return;
+            }
             if (secret.startsWith(QStringLiteral("cl_"))) {
                 QSettings settings;
                 ClubLogUploadJournal journal(settings);
                 QStringList ids;
                 for (qint64 id : std::as_const(m_batch)) ids.append(QString::number(id));
                 const QString hash = ClubLogUploadJournal::recordsFingerprint(document, static_cast<int>(ids.size()));
+                if (hash.isEmpty()) {
+                    QslUploadResult failed; failed.message=tr("Club Log: invalid or conflicting ADIF; review the QSO before sending.");
+                    finishBatch(failed); return;
+                }
                 if (!journal.begin(m_ctx.db->path(), call, ids, hash)) {
                     QslUploadResult failed;
                     failed.requiresReconciliation = true;
@@ -1211,7 +1533,21 @@ void QslController::startNext()
                              : m_busyService == QLatin1String("hrdlog")  ? QStringLiteral("hrdlog")
                              : m_busyService == QLatin1String("wavelog") ? QStringLiteral("wavelog")
                                                                          : QStringLiteral("eqsl");
-    m_account = m_ctx.credentials ? m_ctx.credentials->account(credential) : QString();
+    m_wavelogSecretBound=false;
+    if (credential == QLatin1String("wavelog") && m_ctx.credentials) {
+        const QString path=CredentialStore::wavelogWriteLockPath();
+        if (!path.isEmpty()) QDir().mkpath(QFileInfo(path).absolutePath());
+        QLockFile lock(path);
+        if (path.isEmpty() || !lock.tryLock(0)) {
+            QslUploadResult failed; failed.message=tr("Wavelog: credentials are being changed; try again");
+            finishBatch(failed); return;
+        }
+        m_wavelogSecretAccount=m_ctx.credentials->account(credential);
+        m_wavelogSecretRevision=m_ctx.credentials->sharedRevision(credential);
+        m_wavelogSecretGeneration=m_ctx.credentials->generation(credential);
+        m_wavelogSecretBound=true;
+        m_account=m_wavelogSecretAccount;
+    } else m_account = m_ctx.credentials ? m_ctx.credentials->account(credential) : QString();
     readSecret(credential, [this](const QString& secret, const QString& error) {
         if (secret.isEmpty()) {
             QslUploadResult failed;
@@ -1223,6 +1559,135 @@ void QslController::startNext()
         note(tr("%1: sending %n QSO…", nullptr, static_cast<int>(m_batch.size())).arg(m_busyService), QStringLiteral("info"));
         uploadNextWeb();
     });
+}
+
+bool QslController::beginCrxCheckpoint(qint64 id, const QString& operation, qint64 remoteId, qint64 remoteLogId)
+{
+    if (!m_ctx.db || !m_ctx.db->isOpen() || !m_ctx.db->fileIdentityMatchesOpen()) return false;
+    QSqlDatabase snapshotDb=m_ctx.db->connection(); if (!snapshotDb.transaction()) return false;
+    QString error; const auto record=m_ctx.db->recordChecked(id,&error);
+    const auto meta=m_ctx.db->meta(id); const auto status=serviceQslSnapshot(snapshotDb,id,QStringLiteral("crx"));
+    if (!record || !meta || !status) { snapshotDb.rollback(); return false; }
+    if (operation==QLatin1String("upload") && qsl::crxRemoteQso(status->value(5).toString(),m_crxLogId)!=remoteId) { snapshotDb.rollback(); return false; }
+    m_crxQsoUuid=meta->uuid; m_crxQsoRevision=meta->revision; m_crxQsoDeleted=meta->deleted; m_crxQslSnapshot=*status;
+    m_crxLogIdentity=m_ctx.db->identity(); m_crxLogPath=m_ctx.db->path(); m_crxFileIdentity=m_ctx.db->openFileIdentity(); m_crxOpenGeneration=m_ctx.db->openGeneration();
+    if (!snapshotDb.commit()) { snapshotDb.rollback(); return false; }
+    QSettings settings;
+    if (settings.fileName().isEmpty() || !QDir().mkpath(QFileInfo(settings.fileName()).absolutePath())) return false;
+    m_crxFlightLock=std::make_unique<QLockFile>(settings.fileName()+QStringLiteral(".crx-flight.lock"));
+    if (!m_crxFlightLock->tryLock(0)) { m_crxFlightLock.reset(); return false; }
+    const QString nonce=QUuid::createUuid().toString(QUuid::WithoutBraces);
+    const QJsonObject entry{{QStringLiteral("nonce"),nonce},{QStringLiteral("operation"),operation},
+        {QStringLiteral("logIdentity"),m_ctx.db->identity()},{QStringLiteral("logPath"),m_ctx.db->path()},
+        {QStringLiteral("fileIdentity"),QString::fromLatin1(m_crxFileIdentity.toBase64())},
+        {QStringLiteral("qsoId"),QString::number(id)},{QStringLiteral("call"),record->value(QStringLiteral("CALL"))},
+        {QStringLiteral("uuid"),m_crxQsoUuid},{QStringLiteral("revision"),m_crxQsoRevision},
+        {QStringLiteral("date"),record->value(QStringLiteral("QSO_DATE"))},{QStringLiteral("time"),record->value(QStringLiteral("TIME_ON"))},
+        {QStringLiteral("band"),record->value(QStringLiteral("BAND"))},{QStringLiteral("remoteLogId"),QString::number(remoteLogId)},
+        {QStringLiteral("remoteQsoId"),QString::number(remoteId)}};
+    CrxUploadJournal journal(settings);
+    if (!journal.begin(entry)) { m_crxFlightLock.reset(); return false; }
+    m_crxCheckpointNonce=nonce; emit changed(); return true;
+}
+
+bool QslController::beginHrdLogCheckpoint(qint64 id, bool wavelog)
+{
+    m_checkpointIsWavelog=wavelog;
+    m_wavelogBindingMismatch=false;
+    if (!m_ctx.db || !m_ctx.db->isOpen() || !m_ctx.db->fileIdentityMatchesOpen()) return false;
+    QSqlDatabase db=m_ctx.db->connection(); if (!db.transaction()) return false;
+    QString error; const auto record=m_ctx.db->recordChecked(id,&error);
+    const auto meta=m_ctx.db->meta(id); const auto status=serviceQslSnapshot(db,id,wavelog ? QStringLiteral("wavelog") : QStringLiteral("hrdlog"));
+    if (!record || !meta || !status) { db.rollback(); return false; }
+    m_hrdLogQsoUuid=meta->uuid; m_hrdLogQsoRevision=meta->revision; m_hrdLogQsoDeleted=meta->deleted; m_hrdLogQslSnapshot=*status;
+    m_hrdLogIdentity=m_ctx.db->identity(); m_hrdLogPath=m_ctx.db->path(); m_hrdLogFileIdentity=m_ctx.db->openFileIdentity(); m_hrdLogOpenGeneration=m_ctx.db->openGeneration();
+    if (!db.commit()) { db.rollback(); return false; }
+    QSettings settings;
+    if (settings.fileName().isEmpty() || !QDir().mkpath(QFileInfo(settings.fileName()).absolutePath())) return false;
+    m_hrdLogFlightLock=std::make_unique<QLockFile>(settings.fileName()+(wavelog ? QStringLiteral(".wavelog-flight.lock") : QStringLiteral(".hrdlog-flight.lock")));
+    if (!m_hrdLogFlightLock->tryLock(0)) { m_hrdLogFlightLock.reset(); return false; }
+    const QString nonce=QUuid::createUuid().toString(QUuid::WithoutBraces);
+    HrdLogUploadJournal::Entry entry{nonce,m_hrdLogIdentity,m_hrdLogPath,QString::fromLatin1(m_hrdLogFileIdentity.toBase64()),m_hrdLogQsoUuid,record->value(QStringLiteral("CALL")),id,m_hrdLogQsoRevision};
+    entry.date=record->value(QStringLiteral("QSO_DATE")); entry.time=record->value(QStringLiteral("TIME_ON")); entry.band=record->value(QStringLiteral("BAND"));
+    std::unique_ptr<QLockFile> credentialLock;
+    if (wavelog) {
+        if (m_ctx.credentials) {
+            const QString path=CredentialStore::wavelogWriteLockPath();
+            credentialLock=path.isEmpty() ? nullptr : std::make_unique<QLockFile>(path);
+            if (!credentialLock || !credentialLock->tryLock(0)) { m_hrdLogFlightLock.reset(); return false; }
+            QSettings binding; binding.sync();
+            const QString account=m_ctx.credentials->account(QStringLiteral("wavelog")).trimmed();
+            const QString hash=QString::fromLatin1(QCryptographicHash::hash(account.toUtf8(),QCryptographicHash::Sha256).toHex());
+            if (binding.status()!=QSettings::NoError || account.isEmpty() || m_account.trimmed()!=account || m_wavelogStationId.isEmpty()
+                || binding.value(QStringLiteral("qsl/wavelogStationId")).toString()!=m_wavelogStationId
+                || binding.value(QStringLiteral("qsl/wavelogStationServerHash")).toString()!=hash
+                || binding.value(QStringLiteral("qsl/wavelogStationRevision")).toString().isEmpty()) {
+                m_wavelogBindingMismatch=binding.status()==QSettings::NoError
+                    && !HrdLogUploadJournal(binding,HrdLogUploadJournal::Kind::Wavelog).pending();
+                m_hrdLogFlightLock.reset(); return false;
+            }
+            m_wavelogStationSharedRevision=binding.value(QStringLiteral("qsl/wavelogStationRevision")).toString();
+            if (m_wavelogSecretBound && (!m_ctx.credentials->hasSecret(QStringLiteral("wavelog")) || m_ctx.credentials->account(QStringLiteral("wavelog"))!=m_wavelogSecretAccount
+                || m_ctx.credentials->generation(QStringLiteral("wavelog"))!=m_wavelogSecretGeneration
+                || m_ctx.credentials->sharedRevision(QStringLiteral("wavelog"))!=m_wavelogSecretRevision)) {
+                m_hrdLogFlightLock.reset(); return false;
+            }
+        }
+        m_wavelogStationSnapshot=m_wavelogStationId; m_wavelogServerSnapshot=m_account;
+        m_wavelogCredentialAccountSnapshot=m_ctx.credentials ? m_ctx.credentials->account(QStringLiteral("wavelog")) : QString();
+        m_wavelogStationSnapshotGeneration=m_wavelogStationGeneration;
+        m_wavelogCredentialGeneration=m_ctx.credentials ? m_ctx.credentials->generation(QStringLiteral("wavelog")) : 0;
+        m_wavelogCredentialSharedRevision=m_ctx.credentials ? m_ctx.credentials->sharedRevision(QStringLiteral("wavelog")) : QString();
+        const QUrl target=qsl::wavelogApiUrl(m_account,QStringLiteral("qso"));
+        entry.stationId=m_wavelogStationId; entry.targetLabel=target.host();
+        if (target.port()>0) entry.targetLabel+=QStringLiteral(":%1").arg(target.port());
+        entry.targetHash=QString::fromLatin1(QCryptographicHash::hash(m_account.trimmed().toUtf8(),QCryptographicHash::Sha256).toHex());
+    }
+    if (!HrdLogUploadJournal(settings,wavelog ? HrdLogUploadJournal::Kind::Wavelog : HrdLogUploadJournal::Kind::HrdLog).begin(entry)) { m_hrdLogFlightLock.reset(); return false; }
+    m_hrdLogCheckpointNonce=nonce; emit changed(); return true;
+}
+
+bool QslController::hrdLogSnapshotCurrent(qint64 id) const
+{
+    if (!m_ctx.db || !m_ctx.db->isOpen() || !m_ctx.db->fileIdentityMatchesOpen() || m_ctx.db->identity()!=m_hrdLogIdentity ||
+        m_ctx.db->path()!=m_hrdLogPath || m_ctx.db->openFileIdentity()!=m_hrdLogFileIdentity || m_ctx.db->openGeneration()!=m_hrdLogOpenGeneration) return false;
+    if (m_checkpointIsWavelog && (m_wavelogStationId!=m_wavelogStationSnapshot || m_wavelogStationGeneration!=m_wavelogStationSnapshotGeneration || m_account!=m_wavelogServerSnapshot
+        || (m_ctx.credentials && (m_ctx.credentials->account(QStringLiteral("wavelog"))!=m_wavelogCredentialAccountSnapshot
+                                  || m_ctx.credentials->generation(QStringLiteral("wavelog"))!=m_wavelogCredentialGeneration
+                                  || m_ctx.credentials->sharedRevision(QStringLiteral("wavelog"))!=m_wavelogCredentialSharedRevision)))) return false;
+    if (m_checkpointIsWavelog && m_ctx.credentials) {
+        QSettings settings; settings.sync();
+        const QString expectedHash=QString::fromLatin1(QCryptographicHash::hash(m_wavelogServerSnapshot.trimmed().toUtf8(),QCryptographicHash::Sha256).toHex());
+        if (settings.status()!=QSettings::NoError || settings.value(QStringLiteral("qsl/wavelogStationId")).toString()!=m_wavelogStationSnapshot
+            || settings.value(QStringLiteral("qsl/wavelogStationServerHash")).toString()!=expectedHash
+            || settings.value(QStringLiteral("qsl/wavelogStationRevision")).toString()!=m_wavelogStationSharedRevision) return false;
+    }
+    const auto meta=m_ctx.db->meta(id); const auto status=serviceQslSnapshot(m_ctx.db->connection(),id,m_checkpointIsWavelog ? QStringLiteral("wavelog") : QStringLiteral("hrdlog"));
+    return meta && status && meta->uuid==m_hrdLogQsoUuid && meta->revision==m_hrdLogQsoRevision && meta->deleted==m_hrdLogQsoDeleted && *status==m_hrdLogQslSnapshot;
+}
+
+bool QslController::clearHrdLogCheckpoint()
+{
+    if (m_hrdLogCheckpointNonce.isEmpty()) return true;
+    QSettings settings; const bool ok=HrdLogUploadJournal(settings,m_checkpointIsWavelog ? HrdLogUploadJournal::Kind::Wavelog : HrdLogUploadJournal::Kind::HrdLog).clear(m_hrdLogCheckpointNonce);
+    m_hrdLogCheckpointNonce.clear(); m_hrdLogFlightLock.reset(); emit changed(); return ok;
+}
+
+bool QslController::crxSnapshotCurrent(qint64 id) const
+{
+    if (!m_ctx.db || !m_ctx.db->isOpen() || !m_ctx.db->fileIdentityMatchesOpen() || m_ctx.db->identity()!=m_crxLogIdentity ||
+        m_ctx.db->path()!=m_crxLogPath || m_ctx.db->openFileIdentity()!=m_crxFileIdentity || m_ctx.db->openGeneration()!=m_crxOpenGeneration) return false;
+    const auto meta=m_ctx.db->meta(id); const auto status=serviceQslSnapshot(m_ctx.db->connection(),id,QStringLiteral("crx"));
+    return meta && status && meta->uuid==m_crxQsoUuid && meta->revision==m_crxQsoRevision && meta->deleted==m_crxQsoDeleted && *status==m_crxQslSnapshot;
+}
+
+bool QslController::clearCrxCheckpoint()
+{
+    if (m_crxCheckpointNonce.isEmpty()) return true;
+    QSettings settings; CrxUploadJournal journal(settings);
+    const bool ok=journal.clear(m_crxCheckpointNonce);
+    m_crxCheckpointNonce.clear(); m_crxFlightLock.reset(); emit changed();
+    return ok;
 }
 
 void QslController::uploadNextWeb()
@@ -1237,6 +1702,11 @@ void QslController::uploadNextWeb()
             uploadNextWeb();
             return;
         }
+        const qint64 originalLogId=key.contains(QLatin1Char(':')) ? key.section(QLatin1Char(':'),0,0).toLongLong() : 0;
+        if (!beginCrxCheckpoint(id,QStringLiteral("delete"),remote,originalLogId)) {
+            QslUploadResult failed; failed.requiresReconciliation=true;
+            failed.message=tr("CRX: cannot create the recovery checkpoint; no request was sent"); finishBatch(failed); return;
+        }
         m_deletingId = id;
         m_web.deleteCrx(m_secret, remote);
         return;
@@ -1247,10 +1717,13 @@ void QslController::uploadNextWeb()
         finishBatch(done);
         return;
     }
-    const auto record = m_ctx.db->record(m_batch.first());
+    QString recordError;
+    const qint64 currentId=m_batch.first();
+    const auto record = m_ctx.db->recordChecked(currentId,&recordError);
     if (!record) {
-        m_batch.removeFirst();
-        uploadNextWeb();
+        QslUploadResult failed;
+        failed.message=tr("%1: cannot prepare QSO %2: %3").arg(m_busyService).arg(currentId).arg(recordError);
+        finishBatch(failed);
         return;
     }
     if (m_busyService == QLatin1String("crx")) {
@@ -1263,7 +1736,18 @@ void QslController::uploadNextWeb()
             if (existing.service == QLatin1String("crx"))
                 remote = qsl::crxRemoteQso(existing.remoteId, m_crxLogId);
         }
-        m_web.uploadCrx(m_secret, qsl::crxQsoData(*record, m_crxLogId, remote, m_batch.first()));
+        if (!beginCrxCheckpoint(currentId,QStringLiteral("upload"),remote,m_crxLogId)) {
+            QslUploadResult failed; failed.requiresReconciliation=true;
+            failed.message=tr("CRX: cannot create the recovery checkpoint; no request was sent"); finishBatch(failed); return;
+        }
+        const auto current=m_ctx.db->recordChecked(currentId,&recordError);
+        if (!current || !crxSnapshotCurrent(currentId)) {
+            const bool cleared=clearCrxCheckpoint(); QslUploadResult failed; failed.requiresReconciliation=!cleared;
+            failed.message=cleared ? tr("CRX: QSO changed while preparing the request; try again")
+                                   : tr("CRX: cannot clear the recovery checkpoint; review the request");
+            finishBatch(failed); return;
+        }
+        m_web.uploadCrx(m_secret, qsl::crxQsoData(*current, m_crxLogId, remote, currentId));
         return;
     }
     if (m_busyService == QLatin1String("qrz") || m_busyService == QLatin1String("eqsl")) {
@@ -1295,14 +1779,34 @@ void QslController::uploadNextWeb()
             return;
         }
     }
+    if (m_busyService == QLatin1String("hrdlog") || m_busyService == QLatin1String("wavelog")) {
+        const bool wavelog=m_busyService==QLatin1String("wavelog");
+        if (!beginHrdLogCheckpoint(currentId,wavelog)) {
+            QslUploadResult failed;
+            if (wavelog && m_wavelogBindingMismatch) {
+                if (m_auto.value(QStringLiteral("wavelog"))) setAutoUpload(QStringLiteral("wavelog"),false);
+                failed.message=tr("Wavelog: server or station changed; choose the station again. No request was sent.");
+            } else {
+                failed.requiresReconciliation=true;
+                failed.message=wavelog ? tr("Wavelog: cannot create the recovery checkpoint; no request was sent") : tr("HRDLog: cannot create the recovery checkpoint; no request was sent");
+            }
+            finishBatch(failed); return;
+        }
+        const auto current=m_ctx.db->recordChecked(currentId,&recordError);
+        if (!current || !hrdLogSnapshotCurrent(currentId)) {
+            const bool cleared=clearHrdLogCheckpoint(); QslUploadResult failed; failed.requiresReconciliation=!cleared;
+            failed.message=wavelog ? (cleared ? tr("Wavelog: QSO changed while preparing the request; try again") : tr("Wavelog: cannot clear the recovery checkpoint; review the request"))
+                                   : (cleared ? tr("HRDLog: QSO changed while preparing the request; try again") : tr("HRDLog: cannot clear the recovery checkpoint; review the request"));
+            finishBatch(failed); return;
+        }
+        if (wavelog) m_web.uploadWavelog(m_account,m_secret,m_wavelogStationId,adif::writeRecord(*current));
+        else m_web.uploadHrdLog(m_account.isEmpty() && m_ctx.stationCallsign ? m_ctx.stationCallsign() : m_account,
+                                m_secret,adif::writeRecord(*current));
+        return;
+    }
     const QString adif = adif::writeRecord(*record);
     if (m_busyService == QLatin1String("qrz"))
         m_web.uploadQrz(m_secret, adif);
-    else if (m_busyService == QLatin1String("wavelog"))
-        m_web.uploadWavelog(m_account, m_secret, m_wavelogStationId, adif);
-    else if (m_busyService == QLatin1String("hrdlog"))
-        m_web.uploadHrdLog(m_account.isEmpty() && m_ctx.stationCallsign ? m_ctx.stationCallsign() : m_account,
-                           m_secret, adif);
     else
         m_web.uploadEqsl(m_account, m_secret, adif);
 }
@@ -1314,11 +1818,13 @@ bool QslController::clubLogCheckpointMatches() const
     ClubLogUploadJournal journal(settings);
     QStringList ids;
     for (qint64 id : m_batch) ids.append(QString::number(id));
+    QString exportError;
+    const QByteArray document=m_ctx.db->exportAdifChecked(m_batch,false,QCoreApplication::applicationVersion(),&exportError);
+    if (!exportError.isEmpty() || document.isEmpty()) return false;
     return (journal.phase() == QLatin1String("queued") || journal.phase() == QLatin1String("submitting")) && journal.nonce() == m_clubLogJournalNonce
         && journal.logIdentity() == m_ctx.db->path() && journal.station() == m_clubLogRestCall
         && journal.localIds() == ids && !ids.isEmpty()
-        && journal.payloadSha256() == ClubLogUploadJournal::recordsFingerprint(
-            m_ctx.db->exportAdif(m_batch, QCoreApplication::applicationVersion()), int(ids.size()));
+        && journal.payloadSha256() == ClubLogUploadJournal::recordsFingerprint(document, int(ids.size()));
 }
 
 void QslController::reconcileClubLogPresence(const QslUploadResult& pending)
@@ -1374,16 +1880,31 @@ void QslController::reconcileClubLogPresence(const QslUploadResult& pending)
                 if (!identities.isEmpty() && identities.size() + remaining.size() == m_batch.size() && !remaining.isEmpty()) {
                     QStringList remainingIds;
                     for (qint64 id : remaining) remainingIds.append(QString::number(id));
-                    const QString hash = ClubLogUploadJournal::recordsFingerprint(
-                        m_ctx.db->exportAdif(remaining, QCoreApplication::applicationVersion()), int(remaining.size()));
+                    QString exportError;
+                    const QByteArray remainingDocument=m_ctx.db->exportAdifChecked(remaining,false,QCoreApplication::applicationVersion(),&exportError);
+                    if (!exportError.isEmpty() || remainingDocument.isEmpty()) {
+                        QslUploadResult unresolved=pending; unresolved.ok=false; unresolved.requiresReconciliation=true;
+                        unresolved.message=tr("Club Log: cannot review remaining QSO data: %1").arg(exportError); finishBatch(unresolved); return;
+                    }
+                    const QString hash = ClubLogUploadJournal::recordsFingerprint(remainingDocument, int(remaining.size()));
                     QSettings settings;
                     ClubLogUploadJournal journal(settings);
+                    const QString reviewedFingerprint=journal.payloadSha256();
                     const int oldDuplicates = m_duplicates;
-                    const bool saved = journal.reconcilePartial(m_clubLogJournalNonce, remainingIds, hash, [this, &identities] {
+                    const bool saved = journal.reconcilePartial(m_clubLogJournalNonce, remainingIds, hash, [this, &identities, reviewedFingerprint] {
                         QSqlDatabase db = m_ctx.db->connection();
                         if (!db.transaction()) return false;
                         bool ok = true;
+                        AdifDocument reviewed;
+                        for (qint64 id : std::as_const(m_batch)) {
+                            QString reason; const auto record=m_ctx.db->recordChecked(id,&reason);
+                            if (!record) { ok=false; break; }
+                            reviewed.records.append(*record);
+                        }
+                        if (ok && ClubLogUploadJournal::recordsFingerprint(adif::writeDocument(reviewed),int(m_batch.size()))!=reviewedFingerprint)
+                            ok=false;
                         for (auto it = identities.cbegin(); it != identities.cend(); ++it) {
+                            if (!ok) break;
                             QList<QslState> current;
                             if (!m_ctx.db->readQslStatus(it.key(),&current)) { ok=false; break; }
                             for (const QslState& state : std::as_const(current)) {
@@ -1424,11 +1945,21 @@ bool QslController::reconcileClubLogBatch(const QHash<qint64, QString>& identiti
     const int oldAccepted = m_accepted, oldDuplicates = m_duplicates, oldRejected = m_rejected;
     QSettings settings;
     ClubLogUploadJournal journal(settings);
-    const bool saved = journal.reconcileAndClear(m_clubLogJournalNonce, [this, &matched, &identities] {
+    const QString reviewedFingerprint=journal.payloadSha256();
+    const bool saved = journal.reconcileAndClear(m_clubLogJournalNonce, [this, &matched, &identities, reviewedFingerprint] {
         QSqlDatabase db = m_ctx.db->connection();
         if (!db.transaction()) return false;
         bool committed = true;
+        AdifDocument reviewed;
         for (qint64 id : std::as_const(m_batch)) {
+            QString reason; const auto record=m_ctx.db->recordChecked(id,&reason);
+            if (!record) { committed=false; break; }
+            reviewed.records.append(*record);
+        }
+        if (committed && ClubLogUploadJournal::recordsFingerprint(adif::writeDocument(reviewed),int(m_batch.size()))!=reviewedFingerprint)
+            committed=false;
+        for (qint64 id : std::as_const(m_batch)) {
+            if (!committed) break;
             QList<QslState> current;
             if (!m_ctx.db->readQslStatus(id,&current)) { committed=false; break; }
             for (const QslState& state : std::as_const(current)) {
@@ -1540,8 +2071,19 @@ bool QslController::saveBatchStates(const QString& service, const QslUploadResul
 
 void QslController::finishBatch(const QslUploadResult& result)
 {
+    m_wavelogSecretBound=false;
     countsDirty();
     const QString service = m_busyService;
+    if (service == QLatin1String("hrdlog") || service == QLatin1String("wavelog")) {
+        if ((result.requiresReconciliation || !m_hrdLogCheckpointNonce.isEmpty()) && m_auto.value(service)) setAutoUpload(service,false);
+        m_hrdLogCheckpointNonce.clear(); m_hrdLogFlightLock.reset(); m_hrdLogCancelAfterRequest=false;
+    }
+    if (service == QLatin1String("crx")) {
+        if ((result.requiresReconciliation || !m_crxCheckpointNonce.isEmpty()) && m_auto.value(service)) setAutoUpload(service,false);
+        m_crxCheckpointNonce.clear(); m_crxFlightLock.reset(); m_crxCancelAfterRequest=false;
+    }
+    if (service==QLatin1String("wavelog") && result.requiresReconciliation && m_auto.value(service))
+        setAutoUpload(service,false);
     bool clubLogStatePersisted = true;
     bool batchStateSaved = true;
     if (service == QLatin1String("clublog") && !result.ok && m_auto.value(service)
@@ -1562,9 +2104,35 @@ void QslController::finishBatch(const QslUploadResult& result)
             if (m_clubLogRestJournalThisRun) {
                 QSettings settings;
                 ClubLogUploadJournal journal(settings);
+                const QString reviewedFingerprint=journal.payloadSha256();
+                const QString reviewedPath=journal.logIdentity();
+                const QStringList reviewedIds=journal.localIds();
                 clubLogStatePersisted = journal.reconcileAndClear(m_clubLogJournalNonce,
-                    [this, &service, &result] { return markSent(m_batch.first(), service, result); });
+                    [this, &service, &result, reviewedFingerprint, reviewedPath, reviewedIds] {
+                        if (!m_ctx.db || !m_ctx.db->isOpen() || !m_ctx.db->fileIdentityMatchesOpen() ||
+                            m_ctx.db->path()!=reviewedPath || m_batch.size()!=1 ||
+                            reviewedIds!=QStringList{QString::number(m_batch.first())}) return false;
+                        QSqlDatabase db=m_ctx.db->connection();
+                        if (!db.transaction()) return false;
+                        const int accepted=m_accepted, duplicates=m_duplicates, rejected=m_rejected;
+                        const auto previousChanges=m_uploadChanges;
+                        QString error; const auto record=m_ctx.db->recordChecked(m_batch.first(),&error);
+                        AdifDocument reviewed; if (record) reviewed.records.append(*record);
+                        bool ok=record && ClubLogUploadJournal::recordsFingerprint(adif::writeDocument(reviewed),1)==reviewedFingerprint;
+                        QList<QslState> current;
+                        if (ok) ok=m_ctx.db->readQslStatus(m_batch.first(),&current);
+                        for (const auto& state : std::as_const(current)) {
+                            if (state.service==QLatin1String("clublog") && !state.remoteId.isEmpty() &&
+                                !result.remoteId.isEmpty() && state.remoteId!=result.remoteId) { ok=false; break; }
+                        }
+                        if (ok) ok=markSent(m_batch.first(),service,result);
+                        if (ok) ok=db.commit();
+                        if (!ok) { db.rollback(); m_accepted=accepted; m_duplicates=duplicates;
+                                   m_rejected=rejected; m_uploadChanges=previousChanges; }
+                        return ok;
+                    });
                 if (clubLogStatePersisted) m_clubLogRestJournalThisRun = false;
+                else batchStateSaved = false;
             } else {
                 clubLogStatePersisted = markSent(m_batch.first(), service, result);
                 batchStateSaved = clubLogStatePersisted;
@@ -1661,6 +2229,20 @@ void QslController::finishBatch(const QslUploadResult& result)
 
 void QslController::cancel()
 {
+    if ((m_busyService == QLatin1String("hrdlog") || m_busyService == QLatin1String("wavelog")) && !m_hrdLogCheckpointNonce.isEmpty()) {
+        m_automaticUploads.clear(); m_autoDelay.stop(); m_autoServices.clear();
+        m_hrdLogCancelAfterRequest=true;
+        if (m_auto.value(m_busyService)) setAutoUpload(m_busyService,false);
+        note(m_busyService==QLatin1String("wavelog") ? tr("Wavelog request is still in progress; wait for its result before reviewing the checkpoint") : tr("HRDLog request is still in progress; wait for its result before reviewing the checkpoint"),QStringLiteral("warning"));
+        return;
+    }
+    if (m_busyService == QLatin1String("crx") && !m_crxCheckpointNonce.isEmpty()) {
+        m_automaticUploads.clear(); m_autoDelay.stop(); m_autoServices.clear();
+        m_crxCancelAfterRequest=true;
+        if (m_auto.value(QStringLiteral("crx"))) setAutoUpload(QStringLiteral("crx"),false);
+        note(tr("CRX request is still in progress; wait for its result before reviewing the checkpoint"),QStringLiteral("warning"));
+        return;
+    }
     if (m_busyService == QLatin1String("lotw") && m_tqsl.busy()) {
         // Keep the batch and temporary file until TQSL exits: it may already
         // have submitted data, and finishBatch must report the uncertain result.

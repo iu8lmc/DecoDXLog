@@ -13,6 +13,7 @@ TestCase {
     QtObject {
         id: fakeDecolog
         property var incoming: []
+        function visibleNotificationPosition(x,y,w,h,fx,fy) { return {x:x,y:y} }
         property var newQsoVisibleFields: []
         property var newQsoCustomFields: []
         property var submitted: null
@@ -71,6 +72,48 @@ TestCase {
     }
     Component { id: panelComponent; NewQsoPanel { width: 580; height: 700 } }
     Component { id: dialogComponent; NewQsoDialog {} }
+
+    function test_incomingBalloonDoesNotMoveFormAndExpires() {
+        fakeDecolog.incoming=[]
+        const panel=createTemporaryObject(panelComponent,testCase)
+        const call=findChild(panel,"manualCallsignField")
+        const balloon=panel.incomingBalloonItem
+        const popup=panel.incomingBalloonWindow
+        verify(call); verify(balloon); verify(!popup.visible)
+        const initialY=call.mapToItem(panel,0,0).y
+        const item={call:"K1AAA",grid:"FN42",status:"logged",message:"LoggedADIF",freq:"14.074",mode:"FT8",rstSent:"-10",rstRcvd:"-09",time:"12:00"}
+        fakeDecolog.incoming=[item]; tryCompare(popup,"visible",true)
+        compare(call.mapToItem(panel,0,0).y,initialY)
+        fuzzyCompare(balloon.color.a,0.88,0.01)
+        mouseClick(balloon,balloon.width/2,balloon.height/2); compare(fakeDecolog.lookupCall,"K1AAA")
+        const oldX=panel.incomingBalloonPosition.screenX
+        const oldY=panel.incomingBalloonPosition.screenY
+        const oldHas=panel.incomingBalloonPosition.hasScreenPosition
+        const startX=popup.x, startY=popup.y
+        mouseDrag(balloon,balloon.width/2,balloon.height/2,60,55)
+        verify(popup.x > startX); verify(popup.y > startY)
+        wait(600)
+        panel.incomingBalloonPosition.sync()
+        const savedX=panel.incomingBalloonPosition.screenX, savedY=panel.incomingBalloonPosition.screenY
+        wait(100)
+        const restored=createTemporaryObject(panelComponent,testCase)
+        tryCompare(restored.incomingBalloonPosition,"screenX",savedX)
+        compare(restored.incomingBalloonPosition.screenY,savedY)
+        panel.incomingBalloonPosition.screenX=oldX
+        panel.incomingBalloonPosition.screenY=oldY
+        panel.incomingBalloonPosition.hasScreenPosition=oldHas
+        panel.incomingBalloonPosition.sync()
+        wait(2600)
+        const second=Object.assign({},item,{call:"K2BBB",status:"duplicate"})
+        fakeDecolog.incoming=[second,item]; tryCompare(popup,"visible",true)
+        compare(panel.balloonIncoming.call,"K2BBB")
+        wait(2600); verify(popup.visible)
+        wait(2450); tryCompare(popup,"visible",false,1500)
+        compare(call.mapToItem(panel,0,0).y,initialY)
+        const reopened=createTemporaryObject(panelComponent,testCase)
+        verify(!reopened.incomingBalloonWindow.visible)
+        fakeDecolog.incoming=[]
+    }
 
     function test_zDxccOverrideAB() {
         const panel = createTemporaryObject(panelComponent, testCase)
@@ -451,6 +494,11 @@ TestCase {
             compare(call.text, "HD4W", "Enter should preserve the draft")
             const button = findChild(form, "manualLogButton")
             verify(button !== null && button.enabled)
+            if (data.full) {
+                const scroll=findChild(form,"manualQsoScroll")
+                scroll.contentItem.contentY=Math.max(0,scroll.contentHeight-scroll.availableHeight)
+                wait(50)
+            }
             mouseClick(button)
             compare(decolog.submissions, 1)
         }
@@ -505,6 +553,19 @@ TestCase {
         form.submit(true); verify(!decolog.submitted.tracker_snapshot_utc)
     }
 
+    function test_trackerHorizonOnlyAppliesToOriginalSatellite() {
+        const form=createTemporaryObject(dialogComponent,testCase); verify(form !== null)
+        form.initialSatellite="FO-29"; form.initialTxMHz="145.998596"; form.initialRxMHz="435.004184"
+        form.initialTrackerElevation=-5; form.initialTrackerReceivedAt="2026-11-24T10:00:00.000Z"; form.open()
+        verify(form.trackerBelowHorizonForProbe); verify(form.trackerSnapshotMatches)
+        findChild(form,"manualSatellite").text="AO-91"
+        verify(!form.trackerBelowHorizonForProbe); verify(!form.trackerSnapshotMatches)
+        findChild(form,"manualSatellite").text="FO-29"
+        verify(form.trackerBelowHorizonForProbe); verify(form.trackerSnapshotMatches)
+        findChild(form,"manualTxFrequency").text="145.999000"
+        verify(form.trackerBelowHorizonForProbe); verify(!form.trackerSnapshotMatches)
+    }
+
     function test_derivedCustomFieldIsReadOnlyAndNotSubmittedAsInput() {
         decolog.newQsoCustomFields=[{name:"APP_A",label:"A",type:"number"},{name:"APP_B",label:"B",type:"number",formula:"{APP_A} * 2"}]
         const panel=createTemporaryObject(panelComponent,testCase); verify(panel !== null)
@@ -512,6 +573,93 @@ TestCase {
         verify(input !== null && derived !== null); compare(input.readOnly,false); compare(derived.readOnly,true)
         input.text="12"; const values=panel.customAdifValues(); compare(values.APP_A,"12"); verify(values.APP_B === undefined)
         decolog.newQsoCustomFields=[]
+    }
+
+    function test_fullManualCustomFieldsAreSubmittedAndCleared() {
+        decolog.newQsoCustomFields=[{name:"APP_A",label:"A",type:"number"},{name:"APP_B",label:"B",type:"number",formula:"{APP_A} * 2"}]
+        const form=createTemporaryObject(dialogComponent,testCase); verify(form !== null); form.open()
+        tryVerify(function() { return form.customFieldAt(0) !== null && form.customFieldAt(1) !== null })
+        const input=form.customFieldAt(0), derived=form.customFieldAt(1)
+        verify(input !== null && derived !== null); verify(findChild(derived,"manualCustomValue_APP_B").readOnly)
+        findChild(form,"manualCallsignField").text="K1ABC"; input.fieldValue="12"; form.submit(true)
+        compare(decolog.submitted.custom_fields.APP_A,"12"); verify(decolog.submitted.custom_fields.APP_B === undefined)
+        compare(input.fieldValue,"")
+        input.fieldValue="23"; form.clearAll(); compare(input.fieldValue,"")
+        decolog.newQsoCustomFields=[]
+    }
+
+    function test_historicalCustomFieldsRemainScrollable() {
+        const definitions=[]
+        for (let i=0;i<12;i++) definitions.push({name:"APP_FIELD_"+i,label:"Field "+i,type:"text"})
+        decolog.newQsoCustomFields=definitions
+        const form=createTemporaryObject(dialogComponent,testCase,{historicalMode:true}); verify(form !== null)
+        form.height=400; form.open()
+        tryVerify(function() { return form.customFieldAt(11) !== null })
+        const scroll=findChild(form,"manualQsoScroll"); verify(scroll !== null)
+        tryVerify(function() { return scroll.contentHeight > scroll.availableHeight })
+        scroll.contentItem.contentY=scroll.contentHeight-scroll.availableHeight
+        verify(scroll.contentItem.contentY > 0)
+        form.customFieldAt(11).fieldValue="historical"
+        findChild(form,"manualCallsignField").text="K1ABC"
+        findChild(form,"manualDateUtc").text="2026-01-01"
+        findChild(form,"manualTimeUtc").text="12:00"
+        form.submit(true)
+        compare(decolog.submitted.custom_fields.APP_FIELD_11,"historical")
+        verify(decolog.submitted.historical_entry)
+        form.close(); decolog.newQsoCustomFields=[]
+    }
+    function test_customDefinitionChangesKeepDraftValues() {
+        decolog.newQsoCustomFields=[{name:"APP_A",label:"A",type:"number"}]
+        const form=createTemporaryObject(dialogComponent,testCase); verify(form !== null); form.open()
+        tryVerify(function() { return form.customFieldAt(0) !== null })
+        form.customFieldAt(0).fieldValue="12"; verify(!form.customDefinitionsChanged)
+        decolog.newQsoCustomFields=[{name:"APP_A",label:"A",type:"number",formula:"1 + 1"}]
+        verify(form.customDefinitionsChanged); compare(form.customFieldAt(0).fieldValue,"12")
+        findChild(form,"manualCallsignField").text="K1ABC"
+        verify(!form.refreshCustomDefinitions()); compare(form.customFieldAt(0).fieldValue,"12")
+        decolog.newQsoCustomFields=[{name:"APP_A",label:"Updated",type:"number"},{name:"APP_B",label:"B",type:"text"}]
+        verify(form.refreshCustomDefinitions()); tryCompare(form,"customRefreshPending",false)
+        compare(form.customFieldAt(0).fieldValue,"12"); verify(!form.customDefinitionsChanged)
+        form.submit(true); compare(decolog.submitted.custom_fields.APP_A,"12")
+        compare(decolog.submitted.custom_definitions_snapshot[0].label,"Updated")
+        form.close(); decolog.newQsoCustomFields=[]
+    }
+    function test_compactDefinitionRefreshPreservesDraft() {
+        decolog.newQsoCustomFields=[{name:"APP_A",label:"A",type:"number"}]
+        const panel=createTemporaryObject(panelComponent,testCase); verify(panel !== null)
+        const input=findChild(panel,"customValue_APP_A"); verify(input !== null)
+        findChild(panel,"manualCallsignField").text="K1ABC"; input.text="12"
+        decolog.newQsoCustomFields=[{name:"APP_A",label:"A",type:"number",formula:"1+1"}]
+        verify(panel.customDefinitionsChanged); compare(input.text,"12"); verify(!panel.refreshCustomDefinitions())
+        compare(input.text,"12")
+        decolog.newQsoCustomFields=[{name:"APP_A",label:"Updated",type:"number"}]
+        verify(panel.refreshCustomDefinitions()); tryCompare(panel,"customRefreshPending",false)
+        const updated=findChild(panel,"customValue_APP_A"); verify(updated !== null); compare(updated.text,"12")
+        panel.submit(); compare(decolog.submitted.custom_fields.APP_A,"12")
+        compare(decolog.submitted.custom_definitions_snapshot[0].label,"Updated")
+        decolog.newQsoCustomFields=[]
+    }
+
+    function test_compactKeepsDefinitionsAfterEntryBegins() {
+        decolog.newQsoCustomFields = [{name:"APP_A",label:"Original",type:"text"}]
+        decolog.newQsoVisibleFields = ["NAME"]
+        const panel = createTemporaryObject(panelComponent, testCase)
+        compare(panel.customFields[0].label, "Original")
+        decolog.newQsoCustomFields = [{name:"APP_A",label:"Before entry",type:"text"}]
+        compare(panel.customFields[0].label, "Before entry")
+        const name = findChild(panel, "compactManualName")
+        verify(name !== null)
+        name.forceActiveFocus(); keyClick(Qt.Key_A)
+        compare(name.text, "a")
+        verify(panel.manualEntryStarted)
+        decolog.newQsoCustomFields = [{name:"APP_A",label:"Changed during entry",type:"text"}]
+        compare(panel.customFields[0].label, "Before entry")
+        verify(panel.customDefinitionsChanged)
+        panel.clearForm()
+        compare(panel.customFields[0].label, "Changed during entry")
+        verify(!panel.customDefinitionsChanged)
+        decolog.newQsoCustomFields = []
+        decolog.newQsoVisibleFields = []
     }
 
     function test_selectedFtModeSurvivesUsbCarrier() {

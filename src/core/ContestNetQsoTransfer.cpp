@@ -20,8 +20,10 @@ bool number(const QJsonValue& v, int min, int max, int* out) {
     *out=int(n); return true;
 }
 bool validPayload(const QByteArray& data,const QByteArray& digest) {
+    if (!data.isValidUtf8()) return false;
     const auto doc=adif::parse(data);
-    return doc.records.size()==1 && ContestNetInventory::fingerprint(doc.records.first())==digest;
+    return !doc.invalidFieldLength && !doc.unterminatedTag && !doc.conflictingRecordFields &&
+        doc.records.size()==1 && ContestNetInventory::fingerprint(doc.records.first())==digest;
 }
 // Local-only guard. Attachment blobs are read in bounded SQL slices.
 // Run within a transaction so metadata and slices share one snapshot.
@@ -155,7 +157,7 @@ ApplyResult applyMissing(LogDatabase& db,const QString& expectedLogIdentity,cons
     const auto incoming=receiver.row();
     if (incoming.deleted) { result.error=QStringLiteral("Deleted QSO require conflict review"); return result; }
     const auto doc=adif::parse(incoming.adifPayload);
-    if (doc.records.size()!=1 || ContestNetInventory::fingerprint(doc.records.first())!=incoming.contentHash) {
+    if (!validPayload(incoming.adifPayload,incoming.contentHash)) {
         result.error=QStringLiteral("Invalid transferred ADIF"); return result;
     }
     auto connection=db.connection(); QSqlQuery q(connection);
@@ -247,7 +249,7 @@ ApplyResult applyReviewed(LogDatabase& db,const QString& expected,const Receiver
         if (!db.softDeleteQso(review.id)) return fail(QStringLiteral("Cannot delete QSO"));
     } else {
         const auto parsed=adif::parse(incoming.adifPayload);
-        if (parsed.records.size()!=1 || ContestNetInventory::fingerprint(parsed.records.first())!=incoming.contentHash) return fail(QStringLiteral("Invalid transferred ADIF"));
+        if (!validPayload(incoming.adifPayload,incoming.contentHash)) return fail(QStringLiteral("Invalid transferred ADIF"));
         const auto update=db.updateQso(review.id,parsed.records.first(),-1,QStringLiteral("contestnet review"));
         if (update.status!=InsertResult::Status::Inserted) return fail(update.message.isEmpty()?QStringLiteral("Cannot update QSO"):update.message);
         const auto saved=db.recordChecked(review.id,&error);

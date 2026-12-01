@@ -43,6 +43,206 @@ class TestQsoModel : public QObject {
     Q_OBJECT
 
 private slots:
+    void discardFieldValuesWhenLogReopened()
+    {
+        QTemporaryDir dir;
+        QVERIFY(dir.isValid());
+        const QString path = dir.filePath("log.sqlite");
+        LogDatabase db;
+        QVERIFY(db.open(path));
+        QVERIFY(db.insertQso({{"CALL","K1AAA"},{"QSO_DATE","20260101"},{"TIME_ON","1200"},
+                              {"BAND","20m"},{"MODE","CW"},{"APP_MY_ANTENNA","Dipole"}}, "test").id > 0);
+        QsoTableModel model(&db);
+        QSignalSpy ready(&model, &QsoTableModel::fieldValuesReady);
+        QSignalSpy unavailable(&model, &QsoTableModel::fieldValuesUnavailable);
+        model.requestFieldValues("custom:APP_MY_ANTENNA");
+        db.close();
+        QVERIFY(db.open(path));
+        QTRY_COMPARE_WITH_TIMEOUT(unavailable.size(), 1, 5000);
+        QCOMPARE(ready.size(), 0);
+        model.requestFieldValues("custom:APP_MY_ANTENNA");
+        QTRY_COMPARE_WITH_TIMEOUT(ready.size(), 1, 5000);
+        QCOMPARE(ready.first().at(1).toList().first().toMap().value("value").toString(), QString("Dipole"));
+        ready.clear();
+        model.requestFieldValues("custom:APP_MY_ANTENNA");
+        model.requestFieldValues("cqz");
+        QTRY_COMPARE_WITH_TIMEOUT(ready.size(), 1, 5000);
+        QCOMPARE(ready.first().at(0).toString(), QString("cqz"));
+    }
+
+    void fieldValueQueryErrorsAreNotEmptyResults()
+    {
+        QTemporaryDir dir;
+        QVERIFY(dir.isValid());
+        LogDatabase db;
+        QVERIFY(db.open(dir.filePath("log.sqlite")));
+        QVERIFY(db.insertQso({{"CALL","K1AAA"},{"QSO_DATE","20260101"},{"TIME_ON","1200"},
+                              {"BAND","20m"},{"MODE","CW"}}, "test").id > 0);
+        QsoTableModel model(&db);
+        QSqlQuery query(db.connection());
+        QVERIFY(query.exec("DROP TABLE qsl_status"));
+        QSignalSpy ready(&model, &QsoTableModel::fieldValuesReady);
+        QSignalSpy unavailable(&model, &QsoTableModel::fieldValuesUnavailable);
+        model.requestFieldValues("custom:LOTW_QSL_RCVD");
+        QTRY_COMPARE_WITH_TIMEOUT(unavailable.size(), 1, 5000);
+        QCOMPARE(ready.size(), 0);
+        QVERIFY(query.exec("CREATE TABLE qsl_status(qso_id INTEGER,service TEXT,sent TEXT,rcvd TEXT,sent_date TEXT,rcvd_date TEXT,via TEXT)"));
+        model.requestFieldValues("custom:LOTW_QSL_RCVD");
+        QTRY_COMPARE_WITH_TIMEOUT(ready.size(), 1, 5000);
+        QVERIFY(ready.first().at(1).toList().isEmpty());
+    }
+
+    void filtersCustomAdifValues()
+    {
+        LogDatabase db;
+        QVERIFY(db.open(":memory:"));
+        QVERIFY(db.insertQso({{"CALL","K1AAA"},{"QSO_DATE","20260101"},{"TIME_ON","1200"},
+                              {"BAND","20m"},{"MODE","CW"},{"APP_MY_ANTENNA","Dipole"}}, "test").id > 0);
+        QVERIFY(db.insertQso({{"CALL","K1BBB"},{"QSO_DATE","20260101"},{"TIME_ON","1201"},
+                              {"BAND","20m"},{"MODE","CW"},{"APP_MY_ANTENNA","Yagi"}}, "test").id > 0);
+        QVERIFY(db.insertQso({{"CALL","K1CCC"},{"QSO_DATE","20260101"},{"TIME_ON","1202"},
+                              {"BAND","20m"},{"MODE","CW"}}, "test").id > 0);
+        QVERIFY(db.insertQso({{"CALL","K1DDD"},{"QSO_DATE","20260101"},{"TIME_ON","1203"},
+                              {"BAND","20m"},{"MODE","CW"}}, "test").id > 0);
+        QSqlQuery malformed(db.connection());
+        QVERIFY(malformed.exec("UPDATE qso SET adif_extra='{bad' WHERE call='K1CCC'"));
+        QVERIFY(malformed.exec("UPDATE qso SET adif_extra='{\"APP_MY_ANTENNA\":42}' WHERE call='K1DDD'"));
+        QsoTableModel model(&db);
+        QCOMPARE(model.fieldValues("custom:APP_MY_ANTENNA").size(), 2);
+        model.setFieldFilter("custom:APP_MY_ANTENNA", "Dipole");
+        QCOMPARE(model.count(), 1);
+        QCOMPARE(model.callAt(0), QString("K1AAA"));
+        const auto saved = model.filterState();
+        model.clearFilters();
+        QCOMPARE(model.count(), 4);
+        model.applyFilterState(saved);
+        QCOMPARE(model.count(), 1);
+        model.setFieldFilter("custom:APP_MY_ANTENNA' OR 1=1 --", "x");
+        QCOMPARE(model.count(), 1);
+        QCOMPARE(db.qsoCount(), qint64(4));
+    }
+
+    void filtersCustomFieldStoredInQsoColumn()
+    {
+        LogDatabase db;
+        QVERIFY(db.open(":memory:"));
+        QVERIFY(db.insertQso({{"CALL","K1AAA"},{"QSO_DATE","20260101"},{"TIME_ON","1200"},
+                              {"BAND","20m"},{"MODE","CW"},{"DXCC","291"}}, "test").id > 0);
+        QVERIFY(db.insertQso({{"CALL","JA1BBB"},{"QSO_DATE","20260101"},{"TIME_ON","1201"},
+                              {"BAND","20m"},{"MODE","CW"},{"DXCC","339"}}, "test").id > 0);
+        QVERIFY(db.insertQso({{"CALL","K1CCC"},{"QSO_DATE","20260101"},{"TIME_ON","1202"},
+                              {"BAND","20m"},{"MODE","CW"},{"DXCC","unknown"}}, "test").id > 0);
+        QsoTableModel model(&db);
+        QCOMPARE(model.fieldValues("custom:DXCC").size(), 3);
+        model.setFieldFilter("custom:DXCC", "291");
+        QCOMPARE(model.count(), 1);
+        QCOMPARE(model.callAt(0), QString("K1AAA"));
+        model.setFieldFilter("custom:DXCC", "unknown");
+        QCOMPARE(model.count(), 1);
+        QCOMPARE(model.callAt(0), QString("K1CCC"));
+        QSqlQuery malformed(db.connection());
+        QVERIFY(malformed.exec("UPDATE qso SET adif_extra='{\"DXCC\":42}' WHERE call='K1AAA'"));
+        QVERIFY(db.record(1)->value("DXCC").isEmpty());
+        QsoTableModel fresh(&db);
+        fresh.setFieldFilter("custom:DXCC", "291");
+        QCOMPARE(fresh.count(), 0);
+    }
+
+    void filtersCustomDateAndTimeUsingUtcAndExtraPrecedence()
+    {
+        LogDatabase db; QVERIFY(db.open(":memory:"));
+        const auto first=db.insertQso({{"CALL","K1AAA"},{"QSO_DATE","20260101"},{"TIME_ON","1200"},{"BAND","20m"},{"MODE","CW"}},"fixture");
+        const auto second=db.insertQso({{"CALL","K1BBB"},{"QSO_DATE","20260102"},{"TIME_ON","1300"},{"BAND","20m"},{"MODE","CW"}},"fixture");
+        const auto broken=db.insertQso({{"CALL","K1CCC"},{"QSO_DATE","20260103"},{"TIME_ON","1400"},{"BAND","20m"},{"MODE","CW"}},"fixture");
+        QVERIFY(first.id>0 && second.id>0 && broken.id>0); QSqlQuery q(db.connection());
+        QVERIFY(q.exec(QStringLiteral("UPDATE qso SET qso_datetime_on='2026-03-05T00:30:45+02:00',qso_datetime_off='2026-03-05T01:15:30+02:00' WHERE id=%1").arg(first.id)));
+        QVERIFY(q.exec(QStringLiteral("UPDATE qso SET qso_datetime_off='2026-03-05T01:15:30Z',adif_extra=json_object('TIME_OFF','EXPLICIT') WHERE id=%1").arg(second.id)));
+        QVERIFY(q.exec(QStringLiteral("UPDATE qso SET qso_datetime_on='2026-02-30T14:00:00Z' WHERE id=%1").arg(broken.id)));
+        QCOMPARE(db.record(first.id)->value("QSO_DATE"),QString("20260304")); QCOMPARE(db.record(first.id)->value("TIME_ON"),QString("223045"));
+        QCOMPARE(db.record(first.id)->value("TIME_OFF"),QString("231530")); QCOMPARE(db.record(second.id)->value("TIME_OFF"),QString("EXPLICIT"));
+        QVERIFY(db.record(broken.id)->value("QSO_DATE").isEmpty());
+        QsoTableModel model(&db);
+        model.setFieldFilter("custom:QSO_DATE","20260304"); QCOMPARE(model.count(),1); QCOMPARE(model.callAt(0),QString("K1AAA"));
+        model.setFieldFilter("custom:QSO_DATE",""); model.setFieldFilter("custom:TIME_ON","223045"); QCOMPARE(model.count(),1); QCOMPARE(model.callAt(0),QString("K1AAA"));
+        model.setFieldFilter("custom:TIME_ON",""); model.setFieldFilter("custom:TIME_OFF","EXPLICIT"); QCOMPARE(model.count(),1); QCOMPARE(model.callAt(0),QString("K1BBB"));
+        model.setFieldFilter("custom:TIME_OFF",""); model.setFieldFilter("custom:QSO_DATE","20260230"); QCOMPARE(model.count(),0);
+    }
+
+    void customDateTimeFiltersMatchAdifReader()
+    {
+        const QStringList timestamps = {
+            "2026-03-05T00:30:45+02:00", "2026-03-04T23:45:59-05:00",
+            "2026-01-01T23:59:59.9999Z", "2026-01-01T12:34:56.123Z",
+            "2024-02-29T00:00:00Z", "2026-02-29T00:00:00Z",
+            "2026-02-30T14:00:00Z", "2026-01-01T24:00:00Z",
+            "2026-01-01T12:34:00", "2026-01-01T12:34Z", "invalid"
+        };
+        for (const QString &timestamp : timestamps) {
+            LogDatabase db; QVERIFY(db.open(":memory:"));
+            const auto inserted = db.insertQso({{"CALL","K1AAA"},{"QSO_DATE","20260101"},{"TIME_ON","1200"},{"BAND","20m"},{"MODE","CW"}}, "fixture");
+            QVERIFY(inserted.id > 0);
+            QSqlQuery q(db.connection());
+            q.prepare("UPDATE qso SET qso_datetime_on=?, qso_datetime_off=? WHERE id=?");
+            q.addBindValue(timestamp); q.addBindValue(timestamp); q.addBindValue(inserted.id);
+            QVERIFY(q.exec());
+            const auto record = db.record(inserted.id); QVERIFY(record);
+            QsoTableModel model(&db);
+            for (const QString &field : {QStringLiteral("QSO_DATE"), QStringLiteral("TIME_ON"), QStringLiteral("QSO_DATE_OFF"), QStringLiteral("TIME_OFF")}) {
+                const QString expected = record->value(field);
+                const auto values = model.fieldValues("custom:" + field);
+                const QString actual = values.isEmpty() ? QString() : values.first().toMap().value("value").toString();
+                QVERIFY2(actual == expected, qPrintable(timestamp + " " + field + ": expected " + expected + ", got " + actual));
+            }
+        }
+    }
+
+    void filtersCustomQslFieldUsingCurrentStatus()
+    {
+        LogDatabase db;
+        QVERIFY(db.open(":memory:"));
+        const auto first = db.insertQso({{"CALL","K1AAA"},{"QSO_DATE","20260101"},{"TIME_ON","1200"},
+                                         {"BAND","20m"},{"MODE","CW"},{"LOTW_QSL_RCVD","N"}}, "test");
+        const auto second = db.insertQso({{"CALL","K1BBB"},{"QSO_DATE","20260101"},{"TIME_ON","1201"},
+                                          {"BAND","20m"},{"MODE","CW"},{"LOTW_QSL_RCVD","N"}}, "test");
+        QVERIFY(first.id > 0 && second.id > 0);
+        QslState status; status.service = "lotw"; status.rcvd = "Y"; status.rcvdDate = "20260103";
+        QVERIFY(db.setQslState(first.id, status));
+        QCOMPARE(db.record(first.id)->value("LOTW_QSL_RCVD"), QString("Y"));
+        QsoTableModel model(&db);
+        QCOMPARE(model.fieldValues("custom:LOTW_QSL_RCVD").size(), 2);
+        model.setFieldFilter("custom:LOTW_QSL_RCVD", "Y");
+        QCOMPARE(model.count(), 1);
+        QCOMPARE(model.callAt(0), QString("K1AAA"));
+        model.setFieldFilter("custom:LOTW_QSL_RCVD", "N");
+        QCOMPARE(model.count(), 1);
+        QCOMPARE(model.callAt(0), QString("K1BBB"));
+        model.setFieldFilter("custom:LOTW_QSL_RCVD", "");
+        model.setFieldFilter("custom:LOTW_QSLRDATE", "20260103");
+        QCOMPARE(model.count(), 1);
+        QCOMPARE(model.callAt(0), QString("K1AAA"));
+        const QList<QPair<QString, QString>> services{{"lotw", "LOTW_QSL_RCVD"}, {"eqsl", "EQSL_QSL_RCVD"},
+            {"qrz", "QRZCOM_QSO_DOWNLOAD_STATUS"}, {"card", "QSL_RCVD"},
+            {"clublog", "CLUBLOG_QSO_UPLOAD_STATUS"}, {"hrdlog", "HRDLOG_QSO_UPLOAD_STATUS"}};
+        for (const auto& service : services) {
+            QslState current;
+            current.service = service.first;
+            current.sent = "Y";
+            current.rcvd = "Y";
+            current.via = service.first == QLatin1String("card") ? "D" : "";
+            QVERIFY(db.setQslState(first.id, current));
+            const auto saved = db.record(first.id);
+            QVERIFY(saved);
+            QCOMPARE(saved->value(service.second), QString("Y"));
+            QsoTableModel fresh(&db);
+            fresh.setFieldFilter("custom:" + service.second, "Y");
+            QCOMPARE(fresh.count(), 1);
+            QCOMPARE(fresh.callAt(0), QString("K1AAA"));
+        }
+        QsoTableModel paper(&db);
+        paper.setFieldFilter("custom:QSL_SENT_VIA", "D");
+        QCOMPARE(paper.count(), 1);
+        QCOMPARE(paper.callAt(0), QString("K1AAA"));
+    }
     void hrdlogPendingFilterFindsUnsentContacts()
     {
         LogDatabase db; QVERIFY(db.open(":memory:"));
@@ -741,6 +941,93 @@ private slots:
 
     // Gli stessi filtri su piu' log insieme, in sola lettura: le righe dei due
     // log mescolate per data, e quanti per log.
+    void searchCustomFieldAcrossLogs()
+    {
+        QTemporaryDir dir;
+        QVERIFY(dir.isValid());
+        const QString first = dir.filePath("first.sqlite"), second = dir.filePath("second.sqlite");
+        {
+            LogDatabase db; QVERIFY(db.open(first));
+            QVERIFY(db.insertQso({{"CALL","K1AAA"},{"QSO_DATE","20260101"},{"TIME_ON","1200"},
+                                  {"BAND","20m"},{"MODE","CW"},{"APP_MY_ANTENNA","Dipole"}}, "fixture").id > 0);
+            QVERIFY(db.insertQso({{"CALL","K1BBB"},{"QSO_DATE","20260101"},{"TIME_ON","1201"},
+                                  {"BAND","20m"},{"MODE","CW"},{"APP_MY_ANTENNA","dipole"}}, "fixture").id > 0);
+        }
+        {
+            LogDatabase db; QVERIFY(db.open(second));
+            QVERIFY(db.insertQso({{"CALL","K1CCC"},{"QSO_DATE","20260102"},{"TIME_ON","1200"},
+                                  {"BAND","20m"},{"MODE","CW"},{"APP_MY_ANTENNA","Dipole"}}, "fixture").id > 0);
+            QVERIFY(db.insertQso({{"CALL","K1DDD"},{"QSO_DATE","20260102"},{"TIME_ON","1201"},
+                                  {"BAND","20m"},{"MODE","CW"}}, "fixture").id > 0);
+            QSqlQuery malformed(db.connection());
+            QVERIFY(malformed.exec("UPDATE qso SET adif_extra='{bad' WHERE call='K1DDD'"));
+        }
+        LogDatabase db; QVERIFY(db.open(first));
+        QsoTableModel model(&db);
+        model.setFieldFilter("custom:APP_MY_ANTENNA", "Dipole");
+        QVariantList rows, perLog;
+        model.searchLogsNow({QVariantMap{{"name","First"},{"path",first}},
+                             QVariantMap{{"name","Second"},{"path",second}}}, &rows, &perLog);
+        QCOMPARE(rows.size(), 2);
+        QCOMPARE(rows.at(0).toMap().value("call").toString(), QString("K1CCC"));
+        QCOMPARE(rows.at(1).toMap().value("call").toString(), QString("K1AAA"));
+        QCOMPARE(perLog.size(), 2);
+        for (const auto& entry : perLog) {
+            QVERIFY(entry.toMap().value("error").toString().isEmpty());
+            QCOMPARE(entry.toMap().value("count").toInt(), 1);
+        }
+        QCOMPARE(db.qsoCount(), qint64(2));
+    }
+
+    void searchAcrossLogsLimitIsAccurate()
+    {
+        QTemporaryDir dir;
+        LogDatabase db;
+        const QString path = dir.filePath("log.sqlite");
+        QVERIFY(db.open(path));
+        QVERIFY(db.connection().transaction());
+        for (int i = 0; i < QsoTableModel::kSearchLimit; ++i)
+            QVERIFY(db.insertQso({{"CALL", QStringLiteral("K1%1").arg(i)}, {"QSO_DATE", "20260901"},
+                                  {"TIME_ON", "1200"}, {"BAND", "20m"}, {"MODE", "CW"}}, "test").id > 0);
+        QVERIFY(db.connection().commit());
+        QsoTableModel model(&db);
+        const QVariantList logs{QVariantMap{{"name", "Log"}, {"path", path}}};
+        QVariantList rows, perLog;
+        model.searchLogsNow(logs, &rows, &perLog);
+        QCOMPARE(rows.size(), QsoTableModel::kSearchLimit);
+        QVERIFY(!perLog.at(0).toMap().value("truncated").toBool());
+        QVERIFY(db.insertQso({{"CALL", "K1EXTRA"}, {"QSO_DATE", "20260902"}, {"TIME_ON", "1200"},
+                              {"BAND", "20m"}, {"MODE", "CW"}}, "test").id > 0);
+        rows.clear(); perLog.clear();
+        model.searchLogsNow(logs, &rows, &perLog);
+        QCOMPARE(rows.size(), QsoTableModel::kSearchLimit);
+        QVERIFY(perLog.at(0).toMap().value("truncated").toBool());
+        QCOMPARE(rows.first().toMap().value("call").toString(), QString("K1EXTRA"));
+    }
+
+    void searchAcrossLogsLatestRequest()
+    {
+        QTemporaryDir dir;
+        LogDatabase db;
+        const QString path = dir.filePath("log.sqlite");
+        QVERIFY(db.open(path));
+        db.insertQso({{"CALL", "K1AAA"}, {"QSO_DATE", "20260901"}, {"TIME_ON", "1200"}, {"BAND", "20m"}, {"MODE", "CW"}, {"DXCC", "291"}}, "import");
+        db.insertQso({{"CALL", "JA1AAA"}, {"QSO_DATE", "20260901"}, {"TIME_ON", "1200"}, {"BAND", "20m"}, {"MODE", "CW"}, {"DXCC", "339"}}, "import");
+        QsoTableModel model(&db);
+        QSignalSpy spy(&model, &QsoTableModel::logsSearched);
+        const QVariantList logs{QVariantMap{{"name", "Log"}, {"path", path}}};
+        model.setDxccFilter(291);
+        model.searchLogs(logs);
+        model.setDxccFilter(339);
+        model.searchLogs(logs);
+        QTRY_VERIFY_WITH_TIMEOUT(!spy.isEmpty(), 10000);
+        QTest::qWait(300);
+        QCOMPARE(spy.size(), 1);
+        const QVariantList rows = spy.at(0).at(0).toList();
+        QCOMPARE(rows.size(), 1);
+        QCOMPARE(rows.at(0).toMap().value("call").toString(), QString("JA1AAA"));
+    }
+
     void searchAcrossLogs()
     {
         QTemporaryDir dir;

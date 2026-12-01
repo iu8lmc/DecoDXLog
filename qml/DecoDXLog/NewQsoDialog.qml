@@ -16,6 +16,9 @@ DialogFrame {
     property string radioNetSessionUuid: ""
     property var radioNetLogContext: ({})
     property bool historicalMode: false
+    property var customDefinitionsSnapshot: []
+    property bool customRefreshPending: false
+    readonly property bool customDefinitionsChanged: JSON.stringify(customDefinitionsSnapshot) !== JSON.stringify(decolog.newQsoCustomFields)
     property var forcedDxcc: ({})
     property string forcedDxccCall: ""
     property var appliedZoneSuggestion: ({})
@@ -64,6 +67,17 @@ DialogFrame {
     property string trackerSeedTx: ""
     property string trackerSeedRx: ""
     property bool trackerPrepared: false
+    property double trackerNow: Date.now()
+    readonly property bool trackerSatelliteMatches: trackerPrepared && trackerSeedSatellite.trim().length > 0
+        && satNameField.text.trim().toUpperCase() === trackerSeedSatellite.trim().toUpperCase()
+    readonly property bool trackerSnapshotMatches: trackerSatelliteMatches && trackerSeedTx.length > 0 && trackerSeedRx.length > 0
+        && propModeBox.editText.trim().toUpperCase() === "SAT" && freqField.text.trim().length > 0 && rxFreqField.text.trim().length > 0
+        && Number(freqField.text.replace(",", ".")) === Number(trackerSeedTx)
+        && Number(rxFreqField.text.replace(",", ".")) === Number(trackerSeedRx)
+    readonly property bool trackerSnapshotExpired: {
+        const stamp = Date.parse(root.trackerReceivedAt)
+        return root.trackerPrepared && (!isFinite(stamp) || root.trackerNow < stamp || root.trackerNow - stamp > 10000)
+    }
     readonly property string enteredCallForProbe: callField.text
     readonly property string initialTxForProbe: freqField.text
     readonly property string initialRxForProbe: rxFreqField.text
@@ -179,6 +193,7 @@ DialogFrame {
 
     function clearAll() {
         root.manualEntryStarted = false
+        clearCustomFields()
         root.forcedDxcc = ({}); root.forcedDxccCall = ""; root.appliedZoneSuggestion = ({})
         for (const f of [callField, gridField, myGridField, nameField, qthField, commentField, potaField, sotaField,
                          iotaField, wwffField, dciField, tagsField, countryField, addressField, stateField,
@@ -186,12 +201,90 @@ DialogFrame {
                          satNameField, satModeField, rxFreqField])
             f.text = ""
         propModeBox.currentIndex = 0
+        rttyExchangeField.text = ""
+        wpxSerialField.text = ""
+        rttyTxBox.currentIndex = 0
         sentField.text = root.historicalMode ? "" : root.defaultReport(root.tuneMode())
         rcvdField.text = root.historicalMode ? "" : root.defaultReport(root.tuneMode())
         errorText.text = ""
         if (root.historicalMode) { dateField.text = ""; timeField.text = ""; historicalEarlier.checked = false }
         else resetTime()
         callField.forceActiveFocus()
+    }
+
+    function customAdifValues() {
+        const values = ({})
+        for (let i = 0; i < customFieldRepeater.count; ++i) {
+            const item = customFieldRepeater.itemAt(i)
+            if (item && item.fieldValue.trim().length > 0) values[item.adifName] = item.fieldValue.trim()
+        }
+        return values
+    }
+    function customFieldAt(index) { return customFieldRepeater.itemAt(index) }
+    function refreshCustomDefinitions() {
+        if (root.customRefreshPending) return false
+        const values = ({})
+        for (let i=0; i<customFieldRepeater.count; ++i) {
+            const item=customFieldRepeater.itemAt(i)
+            if (item && item.fieldValue.length) values[item.adifName]=item.fieldValue
+        }
+        const next=JSON.parse(JSON.stringify(decolog.newQsoCustomFields))
+        for (const name of Object.keys(values)) {
+            const field=next.find(x => String(x.name) === name)
+            if (!field || field.formula) {
+                errorText.text=qsTr("Cannot refresh while %1 contains a value and is removed or calculated. Copy or clear that value first.").arg(name)
+                return false
+            }
+        }
+        root.customRefreshPending=true
+        root.customDefinitionsSnapshot=next
+        Qt.callLater(function() {
+            for (let i=0; i<customFieldRepeater.count; ++i) {
+                const item=customFieldRepeater.itemAt(i)
+                if (item && values[item.adifName] !== undefined) item.fieldValue=values[item.adifName]
+            }
+            root.customRefreshPending=false; errorText.text=""
+        })
+        return true
+    }
+    function probeFullCustomFields() {
+        const input = customFieldAt(0), note = customFieldAt(1), derived = customFieldAt(2)
+        if (!input || !note || !derived) { console.warn("PROBE full custom fields missing"); return }
+        callField.text="K1TYP"; bandBox.currentIndex=bandBox.find("20m"); freqField.text="14.050"; modeBox.currentIndex=modeBox.find("CW")
+        if (root.historicalMode) { dateField.text="2026-01-01"; timeField.text="12:00" }
+        const revised=JSON.parse(JSON.stringify(root.customDefinitionsSnapshot)); revised[0].label="Changed label"
+        const updateError=decolog.saveNewQsoPanelSettings(decolog.newQsoVisibleFields,revised)
+        input.fieldValue="12"; note.fieldValue="portable"; root.submit(true); const stale=errorText.text
+        const refreshed=root.refreshCustomDefinitions()
+        Qt.callLater(function() {
+            const activeInput=customFieldAt(0), activeNote=customFieldAt(1)
+            const preserved=activeInput.fieldValue; activeNote.fieldValue=""; root.submit(true)
+            const missing=errorText.text
+            activeNote.fieldValue="portable"; root.submit(true)
+            console.warn("PROBE full custom " + JSON.stringify({stale:stale, updateError:updateError, refreshed:refreshed, preserved:preserved, missing:missing, saved:errorText.text}))
+        })
+    }
+    function probeFullRttyEntry() {
+        callField.text="K1RRT"; bandBox.currentIndex=bandBox.find("20m"); freqField.text="14.080"; modeBox.currentIndex=modeBox.find("RTTY")
+        const shown=rttyExchangeField.visible && rttyTxBox.visible
+        rttyExchangeField.text="05 MA"; rttyTxBox.currentIndex=2; root.submit(true)
+        console.warn("PROBE full rtty entry visible=" + shown + " error=" + errorText.text + " reset=" + (rttyExchangeField.text === "" && rttyTxBox.currentIndex === 0))
+    }
+    function probeFullWpxTransmitter(exportPath) {
+        callField.text="K1WPX"; bandBox.currentIndex=bandBox.find("20m"); freqField.text="14.025"; modeBox.currentIndex=modeBox.find("CW")
+        const shown=rttyTxBox.visible, other=rttyExchangeField.visible
+        rttyTxBox.currentIndex=2; wpxSerialField.text="123"; root.submit(true)
+        console.warn("PROBE full wpx transmitter=" + shown + " location=" + other + " error=" + errorText.text)
+        if (exportPath) {
+            const result=decolog.activation.exportCabrillo("file://" + exportPath, {callsign:"9H1SR", operators:"9H1SR", categoryOperator:"MULTI-OP", categoryTransmitter:"TWO", automaticScore:true})
+            console.warn("PROBE full wpx exported=" + (result.length === 0) + " error=" + result)
+        }
+    }
+    function clearCustomFields() {
+        for (let i = 0; i < customFieldRepeater.count; ++i) {
+            const item = customFieldRepeater.itemAt(i)
+            if (item) item.fieldValue = ""
+        }
     }
 
     function submitOnEnter(event) {
@@ -269,6 +362,11 @@ DialogFrame {
         bandBox.activated(bandBox.currentIndex)
         console.warn("PROBE trackerRig selections=true tracker=" + root.trackerPrepared + " connected=" + decolog.rig.connected
                      + " tx=" + freqField.text + " rx=" + rxFreqField.text)
+        const savedNow=root.trackerNow; const stamp=Date.parse(root.trackerReceivedAt)
+        root.trackerNow=stamp+1000; const fresh=trackerExpiredWarning.visible
+        root.trackerNow=stamp+11000; const expired=trackerExpiredWarning.visible
+        root.trackerNow=savedNow
+        console.warn("PROBE trackerDraft age fresh="+fresh+" expired="+expired)
     }
     function probeTrackerDraftSave(mode) {
         callField.text = ""
@@ -341,6 +439,7 @@ DialogFrame {
     }
 
     function submit(keep) {
+        if (root.customRefreshPending) return
         const iso = root.historicalMode ? decolog.readDate(dateField.text) : ""
         const seconds = root.historicalMode ? root.historicalSeconds(timeField.text) : -1
         if (root.historicalMode && (!iso.length || seconds < 0)) {
@@ -361,12 +460,7 @@ DialogFrame {
             pota_ref: potaField.text, sota_ref: sotaField.text, iota: iotaField.text, wwff_ref: wwffField.text,
             dci: dciField.text,
             prop_mode: propModeBox.editText, sat_name: satNameField.text, sat_mode: satModeField.text,
-            tracker_snapshot_utc: root.trackerPrepared && root.trackerReceivedAt.length > 0
-                && root.trackerSeedTx.length > 0 && root.trackerSeedRx.length > 0
-                && satNameField.text.trim().toUpperCase() === root.trackerSeedSatellite.trim().toUpperCase()
-                && propModeBox.editText.trim().toUpperCase() === "SAT"
-                && Number(freqField.text.replace(",", ".")) === Number(root.trackerSeedTx)
-                && Number(rxFreqField.text.replace(",", ".")) === Number(root.trackerSeedRx) ? root.trackerReceivedAt : "",
+            tracker_snapshot_utc: root.trackerSnapshotMatches && root.trackerReceivedAt.length > 0 ? root.trackerReceivedAt : "",
             comment: commentField.text, tags: tagsField.text,
             country: countryField.text, address: addressField.text, state: stateField.text,
             cnty: cntyField.text, cont: contField.text, cqz: cqzField.text, ituz: ituzField.text,
@@ -375,7 +469,10 @@ DialogFrame {
             station_profile_id: root.profileId,
             radio_net_session_id: root.radioNetSessionId, radio_net_member_id: root.radioNetMemberId,
             radio_net_session_uuid: root.radioNetSessionUuid, radio_net_log_context: root.radioNetLogContext,
-            historical_entry: root.historicalMode, historical_use_profile: root.historicalMode && historicalProfile.checked
+            historical_entry: root.historicalMode, historical_use_profile: root.historicalMode && historicalProfile.checked,
+            srx: !root.historicalMode && !!decolog.activation.state.active && String(decolog.activation.state.contestId || "").toUpperCase().startsWith("CQ-WPX-") ? wpxSerialField.text : "",
+            rtty_received_exchange: rttyExchangeField.text, rtty_transmitter: rttyTxBox.currentIndex === 1 ? "0" : rttyTxBox.currentIndex === 2 ? "1" : "",
+            custom_fields: root.customAdifValues(), custom_definitions_snapshot: root.customDefinitionsSnapshot
         })
         errorText.text = error
         if (error.length > 0)
@@ -383,6 +480,8 @@ DialogFrame {
         if (root.historicalMode) { root.historicalLastDate = iso; root.historicalLastSeconds = seconds; historicalEarlier.checked = false }
         if (keep) {
             root.manualEntryStarted = false
+            rttyExchangeField.text = ""; wpxSerialField.text = ""; rttyTxBox.currentIndex = 0
+            root.clearCustomFields()
             root.forcedDxcc = ({}); root.forcedDxccCall = ""; root.appliedZoneSuggestion = ({})
             for (const f of [callField, gridField, myGridField, nameField, qthField, commentField, countryField,
                              addressField, stateField, cntyField, contField, cqzField, ituzField,
@@ -397,6 +496,8 @@ DialogFrame {
     }
 
     onOpened: {
+        root.customDefinitionsSnapshot = JSON.parse(JSON.stringify(decolog.newQsoCustomFields))
+        root.trackerNow = Date.now()
         root.historicalLastDate = ""
         root.historicalLastSeconds = -1
         clearAll()
@@ -472,7 +573,15 @@ DialogFrame {
         onActivated: root.clearAll()
     }
 
-    body: ColumnLayout {
+    body: ScrollView {
+        id: formScroll
+        objectName: "manualQsoScroll"
+        clip: true
+        contentWidth: availableWidth
+        ScrollBar.vertical.policy: ScrollBar.AsNeeded
+        ColumnLayout {
+        width: formScroll.availableWidth
+        Timer { interval:1000; repeat:true; running:root.visible && root.trackerPrepared; onTriggered:root.trackerNow=Date.now() }
         Text {
             Layout.fillWidth: true
             visible: root.trackerPrepared
@@ -482,9 +591,14 @@ DialogFrame {
         }
         Text {
             id: trackerHorizonWarning
-            Layout.fillWidth:true; visible:root.trackerPrepared && isFinite(root.trackerElevation) && root.trackerElevation<0
+            Layout.fillWidth:true; visible:root.trackerSatelliteMatches && isFinite(root.trackerElevation) && root.trackerElevation<0
             text:qsTr("At the tracker snapshot, %1 was below the tracker station's horizon (%2°). Verify the pass and station location before operating.").arg(root.trackerSeedSatellite).arg(root.trackerElevation)
             color:Theme.warningColor; wrapMode:Text.Wrap
+        }
+        Text {
+            Layout.fillWidth: true; visible: root.trackerPrepared && !root.trackerSnapshotMatches
+            text: qsTr("The satellite, propagation mode or frequencies differ from the tracker snapshot; its timestamp will not be saved with this QSO.")
+            color: Theme.warningColor; wrapMode: Text.Wrap
         }
         Text {
             Layout.fillWidth: true
@@ -493,7 +607,38 @@ DialogFrame {
             color: Theme.textSecondary
             wrapMode: Text.Wrap
         }
+        Text {
+            id: trackerExpiredWarning
+            Layout.fillWidth: true; visible:root.trackerSnapshotExpired
+            text: qsTr("The tracker snapshot has expired. Frequencies in this draft do not update automatically; verify them before saving.")
+            color:Theme.warningColor; wrapMode:Text.Wrap
+        }
+        RowLayout {
+            Layout.fillWidth: true; visible: root.customDefinitionsChanged
+            Text { Layout.fillWidth: true; wrapMode: Text.Wrap; color: Theme.warningColor
+                text: qsTr("Custom field settings changed. Refresh the fields and review their values before saving.") }
+            GlassButton { text: qsTr("Refresh fields"); enabled: !root.customRefreshPending; onClicked: root.refreshCustomDefinitions() }
+        }
         spacing: 12
+
+        RowLayout {
+            Layout.fillWidth: true; Layout.leftMargin: 14; Layout.rightMargin: 14
+            visible: !root.historicalMode && !!decolog.activation.state.active && ["CQ-WW-RTTY", "CQ-WPX-CW", "CQ-WPX-SSB", "CQ-WPX-RTTY"].includes(String(decolog.activation.state.contestId || "").toUpperCase())
+            LabeledField {
+                label: qsTr("Received zone and location"); Layout.fillWidth: true
+                visible: String(decolog.activation.state.contestId || "").toUpperCase() === "CQ-WW-RTTY"
+                EntryTextField { id: rttyExchangeField; objectName: "fullRttyReceivedExchange"; Layout.fillWidth: true; placeholderText: "05 MA"; Keys.onReturnPressed: (event) => root.submitOnEnter(event) }
+            }
+            LabeledField {
+                label: qsTr("Received serial"); Layout.fillWidth: true
+                visible: String(decolog.activation.state.contestId || "").toUpperCase().startsWith("CQ-WPX-")
+                EntryTextField { id: wpxSerialField; objectName: "fullWpxReceivedSerial"; Layout.fillWidth: true; placeholderText: "001"; Keys.onReturnPressed: (event) => root.submitOnEnter(event) }
+            }
+            LabeledField {
+                label: qsTr("Contest transmitter")
+                StyledComboBox { id: rttyTxBox; objectName: "fullRttyEntryTransmitter"; Layout.preferredWidth: 140; model: [qsTr("Not assigned"), "0", "1"] }
+            }
+        }
 
         GridLayout {
             Layout.fillWidth: true
@@ -940,6 +1085,25 @@ DialogFrame {
                     EntryTextField { id: tagsField; Layout.fillWidth: true; mono: false; placeholderText: qsTr("pota, portable") }
                 }
             }
+            Repeater {
+                id: customFieldRepeater
+                model: root.customDefinitionsSnapshot
+                delegate: LabeledField {
+                    required property var modelData
+                    property string adifName: String(modelData.name)
+                    property alias fieldValue: customInput.text
+                    Layout.fillWidth: true
+                    label: String(modelData.label || modelData.name) + (modelData.unit ? " (" + modelData.unit + ")" : "")
+                           + (modelData.requiredIf ? " · " + qsTr("required if %1 = %2").arg(modelData.requiredIf.field).arg(modelData.requiredIf.equals) : "")
+                           + (modelData.formula ? " · " + qsTr("calculated: %1").arg(modelData.formula) : "")
+                    EntryTextField {
+                        id: customInput; objectName: "manualCustomValue_" + String(modelData.name); Layout.fillWidth: true
+                        readOnly: !!modelData.formula
+                        placeholderText: modelData.formula ? qsTr("Calculated when logging") : modelData.type === "date" ? qsTr("YYYY-MM-DD") : modelData.type === "boolean" ? qsTr("Y or N") : modelData.type === "list" ? (modelData.choices || []).join(" / ") : ""
+                        Accessible.name: qsTr("%1 (%2) value").arg(String(modelData.label || modelData.name)).arg(String(modelData.name))
+                    }
+                }
+            }
         }
 
         Text {
@@ -983,6 +1147,7 @@ DialogFrame {
                 enabled: callField.text.trim().length > 2
                 onClicked: root.submit(false)
             }
+        }
         }
     }
 }

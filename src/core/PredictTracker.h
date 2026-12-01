@@ -15,7 +15,9 @@ class PredictTracker : public QObject {
     explicit PredictTracker(QObject *parent = nullptr);
     Q_INVOKABLE bool request(const QString &host, int port, const QString &satellite);
     Q_INVOKABLE bool requestSatellites(const QString &host, int port);
+    Q_INVOKABLE void discardSnapshot();
     Q_INVOKABLE QVariantMap correctedFrequencies(double txMHz, double rxMHz) const;
+    Q_INVOKABLE QVariantMap rotorTarget(const QString& satellite) const;
     Q_INVOKABLE QVariantMap nominalTransponderPair(double txCenterMHz, double rxCenterMHz,
                                                   double offsetKhz, double halfWidthKhz,
                                                   const QString& mapping) const;

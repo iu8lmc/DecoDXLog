@@ -33,6 +33,7 @@ class ActivationController : public QObject {
     Q_PROPERTY(bool previewBusy READ previewBusy NOTIFY previewChanged)
     Q_PROPERTY(bool potaPageBusy READ potaPageBusy NOTIFY potaPageBusyChanged)
     Q_PROPERTY(bool contestReportBusy READ contestReportBusy NOTIFY contestReportBusyChanged)
+    Q_PROPERTY(bool wpxSerialReviewBusy READ wpxSerialReviewBusy NOTIFY wpxSerialReviewBusyChanged)
     Q_PROPERTY(bool partitionExportBusy READ partitionExportBusy NOTIFY partitionExportChanged)
     Q_PROPERTY(QVariantMap previewResult READ previewResult NOTIFY previewChanged)
     Q_PROPERTY(QVariantMap state READ state NOTIFY changed)
@@ -55,6 +56,7 @@ public:
         std::function<qint64()> activeProfileId;
         std::function<void(const QString& category, const QString& text, const QString& level)> activity;
         std::function<void()> logChanged;
+        std::function<void(qint64)> contestGeographySaved;
         // Dove sta la propria stazione: paese, continente e zone. Serve a sapere
         // quanto vale un QSO, che nei contest dipende da dove sono i due.
         std::function<core::ContestStation()> station;
@@ -140,6 +142,9 @@ public:
     Q_INVOKABLE QString arrl10SuggestedStart(int year) const;
     Q_INVOKABLE bool isArrl10PeriodRowCurrent(const QVariantMap& row, const QVariantMap& preview) const;
     Q_INVOKABLE QVariantMap arrl10ReviewedScore(const QVariantMap& preview, const QVariantList& reviews) const;
+    Q_INVOKABLE QVariantMap arrl10ExportSnapshot() const;
+    Q_INVOKABLE qint64 firstArrl10UncertainQso() const;
+    Q_INVOKABLE QVariantMap arrl10ReviewedScoreForMode(const QVariantMap& preview, const QVariantList& reviews, const QString& mode) const;
     Q_INVOKABLE QVariantMap arrl10OperatingReview(const QVariantMap& preview, const QString& intervals, bool complete) const;
     // Read-only grouped view of QSO reporting the active session UUID.
     Q_INVOKABLE QVariantMap partitionPreview() const;
@@ -155,13 +160,19 @@ public:
     // Il nome di un identificativo, vuoto se non e' uno di quelli conosciuti.
     Q_INVOKABLE QString contestName(const QString& id) const;
     // Punti, moltiplicatori e punteggio della sessione, secondo il regolamento
-    // del contest: {valid, points, multipliers, score, exchangeLabel, source,
+    // del contest: {valid, points, geographyReview, multipliers, score, exchangeLabel, source,
     // bands: [{band, qsos, points, multipliers}]}. `valid` falso vuol dire che
     // di quel contest non si sanno le regole, e allora non si inventa un numero.
     Q_INVOKABLE QVariantMap score() const;
+    Q_INVOKABLE bool isGeographyReviewCurrent(const QVariantMap& row) const;
+    Q_INVOKABLE QVariantMap geographyReviewPage(int offset, const QString& expectedVersion = {}) const;
+    Q_INVOKABLE QVariantMap duplicateReviewPage(int offset, const QString& expectedVersion = {}) const;
+    Q_INVOKABLE QVariantMap exchangeReviewPage(int offset, const QString& expectedVersion = {}) const;
+    Q_INVOKABLE QVariantMap eligibilityReviewPage(int offset, const QString& expectedVersion = {}) const;
+    Q_INVOKABLE QString acceptContestGeography(const QVariantMap& row, const QString& expectedVersion);
     // Lo scambio ricevuto ha la forma che il contest vuole? Vuoto se va bene.
     Q_INVOKABLE QString checkExchange(const QString& exchange) const;
-    // Quanto vale questo spot per il contest aperto: {points, newMultiplier,
+    // Quanto vale questo spot per il contest aperto: {points, pointsKnown, newMultiplier,
     // duplicate, label}. Serve al cluster, per far vedere subito quali spot
     // portano un moltiplicatore che non si ha ancora.
     // I moltiplicatori della gara, banda per banda: {bands: [...], kinds: [{kind,
@@ -189,6 +200,7 @@ public:
     // Il log e' cambiato fuori dalla sessione (un QSO corretto, cancellato,
     // importato): il punteggio in memoria non vale piu'.
     void invalidateScore();
+    void geographySourceChanged();
     // Scrive l'ADIF della sessione. Restituisce un messaggio d'errore, o "".
     Q_INVOKABLE QString exportAdif(const QUrl& file);
     // Scrive il Cabrillo del contest. `info` sono le righe della testata:
@@ -198,6 +210,9 @@ public:
     Q_INVOKABLE QString exportCabrillo(const QUrl& file, const QVariantMap& info);
     // La testata gia' riempita con quello che il programma sa.
     Q_INVOKABLE QVariantMap cabrilloDefaults() const;
+    Q_INVOKABLE QVariantMap wpxSerialReview() const;
+    Q_INVOKABLE bool requestWpxSerialReview();
+    bool wpxSerialReviewBusy() const { return m_wpxSerialReviewBusy; }
 
     // ── Finestra contest ────────────────────────────────────────────────────
     // Gli ultimi QSO della sessione, dal piu' recente.
@@ -216,14 +231,14 @@ public:
     // Il QSO sarebbe un duplicato di questa attivazione?
     bool isDuplicate(const QString& call, const QString& band, const QString& mode) const;
     // Aggiunge al record quello che la sessione impone.
-    void applyTo(core::AdifRecord& record, int serialOverride = 0) const;
+    bool applyTo(core::AdifRecord& record, int serialOverride = 0) const;
     // Prepare a local serial inside a caller-owned batch without consuming it or
     // changing m_lastSerial. Returns false for shared/inactive sessions.
-    bool applyLocalBatchSerial(core::AdifRecord& record, int serial) const;
+    bool applyLocalBatchSerial(core::AdifRecord& record, int serial, bool allowSharedSupplied = false) const;
     // Only call stage inside the caller's active write transaction. The in-memory
     // state is adopted separately after that transaction commits.
-    bool stageLocalBatchSerial(int expectedNext, int newNext, const QString& sessionUuid);
-    bool adoptCommittedLocalBatchSerial(int expectedNext, int newNext, const QString& sessionUuid);
+    bool stageLocalBatchSerial(int expectedNext, int newNext, const QString& sessionUuid, bool allowSharedSupplied = false);
+    bool adoptCommittedLocalBatchSerial(int expectedNext, int newNext, const QString& sessionUuid, bool allowSharedSupplied = false);
     // Un QSO e' stato scritto: numero progressivo avanti e conteggi aggiornati.
     void qsoLogged();
 
@@ -232,6 +247,8 @@ signals:
     void previewChanged();
     void contestReportBusyChanged();
     void contestReportFinished(const QVariantMap& result);
+    void wpxSerialReviewBusyChanged();
+    void wpxSerialReviewFinished(const QVariantMap& result);
     void contestComparisonFinished(const QVariantMap& result);
     void contestFindingsFinished(const QVariantMap& result);
     void contestGoalsFinished(const QVariantMap& result);
@@ -257,6 +274,8 @@ private:
     bool m_potaPageBusy{false};
     bool m_nextPreviewPaged{false};
     QThreadPool m_contestReportPool;
+    QThreadPool m_wpxSerialReviewPool;
+    bool m_wpxSerialReviewBusy{false};
     QStringList m_goalSelection;
     QString m_goalLogPath, m_goalLogIdentity;
     quint64 m_goalLogGeneration{0};
@@ -293,9 +312,18 @@ private:
         bool valid{false};
         QVariantMap score;
         QSet<QString> multipliers;
+        QVariantList geographyRows;
+        QVariantList duplicateRows;
+        QVariantList exchangeRows;
+        QVariantList eligibilityRows;
+        quint64 version{0};
+        qint64 dataVersion{-1};
+        qint64 connectionChanges{-1};
+        quint64 logGeneration{0};
     };
     mutable ScoreCache m_score;
     void buildScore() const;
+    void ensureScoreCurrent() const;
     // I QSO della sessione come servono al conto, letti con una query sola.
     QList<core::ContestQso> sessionQsos() const;
     // Le chiavi dei moltiplicatori gia' in tasca, per sapere quali mancano.

@@ -30,10 +30,13 @@ class QNetworkReply;
 
 namespace decolog::core {
 
+class LogDatabase;
+
 namespace confirmations {
 
 // Bounded local identifiers for a past ambiguous download, not current QSO state.
 QVariantMap ambiguousCandidateSummary(const QList<qint64>& candidates);
+QVariantMap ambiguousCandidateSummary(LogDatabase& db, const QList<qint64>& candidates);
 
 struct Report {
     bool ok{false};
@@ -52,13 +55,14 @@ QUrl eqslCardImage(const QByteArray& html, const QUrl& page, QString* error);
 
 // Le eQSL ricevute del file .adi, come conferme (QSLRDATE = EQSL_QSLRDATE).
 // Le segnalazioni SWL non sono QSO e restano fuori.
-QList<AdifRecord> eqslConfirmations(const QByteArray& adif);
+QList<AdifRecord> eqslConfirmations(const QByteArray& adif, QString* error = nullptr);
 
 // QRZ: una pagina di risposta di FETCH.
 struct QrzPage {
     bool ok{false};
     QString error;
     int count{0};
+    bool countPresent{false};
     QList<AdifRecord> records;
     qint64 lastLogId{0};         // il piu' alto APP_QRZLOG_LOGID della pagina
 };
@@ -75,15 +79,28 @@ QList<AdifRecord> qrzConfirmations(const QList<AdifRecord>& records);
 
 // Le conferme dei soli QSO fatti dal `from` al `to`, estremi compresi (una
 // delle due date puo' mancare: dal primo QSO, o fino a oggi). Un QSO senza
-// data valida non puo' stare in un periodo e resta fuori.
-QList<AdifRecord> inPeriod(const QList<AdifRecord>& records, const QDate& from, const QDate& to);
+// data valida non puo' stare in un periodo e resta fuori, salvo richiesta
+// esplicita di conservarlo per segnalarlo come non valido.
+QList<AdifRecord> inPeriod(const QList<AdifRecord>& records, const QDate& from, const QDate& to,
+                           bool retainInvalidForReview = false);
 
 // Da quando chiedere le conferme: dall'ultimo scarico riuscito meno un giorno
 // (quello che arrivava mentre si scaricava), tutto se non ce n'e' uno o se si
 // chiede tutto.
 QDateTime downloadSince(const QDateTime& lastSuccess, bool everything);
 // A partial date range or a database failure must not advance the full-sync cursor.
-bool mayAdvanceCursor(bool ranged, int databaseErrors);
+bool mayAdvanceCursor(bool ranged, int databaseErrors, int ambiguous = 0, int invalid = 0);
+bool syncHasUnresolvedRecords(int databaseErrors, int ambiguous, int invalid);
+class SyncAccountIssues {
+public:
+    void clear() { m_labels.clear(); }
+    void record(const QString& label) { m_labels.append(label); }
+    bool empty() const { return m_labels.isEmpty(); }
+    QString appendToStatus(const QString& status) const;
+private:
+    QStringList m_labels;
+};
+bool saveSuccessfulSync(LogDatabase& db, const QString& accountKey, const QString& timestamp);
 bool mayAdvanceLotwCursor(bool ranged, int databaseErrors, int ambiguous, int invalid);
 QString lotwCursorAfterSync(const QString& previous, const QString& lastQsl, bool full, bool ranged,
                             int databaseErrors, int ambiguous, int invalid);

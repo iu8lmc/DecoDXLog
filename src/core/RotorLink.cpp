@@ -8,6 +8,7 @@
 #include <QSerialPort>
 #include <QTcpSocket>
 #include <QWebSocket>
+#include <QUrlQuery>
 #include <cmath>
 
 namespace decolog::core {
@@ -34,6 +35,11 @@ QVariantMap RotorState::toMap() const
         {QStringLiteral("clients"), clients},
         {QStringLiteral("azMin"), azMin},
         {QStringLiteral("azMax"), azMax},
+        {QStringLiteral("elMin"), elMin},
+        {QStringLiteral("elMax"), elMax},
+        {QStringLiteral("azLimitsKnown"), azLimitsKnown},
+        {QStringLiteral("elLimitsKnown"), elLimitsKnown},
+        {QStringLiteral("limitsInvalid"), limitsInvalid},
         {QStringLiteral("parkAz"), parkAz},
         {QStringLiteral("parkEl"), parkEl},
         {QStringLiteral("tolerance"), tolerance},
@@ -94,8 +100,9 @@ RotorState parseState(const QJsonObject& o)
     return s;
 }
 
-bool parsePosition(const QString& reply, double* az, double* el)
+bool parsePosition(const QString& reply, double* az, double* el, bool* hasEl)
 {
+    if (hasEl) *hasEl = false;
     // rotctld risponde con due righe di numeri, o con "RPRT -n" se qualcosa non va.
     if (reply.contains(QLatin1String("RPRT")))
         return false;
@@ -110,16 +117,30 @@ bool parsePosition(const QString& reply, double* az, double* el)
         return text.toDouble(&ok);
     };
     const double a = number(lines.first());
-    if (!ok)
+    if (!ok || !std::isfinite(a))
         return false;
     if (az)
         *az = a;
-    if (el && lines.size() > 1) {
+    if (lines.size() > 1) {
         const double e = number(lines.at(1));
-        if (ok)
-            *el = e;
-        ok = true;
+        if (ok && std::isfinite(e)) {
+            if (el) *el = e;
+            if (hasEl) *hasEl = true;
+        }
     }
+    return true;
+}
+
+bool parseExtendedPosition(const QString& reply, double* az, double* el)
+{
+    if (!reply.endsWith(QLatin1Char('\n'))) return false;
+    const QStringList lines=reply.split(QLatin1Char('\n'),Qt::SkipEmptyParts);
+    if (lines.size()!=4 || lines.at(0).trimmed()!=QLatin1String("get_pos:") || lines.at(3).trimmed()!=QLatin1String("RPRT 0")) return false;
+    if (!lines.at(1).startsWith(QLatin1String("Azimuth:")) || !lines.at(2).startsWith(QLatin1String("Elevation:"))) return false;
+    bool azOk=false, elOk=false;
+    const double a=lines.at(1).mid(8).trimmed().toDouble(&azOk), e=lines.at(2).mid(10).trimmed().toDouble(&elOk);
+    if (!azOk || !elOk || !std::isfinite(a) || !std::isfinite(e)) return false;
+    if (az) *az=a; if (el) *el=e;
     return true;
 }
 
@@ -189,9 +210,26 @@ RotorLink::RotorLink(QObject* parent)
     });
 
     m_poll.setInterval(1000);
+    m_rotctldPartial.setSingleShot(true);
+    m_rotctldPartial.setInterval(250);
+    connect(&m_rotctldPartial, &QTimer::timeout, this, &RotorLink::finishRotctldResponse);
+    m_rotctldPositionExpiry.setSingleShot(true);
+    m_rotctldPositionExpiry.setInterval(3500);
+    connect(&m_rotctldPositionExpiry, &QTimer::timeout, this, [this] {
+        if (m_backend != Backend::Rotctld || !m_state.hasEl) return;
+        m_state.hasEl=false; m_state.error=tr("rotctld position has expired"); emit stateChanged();
+    });
+    m_rotctldFrameTimeout.setSingleShot(true);
+    connect(&m_rotctldFrameTimeout,&QTimer::timeout,this,[this] {
+        if (m_rotctldProtocol==RotctldProtocol::Probe) { fallbackRotctld(); return; }
+        if (m_rotctldProtocol==RotctldProtocol::Extended && m_rotctldAwaiting) {
+            m_state.hasEl=false; m_state.error=tr("rotctld position has expired"); emit stateChanged();
+            if (m_tcp) m_tcp->abort();
+        }
+    });
     connect(&m_poll, &QTimer::timeout, this, [this] {
         if (m_backend == Backend::Rotctld && m_tcp && m_tcp->state() == QAbstractSocket::ConnectedState)
-            sendRotctld(QStringLiteral("p"));
+            pollRotctld();
         else if (m_backend == Backend::ArcoGs232Tcp && m_tcp && m_tcp->state() == QAbstractSocket::ConnectedState)
             sendArco("C2\r");
         else if (m_backend == Backend::ArcoGs232Serial && m_serial && m_serial->isOpen())
@@ -204,7 +242,7 @@ RotorLink::~RotorLink()
     stop();
 }
 
-void RotorLink::start(Backend backend, const QString& host, int port, const QString& token)
+void RotorLink::start(Backend backend, const QString& host, int port, const QString& token, const QString& clientId)
 {
     stop();
     m_backend = backend;
@@ -213,7 +251,9 @@ void RotorLink::start(Backend backend, const QString& host, int port, const QStr
                                       : backend == Backend::Rotctld ? 4532
                                       : backend == Backend::ArcoGs232Tcp ? 4001 : 9600);
     m_token = token;
+    m_clientId = clientId;
     m_running = true;
+    m_rotctldProtocol=RotctldProtocol::Probe;
     m_attempts = 0;
     if (backend == Backend::DecoRotor)
         openDecoRotor();
@@ -227,9 +267,15 @@ void RotorLink::start(Backend backend, const QString& host, int port, const QStr
 
 void RotorLink::stop()
 {
+    const bool hadPendingTarget = m_pendingAz >= 0.0;
+    m_pendingAz = -1.0;
+    m_pendingEl = -1.0;
     m_running = false;
     m_retry.stop();
     m_poll.stop();
+    m_rotctldPartial.stop();
+    m_rotctldPositionExpiry.stop();
+    m_rotctldFrameTimeout.stop(); m_rotctldFrame.clear(); m_rotctldAwaiting=false;
     if (m_ws) {
         m_ws->abort();
         m_ws->deleteLater();
@@ -245,7 +291,7 @@ void RotorLink::stop()
         m_serial->deleteLater();
         m_serial = nullptr;
     }
-    if (m_state.connected || !m_state.error.isEmpty()) {
+    if (m_state.connected || m_state.linkUp || hadPendingTarget || !m_state.error.isEmpty()) {
         m_state = RotorState{};
         emit stateChanged();
     }
@@ -280,8 +326,9 @@ void RotorLink::openDecoRotor()
         sendJson({{QStringLiteral("cmd"), QStringLiteral("presets")}});
         if (m_pendingAz >= 0.0) {
             const double target = m_pendingAz;
-            m_pendingAz = -1.0;
-            goTo(target);
+            const double elevation = m_pendingEl;
+            m_pendingAz = -1.0; m_pendingEl = -1.0;
+            goTo(target,elevation);
         }
     });
     connect(m_ws, &QWebSocket::textMessageReceived, this, &RotorLink::handleJson);
@@ -303,13 +350,18 @@ void RotorLink::openDecoRotor()
     url.setHost(m_host);
     url.setPort(m_port);
     url.setPath(QStringLiteral("/"));
-    if (!m_token.isEmpty())
-        url.setQuery(QStringLiteral("token=%1").arg(m_token));
+    QUrlQuery query;
+    if (!m_token.isEmpty()) query.addQueryItem(QStringLiteral("token"),m_token);
+    if (!m_clientId.isEmpty()) query.addQueryItem(QStringLiteral("client_id"),m_clientId);
+    url.setQuery(query);
     m_ws->open(url);
 }
 
 void RotorLink::openRotctld()
 {
+    m_rotctldPartial.stop();
+    m_rotctldPositionExpiry.stop();
+    m_rotctldFrameTimeout.stop(); m_rotctldFrame.clear(); m_rotctldAwaiting=false;
     if (m_tcp) {
         m_tcp->abort();
         m_tcp->deleteLater();
@@ -320,22 +372,24 @@ void RotorLink::openRotctld()
     connect(m_tcp, &QTcpSocket::connected, this, [this] {
         m_attempts = 0;
         m_state.linkUp = true;
-        m_state.connected = true;
+        m_state.connected = m_rotctldProtocol == RotctldProtocol::Legacy;
         m_state.model = QStringLiteral("rotctld");
         m_state.modelLabel = tr("rotctld (Hamlib)");
         emit note(tr("Rotor: connected to rotctld on %1:%2").arg(m_host).arg(m_port), QStringLiteral("success"));
         emit stateChanged();
-        sendRotctld(QStringLiteral("p"));
+        pollRotctld();
         m_poll.start();
         if (m_pendingAz >= 0.0) {
             const double target = m_pendingAz;
-            m_pendingAz = -1.0;
-            goTo(target);
+            const double elevation = m_pendingEl;
+            m_pendingAz = -1.0; m_pendingEl = -1.0;
+            goTo(target,elevation);
         }
     });
     connect(m_tcp, &QTcpSocket::readyRead, this, &RotorLink::handleRotctld);
     connect(m_tcp, &QTcpSocket::disconnected, this, [this] {
         m_poll.stop();
+        m_rotctldPartial.stop(); m_rotctldPositionExpiry.stop(); m_rotctldFrameTimeout.stop(); m_rotctldFrame.clear(); m_rotctldAwaiting=false; m_buffer.clear();
         if (m_state.connected) {
             m_state = RotorState{};
             emit stateChanged();
@@ -371,7 +425,7 @@ void RotorLink::openArcoTcp()
         emit stateChanged();
         sendArco("C2\r");
         m_poll.start();
-        if (m_pendingAz >= 0.0) { const double target = m_pendingAz; m_pendingAz = -1.0; goTo(target); }
+        if (m_pendingAz >= 0.0) { const double target = m_pendingAz, elevation = m_pendingEl; m_pendingAz = -1.0; m_pendingEl = -1.0; goTo(target,elevation); }
     });
     connect(m_tcp, &QTcpSocket::readyRead, this, &RotorLink::handleArco);
     connect(m_tcp, &QTcpSocket::disconnected, this, [this] { m_poll.stop(); m_state = RotorState{}; emit stateChanged(); retryLater(); });
@@ -449,6 +503,11 @@ void RotorLink::handleJson(const QString& message)
         m_state.hasConfig = previous.hasConfig;
         m_state.azMin = previous.azMin;
         m_state.azMax = previous.azMax;
+        m_state.elMin = previous.elMin;
+        m_state.elMax = previous.elMax;
+        m_state.azLimitsKnown = previous.azLimitsKnown;
+        m_state.elLimitsKnown = previous.elLimitsKnown;
+        m_state.limitsInvalid = previous.limitsInvalid;
         m_state.parkAz = previous.parkAz;
         m_state.parkEl = previous.parkEl;
         m_state.tolerance = previous.tolerance;
@@ -468,7 +527,9 @@ void RotorLink::handleJson(const QString& message)
         return;
     }
     if (type == QLatin1String("error")) {
-        m_state.error = o.value(QStringLiteral("message")).toString();
+        m_state.error = o.value(QStringLiteral("message")).toString().trimmed();
+        if (m_state.error.isEmpty()) m_state.error=tr("Rotor gateway reported an unspecified error");
+        m_state.azTarget=-1.0; m_state.elTarget=-1.0;
         emit note(tr("Rotor: %1").arg(m_state.error), QStringLiteral("warning"));
         emit stateChanged();
         return;
@@ -505,10 +566,20 @@ void RotorLink::handleJson(const QString& message)
         m_state.parkEl = config.value(QStringLiteral("park_el")).isDouble()
                              ? config.value(QStringLiteral("park_el")).toDouble() : -1.0;
         const QJsonObject limits = config.value(QStringLiteral("limits")).toObject();
+        const auto validPair=[&limits](const char* low,const char* high) {
+            const auto a=limits.value(QLatin1String(low)), b=limits.value(QLatin1String(high));
+            return a.isDouble() && b.isDouble() && std::isfinite(a.toDouble()) && std::isfinite(b.toDouble()) && a.toDouble()<=b.toDouble();
+        };
+        m_state.azLimitsKnown=validPair("az_min","az_max");
+        m_state.elLimitsKnown=validPair("el_min","el_max");
+        m_state.limitsInvalid=(config.contains(QStringLiteral("limits")) && !config.value(QStringLiteral("limits")).isObject()) ||
+                              ((limits.contains(QStringLiteral("az_min")) || limits.contains(QStringLiteral("az_max"))) && !m_state.azLimitsKnown) ||
+                              ((limits.contains(QStringLiteral("el_min")) || limits.contains(QStringLiteral("el_max"))) && !m_state.elLimitsKnown);
         if (limits.value(QStringLiteral("az_min")).isDouble())
             m_state.azMin = limits.value(QStringLiteral("az_min")).toDouble();
         if (limits.value(QStringLiteral("az_max")).isDouble())
             m_state.azMax = limits.value(QStringLiteral("az_max")).toDouble();
+        if (m_state.elLimitsKnown) { m_state.elMin=limits.value(QStringLiteral("el_min")).toDouble(); m_state.elMax=limits.value(QStringLiteral("el_max")).toDouble(); }
         emit stateChanged();
         return;
     }
@@ -553,12 +624,91 @@ void RotorLink::handleJson(const QString& message)
     }
 }
 
+void RotorLink::fallbackRotctld()
+{
+    if (!m_running || m_backend!=Backend::Rotctld || m_rotctldProtocol!=RotctldProtocol::Probe) return;
+    m_rotctldProtocol=RotctldProtocol::Legacy;
+    m_poll.stop(); m_rotctldFrameTimeout.stop(); m_rotctldFrame.clear(); m_buffer.clear(); m_rotctldAwaiting=false;
+    m_state.hasEl=false; m_state.connected=false; m_state.linkUp=false; emit stateChanged();
+    if (m_tcp) { m_tcp->disconnect(this); m_tcp->abort(); }
+    openRotctld();
+}
+
+void RotorLink::pollRotctld()
+{
+    if (m_rotctldProtocol==RotctldProtocol::Legacy) { sendRotctld(QStringLiteral("p")); return; }
+    if (m_rotctldAwaiting) return;
+    m_rotctldAwaiting=true; m_rotctldFrame.clear();
+    sendRotctld(QStringLiteral("+p"));
+    m_rotctldFrameTimeout.start(m_rotctldProtocol==RotctldProtocol::Probe ? 1000 : 3500);
+}
+
 void RotorLink::handleRotctld()
 {
     if (!m_tcp)
         return;
     m_buffer += m_tcp->readAll();
-    // Le risposte sono corte: si legge quello che c'e' e si riparte pulito.
+    if (m_buffer.size()>4096) { m_buffer.clear(); m_rotctldPartial.stop(); m_state.hasEl=false; emit stateChanged(); return; }
+    if (m_rotctldProtocol!=RotctldProtocol::Legacy) {
+        while (m_buffer.contains('\n')) {
+            const qsizetype end=m_buffer.indexOf('\n');
+            const QByteArray line=m_buffer.left(end).trimmed(); m_buffer.remove(0,end+1);
+            if (m_rotctldProtocol==RotctldProtocol::Probe) {
+                if (line==QByteArrayLiteral("get_pos:")) {
+                    m_rotctldProtocol=RotctldProtocol::Extended; m_rotctldFrame="get_pos:\n"; m_rotctldFrameTimeout.start(3500);
+                } else if (!line.isEmpty()) { fallbackRotctld(); return; }
+                continue;
+            }
+            if (m_rotctldFrame.isEmpty()) {
+                if (line==QByteArrayLiteral("get_pos:") && m_rotctldAwaiting) m_rotctldFrame="get_pos:\n";
+                else if (line.startsWith(QByteArrayLiteral("RPRT ")) && line!=QByteArrayLiteral("RPRT 0")) {
+                    m_state.error=tr("rotctld command rejected: %1").arg(QString::fromLatin1(line));
+                    m_state.azTarget=-1.0;
+                    emit note(m_state.error,QStringLiteral("warning"));
+                    emit stateChanged();
+                }
+                continue; // An acknowledgement of a separate command.
+            }
+            m_rotctldFrame+=line+'\n';
+            if (m_rotctldFrame.size()>4096) { if (m_tcp) m_tcp->abort(); return; }
+            if (line.startsWith("RPRT ")) {
+                double az=m_state.az,el=m_state.el;
+                const bool valid=rotor::parseExtendedPosition(QString::fromLatin1(m_rotctldFrame),&az,&el);
+                m_rotctldFrame.clear(); m_rotctldAwaiting=false; m_rotctldFrameTimeout.stop();
+                m_state.connected=true;
+                if (valid) {
+                    m_state.moving=std::abs(az-m_state.az)>0.05; m_state.az=az; m_state.el=el; m_state.hasEl=true;
+                    m_state.updated=QDateTime::currentDateTimeUtc(); m_state.error.clear(); m_rotctldPositionExpiry.start();
+                } else {
+                    m_state.hasEl=false; m_state.error=tr("Invalid rotctld position response"); m_rotctldPositionExpiry.stop();
+                }
+                emit stateChanged();
+            }
+        }
+        return;
+    }
+    // Successful acknowledgements can share a TCP read with a position.
+    // Remove complete acknowledgement lines without discarding position data.
+    QByteArray filtered;
+    const auto parts=m_buffer.split('\n');
+    for (qsizetype i=0;i<parts.size();++i) {
+        if (i+1<parts.size()) {
+            if (parts.at(i).trimmed() != QByteArrayLiteral("RPRT 0")) { filtered += parts.at(i); filtered += '\n'; }
+        } else filtered += parts.at(i);
+    }
+    m_buffer=filtered;
+    if (!m_buffer.contains('\n')) return;
+    if (m_buffer.count('\n') < 2 && !m_buffer.startsWith("RPRT")) {
+        if (m_state.hasEl) { m_state.hasEl=false; emit stateChanged(); }
+        m_rotctldPartial.start();
+        return;
+    }
+    m_rotctldPartial.stop();
+    finishRotctldResponse();
+}
+
+void RotorLink::finishRotctldResponse()
+{
     const QString reply = QString::fromLatin1(m_buffer);
     if (!reply.endsWith(QLatin1Char('\n')))
         return;
@@ -566,17 +716,26 @@ void RotorLink::handleRotctld()
 
     double az = m_state.az;
     double el = m_state.el;
-    if (rotor::parsePosition(reply, &az, &el)) {
+    bool hasEl = false;
+    if (rotor::parsePosition(reply, &az, &el, &hasEl)) {
         const bool moving = std::abs(az - m_state.az) > 0.05;
         m_state.az = az;
         m_state.el = el;
-        m_state.hasEl = reply.split(QLatin1Char('\n'), Qt::SkipEmptyParts).size() > 1;
+        m_state.hasEl = hasEl;
+        if (hasEl) m_rotctldPositionExpiry.start(); else m_rotctldPositionExpiry.stop();
         m_state.moving = moving;
         m_state.updated = QDateTime::currentDateTimeUtc();
         m_state.error.clear();
         emit stateChanged();
     } else if (reply.contains(QLatin1String("RPRT")) && !reply.contains(QLatin1String("RPRT 0"))) {
+        m_rotctldPositionExpiry.stop();
+        m_state.hasEl = false;
         m_state.error = reply.trimmed();
+        emit stateChanged();
+    } else if (!reply.contains(QLatin1String("RPRT 0"))) {
+        m_rotctldPositionExpiry.stop();
+        m_state.hasEl = false;
+        m_state.error = tr("Invalid rotctld position response");
         emit stateChanged();
     }
 }
@@ -627,6 +786,7 @@ void RotorLink::goTo(double az, double el)
         // Il gateway sta ancora arrivando: il puntamento non si perde, parte
         // appena c'e'.
         m_pendingAz = target;
+        m_pendingEl = el;
         m_state.azTarget = target;
         emit stateChanged();
         return;
@@ -708,6 +868,17 @@ void RotorLink::requestHistory(int limit)
     }
 }
 
+void RotorLink::invalidateLimits()
+{
+    m_state.limitsInvalid=true;
+    emit stateChanged();
+}
+
+void RotorLink::requestConfig()
+{
+    if (m_backend==Backend::DecoRotor) sendJson({{QStringLiteral("cmd"),QStringLiteral("config")}});
+}
+
 void RotorLink::setConfig(const QVariantMap& values)
 {
     if (m_backend != Backend::DecoRotor || values.isEmpty())
@@ -726,6 +897,8 @@ void RotorLink::requestBearing(const QString& locator)
 
 void RotorLink::halt(bool fast)
 {
+    m_pendingAz = -1.0;
+    m_pendingEl = -1.0;
     if (m_backend == Backend::DecoRotor) {
         sendJson({{QStringLiteral("cmd"), QStringLiteral("stop")},
                   {QStringLiteral("axis"), QStringLiteral("all")},
@@ -741,6 +914,12 @@ void RotorLink::halt(bool fast)
 
 void RotorLink::park()
 {
+    m_pendingAz = -1.0;
+    m_pendingEl = -1.0;
+    if (m_backend == Backend::DecoRotor || m_backend == Backend::Rotctld) {
+        m_state.azTarget = -1.0;
+        emit stateChanged();
+    }
     if (m_backend == Backend::DecoRotor)
         sendJson({{QStringLiteral("cmd"), QStringLiteral("park")}});
     else if (m_backend == Backend::Rotctld)

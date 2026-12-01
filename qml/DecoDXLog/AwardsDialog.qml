@@ -49,19 +49,27 @@ DialogFrame {
                 color: Theme.textSecondary; wrapMode: Text.Wrap
             }
             ListView {
+                id: entityRows
                 Layout.fillWidth: true; Layout.fillHeight: true; clip: true
                 model: entityQsos.rows
                 ScrollBar.vertical: ScrollBar {}
                 delegate: Rectangle {
                     required property var modelData
-                    width: ListView.view.width; height: 36
+                    readonly property string probeCredit: creditText.visible ? creditText.text : ""
+                    readonly property int probeCreditFormat: creditText.textFormat
+                    width: ListView.view.width; height: Math.max(36, evidenceRow.implicitHeight + 8)
                     color: rowHover.hovered ? Theme.bgMedium : "transparent"
-                    RowLayout {
-                        anchors.fill: parent; anchors.leftMargin: 8; spacing: 10
-                        Text { text: modelData.call; Layout.preferredWidth: 85; color: Theme.accentColor; font.bold: true }
-                        Text { text: modelData.date + " " + modelData.time; Layout.fillWidth: true; color: Theme.textSecondary }
-                        Text { text: modelData.band + " " + modelData.mode; Layout.preferredWidth: 90; color: Theme.textSecondary }
-                        Text { text: modelData.services || qsTr("No received QSL"); Layout.preferredWidth: 140; elide: Text.ElideRight; color: Theme.textSecondary }
+                    ColumnLayout {
+                        id: evidenceRow; anchors.fill: parent; anchors.leftMargin: 8; anchors.rightMargin: 8; spacing: 2
+                        RowLayout {
+                            Layout.fillWidth: true; spacing: 10
+                            Text { text: modelData.call; Layout.preferredWidth: 85; color: Theme.accentColor; font.bold: true }
+                            Text { text: modelData.date + " " + modelData.time; Layout.fillWidth: true; color: Theme.textSecondary }
+                            Text { text: modelData.band + " " + modelData.mode; Layout.preferredWidth: 90; color: Theme.textSecondary }
+                            Text { text: modelData.services || qsTr("No received QSL"); Layout.preferredWidth: 140; elide: Text.ElideRight; color: Theme.textSecondary }
+                        }
+                        Text { id: creditText; Layout.fillWidth: true; visible: !!modelData.creditGranted; wrapMode: Text.Wrap; textFormat: Text.PlainText; color: Theme.textSecondary
+                            text: qsTr("Recorded ADIF credits: %1").arg(modelData.creditGranted || "") }
                     }
                     HoverHandler { id: rowHover; cursorShape: Qt.PointingHandCursor }
                     TapHandler { onTapped: { const id = modelData.id; entityQsos.close(); Qt.callLater(() => root.openQso(id)) } }
@@ -117,6 +125,7 @@ DialogFrame {
     property int vuccTarget: 100
     property var vuccResult: ({})
     property var vuccChoices: ({})
+    property var vuccGrounded: ({})
     property var vuccOffsets: ({})
     property string vuccExportMessage: ""
     readonly property int vuccInitial: decolog.vuccInitialThreshold(vuccScope,vuccBand)
@@ -129,6 +138,7 @@ DialogFrame {
     property bool plannerSelectionDirty: false
     property bool plannerLoading: false
     property string plannerScope: ""
+    property string plannerToken: ""
     property string plannerSaveError: ""
     property int accountListRevision: 0
     property bool plannerExternalProbe: false
@@ -145,10 +155,11 @@ DialogFrame {
 
     function loadPlannerScope(force) {
         const saved = decolog.qslGoalSelection()
-        if (saved.error) { plannerSaveError=saved.error; plannerScope=""; return }
+        if (saved.error) { plannerSaveError=saved.error; plannerScope=""; plannerToken=""; return }
         if (!force && saved.scope === plannerScope) return
         plannerLoading=true
         plannerScope=saved.scope
+        plannerToken=saved.token || ""
         plannerSaveError=""
         if (saved.found) plannerGoals=saved.goals
         else {
@@ -164,18 +175,28 @@ DialogFrame {
     }
     function persistPlannerGoals() {
         if (!plannerScope) { plannerSaveError=qsTr("Open a log before saving goals"); return false }
-        plannerSaveError=decolog.saveQslGoalSelection(plannerGoals)
+        plannerSaveError=decolog.saveQslGoalSelection(plannerGoals,plannerToken)
+        if (!plannerSaveError) {
+            const saved=decolog.qslGoalSelection()
+            if (saved.error || saved.scope !== plannerScope || !saved.found || JSON.stringify(saved.goals) !== JSON.stringify(plannerGoals))
+                plannerSaveError=qsTr("The saved QSL goals changed. Reload them before saving.")
+            else plannerToken=saved.token || ""
+        }
         return !plannerSaveError
     }
 
     property string plannerPendingService: ""
+    property bool plannerRecoveryProbe: false
+    property bool plannerRecoverySawError: false
     property bool plannerUnverified: false
+    property string plannerServiceStatus: ""
     function plannerCandidateRows() {
         if (decolog.qslPlan.stale || plannerSelectionDirty) return []
         const rows = decolog.qslPlan.candidates || []
         if (!plannerPendingService) return rows
         return rows.filter(c => (plannerUnverified ? (c.pending || []).indexOf(plannerPendingService) < 0 && (c.received || []).indexOf(plannerPendingService) < 0
                                                   : (c.pending || []).indexOf(plannerPendingService) >= 0) &&
+                                (!plannerServiceStatus || (c[plannerServiceStatus] || []).indexOf(plannerPendingService) >= 0) &&
                                 (c.benefits || []).some(b => (b.services || []).indexOf(plannerPendingService) >= 0))
     }
     function schedulePlannerRefresh() {
@@ -192,6 +213,10 @@ DialogFrame {
     Connections {
         target: decolog
         function onQslPlanChanged() {
+            if (root.plannerRecoveryProbe && decolog.qslPlan.error) root.plannerRecoverySawError=true
+            if (root.plannerRecoveryProbe && root.plannerRecoverySawError && !decolog.qslPlanBusy && !decolog.qslPlan.stale && !decolog.qslPlan.error && (decolog.qslPlan.candidates || []).length) {
+                console.warn("PROBE qsl recovery " + JSON.stringify(decolog.qslPlan)); root.plannerRecoveryProbe=false
+            }
             if (root.plannerExternalProbe && decolog.qslPlan.error) console.warn("PROBE qslExternal error "+decolog.qslPlan.error)
             if (root.plannerExternalProbe && decolog.qslPlan.stale) { root.plannerExternalSawStale=true; console.warn("PROBE qslExternal stale"); console.warn("PROBE qslExternal guard "+JSON.stringify(decolog.qslPlanAlternativePage(1,"dxcc","291",0))) }
             if (root.plannerExternalProbe && root.plannerExternalSawStale && !decolog.qslPlanBusy && !decolog.qslPlan.stale && decolog.qslPlan.candidates) {
@@ -211,7 +236,7 @@ DialogFrame {
         plannerGoals = selected
         alternativesDialog.close()
         paperConfirm.close()
-        persistPlannerGoals()
+        if (!persistPlannerGoals()) { plannerSelectionDirty = true; plannerRefresh.stop(); return }
         plannerSelectionDirty = true
         schedulePlannerRefresh()
     }
@@ -246,8 +271,76 @@ DialogFrame {
         accountPicker.activated(accountPicker.accountOptions.indexOf("account-A")); loadPlannerScope(false)
         console.warn("PROBE qslaccounts " + JSON.stringify({firstInitial:firstInitial,first:first,secondInitial:secondInitial,second:second,back:plannerGoals,error:plannerSaveError,label:plannerAccountLabel.text,options:accountPicker.accountOptions,field:accountInput.text,manual:manual}))
     }
+    function probeQslGoalConflict() {
+        openAt("dxcc"); decolog.awardProfile=1; qslPlanner.open(); loadPlannerScope(true)
+        const remote=decolog.qslGoalSelection()
+        const otherError=decolog.saveQslGoalSelection(["waz"],remote.token)
+        plannerGoals=["vucc"]; const staleSaved=persistPlannerGoals(); const conflict=plannerSaveError
+        const retained=decolog.qslGoalSelection().goals
+        reloadGoalsButton.clicked(); const reloaded=plannerGoals.slice()
+        plannerGoals=["vucc"]; const retry=persistPlannerGoals(); const finalGoals=decolog.qslGoalSelection().goals
+        console.warn("PROBE qslgoal conflict " + JSON.stringify({otherError:otherError,staleSaved:staleSaved,conflict:conflict,retained:retained,reloaded:reloaded,retry:retry,finalGoals:finalGoals,error:plannerSaveError}))
+    }
+    function probeExternalQslGoalConflict() {
+        openAt("dxcc"); decolog.awardProfile=1; qslPlanner.open(); loadPlannerScope(true)
+        plannerRefresh.stop(); console.warn("PROBE qslgoal external ready"); qslGoalExternalWait.start()
+    }
+    Timer { id:qslGoalExternalWait; interval:50; repeat:true; property int tries:0
+        onTriggered: {
+            const current=decolog.qslGoalSelection()
+            if (!current.error && current.token===root.plannerToken && ++tries<120) return
+            stop(); root.plannerGoals=["vucc"]; const staleSaved=root.persistPlannerGoals(); const conflict=root.plannerSaveError
+            const retained=decolog.qslGoalSelection().goals; reloadGoalsButton.clicked(); const reloaded=root.plannerGoals.slice()
+            root.plannerGoals=["vucc"]; const retry=root.persistPlannerGoals()
+            console.warn("PROBE qslgoal external result " + JSON.stringify({staleSaved:staleSaved,conflict:conflict,retained:retained,reloaded:reloaded,retry:retry,finalGoals:decolog.qslGoalSelection().goals}))
+        }
+    }
     function probeQslPlan() { openAt("dxcc"); plannerProbeStart.start() }
+    function probeQslPlanNarrow() { openAt("dxcc"); plannerNarrowStart.start() }
+    Timer { id:plannerNarrowStart; interval:1000; onTriggered: {
+        openPlannerButton.clicked(); qslPlanner.width=420; root.plannerGoals=["dxcc"]; root.plannerSelectionDirty=false; buildPlannerButton.clicked(); plannerNarrowCheck.start()
+    } }
+    Timer { id:plannerNarrowCheck; interval:150; repeat:true; property int tries:0; onTriggered: {
+        if ((decolog.qslPlanBusy || !unverifiedRoutes.count) && ++tries<30) return
+        stop(); const route=unverifiedRoutes.itemAt(0)
+        console.warn("PROBE qsl narrow " + (route ? JSON.stringify(route.probeGeometry()) : "missing"))
+    } }
+    function probeQslCostRepair() { openAt("dxcc"); plannerCostRepairStart.start() }
+    Timer { id:plannerCostRepairStart; interval:1000; onTriggered: {
+        openPlannerButton.clicked(); root.plannerGoals=["dxcc"]; root.plannerSelectionDirty=false; buildPlannerButton.clicked(); plannerCostRepairCheck.start()
+    } }
+    Timer { id:plannerCostRepairCheck; interval:200; repeat:true; property int tries:0; onTriggered: {
+        const plan=decolog.qslPlan
+        if ((!decolog.qslPlanCurrent() || !(plan.paperRoutes || []).length || !paperRoutes.itemAtIndex(0)) && ++tries<40) return
+        stop(); const row=paperRoutes.itemAtIndex(0)
+        console.warn("PROBE cost repair row " + (row ? row.probeText : "missing"))
+        if (!row) return
+        costEditor.edit(plan.paperRoutes[0]); clearCostButton.clicked()
+        console.warn("PROBE cost repair cleared " + !costEditor.visible + " " + costError.text)
+    } }
+    function probeDxccFacet() { openAt("dxcc"); dxccFacetProbe.start() }
+    function probeSatelliteDxccFacet() { openAt("dxcc_sat"); dxccFacetProbe.start() }
+    function probeWasFacet() { openAt("was"); dxccFacetProbe.start() }
+    function probeDxccEvidence() { openAt("dxcc"); dxccEvidenceStart.start() }
+    function probeEntityEvidence(id, key) { openAt(id); dxccEvidenceStart.entityKey=key; dxccEvidenceStart.start() }
+    Timer { id: dxccEvidenceStart; property string entityKey: "291"; interval: 1000; onTriggered: { showEntityQsos(entityKey,entityKey); dxccEvidenceProbe.start() } }
+    Timer { id: dxccEvidenceProbe; interval: 100; repeat: true; property int tries: 0
+        onTriggered: { if ((entityQsos.loading || (!entityQsos.failed && !entityRows.itemAtIndex(0))) && ++tries<25) return; stop();
+            const texts=[], formats=[]; for (let i=0; i<entityRows.count; ++i) { const item=entityRows.itemAtIndex(i); if (item && item.probeCredit) { texts.push(item.probeCredit); formats.push(item.probeCreditFormat) } }
+            console.warn("PROBE dxcc evidence " + JSON.stringify({failed:entityQsos.failed, rows:entityQsos.rows, creditTexts:texts, creditFormats:formats})) } }
+    Timer { id: dxccFacetProbe; interval: 1000
+        onTriggered: console.warn("PROBE dxcc facet " + JSON.stringify({summary:root.current, items:root.items, totals:root.totals, error:decolog.awardCalculationError || "", errorVisible:awardCalculationErrorLabel.visible, errorText:awardCalculationErrorLabel.text})) }
+    property bool probePlanLocalChange: false
+    function probeVerifiedCard(onlyCard,localChange) { probePlanLocalChange=!!localChange; openAt("dxcc"); decolog.awardConfirmCard=!!onlyCard; if (onlyCard) { decolog.awardConfirmLotw=false; decolog.awardConfirmEqsl=false } verifiedCardStart.start() }
+    Timer { id: verifiedCardStart; interval: 1000
+        onTriggered: { openPlannerButton.clicked(); root.plannerGoals=["dxcc"]; root.plannerSelectionDirty=false; decolog.buildQslPlan(root.plannerGoals); verifiedCardReady.start() } }
+    Timer { id: verifiedCardReady; interval: 100; repeat: true; property int tries: 0
+        onTriggered: { if ((decolog.qslPlanBusy || !decolog.qslPlan.candidates || !decolog.qslPlan.candidates.length) && ++tries<30) return
+            stop(); const row=qslPlanCandidates.itemAtIndex(0); console.warn("PROBE verified card " + JSON.stringify({plan:decolog.qslPlan, route:row ? row.probeRoute : "missing", ignored:row ? row.probeIgnored : "missing", ignoredVisible:row ? row.probeIgnoredVisible : false, ignoredSent:row ? row.probeIgnoredSent : "missing", ignoredSentVisible:row ? row.probeIgnoredSentVisible : false, queueEnabled:row ? row.probeQueueEnabled : false, priority:row ? row.probePriority : "missing"}))
+            if (root.probePlanLocalChange) { const before=decolog.qslPlanCurrent(); const error=decolog.saveActivityReportSettings(2026,"20m"); console.warn("PROBE qsl local before="+before+" after="+decolog.qslPlanCurrent()+" error="+error); planLocalChangedProbe.start() } } }
+    Timer { id:planLocalChangedProbe; interval:3000; onTriggered:console.warn("PROBE qsl local stale="+!!decolog.qslPlan.stale) }
     function probeQslPlanError() { openAt("dxcc"); plannerErrorStart.start() }
+    function probeQslRecovery() { plannerRecoveryProbe=true; probeQslPlanError() }
     Timer { id: plannerErrorStart; interval: 1000
         onTriggered: { openPlannerButton.clicked(); plannerRefresh.stop(); root.plannerGoals=["dxcc"]; root.plannerSelectionDirty=false; decolog.buildQslPlan(root.plannerGoals); plannerErrorReady.start() } }
     Timer { id: plannerErrorReady; interval: 100; repeat: true; property int tries: 0
@@ -348,11 +441,13 @@ DialogFrame {
             }
             for (let i=0;i<unverifiedRoutes.count;++i) {
                 const route=unverifiedRoutes.itemAt(i)
+                if (route) console.warn("PROBE qslplan unverified route " + route.probeText)
                 if (route && route.service === "lotw") {
                     route.probeFilter()
                     console.warn("PROBE qslplan unverified count=" + qslPlanCandidates.count + " first=" + (qslPlanCandidates.count ? qslPlanCandidates.model[0].id : 0))
+                    route.probeStatus("queued"); console.warn("PROBE qslplan queued count=" + qslPlanCandidates.count)
+                    route.probeStatus("requested"); console.warn("PROBE qslplan requested count=" + qslPlanCandidates.count)
                     root.plannerPendingService=""
-                    break
                 }
             }
             const grouped = paperRoutes.itemAtIndex(0)
@@ -455,6 +550,7 @@ DialogFrame {
                 }
             }
             Text { Layout.fillWidth: true; visible: !!root.plannerSaveError; color: Theme.textSecondary; wrapMode: Text.Wrap; text: root.plannerSaveError }
+            GlassButton { id: reloadGoalsButton; visible: !!root.plannerSaveError; text: qsTr("Reload saved goals"); onClicked: root.loadPlannerScope(true) }
             Text {
                 id: qslPlanStatus
                 objectName: "qslPlanStatus"
@@ -495,7 +591,7 @@ DialogFrame {
                         id: electronicFilter
                         text: qsTr("Show QSO")
                         Accessible.name: qsTr("Show QSO awaiting %1").arg(modelData.service.toUpperCase())
-                        onClicked: { root.plannerUnverified=false; root.plannerPendingService = modelData.service }
+                        onClicked: { root.plannerServiceStatus=""; root.plannerUnverified=false; root.plannerPendingService = modelData.service }
                     }
                 }
             }
@@ -508,21 +604,38 @@ DialogFrame {
             Repeater {
                 id:unverifiedRoutes
                 model:(decolog.qslPlan.stale || root.plannerSelectionDirty) ? [] : (decolog.qslPlan.unverifiedElectronic || [])
-                delegate:RowLayout {
+                delegate:ColumnLayout {
                     required property var modelData
                     readonly property string service:modelData.service
+                    readonly property string probeText:unverifiedLabel.text
                     function probeFilter() { unverifiedFilter.clicked() }
+                    function probeStatus(status) { if (status==="queued") queuedFilter.clicked(); else requestedFilter.clicked() }
+                    function probeGeometry() {
+                        const buttons=[unverifiedFilter,queuedFilter,requestedFilter].filter(b => b.visible)
+                        return {windowWidth:qslPlanner.width, width:width, fits:buttons.every(b => b.mapToItem(this,0,0).x >= 0 && b.mapToItem(this,0,0).x + b.width <= width + 1),
+                                label:unverifiedLabel.text, buttonTexts:buttons.map(b => b.text), buttons:buttons.length}
+                    }
                     Layout.fillWidth:true
-                    Text { Layout.fillWidth:true; color:Theme.textPrimary; wrapMode:Text.Wrap
-                        text:qsTr("%1: %2 QSO · %3 potential benefits").arg(modelData.service.toUpperCase()).arg(modelData.qsoCount).arg(modelData.uniqueBenefits) }
+                    Text { id:unverifiedLabel; Layout.fillWidth:true; color:Theme.textPrimary; wrapMode:Text.Wrap
+                        text:qsTr("%1: %2 QSO · %3 potential benefits").arg(modelData.service.toUpperCase()).arg(modelData.qsoCount).arg(modelData.uniqueBenefits)
+                             + ((modelData.queuedCount || modelData.requestedCount) ? qsTr(" · queued %1 · requested by you %2").arg(modelData.queuedCount || 0).arg(modelData.requestedCount || 0) : "") }
+                    RowLayout {
+                    Layout.fillWidth:true
                     GlassButton { id:unverifiedFilter; text:qsTr("Show QSO"); Accessible.name:qsTr("Show unverified QSO for %1").arg(modelData.service.toUpperCase())
-                        onClicked:{ root.plannerUnverified=true; root.plannerPendingService=modelData.service } }
+                        onClicked:{ root.plannerServiceStatus=""; root.plannerUnverified=true; root.plannerPendingService=modelData.service } }
+                    GlassButton { id:queuedFilter; text:qsTr("Queued"); visible:(modelData.queuedCount || 0)>0
+                        Accessible.name:qsTr("Show queued QSO for %1").arg(modelData.service.toUpperCase())
+                        onClicked:{ root.plannerServiceStatus="queued"; root.plannerUnverified=true; root.plannerPendingService=modelData.service } }
+                    GlassButton { id:requestedFilter; text:qsTr("Requested"); visible:(modelData.requestedCount || 0)>0
+                        Accessible.name:qsTr("Show requested QSO for %1").arg(modelData.service.toUpperCase())
+                        onClicked:{ root.plannerServiceStatus="requested"; root.plannerUnverified=true; root.plannerPendingService=modelData.service } }
+                    }
                 }
             }
             RowLayout {
                 Layout.fillWidth: true
                 visible: root.plannerPendingService.length > 0
-                Text { Layout.fillWidth: true; color: Theme.textSecondary; text: root.plannerUnverified ? qsTr("Showing unverified QSO for %1").arg(root.plannerPendingService.toUpperCase()) : qsTr("Showing QSO awaiting %1").arg(root.plannerPendingService.toUpperCase()) }
+                Text { Layout.fillWidth: true; color: Theme.textSecondary; text: root.plannerServiceStatus==="queued" ? qsTr("Showing queued QSO for %1").arg(root.plannerPendingService.toUpperCase()) : root.plannerServiceStatus==="requested" ? qsTr("Showing requested QSO for %1").arg(root.plannerPendingService.toUpperCase()) : root.plannerUnverified ? qsTr("Showing unverified QSO for %1").arg(root.plannerPendingService.toUpperCase()) : qsTr("Showing QSO awaiting %1").arg(root.plannerPendingService.toUpperCase()) }
                 GlassButton { text: qsTr("Show all candidates"); onClicked: root.plannerPendingService = "" }
             }
             ListView {
@@ -534,10 +647,10 @@ DialogFrame {
                     readonly property string probeText: routeLabel.text
                     width: ListView.view.width
                     Text {
-                        id: routeLabel; Layout.fillWidth: true; color: Theme.textPrimary; wrapMode: Text.Wrap
+                        id: routeLabel; Layout.fillWidth: true; color: modelData.costError ? Theme.warningColor : Theme.textPrimary; wrapMode: Text.Wrap
                         text: modelData.manager + " · " + (modelData.channel === "B" ? qsTr("bureau") : qsTr("direct"))
                             + " · " + qsTr("QSO: %1 · potential benefits: %2").arg(modelData.qsoIds.join(", ")).arg(modelData.uniqueBenefits)
-                            + " · " + (!modelData.cost ? qsTr("cost unknown")
+                            + " · " + (modelData.costError ? qsTr("Cost error: %1 — edit or clear it").arg(modelData.costError) : !modelData.cost ? qsTr("cost unknown")
                                 : qsTr("%1 %2 · %3").arg(modelData.cost.amount).arg(modelData.cost.currency)
                                     .arg(modelData.cost.basis === "estimate" ? qsTr("operator estimate") : qsTr("operator-supplied source: %1 (%2)").arg(modelData.cost.source).arg(modelData.cost.observedDate)))
                     }
@@ -554,6 +667,12 @@ DialogFrame {
                     readonly property string probeText: candidateHeading.text + " " + candidatePriority.text + " " + candidateBenefits.text
                     readonly property string probeRoute: candidateRoute.text
                     readonly property string probeStates: candidateStates.text
+                    readonly property string probeIgnored: candidateIgnored.text
+                    readonly property bool probeIgnoredVisible: candidateIgnored.visible
+                    readonly property string probeIgnoredSent: candidateIgnoredSent.text
+                    readonly property bool probeIgnoredSentVisible: candidateIgnoredSent.visible
+                    readonly property bool probeQueueEnabled: reviewQueueButton.enabled
+                    readonly property string probePriority: candidatePriority.text
                     function probeOpenQueue() { reviewQueueButton.clicked() }
                     width: ListView.view.width; height: row.implicitHeight + 14; radius: 4
                     color: Theme.glassOverlay; border.color: Theme.borderSoft
@@ -565,7 +684,9 @@ DialogFrame {
                             text: modelData.priorityRank > 0
                                   ? qsTr("Priority %1 · adds %2 · %3 already sent/unconfirmed").arg(modelData.priorityRank)
                                       .arg(modelData.marginalBenefits.join(", ")).arg(modelData.pendingMarginalCount)
-                                  : qsTr("Alternative: its benefits are covered by higher-priority candidates") }
+                                  : (modelData.usableBenefitCount || 0) === 0
+                                    ? qsTr("Review required: no accepted confirmation route is available")
+                                    : qsTr("Alternative: its benefits are covered by higher-priority candidates") }
                         Text { id: candidateBenefits; Layout.fillWidth: true; wrapMode: Text.Wrap; color: Theme.textSecondary
                             text: modelData.benefits.map(b => b.award.toUpperCase() + " " + b.key + " [" + b.services.join(", ") + "] · "
                                 + qsTr("alternatives: %1").arg(b.alternatives.join(", ") || qsTr("none"))
@@ -581,19 +702,27 @@ DialogFrame {
                                     : Date.now() - Date.parse(modelData.managerObservedAt) > 180 * 86400000
                                       ? qsTr("route evidence older than 180 days; verify") : qsTr("verify route")) }
                         Text { id: candidateStates; Layout.fillWidth:true; wrapMode:Text.Wrap; color:Theme.textSecondary
-                            visible:(modelData.queued || []).length>0 || (modelData.requested || []).length>0
-                            text:qsTr("Queued: %1 · Requested: %2 (not recorded as sent)")
+                            visible:(modelData.queued || []).length>0 || (modelData.requested || []).length>0 || (modelData.requestedByStation || []).length>0
+                            text:qsTr("Queued to send: %1 · Requested by you: %2 · Requested by the contacted station: %3")
                                 .arg((modelData.queued || []).join(", ") || qsTr("none"))
-                                .arg((modelData.requested || []).join(", ") || qsTr("none")) }
+                                .arg((modelData.requested || []).join(", ") || qsTr("none"))
+                                .arg((modelData.requestedByStation || []).join(", ") || qsTr("none")) }
                         Text { Layout.fillWidth:true; wrapMode:Text.Wrap; color:Theme.textSecondary; visible:(modelData.pendingDetails || []).length>0
                             text:(modelData.pendingDetails || []).map(p => root.pendingDetailText(p)).join("\n") }
+                        Text { id:candidateIgnored; Layout.fillWidth:true; wrapMode:Text.Wrap; color:Theme.warningColor; visible:(modelData.ignoredReceived || []).length>0
+                            text:qsTr("Confirmation marked ignored or invalid: %1. Review its QSL status before using this route.").arg((modelData.ignoredReceived || []).join(", ")) }
+                        Text { id:candidateIgnoredSent; Layout.fillWidth:true; wrapMode:Text.Wrap; color:Theme.warningColor; visible:(modelData.ignoredSent || []).length>0
+                            text:qsTr("Sending marked ignored or invalid: %1. Review its QSL status before queueing.").arg((modelData.ignoredSent || []).join(", ")) }
                         RowLayout {
                             GlassButton { text: qsTr("Open QSO"); onClicked: root.openQso(modelData.id) }
                             GlassButton { text: qsTr("View all alternatives"); onClicked: alternativesDialog.showCandidate(modelData) }
                             GlassButton {
                                 id: reviewQueueButton
                                 text: qsTr("Review paper queue")
-                                enabled: !decolog.cards.operationBusy && modelData.benefits.some(b => b.services.indexOf("card") >= 0)
+                                enabled: !decolog.cards.operationBusy && (modelData.ignoredReceived || []).indexOf("card") < 0 && (modelData.ignoredSent || []).indexOf("card") < 0
+                                         && (modelData.pending || []).indexOf("card") < 0 && (modelData.queued || []).indexOf("card") < 0 && (modelData.received || []).indexOf("card") < 0
+                                         && ((modelData.requested || []).indexOf("card") < 0 || (modelData.requestedByStation || []).indexOf("card") >= 0)
+                                         && modelData.benefits.some(b => b.services.indexOf("card") >= 0)
                                 onClicked: paperConfirm.review(modelData,decolog.qslPlan.logPath)
                             }
                         }
@@ -619,7 +748,7 @@ DialogFrame {
             Text { Layout.fillWidth: true; wrapMode: Text.Wrap; color: Theme.textPrimary
                 text: qsTr("Add %1 · QSO #%2 to the paper queue?").arg(paperConfirm.candidate.call || "").arg(paperConfirm.candidate.id || "") }
             Text { Layout.fillWidth: true; wrapMode: Text.Wrap; color: Theme.textSecondary
-                text: qsTr("Review the QSO and route first. Already queued, sent, confirmed, edited or changed-route records are left unchanged. This does not send a request.") }
+                text: qsTr("Review the QSO and route first. Already queued, sent, confirmed, ignored, edited or changed-route records are left unchanged. A request from the contacted station can be queued. This does not send a request.") }
             StyledComboBox { id: paperChannel; Layout.preferredWidth: 180; model: [qsTr("Bureau"),qsTr("Direct")] }
             Text { id: paperError; Layout.fillWidth: true; color: Theme.warningColor; wrapMode: Text.Wrap }
             Item { Layout.fillHeight: true }
@@ -802,6 +931,10 @@ DialogFrame {
         marathonReviewProbeTimer.started = false
         marathonReviewProbeTimer.restart()
     }
+    function marathonReviewMessage(message) {
+        const m = /^QSO ([0-9]+): unrecognised propagation (.*); review recorded path$/.exec(message)
+        return m ? qsTr("QSO %1: unrecognised propagation %2; review recorded path").arg(m[1]).arg(m[2]) : message
+    }
     Timer {
         id: marathonReviewProbeTimer
         property int attempts: 0
@@ -910,21 +1043,41 @@ DialogFrame {
     }
 
     function refreshVucc() {
-        vuccResult = decolog.vuccPreview(vuccBand, vuccAccount, vuccSite, vuccTarget, vuccScope, vuccChoices, vuccOffsets)
+        vuccResult = decolog.vuccPreview(vuccBand, vuccAccount, vuccSite, vuccTarget, vuccScope, vuccChoices, vuccOffsets, vuccGrounded)
     }
     function vuccPage(grid,offset) {
         const pages=Object.assign({},vuccOffsets); pages[grid]=offset
         vuccOffsets=pages; refreshVucc()
     }
+    function applyVuccGrounded(updated,rowIndex) {
+        vuccGrounded=updated; refreshVucc()
+        Qt.callLater(function() { vuccAirRows.positionViewAtIndex(rowIndex,ListView.Contain) })
+    }
     function openVuccHistory(row) {
         vuccHistory.qso=row; vuccHistory.generation=String(vuccResult.logGeneration || "");
         vuccHistory.cursors=[""]; vuccHistory.page=0; vuccHistory.load(); vuccHistory.open()
     }
-    Connections { target:decolog; function onLogChanged() { root.vuccResult=({}); root.vuccChoices=({}); root.vuccOffsets=({}); vuccReview.close(); vuccHistory.close(); root.marathonPreview=({}); marathonReview.close() } }
+    Connections { target:decolog; function onLogChanged() { root.vuccResult=({}); root.vuccChoices=({}); root.vuccOffsets=({}); root.vuccGrounded=({}); vuccReview.close(); vuccHistory.close(); root.marathonPreview=({}); marathonReview.close() } }
+    function probeVuccIntegrity() {
+        openAt("dxcc")
+        root.refreshVucc()
+        vuccReview.open()
+        Qt.callLater(() => console.warn("PROBE vucc integrity valid=" + root.vuccResult.valid + " visible=" + vuccIntegrityError.visible + " error=" + (root.vuccResult.error || "")))
+    }
     function probeVuccReview(satellite) {
         openAt("dxcc"); vuccBand=satellite ? "2m" : "6m"; vuccScopePicker.currentIndex=satellite ? 1 : 0; refreshVucc(); vuccReview.open()
         Qt.callLater(function() { const row=vuccCandidateRows.itemAtIndex(0); const excluded=vuccExcludedRows.itemAtIndex(0); console.warn("PROBE vuccReview open="+vuccReview.visible+" row="+(row ? row.text : "missing")+" excluded="+(excluded ? excluded.text : "missing")+" gridEvidence="+((root.vuccResult.eligible || [])[0] || {}).gridEvidence+" notice="+vuccGridEvidenceNotice.text)
             console.warn("PROBE vucc exclusions " + JSON.stringify(root.vuccResult.exclusions || []))
+            const air=(root.vuccResult.aeronauticalReview || [])[0]
+            if (air) {
+                const approved={}; approved[String(air.qsoId)]={qsoUuid:air.qsoUuid,qsoRevision:air.qsoRevision}
+                const accepted=decolog.vuccPreview(vuccBand,vuccAccount,vuccSite,vuccTarget,vuccScope,{}, {},approved)
+                const acceptedRow=(accepted.eligible || []).find(x => x.qsoId === air.qsoId)
+                approved[String(air.qsoId)]={qsoUuid:air.qsoUuid,qsoRevision:air.qsoRevision+1}
+                const stale=decolog.vuccPreview(vuccBand,vuccAccount,vuccSite,vuccTarget,vuccScope,{}, {},approved)
+                console.warn("PROBE vucc grounded listed=true accepted="+((accepted.eligible || []).some(x => x.qsoId === air.qsoId))+" stale="+(stale.valid === false))
+                console.warn("PROBE vucc ground provenance="+!!(acceptedRow && acceptedRow.groundedReview))
+            }
             console.warn("PROBE vucc sites distant=" + root.vuccResult.siteDistantCount + " missing=" + root.vuccResult.siteMissingCount + " anchor=" + root.vuccResult.siteAnchorGrid)
             if (row && row.modelData.alternativeCount > 0 && !satellite) {
                 const option=row.modelData.alternatives[0], grid=row.modelData.grid4
@@ -940,7 +1093,28 @@ DialogFrame {
                     Qt.callLater(function() { const chosen=vuccCandidateRows.itemAtIndex(0); console.warn("PROBE vucc chosen="+(chosen ? chosen.modelData.qsoId : "missing")+" count="+(root.vuccResult.eligible || []).length) })
                 }
             }
-            if (row && row.modelData.lotwGridObservationCount > 50) { row.probeHistory(); console.warn("PROBE vuccHistory first="+(vuccHistory.result.rows || []).length+" next="+vuccHistory.result.hasMore); Qt.callLater(function() { const item=vuccHistoryRows.itemAtIndex(0); console.warn("PROBE vuccHistoryContext "+(item ? item.text : "missing")); vuccHistoryNext.clicked(); console.warn("PROBE vuccHistory second="+(vuccHistory.result.rows || []).length+" next="+vuccHistory.result.hasMore) }) } })
+            if (row && row.modelData.lotwGridObservationCount > 50) { row.probeHistory(); console.warn("PROBE vuccHistory first="+(vuccHistory.result.rows || []).length+" next="+vuccHistory.result.hasMore); Qt.callLater(function() { const item=vuccHistoryRows.itemAtIndex(0); console.warn("PROBE vuccHistoryContext "+(item ? item.text : "missing")); vuccHistoryNext.clicked(); console.warn("PROBE vuccHistory second="+(vuccHistory.result.rows || []).length+" next="+vuccHistory.result.hasMore) }) }
+            if (air) Qt.callLater(function() { const item=vuccAirRows.itemAtIndex(0); if (item) {
+                console.warn("PROBE vucc ground identity="+item.probeIdentity()); item.probeConfirm(); console.warn("PROBE vucc ground button="+!!root.vuccGrounded[String(air.qsoId)])
+                const reviewed=(root.vuccResult.eligible || []).find(x => x.qsoId===air.qsoId)
+                if (reviewed) { const choices=Object.assign({},root.vuccChoices); choices[reviewed.grid4]=reviewed; root.vuccChoices=choices; root.refreshVucc()
+                    Qt.callLater(function() { const current=vuccAirRows.itemAtIndex(0); if (current) { current.probeConfirm(); console.warn("PROBE vucc ground revoke valid="+(root.vuccResult.valid===true)+" selection="+!!root.vuccChoices[reviewed.grid4]) } }) }
+            } }) })
+    }
+    function probeVuccManyAir() {
+        openAt("dxcc"); vuccBand="6m"; vuccScopePicker.currentIndex=0; vuccChoices=({}); vuccGrounded=({}); refreshVucc(); vuccReview.open()
+        console.warn("PROBE vucc localized="+vuccReviewNotice.text+" | "+vuccSiteNotice.text)
+        Qt.callLater(function() { const total=vuccAirRows.count; const first=vuccAirRows.itemAtIndex(0)
+            if (!first) { console.warn("PROBE vucc many first=false"); return }
+            const firstId=String(first.modelData.qsoId); first.probeConfirm()
+            Qt.callLater(function() { const candidate=vuccCandidateRows.itemAtIndex(0); console.warn("PROBE vucc ground candidate="+(candidate ? candidate.text : "missing")); vuccAirRows.positionViewAtEnd()
+                Qt.callLater(function() { const last=vuccAirRows.itemAtIndex(total-1)
+                    if (!last) { console.warn("PROBE vucc many last=false count="+total); return }
+                    const lastId=String(last.modelData.qsoId), scrolled=vuccAirRows.contentY>0; last.probeConfirm()
+                    Qt.callLater(function() { console.warn("PROBE vucc many count="+total+" scroll="+scrolled+" first="+!!vuccGrounded[firstId]+" last="+!!vuccGrounded[lastId]+" valid="+(vuccResult.valid===true)+" retained="+(vuccAirRows.contentY>0)) })
+                })
+            })
+        })
     }
     function probeVuccCsv(path,dbPath) {
         vuccBand="6m"; vuccScope="terrestrial"; vuccChoices=({}); vuccOffsets=({}); refreshVucc()
@@ -958,14 +1132,17 @@ DialogFrame {
         vuccBand="6m"; vuccScope="terrestrial"; vuccChoices=({}); vuccOffsets=({}); refreshVucc()
         const row=(vuccResult.eligible || []).find(r => r.grid4 === "EM11")
         if (row && (row.alternatives || []).length) { const chosen={}; chosen[row.grid4]=row.alternatives[0]; vuccChoices=chosen; refreshVucc() }
-        const saved=decolog.saveVuccReview(root.probeLocalFileUrl(path),vuccBand,vuccAccount,vuccSite,vuccTarget,vuccScope,vuccChoices,vuccOffsets,vuccResult.snapshot || "")
+        const air=(vuccResult.aeronauticalReview || [])[0]
+        if (air) { const reviewed={}; reviewed[String(air.qsoId)]={qsoUuid:air.qsoUuid,qsoRevision:air.qsoRevision}; vuccGrounded=reviewed; refreshVucc() }
+        const saved=decolog.saveVuccReview(root.probeLocalFileUrl(path),vuccBand,vuccAccount,vuccSite,vuccTarget,vuccScope,vuccChoices,vuccOffsets,vuccResult.snapshot || "",vuccGrounded)
+        if (air) { const csv=decolog.exportVuccReviewCsv(root.probeLocalFileUrl(path+".csv"),vuccBand,vuccAccount,vuccSite,vuccTarget,vuccScope,vuccChoices,vuccOffsets,vuccResult.snapshot || "",vuccGrounded); console.warn("PROBE vucc grounded csv="+(csv.length===0)) }
         const stale=decolog.saveVuccReview(root.probeLocalFileUrl(path),vuccBand,vuccAccount,vuccSite,vuccTarget,vuccScope,vuccChoices,vuccOffsets,"stale")
         const protectedLog=decolog.saveVuccReview(root.probeLocalFileUrl(dbPath),vuccBand,vuccAccount,vuccSite,vuccTarget,vuccScope,vuccChoices,vuccOffsets,vuccResult.snapshot || "")
         console.warn("PROBE vucc review save="+(saved.length===0)+" stale="+(stale.length>0)+" protected="+(protectedLog.length>0))
     }
     function probeVuccLoad(path) {
         const loaded=decolog.loadVuccReview(root.probeLocalFileUrl(path))
-        console.warn("PROBE vucc review load="+(!loaded.error)+" selected="+((loaded.choices || {}).EM11 || {}).qsoId)
+        console.warn("PROBE vucc review load="+(!loaded.error)+" selected="+((loaded.choices || {}).EM11 || {}).qsoId+" grounded="+Object.keys(loaded.groundedAeronautical || {}).length)
     }
     function probeVuccThreshold() {
         openAt("dxcc"); vuccScopePicker.currentIndex=0; vuccBand="70cm"; vuccTarget=125
@@ -978,7 +1155,7 @@ DialogFrame {
     FileDialog { id:vuccSaveReview; title:qsTr("Save VUCC review"); fileMode:FileDialog.SaveFile
         currentFile:"decodxlog-vucc-review.json"; nameFilters:[qsTr("JSON files (*.json)"),qsTr("All files (*)")]
         onAccepted: {
-            const error=decolog.saveVuccReview(selectedFile,root.vuccBand,root.vuccAccount,root.vuccSite,root.vuccTarget,root.vuccScope,root.vuccChoices,root.vuccOffsets,root.vuccResult.snapshot || "")
+            const error=decolog.saveVuccReview(selectedFile,root.vuccBand,root.vuccAccount,root.vuccSite,root.vuccTarget,root.vuccScope,root.vuccChoices,root.vuccOffsets,root.vuccResult.snapshot || "",root.vuccGrounded)
             root.vuccExportMessage=error.length ? qsTr("Save failed: %1").arg(error) : qsTr("Review saved locally; it is not an ARRL application.")
         }
     }
@@ -989,7 +1166,7 @@ DialogFrame {
             if (saved.error) { root.vuccExportMessage=qsTr("Open failed: %1").arg(saved.error); return }
             root.vuccScope=saved.scope; vuccScopePicker.currentIndex=saved.scope === "satellite" ? 1 : 0
             root.vuccBand=saved.band; root.vuccAccount=saved.account; root.vuccSite=saved.site; root.vuccTarget=saved.target
-            root.vuccChoices=saved.choices || ({}); root.vuccOffsets=({}); root.refreshVucc()
+            root.vuccChoices=saved.choices || ({}); root.vuccGrounded=saved.groundedAeronautical || ({}); root.vuccOffsets=({}); root.refreshVucc()
             root.vuccExportMessage=root.vuccResult.valid === true ? qsTr("Review restored; verify current evidence before applying.") : qsTr("The review changed; refresh and check it.")
             if (root.vuccResult.valid === true) vuccReview.open()
         }
@@ -997,19 +1174,39 @@ DialogFrame {
     FileDialog { id:vuccReviewCsv; title:qsTr("Export VUCC working list"); fileMode:FileDialog.SaveFile
         currentFile:"decodxlog-vucc-working-list.csv"; nameFilters:[qsTr("CSV files (*.csv)"),qsTr("All files (*)")]
         onAccepted: {
-            const error=decolog.exportVuccReviewCsv(selectedFile,root.vuccBand,root.vuccAccount,root.vuccSite,root.vuccTarget,root.vuccScope,root.vuccChoices,root.vuccOffsets,root.vuccResult.snapshot || "")
+            const error=decolog.exportVuccReviewCsv(selectedFile,root.vuccBand,root.vuccAccount,root.vuccSite,root.vuccTarget,root.vuccScope,root.vuccChoices,root.vuccOffsets,root.vuccResult.snapshot || "",root.vuccGrounded)
             root.vuccExportMessage=error.length ? qsTr("Export failed: %1").arg(error) : qsTr("Working list exported. It is not an ARRL application.")
         }
     }
     DialogFrame {
         id:vuccReview; title:qsTr("VUCC candidate review"); dialogKey:"vuccReview"; width:720; height:600; dotColor:Theme.secondaryColor
         body:ColumnLayout { anchors.margins:12; spacing:6
-            Text { Layout.fillWidth:true; wrapMode:Text.Wrap; color:Theme.warningColor
+            Text { id:vuccReviewNotice; Layout.fillWidth:true; wrapMode:Text.Wrap; color:Theme.warningColor; font.pixelSize:12
                 text:qsTr("Local LoTW or paper confirmation status only. Non-satellite contacts without propagation data are assumed non-satellite and require review. Verify confirmation, propagation, grids, location, band and account with ARRL; these candidates are not award credit.") }
-            Text { Layout.fillWidth:true; wrapMode:Text.Wrap; color:Theme.warningColor; visible:root.vuccResult.valid === false
+            Text { id:vuccIntegrityError; Layout.fillWidth:true; wrapMode:Text.Wrap; color:Theme.warningColor; visible:root.vuccResult.valid === false
                 text:qsTr("Cannot preview: %1").arg(root.vuccResult.error || qsTr("invalid request")) }
-            GlassButton { visible:root.vuccResult.valid === false; text:qsTr("Reset selections and refresh"); onClicked:{ root.vuccChoices=({}); root.refreshVucc() } }
-            Text { Layout.fillWidth:true; wrapMode:Text.Wrap; color:Theme.warningColor; visible:root.vuccResult.valid === true
+            GlassButton { visible:root.vuccResult.valid === false; text:qsTr("Reset selections and refresh"); onClicked:{ root.vuccChoices=({}); root.vuccGrounded=({}); root.refreshVucc() } }
+            Text { Layout.fillWidth:true; visible:(root.vuccResult.aeronauticalReview || []).length>0; wrapMode:Text.Wrap; color:Theme.warningColor
+                text:qsTr("Aeronautical calls need review. Confirm only if the other station was on the ground; contacts with aircraft in flight do not count.") }
+            ListView { id:vuccAirRows; Layout.fillWidth:true; Layout.preferredHeight:Math.min(100,contentHeight); visible:count>0; clip:true; model:root.vuccResult.aeronauticalReview || []
+                ScrollBar.vertical:PanelScrollBar {}
+                delegate:RowLayout { required property var modelData; required property int index; width:ListView.view.width
+                    function probeConfirm() { groundButton.clicked() }
+                    function probeIdentity() { return groundIdentity.text }
+                    Text { id:groundIdentity; Layout.fillWidth:true; Layout.minimumWidth:0; elide:Text.ElideRight; color:Theme.textSecondary
+                        text:qsTr("%1 · QSO %2 · %3").arg(modelData.call).arg(modelData.qsoId).arg(modelData.qsoUtc) }
+                    GlassButton { id:groundButton; text:modelData.groundedReview ? qsTr("Undo ground confirmation") : qsTr("Confirm on ground")
+                        onClicked: { const rowIndex=index; const updated=Object.assign({},root.vuccGrounded); const key=String(modelData.qsoId)
+                            if (modelData.groundedReview) {
+                                delete updated[key]
+                                const choices=Object.assign({},root.vuccChoices)
+                                for (const grid of Object.keys(choices)) if (String(choices[grid].qsoId)===key) delete choices[grid]
+                                root.vuccChoices=choices
+                            } else updated[key]={qsoUuid:modelData.qsoUuid,qsoRevision:modelData.qsoRevision}
+                            root.applyVuccGrounded(updated,rowIndex) } }
+                }
+            }
+            Text { id:vuccSiteNotice; Layout.fillWidth:true; wrapMode:Text.Wrap; color:Theme.warningColor; font.pixelSize:12; visible:root.vuccResult.valid === true
                 text:qsTr("Operating-site screen: %1 QSO without usable location; %2 with incomplete, invalid or conflicting coordinates; %3 location pairs exceed %4 km under the assumptions below. Compared %5 of %6 unique locations; showing up to ten warnings. Coordinates are assumed WGS84 and accurate within 10 m; locator cells are broad. All positions and eligibility require review.%7")
                     .arg(root.vuccResult.siteMissingCount || 0).arg(root.vuccResult.siteCoordinateProblemCount || 0).arg(root.vuccResult.siteDistantCount || 0).arg(root.vuccResult.siteDistanceLimitKm || 0)
                     .arg(root.vuccResult.siteComparedLocators || 0).arg(root.vuccResult.siteUniqueLocators || 0)
@@ -1028,6 +1225,7 @@ DialogFrame {
                     function probeNextAlternatives() { nextAlternatives.clicked() }
                     Text { id:candidateText; Layout.fillWidth:true; wrapMode:Text.Wrap; color:Theme.textSecondary
                     text:qsTr("%1 · %7 · QSO %2 · local confirmation: %3%4 · %5 · %6").arg(modelData.grid4).arg(modelData.qsoId).arg(modelData.evidence).arg(modelData.otherEvidence ? qsTr(" · other recorded: %1").arg(modelData.otherEvidence) : "").arg(modelData.classification === "terrestrial-unreported" ? qsTr("propagation unreported; verify") : modelData.classification === "satellite-name-missing" ? qsTr("satellite name missing; verify") : modelData.classification === "satellite" ? qsTr("satellite %1 · TX %2 / RX %3").arg(modelData.satName).arg(modelData.band).arg(modelData.rxBand || qsTr("unknown")) : qsTr("propagation %1").arg(modelData.propMode)).arg(modelData.qsoUtc).arg(modelData.call || qsTr("callsign missing"))
+                        + (modelData.groundedReview ? qsTr(" · on ground: operator confirmed") : "")
                         + (modelData.alternativeCount > 0 ? qsTr(" · Alternatives (showing %1 of %2): %3").arg((modelData.alternatives || []).length).arg(modelData.alternativeCount).arg((modelData.alternatives || []).map(a => "#" + a.qsoId + " · " + a.qsoUtc + " · " + a.evidence).join("; ")) : "")
                         + (modelData.lotwGridObservationCount > 0 ? qsTr(" · LoTW observations (match unverified; showing %1 of %2): %3").arg(modelData.lotwGridObservations.length).arg(modelData.lotwGridObservationCount).arg(modelData.lotwGridObservations.map(o => (o.grid || "—") + " [" + (o.vuccGrids || "—") + "] @ " + o.observedAt + " (" + (o.comparison === "included" ? qsTr("local grid listed") : o.comparison === "different" ? qsTr("different grid") : qsTr("grid data unusable")) + ")" + (String(o.sourceQsoId) !== String(modelData.qsoId) ? qsTr(" · from previously merged QSO %1").arg(o.sourceQsoId) : "")).join("; ")) : "") }
                     GlassButton { visible:modelData.alternativeCount>10; text:qsTr("‹"); enabled:modelData.alternativeOffset>0
@@ -1126,7 +1324,7 @@ DialogFrame {
                     GlassButton { text:qsTr("Next alternative"); onClicked:root.cycleMarathonCandidate("zone",index) } } }
             Text { color:Theme.textPrimary; font.bold:true; text:qsTr("Automatic selection exclusions and review warnings") }
             ListView { id:marathonExcludedRows; Layout.fillWidth:true; Layout.fillHeight:true; clip:true; model:(root.marathonPreview.exclusions || []).concat(root.marathonPreview.warnings || []); ScrollBar.vertical:PanelScrollBar {}
-                delegate:Text { required property var modelData; width:marathonExcludedRows.width; wrapMode:Text.Wrap; color:Theme.textSecondary; text:modelData } }
+                delegate:Text { required property var modelData; width:marathonExcludedRows.width; wrapMode:Text.Wrap; color:Theme.textSecondary; text:root.marathonReviewMessage(modelData) } }
             GlassButton { text:qsTr("Close"); onClicked:marathonReview.close() }
         }
     }
@@ -1236,9 +1434,20 @@ DialogFrame {
             Layout.margins: 12
             spacing: 8
 
+            Text {
+                id: awardCalculationErrorLabel
+                Layout.fillWidth: true
+                visible: decolog.awardCalculationError.length > 0
+                text: qsTr("Could not calculate awards: %1").arg(decolog.awardCalculationError)
+                textFormat: Text.PlainText
+                color: Theme.warningColor
+                wrapMode: Text.Wrap
+            }
+
             RowLayout {
                 Layout.fillWidth: true
                 spacing: 8
+                visible: !decolog.awardCalculationError
                 Text {
                     text: root.current.title || ""
                     color: Theme.textPrimary

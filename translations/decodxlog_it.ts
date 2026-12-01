@@ -1,7 +1,51 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE TS>
 <TS version="2.1" language="it_IT" sourcelanguage="en">
-<context><name>LogDatabase</name><message><source>Rover session or position changed; review the locator before saving.</source><translation>La sessione o la posizione rover è cambiata; controlla il locator prima di salvare.</translation></message></context>
+<context><name>LogDatabase</name>
+<message><source>Confirmation has an invalid receive frequency; review it before matching</source><translation>La conferma contiene una frequenza di ricezione non valida; controllala prima dell'associazione</translation></message>
+<message><source>Confirmation has an unrecognized frequency; review it before matching</source><translation>La conferma contiene una frequenza non riconosciuta; controllala prima dell'associazione</translation></message>
+<message><source>Confirmation has an unrecognized receive frequency; review it before matching</source><translation>La conferma contiene una frequenza di ricezione non riconosciuta; controllala prima dell'associazione</translation></message>
+<message><source>Confirmation receive frequency and band disagree; review it before matching</source><translation>La frequenza e la banda di ricezione della conferma non coincidono; controllala prima dell'associazione</translation></message>
+<message><source>A possible matching QSO has no receive band; review it before matching</source><translation>Un possibile QSO corrispondente non ha la banda di ricezione; controllalo prima dell'associazione</translation></message>
+<message><source>A possible matching QSO has invalid or inconsistent receive frequency and band</source><translation>Un possibile QSO corrispondente ha frequenza e banda di ricezione non valide o discordanti</translation></message>
+<message><source>Confirmation has no receive band and matching satellite QSOs have different receive bands</source><translation>La conferma non indica la banda di ricezione e i QSO satellitari corrispondenti hanno bande di ricezione diverse</translation></message>
+<message><source>Confirmation and a possible satellite QSO lack a reliable receive band</source><translation>La conferma e un possibile QSO satellitare non hanno una banda di ricezione attendibile</translation></message>
+<message><source>Confirmation has an invalid frequency; review it before matching</source><translation>La conferma contiene una frequenza non valida; controllala prima dell'associazione</translation></message>
+<message><source>Confirmation frequency and band disagree; review it before matching</source><translation>La frequenza e la banda della conferma non coincidono; controllala prima dell'associazione</translation></message>
+<message><source>Confirmation has no mode; review it before matching</source><translation>La conferma non contiene il modo; controllala prima dell'associazione</translation></message>
+<message><source>Satellite confirmation has no satellite name; review it before matching</source><translation>La conferma satellitare non contiene il nome del satellite; controllala prima dell'associazione</translation></message>
+<message><source>Confirmation names a satellite without satellite propagation; review it before matching</source><translation>La conferma indica un satellite senza propagazione satellitare; controllala prima dell'associazione</translation></message>
+<message><source>A possible matching QSO has contradictory satellite information</source><translation>Un possibile QSO corrispondente contiene informazioni satellitari contraddittorie</translation></message>
+<message><source>A possible matching QSO has incomplete satellite information</source><translation>Un possibile QSO corrispondente contiene informazioni satellitari incomplete</translation></message>
+<message><source>Confirmation lacks propagation information for a possible satellite QSO</source><translation>La conferma non indica la propagazione per un possibile QSO satellitare</translation></message>
+<message><source>No matching QSO for satellite %1</source><translation>Nessun QSO corrispondente per il satellite %1</translation></message>
+</context>
+<context><name>decolog::core::RotorLink</name><message><source>Rotor gateway reported an unspecified error</source><translation>Il gateway del rotore ha segnalato un errore non specificato</translation></message></context>
+<context><name>decolog::core::RotorLink</name><message><source>rotctld command rejected: %1</source><translation>Comando rotctld rifiutato: %1</translation></message></context>
+<context><name>decolog::app::DecoLogController</name><message><source>Contest transmitter must be 0 or 1.</source><translation>Il trasmettitore contest deve essere 0 o 1.</translation></message></context>
+<context><name>DecodiumLog</name><message><source>Conflicting repeated field %1 in the recovered ADIF segment; review the source log.</source><translation>Il campo ripetuto %1 contiene valori diversi nella porzione ADIF recuperata; controlla il log originale.</translation></message><message><source>Malformed ADIF in the recovered segment; review the source log.</source><translation>La porzione ADIF recuperata non è valida; controlla il log originale.</translation></message></context>
+<context><name>LogDatabase</name><message><source>Rover session or position changed; review the locator before saving.</source><translation>La sessione o la posizione rover è cambiata; controlla il locator prima di salvare.</translation></message><message><source>ADIF contains conflicting repeated fields; review the source before importing.</source><translation>L'ADIF contiene campi ripetuti con valori discordanti; verifica il file originale prima dell'importazione.</translation></message></context>
+<context><name>LogDatabase</name><message><source>ADIF record %1 has conflicting values for repeated field %2; review the source before importing.</source><translation>Il record ADIF %1 contiene valori discordanti per il campo ripetuto %2; verifica il file originale prima dell'importazione.</translation></message></context>
+<context><name>LogDatabase</name><message><source>ADIF contains an invalid field length or incomplete tag; review the source before importing.</source><translation>L'ADIF contiene una lunghezza di campo non valida o un tag incompleto; verifica il file originale prima dell'importazione.</translation></message></context>
+<context><name>LogDatabase</name><message><source>The log file changed during import; remaining QSO were not imported.</source><translation>Il file del log è cambiato durante l'importazione; i QSO rimanenti non sono stati importati.</translation></message></context>
+<context><name>AwardsDialog</name><message><source>Queued to send: %1 · Requested by you: %2</source><translation>In coda per l'invio: %1 · Richiesti da te: %2</translation></message></context>
+<context><name>AwardsDialog</name><message><source>Queued to send: %1 · Requested by you: %2 · Requested by the contacted station: %3</source><translation>In coda per l'invio: %1 · Richiesti da te: %2 · Richiesti dalla stazione collegata: %3</translation></message></context>
+<context><name>AwardsDialog</name><message><source> · queued %1 · requested by you %2</source><translation> · in coda %1 · richiesti da te %2</translation></message></context>
+<context><name>AwardsDialog</name><message><source>Confirmation marked ignored or invalid: %1. Review its QSL status before using this route.</source><translation>Conferma contrassegnata come ignorata o non valida: %1. Controlla lo stato QSL prima di usare questa rotta.</translation></message></context>
+<context><name>AwardsDialog</name><message><source>Sending marked ignored or invalid: %1. Review its QSL status before queueing.</source><translation>Invio contrassegnato come ignorato o non valido: %1. Controlla lo stato QSL prima di aggiungerlo alla coda.</translation></message></context>
+<context><name>AwardsDialog</name><message><source>Review the QSO and route first. Already queued, sent, confirmed, ignored, edited or changed-route records are left unchanged. A request from the contacted station can be queued. This does not send a request.</source><translation>Controlla prima il QSO e la rotta. I record già in coda, inviati, confermati, ignorati, modificati o con rotta cambiata restano invariati. Una richiesta della stazione collegata può essere messa in coda. Questa operazione non invia una richiesta.</translation></message></context>
+<context><name>AwardsDialog</name><message><source>Review required: no accepted confirmation route is available</source><translation>Verifica necessaria: nessuna rotta di conferma accettata è disponibile</translation></message></context>
+<context><name>decolog::app::DecoLogController</name><message><source>Import finished on a different or replaced log: %1. %2 QSO saved, %3 duplicates, %4 rejected. Review the original log before retrying.</source><translation>Importazione conclusa su un log diverso o sostituito: %1. QSO salvati: %2, duplicati: %3, respinti: %4. Controlla il log originale prima di riprovare.</translation></message></context>
+<context><name>decolog::app::DecoLogController</name><message><source>Custom field settings are being edited. Retry saving the QSO shortly.</source><translation>Le impostazioni dei campi personalizzati sono in modifica. Riprova a salvare il QSO tra poco.</translation></message><message><source>Cannot read custom field settings; the QSO was not saved.</source><translation>Impossibile leggere le impostazioni dei campi personalizzati; il QSO non è stato salvato.</translation></message></context>
+<context><name>Main</name><message><source>The last ADIF record has no end marker. Check the source file for truncation before importing.</source><translation>L'ultimo record ADIF non ha un marcatore di fine. Verifica che il file originale non sia troncato prima di importarlo.</translation></message></context>
+<context><name>decolog::app::DecoLogController</name><message><source>The QSL status changed; reload and review before saving.</source><translation>Lo stato QSL è cambiato; ricarica e verifica prima di salvare.</translation></message><message><source>The saved QSL goals changed. Reload them before saving.</source><translation>Gli obiettivi QSL salvati sono cambiati. Ricaricali prima di salvare.</translation></message><message><source>%1: ADIF rejected because repeated fields have different values; checking for a structured QSO.</source><translation>%1: ADIF rifiutato perché i campi ripetuti contengono valori diversi; controllo se è disponibile un QSO strutturato.</translation></message><message><source>%1: malformed ADIF rejected; checking for a structured QSO.</source><translation>%1: ADIF non valido rifiutato; controllo se è disponibile un QSO strutturato.</translation></message></context>
+<context><name>decolog::app::DecoLogController</name><message><source>Custom field settings changed; reopen and review before saving.</source><translation>Le impostazioni dei campi personalizzati sono cambiate; riapri e verifica prima di salvare.</translation></message></context>
+<context><name>decolog::app::DecoLogController</name><message><source>Saved custom field settings are invalid; repair them before saving.</source><translation>Le impostazioni salvate dei campi personalizzati non sono valide; correggile prima di salvare.</translation></message></context>
+<context><name>decolog::app::DecoLogController</name><message><source>Enter valid custom field definitions as a JSON array.</source><translation>Inserisci definizioni valide dei campi personalizzati come array JSON.</translation></message></context>
+<context><name>NewQsoFieldsDialog</name><message><source>Repair custom fields</source><translation>Ripara campi personalizzati</translation></message><message><source>Correct the JSON array below. The original invalid text will be kept in the settings recovery archive.</source><translation>Correggi l’array JSON qui sotto. Il testo originale non valido sarà conservato nell’archivio di recupero delle impostazioni.</translation></message><message><source>Save correction</source><translation>Salva correzione</translation></message><message><source>Repair invalid definitions…</source><translation>Ripara definizioni non valide…</translation></message></context>
+<context><name>NewQsoFieldsDialog</name><message><source>Previous part</source><translation>Parte precedente</translation></message><message><source>Next part</source><translation>Parte successiva</translation></message><message><source>Characters %1–%2 of %3</source><translation>Caratteri %1–%2 di %3</translation></message><message><source>Custom field recovery archive</source><translation>Archivio di recupero dei campi personalizzati</translation></message><message><source>Read-only originals saved during repair. Showing up to 100 entries.</source><translation>Originali conservati durante la riparazione, in sola lettura. Sono mostrati fino a 100 elementi.</translation></message><message><source>This entry is truncated in the viewer.</source><translation>Questo elemento è troncato nella visualizzazione.</translation></message><message><source>Recovery archive…</source><translation>Archivio di recupero…</translation></message></context>
+<context><name>NewQsoFieldsDialog</name><message><source>Read-only originals saved during repair. Showing %1 of %2, starting at %3.</source><translation>Originali conservati durante la riparazione, in sola lettura. Sono mostrati %1 di %2, a partire da %3.</translation></message></context>
+<context><name>Vucc</name><message><source>QSO %1: ambiguous ADIF extra fields</source><translation>QSO %1: campi ADIF aggiuntivi ambigui</translation></message><message><source>QSO %1: invalid receive frequency needs review</source><translation>QSO %1: frequenza di ricezione non valida, da verificare</translation></message><message><source>QSO %1: unrecognized receive frequency needs review</source><translation>QSO %1: frequenza di ricezione non riconosciuta, da verificare</translation></message><message><source>QSO %1: recorded crossband or inconsistent receive frequency needs review</source><translation>QSO %1: collegamento tra bande diverse o frequenza di ricezione incoerente, da verificare</translation></message></context>
 <context>
     <name>AboutDialog</name>
     <message>
@@ -99,6 +143,17 @@
 </context>
 <context>
     <name>ActivationController</name>
+    <message><source>QSO %1 (%2) has a time outside or uncertain for the reviewed contest period; review it before exporting.</source><translation>Il QSO %1 (%2) ha un orario fuori dal periodo contest verificato o incerto; controllalo prima di esportare.</translation></message>
+    <message><source>QSO %1 (%2) has an uncertain session assignment; review it before exporting.</source><translation>Il QSO %1 (%2) ha un’assegnazione alla sessione incerta; verificalo prima di esportare.</translation></message>
+    <message><source>A QSO has an uncertain session assignment; review it before exporting.</source><translation>Un QSO ha un’assegnazione alla sessione incerta; verificalo prima di esportare.</translation></message>
+    <message><source>Cannot check session assignments; retry the export.</source><translation>Impossibile verificare le assegnazioni alla sessione; riprova l’esportazione.</translation></message>
+    <message><source>The log or contest session changed; review the provisional export again.</source><translation>Il log o la sessione contest sono cambiati; verifica nuovamente l’esportazione provvisoria.</translation></message>
+    <message><source>QSO %1 has the same CALL and %2; POTA does not accept contacts with yourself.</source><translation>Il QSO %1 ha CALL e %2 uguali; POTA non accetta collegamenti con se stessi.</translation></message>
+    <message><source>QSO %1 has an unrecognized ADIF band for POTA.</source><translation>Il QSO %1 ha una banda ADIF non riconosciuta per POTA.</translation></message>
+    <message><source>QSO %1 has invalid characters in POTA field %2.</source><translation>Il QSO %1 contiene caratteri non validi nel campo POTA %2.</translation></message>
+    <message><source>QSO %1 has a future UTC date, which POTA does not accept.</source><translation>Il QSO %1 ha una data UTC futura, che POTA non accetta.</translation></message>
+    <message><source>QSO %1 is missing the required POTA field %2.</source><translation>Nel QSO %1 manca il campo POTA obbligatorio %2.</translation></message>
+    <message><source>The Cabrillo band category differs from the active session; select the same band before using the automatic score.</source><translation>La categoria di banda Cabrillo è diversa da quella della sessione attiva; seleziona la stessa banda prima di usare il punteggio automatico.</translation></message>
     <message>
         <source>Cannot fingerprint the session QSO.</source>
         <translation>Impossibile calcolare l’impronta dei QSO della sessione.</translation>
@@ -146,6 +201,15 @@
 </context>
 <context>
     <name>ActivationDialog</name>
+    <message><source>Possible POTA duplicates: %1 QSO. Account and location are not verified and other duplicates may be missed.</source><translation>Possibili duplicati POTA: %1 QSO. Account e posizione non sono verificati e altri duplicati potrebbero non essere rilevati.</translation></message>
+    <message><source>Previous duplicates</source><translation>Duplicati precedenti</translation></message>
+    <message><source>Next duplicates</source><translation>Duplicati successivi</translation></message>
+    <message><source>Possible POTA duplicates: %1 QSO. Review the first 100 below; account and location are not verified and other duplicates may be missed.</source><translation>Possibili duplicati POTA: %1 QSO. Controlla i primi 100 qui sotto; account e posizione non sono verificati e altri duplicati potrebbero non essere rilevati.</translation></message>
+    <message><source>Possible duplicate QSO #%1 · %2 · %3 · %4</source><translation>Possibile QSO duplicato n. %1 · %2 · %3 · %4</translation></message>
+    <message>
+        <source>Shared serials are assigned on save. Without a received grant, a local number may be used; a network split or lost reply can cause duplicates. Uniqueness is not guaranteed.</source>
+        <translation>I progressivi condivisi sono assegnati al salvataggio. Se non arriva un numero assegnato dalla rete, può essere usato un numero locale; una disconnessione o una risposta persa possono causare duplicati. L'unicità non è garantita.</translation>
+    </message>
     <message><source>POTA correspondent references to review: %1 QSO. Open a QSO to inspect its fields.</source><translation>Referenze POTA del corrispondente da verificare: %1 QSO. Apri un QSO per esaminarne i campi.</translation></message>
     <message><source>POTA review QSO #%1 · %2 · %3: %4</source><translation>QSO POTA da verificare #%1 · %2 · %3: %4</translation></message>
     <message><source>multiple correspondent parks</source><translation>più parchi del corrispondente</translation></message>
@@ -413,6 +477,8 @@
 </context>
 <context>
     <name>Awards</name>
+    <message><source>QSO %1: ambiguous or invalid CREDIT_GRANTED field</source><translation>QSO %1: campo CREDIT_GRANTED ambiguo o non valido</translation></message>
+    <message><source>QSO %1: invalid ADIF extra fields</source><translation>QSO %1: campi ADIF aggiuntivi non validi</translation></message>
     <message>
         <source>Grids</source>
         <translation>Locatori</translation>
@@ -483,7 +549,35 @@
 </context>
 <context>
     <name>AwardsDialog</name>
+    <message><source>The saved QSL goals changed. Reload them before saving.</source><translation>Gli obiettivi QSL salvati sono cambiati. Ricaricali prima di salvare.</translation></message>
+    <message><source>Reload saved goals</source><translation>Ricarica obiettivi salvati</translation></message>
+    <message><source>Cost error: %1 — edit or clear it</source><translation>Errore nel costo: %1 — modificalo o cancellalo</translation></message>
+    <message>
+        <source>Could not calculate awards: %1</source>
+        <translation>Impossibile calcolare i diplomi: %1</translation>
+    </message>
+    <message>
+        <source>Recorded ADIF credits: %1</source>
+        <translation>Crediti ADIF registrati: %1</translation>
+    </message>
+    <message><source>Local LoTW or paper confirmation status only. Non-satellite contacts without propagation data are assumed non-satellite and require review. Verify confirmation, propagation, grids, location, band and account with ARRL; these candidates are not award credit.</source><translation>Solo lo stato delle conferme LoTW o cartacee registrate nel log. I contatti senza dati di propagazione sono considerati non satellitari e richiedono una verifica. Controlla conferma, propagazione, locator, posizione, banda e account con ARRL; questi candidati non sono crediti per il diploma.</translation></message>
+    <message><source>Operating-site screen: %1 QSO without usable location; %2 with incomplete, invalid or conflicting coordinates; %3 location pairs exceed %4 km under the assumptions below. Compared %5 of %6 unique locations; showing up to ten warnings. Coordinates are assumed WGS84 and accurate within 10 m; locator cells are broad. All positions and eligibility require review.%7</source><translation>Verifica del sito operativo: %1 QSO senza posizione utilizzabile; %2 con coordinate incomplete, non valide o discordanti; %3 coppie di posizioni superano %4 km secondo le ipotesi indicate. Confrontate %5 posizioni distinte su %6; vengono mostrati al massimo dieci avvisi. Si assumono coordinate WGS84 precise entro 10 m; le celle dei locator sono estese. Tutte le posizioni e l’idoneità richiedono una verifica.%7</translation></message>
+    <message><source> The screen is incomplete because there are too many locations.</source><translation> La verifica è incompleta perché ci sono troppe posizioni.</translation></message>
+    <message><source>Candidate grids and recorded evidence</source><translation>Locator candidati e conferme registrate</translation></message>
+    <message><source>Excluded or duplicate candidates</source><translation>Candidati esclusi o duplicati</translation></message>
+    <message><source>Use this working list to review grid/callsign pairs against the ARRL record sheet or LoTW. It is not an application or proof of award credit.</source><translation>Usa questa lista di lavoro per confrontare locator e nominativi con il modulo ARRL o LoTW. Non è una domanda né una prova di credito per il diploma.</translation></message>
+    <message><source> · on ground: operator confirmed</source><translation> · a terra: confermato dall’operatore</translation></message>
+    <message><source>Aeronautical calls need review. Confirm only if the other station was on the ground; contacts with aircraft in flight do not count.</source><translation>I nominativi aeronautici richiedono una verifica. Conferma solo se l’altra stazione era a terra; i contatti con aeromobili in volo non sono validi.</translation></message>
+    <message><source>Undo ground confirmation</source><translation>Annulla conferma a terra</translation></message>
+    <message><source>Confirm on ground</source><translation>Conferma a terra</translation></message>
     <message><source>Potential benefits without a recorded sent or received confirmation; some may be queued. Station use of these services is unknown: verify independently. Benefits can overlap across services.</source><translation>Benefici potenziali senza conferma registrata come inviata o ricevuta; alcuni possono essere in coda. Non è noto se la stazione utilizzi questi servizi: verifica separatamente. I benefici possono sovrapporsi tra servizi.</translation></message>
+    <message><source> · queued %1 · requested %2</source><translation> · in coda %1 · richiesti %2</translation></message>
+    <message><source>Queued</source><translation>In coda</translation></message>
+    <message><source>Requested</source><translation>Richiesti</translation></message>
+    <message><source>Show queued QSO for %1</source><translation>Mostra QSO in coda per %1</translation></message>
+    <message><source>Show requested QSO for %1</source><translation>Mostra QSO richiesti per %1</translation></message>
+    <message><source>Showing queued QSO for %1</source><translation>QSO in coda per %1</translation></message>
+    <message><source>Showing requested QSO for %1</source><translation>QSO richiesti per %1</translation></message>
     <message><source>Show unverified QSO for %1</source><translation>Mostra QSO non verificati per %1</translation></message>
     <message><source>Showing unverified QSO for %1</source><translation>QSO non verificati per %1</translation></message>
     <message><source> · from previously merged QSO %1</source><translation> · dal QSO %1 precedentemente unito</translation></message>
@@ -1209,6 +1303,52 @@
 </context>
 <context>
     <name>Cabrillo</name>
+    <message><source>ARRL 10-Meter requires MIXED, CW or SSB as the mode category; phone contacts may include FM.</source><translation>ARRL 10-Meter richiede MIXED, CW o SSB come categoria di modo; i QSO in fonia possono includere FM.</translation></message>
+    <message><source>ARRL 10-Meter: QSO %1 has cross-band, relayed or satellite data, or an invalid receive frequency; review it before export.</source><translation>ARRL 10-Meter: il QSO %1 contiene dati cross-band, via ripetitore o satellite, oppure una frequenza di ricezione non valida; verificalo prima di esportare.</translation></message>
+    <message><source>ARRL 10-Meter requires the 10-meter band category.</source><translation>ARRL 10-Meter richiede la categoria di banda 10 metri.</translation></message>
+    <message><source>ARRL 10-Meter: QSO %1 has a station callsign different from the header; review it before export.</source><translation>ARRL 10-Meter: il QSO %1 ha un nominativo di stazione diverso dall’intestazione; controllalo prima dell’esportazione.</translation></message>
+    <message><source>ARRL 10-Meter has no multi-operator QRP category.</source><translation>ARRL 10-Meter non prevede una categoria multioperatore QRP.</translation></message>
+    <message><source>ARRL 10-Meter multi-operator entries use one transmitter.</source><translation>Le partecipazioni multioperatore ARRL 10-Meter usano un solo trasmettitore.</translation></message>
+    <message><source>ARRL 10-Meter: QSO %1 has an exchange that does not fit the Cabrillo field; correct it before export.</source><translation>ARRL 10-Meter: lo scambio del QSO %1 non rientra nel campo Cabrillo; correggilo prima dell’esportazione.</translation></message>
+    <message><source>ARRL 10-Meter: QSO %1 has a signal report that does not fit the Cabrillo field; correct it before export.</source><translation>ARRL 10-Meter: il rapporto del QSO %1 non rientra nel campo Cabrillo; correggilo prima dell’esportazione.</translation></message>
+    <message><source>ARRL 10-Meter multi-operator entries require the operator callsigns.</source><translation>Le partecipazioni multioperatore ARRL 10-Meter richiedono i nominativi degli operatori.</translation></message>
+    <message><source>ARRL 10-Meter: QSO %1 has a missing or invalid contest frequency, band or mode; correct it before export.</source><translation>ARRL 10-Meter: nel QSO %1 la frequenza, la banda o il modo del contest mancano o non sono validi; correggili prima dell’esportazione.</translation></message>
+    <message><source>ARRL 10-Meter: QSO %1 is missing a recorded sent or received exchange; correct it before export.</source><translation>ARRL 10-Meter: nel QSO %1 manca lo scambio registrato inviato o ricevuto; correggilo prima dell’esportazione.</translation></message>
+    <message><source>ARRL 10-Meter: QSO %1 is missing a sent or received signal report; correct it before export.</source><translation>ARRL 10-Meter: nel QSO %1 manca il rapporto inviato o ricevuto; correggilo prima dell’esportazione.</translation></message>
+    <message><source>ARRL 10-Meter does not offer a digital or RTTY category.</source><translation>ARRL 10-Meter non prevede una categoria digitale o RTTY.</translation></message>
+    <message><source>ARRL 10-Meter multi-operator entries require the mixed mode category.</source><translation>Le partecipazioni multioperatore ARRL 10-Meter richiedono la categoria modo misto.</translation></message>
+    <message><source>CQ WPX multi-operator entries require the operator callsigns.</source><translation>Le iscrizioni CQ WPX multi-operatore richiedono i nominativi degli operatori.</translation></message>
+    <message><source>CQ WPX multi-operator entries require the all band category.</source><translation>Le iscrizioni CQ WPX multi-operatore richiedono la categoria tutte le bande.</translation></message>
+    <message><source>CQ WPX category band is not available for the selected contest.</source><translation>La banda di categoria CQ WPX non è disponibile per la gara selezionata.</translation></message>
+    <message><source>CQ WPX category mode must match the selected contest.</source><translation>Il modo della categoria CQ WPX deve corrispondere alla gara selezionata.</translation></message>
+    <message><source>CQ WPX: QSO %1 has a mode or band outside the contest; review it before export.</source><translation>CQ WPX: il QSO %1 ha un modo o una banda fuori gara; controllalo prima dell'esportazione.</translation></message>
+    <message><source>CQ WPX RTTY: QSO %1 has a mode or band outside the contest; review it before export.</source><translation>CQ WPX RTTY: il QSO %1 ha un modo o una banda fuori gara; controllalo prima dell'esportazione.</translation></message>
+    <message><source>CQ WPX RTTY requires RTTY category mode.</source><translation>CQ WPX RTTY richiede il modo di categoria RTTY.</translation></message>
+    <message><source>CQ WPX: QSO %1 is too long to place the transmitter ID in column 81; review its fields.</source><translation>CQ WPX: il QSO %1 è troppo lungo per inserire l'identificativo trasmettitore nella colonna 81; controlla i suoi campi.</translation></message>
+    <message><source>CQ WPX: QSO %1 has a signal report that does not fit the Cabrillo field; correct it before export.</source><translation>CQ WPX: il rapporto del QSO %1 non è adatto al campo Cabrillo; correggilo prima dell'esportazione.</translation></message>
+    <message><source>CQ WPX: QSO %1 is missing a sent or received signal report; correct it before export.</source><translation>CQ WPX: nel QSO %1 manca il rapporto trasmesso o ricevuto; correggilo prima dell'esportazione.</translation></message>
+    <message><source>CQ WPX: QSO %1 requires transmitter ID 0 or 1 for MULTI-TWO.</source><translation>CQ WPX: il QSO %1 richiede l'identificativo trasmettitore 0 o 1 per MULTI-TWO.</translation></message>
+    <message><source>CQ WPX: QSO %1 has no valid recorded received serial; correct it before export.</source><translation>CQ WPX: il QSO %1 non ha un progressivo ricevuto valido nel log; correggilo prima dell'esportazione.</translation></message>
+    <message><source>CQ WPX: QSO %1 has no valid recorded sent serial; correct it before export.</source><translation>CQ WPX: il QSO %1 non ha un progressivo trasmesso valido nel log; correggilo prima dell'esportazione.</translation></message>
+    <message><source>QSO %1 has no mode; correct it before export.</source><translation>Il QSO %1 non ha un modo; correggilo prima dell'esportazione.</translation></message>
+    <message><source>QSO %1 has a missing or invalid frequency or band; correct it before export.</source><translation>Il QSO %1 ha frequenza o banda mancanti o non valide; correggilo prima dell'esportazione.</translation></message>
+    <message><source>QSO %1 has whitespace or control characters in a signal report; correct it before export.</source><translation>Il QSO %1 contiene spazi o caratteri di controllo in un rapporto; correggilo prima dell'esportazione.</translation></message>
+    <message><source>QSO %1 has a line break in its contest exchange; correct it before export.</source><translation>Lo scambio contest del QSO %1 contiene un ritorno a capo; correggilo prima dell'esportazione.</translation></message>
+    <message><source>CQ WW RTTY requires the station location in the Cabrillo header.</source><translation>Il CQ WW RTTY richiede la località della stazione nell'intestazione Cabrillo.</translation></message>
+    <message><source>CQ WW RTTY multi-operator export requires a transmitter identifier for each QSO.</source><translation>L'esportazione CQ WW RTTY multioperatore richiede un identificativo del trasmettitore per ogni QSO.</translation></message>
+    <message><source>CQ WW RTTY: QSO %1 requires transmitter ID 0 or 1 in APP_DECOLOG_CONTEST_TX_ID.</source><translation>CQ WW RTTY: il QSO %1 richiede l'identificativo trasmettitore 0 o 1 in APP_DECOLOG_CONTEST_TX_ID.</translation></message>
+    <message><source>CQ WW RTTY requires RTTY mode.</source><translation>Il CQ WW RTTY richiede il modo RTTY.</translation></message>
+    <message><source>CQ WW RTTY: QSO %1 is not in RTTY mode.</source><translation>CQ WW RTTY: il QSO %1 non è in modo RTTY.</translation></message>
+    <message><source>CQ WW RTTY: QSO %1 requires sent and received exchanges with zone and location.</source><translation>CQ WW RTTY: il QSO %1 richiede scambi trasmesso e ricevuto con zona e località.</translation></message>
+    <message><source>CQ WW RTTY: QSO %1 has a received location inconsistent with its recorded DXCC; review the log.</source><translation>CQ WW RTTY: la località ricevuta del QSO %1 non è coerente con il DXCC registrato; controlla il log.</translation></message>
+    <message><source>CQ WW RTTY: QSO %1 has a missing or invalid callsign, UTC date or time.</source><translation>CQ WW RTTY: il QSO %1 ha nominativo, data UTC o ora mancanti o non validi.</translation></message>
+    <message><source>CQ WW RTTY: QSO %1 has a missing or invalid sent or received signal report.</source><translation>CQ WW RTTY: il QSO %1 ha un rapporto inviato o ricevuto mancante o non valido.</translation></message>
+    <message><source>QSO %1 has a missing callsign or a missing or invalid date or time; correct it before export.</source><translation>Il QSO %1 ha il nominativo mancante oppure data o ora mancanti o non valide; correggilo prima dell'esportazione.</translation></message>
+    <message><source>The station callsign contains invalid characters.</source><translation>Il nominativo della stazione contiene caratteri non validi.</translation></message>
+    <message><source>A header field contains a control character; correct it before export.</source><translation>Un campo dell'intestazione contiene un carattere di controllo; correggilo prima dell'esportazione.</translation></message>
+    <message><source>QSO %1 has a missing or invalid callsign; correct it before export.</source><translation>Il QSO %1 ha un nominativo mancante o non valido; correggilo prima dell'esportazione.</translation></message>
+    <message><source>CQ WW RTTY: QSO %1 needs a contest band or a frequency consistent with its band.</source><translation>CQ WW RTTY: il QSO %1 richiede una banda di gara oppure una frequenza coerente con la banda.</translation></message>
+    <message><source>CQ WW RTTY: QSO %1 has a sent location inconsistent with the DX station header.</source><translation>CQ WW RTTY: la località trasmessa del QSO %1 non è coerente con l'intestazione DX della stazione.</translation></message>
     <message>
         <source>The station callsign is missing</source>
         <translation>Manca il nominativo della stazione</translation>
@@ -1611,6 +1751,9 @@ Il nominativo che Decodium sta lavorando compare qui da solo.</translation>
 </context>
 <context>
     <name>ClusterPanel</name>
+    <message><source>Outside contest</source><translation>Fuori contest</translation></message>
+    <message><source>Outside band</source><translation>Fuori banda</translation></message>
+    <message><source>Points ?</source><translation>Punti ?</translation></message>
     <message>
         <source>LoTW user (uploaded within the last 365 days according to the loaded ARRL list). This is not a QSO confirmation.</source>
         <translation>Utente LoTW (upload negli ultimi 365 giorni secondo la lista ARRL caricata). Non indica la conferma del QSO.</translation>
@@ -2295,6 +2438,8 @@ Il nominativo che Decodium sta lavorando compare qui da solo.</translation>
 </context>
 <context>
     <name>ContestEntryPanel</name>
+    <message><source>Use experimental serial %1 · band %2 · event %3 · authority %4</source><translation>Usa progressivo sperimentale %1 · banda %2 · evento %3 · autorità %4</translation></message>
+    <message><source>Band-scoped serial macros are unavailable while radio 2 has focus; select radio 1.</source><translation>Le macro con progressivo per banda non sono disponibili quando è selezionata la radio 2; seleziona la radio 1.</translation></message>
     <message>
         <source>The callsign is too short</source>
         <translation>Il nominativo è troppo corto</translation>
@@ -2424,6 +2569,39 @@ Il nominativo che Decodium sta lavorando compare qui da solo.</translation>
 </context>
 <context>
     <name>ContestNetPanel</name>
+    <message><source>Requests may change while you browse. Refresh before making decisions.</source><translation>Le richieste possono cambiare durante la consultazione. Aggiorna prima di prendere decisioni.</translation></message>
+    <message><source>Page %1</source><translation>Pagina %1</translation></message>
+    <message><source>Contest serial event review</source><translation>Verifica evento progressivi contest</translation></message>
+    <message><source>Event: %1 · session: %2</source><translation>Evento: %1 · sessione: %2</translation></message>
+    <message><source>No band serial event is bound to this session.</source><translation>Nessun evento per i progressivi per banda è associato a questa sessione.</translation></message>
+    <message><source>Read-only review. Do not reuse a serial: the authority may already have issued it. Correction and cancellation are not yet available.</source><translation>Consultazione in sola lettura. Non riutilizzare un progressivo: l'autorità potrebbe averlo già assegnato. Correzione e annullamento non sono ancora disponibili.</translation></message>
+    <message><source>Pending requests from this station can be retired. The authority may already have reserved a serial; never reuse it. Granted requests require separate reconciliation.</source><translation>Le richieste in attesa di questa stazione possono essere ritirate. L'autorità potrebbe aver già riservato un progressivo: non riutilizzarlo. Le concessioni ricevute richiedono una riconciliazione separata.</translation></message>
+    <message><source>Retire…</source><translation>Ritira…</translation></message>
+    <message><source>Pending or unused granted requests from this station can be retired. Check whether a granted number was already sent on air; never reuse a retired number.</source><translation>Le richieste in attesa o i progressivi concessi e non utilizzati da questa stazione possono essere ritirati. Controlla se un progressivo è già stato trasmesso in aria; non riutilizzare mai un numero ritirato.</translation></message>
+    <message><source>Retire serial request?</source><translation>Ritirare la richiesta di progressivo?</translation></message>
+    <message><source>Serial request retired. The authority may have reserved a serial; do not reuse it.</source><translation>Richiesta di progressivo ritirata. L'autorità potrebbe aver riservato un numero; non riutilizzarlo.</translation></message>
+    <message><source>Retire granted serial %1 for %2? Check whether it was sent on air. It will be permanently unavailable for this request; never reuse it. A QSO already logged cannot be retired this way.</source><translation>Ritirare il progressivo concesso %1 per %2? Controlla se è stato trasmesso in aria. Non sarà più disponibile per questa richiesta: non riutilizzarlo. Un QSO già registrato non può essere ritirato in questo modo.</translation></message>
+    <message><source>Retire request %1 for %2? The authority may already have reserved a serial. Never reuse that number.</source><translation>Ritirare la richiesta %1 per %2? L'autorità potrebbe aver già riservato un progressivo. Non riutilizzarlo.</translation></message>
+    <message><source>retired</source><translation>ritirata</translation></message>
+    <message><source>paused: retired serial %1 returned</source><translation>in pausa: restituito il progressivo ritirato %1</translation></message>
+    <message><source>paused: serial %1 already assigned</source><translation>in pausa: progressivo %1 già assegnato</translation></message>
+    <message><source>Retire pending request?</source><translation>Ritirare la richiesta in attesa?</translation></message>
+    <message><source>Retire request %1 for %2? The authority may already have reserved a serial. Never reuse that number. This does not cancel a grant already received.</source><translation>Ritirare la richiesta %1 per %2? L'autorità potrebbe aver già riservato un progressivo. Non riutilizzarlo. L'operazione non annulla una concessione già ricevuta.</translation></message>
+    <message><source>Retire request</source><translation>Ritira richiesta</translation></message>
+    <message><source>Pending request retired. The authority may have reserved a serial; do not reuse it.</source><translation>Richiesta in attesa ritirata. L'autorità potrebbe aver riservato un progressivo; non riutilizzarlo.</translation></message>
+    <message><source>%1 · %2 · serial %3 · authority %4 · requester %5 · request %6</source><translation>%1 · %2 · progressivo %3 · autorità %4 · richiedente %5 · richiesta %6</translation></message>
+    <message><source>Only the first 50 requests are shown; the list is incomplete.</source><translation>Sono mostrate solo le prime 50 richieste; l'elenco è incompleto.</translation></message>
+    <message><source>Review band event</source><translation>Esamina evento per banda</translation></message>
+    <message><source>CQ WPX serials by band (experimental)</source><translation>Progressivi CQ WPX per banda (sperimentale)</translation></message>
+    <message><source>Event ID</source><translation>Identificativo evento</translation></message>
+    <message><source>Band for this station</source><translation>Banda per questa stazione</translation></message>
+    <message><source>For example: 20m</source><translation>Per esempio: 20m</translation></message>
+    <message><source>Use the same event ID and one authority on every station. Apply the new band before requesting a serial. Check the QSO band before transmitting.</source><translation>Usa lo stesso identificativo evento e una sola autorità su tutte le stazioni. Applica la nuova banda prima di richiedere un progressivo. Controlla la banda del QSO prima di trasmettere.</translation></message>
+    <message><source>Review old request</source><translation>Esamina richiesta precedente</translation></message>
+    <message><source>Associate with this contest</source><translation>Associa a questo contest</translation></message>
+    <message><source>No unbound request is available for review.</source><translation>Nessuna richiesta senza associazione disponibile per la verifica.</translation></message>
+    <message><source>Request associated with this contest.</source><translation>Richiesta associata a questo contest.</translation></message>
+    <message><source>Review the old request before associating it with the current contest. Verify scope and authority with the other stations. Scope: %1 · authority: %2 · state: %3 · serial: %4 · request: %5 · contest session: %6 · contest: %7</source><translation>Esamina la richiesta precedente prima di associarla al contest corrente. Verifica ambito e autorità con le altre stazioni. Ambito: %1 · autorità: %2 · stato: %3 · progressivo: %4 · richiesta: %5 · sessione contest: %6 · contest: %7</translation></message>
     <message><source>None</source><translation>Nessuno</translation></message>
     <message><source>Offered</source><translation>Proposta inviata</translation></message>
     <message><source>History</source><translation>Storico</translation></message>
@@ -2784,6 +2962,48 @@ Il nominativo che Decodium sta lavorando compare qui da solo.</translation>
 </context>
 <context>
     <name>ContestScorePanel</name>
+    <message><source>ARRL 10-Meter scoring is provisional. The Cabrillo header offers a provisional export for operator review.</source><translation>Il punteggio ARRL 10-Meter è provvisorio. La testata Cabrillo consente un’esportazione provvisoria da verificare.</translation></message>
+    <message><source>outside the selected mode category</source><translation>fuori dalla categoria di modo selezionata</translation></message>
+    <message><source>Provisional %1 score: %2 points × %3 multipliers = %4 · usable %5 · review %6 · excluded %7 · duplicates %8. Not an official score.</source><translation>Punteggio %1 provvisorio: %2 punti × %3 moltiplicatori = %4 · utilizzabili %5 · da verificare %6 · esclusi %7 · duplicati %8. Non è un punteggio ufficiale.</translation></message>
+    <message><source>Mixed</source><translation>Misto</translation></message>
+    <message><source>CW only</source><translation>Solo CW</translation></message>
+    <message><source>Phone only</source><translation>Solo fonia</translation></message>
+    <message><source>Provisional mixed-mode score: %1 points × %2 multipliers = %3 · usable %4 · review %5 · excluded %6 · duplicates %7. This includes both CW and phone and is not an official score.</source><translation>Punteggio misto provvisorio: %1 punti × %2 moltiplicatori = %3 · utilizzabili %4 · da verificare %5 · esclusi %6 · duplicati %7. Comprende CW e fonia e non è un punteggio ufficiale.</translation></message>
+    <message><source>Showing %1 of %2 QSO. Review the mode, band and date/time in each QSO.</source><translation>Visualizzati %1 QSO su %2. Controlla modo, banda e data/ora di ciascun QSO.</translation></message>
+    <message><source>invalid date/time</source><translation>data/ora non valida</translation></message>
+    <message><source>%1 QSO excluded from the score need mode, band or date/time review: %2</source><translation>%1 QSO esclusi dal punteggio richiedono il controllo di modo, banda o data/ora: %2</translation></message>
+    <message><source>Repeated QSO with conflicting details</source><translation>QSO ripetuti con dati discordanti</translation></message>
+    <message><source>%1 repeated QSO have conflicting details; review them in the log: %2</source><translation>%1 QSO ripetuti hanno dati discordanti; controllali nel log: %2</translation></message>
+    <message><source>QSO outside contest rules</source><translation>QSO fuori dalle regole del contest</translation></message>
+    <message><source>Showing %1 of %2 QSO. Review the mode and band in each QSO.</source><translation>Mostrati %1 QSO su %2. Controlla il modo e la banda di ogni QSO.</translation></message>
+    <message><source>%1 QSO excluded from the score have a mode or band outside this contest; review them in the log: %2</source><translation>%1 QSO esclusi dal punteggio hanno un modo o una banda non previsti dal contest; controllali nel log: %2</translation></message>
+    <message><source>Repeated QSO with conflicting provinces</source><translation>QSO ripetuti con province discordanti</translation></message>
+    <message><source>Showing %1 of %2 conflicts. Open either QSO to review its exchange.</source><translation>Mostrati %1 conflitti su %2. Apri uno dei QSO per verificarne lo scambio.</translation></message>
+    <message><source>Review conflicting QSO…</source><translation>Verifica i QSO discordanti…</translation></message>
+    <message><source>%1 repeated QSO have conflicting provinces; review them in the log: %2</source><translation>%1 QSO ripetuti hanno province discordanti; verificali nel log: %2</translation></message>
+    <message><source>QSO needing exchange review</source><translation>QSO con scambio da verificare</translation></message>
+    <message><source>Showing %1 of %2 QSO. Review the received exchange in each QSO.</source><translation>Mostrati %1 QSO su %2. Controlla lo scambio ricevuto in ogni QSO.</translation></message>
+    <message><source>%1 QSO have a missing or invalid received exchange; review them in the log: %2</source><translation>%1 QSO hanno uno scambio ricevuto mancante o non valido; controllali nel log: %2</translation></message>
+    <message><source>The contest score changed. Reopen this list to refresh it.</source><translation>Il punteggio contest è cambiato. Riapri questo elenco per aggiornarlo.</translation></message>
+    <message><source>QSO needing geography review</source><translation>QSO con geografia da verificare</translation></message>
+    <message><source>Showing %1 of %2 QSO. Review the saved data and lookup; neither is automatically assumed correct.</source><translation>Mostrati %1 QSO su %2. Verifica i dati salvati e la ricerca: nessuno dei due viene assunto come corretto.</translation></message>
+    <message><source>recorded continent differs from lookup</source><translation>il continente registrato differisce dalla ricerca</translation></message>
+    <message><source>saved continent: %1; lookup: %2</source><translation>continente registrato: %1; ricerca: %2</translation></message>
+    <message><source>Use saved…</source><translation>Usa registrato…</translation></message>
+    <message><source>Confirm saved continent</source><translation>Conferma continente registrato</translation></message>
+    <message><source>Use the saved continent %1 for %2 in this contest, despite lookup suggesting %3? Confirm only after checking the contact. This affects the provisional score.</source><translation>Usare il continente registrato %1 per %2 in questo contest, anche se la ricerca suggerisce %3? Conferma solo dopo aver verificato il contatto. La scelta influisce sul punteggio provvisorio.</translation></message>
+    <message><source>country, continent or zone needs review</source><translation>paese, continente o zona da verificare</translation></message>
+    <message><source>The QSO or session changed. Refresh the contest score.</source><translation>Il QSO o la sessione sono cambiati. Aggiorna il punteggio contest.</translation></message>
+    <message><source>Review QSO…</source><translation>Verifica i QSO…</translation></message>
+    <message><source>QSO crosses contest start; review timing</source><translation>il QSO attraversa l’inizio del contest; verifica gli orari</translation></message>
+    <message><source>crosses contest start</source><translation>attraversa l’inizio del contest</translation></message>
+    <message><source>recorded QSO end time is invalid</source><translation>l’orario finale registrato del QSO non è valido</translation></message>
+    <message><source>QSO end is at or beyond contest end; review timing</source><translation>il QSO termina al limite o dopo la fine del contest; verifica gli orari</translation></message>
+    <message><source>%1 QSO need country, continent or zone review; their points are not included.</source><translation>%1 QSO richiedono la verifica del paese, del continente o della zona; i loro punti non sono inclusi.</translation></message>
+    <message><source>cross-band contact</source><translation>contatto cross-band</translation></message>
+    <message><source>contact through a repeater</source><translation>contatto tramite ripetitore</translation></message>
+    <message><source>satellite contact requires rule review</source><translation>contatto satellitare: verificare il regolamento</translation></message>
+    <message><source>Propagation: %1 · satellite: %2 · receive band: %3</source><translation>Propagazione: %1 · satellite: %2 · banda di ricezione: %3</translation></message>
     <message><source>The rules of %1 are not in the program: QSO remain in the log, but scoring and Cabrillo export require a verified rule sheet.</source><translation>Il regolamento di %1 non è disponibile nel programma: i QSO restano nel log, ma il punteggio e l'esportazione Cabrillo richiedono un regolamento verificato.</translation></message>
     <message>
         <source>Score</source>
@@ -2838,6 +3058,17 @@ Il nominativo che Decodium sta lavorando compare qui da solo.</translation>
 </context>
 <context>
     <name>ContestSubmitDialog</name>
+    <message><source>Quick export is unavailable. Use the Cabrillo header in the contest window for a provisional log requiring review.</source><translation>L’esportazione rapida non è disponibile. Usa la testata Cabrillo nella finestra contest per creare un log provvisorio da verificare.</translation></message>
+    <message><source>%1 QSO need band, mode or time review. The log can be exported, but its incomplete score will not be added automatically.</source><translation>%1 QSO richiedono una verifica di banda, modo o orario. Il log può essere esportato, ma il punteggio incompleto non sarà aggiunto automaticamente.</translation></message>
+    <message><source>Cabrillo export is unavailable because this contest has no verified rule sheet.</source><translation>L’esportazione Cabrillo non è disponibile perché questo contest non ha una scheda regolamento verificata.</translation></message>
+    <message><source>ARRL 10-Meter Cabrillo export is unavailable until its contest rule sheet is completed and verified.</source><translation>L’esportazione Cabrillo ARRL 10-Meter non è disponibile finché la scheda del contest non sarà completata e verificata.</translation></message>
+    <message><source>%1 repeated QSO have conflicting provinces. Check the log; the score will not be added automatically.</source><translation>%1 QSO ripetuti hanno province discordanti. Controlla il log; il punteggio non sarà inserito automaticamente.</translation></message>
+    <message><source>Station location (DX or state/province)</source><translation>Località stazione (DX o stato/provincia)</translation></message>
+    <message><source>Sent zone and location</source><translation>Zona e località trasmesse</translation></message>
+    <message><source>%1 QSO have a missing or invalid received exchange. Review the log; the score will not be added automatically.</source><translation>%1 QSO hanno uno scambio ricevuto mancante o non valido. Controlla il log; il punteggio non sarà inserito automaticamente.</translation></message>
+    <message><source>Provisional score: verify each station's operating location and licence, the contest period and all other eligibility rules before submitting.</source><translation>Punteggio provvisorio: prima dell'invio verifica la posizione operativa e la licenza di ciascuna stazione, il periodo del contest e tutti gli altri requisiti di partecipazione.</translation></message>
+    <message><source>The contest score is unavailable and will not be added automatically.</source><translation>Il punteggio contest non è disponibile e non sarà inserito automaticamente.</translation></message>
+    <message><source>%1 QSO need geography review. The log can be exported, but its incomplete score will not be added automatically.</source><translation>%1 QSO richiedono una verifica geografica. Il log può essere esportato, ma il punteggio incompleto non sarà inserito automaticamente.</translation></message>
     <message>
         <source>Send the log</source>
         <translation>Manda il log</translation>
@@ -2915,6 +3146,27 @@ Il nominativo che Decodium sta lavorando compare qui da solo.</translation>
 </context>
 <context>
     <name>ContestWindow</name>
+    <message><source>Year</source><translation>Anno</translation></message>
+    <message><source>Suggest start</source><translation>Proponi inizio</translation></message>
+    <message><source>Enter a year between 1900 and 9998.</source><translation>Inserisci un anno tra 1900 e 9998.</translation></message>
+    <message><source>Verified contest start UTC, e.g. 2026-12-12T00:00:00Z</source><translation>Inizio contest UTC verificato, ad es. 2026-12-12T00:00:00Z</translation></message>
+    <message><source>Open QSO to review</source><translation>Apri il QSO da verificare</translation></message>
+    <message><source>Provisional ARRL 10-Meter export: review all QSO, category, dates and exchanges before submission. No score is claimed. SSB is the phone category and may include FM contacts.</source><translation>Esportazione ARRL 10-Meter provvisoria: verifica tutti i QSO, la categoria, le date e gli scambi prima dell’invio. Non viene dichiarato alcun punteggio. SSB è la categoria fonia e può includere QSO in FM.</translation></message>
+    <message><source>Provisional ARRL 10-Meter export: review all QSO, category, dates and exchanges before submission. No score is claimed.</source><translation>Esportazione ARRL 10-Meter provvisoria: verifica tutti i QSO, la categoria, le date e gli scambi prima dell’invio. Non viene dichiarato alcun punteggio.</translation></message>
+    <message><source>I will review the provisional log before submission</source><translation>Verificherò il log provvisorio prima dell’invio</translation></message>
+    <message><source>Use experimental serial %1 · band %2 · event %3 · authority %4</source><translation>Usa progressivo sperimentale %1 · banda %2 · evento %3 · autorità %4</translation></message>
+    <message><source>Band-scoped serial macros are unavailable while radio 2 has focus; select radio 1.</source><translation>Le macro con progressivo per banda non sono disponibili quando è selezionata la radio 2; seleziona la radio 1.</translation></message>
+    <message><source>Sent serials decreasing over time (band / earlier maximum / later / call): %1</source><translation>Seriali inviati decrescenti nel tempo (banda / massimo precedente / successivo / nominativo): %1</translation></message>
+    <message><source>%1 additional findings are not shown.</source><translation>Altri %1 risultati non sono mostrati.</translation></message>
+    <message><source>Review is advisory: check missing or invalid values, equal timestamps and the source log.</source><translation>Il controllo è indicativo: verifica i valori mancanti o non validi, gli orari uguali e il log originale.</translation></message>
+    <message><source>Reviewing sent serials…</source><translation>Controllo dei seriali inviati…</translation></message>
+    <message><source>Cannot start serial review; reopen the log and retry.</source><translation>Impossibile avviare il controllo dei seriali; riapri il log e riprova.</translation></message>
+    <message><source>Review sent serials</source><translation>Controlla i seriali inviati</translation></message>
+    <message><source>Repeated sent serials (band / serial / count): %1</source><translation>Seriali inviati ripetuti (banda / seriale / numero): %1</translation></message>
+    <message><source>No repeated valid sent serials found on the same band. Check missing values, sequence and source log before submission.</source><translation>Nessun seriale inviato valido ripetuto sulla stessa banda. Controlla i valori mancanti, la sequenza e il log originale prima dell'invio.</translation></message>
+    <message><source>Review sent serial numbers separately for each band before export. Automatic serial allocation does not manage unlimited-transmitter sequences.</source><translation>Controlla i numeri seriali inviati separatamente per ogni banda prima dell'esportazione. L'assegnazione automatica non gestisce le sequenze multi-trasmettitore senza limite.</translation></message>
+    <message><source>Sent zone and location</source><translation>Zona e località trasmesse</translation></message>
+    <message><source>Transmitters</source><translation>Trasmettitori</translation></message>
     <message>
         <source>DecoDXLog — Contest</source>
         <translation>DecoDXLog — Contest</translation>
@@ -3174,6 +3426,7 @@ Il nominativo che Decodium sta lavorando compare qui da solo.</translation>
 </context>
 <context>
     <name>CredentialsList</name>
+    <message><source>Credential change incomplete — save the secret again</source><translation>Modifica credenziali incompleta: salva nuovamente la chiave</translation></message>
     <message>
         <source>Check confirms the secret is in the system keystore; it does not test the Club Log connection.</source>
         <translation>Controlla verifica la presenza della credenziale nel portachiavi di sistema; non verifica la connessione a Club Log.</translation>
@@ -4397,6 +4650,7 @@ Obiettivi: %13</translation>
 </context>
 <context>
     <name>LogbookPanel</name>
+    <message><source>The log changed or values could not be loaded. Reopen this filter.</source><translation>Il log è cambiato oppure non è stato possibile caricare i valori. Riapri questo filtro.</translation></message>
     <message>
         <source>confirmed</source>
         <translation>confermato</translation>
@@ -5096,6 +5350,11 @@ Aprilo una volta in DecoDXLog per aggiornarlo.</translation>
 </context>
 <context>
     <name>Main</name>
+    <message><source>Unrecognized CSV columns in %1 record(s) are preserved as additional data and are not mapped to log fields. Column numbers and headings (up to 100): %2</source><translation>Le colonne CSV non riconosciute in %1 QSO sono conservate come dati aggiuntivi e non sono associate ai campi del log. Numeri e intestazioni delle colonne (massimo 100): %2</translation></message>
+    <message><source>Unrecognized N1MM columns in %1 record(s) are preserved as additional data and are not mapped to log fields. Column numbers and names (up to 100): %2</source><translation>Le colonne N1MM non riconosciute in %1 QSO sono conservate come dati aggiuntivi e non sono associate ai campi del log. Numeri e nomi delle colonne (massimo 100): %2</translation></message>
+    <message><source>Keep all possible duplicates</source><translation>Conserva tutti i possibili duplicati</translation></message>
+    <message><source>This imports all valid records, including possible duplicates. Estimated: %1 new · %2 rejected. Review duplicates afterward.</source><translation>Questa opzione importa tutti i record validi, inclusi i possibili duplicati. Stima: %1 nuovi · %2 rifiutati. Verifica i duplicati dopo l'importazione.</translation></message>
+    <message><source>Possible duplicates are skipped and may contain different information. Select the option above to keep all valid records for review.</source><translation>I possibili duplicati vengono saltati e potrebbero contenere informazioni diverse. Seleziona l'opzione sopra per conservare tutti i record validi e verificarli.</translation></message>
     <message><source>Radio net reminders unavailable — open Net Manager</source><translation>Promemoria della rete radio non disponibili — apri Net Manager</translation></message>
     <message>
         <source>Radio net reminder due: %1 — open Net Manager</source>
@@ -5509,6 +5768,21 @@ Campi aggiuntivi trovati (controlla la mappatura dopo l’importazione): %8</tra
 </context>
 <context>
     <name>NewQsoDialog</name>
+    <message><source>Received serial</source><translation>Progressivo ricevuto</translation></message>
+    <message><source>Received zone and location</source><translation>Zona e località ricevute</translation></message>
+    <message><source>Contest transmitter</source><translation>Trasmettitore contest</translation></message>
+    <message><source>Not assigned</source><translation>Non assegnato</translation></message>
+    <message><source>Custom field settings changed. Refresh the fields and review their values before saving.</source><translation>Le impostazioni dei campi personalizzati sono cambiate. Aggiorna i campi e controlla i valori prima di salvare.</translation></message>
+    <message><source>Refresh fields</source><translation>Aggiorna campi</translation></message>
+    <message><source>Cannot refresh while %1 contains a value and is removed or calculated. Copy or clear that value first.</source><translation>Impossibile aggiornare: %1 contiene un valore e il campo è stato rimosso o è diventato calcolato. Copia o cancella prima il valore.</translation></message>
+    <message><source>Custom field settings changed while this draft was open. Your entered values remain here; review them and reopen the dialog before saving.</source><translation>Le impostazioni dei campi personalizzati sono cambiate mentre la bozza era aperta. I valori inseriti restano qui: controllali e riapri la finestra prima di salvare.</translation></message>
+    <message><source>required if %1 = %2</source><translation>obbligatorio se %1 = %2</translation></message>
+    <message><source>calculated: %1</source><translation>calcolato: %1</translation></message>
+    <message><source>Calculated when logging</source><translation>Calcolato al salvataggio</translation></message>
+    <message><source>%1 (%2) value</source><translation>Valore di %1 (%2)</translation></message>
+    <message><source>Y or N</source><translation>Y o N</translation></message>
+    <message><source>The satellite, propagation mode or frequencies differ from the tracker snapshot; its timestamp will not be saved with this QSO.</source><translation>Il satellite, il modo di propagazione o le frequenze sono diversi dai dati del tracker; l'orario della rilevazione non sarà salvato con questo QSO.</translation></message>
+    <message><source>The tracker snapshot has expired. Frequencies in this draft do not update automatically; verify them before saving.</source><translation>La lettura del tracker è scaduta. Le frequenze in questa bozza non si aggiornano automaticamente; verificale prima di salvare.</translation></message>
     <message><source>Tracker snapshot received at %1. This is not confirmation of the radio frequency.</source><translation>Rilevazione del tracker ricevuta alle %1. Non conferma la frequenza della radio.</translation></message>
     <message>
         <source>New QSO</source>
@@ -5832,6 +6106,17 @@ Campi aggiuntivi trovati (controlla la mappatura dopo l’importazione): %8</tra
 </context>
 <context>
     <name>NewQsoPanel</name>
+    <message><source>Use experimental serial %1 · band %2 · event %3 · authority %4</source><translation>Usa progressivo sperimentale %1 · banda %2 · evento %3 · autorità %4</translation></message>
+    <message><source>Received zone and location</source><translation>Zona e località ricevute</translation></message>
+    <message><source>Contest transmitter</source><translation>Trasmettitore contest</translation></message>
+    <message><source>Not assigned</source><translation>Non assegnato</translation></message>
+    <message><source>Custom field settings changed. Refresh the fields and review their values before saving.</source><translation>Le impostazioni dei campi personalizzati sono cambiate. Aggiorna i campi e controlla i valori prima di salvare.</translation></message>
+    <message><source>Refresh fields</source><translation>Aggiorna campi</translation></message>
+    <message><source>Cannot refresh while %1 contains a value and is removed or calculated. Copy or clear that value first.</source><translation>Impossibile aggiornare: %1 contiene un valore e il campo è stato rimosso o è diventato calcolato. Copia o cancella prima il valore.</translation></message>
+    <message>
+        <source>Shared serial is assigned on save. Without a received grant, a local number may be used and may duplicate another station's number. Check the saved QSO before transmitting.</source>
+        <translation>Il progressivo condiviso è assegnato al salvataggio. Se non arriva un numero assegnato dalla rete, può essere usato un numero locale che potrebbe duplicare quello di un'altra stazione. Controlla il QSO salvato prima di trasmettere.</translation>
+    </message>
     <message>
         <source>New QSO</source>
         <translation>Nuovo QSO</translation>
@@ -6269,6 +6554,12 @@ Campi aggiuntivi trovati (controlla la mappatura dopo l’importazione): %8</tra
 </context>
 <context>
     <name>Qsl</name>
+    <message><source>HRDLog: incomplete or ambiguous response; check the remote log before retrying</source><translation>HRDLog: risposta incompleta o ambigua; controlla il log remoto prima di riprovare</translation></message>
+    <message><source>HRDLog: conflicting success and error; check the remote log before retrying</source><translation>HRDLog: risposta con successo ed errore contrastanti; controlla il log remoto prima di riprovare</translation></message>
+    <message><source>CRX Logbook: duplicate response is ambiguous; check the remote log before retrying</source><translation>CRX Logbook: la risposta di duplicato è ambigua; controlla il log remoto prima di riprovare</translation></message>
+    <message><source>CRX Logbook: conflicting success and error; check the remote log before retrying</source><translation>CRX Logbook: risposta con successo ed errore contrastanti; controlla il log remoto prima di riprovare</translation></message>
+    <message><source>CRX Logbook: unrecognised response; check the remote log before retrying</source><translation>CRX Logbook: risposta non riconosciuta; controlla il log remoto prima di riprovare</translation></message>
+    <message><source>CRX Logbook: contradictory HTTP status %1; check the remote log before retrying</source><translation>CRX Logbook: stato HTTP %1 in contraddizione con la risposta; controlla il log remoto prima di riprovare</translation></message>
     <message numerus="yes">
         <source>TQSL uploaded %n QSO; check processing in LoTW Your Activity</source>
         <translation>
@@ -6356,6 +6647,7 @@ Campi aggiuntivi trovati (controlla la mappatura dopo l’importazione): %8</tra
         <source>Wavelog: already there</source>
         <translation>Wavelog: c&apos;era già</translation>
     </message>
+    <message><source>Wavelog: response uncertain; check the remote log before retrying</source><translation>Wavelog: risposta incerta; controlla il log remoto prima di riprovare</translation></message>
     <message>
         <source>Wavelog: %1</source>
         <translation>Wavelog: %1</translation>
@@ -6893,6 +7185,8 @@ Campi aggiuntivi trovati (controlla la mappatura dopo l’importazione): %8</tra
 </context>
 <context>
     <name>QslImportDialog</name>
+    <message><source>Open QSO</source><translation>Apri QSO</translation></message>
+    <message><source>This candidate has changed or is no longer available. Run the download again.</source><translation>Questo candidato è cambiato o non è più disponibile. Ripeti lo scaricamento.</translation></message>
     <message><source>database error</source><translation>errore del database</translation></message>
     <message><source>database errors</source><translation>errori del database</translation></message>
     <message><source>invalid</source><translation>non valido</translation></message>
@@ -7045,6 +7339,25 @@ Campi aggiuntivi trovati (controlla la mappatura dopo l’importazione): %8</tra
 </context>
 <context>
     <name>QsoDetailDialog</name>
+    <message><source>Clearing the received exchange also clears its saved numeric SRX value.</source><translation>La cancellazione dello scambio ricevuto cancella anche il valore numerico SRX salvato.</translation></message>
+    <message><source>Received zone and location</source><translation>Zona e località ricevute</translation></message>
+    <message><source>Contest transmitter</source><translation>Trasmettitore contest</translation></message>
+    <message><source>Not assigned</source><translation>Non assegnato</translation></message>
+    <message><source>Invalid saved value: %1</source><translation>Valore salvato non valido: %1</translation></message>
+    <message><source>ADIF repair history</source><translation>Storico correzioni ADIF</translation></message>
+    <message><source>ADIF repair history…</source><translation>Storico correzioni ADIF…</translation></message>
+    <message><source>Most recent 20 repairs. Original values are kept for review; this view does not restore them.</source><translation>Ultime 20 correzioni. I valori originali sono conservati per la verifica; questa vista non li ripristina.</translation></message>
+    <message><source>Revision %1 · %2</source><translation>Revisione %1 · %2</translation></message>
+    <message><source>Original:</source><translation>Originale:</translation></message>
+    <message><source>Kept keys:</source><translation>Campi conservati:</translation></message>
+    <message><source>After repair:</source><translation>Dopo la correzione:</translation></message>
+    <message><source>(empty)</source><translation>(vuoto)</translation></message>
+    <message><source>I reviewed the selected original values</source><translation>Ho verificato i valori originali selezionati</translation></message>
+    <message><source>This QSO could not be read safely. Some displayed values may be incomplete. Saving and exporting are disabled; keep a backup and ask for assistance.</source><translation>Questo QSO non può essere letto in sicurezza. Alcuni valori visualizzati potrebbero essere incompleti. Salvataggio ed esportazione sono disabilitati; conserva un backup e chiedi assistenza.</translation></message>
+    <message><source>This QSO contains repeated identical ADIF field names. The guided repair cannot safely choose between them. Keep a backup and ask for assistance before changing this QSO.</source><translation>Questo QSO contiene nomi di campi ADIF identici ripetuti. La riparazione guidata non può scegliere tra i valori in sicurezza. Conserva un backup e chiedi assistenza prima di modificare il QSO.</translation></message>
+    <message><source>Resolve conflicting fields</source><translation>Risolvi i campi in conflitto</translation></message>
+    <message><source>Conflicting field %1: %2</source><translation>Campo in conflitto %1: %2</translation></message>
+    <message><source>This QSO contains conflicting ADIF fields. Some displayed values may be incomplete. Saving and exporting this QSO are disabled until the conflict is resolved.</source><translation>Questo QSO contiene campi ADIF in conflitto. Alcuni valori visualizzati potrebbero essere incompleti. Il salvataggio e l'esportazione del QSO sono disabilitati fino alla risoluzione del conflitto.</translation></message>
     <message><source>Recorded activation changes</source><translation>Modifiche di attivazione registrate</translation></message>
     <message><source>These are application-recorded changes, not proof of the physical site or operator. Profile IDs refer to the recorded selection, not historical profile contents. Long values may be shortened.</source><translation>Queste modifiche sono registrate dall'applicazione e non provano il sito fisico o l'operatore. Gli ID dei profili indicano la selezione registrata, non il contenuto storico dei profili. I valori lunghi possono essere abbreviati.</translation></message>
     <message><source>%1 · %2 · programme %3 · reference %4 · grid %5 · profile ID %6
@@ -8357,6 +8670,26 @@ Referenze aggiuntive: %7</translation></message>
 </context>
 <context>
     <name>SetupDialog</name>
+    <message><source>CRX recovery reviews (latest first; retained locally, up to 100)</source><translation>Verifiche di recupero CRX (più recenti prima; conservate localmente, fino a 100)</translation></message>
+    <message><source>Recover CRX request without original log</source><translation>Recupera richiesta CRX senza il log originale</translation></message>
+    <message><source>Use this only if the original log file is unavailable or was replaced. Have you checked the remote CRX log? This records your review, clears the warning and permits another request. It does not update any local QSO; a retry may create a duplicate.</source><translation>Usa questa funzione solo se il file del log originale non è disponibile o è stato sostituito. Hai controllato il log remoto CRX? La conferma registra la verifica, chiude l'avviso e permette una nuova richiesta. Non modifica i QSO locali; riprovare può creare un duplicato.</translation></message>
+    <message><source>Original log unavailable: review CRX request…</source><translation>Log originale non disponibile: verifica richiesta CRX…</translation></message>
+    <message><source>CRX log ID: %1 · CRX QSO ID: %2 · Local QSO ID: %3</source><translation>ID log CRX: %1 · ID QSO CRX: %2 · ID QSO locale: %3</translation></message>
+    <message><source>Review CRX request</source><translation>Verifica la richiesta CRX</translation></message>
+    <message><source>Check the original QSO in the remote CRX log and correct its local status before clearing this warning. Clearing it does not mark the QSO as sent and permits another request.</source><translation>Controlla il QSO originale nel log remoto CRX e correggi il suo stato locale prima di chiudere questo avviso. Chiuderlo non segna il QSO come inviato e permette una nuova richiesta.</translation></message>
+    <message><source>CRX request awaiting review: %1 · %2 · %3 %4 UTC · %5 · log %6. Check the remote log before retrying.</source><translation>Richiesta CRX da verificare: %1 · %2 · %3 %4 UTC · %5 · log %6. Controlla il log remoto prima di riprovare.</translation></message>
+    <message><source>Acknowledge reviewed CRX request…</source><translation>Conferma la verifica della richiesta CRX…</translation></message>
+    <message><source>Repeated field %1 has conflicting values; inspect the original request.</source><translation>Il campo ripetuto %1 contiene valori diversi; controlla la richiesta originale.</translation></message>
+    <message><source>Possible match in log</source><translation>Possibile corrispondenza nel log</translation></message>
+    <message><source>No duplicate found</source><translation>Nessun duplicato trovato</translation></message>
+    <message><source>Match not checked</source><translation>Corrispondenza non verificata</translation></message>
+    <message><source>Matches use the duplicate check at review time; verify each contact in the log before acting.</source><translation>Le corrispondenze usano il controllo duplicati al momento della revisione; verifica ogni contatto nel log prima di agire.</translation></message>
+    <message><source>Requested serial: %1 · exchange: %2</source><translation>Progressivo nella richiesta: %1 · scambio: %2</translation></message>
+    <message><source>not supplied</source><translation>non indicato</translation></message>
+    <message><source>Could not load this page; reload the notification.</source><translation>Impossibile caricare questa pagina; ricarica la notifica.</translation></message>
+    <message><source>QSO page %1</source><translation>Pagina QSO %1</translation></message>
+    <message><source>Review is not yet available for requests with more than 10 QSO.</source><translation>La revisione non è ancora disponibile per richieste con più di 10 QSO.</translation></message>
+    <message><source>View every QSO page before marking this notification reviewed.</source><translation>Visualizza tutte le pagine dei QSO prima di segnare questa notifica come verificata.</translation></message>
     <message><source>Mark API request reviewed</source><translation>Segna richiesta API come esaminata</translation></message>
     <message><source>Have you checked the original request, the log and any external effects? This records that you reviewed an unknown outcome; it does not modify or resend any QSO. The reviewed key remains blocked without automatic expiry. Do not retry blindly with another key.</source><translation>Hai controllato la richiesta originale, il log e gli eventuali effetti esterni? Questa azione registra che hai esaminato un esito sconosciuto; non modifica né reinvia alcun QSO. La chiave esaminata resta bloccata senza scadenza automatica. Non riprovare alla cieca con un'altra chiave.</translation></message>
     <message><source>Review recorded; the original outcome remains unknown.</source><translation>Revisione registrata; l'esito originale rimane sconosciuto.</translation></message>
@@ -11526,6 +11859,7 @@ Referenze aggiuntive: %7</translation></message>
 </context>
 <context>
     <name>decolog::app::ActivationController</name>
+    <message><source>Cannot change the contest. Check for a pending or granted serial and database errors.</source><translation>Impossibile cambiare contest. Controlla se esiste un progressivo in attesa o assegnato e verifica eventuali errori del database.</translation></message>
     <message><source>The activation history cannot be checked.</source><translation>Impossibile verificare la cronologia dell'attivazione.</translation></message>
     <message><source>The activation session changed; select it again.</source><translation>La sessione di attivazione è cambiata; selezionala di nuovo.</translation></message>
     <message>
@@ -12012,6 +12346,7 @@ Referenze aggiuntive: %7</translation></message>
     <message><source>Cloud: checking the remote campaign…</source><translation>Cloud: verifica della campagna remota…</translation></message>
     <message><source>Cloud: campaign decision saved; sync again</source><translation>Cloud: scelta per la campagna salvata; sincronizza di nuovo</translation></message>
     <message><source>Cloud: campaign changed or could not be saved; sync and review again</source><translation>Cloud: campagna cambiata o impossibile da salvare; sincronizza e controlla nuovamente</translation></message>
+    <message><source>Cloud: status could not be refreshed: %1</source><translation>Cloud: impossibile aggiornare lo stato: %1</translation></message>
 </context>
 <context>
     <name>decolog::app::ClusterController</name>
@@ -12162,6 +12497,25 @@ Referenze aggiuntive: %7</translation></message>
 </context>
 <context>
     <name>decolog::app::DecoLogController</name>
+    <message><source>A band-scoped serial grant is required for this contest; QSO not saved.</source><translation>Per questo contest è necessaria una concessione del progressivo per banda; QSO non salvato.</translation></message>
+    <message><source>  %1 records need review because required data is missing or inconsistent</source><translation>  %1 record da controllare perché i dati richiesti sono mancanti o incoerenti</translation></message>
+    <message><source>no QSO with this call within 30 minutes on this band and mode for satellite %1</source><translation>nessun QSO con questo nominativo entro 30 minuti su questa banda e modo per il satellite %1</translation></message>
+    <message><source>Cannot check contest serials; QSO not saved.</source><translation>Impossibile controllare i progressivi contest; QSO non salvato.</translation></message>
+    <message><source>Contest serial %1 is already used in this session; QSO not saved.</source><translation>Il progressivo contest %1 è già usato in questa sessione; QSO non salvato.</translation></message>
+    <message><source>Custom field settings changed while this draft was open. Refresh the fields and review their values before saving.</source><translation>Le impostazioni dei campi personalizzati sono cambiate mentre la bozza era aperta. Aggiorna i campi e controlla i valori prima di salvare.</translation></message>
+    <message><source>Custom field settings changed while this draft was open. Review the values and reopen the dialog before saving.</source><translation>Le impostazioni dei campi personalizzati sono cambiate mentre la bozza era aperta. Controlla i valori e riapri la finestra prima di salvare.</translation></message>
+    <message><source>Preview the import again before keeping possible duplicates.</source><translation>Ripeti l'anteprima dell'importazione prima di conservare i possibili duplicati.</translation></message>
+    <message><source>Cannot read ADIF repair history.</source><translation>Impossibile leggere lo storico delle correzioni ADIF.</translation></message>
+    <message><source>The log changed; reopen and review the QSO.</source><translation>Il log è cambiato; riapri ed esamina il QSO.</translation></message>
+    <message><source>Choose one value for each conflicting field.</source><translation>Scegli un valore per ogni campo in conflitto.</translation></message>
+    <message><source>Could not resolve the fields; reopen and review the QSO. %1</source><translation>Impossibile risolvere i campi; riapri ed esamina il QSO. %1</translation></message>
+    <message>
+        <source>Cannot open the log for award calculation; check the file and reopen it.</source>
+        <translation>Impossibile aprire il log per calcolare i diplomi; controlla il file e riaprilo.</translation>
+    </message>
+    <message><source>Invalid supplied contest serial; QSO not saved.</source><translation>Progressivo contest fornito non valido; QSO non salvato.</translation></message>
+    <message><source>Sent serial and numeric exchange do not match; QSO not saved.</source><translation>Il progressivo inviato e lo scambio numerico non coincidono; QSO non salvato.</translation></message>
+    <message><source>Contest serial unavailable or exhausted; QSO not saved.</source><translation>Progressivo contest non disponibile o esaurito; QSO non salvato.</translation></message>
     <message><source>The station profile changed; review the campaign again.</source><translation>Il profilo stazione è cambiato; ricontrolla la spedizione.</translation></message>
     <message><source>The log file changed or cannot be identified; reopen it before exporting.</source><translation>Il file del log è cambiato o non può essere identificato; riaprilo prima di esportare.</translation></message>
     <message><source>The radio net draft's log or session changed; reopen the draft.</source><translation>Il log o la sessione della bozza radio net sono cambiati; riapri la bozza.</translation></message>
@@ -12177,6 +12531,9 @@ Referenze aggiuntive: %7</translation></message>
     <message><source>The log changed during the search; search again</source><translation>Il log è cambiato durante la ricerca; ripeti la ricerca</translation></message>
     <message><source>The log changed after review; search again</source><translation>Il log è cambiato dopo la revisione; ripeti la ricerca</translation></message>
     <message><source>; the next sync will recheck the full history</source><translation>; la prossima sincronizzazione ricontrollerà tutta la cronologia</translation></message>
+    <message><source>Cannot save confirmation retry state; download not started</source><translation>Impossibile salvare lo stato per ripetere le conferme; download non avviato</translation></message>
+    <message><source>; accounts requiring review: %1</source><translation>; account da verificare: %1</translation></message>
+    <message><source>; %1 ambiguous and %2 invalid records require review</source><translation>; %1 record ambigui e %2 non validi richiedono una verifica</translation></message>
     <message><source>; %1 ambiguous and %2 invalid records, download cursor not advanced</source><translation>; %1 record ambigui e %2 non validi, cursore di download non aggiornato</translation></message>
     <message><source>Confirmations: cannot verify the open log; reopen it before syncing</source><translation>Conferme: impossibile verificare il log aperto; riaprilo prima della sincronizzazione</translation></message>
     <message><source>Confirmations: the log changed during download; no further confirmations were applied</source><translation>Conferme: il log è cambiato durante il download; non sono state applicate ulteriori conferme</translation></message>
@@ -13508,6 +13865,28 @@ Referenze aggiuntive: %7</translation></message>
 </context>
 <context>
     <name>decolog::app::NetController</name>
+    <message><source>Could not set the contest event: %1</source><translation>Impossibile impostare l'evento contest: %1</translation></message>
+    <message><source>The contest session changed; refresh the review.</source><translation>La sessione contest è cambiata; aggiorna la verifica.</translation></message>
+    <message><source>Open the original log before reviewing contest serials.</source><translation>Apri il log originale prima di esaminare i progressivi contest.</translation></message>
+    <message><source>Open the original log before configuring band serials.</source><translation>Apri il log originale prima di configurare i progressivi per banda.</translation></message>
+    <message><source>Cannot check the contest event in the log.</source><translation>Impossibile verificare l'evento contest nel log.</translation></message>
+    <message><source>This contest is already bound to another serial event. Review existing requests before changing it.</source><translation>Questo contest è già associato a un altro evento per i progressivi. Esamina le richieste esistenti prima di modificarlo.</translation></message>
+    <message><source>Enter a valid contest event, band and authority ID.</source><translation>Inserisci un evento contest, una banda e un identificativo autorità validi.</translation></message>
+    <message><source>Open a tracked serial-enabled contest session first.</source><translation>Apri prima una sessione contest tracciata con progressivi abilitati.</translation></message>
+    <message><source>Saved serial request belongs to another activation or needs review.</source><translation>La richiesta di progressivo salvata appartiene a un'altra attivazione o richiede una verifica.</translation></message>
+    <message><source>The serial request or contest changed; review it again.</source><translation>La richiesta di progressivo o il contest sono cambiati; esaminali nuovamente.</translation></message>
+    <message><source>Authority returned a serial already retired for this band. Request paused; review the authority and request.</source><translation>L'autorità ha restituito un progressivo già ritirato per questa banda. Richiesta in pausa: controlla l'autorità e la richiesta.</translation></message>
+    <message><source>Authority returned a serial already assigned for this band. Request paused; review the authorities and request.</source><translation>L'autorità ha restituito un progressivo già assegnato per questa banda. Richiesta in pausa: controlla le autorità e la richiesta.</translation></message>
+    <message><source>Unable to save serial grant. Request paused; check the log before retrying.</source><translation>Impossibile salvare il progressivo concesso. Richiesta in pausa: controlla il log prima di riprovare.</translation></message>
+    <message><source>Could not retire the serial request: %1</source><translation>Impossibile ritirare la richiesta di progressivo: %1</translation></message>
+    <message><source>Serial request retired. The authority may have reserved a serial; do not reuse it.</source><translation>Richiesta di progressivo ritirata. L'autorità potrebbe aver riservato un numero; non riutilizzarlo.</translation></message>
+    <message><source>Could not retire the pending serial request: %1</source><translation>Impossibile ritirare la richiesta di progressivo in attesa: %1</translation></message>
+    <message><source>Pending request retired. The authority may have reserved a serial; do not reuse it.</source><translation>Richiesta in attesa ritirata. L'autorità potrebbe aver riservato un progressivo; non riutilizzarlo.</translation></message>
+    <message><source>Could not bind the reviewed serial request: %1</source><translation>Impossibile associare la richiesta di progressivo verificata: %1</translation></message>
+    <message><source>Serial request associated with the current contest; verify the authority before use.</source><translation>Richiesta di progressivo associata al contest corrente; verifica l'autorità prima dell'uso.</translation></message>
+    <message><source>Cannot recover shared serials; allocation is paused.</source><translation>Impossibile recuperare i progressivi condivisi; le assegnazioni sono sospese.</translation></message>
+    <message><source>Contest serial unavailable or exhausted; no grant sent.</source><translation>Progressivo contest non disponibile o esaurito; nessuna assegnazione inviata.</translation></message>
+    <message><source>Contest serial unavailable or exhausted; QSO not saved.</source><translation>Progressivo contest non disponibile o esaurito; QSO non salvato.</translation></message>
     <message><source>Cannot read handoff history: %1</source><translation>Impossibile leggere lo storico della proposta: %1</translation></message>
     <message><source>Sked %1 at %2 UTC on %3 Hz from %4</source><translation>Sked %1 alle %2 UTC su %3 Hz da %4</translation></message>
     <message><source>Enter the sked time in UTC.</source><translation>Inserisci l'orario dello sked in UTC.</translation></message>
@@ -13856,6 +14235,21 @@ Referenze aggiuntive: %7</translation></message>
 </context>
 <context>
     <name>decolog::app::QslController</name>
+    <message><source>Wavelog: credentials are being changed; try again</source><translation>Wavelog: le credenziali sono in modifica; riprova</translation></message>
+    <message><source>CRX: cannot complete recovery; the request may have changed or still be running</source><translation>CRX: impossibile completare il recupero; la richiesta potrebbe essere cambiata o ancora in corso</translation></message>
+    <message><source>CRX: operator review recorded; local QSO statuses were not changed</source><translation>CRX: verifica dell'operatore registrata; gli stati dei QSO locali non sono stati modificati</translation></message>
+    <message><source>CRX: QSO changed while preparing the request; try again</source><translation>CRX: il QSO è cambiato durante la preparazione della richiesta; riprova</translation></message>
+    <message><source>CRX: upload stopped after the current request</source><translation>CRX: invio interrotto dopo la richiesta corrente</translation></message>
+    <message><source>CRX: a previous request needs review before another upload</source><translation>CRX: una richiesta precedente deve essere verificata prima di un nuovo invio</translation></message>
+    <message><source>CRX: cannot create the recovery checkpoint; no request was sent</source><translation>CRX: impossibile creare il registro di recupero; nessuna richiesta è stata inviata</translation></message>
+    <message><source>CRX: cannot clear the recovery checkpoint; review the request</source><translation>CRX: impossibile chiudere il registro di recupero; verifica la richiesta</translation></message>
+    <message><source>CRX request is still in progress; wait for its result before reviewing the checkpoint</source><translation>La richiesta CRX è ancora in corso; attendi il risultato prima di verificare il registro</translation></message>
+    <message><source>CRX: cannot clear the checkpoint; open its original log and review the remote QSO</source><translation>CRX: impossibile chiudere la verifica; apri il log originale e controlla il QSO remoto</translation></message>
+    <message><source>CRX: checkpoint cleared after operator review; QSO statuses were not changed</source><translation>CRX: verifica chiusa dopo il controllo dell'operatore; gli stati dei QSO non sono stati modificati</translation></message>
+    <message><source>CRX: could not confirm deletion of QSO %1. The remote link was kept; check the remote log before retrying. %2</source><translation>CRX: impossibile confermare la cancellazione del QSO %1. Il collegamento remoto è stato mantenuto; controlla il log remoto prima di riprovare. %2</translation></message>
+    <message><source>CRX: deletion of QSO %1 was confirmed, but the local status could not be saved. Check the remote log before retrying.</source><translation>CRX: la cancellazione del QSO %1 è stata confermata, ma non è stato possibile salvare lo stato locale. Controlla il log remoto prima di riprovare.</translation></message>
+    <message><source>%1: could not save the status of QSO %2 locally. Check the remote log before retrying; automatic upload was stopped.</source><translation>%1: impossibile salvare localmente lo stato del QSO %2. Controlla il log remoto prima di riprovare; l'invio automatico è stato interrotto.</translation></message>
+    <message><source>Club Log: invalid or conflicting ADIF; review the QSO before sending.</source><translation>Club Log: ADIF non valido o con valori discordanti; controlla il QSO prima dell'invio.</translation></message>
     <message><source>Club Log: cannot read local QSL status; the batch remains awaiting review</source><translation>Club Log: impossibile leggere lo stato QSL locale; il lotto rimane in attesa di verifica</translation></message>
     <message>
         <source>Download received; see the import preview</source>
@@ -14073,6 +14467,9 @@ Referenze aggiuntive: %7</translation></message>
         <source>Wavelog: asking for the stations…</source>
         <translation>Wavelog: chiedo le stazioni…</translation>
     </message>
+    <message><source>Wavelog: settings changed; request the stations again</source><translation>Wavelog: le impostazioni sono cambiate; richiedi nuovamente le stazioni</translation></message>
+    <message><source>Wavelog: server changed; choose the station again</source><translation>Wavelog: il server è cambiato; scegli nuovamente la stazione</translation></message>
+    <message><source>Wavelog: server or station changed; choose the station again. No request was sent.</source><translation>Wavelog: il server o la stazione sono cambiati; scegli nuovamente la stazione. Nessuna richiesta è stata inviata.</translation></message>
     <message>
         <source>Wavelog: address and API key are needed (%1)</source>
         <translation>Wavelog: servono indirizzo e chiave API (%1)</translation>
@@ -14480,6 +14877,9 @@ Referenze aggiuntive: %7</translation></message>
 </context>
 <context>
     <name>decolog::app::RotorController</name>
+    <message><source>Elevation control is unavailable with the ARCO connection.</source><translation>Il controllo dell’elevazione non è disponibile con il collegamento ARCO.</translation></message>
+    <message><source>Connect the rotor before sending elevation.</source><translation>Collega il rotore prima di inviare l’elevazione.</translation></message>
+    <message><source>Enter a valid azimuth.</source><translation>Inserisci un azimut valido.</translation></message>
     <message>
         <source>Rotor off</source>
         <translation>Rotore spento</translation>
@@ -14963,6 +15363,7 @@ Referenze aggiuntive: %7</translation></message>
 </context>
 <context>
     <name>decolog::core::CloudSync</name>
+    <message><source>Invalid Cloud download response</source><translation>Risposta di download Cloud non valida</translation></message>
     <message>
         <source>This Cloud server does not know shared logs yet: it has to be updated.</source>
         <translation>Questo server Cloud non conosce ancora i log condivisi: va aggiornato.</translation>
@@ -15123,6 +15524,8 @@ Referenze aggiuntive: %7</translation></message>
 </context>
 <context>
     <name>decolog::core::CredentialStore</name>
+    <message><source>Wavelog credentials are being changed by another process</source><translation>Le credenziali Wavelog sono in modifica da un altro processo</translation></message>
+    <message><source>Cannot record the credential change</source><translation>Impossibile registrare la modifica delle credenziali</translation></message>
     <message>
         <source>Email (legacy)</source>
         <translation>Email (API precedente)</translation>
@@ -15485,6 +15888,8 @@ Referenze aggiuntive: %7</translation></message>
 </context>
 <context>
     <name>decolog::core::RotorLink</name>
+    <message><source>Invalid rotctld position response</source><translation>Risposta di posizione rotctld non valida</translation></message>
+    <message><source>rotctld position has expired</source><translation>La posizione rotctld non è più aggiornata</translation></message>
     <message>
         <source>Rotor: connected to DecoRotor on %1:%2</source>
         <translation>Rotore: collegato a DecoRotor su %1:%2</translation>
@@ -15608,6 +16013,15 @@ Referenze aggiuntive: %7</translation></message>
 </context>
 <context>
     <name>decolog::core::WebQslUploader</name>
+    <message><source>HRDLog: response uncertain; check the remote log before retrying (%1)</source><translation>HRDLog: risposta incerta; controlla il log remoto prima di riprovare (%1)</translation></message>
+    <message><source>Wavelog: response uncertain; check the remote log before retrying (%1)</source><translation>Wavelog: risposta incerta; controlla il log remoto prima di riprovare (%1)</translation></message>
+    <message><source>unexpected QSO count</source><translation>numero di QSO inatteso</translation></message>
+    <message><source>CRX: response has a missing, invalid or unexpected QSO ID; check the remote log before retrying</source><translation>CRX: la risposta contiene un ID QSO mancante, non valido o inatteso; controlla il log remoto prima di riprovare</translation></message>
+    <message><source>CRX: creation returned no QSO ID; check the remote log before retrying</source><translation>CRX: la creazione non ha restituito un ID QSO; controlla il log remoto prima di riprovare</translation></message>
+    <message><source>CRX: response lost; check the remote log before retrying (%1)</source><translation>CRX: risposta persa; controlla il log remoto prima di riprovare (%1)</translation></message>
+    <message><source>CRX: response uncertain; check the remote log before retrying (%1)</source><translation>CRX: risposta incerta; controlla il log remoto prima di riprovare (%1)</translation></message>
+    <message><source>CRX: QSO date or UTC time is missing or invalid</source><translation>CRX: la data o l'ora UTC del QSO è mancante o non valida</translation></message>
+    <message><source>Club Log: invalid or conflicting ADIF; review the QSO before sending.</source><translation>Club Log: ADIF non valido o con valori discordanti; controlla il QSO prima dell'invio.</translation></message>
     <message>
         <source>Club Log: upload queued; final processing and reconciliation are still required</source>
         <translation>Club Log: invio in coda; occorre attendere l’elaborazione e verificare i singoli risultati</translation>
@@ -15740,6 +16154,7 @@ Referenze aggiuntive: %7</translation></message>
         <source>Club Log REST: HTTP %1 (%2)</source>
         <translation>Club Log REST: HTTP %1 (%2)</translation>
     </message>
+    <message><source>Club Log REST: ambiguous response; check the remote log before retrying</source><translation>Club Log REST: risposta ambigua; controlla il log remoto prima di riprovare</translation></message>
     <message>
         <source>Club Log REST: HTTP %1: %2</source>
         <translation>Club Log REST: HTTP %1: %2</translation>
@@ -15748,6 +16163,7 @@ Referenze aggiuntive: %7</translation></message>
 
 <context>
     <name>RadioNetDialog</name>
+    <message><source>Participant differs from QSO call</source><translation>Il partecipante differisce dal nominativo del QSO</translation></message>
     <message><source>Edit participant</source><translation>Modifica partecipante</translation></message>
     <message><source>Save participant</source><translation>Salva partecipante</translation></message>
     <message><source>The log changed; reopen the editor.</source><translation>Il log è cambiato; riapri la modifica.</translation></message>
@@ -16115,6 +16531,35 @@ Referenze aggiuntive: %7</translation></message>
 </context>
 <context>
     <name>PredictDialog</name>
+    <message><source>Automatic rotor tracking stopped: the rotor reported an error.</source><translation>Inseguimento automatico interrotto: il rotore ha segnalato un errore.</translation></message>
+    <message><source>Tracker is read-only. Rotor 1 moves only when you request or enable pointing.</source><translation>Il tracker è in sola lettura. Il rotore 1 si muove solo quando richiedi o attivi il puntamento.</translation></message>
+    <message><source>Automatic rotor tracking stopped: rotor unavailable or Follow DX enabled.</source><translation>Inseguimento automatico interrotto: rotore non disponibile o Segui DX attivo.</translation></message>
+    <message><source>Automatic rotor tracking stopped; review the tracker and rotor.</source><translation>Inseguimento automatico interrotto; controlla il tracker e il rotore.</translation></message>
+    <message><source>Automatic rotor tracking stopped.</source><translation>Inseguimento automatico del rotore interrotto.</translation></message>
+    <message><source>Automatic rotor tracking stopped; verify the rotor has stopped.</source><translation>Inseguimento automatico interrotto; verifica che il rotore si sia fermato.</translation></message>
+    <message><source>Rotor 1 is no longer ready for satellite pointing.</source><translation>Il rotore 1 non è più pronto per il puntamento satellitare.</translation></message>
+    <message><source>Automatic rotor tracking stopped for another rotor command.</source><translation>Inseguimento automatico interrotto per un altro comando al rotore.</translation></message>
+    <message><source>Automatic rotor tracking stopped because rotor limits are changing.</source><translation>Inseguimento automatico interrotto perché i limiti del rotore stanno cambiando.</translation></message>
+    <message><source>Stop requested. Verify that rotor 1 has stopped.</source><translation>Stop richiesto. Verifica che il rotore 1 si sia fermato.</translation></message>
+    <message><source>No stop command was sent. Rotor 1 may still be moving.</source><translation>Nessun comando di stop inviato. Il rotore 1 potrebbe essere ancora in movimento.</translation></message>
+    <message><source>Other clients of an external rotor server may issue commands that this tracker cannot detect.</source><translation>Altri client di un server rotore esterno possono inviare comandi che questo tracker non può rilevare.</translation></message>
+    <message><source>Track satellite with rotor 1 automatically</source><translation>Insegui automaticamente il satellite con il rotore 1</translation></message>
+    <message><source>Read the selected satellite before pointing the rotor.</source><translation>Leggi il satellite selezionato prima di puntare il rotore.</translation></message>
+    <message><source>Rotor 1 must be connected and support azimuth and elevation.</source><translation>Il rotore 1 deve essere collegato e supportare azimut ed elevazione.</translation></message>
+    <message><source>Turn off Follow DX on rotor 1 before satellite pointing.</source><translation>Disattiva Segui DX sul rotore 1 prima del puntamento satellitare.</translation></message>
+    <message><source>Pointing requested for rotor 1; verify the rotor position.</source><translation>Puntamento richiesto al rotore 1; verifica la posizione del rotore.</translation></message>
+    <message><source>Point rotor 1 to satellite</source><translation>Punta il rotore 1 verso il satellite</translation></message>
+    <message><source>Point rotor 1 to the current satellite position</source><translation>Punta il rotore 1 verso la posizione attuale del satellite</translation></message>
+    <message><source>Passes received; orbital data changed, so the previous tracker reading was cleared.</source><translation>Passaggi ricevuti; i dati orbitali sono cambiati, quindi la precedente lettura del tracker è stata cancellata.</translation></message>
+    <message><source>Pass received; orbital data changed, so the previous tracker reading was cleared.</source><translation>Passaggio ricevuto; i dati orbitali sono cambiati, quindi la precedente lettura del tracker è stata cancellata.</translation></message>
+    <message>
+        <source>Snapshot received; orbital data changed, so previous predictions were cleared.</source>
+        <translation>Posizione ricevuta; i dati orbitali sono cambiati, quindi le previsioni precedenti sono state cancellate.</translation>
+    </message>
+    <message>
+        <source>Pass received; orbital data changed, so the previous schedule was cleared.</source>
+        <translation>Passaggio ricevuto; i dati orbitali sono cambiati, quindi il piano precedente è stato cancellato.</translation>
+    </message>
     <message>
         <source>Enter a valid UTC start in YYYY-MM-DDTHH:MM:SSZ format, or leave it empty for now.</source>
         <translation>Inserisci una data UTC valida nel formato YYYY-MM-DDTHH:MM:SSZ, oppure lascia vuoto per usare il momento attuale.</translation>
@@ -16330,6 +16775,9 @@ Referenze aggiuntive: %7</translation></message>
 </context>
 <context>
     <name>decolog::core::PredictTracker</name>
+    <message><source>A current tracker reading and current orbital data are required.</source><translation>Sono necessarie una lettura aggiornata del tracker e dati orbitali aggiornati.</translation></message>
+    <message><source>Read the selected satellite before pointing the rotor.</source><translation>Leggi il satellite selezionato prima di puntare il rotore.</translation></message>
+    <message><source>The satellite is below the horizon or its position is invalid.</source><translation>Il satellite è sotto l’orizzonte oppure la sua posizione non è valida.</translation></message>
     <message>
         <source>A current PREDICT reading is required</source>
         <translation>È necessaria una lettura PREDICT attuale</translation>
@@ -16464,6 +16912,8 @@ Referenze aggiuntive: %7</translation></message>
 </context>
 <context>
     <name>QslOcrDialog</name>
+    <message><source>Choose a callsign…</source><translation>Scegli un nominativo…</translation></message>
+    <message><source>A suggested time may be local. Confirm the UTC time and date before searching; no time-zone conversion is applied.</source><translation>Un orario suggerito potrebbe essere locale. Verifica ora e data UTC prima della ricerca; non viene applicata alcuna conversione di fuso orario.</translation></message>
     <message><source>Remove</source><translation>Rimuovi</translation></message>
     <message><source>Remove QSO %1 from selection</source><translation>Rimuovi il QSO %1 dalla selezione</translation></message>
     <message><source>invalid recorded timestamp: %1</source><translation>data e ora registrate non valide: %1</translation></message>
@@ -16877,5 +17327,136 @@ Referenze aggiuntive: %7</translation></message>
         <source>Playback is disabled during tests.</source>
         <translation>La riproduzione audio è disattivata durante i test.</translation>
     </message>
+</context>
+    <context>
+        <name>LogMigration</name>
+        <message><source>N1MM DXLOG is missing the TS timestamp column; review the source before importing</source><translation>Nel DXLOG N1MM manca la colonna TS con data e ora; controlla la sorgente prima dell'importazione</translation></message>
+        <message><source>UTF-32 CSV is not supported</source><translation>Il formato CSV UTF-32 non è supportato</translation></message>
+        <message><source>CSV declares UTF-16 but contains invalid or incomplete data</source><translation>Il CSV dichiara la codifica UTF-16 ma contiene dati non validi o incompleti</translation></message>
+        <message><source>CSV declares UTF-8 but contains invalid byte sequences</source><translation>Il CSV dichiara la codifica UTF-8 ma contiene sequenze di byte non valide</translation></message>
+    <message><source>N1MM record %1 has no callsign; review the source before importing</source><translation>Il record N1MM %1 non contiene un nominativo; controlla il file prima dell’importazione</translation></message>
+    <message><source>N1MM record %1 has an invalid frequency</source><translation>Il record N1MM %1 ha una frequenza non valida</translation></message>
+    <message><source>row %1: callsign is missing; review the source before importing</source><translation>riga %1: nominativo mancante; controlla il file prima dell’importazione</translation></message>
+    <message><source>row %1: invalid start date</source><translation>riga %1: data iniziale non valida</translation></message>
+    <message><source>row %1: invalid start time</source><translation>riga %1: ora iniziale non valida</translation></message>
+    <message><source>row %1: invalid frequency</source><translation>riga %1: frequenza non valida</translation></message>
+    <message><source>row %1: frequency unit is ambiguous; specify a matching band</source><translation>riga %1: unità della frequenza ambigua; specifica una banda corrispondente</translation></message>
+    <message><source>row %1: frequency does not match the stated band</source><translation>riga %1: la frequenza non corrisponde alla banda indicata</translation></message>
+    <message><source>row %1: unmapped CSV data conflicts with a supplied preservation field</source><translation>riga %1: i dati CSV non riconosciuti sono in conflitto con un campo di conservazione già presente</translation></message>
+    <message><source>row %1: unclosed quoted field</source><translation>riga %1: campo tra virgolette non chiuso</translation></message>
+    <message><source>row %1: extra CSV values have no column header</source><translation>riga %1: valori CSV aggiuntivi senza intestazione di colonna</translation></message>
+    <message><source>row %1: invalid CSV quoting</source><translation>riga %1: virgolette CSV non valide</translation></message>
+        <message><source>row %1: conflicting values for mapped field %2</source><translation>riga %1: valori discordanti per il campo associato %2</translation></message>
+        <message><source>row %1: invalid end date</source><translation>riga %1: data di fine non valida</translation></message>
+        <message><source>row %1: invalid end time</source><translation>riga %1: ora di fine non valida</translation></message>
+        <message><source>row %1: combined end date conflicts with separate end date</source><translation>riga %1: la data di fine nella data e ora non coincide con la data di fine separata</translation></message>
+        <message><source>row %1: combined start date conflicts with separate start date</source><translation>riga %1: la data di inizio nella data e ora non coincide con la data di inizio separata</translation></message>
+        <message><source>row %1: offset end time requires a separate date and explicit offset</source><translation>riga %1: l’ora di fine con fuso richiede una data separata e un fuso esplicito</translation></message>
+        <message><source>row %1: invalid end timestamp or offset</source><translation>riga %1: data, ora o fuso di fine non validi</translation></message>
+        <message><source>row %1: unsupported or ambiguous separate timestamp and offset</source><translation>riga %1: data, ora e fuso separati non supportati o ambigui</translation></message>
+        <message><source>row %1: separate offset time requires one valid date</source><translation>riga %1: l’ora separata con fuso richiede una data valida</translation></message>
+        <message><source>row %1: offset timestamp conflicts with separate date or time, or an end time requiring conversion</source><translation>riga %1: data e ora con fuso sono in conflitto con una data o un’ora separata, oppure con un’ora di fine da convertire</translation></message>
+        <message><source>row %1: invalid timestamp or UTC offset</source><translation>riga %1: data, ora o scostamento UTC non validi</translation></message>
+        <message><source>row %1: offset end timestamp requires explicit offset on start</source><translation>riga %1: la data e ora di fine con fuso richiede un fuso esplicito anche per l’inizio</translation></message>
+        <message><source>row %1: end timestamp precedes start</source><translation>riga %1: data e ora di fine precedono l’inizio</translation></message>
+        <message><source>row %1: original timestamp field conflicts with CSV input</source><translation>riga %1: il campo originale di data e ora è in conflitto con il CSV</translation></message>
+        <message><source>row %1: original end timestamp field conflicts with CSV input</source><translation>riga %1: il campo originale di data e ora di fine è in conflitto con il CSV</translation></message>
+    </context>
+    <context>
+        <name>QslPlanner</name>
+    <message><source>Cannot read paper route cost: %1</source><translation>Impossibile leggere il costo della rotta cartacea: %1</translation></message>
+    <message><source>Log unavailable or route invalid</source><translation>Log non disponibile o rotta non valida</translation></message>
+    <message><source>Invalid saved QSL route cost</source><translation>Costo della rotta QSL salvato non valido</translation></message>
+    <message><source>Saved QSL route cost does not match the route</source><translation>Il costo QSL salvato non corrisponde alla rotta</translation></message>
+        <message><source>Cannot read award data while planning: %1</source><translation>Impossibile leggere i dati dei diplomi durante la pianificazione: %1</translation></message>
+        <message><source>Ambiguous ADIF extra fields</source><translation>Campi ADIF aggiuntivi ambigui</translation></message>
+        <message><source>Invalid ADIF extra fields</source><translation>Campi ADIF aggiuntivi non validi</translation></message>
+        <message><source>Invalid ADIF extra field value</source><translation>Valore non valido nei campi ADIF aggiuntivi</translation></message>
+        <message><source>Cannot read QSO %1 while planning: %2</source><translation>Impossibile leggere il QSO %1 durante la pianificazione: %2</translation></message>
+    </context>
+    <context>
+        <name>AwardsDialog</name>
+        <message><source>QSO %1: unrecognised propagation %2; review recorded path</source><translation>QSO %1: propagazione %2 non riconosciuta; verifica il percorso registrato</translation></message>
+    </context>
+    <context>
+        <name>decolog::core::QslOcrAcquisition</name>
+        <message><source>The existing attachment does not match the image copy; review the QSL archive</source><translation>La cartolina già archiviata non corrisponde alla copia dell'immagine; controlla l'archivio QSL</translation></message>
+    </context>
+    <context>
+        <name>decolog::app::DecoLogController</name>
+        <message><source>The existing attachment does not match this file; review the QSL archive</source><translation>La cartolina già archiviata non corrisponde a questo file; controlla l'archivio QSL</translation></message>
+        <message><source>A selected QSO is unavailable; select the contacts again</source><translation>Un QSO selezionato non è disponibile; seleziona nuovamente i contatti</translation></message>
+        <message><source>The archived attachment is damaged; review the QSL archive before exporting</source><translation>La cartolina archiviata è danneggiata; controlla l'archivio QSL prima di esportarla</translation></message>
+        <message><source>Choose a file other than the log database</source><translation>Scegli un file diverso dal database del log</translation></message>
+    </context>
+    <context>
+        <name>ContestScorePanel</name>
+        <message><source>contact through a repeater or gateway</source><translation>contatto tramite ripetitore o gateway</translation></message>
+        <message><source>internet-assisted path requires review; remote control alone may be permitted</source><translation>percorso assistito da Internet da verificare; il solo controllo remoto può essere consentito</translation></message>
+        <message><source>unrecognised propagation requires review</source><translation>propagazione non riconosciuta da verificare</translation></message>
+        <message><source>receive frequency invalid; review the contact</source><translation>frequenza di ricezione non valida; verifica il contatto</translation></message>
+        <message><source>Propagation: %1 · satellite: %2 · receive band: %3 · receive frequency: %4 MHz</source><translation>Propagazione: %1 · satellite: %2 · banda RX: %3 · frequenza RX: %4 MHz</translation></message>
+    </context>
+    <context>
+        <name>Lotw</name>
+        <message><source>LoTW: conflicting repeated field %1 in record %2; review the report</source><translation>LoTW: il campo %1 è ripetuto con valori discordanti nel record %2; controlla il rapporto</translation></message>
+    </context>
+    <context>
+        <name>QslDownload</name>
+        <message><source>QRZ: conflicting repeated field %1 in record %2; review the response</source><translation>QRZ: il campo %1 è ripetuto con valori discordanti nel record %2; controlla la risposta</translation></message>
+        <message><source>eQSL: conflicting repeated field %1 in record %2; review the response</source><translation>eQSL: il campo %1 è ripetuto con valori discordanti nel record %2; controlla la risposta</translation></message>
+        <message><source>eQSL: invalid or incomplete ADIF response</source><translation>eQSL: risposta ADIF non valida o incompleta</translation></message>
+        <message><source>QRZ: pagination could not continue safely; no confirmations were imported</source><translation>QRZ: impossibile continuare la paginazione in sicurezza; nessuna conferma è stata importata</translation></message>
+        <message><source>QRZ: invalid or incomplete ADIF response</source><translation>QRZ: risposta ADIF non valida o incompleta</translation></message>
+    </context>
+<context><name>LogDatabase</name><message><source>This QSO has a consumed band serial; reconcile it before changing its session, band or sent serial.</source><translation>Questo QSO ha un progressivo per banda già utilizzato; riconcilialo prima di modificare sessione, banda o progressivo inviato.</translation></message></context>
+<context><name>QsoDetailDialog</name><message><source>Could not read the contest serial association; review before changing this QSO.</source><translation>Impossibile leggere l'associazione al progressivo contest; verifica prima di modificare questo QSO.</translation></message><message><source>Contest serial: %1 · %2 · event %3 · authority %4. Band, session and sent serial are locked; a correction workflow is not yet available.</source><translation>Progressivo contest: %1 · %2 · evento %3 · autorità %4. Banda, sessione e progressivo inviato sono bloccati; la procedura di correzione non è ancora disponibile.</translation></message></context>
+<context><name>LogDatabase</name><message><source>Contest event changed; refresh the review</source><translation>L'evento contest è cambiato; aggiorna la verifica</translation></message></context>
+<context><name>LogDatabase</name><message><source>A contest serial request is missing; the review is incomplete.</source><translation>Una richiesta di progressivo contest è mancante; la verifica è incompleta.</translation></message></context>
+<context><name>LogDatabase</name><message><source>This log uses a newer database schema. Open it with a newer version of DecoDXLog.</source><translation>Questo log usa uno schema del database più recente. Aprilo con una versione più recente di DecoDXLog.</translation></message></context>
+<context><name>LogDatabase</name><message><source>Invalid or unreadable database schema version.</source><translation>Versione dello schema del database non valida o non leggibile.</translation></message></context>
+<context><name>LogDatabase</name><message><source>Existing database has no DecoDXLog schema; it was not initialized.</source><translation>Il database esistente non contiene lo schema DecoDXLog; non è stato inizializzato.</translation></message></context>
+<context><name>LogDatabase</name><message><source>Incomplete log database: essential QSO or QSL tables are missing.</source><translation>Database del log incompleto: mancano le tabelle essenziali dei QSO o delle QSL.</translation></message></context>
+<context><name>LogDatabase</name><message><source>Incomplete log database: essential QSO or QSL columns are missing.</source><translation>Database del log incompleto: mancano colonne essenziali dei QSO o delle QSL.</translation></message></context>
+<context><name>LogDatabase</name><message><source>Contest serial history is incomplete; review this QSO before editing.</source><translation>Lo storico dei progressivi contest è incompleto; verifica il QSO prima di modificarlo.</translation></message></context>
+<context><name>QsoDetailDialog</name>
+<message><source>Review contest serial association</source><translation>Verifica il collegamento al progressivo contest</translation></message>
+<message><source>Verify this association against your contest records. The request will be linked to this QSO; the QSO and serial will not be changed. Other conflicts can still prevent the repair.</source><translation>Confronta questo collegamento con i tuoi documenti del contest. La richiesta sarà collegata a questo QSO; il QSO e il progressivo non saranno modificati. Altri conflitti possono comunque impedire il ripristino.</translation></message>
+<message><source>QSO %1 · serial %2 · band %3 · event %4
+Session %5
+Authority %6 · station %7
+Request %8</source><translation>QSO %1 · progressivo %2 · banda %3 · evento %4
+Sessione %5
+Autorità %6 · stazione %7
+Richiesta %8</translation></message>
+<message><source>Restore association</source><translation>Ripristina collegamento</translation></message>
+<message><source>Review serial association…</source><translation>Verifica collegamento al progressivo…</translation></message>
+<message><source>No unambiguous missing association was found.</source><translation>Non è stato trovato un collegamento mancante identificabile senza ambiguità.</translation></message>
+</context>
+<context><name>decolog::app::DecoLogController</name>
+<message><source>The QSO or log changed; review the serial association again.</source><translation>Il QSO o il log è cambiato; verifica nuovamente il collegamento al progressivo.</translation></message>
+<message><source>Could not restore the serial association: %1</source><translation>Impossibile ripristinare il collegamento al progressivo: %1</translation></message>
+<message><source>The QSO band, frequency or serial does not match the contest event.</source><translation>La banda, la frequenza o il progressivo del QSO non corrispondono all'evento contest.</translation></message>
+<message><source>This serial is already used by another QSO in the same band.</source><translation>Questo progressivo è già usato da un altro QSO sulla stessa banda.</translation></message>
+<message><source>More than one request uses this serial in the log.</source><translation>Nel log più richieste usano questo progressivo.</translation></message>
+<message><source>This serial has also been retired.</source><translation>Questo progressivo è stato anche ritirato.</translation></message>
+<message><source>The consumed request or contest session is no longer available.</source><translation>La richiesta utilizzata o la sessione contest non è più disponibile.</translation></message>
+</context>
+<context><name>decolog::core::PredictPassPlanner</name><message><source>Invalid pass response size</source><translation>Dimensione della risposta del passaggio non valida</translation></message></context>
+<context><name>decolog::app::QslController</name>
+<message><source>Wavelog: a previous request needs review before another upload</source><translation>Wavelog: verifica la richiesta precedente prima di un nuovo invio</translation></message>
+<message><source>Wavelog: cannot clear the checkpoint; open its original log and review the remote QSO</source><translation>Wavelog: impossibile rimuovere il checkpoint; apri il log originale e verifica il QSO remoto</translation></message>
+<message><source>Wavelog: checkpoint cleared after operator review; QSO statuses were not changed</source><translation>Wavelog: checkpoint rimosso dopo la verifica; gli stati dei QSO non sono stati modificati</translation></message>
+<message><source>Wavelog: cannot create the recovery checkpoint; no request was sent</source><translation>Wavelog: impossibile creare il checkpoint; nessuna richiesta è stata inviata</translation></message>
+<message><source>Wavelog: cannot clear the recovery checkpoint; review the request</source><translation>Wavelog: impossibile rimuovere il checkpoint; verifica la richiesta</translation></message>
+<message><source>Wavelog: QSO changed while preparing the request; try again</source><translation>Wavelog: il QSO è cambiato durante la preparazione; riprova</translation></message>
+<message><source>Wavelog request is still in progress; wait for its result before reviewing the checkpoint</source><translation>La richiesta Wavelog è ancora in corso; attendi il risultato prima di verificare il checkpoint</translation></message>
+<message><source>Wavelog: upload stopped after the current request</source><translation>Wavelog: invio fermato dopo la richiesta corrente</translation></message>
+</context>
+<context><name>SetupDialog</name>
+<message><source>Review Wavelog request</source><translation>Verifica richiesta Wavelog</translation></message>
+<message><source>Check the original QSO in the Wavelog station identified below and correct its local status before clearing this warning. Clearing it does not mark the QSO as sent and can permit another request.</source><translation>Verifica il QSO originale nella stazione Wavelog indicata e correggi lo stato locale prima di rimuovere l'avviso. La rimozione non segna il QSO come inviato e può consentire una nuova richiesta.</translation></message>
+<message><source>Wavelog request awaiting review: %1 · %2 %3 UTC · %4 · local QSO %5 · log %6 · server %7 · station %8. Check the original Wavelog server before retrying.</source><translation>Richiesta Wavelog da verificare: %1 · %2 %3 UTC · %4 · QSO locale %5 · log %6 · server %7 · stazione %8. Controlla il server Wavelog originale prima di riprovare.</translation></message>
+<message><source>Acknowledge reviewed Wavelog request…</source><translation>Conferma verifica richiesta Wavelog…</translation></message>
 </context>
 </TS>

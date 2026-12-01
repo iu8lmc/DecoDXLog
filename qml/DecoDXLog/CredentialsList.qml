@@ -60,12 +60,15 @@ ColumnLayout {
             Text {
                 Layout.fillWidth: true
                 elide: Text.ElideRight
-                text: row.modelData.account.length
+                text: row.modelData.recoveryRequired ? qsTr("Credential change incomplete — save the secret again") : row.modelData.account.length
                       ? row.modelData.account + (row.modelData.stored ? " · " + row.modelData.secretLabel.toLowerCase() + " ••••" : "")
                       : row.modelData.hint
-                color: Theme.textSecondary
+                color: row.modelData.recoveryRequired ? Theme.warningColor : Theme.textSecondary
                 font.family: row.modelData.account.length ? Theme.monoFamily : Theme.uiFamily
                 font.pixelSize: row.modelData.account.length ? 12 : 11
+                ToolTip.visible: recoveryHover.hovered && !!row.modelData.recoveryRequired
+                ToolTip.text: text
+                HoverHandler { id: recoveryHover }
             }
             Text {
                 Layout.preferredWidth: 90

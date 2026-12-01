@@ -25,6 +25,7 @@ DialogFrame {
     property bool probeSimilar: false
     property bool probeSelection: false
     property bool probeSecondSearch: false
+    property int probeCallReset: 0
     property string searchedCall: ""
     property string searchedCriteria: ""
     property bool searchDone: false
@@ -57,13 +58,30 @@ DialogFrame {
             if (root.probing && success) Qt.callLater(function() {
                 const rows=root.ocr.suggestions.calls || []
                 const index=rows.findIndex(x => x.value === "K1ABC")
-                console.warn("PROBE qslOcr uncertain=" + (index >= 0 && rows[index].uncertain) + " label=" + (index >= 0 ? callChoice.model[index] : "missing"))
+                console.warn("PROBE qslOcr call selection=" + callChoice.currentIndex + " searchEnabled=" + searchButton.enabled)
+                console.warn("PROBE qslOcr uncertain=" + (index >= 0 && rows[index].uncertain) + " label=" + (index >= 0 ? callChoice.model[index+1] : "missing"))
+                const date = criteria.itemAt(0)
+                console.warn("PROBE qslOcr date choices=" + JSON.stringify(date.model) + " selected=" + date.currentIndex)
+                const time = criteria.itemAt(1)
+                console.warn("PROBE qslOcr time choices=" + JSON.stringify(time.model) + " selected=" + time.currentIndex)
+                console.warn("PROBE qslOcr time zone warning=" + timeZoneWarning.visible)
+                if (root.probeCallReset === 1) {
+                    manualCall.text = "K1XYZ"
+                    callChoice.currentIndex = 1
+                    Qt.callLater(function() {
+                        console.warn("PROBE qslOcr manual enabled=" + searchButton.enabled)
+                        searchButton.clicked()
+                    })
+                } else if (root.probeCallReset === 2) {
+                    console.warn("PROBE qslOcr rescan selection=" + callChoice.currentIndex + " enabled=" + searchButton.enabled)
+                    root.probeCallReset = 0
+                }
             })
             if (root.probing && root.probeMatches && success) {
                 const rows = root.ocr.suggestions.calls || []
                 const index = rows.findIndex(x => x.value === "K1ABC")
                 if (index >= 0) {
-                    callChoice.currentIndex = index
+                    callChoice.currentIndex = index + 1
                     if (root.probeFiltered) {
                         manualCall.text="K1ABC"
                         const date=criteria.itemAt(0), time=criteria.itemAt(1)
@@ -81,6 +99,11 @@ DialogFrame {
         target: root.search
         function onFinished(success) {
             root.searchDone = success
+            if (root.probing && root.probeCallReset === 1) {
+                console.warn("PROBE qslOcr manual result=" + (root.search.matches.length ? root.search.matches[0].call : "none") + " success=" + success)
+                root.probeCallReset = 2
+                Qt.callLater(function() { scan.clicked() })
+            }
             if (root.probing && root.probeMatches)
                 console.warn("PROBE qslMatches success=" + success + " count=" + root.search.matches.length
                              + " first=" + (root.search.matches.length ? root.search.matches[0].call : "")
@@ -143,7 +166,7 @@ DialogFrame {
             Layout.fillWidth: true
             GlassButton { text: qsTr("Choose image…"); enabled: !root.ocr.busy && !root.acquisition.busy; onClicked: picker.open() }
             Text { Layout.fillWidth: true; text: String(root.selectedImage) || qsTr("No image selected"); textFormat: Text.PlainText; color: Theme.textPrimary; elide: Text.ElideMiddle }
-            GlassButton { id: scan; text: qsTr("Read image"); enabled: !root.ocr.busy && !root.search.busy && !root.acquisition.busy && String(root.selectedImage).length > 0; onClicked: { root.selectedQsos = []; root.saved = false; root.searchedCall = ""; root.searchDone = false; manualCall.text=""; manualDate.text=""; manualTime.text=""; for (let i=0;i<criteria.count;++i) criteria.itemAt(i).currentIndex=0; root.processedImage = root.selectedImage; root.ocr.start(root.selectedImage) } }
+            GlassButton { id: scan; text: qsTr("Read image"); enabled: !root.ocr.busy && !root.search.busy && !root.acquisition.busy && String(root.selectedImage).length > 0; onClicked: { root.selectedQsos = []; root.saved = false; root.searchedCall = ""; root.searchDone = false; manualCall.text=""; manualDate.text=""; manualTime.text=""; callChoice.currentIndex=0; for (let i=0;i<criteria.count;++i) criteria.itemAt(i).currentIndex=0; root.processedImage = root.selectedImage; root.ocr.start(root.selectedImage) } }
             GlassButton { text: qsTr("Cancel"); enabled: root.ocr.busy; onClicked: root.ocr.cancel() }
         }
         Text {
@@ -186,16 +209,16 @@ DialogFrame {
                 Accessible.name: qsTr("Suggested callsigns")
                 enabled: !root.search.busy && !root.acquisition.busy
                 readonly property var rows: root.showingResult ? (root.ocr.suggestions.calls || []) : []
-                model: rows.map(x => x.value + (x.uncertain ? " ?" : ""))
+                model: [qsTr("Choose a callsign…")].concat(rows.map(x => x.value + (x.uncertain ? " ?" : "")))
             }
             StyledTextField { id: manualCall; Layout.preferredWidth: 150; placeholderText: qsTr("Manual callsign"); enabled: !root.search.busy && !root.acquisition.busy; Accessible.name: qsTr("Manual callsign") }
             GlassButton {
                 id: searchButton
                 text: qsTr("Find exact callsign")
-                enabled: root.showingResult && !root.ocr.busy && !root.search.busy && !root.acquisition.busy && (manualCall.text.trim().length > 0 || (callChoice.currentIndex >= 0 && callChoice.rows.length > 0))
+                enabled: root.showingResult && !root.ocr.busy && !root.search.busy && !root.acquisition.busy && (manualCall.text.trim().length > 0 || (callChoice.currentIndex > 0 && callChoice.currentIndex <= callChoice.rows.length))
                 onClicked: {
                     root.searchDone = false
-                    root.searchedCall = (manualCall.text.trim() || callChoice.rows[callChoice.currentIndex].value).toUpperCase()
+                    root.searchedCall = (manualCall.text.trim() || callChoice.rows[callChoice.currentIndex-1].value).toUpperCase()
                     const date=manualDate.text.trim() || criteria.itemAt(0).chosenValue(), time=manualTime.text.trim() || criteria.itemAt(1).chosenValue()
                     root.searchedCriteria = [root.searchedCall,date,time].filter(x => x.length).join(" · ") + (similarCall.checked ? " · " + qsTr("similar calls") : "")
                     if (similarCall.checked) root.search.startSimilar(root.searchedCall,date,time)
@@ -228,6 +251,12 @@ DialogFrame {
                     model: [modelData + " (" + values.length + "): —"].concat(values.map(x => x.value + (x.ambiguous ? " ? (" + x.raw + ")" : x.uncertain ? " ?" : "")))
                 }
             }
+        }
+        Text {
+            id: timeZoneWarning
+            Layout.fillWidth: true; wrapMode: Text.Wrap; color: Theme.warningColor
+            visible: root.showingResult && (root.ocr.suggestions.times || []).some(x => !!x.ambiguous)
+            text: qsTr("A suggested time may be local. Confirm the UTC time and date before searching; no time-zone conversion is applied.")
         }
         RowLayout {
             Layout.fillWidth:true

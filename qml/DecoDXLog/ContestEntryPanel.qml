@@ -24,10 +24,30 @@ GlassPanel {
     property var experimentalSelection: ({})
     readonly property var experimentalGrant: { const status=decolog.net.durableSerialStatus; return decolog.net.durableSerialGrantForQso() }
     function serialForExchange() { return useExperimentalSerial.checked ? String(experimentalSelection.serial || "") : String(root.session.nextSerial || 1) }
+    function bandGrantMatchesTuning(grantBand, entryBand, connected, frequencyHz, secondFocus) {
+        if (secondFocus) return false
+        if (!grantBand || !entryBand || grantBand.toLowerCase()!==entryBand.toLowerCase()) return false
+        if (!connected) return true
+        const actual=frequencyHz>0 ? decolog.bandForFrequency(String(frequencyHz/1000000)) : ""
+        return !!actual && actual.toLowerCase()===grantBand.toLowerCase()
+    }
     function selectedGrantCurrent() {
         if (!useExperimentalSerial.checked) return true
         const current=decolog.net.durableSerialGrantForQso(), selected=root.experimentalSelection
-        return !!selected.serial && current.serial===selected.serial && current.scope===selected.scope && current.authority===selected.authority && current.requester===selected.requester && current.requestId===selected.requestId
+        const second=decolog.so2r.enabled && decolog.so2r.focus===2
+        return !!selected.serial && current.serial===selected.serial && current.scope===selected.scope && current.authority===selected.authority && current.requester===selected.requester && current.requestId===selected.requestId && current.bandEvent===selected.bandEvent && current.band===selected.band && (!current.bandEvent || root.bandGrantMatchesTuning(current.band,root.band,decolog.rig.connected,decolog.rig.frequencyHz,second))
+    }
+    function probeBandGrantGuard() {
+        useExperimentalSerial.checked=true
+        root.band="40m"; const wrong=root.selectedGrantCurrent()
+        esmStore.esm=true; esmStore.run=true; callField.text="K1ESM"; rcvdNr.text="1"
+        root.enterPressed("exchange"); const esmMessage=message.text
+        esmStore.run=false; message.text=""; root.enterPressed("exchange"); const spMessage=message.text
+        message.text=""; root.enterPressed("call"); const spCallMessage=message.text
+        root.band="20m"; const correct=root.selectedGrantCurrent()
+        useExperimentalSerial.checked=false
+        return {wrong:wrong,correct:correct,grantText:useExperimentalSerial.text,esmMessage:esmMessage,spMessage:spMessage,spCallMessage:spCallMessage,
+                rigMatch:root.bandGrantMatchesTuning("20m","20m",true,14050000,false),rigMismatch:root.bandGrantMatchesTuning("20m","20m",true,7050000,false),rigUnknown:root.bandGrantMatchesTuning("20m","20m",true,0,false),offline:root.bandGrantMatchesTuning("20m","20m",false,0,false),secondFocus:root.bandGrantMatchesTuning("20m","20m",true,14050000,true)}
     }
     function probeExperimentalSerial() {
         useExperimentalSerial.checked=true
@@ -64,8 +84,12 @@ GlassPanel {
         }
     }
     function sendKey(index) {
-        if (!root.selectedGrantCurrent()) { message.text=qsTr("The selected serial grant changed; review it before transmitting."); return }
+        if (useExperimentalSerial.checked && experimentalSelection.bandEvent && decolog.so2r.enabled && decolog.so2r.focus===2) {
+            message.text=qsTr("Band-scoped serial macros are unavailable while radio 2 has focus; select radio 1."); return false
+        }
+        if (!root.selectedGrantCurrent()) { message.text=qsTr("The selected serial grant changed; review it before transmitting."); return false }
         decolog.functionKey(index, root.macroContext())
+        return true
     }
     function enterPressed(field) {
         if (!esmStore.esm) {
@@ -77,21 +101,21 @@ GlassPanel {
         if (esmStore.run) {
             if (!hasCall) { root.sendKey(0); return }                       // F1 CQ
             if (field === "call" || !hasExch) {
-                root.sendKey(2)                                             // F3 nominativo + scambio
+                if (!root.sendKey(2)) return                                // F3 nominativo + scambio
                 root.goToExchange()
                 return
             }
-            root.sendKey(3)                                                 // F4 grazie
+            if (!root.sendKey(3)) return                                    // F4 grazie
             root.logQso()
         } else {
             if (!hasCall)
                 return
             if (field === "call" || !hasExch) {
-                root.sendKey(8)                                             // F9 il proprio nominativo
+                if (!root.sendKey(8)) return                                // F9 il proprio nominativo
                 root.goToExchange()
                 return
             }
-            root.sendKey(9)                                                 // F10 il proprio scambio
+            if (!root.sendKey(9)) return                                    // F10 il proprio scambio
             root.logQso()
         }
     }
@@ -548,7 +572,7 @@ GlassPanel {
             visible:root.session.serialEnabled && (decolog.net.durableSerialStatus || "").length>0
             property var shownGrant: checked ? root.experimentalSelection : root.experimentalGrant
             onCheckedChanged:root.experimentalSelection=checked ? Object.assign({},root.experimentalGrant) : ({})
-            text:shownGrant.serial ? qsTr("Use experimental serial %1 · scope %2 · authority %3").arg(shownGrant.serial).arg(shownGrant.scope).arg(shownGrant.authority) : qsTr("Use experimental serial: no grant available")
+            text:shownGrant.serial ? (shownGrant.bandEvent ? qsTr("Use experimental serial %1 · band %2 · event %3 · authority %4").arg(shownGrant.serial).arg(shownGrant.band).arg(shownGrant.bandEvent).arg(shownGrant.authority) : qsTr("Use experimental serial %1 · scope %2 · authority %3").arg(shownGrant.serial).arg(shownGrant.scope).arg(shownGrant.authority)) : qsTr("Use experimental serial: no grant available")
             contentItem:Text { text:useExperimentalSerial.text; color:Theme.warningColor; wrapMode:Text.WordWrap; leftPadding:useExperimentalSerial.indicator.width+6 }
         }
         Text { Layout.fillWidth:true; visible:useExperimentalSerial.visible && useExperimentalSerial.checked; color:Theme.warningColor; wrapMode:Text.WordWrap; font.pixelSize:11

@@ -477,9 +477,9 @@ DialogFrame {
                 required property var modelData
                 width: ListView.view.width
                 text: root.showReportedQsos
-                      ? String(modelData.at) + " · " + (modelData.call || "—") + " · " + (modelData.band || "—") + " · " + (modelData.mode || "—") + " · " + (modelData.source || "—") + " · " + qsTr("Reported participant: %1").arg(modelData.reportedCall || "—")
+                      ? (modelData.participantCallMismatch ? qsTr("Participant differs from QSO call") + " · " : "") + String(modelData.at) + " · " + (modelData.call || "—") + " · " + (modelData.band || "—") + " · " + (modelData.mode || "—") + " · " + (modelData.source || "—") + " · " + qsTr("Reported participant: %1").arg(modelData.reportedCall || "—")
                       : String(modelData.at) + " · " + (modelData.call || "—") + " · " + root.historyText(modelData)
-                color: Theme.textSecondary
+                color: root.showReportedQsos && modelData.participantCallMismatch ? Theme.errorColor : Theme.textSecondary
                 elide: Text.ElideRight
             }
         }

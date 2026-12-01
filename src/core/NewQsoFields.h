@@ -65,6 +65,6 @@ QVariantMap inspectDerivedTrace(const QVariantMap& values);
 QVariantMap previewDerivedRecalculation(const QVariantMap& values);
 
 QString encodeCustomFields(const QVariantList& fields);
-QVariantList decodeCustomFields(const QString& json, bool* legacyIota = nullptr);
+QVariantList decodeCustomFields(const QString& json, bool* legacyIota = nullptr, bool* valid = nullptr);
 
 } // namespace decolog::core::newqso

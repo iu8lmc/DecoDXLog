@@ -34,6 +34,15 @@
 
 namespace decolog::core {
 
+static bool clubLogBatchRecordIdValid(const QJsonObject& row)
+{
+    const QString status=row.value(QStringLiteral("status")).toString().toLower();
+    const QJsonValue id=row.value(QStringLiteral("qsoid"));
+    if (id.isNull() || id.isUndefined())
+        return status!=QLatin1String("created") && status!=QLatin1String("updated") && status!=QLatin1String("duplicate");
+    return clubLogJsonId(id,nullptr);
+}
+
 namespace qsl {
 
 void AutomaticUploadQueue::reset(const QStringList& services)
@@ -290,8 +299,12 @@ QJsonObject crxQsoData(const AdifRecord& record, qint64 logId, qint64 remoteId, 
 {
     // La frequenza in kHz, come nell'esempio della documentazione ("7025").
     const double mhz = record.value(QStringLiteral("FREQ")).toDouble();
-    const QString khz = mhz > 0 ? QString::number(mhz * 1000.0, 'f', mhz * 1000.0 == std::floor(mhz * 1000.0) ? 0 : 1)
-                                : QString();
+    QString khz;
+    if (std::isfinite(mhz) && mhz > 0) {
+        khz = QString::number(mhz * 1000.0, 'f', 3);
+        while (khz.endsWith(QLatin1Char('0'))) khz.chop(1);
+        if (khz.endsWith(QLatin1Char('.'))) khz.chop(1);
+    }
     // Il modo come lo scrivono gli operatori: FT8 e non MFSK.
     QString mode = record.value(QStringLiteral("MODE")).toUpper();
     const QString submode = record.value(QStringLiteral("SUBMODE")).toUpper();
@@ -304,7 +317,10 @@ QJsonObject crxQsoData(const AdifRecord& record, qint64 logId, qint64 remoteId, 
     QString time = record.value(QStringLiteral("TIME_ON"));
     if (time.size() == 4)
         time += QStringLiteral("00");
-    const QDateTime when = QDateTime::fromString(date + time, QStringLiteral("yyyyMMddHHmmss"));
+    // ADIF QSO_DATE/TIME_ON are UTC, so parse calendar components without
+    // first interpreting them in the computer's local daylight-saving zone.
+    const QDateTime when(QDate::fromString(date, QStringLiteral("yyyyMMdd")),
+                         QTime::fromString(time, QStringLiteral("HHmmss")), QTimeZone::UTC);
     QJsonObject out{
         {QStringLiteral("qso_id"), remoteId},
         {QStringLiteral("f_log_id"), logId},
@@ -317,9 +333,7 @@ QJsonObject crxQsoData(const AdifRecord& record, qint64 logId, qint64 remoteId, 
         {QStringLiteral("logentry_my_report"), record.value(QStringLiteral("RST_RCVD"))},
     };
     if (when.isValid()) {
-        QDateTime utc = when;
-        utc.setTimeZone(QTimeZone::UTC);
-        out.insert(QStringLiteral("logentry_date"), utc.toSecsSinceEpoch());
+        out.insert(QStringLiteral("logentry_date"), when.toSecsSinceEpoch());
     }
     const QString name = record.value(QStringLiteral("NAME"));
     if (!name.isEmpty())
@@ -357,10 +371,65 @@ QString crxKeyRefusedMessage(const QString& error)
                                               "services").arg(why);
 }
 
+// Qt's JSON object retains only the last occurrence of a repeated key. Inspect
+// the original, already-valid document so contradictory response fields cannot
+// be mistaken for a confirmed remote operation.
+static bool hasRepeatedTopLevelJsonKey(const QByteArray& body)
+{
+    QSet<QString> keys; int depth=0;
+    for (qsizetype i=0;i<body.size();++i) {
+        const char c=body.at(i);
+        if (c=='{' || c=='[') { ++depth; continue; }
+        if (c=='}' || c==']') { --depth; continue; }
+        if (c!='"') continue;
+        const qsizetype start=i;
+        while (++i<body.size()) {
+            if (body.at(i)=='\\') { ++i; continue; }
+            if (body.at(i)=='"') break;
+        }
+        if (depth!=1 || i>=body.size()) continue;
+        qsizetype next=i+1;
+        while (next<body.size() && (body.at(next)==' ' || body.at(next)=='\n' || body.at(next)=='\r' || body.at(next)=='\t')) ++next;
+        if (next>=body.size() || body.at(next)!=':') continue;
+        const auto key=QJsonDocument::fromJson(QByteArray("[")+body.mid(start,i-start+1)+']').array().first().toString();
+        if (keys.contains(key)) return true;
+        keys.insert(key);
+    }
+    return false;
+}
+
 QslUploadResult parseCrxResponse(int status, const QByteArray& body)
 {
     QslUploadResult r;
-    const QJsonObject o = QJsonDocument::fromJson(body).object();
+    const auto json=QJsonDocument::fromJson(body);
+    const QJsonObject o = json.object();
+    if (json.isObject() && hasRepeatedTopLevelJsonKey(body)) {
+        r.retryLater=true; r.requiresReconciliation=true;
+        r.message=QCoreApplication::translate("Qsl", "CRX Logbook: unrecognised response; check the remote log before retrying");
+        return r;
+    }
+    if (status>=300 && status<400) {
+        r.retryLater=true; r.requiresReconciliation=true;
+        r.message=QCoreApplication::translate("Qsl", "CRX Logbook: unrecognised response; check the remote log before retrying");
+        return r;
+    }
+    const QJsonValue errorValue=o.value(QStringLiteral("error"));
+    const bool reportsError=errorValue.isString() ? !errorValue.toString().trimmed().isEmpty()
+        : errorValue.isBool() ? errorValue.toBool()
+        : errorValue.isObject() ? !errorValue.toObject().isEmpty()
+        : errorValue.isArray() ? !errorValue.toArray().isEmpty()
+        : errorValue.isDouble() ? errorValue.toDouble()!=0.0 : false;
+    if (o.value(QStringLiteral("success")).toBool() && reportsError) {
+        r.retryLater=true; r.requiresReconciliation=true;
+        r.message=QCoreApplication::translate("Qsl", "CRX Logbook: conflicting success and error; check the remote log before retrying");
+        return r;
+    }
+    if (o.value(QStringLiteral("success")).toBool() && (status < 200 || status >= 300)) {
+        r.retryLater = true;
+        r.requiresReconciliation = true;
+        r.message = QCoreApplication::translate("Qsl", "CRX Logbook: contradictory HTTP status %1; check the remote log before retrying").arg(status);
+        return r;
+    }
     if (o.value(QStringLiteral("success")).toBool()) {
         r.ok = true;
         r.accepted = 1;
@@ -370,6 +439,11 @@ QslUploadResult parseCrxResponse(int status, const QByteArray& body)
         return r;
     }
     const QString error = o.value(QStringLiteral("error")).toString(o.value(QStringLiteral("message")).toString());
+    if (status>=200 && status<300 && !reportsError) {
+        r.retryLater=true; r.requiresReconciliation=true;
+        r.message=QCoreApplication::translate("Qsl", "CRX Logbook: unrecognised response; check the remote log before retrying");
+        return r;
+    }
     if (crxKeyRefused(status, error)) {
         // Una chiave sbagliata vale per tutti i QSO: ci si ferma qui.
         r.retryLater = true;
@@ -385,9 +459,9 @@ QslUploadResult parseCrxResponse(int status, const QByteArray& body)
         return r;
     }
     if (error.contains(QLatin1String("duplicate"), Qt::CaseInsensitive)) {
-        r.ok = true;
-        r.duplicates = 1;
-        r.message = QCoreApplication::translate("Qsl", "CRX Logbook: already there");
+        r.retryLater = true;
+        r.requiresReconciliation = true;
+        r.message = QCoreApplication::translate("Qsl", "CRX Logbook: duplicate response is ambiguous; check the remote log before retrying");
         return r;
     }
     r.rejected = 1;
@@ -453,17 +527,24 @@ QslUploadResult parseWavelogResponse(int status, const QByteArray& body)
         messages << m.toString();
     const QString reason = o.value(QStringLiteral("reason")).toString();
     const QString said = !reason.isEmpty() ? reason : messages.join(QStringLiteral("; "));
-    if (state == QLatin1String("created") || ((status == 200 || status == 201) && state.isEmpty() && !body.isEmpty())) {
-        r.ok = true;
+    if ((state==QLatin1String("created") && status!=200 && status!=201)
+        || ((status==200 || status==201) && state.isEmpty())) {
+        r.retryLater=true; r.requiresReconciliation=true;
+        r.message=QCoreApplication::translate("Qsl", "Wavelog: response uncertain; check the remote log before retrying");
+        return r;
+    }
+    if ((status==200 || status==201) && state == QLatin1String("created")) {
         // Il doppione Wavelog lo dice nei messaggi, con la risposta "created".
         const int errors = o.value(QStringLiteral("adif_errors")).toInt();
         if (said.contains(QLatin1String("duplicate"), Qt::CaseInsensitive)) {
+            r.ok = true;
             r.duplicates = 1;
             r.message = QCoreApplication::translate("Qsl", "Wavelog: already there");
         } else if (errors > 0) {
             r.rejected = 1;
             r.message = QCoreApplication::translate("Qsl", "Wavelog: %1").arg(said.left(160));
         } else {
+            r.ok = true;
             r.accepted = 1;
             r.message = QCoreApplication::translate("Qsl", "Wavelog: sent");
         }
@@ -518,16 +599,35 @@ QVariantList parseWavelogStations(const QByteArray& body, QString* error)
 QslUploadResult parseHrdLogResponse(const QByteArray& body)
 {
     QslUploadResult r;
-    const QString text = QString::fromUtf8(body);
-    static const QRegularExpression insert(QStringLiteral("<insert>\\s*(\\d+)\\s*</insert>"),
-                                           QRegularExpression::CaseInsensitiveOption);
-    static const QRegularExpression error(QStringLiteral("<error>(.*?)</error>"),
-                                          QRegularExpression::CaseInsensitiveOption | QRegularExpression::DotMatchesEverythingOption);
-    const auto e = error.match(text);
-    const QString why = e.hasMatch() ? e.captured(1).simplified() : QString();
-    if (const auto m = insert.match(text); m.hasMatch() && m.captured(1).toInt() > 0) {
+    QXmlStreamReader xml(body);
+    QString root, why, inserted;
+    int depth=0, insertCount=0, errorCount=0;
+    while (!xml.atEnd()) {
+        xml.readNext();
+        if (xml.isStartElement()) {
+            ++depth;
+            if (depth==1) root=xml.name().toString();
+            else if (depth==2 && (xml.name().compare(QLatin1String("insert"),Qt::CaseInsensitive)==0 || xml.name().compare(QLatin1String("error"),Qt::CaseInsensitive)==0)) {
+                const bool isInsert=xml.name().compare(QLatin1String("insert"),Qt::CaseInsensitive)==0;
+                const QString value=xml.readElementText().simplified(); --depth;
+                if (isInsert) { ++insertCount; inserted=value; } else { ++errorCount; why=value; }
+            }
+        } else if (xml.isEndElement()) --depth;
+    }
+    bool countOk=false; const int count=inserted.toInt(&countOk);
+    if (xml.hasError() || root.compare(QLatin1String("RobotRequest"),Qt::CaseInsensitive)!=0 || insertCount>1 || errorCount>1 || (insertCount && (!countOk || count<0))) {
+        r.retryLater=true; r.requiresReconciliation=true;
+        r.message=QCoreApplication::translate("Qsl", "HRDLog: incomplete or ambiguous response; check the remote log before retrying");
+        return r;
+    }
+    if (insertCount && count>0) {
+        if (!why.isEmpty()) {
+            r.retryLater=true; r.requiresReconciliation=true;
+            r.message=QCoreApplication::translate("Qsl", "HRDLog: conflicting success and error; check the remote log before retrying");
+            return r;
+        }
         r.ok = true;
-        r.accepted = m.captured(1).toInt();
+        r.accepted = count;
         r.message = QCoreApplication::translate("Qsl", "HRDLog: sent");
         return r;
     }
@@ -544,6 +644,7 @@ QslUploadResult parseHrdLogResponse(const QByteArray& body)
         return r;
     }
     r.retryLater = true;
+    r.requiresReconciliation = true;
     r.message = QCoreApplication::translate("Qsl", "HRDLog: unexpected answer");
     return r;
 }
@@ -830,6 +931,9 @@ void WebQslUploader::submitClubLogRealtimeBatch(const QString& callsign, const Q
     if (!restriction.isEmpty()) { QslUploadResult failed; failed.message = restriction; emit finished(failed); return; }
     const QString call = callsign.trimmed().toUpper();
     const auto document = adif::parse(adifDocument);
+    if (document.conflictingRecordFields || document.invalidFieldLength || document.unterminatedTag) {
+        QslUploadResult failed; failed.message=tr("Club Log: invalid or conflicting ADIF; review the QSO before sending."); emit finished(failed); return;
+    }
     const QRegularExpression safeCall(QStringLiteral("^[A-Z0-9]+(?:/[A-Z0-9]+)*$"));
     if (!safeCall.match(call).hasMatch() || !token.startsWith(QLatin1String("cl_"))
         || expectedCount < 1 || expectedCount > 100 || document.records.size() != expectedCount) {
@@ -849,17 +953,19 @@ void WebQslUploader::submitClubLogRealtimeBatch(const QString& callsign, const Q
         const int status = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
         ClubLogAccessGuard::record(token, status, reply->rawHeader("Retry-After"));
         QJsonParseError error;
-        const auto document = QJsonDocument::fromJson(reply->readAll(), &error);
+        const QByteArray response=reply->readAll();
+        const auto document = QJsonDocument::fromJson(response, &error);
         reply->deleteLater(); m_busy = false;
         QslUploadResult result; result.httpStatus = status;
-        result.requiresReconciliation = status == 0 || status >= 500 || (status >= 200 && status < 300);
+        result.requiresReconciliation = status == 0 || status >= 500 || (status >= 200 && status < 400);
         const QJsonValue results = document.object().value(QStringLiteral("results"));
-        if (status == 200 && error.error == QJsonParseError::NoError && results.isArray()
+        if (status == 200 && error.error == QJsonParseError::NoError && !jsonHasRepeatedObjectKey(response) && results.isArray()
             && results.toArray().size() == expectedCount) {
             bool valid = true;
             for (const auto& value : results.toArray()) {
                 if (!value.isObject()) { valid = false; break; }
                 const auto row = value.toObject();
+                if (!clubLogBatchRecordIdValid(row)) { valid=false; break; }
                 const QString outcome = row.value(QStringLiteral("status")).toString();
                 if (outcome != QLatin1String("created") && outcome != QLatin1String("updated")
                     && outcome != QLatin1String("duplicate") && outcome != QLatin1String("rejected")) { valid = false; break; }
@@ -884,6 +990,10 @@ void WebQslUploader::submitClubLogRestBatch(const QString& callsign, const QStri
         QslUploadResult failed; failed.message = restriction; emit finished(failed); return;
     }
     const QString cleanCall = callsign.trimmed().toUpper();
+    const auto document=adif::parse(adifDocument);
+    if (document.conflictingRecordFields || document.invalidFieldLength || document.unterminatedTag || document.records.isEmpty()) {
+        QslUploadResult failed; failed.message=tr("Club Log: invalid or conflicting ADIF; review the QSO before sending."); emit finished(failed); return;
+    }
     const QRegularExpression safeCall(QStringLiteral("^[A-Z0-9]+(?:/[A-Z0-9]+)*$"));
     if (!safeCall.match(cleanCall).hasMatch() || !token.startsWith(QStringLiteral("cl_"))
         || adifDocument.isEmpty() || !checkpoint) {
@@ -923,7 +1033,7 @@ void WebQslUploader::submitClubLogRestBatch(const QString& callsign, const QStri
         } else {
             // Never infer success from a malformed or test-mode response. A
             // transport/server failure might have followed a successful POST.
-            result.requiresReconciliation = status == 0 || status == 409 || status >= 500 || (status >= 200 && status < 300);
+            result.requiresReconciliation = status == 0 || status == 409 || status >= 500 || (status >= 200 && status < 400);
             result.message = tr("Club Log upload: HTTP %1").arg(status);
             if (!envelope.message.isEmpty())
                 result.message += QStringLiteral(": ") + ClubLogAccessGuard::redact(envelope.message, token);
@@ -1017,7 +1127,7 @@ void WebQslUploader::pollClubLogRestBatch(const QString& callsign, const QString
             const QJsonValue rows = envelope.body.value(QStringLiteral("records"));
             if (!rows.isArray()) { finishPending(tr("Club Log: final status lacks record results")); return; }
             for (const QJsonValue& row : rows.toArray()) {
-                if (!row.isObject() || state->records.size() >= state->expected) {
+                if (!row.isObject() || !clubLogBatchRecordIdValid(row.toObject()) || state->records.size() >= state->expected) {
                     finishPending(tr("Club Log: invalid or excessive result records")); return;
                 }
                 state->records.append(ClubLogAccessGuard::redactValue(row.toObject().toVariantMap(), state->token));
@@ -1122,14 +1232,15 @@ void WebQslUploader::resolveClubLogBatchIdentities(
             const int http = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
             ClubLogAccessGuard::record(state->token, http, reply->rawHeader("Retry-After"));
             QJsonParseError parseError;
-            const QJsonDocument doc = QJsonDocument::fromJson(reply->readAll(), &parseError);
+            const QByteArray response=reply->readAll();
+            const QJsonDocument doc = QJsonDocument::fromJson(response, &parseError);
             reply->deleteLater();
             auto fail = [this, state](const QString& message) {
                 m_busy = false;
                 state->done({}, message);
             };
             if (http != 200 || parseError.error != QJsonParseError::NoError || !doc.isObject()
-                || !doc.object().value(QStringLiteral("results")).isArray()) {
+                || jsonHasRepeatedObjectKey(response) || !doc.object().value(QStringLiteral("results")).isArray()) {
                 fail(tr("Club Log: identity query failed (HTTP %1); reconciliation remains pending").arg(http));
                 return;
             }
@@ -1150,12 +1261,11 @@ void WebQslUploader::resolveClubLogBatchIdentities(
                 seenFilters.insert(position);
                 QSet<qint64> candidates;
                 for (const QJsonValue& qso : qsosValue.toArray()) {
-                    bool ok = false;
-                    const qint64 id = qso.toObject().value(QStringLiteral("qsoid")).toVariant().toLongLong(&ok);
-                    if (state->resolvePresence && (!qso.isObject() || !ok || id <= 0)) {
+                    qint64 id=0;
+                    if (!qso.isObject() || !clubLogJsonId(qso.toObject().value(QStringLiteral("qsoid")),&id)) {
                         fail(tr("Club Log: invalid contact identity")); return;
                     }
-                    if (ok && id > 0 && (state->resolvePresence || state->expected.contains(id))) candidates.insert(id);
+                    if (state->resolvePresence || state->expected.contains(id)) candidates.insert(id);
                 }
                 if (candidates.size() > 1 && state->resolvePresence) continue;
                 if (candidates.size() > 1 || (!candidates.isEmpty() && state->used.contains(*candidates.cbegin()))) {
@@ -1195,6 +1305,9 @@ void WebQslUploader::uploadClubLog(const ClubLogAuth& auth, const QByteArray& ad
             QslUploadResult failed; failed.message = restriction; emit finished(failed); return;
         }
         const auto document = adif::parse(adifDocument);
+        if (document.conflictingRecordFields || document.invalidFieldLength || document.unterminatedTag) {
+            QslUploadResult failed; failed.message=tr("Club Log: invalid or conflicting ADIF; review the QSO before sending."); emit finished(failed); return;
+        }
         if (auth.callsign.isEmpty() || qsoCount != 1 || document.records.size() != 1) {
             QslUploadResult failed;
             failed.message = tr("Club Log REST: exactly one QSO and a station callsign are required");
@@ -1218,6 +1331,12 @@ void WebQslUploader::uploadClubLog(const ClubLogAuth& auth, const QByteArray& ad
         missing.message = tr("Club Log: email, password, callsign and API key are all needed");
         emit finished(missing);
         return;
+    }
+
+    const auto legacyDocument=adif::parse(adifDocument);
+    if (legacyDocument.conflictingRecordFields || legacyDocument.invalidFieldLength || legacyDocument.unterminatedTag ||
+        legacyDocument.records.isEmpty() || legacyDocument.records.size()!=qsoCount) {
+        QslUploadResult failed; failed.message=tr("Club Log: invalid or conflicting ADIF; review the QSO before sending."); emit finished(failed); return;
     }
 
     // A refused legacy credential must stay blocked across restarts. Keep only
@@ -1301,6 +1420,7 @@ QByteArray crxRequest(const QString& query, const QString& apiKey, const QJsonOb
 QNetworkRequest crxHttpRequest(const QUrl& url)
 {
     QNetworkRequest request(url);
+    request.setAttribute(QNetworkRequest::RedirectPolicyAttribute,QNetworkRequest::ManualRedirectPolicy);
     network::useHttp11(request);
     request.setHeader(QNetworkRequest::ContentTypeHeader, QStringLiteral("application/json"));
     request.setHeader(QNetworkRequest::UserAgentHeader,
@@ -1316,10 +1436,24 @@ void WebQslUploader::uploadCrx(const QString& apiKeyAsSaved, const QJsonObject& 
     if (m_busy)
         return;
     if (apiKey.isEmpty()) { QslUploadResult result; result.message = tr("CRX: API key is required"); emit finished(result); return; }
+    if (!qsoData.contains(QStringLiteral("logentry_date")) || !qsoData.value(QStringLiteral("logentry_date")).isDouble()) {
+        // Defer completion to avoid recursive processing of a long invalid batch.
+        m_busy = true;
+        QTimer::singleShot(0, this, [this] {
+            m_busy = false;
+            QslUploadResult result; result.rejected = 1;
+            result.message = tr("CRX: QSO date or UTC time is missing or invalid");
+            emit finished(result);
+        });
+        return;
+    }
     m_busy = true;
     const QByteArray body = crxRequest(QStringLiteral("edit_myqso"), apiKey,
                                        QJsonObject{{QStringLiteral("qsoData"), qsoData}});
-    watch(m_net->post(crxHttpRequest(m_crxUrl), body), Service::Crx, 1);
+    QNetworkReply* reply=m_net->post(crxHttpRequest(m_crxUrl), body);
+    reply->setProperty("crxCreate",qsoData.value(QStringLiteral("qso_id")).toVariant().toLongLong()<=0);
+    reply->setProperty("crxOriginalId",qsoData.value(QStringLiteral("qso_id")).toVariant().toLongLong());
+    watch(reply, Service::Crx, 1);
 }
 
 void WebQslUploader::deleteCrx(const QString& apiKeyAsSaved, qint64 remoteQsoId)
@@ -1363,6 +1497,8 @@ void WebQslUploader::send(Service service, const QUrl& url, const QByteArray& bo
     m_busy = true;
     QNetworkRequest request(url);
     network::useHttp11(request);
+    if (service==Service::HrdLog)
+        request.setAttribute(QNetworkRequest::RedirectPolicyAttribute,QNetworkRequest::ManualRedirectPolicy);
     request.setHeader(QNetworkRequest::ContentTypeHeader, QStringLiteral("application/x-www-form-urlencoded"));
     request.setHeader(QNetworkRequest::UserAgentHeader,
                       QStringLiteral("DecoDXLog/%1").arg(QCoreApplication::applicationVersion()));
@@ -1377,16 +1513,53 @@ void WebQslUploader::watch(QNetworkReply* reply, Service service, int qsoCount)
         m_busy = false;
         const int status = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
         const QByteArray answer = reply->readAll();
+        if (service==Service::HrdLog && status>=300 && status<400) {
+            QslUploadResult failed; failed.retryLater=true; failed.requiresReconciliation=true;
+            failed.message=tr("HRDLog: response uncertain; check the remote log before retrying (%1)").arg(QStringLiteral("HTTP %1").arg(status));
+            emit finished(failed); return;
+        }
         if (service == Service::Crx) {
             // CRX dice il motivo nel corpo JSON anche con 400 o 401.
             if (reply->error() != QNetworkReply::NoError && status == 0) {
                 QslUploadResult failed;
                 failed.retryLater = true;
-                failed.message = network::safeErrorString(reply);
+                const auto error=reply->error();
+                failed.requiresReconciliation=error!=QNetworkReply::HostNotFoundError && error!=QNetworkReply::ConnectionRefusedError;
+                failed.message = failed.requiresReconciliation
+                    ? tr("CRX: response lost; check the remote log before retrying (%1)").arg(network::safeErrorString(reply))
+                    : network::safeErrorString(reply);
                 emit finished(failed);
                 return;
             }
-            emit finished(qsl::parseCrxResponse(status, answer));
+            QslUploadResult result=qsl::parseCrxResponse(status, answer);
+            result.httpStatus=status;
+            const QJsonObject response=QJsonDocument::fromJson(answer).object();
+            const bool provided=response.contains(QStringLiteral("qso_id"));
+            const QJsonValue idValue=response.value(QStringLiteral("qso_id"));
+            bool idOk=false; qint64 remoteId=0;
+            if (idValue.isString()) {
+                const QString text=idValue.toString();
+                static const QRegularExpression digits(QStringLiteral("^[0-9]+$"));
+                if (digits.match(text).hasMatch()) remoteId=text.toLongLong(&idOk);
+            } else if (idValue.isDouble()) {
+                const double number=idValue.toDouble();
+                if (std::isfinite(number) && number>0 && number<=9007199254740991.0 && std::floor(number)==number) {
+                    remoteId=static_cast<qint64>(number); idOk=true;
+                }
+            }
+            idOk=idOk && remoteId>0;
+            const bool create=reply->property("crxCreate").toBool();
+            const bool idUncertain=(create && !idOk) || (provided && (!idOk || (!create && remoteId!=reply->property("crxOriginalId").toLongLong())));
+            if (reply->property("crxCreate").isValid() && result.ok && idUncertain) {
+                result.ok=false; result.accepted=0; result.duplicates=0; result.retryLater=true; result.requiresReconciliation=true;
+                result.remoteId.clear();
+                result.message=tr("CRX: response has a missing, invalid or unexpected QSO ID; check the remote log before retrying");
+            }
+            if (result.retryLater && (status >= 500 || (status >= 200 && status < 300))) {
+                result.requiresReconciliation=true;
+                result.message=tr("CRX: response uncertain; check the remote log before retrying (%1)").arg(result.message);
+            }
+            emit finished(result);
             return;
         }
         if (service == Service::ClubLogRest) {
@@ -1395,11 +1568,17 @@ void WebQslUploader::watch(QNetworkReply* reply, Service service, int qsoCount)
             if (authorization.startsWith("Bearer "))
                 ClubLogAccessGuard::record(QString::fromUtf8(authorization.mid(7)), status, reply->rawHeader("Retry-After"));
             QslUploadResult result;
-            const QJsonObject object = QJsonDocument::fromJson(answer).object();
+            const auto responseDoc=QJsonDocument::fromJson(answer);
+            if (responseDoc.isObject() && qsl::hasRepeatedTopLevelJsonKey(answer)) {
+                result.requiresReconciliation=true; result.httpStatus=status;
+                result.message=tr("Club Log REST: ambiguous response; check the remote log before retrying");
+                emit finished(result); return;
+            }
+            const QJsonObject object = responseDoc.object();
             const QString outcome = object.value(QStringLiteral("status")).toString();
             result.message = ClubLogAccessGuard::redact(clubLogResponseMessage(object), token);
-            const QString qsoId = object.value(QStringLiteral("qsoid")).toVariant().toString();
-            const bool validQsoId = qsoId.toLongLong() > 0;
+            qint64 id=0; const bool validQsoId=clubLogJsonId(object.value(QStringLiteral("qsoid")),&id);
+            const QString qsoId=validQsoId ? QString::number(id) : QString();
             if (validQsoId && ((status == 201 && outcome == QLatin1String("created")) ||
                 (status == 200 && (outcome == QLatin1String("updated") || outcome == QLatin1String("duplicate"))))) {
                 result.ok = true;
@@ -1410,7 +1589,7 @@ void WebQslUploader::watch(QNetworkReply* reply, Service service, int qsoCount)
                 result.rejected = 1;
                 // A transport error after submission has an ambiguous outcome;
                 // do not automatically resend a QSO that may already exist.
-                result.requiresReconciliation = status == 0 || status >= 500 || (status >= 200 && status < 300);
+                result.requiresReconciliation = status == 0 || status >= 500 || (status >= 200 && status < 400);
                 if (result.message.isEmpty())
                     result.message = tr("Club Log REST: HTTP %1 (%2)").arg(status).arg(ClubLogAccessGuard::redact(outcome, token));
                 else
@@ -1438,7 +1617,14 @@ void WebQslUploader::watch(QNetworkReply* reply, Service service, int qsoCount)
         if (reply->error() != QNetworkReply::NoError && !(service == Service::Wavelog && status >= 400)) {
             QslUploadResult failed;
             failed.retryLater = true;
-            failed.message = network::safeErrorString(reply);
+            const auto code=reply->error();
+            failed.requiresReconciliation=(service==Service::HrdLog || service==Service::Wavelog) &&
+                !(status==0 && (code==QNetworkReply::HostNotFoundError || code==QNetworkReply::ConnectionRefusedError));
+            failed.message = failed.requiresReconciliation
+                ? (service==Service::Wavelog
+                    ? tr("Wavelog: response uncertain; check the remote log before retrying (%1)").arg(network::safeErrorString(reply))
+                    : tr("HRDLog: response uncertain; check the remote log before retrying (%1)").arg(network::safeErrorString(reply)))
+                : network::safeErrorString(reply);
             emit finished(failed);
             return;
         }
@@ -1446,8 +1632,15 @@ void WebQslUploader::watch(QNetworkReply* reply, Service service, int qsoCount)
             emit finished(qsl::parseWavelogResponse(status, answer));
             return;
         }
+        if (service==Service::HrdLog) {
+            auto result=qsl::parseHrdLogResponse(answer);
+            if (result.ok && result.accepted>qsoCount) {
+                result.ok=false; result.accepted=0; result.retryLater=true; result.requiresReconciliation=true;
+                result.message=tr("HRDLog: response uncertain; check the remote log before retrying (%1)").arg(tr("unexpected QSO count"));
+            }
+            emit finished(result); return;
+        }
         emit finished(service == Service::QrzLogbook ? qsl::parseQrzResponse(answer)
-                      : service == Service::HrdLog   ? qsl::parseHrdLogResponse(answer)
                                                      : qsl::parseEqslResponse(answer));
     });
 }

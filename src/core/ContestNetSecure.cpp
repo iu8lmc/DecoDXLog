@@ -1,4 +1,5 @@
 #include "core/ContestNetSecure.h"
+#include "core/JsonAmbiguity.h"
 #include "monocypher.h"
 #include <QDataStream>
 #include <QIODevice>
@@ -9,7 +10,7 @@
 namespace decolog::core::contestsecure {
 namespace {
 constexpr int maxPlaintext=4096;
-bool id(const QString& value) { static const QRegularExpression re(QStringLiteral("^[A-Za-z0-9_.:-]{1,128}$")); return re.match(value).hasMatch(); }
+bool id(const QString& value) { static const QRegularExpression re(QStringLiteral("\\A[A-Za-z0-9_.:-]{1,128}\\z")); return re.match(value).hasMatch(); }
 bool typeAllowed(const QString& type) { return type==QLatin1String("qso_chunk_v1") || type==QLatin1String("qso_first_v1") || type==QLatin1String("qso_missing_v1"); }
 QByteArray aad(const QString& group,const QString& sender,const QString& recipient) {
     const auto normalized=group.trimmed().toCaseFolded().toUtf8();
@@ -54,8 +55,10 @@ Opened open(const QByteArray& key,const QString& group,const QString& sender,con
     if (crypto_aead_unlock(ptr(plain),ptr(tag),ptr(key),ptr(nonce),ptr(associated),size_t(associated.size()),ptr(cipher),size_t(cipher.size()))!=0) {
         crypto_wipe(plain.data(),size_t(plain.size())); result.error=QStringLiteral("Secure frame authentication failed"); return result;
     }
-    QJsonParseError error; const auto doc=QJsonDocument::fromJson(plain,&error); crypto_wipe(plain.data(),size_t(plain.size()));
-    if (error.error!=QJsonParseError::NoError || !doc.isObject()) { result.error=QStringLiteral("Invalid secure frame payload"); return result; }
+    QJsonParseError error; const auto doc=QJsonDocument::fromJson(plain,&error);
+    const bool ambiguous=error.error==QJsonParseError::NoError && doc.isObject() && jsonHasRepeatedObjectKey(plain);
+    crypto_wipe(plain.data(),size_t(plain.size()));
+    if (error.error!=QJsonParseError::NoError || !doc.isObject() || ambiguous) { result.error=QStringLiteral("Invalid secure frame payload"); return result; }
     const auto object=doc.object(); const auto type=object.value(QStringLiteral("type")).toString();
     if (!typeAllowed(type) || !object.value(QStringLiteral("body")).isObject() || object.value(QStringLiteral("body")).toObject().value(QStringLiteral("to")).toString()!=recipient) {
         result.error=QStringLiteral("Invalid secure frame contents"); return result;

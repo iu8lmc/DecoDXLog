@@ -91,7 +91,9 @@ struct ContestSerialReservation {
 struct ContestSerialRequest {
     bool ok{false};
     bool replayed{false};
-    QString scope, requester, requestId, authority, state, useId, error;
+    bool blocked{false};
+    bool matchedGrant{false};
+    QString scope, requester, requestId, authority, state, useId, error, blockReason;
     int minimum{0};
     int serial{0};
 };
@@ -317,6 +319,10 @@ struct LogSessionToken {
 class LogDatabase {
 public:
     LogDatabase();
+    // Trusted schema column for a directly mapped ADIF field, or empty.
+    static QString adifStorageColumn(const QString& name);
+    // Trusted service and status column for a structured QSL ADIF field.
+    static QPair<QString, QString> adifQslStorage(const QString& name);
     ~LogDatabase();
     LogDatabase(const LogDatabase&) = delete;
     LogDatabase& operator=(const LogDatabase&) = delete;
@@ -329,6 +335,7 @@ public:
     QString identity() const;
     // Connection-local SQLite change token; compare only on this same open connection.
     qint64 dataVersion() const;
+    qint64 connectionChanges() const;
     void close();
     bool isOpen() const;
     QString path() const { return m_path; }
@@ -353,6 +360,7 @@ public:
     QString apiIdempotencyLockPath(const QString& key) const;
     QVariantMap unresolvedApiRequests(const QString& after = {}) const;
     QVariantMap pendingApiDispatches(const QString& after = {}) const;
+    QVariantMap pendingApiDispatchContacts(const QString& rowId, int offset, const QString& snapshot = {}) const;
     bool acknowledgeApiDispatch(const QString& rowId, const QString& reviewToken, QString* error = nullptr);
     bool markApiRequestReviewed(const QString& rowId, const QString& reviewToken, QString* error = nullptr);
     static bool reviewedApiRequestMatches(const QByteArray& stored, const QByteArray& body);
@@ -363,6 +371,15 @@ public:
     int dedupWindowSeconds(bool manual) const { return manual ? m_dedupManual : m_dedupDigital; }
 
     // ── QSO ──────────────────────────────────────────────────────────────────
+    std::optional<InsertResult> preflightQso(const AdifRecord& record, bool manual = false) const;
+    std::optional<bool> contestSerialUsedInSession(const QString& sessionUuid, int serial, QString* error = nullptr) const;
+    std::optional<bool> contestSerialUsedInSessionBand(const QString& sessionUuid, int serial, const QString& band, QString* error = nullptr, qint64 excludeQsoId = 0, bool includeDeleted = false) const;
+    static QString contestSerialBandScope(const QString& eventId, const QString& band);
+    bool setContestBandEventBeforeRequests(const QString& sessionUuid, const QString& expectedEvent, const QString& newEvent, QString* error = nullptr);
+    QVariantMap contestBandEventReview(const QString& sessionUuid, int offset = 0, const QString& expectedEvent = {}) const;
+    InsertResult insertManualQsoWithSessionSerial(const AdifRecord& record, const QString& sourceApp,
+                                                  qint64 stationProfileId, qint64 radioSessionId, qint64 radioMemberId,
+                                                  std::optional<RoverInsertGuard> roverGuard = {});
     InsertResult insertQso(const AdifRecord& record,
                            const QString& source,
                            const QString& sourceApp = {},
@@ -371,13 +388,15 @@ public:
                            bool checkDuplicate = true,
                            qint64 radioSessionId = 0, qint64 radioMemberId = 0,
                            std::optional<RoverInsertGuard> roverGuard = {});
+    // bandEventId selects a band-scoped grant bound to an active CQ WPX session;
+    // the caller remains responsible for choosing the correct event identity.
     InsertResult insertQsoWithContestSerial(const AdifRecord& record, const QString& source,
                                             const QString& scope, const QString& requester,
                                             const QString& requestId, const QString& authority,
                                             const QString& sourceApp = {}, bool manual = false,
                                             qint64 stationProfileId = 0, bool checkDuplicate = true,
                                             qint64 radioSessionId = 0, qint64 radioMemberId = 0,
-                                            std::optional<RoverInsertGuard> roverGuard = {});
+                                            std::optional<RoverInsertGuard> roverGuard = {}, const QString& bandEventId = {});
     // Metadata only, from schema 28 onwards. Existing QSO need an initial
     // inventory; the sequence is local to this database, not a peer ACK.
     ContestNetChangePage contestNetChangesAfter(qint64 sequence, int limit) const;
@@ -391,7 +410,10 @@ public:
 
     InsertResult updateQsoGuarded(qint64 id, AdifRecord record, qint64 stationProfileId,
                                   const QString& expectedUuid, int expectedRevision,
-                                  const QSet<QString>& touchedFields, const QString& activationToken = {});
+                                  const QSet<QString>& touchedFields, const QString& activationToken = {},
+                                  const std::optional<AdifRecord>& expectedQsl = std::nullopt);
+    InsertResult resolveAmbiguousExtra(qint64 id, const QString& expectedUuid, int expectedRevision,
+                                      const QString& expectedRaw, const QMap<QString,QString>& chosenKeys);
     QString activationRunToken(const QString& uuid, bool includeHistory = true) const;
 
     // Preserves the complete original report bytes, without changing QSO.
@@ -404,12 +426,28 @@ public:
     // must be agreed by the network protocol; this does not elect a server.
     ContestSerialReservation reserveContestSerial(const QString& scope, const QString& requester,
                                                    const QString& requestId, int minimum);
+    std::optional<int> contestSerialHighWater(const QString& scope, QString* error = nullptr) const;
     ContestSerialRequest beginContestSerialRequest(const QString& scope, const QString& requester, const QString& requestId,
-                                                   const QString& authority, int minimum);
+                                                   const QString& authority, int minimum, const QString& activationSession = {},
+                                                   const QString& expectedContestId = {}, const QString& bandEventId = {});
+    QString contestSerialActivationSession(const QString& scope, const QString& requester, const QString& requestId,
+                                           QString* error = nullptr) const;
+    bool bindLegacyContestSerialRequest(const ContestSerialRequest& expected, const QString& activationSession, QString* error = nullptr,
+                                       const QString& expectedContestId = {});
     ContestSerialRequest activeContestSerialRequest(const QString& scope, const QString& requester) const;
     ContestSerialRequest contestSerialRequest(const QString& scope, const QString& requester, const QString& requestId) const;
+    QVariantMap consumedBandSerialForQso(const QString& qsoUuid) const;
+    QVariantMap reviewMissingConsumedBandAssociation(qint64 qsoId) const;
+    bool repairConsumedBandAssociation(qint64 qsoId, const QString& expectedUuid, int expectedRevision,
+                                       const QString& scope, const QString& requester, const QString& requestId,
+                                       const QString& authority, const QString& session, QString* error = nullptr);
     ContestSerialRequest acceptContestSerialGrant(const QString& scope, const QString& requester, const QString& requestId,
                                                   const QString& authority, int serial);
+    bool retirePendingBandSerialRequest(const QString& session, const QString& scope, const QString& requester,
+                                        const QString& requestId, const QString& authority, QString* error = nullptr);
+    bool retireReviewedBandSerialRequest(const QString& session, const QString& scope, const QString& requester,
+                                         const QString& requestId, const QString& authority, const QString& expectedState,
+                                         int expectedSerial, QString* error = nullptr);
     ContestSerialRequest consumeContestSerialGrant(const QString& scope, const QString& requester, const QString& requestId,
                                                    const QString& useId);
 
@@ -498,7 +536,8 @@ public:
     // current batch; previously committed batches remain and are reported.
     using ImportProgress = std::function<void(int done, int total)>;
     ImportResult importAdif(const QByteArray& data, const QString& source, qint64 stationProfileId,
-                            const ImportProgress& progress, int batchSize, const std::function<bool()>& cancelled = {});
+                            const ImportProgress& progress, int batchSize, const std::function<bool()>& cancelled = {},
+                            bool keepPossibleDuplicates = false, const QByteArray& expectedFileIdentity = {});
     // Called initially with total=-1, before each item and at completion. False cancels.
     ImportUndoResult undoLatestImport(const std::function<bool(int done, int total)>& progress = {},
                                       bool preview = false, qint64 expectedBatchId = 0,
@@ -506,6 +545,9 @@ public:
                                       const QString& expectedLogIdentity = {}, const QByteArray& expectedFileIdentity = {});
     QByteArray   exportAdif(const QString& programVersion = {}) const;
     QByteArray   exportAdif(const QList<qint64>& ids, const QString& programVersion = {}) const;
+    // Requires a connection without an active transaction; validates and exports
+    // from one SQLite snapshot. Empty output means failure, with details in error.
+    QByteArray   exportAdifChecked(const QList<qint64>& ids, bool all, const QString& programVersion, QString* error) const;
 
     int qsoCount() const;
     // I QSO fatti dal … al … (yyyy-MM-dd, in UTC, estremi compresi: «fino al»
@@ -551,7 +593,7 @@ public:
     // chi scorre tutto il log li guarda qui invece di chiederli QSO per QSO.
     QSet<qint64> confirmedIds(bool lotw, bool card, bool eqsl) const;
     // Gli id confermati da un servizio solo ("lotw", "card", "eqsl"...).
-    QSet<qint64> confirmedIds(const QString& service) const;
+    QSet<qint64> confirmedIds(const QString& service, QString* error = nullptr) const;
     static QJsonArray workedRow(const QString& call, const QString& band, const QString& mode,
                                 const QString& submode, const QString& isoOn, const QString& grid, bool confirmed);
     // QSO senza numero DXCC, per completarli dal cty.csv.
@@ -687,10 +729,11 @@ public:
     bool setCardState(qint64 id, const QslState& state);
     // Allegati ricevuti: il contenuto resta nel database, viene deduplicato
     // per hash e puo' essere collegato a piu' QSO senza copie.
+    enum class QslAttachmentError { None, StorageFailure, InconsistentExisting, QsoUnavailable, AttachmentNotFound };
     qint64 addQslAttachment(const QByteArray& data, const QString& filename, const QString& mime,
-                            const QList<qint64>& qsoIds);
+                            const QList<qint64>& qsoIds, QslAttachmentError* error = nullptr);
     QList<QslAttachment> qslAttachments(qint64 qsoId) const;
-    QByteArray qslAttachmentData(qint64 attachmentId) const;
+    QByteArray qslAttachmentData(qint64 attachmentId, QslAttachmentError* error = nullptr) const;
 
     // ── Etichette ────────────────────────────────────────────────────────────
     // Le etichette di un QSO (attivazione, contest, evento, portatile) stanno in
@@ -722,6 +765,7 @@ public:
     // ── Impostazioni e manutenzione ──────────────────────────────────────────
     QString setting(const QString& key, const QString& fallback = {}) const;
     void    setSetting(const QString& key, const QString& value);
+    bool    setSettingChecked(const QString& key, const QString& value);
     // Copia coerente del database, anche mentre e' aperto (VACUUM INTO).
     bool backupTo(const QString& filePath);
 
@@ -729,6 +773,10 @@ public:
     static QString isoFromAdif(const QString& date, const QString& time);
 
 private:
+    InsertResult insertQsoImpl(const AdifRecord& record, const QString& source, const QString& sourceApp,
+                               bool manual, qint64 stationProfileId, bool checkDuplicate,
+                               qint64 radioSessionId, qint64 radioMemberId,
+                               std::optional<RoverInsertGuard> roverGuard, bool verifiedBandGrant);
     struct Prepared;
     std::optional<Prepared> prepare(const AdifRecord& input, InsertResult& error) const;
     bool writeQsl(qint64 qsoId, const QList<QslState>& states, bool keepRemote);
@@ -737,7 +785,7 @@ private:
     bool migrate();
     std::optional<qint64> findDuplicate(const QString& call, const QString& band,
                                         const QString& mode, const QString& submode,
-                                        const QDateTime& on, int windowSeconds) const;
+                                        const QDateTime& on, int windowSeconds, QString* error = nullptr) const;
 
     QString m_connectionName;
     QString m_path;

@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.21)
 
 project(DecoDXLog
-    VERSION 1.17.71
+    VERSION 1.17.72
     DESCRIPTION "Station logbook for the Decodium family"
     LANGUAGES C CXX)
 
@@ -760,6 +760,51 @@ if(DECODXLOG_BUILD_TESTS)
         add_test(NAME api_active_shared_serial_legacy COMMAND ${Python3_EXECUTABLE}
             ${CMAKE_SOURCE_DIR}/tests/tools/api_active_session_probe.py $<TARGET_FILE:decolog> --shared-serial)
         set_tests_properties(api_active_shared_serial_legacy PROPERTIES TIMEOUT 45)
+        add_test(NAME api_active_shared_serial_exhausted COMMAND ${Python3_EXECUTABLE}
+            ${CMAKE_SOURCE_DIR}/tests/tools/api_active_session_probe.py $<TARGET_FILE:decolog> --shared-serial --exhausted)
+        set_tests_properties(api_active_shared_serial_exhausted PROPERTIES TIMEOUT 45)
+        add_test(NAME api_active_local_serial_supplied COMMAND ${Python3_EXECUTABLE}
+            ${CMAKE_SOURCE_DIR}/tests/tools/api_active_session_probe.py $<TARGET_FILE:decolog> --supplied)
+        add_test(NAME api_active_shared_serial_supplied COMMAND ${Python3_EXECUTABLE}
+            ${CMAKE_SOURCE_DIR}/tests/tools/api_active_session_probe.py $<TARGET_FILE:decolog> --shared-serial --supplied)
+        add_test(NAME api_active_local_supplied_finish_fault COMMAND ${Python3_EXECUTABLE}
+            ${CMAKE_SOURCE_DIR}/tests/tools/api_active_session_probe.py $<TARGET_FILE:decolog> --supplied-fault)
+        add_test(NAME api_active_shared_supplied_finish_fault COMMAND ${Python3_EXECUTABLE}
+            ${CMAKE_SOURCE_DIR}/tests/tools/api_active_session_probe.py $<TARGET_FILE:decolog> --shared-serial --supplied-fault)
+        set_tests_properties(api_active_local_supplied_finish_fault api_active_shared_supplied_finish_fault PROPERTIES TIMEOUT 45)
+        add_test(NAME api_active_local_supplied_batch COMMAND ${Python3_EXECUTABLE}
+            ${CMAKE_SOURCE_DIR}/tests/tools/api_active_session_probe.py $<TARGET_FILE:decolog> --supplied-batch)
+        add_test(NAME api_active_shared_supplied_batch COMMAND ${Python3_EXECUTABLE}
+            ${CMAKE_SOURCE_DIR}/tests/tools/api_active_session_probe.py $<TARGET_FILE:decolog> --shared-serial --supplied-batch)
+        add_test(NAME api_atomic_shared_supplied_process_crash COMMAND ${Python3_EXECUTABLE}
+            ${CMAKE_SOURCE_DIR}/tests/tools/api_atomic_crash_probe.py $<TARGET_FILE:decolog> --shared-supplied)
+        add_test(NAME api_active_shared_mixed_finish_fault COMMAND ${Python3_EXECUTABLE}
+            ${CMAKE_SOURCE_DIR}/tests/tools/api_active_session_probe.py $<TARGET_FILE:decolog> --shared-serial --mixed-fault)
+        add_test(NAME api_active_shared_mixed_process_crash COMMAND ${Python3_EXECUTABLE}
+            ${CMAKE_SOURCE_DIR}/tests/tools/api_active_session_probe.py $<TARGET_FILE:decolog> --shared-serial --mixed-crash)
+        set_tests_properties(api_active_shared_mixed_process_crash PROPERTIES TIMEOUT 60)
+        add_test(NAME api_active_shared_durable_mixed COMMAND ${Python3_EXECUTABLE}
+            ${CMAKE_SOURCE_DIR}/tests/tools/api_active_session_probe.py $<TARGET_FILE:decolog> --shared-serial --durable-mixed)
+        set_tests_properties(api_active_shared_durable_mixed PROPERTIES TIMEOUT 45)
+        add_test(NAME api_band_serial COMMAND ${Python3_EXECUTABLE}
+            ${CMAKE_SOURCE_DIR}/tests/tools/api_band_serial_probe.py $<TARGET_FILE:decolog>)
+        set_tests_properties(api_band_serial PROPERTIES TIMEOUT 45)
+        add_test(NAME api_band_serial_process_crash COMMAND ${Python3_EXECUTABLE}
+            ${CMAKE_SOURCE_DIR}/tests/tools/api_atomic_crash_probe.py $<TARGET_FILE:decolog> --band-durable)
+        set_tests_properties(api_band_serial_process_crash PROPERTIES TIMEOUT 90)
+        add_test(NAME api_atomic_shared_durable_mixed_process_crash COMMAND ${Python3_EXECUTABLE}
+            ${CMAKE_SOURCE_DIR}/tests/tools/api_atomic_crash_probe.py $<TARGET_FILE:decolog> --durable-mixed)
+        set_tests_properties(api_atomic_shared_durable_mixed_process_crash PROPERTIES TIMEOUT 90)
+        add_test(NAME api_active_shared_supplied_peer COMMAND ${Python3_EXECUTABLE}
+            ${CMAKE_SOURCE_DIR}/tests/tools/api_active_session_probe.py $<TARGET_FILE:decolog> --shared-serial --shared-peer)
+        add_test(NAME api_active_shared_supplied_postcommit_fault COMMAND ${Python3_EXECUTABLE}
+            ${CMAKE_SOURCE_DIR}/tests/tools/api_active_session_probe.py $<TARGET_FILE:decolog> --shared-serial --postcommit-fault)
+        set_tests_properties(api_active_shared_supplied_postcommit_fault PROPERTIES TIMEOUT 45)
+        set_tests_properties(api_active_shared_supplied_peer PROPERTIES TIMEOUT 45)
+        set_tests_properties(api_active_shared_mixed_finish_fault PROPERTIES TIMEOUT 45)
+        set_tests_properties(api_atomic_shared_supplied_process_crash PROPERTIES TIMEOUT 90)
+        set_tests_properties(api_active_local_supplied_batch api_active_shared_supplied_batch PROPERTIES TIMEOUT 45)
+        set_tests_properties(api_active_local_serial_supplied api_active_shared_serial_supplied PROPERTIES TIMEOUT 45)
         add_test(NAME tracker_extension COMMAND ${Python3_EXECUTABLE}
             ${CMAKE_SOURCE_DIR}/tests/python/test_tracker_extension.py)
         add_test(NAME extension_harness COMMAND ${Python3_EXECUTABLE}
@@ -800,7 +845,7 @@ if(DECODXLOG_BUILD_TESTS)
     target_link_libraries(tst_stationprofile PRIVATE decolog_core Qt6::Test Qt6::Gui)
     set_target_properties(tst_stationprofile PROPERTIES WIN32_EXECUTABLE OFF)
     add_test(NAME stationprofile COMMAND tst_stationprofile)
-    target_sources(tst_netcontroller PRIVATE src/app/NetController.cpp src/app/NetController.h)
+    target_sources(tst_netcontroller PRIVATE src/app/NetController.cpp src/app/NetController.h src/app/ActivationController.cpp src/app/ActivationController.h)
     target_include_directories(tst_netcontroller PRIVATE src)
     target_compile_definitions(tst_architecture PRIVATE CMAKE_SOURCE_DIR="${CMAKE_SOURCE_DIR}")
     target_compile_definitions(tst_awards PRIVATE
@@ -922,6 +967,15 @@ if(DECODXLOG_BUILD_TESTS)
         add_test(NAME tracker_rig_save COMMAND ${Python3_EXECUTABLE}
             ${CMAKE_SOURCE_DIR}/tests/tools/tracker_rig_probe.py $<TARGET_FILE:decolog> --save)
         set_tests_properties(tracker_rig_save PROPERTIES TIMEOUT 30)
+        add_test(NAME predict_rotor COMMAND ${Python3_EXECUTABLE}
+            ${CMAKE_SOURCE_DIR}/tests/tools/predict_rotor_probe.py $<TARGET_FILE:decolog>)
+        set_tests_properties(predict_rotor PROPERTIES TIMEOUT 105)
+        add_test(NAME predict_rotor_auto COMMAND ${Python3_EXECUTABLE}
+            ${CMAKE_SOURCE_DIR}/tests/tools/predict_rotor_auto_probe.py $<TARGET_FILE:decolog>)
+        set_tests_properties(predict_rotor_auto PROPERTIES TIMEOUT 150)
+        add_test(NAME predict_builtin_external COMMAND ${Python3_EXECUTABLE}
+            ${CMAKE_SOURCE_DIR}/tests/tools/predict_builtin_external_probe.py $<TARGET_FILE:decolog>)
+        set_tests_properties(predict_builtin_external PROPERTIES TIMEOUT 100)
         add_test(NAME tracker_rig_foreign_udp COMMAND ${Python3_EXECUTABLE}
             ${CMAKE_SOURCE_DIR}/tests/tools/tracker_rig_probe.py $<TARGET_FILE:decolog> --save --foreign-oversize)
         set_tests_properties(tracker_rig_foreign_udp PROPERTIES TIMEOUT 30)
@@ -931,6 +985,9 @@ if(DECODXLOG_BUILD_TESTS)
         add_test(NAME predict_ui COMMAND ${Python3_EXECUTABLE}
             ${CMAKE_SOURCE_DIR}/tests/tools/predict_ui_probe.py $<TARGET_FILE:decolog> $<TARGET_FILE:tst_journeycolumn>)
         set_tests_properties(predict_ui PROPERTIES TIMEOUT 120)
+        add_test(NAME predict_schedule_snapshot COMMAND ${Python3_EXECUTABLE}
+            ${CMAKE_SOURCE_DIR}/tests/tools/predict_schedule_snapshot_probe.py $<TARGET_FILE:decolog>)
+        set_tests_properties(predict_schedule_snapshot PROPERTIES TIMEOUT 30)
     endif()
 
     qt_add_executable(tst_bulkresponsiveness tests/tst_bulkresponsiveness.cpp)

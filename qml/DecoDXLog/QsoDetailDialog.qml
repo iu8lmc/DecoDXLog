@@ -35,6 +35,51 @@ DialogFrame {
     property var appliedZoneSuggestion: ({})
     property int suggestedZoneDxcc: 0
     property var detail: ({})
+    property var serialRepairReview: ({})
+    DialogFrame {
+        id: serialRepairDialog
+        transientParent: root
+        title: qsTr("Review contest serial association")
+        width: 690; height: 360
+        body: ColumnLayout {
+            spacing: 12
+            Text { Layout.fillWidth:true; wrapMode:Text.Wrap; color:Theme.warningColor
+                text:qsTr("Verify this association against your contest records. The request will be linked to this QSO; the QSO and serial will not be changed. Other conflicts can still prevent the repair.") }
+            Text { Layout.fillWidth:true; wrapMode:Text.Wrap; color:Theme.textPrimary
+                text:qsTr("QSO %1 · serial %2 · band %3 · event %4\nSession %5\nAuthority %6 · station %7\nRequest %8")
+                    .arg(root.serialRepairReview.call || "—").arg(root.serialRepairReview.serial || "—").arg(root.serialRepairReview.band || "—")
+                    .arg(root.serialRepairReview.event || "—").arg(root.serialRepairReview.session || "—").arg(root.serialRepairReview.authority || "—")
+                    .arg(root.serialRepairReview.requester || "—").arg(root.serialRepairReview.requestId || "—") }
+            Item { Layout.fillHeight:true }
+            RowLayout { Item { Layout.fillWidth:true }
+                GlassButton { text:qsTr("Cancel"); onClicked:serialRepairDialog.close() }
+                GlassButton { id:serialRepairConfirm; text:qsTr("Restore association"); onClicked: {
+                    const error=decolog.restoreReviewedBandSerial(root.serialRepairReview)
+                    serialRepairDialog.close()
+                    if (error) errorText.text=error
+                    else root.reload()
+                } }
+            }
+        }
+    }
+    function probeBandSerialRepair() {
+        const visible=serialRepairButton.visible
+        serialRepairButton.clicked()
+        const opened=serialRepairDialog.visible
+        const review=root.serialRepairReview
+        const stale=Object.assign({}, review, {serial:Number(review.serial)+1})
+        const rejected=decolog.restoreReviewedBandSerial(stale)
+        serialRepairConfirm.clicked()
+        Qt.callLater(function() {
+            const pos=errorText.mapToItem(root.contentItem,0,0), footer=detailFooter.mapToItem(root.contentItem,0,0)
+            console.warn("PROBE band serial repair " + JSON.stringify({visible:visible,opened:opened,serial:review.serial,band:review.band,event:review.event,rejected:rejected,error:errorText.text,grant:root.detail.bandSerialGrant,errorWidth:errorText.width,errorHeight:errorText.height,errorImplicitHeight:errorText.implicitHeight,errorX:pos.x,errorY:pos.y,footerY:footer.y,viewportWidth:root.contentItem.width}))
+        })
+    }
+    function probeBandSerialNotice() {
+        const notice=bandGrantNotice.mapToItem(root.contentItem,0,0), footer=detailFooter.mapToItem(root.contentItem,0,0)
+        return {visible:bandGrantNotice.visible, text:bandGrantNotice.text, width:bandGrantNotice.width, height:bandGrantNotice.height,
+                noticeY:notice.y,footerY:footer.y,footerHeight:detailFooter.height,viewport:root.contentItem.height}
+    }
     property var fields: ({})
     property var touchedFields: ({})
     property int formRev: 0
@@ -81,9 +126,134 @@ DialogFrame {
     }
     property var attachments: []
     property var managerSuggestion: ({})
+    property var conflictChoices: ({})
+    function probeAmbiguousFields() {
+        root.setField("COMMENT", "probe")
+        root.currentTab=3
+        Qt.callLater(() => {
+            const row=conflictList.itemAtIndex(0)
+            console.warn("PROBE ambiguous warning=" + integrityWarning.visible + " save=" + detailSave.enabled + " export=" + detailExport.enabled + " history=" + repairHistoryButton.enabled + " variants=" + JSON.stringify(root.detail.ambiguousFields || []) + " rendered=" + (row ? row.probeText : "none"))
+            console.warn("PROBE repeated extra warning=" + repeatedExtraWarning.visible + " repair=" + resolveConflictButton.visible)
+        })
+    }
+    function probeResolveAmbiguous() {
+        root.currentTab=3
+        Qt.callLater(() => {
+            const row=conflictList.itemAtIndex(0)
+            const before=resolveConflictButton.enabled
+            if (row) row.probeSelect(0)
+            const withoutConfirm=resolveConflictButton.enabled
+            conflictConfirm.checked=true
+            const ready=resolveConflictButton.enabled
+            resolveConflictButton.clicked()
+            console.warn("PROBE repair before=" + before + " withoutConfirm=" + withoutConfirm + " ready=" + ready + " ambiguous=" + !!root.detail.ambiguousExtra + " error=" + errorText.text)
+        })
+    }
+    function probeResolveMultiple() {
+        root.currentTab=3
+        Qt.callLater(() => {
+            const first=conflictList.itemAtIndex(0), second=conflictList.itemAtIndex(1)
+            conflictConfirm.checked=true
+            if (first) first.probeSelect(0)
+            const partial=resolveConflictButton.enabled
+            if (second) second.probeSelect(1)
+            const complete=resolveConflictButton.enabled
+            if (complete) resolveConflictButton.clicked()
+            console.warn("PROBE multiple first=" + !!first + " second=" + !!second + " partial=" + partial + " complete=" + complete + " ambiguous=" + !!root.detail.ambiguousExtra + " error=" + errorText.text)
+        })
+    }
+    function probeStaleRepair() {
+        root.currentTab=3
+        Qt.callLater(() => {
+            const row=conflictList.itemAtIndex(0)
+            if (row) row.probeSelect(0)
+            conflictConfirm.checked=true
+            console.warn("PROBE stale repair ready=" + resolveConflictButton.enabled)
+            staleRepairTimer.start()
+        })
+    }
+    function probeStaleCustomEdit() {
+        setField("COMMENT", "stale draft")
+        console.warn("PROBE custom edit ready=" + edited)
+        staleCustomEditTimer.start()
+    }
+    function probeContestTransmitter() {
+        root.currentTab=3
+        Qt.callLater(() => {
+            const shown=contestTransmitterRow.visible, exchangeShown=contestReceivedExchange.visible
+            if (shown) { contestTransmitter.currentIndex=2; contestTransmitter.activated(2); if (exchangeShown) { contestReceivedExchange.text="05 MA"; contestReceivedExchange.applyText() } root.save() }
+            console.warn("PROBE contest transmitter visible=" + shown + " exchangeVisible=" + exchangeShown + " error=" + errorText.text + " value=" + root.field("APP_DECOLOG_CONTEST_TX_ID"))
+        })
+    }
+    function probeClearContestExchange() {
+        root.currentTab=3
+        Qt.callLater(() => { contestReceivedExchange.text=""; contestReceivedExchange.applyText(); root.save(); console.warn("PROBE contest exchange clear error=" + errorText.text) })
+    }
+    function probeConcurrentQsl() {
+        setField("EQSL_QSL_RCVD", "N")
+        console.warn("PROBE qsl edit ready=" + edited)
+        concurrentQslTimer.start()
+    }
+    Timer {
+        id: concurrentQslTimer; interval: 100; repeat: true; property int tries: 0
+        onTriggered: {
+            const current=decolog.qsoDetail(root.qsoId)
+            if (String((current.fields || {}).EQSL_QSL_RCVD || "") !== "Y" && ++tries<70) return
+            stop(); root.save()
+            console.warn("PROBE qsl edit rejected=" + (errorText.text.length>0) + " error=" + errorText.text)
+        }
+    }
+    Timer {
+        id: staleCustomEditTimer; interval: 100; repeat: true; property int tries: 0
+        onTriggered: {
+            const current=decolog.qsoDetail(root.qsoId)
+            if (current.revision === root.detail.revision && ++tries<70) return
+            stop(); root.save()
+            console.warn("PROBE custom edit rejected=" + (errorText.text.length>0) + " error=" + errorText.text)
+        }
+    }
+    Timer {
+        id: staleRepairTimer; interval: 100; repeat: true; property int tries: 0
+        onTriggered: {
+            const current=decolog.qsoDetail(root.qsoId)
+            if (current.ambiguousRaw === root.detail.ambiguousRaw && ++tries<70) return
+            stop(); resolveConflictButton.clicked()
+            console.warn("PROBE stale repair rejected=" + (errorText.text.length>0) + " stillAmbiguous=" + !!root.detail.ambiguousExtra)
+        }
+    }
+    function probeExtraRepairHistory() {
+        root.currentTab=4; repairHistory.open()
+        Qt.callLater(() => console.warn("PROBE repair history visible=" + repairHistory.visible + " count=" + (root.detail.extraRepairs || []).length + " text=" + repairHistoryText.text))
+    }
+    DialogFrame {
+        id: repairHistory
+        title: qsTr("ADIF repair history")
+        transientParent: root
+        width: 720; height: 560
+        body: ColumnLayout {
+            Text { Layout.fillWidth: true; wrapMode: Text.Wrap; color: Theme.textSecondary; text: qsTr("Most recent 20 repairs. Original values are kept for review; this view does not restore them.") }
+            StyledComboBox {
+                id: repairHistoryIndex; Layout.fillWidth: true
+                model: (root.detail.extraRepairs || []).map(r => qsTr("Revision %1 · %2").arg(r.revision).arg(r.recordedAt))
+            }
+            ScrollView {
+                Layout.fillWidth: true; Layout.fillHeight: true; clip: true
+                TextArea {
+                    id: repairHistoryText; readOnly: true; textFormat: TextEdit.PlainText; wrapMode: TextEdit.Wrap
+                    color: Theme.textPrimary; selectByMouse: true
+                    readonly property var entry: (root.detail.extraRepairs || [])[repairHistoryIndex.currentIndex] || ({})
+                    text: qsTr("Original:") + "\n" + (entry.original || "") + (entry.originalTruncated ? "\n" + qsTr("(truncated)") : "")
+                          + "\n\n" + qsTr("Kept keys:") + "\n" + (entry.choices || "") + (entry.choicesTruncated ? "\n" + qsTr("(truncated)") : "")
+                          + "\n\n" + qsTr("After repair:") + "\n" + (entry.resolved || "") + (entry.resolvedTruncated ? "\n" + qsTr("(truncated)") : "")
+                }
+            }
+            GlassButton { text: qsTr("Close"); onClicked: repairHistory.close() }
+        }
+    }
     QslOcrDialog { id: qslOcrDialog; onAcquired: root.attachments = decolog.qsoDetail(root.qsoId).attachments || [] }
     QslOcrHistoryDialog { id: qslOcrHistory; onHistoryChanged: root.attachments = decolog.qsoDetail(root.qsoId).attachments || [] }
     function probeOcr(url, match, acquire, filtered, similar, selection) { qslOcrDialog.open(); qslOcrDialog.probe(url, match, acquire, filtered, similar, selection) }
+    function probeOcrReset(url) { qslOcrDialog.probeCallReset=1; probeOcr(url) }
     function probeOcrHistory() { qslOcrHistory.openFor(root.qsoId, true) }
     function probeOcrReview() { qslOcrHistory.openFor(root.qsoId, false, true) }
     function probeOcrRevisions() { qslOcrHistory.openFor(root.qsoId, false, false, true) }
@@ -108,6 +278,10 @@ DialogFrame {
         removeActivationLink.checked = true
         activationReview.applyDraft(); root.save()
         console.warn("PROBE activation review saved " + (root.field("APP_DECOLOG_ACTIVATION_REVIEW") === "" && root.field("MY_POTA_REF") === "IT-0002" && !errorText.text))
+    }
+    function probeResolveUncertainActivation() {
+        root.openActivationReview(); activationReview.applyDraft(); root.save()
+        return root.field("APP_DECOLOG_ACTIVATION_REVIEW") === "" && !errorText.text
     }
     function probeActivationAssignment() {
         root.openActivationReview()
@@ -166,6 +340,7 @@ DialogFrame {
         })
     }
     function probeDerivedRestore() { console.warn("PROBE derived restored " + root.derivedInspection.state + " " + derivedWarning.visible + " " + (root.derivedInspection.affected || []).join(",")) }
+    function probeDerivedUnknown() { console.warn("PROBE derived unknown " + root.derivedInspection.state + " warning=" + derivedWarning.visible + " review=" + derivedReviewButton.visible + " text=" + derivedWarning.text) }
     function previewDerived() {
         const result=decolog.previewDerivedQso(root.fields)
         if (result.error) { errorText.text=result.error; return }
@@ -203,6 +378,8 @@ DialogFrame {
         root.appliedZoneSuggestion = ({}); root.suggestedZoneDxcc = 0
         let started = Date.now()
         detail = decolog.qsoDetail(qsoId)
+        conflictChoices = ({})
+        conflictConfirm.checked = false
         detailLogPath = decolog.currentLogInfo().path || ""
         recalculationApplied = false
         activationReviewApplied = false
@@ -262,10 +439,8 @@ DialogFrame {
         if (fields.TIME_OFF && !fields.QSO_DATE_OFF && fields.QSO_DATE)
             fields.QSO_DATE_OFF = fields.QSO_DATE
         const error = activationReviewToken
-            ? decolog.saveQsoActivationGuarded(qsoId, fields, profileId, Object.keys(touchedFields), detail.uuid, detail.revision, detailLogPath, activationReviewToken)
-            : recalculationApplied || activationReviewApplied
-            ? decolog.saveQsoGuarded(qsoId, fields, profileId, Object.keys(touchedFields), detail.uuid, detail.revision, detailLogPath)
-            : decolog.saveQso(qsoId, fields, profileId, Object.keys(touchedFields))
+            ? decolog.saveQsoActivationGuarded(qsoId, fields, profileId, Object.keys(touchedFields), detail.uuid, detail.revision, detailLogPath, activationReviewToken, detail.fields || {})
+            : decolog.saveQsoGuarded(qsoId, fields, profileId, Object.keys(touchedFields), detail.uuid, detail.revision, detailLogPath, detail.fields || {})
         errorText.text = error
         if (error.length === 0)
             reload()
@@ -520,6 +695,12 @@ DialogFrame {
         }
     }
 
+    function probeAttachmentImport(file) {
+        const error = decolog.importQslAttachment([root.qsoId], file)
+        errorText.text = error
+        if (!error.length) root.reload()
+        console.warn("PROBE qslAttachment error=" + errorText.text)
+    }
     FileDialog {
         id: attachmentPicker
         title: qsTr("Import received QSL scan or image")
@@ -611,7 +792,7 @@ DialogFrame {
                 wrapMode:Text.Wrap; color:Theme.warningColor
                 text:root.derivedInspection.state === "stale" ? qsTr("Derived values may be stale: %1. Recorded inputs or results may have changed, or the calculation may be inconsistent; values are not recalculated automatically.").arg((root.derivedInspection.affected || []).join(", ")) : qsTr("Derived-field provenance cannot be checked for this QSO. Review the stored values and formula manually.")
             }
-            GlassButton { text:qsTr("Review calculation…"); visible:root.derivedInspection.state === "stale" || root.derivedInspection.state === "matches"; onClicked:root.previewDerived() }
+            GlassButton { id:derivedReviewButton; text:qsTr("Review calculation…"); visible:root.derivedInspection.state === "stale" || root.derivedInspection.state === "matches"; onClicked:root.previewDerived() }
         }
 
         // ── Intestazione: nominativo, dove, come ────────────────────────────
@@ -981,12 +1162,83 @@ DialogFrame {
                 ColumnLayout {
                     spacing: 6
                     Layout.alignment: Qt.AlignTop
+                    RowLayout {
+                        id: contestTransmitterRow
+                        visible: { root.formRev; root.editRev; const id=String(root.field("CONTEST_ID")).trim().toUpperCase(); return id === "CQ-WW-RTTY" || ["CQ-WPX-CW", "CQ-WPX-SSB", "CQ-WPX-RTTY"].includes(id) }
+                        Layout.fillWidth: true
+                        Text { text: qsTr("Contest transmitter"); color: Theme.textSecondary }
+                        StyledComboBox {
+                            id: contestTransmitter
+                            objectName: "contestTransmitterSelector"
+                            Layout.preferredWidth: 200
+                            model: { root.formRev; root.editRev; const v=String(root.field("APP_DECOLOG_CONTEST_TX_ID")); const items=[qsTr("Not assigned"), "0", "1"]; if (v !== "" && v !== "0" && v !== "1") items.push(qsTr("Invalid saved value: %1").arg(v)); return items }
+                            currentIndex: { root.formRev; root.editRev; const v=String(root.field("APP_DECOLOG_CONTEST_TX_ID")); return v === "0" ? 1 : v === "1" ? 2 : v === "" ? 0 : 3 }
+                            onActivated: index => { if (index < 3) root.setField("APP_DECOLOG_CONTEST_TX_ID", index === 1 ? "0" : index === 2 ? "1" : "") }
+                        }
+                    }
+                    RowLayout {
+                        Layout.fillWidth: true
+                        visible: String(root.field("CONTEST_ID")).trim().toUpperCase() === "CQ-WW-RTTY"
+                        Text { text: qsTr("Received zone and location"); color: Theme.textSecondary }
+                        StyledTextField {
+                            id: contestReceivedExchange
+                            objectName: "contestReceivedExchange"
+                            Layout.fillWidth: true
+                            placeholderText: "05 MA"
+                            text: { root.formRev; root.editRev; return root.field("SRX_STRING") || root.field("SRX") }
+                            function applyText() { const v=text; root.setField("SRX_STRING", v); if (v.trim().length === 0 && root.field("SRX")) root.setField("SRX", "") }
+                            onTextEdited: applyText()
+                        }
+                    }
+                    Text {
+                        Layout.fillWidth: true; wrapMode: Text.Wrap
+                        visible: { root.formRev; root.editRev; return String(root.field("CONTEST_ID")).trim().toUpperCase() === "CQ-WW-RTTY" && !!root.field("SRX") }
+                        color: Theme.textSecondary; font.pixelSize: 11
+                        text: qsTr("Clearing the received exchange also clears its saved numeric SRX value.")
+                    }
                     Text {
                         Layout.fillWidth: true
                         wrapMode: Text.Wrap
                         text: qsTr("Fields without a column of their own, kept exactly as they arrived (adif_extra). They go back out on export.")
                         color: Theme.textSecondary
                         font.pixelSize: 11
+                    }
+                    ScrollView {
+                        Layout.fillWidth: true; Layout.preferredHeight: Math.min(120, conflictList.contentHeight)
+                        visible: (root.detail.ambiguousFields || []).length > 0; clip: true
+                        ListView {
+                            id: conflictList; model: root.detail.ambiguousFields || []; spacing: 6
+                            delegate: RowLayout {
+                                required property var modelData
+                                readonly property string probeText: modelData.field + ": " + (modelData.variants || []).map(v => v.name + " = " + v.value).join(" · ")
+                                function probeSelect(i) { conflictSelector.currentIndex=i; conflictSelector.activated(i) }
+                                width: ListView.view.width
+                                Text { Layout.preferredWidth: 180; elide: Text.ElideRight; color: Theme.errorColor; text: modelData.field }
+                                StyledComboBox {
+                                    id: conflictSelector
+                                    Layout.fillWidth: true
+                                    model: (modelData.variants || []).map(v => v.name + " = " + (v.value || qsTr("(empty)")))
+                                    currentIndex: -1
+                                    onActivated: { const c=Object.assign({},root.conflictChoices); c[modelData.field]=modelData.variants[currentIndex].name; root.conflictChoices=c }
+                                }
+                            }
+                        }
+                    }
+                    Text {
+                        id: repeatedExtraWarning
+                        Layout.fillWidth: true; wrapMode: Text.Wrap; color: Theme.errorColor
+                        visible: !!root.detail.repeatedExactExtraNames
+                        text: qsTr("This QSO contains repeated identical ADIF field names. The guided repair cannot safely choose between them. Keep a backup and ask for assistance before changing this QSO.")
+                    }
+                    CheckBox { id: conflictConfirm; visible: root.detail.ambiguousExtra && !root.detail.repeatedExactExtraNames; text: qsTr("I reviewed the selected original values"); onToggled: root.formRev++ }
+                    GlassButton {
+                        id: resolveConflictButton; visible: root.detail.ambiguousExtra && !root.detail.repeatedExactExtraNames; text: qsTr("Resolve conflicting fields")
+                        enabled: visible && conflictConfirm.checked && Object.keys(root.conflictChoices).length === (root.detail.ambiguousFields || []).length && (root.detail.ambiguousFields || []).length > 0
+                        onClicked: {
+                            const error=decolog.resolveQsoExtraConflicts(root.qsoId,root.detail.uuid,root.detail.revision,root.detail.logGeneration,root.detail.ambiguousRaw,root.conflictChoices)
+                            errorText.text=error
+                            if (!error) root.reload()
+                        }
                     }
                     ListView {
                         Layout.fillWidth: true
@@ -1041,8 +1293,10 @@ DialogFrame {
                     spacing: 6
                     Layout.alignment: Qt.AlignTop
                     GlassButton { id: cloudHistoryOpen; text: qsTr("Cloud conflict history…"); enabled: decolog.cloud.linked && !!root.detail.uuid; onClicked: cloudQsoHistory.start() }
+                    GlassButton { id:repairHistoryButton; text: qsTr("ADIF repair history…"); enabled: (root.detail.extraRepairs || []).length > 0; onClicked: repairHistory.open() }
+                    Text { Layout.fillWidth: true; visible: !!root.detail.extraRepairError; text: root.detail.extraRepairError || ""; color: Theme.errorColor; wrapMode: Text.Wrap }
                     Text {
-                        visible: (root.detail.history || []).length === 0
+                        visible: (root.detail.history || []).length === 0 && (root.detail.extraRepairs || []).length === 0 && !root.detail.extraRepairError
                         text: qsTr("No earlier revisions: this QSO has never been edited.")
                         color: Theme.textSecondary
                         font.pixelSize: 12
@@ -1362,16 +1616,51 @@ DialogFrame {
         }
 
         Text {
+            id: integrityWarning
+            Layout.fillWidth: true; Layout.leftMargin: 14; Layout.rightMargin: 14
+            visible: !!root.detail.integrityError
+            wrapMode: Text.Wrap; color: Theme.errorColor
+            text: root.detail.ambiguousExtra
+                  ? qsTr("This QSO contains conflicting ADIF fields. Some displayed values may be incomplete. Saving and exporting this QSO are disabled until the conflict is resolved.")
+                  : qsTr("This QSO could not be read safely. Some displayed values may be incomplete. Saving and exporting are disabled; keep a backup and ask for assistance.")
+        }
+        Text {
             id: errorText
             Layout.fillWidth: true
             Layout.leftMargin: 14
+            Layout.rightMargin: 14
             Layout.bottomMargin: 6
             visible: text.length > 0
+            wrapMode: Text.Wrap
             color: Theme.errorColor
             font.pixelSize: 12
         }
 
+        Text {
+            id: bandGrantNotice
+            Layout.fillWidth: true; Layout.leftMargin: 14; Layout.rightMargin: 14; wrapMode: Text.Wrap
+            visible: !!(root.detail.bandSerialGrant && (root.detail.bandSerialGrant.event || root.detail.bandSerialGrant.error))
+            color: Theme.warningColor; font.pixelSize: 12
+            text: root.detail.bandSerialGrant && root.detail.bandSerialGrant.error
+                  ? qsTr("Could not read the contest serial association; review before changing this QSO.")
+                  : qsTr("Contest serial: %1 · %2 · event %3 · authority %4. Band, session and sent serial are locked; a correction workflow is not yet available.")
+                      .arg((root.detail.bandSerialGrant || {}).serial || "—").arg((root.detail.bandSerialGrant || {}).band || "—")
+                      .arg((root.detail.bandSerialGrant || {}).event || "—").arg((root.detail.bandSerialGrant || {}).authority || "—")
+        }
+        GlassButton {
+            id: serialRepairButton
+            Layout.leftMargin:14; Layout.rightMargin:14
+            visible: !!(root.detail.bandSerialGrant && root.detail.bandSerialGrant.error)
+            enabled: !root.edited
+            text: qsTr("Review serial association…")
+            onClicked: {
+                root.serialRepairReview=decolog.reviewBandSerialRepair(root.qsoId)
+                if (root.serialRepairReview.id) serialRepairDialog.open()
+                else errorText.text=root.serialRepairReview.error || qsTr("No unambiguous missing association was found.")
+            }
+        }
         Rectangle {
+            id: detailFooter
             Layout.fillWidth: true
             implicitHeight: 52
             color: Theme.bgMedium
@@ -1392,13 +1681,14 @@ DialogFrame {
                 }
                 Item { Layout.fillWidth: true }
                 GlassButton { text: qsTr("Revert"); buttonHeight: 30; enabled: root.edited; onClicked: root.reload() }
-                GlassButton { text: qsTr("Export ADIF"); buttonHeight: 30; onClicked: exportOne.open() }
+                GlassButton { id:detailExport; text: qsTr("Export ADIF"); buttonHeight: 30; enabled: !root.detail.integrityError; onClicked: exportOne.open() }
                 GlassButton {
+                    id:detailSave
                     text: qsTr("Save · rev %1").arg((root.detail.revision || 0) + 1)
                     tone: Theme.accentColor
                     filled: true
                     buttonHeight: 30
-                    enabled: root.edited
+                    enabled: root.edited && !root.detail.integrityError
                     onClicked: root.save()
                 }
             }

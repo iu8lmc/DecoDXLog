@@ -208,12 +208,16 @@ QString encodeCustomFields(const QVariantList& fields)
     return QString::fromUtf8(QJsonDocument::fromVariant(checked.fields).toJson(QJsonDocument::Compact));
 }
 
-QVariantList decodeCustomFields(const QString& json, bool* legacyIota)
+QVariantList decodeCustomFields(const QString& json, bool* legacyIota, bool* valid)
 {
     if (legacyIota)
         *legacyIota = false;
+    if (valid) *valid = false;
     if (json.trimmed().isEmpty())
+    {
+        if (valid) *valid = true;
         return {};
+    }
     QJsonParseError error;
     const QJsonDocument document = QJsonDocument::fromJson(json.toUtf8(), &error);
     if (error.error != QJsonParseError::NoError || !document.isArray())
@@ -230,6 +234,7 @@ QVariantList decodeCustomFields(const QString& json, bool* legacyIota)
         return {};
     if (legacyIota)
         *legacyIota = hadIota;
+    if (valid) *valid = true;
     return checked.fields;
 }
 

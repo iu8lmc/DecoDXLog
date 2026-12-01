@@ -369,8 +369,13 @@ QVariantMap QslOcrAcquisition::execute(const QString &dbPath, const QString &sna
         }
         qint64 attachmentId = 0, acquisitionId = 0;
         if (ok && !cancelled->load()) {
-            q.prepare(QStringLiteral("SELECT id FROM qsl_attachment WHERE sha256=?")); q.addBindValue(sha256);
-            ok = q.exec() && q.next(); if (ok) attachmentId = q.value(0).toLongLong();
+            q.prepare(QStringLiteral("SELECT id,size,data FROM qsl_attachment WHERE sha256=?")); q.addBindValue(sha256);
+            ok = q.exec() && q.next();
+            if (ok && (q.value(1).toLongLong()!=data.size() || q.value(2).toByteArray()!=data)) {
+                ok=false;
+                result=failed(tr("The existing attachment does not match the image copy; review the QSL archive"));
+            }
+            if (ok) attachmentId = q.value(0).toLongLong();
         }
         if (ok && !cancelled->load()) {
             q.prepare(QStringLiteral("INSERT INTO qsl_ocr_acquisition(uuid,attachment_id,sha256,source_name,ocr_text,created_at) VALUES(?,?,?,?,?,?)"));

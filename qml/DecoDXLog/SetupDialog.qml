@@ -96,6 +96,29 @@ DialogFrame {
                          + " state=" + (row && row.modelData.contacts.length ? row.modelData.contacts[0].state : ""))
         })
     }
+    function probeApiDispatchPages(confirm) {
+        apiDispatchButton.clicked()
+        Qt.callLater(() => {
+            const row=apiDispatchRepeater.itemAt(0)
+            if (!row) { console.warn("PROBE dispatch pages missing"); return }
+            row.loadContactPage(0)
+            const first=(row.contactPage.contacts || []).length
+            const before=row.canMarkLarge
+            row.loadContactPage(10)
+            console.warn("PROBE dispatch pages first=" + first + " second=" + (row.contactPage.contacts || []).length
+                         + " call=" + ((row.contactPage.contacts || [])[0] || {}).call
+                         + " canMarkBefore=" + before + " canMarkAfter=" + row.canMarkLarge + " error=" + (row.contactPage.error || ""))
+            if (confirm && row.canMarkLarge) {
+                apiDispatchConfirm.rowId=row.modelData.rowId
+                apiDispatchConfirm.reviewToken=row.contactSnapshot
+                apiDispatchConfirm.logPath=root.apiDispatchLogPath
+                apiDispatchConfirm.buttonClicked(MessageDialog.No, 0)
+                console.warn("PROBE dispatch cancel rows=" + (root.apiDispatchReview.rows || []).length)
+                apiDispatchConfirm.buttonClicked(MessageDialog.Yes, 0)
+                console.warn("PROBE dispatch confirm rows=" + (root.apiDispatchReview.rows || []).length + " message=" + root.apiDispatchMessage)
+            }
+        })
+    }
     function probeApiPendingReview() {
         apiPendingButton.clicked()
         Qt.callLater(() => {
@@ -104,6 +127,8 @@ DialogFrame {
                          + " contacts=" + (row ? (row.modelData.contacts || []).length : 0)
                          + " call=" + (row && row.modelData.contacts.length ? row.modelData.contacts[0].call : "")
                          + " truncated=" + (row ? !!row.modelData.truncated : false) + " canMark=" + (row ? row.probeCanMark() : false))
+            if (row) console.warn("PROBE API pending contact=" + row.probeContactText())
+            if (row) console.warn("PROBE API pending warning=" + row.probeWarningText())
             if (root.probeApiMark && row) {
                 row.probeMark(); apiRequestReview.buttonClicked(MessageDialog.No,0); apiRequestReview.close()
                 console.warn("PROBE API review cancel count=" + (decolog.unresolvedApiRequests("").rows || []).length)
@@ -176,6 +201,86 @@ DialogFrame {
         text: qsTr("After an application crash, TQSL may still be running; wait until it stops. Clear this checkpoint only after checking the original batch in LoTW and correcting local QSO statuses. Clearing does not mark any QSO as sent and can allow another upload.")
         buttons: MessageDialog.Yes | MessageDialog.No
         onButtonClicked: function(button, role) { if (button === MessageDialog.Yes) decolog.qsl.acknowledgeLotwPending(nonce) }
+    }
+
+    MessageDialog {
+        id: hrdLogCheckpointReview
+        property string nonce: ""
+        title: qsTr("Review HRDLog request")
+        text: qsTr("Check the original QSO in HRDLog and correct its local status before clearing this warning. Clearing it does not mark the QSO as sent and can permit another request.")
+        buttons: MessageDialog.Yes | MessageDialog.No
+        onButtonClicked: function(button, role) { if (button === MessageDialog.Yes) decolog.qsl.acknowledgeHrdLogPending(nonce) }
+    }
+
+    MessageDialog {
+        id: wavelogCheckpointReview
+        property string nonce: ""
+        title: qsTr("Review Wavelog request")
+        text: qsTr("Check the original QSO in the Wavelog station identified below and correct its local status before clearing this warning. Clearing it does not mark the QSO as sent and can permit another request.")
+        buttons: MessageDialog.Yes | MessageDialog.No
+        onButtonClicked: function(button, role) { if (button === MessageDialog.Yes) decolog.qsl.acknowledgeWavelogPending(nonce) }
+    }
+
+    MessageDialog {
+        id: crxCheckpointReview
+        property string nonce: ""
+        title: qsTr("Review CRX request")
+        text: qsTr("Check the original QSO in the remote CRX log and correct its local status before clearing this warning. Clearing it does not mark the QSO as sent and permits another request.")
+        buttons: MessageDialog.Yes | MessageDialog.No
+        onButtonClicked: function(button, role) { if (button === MessageDialog.Yes) decolog.qsl.acknowledgeCrxPending(nonce) }
+    }
+    MessageDialog {
+        id: crxCheckpointRecovery
+        property string nonce: ""
+        title: qsTr("Recover CRX request without original log")
+        text: qsTr("Use this only if the original log file is unavailable or was replaced. Have you checked the remote CRX log? This records your review, clears the warning and permits another request. It does not update any local QSO; a retry may create a duplicate.")
+        buttons: MessageDialog.Yes | MessageDialog.No
+        onButtonClicked: function(button, role) { if (button === MessageDialog.Yes) decolog.qsl.recoverCrxPendingWithoutOriginal(nonce) }
+    }
+
+    function probeHrdLogCheckpoint() {
+        const flick=pageScroll.contentItem
+        root.scrollTo(hrdLogCheckpointNote.mapToItem(flick,0,0).y + flick.contentY - 80)
+        console.warn("PROBE hrdLogCheckpoint shown=" + hrdLogCheckpointNote.visible + " call=" + hrdLogCheckpointNote.text.includes("K1ABC") + " action=" + hrdLogCheckpointButton.visible + " details=" + (hrdLogCheckpointNote.text.includes("20261101") && hrdLogCheckpointNote.text.includes("1200") && hrdLogCheckpointNote.text.includes("20m")))
+        hrdLogCheckpointButton.clicked()
+        console.warn("PROBE hrdLogCheckpoint confirm=" + hrdLogCheckpointReview.visible)
+        hrdLogCheckpointReview.close()
+        console.warn("PROBE hrdLogCheckpoint cancelled=" + !!decolog.qsl.hrdLogPendingInfo.pending)
+        hrdLogCheckpointButton.clicked()
+        hrdLogCheckpointReview.buttonClicked(MessageDialog.Yes, 0)
+        console.warn("PROBE hrdLogCheckpoint cleared=" + !decolog.qsl.hrdLogPendingInfo.pending)
+    }
+    function probeWavelogCheckpoint() {
+        const flick=pageScroll.contentItem
+        root.scrollTo(wavelogCheckpointNote.mapToItem(flick,0,0).y + flick.contentY - 80)
+        console.warn("PROBE wavelogCheckpoint shown=" + wavelogCheckpointNote.visible + " call=" + wavelogCheckpointNote.text.includes("K1ABC") + " target=" + wavelogCheckpointNote.text.includes("example.test") + " action=" + wavelogCheckpointButton.visible)
+        wavelogCheckpointButton.clicked(); console.warn("PROBE wavelogCheckpoint confirm=" + wavelogCheckpointReview.visible)
+        wavelogCheckpointReview.close(); console.warn("PROBE wavelogCheckpoint cancelled=" + !!decolog.qsl.wavelogPendingInfo.pending)
+        wavelogCheckpointButton.clicked(); wavelogCheckpointReview.buttonClicked(MessageDialog.Yes, 0)
+        console.warn("PROBE wavelogCheckpoint cleared=" + !decolog.qsl.wavelogPendingInfo.pending)
+    }
+    function probeCrxCheckpoint() {
+        const flick=pageScroll.contentItem
+        root.scrollTo(crxCheckpointNote.mapToItem(flick,0,0).y + flick.contentY - 80)
+        console.warn("PROBE crxCheckpoint shown=" + crxCheckpointNote.visible + " call=" + crxCheckpointNote.text.includes("K1ABC") + " action=" + crxCheckpointButton.visible + " ids=" + (crxCheckpointIds.text.includes("123") && crxCheckpointIds.text.includes("457")))
+        crxCheckpointButton.clicked()
+        console.warn("PROBE crxCheckpoint confirm=" + crxCheckpointReview.visible)
+        crxCheckpointReview.close()
+        console.warn("PROBE crxCheckpoint cancelled=" + !!decolog.qsl.crxPendingInfo.pending)
+        crxCheckpointButton.clicked()
+        crxCheckpointReview.buttonClicked(MessageDialog.Yes, 0)
+        console.warn("PROBE crxCheckpoint cleared=" + !decolog.qsl.crxPendingInfo.pending)
+    }
+    function probeCrxRecovery() {
+        console.warn("PROBE crxRecovery historyBefore=" + crxRecoveryHistory.visible)
+        crxRecoveryButton.clicked()
+        console.warn("PROBE crxRecovery confirm=" + crxCheckpointRecovery.visible)
+        crxCheckpointRecovery.close()
+        console.warn("PROBE crxRecovery cancelled=" + !!decolog.qsl.crxPendingInfo.pending)
+        crxRecoveryButton.clicked()
+        crxCheckpointRecovery.buttonClicked(MessageDialog.Yes, 0)
+        console.warn("PROBE crxRecovery cleared=" + !decolog.qsl.crxPendingInfo.pending)
+        console.warn("PROBE crxRecovery historyAfter=" + crxRecoveryHistory.visible + " call=" + crxRecoveryHistoryText.text.includes("K1ABC"))
     }
 
     function probeLotwCheckpoint(viewOnly) {
@@ -1085,15 +1190,22 @@ DialogFrame {
                             required property var modelData
                             function probeMark() { markApiReview.clicked() }
                             function probeCanMark() { return markApiReview.enabled }
+                            function probeContactText() { const item=apiPendingContacts.itemAt(0); return item ? item.text : "" }
+                            function probeWarningText() { return apiPendingWarning.visible ? apiPendingWarning.text : "" }
                             Layout.fillWidth: true
                             Text { Layout.fillWidth: true; wrapMode: Text.Wrap; textFormat: Text.PlainText; color: Theme.textPrimary
                                 text: qsTr("Request %1 · %2 · source %3").arg(modelData.fingerprint).arg(modelData.recordedAt || "—").arg(modelData.source || "—") }
                             Repeater {
+                                id: apiPendingContacts
                                 model: parent.modelData.contacts || []
                                 Text { required property var modelData; Layout.fillWidth: true; wrapMode: Text.Wrap; textFormat: Text.PlainText; color: Theme.textSecondary
-                                    text: "%1 · %2 %3 UTC · %4 · %5".arg(modelData.call || "—").arg(modelData.date || "—").arg(modelData.time || "—").arg(modelData.band || "—").arg(modelData.mode || "—") }
+                                    text: "%1 · %2 %3 UTC · %4 · %5".arg(modelData.call || "—").arg(modelData.date || "—").arg(modelData.time || "—").arg(modelData.band || "—").arg(modelData.mode || "—")
+                                          + " · " + qsTr("Requested serial: %1 · exchange: %2").arg(modelData.sentSerial || qsTr("not supplied")).arg(modelData.sentExchange || qsTr("not supplied"))
+                                          + " · " + (modelData.matchState === "possible" ? qsTr("Possible match in log") : modelData.matchState === "none" ? qsTr("No duplicate found") : qsTr("Match not checked")) }
                             }
-                            Note { visible: modelData.truncated; text: qsTr("Contact details are incomplete; inspect the original request.") }
+                            Note { id:apiPendingWarning; visible: modelData.truncated; text: modelData.conflictingField
+                                    ? qsTr("Repeated field %1 has conflicting values; inspect the original request.").arg(modelData.conflictingField)
+                                    : qsTr("Contact details are incomplete; inspect the original request.") }
                             GlassButton {
                                 id: markApiReview
                                 text: qsTr("Mark reviewed…")
@@ -1107,6 +1219,8 @@ DialogFrame {
                             }
                         }
                     }
+                    Note { visible: root.apiPendingShown && (root.apiPendingReview.rows || []).length > 0
+                        text: qsTr("Matches use the duplicate check at review time; verify each contact in the log before acting.") }
                     RowLayout {
                         visible: root.apiPendingShown && !root.apiPendingReview.error && (root.apiPendingPage > 0 || root.apiPendingReview.hasMore)
                         GlassButton { id: apiPendingPrevious; text: qsTr("Previous"); enabled: root.apiPendingPage > 0; onClicked: { root.apiPendingPage--; root.loadApiPending() } }
@@ -1129,12 +1243,27 @@ DialogFrame {
                         id: apiDispatchRepeater
                         model: root.apiDispatchShown ? (root.apiDispatchReview.rows || []) : []
                         ColumnLayout {
+                            id: dispatchRow
                             required property var modelData
+                            property var contactPage: ({})
+                            property string contactSnapshot: ""
+                            property int contactsVisited: 0
+                            readonly property bool canMarkLarge: modelData.truncated && !!contactSnapshot && !contactPage.error && contactsVisited === modelData.contactCount
+                            function loadContactPage(offset) {
+                                if (String(decolog.currentLogInfo().path || "") !== root.apiDispatchLogPath) {
+                                    contactPage={error: qsTr("The log changed; reload the notification.")}; return
+                                }
+                                const result=decolog.pendingApiDispatchContacts(modelData.rowId,offset,contactSnapshot)
+                                contactPage=result
+                                if (result.error) { contactsVisited=0; return }
+                                if (offset === 0 && !contactSnapshot) contactSnapshot=result.snapshot || ""
+                                if (offset === contactsVisited) contactsVisited += (result.contacts || []).length
+                            }
                             Layout.fillWidth: true
                             Text { Layout.fillWidth: true; wrapMode: Text.Wrap; textFormat: Text.PlainText; color: Theme.textPrimary
                                 text: qsTr("Request %1 · %2 · %3 QSO").arg(modelData.fingerprint).arg(modelData.recordedAt || "—").arg(modelData.contactCount) }
                             Repeater {
-                                model: parent.modelData.contacts || []
+                                model: dispatchRow.contactPage.contacts || dispatchRow.modelData.contacts || []
                                 Text { required property var modelData; Layout.fillWidth: true; wrapMode: Text.Wrap; textFormat: Text.PlainText; color: Theme.textSecondary
                                     text: modelData.state === "missing"
                                         ? qsTr("QSO ID %1 · original contact no longer found · UUID %2").arg(modelData.id).arg(modelData.uuid)
@@ -1143,11 +1272,20 @@ DialogFrame {
                                             .arg(modelData.state === "deleted" ? qsTr("deleted; current log data")
                                                  : modelData.state === "changed" ? qsTr("changed since save; current log data") : qsTr("unchanged since save")) }
                             }
-                            Note { visible: modelData.truncated; text: qsTr("Only the first 10 QSO are shown; consult the original request for the full list.") }
+                            Note { visible: !!dispatchRow.contactPage.error; color: Theme.warningColor; text: qsTr("Could not load this page; reload the notification.") }
+                            RowLayout {
+                                visible: modelData.truncated
+                                GlassButton { text: qsTr("Previous"); enabled: (dispatchRow.contactPage.offset || 0) > 0
+                                    onClicked: dispatchRow.loadContactPage(Math.max(0,dispatchRow.contactPage.offset-10)) }
+                                Text { color: Theme.textSecondary; text: qsTr("QSO page %1").arg(Math.floor((dispatchRow.contactPage.offset || 0)/10)+1) }
+                                GlassButton { text: qsTr("Next"); enabled: !dispatchRow.contactPage.error && (dispatchRow.contactPage.contacts ? !!dispatchRow.contactPage.hasMore : true)
+                                    onClicked: { if (!dispatchRow.contactSnapshot) dispatchRow.loadContactPage(0); if (!dispatchRow.contactPage.error) dispatchRow.loadContactPage((dispatchRow.contactPage.offset || 0)+10) } }
+                            }
+                            Note { visible: modelData.truncated && !dispatchRow.canMarkLarge; text: qsTr("View every QSO page before marking this notification reviewed.") }
                             GlassButton {
                                 text: qsTr("Mark reviewed…")
-                                enabled: !!modelData.reviewToken && !modelData.truncated
-                                onClicked: { apiDispatchConfirm.rowId=modelData.rowId; apiDispatchConfirm.reviewToken=modelData.reviewToken; apiDispatchConfirm.logPath=root.apiDispatchLogPath; apiDispatchConfirm.open() }
+                                enabled: modelData.truncated ? dispatchRow.canMarkLarge : !!modelData.reviewToken
+                                onClicked: { apiDispatchConfirm.rowId=modelData.rowId; apiDispatchConfirm.reviewToken=modelData.truncated ? dispatchRow.contactSnapshot : modelData.reviewToken; apiDispatchConfirm.logPath=root.apiDispatchLogPath; apiDispatchConfirm.open() }
                             }
                         }
                     }
@@ -2066,6 +2204,54 @@ DialogFrame {
                     }
                     // ── CRX Logbook (crx.cloud) ─────────────────────────────
                     SectionTitle { text: "CRX Logbook" }
+                    Note {
+                        id: crxCheckpointNote
+                        visible: !!decolog.qsl.crxPendingInfo.pending
+                        color: Theme.warningColor
+                        text: qsTr("CRX request awaiting review: %1 · %2 · %3 %4 UTC · %5 · log %6. Check the remote log before retrying.")
+                              .arg(decolog.qsl.crxPendingInfo.operation || "—").arg(decolog.qsl.crxPendingInfo.call || "—")
+                              .arg(decolog.qsl.crxPendingInfo.date || "—").arg(decolog.qsl.crxPendingInfo.time || "—")
+                              .arg(decolog.qsl.crxPendingInfo.band || "—").arg(decolog.qsl.crxPendingInfo.logPath || "—")
+                    }
+                    Note {
+                        id: crxCheckpointIds
+                        visible: !!decolog.qsl.crxPendingInfo.pending
+                        text: qsTr("CRX log ID: %1 · CRX QSO ID: %2 · Local QSO ID: %3")
+                              .arg(Number(decolog.qsl.crxPendingInfo.remoteLogId || 0) > 0 ? decolog.qsl.crxPendingInfo.remoteLogId : "—")
+                              .arg(Number(decolog.qsl.crxPendingInfo.remoteQsoId || 0) > 0 ? decolog.qsl.crxPendingInfo.remoteQsoId : "—")
+                              .arg(decolog.qsl.crxPendingInfo.qsoId || "—")
+                    }
+                    GlassButton {
+                        id: crxCheckpointButton
+                        visible: !!decolog.qsl.crxPendingInfo.pending
+                        enabled: !decolog.qsl.busy && !!decolog.qsl.crxPendingInfo.nonce
+                        text: qsTr("Acknowledge reviewed CRX request…")
+                        onClicked: { crxCheckpointReview.nonce=decolog.qsl.crxPendingInfo.nonce; crxCheckpointReview.open() }
+                    }
+                    GlassButton {
+                        id: crxRecoveryButton
+                        visible: !!decolog.qsl.crxPendingInfo.pending
+                        enabled: !decolog.qsl.busy && !!decolog.qsl.crxPendingInfo.nonce
+                        text: qsTr("Original log unavailable: review CRX request…")
+                        onClicked: { crxCheckpointRecovery.nonce=decolog.qsl.crxPendingInfo.nonce; crxCheckpointRecovery.open() }
+                    }
+                    Note {
+                        visible: crxRecoveryHistory.visible
+                        text: qsTr("CRX recovery reviews (latest first; retained locally, up to 100)")
+                    }
+                    ScrollView {
+                        id: crxRecoveryHistory
+                        Layout.fillWidth: true; Layout.preferredHeight: 110
+                        visible: decolog.qsl.crxRecoveryHistory.length > 0
+                        clip: true
+                        TextArea {
+                            id: crxRecoveryHistoryText
+                            readOnly: true; selectByMouse: true; wrapMode: TextEdit.Wrap; color: Theme.textPrimary
+                            text: decolog.qsl.crxRecoveryHistory.map(r =>
+                                (r.reviewedAtUtc || "—") + " · " + (r.operation || "—") + " · " + (r.call || "—") +
+                                " · " + (r.logPath || "—") + " · CRX " + (r.remoteLogId || "—") + "/" + (r.remoteQsoId || "—")).join("\n")
+                        }
+                    }
                     RowLayout {
                         Layout.fillWidth: true
                         spacing: 12
@@ -2162,6 +2348,42 @@ DialogFrame {
                                    + "site (for example log.mysite.org) and an API key with read and write rights, made in "
                                    + "Wavelog under Account → API keys; then the station to write in. Sending, automatic "
                                    + "sending and the counters are in the QSL tab at the bottom.")
+                    }
+                    Note {
+                        id: hrdLogCheckpointNote
+                        visible: !!decolog.qsl.hrdLogPendingInfo.pending
+                        color: Theme.warningColor
+                        text: qsTr("HRDLog request awaiting review: %1 · %2 %3 UTC · %4 · local QSO %5 · log %6. Check HRDLog before retrying.")
+                              .arg(decolog.qsl.hrdLogPendingInfo.call || "—")
+                              .arg(decolog.qsl.hrdLogPendingInfo.date || "—")
+                              .arg(decolog.qsl.hrdLogPendingInfo.time || "—")
+                              .arg(decolog.qsl.hrdLogPendingInfo.band || "—")
+                              .arg(decolog.qsl.hrdLogPendingInfo.qsoId || "—")
+                              .arg(decolog.qsl.hrdLogPendingInfo.logPath || "—")
+                    }
+                    Note {
+                        id: wavelogCheckpointNote
+                        visible: !!decolog.qsl.wavelogPendingInfo.pending
+                        color: Theme.warningColor
+                        text: qsTr("Wavelog request awaiting review: %1 · %2 %3 UTC · %4 · local QSO %5 · log %6 · server %7 · station %8. Check the original Wavelog server before retrying.")
+                            .arg(decolog.qsl.wavelogPendingInfo.call || "—").arg(decolog.qsl.wavelogPendingInfo.date || "—")
+                            .arg(decolog.qsl.wavelogPendingInfo.time || "—").arg(decolog.qsl.wavelogPendingInfo.band || "—")
+                            .arg(decolog.qsl.wavelogPendingInfo.qsoId || "—").arg(decolog.qsl.wavelogPendingInfo.logPath || "—")
+                            .arg(decolog.qsl.wavelogPendingInfo.targetLabel || "—").arg(decolog.qsl.wavelogPendingInfo.stationId || "—")
+                    }
+                    GlassButton {
+                        id: wavelogCheckpointButton
+                        visible: !!decolog.qsl.wavelogPendingInfo.pending
+                        enabled: !decolog.qsl.busy && !!decolog.qsl.wavelogPendingInfo.nonce
+                        text: qsTr("Acknowledge reviewed Wavelog request…")
+                        onClicked: { wavelogCheckpointReview.nonce=decolog.qsl.wavelogPendingInfo.nonce; wavelogCheckpointReview.open() }
+                    }
+                    GlassButton {
+                        id: hrdLogCheckpointButton
+                        visible: !!decolog.qsl.hrdLogPendingInfo.pending
+                        enabled: !decolog.qsl.busy && !!decolog.qsl.hrdLogPendingInfo.nonce
+                        text: qsTr("Acknowledge reviewed HRDLog request…")
+                        onClicked: { hrdLogCheckpointReview.nonce=decolog.qsl.hrdLogPendingInfo.nonce; hrdLogCheckpointReview.open() }
                     }
                     CredentialsList {
                         Layout.fillWidth: true

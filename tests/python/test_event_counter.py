@@ -105,6 +105,17 @@ class EventCounterTests(unittest.TestCase):
             self.assertEqual(db.execute('SELECT cursor FROM counter_state').fetchone()[0],'1')
             self.assertEqual(db.execute("SELECT count FROM counter_counts WHERE kind='added'").fetchone()[0],1)
 
+    def test_invalid_event_time_does_not_advance_checkpoint(self):
+        counter.process_page(self.path,self.server.server_port,'test-token')
+        for timestamp in ('bad-time', '2026-01-01T12:00:00', '2026-02-30T12:00:00Z'):
+            self.server.page={'log':'log-1','events':[{'sequence':'2','qsoUuid':'q2','revision':1,'kind':'added','recordedAt':timestamp}], 'hasMore':False,'next':'2'}
+            with self.assertRaises(ValueError): counter.process_page(self.path,self.server.server_port,'test-token')
+            with closing(sqlite3.connect(self.path)) as db, db:
+                self.assertEqual(db.execute('SELECT cursor FROM counter_state').fetchone()[0],'1')
+                self.assertEqual(db.execute("SELECT count FROM counter_counts WHERE kind='added'").fetchone()[0],1)
+        self.server.page['events'][0]['recordedAt']='2026-01-01T12:00:00.123Z'
+        self.assertEqual(counter.process_page(self.path,self.server.server_port,'test-token')['cursor'],'2')
+
     def test_failure_before_cursor_commit_rolls_back_counts(self):
         counter.process_page(self.path,self.server.server_port,'test-token')
         with closing(sqlite3.connect(self.path)) as db, db:

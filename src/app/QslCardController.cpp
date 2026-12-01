@@ -144,8 +144,8 @@ CardBatchResult changeCardBatch(LogDatabase& db, QList<qint64> ids, const QStrin
         if (onlyUnsent) {
             const QString wasSent=card.sent.trimmed().toUpper(), wasReceived=card.rcvd.trimmed().toUpper();
             const QString previousVia=card.via.trimmed().toUpper();
-            if ((!wasSent.isEmpty() && wasSent!=QLatin1String("N") && wasSent!=QLatin1String("I")) ||
-                (!wasReceived.isEmpty() && wasReceived!=QLatin1String("N")) ||
+            if ((!wasSent.isEmpty() && wasSent!=QLatin1String("N") && wasSent!=QLatin1String("R")) ||
+                (!wasReceived.isEmpty() && wasReceived!=QLatin1String("N") && !(wasSent==QLatin1String("R") && wasReceived==QLatin1String("R"))) ||
                 (!previousVia.isEmpty() && previousVia!=via)) {
                 connection.rollback(); ++result.skipped; return result;
             }
@@ -257,6 +257,7 @@ QVariantList QslCardController::rows(const QString& state, int limit) const
         return rows;
     }
     ensureCacheIdentity();
+    if (m_cacheFileIdentity.isEmpty()) return {};
     const QString key = state + QLatin1Char(':') + QString::number(limit);
     const quint64 generation = m_cacheGeneration;
     if (m_rowsVersion.value(key) != generation && m_rowsPending.value(key) != generation) {
@@ -265,18 +266,23 @@ QVariantList QslCardController::rows(const QString& state, int limit) const
         emit self->cacheLoadingChanged();
         QPointer<QslCardController> weak(self);
         const QString path = m_cachePath;
+        const QString identity = m_cacheIdentity;
+        const QByteArray fileToken = m_cacheFileIdentity;
+        const quint64 openGeneration = m_cacheOpenGeneration;
         const auto latest = m_cacheLatest;
-        m_readPool.start([weak, path, state, limit, key, generation, latest] {
+        m_readPool.start([weak, path, identity, fileToken, openGeneration, state, limit, key, generation, latest] {
             if (latest->load() != generation) return;
             LogDatabase db;
             QVariantList rows;
-            const bool ok = db.open(path);
+            const bool ok = db.openReadOnly(path) && db.identity()==identity && db.openFileIdentity()==fileToken && db.fileIdentityMatchesOpen();
             if (ok) for (const QVariantMap& row : db.cardRows(state, limit)) rows << row;
             const QString error = ok ? QString() : db.lastError();
             if (!weak) return;
-            QMetaObject::invokeMethod(weak.data(), [weak, path, key, generation, ok, error, rows = std::move(rows)]() mutable {
+            QMetaObject::invokeMethod(weak.data(), [weak, path, identity, fileToken, openGeneration, key, generation, ok, error, rows = std::move(rows)]() mutable {
                 if (!weak || weak->m_cacheGeneration != generation || !weak->m_ctx.db
-                    || weak->m_ctx.db->path() != path) return;
+                    || weak->m_ctx.db->path() != path || weak->m_ctx.db->identity()!=identity ||
+                    weak->m_ctx.db->openGeneration()!=openGeneration || weak->m_ctx.db->openFileIdentity()!=fileToken ||
+                    !weak->m_ctx.db->fileIdentityMatchesOpen()) return;
                 weak->m_rowsPending.remove(key);
                 weak->m_rowsVersion.insert(key, generation);
                 if (ok) weak->m_cachedRows.insert(key, std::move(rows));
@@ -298,6 +304,7 @@ QVariantMap QslCardController::counts() const
     if (m_ctx.db->path().isEmpty() || m_ctx.db->path() == QLatin1String(":memory:"))
         return m_ctx.db->cardCounts();
     ensureCacheIdentity();
+    if (m_cacheFileIdentity.isEmpty()) return {};
     const quint64 generation = m_cacheGeneration;
     if (m_countsVersion != generation && m_countsPending != generation) {
         m_countsPending = generation;
@@ -305,17 +312,22 @@ QVariantMap QslCardController::counts() const
         emit self->cacheLoadingChanged();
         QPointer<QslCardController> weak(self);
         const QString path = m_cachePath;
+        const QString identity = m_cacheIdentity;
+        const QByteArray fileToken = m_cacheFileIdentity;
+        const quint64 openGeneration = m_cacheOpenGeneration;
         const auto latest = m_cacheLatest;
-        m_readPool.start([weak, path, generation, latest] {
+        m_readPool.start([weak, path, identity, fileToken, openGeneration, generation, latest] {
             if (latest->load() != generation) return;
             LogDatabase db;
-            const bool ok = db.open(path);
+            const bool ok = db.openReadOnly(path) && db.identity()==identity && db.openFileIdentity()==fileToken && db.fileIdentityMatchesOpen();
             const QVariantMap counts = ok ? db.cardCounts() : QVariantMap();
             const QString error = ok ? QString() : db.lastError();
             if (!weak) return;
-            QMetaObject::invokeMethod(weak.data(), [weak, path, generation, ok, error, counts] {
+            QMetaObject::invokeMethod(weak.data(), [weak, path, identity, fileToken, openGeneration, generation, ok, error, counts] {
                 if (!weak || weak->m_cacheGeneration != generation || !weak->m_ctx.db
-                    || weak->m_ctx.db->path() != path) return;
+                    || weak->m_ctx.db->path() != path || weak->m_ctx.db->identity()!=identity ||
+                    weak->m_ctx.db->openGeneration()!=openGeneration || weak->m_ctx.db->openFileIdentity()!=fileToken ||
+                    !weak->m_ctx.db->fileIdentityMatchesOpen()) return;
                 weak->m_countsPending = 0;
                 weak->m_countsVersion = generation;
                 if (ok) weak->m_cachedCounts = counts;
@@ -333,8 +345,12 @@ QVariantMap QslCardController::counts() const
 void QslCardController::ensureCacheIdentity() const
 {
     const QString path = m_ctx.db ? m_ctx.db->path() : QString();
-    if (path == m_cachePath) return;
+    const QString identity=m_ctx.db ? m_ctx.db->identity() : QString();
+    const QByteArray fileToken=m_ctx.db && m_ctx.db->fileIdentityMatchesOpen() ? m_ctx.db->openFileIdentity() : QByteArray();
+    const quint64 openGeneration=m_ctx.db ? m_ctx.db->openGeneration() : 0;
+    if (path == m_cachePath && identity==m_cacheIdentity && fileToken==m_cacheFileIdentity && openGeneration==m_cacheOpenGeneration) return;
     m_cachePath = path;
+    m_cacheIdentity=identity; m_cacheFileIdentity=fileToken; m_cacheOpenGeneration=openGeneration;
     ++m_cacheGeneration;
     m_cacheLatest->store(m_cacheGeneration);
     m_cachedRows.clear(); m_rowsVersion.clear(); m_rowsPending.clear();

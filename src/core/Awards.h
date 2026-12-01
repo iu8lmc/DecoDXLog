@@ -25,6 +25,13 @@ class LogDatabase;
 
 namespace awards {
 
+bool openStatsDatabase(LogDatabase& db, const QString& path);
+
+// ADIF CreditList, preserving an unspecified medium as the empty string.
+// Structurally malformed lists are rejected; credit names are not validated
+// against a particular edition of the ADIF enumeration.
+std::optional<QHash<QString,QSet<QString>>> parseGrantedCredits(const QString& raw);
+
 struct AwardClaim {
     enum class State { Draft, Submitted, Verified, Credited, Rejected };
 
@@ -176,6 +183,25 @@ struct AwardFilter {
     // Le conferme scelte dall'operatore per un diploma ("dxcc" → lotw, card):
     // vincono sulle regole del diploma e sulle scelte generali.
     QHash<QString, QStringList> credits;
+    bool canReuseForGlobal() const {
+        return band.isEmpty() && modeGroup.isEmpty() && stationProfileId == 0 && awardAccountUuid.isEmpty() && tag.isEmpty();
+    }
+    bool hasSameGlobalSettings(const AwardFilter& other) const {
+        return confirmLotw == other.confirmLotw && confirmCard == other.confirmCard
+            && confirmEqsl == other.confirmEqsl && count60m == other.count60m && credits == other.credits;
+    }
+};
+
+struct AwardStatsOrigin {
+    QString path;
+    QString identity;
+    QByteArray fileIdentity;
+    quint64 openGeneration{0};
+    quint64 logVersion{0};
+    bool matches(const AwardStatsOrigin& other) const {
+        return path == other.path && identity == other.identity && fileIdentity == other.fileIdentity
+            && openGeneration == other.openGeneration && logVersion == other.logVersion;
+    }
 };
 
 namespace awards {
@@ -201,13 +227,14 @@ struct AwardItem {
     QString name;               // nome leggibile, se c'e'
     QSet<QString> bandsWorked;
     QSet<QString> bandsConfirmed;
+    bool confirmedInScope{false};
     int qsoCount{0};
     QDateTime first;
     QDateTime last;
     qint64 firstQsoId{0};
     QString firstCall;
     bool countsForAward{true}; // visibile nel dettaglio, eventualmente fuori dal conteggio ufficiale
-    bool confirmed() const { return !bandsConfirmed.isEmpty(); }
+    bool confirmed() const { return confirmedInScope; }
 };
 
 struct AwardResult {
@@ -260,7 +287,7 @@ public:
     static QStringList awardIds();
     // Tutti gli award in una passata sul log.
     QList<AwardResult> compute(const LogDatabase& db, const AwardFilter& filter,
-                               AwardContributions* contributions = nullptr) const;
+                               AwardContributions* contributions = nullptr, QString* error = nullptr) const;
 
 private:
     DxccName m_dxccName;

@@ -33,6 +33,7 @@ public:
     QString lastError() const { return m_lastError; }
     // Dove mandare invece del broadcast (per i test: 127.0.0.1).
     void setTarget(const QHostAddress& address) { m_target = address; }
+    void setTargetPortForTests(quint16 port) { m_targetPortForTests = port; }
 
     // Manda un messaggio di tipo `type` con i campi di `body`.
     void send(const QString& type, const QJsonObject& body);
@@ -50,6 +51,7 @@ private:
 
     QUdpSocket* m_socket{nullptr};
     quint16 m_port{12060};
+    quint16 m_targetPortForTests{0};
     QString m_group;
     QString m_id;
     QString m_lastError;

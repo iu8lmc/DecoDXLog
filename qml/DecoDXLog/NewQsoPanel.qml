@@ -3,6 +3,8 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
+import QtQuick.Window
+import QtCore
 import Decodium.UI
 
 GlassPanel {
@@ -11,8 +13,38 @@ GlassPanel {
     signal expandRequested()
 
     readonly property var last: decolog.incoming.length > 0 ? decolog.incoming[0] : null
+    property var balloonIncoming: null
+    readonly property alias incomingBalloonItem: incomingCard
+    readonly property alias incomingBalloonWindow: incomingWindow
+    readonly property alias incomingBalloonPosition: incomingPosition
+    Settings {
+        id: incomingPosition
+        category: "incomingBalloon"
+        property real xFraction: -1
+        property real yFraction: -1
+        property int screenX: 0
+        property int screenY: 0
+        property bool hasScreenPosition: false
+    }
+    Timer { id: incomingBalloonTimer; interval: 4800; repeat: false; onTriggered: root.balloonIncoming = null }
+    Connections {
+        target: decolog
+        function onIncomingChanged() {
+            const item = decolog.incoming.length > 0 ? decolog.incoming[0] : null
+            if (!item) return
+            root.balloonIncoming = Object.assign({}, item)
+            incomingBalloonTimer.restart()
+        }
+    }
     readonly property var visibleFields: decolog.newQsoVisibleFields
-    readonly property var customFields: decolog.newQsoCustomFields
+    readonly property var liveCustomFields: decolog.newQsoCustomFields
+    property var customFields: []
+    property bool customRefreshPending: false
+    readonly property bool customDefinitionsChanged: JSON.stringify(customFields) !== JSON.stringify(liveCustomFields)
+    onLiveCustomFieldsChanged: {
+        if (!root.manualEntryStarted && !callField.text.trim().length && Object.keys(root.customAdifValues()).length === 0)
+            root.customFields=JSON.parse(JSON.stringify(root.liveCustomFields))
+    }
     property var experimentalSelection: ({})
     property var forcedDxcc: ({})
     property string forcedDxccCall: ""
@@ -74,6 +106,31 @@ GlassPanel {
                 item.fieldValue = ""
         }
     }
+    function refreshCustomDefinitions() {
+        if (root.customRefreshPending) return false
+        const values=({})
+        for (let i=0; i<customFieldRepeater.count; ++i) {
+            const item=customFieldRepeater.itemAt(i)
+            if (item && item.fieldValue.length) values[item.adifName]=item.fieldValue
+        }
+        const next=JSON.parse(JSON.stringify(root.liveCustomFields))
+        for (const name of Object.keys(values)) {
+            const field=next.find(x => String(x.name) === name)
+            if (!field || field.formula) {
+                formError.text=qsTr("Cannot refresh while %1 contains a value and is removed or calculated. Copy or clear that value first.").arg(name)
+                return false
+            }
+        }
+        root.customRefreshPending=true; root.customFields=next
+        Qt.callLater(function() {
+            for (let i=0; i<customFieldRepeater.count; ++i) {
+                const item=customFieldRepeater.itemAt(i)
+                if (item && values[item.adifName] !== undefined) item.fieldValue=values[item.adifName]
+            }
+            root.customRefreshPending=false; formError.text=""
+        })
+        return true
+    }
     // Entry point shared by the header button and the isolated UI smoke test.
     function loadNextQueuedCall() {
         if (callField.text.trim().length) {
@@ -100,6 +157,39 @@ GlassPanel {
     }
     function showFieldSettings() { fieldsDialog.open() }
     function probeTypedSetup() { fieldsDialog.open(); fieldsDialog.probeTyped() }
+    function probeStaleFieldsSetup(name) { fieldsDialog.open(); fieldsDialog.probeStaleDefinitions(name) }
+    function probeRepairFieldsSetup() { fieldsDialog.open(); fieldsDialog.probeRepairDefinitions() }
+    function probeRecoveryFieldsSetup() { fieldsDialog.open(); fieldsDialog.probeRecoveryArchive() }
+    function probeCompactCustomRefresh() {
+        const input=customFieldRepeater.itemAt(0), note=customFieldRepeater.itemAt(1)
+        if (!input || !note) { console.warn("PROBE compact custom fields missing"); return }
+        callField.text="K1TYP"; freqField.text="14.050"; modeBox.editText="CW"
+        input.fieldValue="12"; note.fieldValue="portable"
+        const revised=JSON.parse(JSON.stringify(root.customFields)); revised[0].label="Updated power"
+        const updateError=decolog.saveNewQsoPanelSettings(decolog.newQsoVisibleFields,revised)
+        root.submit(); const stale=formError.text
+        const refreshed=root.refreshCustomDefinitions()
+        Qt.callLater(function() {
+            const preserved=root.customAdifValues(); root.submit()
+            console.warn("PROBE compact custom " + JSON.stringify({updateError:updateError, stale:stale,
+                refreshed:refreshed, preserved:preserved, saved:formError.text}))
+        })
+    }
+    property bool probeExternalCustomRetry: false
+    function probeExternalCustomChange(retry) {
+        probeExternalCustomRetry=!!retry
+        const input = customFieldRepeater.itemAt(0)
+        if (!input) { console.warn("PROBE external custom missing"); return }
+        callField.text = "K1TYP"; freqField.text = "14.050"; modeBox.editText = "CW"
+        input.fieldValue = "12"
+        console.warn("PROBE external custom ready")
+        externalCustomSubmit.start()
+    }
+    Timer {
+        id: externalCustomSubmit; interval: 2500
+        onTriggered: { root.submit(); console.warn("PROBE external custom result " + formError.text); if (root.probeExternalCustomRetry) externalCustomRetry.start() }
+    }
+    Timer { id:externalCustomRetry; interval:3000; onTriggered: { const before={call:callField.text, fields:root.customAdifValues()}; root.submit(); console.warn("PROBE external custom retry " + JSON.stringify({before:before,error:formError.text})) } }
 
     title: qsTr("New QSO")
     dotColor: Theme.accentColor
@@ -150,6 +240,7 @@ GlassPanel {
     // Per le schermate di prova: apre la tendina dei modi.
     function showModes() { modeBox.popup.open() }
     function probeSpotSnapshot() { return {call:callField.text, mode:modeBox.editText, freq:freqField.text} }
+    function probeSharedSerialWarning() { return { visible: sharedSerialWarning.visible, text: sharedSerialWarning.text, width: sharedSerialWarning.width, height: sharedSerialWarning.height, implicitHeight: sharedSerialWarning.implicitHeight } }
     // Per le prove: i rapporti che il modulo mette passando da un modo all'altro.
     function probeReports(modes) {
         const out = []
@@ -280,9 +371,12 @@ GlassPanel {
         satNameField.text = ""
         satModeField.text = ""
         srxField.text = ""
+        rttyExchangeField.text = ""
+        rttyTxBox.currentIndex = 0
         sentField.text = root.defaultReport(modeBox.editText || modeBox.currentText)
         rcvdField.text = root.defaultReport(modeBox.editText || modeBox.currentText)
         root.clearCustomFields()
+        root.customFields = JSON.parse(JSON.stringify(root.liveCustomFields))
         formError.text = ""
         resetTime()
         callField.forceActiveFocus()
@@ -309,6 +403,7 @@ GlassPanel {
     }
 
     function submit() {
+        if (root.customRefreshPending) return
         const error = decolog.logManualQso({
             call: callField.text, date: dateField.text, time: timeField.text,
             freq: freqField.text, band: bandBox.currentIndex > 0 ? bandBox.currentText : "",
@@ -319,7 +414,9 @@ GlassPanel {
             country: root.forcedDxcc.name || "", dxcc: root.forcedDxcc.dxcc || "", cont: root.forcedDxcc.continent || "",
             force_dxcc: !!root.forcedDxcc.name, cqz: root.forcedDxcc.name ? forcedCqZone.text : "", ituz: root.forcedDxcc.name ? forcedItuZone.text : "",
             prop_mode: propModeBox.editText, sat_name: satNameField.text, sat_mode: satModeField.text,
-            srx: srxField.text, custom_fields: root.customAdifValues(), experimental_serial: useExperimentalSerial.checked,
+            srx: String(decolog.activation.state.contestId || "").toUpperCase() === "CQ-WW-RTTY" && decolog.activation.state.active ? "" : srxField.text, rtty_received_exchange: rttyExchangeField.text,
+            rtty_transmitter: rttyTxBox.currentIndex === 1 ? "0" : rttyTxBox.currentIndex === 2 ? "1" : "",
+            custom_fields: root.customAdifValues(), custom_definitions_snapshot: root.customFields, experimental_serial: useExperimentalSerial.checked,
             experimental_serial_grant: root.experimentalSelection
         })
         formError.text = error
@@ -339,6 +436,26 @@ GlassPanel {
         submit()
         return formError.text
     }
+    function probeRttyContestEntry(assigned, exportPath) {
+        callField.text="K1RRT"; freqField.text="14.080"; modeBox.editText="RTTY"
+        const shown=rttyExchangeField.visible && rttyTxBox.visible
+        rttyExchangeField.text="05 MA"; rttyTxBox.currentIndex=assigned === false ? 0 : 2; submit()
+        console.warn("PROBE rtty entry visible=" + shown + " error=" + formError.text)
+        if (exportPath) {
+            const result=decolog.activation.exportCabrillo("file://" + exportPath, {callsign:"9H1SR", location:"DX", rttySentExchange:"15 DX", categoryOperator:"MULTI-OP", categoryTransmitter:"TWO", automaticScore:true})
+            console.warn("PROBE rtty end-to-end exported=" + (result.length === 0) + " error=" + result)
+        }
+    }
+    function probeWpxTransmitter(assigned, exportPath) {
+        callField.text="K1WPX"; freqField.text="14.025"; modeBox.editText="CW"; srxField.text="123"
+        const shown=rttyTxBox.visible, other=rttyExchangeField.visible
+        rttyTxBox.currentIndex=assigned ? 2 : 0; submit()
+        console.warn("PROBE wpx entry transmitter=" + shown + " location=" + other + " error=" + formError.text)
+        if (exportPath) {
+            const result=decolog.activation.exportCabrillo("file://" + exportPath, {callsign:"9H1SR", operators:"9H1SR", categoryOperator:"MULTI-OP", categoryTransmitter:"TWO", automaticScore:true})
+            console.warn("PROBE wpx end-to-end exported=" + (result.length === 0) + " error=" + result)
+        }
+    }
 
     function probeExperimentalSerialSubmit() {
         callField.text = "K1PROBE"
@@ -352,8 +469,15 @@ GlassPanel {
         submit()
         return { shown: shown, available: available, checkedAfter: useExperimentalSerial.checked, error: formError.text }
     }
+    function probeBandGrantLabel() {
+        useExperimentalSerial.checked=true
+        const result={visible:useExperimentalSerial.visible,text:useExperimentalSerial.text,selectedBand:root.experimentalSelection.band || ""}
+        useExperimentalSerial.checked=false
+        return result
+    }
 
     Component.onCompleted: {
+        root.customFields=JSON.parse(JSON.stringify(root.liveCustomFields))
         resetTime()
         txPwrField.text = root.defaultTxPower()
     }
@@ -411,6 +535,155 @@ GlassPanel {
         }
     }
 
+    // Finestra autonoma, così la notifica può raggiungere anche altri monitor.
+    Window {
+        id: incomingWindow
+        width: 340
+        height: incomingCard.implicitHeight + 12
+        flags: Qt.Tool | Qt.FramelessWindowHint | Qt.WindowDoesNotAcceptFocus
+        transientParent: root.Window.window
+        color: "transparent"
+        visible: root.balloonIncoming !== null
+        function restorePosition() {
+            const main = root.Window.window
+            const fallbackX = main ? Math.round(main.x + (main.width - width) / 2) : 0
+            const fallbackY = main ? Math.round(main.y + (main.height - height) / 2) : 0
+            const pos = decolog.visibleNotificationPosition(incomingPosition.hasScreenPosition ? incomingPosition.screenX : fallbackX,
+                incomingPosition.hasScreenPosition ? incomingPosition.screenY : fallbackY, width, height, fallbackX, fallbackY)
+            x = pos.x; y = pos.y
+        }
+        onVisibleChanged: if (visible) restorePosition()
+    Rectangle {
+        id: incomingCard
+        objectName: "incomingBalloon"
+        width: incomingWindow.width
+        height: implicitHeight
+        implicitHeight: incomingColumn.implicitHeight + 16
+        radius: 12
+        readonly property color tone: !root.balloonIncoming ? Theme.accentColor
+                                     : root.balloonIncoming.status === "logged" ? Theme.accentColor
+                                     : root.balloonIncoming.status === "duplicate" ? Theme.warningColor : Theme.errorColor
+        readonly property color balloonBackground: Theme.panelColor
+        color: Qt.rgba(balloonBackground.r, balloonBackground.g, balloonBackground.b, 0.88)
+        border.width: 1
+        border.color: tone
+
+        // La piccola punta distingue la notifica da una scheda del pannello.
+        Canvas {
+            id: balloonTail
+            width: 22; height: 12
+            anchors.top: parent.bottom
+            anchors.right: parent.right
+            anchors.rightMargin: 24
+            onPaint: {
+                const ctx = getContext("2d")
+                ctx.reset()
+                ctx.beginPath()
+                ctx.moveTo(0, 0)
+                ctx.lineTo(12, 10)
+                ctx.lineTo(20, 0)
+                ctx.closePath()
+                ctx.fillStyle = incomingCard.color
+                ctx.fill()
+                ctx.beginPath()
+                ctx.moveTo(0, 0)
+                ctx.lineTo(12, 10)
+                ctx.lineTo(20, 0)
+                ctx.strokeStyle = incomingCard.tone
+                ctx.lineWidth = 1
+                ctx.stroke()
+            }
+            Connections { target: incomingCard; function onToneChanged() { balloonTail.requestPaint() } }
+        }
+
+        ColumnLayout {
+            id: incomingColumn
+            anchors.fill: parent
+            anchors.margins: 8
+            anchors.leftMargin: 10
+            spacing: 4
+            RowLayout {
+                spacing: 8
+                Led { color: incomingCard.tone; glow: true }
+                Text {
+                    text: root.balloonIncoming ? qsTr("INCOMING · %1").arg(root.balloonIncoming.message) : ""
+                    color: incomingCard.tone
+                    font.family: Theme.monoFamily
+                    font.pixelSize: 11
+                    font.bold: true
+                }
+            }
+            Text {
+                text: root.balloonIncoming ? root.balloonIncoming.call + "  <font color=\"" + Theme.textSecondary + "\" size=\"2\">"
+                                  + root.balloonIncoming.grid + "</font>" : ""
+                textFormat: Text.StyledText
+                color: Theme.textPrimary
+                font.family: Theme.monoFamily
+                font.pixelSize: 16
+                font.bold: true
+            }
+            QslServiceHints {
+                callsign: root.balloonIncoming ? root.balloonIncoming.call : ""
+                info: decolog.callInfo || ({})
+                cluster: decolog.cluster
+            qrzState: decolog.qrzProfileState || ""
+            qrzCall: decolog.qrzProfileCall || ""
+            hamqthState: decolog.hamqthProfileState || ""
+            hamqthCall: decolog.hamqthProfileCall || ""
+            }
+            Text {
+                Layout.fillWidth: true
+                elide: Text.ElideRight
+                text: {
+                    if (!root.balloonIncoming)
+                        return ""
+                    const state = root.balloonIncoming.status === "logged" ? qsTr("saved ✓")
+                                : root.balloonIncoming.status === "duplicate" ? qsTr("duplicate") : qsTr("not saved")
+                    return [root.balloonIncoming.freq, root.balloonIncoming.mode].filter(s => s).join(" ")
+                           + " · " + root.balloonIncoming.rstSent + " / " + root.balloonIncoming.rstRcvd
+                           + " · " + root.balloonIncoming.time + "Z · " + state
+                }
+                color: Theme.textSecondary
+                font.family: Theme.monoFamily
+                font.pixelSize: 11
+            }
+        }
+        MouseArea {
+            anchors.fill: parent
+            cursorShape: Qt.OpenHandCursor
+            property point pressGlobal
+            property point originalPosition
+            property bool moved: false
+            onPressed: function(mouse) {
+                pressGlobal = mapToGlobal(mouse.x, mouse.y)
+                originalPosition = Qt.point(incomingWindow.x, incomingWindow.y)
+                moved = false
+            }
+            onPositionChanged: function(mouse) {
+                if (!pressed) return
+                const point = mapToGlobal(mouse.x, mouse.y)
+                const dx = point.x - pressGlobal.x
+                const dy = point.y - pressGlobal.y
+                if (Math.abs(dx) + Math.abs(dy) < 5 && !moved) return
+                moved = true
+                incomingWindow.x = originalPosition.x + dx
+                incomingWindow.y = originalPosition.y + dy
+                incomingPosition.screenX = incomingWindow.x
+                incomingPosition.screenY = incomingWindow.y
+                incomingPosition.hasScreenPosition = true
+            }
+            onReleased: if (moved) {
+                incomingPosition.screenX = incomingWindow.x
+                incomingPosition.screenY = incomingWindow.y
+                incomingPosition.hasScreenPosition = true
+                incomingPosition.sync()
+            }
+            onClicked: if (!moved && root.balloonIncoming) decolog.lookupCall = root.balloonIncoming.call
+        }
+    }
+    }
+
+
     ScrollView {
         anchors.fill: parent
         contentWidth: availableWidth
@@ -420,80 +693,6 @@ GlassPanel {
         ColumnLayout {
             width: parent.width
             spacing: 0
-
-            // L'ultimo QSO ricevuto via UDP: si vede subito se e' stato salvato.
-            Rectangle {
-                id: incomingCard
-                visible: root.last !== null
-                Layout.fillWidth: true
-                Layout.margins: 8
-                Layout.bottomMargin: 0
-                implicitHeight: incomingColumn.implicitHeight + 16
-                radius: 5
-                readonly property color tone: !root.last ? Theme.accentColor
-                                             : root.last.status === "logged" ? Theme.accentColor
-                                             : root.last.status === "duplicate" ? Theme.warningColor : Theme.errorColor
-                color: root.last && root.last.status === "logged" ? Theme.rowMatchBg : Theme.glassOverlay
-                border.width: 1
-                border.color: tone
-
-                ColumnLayout {
-                    id: incomingColumn
-                    anchors.fill: parent
-                    anchors.margins: 8
-                    anchors.leftMargin: 10
-                    spacing: 4
-                    RowLayout {
-                        spacing: 8
-                        Led { color: incomingCard.tone; glow: true }
-                        Text {
-                            text: root.last ? qsTr("INCOMING · %1").arg(root.last.message) : ""
-                            color: incomingCard.tone
-                            font.family: Theme.monoFamily
-                            font.pixelSize: 11
-                            font.bold: true
-                        }
-                    }
-                    Text {
-                        text: root.last ? root.last.call + "  <font color=\"" + Theme.textSecondary + "\" size=\"2\">"
-                                          + root.last.grid + "</font>" : ""
-                        textFormat: Text.StyledText
-                        color: Theme.textPrimary
-                        font.family: Theme.monoFamily
-                        font.pixelSize: 16
-                        font.bold: true
-                    }
-                    QslServiceHints {
-                        callsign: root.last ? root.last.call : ""
-                        info: decolog.callInfo || ({})
-                        cluster: decolog.cluster
-                    qrzState: decolog.qrzProfileState || ""
-                    qrzCall: decolog.qrzProfileCall || ""
-                    hamqthState: decolog.hamqthProfileState || ""
-                    hamqthCall: decolog.hamqthProfileCall || ""
-                    }
-                    Text {
-                        Layout.fillWidth: true
-                        elide: Text.ElideRight
-                        text: {
-                            if (!root.last)
-                                return ""
-                            const state = root.last.status === "logged" ? qsTr("saved ✓")
-                                        : root.last.status === "duplicate" ? qsTr("duplicate") : qsTr("not saved")
-                            return [root.last.freq, root.last.mode].filter(s => s).join(" ")
-                                   + " · " + root.last.rstSent + " / " + root.last.rstRcvd
-                                   + " · " + root.last.time + "Z · " + state
-                        }
-                        color: Theme.textSecondary
-                        font.family: Theme.monoFamily
-                        font.pixelSize: 11
-                    }
-                }
-                MouseArea {
-                    anchors.fill: parent
-                    onClicked: decolog.lookupCall = root.last.call
-                }
-            }
 
             ColumnLayout {
                 Layout.fillWidth: true
@@ -777,9 +976,10 @@ GlassPanel {
                     }
                 }
                 Text {
+                    id: sharedSerialWarning
                     Layout.fillWidth: true
                     visible: decolog.activation.state.serialEnabled === true && decolog.activation.state.sharedSerial === true
-                    text: qsTr("Shared serial is assigned on save and is not guaranteed unique across stations. Check the saved QSO before transmitting.")
+                    text: qsTr("Shared serial is assigned on save. Without a received grant, a local number may be used and may duplicate another station's number. Check the saved QSO before transmitting.")
                     color: Theme.warningColor
                     wrapMode: Text.WordWrap
                     font.pixelSize: 11
@@ -792,7 +992,7 @@ GlassPanel {
                     property var shownGrant: checked ? root.experimentalSelection : root.experimentalGrant
                     onCheckedChanged: root.experimentalSelection = checked ? Object.assign({}, root.experimentalGrant) : ({})
                     text: shownGrant.serial
-                          ? qsTr("Use experimental serial %1 (scope %2, authority %3) for this QSO").arg(shownGrant.serial).arg(shownGrant.scope).arg(shownGrant.authority)
+                          ? (shownGrant.bandEvent ? qsTr("Use experimental serial %1 · band %2 · event %3 · authority %4").arg(shownGrant.serial).arg(shownGrant.band).arg(shownGrant.bandEvent).arg(shownGrant.authority) : qsTr("Use experimental serial %1 (scope %2, authority %3) for this QSO").arg(shownGrant.serial).arg(shownGrant.scope).arg(shownGrant.authority))
                           : qsTr("Use experimental serial: no grant available")
                     contentItem: Text { text: useExperimentalSerial.text; color: Theme.warningColor; wrapMode: Text.WordWrap; leftPadding: useExperimentalSerial.indicator.width + 6 }
                 }
@@ -808,7 +1008,7 @@ GlassPanel {
                     LabeledField {
                         // Durante un contest il numero che arriva e' il campo piu'
                         // battuto: sta prima del commento.
-                        visible: decolog.activation.state.serialEnabled === true
+                        visible: decolog.activation.state.serialEnabled === true && String(decolog.activation.state.contestId || "").toUpperCase() !== "CQ-WW-RTTY"
                         label: qsTr("Nr rcvd")
                         EntryTextField {
                             id: srxField
@@ -841,6 +1041,20 @@ GlassPanel {
                             Keys.onReturnPressed: (event) => root.submitOnEnter(event)
                             Keys.onEnterPressed: (event) => root.submitOnEnter(event)
                         }
+                    }
+                }
+                RowLayout {
+                    Layout.fillWidth: true
+                    visible: !!decolog.activation.state.active && ["CQ-WW-RTTY", "CQ-WPX-CW", "CQ-WPX-SSB", "CQ-WPX-RTTY"].includes(String(decolog.activation.state.contestId || "").toUpperCase())
+                    LabeledField {
+                        label: qsTr("Received zone and location")
+                        visible: String(decolog.activation.state.contestId || "").toUpperCase() === "CQ-WW-RTTY"
+                        Layout.fillWidth: true
+                        EntryTextField { id: rttyExchangeField; objectName: "rttyReceivedExchange"; Layout.fillWidth: true; placeholderText: "05 MA"; Keys.onReturnPressed: (event) => root.submitOnEnter(event) }
+                    }
+                    LabeledField {
+                        label: qsTr("Contest transmitter")
+                        StyledComboBox { id: rttyTxBox; objectName: "rttyEntryTransmitter"; Layout.preferredWidth: 140; model: [qsTr("Not assigned"), "0", "1"] }
                     }
                 }
                 GridLayout {
@@ -886,6 +1100,14 @@ GlassPanel {
                             }
                         }
                     }
+                }
+                RowLayout {
+                    Layout.fillWidth: true
+                    spacing: 8
+                    visible: root.customDefinitionsChanged
+                    Text { Layout.fillWidth: true; wrapMode: Text.Wrap; color: Theme.warningColor
+                        text: qsTr("Custom field settings changed. Refresh the fields and review their values before saving.") }
+                    GlassButton { text: qsTr("Refresh fields"); enabled: !root.customRefreshPending; onClicked: root.refreshCustomDefinitions() }
                 }
                 RowLayout {
                     Layout.fillWidth: true

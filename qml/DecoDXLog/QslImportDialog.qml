@@ -32,11 +32,46 @@ DialogFrame {
                                          || String(r.country || "").toUpperCase().indexOf(f) >= 0))
     }
     property var selected: null
+    property string candidateError: ""
+    onSelectedChanged: candidateError = ""
+    function openCandidate(row, id) {
+        root.candidateError = ""
+        if (!row || row.kind !== "ambiguous" || !(row.candidateIds || []).some(x => Number(x) === Number(id))) return false
+        const detail = decolog.qsoDetail(Number(id))
+        const fields = detail.fields || ({})
+        const identities = row.candidateIdentities
+        const expected = identities ? identities[String(id)] : null
+        if (!detail.id || detail.deleted || String(fields.CALL || "").toUpperCase() !== String(row.call || "").toUpperCase()
+                || (row.band && String(fields.BAND || "").toLowerCase() !== String(row.band).toLowerCase())
+                || (identities && (!expected || !expected.uuid || detail.uuid !== expected.uuid || Number(detail.revision) !== Number(expected.revision)))) {
+            root.candidateError = qsTr("This candidate has changed or is no longer available. Run the download again.")
+            return false
+        }
+        root.openQsoRequested(Number(id))
+        return true
+    }
     function probeAmbiguous() {
         root.kindFilter = "ambiguous"
         console.warn("PROBE qsl import ambiguous count=" + root.shown.length + " label=" + root.kindLabel("ambiguous") + " text=" + root.asText())
         root.kindFilter = "errors"
         console.warn("PROBE qsl import errors count=" + root.shown.length + " label=" + root.kindLabel("database_error") + " text=" + root.asText())
+        root.kindFilter = "notfound"
+        console.warn("PROBE qsl import notfound count=" + root.shown.length + " text=" + root.asText())
+        const row = root.rows.filter(r => r.kind === "ambiguous")[0]
+        console.warn("PROBE qsl candidate valid=" + root.openCandidate(row, 1) + " stale=" + root.openCandidate(row, 2) + " error=" + root.candidateError)
+        const detail = decolog.qsoDetail(1)
+        const current = Object.assign({}, row, {candidateIdentities: {"1": {uuid: detail.uuid, revision: detail.revision}}})
+        const changed = Object.assign({}, row, {candidateIdentities: {"1": {uuid: detail.uuid, revision: Number(detail.revision) + 1}}})
+        const replaced = Object.assign({}, row, {candidateIdentities: {"1": {uuid: "replacement", revision: detail.revision}}})
+        console.warn("PROBE qsl identity current=" + root.openCandidate(current, 1) + " edited=" + root.openCandidate(changed, 1) + " replaced=" + root.openCandidate(replaced, 1))
+        const deleted = Object.assign({}, row, {candidateIds: [3]})
+        console.warn("PROBE qsl deleted accepted=" + root.openCandidate(deleted, 3))
+        const legacyNoBand = Object.assign({}, row, {band: ""})
+        console.warn("PROBE qsl legacy no band accepted=" + root.openCandidate(legacyNoBand, 1))
+        root.selected = row
+        candidateChoice.currentIndex = 0
+        console.warn("PROBE qsl candidate control visible=" + candidateAction.visible + " enabled=" + candidateAction.enabled + " value=" + candidateChoice.currentValue)
+        candidateAction.clicked()
     }
 
     // La cartolina della riga scelta.
@@ -318,6 +353,28 @@ DialogFrame {
                         Layout.fillWidth: true; wrapMode: Text.Wrap; color: Theme.warningColor
                         visible: !!root.candidateText(root.selected)
                         text: root.candidateText(root.selected) + "\n" + qsTr("Candidates are from the saved download summary; recheck the current log before acting.")
+                    }
+                    RowLayout {
+                        visible: !!root.candidateText(root.selected)
+                        Layout.fillWidth: true
+                        ComboBox {
+                            id: candidateChoice
+                            Layout.fillWidth: true
+                            model: root.selected && root.selected.kind === "ambiguous" ? (root.selected.candidateIds || []) : []
+                        }
+                        Button {
+                            id: candidateAction
+                            text: qsTr("Open QSO")
+                            enabled: candidateChoice.currentIndex >= 0
+                            onClicked: root.openCandidate(root.selected, candidateChoice.currentValue)
+                        }
+                    }
+                    Text {
+                        Layout.fillWidth: true
+                        visible: root.candidateError.length > 0
+                        text: root.candidateError
+                        wrapMode: Text.Wrap
+                        color: Theme.errorColor
                     }
                     Item {
                         Layout.fillWidth: true

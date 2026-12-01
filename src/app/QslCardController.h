@@ -172,6 +172,9 @@ private:
     QThreadPool m_exportPool;
     mutable QThreadPool m_readPool;
     mutable QString m_cachePath;
+    mutable QString m_cacheIdentity;
+    mutable QByteArray m_cacheFileIdentity;
+    mutable quint64 m_cacheOpenGeneration{0};
     mutable quint64 m_cacheGeneration{1};
     mutable std::shared_ptr<std::atomic<quint64>> m_cacheLatest{std::make_shared<std::atomic<quint64>>(1)};
     mutable QHash<QString, QVariantList> m_cachedRows;

@@ -73,6 +73,11 @@ public:
         std::function<QVariantMap()> here;
         // Da quando valgono i QSO della gara in corso (invalido = nessuna gara).
         std::function<QDateTime()> sessionStart;
+        std::function<int()> nextContestSerial;
+        std::function<QString()> sharedSerialSession;
+        std::function<QString()> durableSerialSession;
+        std::function<QString()> durableSerialContestId;
+        std::function<void()> serialRecoveryReadForTests;
     };
 
     explicit NetController(Context context, QObject* parent = nullptr);
@@ -107,12 +112,20 @@ public:
     // altri ne chiedono uno in anticipo, cosi' al momento del QSO ce l'hanno
     // gia'. Senza rete: il piu' alto visto piu' uno.
     void setSerialSharing(bool on);
+    bool serialRecoveryReady() const { return m_serialRecoveryReady; }
+    bool serialReservationBusy() const { return m_serialReservationBusy; }
     int takeSerial(int localNext);
     bool isSerialServer() const;
     QString id() const { return m_id; }
     Q_INVOKABLE QString configureDurableSerialAuthority(const QString& scope, const QString& authority);
+    Q_INVOKABLE QString configureDurableBandSerialAuthority(const QString& eventId, const QString& band, const QString& authority);
     Q_INVOKABLE QString requestDurableSerial(int minimum);
     Q_INVOKABLE QVariantMap durableSerialGrantForQso() const;
+    Q_INVOKABLE QVariantMap legacySerialReview() const;
+    Q_INVOKABLE QVariantMap bandSerialEventReview(int offset = 0, const QString& expectedEvent = {}, const QString& expectedSession = {}) const;
+    Q_INVOKABLE QString retireReviewedBandRequest(const QVariantMap& request, const QString& session, const QString& event);
+    Q_INVOKABLE QString bindReviewedLegacySerial(const QVariantMap& review);
+    QVariantMap durableSerialGrantForQsoChecked(QString* error) const;
     void durableSerialQsoSaved();
     QString durableSerialStatus() const { return m_durableStatus; }
     Q_INVOKABLE bool startQsoComparison(const QUrl& remoteFile);
@@ -161,6 +174,7 @@ public:
     Q_INVOKABLE void requestSync();
     // Per i test: invece del broadcast, a questo indirizzo.
     void setTarget(const QHostAddress& a) { m_net.setTarget(a); }
+    void setTargetPortForTests(quint16 port) { m_net.setTargetPortForTests(port); }
     Q_INVOKABLE void setLoopbackForProbe() { if (qEnvironmentVariableIntValue("DECODXLOG_TEST_LOOPBACK")==1) m_net.setTarget(QHostAddress::LocalHost); }
     void setIdForTests(const QString& id) { m_id = id; }
 
@@ -185,6 +199,8 @@ signals:
 
 private:
     void restart();
+    bool ensureSerialRecovery();
+    void serveLegacySerial(const QString& from);
     void send(const QString& type, QJsonObject body);
     void onReceived(const QString& from, const QString& type, const QJsonObject& body);
     bool handoffLogCurrent() const;
@@ -245,8 +261,19 @@ private:
     QTimer m_resendTimer;
     bool m_serialSharing{false};
     core::SharedSerials m_serials;
+    bool m_serialRecoveryReady{true};
+    bool m_serialRecoveryBusy{false};
+    bool m_serialReservationBusy{false};
+    quint64 m_serialSharingGeneration{0};
+    quint64 m_serialNetworkGeneration{0};
+    QThreadPool m_serialRecoveryPool;
+    QString m_serialRecoveryScope, m_serialRecoveryIdentity;
+    QByteArray m_serialRecoveryFile;
+    quint64 m_serialRecoveryGeneration{0};
+    QStringList m_serialRecoveryWaiters;
     QThreadPool m_durablePool;
     QString m_durableScope;
+    QString m_durableBandEvent;
     QString m_durableAuthority;
     QString m_durableStatus;
     QTimer m_durableRetry;

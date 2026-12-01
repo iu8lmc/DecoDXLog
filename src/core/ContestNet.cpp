@@ -1,4 +1,5 @@
 #include "core/ContestNet.h"
+#include "core/JsonAmbiguity.h"
 
 #include <QJsonDocument>
 #include <QNetworkDatagram>
@@ -66,8 +67,9 @@ bool ContestNet::unpack(const QByteArray& datagram, const QString& group, QStrin
 {
     if (!datagram.startsWith("DXLNET "))
         return false;
-    const QJsonDocument doc = QJsonDocument::fromJson(datagram.mid(7));
-    if (!doc.isObject())
+    const QByteArray json=datagram.mid(7);
+    const QJsonDocument doc = QJsonDocument::fromJson(json);
+    if (!doc.isObject() || jsonHasRepeatedObjectKey(json))
         return false;
     QJsonObject o = doc.object();
     if (o.value(QStringLiteral("_v")).toInt() != kVersion)
@@ -93,7 +95,7 @@ void ContestNet::send(const QString& type, const QJsonObject& body)
     if (data.size() > kMaxDatagram)
         return;
     if (m_target != QHostAddress(QHostAddress::Broadcast)) {
-        m_socket->writeDatagram(data, m_target, m_port);
+        m_socket->writeDatagram(data, m_target, m_targetPortForTests ? m_targetPortForTests : m_port);
         return;
     }
     // Il broadcast generico non sempre esce da tutte le schede: si manda anche

@@ -1,4 +1,5 @@
 #include "core/QslPlanner.h"
+#include <QCoreApplication>
 #include <QSqlQuery>
 #include <QSqlError>
 #include <QCryptographicHash>
@@ -96,6 +97,38 @@ bool saveGoalSelectionForAccount(LogDatabase& db, int profileId, const QString& 
     if (account.size()>256 || account!=account.trimmed()) { if (error) *error=QStringLiteral("Invalid award account"); return false; }
     return saveGoalSelectionAtKey(db,profileId,accountGoalKey(profileId,account),goals,error);
 }
+QString goalSelectionToken(const LogDatabase& db, int profileId, const QString& account, QString* error)
+{
+    if (error) error->clear();
+    if (!db.isOpen() || !db.fileIdentityMatchesOpen() || profileId<0 || account.size()>256 || account!=account.trimmed()) {
+        if (error) *error=QStringLiteral("Log unavailable or award account invalid"); return {};
+    }
+    QStringList keys{goalSelectionKey(profileId)};
+    if (!account.isEmpty()) keys << accountGoalKey(profileId,account);
+    QJsonArray state{db.identity(),QString::number(db.openGeneration()),QString::number(profileId),account};
+    for (const QString& key : keys) {
+        QSqlQuery q(db.connection()); q.prepare(QStringLiteral("SELECT value FROM app_setting WHERE key=?")); q.addBindValue(key);
+        if (!q.exec()) { if (error) *error=q.lastError().text(); return {}; }
+        if (q.next()) state.append(QJsonArray{key,true,q.value(0).toString()});
+        else { if (q.lastError().isValid()) { if (error) *error=q.lastError().text(); return {}; } state.append(QJsonArray{key,false}); }
+    }
+    return QString::fromLatin1(QCryptographicHash::hash(QJsonDocument(state).toJson(QJsonDocument::Compact),QCryptographicHash::Sha256).toHex());
+}
+bool saveGoalSelectionGuarded(LogDatabase& db, int profileId, const QString& account, const QStringList& goals,
+                              const QString& expectedToken, QString* error)
+{
+    const auto fail=[&](const QString& text) { if (error) *error=text; return false; };
+    if (expectedToken.isEmpty() || !validGoalSelection(profileId,goals)) return fail(QStringLiteral("The saved QSL goals changed; reload them before saving."));
+    QSqlDatabase sql=db.connection(); QSqlQuery q(sql);
+    if (!q.exec(QStringLiteral("BEGIN IMMEDIATE"))) return fail(q.lastError().text());
+    QString detail; const QString current=goalSelectionToken(db,profileId,account,&detail);
+    if (current.isEmpty() || current!=expectedToken) { sql.rollback(); return fail(detail.isEmpty() ? QStringLiteral("The saved QSL goals changed; reload them before saving.") : detail); }
+    if (!saveGoalSelectionForAccount(db,profileId,account,goals,&detail) || !db.fileIdentityMatchesOpen()) {
+        sql.rollback(); return fail(detail.isEmpty() ? QStringLiteral("The log changed; reload QSL goals.") : detail);
+    }
+    if (!sql.commit()) { const QString message=sql.lastError().text(); sql.rollback(); return fail(message); }
+    if (error) error->clear(); return true;
+}
 int Benefit::alternativeCount(qint64 self, bool pendingOnly) const
 {
     if (!group) return 0;
@@ -127,8 +160,8 @@ QString costKey(const QString& manager, const QString& channel)
 }
 bool validCost(const RouteCost& cost)
 {
-    static const QRegularExpression amount(QStringLiteral("^(?:0|[1-9][0-9]{0,7})(?:\\.[0-9]{1,4})?$"));
-    static const QRegularExpression currency(QStringLiteral("^[A-Z]{3}$"));
+    static const QRegularExpression amount(QStringLiteral("\\A(?:0|[1-9][0-9]{0,7})(?:\\.[0-9]{1,4})?\\z"));
+    static const QRegularExpression currency(QStringLiteral("\\A[A-Z]{3}\\z"));
     if (!amount.match(cost.amount).hasMatch() || !currency.match(cost.currency).hasMatch() || cost.source.size()>1000 ||
         (cost.basis!=QLatin1String("estimate") && cost.basis!=QLatin1String("sourced"))) return false;
     if (cost.basis==QLatin1String("sourced") && (cost.source.trimmed().isEmpty() || cost.observedDate.isEmpty())) return false;
@@ -139,25 +172,30 @@ bool validCost(const RouteCost& cost)
     return true;
 }
 }
-std::optional<RouteCost> routeCost(const LogDatabase& db, const QString& manager, const QString& channel)
+std::optional<RouteCost> routeCost(const LogDatabase& db, const QString& manager, const QString& channel, QString* error)
 {
-    const QString key=costKey(manager,channel); if (key.isEmpty() || !db.isOpen()) return std::nullopt;
+    if (error) error->clear();
+    const auto fail=[&](const QString& message) -> std::optional<RouteCost> { if (error) *error=message; return std::nullopt; };
+    const QString key=costKey(manager,channel); if (key.isEmpty() || !db.isOpen() || !db.fileIdentityMatchesOpen()) return fail(QCoreApplication::translate("QslPlanner","Log unavailable or route invalid"));
     QSqlQuery q(db.connection()); q.prepare(QStringLiteral("SELECT value FROM app_setting WHERE key=?")); q.addBindValue(key);
-    if (!q.exec() || !q.next()) return std::nullopt;
-    QJsonParseError error; const auto json=QJsonDocument::fromJson(q.value(0).toString().toUtf8(),&error);
-    if (error.error!=QJsonParseError::NoError || !json.isObject()) return std::nullopt;
+    if (!q.exec()) return fail(q.lastError().text());
+    if (!q.next()) { if (q.lastError().isValid()) return fail(q.lastError().text()); return std::nullopt; }
+    QJsonParseError parseError; const auto json=QJsonDocument::fromJson(q.value(0).toString().toUtf8(),&parseError);
+    if (parseError.error!=QJsonParseError::NoError || !json.isObject()) return fail(QCoreApplication::translate("QslPlanner","Invalid saved QSL route cost"));
     const auto obj=json.object();
+    for (const auto* field : {"manager", "channel", "amount", "currency", "basis", "source", "observedDate"})
+        if (!obj.value(QLatin1String(field)).isString()) return fail(QCoreApplication::translate("QslPlanner","Invalid saved QSL route cost"));
     if (obj.value(QStringLiteral("manager")).toString()!=manager.simplified().toUpper() ||
-        obj.value(QStringLiteral("channel")).toString()!=channel.trimmed().toUpper()) return std::nullopt;
+        obj.value(QStringLiteral("channel")).toString()!=channel.trimmed().toUpper()) return fail(QCoreApplication::translate("QslPlanner","Saved QSL route cost does not match the route"));
     RouteCost cost{obj.value(QStringLiteral("amount")).toString(),obj.value(QStringLiteral("currency")).toString(),
                    obj.value(QStringLiteral("basis")).toString(),obj.value(QStringLiteral("source")).toString(),
                    obj.value(QStringLiteral("observedDate")).toString()};
-    return validCost(cost) ? std::optional<RouteCost>(cost) : std::nullopt;
+    return validCost(cost) ? std::optional<RouteCost>(cost) : fail(QCoreApplication::translate("QslPlanner","Invalid saved QSL route cost"));
 }
 bool saveRouteCost(LogDatabase& db, const QString& manager, const QString& channel, const RouteCost& cost, QString* error)
 {
     const QString key=costKey(manager,channel);
-    if (!db.isOpen() || key.isEmpty() || !validCost(cost)) { if (error) *error=QStringLiteral("Invalid route or cost"); return false; }
+    if (!db.isOpen() || !db.fileIdentityMatchesOpen() || key.isEmpty() || !validCost(cost)) { if (error) *error=QStringLiteral("Log unavailable or route or cost invalid"); return false; }
     const QJsonObject obj{{QStringLiteral("manager"),manager.simplified().toUpper()},{QStringLiteral("channel"),channel.trimmed().toUpper()},
         {QStringLiteral("amount"),cost.amount},{QStringLiteral("currency"),cost.currency},{QStringLiteral("basis"),cost.basis},
         {QStringLiteral("source"),cost.source},{QStringLiteral("observedDate"),cost.observedDate}};
@@ -169,7 +207,7 @@ bool saveRouteCost(LogDatabase& db, const QString& manager, const QString& chann
 bool clearRouteCost(LogDatabase& db, const QString& manager, const QString& channel, QString* error)
 {
     const QString key=costKey(manager,channel);
-    if (!db.isOpen() || key.isEmpty()) { if (error) *error=QStringLiteral("Invalid route"); return false; }
+    if (!db.isOpen() || !db.fileIdentityMatchesOpen() || key.isEmpty()) { if (error) *error=QStringLiteral("Log unavailable or route invalid"); return false; }
     QSqlQuery q(db.connection()); q.prepare(QStringLiteral("DELETE FROM app_setting WHERE key=?")); q.addBindValue(key);
     if (!q.exec()) { if (error) *error=q.lastError().text(); return false; }
     if (error) error->clear(); return true;
@@ -209,12 +247,13 @@ Plan build(const LogDatabase& db, const AwardFilter& filter, const QSet<QString>
            const AwardCalculator& calculator)
 {
     Plan result;
-    if (!db.isOpen()) { result.error=QStringLiteral("Log is not open"); return result; }
+    if (!db.isOpen() || !db.fileIdentityMatchesOpen()) { result.error=QStringLiteral("Log is unavailable or its file changed"); return result; }
     QSqlQuery savepoint(db.connection());
     if (!savepoint.exec(QStringLiteral("SAVEPOINT qsl_planner_read"))) { result.error=savepoint.lastError().text(); return result; }
     struct Scope { QSqlDatabase db; ~Scope() { QSqlQuery q(db); q.exec(QStringLiteral("RELEASE SAVEPOINT qsl_planner_read")); } } scope{db.connection()};
     AwardContributions contributions; contributions.awards=goals;
-    const auto results=calculator.compute(db,filter,&contributions);
+    QString awardError; const auto results=calculator.compute(db,filter,&contributions,&awardError);
+    if (!awardError.isEmpty()) { result.error=QCoreApplication::translate("QslPlanner","Cannot read award data while planning: %1").arg(awardError); return result; }
     QSet<QString> available;
     for (const auto& award : results) available.insert(award.id);
     for (const QString& goal : goals) if (!available.contains(goal)) { result.error=QStringLiteral("Unknown award: ")+goal; return result; }
@@ -239,8 +278,14 @@ Plan build(const LogDatabase& db, const AwardFilter& filter, const QSet<QString>
     const QDate today=QDateTime::currentDateTimeUtc().date();
     for (auto it=candidates.begin(); it!=candidates.end(); ++it) {
         Candidate& candidate=it.value();
-        const auto record=db.record(candidate.qsoId);
-        if (!record) { result.error=QStringLiteral("QSO unavailable while planning"); result.candidates.clear(); return result; }
+        QString recordError;
+        const auto record=db.recordChecked(candidate.qsoId,&recordError);
+        if (!record) {
+            if (recordError==QLatin1String("Invalid ADIF extra fields")) recordError=QCoreApplication::translate("QslPlanner","Invalid ADIF extra fields");
+            else if (recordError==QLatin1String("Invalid ADIF extra field value")) recordError=QCoreApplication::translate("QslPlanner","Invalid ADIF extra field value");
+            else if (recordError==QLatin1String("Ambiguous ADIF extra fields")) recordError=QCoreApplication::translate("QslPlanner","Ambiguous ADIF extra fields");
+            result=Plan{}; result.error=QCoreApplication::translate("QslPlanner","Cannot read QSO %1 while planning: %2").arg(candidate.qsoId).arg(recordError); return result;
+        }
         const auto meta=db.meta(candidate.qsoId);
         if (!meta || meta->deleted || meta->uuid.isEmpty()) { result.error=QStringLiteral("QSO identity unavailable while planning"); result.candidates.clear(); return result; }
         candidate.qsoUuid=meta->uuid; candidate.revision=meta->revision;
@@ -252,9 +297,14 @@ Plan build(const LogDatabase& db, const AwardFilter& filter, const QSet<QString>
             result=Plan{}; result.error=QStringLiteral("Cannot read QSL route provenance while planning: %1").arg(provenanceError); return result;
         }
         for (const EnrichmentEntry& entry : std::as_const(provenance)) {
-            if (entry.field==QLatin1String("QSL_VIA") && entry.value.trimmed().compare(candidate.manager,Qt::CaseInsensitive)==0) {
+            if (entry.field==QLatin1String("QSL_VIA")) {
+                candidate.managerSource=QStringLiteral("QSO");
+                candidate.managerObservedAt=QDateTime();
+                if (entry.value.trimmed().compare(candidate.manager,Qt::CaseInsensitive)!=0) continue;
                 candidate.managerSource=entry.source;
-                candidate.managerObservedAt=QDateTime::fromString(entry.acquiredAt,Qt::ISODate);
+                const auto observed=QDateTime::fromString(entry.acquiredAt,Qt::ISODateWithMs);
+                candidate.managerObservedAt=observed.isValid() && observed.timeSpec()!=Qt::LocalTime &&
+                    observed.toUTC()<=QDateTime::currentDateTimeUtc() ? observed.toUTC() : QDateTime();
             }
         }
         QList<QslState> states; QString statusError;
@@ -262,10 +312,19 @@ Plan build(const LogDatabase& db, const AwardFilter& filter, const QSet<QString>
             result=Plan{}; result.error=QStringLiteral("Cannot read QSL status while planning: %1").arg(statusError); return result;
         }
         for (const QslState& state : std::as_const(states)) {
-            if (state.rcvd.compare(QLatin1String("Y"),Qt::CaseInsensitive)==0) candidate.receivedServices.append(state.service);
-            else if (state.sent.compare(QLatin1String("Q"),Qt::CaseInsensitive)==0) candidate.queuedServices.append(state.service);
-            else if (state.sent.compare(QLatin1String("R"),Qt::CaseInsensitive)==0) candidate.requestedServices.append(state.service);
-            if (state.sent.compare(QLatin1String("Y"),Qt::CaseInsensitive)==0 && state.rcvd.compare(QLatin1String("Y"),Qt::CaseInsensitive)!=0) {
+            if (state.sent.compare(QLatin1String("R"),Qt::CaseInsensitive)==0) candidate.requestedByStationServices.append(state.service);
+            if (state.sent.compare(QLatin1String("I"),Qt::CaseInsensitive)==0) candidate.ignoredSentServices.append(state.service);
+            const bool ignored=state.rcvd.compare(QLatin1String("I"),Qt::CaseInsensitive)==0;
+            if (ignored) candidate.ignoredReceivedServices.append(state.service);
+            const bool supportsVerified=state.service==QLatin1String("card") || state.service==QLatin1String("lotw") || state.service==QLatin1String("eqsl");
+            const bool received=state.rcvd.compare(QLatin1String("Y"),Qt::CaseInsensitive)==0 ||
+                (supportsVerified && state.rcvd.compare(QLatin1String("V"),Qt::CaseInsensitive)==0);
+            if (received) candidate.receivedServices.append(state.service);
+            else {
+                if (state.sent.compare(QLatin1String("Q"),Qt::CaseInsensitive)==0) candidate.queuedServices.append(state.service);
+                if (state.rcvd.compare(QLatin1String("R"),Qt::CaseInsensitive)==0) candidate.requestedServices.append(state.service);
+            }
+            if (state.sent.compare(QLatin1String("Y"),Qt::CaseInsensitive)==0 && !received && !ignored) {
                 candidate.pendingServices.append(state.service);
                 candidate.pendingDetails.append(pendingSince(state,today));
             }
@@ -305,13 +364,22 @@ Plan build(const LogDatabase& db, const AwardFilter& filter, const QSet<QString>
             if (benefit.acceptedServices.contains(service)) return true;
         return false;
     };
+    auto hasUsableService=[](const Candidate& candidate,const Benefit& benefit) {
+        for (const QString& service : benefit.acceptedServices)
+            if (!candidate.ignoredReceivedServices.contains(service)
+                && !(candidate.ignoredSentServices.contains(service)
+                     && !candidate.requestedServices.contains(service))) return true;
+        return false;
+    };
     std::priority_queue<Score,std::vector<Score>,Less> queue;
     for (int i=0; i<result.candidates.size(); ++i) {
         const Candidate& candidate=result.candidates.at(i);
         for (const Benefit& benefit : candidate.benefits) {
+            if (!hasUsableService(candidate,benefit)) continue;
             owners[{benefit.award,benefit.key}].append(i); ++work[i].remaining;
             if (alreadySent(candidate,benefit)) ++work[i].pending;
         }
+        result.candidates[i].usableBenefitCount=work[i].remaining;
         queue.push({work[i].remaining,work[i].pending,candidate.qsoId,i,0});
     }
     QSet<Key> covered; int rank=0;
@@ -320,6 +388,7 @@ Plan build(const LogDatabase& db, const AwardFilter& filter, const QSet<QString>
         if (current.chosen || score.generation!=current.generation || score.remaining<=0) continue;
         current.chosen=true; Candidate& chosen=result.candidates[score.index]; chosen.priorityRank=++rank;
         for (const Benefit& benefit : chosen.benefits) {
+            if (!hasUsableService(chosen,benefit)) continue;
             const Key key{benefit.award,benefit.key}; if (covered.contains(key)) continue;
             covered.insert(key); chosen.marginalBenefits.append(key);
             if (alreadySent(chosen,benefit)) ++chosen.pendingMarginalCount;
@@ -333,9 +402,10 @@ Plan build(const LogDatabase& db, const AwardFilter& filter, const QSet<QString>
             }
         }
     }
-    struct Group { QList<qint64> ids; QSet<QPair<QString,QString>> benefits; };
+    struct Group { QList<qint64> ids; QSet<QPair<QString,QString>> benefits; int queued{0}; int requested{0}; };
     QMap<QPair<QString,QString>,Group> routes;
     for (const Candidate& candidate : result.candidates) {
+        if (candidate.ignoredReceivedServices.contains(QStringLiteral("card")) || candidate.ignoredSentServices.contains(QStringLiteral("card"))) continue;
         QSet<QPair<QString,QString>> paperBenefits;
         for (const Benefit& benefit : candidate.benefits)
             if (benefit.acceptedServices.contains(QStringLiteral("card"))) paperBenefits.insert({benefit.award,benefit.key});
@@ -359,20 +429,26 @@ Plan build(const LogDatabase& db, const AwardFilter& filter, const QSet<QString>
             Group& group=electronic[service]; group.ids.append(candidate.qsoId); group.benefits.unite(benefits);
         }
         for (const QString& service : {QStringLiteral("lotw"),QStringLiteral("eqsl"),QStringLiteral("qrz")}) {
-            if (candidate.pendingServices.contains(service) || candidate.receivedServices.contains(service)) continue;
+            if (candidate.pendingServices.contains(service) || candidate.receivedServices.contains(service) || candidate.ignoredReceivedServices.contains(service)
+                || (candidate.ignoredSentServices.contains(service) && !candidate.requestedServices.contains(service))) continue;
             QSet<QPair<QString,QString>> benefits;
             for (const Benefit& benefit : candidate.benefits)
                 if (benefit.acceptedServices.contains(service)) benefits.insert({benefit.award,benefit.key});
             if (benefits.isEmpty()) continue;
             Group& group=unverifiedElectronic[service]; group.ids.append(candidate.qsoId); group.benefits.unite(benefits);
+            if (candidate.queuedServices.contains(service)) ++group.queued;
+            if (candidate.requestedServices.contains(service)) ++group.requested;
         }
     }
     for (auto it=electronic.cbegin(); it!=electronic.cend(); ++it)
         result.pendingElectronic.append({it.key(),it->ids,int(it->benefits.size())});
     for (auto it=unverifiedElectronic.cbegin(); it!=unverifiedElectronic.cend(); ++it)
-        result.unverifiedElectronic.append({it.key(),it->ids,int(it->benefits.size())});
-    for (auto it=routes.cbegin(); it!=routes.cend(); ++it)
-        result.paperRoutes.append({it.key().first,it.key().second,it->ids,int(it->benefits.size()),routeCost(db,it.key().first,it.key().second)});
+        result.unverifiedElectronic.append({it.key(),it->ids,int(it->benefits.size()),it->queued,it->requested});
+    for (auto it=routes.cbegin(); it!=routes.cend(); ++it) {
+        QString error; const auto cost=routeCost(db,it.key().first,it.key().second,&error);
+        result.paperRoutes.append({it.key().first,it.key().second,it->ids,int(it->benefits.size()),cost,error});
+    }
+    if (!db.fileIdentityMatchesOpen()) { result=Plan{}; result.error=QStringLiteral("Log file changed while planning"); }
     return result;
 }
 }
