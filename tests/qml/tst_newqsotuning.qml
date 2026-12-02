@@ -109,7 +109,12 @@ TestCase {
         compare(panel.balloonIncoming.call,"K2BBB")
         wait(2600); verify(popup.visible)
         wait(2450); tryCompare(popup,"visible",false,1500)
+        verify((popup.flags & Qt.WindowStaysOnTopHint) !== 0)
+        fakeDecolog.incoming=[Object.assign({},item,{call:"K3CCC"})]
+        tryCompare(popup,"visible",true)
+        compare(panel.balloonIncoming.call,"K3CCC")
         compare(call.mapToItem(panel,0,0).y,initialY)
+        fakeDecolog.incoming=[]
         const reopened=createTemporaryObject(panelComponent,testCase)
         verify(!reopened.incomingBalloonWindow.visible)
         fakeDecolog.incoming=[]

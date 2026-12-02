@@ -35,6 +35,12 @@ DialogFrame {
         ].join("\n")
     }
     property int page: 3
+    onPageChanged: {
+        if (pageScroll && pageScroll.contentItem) {
+            pageScroll.contentItem.cancelFlick()
+            pageScroll.contentItem.contentY = 0
+        }
+    }
     property var apiDispatchReview: ({})
     property bool apiDispatchShown: false
     property string apiDispatchLogPath: ""
@@ -308,6 +314,15 @@ DialogFrame {
     function scrollTo(y) {
         const flick = pageScroll.contentItem
         flick.contentY = Math.max(0, Math.min(y, flick.contentHeight - flick.height))
+    }
+    function probePageScrollReset() {
+        root.page = 4
+        Qt.callLater(() => {
+            root.scrollToBottom()
+            const before = pageScroll.contentItem.contentY
+            root.page = 0
+            Qt.callLater(() => console.warn("PROBE setup scroll before=" + before + " after=" + pageScroll.contentItem.contentY))
+        })
     }
     function probeRoutingControls() {
         const index=decolog.bands.indexOf("2m")

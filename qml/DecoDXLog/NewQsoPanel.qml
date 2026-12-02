@@ -34,6 +34,9 @@ GlassPanel {
             if (!item) return
             root.balloonIncoming = Object.assign({}, item)
             incomingBalloonTimer.restart()
+            // A tool window can be behind other applications on another screen.
+            // Raising it does not transfer keyboard focus to the notification.
+            Qt.callLater(function() { if (root.balloonIncoming) incomingWindow.raise() })
         }
     }
     readonly property var visibleFields: decolog.newQsoVisibleFields
@@ -540,7 +543,7 @@ GlassPanel {
         id: incomingWindow
         width: 340
         height: incomingCard.implicitHeight + 12
-        flags: Qt.Tool | Qt.FramelessWindowHint | Qt.WindowDoesNotAcceptFocus
+        flags: Qt.Tool | Qt.FramelessWindowHint | Qt.WindowDoesNotAcceptFocus | Qt.WindowStaysOnTopHint
         transientParent: root.Window.window
         color: "transparent"
         visible: root.balloonIncoming !== null

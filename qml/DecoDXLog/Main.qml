@@ -1630,6 +1630,7 @@ RoundedWindow {
         else if (what[0] === "apidispatchconfirmprobe") { setupDialog.page=2; setupDialog.open(); Qt.callLater(() => setupDialog.probeApiDispatchPages(true)) }
         else if (what[0] === "apipendingprobe") { setupDialog.page=2; setupDialog.open(); Qt.callLater(() => setupDialog.probeApiPendingReview()) }
         else if (what[0] === "apireviewprobe") { setupDialog.page=2; setupDialog.probeApiMark=true; setupDialog.open(); Qt.callLater(() => setupDialog.probeApiPendingReview()) }
+        else if (what[0] === "setupscrollprobe") { setupDialog.open(); Qt.callLater(() => setupDialog.probePageScrollReset()) }
         else if (what[0] === "setup") { setupDialog.page = parseInt(what[1] || "3"); setupDialog.open(); if (what[2] === "end") Qt.callLater(setupDialog.scrollToBottom); else if (what[2]) { const y = parseInt(what[2]); Qt.callLater(() => setupDialog.scrollTo(y)) } }
         else if (what[0] === "menu") window.panelItem("logbook").showMenu(what[1])
         // «editcall»: il log in primo piano e il nominativo della prima riga aperto alla correzione.
