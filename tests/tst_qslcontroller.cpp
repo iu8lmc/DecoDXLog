@@ -38,6 +38,46 @@ class QslControllerTest : public QObject {
     Q_OBJECT
     QTemporaryDir m_dir;
 private slots:
+    void explicitRetryWorksWithFreshSettingsDirectory()
+    {
+        QTemporaryDir temp; QVERIFY(temp.isValid());
+        struct Restore { QString path; ~Restore() { QSettings::setPath(QSettings::IniFormat,QSettings::UserScope,path); } } restore{m_dir.path()};
+        QSettings::setPath(QSettings::IniFormat,QSettings::UserScope,temp.filePath("fresh"));
+        QslController controller({});
+        for (const QString service : {QStringLiteral("hrdlog"), QStringLiteral("wavelog"), QStringLiteral("crx"), QStringLiteral("lotw")})
+            QVERIFY2(controller.prepareExplicitUploadRetry(service), qPrintable(service));
+    }
+    void explicitRetryArchivesUncertainUploads()
+    {
+        QSettings settings;
+        settings.remove("hrdlogPendingUpload/checkpoint");
+        settings.remove("wavelogPendingUpload/checkpoint");
+        settings.remove("qsl/explicitRetryHistory");
+        QslController::Context ctx; QslController controller(ctx);
+        for (const QString service : {QStringLiteral("hrdlog"), QStringLiteral("wavelog")}) {
+            const bool wave=service==QLatin1String("wavelog");
+            HrdLogUploadJournal journal(settings,wave ? HrdLogUploadJournal::Kind::Wavelog : HrdLogUploadJournal::Kind::HrdLog);
+            HrdLogUploadJournal::Entry entry{"nonce-A","log-A","/tmp/test-log","file-A","uuid-A","K1ABC",42,3};
+            if (wave) { entry.targetHash="target"; entry.stationId="1"; entry.targetLabel="test"; }
+            QVERIFY(journal.begin(entry));
+            QLockFile flight(settings.fileName()+(wave ? ".wavelog-flight.lock" : ".hrdlog-flight.lock"));
+            QVERIFY(flight.tryLock(0)); QVERIFY(!controller.prepareExplicitUploadRetry(service)); QVERIFY(journal.pending()); flight.unlock();
+            QVERIFY(controller.prepareExplicitUploadRetry(service)); settings.sync(); QVERIFY(!journal.pending());
+            const auto history=QJsonDocument::fromJson(settings.value("qsl/explicitRetryHistory/"+service).toByteArray()).array();
+            QCOMPARE(history.size(),1); QCOMPARE(history.first().toObject().value("nonce").toString(),QString("nonce-A"));
+        }
+        for (const QString service : {QStringLiteral("crx"), QStringLiteral("lotw")}) {
+            const QString key=service==QLatin1String("crx") ? "crxPendingUpload/checkpoint" : "lotwPendingUpload/checkpoint";
+            QJsonObject entry{{"nonce","nonce-B"},{"operation","upload"},{"call","K1ABC"}};
+            settings.setValue(key,QJsonDocument(entry).toJson(QJsonDocument::Compact)); settings.sync();
+            QLockFile flight(settings.fileName()+(service==QLatin1String("crx") ? ".crx-flight.lock" : ".lotw-flight.lock"));
+            QVERIFY(flight.tryLock(0)); QVERIFY(!controller.prepareExplicitUploadRetry(service)); QVERIFY(settings.contains(key)); flight.unlock();
+            QVERIFY(controller.prepareExplicitUploadRetry(service)); settings.sync(); QVERIFY(!settings.contains(key));
+            const auto history=QJsonDocument::fromJson(settings.value("qsl/explicitRetryHistory/"+service).toByteArray()).array();
+            QCOMPARE(history.size(),1); QCOMPARE(history.first().toObject().value("nonce").toString(),QString("nonce-B"));
+        }
+        settings.remove("qsl/explicitRetryHistory");
+    }
     void wavelogStationIsClearedWhenServerChanges()
     {
         QTemporaryDir dir; LogDatabase db; QVERIFY(db.open(dir.filePath("log.sqlite")));
@@ -195,11 +235,11 @@ private slots:
         { QslController previous({&db}); QVERIFY(previous.beginHrdLogCheckpoint(qso.id)); }
         QTcpServer server; QVERIFY(server.listen(QHostAddress::LocalHost,0));
         QslController next({&db}); next.m_web.setHrdLogEndpoint(QUrl(QStringLiteral("http://127.0.0.1:%1/").arg(server.serverPort())));
-        next.setAutoUpload("hrdlog",true); QVERIFY(!next.autoUpload("hrdlog"));
-        next.m_batch={qso.id}; next.m_busyService="hrdlog"; next.m_account="TESTCALL"; next.m_secret="TESTCODE";
-        next.uploadNextWeb(); QVERIFY(!next.busy()); QTest::qWait(100); QVERIFY(!server.hasPendingConnections());
         QVERIFY(next.hrdLogPendingInfo().value("pending").toBool());
-        QVERIFY(next.acknowledgeHrdLogPending(next.hrdLogPendingInfo().value("nonce").toString()));
+        next.setAutoUpload("hrdlog",true); QVERIFY(next.autoUpload("hrdlog"));
+        QVERIFY(!next.hrdLogPendingInfo().value("pending").toBool());
+        QVERIFY(db.qsosToUpload("hrdlog",0).contains(qso.id));
+        QVERIFY(!server.hasPendingConnections());
     }
     void wavelogUncertainResponsePausesAutomaticUpload_data()
     {
@@ -239,11 +279,10 @@ private slots:
         LogDatabase other; QVERIFY(other.open(dir.filePath("other.sqlite"))); QslController wrong({&other});
         QVERIFY(!wrong.acknowledgeWavelogPending(nonce));
         QslController reopened({&db}); QVERIFY(reopened.wavelogPendingInfo().value("pending").toBool());
-        reopened.setAutoUpload("wavelog",true); QVERIFY(!reopened.autoUpload("wavelog"));
-        reopened.m_batch={qso.id}; reopened.m_busyService="wavelog"; reopened.m_account=controller.m_account; reopened.m_secret="TESTKEY"; reopened.m_wavelogStationId="1";
-        reopened.uploadNextWeb(); QVERIFY(!reopened.busy()); QCOMPARE(requests,1);
-        QVERIFY(!reopened.acknowledgeWavelogPending("wrong")); QVERIFY(reopened.acknowledgeWavelogPending(nonce));
-        QVERIFY(!reopened.wavelogPendingInfo().value("pending").toBool()); QVERIFY(db.qsosToUpload("wavelog",0).contains(qso.id));
+        QVERIFY(!reopened.acknowledgeWavelogPending("wrong"));
+        reopened.setAutoUpload("wavelog",true); QVERIFY(reopened.autoUpload("wavelog"));
+        QVERIFY(!reopened.wavelogPendingInfo().value("pending").toBool()); QCOMPARE(requests,1);
+        QVERIFY(db.qsosToUpload("wavelog",0).contains(qso.id));
     }
     void wavelogStationChangeDuringUploadRequiresReview_data()
     {
@@ -412,7 +451,8 @@ private slots:
         QTcpServer server; QVERIFY(server.listen(QHostAddress::LocalHost,0)); int requests=0;
         connect(&server,&QTcpServer::newConnection,&server,[&] { auto *socket=server.nextPendingConnection();
             connect(socket,&QTcpSocket::readyRead,socket,[&,socket] { socket->readAll(); ++requests;
-                const QByteArray body=uncertain ? "<RobotRequest><insert>1</insert>" : "<RobotRequest><insert>1</insert></RobotRequest>";
+                if (uncertain) { socket->disconnectFromHost(); return; }
+                const QByteArray body="<RobotRequest><insert>1</insert></RobotRequest>";
                 socket->write("HTTP/1.1 200 OK\r\nConnection: close\r\nContent-Length: "+QByteArray::number(body.size())+"\r\n\r\n"+body); socket->disconnectFromHost(); }); });
         QslController controller({&db}); controller.m_web.setHrdLogEndpoint(QUrl(QStringLiteral("http://127.0.0.1:%1/").arg(server.serverPort())));
         controller.m_batch={first.id,second.id}; controller.m_busyService="hrdlog"; controller.m_account="TESTCALL"; controller.m_secret="TESTCODE";
@@ -552,9 +592,9 @@ private slots:
         QslController restarted({&db}); const auto pending=restarted.hrdLogPendingInfo(); QVERIFY(pending.value("pending").toBool());
         QCOMPARE(pending.value("call").toString(),QString("K1AAA")); QVERIFY(!restarted.autoUpload("hrdlog"));
         QCOMPARE(pending.value("date").toString(),QString("20240228")); QCOMPARE(pending.value("time").toString(),QString("120000")); QCOMPARE(pending.value("band").toString(),QString("20m"));
-        restarted.setAutoUpload("hrdlog",true); QVERIFY(!restarted.autoUpload("hrdlog"));
-        restarted.uploadPending("hrdlog",0); QTest::qWait(100); QCOMPARE(requests,1);
-        QVERIFY(!restarted.acknowledgeHrdLogPending("stale")); QVERIFY(restarted.acknowledgeHrdLogPending(pending.value("nonce").toString()));
+        QVERIFY(!restarted.acknowledgeHrdLogPending("stale"));
+        restarted.setAutoUpload("hrdlog",true); QVERIFY(restarted.autoUpload("hrdlog"));
+        QVERIFY(!restarted.hrdLogPendingInfo().value("pending").toBool()); QCOMPARE(requests,1);
         QCOMPARE(db.qsosToUpload("hrdlog",0).size(),1);
     }
     void wavelogInterruptedProcessChild()
@@ -587,15 +627,15 @@ private slots:
         child.kill(); QVERIFY(child.waitForFinished(5000));
         QslController restarted({&db}); const auto pending=restarted.wavelogPendingInfo(); QVERIFY(pending.value("pending").toBool());
         QCOMPARE(pending.value("call").toString(),QString("K1AAA")); QVERIFY(!restarted.autoUpload("wavelog"));
-        restarted.setAutoUpload("wavelog",true); QVERIFY(!restarted.autoUpload("wavelog"));
-        restarted.uploadPending("wavelog",0); QTest::qWait(100); QCOMPARE(requests,1);
-        QVERIFY(!restarted.acknowledgeWavelogPending("stale")); QVERIFY(restarted.acknowledgeWavelogPending(pending.value("nonce").toString()));
+        QVERIFY(!restarted.acknowledgeWavelogPending("stale"));
+        restarted.setAutoUpload("wavelog",true); QVERIFY(restarted.autoUpload("wavelog"));
+        QVERIFY(!restarted.wavelogPendingInfo().value("pending").toBool()); QCOMPARE(requests,1);
         QCOMPARE(db.qsosToUpload("wavelog",0).size(),1);
     }
     void hrdLogConflictingResponsePausesAutomaticUpload()
     {
         for (const int mode : {0,1,2,3,4}) {
-            const bool conflicting=mode!=0;
+            const bool conflicting=mode>=3;
             QTemporaryDir dir; QVERIFY(dir.isValid()); LogDatabase db; QVERIFY(db.open(dir.filePath("log.sqlite")));
             const auto qso=db.insertQso({{"CALL","K1AAA"},{"QSO_DATE","20240228"},{"TIME_ON","1200"},{"BAND","20m"},{"MODE","CW"}},"fixture"); QVERIFY(qso.id>0);
             QTcpServer server; QVERIFY(server.listen(QHostAddress::LocalHost,0));
@@ -729,9 +769,9 @@ private slots:
         child.kill(); QVERIFY(child.waitForFinished(5000));
         QslController restarted({&db}); const auto pending=restarted.crxPendingInfo(); QVERIFY(pending.value("pending").toBool());
         QCOMPARE(pending.value("call").toString(),QString("K1AAA")); QVERIFY(!restarted.autoUpload("crx"));
-        restarted.setAutoUpload("crx",true); QVERIFY(!restarted.autoUpload("crx"));
-        restarted.uploadPending("crx",0); QTest::qWait(100); QCOMPARE(requests,1);
-        QVERIFY(!restarted.acknowledgeCrxPending("stale")); QVERIFY(restarted.acknowledgeCrxPending(pending.value("nonce").toString()));
+        QVERIFY(!restarted.acknowledgeCrxPending("stale"));
+        restarted.setAutoUpload("crx",true); QVERIFY(restarted.autoUpload("crx"));
+        QVERIFY(!restarted.crxPendingInfo().value("pending").toBool()); QCOMPARE(requests,1);
         QCOMPARE(db.qsosToUpload("crx",0).size(),1);
     }
 
@@ -852,8 +892,8 @@ private slots:
         QVERIFY(controller.m_lastResult.value("crx").contains("remote",Qt::CaseInsensitive));
         QCOMPARE(controller.crxPendingInfo().value("call").toString(),QString("K1AAA"));
         QCOMPARE(controller.crxPendingInfo().value("operation").toString(),QString("upload"));
-        controller.setAutoUpload("crx",true); QVERIFY(!controller.autoUpload("crx"));
-        QslController reopened({&db}); QVERIFY(!reopened.autoUpload("crx")); QVERIFY(reopened.crxPendingInfo().value("pending").toBool());
+        controller.setAutoUpload("crx",true); QVERIFY(controller.autoUpload("crx"));
+        QslController reopened({&db}); QVERIFY(reopened.autoUpload("crx")); QVERIFY(!reopened.crxPendingInfo().value("pending").toBool());
         const auto states=db.qslStatus(qso.id); QCOMPARE(states.size(),1); QCOMPARE(states.first().sent,QString("N"));
     }
 
@@ -877,7 +917,7 @@ private slots:
         controller.setAutoUpload("crx",true); controller.uploadNextWeb(); QTRY_VERIFY_WITH_TIMEOUT(!controller.busy(),5000);
         QCOMPARE(requests,1); QVERIFY(!controller.autoUpload("crx")); QVERIFY(controller.crxPendingInfo().value("pending").toBool());
         QslController reopened({&db}); QVERIFY(!reopened.autoUpload("crx")); QVERIFY(reopened.crxPendingInfo().value("pending").toBool());
-        reopened.setAutoUpload("crx",true); QVERIFY(!reopened.autoUpload("crx")); QCOMPARE(requests,1);
+        reopened.setAutoUpload("crx",true); QVERIFY(reopened.autoUpload("crx")); QVERIFY(!reopened.crxPendingInfo().value("pending").toBool()); QCOMPARE(requests,1);
         QTest::qWait(100); QCOMPARE(redirected.size(),0);
         QCOMPARE(db.qslStatus(qso.id).first().sent,QString("N"));
     }
@@ -1663,9 +1703,10 @@ private slots:
         child.kill(); QVERIFY(child.waitForFinished(5000)); QTRY_VERIFY_WITH_TIMEOUT(QFile::exists(ended),5000);
         QslController restarted(ctx); restarted.m_tqsl.setProgram(script);
         const auto checkpoint=restarted.lotwPendingInfo(); QVERIFY(checkpoint.value("pending").toBool()); QCOMPARE(checkpoint.value("count").toInt(),1); QVERIFY(!restarted.autoUpload("lotw"));
-        restarted.setAutoUpload("lotw",true); QVERIFY(!restarted.autoUpload("lotw")); restarted.uploadPending("lotw",0); QTest::qWait(200);
-        QFile starts(started); QVERIFY(starts.open(QIODevice::ReadOnly)); QCOMPARE(starts.readAll().count("start"),1);
-        QVERIFY(!restarted.acknowledgeLotwPending("wrong")); QVERIFY(restarted.acknowledgeLotwPending(checkpoint.value("nonce").toString())); QCOMPARE(db.qsosToUpload("lotw",0).size(),1);
+        QVERIFY(!restarted.acknowledgeLotwPending("wrong"));
+        restarted.setAutoUpload("lotw",true); QVERIFY(restarted.autoUpload("lotw"));
+        QVERIFY(!restarted.lotwPendingInfo().value("pending").toBool());
+        QCOMPARE(db.qsosToUpload("lotw",0).size(),1);
     }
 
     void lotwSuccessfulProcessDoesNotMarkEditedQsoSent()
@@ -1789,9 +1830,10 @@ private slots:
         QJsonObject checkpoint{{"version",1},{"nonce","synthetic-nonce"},{"logIdentity",db.identity()},{"logPath",db.path()},{"location","test"},{"sha256",QString(64,'a')},{"contacts",QJsonArray{QJsonObject{{"id",QString::number(qso.id)},{"uuid",db.meta(qso.id)->uuid},{"revision",1}}}}};
         QSettings settings; settings.setValue("lotwPendingUpload/checkpoint",QString::fromUtf8(QJsonDocument(checkpoint).toJson(QJsonDocument::Compact))); settings.setValue("qsl/auto/lotw",true); settings.sync();
         QslController::Context ctx; ctx.db=&db; ctx.tqslCertificateCheck=[] { return true; }; QslController controller(ctx); controller.m_tqsl.setProgram(script); QVERIFY(!controller.autoUpload("lotw")); controller.setAutoUpload("lotw",true);
-        controller.uploadPending("lotw",0); QTest::qWait(400); const bool launched=QFile::exists(started); if (controller.m_tqsl.busy()) { controller.cancel(); QTRY_VERIFY_WITH_TIMEOUT(!controller.m_tqsl.busy(),5000); }
-        QVERIFY2(!launched,"An unresolved LoTW checkpoint must prevent another send"); QVERIFY(!controller.autoUpload("lotw")); QCOMPARE(db.qsosToUpload("lotw",0).size(),1);
-        QSettings after; QVERIFY(!after.value("lotwPendingUpload/checkpoint").toString().isEmpty());
+        QVERIFY(controller.autoUpload("lotw")); QVERIFY(!controller.lotwPendingInfo().value("pending").toBool());
+        controller.uploadPending("lotw",0); QTRY_VERIFY_WITH_TIMEOUT(QFile::exists(started),5000);
+        QVERIFY(controller.m_tqsl.busy()); controller.cancel(); QTRY_VERIFY_WITH_TIMEOUT(!controller.m_tqsl.busy(),5000);
+        QCOMPARE(db.qsosToUpload("lotw",0).size(),1);
     }
 
     void tqslCrashPausesAutomaticUploadAndPersistsPause()

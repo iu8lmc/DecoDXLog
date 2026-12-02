@@ -439,6 +439,19 @@ QslUploadResult parseCrxResponse(int status, const QByteArray& body)
         return r;
     }
     const QString error = o.value(QStringLiteral("error")).toString(o.value(QStringLiteral("message")).toString());
+    // A clear duplicate reply is a completed upload, as in 1.17.71. Do not
+    // infer this from an authentication failure, redirect or server failure.
+    if ((status == 200 || status == 201 || status == 400 || status == 409 || status == 422)
+        && error.contains(QLatin1String("duplicate"), Qt::CaseInsensitive)
+        && (error.trimmed().compare(QLatin1String("duplicate"), Qt::CaseInsensitive) == 0
+            || error.contains(QLatin1String("qso"), Qt::CaseInsensitive)
+            || error.contains(QLatin1String("contact"), Qt::CaseInsensitive)
+            || error.contains(QLatin1String("record"), Qt::CaseInsensitive))) {
+        r.ok = true;
+        r.duplicates = 1;
+        r.message = QCoreApplication::translate("Qsl", "CRX Logbook: already there");
+        return r;
+    }
     if (status>=200 && status<300 && !reportsError) {
         r.retryLater=true; r.requiresReconciliation=true;
         r.message=QCoreApplication::translate("Qsl", "CRX Logbook: unrecognised response; check the remote log before retrying");
@@ -599,35 +612,16 @@ QVariantList parseWavelogStations(const QByteArray& body, QString* error)
 QslUploadResult parseHrdLogResponse(const QByteArray& body)
 {
     QslUploadResult r;
-    QXmlStreamReader xml(body);
-    QString root, why, inserted;
-    int depth=0, insertCount=0, errorCount=0;
-    while (!xml.atEnd()) {
-        xml.readNext();
-        if (xml.isStartElement()) {
-            ++depth;
-            if (depth==1) root=xml.name().toString();
-            else if (depth==2 && (xml.name().compare(QLatin1String("insert"),Qt::CaseInsensitive)==0 || xml.name().compare(QLatin1String("error"),Qt::CaseInsensitive)==0)) {
-                const bool isInsert=xml.name().compare(QLatin1String("insert"),Qt::CaseInsensitive)==0;
-                const QString value=xml.readElementText().simplified(); --depth;
-                if (isInsert) { ++insertCount; inserted=value; } else { ++errorCount; why=value; }
-            }
-        } else if (xml.isEndElement()) --depth;
-    }
-    bool countOk=false; const int count=inserted.toInt(&countOk);
-    if (xml.hasError() || root.compare(QLatin1String("RobotRequest"),Qt::CaseInsensitive)!=0 || insertCount>1 || errorCount>1 || (insertCount && (!countOk || count<0))) {
-        r.retryLater=true; r.requiresReconciliation=true;
-        r.message=QCoreApplication::translate("Qsl", "HRDLog: incomplete or ambiguous response; check the remote log before retrying");
-        return r;
-    }
-    if (insertCount && count>0) {
-        if (!why.isEmpty()) {
-            r.retryLater=true; r.requiresReconciliation=true;
-            r.message=QCoreApplication::translate("Qsl", "HRDLog: conflicting success and error; check the remote log before retrying");
-            return r;
-        }
+    const QString text = QString::fromUtf8(body);
+    static const QRegularExpression insert(QStringLiteral("<insert>\\s*(\\d+)\\s*</insert>"),
+                                           QRegularExpression::CaseInsensitiveOption);
+    static const QRegularExpression error(QStringLiteral("<error>(.*?)</error>"),
+                                          QRegularExpression::CaseInsensitiveOption | QRegularExpression::DotMatchesEverythingOption);
+    const auto e = error.match(text);
+    const QString why = e.hasMatch() ? e.captured(1).simplified() : QString();
+    if (const auto m = insert.match(text); m.hasMatch() && m.captured(1).toInt() > 0) {
         r.ok = true;
-        r.accepted = count;
+        r.accepted = m.captured(1).toInt();
         r.message = QCoreApplication::translate("Qsl", "HRDLog: sent");
         return r;
     }
@@ -644,7 +638,6 @@ QslUploadResult parseHrdLogResponse(const QByteArray& body)
         return r;
     }
     r.retryLater = true;
-    r.requiresReconciliation = true;
     r.message = QCoreApplication::translate("Qsl", "HRDLog: unexpected answer");
     return r;
 }

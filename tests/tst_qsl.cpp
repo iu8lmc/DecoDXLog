@@ -683,14 +683,20 @@ private slots:
 
     void hrdLogAnswers()
     {
-        for (const QByteArray& response : {QByteArray("<RobotRequest><insert>1</insert>"),
+        // Keep 1.17.71 response compatibility, including imperfect envelopes.
+        for (const QByteArray& response : {QByteArray("<insert>1</insert>"),
+                                           QByteArray("<response><insert>1</insert></response>"),
+                                           QByteArray("<result><data><insert>1</insert></data></result>"),
+                                           QByteArray("<insert>1</insert>\n<error></error>"),
+                                           QByteArray("<RobotRequest><insert>1</insert>"),
                                            QByteArray("<html><insert>1</insert></html>"),
-                                           QByteArray("<RobotRequest><insert>1</insert><insert>0</insert></RobotRequest>")}) {
-            const auto incomplete=qsl::parseHrdLogResponse(response);
-            QVERIFY(!incomplete.ok); QVERIFY(incomplete.retryLater); QVERIFY(incomplete.requiresReconciliation);
+                                           QByteArray("<insert>1</insert><error>"),
+                                           QByteArray("<RobotRequest><insert>1</insert><insert>0</insert></RobotRequest>"),
+                                           QByteArray("<RobotRequest><insert>1</insert><error>Upload failed</error></RobotRequest>")}) {
+            const auto result=qsl::parseHrdLogResponse(response);
+            QVERIFY(result.ok); QCOMPARE(result.accepted,1);
+            QVERIFY(!result.requiresReconciliation);
         }
-        const auto mixed=qsl::parseHrdLogResponse("<RobotRequest><insert>1</insert><error>Upload failed</error></RobotRequest>");
-        QVERIFY(!mixed.ok); QVERIFY(mixed.retryLater); QVERIFY(mixed.requiresReconciliation);
         auto r = qsl::parseHrdLogResponse(R"(<?xml version="1.0"?><RobotRequest><insert>1</insert></RobotRequest>)");
         QVERIFY(r.ok);
         QCOMPARE(r.accepted, 1);
@@ -703,6 +709,38 @@ private slots:
         QVERIFY(r.message.contains("Invalid upload code"));
         r = qsl::parseHrdLogResponse("");
         QVERIFY(r.retryLater);
+    }
+
+    void clubLogArchivedNonceUpdates()
+    {
+        QTemporaryDir directory; QVERIFY(directory.isValid());
+        QSettings settings(directory.filePath("journal.ini"), QSettings::IniFormat);
+        ClubLogUploadJournal journal(settings);
+        QVERIFY(journal.begin("log", "K1AAA", {"1"}, "hash-a"));
+        const QString first=journal.nonce();
+        QVERIFY(journal.begin("log", "K1AAA", {"2"}, "hash-b"));
+        const QString second=journal.nonce();
+        QVERIFY(first != second);
+        QVERIFY(!journal.queued("wrong", "not-a-nonce"));
+        QVERIFY(journal.queued("late-first", first));
+        QCOMPARE(journal.nonce(), second);
+        QVERIFY(journal.queued("second-id", second));
+        QVERIFY(!journal.reconcileAndClear(first, [] { return false; }));
+        QVERIFY(journal.reservedIds("log").contains("1"));
+        QVERIFY(journal.reconcilePartial(first, {"1"}, "new-hash", [] { return true; }));
+        QVERIFY(journal.clearAfterReconciliation(second));
+        QCOMPARE(journal.nonce(), first);
+        QCOMPARE(journal.uploadId(), QString("late-first"));
+        QCOMPARE(journal.payloadSha256(), QString("new-hash"));
+        QVERIFY(journal.reconcileAndClear(first, [] { return true; }));
+        QVERIFY(!journal.pending());
+        QVERIFY(journal.begin("log", "K1AAA", {"3"}, "hash-c"));
+        const QString third=journal.nonce();
+        QVERIFY(journal.begin("log", "K1AAA", {"4"}, "hash-d"));
+        QVERIFY(journal.clearAfterReconciliation(third));
+        QVERIFY(journal.pending());
+        QVERIFY(!journal.reservedIds("log").contains("3"));
+        QVERIFY(journal.reservedIds("log").contains("4"));
     }
 
     void eqslAnswers()
@@ -868,6 +906,16 @@ private slots:
         QVERIFY(!mixed.ok); QVERIFY(mixed.requiresReconciliation); QVERIFY(mixed.retryLater);
         const auto duplicate=qsl::parseCrxResponse(403, R"({"error":"duplicate request"})");
         QVERIFY(!duplicate.ok); QVERIFY(duplicate.requiresReconciliation); QVERIFY(duplicate.retryLater);
+        const auto plainDuplicate=qsl::parseCrxResponse(200, R"({"error":"duplicate"})");
+        QVERIFY(plainDuplicate.ok); QCOMPARE(plainDuplicate.duplicates,1);
+        const auto duplicateRequest=qsl::parseCrxResponse(200, R"({"error":"duplicate request"})");
+        QVERIFY(!duplicateRequest.ok); QVERIFY(duplicateRequest.requiresReconciliation);
+        for (const int code : {200, 201, 400, 409, 422}) {
+            for (const QByteArray& response : {QByteArray(R"({"error":"duplicate QSO"})"), QByteArray(R"({"message":"duplicate QSO"})")}) {
+                const auto existing=qsl::parseCrxResponse(code,response);
+                QVERIFY(existing.ok); QCOMPARE(existing.duplicates,1);
+            }
+        }
         auto r = qsl::parseCrxResponse(200, R"({"success": true, "message": "QSO created successfully", "qso_id": 457})");
         QVERIFY(r.ok);
         QCOMPARE(r.accepted, 1);

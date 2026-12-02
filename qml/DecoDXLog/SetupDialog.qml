@@ -2305,6 +2305,26 @@ DialogFrame {
                                    + "deleted there, and with the network down they wait in the queue and leave at the "
                                    + "next sending. Sending, automatic sending and the counters are in the QSL tab at the bottom.")
                     }
+                    SectionTitle { text: "HRDLog.net" }
+                    Note {
+                        id: hrdLogCheckpointNote
+                        visible: !!decolog.qsl.hrdLogPendingInfo.pending
+                        color: Theme.warningColor
+                        text: qsTr("HRDLog request awaiting review: %1 · %2 %3 UTC · %4 · local QSO %5 · log %6. Check HRDLog before retrying.")
+                              .arg(decolog.qsl.hrdLogPendingInfo.call || "—")
+                              .arg(decolog.qsl.hrdLogPendingInfo.date || "—")
+                              .arg(decolog.qsl.hrdLogPendingInfo.time || "—")
+                              .arg(decolog.qsl.hrdLogPendingInfo.band || "—")
+                              .arg(decolog.qsl.hrdLogPendingInfo.qsoId || "—")
+                              .arg(decolog.qsl.hrdLogPendingInfo.logPath || "—")
+                    }
+                    GlassButton {
+                        id: hrdLogCheckpointButton
+                        visible: !!decolog.qsl.hrdLogPendingInfo.pending
+                        enabled: !decolog.qsl.busy && !!decolog.qsl.hrdLogPendingInfo.nonce
+                        text: qsTr("Acknowledge reviewed HRDLog request…")
+                        onClicked: { hrdLogCheckpointReview.nonce=decolog.qsl.hrdLogPendingInfo.nonce; hrdLogCheckpointReview.open() }
+                    }
                     // ── Wavelog (o Cloudlog) ────────────────────────────────
                     SectionTitle { text: "Wavelog" }
                     RowLayout {
@@ -2350,18 +2370,6 @@ DialogFrame {
                                    + "sending and the counters are in the QSL tab at the bottom.")
                     }
                     Note {
-                        id: hrdLogCheckpointNote
-                        visible: !!decolog.qsl.hrdLogPendingInfo.pending
-                        color: Theme.warningColor
-                        text: qsTr("HRDLog request awaiting review: %1 · %2 %3 UTC · %4 · local QSO %5 · log %6. Check HRDLog before retrying.")
-                              .arg(decolog.qsl.hrdLogPendingInfo.call || "—")
-                              .arg(decolog.qsl.hrdLogPendingInfo.date || "—")
-                              .arg(decolog.qsl.hrdLogPendingInfo.time || "—")
-                              .arg(decolog.qsl.hrdLogPendingInfo.band || "—")
-                              .arg(decolog.qsl.hrdLogPendingInfo.qsoId || "—")
-                              .arg(decolog.qsl.hrdLogPendingInfo.logPath || "—")
-                    }
-                    Note {
                         id: wavelogCheckpointNote
                         visible: !!decolog.qsl.wavelogPendingInfo.pending
                         color: Theme.warningColor
@@ -2377,13 +2385,6 @@ DialogFrame {
                         enabled: !decolog.qsl.busy && !!decolog.qsl.wavelogPendingInfo.nonce
                         text: qsTr("Acknowledge reviewed Wavelog request…")
                         onClicked: { wavelogCheckpointReview.nonce=decolog.qsl.wavelogPendingInfo.nonce; wavelogCheckpointReview.open() }
-                    }
-                    GlassButton {
-                        id: hrdLogCheckpointButton
-                        visible: !!decolog.qsl.hrdLogPendingInfo.pending
-                        enabled: !decolog.qsl.busy && !!decolog.qsl.hrdLogPendingInfo.nonce
-                        text: qsTr("Acknowledge reviewed HRDLog request…")
-                        onClicked: { hrdLogCheckpointReview.nonce=decolog.qsl.hrdLogPendingInfo.nonce; hrdLogCheckpointReview.open() }
                     }
                     CredentialsList {
                         Layout.fillWidth: true

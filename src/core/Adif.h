@@ -45,6 +45,8 @@ struct AdifDocument {
     bool              conflictingRecordFields{false};
     int               firstConflictingRecord{0}; // 1-based, zero when absent
     QString           firstConflictingField;
+    QList<int>        conflictingRecords; // 1-based indices in records
+    int               conflictingEmptyRecords{0};
 };
 
 namespace adif {

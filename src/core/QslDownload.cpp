@@ -118,12 +118,14 @@ QUrl eqslCardImage(const QByteArray& html, const QUrl& page, QString* error)
     return {};
 }
 
-QList<AdifRecord> eqslConfirmations(const QByteArray& adif, QString* error)
+QList<AdifRecord> eqslConfirmations(const QByteArray& adif, QString* error, int* invalidRecords)
 {
     if (error)
         error->clear();
+    if (invalidRecords) *invalidRecords = 0;
     const auto document = adif::parse(adif);
-    if (document.conflictingRecordFields) {
+    if (invalidRecords) *invalidRecords = document.conflictingEmptyRecords;
+    if (document.conflictingRecordFields && !invalidRecords) {
         if (error)
             *error = Tr::tr("eQSL: conflicting repeated field %1 in record %2; review the response")
                          .arg(document.firstConflictingField).arg(document.firstConflictingRecord);
@@ -135,7 +137,12 @@ QList<AdifRecord> eqslConfirmations(const QByteArray& adif, QString* error)
         return {};
     }
     QList<AdifRecord> out;
-    for (AdifRecord r : document.records) {
+    for (qsizetype i=0; i<document.records.size(); ++i) {
+        if (document.conflictingRecords.contains(static_cast<int>(i)+1)) {
+            if (invalidRecords) ++*invalidRecords;
+            continue;
+        }
+        AdifRecord r = document.records.at(i);
         if (r.value(QStringLiteral("APP_EQSL_SWL")).trimmed().toUpper() == QLatin1String("Y"))
             continue;
         // Nella casella: QSL_SENT = Y e' l'eQSL che l'altro ha mandato.
@@ -450,7 +457,7 @@ void ConfirmationDownloader::downloadEqsl(const QString& user, const QString& pa
                 finish(report);
                 return;
             }
-            const auto records = confirmations::eqslConfirmations(adi->readAll(), &report.error);
+            const auto records = confirmations::eqslConfirmations(adi->readAll(), &report.error, &report.invalidRecords);
             if (!report.error.isEmpty()) {
                 finish(report);
                 return;

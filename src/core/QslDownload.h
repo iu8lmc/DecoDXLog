@@ -42,6 +42,7 @@ struct Report {
     bool ok{false};
     QString service;             // "eqsl" o "qrz"
     QString error;               // gia' tradotto
+    int invalidRecords{0};       // records skipped; do not advance the sync cursor
     QList<AdifRecord> confirmations;   // con QSLRDATE, pronte per applyConfirmation
 };
 
@@ -55,7 +56,7 @@ QUrl eqslCardImage(const QByteArray& html, const QUrl& page, QString* error);
 
 // Le eQSL ricevute del file .adi, come conferme (QSLRDATE = EQSL_QSLRDATE).
 // Le segnalazioni SWL non sono QSO e restano fuori.
-QList<AdifRecord> eqslConfirmations(const QByteArray& adif, QString* error = nullptr);
+QList<AdifRecord> eqslConfirmations(const QByteArray& adif, QString* error = nullptr, int* invalidRecords = nullptr);
 
 // QRZ: una pagina di risposta di FETCH.
 struct QrzPage {

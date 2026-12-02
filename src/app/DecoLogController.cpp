@@ -9459,6 +9459,7 @@ void DecoLogController::onConfirmationReport(const confirmations::Report& report
     const QSet<QString> ft2Before = confirmedAwardKeys(QStringLiteral("ft2"));
     ConfirmTally t = applyConfirmations(report.service, report.confirmations, a.only, a.except, a.label,
                                          a.credential);
+    t.invalid += report.invalidRecords;
     if (confirmations::syncHasUnresolvedRecords(t.errors, t.ambiguous, t.invalid)) m_confirmFailed = true;
     // Uno scarico per un periodo non e' un «siamo allineati»: lo scarico di
     // sempre riparte da dove era.

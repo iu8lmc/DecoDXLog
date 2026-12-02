@@ -142,6 +142,10 @@ AdifDocument parse(const QByteArray& data)
             doc.firstConflictingField=currentConflictField;
         }
         doc.conflictingRecordFields |= currentConflict;
+        if (currentConflict) {
+            if (current.isEmpty()) ++doc.conflictingEmptyRecords;
+            else doc.conflictingRecords.append(static_cast<int>(doc.records.size())+1);
+        }
     };
 
     // Tutto quello che precede il primo '<' e' testo libero d'intestazione. Se il

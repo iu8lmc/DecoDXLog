@@ -164,6 +164,8 @@ private:
     friend class QslControllerTest;
     void startNext();
     void startNextAutomaticUpload();
+    bool prepareExplicitUploadRetry(const QString& service);
+    bool m_automaticUploadDispatch{false};
     void uploadNextWeb();
     void finishBatch(const core::QslUploadResult& result);
     bool markSent(qint64 id, const QString& service, const core::QslUploadResult& result);

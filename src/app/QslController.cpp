@@ -290,8 +290,8 @@ QslController::QslController(Context context, QObject* parent)
                 QSettings settings;
                 ClubLogUploadJournal journal(settings);
                 if (result.requiresReconciliation && !result.remoteId.isEmpty()
-                    && journal.phase() == QLatin1String("queued") && journal.uploadId() == result.remoteId
-                    && journal.nonce() == m_clubLogJournalNonce) {
+                    && journal.fieldForNonce(m_clubLogJournalNonce, "phase").toString() == QLatin1String("queued")
+                    && journal.fieldForNonce(m_clubLogJournalNonce, "uploadId").toString() == result.remoteId) {
                     m_clubLogRestStage = QStringLiteral("polling");
                     const QString id = result.remoteId;
                     QTimer::singleShot(0, this, [this, id] {
@@ -966,6 +966,8 @@ void QslController::setTqslLocation(const QString& location)
 
 void QslController::setAutoUpload(const QString& service, bool automatic)
 {
+    // Re-enabling automatic sending is an explicit retry chosen by the user.
+    if (automatic && !m_auto.value(service) && !busy() && !prepareExplicitUploadRetry(service)) return;
     if (service==QLatin1String("wavelog") && automatic) {
         QSettings settings; settings.sync();
         if (settings.status()!=QSettings::NoError || HrdLogUploadJournal(settings,HrdLogUploadJournal::Kind::Wavelog).pending()) {
@@ -1210,10 +1212,58 @@ bool QslController::acknowledgeLotwPending(const QString& nonce)
     emit changed(); return true;
 }
 
+bool QslController::prepareExplicitUploadRetry(const QString& service)
+{
+    const bool hrd = service == QLatin1String("hrdlog");
+    const bool wave = service == QLatin1String("wavelog");
+    const bool crx = service == QLatin1String("crx");
+    const bool lotw = service == QLatin1String("lotw");
+    if (!hrd && !wave && !crx && !lotw) return true;
+    QSettings settings;
+    settings.sync();
+    if (settings.status() != QSettings::NoError) return false;
+    if (settings.fileName().isEmpty() || !QDir().mkpath(QFileInfo(settings.fileName()).absolutePath())) return false;
+    const QString suffix = hrd ? QStringLiteral(".hrdlog-flight.lock") : wave ? QStringLiteral(".wavelog-flight.lock") : lotw ? QStringLiteral(".lotw-flight.lock") : QStringLiteral(".crx-flight.lock");
+    QLockFile flight(settings.fileName() + suffix);
+    if (!flight.tryLock(0)) {
+        note(tr("%1: an upload is still in progress; try again shortly").arg(service.toUpper()), QStringLiteral("warning"));
+        return false;
+    }
+    HrdLogUploadJournal single(settings, wave ? HrdLogUploadJournal::Kind::Wavelog : HrdLogUploadJournal::Kind::HrdLog);
+    CrxUploadJournal crxJournal(settings);
+    LotwUploadJournal lotwJournal(settings);
+    if (!(crx ? crxJournal.pending() : lotw ? lotwJournal.pending() : single.pending())) return true;
+    QJsonObject entry = crx ? crxJournal.info() : lotw ? lotwJournal.info() : single.info();
+    const QString nonce = entry.value(QStringLiteral("nonce")).toString();
+    if (nonce.isEmpty() || (crx && entry.value(QStringLiteral("operation")).toString() != QLatin1String("upload"))) {
+        note(tr("%1: the previous operation needs attention before retrying").arg(service.toUpper()), QStringLiteral("warning"));
+        return false;
+    }
+    const QString historyKey = QStringLiteral("qsl/explicitRetryHistory/") + service;
+    const QByteArray previous = settings.value(historyKey).toByteArray();
+    QJsonArray history;
+    if (!previous.isEmpty()) {
+        QJsonParseError error;
+        const QJsonDocument doc = QJsonDocument::fromJson(previous, &error);
+        if (error.error != QJsonParseError::NoError || !doc.isArray()) return false;
+        history = doc.array();
+    }
+    entry.insert(QStringLiteral("retryAtUtc"), QDateTime::currentDateTimeUtc().toString(Qt::ISODateWithMs));
+    history.append(entry);
+    while (history.size() > 100) history.removeFirst();
+    settings.setValue(historyKey, QJsonDocument(history).toJson(QJsonDocument::Compact));
+    settings.sync();
+    if (settings.status() != QSettings::NoError || !(crx ? crxJournal.clear(nonce) : lotw ? lotwJournal.clear(nonce) : single.clear(nonce))) return false;
+    note(tr("%1: retrying the previous upload; the earlier result was not confirmed").arg(service.toUpper()), QStringLiteral("warning"));
+    emit changed();
+    return true;
+}
+
 void QslController::uploadQso(qint64 id, const QString& service)
 {
     if (busy() || !m_ctx.db)
         return;
+    if (!prepareExplicitUploadRetry(service)) return;
     if (service == QLatin1String("clublog")) {
         QSettings settings;
         if (ClubLogUploadJournal(settings).reservedIds(m_ctx.db->path()).contains(QString::number(id))) {
@@ -1230,6 +1280,7 @@ int QslController::uploadQsos(const QVariantList& ids, const QString& service)
 {
     if (busy() || !m_ctx.db || !m_ctx.db->isOpen() || ids.isEmpty())
         return 0;
+    if (!prepareExplicitUploadRetry(service)) return 0;
     // Solo quelli che a quel servizio devono ancora andare: rimandare un QSO
     // gia' confermato non serve a nessuno e fa arrabbiare il servizio.
     const QList<qint64> pending = m_ctx.db->qsosToUpload(service, 0);
@@ -1262,6 +1313,7 @@ void QslController::uploadPending(const QString& service, int limit)
     decolog::StartupSpan trace("QSL prepare pending uploads");
     if (busy() || !m_ctx.db || !m_ctx.db->isOpen())
         return;
+    if (!m_automaticUploadDispatch && !prepareExplicitUploadRetry(service)) return;
     int cap = limit;
     if (service == QLatin1String("lotw"))
         cap = limit > 0 ? qMin(limit, kLotwBatch) : kLotwBatch;
@@ -1301,7 +1353,9 @@ void QslController::startNextAutomaticUpload()
         // corso: non avviarlo usando una configurazione ormai superata.
         if (!m_auto.value(service))
             continue;
+        m_automaticUploadDispatch = true;
         uploadPending(service, 0);
+        m_automaticUploadDispatch = false;
     }
 }
 
@@ -1821,10 +1875,12 @@ bool QslController::clubLogCheckpointMatches() const
     QString exportError;
     const QByteArray document=m_ctx.db->exportAdifChecked(m_batch,false,QCoreApplication::applicationVersion(),&exportError);
     if (!exportError.isEmpty() || document.isEmpty()) return false;
-    return (journal.phase() == QLatin1String("queued") || journal.phase() == QLatin1String("submitting")) && journal.nonce() == m_clubLogJournalNonce
-        && journal.logIdentity() == m_ctx.db->path() && journal.station() == m_clubLogRestCall
-        && journal.localIds() == ids && !ids.isEmpty()
-        && journal.payloadSha256() == ClubLogUploadJournal::recordsFingerprint(document, int(ids.size()));
+    const auto phase = journal.fieldForNonce(m_clubLogJournalNonce, "phase").toString();
+    return (phase == QLatin1String("queued") || phase == QLatin1String("submitting"))
+        && journal.fieldForNonce(m_clubLogJournalNonce, "logIdentity").toString() == m_ctx.db->path()
+        && journal.fieldForNonce(m_clubLogJournalNonce, "station").toString() == m_clubLogRestCall
+        && journal.fieldForNonce(m_clubLogJournalNonce, "localIds").toStringList() == ids && !ids.isEmpty()
+        && journal.fieldForNonce(m_clubLogJournalNonce, "payloadSha256").toString() == ClubLogUploadJournal::recordsFingerprint(document, int(ids.size()));
 }
 
 void QslController::reconcileClubLogPresence(const QslUploadResult& pending)
@@ -1889,7 +1945,7 @@ void QslController::reconcileClubLogPresence(const QslUploadResult& pending)
                     const QString hash = ClubLogUploadJournal::recordsFingerprint(remainingDocument, int(remaining.size()));
                     QSettings settings;
                     ClubLogUploadJournal journal(settings);
-                    const QString reviewedFingerprint=journal.payloadSha256();
+                    const QString reviewedFingerprint=journal.fieldForNonce(m_clubLogJournalNonce, "payloadSha256").toString();
                     const int oldDuplicates = m_duplicates;
                     const bool saved = journal.reconcilePartial(m_clubLogJournalNonce, remainingIds, hash, [this, &identities, reviewedFingerprint] {
                         QSqlDatabase db = m_ctx.db->connection();
@@ -1945,7 +2001,7 @@ bool QslController::reconcileClubLogBatch(const QHash<qint64, QString>& identiti
     const int oldAccepted = m_accepted, oldDuplicates = m_duplicates, oldRejected = m_rejected;
     QSettings settings;
     ClubLogUploadJournal journal(settings);
-    const QString reviewedFingerprint=journal.payloadSha256();
+    const QString reviewedFingerprint=journal.fieldForNonce(m_clubLogJournalNonce, "payloadSha256").toString();
     const bool saved = journal.reconcileAndClear(m_clubLogJournalNonce, [this, &matched, &identities, reviewedFingerprint] {
         QSqlDatabase db = m_ctx.db->connection();
         if (!db.transaction()) return false;
@@ -2104,9 +2160,9 @@ void QslController::finishBatch(const QslUploadResult& result)
             if (m_clubLogRestJournalThisRun) {
                 QSettings settings;
                 ClubLogUploadJournal journal(settings);
-                const QString reviewedFingerprint=journal.payloadSha256();
-                const QString reviewedPath=journal.logIdentity();
-                const QStringList reviewedIds=journal.localIds();
+                const QString reviewedFingerprint=journal.fieldForNonce(m_clubLogJournalNonce, "payloadSha256").toString();
+                const QString reviewedPath=journal.fieldForNonce(m_clubLogJournalNonce, "logIdentity").toString();
+                const QStringList reviewedIds=journal.fieldForNonce(m_clubLogJournalNonce, "localIds").toStringList();
                 clubLogStatePersisted = journal.reconcileAndClear(m_clubLogJournalNonce,
                     [this, &service, &result, reviewedFingerprint, reviewedPath, reviewedIds] {
                         if (!m_ctx.db || !m_ctx.db->isOpen() || !m_ctx.db->fileIdentityMatchesOpen() ||

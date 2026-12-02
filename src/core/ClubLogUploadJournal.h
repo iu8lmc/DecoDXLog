@@ -46,6 +46,18 @@ public:
     QString payloadSha256() const { return m_settings.value(key("payloadSha256")).toString(); }
     QString nonce() const { return m_settings.value(key("nonce")).toString(); }
 
+    QVariant fieldForNonce(const QString& expectedNonce, const QString& field) const
+    {
+        static const QSet<QString> fields{QStringLiteral("phase"), QStringLiteral("uploadId"),
+            QStringLiteral("station"), QStringLiteral("logIdentity"), QStringLiteral("localIds"),
+            QStringLiteral("payloadSha256"), QStringLiteral("nonce")};
+        if (!fields.contains(field)) return {};
+        m_settings.sync();
+        if (m_settings.status() != QSettings::NoError) return {};
+        const QString path = pathForNonce(expectedNonce);
+        return path.isEmpty() ? QVariant{} : m_settings.value(path + QLatin1Char('/') + field);
+    }
+
     QSet<QString> reservedIds(const QString& logIdentity) const
     {
         QSet<QString> ids;
@@ -102,10 +114,11 @@ public:
         QLockFile lock(m_settings.fileName() + QStringLiteral(".clublog-submit.lock"));
         if (!lock.tryLock(0)) return false;
         m_settings.sync();
-        if (m_settings.status() != QSettings::NoError || nonce() != expectedNonce
-            || phase() != QLatin1String("submitting") || id.isEmpty()) return false;
-        m_settings.setValue(key("uploadId"), id);
-        m_settings.setValue(key("phase"), QStringLiteral("queued"));
+        const QString path = pathForNonce(expectedNonce);
+        if (m_settings.status() != QSettings::NoError || path.isEmpty()
+            || m_settings.value(path + QStringLiteral("/phase")).toString() != QLatin1String("submitting") || id.isEmpty()) return false;
+        m_settings.setValue(path + QStringLiteral("/uploadId"), id);
+        m_settings.setValue(path + QStringLiteral("/phase"), QStringLiteral("queued"));
         m_settings.sync();
         return m_settings.status() == QSettings::NoError;
     }
@@ -114,9 +127,10 @@ public:
         QLockFile lock(m_settings.fileName() + QStringLiteral(".clublog-submit.lock"));
         if (!lock.tryLock(0)) return false;
         m_settings.sync();
-        if (m_settings.status() != QSettings::NoError || !pending() || nonce() != expectedNonce) return false;
-        m_settings.remove(QStringLiteral("clubLogRestUpload"));
-        restoreNext();
+        const QString path = pathForNonce(expectedNonce);
+        if (m_settings.status() != QSettings::NoError || path.isEmpty()) return false;
+        m_settings.remove(path);
+        if (path == QLatin1String("clubLogRestUpload")) restoreNext();
         m_settings.sync();
         return m_settings.status() == QSettings::NoError;
     }
@@ -125,10 +139,11 @@ public:
         QLockFile lock(m_settings.fileName() + QStringLiteral(".clublog-submit.lock"));
         if (!lock.tryLock(0)) return false;
         m_settings.sync();
-        if (m_settings.status() != QSettings::NoError || !pending() || nonce() != expectedNonce) return false;
+        const QString path = pathForNonce(expectedNonce);
+        if (m_settings.status() != QSettings::NoError || path.isEmpty()) return false;
         if (!saveLocalResult()) return false;
-        m_settings.remove(QStringLiteral("clubLogRestUpload"));
-        restoreNext();
+        m_settings.remove(path);
+        if (path == QLatin1String("clubLogRestUpload")) restoreNext();
         m_settings.sync();
         return m_settings.status() == QSettings::NoError;
     }
@@ -140,15 +155,30 @@ public:
         QLockFile lock(m_settings.fileName() + QStringLiteral(".clublog-submit.lock"));
         if (!lock.tryLock(0)) return false;
         m_settings.sync();
-        if (m_settings.status() != QSettings::NoError || !pending() || nonce() != expectedNonce) return false;
+        const QString path = pathForNonce(expectedNonce);
+        if (m_settings.status() != QSettings::NoError || path.isEmpty()) return false;
         if (!saveLocalResult()) return false;
-        m_settings.setValue(key("localIds"), remaining);
-        m_settings.setValue(key("payloadSha256"), fingerprint);
+        m_settings.setValue(path + QStringLiteral("/localIds"), remaining);
+        m_settings.setValue(path + QStringLiteral("/payloadSha256"), fingerprint);
         m_settings.sync();
         return m_settings.status() == QSettings::NoError;
     }
 
 private:
+    QString pathForNonce(const QString& expectedNonce) const
+    {
+        if (pending() && nonce() == expectedNonce) return QStringLiteral("clubLogRestUpload");
+        if (expectedNonce.isEmpty()) return {};
+        m_settings.beginGroup(QStringLiteral("clubLogRestPending"));
+        const QStringList groups = m_settings.childGroups();
+        m_settings.endGroup();
+        for (const QString& group : groups) {
+            const QString path = QStringLiteral("clubLogRestPending/") + group;
+            if (m_settings.value(path + QStringLiteral("/phase")).toString().isEmpty()) continue;
+            if (m_settings.value(path + QStringLiteral("/nonce")).toString() == expectedNonce) return path;
+        }
+        return {};
+    }
     void restoreNext()
     {
         m_settings.beginGroup(QStringLiteral("clubLogRestPending"));
