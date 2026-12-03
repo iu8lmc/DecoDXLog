@@ -650,10 +650,16 @@ int main(int argc, char* argv[])
     parser.process(app);
 
     QString dbPath = parser.value(dbOption);
+    QString missingDefaultLog;
     if (dbPath.isEmpty()) {
         const QString dir = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
         QDir().mkpath(dir);
         dbPath = QDir(dir).filePath(QStringLiteral("decodxlog.sqlite"));
+        const QString selected = QSettings().value(QStringLiteral("logs/defaultPath")).toString();
+        if (!selected.isEmpty()) {
+            if (QFileInfo(selected).isFile()) dbPath = selected;
+            else missingDefaultLog = selected;
+        }
     }
 
     // Install the process-wide output policy before any controller or child
@@ -856,6 +862,7 @@ int main(int argc, char* argv[])
     DxCalendarCache dxCalendarCache;
     engine.rootContext()->setContextProperty(QStringLiteral("dxCalendarCache"), &dxCalendarCache);
     engine.rootContext()->setContextProperty(QStringLiteral("decolog"), &controller);
+    engine.rootContext()->setContextProperty(QStringLiteral("missingDefaultLog"), missingDefaultLog);
     // The bulk UI regression probe can modify and delete records. Only allow
     // it against an explicitly marked test root with isolated settings and DB.
     const QString bulkTestRoot = QFileInfo(qEnvironmentVariable("DECODXLOG_DATA_ROOT")).canonicalFilePath();

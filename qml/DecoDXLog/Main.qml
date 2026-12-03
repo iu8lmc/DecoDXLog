@@ -12,6 +12,13 @@ import Decodium.UI
 
 RoundedWindow {
     id: window
+    MessageDialog {
+        id: missingDefaultLogDialog
+        title: qsTr("Default log unavailable")
+        text: qsTr("The default log could not be found: %1. A log at the original location was opened instead. Reconnect the drive or choose a log in the Log window.").arg(missingDefaultLog)
+        buttons: MessageDialog.Ok
+        onAccepted: logsDialog.openDialog()
+    }
     function probeLocalFileUrl(path) { const p=String(path).replace(/\\/g,"/"); return "file://" + (p.startsWith("/") ? "" : "/") + encodeURI(p).replace(/#/g,"%23").replace(/\?/g,"%3F") }
 
     Timer {
@@ -1224,6 +1231,7 @@ RoundedWindow {
     }
 
     Component.onCompleted: {
+        if (missingDefaultLog.length) Qt.callLater(() => missingDefaultLogDialog.open())
         if (!layout.dxCalendarIntroduced) {
             const hidden = window.panelListOf(layout.hiddenPanels)
             if (hidden.indexOf("dxcalendar") < 0)

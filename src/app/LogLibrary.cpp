@@ -89,6 +89,23 @@ bool LogLibrary::askAtStart() const
     return QSettings().value(QStringLiteral("logs/askAtStart"), false).toBool();
 }
 
+QString LogLibrary::defaultLog() const
+{
+    return QSettings().value(QStringLiteral("logs/defaultPath")).toString();
+}
+
+QString LogLibrary::setDefaultLog(const QString& path)
+{
+    const QFileInfo file(path);
+    if (!file.exists() || !file.isFile()) return tr("The log file is not available.");
+    QSettings settings;
+    settings.setValue(QStringLiteral("logs/defaultPath"), canonical(path));
+    settings.sync();
+    if (settings.status() != QSettings::NoError) return tr("The default log could not be saved.");
+    emit changed();
+    return {};
+}
+
 void LogLibrary::setAskAtStart(bool ask)
 {
     QSettings().setValue(QStringLiteral("logs/askAtStart"), ask);
@@ -153,6 +170,7 @@ QVariantList LogLibrary::logs() const
             {QStringLiteral("path"), QDir::toNativeSeparators(e.path)},
             {QStringLiteral("folder"), QDir::toNativeSeparators(info.absolutePath())},
             {QStringLiteral("current"), canonical(e.path) == m_current},
+            {QStringLiteral("isDefault"), !defaultLog().isEmpty() && canonical(e.path) == canonical(defaultLog())},
             {QStringLiteral("missing"), !exists},
             {QStringLiteral("qsos"), qsos},
             {QStringLiteral("lastUsed"), e.lastUsed},

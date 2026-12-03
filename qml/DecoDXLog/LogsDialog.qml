@@ -155,6 +155,11 @@ DialogFrame {
                                     tone: Theme.accentColor
                                 }
                                 Pill {
+                                    visible: !!modelData.isDefault
+                                    text: qsTr("default")
+                                    tone: Theme.primaryColor
+                                }
+                                Pill {
                                     visible: (modelData.kind || "general") !== "general"
                                     text: (modelData.event || "").length
                                           ? root.kindLabel(modelData.kind) + " · " + modelData.event
@@ -170,6 +175,16 @@ DialogFrame {
                                                             : modelData.folder
                                 color: Theme.textSecondary
                                 font.pixelSize: 11
+                            }
+                        }
+                        GlassButton {
+                            visible: !modelData.missing && !modelData.isDefault
+                            text: qsTr("Set as default")
+                            buttonHeight: 26
+                            onClicked: {
+                                root.message = root.library.setDefaultLog(modelData.path)
+                                root.messageOk = !root.message.length
+                                if (root.messageOk) root.message = qsTr("Default log saved. It will open at startup.")
                             }
                         }
                         GlassButton {

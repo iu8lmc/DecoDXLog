@@ -62,6 +62,19 @@ private slots:
                  QStringLiteral("CQ WW SSB 2026"));
     }
 
+    void defaultLogPersistsAndRejectsMissingFile()
+    {
+        LogLibrary library;
+        QVERIFY(library.defaultLog().isEmpty());
+        const QString path = m_dir.filePath(QStringLiteral("preferred.sqlite"));
+        { core::LogDatabase db; QVERIFY(db.open(path)); }
+        QVERIFY(library.setDefaultLog(path).isEmpty());
+        LogLibrary restarted;
+        QCOMPARE(QFileInfo(restarted.defaultLog()).canonicalFilePath(), QFileInfo(path).canonicalFilePath());
+        QVERIFY(!restarted.setDefaultLog(m_dir.filePath(QStringLiteral("missing.sqlite"))).isEmpty());
+        QCOMPARE(QFileInfo(restarted.defaultLog()).canonicalFilePath(), QFileInfo(path).canonicalFilePath());
+    }
+
     void aNameWithSlashesDoesNotBecomeAFolder()
     {
         LogLibrary library;

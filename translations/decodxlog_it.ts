@@ -5179,6 +5179,9 @@ Aprilo una volta in DecoDXLog per aggiornarlo.</translation>
 </context>
 <context>
     <name>LogsDialog</name>
+    <message><source>default</source><translation>predefinito</translation></message>
+    <message><source>Set as default</source><translation>Imposta come predefinito</translation></message>
+    <message><source>Default log saved. It will open at startup.</source><translation>Log predefinito salvato. Si aprirà all’avvio.</translation></message>
     <message>
         <source>Station logs</source>
         <translation>Log della stazione</translation>
@@ -5350,6 +5353,8 @@ Aprilo una volta in DecoDXLog per aggiornarlo.</translation>
 </context>
 <context>
     <name>Main</name>
+    <message><source>Default log unavailable</source><translation>Log predefinito non disponibile</translation></message>
+    <message><source>The default log could not be found: %1. A log at the original location was opened instead. Reconnect the drive or choose a log in the Log window.</source><translation>Il log predefinito non è stato trovato: %1. È stato aperto un log nella posizione originale. Ricollega il disco oppure scegli un log nella finestra Log.</translation></message>
     <message><source>Unrecognized CSV columns in %1 record(s) are preserved as additional data and are not mapped to log fields. Column numbers and headings (up to 100): %2</source><translation>Le colonne CSV non riconosciute in %1 QSO sono conservate come dati aggiuntivi e non sono associate ai campi del log. Numeri e intestazioni delle colonne (massimo 100): %2</translation></message>
     <message><source>Unrecognized N1MM columns in %1 record(s) are preserved as additional data and are not mapped to log fields. Column numbers and names (up to 100): %2</source><translation>Le colonne N1MM non riconosciute in %1 QSO sono conservate come dati aggiuntivi e non sono associate ai campi del log. Numeri e nomi delle colonne (massimo 100): %2</translation></message>
     <message><source>Keep all possible duplicates</source><translation>Conserva tutti i possibili duplicati</translation></message>

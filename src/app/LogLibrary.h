@@ -25,6 +25,7 @@ class LogLibrary : public QObject {
     Q_PROPERTY(QVariantList logs READ logs NOTIFY changed)
     Q_PROPERTY(QString current READ current NOTIFY changed)
     Q_PROPERTY(bool askAtStart READ askAtStart WRITE setAskAtStart NOTIFY changed)
+    Q_PROPERTY(QString defaultLog READ defaultLog NOTIFY changed)
 
 public:
     explicit LogLibrary(QObject* parent = nullptr);
@@ -36,6 +37,8 @@ public:
     // I file di tutti i log dell'elenco, anche quelli chiusi.
     QStringList paths() const;
     bool askAtStart() const;
+    QString defaultLog() const;
+    Q_INVOKABLE QString setDefaultLog(const QString& path);
     void setAskAtStart(bool ask);
 
     // Il log aperto adesso: si segna nell'elenco (e ci entra se non c'era).
