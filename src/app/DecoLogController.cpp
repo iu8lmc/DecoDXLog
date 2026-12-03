@@ -11,6 +11,7 @@
 #include "core/FileIdentity.h"
 #include "core/ActivityReport.h"
 #include "core/ClubLogCtyRequest.h"
+#include "core/UsCallZones.h"
 #include "core/ClubLogAccessGuard.h"
 #include "core/LogMigration.h"
 #include "../StartupTrace.h"
@@ -257,31 +258,10 @@ QString n1mmMode(const QString& mode)
     return upper == QLatin1String("SSB") ? QStringLiteral("USB") : upper;
 }
 
-// Le colonne della griglia banda x modo: quelle che un operatore si aspetta di
-// vedere sempre, anche vuote. Le altre si aggiungono solo se il log le ha.
-const QStringList kSlotBands{
-    QStringLiteral("160m"), QStringLiteral("80m"), QStringLiteral("40m"), QStringLiteral("30m"),
-    QStringLiteral("20m"), QStringLiteral("17m"), QStringLiteral("15m"), QStringLiteral("12m"),
-    QStringLiteral("10m"), QStringLiteral("6m"), QStringLiteral("2m"), QStringLiteral("70cm")};
-
 // La griglia gia' montata: le colonne, e per ogni riga (CW, digitale, fonia) una
 // casella per colonna. Vuota dove non si e' lavorato: in QML resta un buco grigio.
-QVariantMap slotGrid(const QList<LogDatabase::BandModeSlot>& worked)
+QVariantMap slotGrid(const QList<LogDatabase::BandModeSlot>& worked, const QStringList& columns)
 {
-    QStringList columns = kSlotBands;
-    // Una banda fuori dall'elenco (630m, 23cm, un satellite) non si butta via:
-    // va in fondo, nell'ordine delle bande.
-    QStringList extra;
-    for (const auto& s : worked) {
-        if (!s.band.isEmpty() && !columns.contains(s.band) && !extra.contains(s.band))
-            extra << s.band;
-    }
-    const QStringList order = bands::all();
-    std::sort(extra.begin(), extra.end(), [&order](const QString& a, const QString& b) {
-        return order.indexOf(a) < order.indexOf(b);
-    });
-    columns << extra;
-
     struct Row { const char* group; QString label; };
     const QVector<Row> rows{
         {"CW",    QStringLiteral("CW")},
@@ -658,6 +638,11 @@ DecoLogController::DecoLogController(QObject* parent)
                 m_credentials->readSecret(service, std::move(done));
             });
     connect(&m_qrzProfile, &CallbookProfileVerifier::changed, this, &DecoLogController::qrzProfileChanged);
+    connect(&m_eqslMembers, &EqslMemberList::changed, this, [this] {
+        ++m_eqslMemberRevision;
+        emit eqslMembersChanged();
+    });
+    m_eqslMembers.start();
     connect(&m_hamqthProfile, &CallbookProfileVerifier::changed, this, &DecoLogController::hamqthProfileChanged);
     connect(m_credentials, &CredentialStore::finished, this,
             [this](const QString& service, bool ok, const QString& message) {
@@ -1030,6 +1015,7 @@ void DecoLogController::refreshStatsInBackground()
 
 bool DecoLogController::openDatabase(const QString& path)
 {
+    m_lookupQsoId = 0;
     m_gridPointsValid = false;
     m_gridPointsCache.clear();
     const bool ok = m_db.open(path);
@@ -2585,43 +2571,40 @@ QString DecoLogController::installCountries(const QUrl& url)
 namespace {
 bool applyEntitySnapshot(AdifRecord& record, const Countries& countries, const ClubLogCty& cty)
 {
-    // Con il cty.xml di Club Log l'entita' e' quella del giorno del QSO.
+    const QString call = record.value(QStringLiteral("CALL"));
+    const auto entity = countries.lookup(call);
+    CtyMatch dated;
     if (!cty.isEmpty()) {
         const QDateTime when = QDateTime::fromString(
             LogDatabase::isoFromAdif(record.value(QStringLiteral("QSO_DATE")), record.value(QStringLiteral("TIME_ON"))),
             Qt::ISODate);
-        const CtyMatch m = cty.lookup(record.value(QStringLiteral("CALL")), when);
-        if (m.found) {
-            const QString existing = record.value(QStringLiteral("DXCC"));
-            if (!existing.isEmpty() && existing.toInt() != m.adif)
-                return false;
-            const auto e = countries.lookup(record.value(QStringLiteral("CALL")));
-            bool changed = false;
-            auto fill = [&record, &changed](const char* field, const QString& value) {
-                if (record.value(QLatin1String(field)).isEmpty() && !value.isEmpty()) {
-                    record.set(QLatin1String(field), value);
-                    changed = true;
-                }
-            };
-            fill("DXCC", QString::number(m.adif));
-            // Il nome come lo scrive cty.csv, se e' la stessa entita': Club Log
-            // scrive in maiuscolo.
-            fill("COUNTRY", e && e->dxcc == m.adif ? e->name : m.name);
-            fill("CQZ", m.cqz > 0 ? QString::number(m.cqz) : QString());
-            fill("ITUZ", e && e->dxcc == m.adif && e->ituZone > 0 ? QString::number(e->ituZone) : QString());
-            fill("CONT", m.cont);
-            return changed;
-        }
+        dated = cty.lookup(call, when);
     }
-    const auto e = countries.lookup(record.value(QStringLiteral("CALL")));
-    if (!e)
+    if (!dated.found && !entity)
         return false;
-    // Il DXCC decide il resto: se il QSO ne ha gia' uno diverso (una correzione
-    // dell'operatore, un'isola che cty.csv non distingue) non si tocca niente.
+    const int dxcc = dated.found ? dated.adif : entity->dxcc;
     const QString existing = record.value(QStringLiteral("DXCC"));
-    if (!existing.isEmpty() && existing.toInt() != e->dxcc)
+    if (!existing.isEmpty() && existing.toInt() != dxcc)
         return false;
 
+    const bool sameEntity = entity && entity->dxcc == dxcc;
+    int cq = dated.found ? dated.cqz : entity->cqZone;
+    int itu = sameEntity ? entity->ituZone : 0;
+    if (dxcc == 291) {
+        const auto location = usCallZones(dxcc, record.value(QStringLiteral("STATE")),
+                                         record.value(QStringLiteral("GRIDSQUARE")));
+        if (!dated.specificCqZone) {
+            cq = location.cq;
+            if (!cq && sameEntity && entity->cqZoneSource != QLatin1String("entity"))
+                cq = entity->cqZone;
+        }
+        itu = location.itu;
+        // A state that spans an ITU boundary needs a locator or an exact
+        // callsign override. A call-area prefix does not resolve that boundary.
+        if (!itu && sameEntity && (entity->ituZoneSource == QLatin1String("exact")
+                || (!location.cq && entity->ituZoneSource == QLatin1String("prefix"))))
+            itu = entity->ituZone;
+    }
     bool changed = false;
     auto fill = [&record, &changed](const char* field, const QString& value) {
         if (record.value(QLatin1String(field)).isEmpty() && !value.isEmpty()) {
@@ -2629,11 +2612,11 @@ bool applyEntitySnapshot(AdifRecord& record, const Countries& countries, const C
             changed = true;
         }
     };
-    fill("DXCC", QString::number(e->dxcc));
-    fill("COUNTRY", e->name);
-    fill("CQZ", e->cqZone > 0 ? QString::number(e->cqZone) : QString());
-    fill("ITUZ", e->ituZone > 0 ? QString::number(e->ituZone) : QString());
-    fill("CONT", e->continent);
+    fill("DXCC", QString::number(dxcc));
+    fill("COUNTRY", sameEntity ? entity->name : dated.name);
+    fill("CQZ", cq > 0 ? QString::number(cq) : QString());
+    fill("ITUZ", itu > 0 ? QString::number(itu) : QString());
+    fill("CONT", dated.found ? dated.cont : entity->continent);
     return changed;
 }
 } // namespace
@@ -4656,6 +4639,11 @@ void DecoLogController::finalizeIncomingQso(const AdifRecord& input, const AdifR
         m_incoming.removeLast();
     emit incomingChanged();
 
+    // LoggedADIF can arrive without a prior status packet. Follow the contact
+    // when enabled, but do not replace a different active DX from the decoder.
+    if (m_followDx && source.startsWith(QLatin1String("udp")) && !call.isEmpty()
+        && (m_status.dxCall.trimmed().isEmpty() || m_status.dxCall.trimmed().compare(call, Qt::CaseInsensitive) == 0))
+        setLookupCall(call);
     if (call == m_lookupCall.toUpper())
         refreshCallInfo();
 }
@@ -8461,7 +8449,9 @@ void DecoLogController::onLotwReport(const lotw::Report& report)
     m_lotwStatus = tr("LoTW: %1 new confirmations, %2 already marked, %3 not in the log")
                        .arg(confirmed).arg(already).arg(notFound);
     if (tally.detailsUpdated > 0)
-        m_lotwStatus += tr("; %1 previously confirmed QSO(s) updated with a missing state").arg(tally.detailsUpdated);
+        m_lotwStatus += tr("; %1 previously confirmed QSO(s) updated with LoTW location details").arg(tally.detailsUpdated);
+    if (tally.detailConflicts > 0)
+        m_lotwStatus += tr("; %1 QSO(s) have location differences to review (first 10 in activity)").arg(tally.detailConflicts);
     if (tally.errors > 0)
         m_lotwStatus += tr("; %1 database error(s), download cursor not advanced").arg(tally.errors);
     if (tally.ambiguous > 0 || tally.invalid > 0)
@@ -8469,7 +8459,7 @@ void DecoLogController::onLotwReport(const lotw::Report& report)
     if (!ranged && full && (tally.errors || tally.ambiguous || tally.invalid) && nextCursor!=previousCursor)
         m_lotwStatus += tr("; the next sync will recheck the full history");
     m_db.setSetting(QStringLiteral("lotw.last_result"), m_lotwStatus);
-    addActivity(QStringLiteral("LOTW"), m_lotwStatus, tally.errors > 0 ? QStringLiteral("error") : (tally.ambiguous > 0 || tally.invalid > 0) ? QStringLiteral("warning") : confirmed > 0 ? QStringLiteral("success") : QStringLiteral("info"));
+    addActivity(QStringLiteral("LOTW"), m_lotwStatus, tally.errors > 0 ? QStringLiteral("error") : (tally.ambiguous > 0 || tally.invalid > 0 || tally.detailConflicts > 0) ? QStringLiteral("warning") : confirmed > 0 ? QStringLiteral("success") : QStringLiteral("info"));
     for (const QString& m : missing)
         addActivity(QStringLiteral("LOTW"), tr("  not in the log: %1").arg(m), QStringLiteral("warning"));
     if (invalid > 0)
@@ -8546,9 +8536,18 @@ DecoLogController::ConfirmTally DecoLogController::applyConfirmations(const QStr
     };
     const bool transaction = db.transaction();
     if (!transaction) { ++t.errors; return t; }
+    int detailConflictWarnings=0;
     for (const AdifRecord& c : list) {
         const ConfirmationResult r = m_db.applyConfirmation(service, c, 1800, onlyProfiles, exceptProfiles,
                                                            service == QLatin1String("lotw"));
+        if (!r.detailConflicts.isEmpty() && (r.status == ConfirmationResult::Status::Confirmed || r.status == ConfirmationResult::Status::AlreadyConfirmed)) {
+            ++t.detailConflicts;
+            const QVariantMap conflictRow = row(c, QStringLiteral("location_conflict"), r.detailConflicts.join(QStringLiteral(", ")), r.id);
+            if (!conflictRow.isEmpty()) t.rows << conflictRow;
+            if (detailConflictWarnings++ < 10)
+                addActivity(QStringLiteral("LOTW"), tr("%1 %2 %3: location differs from LoTW (%4); review the QSO")
+                            .arg(c.value(QStringLiteral("CALL")), c.value(QStringLiteral("QSO_DATE")), c.value(QStringLiteral("TIME_ON")), r.detailConflicts.join(QStringLiteral(", "))), QStringLiteral("warning"));
+        }
         switch (r.status) {
         case ConfirmationResult::Status::Confirmed: {
             ++t.confirmed;
@@ -8627,6 +8626,7 @@ void DecoLogController::recordQslImport(const QString& label, const QString& ser
                         {QStringLiteral("whenText"), QDateTime::currentDateTime().toString(dates::shortFormat() + QStringLiteral(" HH:mm"))},
                         {QStringLiteral("confirmed"), t.confirmed},
                         {QStringLiteral("already"), t.already},
+                        {QStringLiteral("detailConflicts"), t.detailConflicts},
                         {QStringLiteral("ambiguous"), t.ambiguous},
                         {QStringLiteral("notFound"), t.notFound},
                         {QStringLiteral("invalid"), t.invalid},
@@ -10139,18 +10139,28 @@ QVariantList DecoLogController::gridPoints() const
 void DecoLogController::setLookupCall(const QString& call)
 {
     // Programmatic entry-field changes can echo the spot we just selected.
-    if (!m_applyingClusterQso && call.trimmed().toUpper() != m_lookupCall)
+    if (!m_applyingClusterQso && (m_lookupQsoId != 0 || call.trimmed().toUpper() != m_lookupCall))
         setLookupCallOnBand(call, {});
 }
 
-void DecoLogController::setLookupCallOnBand(const QString& call, const QString& band)
+void DecoLogController::lookupLogbookRow(int row)
+{
+    if (!m_model)
+        return;
+    const qint64 id = m_model->idAt(row);
+    if (id > 0)
+        setLookupCallOnBand(m_model->callAt(row), {}, id);
+}
+
+void DecoLogController::setLookupCallOnBand(const QString& call, const QString& band, qint64 qsoId)
 {
     decolog::StartupSpan trace("DecoLogController::setLookupCall");
-    const bool bandChanged = band != m_lookupSpotBand;
+    const bool contextChanged = band != m_lookupSpotBand || qsoId != m_lookupQsoId;
+    m_lookupQsoId = qsoId;
     m_lookupSpotBand = band;
     const QString c = call.trimmed().toUpper();
     if (c == m_lookupCall) {
-        if (bandChanged)
+        if (contextChanged)
             refreshCallInfo();
         return;
     }
@@ -10606,10 +10616,69 @@ void DecoLogController::updateRotorDxBearing(const QString& call, double azimuth
     m_rotor->dxBearing(call, azimuth, !routed);
 }
 
+namespace {
+// A legacy QSO can have the continental-US default saved as its own zone.
+// Keep the logged value and expose any independent, conflicting location evidence.
+void setUsCardZones(QVariantMap& info, const WorkedBefore& wb, const QVariantMap& book,
+                    const std::optional<DxccEntity>& cty)
+{
+    const QString state = info.value(QStringLiteral("state")).toString();
+    const auto geo = usCallZones(291, state, info.value(QStringLiteral("gridsquare")).toString());
+    auto zone = [&](const char* key, int saved, int byLocation, int byBook, int byCty,
+                    const QString& ctySource, int maxZone) {
+        int estimate = byLocation;
+        QString source = state;
+        if (estimate == 0 && byBook > 0 && byBook <= maxZone) {
+            estimate = byBook;
+            source = book.value(QStringLiteral("source")).toString();
+        }
+        // A prefix cannot locate the station within a state split between ITU zones.
+        if (estimate == 0 && (ctySource == QLatin1String("exact") ||
+                             (geo.cq == 0 && ctySource == QLatin1String("prefix")))) {
+            estimate = byCty;
+            source = ctySource == QLatin1String("exact") ? QStringLiteral("CTY") : QStringLiteral("CTY ~");
+        }
+        const QString field = QLatin1String(key);
+        const bool logged = saved > 0 && saved <= maxZone;
+        info[field] = logged ? saved : estimate;
+        info[field + QStringLiteral("Source")] = logged ? QStringLiteral("QSO") : source;
+        if (logged && estimate > 0 && estimate != saved) {
+            info[field + QStringLiteral("Alternative")] = estimate;
+            info[field + QStringLiteral("AlternativeSource")] = source;
+        }
+    };
+    const DxccEntity e = cty && cty->dxcc == 291 ? *cty : DxccEntity{};
+    zone("cqz", wb.cqz, geo.cq, book.value(QStringLiteral("cqZone")).toInt(), e.cqZone, e.cqZoneSource, 40);
+    zone("ituz", wb.ituz, geo.itu, book.value(QStringLiteral("ituZone")).toInt(), e.ituZone, e.ituZoneSource, 90);
+}
+}
+
 void DecoLogController::refreshCallInfo()
 {
     decolog::StartupSpan trace("DecoLogController::refreshCallInfo");
-    const WorkedBefore wb = m_db.workedBefore(m_lookupCall);
+    const quint64 generation = m_db.openGeneration();
+    const qint64 dataVersion = m_db.dataVersion();
+    const qint64 changes = m_db.connectionChanges();
+    if (m_callInfoBandsLogVersion != m_logVersion || m_callInfoBandsGeneration != generation
+        || m_callInfoBandsDataVersion != dataVersion || m_callInfoBandsChanges != changes) {
+        m_callInfoBands.clear();
+        for (const CountRow& row : m_db.countByBand()) {
+            if (!row.key.isEmpty())
+                m_callInfoBands << row.key;
+        }
+        const QStringList order = bands::all();
+        std::sort(m_callInfoBands.begin(), m_callInfoBands.end(), [&order](const QString& a, const QString& b) {
+            const qsizetype left = order.indexOf(a), right = order.indexOf(b);
+            if (left != right)
+                return (left < 0 ? order.size() : left) < (right < 0 ? order.size() : right);
+            return a < b;
+        });
+        m_callInfoBandsLogVersion = m_logVersion;
+        m_callInfoBandsGeneration = generation;
+        m_callInfoBandsDataVersion = dataVersion;
+        m_callInfoBandsChanges = changes;
+    }
+    const WorkedBefore wb = m_db.workedBefore(m_lookupCall, m_lookupQsoId);
     QVariantList recent;
     for (const WorkedEntry& e : wb.recent) {
         recent << QVariantMap{
@@ -10639,11 +10708,12 @@ void DecoLogController::refreshCallInfo()
         {QStringLiteral("ituz"), wb.ituz},
         {QStringLiteral("recent"), recent},
         {QStringLiteral("workedFt2"), wb.modes.contains(QStringLiteral("FT2"))},
-        {QStringLiteral("slots"), slotGrid(m_db.bandModeSlotsForCall(m_lookupCall))},
+        {QStringLiteral("slots"), slotGrid(m_db.bandModeSlotsForCall(m_lookupCall), m_callInfoBands)},
     };
 
     // Il callbook completa quello che il log non sa: nome, QTH, locatore. Quello
     // che c'e' nel log resta, perche' e' quello che l'operatore ha confermato.
+    QVariantMap locationBook;
     if (const auto it = m_callbookResults.constFind(m_lookupCall); it != m_callbookResults.constEnd()) {
         const QVariantMap& cb = *it;
         info[QStringLiteral("callbook")] = cb;
@@ -10653,13 +10723,23 @@ void DecoLogController::refreshCallInfo()
         };
         prefer("name", cb.value(QStringLiteral("name")));
         prefer("qth", cb.value(QStringLiteral("qth")));
-        prefer("gridsquare", cb.value(QStringLiteral("grid")));
-        prefer("country", cb.value(QStringLiteral("country")));
-        prefer("state", cb.value(QStringLiteral("state")));
-        if (wb.cqz == 0 && cb.value(QStringLiteral("cqZone")).toInt() > 0)
-            info[QStringLiteral("cqz")] = cb.value(QStringLiteral("cqZone"));
-        if (wb.ituz == 0 && cb.value(QStringLiteral("ituZone")).toInt() > 0)
-            info[QStringLiteral("ituz")] = cb.value(QStringLiteral("ituZone"));
+        const QString grid = cb.value(QStringLiteral("grid")).toString().trimmed();
+        const QString state = cb.value(QStringLiteral("state")).toString().trimmed();
+        const int bookDxcc = cb.value(QStringLiteral("dxcc")).toInt() > 0 ? cb.value(QStringLiteral("dxcc")).toInt()
+                              : m_countries.dxccForCountryName(cb.value(QStringLiteral("country")).toString());
+        const bool gridAgrees = grid.startsWith(wb.gridsquare, Qt::CaseInsensitive)
+                                || wb.gridsquare.startsWith(grid, Qt::CaseInsensitive);
+        const bool stateAgrees = wb.state.isEmpty() || state.isEmpty() || wb.state.compare(state, Qt::CaseInsensitive) == 0;
+        if (!m_lookupQsoId || (gridAgrees && stateAgrees && (!bookDxcc || !wb.dxcc || bookDxcc == wb.dxcc))) {
+            locationBook = cb;
+            prefer("gridsquare", cb.value(QStringLiteral("grid")));
+            prefer("country", cb.value(QStringLiteral("country")));
+            prefer("state", cb.value(QStringLiteral("state")));
+            if (wb.cqz == 0 && cb.value(QStringLiteral("cqZone")).toInt() > 0)
+                info[QStringLiteral("cqz")] = cb.value(QStringLiteral("cqZone"));
+            if (wb.ituz == 0 && cb.value(QStringLiteral("ituZone")).toInt() > 0)
+                info[QStringLiteral("ituz")] = cb.value(QStringLiteral("ituZone"));
+        }
     } else if (m_callbookErrors.contains(m_lookupCall)) {
         info[QStringLiteral("callbookError")] = m_callbookErrors.value(m_lookupCall);
     }
@@ -10669,7 +10749,8 @@ void DecoLogController::refreshCallInfo()
 
     // L'entita' dal nominativo: vale anche per chi non e' ancora nel log.
     std::optional<maidenhead::LatLon> dx = maidenhead::toLatLon(info.value(QStringLiteral("gridsquare")).toString());
-    if (const auto e = m_countries.lookup(m_lookupCall)) {
+    const auto e = m_countries.lookup(m_lookupCall);
+    if (e) {
         info[QStringLiteral("entity")] = e->name;
         info[QStringLiteral("entityDxcc")] = e->dxcc;
         info[QStringLiteral("entityCont")] = e->continent;
@@ -10685,7 +10766,7 @@ void DecoLogController::refreshCallInfo()
             info[QStringLiteral("entityWorked")] = s->worked.count;
             info[QStringLiteral("entityBands")] = s->worked.bands;
             info[QStringLiteral("entityModes")] = s->worked.modes;
-            info[QStringLiteral("entitySlots")] = slotGrid(s->cells);
+            info[QStringLiteral("entitySlots")] = slotGrid(s->cells, m_callInfoBands);
         } else {
             // Si stanno contando: la scheda si completa da sola fra un attimo, e
             // intanto non dice "nuovo DXCC" a vuoto.
@@ -10704,6 +10785,10 @@ void DecoLogController::refreshCallInfo()
             info[QStringLiteral("positionApprox")] = true;
         }
     }
+    const int bookDxcc = locationBook.value(QStringLiteral("dxcc")).toInt();
+    const int locationDxcc = wb.dxcc > 0 ? wb.dxcc : bookDxcc > 0 ? bookDxcc : e ? e->dxcc : 0;
+    if (locationDxcc == 291)
+        setUsCardZones(info, wb, locationBook, e);
     const auto me = maidenhead::toLatLon(myGrid());
     if (dx) {
         info[QStringLiteral("position")] = positionMap(dx);

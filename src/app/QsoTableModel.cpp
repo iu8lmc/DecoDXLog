@@ -30,6 +30,14 @@ using core::LogDatabase;
 
 namespace {
 
+QString exactSearchCallValue(const QString& text)
+{
+    const QString call = text.trimmed().toUpper();
+    static const QRegularExpression callPattern(QStringLiteral("^(?:[A-Z0-9]{1,6}/)?[A-Z0-9]{1,3}[0-9][A-Z]{1,6}(?:/[A-Z0-9]{1,6})?$"));
+    static const QRegularExpression gridPattern(QStringLiteral("^[A-R]{2}[0-9]{2}(?:[A-X]{2}(?:[0-9]{2})?)?$"));
+    return callPattern.match(call).hasMatch() && !gridPattern.match(call).hasMatch() ? call : QString();
+}
+
 // Le chiavi delle colonne di sempre, nell'ordine dell'enum Column.
 const QStringList& coreKeys()
 {
@@ -1196,9 +1204,7 @@ QString QsoTableModel::whereSql(QVariantList& binds, bool otherLogs) const
             const bool explicitCall=f.startsWith(QLatin1String("CALL:"));
             if (explicitAll) f=f.mid(4).trimmed();
             else if (explicitCall) f=f.mid(5).trimmed();
-            static const QRegularExpression callPattern(QStringLiteral("^(?:[A-Z0-9]{1,6}/)?[A-Z0-9]{1,3}[0-9][A-Z]{1,6}(?:/[A-Z0-9]{1,6})?$"));
-            static const QRegularExpression gridPattern(QStringLiteral("^[A-R]{2}[0-9]{2}(?:[A-X]{2}(?:[0-9]{2})?)?$"));
-            const bool exactCall=!explicitAll && !explicitCall && callPattern.match(f).hasMatch() && !gridPattern.match(f).hasMatch();
+            const bool exactCall=!explicitAll && !explicitCall && !exactSearchCallValue(f).isEmpty();
             if (!f.isEmpty()) {
                 const QString like=QLatin1Char('%')+f+QLatin1Char('%');
                 if (exactCall) { where << QStringLiteral("UPPER(TRIM(call)) = ?"); binds << f; }
@@ -2094,6 +2100,11 @@ void QsoTableModel::setFilterText(const QString& text)
     m_filter = text;
     emit filtersChanged();
     reload();
+}
+
+QString QsoTableModel::exactSearchCall(const QString& text) const
+{
+    return exactSearchCallValue(text);
 }
 
 void QsoTableModel::setBandFilter(const QStringList& bands)

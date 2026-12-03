@@ -198,7 +198,7 @@ GlassPanel {
     }
     function dragEnd() {
         if (root.dragAnchor >= 0 && root.dragMoved)
-            decolog.lookupCall = root.model.callAt(root.selectedRow)
+            decolog.lookupLogbookRow(root.selectedRow)
         root.dragAnchor = -1
     }
 
@@ -1850,7 +1850,7 @@ GlassPanel {
                         }
                         root.selectedRow = cell.row
                         root.cellKey = cell.columnKey
-                        decolog.lookupCall = root.model.callAt(cell.row)
+                        decolog.lookupLogbookRow(cell.row)
                         if (mouse.button === Qt.RightButton)
                             rowMenu.popupFor(cell.qsoId, cell.row, cell.columnKey)
                     }
@@ -2069,7 +2069,7 @@ GlassPanel {
             else
                 root.selectOnly(next)
             root.selectedRow = next
-            decolog.lookupCall = root.model.callAt(next)
+            decolog.lookupLogbookRow(next)
             table.positionViewAtRow(next, TableView.Contain)
             event.accepted = true
         } else if (event.key === Qt.Key_A && (event.modifiers & Qt.ControlModifier)) {

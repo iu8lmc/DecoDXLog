@@ -43,6 +43,7 @@
 #include "core/DxCampaign.h"
 #include "core/Callbook.h"
 #include "core/CallbookProfileVerifier.h"
+#include "core/EqslMemberList.h"
 #include "core/Countries.h"
 #include "core/DecoLinkServer.h"
 #include "core/DecoPortLog.h"
@@ -183,6 +184,7 @@ class DecoLogController : public QObject {
 
     Q_PROPERTY(QString lookupCall READ lookupCall WRITE setLookupCall NOTIFY lookupChanged)
     Q_PROPERTY(QVariantMap callInfo READ callInfo NOTIFY lookupChanged)
+    Q_PROPERTY(int eqslMemberRevision READ eqslMemberRevision NOTIFY eqslMembersChanged)
     Q_PROPERTY(QString qrzProfileCall READ qrzProfileCall NOTIFY qrzProfileChanged)
     Q_PROPERTY(QString qrzProfileState READ qrzProfileState NOTIFY qrzProfileChanged)
     Q_PROPERTY(QString hamqthProfileCall READ hamqthProfileCall NOTIFY hamqthProfileChanged)
@@ -469,8 +471,11 @@ public:
 
     QString lookupCall() const { return m_lookupCall; }
     void setLookupCall(const QString& call);
+    Q_INVOKABLE void lookupLogbookRow(int row);
     QVariantMap callInfo() const { return m_callInfo; }
     QString qrzProfileCall() const { return m_qrzProfile.call(); }
+    int eqslMemberRevision() const { return m_eqslMemberRevision; }
+    Q_INVOKABLE bool isEqslMember(const QString& call) const { return m_eqslMembers.contains(call); }
     QString qrzProfileState() const { return m_qrzProfile.state(); }
     QString hamqthProfileCall() const { return m_hamqthProfile.call(); }
     QString hamqthProfileState() const { return m_hamqthProfile.state(); }
@@ -988,6 +993,7 @@ signals:
     void countriesChanged();
     void callbookChanged();
     void qrzProfileChanged();
+    void eqslMembersChanged();
     void hamqthProfileChanged();
     void damagedFieldCountChanged();
     void dxccBatchFinished(bool historical, int changed, int failed);
@@ -1040,7 +1046,7 @@ private:
     void hamHubQso(const core::AdifRecord& record, qint64 id);
     // Applica al QSO quello che il callbook ha detto. Torna i campi riempiti.
     QStringList applyCallbookToQso(qint64 id, const QVariantMap& record);
-    void setLookupCallOnBand(const QString& call, const QString& band);
+    void setLookupCallOnBand(const QString& call, const QString& band, qint64 qsoId = 0);
     void updateRotorDxBearing(const QString& call, double azimuth, const QString& band);
     void refreshCallInfo();
     void maybeCreateProfileFromDecodium();
@@ -1059,6 +1065,7 @@ private:
         int confirmed{0};
         int already{0};
         int detailsUpdated{0};
+        int detailConflicts{0};
         int ambiguous{0};
         int notFound{0};
         int invalid{0};
@@ -1142,6 +1149,8 @@ private:
     bool m_countriesDatUpdating{false};
     core::CredentialStore* m_credentials{nullptr};
     core::CallbookClient m_callbook;
+    core::EqslMemberList m_eqslMembers;
+    int m_eqslMemberRevision{0};
     core::CallbookProfileVerifier m_qrzProfile;
     core::CallbookProfileVerifier m_hamqthProfile{core::CallbookClient::Provider::HamQth};
     QSet<QString> m_primaryProfileAttempted;
@@ -1442,6 +1451,11 @@ private:
     QSet<int> m_entityCounting;
     // Sale a ogni cambio del log: un conto fatto prima e' vecchio.
     quint64 m_logVersion{1};
+    QStringList m_callInfoBands;
+    quint64 m_callInfoBandsLogVersion{0};
+    quint64 m_callInfoBandsGeneration{0};
+    qint64 m_callInfoBandsDataVersion{-1};
+    qint64 m_callInfoBandsChanges{-1};
     QThreadPool m_callInfoPool;
     std::optional<EntitySummary> entitySummary(int dxcc);
     // Esportare su un altro filo: su un log da un milione sono decine di secondi.
@@ -1466,6 +1480,7 @@ private:
     void scheduleStatsRefresh() const;
     mutable bool m_statsRefreshScheduled{false};
     QString      m_lookupCall;
+    qint64       m_lookupQsoId{0};
     bool         m_applyingClusterQso{false};
     QString      m_lookupSpotBand; // Retained for asynchronous callbook updates.
     QVariantMap  m_callInfo;

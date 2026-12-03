@@ -16,11 +16,18 @@ TestCase {
         id: fakeDecolog
         property var callInfo: ({call: ""})
         property bool callbookBusy: false
+        property int eqslMemberRevision: 1
+        function isEqslMember(call) { return call === "9H1SR" }
         property string dialBand: ""
         property string qrzProfileState: "unknown"
         property string qrzProfileCall: ""
         property string hamqthProfileState: "unknown"
         property string hamqthProfileCall: ""
+        property var slotRequest: ({})
+        property QtObject cluster: QtObject {
+            property int lotwUsers: 1
+            function lotwUserActive(call) { return call === "K1ARRL" || call === "9H1SR" }
+        }
         property var myPosition: ({lat: 35.9, lon: 14.5})
         property string deCall: "K1HOME"
         property QtObject stationProfiles: QtObject {
@@ -34,7 +41,9 @@ TestCase {
             function lookup(call) { return [] }
         }
         function subdivisionName(state, dxcc) { return state }
-        function requestBandModeQsos(token, call, dxcc, band, group) {}
+        function requestBandModeQsos(token, call, dxcc, band, group) {
+            slotRequest = {call: call, dxcc: dxcc, band: band, group: group}
+        }
         signal bandModeQsosReady(string token, var rows, bool ok)
     }
     Component {
@@ -46,6 +55,102 @@ TestCase {
         }
     }
     SignalSpy { id: clicks; signalName: "clicked" }
+
+    Component { id: logbookComponent; UnconfirmedLogbookFixture {} }
+
+    function visibleText(item, text) {
+        if (!item || !item.visible) return false
+        if (item.text === text) return true
+        for (const child of item.children)
+            if (visibleText(child, text)) return true
+        return false
+    }
+
+    function test_workedStationAndEntityAreClearlyIdentified() {
+        const card = createTemporaryObject(panelComponent, testCase)
+        const cells = [
+            {band: "40m", count: 0},
+            {band: "20m", count: 2, confirmed: true, marks: "L"},
+            {band: "13cm", count: 0}
+        ]
+        const grid = {bands: ["40m", "20m", "13cm"], rows: [{group: "DATA", label: "Digital", cells: cells}]}
+        fakeDecolog.callInfo = {
+            call: "J51A", count: 3, entity: "Guinea-Bissau", entityDxcc: 109, entityWorked: 7,
+            slots: grid, entitySlots: grid,
+            recent: [{date: "2026-03-15", band: "20m", mode: "FT8", lotw: true}]
+        }
+        verify(visibleText(card, "worked 3×"))
+        verify(visibleText(card, "J51A · bands · modes"))
+        verify(visibleText(card, "Guinea-Bissau · bands · modes"))
+        verify(!visibleText(card, "Worked before"))
+        verify(!visibleText(card, "2026-03-15"))
+        verify(visibleText(card, "40"))
+        verify(visibleText(card, "20"))
+        verify(visibleText(card, "13c"))
+        verify(!visibleText(card, "2"))
+        verify(!visibleText(card, "70c"))
+        fakeDecolog.slotRequest = {}
+        card.showSlot("20m", "DATA", false)
+        compare(fakeDecolog.slotRequest.call, "J51A")
+        compare(fakeDecolog.slotRequest.band, "20m")
+        compare(fakeDecolog.slotRequest.group, "DATA")
+        card.showSlot("20m", "DATA", true)
+        compare(fakeDecolog.slotRequest.call, "")
+        compare(fakeDecolog.slotRequest.dxcc, 109)
+        const gridWithTwoMetres = {
+            bands: ["40m", "20m", "2m"],
+            rows: [{group: "DATA", label: "Digital", cells: [cells[0], cells[1], {band: "2m", count: 1}]}]
+        }
+        const updated = Object.assign({}, fakeDecolog.callInfo, {slots: gridWithTwoMetres, entitySlots: gridWithTwoMetres})
+        fakeDecolog.callInfo = updated
+        tryVerify(function() { return visibleText(card, "2") })
+        fakeDecolog.callInfo = Object.assign({}, updated, {slots: grid, entitySlots: grid})
+        tryVerify(function() { return !visibleText(card, "2") })
+        fakeDecolog.callInfo = {call: ""}
+    }
+
+    function test_clickOnUnconfirmedLogRowChangesMembership() {
+        const card = createTemporaryObject(panelComponent, testCase, {y: 370})
+        const log = createTemporaryObject(logbookComponent, testCase)
+        verify(card && log)
+        // The controller's lookup result has only local log data and no callbook record.
+        log.controller.lookupCallChanged.connect(function() {
+            fakeDecolog.callInfo = {call: log.controller.lookupCall, count: 1}
+        })
+        tryVerify(function() { return !!log.tableCell(0) })
+        const first = log.tableCell(0)
+        const second = first.TableView.view.itemAtCell(Qt.point(0, 1))
+        verify(second)
+        compare(first.qslState, 0)
+        compare(second.qslState, 0)
+        mouseClick(first)
+        compare(log.controller.lookupCall, "9H1SR")
+        verify(visibleText(card, "eQSL · member"), "Missing eQSL membership after selecting an unconfirmed QSO")
+        verify(visibleText(card, "LoTW · ARRL"), "Missing LoTW activity after selecting an unconfirmed QSO")
+        mouseClick(second)
+        compare(log.controller.lookupCall, "K1UNKNOWN")
+        verify(!visibleText(card, "eQSL · member"))
+        verify(!visibleText(card, "LoTW · ARRL"))
+        verify(visibleText(card, "eQSL") && visibleText(card, "LoTW"))
+        fakeDecolog.callInfo = {call: ""}
+    }
+
+    function test_serviceHintsFollowCurrentCall() {
+        const panel=createTemporaryObject(panelComponent,testCase)
+        const hints=findChild(panel,"callInfoServiceHints")
+        verify(hints)
+        fakeDecolog.callInfo={call:"K1BOOK",callbook:{lotw:true,eqsl:true}}
+        fakeDecolog.qrzProfileState="available"; fakeDecolog.qrzProfileCall="K1BOOK"
+        verify(hints.bookLotw); verify(hints.bookEqsl); verify(hints.qrzAvailable)
+        fakeDecolog.callInfo={call:"K1ARRL"}
+        verify(hints.listedLotw); verify(!hints.bookEqsl); verify(!hints.qrzAvailable)
+        fakeDecolog.callInfo={call:"9H1SR",callbook:{source:"QRZ.com",eqsl:false}}
+        compare(hints.eqslText, "eQSL · member")
+        fakeDecolog.callInfo={call:"K1UNKNOWN"}
+        compare(hints.eqslText, "eQSL")
+        verify(!hints.listedLotw); verify(!hints.bookLotw); verify(!hints.bookEqsl)
+        fakeDecolog.callInfo={call:""}; fakeDecolog.qrzProfileState="unknown"; fakeDecolog.qrzProfileCall=""
+    }
 
     function test_journeyFromUnworkedCall() {
         const panel = createTemporaryObject(panelComponent, testCase)

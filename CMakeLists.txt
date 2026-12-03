@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.21)
 
 project(DecoDXLog
-    VERSION 1.17.75
+    VERSION 1.17.76
     DESCRIPTION "Station logbook for the Decodium family"
     LANGUAGES C CXX)
 
@@ -134,6 +134,8 @@ add_library(decolog_core STATIC
     src/core/Callbook.h
     src/core/CallbookProfileVerifier.cpp
     src/core/CallbookProfileVerifier.h
+    src/core/EqslMemberList.cpp
+    src/core/EqslMemberList.h
     src/core/CloudSettings.cpp
     src/core/CloudSettings.h
     src/core/CloudSync.cpp
@@ -163,6 +165,8 @@ add_library(decolog_core STATIC
     src/core/MailSender.cpp
     src/core/MailSender.h
     src/core/Maidenhead.cpp
+    src/core/UsCallZones.cpp
+    src/core/UsCallZones.h
     src/core/Modes.cpp
     src/core/Modes.h
     src/core/NewQsoFields.cpp
@@ -820,7 +824,7 @@ if(DECODXLOG_BUILD_TESTS)
             $<TARGET_FILE:clublog_live50> $<TARGET_FILE:clublog_stage_existing>)
         set_tests_properties(clublog_live50_simulation PROPERTIES TIMEOUT 60)
     endif()
-    foreach(name contestcomparison contestaudio contestreport potacatalogue sotacatalogue adif protocol database countries credentials callbook callbookprofile awards qslplanner activityreport dxcampaign decolink decoportlog lotw spots cluster qsl cabrillo solar rotor rig modes newqsofields updates cw cwkeyer cloud cloudsettings vault mailsender dates tci rotorgateway worldclock propagation kstchat flrig supercheck contestnet winkeyer catshare logbackup qsldownload decodiumlog n1mm localapi clublogcty migration voacap connectionprobe ctcdecoder lexicon cwcalls cwskimmer slowop diagnostics architecture serialports dxassistant netcontroller cqmarathon cqmarathon_db vucc radionet predicttracker predictpass roversession tesseractocr)
+    foreach(name contestcomparison contestaudio contestreport potacatalogue sotacatalogue adif protocol database countries uscallzones credentials callbook callbookprofile eqslmemberlist awards qslplanner activityreport dxcampaign decolink decoportlog lotw spots cluster qsl cabrillo solar rotor rig modes newqsofields updates cw cwkeyer cloud cloudsettings vault mailsender dates tci rotorgateway worldclock propagation kstchat flrig supercheck contestnet winkeyer catshare logbackup qsldownload decodiumlog n1mm localapi clublogcty migration voacap connectionprobe ctcdecoder lexicon cwcalls cwskimmer slowop diagnostics architecture serialports dxassistant netcontroller cqmarathon cqmarathon_db vucc radionet predicttracker predictpass roversession tesseractocr)
         qt_add_executable(tst_${name} tests/tst_${name}.cpp)
         target_link_libraries(tst_${name} PRIVATE decolog_core Qt6::Test)
         set_target_properties(tst_${name} PROPERTIES WIN32_EXECUTABLE OFF)

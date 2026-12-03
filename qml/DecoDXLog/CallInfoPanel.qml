@@ -302,6 +302,7 @@ GlassPanel {
                     font.pixelSize: 12
                 }
                 Text {
+                    objectName: "callInfoLocation"
                     Layout.fillWidth: true
                     visible: text.length > 0
                     elide: Text.ElideRight
@@ -311,20 +312,47 @@ GlassPanel {
                         // Lo stato: la provincia, lo stato USA, la prefettura.
                         if (root.info.state) parts.push(decolog.subdivisionName(root.info.state, root.info.entityDxcc || root.info.dxcc || 0))
                         if (root.info.country) parts.push(root.info.country)
-                        if (root.info.entityDxcc) parts.push("DXCC " + root.info.entityDxcc)
-                        if (root.info.cqz) parts.push("CQ " + root.info.cqz)
-                        if (root.info.ituz) parts.push("ITU " + root.info.ituz)
+                        if (root.info.cqz && !root.info.cqzSource) parts.push("CQ " + root.info.cqz)
+                        if (root.info.ituz && !root.info.ituzSource) parts.push("ITU " + root.info.ituz)
                         return parts.join(" · ")
                     }
                     color: Theme.textSecondary
                     font.family: Theme.monoFamily
                     font.pixelSize: 11
                 }
+                Text {
+                    objectName: "callInfoUsZones"
+                    Layout.fillWidth: true
+                    visible: text.length > 0
+                    wrapMode: Text.Wrap
+                    textFormat: Text.PlainText
+                    function zone(label, key) {
+                        const info = root.info
+                        if (!info[key] || !info[key + "Source"]) return ""
+                        const value = info[key] + " (" + info[key + "Source"] + ")"
+                        const alternative = info[key + "Alternative"]
+                        if (!alternative) return label + " " + value
+                        return label + " " + alternative + " (" + info[key + "AlternativeSource"] + ") / " + value
+                    }
+                    text: [zone("CQ", "cqz"), zone("ITU", "ituz")].filter(s => s.length).join(" · ")
+                    color: Theme.textSecondary
+                    font.family: Theme.monoFamily
+                    font.pixelSize: 11
+                }
+                QslServiceHints {
+                    objectName: "callInfoServiceHints"
+                    eqslDirectory: decolog
+                    callsign: root.profileCall
+                    info: root.info || ({})
+                    cluster: decolog.cluster || null
+                    qrzState: decolog.qrzProfileState || ""
+                    qrzCall: decolog.qrzProfileCall || ""
+                    hamqthState: decolog.hamqthProfileState || ""
+                    hamqthCall: decolog.hamqthProfileCall || ""
+                }
                 Row {
-                    visible: root.info.callbook !== undefined
+                    visible: !!root.info.callbook && (root.info.callbook.qslVia || "").length > 0
                     spacing: 6
-                    Pill { visible: !!(root.info.callbook && root.info.callbook.lotw); text: "LoTW user"; tone: Theme.accentColor; pillHeight: 18; fontPixelSize: 9 }
-                    Pill { visible: !!(root.info.callbook && root.info.callbook.eqsl); text: "eQSL"; tone: Theme.secondaryColor; pillHeight: 18; fontPixelSize: 9 }
                     Pill {
                         visible: !!root.info.callbook && (root.info.callbook.qslVia || "").length > 0
                         text: "QSL " + (root.info.callbook ? root.info.callbook.qslVia : "")
@@ -455,7 +483,7 @@ GlassPanel {
                 callsign: root.info.call || ""
             }
 
-            // ── Worked before ───────────────────────────────────────────────
+            // Award opportunities for the selected callsign or entity.
             ColumnLayout {
                 visible: root.hasCall
                 Layout.fillWidth: true
@@ -464,13 +492,6 @@ GlassPanel {
                     Layout.fillWidth: true
                     Layout.bottomMargin: 4
                     spacing: 8
-                    SectionTitle { text: qsTr("Worked before") }
-                    Pill {
-                        text: String(root.info.count || 0)
-                        tone: root.worked ? Theme.accentColor : Theme.textSecondary
-                        pillHeight: 18
-                        fontPixelSize: 10
-                    }
                     Item { Layout.fillWidth: true }
                     Text {
                         readonly property bool entityNewOnFt2: (root.info.entityWorked || 0) > 0
@@ -493,32 +514,6 @@ GlassPanel {
                         font.bold: true
                     }
                 }
-                Repeater {
-                    model: root.info.recent || []
-                    RowLayout {
-                        required property var modelData
-                        required property int index
-                        Layout.fillWidth: true
-                        Layout.preferredHeight: 22
-                        spacing: 8
-                        Text { text: modelData.date; color: Theme.textSecondary; font.family: Theme.monoFamily; font.pixelSize: 11; Layout.preferredWidth: 78 }
-                        Text { text: modelData.band; color: Theme.textSecondary; font.family: Theme.monoFamily; font.pixelSize: 11; Layout.preferredWidth: 40 }
-                        Text { text: modelData.mode; color: Theme.textSecondary; font.family: Theme.monoFamily; font.pixelSize: 11; Layout.preferredWidth: 44 }
-                        Text {
-                            Layout.fillWidth: true
-                            text: modelData.lotw ? qsTr("LoTW ✓") : "—"
-                            color: modelData.lotw ? Theme.accentColor : Theme.textSecondary
-                            font.family: Theme.monoFamily
-                            font.pixelSize: 11
-                        }
-                    }
-                }
-                Text {
-                    visible: !root.worked
-                    text: qsTr("Not in the log yet.")
-                    color: Theme.textSecondary
-                    font.pixelSize: 11
-                }
             }
 
             // ── Griglia banda x modo ────────────────────────────────────────
@@ -528,7 +523,7 @@ GlassPanel {
                 visible: root.worked
                 Layout.fillWidth: true
                 spacing: 4
-                SectionTitle { text: qsTr("Bands · modes") }
+                SectionTitle { text: qsTr("%1 · bands · modes").arg(root.info.call || "") }
                 BandModeGrid {
                     Layout.fillWidth: true
                     grid: root.info.slots || ({})

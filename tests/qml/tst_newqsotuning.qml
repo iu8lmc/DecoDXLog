@@ -46,6 +46,9 @@ TestCase {
         property string lookupCall: ""
         property bool callbookAutofill: false
         property var callInfo: ({call: ""})
+        property var eqslMembers: []
+        property int eqslMemberRevision: 0
+        function isEqslMember(call) { return eqslMembers.includes(call) }
         property string qrzProfileState: "unverified"
         property string qrzProfileCall: ""
         property string hamqthProfileState: "unverified"
@@ -72,6 +75,58 @@ TestCase {
     }
     Component { id: panelComponent; NewQsoPanel { width: 580; height: 700 } }
     Component { id: dialogComponent; NewQsoDialog {} }
+
+    function test_eqslDirectory_data() {
+        return [{tag: "manual", full: false}, {tag: "full", full: true}]
+    }
+
+    function test_eqslDirectory(data) {
+        fakeDecolog.eqslMemberRevision = 0
+        fakeDecolog.eqslMembers = []
+        fakeDecolog.callInfo = {call: "9H1SR", callbook: {name: "Salvatore", qth: "Swatar"}}
+        const form = createTemporaryObject(data.full ? dialogComponent : panelComponent, testCase)
+        if (data.full) form.open()
+        const field = findChild(form, "manualCallsignField")
+        const hints = findChild(form, data.full ? "fullManualServiceHints" : "manualServiceHints")
+        const label = findChild(hints, "eqslServiceLabel")
+        field.text = "9H1SR"
+        compare(label.text, "eQSL")
+        const dimColor = label.color.toString()
+        fakeDecolog.eqslMembers.push("9H1SR")
+        fakeDecolog.eqslMemberRevision++
+        compare(label.text, "eQSL · member")
+        verify(label.color.toString() !== dimColor)
+        fakeDecolog.callInfo = {call: "9H1SR", callbook: {eqsl: true}}
+        compare(hints.eqslText, "eQSL · member")
+        field.text = "K1UNKNOWN"
+        compare(label.text, "eQSL")
+        compare(label.color.toString(), dimColor)
+        fakeDecolog.callInfo = {call: "K1UNKNOWN", callbook: {eqsl: true}}
+        compare(hints.eqslText, "eQSL · callbook")
+        if (data.full) form.close()
+        fakeDecolog.eqslMembers = []
+        fakeDecolog.callInfo = {call: ""}
+    }
+
+    function test_eqslDirectoryOnIncomingBalloon() {
+        fakeDecolog.incoming = []
+        fakeDecolog.eqslMembers = ["9H1SR"]
+        fakeDecolog.eqslMemberRevision++
+        fakeDecolog.callInfo = {call: "K1OTHER", callbook: {eqsl: true}}
+        const panel = createTemporaryObject(panelComponent, testCase)
+        const hints = findChild(panel.incomingBalloonItem, "incomingServiceHints")
+        verify(hints)
+        const incoming = {call: "9H1SR", grid: "", status: "logged", message: "LoggedADIF",
+                          freq: "14.074", mode: "FT8", rstSent: "-10", rstRcvd: "-09", time: "12:00"}
+        fakeDecolog.incoming = [incoming]
+        tryCompare(panel.incomingBalloonWindow, "visible", true)
+        compare(hints.eqslText, "eQSL · member")
+        fakeDecolog.incoming = [Object.assign({}, incoming, {call: "K1UNKNOWN"}), incoming]
+        compare(hints.eqslText, "eQSL")
+        fakeDecolog.eqslMembers = []
+        fakeDecolog.callInfo = {call: ""}
+        fakeDecolog.incoming = []
+    }
 
     function test_incomingBalloonDoesNotMoveFormAndExpires() {
         fakeDecolog.incoming=[]

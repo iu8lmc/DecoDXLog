@@ -215,6 +215,65 @@ private slots:
         auto was=find(calc.compute(db,filter),"was"); QCOMPARE(was.worked(),0); QCOMPARE(was.confirmed(),0);
         QVERIFY(db.confirmInferredState(q.id)); was=find(calc.compute(db,filter),"was"); QCOMPARE(was.worked(),1); QCOMPARE(was.confirmed(),1);
     }
+    void lotwDetailsReplaceStateAndVerifyDxcc()
+    {
+        LogDatabase db; QVERIFY(db.open(":memory:"));
+        AdifRecord q{{"CALL","K1ABC"},{"QSO_DATE","20000617"},{"TIME_ON","140000"},
+                     {"BAND","15m"},{"MODE","CW"},{"DXCC","291"},{"STATE","AR"},{"LOTW_QSL_RCVD","Y"}};
+        const auto inserted=db.insertQso(q,"import"); QVERIFY(inserted.id>0);
+        const auto id=inserted.id;
+        QVERIFY(db.recordEnrichment({EnrichmentEntry{id,"STATE",{},"AR","callbook","inferred","2026-01-01T00:00:00Z",{},{}},
+                                     EnrichmentEntry{id,"DXCC",{},"291","callbook","inferred","2026-01-01T00:00:00Z",{},{}}}));
+        const AwardCalculator calc; AwardFilter filter;
+        auto was=[&]{ return find(calc.compute(db,filter),"was").confirmed(); };
+        QCOMPARE(was(),0);
+        AdifRecord reply{{"CALL","K1ABC"},{"QSO_DATE","20000617"},{"TIME_ON","140000"},{"BAND","15m"},{"MODE","CW"},{"STATE","TX"},{"DXCC","110"}};
+        const auto conflict=db.applyConfirmation("lotw",reply);
+        QCOMPARE(conflict.status,ConfirmationResult::Status::AlreadyConfirmed); QCOMPARE(conflict.detailConflicts.size(),1);
+        QCOMPARE(was(),0); QCOMPARE(db.record(id)->value("STATE"),QString("TX"));
+        reply.remove("STATE"); reply.remove("DXCC");
+        QCOMPARE(db.applyConfirmation("lotw",reply).status,ConfirmationResult::Status::AlreadyConfirmed); QCOMPARE(was(),0);
+        reply.set("STATE","AR"); reply.set("DXCC","291");
+        const auto result=db.applyConfirmation("lotw",reply);
+        QCOMPARE(result.status,ConfirmationResult::Status::AlreadyConfirmed); QVERIFY(result.detailsUpdated);
+        QCOMPARE(was(),1);
+        const auto entries=db.enrichments(id); QCOMPARE(entries.size(),5); QCOMPARE(entries.last().source,QString("lotw"));
+        QVERIFY(!db.applyConfirmation("lotw",reply).detailsUpdated); QCOMPARE(db.enrichments(id).size(),5);
+    }
+    void lotwDetailsVerifyAtFirstConfirmationAndFillMissing()
+    {
+        LogDatabase db; QVERIFY(db.open(":memory:"));
+        AdifRecord q{{"CALL","K1AAA"},{"QSO_DATE","20000617"},{"TIME_ON","140000"},
+                     {"BAND","15m"},{"MODE","CW"},{"STATE","AR"}};
+        const auto inserted=db.insertQso(q,"import"); QVERIFY(inserted.id>0);
+        QVERIFY(db.recordEnrichment({EnrichmentEntry{inserted.id,"STATE",{},"AR","callbook","inferred","2026-01-01T00:00:00Z",{},{}}}));
+        AdifRecord reply{{"CALL","K1AAA"},{"QSO_DATE","20000617"},{"TIME_ON","140000"},
+                         {"BAND","15m"},{"MODE","CW"},{"STATE","AR"},{"DXCC","291"}};
+        QCOMPARE(db.applyConfirmation("lotw",reply).status,ConfirmationResult::Status::Confirmed);
+        QCOMPARE(db.record(inserted.id)->value("DXCC"),QString("291"));
+        QCOMPARE(find(AwardCalculator().compute(db,AwardFilter()),"was").confirmed(),1);
+    }
+    void lotwLocationDetailsReplaceAndKeepHistory()
+    {
+        LogDatabase db; QVERIFY(db.open(":memory:"));
+        AdifRecord q{{"CALL","K1AAA"},{"QSO_DATE","20000617"},{"TIME_ON","140000"},
+                     {"BAND","15m"},{"MODE","CW"},{"DXCC","291"},{"STATE","AR"},
+                     {"GRIDSQUARE","EM26"},{"CNTY","Washington"},{"CQZ","4"},{"ITUZ","7"},{"LOTW_QSL_RCVD","Y"}};
+        const auto inserted=db.insertQso(q,"import"); QVERIFY(inserted.id>0);
+        AdifRecord reply{{"CALL","K1AAA"},{"QSO_DATE","20000617"},{"TIME_ON","140000"},{"BAND","15m"},{"MODE","CW"},
+                         {"STATE","TX"},{"GRIDSQUARE","EM12"},{"CNTY","Dallas"},{"CQZ","5"},{"ITUZ","8"}};
+        auto applied=db.applyConfirmation("lotw",reply); QCOMPARE(applied.status,ConfirmationResult::Status::AlreadyConfirmed); QVERIFY(applied.detailsUpdated);
+        auto saved=db.record(inserted.id); QVERIFY(saved); QCOMPARE(saved->value("STATE"),QString("TX"));
+        QCOMPARE(saved->value("GRIDSQUARE"),QString("EM12")); QCOMPARE(saved->value("CNTY"),QString("Dallas"));
+        QCOMPARE(saved->value("CQZ"),QString("5")); QCOMPARE(saved->value("ITUZ"),QString("8"));
+        const auto history=db.enrichments(inserted.id); QCOMPARE(history.size(),5); QCOMPARE(history.first().source,QString("lotw"));
+        reply.set("GRIDSQUARE","invalid"); reply.set("CQZ","99"); reply.remove("STATE"); reply.remove("CNTY"); reply.remove("ITUZ");
+        QVERIFY(!db.applyConfirmation("lotw",reply).detailsUpdated);
+        saved=db.record(inserted.id); QCOMPARE(saved->value("STATE"),QString("TX")); QCOMPARE(saved->value("GRIDSQUARE"),QString("EM12")); QCOMPARE(saved->value("CQZ"),QString("5"));
+        reply.set("GRIDSQUARE","EM12AB"); QVERIFY(db.applyConfirmation("lotw",reply).detailsUpdated);
+        reply.set("GRIDSQUARE","EM12"); QVERIFY(db.applyConfirmation("lotw",reply).detailsUpdated);
+        QCOMPARE(db.record(inserted.id)->value("GRIDSQUARE"),QString("EM12"));
+    }
     void explicitWacCreditsKeepMixedAndBandSeparate()
     {
         LogDatabase db; QVERIFY(db.open(":memory:")); const AwardCalculator calc; AwardFilter filter;

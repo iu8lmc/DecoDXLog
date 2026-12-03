@@ -247,7 +247,7 @@ private slots:
         QCOMPARE(db.record(id)->value("LOTW_QSL_RCVD"),QString()); QCOMPARE(db.record(id)->value("GRIDSQUARE"),QString("FN41"));
         QVERIFY(query.exec("DROP TRIGGER reject_observation"));
         QCOMPARE(db.applyConfirmation("lotw",incoming,1800,{}, {},true).status,ConfirmationResult::Status::Confirmed);
-        QCOMPARE(db.record(id)->value("GRIDSQUARE"),QString("FN41"));
+        QCOMPARE(db.record(id)->value("GRIDSQUARE"),QString("FN42AB"));
         QVERIFY(query.exec("SELECT grid,vucc_grids FROM lotw_grid_observation")); QVERIFY(query.next());
         QCOMPARE(query.value(0).toString(),QString("FN42AB")); QCOMPARE(query.value(1).toString(),QString("FN42,FN43")); QVERIFY(!query.next());
         QCOMPARE(db.applyConfirmation("lotw",incoming,1800,{}, {},true).status,ConfirmationResult::Status::AlreadyConfirmed);

@@ -8,6 +8,7 @@ Flow {
     property string callsign: ""
     property var info: ({})
     property var cluster: null
+    property var eqslDirectory: null
     property string qrzState: ""
     property string qrzCall: ""
     property string hamqthState: ""
@@ -18,10 +19,13 @@ Flow {
     readonly property bool listedLotw: !!cluster && !!cluster.lotwUserActive && cluster.lotwUsers > 0 && cluster.lotwUserActive(normalizedCall)
     readonly property bool bookLotw: !!book.lotw
     readonly property bool bookEqsl: !!book.eqsl
+    readonly property bool listedEqsl: normalizedCall.length > 0 && !!eqslDirectory
+                                       && eqslDirectory.eqslMemberRevision > 0
+                                       && eqslDirectory.isEqslMember(normalizedCall)
     readonly property bool qrzAvailable: qrzState === "available" && qrzCall.trim().toUpperCase() === normalizedCall
     readonly property bool hamqthAvailable: hamqthState === "available" && hamqthCall.trim().toUpperCase() === normalizedCall
     readonly property string lotwText: listedLotw ? qsTr("LoTW · ARRL") : bookLotw ? qsTr("LoTW · callbook") : qsTr("LoTW")
-    readonly property string eqslText: bookEqsl ? qsTr("eQSL · callbook") : qsTr("eQSL")
+    readonly property string eqslText: listedEqsl ? qsTr("eQSL · member") : bookEqsl ? qsTr("eQSL · callbook") : qsTr("eQSL")
     visible: normalizedCall.length > 0
     Layout.fillWidth: true
     spacing: 6
@@ -32,9 +36,12 @@ Flow {
         HoverHandler { id: lotwHover }
     }
     Text {
-        text: root.eqslText; color: root.bookEqsl ? Theme.accentColor : Theme.textSecondary; font.pixelSize: 10
+        objectName: "eqslServiceLabel"
+        text: root.eqslText; color: root.listedEqsl || root.bookEqsl ? Theme.accentColor : Theme.textSecondary; font.pixelSize: 10
         ToolTip.visible: eqslHover.hovered
-        ToolTip.text: qsTr("Callbook indication if available; dim means unknown, not a negative result or a QSO confirmation.")
+        ToolTip.text: root.listedEqsl ? qsTr("Listed in the official eQSL membership directory.")
+                      : root.bookEqsl ? qsTr("The callbook reports that this station accepts eQSL.")
+                      : qsTr("eQSL membership is unknown for this callsign.")
         HoverHandler { id: eqslHover }
     }
     Text { text: root.qrzAvailable ? qsTr("QRZ profile") : qsTr("QRZ"); color: root.qrzAvailable ? Theme.accentColor : Theme.textSecondary; font.pixelSize: 10

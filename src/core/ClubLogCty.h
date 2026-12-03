@@ -51,6 +51,9 @@ struct CtyMatch {
     int cqz{0};
     QString cont;
     bool deleted{false};
+    // The CQ zone belongs to this operation or zone exception, rather than to
+    // the general entity/prefix (e.g. W = 5 for the entire United States).
+    bool specificCqZone{false};
 };
 
 class ClubLogCty {

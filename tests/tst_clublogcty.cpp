@@ -147,6 +147,29 @@ private slots:
         QVERIFY(!m_cty.lookup("ZZ9ZZ", at(2020, 1, 1)).found);
     }
 
+    void specificZoneEvidence()
+    {
+        ClubLogCty cty;
+        const QByteArray xml = R"(<clublog><entities><entity><adif>291</adif><cqz>5</cqz></entity></entities>
+          <prefixes><prefix><call>W</call><adif>291</adif><cqz>5</cqz></prefix>
+          <prefix><call>M66</call><adif>291</adif><cqz>4</cqz></prefix></prefixes>
+          <exceptions><exception><call>W1EX</call><adif>291</adif><cqz>5</cqz></exception>
+          <exception><call>W1INHERIT</call><adif>291</adif></exception></exceptions>
+          <zone_exceptions><zone_exception><call>W0LS</call><zone>3</zone>
+          <start>2020-01-01T00:00:00Z</start><end>2020-12-31T23:59:59Z</end>
+          </zone_exception></zone_exceptions></clublog>)";
+        QVERIFY(cty.load(xml));
+        const CtyMatch generic = cty.lookup("W0LS", at(2026, 12, 1));
+        QCOMPARE(generic.cqz, 5);
+        QVERIFY(!generic.specificCqZone);
+        const CtyMatch exception = cty.lookup("W0LS", at(2020, 7, 1));
+        QCOMPARE(exception.cqz, 3);
+        QVERIFY(exception.specificCqZone);
+        QVERIFY(cty.lookup("W1EX", {}).specificCqZone);
+        QVERIFY(!cty.lookup("W1INHERIT", {}).specificCqZone);
+        QVERIFY(cty.lookup("M66ABC", {}).specificCqZone);
+    }
+
     void compressedFile()
     {
         // Un gzip vero: "<clublog date=...></clublog>".

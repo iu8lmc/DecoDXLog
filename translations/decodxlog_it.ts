@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE TS>
 <TS version="2.1" language="it_IT" sourcelanguage="en">
+<context><name>SetupDialog</name><message><source>Confirmations are matched by call, band, mode group (data, CW, phone) and time within 30 minutes, as LoTW does. A confirmed QSO becomes a new revision; grid, zones, state and county from LoTW update the matched contact. Earlier values remain in its history. Uploading to LoTW still goes through TQSL.</source><translation>Le conferme vengono abbinate per nominativo, banda, gruppo di modi (dati, CW, fonia) e orario entro 30 minuti. Il QSO confermato crea una nuova revisione; locatore, zone, stato e contea ricevuti da LoTW aggiornano il contatto abbinato. I valori precedenti rimangono nello storico. L’invio a LoTW avviene tramite TQSL.</translation></message></context>
+<context><name>QslImportDialog</name><message><source>location differs</source><translation>posizione diversa</translation></message><message><source>Location differences</source><translation>Differenze di posizione</translation></message></context>
+<context><name>decolog::app::DecoLogController</name><message><source>; %1 previously confirmed QSO(s) updated with LoTW location details</source><translation>; %1 QSO già confermati aggiornati con i dettagli di posizione LoTW</translation></message><message><source>; %1 QSO(s) have location differences to review (first 10 in activity)</source><translation>; %1 QSO presentano differenze di posizione da controllare (i primi 10 nel registro attività)</translation></message><message><source>%1 %2 %3: location differs from LoTW (%4); review the QSO</source><translation>%1 %2 %3: la posizione differisce da LoTW (%4); controlla il QSO</translation></message></context>
 <context><name>LogDatabase</name>
 <message><source>Confirmation has an invalid receive frequency; review it before matching</source><translation>La conferma contiene una frequenza di ricezione non valida; controllala prima dell'associazione</translation></message>
 <message><source>Confirmation has an unrecognized frequency; review it before matching</source><translation>La conferma contiene una frequenza non riconosciuta; controllala prima dell'associazione</translation></message>
@@ -17463,5 +17466,11 @@ Richiesta %8</translation></message>
 <message><source>Check the original QSO in the Wavelog station identified below and correct its local status before clearing this warning. Clearing it does not mark the QSO as sent and can permit another request.</source><translation>Verifica il QSO originale nella stazione Wavelog indicata e correggi lo stato locale prima di rimuovere l'avviso. La rimozione non segna il QSO come inviato e può consentire una nuova richiesta.</translation></message>
 <message><source>Wavelog request awaiting review: %1 · %2 %3 UTC · %4 · local QSO %5 · log %6 · server %7 · station %8. Check the original Wavelog server before retrying.</source><translation>Richiesta Wavelog da verificare: %1 · %2 %3 UTC · %4 · QSO locale %5 · log %6 · server %7 · stazione %8. Controlla il server Wavelog originale prima di riprovare.</translation></message>
 <message><source>Acknowledge reviewed Wavelog request…</source><translation>Conferma verifica richiesta Wavelog…</translation></message>
+</context>
+<context><name>QslServiceHints</name>
+<message><source>eQSL · member</source><translation>eQSL · iscritto</translation></message>
+<message><source>Listed in the official eQSL membership directory.</source><translation>Il nominativo è nell’elenco ufficiale degli iscritti a eQSL.</translation></message>
+<message><source>The callbook reports that this station accepts eQSL.</source><translation>Secondo il callbook la stazione accetta eQSL.</translation></message>
+<message><source>eQSL membership is unknown for this callsign.</source><translation>L’iscrizione a eQSL per questo nominativo è sconosciuta.</translation></message>
 </context>
 </TS>

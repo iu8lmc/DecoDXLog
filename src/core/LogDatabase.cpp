@@ -7,6 +7,7 @@
 #include "core/LogTime.h"
 
 #include "core/Bands.h"
+#include "core/Maidenhead.h"
 #include "core/LogMigration.h"
 #include "core/ContestReport.h"
 
@@ -4337,12 +4338,13 @@ ConfirmationResult LogDatabase::applyConfirmation(const QString& service, const 
     const QString observedGrids = c.value(QStringLiteral("VUCC_GRIDS"));
     const bool retain = retainLotwGridObservation && service == QLatin1String("lotw")
         && (!observedGrid.trimmed().isEmpty() || !observedGrids.trimmed().isEmpty());
+    const bool guardDetails = retain || service == QLatin1String("lotw");
     QSqlQuery observationTransaction(connection());
-    if (retain && !observationTransaction.exec(QStringLiteral("SAVEPOINT decolog_lotw_grid_observation"))) {
+    if (guardDetails && !observationTransaction.exec(QStringLiteral("SAVEPOINT decolog_lotw_grid_observation"))) {
         res.status = ConfirmationResult::Status::Error; res.message = observationTransaction.lastError().text(); return res;
     }
     const auto rollbackObservation = [&] {
-        if (!retain) return;
+        if (!guardDetails) return;
         QSqlQuery rollback(connection()); rollback.exec(QStringLiteral("ROLLBACK TO SAVEPOINT decolog_lotw_grid_observation"));
         rollback.exec(QStringLiteral("RELEASE SAVEPOINT decolog_lotw_grid_observation"));
     };
@@ -4365,27 +4367,57 @@ ConfirmationResult LogDatabase::applyConfirmation(const QString& service, const 
         context.addBindValue(observedGrids.isNull()?QStringLiteral(""):observedGrids);
         if (!context.exec()) { res.message=context.lastError().text(); rollbackObservation(); res.status=ConfirmationResult::Status::Error; return res; }
     }
-    if (bestConfirmed) {
-        if (service == QLatin1String("lotw")) {
-            const QString state = c.value(QStringLiteral("STATE")).trimmed().toUpper();
-            if (!state.isEmpty()) {
-                auto existing = record(best);
-                if (!existing) {
-                    rollbackObservation(); res.status = ConfirmationResult::Status::Error;
-                    res.message = QStringLiteral("Cannot read QSO while updating LoTW details"); return res;
-                }
-                if (existing->value(QStringLiteral("STATE")).trimmed().isEmpty()) {
-                    existing->set(QStringLiteral("STATE"), state);
-                    const auto updated = updateQso(best, *existing, -1, QStringLiteral("lotw"));
-                    if (updated.status != InsertResult::Status::Inserted) {
-                        rollbackObservation(); res.status = ConfirmationResult::Status::Error;
-                        res.message = updated.message; return res;
-                    }
-                    res.detailsUpdated = true;
-                }
+    // QSL location belongs to the confirmed contact. Keep each replaced value
+    // in the QSO revision and in the provenance journal.
+    auto applyLotwDetails = [&]() -> bool {
+        if (service != QLatin1String("lotw")) return true;
+        auto existing = record(best);
+        if (!existing) { res.message=QStringLiteral("Cannot read QSO while updating LoTW details"); return false; }
+        bool changed=false;
+        QList<EnrichmentEntry> verified;
+        for (const QString& field : {QStringLiteral("STATE"), QStringLiteral("DXCC"), QStringLiteral("GRIDSQUARE"),
+                                     QStringLiteral("CNTY"), QStringLiteral("CQZ"), QStringLiteral("ITUZ")}) {
+            const QString rawValue=c.value(field).trimmed();
+            QString value=field == QLatin1String("CNTY") ? rawValue : rawValue.toUpper();
+            if (value.isEmpty() || value.size()>128) continue;
+            if (field == QLatin1String("DXCC") || field == QLatin1String("CQZ") || field == QLatin1String("ITUZ")) {
+                bool ok=false; const int n=value.toInt(&ok);
+                if (!ok || n<=0 || (field == QLatin1String("CQZ") && n>40) || (field == QLatin1String("ITUZ") && n>90)) continue;
+                value=QString::number(n);
+            }
+            if (field == QLatin1String("GRIDSQUARE") && !maidenhead::toLatLon(value)) continue;
+            const QString current=field == QLatin1String("CNTY") ? existing->value(field).trimmed() : existing->value(field).trimmed().toUpper();
+            if (field == QLatin1String("DXCC") && !current.isEmpty() && current != QLatin1String("0") && current != value) {
+                res.detailConflicts << QStringLiteral("%1: %2 / LoTW %3").arg(field,current,value);
+                continue;
+            }
+            // Only the precision actually supplied by LoTW is confirmed.
+            const QString effective = value;
+            if (current.compare(effective,Qt::CaseInsensitive) != 0) {
+                const QString previous=existing->value(field);
+                existing->set(field,effective); changed=true;
+                verified << EnrichmentEntry{best,field,previous,effective,QStringLiteral("lotw"),QStringLiteral("confirmed"),nowIso(),{}, {}};
+            } else {
+                QSqlQuery last(connection());
+                last.prepare(QStringLiteral("SELECT value,kind FROM qso_enrichment WHERE qso_id=? AND field=? ORDER BY id DESC LIMIT 1"));
+                last.addBindValue(best); last.addBindValue(field);
+                if (!last.exec()) { res.message=last.lastError().text(); return false; }
+                if (last.next() && last.value(1).toString()==QLatin1String("inferred") &&
+                    last.value(0).toString().trimmed().compare(current,Qt::CaseInsensitive)==0)
+                    verified << EnrichmentEntry{best,field,current,current,QStringLiteral("lotw"),QStringLiteral("confirmed"),nowIso(),{}, {}};
             }
         }
-        if (retain && !observationTransaction.exec(QStringLiteral("RELEASE SAVEPOINT decolog_lotw_grid_observation"))) {
+        if (changed) {
+            const auto updated=updateQso(best,*existing,-1,QStringLiteral("lotw"));
+            if (updated.status != InsertResult::Status::Inserted) { res.message=updated.message; return false; }
+        }
+        if (!recordEnrichment(verified)) { res.message=QStringLiteral("Cannot save LoTW detail provenance"); return false; }
+        res.detailsUpdated |= changed || !verified.isEmpty();
+        return true;
+    };
+    if (bestConfirmed) {
+        if (!applyLotwDetails()) { rollbackObservation(); res.status=ConfirmationResult::Status::Error; return res; }
+        if (guardDetails && !observationTransaction.exec(QStringLiteral("RELEASE SAVEPOINT decolog_lotw_grid_observation"))) {
             res.status = ConfirmationResult::Status::Error; res.message = observationTransaction.lastError().text(); rollbackObservation(); return res;
         }
         res.status = ConfirmationResult::Status::AlreadyConfirmed;
@@ -4428,7 +4460,8 @@ ConfirmationResult LogDatabase::applyConfirmation(const QString& service, const 
         res.message = u.message;
         return res;
     }
-    if (retain && !observationTransaction.exec(QStringLiteral("RELEASE SAVEPOINT decolog_lotw_grid_observation"))) {
+    if (!applyLotwDetails()) { rollbackObservation(); res.status=ConfirmationResult::Status::Error; return res; }
+    if (guardDetails && !observationTransaction.exec(QStringLiteral("RELEASE SAVEPOINT decolog_lotw_grid_observation"))) {
         res.status = ConfirmationResult::Status::Error; res.message = observationTransaction.lastError().text(); rollbackObservation(); return res;
     }
     res.status = ConfirmationResult::Status::Confirmed;
@@ -5044,7 +5077,7 @@ int LogDatabase::conflictCount() const
     return 0;
 }
 
-WorkedBefore LogDatabase::workedBefore(const QString& call) const
+WorkedBefore LogDatabase::workedBefore(const QString& call, qint64 locationQsoId) const
 {
     decolog::StartupSpan trace("LogDatabase::workedBefore");
     WorkedBefore wb;
@@ -5056,7 +5089,7 @@ WorkedBefore LogDatabase::workedBefore(const QString& call) const
     q.prepare(QStringLiteral(
         "SELECT band, mode, submode, qso_datetime_on, name, gridsquare, country, qth, dxcc, cqz, ituz, id, "
         "(SELECT rcvd FROM qsl_status s WHERE s.qso_id = qso.id AND s.service = 'lotw'), IFNULL(state, '') "
-        "FROM qso WHERE deleted = 0 AND call = ? ORDER BY qso_datetime_on DESC"));
+        "FROM qso WHERE deleted = 0 AND call = ? ORDER BY qso_datetime_on DESC, id DESC"));
     q.addBindValue(c);
     if (!q.exec())
         return wb;
@@ -5072,14 +5105,18 @@ WorkedBefore LogDatabase::workedBefore(const QString& call) const
             wb.lastMode = mode;
             wb.lastId = q.value(11).toLongLong();
         }
-        if (wb.name.isEmpty()) wb.name = q.value(4).toString();
-        if (wb.gridsquare.isEmpty()) wb.gridsquare = q.value(5).toString();
-        if (wb.country.isEmpty()) wb.country = q.value(6).toString();
-        if (wb.qth.isEmpty()) wb.qth = q.value(7).toString();
-        if (wb.dxcc == 0) wb.dxcc = q.value(8).toInt();
-        if (wb.cqz == 0) wb.cqz = q.value(9).toInt();
-        if (wb.ituz == 0) wb.ituz = q.value(10).toInt();
-        if (wb.state.isEmpty()) wb.state = q.value(13).toString();
+        // A selected contact belongs to its own operating location, even when some
+        // fields are blank. Callsign lookups retain the historical summary.
+        if (locationQsoId == 0 || q.value(11).toLongLong() == locationQsoId) {
+            if (wb.name.isEmpty()) wb.name = q.value(4).toString();
+            if (wb.gridsquare.isEmpty()) wb.gridsquare = q.value(5).toString();
+            if (wb.country.isEmpty()) wb.country = q.value(6).toString();
+            if (wb.qth.isEmpty()) wb.qth = q.value(7).toString();
+            if (wb.dxcc == 0) wb.dxcc = q.value(8).toInt();
+            if (wb.cqz == 0) wb.cqz = q.value(9).toInt();
+            if (wb.ituz == 0) wb.ituz = q.value(10).toInt();
+            if (wb.state.isEmpty()) wb.state = q.value(13).toString();
+        }
         if (!wb.bands.contains(band)) wb.bands << band;
         if (!wb.modes.contains(mode)) wb.modes << mode;
         if (wb.recent.size() < 5)

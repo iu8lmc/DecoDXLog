@@ -233,6 +233,7 @@ CtyMatch ClubLogCty::lookup(const QString& callsign, const QDateTime& when) cons
     CtyMatch match;
     if (const Rule* r = matchRule(m_exceptions.value(call), when)) {
         match = fromRule(*r);
+        match.specificCqZone = r->cqz > 0;
     } else {
         // Il pezzo del nominativo che dice l'entita': "EA8/OH2XX" → EA8,
         // "OH2XX/EA8" → EA8, "W1AW/4" e "IU8LMC/P" → il nominativo stesso.
@@ -256,6 +257,10 @@ CtyMatch ClubLogCty::lookup(const QString& callsign, const QDateTime& when) cons
                 continue;
             if (const Rule* r = matchRule(it.value(), when)) {
                 match = fromRule(*r);
+                // Some special operations have their own dated prefix and a
+                // different zone from the entity (e.g. M66 in the USA).
+                const auto* base = entity(r->adif);
+                match.specificCqZone = base && r->cqz > 0 && r->cqz != base->cqz;
                 break;
             }
         }
@@ -263,8 +268,10 @@ CtyMatch ClubLogCty::lookup(const QString& callsign, const QDateTime& when) cons
     if (!match.found)
         return none;
     // Le zone CQ che cambiano per un nominativo (grandi paesi, isole).
-    if (const Rule* z = matchRule(m_zones.value(call), when))
+    if (const Rule* z = matchRule(m_zones.value(call), when)) {
         match.cqz = z->cqz;
+        match.specificCqZone = z->cqz > 0;
+    }
     return match;
 }
 

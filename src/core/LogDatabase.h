@@ -188,6 +188,7 @@ struct ConfirmationResult {
     Status  status{Status::NotFound};
     qint64  id{0};
     bool detailsUpdated{false};
+    QStringList detailConflicts;
     QList<qint64> candidates;
     QString message;
 };
@@ -561,7 +562,7 @@ public:
     QString changeStamp() const;
     int dirtyCount() const;
     int conflictCount() const;
-    WorkedBefore workedBefore(const QString& call) const;
+    WorkedBefore workedBefore(const QString& call, qint64 locationQsoId = 0) const;
 
     // Bande e modi (FT2, non MFSK) in cui un'entita' DXCC e' gia' stata lavorata.
     struct DxccWorked { int count{0}; QStringList bands; QStringList modes; };

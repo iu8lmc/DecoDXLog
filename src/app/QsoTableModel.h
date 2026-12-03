@@ -111,6 +111,7 @@ public:
     int totalCount() const { return m_total; }
     QString filterText() const { return m_filter; }
     void setFilterText(const QString& text);
+    Q_INVOKABLE QString exactSearchCall(const QString& text) const;
     QStringList bandFilter() const { return m_bands; }
     void setBandFilter(const QStringList& bands);
     QStringList modeFilter() const { return m_modes; }

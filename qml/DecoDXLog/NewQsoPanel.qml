@@ -626,13 +626,15 @@ GlassPanel {
                 font.bold: true
             }
             QslServiceHints {
+                objectName: "incomingServiceHints"
+                eqslDirectory: decolog
                 callsign: root.balloonIncoming ? root.balloonIncoming.call : ""
                 info: decolog.callInfo || ({})
                 cluster: decolog.cluster
-            qrzState: decolog.qrzProfileState || ""
-            qrzCall: decolog.qrzProfileCall || ""
-            hamqthState: decolog.hamqthProfileState || ""
-            hamqthCall: decolog.hamqthProfileCall || ""
+                qrzState: decolog.qrzProfileState || ""
+                qrzCall: decolog.qrzProfileCall || ""
+                hamqthState: decolog.hamqthProfileState || ""
+                hamqthCall: decolog.hamqthProfileCall || ""
             }
             Text {
                 Layout.fillWidth: true
@@ -733,6 +735,7 @@ GlassPanel {
                 }
                 QslServiceHints {
                     objectName: "manualServiceHints"
+                    eqslDirectory: decolog
                     callsign: callField.text
                     info: decolog.callInfo || ({})
                     cluster: decolog.cluster

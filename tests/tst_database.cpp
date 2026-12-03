@@ -5331,6 +5331,36 @@ private slots:
         QCOMPARE(db.workedBefore("N0NE").count, 0);
     }
 
+    void workedBeforeUsesSelectedOperatingLocation()
+    {
+        LogDatabase db;
+        QVERIFY(db.open(":memory:"));
+        const qint64 old = db.insertQso({{"CALL", "W0TEST"}, {"QSO_DATE", "20260110"}, {"TIME_ON", "1000"},
+            {"BAND", "10m"}, {"MODE", "CW"}, {"NAME", "Joe"}, {"STATE", "CA"}, {"GRIDSQUARE", "CM87"},
+            {"DXCC", "291"}, {"CQZ", "3"}, {"ITUZ", "6"}}, "import").id;
+        const qint64 latest = db.insertQso({{"CALL", "W0TEST"}, {"QSO_DATE", "20261010"}, {"TIME_ON", "1000"},
+            {"BAND", "80m"}, {"MODE", "FT8"}, {"QTH", "Cambridge"}, {"COUNTRY", "United States"},
+            {"STATE", "MN"}, {"CQZ", "4"}, {"ITUZ", "7"}}, "import").id;
+        QVERIFY(old > 0 && latest > old);
+        const WorkedBefore west = db.workedBefore("W0TEST", old);
+        QCOMPARE(west.count, 2);
+        QCOMPARE(west.lastId, latest);
+        QCOMPARE(west.recent.size(), 2);
+        QCOMPARE(west.gridsquare, "CM87");
+        QCOMPARE(west.state, "CA");
+        QCOMPARE(west.cqz, 3);
+        QCOMPARE(west.ituz, 6);
+        QVERIFY(west.qth.isEmpty());
+        QVERIFY(west.country.isEmpty());
+        const WorkedBefore central = db.workedBefore("W0TEST", latest);
+        QCOMPARE(central.state, "MN");
+        QCOMPARE(central.cqz, 4);
+        QCOMPARE(central.ituz, 7);
+        QVERIFY(central.gridsquare.isEmpty());
+        QVERIFY(central.name.isEmpty());
+        QCOMPARE(central.dxcc, 0);
+    }
+
     // La griglia banda x modo: una casella per banda e gruppo di modo, con le
     // conferme messe insieme da servizi diversi dello stesso QSO.
     void bandModeSlots()

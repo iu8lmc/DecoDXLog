@@ -2016,7 +2016,7 @@ DialogFrame {
                     }
                     Note {
                         text: qsTr("Confirmations are matched by call, band, mode group (data, CW, phone) and time within 30 minutes, as LoTW does. "
-                                   + "A confirmed QSO becomes a new revision; grid, zones, state and county from LoTW fill only empty fields. "
+                                   + "A confirmed QSO becomes a new revision; grid, zones, state and county from LoTW update the matched contact. Earlier values remain in its history. "
                                    + "Uploading to LoTW still goes through TQSL.")
                     }
 

@@ -814,17 +814,18 @@ DialogFrame {
             Layout.fillWidth: true
             Layout.leftMargin: 14
             Layout.rightMargin: 14
-        QslServiceHints {
-            objectName: "fullManualServiceHints"
-            Layout.fillWidth: true
-            callsign: callField.text
-            info: decolog.callInfo || ({})
-            cluster: decolog.cluster
-                    qrzState: decolog.qrzProfileState || ""
-                    qrzCall: decolog.qrzProfileCall || ""
-                    hamqthState: decolog.hamqthProfileState || ""
-                    hamqthCall: decolog.hamqthProfileCall || ""
-        }
+            QslServiceHints {
+                objectName: "fullManualServiceHints"
+                Layout.fillWidth: true
+                eqslDirectory: decolog
+                callsign: callField.text
+                info: decolog.callInfo || ({})
+                cluster: decolog.cluster
+                qrzState: decolog.qrzProfileState || ""
+                qrzCall: decolog.qrzProfileCall || ""
+                hamqthState: decolog.hamqthProfileState || ""
+                hamqthCall: decolog.hamqthProfileCall || ""
+            }
             GlassButton { objectName: "fullForceDxcc"; text: root.forcedDxcc.name ? root.forcedDxcc.name : qsTr("Force DXCC…"); enabled: callField.text.trim().length > 0; onClicked: dxccPicker.openPicker() }
         }
 

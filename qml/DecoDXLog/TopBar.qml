@@ -61,6 +61,19 @@ Rectangle {
         }
     }
 
+    function updateSearchCallInfo() {
+        searchCallTimer.stop()
+        const call = decolog.qsoModel.exactSearchCall(decolog.qsoModel.filterText)
+        if (call.length > 0)
+            decolog.lookupCall = call
+    }
+
+    Timer {
+        id: searchCallTimer
+        interval: 350
+        onTriggered: root.updateSearchCallInfo()
+    }
+
     readonly property var profiles: decolog.stationProfiles
 
     // Sugli schermi piccoli la barra va a capo: i riquadri scendono sulla riga
@@ -647,16 +660,21 @@ Rectangle {
             height: implicitHeight
             StyledTextField {
                 id: searchField
+                objectName: "globalSearchField"
                 visible: !searchBlock.compact
                 Layout.fillWidth: true
                 placeholderText: qsTr("Search…")
                 ToolTip.visible: hovered
                 ToolTip.text: qsTr("A complete callsign matches exactly. Use call: for partial calls, or all: to search calls, locators, names, QTH and comments.")
                 text: decolog.qsoModel.filterText
-                onTextEdited: decolog.qsoModel.filterText = text
-                Keys.onEscapePressed: { text = ""; decolog.qsoModel.filterText = "" }
+                onTextEdited: { decolog.qsoModel.filterText = text; searchCallTimer.restart() }
+                onActiveFocusChanged: if (!activeFocus) searchCallTimer.stop()
+                Keys.onReturnPressed: root.updateSearchCallInfo()
+                Keys.onEnterPressed: root.updateSearchCallInfo()
+                Keys.onEscapePressed: { searchCallTimer.stop(); text = ""; decolog.qsoModel.filterText = "" }
             }
             GlassButton {
+                objectName: "globalSearchButton"
                 text: "⌕"
                 // Con un filtro attivo e il campo nascosto la lente si accende.
                 tone: searchBlock.compact && decolog.qsoModel.filterText.length > 0 ? Theme.warningColor
@@ -669,7 +687,7 @@ Rectangle {
                 ToolTip.visible: hovered && searchBlock.compact
                 ToolTip.text: decolog.qsoModel.filterText.length > 0
                               ? qsTr("Search: %1").arg(decolog.qsoModel.filterText) : qsTr("Search… (Ctrl+F)")
-                onClicked: root.focusSearch()
+                onClicked: { root.updateSearchCallInfo(); root.focusSearch() }
             }
 
             // Il campo quando in riga non c'e' posto: si apre sotto la lente.
@@ -685,14 +703,16 @@ Rectangle {
                 onOpened: { popupSearchField.forceActiveFocus(); popupSearchField.selectAll() }
                 contentItem: StyledTextField {
                     id: popupSearchField
+                    objectName: "globalSearchPopupField"
                     placeholderText: qsTr("Search…")
                     ToolTip.visible: hovered
                     ToolTip.text: qsTr("A complete callsign matches exactly. Use call: for partial calls, or all: to search calls, locators, names, QTH and comments.")
                     text: decolog.qsoModel.filterText
-                    onTextEdited: decolog.qsoModel.filterText = text
-                    Keys.onEscapePressed: { text = ""; decolog.qsoModel.filterText = ""; searchPopup.close() }
-                    Keys.onReturnPressed: searchPopup.close()
-                    Keys.onEnterPressed: searchPopup.close()
+                    onTextEdited: { decolog.qsoModel.filterText = text; searchCallTimer.restart() }
+                    onActiveFocusChanged: if (!activeFocus) searchCallTimer.stop()
+                    Keys.onEscapePressed: { searchCallTimer.stop(); text = ""; decolog.qsoModel.filterText = ""; searchPopup.close() }
+                    Keys.onReturnPressed: { root.updateSearchCallInfo(); searchPopup.close() }
+                    Keys.onEnterPressed: { root.updateSearchCallInfo(); searchPopup.close() }
                 }
             }
         }
