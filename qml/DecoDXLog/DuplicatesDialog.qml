@@ -37,6 +37,61 @@ Popup {
             decolog.mergeDuplicatesAsync(list)
     }
 
+    // Dzēst visus dublikātus: pārbauda, parāda, cik to ir, un pēc apstiprinājuma
+    // apvieno visas grupas, meklējot no jauna, līdz neviena vairs nepaliek.
+    property bool deletingAll: false
+    property string deletePhase: ""
+    property int deleteMinutes: 2
+    property int deleteRound: 0
+    property int deletedGroups: 0
+    property int lastGroupCount: -1
+    property bool deleteDone: false
+
+    function openAndSearch() {
+        root.deleteDone = false
+        root.open()
+        decolog.findDuplicates(windowBox.model[windowBox.currentIndex])
+    }
+    function startDeleteAll() {
+        if (root.deletingAll || root.groups.length === 0) return
+        root.deleteMinutes = root.result.windowMinutes || windowBox.model[windowBox.currentIndex]
+        root.deletedGroups = 0
+        root.deleteRound = 0
+        root.lastGroupCount = -1
+        root.deleteDone = false
+        root.deletePhase = "search"
+        root.deletingAll = true
+        root.deleteStep()
+    }
+    function deleteStep() {
+        if (!root.deletingAll) return
+        const r = decolog.duplicates
+        if (r.busy || r.merging || decolog.bulkProgress >= 0) return
+        if (r.error) { root.deletingAll = false; return }
+        if (root.deletePhase === "merge") {
+            root.deletePhase = "search"
+            decolog.findDuplicates(root.deleteMinutes)
+            return
+        }
+        if (root.deletePhase !== "search" || r.searched !== true) return
+        const all = r.groups || []
+        if (all.length === 0) { root.deletingAll = false; root.deleteDone = true; return }
+        // Ja pēc apvienošanas grupu nav kļuvis mazāk, apstājas, lai neiet pa apli.
+        if (root.lastGroupCount >= 0 && !r.limited && all.length >= root.lastGroupCount) { root.deletingAll = false; return }
+        root.lastGroupCount = all.length
+        const list = all.map(g => ({ keep: root.keepOf(g), ids: g.rows.map(x => x.id) }))
+        root.deletePhase = "merge"
+        root.deleteRound += 1
+        root.deletedGroups += list.length
+        if (!decolog.mergeDuplicatesAsync(list)) { root.deletedGroups -= list.length; root.deletingAll = false }
+    }
+
+    Connections {
+        target: decolog
+        function onDuplicatesChanged() { if (root.deletingAll) Qt.callLater(root.deleteStep) }
+        function onBulkChanged() { if (root.deletingAll) Qt.callLater(root.deleteStep) }
+    }
+
     popupType: Popup.Window
     parent: Overlay.overlay
     anchors.centerIn: parent
@@ -88,8 +143,9 @@ Popup {
             Text { text: qsTr("minutes"); color: Theme.textSecondary; font.pixelSize: 12 }
             GlassButton {
                 text: root.result.busy ? qsTr("Searching…") : qsTr("Search")
-                enabled: !root.result.busy && decolog.bulkProgress < 0
+                enabled: !root.deletingAll && !root.result.busy && decolog.bulkProgress < 0
                 onClicked: {
+                    root.deleteDone = false
                     root.keepFor = ({})
                     root.skipped = ({})
                     decolog.findDuplicates(windowBox.model[windowBox.currentIndex])
@@ -268,17 +324,26 @@ Popup {
             Text {
                 Layout.fillWidth: true
                 wrapMode: Text.Wrap
-                text: root.result.merging ? qsTr("Merging… %1%").arg(Math.round(decolog.bulkProgress * 100))
-                                          : qsTr("A double click opens the QSO.")
+                text: root.deletingAll ? qsTr("Deleting all duplicates… round %1").arg(root.deleteRound)
+                      : root.deleteDone ? qsTr("Done: %1 duplicate groups deleted").arg(root.deletedGroups)
+                      : root.result.merging ? qsTr("Merging… %1%").arg(Math.round(decolog.bulkProgress * 100))
+                                            : qsTr("A double click opens the QSO.")
                 color: Theme.textSecondary
                 font.pixelSize: 11
             }
             GlassButton { text: qsTr("Close"); onClicked: root.close() }
             GlassButton {
+                text: qsTr("Delete all (%1 groups)").arg(root.groups.length)
+                tone: Theme.warningColor
+                enabled: !root.deletingAll && !root.result.busy && decolog.bulkProgress < 0
+                         && root.result.searched === true && root.groups.length > 0
+                onClicked: root.startDeleteAll()
+            }
+            GlassButton {
                 text: qsTr("Merge %1 groups").arg(root.ticked().length)
                 tone: Theme.accentColor
                 filled: true
-                enabled: !root.result.busy && decolog.bulkProgress < 0 && root.ticked().length > 0
+                enabled: !root.deletingAll && !root.result.busy && decolog.bulkProgress < 0 && root.ticked().length > 0
                 onClicked: root.mergeTicked()
             }
         }
