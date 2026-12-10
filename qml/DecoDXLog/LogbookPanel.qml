@@ -1750,6 +1750,15 @@ GlassPanel {
                 readonly property var paint: decolog.logColors[rowCategory] || ({})
                 readonly property string paintFg: paint.fg || ""
                 readonly property string paintBg: paint.bg || ""
+                readonly property string confirmationCategory: qslState === 4 ? "colorLotwConfirmed"
+                                                             : qslState === 3 ? "colorCardConfirmed"
+                                                             : qslState === 2 ? "colorEqslConfirmed" : ""
+                readonly property var confirmationPaint: decolog.logColors[confirmationCategory] || ({})
+                readonly property bool mixedCategories: confirmationCategory.length > 0
+                                                        && rowCategory !== confirmationCategory
+                                                        && rowCategory.indexOf("colorNew") === 0
+                readonly property string confirmationFg: confirmationPaint.fg || ""
+                readonly property string confirmationBg: confirmationPaint.bg || ""
 
                 readonly property bool selected: root.isSelected(qsoId)
                 readonly property bool current: row === root.selectedRow
@@ -1761,8 +1770,16 @@ GlassPanel {
                      : current ? Qt.rgba(Theme.primaryColor.r, Theme.primaryColor.g, Theme.primaryColor.b, 0.10)
                      : isNew ? Theme.rowMatchBg
                      : logStore.qslTint && qslState > 0 ? root.qslTintColor(qslState)
+                     : mixedCategories && confirmationBg.length > 0 ? confirmationBg
                      : paintBg.length > 0 ? paintBg
                      : "transparent"
+
+                Rectangle {
+                    visible: cell.column === 0 && cell.mixedCategories && cell.confirmationFg.length > 0
+                    anchors { left: parent.left; top: parent.top; bottom: parent.bottom }
+                    width: 3
+                    color: cell.confirmationFg.length > 0 ? cell.confirmationFg : "transparent"
+                }
 
                 Rectangle {
                     anchors { left: parent.left; right: parent.right; bottom: parent.bottom }

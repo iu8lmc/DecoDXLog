@@ -61,8 +61,9 @@ Report parseReport(const QByteArray& data)
         return report;
     }
     for (const AdifRecord& r : doc.records) {
-        if (r.value(QStringLiteral("QSL_RCVD")).trimmed().toUpper() == QLatin1String("Y"))
-            report.confirmations << r;
+        const QString status = r.value(QStringLiteral("QSL_RCVD")).trimmed().toUpper();
+        if (status == QLatin1String("Y")) report.confirmations << r;
+        else if (status == QLatin1String("N")) report.unconfirmed << r;
     }
     report.ok = true;
     return report;
@@ -77,7 +78,7 @@ LotwClient::LotwClient(QObject* parent)
 }
 
 void LotwClient::download(const QString& user, const QString& password, const QString& since,
-                          const QDate& from, const QDate& to)
+                          const QDate& from, const QDate& to, bool includeUnconfirmed)
 {
     if (m_reply)
         return;
@@ -93,6 +94,7 @@ void LotwClient::download(const QString& user, const QString& password, const QS
     q.addQueryItem(QStringLiteral("qso_query"), QStringLiteral("1"));
     q.addQueryItem(QStringLiteral("qso_qsl"), QStringLiteral("yes"));
     q.addQueryItem(QStringLiteral("qso_qsldetail"), QStringLiteral("yes"));
+    q.addQueryItem(QStringLiteral("qso_mydetail"), QStringLiteral("yes"));
     q.addQueryItem(QStringLiteral("qso_withown"), QStringLiteral("yes"));
     // Missing qso_qslsince asks LoTW for its server-side last download, not all.
     q.addQueryItem(QStringLiteral("qso_qslsince"), since.trimmed().isEmpty()
@@ -113,11 +115,18 @@ void LotwClient::download(const QString& user, const QString& password, const QS
     // Il primo sync di un log grande puo' durare minuti: LoTW prepara il file
     // prima di mandare il primo byte.
     request.setTransferTimeout(300'000);
+    QUrlQuery allQuery(q);
+    allQuery.removeAllQueryItems(QStringLiteral("qso_qsl"));
+    allQuery.removeAllQueryItems(QStringLiteral("qso_qslsince"));
+    allQuery.addQueryItem(QStringLiteral("qso_qsl"), QStringLiteral("no"));
+    allQuery.addQueryItem(QStringLiteral("qso_qsorxsince"), QStringLiteral("1900-01-01"));
+    QUrl allUrl = m_url;
+    allUrl.setQuery(allQuery);
     m_reply = m_net->get(request);
     connect(m_reply, &QNetworkReply::downloadProgress, this, [this](qint64 received, qint64) {
         emit progress(received);
     });
-    connect(m_reply, &QNetworkReply::finished, this, [this] {
+    connect(m_reply, &QNetworkReply::finished, this, [this, includeUnconfirmed, allUrl] {
         QNetworkReply* reply = m_reply;
         m_reply = nullptr;
         reply->deleteLater();
@@ -128,6 +137,34 @@ void LotwClient::download(const QString& user, const QString& password, const QS
             report.error = tr("LoTW: %1").arg(network::safeErrorString(reply));
         } else {
             report = lotw::parseReport(reply->readAll());
+        }
+        if (report.ok && includeUnconfirmed) {
+            QNetworkRequest allRequest(allUrl);
+            network::useHttp11(allRequest);
+            allRequest.setHeader(QNetworkRequest::UserAgentHeader,
+                                 QStringLiteral("DecoDXLog/%1").arg(QCoreApplication::applicationVersion()));
+            allRequest.setTransferTimeout(300'000);
+            m_reply = m_net->get(allRequest);
+            connect(m_reply, &QNetworkReply::downloadProgress, this, [this](qint64 received, qint64) { emit progress(received); });
+            connect(m_reply, &QNetworkReply::finished, this, [this, report] {
+                QNetworkReply* allReply = m_reply;
+                m_reply = nullptr;
+                allReply->deleteLater();
+                lotw::Report combined = report;
+                if (allReply->error() == QNetworkReply::OperationCanceledError) {
+                    combined.ok = false;
+                    combined.error = tr("LoTW: download cancelled");
+                } else if (allReply->error() != QNetworkReply::NoError) {
+                    combined.ok = false;
+                    combined.error = tr("LoTW: %1").arg(network::safeErrorString(allReply));
+                } else {
+                    const auto all = lotw::parseReport(allReply->readAll());
+                    if (!all.ok) { combined.ok = false; combined.error = all.error; }
+                    else combined.unconfirmed = all.unconfirmed;
+                }
+                emit finished(combined);
+            });
+            return;
         }
         emit finished(report);
     });

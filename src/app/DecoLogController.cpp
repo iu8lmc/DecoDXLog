@@ -8376,7 +8376,7 @@ void DecoLogController::syncLotw(bool full)
             onLotwReport(failed);
             return;
         }
-        m_lotw.download(user, secret, since, from, to);
+        m_lotw.download(user, secret, since, from, to, m_lotwFull && !m_lotwAuto);
         emit lotwChanged();
     });
 }
@@ -8427,8 +8427,40 @@ void DecoLogController::onLotwReport(const lotw::Report& report)
     const QSet<QString> dxccBefore = confirmedAwardKeys(QStringLiteral("dxcc"));
     const QSet<QString> ft2Before = confirmedAwardKeys(QStringLiteral("ft2"));
 
-    const ConfirmTally tally = applyConfirmations(QStringLiteral("lotw"), report.confirmations, {}, {},
-                                                  QStringLiteral("LoTW"));
+    ConfirmTally tally = applyConfirmations(QStringLiteral("lotw"), report.confirmations, {}, {},
+                                            QStringLiteral("LoTW"));
+    if (full && !automatic && !report.unconfirmed.isEmpty()) {
+        QSqlDatabase db = m_db.connection();
+        if (!db.transaction()) {
+            ++tally.errors;
+        } else {
+            QVariantList ownRows;
+            bool failed = false;
+            for (const auto& c : report.unconfirmed) {
+                const QString grid = c.value(QStringLiteral("MY_GRIDSQUARE")).trimmed().toUpper();
+                if (grid.isEmpty() || !maidenhead::toLatLon(grid)) continue;
+                const auto match = m_db.applyConfirmation(QStringLiteral("lotw"), c, 1800, {}, {}, false, true);
+                if (match.status == ConfirmationResult::Status::Error) { failed = true; break; }
+                if (match.status != ConfirmationResult::Status::Confirmed && match.status != ConfirmationResult::Status::AlreadyConfirmed) continue;
+                auto record = m_db.record(match.id);
+                if (!record) { failed = true; break; }
+                const QString previous = record->value(QStringLiteral("MY_GRIDSQUARE"));
+                if (previous.compare(grid, Qt::CaseInsensitive) == 0) continue;
+                record->set(QStringLiteral("MY_GRIDSQUARE"), grid);
+                const auto updated = m_db.updateQso(match.id, *record, -1, QStringLiteral("lotw"));
+                if (updated.status != InsertResult::Status::Inserted) { failed = true; break; }
+                const QString iso = LogDatabase::isoFromAdif(c.value(QStringLiteral("QSO_DATE")), c.value(QStringLiteral("TIME_ON")));
+                ownRows << QVariantMap{{QStringLiteral("kind"), QStringLiteral("own_location_updated")},
+                    {QStringLiteral("service"), QStringLiteral("lotw")}, {QStringLiteral("label"), QStringLiteral("LoTW")},
+                    {QStringLiteral("utc"), iso}, {QStringLiteral("on"), iso}, {QStringLiteral("call"), c.value(QStringLiteral("CALL"))},
+                    {QStringLiteral("band"), c.value(QStringLiteral("BAND"))}, {QStringLiteral("mode"), c.value(QStringLiteral("MODE"))},
+                    {QStringLiteral("reason"), QStringLiteral("MY_GRIDSQUARE: %1 → %2").arg(previous, grid)},
+                    {QStringLiteral("qsoId"), match.id}};
+            }
+            if (failed || !db.commit()) { db.rollback(); ++tally.errors; }
+            else tally.rows << ownRows;
+        }
+    }
     recordQslImport(QStringLiteral("LoTW"), QStringLiteral("lotw"), tally, !automatic);
     const int confirmed = tally.confirmed;
     const int already = tally.already;
@@ -8538,8 +8570,39 @@ DecoLogController::ConfirmTally DecoLogController::applyConfirmations(const QStr
     if (!transaction) { ++t.errors; return t; }
     int detailConflictWarnings=0;
     for (const AdifRecord& c : list) {
+        std::optional<AdifRecord> before;
+        if (service == QLatin1String("lotw")) {
+            const auto match = m_db.applyConfirmation(service, c, 1800, onlyProfiles, exceptProfiles, false, true);
+            if (match.id > 0) before = m_db.record(match.id);
+        }
         const ConfirmationResult r = m_db.applyConfirmation(service, c, 1800, onlyProfiles, exceptProfiles,
                                                            service == QLatin1String("lotw"));
+        if (before && (r.status == ConfirmationResult::Status::Confirmed || r.status == ConfirmationResult::Status::AlreadyConfirmed)) {
+            const auto after = m_db.record(r.id);
+            if (after) {
+                QStringList changes;
+                QStringList ownChanges;
+                for (const QString& field : {QStringLiteral("GRIDSQUARE"), QStringLiteral("STATE"), QStringLiteral("CNTY"),
+                                             QStringLiteral("CQZ"), QStringLiteral("ITUZ"), QStringLiteral("DXCC"),
+                                             QStringLiteral("IOTA"), QStringLiteral("CONT"), QStringLiteral("COUNTRY"),
+                                             QStringLiteral("MY_GRIDSQUARE")}) {
+                    const QString oldValue = before->value(field), newValue = after->value(field);
+                    if (oldValue != newValue) {
+                        const QString change = QStringLiteral("%1: %2 → %3").arg(field, oldValue, newValue);
+                        if (field == QLatin1String("MY_GRIDSQUARE")) ownChanges << change;
+                        else changes << change;
+                    }
+                }
+                if (!changes.isEmpty()) {
+                    const auto m = row(c, QStringLiteral("details_updated"), changes.join(QStringLiteral("; ")), r.id);
+                    if (!m.isEmpty()) t.rows << m;
+                }
+                if (!ownChanges.isEmpty()) {
+                    const auto m = row(c, QStringLiteral("own_location_updated"), ownChanges.join(QStringLiteral("; ")), r.id);
+                    if (!m.isEmpty()) t.rows << m;
+                }
+            }
+        }
         if (!r.detailConflicts.isEmpty() && (r.status == ConfirmationResult::Status::Confirmed || r.status == ConfirmationResult::Status::AlreadyConfirmed)) {
             ++t.detailConflicts;
             const QVariantMap conflictRow = row(c, QStringLiteral("location_conflict"), r.detailConflicts.join(QStringLiteral(", ")), r.id);
@@ -8580,6 +8643,33 @@ DecoLogController::ConfirmTally DecoLogController::applyConfirmations(const QStr
             break;
         }
         case ConfirmationResult::Status::NotFound: {
+            // A general account does not update QSOs owned by profile accounts.
+            // Identify those QSOs without changing their confirmation status.
+            if (!exceptProfiles.isEmpty()) {
+                const auto other = m_db.applyConfirmation(service, c, 1800, exceptProfiles, {}, false, true);
+                if (other.status == ConfirmationResult::Status::Error) {
+                    ++t.errors;
+                    const auto m = row(c, QStringLiteral("database_error"), other.message, 0);
+                    if (!m.isEmpty()) t.rows << m;
+                    break;
+                }
+                if (other.status == ConfirmationResult::Status::Ambiguous) {
+                    ++t.ambiguous;
+                    QVariantMap m = row(c, QStringLiteral("ambiguous"), other.message, 0);
+                    if (!m.isEmpty()) {
+                        const QVariantMap details = confirmations::ambiguousCandidateSummary(m_db, other.candidates);
+                        for (auto it = details.cbegin(); it != details.cend(); ++it) m.insert(it.key(), it.value());
+                        t.rows << m;
+                    }
+                    break;
+                }
+                if (other.status == ConfirmationResult::Status::Confirmed || other.status == ConfirmationResult::Status::AlreadyConfirmed) {
+                    const auto m = row(c, QStringLiteral("other_profile"),
+                                       tr("QSO belongs to another station profile; check its account download"), other.id);
+                    if (!m.isEmpty()) t.rows << m;
+                    break;
+                }
+            }
             ++t.notFound;
             if (t.missing.size() < 10)
                 t.missing << r.message;
@@ -10713,6 +10803,7 @@ void DecoLogController::refreshCallInfo()
 
     // Il callbook completa quello che il log non sa: nome, QTH, locatore. Quello
     // che c'e' nel log resta, perche' e' quello che l'operatore ha confermato.
+    const auto e = m_countries.lookup(m_lookupCall);
     QVariantMap locationBook;
     if (const auto it = m_callbookResults.constFind(m_lookupCall); it != m_callbookResults.constEnd()) {
         const QVariantMap& cb = *it;
@@ -10730,7 +10821,8 @@ void DecoLogController::refreshCallInfo()
         const bool gridAgrees = grid.startsWith(wb.gridsquare, Qt::CaseInsensitive)
                                 || wb.gridsquare.startsWith(grid, Qt::CaseInsensitive);
         const bool stateAgrees = wb.state.isEmpty() || state.isEmpty() || wb.state.compare(state, Qt::CaseInsensitive) == 0;
-        if (!m_lookupQsoId || (gridAgrees && stateAgrees && (!bookDxcc || !wb.dxcc || bookDxcc == wb.dxcc))) {
+        const bool matchesCty = !e || !bookDxcc || bookDxcc == e->dxcc;
+        if (matchesCty && (!m_lookupQsoId || (gridAgrees && stateAgrees && (!bookDxcc || !wb.dxcc || bookDxcc == wb.dxcc)))) {
             locationBook = cb;
             prefer("gridsquare", cb.value(QStringLiteral("grid")));
             prefer("country", cb.value(QStringLiteral("country")));
@@ -10749,7 +10841,6 @@ void DecoLogController::refreshCallInfo()
 
     // L'entita' dal nominativo: vale anche per chi non e' ancora nel log.
     std::optional<maidenhead::LatLon> dx = maidenhead::toLatLon(info.value(QStringLiteral("gridsquare")).toString());
-    const auto e = m_countries.lookup(m_lookupCall);
     if (e) {
         info[QStringLiteral("entity")] = e->name;
         info[QStringLiteral("entityDxcc")] = e->dxcc;

@@ -118,7 +118,7 @@ std::optional<CallbookRecord> parseQrzCallsign(const QByteArray& xml)
     rec.address = joinNonEmpty({c.value(QStringLiteral("addr1")), c.value(QStringLiteral("addr2"))}, QStringLiteral(", "));
     rec.state = c.value(QStringLiteral("state"));
     rec.county = c.value(QStringLiteral("county"));
-    rec.country = c.value(QStringLiteral("country"));
+    rec.country = c.value(QStringLiteral("land"));
     rec.grid = c.value(QStringLiteral("grid"));
     rec.iota = c.value(QStringLiteral("iota"));
     rec.email = c.value(QStringLiteral("email"));
@@ -127,10 +127,21 @@ std::optional<CallbookRecord> parseQrzCallsign(const QByteArray& xml)
     rec.dxcc = c.value(QStringLiteral("dxcc")).toInt();
     rec.cqZone = c.value(QStringLiteral("cqzone")).toInt();
     rec.ituZone = c.value(QStringLiteral("ituzone")).toInt();
+    // QRZ ccode identifies the mailing address, which can belong to a
+    // different entity than the callsign. Its location must not be used as
+    // the operating position when the two entity codes disagree.
+    const int mailingDxcc = c.value(QStringLiteral("ccode")).toInt();
+    if (mailingDxcc > 0 && rec.dxcc > 0 && mailingDxcc != rec.dxcc) {
+        rec.grid.clear();
+        rec.state.clear();
+        rec.county.clear();
+        rec.cqZone = 0;
+        rec.ituZone = 0;
+    }
     bool okLat = false, okLon = false;
     rec.lat = c.value(QStringLiteral("lat")).toDouble(&okLat);
     rec.lon = c.value(QStringLiteral("lon")).toDouble(&okLon);
-    rec.hasPosition = okLat && okLon;
+    rec.hasPosition = okLat && okLon && !(mailingDxcc > 0 && rec.dxcc > 0 && mailingDxcc != rec.dxcc);
     rec.lotw = yes(c.value(QStringLiteral("lotw")));
     rec.eqsl = yes(c.value(QStringLiteral("eqsl")));
     return rec;

@@ -549,7 +549,58 @@ private slots:
         QCOMPARE(q.queryItemValue("login"), QString("IU8LMC"));
         QCOMPARE(q.queryItemValue("password", QUrl::FullyDecoded), QString("s3cret&pw"));
         QCOMPARE(q.queryItemValue("qso_qsl"), QString("yes"));
+        QCOMPARE(q.queryItemValue("qso_mydetail"), QString("yes"));
         QCOMPARE(q.queryItemValue("qso_qslsince", QUrl::FullyDecoded), QString("2026-09-01 00:00:00"));
+    }
+
+    void unconfirmedMatchDoesNotConfirmContact()
+    {
+        LogDatabase db;
+        QVERIFY(db.open(":memory:"));
+        auto local = qso("K1ABC", "20m", "FT8", "", "20261101", "120000");
+        local.set("MY_GRIDSQUARE", "JN85");
+        const auto inserted = db.insertQso(local, QStringLiteral("test"));
+        QVERIFY(inserted.id > 0);
+        auto remote = local;
+        remote.set("QSL_RCVD", "N");
+        remote.set("MY_GRIDSQUARE", "JN85OO");
+        const auto match = db.applyConfirmation("lotw", remote, 1800, {}, {}, false, true);
+        QCOMPARE(match.id, inserted.id);
+        QVERIFY(db.record(inserted.id)->value("LOTW_QSL_RCVD") != QLatin1String("Y"));
+        auto updated = db.record(match.id);
+        QVERIFY(updated);
+        updated->set("MY_GRIDSQUARE", remote.value("MY_GRIDSQUARE"));
+        QCOMPARE(db.updateQso(match.id, *updated, -1, "lotw").status, InsertResult::Status::Inserted);
+        QCOMPARE(db.record(match.id)->value("MY_GRIDSQUARE"), QString("JN85OO"));
+        QVERIFY(db.record(match.id)->value("LOTW_QSL_RCVD") != QLatin1String("Y"));
+    }
+
+    void fullDownloadIncludesUnconfirmed()
+    {
+        FakeLotw server;
+        server.body = kReport;
+        const qsizetype first = server.body.indexOf("<QSL_RCVD:1>Y");
+        QVERIFY(first >= 0);
+        server.body.replace(first, QByteArray("<QSL_RCVD:1>Y").size(), "<QSL_RCVD:1>N");
+        LotwClient client;
+        client.setEndpoint(server.url());
+        QSignalSpy done(&client, &LotwClient::finished);
+        client.download("TEST", "secret", "", {}, {}, false);
+        QVERIFY(done.wait(5000));
+        QCOMPARE(server.requests.size(), 1);
+        QCOMPARE(done.takeFirst().first().value<lotw::Report>().confirmations.size(), 2);
+        server.requests.clear();
+        client.download("TEST", "secret", "", {}, {}, true);
+        QVERIFY(done.wait(5000));
+        const auto report = done.first().first().value<lotw::Report>();
+        QVERIFY2(report.ok, qPrintable(report.error));
+        QCOMPARE(report.confirmations.size(), 2);
+        QCOMPARE(report.unconfirmed.size(), 1);
+        QCOMPARE(server.requests.size(), 2);
+        QCOMPARE(server.requests.at(0).queryItemValue("qso_qsl"), QString("yes"));
+        QCOMPARE(server.requests.at(1).queryItemValue("qso_qsl"), QString("no"));
+        QCOMPARE(server.requests.at(1).queryItemValue("qso_qsorxsince"), QString("1900-01-01"));
+        QCOMPARE(server.requests.at(1).queryItemValue("qso_mydetail"), QString("yes"));
     }
 
     void downloadForAPeriod()

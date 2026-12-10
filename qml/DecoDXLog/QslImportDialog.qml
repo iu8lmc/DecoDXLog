@@ -26,7 +26,7 @@ DialogFrame {
     readonly property var shown: {
         const f = root.search.trim().toUpperCase()
         return root.rows.filter(r => (root.labelFilter.length === 0 || r.label === root.labelFilter)
-                                     && (root.kindFilter.length === 0 || r.kind === root.kindFilter || (root.kindFilter === "errors" && (r.kind === "invalid" || r.kind === "database_error")))
+                                     && (root.kindFilter.length === 0 || r.kind === root.kindFilter || (root.kindFilter === "new" && (r.kind === "details_updated" || r.kind === "own_location_updated")) || (root.kindFilter === "errors" && (r.kind === "invalid" || r.kind === "database_error")))
                                      && (!root.onlyNewDxcc || r.newDxcc === true)
                                      && (f.length === 0 || String(r.call).indexOf(f) >= 0
                                          || String(r.country || "").toUpperCase().indexOf(f) >= 0))
@@ -101,10 +101,10 @@ DialogFrame {
     }
 
     function kindLabel(kind) {
-        return kind === "new" ? qsTr("new") : kind === "notfound" ? qsTr("not matched") : kind === "ambiguous" ? qsTr("ambiguous") : kind === "location_conflict" ? qsTr("location differs") : kind === "database_error" ? qsTr("database error") : qsTr("invalid")
+        return kind === "own_location_updated" ? qsTr("own location updated") : kind === "details_updated" ? qsTr("details updated") : kind === "other_profile" ? qsTr("other profile") : kind === "new" ? qsTr("new") : kind === "notfound" ? qsTr("not matched") : kind === "ambiguous" ? qsTr("ambiguous") : kind === "location_conflict" ? qsTr("location differs") : kind === "database_error" ? qsTr("database error") : qsTr("invalid")
     }
     function kindTone(kind) {
-        return kind === "new" ? Theme.accentColor : (kind === "notfound" || kind === "ambiguous" || kind === "location_conflict") ? Theme.warningColor : Theme.errorColor
+        return kind === "own_location_updated" ? Theme.accentColor : kind === "details_updated" ? Theme.accentColor : kind === "other_profile" ? Theme.textSecondary : kind === "new" ? Theme.accentColor : (kind === "notfound" || kind === "ambiguous" || kind === "location_conflict") ? Theme.warningColor : Theme.errorColor
     }
     function candidateText(row) {
         if (!row || row.kind !== "ambiguous" || !(row.candidateIds || []).length) return ""
@@ -213,8 +213,8 @@ DialogFrame {
             }
             StyledComboBox {
                 Layout.preferredWidth: 170
-                readonly property var kinds: ["new", "notfound", "ambiguous", "location_conflict", "errors", ""]
-                model: [qsTr("New confirmations"), qsTr("Not matched"), qsTr("Ambiguous"), qsTr("Location differences"), qsTr("Errors"), qsTr("Everything")]
+                readonly property var kinds: ["new", "details_updated", "own_location_updated", "notfound", "ambiguous", "location_conflict", "errors", ""]
+                model: [qsTr("New confirmations"), qsTr("Details updated"), qsTr("Own location updated"), qsTr("Not matched"), qsTr("Ambiguous"), qsTr("Location differences"), qsTr("Errors"), qsTr("Everything")]
                 currentIndex: Math.max(0, kinds.indexOf(root.kindFilter))
                 onActivated: root.kindFilter = kinds[currentIndex]
             }

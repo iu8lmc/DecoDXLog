@@ -27,6 +27,7 @@ struct Report {
     QString lastQsl;            // "yyyy-MM-dd HH:mm:ss", il cursore per il prossimo sync
     int declaredRecords{-1};    // APP_LoTW_NUMREC, -1 se manca
     QList<AdifRecord> confirmations;
+    QList<AdifRecord> unconfirmed;
 };
 
 // La risposta di lotwreport.adi. Con credenziali sbagliate LoTW risponde con una
@@ -49,7 +50,7 @@ public:
     // `from` e `to` (valide o no) limitano ai QSO fatti in quei giorni, estremi
     // compresi: e' il "dal … al …" dello scarico. L'esito arriva con finished().
     void download(const QString& user, const QString& password, const QString& since,
-                  const QDate& from = {}, const QDate& to = {});
+                  const QDate& from = {}, const QDate& to = {}, bool includeUnconfirmed = false);
     void cancel();
 
 signals:

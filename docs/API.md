@@ -79,7 +79,7 @@ L'esempio `tracker_status.py` accetta `--expect-tle <sha256>`: se l'impronta del
 
 ### `GET /api/v1/status`
 
-    {"app":"DecoDXLog","version":"1.17.76","log":"decodxlog","qsos":26497,
+    {"app":"DecoDXLog","version":"1.17.77","log":"decodxlog","qsos":26497,
      "station":"IU8LMC","decodium":true,"contestSerialPolicy":"disabled"}
 
 `contestSerialPolicy` descrive la sessione attiva al momento della richiesta:

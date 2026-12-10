@@ -109,6 +109,23 @@ TestCase {
         fakeDecolog.callInfo = {call: ""}
     }
 
+    function test_newAndConfirmationColorsTogether() {
+        const log = createTemporaryObject(logbookComponent, testCase)
+        verify(log)
+        log.controller.logColors = {"colorNewDxcc": {fg: "#ff00ff", bg: ""},
+                                    "colorLotwConfirmed": {fg: "#00ff00", bg: "#004400"}}
+        log.records.setProperty(0, "rowCategory", "colorNewDxcc")
+        log.records.setProperty(0, "qslState", 4)
+        tryVerify(function() { return !!log.tableCell(0) })
+        const cell = log.tableCell(0)
+        tryCompare(cell, "mixedCategories", true)
+        compare(cell.paintFg, "#ff00ff")
+        compare(cell.confirmationFg, "#00ff00")
+        compare(cell.confirmationBg, "#004400")
+        log.records.setProperty(0, "qslState", 0)
+        tryCompare(cell, "mixedCategories", false)
+    }
+
     function test_clickOnUnconfirmedLogRowChangesMembership() {
         const card = createTemporaryObject(panelComponent, testCase, {y: 370})
         const log = createTemporaryObject(logbookComponent, testCase)

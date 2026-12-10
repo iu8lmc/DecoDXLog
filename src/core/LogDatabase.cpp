@@ -4048,7 +4048,7 @@ bool LogDatabase::recordLotwGridObservation(qint64 qsoId, const QString& grid, c
 
 ConfirmationResult LogDatabase::applyConfirmation(const QString& service, const AdifRecord& c, int windowSeconds,
                                                   const QList<qint64>& onlyProfiles,
-                                                  const QList<qint64>& exceptProfiles, bool retainLotwGridObservation)
+                                                  const QList<qint64>& exceptProfiles, bool retainLotwGridObservation, bool matchOnly)
 {
     ConfirmationResult res;
     if (windowSeconds < 0) { res.status=ConfirmationResult::Status::Error; res.message=QStringLiteral("Invalid confirmation window"); return res; }
@@ -4334,6 +4334,10 @@ ConfirmationResult LogDatabase::applyConfirmation(const QString& service, const 
     const bool bestConfirmed = bestMatches.first().second;
     res.id = best;
     q.finish();
+    if (matchOnly) {
+        res.status = bestConfirmed ? ConfirmationResult::Status::AlreadyConfirmed : ConfirmationResult::Status::Confirmed;
+        return res;
+    }
     const QString observedGrid = c.value(QStringLiteral("GRIDSQUARE"));
     const QString observedGrids = c.value(QStringLiteral("VUCC_GRIDS"));
     const bool retain = retainLotwGridObservation && service == QLatin1String("lotw")
@@ -4376,7 +4380,8 @@ ConfirmationResult LogDatabase::applyConfirmation(const QString& service, const 
         bool changed=false;
         QList<EnrichmentEntry> verified;
         for (const QString& field : {QStringLiteral("STATE"), QStringLiteral("DXCC"), QStringLiteral("GRIDSQUARE"),
-                                     QStringLiteral("CNTY"), QStringLiteral("CQZ"), QStringLiteral("ITUZ")}) {
+                                     QStringLiteral("CNTY"), QStringLiteral("CQZ"), QStringLiteral("ITUZ"),
+                                     QStringLiteral("IOTA"), QStringLiteral("CONT"), QStringLiteral("MY_GRIDSQUARE")}) {
             const QString rawValue=c.value(field).trimmed();
             QString value=field == QLatin1String("CNTY") ? rawValue : rawValue.toUpper();
             if (value.isEmpty() || value.size()>128) continue;
@@ -4385,8 +4390,10 @@ ConfirmationResult LogDatabase::applyConfirmation(const QString& service, const 
                 if (!ok || n<=0 || (field == QLatin1String("CQZ") && n>40) || (field == QLatin1String("ITUZ") && n>90)) continue;
                 value=QString::number(n);
             }
-            if (field == QLatin1String("GRIDSQUARE") && !maidenhead::toLatLon(value)) continue;
+            if ((field == QLatin1String("GRIDSQUARE") || field == QLatin1String("MY_GRIDSQUARE")) && !maidenhead::toLatLon(value)) continue;
             const QString current=field == QLatin1String("CNTY") ? existing->value(field).trimmed() : existing->value(field).trimmed().toUpper();
+            if (field == QLatin1String("CONT") && !QStringList{QStringLiteral("AF"), QStringLiteral("AN"), QStringLiteral("AS"), QStringLiteral("EU"), QStringLiteral("NA"), QStringLiteral("OC"), QStringLiteral("SA")}.contains(value)) continue;
+            if (field == QLatin1String("IOTA") && !QRegularExpression(QStringLiteral("^[A-Z]{2}-[0-9]{3}$")).match(value).hasMatch()) continue;
             if (field == QLatin1String("DXCC") && !current.isEmpty() && current != QLatin1String("0") && current != value) {
                 res.detailConflicts << QStringLiteral("%1: %2 / LoTW %3").arg(field,current,value);
                 continue;

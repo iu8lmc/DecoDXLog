@@ -127,6 +127,35 @@ private slots:
         QCOMPARE(server.requests.size(), 2);
     }
 
+    void qrzOperatingEntityAndMailingAddress()
+    {
+        const auto portable = callbook::parseQrzCallsign(
+            "<QRZDatabase><Callsign><call>VK9XY</call><country>United States</country>"
+            "<land>Christmas Island</land><dxcc>35</dxcc><ccode>291</ccode>"
+            "<grid>EM85AA</grid><state>NC</state><cqzone>5</cqzone><ituzone>8</ituzone>"
+            "<lat>35</lat><lon>-82</lon></Callsign></QRZDatabase>");
+        QVERIFY(portable);
+        QCOMPARE(portable->country, QString("Christmas Island"));
+        QCOMPARE(portable->dxcc, 35);
+        QVERIFY(portable->grid.isEmpty());
+        QVERIFY(portable->state.isEmpty());
+        QCOMPARE(portable->cqZone, 0);
+        QVERIFY(!portable->hasPosition);
+        const auto local = callbook::parseQrzCallsign(
+            "<QRZDatabase><Callsign><call>W0LS</call><country>United States</country>"
+            "<land>United States</land><dxcc>291</dxcc><ccode>291</ccode>"
+            "<grid>EN35IM</grid><state>MN</state><cqzone>4</cqzone><ituzone>7</ituzone>"
+            "</Callsign></QRZDatabase>");
+        QVERIFY(local);
+        QCOMPARE(local->grid, QString("EN35IM"));
+        QCOMPARE(local->state, QString("MN"));
+        QCOMPARE(local->cqZone, 4);
+        const auto missing = callbook::parseQrzCallsign(
+            "<QRZDatabase><Callsign><call>5W1SA</call><country>Japan</country></Callsign></QRZDatabase>");
+        QVERIFY(missing);
+        QVERIFY(missing->country.isEmpty());
+    }
+
     void parseQrz()
     {
         const auto session = callbook::parseQrzSession(kQrzLogin);

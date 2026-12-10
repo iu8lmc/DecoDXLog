@@ -181,9 +181,16 @@ private slots:
         QCOMPARE(db.applyConfirmation("lotw", incoming).status, ConfirmationResult::Status::AlreadyConfirmed);
         QCOMPARE(db.meta(id)->revision, before);
         incoming.set("STATE", "12");
+        incoming.set("MY_GRIDSQUARE", "JN85OO");
+        const auto corrected = db.applyConfirmation("lotw", incoming);
+        QCOMPARE(corrected.status, ConfirmationResult::Status::AlreadyConfirmed);
+        QVERIFY(corrected.detailsUpdated);
+        QCOMPARE(db.record(id)->value("STATE"), QString("12"));
+        QCOMPARE(db.record(id)->value("MY_GRIDSQUARE"), QString("JN85OO"));
+        QVERIFY(db.meta(id)->revision > before);
+        const auto correctedRevision = db.meta(id)->revision;
         QCOMPARE(db.applyConfirmation("lotw", incoming).status, ConfirmationResult::Status::AlreadyConfirmed);
-        QCOMPARE(db.record(id)->value("STATE"), QString("11"));
-        QCOMPARE(db.meta(id)->revision, before);
+        QCOMPARE(db.meta(id)->revision, correctedRevision);
     }
 
     void ambiguousCandidateSummaryIsBounded()
@@ -969,6 +976,18 @@ private slots:
         const qint64 fromHome = db.insertQso(qso("K1ABC", "20m", "FT8", "", "20260910", "120300"), "import", {}, false, p1).id;
 
         const auto eqsl = confirmations::eqslConfirmations(kEqslAdif);
+        // A general account excludes this profile. A read-only probe identifies
+        // the contact without marking it as confirmed in the wrong account.
+        QCOMPARE(db.applyConfirmation("eqsl", eqsl.at(0), 1800, {}, {p1}).status, ConfirmationResult::Status::NotFound);
+        const auto other = db.applyConfirmation("eqsl", eqsl.at(0), 1800, {p1}, {}, false, true);
+        QCOMPARE(other.status, ConfirmationResult::Status::Confirmed);
+        QCOMPARE(other.id, fromHome);
+        QVERIFY(db.record(fromHome)->value("EQSL_QSL_RCVD") != QLatin1String("Y"));
+        QCOMPARE(db.applyConfirmation("qrz", eqsl.at(0), 1800, {}, {p1}).status, ConfirmationResult::Status::NotFound);
+        const auto qrzOther = db.applyConfirmation("qrz", eqsl.at(0), 1800, {p1}, {}, false, true);
+        QCOMPARE(qrzOther.status, ConfirmationResult::Status::Confirmed);
+        QCOMPARE(qrzOther.id, fromHome);
+        QVERIFY(db.record(fromHome)->value("QRZCOM_QSO_DOWNLOAD_STATUS") != QLatin1String("Y"));
         // Solo il profilo 2: il QSO di casa non si tocca.
         QCOMPARE(db.applyConfirmation("eqsl", eqsl.at(0), 1800, {p2}).status, ConfirmationResult::Status::NotFound);
         // L'account generale, esclusi i profili con un account loro: si'.
