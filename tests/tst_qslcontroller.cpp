@@ -7,6 +7,7 @@
 #include "core/ClubLogDownload.h"
 #include "core/ClubLogBatchReconcile.h"
 #include "core/CredentialStore.h"
+#include "core/Adif.h"
 #include "core/LogDatabase.h"
 #include <QJsonArray>
 #include <QJsonDocument>
@@ -415,6 +416,53 @@ private slots:
         QTest::addColumn<bool>("uncertain");
         QTest::newRow("successful first QSO") << false;
         QTest::newRow("uncertain first QSO") << true;
+    }
+    void hrdLogReportedContactAndControl_data()
+    {
+        QTest::addColumn<QString>("call");
+        QTest::addColumn<int>("responseKind");
+        for (const QString &call : {QStringLiteral("SV1CQN"), QStringLiteral("K1ABC")}) {
+            for (int kind=0; kind<3; ++kind) {
+                const QByteArray label=(call+QStringLiteral(" response ")+QString::number(kind)).toUtf8();
+                QTest::newRow(label.constData()) << call << kind;
+            }
+        }
+    }
+    void hrdLogReportedContactAndControl()
+    {
+        QFETCH(QString,call); QFETCH(int,responseKind);
+        QTemporaryDir dir; QVERIFY(dir.isValid()); LogDatabase db; QVERIFY(db.open(dir.filePath("log.sqlite")));
+        const auto first=db.insertQso({{"CALL",call},{"QSO_DATE","20261205"},{"TIME_ON","1541"},{"BAND","15m"},{"MODE","FT8"},{"RST_SENT","+01"},{"RST_RCVD","+01"},{"GRIDSQUARE","KN08"}},"fixture");
+        const auto second=db.insertQso({{"CALL","K1BBB"},{"QSO_DATE","20261205"},{"TIME_ON","1542"},{"BAND","15m"},{"MODE","FT8"}},"fixture");
+        QVERIFY(first.id>0); QVERIFY(second.id>0);
+        QTcpServer server; QVERIFY(server.listen(QHostAddress::LocalHost,0)); int requests=0; QByteArray firstRequest;
+        connect(&server,&QTcpServer::newConnection,&server,[&] { auto *socket=server.nextPendingConnection();
+            connect(socket,&QTcpSocket::readyRead,socket,[&,socket] {
+                QByteArray request=socket->property("request").toByteArray()+socket->readAll();
+                socket->setProperty("request",request);
+                const int headerEnd=request.indexOf("\r\n\r\n"); if (headerEnd<0) return;
+                static const QRegularExpression length(QStringLiteral("(?:^|\\r\\n)Content-Length:\\s*(\\d+)"),QRegularExpression::CaseInsensitiveOption);
+                const auto match=length.match(QString::fromLatin1(request.left(headerEnd))); if (!match.hasMatch()) return;
+                if (request.size()-headerEnd-4<match.captured(1).toInt()) return;
+                ++requests;
+                if (requests==1) firstRequest=request;
+                const QByteArray body=(requests==1 && responseKind==1) ? "<RobotRequest><error>invalid contact</error></RobotRequest>" : (requests==1 && responseKind==2) ? "<RobotRequest><insert>0</insert></RobotRequest>" : "<RobotRequest><insert>1</insert></RobotRequest>";
+                socket->write("HTTP/1.1 200 OK\r\nConnection: close\r\nContent-Length: "+QByteArray::number(body.size())+"\r\n\r\n"+body); socket->disconnectFromHost(); }); });
+        QslController controller({&db}); controller.m_web.setHrdLogEndpoint(QUrl(QStringLiteral("http://127.0.0.1:%1/").arg(server.serverPort())));
+        controller.m_batch={first.id,second.id}; controller.m_busyService="hrdlog"; controller.m_account="TESTCALL"; controller.m_secret="TESTCODE";
+        controller.setAutoUpload("hrdlog",true); controller.uploadNextWeb(); QTRY_VERIFY_WITH_TIMEOUT(!controller.busy(),5000);
+        QCOMPARE(requests,responseKind==2 ? 1 : 2);
+        const auto form=firstRequest.mid(firstRequest.indexOf("\r\n\r\n")+4).split('&'); QByteArray encodedAdif;
+        for (const auto &part : form) if (part.startsWith("ADIFData=")) encodedAdif=part.mid(9);
+        QVERIFY(!encodedAdif.isEmpty()); QCOMPARE(encodedAdif.count("%2B01"),2);
+        const auto parsed=adif::parse(QUrl::fromPercentEncoding(encodedAdif).toUtf8()); QCOMPARE(parsed.records.size(),1);
+        const auto &record=parsed.records.first();
+        QCOMPARE(record.value("CALL"),call); QCOMPARE(record.value("QSO_DATE"),QString("20261205")); QCOMPARE(record.value("TIME_ON"),QString("154100"));
+        QCOMPARE(record.value("BAND"),QString("15m")); QCOMPARE(record.value("MODE"),QString("FT8")); QCOMPARE(record.value("GRIDSQUARE"),QString("KN08"));
+        QCOMPARE(record.value("RST_SENT"),QString("+01")); QCOMPARE(record.value("RST_RCVD"),QString("+01"));
+        QVERIFY(controller.autoUpload("hrdlog")); QVERIFY(!controller.hrdLogPendingInfo().value("pending").toBool());
+        QCOMPARE(db.qsosToUpload("hrdlog",0).contains(first.id),responseKind!=0);
+        QCOMPARE(db.qsosToUpload("hrdlog",0).contains(second.id),responseKind==2);
     }
     void hrdLogCancelWaitsForCurrentRequest_data()
     {

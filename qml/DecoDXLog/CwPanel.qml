@@ -24,6 +24,20 @@ GlassPanel {
     property bool compact: false
 
     readonly property var rig: decolog.rig
+    property bool decoderPanelReady: false
+
+    function activateDecoderForPanel() {
+        if (root.visible && !root.rig.decoderOn)
+            root.rig.decoderOn = true
+    }
+    Component.onCompleted: {
+        decoderPanelReady = true
+        activateDecoderForPanel()
+    }
+    onVisibleChanged: {
+        if (decoderPanelReady && visible)
+            activateDecoderForPanel()
+    }
 
     // Le stazioni in banda: di serie una striscia di etichette (una riga sola, anche con cinque
     // segnali); con "Dettagli" una riga per stazione, in una finestra a scorrimento di tre.

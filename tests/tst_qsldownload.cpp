@@ -154,6 +154,51 @@ private slots:
             qInfo() << "QSL synthetic benchmark extras" << extras << "confirmations" << incoming.size() << "ms" << timer.elapsed();
         }
     }
+    void lotwPreservesMorePreciseCompatibleLocators()
+    {
+        for (const bool alreadyConfirmed : {false, true}) {
+            LogDatabase db;
+            QVERIFY(db.open(":memory:"));
+            auto local = qso("TO9W", "20m", "CW", "", "20261210", "170800");
+            local.set("GRIDSQUARE", "FK88lc");
+            local.set("MY_GRIDSQUARE", "JN66RC");
+            if (alreadyConfirmed) local.set("LOTW_QSL_RCVD", "Y");
+            const qint64 id = db.insertQso(local, "import").id;
+            QVERIFY(id > 0);
+            auto received = qso("TO9W", "20m", "CW", "", "20261210", "170800");
+            received.set("GRIDSQUARE", "FK88");
+            received.set("MY_GRIDSQUARE", "JN66");
+            const auto outcome = db.applyConfirmation("lotw", received, 1800, {}, {}, true);
+            QCOMPARE(outcome.status, alreadyConfirmed ? ConfirmationResult::Status::AlreadyConfirmed : ConfirmationResult::Status::Confirmed);
+            QCOMPARE(db.record(id)->value("GRIDSQUARE").toUpper(), QString("FK88LC"));
+            QCOMPARE(db.record(id)->value("MY_GRIDSQUARE").toUpper(), QString("JN66RC"));
+            QSqlQuery evidence(db.connection());
+            evidence.prepare("SELECT COUNT(*) FROM qso_enrichment WHERE qso_id=? AND source='lotw' AND field IN ('GRIDSQUARE','MY_GRIDSQUARE')");
+            evidence.addBindValue(id);
+            QVERIFY(evidence.exec()); QVERIFY(evidence.next()); QCOMPARE(evidence.value(0).toInt(), 0);
+            QSqlQuery observed(db.connection());
+            observed.prepare("SELECT grid FROM lotw_grid_observation WHERE qso_id=?");
+            observed.addBindValue(id); QVERIFY(observed.exec()); QVERIFY(observed.next());
+            QCOMPARE(observed.value(0).toString().toUpper(), QString("FK88"));
+            const int revision = db.meta(id)->revision;
+            QCOMPARE(db.applyConfirmation("lotw", received, 1800, {}, {}, true).status, ConfirmationResult::Status::AlreadyConfirmed);
+            QCOMPARE(db.meta(id)->revision, revision);
+            received.set("GRIDSQUARE", "FK89AB");
+            QCOMPARE(db.applyConfirmation("lotw", received, 1800, {}, {}, true).status, ConfirmationResult::Status::AlreadyConfirmed);
+            QCOMPARE(db.record(id)->value("GRIDSQUARE").toUpper(), QString("FK89AB"));
+        }
+        LogDatabase db;
+        QVERIFY(db.open(":memory:"));
+        auto local = qso("TO9W", "20m", "CW", "", "20261210", "170800");
+        local.set("GRIDSQUARE", "FK88");
+        const qint64 id = db.insertQso(local, "import").id;
+        QVERIFY(id > 0);
+        auto detailed = qso("TO9W", "20m", "CW", "", "20261210", "170800");
+        detailed.set("GRIDSQUARE", "FK88LC");
+        QCOMPARE(db.applyConfirmation("lotw", detailed).status, ConfirmationResult::Status::Confirmed);
+        QCOMPARE(db.record(id)->value("GRIDSQUARE").toUpper(), QString("FK88LC"));
+    }
+
     void alreadyConfirmedLotwCanFillMissingState()
     {
         LogDatabase db; QVERIFY(db.open(":memory:"));

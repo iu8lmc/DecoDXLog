@@ -45,6 +45,20 @@ class TestRigController : public QObject {
     Q_OBJECT
 
 private slots:
+    void radioProfileCountExposedAndUpdatesAB()
+    {
+        app::RigController controller{app::RigController::Context{}};
+        auto *profiles = controller.radioProfiles();
+        QCOMPARE(profiles->property("count").toInt(), 1);
+        QSignalSpy changed(profiles, &app::RadioProfileModel::profilesChanged);
+        const QString second = controller.createRadioProfile(QStringLiteral("Radio B"));
+        QVERIFY(!second.isEmpty());
+        QCOMPARE(profiles->property("count").toInt(), 2);
+        QVERIFY(changed.size() >= 1);
+        QVERIFY(controller.removeRadioProfile(second));
+        QCOMPARE(profiles->property("count").toInt(), 1);
+        QVERIFY(!controller.removeRadioProfile(profiles->activeId()));
+    }
     void initTestCase()
     {
         QCoreApplication::setOrganizationName(QStringLiteral("DecoDXLogTest"));

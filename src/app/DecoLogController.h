@@ -735,6 +735,7 @@ public:
     Q_INVOKABLE void syncConfirmationsRange(const QString& service, const QString& fromIso, const QString& toIso);
     Q_INVOKABLE void cancelConfirmations()
     {
+        m_confirmCancelled = true;
         m_confirmQueue.clear();
         m_confirmDownloader.cancel();
     }
@@ -1071,6 +1072,8 @@ private:
         int invalid{0};
         int errors{0};
         QStringList missing;
+        QVariantList matchedIds;
+        QSet<QByteArray> missingFingerprints;
         QVariantList rows;     // per il riepilogo: le nuove, le non trovate, le sbagliate
     };
     ConfirmTally applyConfirmations(const QString& service, const QList<core::AdifRecord>& list,
@@ -1208,6 +1211,15 @@ private:
     bool m_confirmAuto{false};     // lo scarico in corso l'ha fatto partire l'orario
     QList<ConfirmAccount> m_confirmQueue;   // gli account che aspettano il loro turno
     ConfirmAccount m_confirmAccount;        // quello che sta scaricando
+    // Per questa sola sincronizzazione: la chiave e' un'impronta, mai il segreto.
+    QHash<QByteArray, core::confirmations::Report> m_confirmDownloaded;
+    QHash<QByteArray, QString> m_confirmDownloadIds;
+    QHash<QString, QSet<qint64>> m_confirmProcessedIds;
+    QHash<QString, QSet<QByteArray>> m_confirmMissingFingerprints;
+    QByteArray m_confirmFingerprint;
+    QString m_confirmDownloadId;
+    QDateTime m_confirmSharedSince;
+    bool m_confirmCancelled{false};
     bool m_confirmFull{false};
     // Il periodo dello scarico in corso (vuoti: lo scarico di sempre).
     QDate m_confirmFrom;

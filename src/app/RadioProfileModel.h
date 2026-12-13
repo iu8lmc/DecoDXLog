@@ -10,6 +10,7 @@ class RadioProfileModel : public QAbstractListModel {
     Q_OBJECT
     Q_PROPERTY(QString activeId READ activeId NOTIFY activeChanged)
     Q_PROPERTY(QString activeName READ activeName NOTIFY activeChanged)
+    Q_PROPERTY(int count READ count NOTIFY profilesChanged)
 
 public:
     enum Roles { IdRole = Qt::UserRole + 1, NameRole };

@@ -8446,6 +8446,10 @@ void DecoLogController::onLotwReport(const lotw::Report& report)
                 if (!record) { failed = true; break; }
                 const QString previous = record->value(QStringLiteral("MY_GRIDSQUARE"));
                 if (previous.compare(grid, Qt::CaseInsensitive) == 0) continue;
+                // A shorter LoTW square corroborates the existing locator without
+                // supplying a more precise position to replace it.
+                if (previous.size() > grid.size() && previous.startsWith(grid, Qt::CaseInsensitive)
+                    && maidenhead::toLatLon(previous)) continue;
                 record->set(QStringLiteral("MY_GRIDSQUARE"), grid);
                 const auto updated = m_db.updateQso(match.id, *record, -1, QStringLiteral("lotw"));
                 if (updated.status != InsertResult::Status::Inserted) { failed = true; break; }
@@ -8611,6 +8615,8 @@ DecoLogController::ConfirmTally DecoLogController::applyConfirmations(const QStr
                 addActivity(QStringLiteral("LOTW"), tr("%1 %2 %3: location differs from LoTW (%4); review the QSO")
                             .arg(c.value(QStringLiteral("CALL")), c.value(QStringLiteral("QSO_DATE")), c.value(QStringLiteral("TIME_ON")), r.detailConflicts.join(QStringLiteral(", "))), QStringLiteral("warning"));
         }
+        if ((r.status == ConfirmationResult::Status::Confirmed || r.status == ConfirmationResult::Status::AlreadyConfirmed) && r.id > 0)
+            t.matchedIds << r.id;
         switch (r.status) {
         case ConfirmationResult::Status::Confirmed: {
             ++t.confirmed;
@@ -8643,10 +8649,9 @@ DecoLogController::ConfirmTally DecoLogController::applyConfirmations(const QStr
             break;
         }
         case ConfirmationResult::Status::NotFound: {
-            // A general account does not update QSOs owned by profile accounts.
-            // Identify those QSOs without changing their confirmation status.
-            if (!exceptProfiles.isEmpty()) {
-                const auto other = m_db.applyConfirmation(service, c, 1800, exceptProfiles, {}, false, true);
+            // Check the other scopes without changing their confirmations.
+            if (!exceptProfiles.isEmpty() || !onlyProfiles.isEmpty()) {
+                const auto other = m_db.applyConfirmation(service, c, 1800, exceptProfiles, onlyProfiles, false, true);
                 if (other.status == ConfirmationResult::Status::Error) {
                     ++t.errors;
                     const auto m = row(c, QStringLiteral("database_error"), other.message, 0);
@@ -8664,11 +8669,18 @@ DecoLogController::ConfirmTally DecoLogController::applyConfirmations(const QStr
                     break;
                 }
                 if (other.status == ConfirmationResult::Status::Confirmed || other.status == ConfirmationResult::Status::AlreadyConfirmed) {
+                    if (!m_confirmDownloadId.isEmpty() && m_confirmProcessedIds.value(m_confirmDownloadId).contains(other.id))
+                        break;
                     const auto m = row(c, QStringLiteral("other_profile"),
                                        tr("QSO belongs to another station profile; check its account download"), other.id);
                     if (!m.isEmpty()) t.rows << m;
                     break;
                 }
+            }
+            if ((service == QLatin1String("qrz") || service == QLatin1String("eqsl")) && !m_confirmDownloadId.isEmpty()) {
+                const QByteArray fingerprint = QCryptographicHash::hash(adif::writeRecord(c).toUtf8(), QCryptographicHash::Sha256);
+                if (m_confirmMissingFingerprints.value(m_confirmDownloadId).contains(fingerprint)) break;
+                t.missingFingerprints.insert(fingerprint);
             }
             ++t.notFound;
             if (t.missing.size() < 10)
@@ -8705,6 +8717,20 @@ DecoLogController::ConfirmTally DecoLogController::applyConfirmations(const QStr
 void DecoLogController::recordQslImport(const QString& label, const QString& service, const ConfirmTally& t,
                                         bool manual, const QString& error)
 {
+    // Persist only matches needed to reconcile a previous other-profile row.
+    QSet<qint64> otherProfileIds;
+    if (!m_confirmDownloadId.isEmpty() && service != QLatin1String("lotw")) {
+        for (const QVariant& value : m_qslImport.value(QStringLiteral("rows")).toList()) {
+            const QVariantMap previous = value.toMap();
+            if (previous.value(QStringLiteral("downloadId")).toString() == m_confirmDownloadId &&
+                previous.value(QStringLiteral("kind")).toString() == QLatin1String("other_profile"))
+                otherProfileIds.insert(previous.value(QStringLiteral("qsoId")).toLongLong());
+        }
+    }
+    QVariantList relevantMatchedIds;
+    for (const QVariant& id : t.matchedIds) {
+        if (otherProfileIds.contains(id.toLongLong())) relevantMatchedIds << id;
+    }
     QVariantList runs;
     for (const QVariant& v : m_qslImport.value(QStringLiteral("runs")).toList()) {
         if (v.toMap().value(QStringLiteral("label")).toString() != label)
@@ -8716,6 +8742,8 @@ void DecoLogController::recordQslImport(const QString& label, const QString& ser
                         {QStringLiteral("whenText"), QDateTime::currentDateTime().toString(dates::shortFormat() + QStringLiteral(" HH:mm"))},
                         {QStringLiteral("confirmed"), t.confirmed},
                         {QStringLiteral("already"), t.already},
+                        {QStringLiteral("downloadId"), service == QLatin1String("lotw") ? QString() : m_confirmDownloadId},
+                        {QStringLiteral("matchedIds"), relevantMatchedIds},
                         {QStringLiteral("detailConflicts"), t.detailConflicts},
                         {QStringLiteral("ambiguous"), t.ambiguous},
                         {QStringLiteral("notFound"), t.notFound},
@@ -8729,7 +8757,11 @@ void DecoLogController::recordQslImport(const QString& label, const QString& ser
         if (v.toMap().value(QStringLiteral("label")).toString() != label)
             rows << v;
     }
-    rows << t.rows;
+    for (const QVariant& value : t.rows) {
+        QVariantMap item = value.toMap();
+        if (service != QLatin1String("lotw")) item.insert(QStringLiteral("downloadId"), m_confirmDownloadId);
+        rows << item;
+    }
     m_qslImport = {{QStringLiteral("runs"), runs}, {QStringLiteral("rows"), rows}};
     m_db.setSetting(QStringLiteral("qsl.import_summary"),
                     QString::fromUtf8(QJsonDocument(QJsonObject::fromVariantMap(m_qslImport)).toJson(QJsonDocument::Compact)));
@@ -8898,6 +8930,27 @@ void DecoLogController::startConfirmations(const QString& service, bool full, co
     m_db.setSetting(service + QStringLiteral(".last_attempt_at"),
                     QDateTime::currentDateTimeUtc().toString(Qt::ISODate));
     m_confirmQueue = accounts;
+    m_confirmDownloaded.clear();
+    m_confirmDownloadIds.clear();
+    m_confirmProcessedIds.clear();
+    m_confirmMissingFingerprints.clear();
+    m_confirmFingerprint.clear();
+    m_confirmDownloadId.clear();
+    m_confirmCancelled = false;
+    // Each credential may be shared by multiple profiles with different
+    // cursors. The oldest requested window covers every account safely.
+    m_confirmSharedSince = QDateTime();
+    bool firstWindow = true;
+    if (!from.isValid() && !to.isValid()) {
+        for (const ConfirmAccount& account : accounts) {
+            const QDateTime last = QDateTime::fromString(m_db.setting(account.key + QStringLiteral(".last_sync_at")), Qt::ISODate);
+            const bool retry = m_db.setting(account.key + QStringLiteral(".retry_full")) == QLatin1String("1");
+            const QDateTime window = confirmations::downloadSince(last, full || retry);
+            if (!window.isValid()) { m_confirmSharedSince = {}; break; }
+            if (firstWindow || window < m_confirmSharedSince) m_confirmSharedSince = window;
+            firstWindow = false;
+        }
+    }
     m_confirmFull = full;
     m_confirmFrom = from;
     m_confirmTo = to;
@@ -8909,6 +8962,7 @@ void DecoLogController::startConfirmations(const QString& service, bool full, co
 void DecoLogController::abortConfirmationsForChangedLog()
 {
     m_confirmQueue.clear(); m_confirmOrigin.reset(); m_confirmStarting.clear(); m_confirmService.clear();
+    m_confirmDownloaded.clear(); m_confirmDownloadIds.clear(); m_confirmProcessedIds.clear(); m_confirmMissingFingerprints.clear(); m_confirmFingerprint.clear(); m_confirmDownloadId.clear();
     m_confirmFrom=QDate(); m_confirmTo=QDate(); m_confirmAuto=false; m_confirmFailed=true; m_confirmIssues.clear();
     m_confirmStatus=tr("Confirmations: the log changed during download; no further confirmations were applied");
     emit confirmChanged();
@@ -8922,8 +8976,15 @@ void DecoLogController::startNextConfirmAccount()
     if (m_confirmAuto && m_confirmService == QLatin1String("qrz") && !m_confirmQrzAuto)
         m_confirmQueue.clear();
     if (m_confirmQueue.isEmpty()) {
-        m_confirmStatus = m_confirmIssues.appendToStatus(m_confirmStatus);
+        m_confirmStatus = m_confirmCancelled ? tr("Confirmation download cancelled")
+                                            : m_confirmIssues.appendToStatus(m_confirmStatus);
         m_confirmOrigin.reset();
+        m_confirmDownloaded.clear();
+        m_confirmDownloadIds.clear();
+        m_confirmProcessedIds.clear();
+        m_confirmMissingFingerprints.clear();
+        m_confirmFingerprint.clear();
+        m_confirmDownloadId.clear();
         m_confirmService.clear();
         // Un periodo vale per questo scarico soltanto.
         m_confirmFrom = QDate();
@@ -8935,9 +8996,9 @@ void DecoLogController::startNextConfirmAccount()
         return;
     }
     m_confirmAccount = m_confirmQueue.takeFirst();
+    m_confirmFingerprint.clear();
+    m_confirmDownloadId.clear();
     const ConfirmAccount a = m_confirmAccount;
-    // Solo quello arrivato dopo l'ultimo scarico riuscito, con un giorno di margine.
-    const QDateTime last = QDateTime::fromString(m_db.setting(a.key + QStringLiteral(".last_sync_at")), Qt::ISODate);
     const bool ranged = m_confirmFrom.isValid() || m_confirmTo.isValid();
     const QString retryFullKey = a.key + QStringLiteral(".retry_full");
     if (!ranged && m_confirmFull && !m_db.setSettingChecked(retryFullKey, QStringLiteral("1"))) {
@@ -8949,9 +9010,8 @@ void DecoLogController::startNextConfirmAccount()
         startNextConfirmAccount();
         return;
     }
-    const bool retryFull = m_db.setting(retryFullKey) == QLatin1String("1");
     // Un periodo si chiede per intero, non dall'ultimo scarico.
-    const QDateTime since = ranged ? QDateTime() : confirmations::downloadSince(last, m_confirmFull || retryFull);
+    const QDateTime since = ranged ? QDateTime() : m_confirmSharedSince;
     const QDate from = m_confirmFrom;
     const QDate to = m_confirmTo;
     m_confirmStarting = a.service;
@@ -8972,6 +9032,7 @@ void DecoLogController::startNextConfirmAccount()
         if (!m_confirmOrigin || !m_db.matchesSessionToken(*m_confirmOrigin)) {
             abortConfirmationsForChangedLog(); return;
         }
+        if (m_confirmCancelled) { startNextConfirmAccount(); return; }
         if (m_confirmAuto && a.service == QLatin1String("qrz") && !m_confirmQrzAuto) {
             startNextConfirmAccount();
             return;
@@ -8982,6 +9043,27 @@ void DecoLogController::startNextConfirmAccount()
             failed.service = a.service;
             failed.error = tr("%1: password or key not available (%2)").arg(a.label, error);
             onConfirmationReport(failed);
+            return;
+        }
+        QCryptographicHash fingerprint(QCryptographicHash::Sha256);
+        fingerprint.addData(a.service.toUtf8());
+        fingerprint.addData(QByteArray(1, '\0'));
+        if (a.service == QLatin1String("eqsl")) fingerprint.addData(account.trimmed().toUpper().toUtf8());
+        fingerprint.addData(QByteArray(1, '\0'));
+        fingerprint.addData(secret.toUtf8());
+        m_confirmFingerprint = fingerprint.result();
+        if (!m_confirmDownloadIds.contains(m_confirmFingerprint))
+            m_confirmDownloadIds.insert(m_confirmFingerprint, QUuid::createUuid().toString(QUuid::WithoutBraces));
+        m_confirmDownloadId = m_confirmDownloadIds.value(m_confirmFingerprint);
+        const auto cached = m_confirmDownloaded.constFind(m_confirmFingerprint);
+        if (cached != m_confirmDownloaded.cend()) {
+            const confirmations::Report report = cached.value();
+            m_confirmStarting = a.service;
+            QTimer::singleShot(0, this, [this, report] {
+                m_confirmStarting.clear();
+                if (m_confirmCancelled) { startNextConfirmAccount(); return; }
+                onConfirmationReport(report);
+            });
             return;
         }
         addActivity(confirmLabel(a.service).toUpper(), m_confirmStatus);
@@ -9525,8 +9607,18 @@ void DecoLogController::onConfirmationReport(const confirmations::Report& report
     if (!m_confirmOrigin || !m_db.matchesSessionToken(*m_confirmOrigin)) {
         abortConfirmationsForChangedLog(); return;
     }
+    if (m_confirmCancelled) {
+        m_confirmQueue.clear();
+        startNextConfirmAccount();
+        return;
+    }
     const QString category = confirmLabel(report.service).toUpper();
     const ConfirmAccount a = m_confirmAccount;
+    if (report.ok && !m_confirmFingerprint.isEmpty())
+        m_confirmDownloaded.insert(m_confirmFingerprint, report);
+    else if (!m_confirmFingerprint.isEmpty())
+        m_confirmDownloadIds.remove(m_confirmFingerprint);
+    m_confirmFingerprint.clear();
     if (!report.ok) {
         m_confirmFailed = true;
         m_confirmIssues.record(a.label);
@@ -9561,6 +9653,11 @@ void DecoLogController::onConfirmationReport(const confirmations::Report& report
         }
     }
     if (confirmations::syncHasUnresolvedRecords(t.errors, t.ambiguous, t.invalid)) m_confirmIssues.record(a.label);
+    if (!m_confirmDownloadId.isEmpty() && !t.errors && !t.ambiguous && !t.invalid) {
+        auto& processed = m_confirmProcessedIds[m_confirmDownloadId];
+        for (const QVariant& id : t.matchedIds) processed.insert(id.toLongLong());
+        m_confirmMissingFingerprints[m_confirmDownloadId].unite(t.missingFingerprints);
+    }
     recordQslImport(a.label, report.service, t, !m_confirmAuto);
     m_confirmStatus = ranged
         ? tr("%1: %2 new confirmations in the period, %3 already marked, %4 not in the log")

@@ -25,7 +25,25 @@ DialogFrame {
     property bool onlyNewDxcc: false
     readonly property var shown: {
         const f = root.search.trim().toUpperCase()
-        return root.rows.filter(r => (root.labelFilter.length === 0 || r.label === root.labelFilter)
+        // Hide a cross-profile hint only after that very download has
+        // successfully matched the QSO in the other profile.
+        const matched = new Set()
+        for (const run of root.runs) {
+            if (!run.downloadId || run.error || run.databaseErrors || run.ambiguous || run.invalid) continue
+            for (const id of (run.matchedIds || [])) matched.add(run.downloadId + ":" + String(id))
+        }
+        const missing = new Set()
+        return root.rows.filter(r => {
+            if (root.labelFilter.length && r.label !== root.labelFilter) return false
+            if (!root.labelFilter && r.kind === "other_profile" && r.downloadId
+                    && matched.has(r.downloadId + ":" + String(r.qsoId))) return false
+            if (!root.labelFilter && r.kind === "notfound" && r.downloadId) {
+                const key = [r.downloadId, r.service, r.call, r.band, r.mode, r.on, r.station].join("|")
+                if (missing.has(key)) return false
+                missing.add(key)
+            }
+            return true
+        }).filter(r => (root.labelFilter.length === 0 || r.label === root.labelFilter)
                                      && (root.kindFilter.length === 0 || r.kind === root.kindFilter || (root.kindFilter === "new" && (r.kind === "details_updated" || r.kind === "own_location_updated")) || (root.kindFilter === "errors" && (r.kind === "invalid" || r.kind === "database_error")))
                                      && (!root.onlyNewDxcc || r.newDxcc === true)
                                      && (f.length === 0 || String(r.call).indexOf(f) >= 0

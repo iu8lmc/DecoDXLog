@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.21)
 
 project(DecoDXLog
-    VERSION 1.17.77
+    VERSION 1.17.78
     DESCRIPTION "Station logbook for the Decodium family"
     LANGUAGES C CXX)
 
@@ -921,6 +921,8 @@ if(DECODXLOG_BUILD_TESTS)
     set_tests_properties(contestperiod PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_QUICK_BACKEND=software;QT_QUICK_CONTROLS_STYLE=Basic")
     add_test(NAME panelscrollbar COMMAND tst_maplayers -input ${CMAKE_SOURCE_DIR}/tests/qml/tst_panelscrollbar.qml)
     set_tests_properties(panelscrollbar PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_QUICK_BACKEND=software;QT_QUICK_CONTROLS_STYLE=Basic")
+    add_test(NAME qslsummary COMMAND tst_maplayers -input ${CMAKE_SOURCE_DIR}/tests/qml/tst_qslsummary.qml)
+    set_tests_properties(qslsummary PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_QUICK_BACKEND=software;QT_QUICK_CONTROLS_STYLE=Basic")
     add_test(NAME callinfoqrz COMMAND tst_maplayers -input ${CMAKE_SOURCE_DIR}/tests/qml/tst_callinfoqrz.qml)
     set_tests_properties(callinfoqrz PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_QUICK_BACKEND=software;QT_QUICK_CONTROLS_STYLE=Basic")
     add_test(NAME clublogcredentials COMMAND tst_maplayers -input ${CMAKE_SOURCE_DIR}/tests/qml/tst_clublogcredentials.qml)

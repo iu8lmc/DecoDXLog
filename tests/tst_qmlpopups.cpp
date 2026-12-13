@@ -490,6 +490,15 @@ private slots:
         QVERIFY(setup.contains(QStringLiteral("selected profile is restored")));
     }
 
+    void cwPanelActivatesDecoderWhenShown()
+    {
+        const QString panel = readFile(QDir(QStringLiteral(QML_DIR)).filePath(QStringLiteral("CwPanel.qml")));
+        QVERIFY(panel.contains(QStringLiteral("if (root.visible && !root.rig.decoderOn)")));
+        QVERIFY(panel.contains(QStringLiteral("root.rig.decoderOn = true")));
+        QVERIFY(panel.contains(QStringLiteral("onVisibleChanged:")));
+        QVERIFY(panel.contains(QStringLiteral("onToggled: root.rig.decoderOn = checked")));
+    }
+
     void liquidGlassDialogsKeepTheirContentReadable()
     {
         const QDir uiDir(QStringLiteral(UI_QML_DIR));

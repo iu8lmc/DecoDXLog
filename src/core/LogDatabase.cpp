@@ -4392,6 +4392,13 @@ ConfirmationResult LogDatabase::applyConfirmation(const QString& service, const 
             }
             if ((field == QLatin1String("GRIDSQUARE") || field == QLatin1String("MY_GRIDSQUARE")) && !maidenhead::toLatLon(value)) continue;
             const QString current=field == QLatin1String("CNTY") ? existing->value(field).trimmed() : existing->value(field).trimmed().toUpper();
+            // A LoTW square may be less precise than the locally recorded
+            // locator. Preserve compatible extra precision without attributing
+            // those extra characters to LoTW.
+            if ((field == QLatin1String("GRIDSQUARE") || field == QLatin1String("MY_GRIDSQUARE"))
+                && current.size() > value.size() && current.startsWith(value)
+                && maidenhead::toLatLon(current))
+                continue;
             if (field == QLatin1String("CONT") && !QStringList{QStringLiteral("AF"), QStringLiteral("AN"), QStringLiteral("AS"), QStringLiteral("EU"), QStringLiteral("NA"), QStringLiteral("OC"), QStringLiteral("SA")}.contains(value)) continue;
             if (field == QLatin1String("IOTA") && !QRegularExpression(QStringLiteral("^[A-Z]{2}-[0-9]{3}$")).match(value).hasMatch()) continue;
             if (field == QLatin1String("DXCC") && !current.isEmpty() && current != QLatin1String("0") && current != value) {
