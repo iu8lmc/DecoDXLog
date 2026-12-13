@@ -43,7 +43,13 @@ jobs:
           ref: ${{ inputs.tag }}
 
       - name: Install dependencies
-        run: brew install cmake ninja qt qtkeychain openssl@3 brotli webp
+        run: |
+          # Intel hosted images can have a broken gobject-introspection keg;
+          # repair it before Homebrew resolves Qt/harfbuzz dependencies.
+          if [[ "${{ matrix.arch }}" == "x86_64" ]]; then
+            brew reinstall gobject-introspection || brew install gobject-introspection
+          fi
+          brew install cmake ninja qt qtkeychain openssl@3 brotli webp
 
       - name: Configure
         run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DDECODXLOG_REQUIRE_OPENSSL=ON -DCMAKE_PREFIX_PATH="$(brew --prefix qt);$(brew --prefix qtkeychain)" -DOPENSSL_ROOT_DIR="$(brew --prefix openssl@3)" -DOPENSSL_USE_STATIC_LIBS=FALSE
