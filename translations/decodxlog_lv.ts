@@ -3443,6 +3443,18 @@ Decodium: Settings → Reporting → UDP Server 127.0.0.1, ports %1, un &quot;Ac
         <translation>Apvienot %1 grupas</translation>
     </message>
     <message>
+        <source>Delete all (%1 groups)</source>
+        <translation>Dzēst visus (%1 grupas)</translation>
+    </message>
+    <message>
+        <source>Deleting all duplicates… round %1</source>
+        <translation>Dzēš visus dublikātus… %1. kārta</translation>
+    </message>
+    <message>
+        <source>Done: %1 duplicate groups deleted</source>
+        <translation>Gatavs: izdzēstas %1 dublikātu grupas</translation>
+    </message>
+    <message>
         <source>Merging… %1%</source>
         <translation>Apvieno… %1%</translation>
     </message>
@@ -4136,6 +4148,10 @@ Decodium: Settings → Reporting → UDP Server 127.0.0.1, ports %1, un &quot;Ac
     <message>
         <source>Find duplicate QSO…</source>
         <translation>Atrast dubultos QSO…</translation>
+    </message>
+    <message>
+        <source>Delete all duplicate QSO…</source>
+        <translation>Dzēst visus dublikātus…</translation>
     </message>
     <message>
         <source>Complete the QSO shown from the callbook…</source>

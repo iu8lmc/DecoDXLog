@@ -716,6 +716,11 @@ GlassPanel {
             onTriggered: duplicatesDialog.open()
         }
         StyledMenuItem {
+            text: qsTr("Delete all duplicate QSO…")
+            enabled: decolog.bulkProgress < 0
+            onTriggered: duplicatesDialog.openAndSearch()
+        }
+        StyledMenuItem {
             text: qsTr("Complete the QSO shown from the callbook…")
             enabled: root.model.count > 0 && decolog.callbookProvider !== "off"
             onTriggered: decolog.completeShownFromCallbook()
