@@ -50,6 +50,9 @@ QStringList serialProbeOrder(const QString& current, const QStringList& all, con
 // ogni connessione. Se RTS e' forzato, il controllo hardware non puo' essere: «None».
 QString serialHandshakeFor(const QString& handshake, const QString& rtsState);
 
+// Only for the locally managed daemon. Never change a remote rigctld.
+QStringList sharedPttArguments(int model, const QString& pttType, const QStringList& capabilities);
+
 // Le porte virtuali visibili (una coppia com0com: DecoPort ne crea una per ogni
 // radio che condivide, nel dialetto nativo della radio). Si usano come una
 // seriale qualunque: stesso modello della radio, stessa velocita'.

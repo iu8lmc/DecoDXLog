@@ -27,6 +27,7 @@ class RigControl : public RigLink {
 
 public:
     explicit RigControl(QObject* parent = nullptr);
+    ~RigControl() override;
 
     void connectTo(const QString& host, quint16 port);
     void disconnectFromRig() override;
@@ -44,6 +45,9 @@ public:
     void setFrequency(qint64 hz) override;
     void setMode(const QString& mode) override;
     void setPtt(bool on) override;
+    bool requestSharedPttOn(PttReply reply, qint64 expectedHz = 0) override;
+    void cancelSharedPttOn() override;
+    void requestSharedPttOff(PttReply reply) override;
     void setPttReadbackAvailable(bool available) { m_pttReadbackAvailable = available; }
     bool powerOn() const override { return m_powerOn; }
     bool powerStateKnown() const override { return m_powerStateKnown; }
@@ -113,8 +117,14 @@ private:
     void finishStopRequest(bool allowNewMorse = true);
     void resetStopRequest();
     void handleStopMorseReply(int result);
+    void finishSharedPtt(bool accepted, bool release = true);
+    void sendSharedPttOff(int retries);
+    void confirmSharedPttOff();
+    void finishSharedOffReplies(bool released);
+    void retrySharedPttOff(quint64 seq, int retries);
+    void handleSharedPttReply(const Pending& what, const QStringList& lines);
     void readFromRig();
-    void handleReply(const QStringList& lines);
+    void handleReply(const QStringList& lines, quint64 through);
     void setStatus(const QString& text);
 
     QTcpSocket* m_socket;
@@ -129,6 +139,7 @@ private:
     QQueue<QString> m_morseQueue;
     QStringList m_lines;             // righe della risposta in arrivo, fino a RPRT
     QByteArray m_buffer;
+    quint64 m_replyThrough{0}; // last request sent before the current block began
 
     QString m_host;
     quint16 m_port{4532};
@@ -165,6 +176,22 @@ private:
     // con la frequenza TX ("I"), e solo se in Decodium lo split non e' "nessuno".
     bool m_plainBridge{false};
     bool m_pttReadbackAvailable{true};
+    PttReply m_sharedPttReply;
+    QDeadlineTimer m_sharedPttDeadline;
+    quint64 m_sharedPttId{0};
+    qint64 m_sharedPttHz{0};
+    bool m_sharedPttSent{false};
+    bool m_sharedPttRetry{false};
+    bool m_sharedPttCanRead{true};
+    qint64 m_sharedPttRestoreHz{0};
+    quint64 m_sharedPttOnSeq{0}; // until a later OFF is confirmed
+    quint64 m_sharedPttOffSeq{0};
+    struct OffWaiter {
+        PttReply reply;
+        QDeadlineTimer deadline;
+    };
+    QHash<quint64, OffWaiter> m_sharedOffReplies;
+    quint64 m_nextOffReply{0};
     // Dopo un comando di split si richiede alla radio se l'ha preso: se no,
     // lo si dice, invece di lasciare la pillola che torna indietro da sola.
     bool m_splitWanted{false};

@@ -9,6 +9,8 @@
 #include <QTcpServer>
 #include <QTcpSocket>
 
+#include <limits>
+
 namespace decolog::core {
 
 namespace {
@@ -17,6 +19,7 @@ namespace {
 // -11 non implementato.
 const char* const kOk = "RPRT 0\n";
 const char* const kRefused = "RPRT -1\n";
+const char* const kRejected = "RPRT -9\n"; // RIG_ERJCTED
 const char* const kNotImpl = "RPRT -11\n";
 
 // I nomi di modo sono gia' quelli di Hamlib; un modo che non si sa diventa
@@ -56,11 +59,15 @@ bool CatShare::configure(bool enabled, int port, bool allowControl, bool allowPt
     m_allowPtt = allowPtt && allowControl;
     m_enabled = enabled;
     m_port = port;
+    if (restart || !m_allowPtt)
+        releaseSharedPtt();
     if (restart) {
         if (m_server) {
             const auto sockets = m_buffers.keys();
             m_buffers.clear();
+            m_dials.clear();
             m_waitingForPtt.clear();
+            m_pendingOffCount.clear();
             for (auto* socket : sockets)
                 socket->disconnectFromHost();
             m_server->close();
@@ -96,12 +103,90 @@ void CatShare::onNewConnection()
         connect(s, &QTcpSocket::readyRead, this, [this, s] { onReadyRead(s); });
         connect(s, &QTcpSocket::disconnected, this, [this, s] {
             m_buffers.remove(s);
+            m_dials.remove(s);
             m_waitingForPtt.remove(s);
+            m_pendingOffCount.remove(s);
+            if (m_pttClient == s)
+                releaseSharedPtt();
             s->deleteLater();
             emit stateChanged();
         });
         emit stateChanged();
     }
+}
+
+void CatShare::releaseSharedPtt()
+{
+    auto rig = m_pttRig;
+    m_pttClient.clear();
+    m_pttRig.clear();
+    if (rig) {
+        if (m_pttPending)
+            rig->cancelSharedPttOn();
+        else
+            rig->setPtt(false);
+    }
+    m_pttPending = false;
+}
+
+void CatShare::requestPttOn(QTcpSocket* s, RigLink* rig)
+{
+    // Never let a duplicate ON take ownership of an earlier successful
+    // transaction. Its eventual disconnect must still release that PTT.
+    if (m_pttPending || m_pttRig) {
+        s->write(kRejected);
+        return;
+    }
+    const quint64 id = ++m_nextPttId;
+    m_waitingForPtt.insert(s, id);
+    m_pttClient = s;
+    m_pttRig = rig;
+    m_pttPending = true;
+    const auto finish = [self = QPointer<CatShare>(this), socket = QPointer<QTcpSocket>(s),
+                         source = QPointer<RigLink>(rig), id](bool accepted) {
+        if (!self)
+            return;
+        self->m_pttPending = false;
+        const bool current = socket && self->m_waitingForPtt.value(socket) == id;
+        const bool ok = accepted && current && source && self->m_allowPtt && self->m_rig
+            && self->m_rig() == source && socket->state() == QAbstractSocket::ConnectedState;
+        if (!ok) {
+            self->m_pttClient.clear();
+            self->m_pttRig.clear();
+            if (accepted && source)
+                source->setPtt(false);
+        }
+        if (!current)
+            return;
+        self->m_waitingForPtt.remove(socket);
+        socket->write(ok ? kOk : kRejected);
+        QTimer::singleShot(0, self, [self, socket] { if (socket) self->onReadyRead(socket); });
+    };
+    const auto dial = m_dials.constFind(s);
+    const qint64 hz = dial != m_dials.cend() && !dial->deadline.hasExpired() ? dial->hz : 0;
+    if (!rig->requestSharedPttOn(finish, hz))
+        finish(false);
+}
+
+void CatShare::requestPttOff(QTcpSocket* s, RigLink* rig)
+{
+    if (m_pttRig && m_pttRig != rig)
+        releaseSharedPtt();
+    m_pttClient.clear();
+    m_pttRig.clear();
+    const quint64 id = ++m_nextPttId;
+    m_waitingForPtt.insert(s, id);
+    m_pendingOffCount.insert(s, 1);
+    rig->requestSharedPttOff([self = QPointer<CatShare>(this), socket = QPointer<QTcpSocket>(s),
+                              source = QPointer<RigLink>(rig), id](bool released) {
+        if (!self || !socket || self->m_waitingForPtt.value(socket) != id)
+            return;
+        self->m_waitingForPtt.remove(socket);
+        const int replies = self->m_pendingOffCount.take(socket);
+        const bool ok = released && source && self->m_rig && self->m_rig() == source;
+        socket->write(QByteArray(ok ? kOk : kRejected).repeated(replies));
+        QTimer::singleShot(0, self, [self, socket] { if (socket) self->onReadyRead(socket); });
+    });
 }
 
 void CatShare::onReadyRead(QTcpSocket* s)
@@ -110,35 +195,97 @@ void CatShare::onReadyRead(QTcpSocket* s)
     if (it == m_buffers.end())
         return;
     it.value().append(s->readAll());
-    // Chi non manda mai una riga intera non fa crescere il buffer all'infinito.
     if (it.value().size() > 8192) {
         s->disconnectFromHost();
         return;
     }
-    if (m_waitingForPtt.contains(s))
-        return;
+    // A queued OFF/Stop must never wait behind a slow read or key-up.
+    // Preserve the wire order by failing the interrupted command first.
+    bool hasRelease = false;
+    bool hasWrite = false;
+    const auto last = it.value().lastIndexOf('\n');
+    if (last >= 0) {
+        for (auto line : it.value().left(last).split('\n')) {
+            line = line.simplified();
+            while (line.startsWith('+') || line.startsWith(';'))
+                line.remove(0, 1);
+            if (line.startsWith("T ") || line.startsWith("\\set_ptt ")) {
+                hasWrite = true;
+                hasRelease |= line.endsWith(" 0");
+            }
+            if (line == "\\stop_morse" || line == "\xbb")
+                hasRelease = true;
+        }
+    }
     qsizetype nl;
     while ((nl = it.value().indexOf('\n')) >= 0) {
+        if (m_pendingOffCount.contains(s)) {
+            // Coalesce pipelined OFF requests. Keep other replies ordered.
+            auto next = it.value().left(nl).simplified();
+            while (next.startsWith('+') || next.startsWith(';'))
+                next.remove(0, 1);
+            if ((next.startsWith("T ") || next.startsWith("\\set_ptt ")) && next.endsWith(" 0")) {
+                it.value().remove(0, nl + 1);
+                ++m_pendingOffCount[s];
+                continue;
+            }
+            if (next != "\\stop_morse" && next != "\xbb")
+                return;
+            // Do not defer an emergency stop behind an outstanding ACK.
+            m_waitingForPtt.remove(s);
+            s->write(QByteArray(kRejected).repeated(m_pendingOffCount.take(s)));
+        }
+        if (m_waitingForPtt.contains(s)) {
+            if (m_pttPending && m_pttClient == s) {
+                if (!hasRelease)
+                    return;
+                releaseSharedPtt();
+            } else {
+                if (!hasWrite && !hasRelease)
+                    return;
+                m_waitingForPtt.remove(s);
+                s->write(kNotImpl);
+            }
+        }
         const QString line = QString::fromLatin1(it.value().left(nl)).trimmed();
         it.value().remove(0, nl + 1);
         if (line.isEmpty())
             continue;
-        QString command = line;
-        while (command.startsWith(QLatin1Char('+')) || command.startsWith(QLatin1Char(';')))
-            command.remove(0, 1);
-        command = command.section(QLatin1Char(' '), 0, 0);
+        QString cleaned = line;
+        while (cleaned.startsWith(QLatin1Char('+')) || cleaned.startsWith(QLatin1Char(';')))
+            cleaned.remove(0, 1);
+        const auto parts = cleaned.split(QLatin1Char(' '), Qt::SkipEmptyParts);
+        const auto command = parts.value(0);
+        if (command == QLatin1String("T") || command == QLatin1String("\\set_ptt")) {
+            bool valid = false;
+            const int value = parts.last().toInt(&valid);
+            if (parts.size() < 2 || !valid || value < 0 || value > 3) {
+                s->write(kRefused);
+                continue;
+            }
+            auto* rig = m_rig ? m_rig() : nullptr;
+            if (refuseWrite(command, true) || (value && hasRelease) || !rig || !rig->connected())
+                s->write(kRefused);
+            else if (value)
+                requestPttOn(s, rig);
+            else
+                requestPttOff(s, rig);
+            continue;
+        }
         if (command == QLatin1String("t") || command == QLatin1String("\\get_ptt")) {
             auto* rig = m_rig ? m_rig() : nullptr;
             if (!rig || !rig->connected()) {
                 s->write(kNotImpl);
                 continue;
             }
-            m_waitingForPtt.insert(s);
+            const quint64 id = ++m_nextPttId;
+            m_waitingForPtt.insert(s, id);
             const bool extended = line.startsWith(QLatin1Char('+'));
             rig->readTransmitState([self = QPointer<CatShare>(this), socket = QPointer<QTcpSocket>(s),
-                                    rig, extended](RigLink::TxState state) {
-                if (!self || !socket || !self->m_waitingForPtt.remove(socket))
+                                    rig, extended, id](RigLink::TxState state) {
+                if (!self || !socket || self->m_waitingForPtt.value(socket) != id)
                     return;
+                self->m_waitingForPtt.remove(socket);
                 if (state == RigLink::TxState::Unknown || !self->m_rig || self->m_rig() != rig)
                     socket->write(kNotImpl);
                 else {
@@ -148,13 +295,17 @@ void CatShare::onReadyRead(QTcpSocket* s)
                 }
                 QTimer::singleShot(0, self, [self, socket] { if (socket) self->onReadyRead(socket); });
             });
-            return;   // preserve response order for pipelined clients
+            continue;
         }
         const QString reply = handleLine(line);
         if (reply.isNull()) {
             s->write(kOk);
             s->disconnectFromHost();
             return;
+        }
+        if ((command == QLatin1String("F") || command == QLatin1String("\\set_freq"))
+            && reply == QLatin1String(kOk)) {
+            m_dials.insert(s, {static_cast<qint64>(parts.last().toDouble()), QDeadlineTimer(2000)});
         }
         s->write(reply.toLatin1());
     }
@@ -279,7 +430,10 @@ QString CatShare::handleLine(const QString& line)
     if (cmd == QLatin1String("F") || cmd == QLatin1String("\\set_freq")) {
         if (refuseWrite(cmd, false) || parts.size() < 2 || !up)
             return QString::fromLatin1(kRefused);
-        rig->setFrequency(static_cast<qint64>(parts.last().toDouble()));
+        const double hz = parts.last().toDouble();
+        if (!qIsFinite(hz) || hz < 1 || hz >= static_cast<double>(std::numeric_limits<qint64>::max()))
+            return QString::fromLatin1(kRefused);
+        rig->setFrequency(static_cast<qint64>(hz));
         return QString::fromLatin1(kOk);
     }
     if (cmd == QLatin1String("I") || cmd == QLatin1String("\\set_split_freq")) {
@@ -308,7 +462,13 @@ QString CatShare::handleLine(const QString& line)
     if (cmd == QLatin1String("T") || cmd == QLatin1String("\\set_ptt")) {
         if (refuseWrite(cmd, true) || parts.size() < 2 || !up)
             return QString::fromLatin1(kRefused);
-        rig->setPtt(parts.last().toInt() != 0);
+        if (parts.last().toInt() != 0)
+            return QString::fromLatin1(rig->requestSharedPttOn({}) ? kOk : kRefused);
+        if (m_pttRig && m_pttRig != rig)
+            releaseSharedPtt();
+        m_pttClient.clear();
+        m_pttRig.clear();
+        rig->setPtt(false);
         return QString::fromLatin1(kOk);
     }
     if (cmd == QLatin1String("\\set_powerstat")) {
@@ -349,6 +509,10 @@ QString CatShare::handleLine(const QString& line)
             return QString::fromLatin1(kRefused);
         // Treat a remote keyer stop as a safety stop as well.  This clears the
         // Morse queue and releases any PTT left by the client or radio link.
+        if (m_pttRig && m_pttRig != rig)
+            releaseSharedPtt();
+        m_pttClient.clear();
+        m_pttRig.clear();
         rig->emergencyStop();
         return QString::fromLatin1(kOk);
     }

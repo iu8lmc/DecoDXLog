@@ -2,6 +2,7 @@
 #include "app/RigController.h"
 
 #include "core/QslUpload.h"
+#include "core/SerialPorts.h"
 
 #include <QElapsedTimer>
 #include <QSettings>
@@ -142,6 +143,19 @@ private slots:
         for (const QVariant& m : models)
             dummy = dummy || m.toMap().value(QStringLiteral("id")).toInt() == 1;
         QVERIFY(dummy);
+    }
+
+    void sharedIcomPttUsesFreshReadsAndNoBlindRetry()
+    {
+        const QStringList caps{"poll_interval", "retry", "timeout_retry", "cache_timeout"};
+        const QStringList args{"-C", "poll_interval=0", "-C", "retry=0", "-C", "timeout_retry=0"};
+        QCOMPARE(core::sharedPttArguments(3073, "RIG", caps), args);
+        QCOMPARE(core::sharedPttArguments(3073, "RIGMICDATA", caps), args);
+        QCOMPARE(core::sharedPttArguments(3073, "RIG", {"retry"}), QStringList({"-C", "retry=0"}));
+        QVERIFY(core::sharedPttArguments(3073, "RIG", {}).isEmpty());
+        QVERIFY(core::sharedPttArguments(3073, "RTS", caps).isEmpty());
+        QVERIFY(core::sharedPttArguments(3073, "DTR", caps).isEmpty());
+        QVERIFY(core::sharedPttArguments(1, "RIG", caps).isEmpty());
     }
 
     void serialCapabilitiesAreAskedWithoutWaiting()

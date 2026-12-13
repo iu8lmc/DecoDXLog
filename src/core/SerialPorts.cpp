@@ -170,6 +170,24 @@ QStringList virtualSerialPorts()
     return withoutReserved(out);
 }
 
+QStringList sharedPttArguments(int model, const QString& pttType, const QStringList& capabilities)
+{
+    constexpr int ic7300 = 3073;
+    if (model != ic7300 || (pttType != QLatin1String("RIG") && pttType != QLatin1String("RIGMICDATA")))
+        return {};
+    // Hamlib 4.7 seeds the cache from poll_interval on every rig_open.
+    // Otherwise get_ptt can echo set_ptt for a second even when still in RX.
+    // Avoid replaying an expired ON after a lost CI-V acknowledgement.
+    // RigControl owns bounded OFF retries for shared PTT.
+    QStringList args;
+    for (const auto* key : {"poll_interval", "retry", "timeout_retry"}) {
+        const QString name = QString::fromLatin1(key);
+        if (capabilities.contains(name))
+            args << QStringLiteral("-C") << name + QStringLiteral("=0");
+    }
+    return args;
+}
+
 QString serialHandshakeFor(const QString& handshake, const QString& rtsState)
 {
     const QString rts = rtsState.trimmed().toUpper();

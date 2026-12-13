@@ -16,8 +16,9 @@
 #pragma once
 
 #include <QByteArray>
+#include <QDeadlineTimer>
 #include <QHash>
-#include <QSet>
+#include <QPointer>
 #include <QObject>
 #include <QString>
 #include <functional>
@@ -62,6 +63,9 @@ signals:
 private:
     void onNewConnection();
     void onReadyRead(QTcpSocket* s);
+    void requestPttOn(QTcpSocket* socket, RigLink* rig);
+    void requestPttOff(QTcpSocket* socket, RigLink* rig);
+    void releaseSharedPtt();
     bool refuseWrite(const QString& command, bool pttCommand);
 
     std::function<RigLink*()> m_rig;
@@ -70,7 +74,17 @@ private:
     bool m_enabled{false};
     bool m_allowControl{false};
     bool m_allowPtt{false};
-    QSet<QTcpSocket*> m_waitingForPtt;
+    struct RequestedDial {
+        qint64 hz;
+        QDeadlineTimer deadline;
+    };
+    QHash<QTcpSocket*, RequestedDial> m_dials;
+    QHash<QTcpSocket*, quint64> m_waitingForPtt;
+    QHash<QTcpSocket*, int> m_pendingOffCount;
+    quint64 m_nextPttId{0};
+    QPointer<QTcpSocket> m_pttClient;
+    QPointer<RigLink> m_pttRig;
+    bool m_pttPending{false};
     int m_port{4533};
     QString m_lastError;
 };

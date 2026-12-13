@@ -59,6 +59,23 @@ public:
     }
 
     virtual void setPtt(bool on) = 0;
+
+    // CatShare may only report success once an asynchronous backend has
+    // confirmed PTT. A refused request never takes ownership of the callback.
+    using PttReply = std::function<void(bool)>;
+    virtual bool requestSharedPttOn(PttReply reply, qint64 /*expectedHz*/ = 0)
+    {
+        setPtt(true);
+        if (reply)
+            reply(true);
+        return true;
+    }
+    virtual void cancelSharedPttOn() {}
+    virtual void requestSharedPttOff(PttReply reply)
+    {
+        setPtt(false);
+        reply(true);
+    }
     virtual bool powerOn() const { return connected(); }
     virtual bool powerStateKnown() const { return false; }
     virtual double swr() const { return 0.0; }

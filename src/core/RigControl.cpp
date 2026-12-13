@@ -5,6 +5,7 @@
 #include <QDateTime>
 #include <QDebug>
 
+#include <algorithm>
 #include <cstdlib>
 
 #include <utility>
@@ -20,6 +21,49 @@ constexpr int kRetryMs = 5000;
 // Decodium, se il CAT passa da li') ci mette un momento a confermarlo.
 constexpr int kSplitCheckMs = 3000;
 constexpr int kStopFallbackMs = 500;
+constexpr int kSharedPttMs = 300;
+constexpr int kMinPttBudgetMs = 100;
+constexpr int kPttSettleMs = 25;
+constexpr int kPttOffAckMs = 220;
+constexpr int kSharedOffReplyMs = 260;
+
+// Extended replies identify their request. Keep the selector for levels
+// and functions because several of them travel in the same poll.
+QString replyCommand(const QString& header)
+{
+    static const QHash<QString, QString> commands{
+        {"get_freq", "f"}, {"get_mode", "m"}, {"get_ptt", "t"},
+        {"get_split_vfo", "s"}, {"get_split_freq", "i"}, {"get_vfo", "v"},
+        {"get_rit", "j"}, {"get_xit", "z"}, {"get_powerstat", "\\get_powerstat"},
+        {"set_freq", "F"}, {"set_mode", "M"}, {"set_ptt", "T"},
+        {"set_split_vfo", "S"}, {"set_split_freq", "I"}, {"set_vfo", "V"},
+        {"set_rit", "J"}, {"set_xit", "Z"}, {"set_powerstat", "\\set_powerstat"},
+        {"set_level", "L"}, {"set_func", "U"}, {"send_morse", "b"},
+        {"stop_morse", "\\stop_morse"}, {"send_cmd", "w"}
+    };
+    const auto colon = header.indexOf(QLatin1Char(':'));
+    if (colon < 0)
+        return {}; // plain bridge or unlabelled RPRT
+    const QString name = header.left(colon);
+    if (name == QLatin1String("get_level") || name == QLatin1String("get_func"))
+        return (name == QLatin1String("get_level") ? QStringLiteral("l ") : QStringLiteral("u "))
+                + header.mid(colon + 1).trimmed();
+    return commands.value(name);
+}
+
+RigLink::TxState pttState(const QStringList& lines)
+{
+    // Bare zero can also mean the underlying radio is offline.
+    if (lines.size() != 3 || lines.first() != QLatin1String("get_ptt:")
+        || !lines.at(1).startsWith(QLatin1String("PTT:")) || lines.last() != QLatin1String("RPRT 0"))
+        return RigLink::TxState::Unknown;
+    const QString value = lines.at(1).mid(4).trimmed();
+    if (value == QLatin1String("0"))
+        return RigLink::TxState::Receive;
+    if (value == QLatin1String("1") || value == QLatin1String("2") || value == QLatin1String("3"))
+        return RigLink::TxState::Transmit;
+    return RigLink::TxState::Unknown;
+}
 } // namespace
 
 RigControl::RigControl(QObject* parent)
@@ -37,6 +81,11 @@ RigControl::RigControl(QObject* parent)
         m_alcKnown = false;
         m_rfPowerKnown = false;
         m_tunerKnown = false;
+        // An interrupted session may have keyed the radio without getting
+        // an OFF acknowledgement. Release first, before polls or observers.
+        m_sharedPttOffSeq = 0;
+        if (m_sharedPttOnSeq)
+            setPtt(false);
         refresh();
         m_poll.start();
         emit changed();
@@ -53,11 +102,15 @@ RigControl::RigControl(QObject* parent)
         emit changed();
     });
     connect(m_socket, &QTcpSocket::disconnected, this, [this] {
+        finishSharedOffReplies(false);
+        cancelSharedPttOn();
         cancelTxRead();
         cancelMorseQueue();
         m_poll.stop();
         if (m_stopInFlight)
             sendEmergencyStop();
+        else if (m_sharedPttOnSeq && m_wanted)
+            emergencyStop();
         if (m_wanted)
             m_retry.start();
         emit changed();
@@ -88,6 +141,15 @@ RigControl::RigControl(QObject* parent)
     connect(&m_stopFallback, &QTimer::timeout, this, &RigControl::sendEmergencyStop);
 }
 
+RigControl::~RigControl()
+{
+    finishSharedOffReplies(false);
+    if (connected() && m_sharedPttOnSeq)
+        setPtt(false);
+    else
+        cancelSharedPttOn();
+}
+
 bool RigControl::connected() const
 {
     return m_socket->state() == QAbstractSocket::ConnectedState;
@@ -95,15 +157,27 @@ bool RigControl::connected() const
 
 void RigControl::connectTo(const QString& host, quint16 port)
 {
+    if (connected() && m_sharedPttOnSeq)
+        setPtt(false);
+    else
+        cancelSharedPttOn();
     cancelMorseQueue();
     resetStopRequest();
     m_noStopMorse = false;
-    m_host = host.trimmed().isEmpty() ? QStringLiteral("127.0.0.1") : host.trimmed();
-    m_port = port > 0 ? port : 4532;
-    m_wanted = true;
-    m_retry.stop();
+    const auto newHost = host.trimmed().isEmpty() ? QStringLiteral("127.0.0.1") : host.trimmed();
+    const quint16 newPort = port > 0 ? port : 4532;
+    if (newHost != m_host || newPort != m_port) {
+        m_sharedPttOnSeq = 0;  // never send an old OFF to a different radio
+        m_sharedPttRestoreHz = 0;
+    }
+    m_sharedPttOffSeq = 0;
+    m_host = newHost;
+    m_port = newPort;
+    m_wanted = false;
     if (m_socket->state() != QAbstractSocket::UnconnectedState)
         m_socket->abort();
+    m_wanted = true;
+    m_retry.stop();
     setStatus(tr("Looking for the radio on %1:%2…").arg(m_host).arg(m_port));
     emit changed();
     m_socket->connectToHost(m_host, m_port);
@@ -111,6 +185,12 @@ void RigControl::connectTo(const QString& host, quint16 port)
 
 void RigControl::disconnectFromRig()
 {
+    if (connected() && m_sharedPttOnSeq)
+        setPtt(false);
+    else
+        cancelSharedPttOn();
+    m_sharedPttOffSeq = 0;
+    m_sharedPttRestoreHz = 0;
     cancelTxRead();
     cancelMorseQueue();
     m_wanted = false;
@@ -150,7 +230,7 @@ void RigControl::send(const QString& kind, const QString& command, int values, c
 void RigControl::refresh()
 {
     // Se la radio non risponde piu', la coda cresce a vuoto: meglio fermarsi.
-    if (m_pending.size() > 8)
+    if (m_sharedPttReply || m_sharedPttOffSeq || m_pending.size() > 8)
         return;
     send(QStringLiteral("freq"), QStringLiteral("f"), 1);
     send(QStringLiteral("mode"), QStringLiteral("m"), 2);
@@ -244,6 +324,13 @@ void RigControl::setXit(int hz)
 void RigControl::setFrequency(qint64 hz)
 {
     if (hz > 0 && connected()) {
+        cancelSharedPttOn();
+        if (m_sharedPttOnSeq) {
+            // Fake It restores the RX dial immediately after asking for OFF.
+            // Do not move the dial under a transmitter still being released.
+            m_sharedPttRestoreHz = hz;
+            return;
+        }
         send(QStringLiteral("set"), QStringLiteral("F %1").arg(hz), 0);
         m_lastSet.insert(QStringLiteral("freq"), m_seq);
     }
@@ -260,7 +347,13 @@ void RigControl::setMode(const QString& mode)
 
 void RigControl::queryTransmitState(quint64 id)
 {
-    if (!m_pttReadbackAvailable || m_morseInFlight || !m_morseQueue.isEmpty() || m_stopInFlight) {
+    // An expired or cancelled +t can still be on the wire. Two untagged
+    // PTT reads would make it impossible to tell which one answered RX.
+    if (!m_pttReadbackAvailable || m_sharedPttReply || m_sharedPttOffSeq
+        || m_morseInFlight || !m_morseQueue.isEmpty() || m_stopInFlight
+        || std::any_of(m_pending.cbegin(), m_pending.cend(), [](const Pending& p) {
+               return p.kind == QLatin1String("pttRead");
+           })) {
         finishTxRead(id, TxState::Unknown);
         return;
     }
@@ -269,8 +362,193 @@ void RigControl::queryTransmitState(quint64 id)
 
 void RigControl::setPtt(bool on)
 {
+    if (on && (m_sharedPttOnSeq || m_sharedPttReply))
+        return;
     cancelTxRead();
+    finishSharedPtt(false, false);
+    if (!on && connected() && m_sharedPttOnSeq) {
+        // Keep one bounded release transaction, even if a client also
+        // sends OFF immediately after a rejected key-up.
+        if (!m_sharedPttOffSeq)
+            sendSharedPttOff(2);
+        return;
+    }
     send(QStringLiteral("set"), QStringLiteral("T %1").arg(on ? 1 : 0), 0);
+    if (!on && connected())
+        m_socket->flush();
+}
+
+void RigControl::requestSharedPttOff(PttReply reply)
+{
+    if (!m_sharedPttOnSeq) {
+        RigLink::requestSharedPttOff(std::move(reply));
+        return;
+    }
+    if (!connected()) {
+        emergencyStop();
+        reply(false);
+        return;
+    }
+    // A client deadline bounds only its TCP response. Never cancel a
+    // pending release because a client timed out or closed its socket.
+    const quint64 id = ++m_nextOffReply;
+    m_sharedOffReplies.insert(id, {std::move(reply), QDeadlineTimer(kSharedOffReplyMs, Qt::PreciseTimer)});
+    QTimer::singleShot(kSharedOffReplyMs, Qt::PreciseTimer, this, [this, id] {
+        auto waiter = m_sharedOffReplies.take(id);
+        if (waiter.reply)
+            waiter.reply(false);
+    });
+    setPtt(false);
+}
+
+void RigControl::finishSharedOffReplies(bool released)
+{
+    const auto waiting = std::exchange(m_sharedOffReplies, {});
+    for (const auto& waiter : waiting)
+        waiter.reply(released && !waiter.deadline.hasExpired());
+}
+
+void RigControl::sendSharedPttOff(int retries)
+{
+    // Keep the command and its readback together on the same socket. In
+    // particular, a lost serial reply cannot put a frequency write in between.
+    send(QStringLiteral("sharedPttOff"), QStringLiteral("T 0"), 0, QString::number(retries));
+    if (m_sharedPttCanRead)
+        send(QStringLiteral("sharedPttRx"), QStringLiteral("t"), 1, QString::number(retries));
+    m_sharedPttOffSeq = m_seq;
+    QTimer::singleShot(kPttOffAckMs, Qt::PreciseTimer, this, [this, seq = m_seq, retries] {
+        retrySharedPttOff(seq, retries);
+    });
+    m_socket->flush();
+}
+
+void RigControl::confirmSharedPttOff()
+{
+    m_sharedPttOnSeq = 0;
+    m_sharedPttOffSeq = 0;
+    if (m_sharedPttRestoreHz)
+        setFrequency(std::exchange(m_sharedPttRestoreHz, 0));
+    finishSharedOffReplies(true);
+}
+
+void RigControl::retrySharedPttOff(quint64 seq, int retries)
+{
+    if (!connected() || !m_sharedPttOnSeq || m_sharedPttOffSeq != seq)
+        return;
+    m_sharedPttOffSeq = 0;
+    if (retries > 0) {
+        sendSharedPttOff(retries - 1);
+        return;
+    }
+    finishSharedOffReplies(false);
+    emit failed(tr("PTT release was not acknowledged. Check the radio's TX state."));
+}
+
+bool RigControl::requestSharedPttOn(PttReply reply, qint64 expectedHz)
+{
+    // A connected TCP socket does not mean rigctld has finished rig_open().
+    // Never leave a key-up queued behind a stalled poll or retune. Ask for
+    // fresh evidence on the very same ordered connection first.
+    if (!reply || !connected() || m_sharedPttReply || m_sharedPttOnSeq || m_stopInFlight
+        || m_morseInFlight || !m_morseQueue.isEmpty()
+        || std::any_of(m_pending.cbegin(), m_pending.cend(), [](const Pending& p) {
+               return p.kind == QLatin1String("sharedPtt");
+           }))
+        return false;
+    m_sharedPttReply = std::move(reply);
+    m_sharedPttHz = expectedHz;
+    m_sharedPttCanRead = m_pttReadbackAvailable;
+    m_sharedPttRetry = false;
+    const quint64 id = ++m_sharedPttId;
+    m_sharedPttDeadline = QDeadlineTimer(kSharedPttMs, Qt::PreciseTimer);
+    QTimer::singleShot(kSharedPttMs, Qt::PreciseTimer, this, [this, id] {
+        if (id == m_sharedPttId)
+            cancelSharedPttOn();
+    });
+    cancelTxRead();
+    if (m_sharedPttReply && m_sharedPttId == id)
+        send(QStringLiteral("sharedPtt"), QStringLiteral("f"), 1, QString::number(id));
+    return true;
+}
+
+void RigControl::cancelSharedPttOn()
+{
+    finishSharedPtt(false);
+}
+
+void RigControl::finishSharedPtt(bool accepted, bool release)
+{
+    if (!m_sharedPttReply)
+        return;
+    auto done = std::exchange(m_sharedPttReply, {});
+    const bool keyed = std::exchange(m_sharedPttSent, false);
+    accepted = accepted && connected() && !m_sharedPttDeadline.hasExpired();
+    if (!accepted && keyed && release) {
+        // The key-up might have reached the radio even when its reply is lost.
+        if (connected())
+            setPtt(false);
+        else
+            emergencyStop();
+    }
+    done(accepted);
+}
+
+void RigControl::handleSharedPttReply(const Pending& what, const QStringList& lines)
+{
+    if (!m_sharedPttReply || what.text.toULongLong() != m_sharedPttId)
+        return;
+    if (!connected() || m_sharedPttDeadline.hasExpired() || m_morseInFlight || m_stopInFlight) {
+        cancelSharedPttOn();
+        return;
+    }
+    const bool ok = lines.last() == QLatin1String("RPRT 0");
+    if (what.command == QLatin1String("f")) {
+        // The F command immediately preceding a Fake It transmission may
+        // have been refused or ignored. Never transmit on a different dial.
+        const qint64 hz = ok && lines.size() == 3 && lines.first() == QLatin1String("get_freq:")
+            && lines.at(1).startsWith(QLatin1String("Frequency:"))
+            ? lines.at(1).mid(10).trimmed().toLongLong() : 0;
+        if (hz <= 0 || (m_sharedPttHz && hz != m_sharedPttHz)
+            || m_sharedPttDeadline.remainingTime() < kMinPttBudgetMs) {
+            cancelSharedPttOn();
+            return;
+        }
+        m_sharedPttSent = true;
+        send(what.kind, QStringLiteral("T 1"), 0, what.text);
+        m_sharedPttOnSeq = m_seq;
+    } else if (what.command == QLatin1String("T 1")) {
+        const bool confirmed = ok && lines.size() == 2 && lines.first() == QLatin1String("set_ptt: 1");
+        if (!confirmed || !m_pttReadbackAvailable) {
+            finishSharedPtt(confirmed);
+            return;
+        }
+        send(what.kind, QStringLiteral("t"), 1, what.text);
+    } else {
+        // An explicitly unsupported get_ptt leaves the successful set_ptt
+        // acknowledgement authoritative. RX, malformed data or timeout do not.
+        const bool unsupported = lines.size() == 2 && lines.first() == QLatin1String("get_ptt:")
+            && (lines.last() == QLatin1String("RPRT -11") || lines.last() == QLatin1String("RPRT -4"));
+        const auto state = pttState(lines);
+        if (!m_sharedPttRetry && state == TxState::Receive
+            && m_sharedPttDeadline.remainingTime() > kPttSettleMs) {
+            // Some radios acknowledge the command before switching to TX.
+            // Re-read exactly once. Never send a second key-up.
+            m_sharedPttRetry = true;
+            QTimer::singleShot(kPttSettleMs, Qt::PreciseTimer, this, [this, id = m_sharedPttId] {
+                if (!m_sharedPttReply || m_sharedPttId != id)
+                    return;
+                if (!connected() || m_sharedPttDeadline.hasExpired()) {
+                    cancelSharedPttOn();
+                    return;
+                }
+                send(QStringLiteral("sharedPtt"), QStringLiteral("t"), 1, QString::number(id));
+            });
+            return;
+        }
+        if (unsupported && !m_sharedPttRetry)
+            m_sharedPttCanRead = false;
+        finishSharedPtt((unsupported && !m_sharedPttRetry) || state == TxState::Transmit);
+    }
 }
 
 void RigControl::setPowerOn(bool on)
@@ -412,6 +690,7 @@ void RigControl::finishMorse(const Pending& what, bool accepted)
 
 void RigControl::emergencyStop()
 {
+    finishSharedPtt(false, false);
     cancelTxRead();
     cancelMorseQueue();
     // One transaction, even on double clicks. Never create competing CAT
@@ -425,7 +704,10 @@ void RigControl::emergencyStop()
         sendEmergencyStop();
         return;
     }
-    send(QStringLiteral("set"), QStringLiteral("T 0"), 0);
+    if (m_sharedPttOnSeq)
+        setPtt(false);
+    else
+        send(QStringLiteral("set"), QStringLiteral("T 0"), 0);
     if (!m_emergencyCatOffCommand.isEmpty())
         send(QStringLiteral("set"), QStringLiteral("w %1").arg(m_emergencyCatOffCommand), 0);
     if (!m_noStopMorse)
@@ -551,7 +833,13 @@ void RigControl::handleStopMorseReply(int result)
 
 void RigControl::readFromRig()
 {
+    // A reply already buffered (even a partial line) cannot answer a
+    // request issued by a callback while processing this same batch.
+    const quint64 through = m_seq;
+    if (m_lines.isEmpty() && m_buffer.isEmpty())
+        m_replyThrough = through;
     m_buffer += m_socket->readAll();
+    const QPointer<RigControl> self(this);
     while (true) {
         const int end = m_buffer.indexOf('\n');
         if (end < 0)
@@ -563,7 +851,9 @@ void RigControl::readFromRig()
         if (line.startsWith(QLatin1String("RPRT"))) {
             const QStringList block = m_lines;
             m_lines.clear();
-            handleReply(block);
+            handleReply(block, std::exchange(m_replyThrough, through));
+            if (!self || !connected())
+                return;
             continue;
         }
 
@@ -596,39 +886,83 @@ void RigControl::readFromRig()
             block << QStringLiteral("RPRT 0");
             m_lines.clear();
             m_plainBridge = true;
-            handleReply(block);
+            handleReply(block, std::exchange(m_replyThrough, through));
+            if (!self || !connected())
+                return;
         }
     }
 }
 
-void RigControl::handleReply(const QStringList& lines)
+void RigControl::handleReply(const QStringList& lines, quint64 through)
 {
     if (qEnvironmentVariableIsSet("DECODXLOG_RIG_DEBUG"))
         qDebug() << "reply" << lines << "pending" << m_pending.size();
-    if (m_pending.isEmpty())
+    if (m_pending.isEmpty() || m_pending.constFirst().seq > through)
         return;
+    const auto invalidateTelemetry = [this](const QString& kind) {
+        if (kind == QLatin1String("powerstat")) m_powerStateKnown = false;
+        else if (kind == QLatin1String("swr")) m_swrKnown = false;
+        else if (kind == QLatin1String("alc")) m_alcKnown = false;
+        else if (kind == QLatin1String("powerwatts")) m_rfPowerKnown = false;
+        else if (kind == QLatin1String("tuner")) m_tunerKnown = false;
+        else return false;
+        return true;
+    };
+    const QString& header = lines.constFirst();
+    const QString command = replyCommand(header);
+    if (!command.isEmpty()) {
+        // Find the oldest matching request in this batch. Never guess the
+        // result of a write or skip over one to deliver a later read.
+        qsizetype i = 0;
+        for (; i < m_pending.size(); ++i) {
+            const Pending& p = m_pending.at(i);
+            if (p.seq > through)
+                return;
+            if (p.values == 0) {
+                // A missing ON reply must not swallow a positively identified
+                // OFF sent after cancellation or timeout. Never infer ON.
+                if (header == QLatin1String("set_ptt: 0") && !m_sharedPttReply
+                    && p.kind == QLatin1String("sharedPtt") && p.command == QLatin1String("T 1"))
+                    continue;
+                // Redundant OFF attempts after one confirmed release must
+                // not trap subsequent reads behind a missing duplicate reply.
+                if (p.kind == QLatin1String("sharedPttOff") && header != QLatin1String("set_ptt: 0")
+                    && (!m_sharedPttOnSeq || (command == QLatin1String("t") && m_sharedPttCanRead)))
+                    continue;
+                if (p.command.section(QLatin1Char(' '), 0, 0) != command)
+                    return;
+                break;
+            }
+            if (p.command == command)
+                break;
+        }
+        if (i == m_pending.size())
+            return; // unsolicited or stale
+        if (i && qEnvironmentVariableIntValue("DECODXLOG_CAT_DIAGNOSTIC") > 0)
+            qInfo() << "CAT-DIAG missing" << i << "read replies before" << command;
+        bool missingTelemetry = false;
+        while (i-- > 0) {
+            const Pending skipped = m_pending.dequeue();
+            missingTelemetry |= invalidateTelemetry(skipped.kind);
+            if (skipped.kind == QLatin1String("pttRead")) {
+                // A completion can immediately issue another request.
+                QTimer::singleShot(0, this, [this, id = skipped.text.toULongLong()] {
+                    finishTxRead(id, TxState::Unknown);
+                });
+            }
+        }
+        // Invalidate before any PTT callback, but do not notify observers
+        // while the matching reply is still at the head of the queue.
+        if (missingTelemetry)
+            QTimer::singleShot(0, this, &RigControl::changed);
+    } else if (header.startsWith(QLatin1String("get_")) || header.startsWith(QLatin1String("set_"))) {
+        return; // unknown extended command
+    }
     const Pending what = m_pending.dequeue();
     const int result = lines.last().mid(4).trimmed().toInt();
     if (qEnvironmentVariableIntValue("DECODXLOG_CAT_DIAGNOSTIC") > 0)
         qInfo().noquote() << "CAT-DIAG" << QDateTime::currentDateTimeUtc().toString(Qt::ISODateWithMs)
                           << "reply" << what.seq << what.command << "result" << result;
-
-    if (what.kind == QLatin1String("pttRead")) {
-        TxState state = TxState::Unknown;
-        if (lines.last() == QLatin1String("RPRT 0")) {
-            QString value;
-            if (lines.size() == 3 && lines.first() == QLatin1String("get_ptt:")
-                    && lines.at(1).startsWith(QLatin1String("PTT:")))
-                value = lines.at(1).mid(4).trimmed();
-            // Some simple bridges also answer bare zero with the underlying
-            // radio offline. Only a labelled PTT response can authorise RX.
-            if (value == QLatin1String("0")) state = TxState::Receive;
-            if (value == QLatin1String("1") || value == QLatin1String("2") || value == QLatin1String("3"))
-                state = TxState::Transmit;
-        }
-        finishTxRead(what.text.toULongLong(), state);
-        return;
-    }
 
     if (m_stopInFlight && what.seq == m_stopLastSeq) {
         m_stopFallback.stop();
@@ -636,6 +970,29 @@ void RigControl::handleReply(const QStringList& lines)
         // If fallback has started, finish draining it before allowing new CW.
         if (!m_emergencySocket)
             finishStopRequest();
+    }
+
+    if (what.kind == QLatin1String("sharedPttOff") || what.kind == QLatin1String("sharedPttRx")) {
+        if (!m_sharedPttOnSeq || what.seq <= m_sharedPttOnSeq)
+            return;
+        const bool reading = what.kind == QLatin1String("sharedPttRx");
+        if (reading != m_sharedPttCanRead)
+            return; // the paired readback decides, even if OFF itself returned an error
+        const bool released = reading ? pttState(lines) == TxState::Receive
+            : lines.size() == 2 && header == QLatin1String("set_ptt: 0") && lines.last() == QLatin1String("RPRT 0");
+        if (released)
+            confirmSharedPttOff();
+        else
+            retrySharedPttOff(what.seq, what.text.toInt());
+        return;
+    }
+    if (what.kind == QLatin1String("sharedPtt")) {
+        handleSharedPttReply(what, lines);
+        return;
+    }
+    if (what.kind == QLatin1String("pttRead")) {
+        finishTxRead(what.text.toULongLong(), pttState(lines));
+        return;
     }
 
     if (result != 0) {
@@ -660,14 +1017,7 @@ void RigControl::handleReply(const QStringList& lines)
                             .arg(m_mode.isEmpty() ? QStringLiteral("?") : m_mode));
         } else if (what.kind == QLatin1String("stopmorse")) {
             handleStopMorseReply(result);
-        } else if (what.kind == QLatin1String("powerstat") || what.kind == QLatin1String("swr")
-                   || what.kind == QLatin1String("alc")
-                   || what.kind == QLatin1String("powerwatts") || what.kind == QLatin1String("tuner")) {
-            if (what.kind == QLatin1String("powerstat")) m_powerStateKnown = false;
-            if (what.kind == QLatin1String("swr")) m_swrKnown = false;
-            if (what.kind == QLatin1String("alc")) m_alcKnown = false;
-            if (what.kind == QLatin1String("powerwatts")) m_rfPowerKnown = false;
-            if (what.kind == QLatin1String("tuner")) m_tunerKnown = false;
+        } else if (invalidateTelemetry(what.kind)) {
             emit changed();
         } else if (what.kind == QLatin1String("setpowerstat") || what.kind == QLatin1String("settuner")) {
             if (what.kind == QLatin1String("setpowerstat")) m_powerStateKnown = false;

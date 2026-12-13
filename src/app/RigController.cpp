@@ -852,7 +852,11 @@ void RigController::configureShare(bool enabled, int port, bool allowControl, bo
     s.setValue(QStringLiteral("rig/share/port"), clean);
     s.setValue(QStringLiteral("rig/share/control"), allowControl);
     s.setValue(QStringLiteral("rig/share/ptt"), allowPtt && allowControl);
+    const bool hadSharedPtt = m_share.enabled() && m_share.allowPtt();
     const bool ok = m_share.configure(enabled, clean, allowControl, allowPtt);
+    if (ok && !hadSharedPtt && enabled && m_share.allowPtt() && m_rigctld
+        && !core::sharedPttArguments(m_rigModel, m_pttType, m_serialCapabilities).isEmpty())
+        scheduleSerialRestart();
     if (m_ctx.activity) {
         if (!enabled)
             m_ctx.activity(QStringLiteral("CAT"), tr("Shared CAT off"), QStringLiteral("info"));
@@ -1111,6 +1115,8 @@ QStringList RigController::localRigctldArguments(const QString& port, int baud, 
         if (supportsSerialParameter(name) && !value.isEmpty() && value != defaultValue)
             arguments << QStringLiteral("-C") << (name + QLatin1Char('=') + value);
     };
+    if (m_share.enabled() && m_share.allowPtt())
+        arguments << core::sharedPttArguments(m_rigModel, m_pttType, m_serialCapabilities);
     addConfiguration(QStringLiteral("data_bits"), m_dataBits, QStringLiteral("Default"));
     addConfiguration(QStringLiteral("stop_bits"), m_stopBits, QStringLiteral("Default"));
     addConfiguration(QStringLiteral("serial_parity"), m_parity, QStringLiteral("Default"));

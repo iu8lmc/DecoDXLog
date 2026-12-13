@@ -2,6 +2,7 @@
 // rigctld che risponde come quello vero (protocollo esteso, "+f" → "get_freq:
 // / Frequency: … / RPRT 0"), cosi' la prova non ha bisogno di una radio.
 #include "core/RigControl.h"
+#include "core/CatShare.h"
 #include "core/Modes.h"
 
 #include <QSignalSpy>
@@ -34,6 +35,15 @@ public:
     // comando, niente RPRT. DecoDXLog deve capire anche quello.
     bool plainAnswers{false};
     QString pttReply;
+    QStringList pttReplies;
+    QString pttOnReply;
+    QStringList pttOffReplies;
+    QStringList omit;
+    QByteArray heldReply;
+    QPointer<QTcpSocket> heldSocket;
+    QString holdNext;
+    QByteArray prefix;
+    QByteArray suffix;
     bool labelledSpeed{false};
     // Split, VFO, RIT e XIT; una radio senza RIT risponde -11.
     bool split{false};
@@ -62,8 +72,16 @@ public:
                         rawReceived << raw;
                         const QString line = raw.trimmed();
                         received << line;
-                        const QByteArray reply = answer(raw).toUtf8();
-                        if (replyDelayMs == 0) {
+                        if (omit.removeOne(line))
+                            continue;
+                        const QByteArray reply = prefix + answer(raw).toUtf8() + suffix;
+                        prefix.clear();
+                        suffix.clear();
+                        if (!holdNext.isEmpty() && line == holdNext) {
+                            holdNext.clear();
+                            heldReply = reply;
+                            heldSocket = s;
+                        } else if (replyDelayMs == 0) {
                             s->write(reply);
                         } else {
                             const QPointer<QTcpSocket> socket(s);
@@ -86,7 +104,7 @@ public:
     {
         const QString cmd = line.startsWith(QLatin1Char('+')) ? line.mid(1) : line;
         if (cmd == QLatin1String("t"))
-            return pttReply;
+            return pttReplies.isEmpty() ? pttReply : pttReplies.takeFirst();
         if (plainAnswers) {
             if (cmd == QLatin1String("f"))
                 return QStringLiteral("%1\n").arg(frequency);
@@ -116,6 +134,22 @@ public:
             return labelledSpeed
                 ? QStringLiteral("get_level: KEYSPD\nLevel Value: %1.000000\nRPRT 0\n").arg(keyspd)
                 : QStringLiteral("get_level: KEYSPD\n%1\nRPRT 0\n").arg(keyspd);
+        if (cmd == QLatin1String("\\get_powerstat"))
+            return QStringLiteral("get_powerstat:\nPower Status: 1\nRPRT 0\n");
+        if (cmd == QLatin1String("l RFPOWER_METER_WATTS"))
+            return QStringLiteral("get_level: RFPOWER_METER_WATTS\n4.75\nRPRT 0\n");
+        if (cmd == QLatin1String("u TUNER"))
+            return QStringLiteral("get_func: TUNER\n1\nRPRT 0\n");
+        if (cmd == QLatin1String("l SWR"))
+            return QStringLiteral("get_level: SWR\n1.2\nRPRT 0\n");
+        if (cmd == QLatin1String("l ALC"))
+            return QStringLiteral("get_level: ALC\n0.25\nRPRT 0\n");
+        if (cmd == QLatin1String("T 0") && !pttOffReplies.isEmpty())
+            return pttOffReplies.takeFirst();
+        if (cmd == QLatin1String("T 1") && !pttOnReply.isEmpty())
+            return pttOnReply;
+        if (cmd.startsWith(QLatin1String("T ")))
+            return QStringLiteral("set_ptt: %1\nRPRT 0\n").arg(cmd.mid(2));
         if (cmd.startsWith(QLatin1String("F "))) {
             if (failFrequencyWrite)
                 return QStringLiteral("set_freq:\nRPRT -5\n");
@@ -151,8 +185,10 @@ public:
         if (cmd == QLatin1String("j") || cmd.startsWith(QLatin1String("J "))) {
             if (!hasRit)
                 return QStringLiteral("RPRT -11\n");
-            if (cmd.startsWith(QLatin1String("J ")))
+            if (cmd.startsWith(QLatin1String("J "))) {
                 rit = cmd.mid(2).toInt();
+                return QStringLiteral("set_rit: %1\nRPRT 0\n").arg(rit);
+            }
             return QStringLiteral("get_rit:\nRIT: %1\nRPRT 0\n").arg(rit);
         }
         if (cmd == QLatin1String("z"))
@@ -171,10 +207,317 @@ public:
 
 } // namespace
 
+// QTRY_* sleeps in steps of up to 50 ms. Here the client, CatShare and
+// rigctld share the same event loop and each turn would eat the TX budget.
+static QByteArray repliesFrom(QTcpSocket& client, int lines, int timeoutMs = 600)
+{
+    QDeadlineTimer deadline(timeoutMs);
+    QByteArray result;
+    do {
+        result += client.readAll();
+        if (result.count('\n') >= lines)
+            break;
+        QTest::qWait(1);
+    } while (!deadline.hasExpired());
+    return result;
+}
+
 class TestRig : public QObject {
     Q_OBJECT
 
 private slots:
+    void sharedPttReply_data()
+    {
+        QTest::addColumn<QString>("onReply");
+        QTest::addColumn<QString>("feedback");
+        QTest::addColumn<bool>("readback");
+        QTest::addColumn<bool>("success");
+        const QString tx = QStringLiteral("get_ptt:\nPTT: 1\nRPRT 0\n");
+        QTest::newRow("TX") << QString() << tx << true << true;
+        QTest::newRow("RX") << QString() << QString("get_ptt:\nPTT: 0\nRPRT 0\n") << true << false;
+        QTest::newRow("rejected") << QString("set_ptt: 1\nRPRT -5\n") << tx << true << false;
+        QTest::newRow("wrong-ack") << QString("set_ptt: 0\nRPRT 0\n") << tx << true << false;
+        QTest::newRow("missing-label") << QString("RPRT 0\n") << tx << true << false;
+        QTest::newRow("timeout") << QString() << QString() << true << false;
+        QTest::newRow("invalid") << QString() << QString("get_ptt:\nPTT: ???\nRPRT 0\n") << true << false;
+        QTest::newRow("RTS-DTR") << QString() << QString() << false << true;
+        QTest::newRow("no-get") << QString() << QString("get_ptt:\nRPRT -11\n") << true << true;
+    }
+
+    void sharedPttReply()
+    {
+        QFETCH(QString, onReply);
+        QFETCH(QString, feedback);
+        QFETCH(bool, readback);
+        QFETCH(bool, success);
+        FakeRigctld server;
+        RigControl rig;
+        rig.setPttReadbackAvailable(readback);
+        rig.connectTo("127.0.0.1", server.serverPort());
+        QTRY_COMPARE(rig.vfo(), QString("VFOA"));
+        CatShare share;
+        share.setRigProvider([&] { return &rig; });
+        QVERIFY(share.configure(true, 0, true, true));
+        QTcpSocket client;
+        client.connectToHost("127.0.0.1", share.findChild<QTcpServer*>()->serverPort());
+        QVERIFY(client.waitForConnected(1000));
+        server.received.clear();
+        server.pttOnReply = onReply;
+        server.pttReply = feedback;
+        server.holdNext = "+f";
+        client.write("T 3\nf\n");
+        QDeadlineTimer waitForRead(150);
+        while (!server.heldSocket && !waitForRead.hasExpired())
+            QTest::qWait(1);
+        QVERIFY(server.heldSocket);
+        QCOMPARE(client.bytesAvailable(), 0);
+        server.heldSocket->write(server.heldReply);
+        QByteArray result = repliesFrom(client, 2, 600);
+        QCOMPARE(result, success ? QByteArray("RPRT 0\n14074000\n") : QByteArray("RPRT -9\n14074000\n"));
+        QCOMPARE(server.received.mid(0, 2), QStringList({"+f", "+T 1"}));
+        // OFF also has its own readback. Only the third command can
+        // confirm the original key-up.
+        QCOMPARE(server.received.value(2) == QLatin1String("+t"), readback && onReply.isEmpty());
+        if (success) {
+            QVERIFY(!server.received.contains("+T 0"));
+            client.write("T 0\n");
+        }
+        QTRY_VERIFY_WITH_TIMEOUT(server.received.contains("+T 0"), 200);
+    }
+
+    void sharedPttVerifiesRequestedFrequency()
+    {
+        FakeRigctld server;
+        RigControl rig;
+        rig.connectTo("127.0.0.1", server.serverPort());
+        QTRY_COMPARE(rig.vfo(), QString("VFOA"));
+        CatShare share;
+        share.setRigProvider([&] { return &rig; });
+        QVERIFY(share.configure(true, 0, true, true));
+        QTcpSocket client;
+        client.connectToHost("127.0.0.1", share.findChild<QTcpServer*>()->serverPort());
+        QVERIFY(client.waitForConnected(1000));
+        server.received.clear();
+        server.failFrequencyWrite = true;
+        server.pttReply = "get_ptt:\nPTT: 1\nRPRT 0\n";
+        client.write("F 7072500\nT 3\n");
+        QByteArray result = repliesFrom(client, 2, 400);
+        QCOMPARE(result, QByteArray("RPRT 0\nRPRT -9\n"));
+        QVERIFY(!server.received.contains("+T 1"));
+        server.failFrequencyWrite = false;
+        client.write("F 7072500\nT 3\n");
+        result = repliesFrom(client, 2, 400);
+        QCOMPARE(result, QByteArray("RPRT 0\nRPRT 0\n"));
+        QCOMPARE(server.received.count("+T 1"), 1);
+        QCOMPARE(server.frequency, 7072500LL);
+    }
+
+    void sharedPttSlowTransitionAndRecovery()
+    {
+        FakeRigctld server;
+        RigControl rig;
+        rig.connectTo("127.0.0.1", server.serverPort());
+        QTRY_COMPARE(rig.vfo(), QString("VFOA"));
+        CatShare share;
+        share.setRigProvider([&] { return &rig; });
+        QVERIFY(share.configure(true, 0, true, true));
+        QTcpSocket client;
+        client.connectToHost("127.0.0.1", share.findChild<QTcpServer*>()->serverPort());
+        QVERIFY(client.waitForConnected(1000));
+        server.received.clear();
+        server.pttReplies = {"get_ptt:\nPTT: 0\nRPRT 0\n", "get_ptt:\nPTT: 1\nRPRT 0\n"};
+        client.write("T 1\n");
+        QCOMPARE(repliesFrom(client, 1, 400), QByteArray("RPRT 0\n"));
+        QCOMPARE(server.received, QStringList({"+f", "+T 1", "+t", "+t"}));
+        server.omit = {"+T 0", "+t"};
+        client.write("T 0\n");
+        QTRY_VERIFY_WITH_TIMEOUT(server.received.contains("+T 0"), 200);
+        QCOMPARE(repliesFrom(client, 1, 420), QByteArray("RPRT -9\n"));
+        rig.disconnectFromRig();
+        QTest::qWait(50);
+        server.received.clear();
+        server.omit.clear();
+        server.pttReply = "get_ptt:\nPTT: 0\nRPRT 0\n";
+        rig.connectTo("127.0.0.1", server.serverPort());
+        QTRY_VERIFY_WITH_TIMEOUT(server.received.contains("+t"), 400);
+        QCOMPARE(server.received.mid(0, 2), QStringList({"+T 0", "+t"}));
+        QTest::qWait(30);
+        server.pttReply = "get_ptt:\nPTT: 1\nRPRT 0\n";
+        client.write("T 1\n");
+        QCOMPARE(repliesFrom(client, 1, 400), QByteArray("RPRT 0\n"));
+    }
+
+    void sharedPttOfflineOrExpired()
+    {
+        FakeRigctld server;
+        RigControl rig;
+        rig.connectTo("127.0.0.1", server.serverPort());
+        QTRY_COMPARE(rig.vfo(), QString("VFOA"));
+        CatShare share;
+        share.setRigProvider([&] { return &rig; });
+        QVERIFY(share.configure(true, 0, true, true));
+        QTcpSocket client;
+        client.connectToHost("127.0.0.1", share.findChild<QTcpServer*>()->serverPort());
+        QVERIFY(client.waitForConnected(1000));
+        server.received.clear();
+        server.replyDelayMs = 430;
+        client.write("+\\set_ptt 1\n");
+        QCOMPARE(repliesFrom(client, 1, 400), QByteArray("RPRT -9\n"));
+        QTest::qWait(220);
+        QVERIFY(!server.received.contains("+T 1"));
+        server.replyDelayMs = 0;
+        server.pttReply = "get_ptt:\nPTT: 3\nRPRT 0\n";
+        client.write("T 1\n");
+        QCOMPARE(repliesFrom(client, 1, 400), QByteArray("RPRT 0\n"));
+        QCOMPARE(server.received.count("+T 1"), 1);
+        client.write("T 1\n");
+        QCOMPARE(repliesFrom(client, 1), QByteArray("RPRT -9\n"));
+        QCOMPARE(server.received.count("+T 1"), 1);
+        client.disconnectFromHost();
+        QTRY_VERIFY_WITH_TIMEOUT(server.received.contains("+T 0"), 200);
+    }
+
+    void sharedPttCancel()
+    {
+        FakeRigctld server;
+        RigControl rig;
+        rig.connectTo("127.0.0.1", server.serverPort());
+        QTRY_COMPARE(rig.vfo(), QString("VFOA"));
+        CatShare share;
+        share.setRigProvider([&] { return &rig; });
+        QVERIFY(share.configure(true, 0, true, true));
+        QTcpSocket client;
+        client.connectToHost("127.0.0.1", share.findChild<QTcpServer*>()->serverPort());
+        QVERIFY(client.waitForConnected(1000));
+        server.received.clear();
+        server.omit = {"+t", "+T 1"};
+        server.pttReply = "get_ptt:\nPTT: 0\nRPRT 0\n";
+        client.write("t\n");
+        QTRY_VERIFY_WITH_TIMEOUT(server.received.contains("+t"), 200);
+        client.write("T 0\n");
+        QTRY_VERIFY_WITH_TIMEOUT(server.received.contains("+T 0"), 200);
+        QByteArray result = repliesFrom(client, 2, 200);
+        QCOMPARE(result, QByteArray("RPRT -11\nRPRT 0\n"));
+        server.received.clear();
+        client.write("T 1\n");
+        QTRY_VERIFY_WITH_TIMEOUT(server.received.contains("+T 1"), 200);
+        client.write("+T 0\n");
+        QTRY_VERIFY_WITH_TIMEOUT(server.received.contains("+T 0"), 200);
+        result = repliesFrom(client, 2, 200);
+        QCOMPARE(result, QByteArray("RPRT -9\nRPRT 0\n"));
+        client.write("T 1\nT 0\n");
+        result = repliesFrom(client, 2, 200);
+        QCOMPARE(result, QByteArray("RPRT -1\nRPRT 0\n"));
+        QCOMPARE(server.received.count("+T 1"), 1);
+    }
+
+    void sharedPttOffRetriesOnlyOff()
+    {
+        FakeRigctld server;
+        RigControl rig;
+        rig.connectTo("127.0.0.1", server.serverPort());
+        QTRY_COMPARE(rig.vfo(), QString("VFOA"));
+        CatShare share;
+        share.setRigProvider([&] { return &rig; });
+        QVERIFY(share.configure(true, 0, true, true));
+        QTcpSocket client;
+        client.connectToHost("127.0.0.1", share.findChild<QTcpServer*>()->serverPort());
+        QVERIFY(client.waitForConnected(1000));
+        server.received.clear();
+        server.pttReply = "get_ptt:\nPTT: 1\nRPRT 0\n";
+        client.write("T 1\n");
+        QCOMPARE(repliesFrom(client, 1), QByteArray("RPRT 0\n"));
+        server.pttOffReplies = {"set_ptt: 0\nRPRT -5\n"};
+        server.pttReplies = {"get_ptt:\nPTT: 1\nRPRT 0\n", "get_ptt:\nPTT: 0\nRPRT 0\n"};
+        client.write("T 0\n");
+        QCOMPARE(repliesFrom(client, 1), QByteArray("RPRT 0\n"));
+        QTRY_COMPARE_WITH_TIMEOUT(server.received.count("+T 0"), 2, 200);
+        QTest::qWait(30);
+        client.write("T 1\n");
+        QCOMPARE(repliesFrom(client, 1), QByteArray("RPRT 0\n"));
+        server.omit = {"+T 0", "+t", "+T 0", "+t", "+T 0", "+t"};
+        client.write("T 0\nT 0\n");
+        QCOMPARE(repliesFrom(client, 2, 420), QByteArray("RPRT -9\nRPRT -9\n"));
+        QTest::qWait(780);
+        QCOMPARE(server.received.count("+T 0"), 5);
+        client.write("T 1\n");
+        QCOMPARE(repliesFrom(client, 1), QByteArray("RPRT -9\n"));
+        QCOMPARE(server.received.count("+T 1"), 2);
+    }
+
+    void sharedPttWaitsForRxBeforeRestoringDial()
+    {
+        FakeRigctld server;
+        RigControl rig;
+        rig.connectTo("127.0.0.1", server.serverPort());
+        QTRY_COMPARE(rig.vfo(), QString("VFOA"));
+        CatShare share;
+        share.setRigProvider([&] { return &rig; });
+        QVERIFY(share.configure(true, 0, true, true));
+        QTcpSocket client;
+        client.connectToHost("127.0.0.1", share.findChild<QTcpServer*>()->serverPort());
+        QVERIFY(client.waitForConnected(1000));
+        server.pttReply = "get_ptt:\nPTT: 1\nRPRT 0\n";
+        client.write("F 7072500\nT 3\n");
+        QCOMPARE(repliesFrom(client, 2), QByteArray("RPRT 0\nRPRT 0\n"));
+        server.received.clear();
+        // OFF was acknowledged but the first readback still reports TX.
+        server.pttReplies = {"get_ptt:\nPTT: 1\nRPRT 0\n", "get_ptt:\nPTT: 0\nRPRT 0\n"};
+        client.write("T 0\nF 7074000\n");
+        QCOMPARE(repliesFrom(client, 2), QByteArray("RPRT 0\nRPRT 0\n"));
+        QTRY_VERIFY_WITH_TIMEOUT(server.received.contains("+F 7074000"), 400);
+        QCOMPARE(server.received, QStringList({"+T 0", "+t", "+T 0", "+t", "+F 7074000"}));
+    }
+
+    void sharedPttOffWaitersAndDisconnect()
+    {
+        FakeRigctld server;
+        RigControl rig;
+        rig.connectTo("127.0.0.1", server.serverPort());
+        QTRY_COMPARE(rig.vfo(), QString("VFOA"));
+        CatShare share;
+        share.setRigProvider([&] { return &rig; });
+        QVERIFY(share.configure(true, 0, true, true));
+        QTcpSocket client, other;
+        const auto port = share.findChild<QTcpServer*>()->serverPort();
+        client.connectToHost("127.0.0.1", port);
+        other.connectToHost("127.0.0.1", port);
+        QVERIFY(client.waitForConnected(1000));
+        QVERIFY(other.waitForConnected(1000));
+        server.pttReply = "get_ptt:\nPTT: 1\nRPRT 0\n";
+        client.write("T 1\n");
+        QCOMPARE(repliesFrom(client, 1), QByteArray("RPRT 0\n"));
+        server.received.clear();
+        server.holdNext = "+t";
+        server.pttReply = "get_ptt:\nPTT: 0\nRPRT 0\n";
+        client.write("T 0\n+T 0\nf\n");
+        other.write("\\set_ptt 0\n");
+        QDeadlineTimer waitForRead(150);
+        while (!server.heldSocket && !waitForRead.hasExpired())
+            QTest::qWait(1);
+        QVERIFY(server.heldSocket);
+        QTest::qWait(10);
+        QCOMPARE(client.bytesAvailable(), 0);
+        QCOMPARE(other.bytesAvailable(), 0);
+        server.heldSocket->write(server.heldReply);
+        QCOMPARE(repliesFrom(client, 3), QByteArray("RPRT 0\nRPRT 0\n14074000\n"));
+        QCOMPARE(repliesFrom(other, 1), QByteArray("RPRT 0\n"));
+        QCOMPARE(server.received, QStringList({"+T 0", "+t"}));
+
+        server.replyDelayMs = 0;
+        server.pttReply = "get_ptt:\nPTT: 1\nRPRT 0\n";
+        client.write("T 1\n");
+        QCOMPARE(repliesFrom(client, 1), QByteArray("RPRT 0\n"));
+        server.received.clear();
+        server.replyDelayMs = 15;
+        server.pttReplies = {"get_ptt:\nPTT: 1\nRPRT 0\n", "get_ptt:\nPTT: 0\nRPRT 0\n"};
+        client.write("T 0\n");
+        client.disconnectFromHost();
+        QTRY_COMPARE_WITH_TIMEOUT(server.received.count("+T 0"), 2, 450);
+        QTest::qWait(125);
+        QCOMPARE(server.received.count("+T 0"), 2);
+    }
+
     void requestedPttMustBeAvailableAndUnambiguous()
     {
         FakeRigctld server;
@@ -203,6 +546,163 @@ private slots:
         QCOMPARE(observed.first(), RigLink::TxState::Unknown);
         QTest::qWait(350);
         QCOMPARE(observed.size(), 1);
+    }
+
+    void missingPollRepliesDoNotShiftPtt()
+    {
+        FakeRigctld server;
+        server.omit = {"+f", "+m", "+l KEYSPD", "+s"};
+        server.pttReply = "get_ptt:\nPTT: 0\nRPRT 0\n";
+        RigControl rig;
+        rig.connectTo("127.0.0.1", server.serverPort());
+        QTRY_COMPARE(rig.vfo(), QString("VFOA"));
+        QCOMPARE(rig.frequencyHz(), 0LL);
+        QVERIFY(rig.mode().isEmpty());
+        QList<RigLink::TxState> states;
+        auto record = [&](auto state) { states << state; };
+        rig.readTransmitState(record);
+        QTRY_COMPARE_WITH_TIMEOUT(states.size(), 1, 600);
+        QCOMPARE(states.first(), RigLink::TxState::Receive);
+
+        // A missing meter value must not be filled by the following get_level.
+        server.omit = {"+l SWR"};
+        rig.refresh();
+        server.pttReply = "get_ptt:\nPTT: 1\nRPRT 0\n";
+        rig.readTransmitState(record);
+        QTRY_COMPARE_WITH_TIMEOUT(states.size(), 2, 600);
+        QCOMPARE(states.last(), RigLink::TxState::Transmit);
+        QVERIFY(!rig.swrKnown());
+        QVERIFY(rig.alcKnown());
+        QCOMPARE(rig.alc(), 0.25);
+        QCOMPARE(rig.frequencyHz(), server.frequency);
+    }
+
+    void skippedMetersInvalidatePreviousValuesBeforePttCallback()
+    {
+        FakeRigctld server;
+        server.pttReply = "get_ptt:\nPTT: 1\nRPRT 0\n";
+        RigControl rig;
+        rig.connectTo("127.0.0.1", server.serverPort());
+        QTRY_COMPARE(rig.vfo(), QString("VFOA"));
+        rig.refresh();
+        QTRY_VERIFY(rig.tunerKnown());
+        QVERIFY(rig.powerStateKnown() && rig.swrKnown() && rig.alcKnown() && rig.rfPowerKnown());
+
+        // The next two poll cycles have no meters. After them, omit all
+        // meter replies and let a labelled PTT response expose the gap.
+        server.xit = 20;
+        rig.refresh();
+        rig.refresh();
+        QTRY_COMPARE(rig.xitHz(), 20);
+        server.omit = {"+\\get_powerstat", "+l SWR", "+l ALC", "+l RFPOWER_METER_WATTS", "+u TUNER"};
+        QSignalSpy changed(&rig, &RigControl::changed);
+        rig.refresh();
+        QList<RigLink::TxState> states;
+        bool unknownAtReply = false;
+        rig.readTransmitState([&](auto state) {
+            unknownAtReply = !rig.powerStateKnown() && !rig.swrKnown() && !rig.alcKnown()
+                             && !rig.rfPowerKnown() && !rig.tunerKnown();
+            states << state;
+        });
+        QTRY_COMPARE_WITH_TIMEOUT(states.size(), 1, 800);
+        QCOMPARE(states.first(), RigLink::TxState::Transmit);
+        QVERIFY(unknownAtReply);
+        QTRY_VERIFY(!changed.isEmpty());
+    }
+
+    void labelledReadsAndWritesCannotAcknowledgeOneAnother()
+    {
+        FakeRigctld server;
+        RigControl rig;
+        rig.connectTo("127.0.0.1", server.serverPort());
+        QTRY_COMPARE(rig.vfo(), QString("VFOA"));
+        QSignalSpy failures(&rig, &RigControl::failed);
+        // Ignore an unsolicited PTT read preceding a failed frequency write.
+        server.failFrequencyWrite = true;
+        server.prefix = "get_ptt:\nPTT: 0\nRPRT 0\n";
+        rig.setFrequency(7025000);
+        QTRY_COMPARE(failures.count(), 1);
+        QVERIFY(failures.first().first().toString().contains("CAT: F 7025000"));
+
+        // An unrelated write cannot consume the next PTT read.
+        server.prefix = "set_freq: 7025000\nRPRT 0\n";
+        server.pttReply = "get_ptt:\nPTT: 1\nRPRT 0\n";
+        QList<RigLink::TxState> states;
+        rig.readTransmitState([&](auto state) { states << state; });
+        QTRY_COMPARE(states.size(), 1);
+        QCOMPARE(states.first(), RigLink::TxState::Transmit);
+    }
+
+    void missingPttAndReentrantReadDoNotReuseOldRx()
+    {
+        FakeRigctld server;
+        RigControl rig;
+        rig.connectTo("127.0.0.1", server.serverPort());
+        QTRY_COMPARE(rig.vfo(), QString("VFOA"));
+        server.omit = {"+t"};
+        server.failFrequencyWrite = true;
+        server.pttReply = "get_ptt:\nPTT: 1\nRPRT 0\n";
+        QSignalSpy failures(&rig, &RigControl::failed);
+        QList<RigLink::TxState> states;
+        rig.readTransmitState([&](auto state) {
+            states << state;
+            rig.readTransmitState([&](auto current) { states << current; });
+        });
+        // The server dropped t, then acknowledged the write. A stray RX
+        // reply included in that packet predates the callback's new request.
+        server.suffix = "get_ptt:\nPTT: 0\nRPRT 0\n";
+        rig.setFrequency(7025000);
+        QTRY_COMPARE_WITH_TIMEOUT(states.size(), 2, 800);
+        QCOMPARE(states.first(), RigLink::TxState::Unknown);
+        QCOMPARE(states.last(), RigLink::TxState::Transmit);
+        QCOMPARE(failures.count(), 1);
+        QCOMPARE(server.received.count("+t"), 2);
+    }
+
+    void bufferedPttCannotAnswerReadStartedByCallback()
+    {
+        FakeRigctld server;
+        RigControl rig;
+        rig.connectTo("127.0.0.1", server.serverPort());
+        QTRY_COMPARE(rig.vfo(), QString("VFOA"));
+        server.pttReply = "get_ptt:\nPTT: 1\nRPRT 0\n";
+        // Duplicate RX in the same packet predates the second request.
+        server.suffix = "get_ptt:\nPTT: 0\nRPRT 0\n";
+        QList<RigLink::TxState> states;
+        rig.readTransmitState([&](auto state) {
+            states << state;
+            rig.readTransmitState([&](auto current) { states << current; });
+        });
+        QTRY_COMPARE_WITH_TIMEOUT(states.size(), 2, 800);
+        QCOMPARE(states.first(), RigLink::TxState::Transmit);
+        QCOMPARE(states.last(), RigLink::TxState::Transmit);
+        QCOMPARE(server.received.count("+t"), 2);
+    }
+
+    void cancelledPttMustDrainBeforeNewRead()
+    {
+        FakeRigctld server;
+        RigControl rig;
+        rig.connectTo("127.0.0.1", server.serverPort());
+        QTRY_COMPARE(rig.vfo(), QString("VFOA"));
+        server.pttReply = "get_ptt:\nPTT: 0\nRPRT 0\n";
+        server.replyDelayMs = 180;
+        QList<RigLink::TxState> states;
+        auto record = [&](auto state) { states << state; };
+        rig.readTransmitState(record);
+        QTRY_COMPARE(server.received.count("+t"), 1);
+        rig.setPtt(true);
+        rig.readTransmitState(record);
+        QCOMPARE(states.size(), 2);
+        QCOMPARE(states.at(0), RigLink::TxState::Unknown);
+        QCOMPARE(states.at(1), RigLink::TxState::Unknown);
+        QTest::qWait(260);
+        QCOMPARE(server.received.count("+t"), 1);
+        server.replyDelayMs = 0;
+        server.pttReply = "get_ptt:\nPTT: 1\nRPRT 0\n";
+        rig.readTransmitState(record);
+        QTRY_COMPARE(states.size(), 3);
+        QCOMPARE(states.last(), RigLink::TxState::Transmit);
     }
 
     void errorReportsTheFailedCommand()
