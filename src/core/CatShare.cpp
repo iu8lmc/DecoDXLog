@@ -106,8 +106,10 @@ void CatShare::onNewConnection()
             m_dials.remove(s);
             m_waitingForPtt.remove(s);
             m_pendingOffCount.remove(s);
-            if (m_pttClient == s)
+            if (m_pttClient == s) {
                 releaseSharedPtt();
+                emit pttWarning(tr("Shared CAT client disconnected before releasing PTT. Release requested."));
+            }
             s->deleteLater();
             emit stateChanged();
         });
@@ -142,6 +144,7 @@ void CatShare::requestPttOn(QTcpSocket* s, RigLink* rig)
     m_pttClient = s;
     m_pttRig = rig;
     m_pttPending = true;
+    m_pttReadWarned = false;
     const auto finish = [self = QPointer<CatShare>(this), socket = QPointer<QTcpSocket>(s),
                          source = QPointer<RigLink>(rig), id](bool accepted) {
         if (!self)
@@ -294,8 +297,37 @@ void CatShare::onReadyRead(QTcpSocket* s)
                                             : QStringLiteral("%1\n")).arg(value).toLatin1());
                 }
                 QTimer::singleShot(0, self, [self, socket] { if (socket) self->onReadyRead(socket); });
+                if (state != RigLink::TxState::Transmit && self->m_pttClient == socket
+                    && self->m_pttRig == rig && !self->m_pttReadWarned) {
+                    self->m_pttReadWarned = true;
+                    emit self->pttWarning(state == RigLink::TxState::Receive
+                        ? tr("The radio reported RX before the shared CAT client released PTT.")
+                        : tr("PTT status unavailable during shared CAT transmission."));
+                }
             });
             continue;
+        }
+        // Only the transmitting client can request fresh TX telemetry.
+        // Use the same ordered wait as a PTT read so an OFF can pre-empt it.
+        if (!hasRelease && m_pttClient == s && m_pttRig && parts.size() == 2
+            && (command == QLatin1String("l") || command == QLatin1String("\\get_level"))) {
+            const quint64 id = ++m_nextPttId;
+            auto ready = [self = QPointer<CatShare>(this), socket = QPointer<QTcpSocket>(s),
+                          rig = m_pttRig, line, id] {
+                if (!self || !socket || self->m_waitingForPtt.value(socket) != id)
+                    return;
+                self->m_waitingForPtt.remove(socket);
+                if (rig && self->m_pttRig == rig && self->m_rig && self->m_rig() == rig)
+                    socket->write(self->handleLine(line).toLatin1());
+                else
+                    socket->write(kNotImpl);
+                QTimer::singleShot(0, self, [self, socket] { if (socket) self->onReadyRead(socket); });
+            };
+            if (m_pttRig->requestSharedMeter(parts.at(1).toUpper(), ready)) {
+                m_waitingForPtt.insert(s, id);
+                QTimer::singleShot(300, this, ready);
+                continue;
+            }
         }
         const QString reply = handleLine(line);
         if (reply.isNull()) {

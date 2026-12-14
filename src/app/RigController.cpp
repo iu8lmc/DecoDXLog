@@ -72,6 +72,10 @@ RigController::RigController(Context context, QObject* parent)
     // La CAT condivisa: la radio di adesso, qualunque sia il collegamento.
     m_share.setRigProvider([this]() -> core::RigLink* { return m_rig; });
     connect(&m_share, &core::CatShare::stateChanged, this, &RigController::shareChanged);
+    connect(&m_share, &core::CatShare::pttWarning, this, [this](const QString& message) {
+        if (m_ctx.activity)
+            m_ctx.activity(QStringLiteral("CAT"), message, QStringLiteral("warning"));
+    });
     connect(&m_share, &core::CatShare::controlAttempt, this, [this](const QString& command, bool accepted) {
         if (!accepted && m_ctx.activity)
             m_ctx.activity(QStringLiteral("CAT"),
@@ -610,6 +614,7 @@ void RigController::connectNow()
         directYaesuCwUsesKeyerMemory() && m_pttType != QLatin1String("RIG")
             && m_pttType != QLatin1String("RIGMICDATA") ? QStringLiteral("TX0;") : QString());
     m_hamlib.setYaesuKeyerMemoryMode(directYaesuCwUsesKeyerMemory());
+    m_hamlib.setRigModel(m_link == QLatin1String("serial") ? m_rigModel : 0);
     // A locally managed external PTT line cannot confirm physical receive.
     m_hamlib.setPttReadbackAvailable(m_link != QLatin1String("serial")
             || m_pttType == QLatin1String("RIG") || m_pttType == QLatin1String("RIGMICDATA"));

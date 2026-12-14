@@ -48,6 +48,9 @@ public:
     bool requestSharedPttOn(PttReply reply, qint64 expectedHz = 0) override;
     void cancelSharedPttOn() override;
     void requestSharedPttOff(PttReply reply) override;
+    bool requestSharedMeter(const QString& level, std::function<void()> ready) override;
+    // Zero for an external rigctld whose physical model is unknown.
+    void setRigModel(int model) { m_rigModel = model; }
     void setPttReadbackAvailable(bool available) { m_pttReadbackAvailable = available; }
     bool powerOn() const override { return m_powerOn; }
     bool powerStateKnown() const override { return m_powerStateKnown; }
@@ -122,6 +125,7 @@ private:
     void confirmSharedPttOff();
     void finishSharedOffReplies(bool released);
     void retrySharedPttOff(quint64 seq, int retries);
+    bool retrySharedRead(const QString& command);
     void handleSharedPttReply(const Pending& what, const QStringList& lines);
     void readFromRig();
     void handleReply(const QStringList& lines, quint64 through);
@@ -175,17 +179,21 @@ private:
     // quello di Decodium. Accetta "S" ma non lo esegue; lo split lo fa solo
     // con la frequenza TX ("I"), e solo se in Decodium lo split non e' "nessuno".
     bool m_plainBridge{false};
+    int m_rigModel{0};
     bool m_pttReadbackAvailable{true};
     PttReply m_sharedPttReply;
     QDeadlineTimer m_sharedPttDeadline;
     quint64 m_sharedPttId{0};
     qint64 m_sharedPttHz{0};
     bool m_sharedPttSent{false};
-    bool m_sharedPttRetry{false};
+    int m_sharedReadRetries{0};
     bool m_sharedPttCanRead{true};
     qint64 m_sharedPttRestoreHz{0};
     quint64 m_sharedPttOnSeq{0}; // until a later OFF is confirmed
     quint64 m_sharedPttOffSeq{0};
+    QHash<QString, QDeadlineTimer> m_meterCooldown;
+    std::function<void()> m_meterReady;
+    quint64 m_meterSeq{0};
     struct OffWaiter {
         PttReply reply;
         QDeadlineTimer deadline;

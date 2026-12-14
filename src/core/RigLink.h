@@ -76,6 +76,9 @@ public:
         setPtt(false);
         reply(true);
     }
+    // A backend that defers automatic TX metering may refresh one level
+    // asynchronously for the PTT owner. Otherwise use the existing cache.
+    virtual bool requestSharedMeter(const QString&, std::function<void()>) { return false; }
     virtual bool powerOn() const { return connected(); }
     virtual bool powerStateKnown() const { return false; }
     virtual double swr() const { return 0.0; }

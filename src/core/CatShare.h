@@ -57,6 +57,7 @@ public:
 
 signals:
     void stateChanged();
+    void pttWarning(const QString& message);
     // Un programma collegato ha chiesto di cambiare qualcosa: accettato o no.
     void controlAttempt(const QString& command, bool accepted);
 
@@ -85,6 +86,7 @@ private:
     QPointer<QTcpSocket> m_pttClient;
     QPointer<RigLink> m_pttRig;
     bool m_pttPending{false};
+    bool m_pttReadWarned{false};
     int m_port{4533};
     QString m_lastError;
 };

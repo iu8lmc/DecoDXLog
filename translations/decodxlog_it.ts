@@ -15777,7 +15777,42 @@ Referenze aggiuntive: %7</translation></message>
     </message>
 </context>
 <context>
+    <name>decolog::core::CatShare</name>
+    <message>
+        <source>Shared CAT client disconnected before releasing PTT. Release requested.</source>
+        <translation>Il programma collegato al CAT condiviso si è disconnesso prima di rilasciare il PTT. Ho richiesto il rilascio.</translation>
+    </message>
+    <message>
+        <source>The radio reported RX before the shared CAT client released PTT.</source>
+        <translation>La radio ha segnalato il ritorno in ricezione prima che il programma collegato al CAT condiviso rilasciasse il PTT.</translation>
+    </message>
+    <message>
+        <source>PTT status unavailable during shared CAT transmission.</source>
+        <translation>Stato del PTT non disponibile durante la trasmissione con CAT condiviso.</translation>
+    </message>
+</context>
+<context>
     <name>decolog::core::RigControl</name>
+    <message>
+        <source>Shared CAT: the radio has not confirmed RX yet. PTT release is still in progress.</source>
+        <translation>CAT condiviso: la radio non ha ancora confermato il ritorno in ricezione. Rilascio del PTT in corso.</translation>
+    </message>
+    <message>
+        <source>PTT release was not acknowledged. Check the radio's TX state.</source>
+        <translation>Rilascio del PTT non confermato. Controlla se la radio è ancora in trasmissione.</translation>
+    </message>
+    <message>
+        <source>Shared CAT: frequency check timed out before transmission.</source>
+        <translation>CAT condiviso: tempo scaduto durante la verifica della frequenza prima della trasmissione.</translation>
+    </message>
+    <message>
+        <source>Shared CAT: requested %1 Hz, radio reports %2 Hz. Transmission cancelled.</source>
+        <translation>CAT condiviso: richiesti %1 Hz, la radio indica %2 Hz. Trasmissione annullata.</translation>
+    </message>
+    <message>
+        <source>Shared CAT: could not verify the frequency before transmission.</source>
+        <translation>CAT condiviso: impossibile verificare la frequenza prima della trasmissione.</translation>
+    </message>
     <message>
         <source>Shared CAT: TX could not be confirmed; releasing PTT. Check the radio connection and PTT readback.</source>
         <translation>CAT condiviso: impossibile confermare la trasmissione; rilascio il PTT. Controlla il collegamento radio e la lettura dello stato PTT.</translation>

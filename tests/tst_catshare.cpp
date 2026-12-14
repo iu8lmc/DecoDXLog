@@ -4,6 +4,7 @@
 
 #include <QPointer>
 #include <QSignalSpy>
+#include <QTcpServer>
 #include <QTcpSocket>
 #include <QTest>
 
@@ -182,6 +183,41 @@ private slots:
         QVERIFY(!second.lastError().isEmpty());
         share.configure(false, port, false, false);
         QVERIFY(!share.listening());
+    }
+
+    void sharedPttDiagnostics()
+    {
+        FakeRig rig;
+        CatShare share;
+        share.setRigProvider([&rig] { return &rig; });
+        QSignalSpy warnings(&share, &CatShare::pttWarning);
+        QVERIFY(share.configure(true, 0, true, true));
+        QTcpSocket client;
+        client.connectToHost("127.0.0.1", share.findChild<QTcpServer*>()->serverPort());
+        QVERIFY(client.waitForConnected(1000));
+        const auto exchange = [&client](const QByteArray& command, const QByteArray& expected) {
+            client.write(command);
+            QTRY_VERIFY(client.canReadLine());
+            QCOMPARE(client.readLine(), expected);
+        };
+        exchange("T 1\n", "RPRT 0\n");
+        exchange("t\n", "1\n");
+        QVERIFY(warnings.isEmpty());
+        rig.ptt = false;
+        exchange("t\n", "0\n");
+        exchange("t\n", "0\n");
+        QCOMPARE(warnings.size(), 1);
+        QVERIFY(warnings.first().first().toString().contains("RX"));
+        exchange("T 0\n", "RPRT 0\n");
+        exchange("T 1\n", "RPRT 0\n");
+        rig.pttReadable = false;
+        exchange("t\n", "RPRT -11\n");
+        QCOMPARE(warnings.size(), 2);
+        QVERIFY(warnings.last().first().toString().contains("unavailable"));
+        client.disconnectFromHost();
+        QTRY_COMPARE(warnings.size(), 3);
+        QVERIFY(warnings.last().first().toString().contains("disconnected"));
+        QVERIFY(!rig.ptt);
     }
 
     void destroyedRadioReleasesPendingPttClient()

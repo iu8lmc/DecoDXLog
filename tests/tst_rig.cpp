@@ -33,6 +33,7 @@ public:
     int connections{0};
     int replyDelayMs{0};
     bool failFrequencyWrite{false};
+    QList<qint64> settlingFrequencies;
     bool simulatedPttState{false};
     bool simulatedPttEnabled{false};
     bool simulatedPttDelayed{false};
@@ -141,7 +142,8 @@ public:
             return QStringLiteral("RPRT 0\n");
         }
         if (cmd == QLatin1String("f"))
-            return QStringLiteral("get_freq:\nFrequency: %1\nRPRT 0\n").arg(frequency);
+            return QStringLiteral("get_freq:\nFrequency: %1\nRPRT 0\n")
+                .arg(settlingFrequencies.isEmpty() ? frequency : settlingFrequencies.takeFirst());
         if (cmd == QLatin1String("m"))
             return QStringLiteral("get_mode:\nMode: %1\nPassband: 500\nRPRT 0\n").arg(mode);
         if (cmd == QLatin1String("l KEYSPD"))
@@ -417,6 +419,7 @@ private slots:
     {
         FakeRigctld server;
         RigControl rig;
+        rig.setRigModel(3073); // keep the short IC-7300 release/retry budget
         rig.connectTo("127.0.0.1", server.serverPort());
         QTRY_COMPARE(rig.vfo(), QString("VFOA"));
         CatShare share;
@@ -448,6 +451,147 @@ private slots:
         QCOMPARE(repliesFrom(client, 1, 400), QByteArray("RPRT 0\n"));
     }
 
+    void sharedPttSettlingReadsAndCancellation()
+    {
+        FakeRigctld server;
+        RigControl rig;
+        rig.setRigModel(1037);
+        rig.connectTo("127.0.0.1", server.serverPort());
+        QTRY_COMPARE(rig.vfo(), QString("VFOA"));
+        QSignalSpy failures(&rig, &RigControl::failed);
+        CatShare share;
+        share.setRigProvider([&] { return &rig; });
+        QVERIFY(share.configure(true, 0, true, true));
+        QTcpSocket client;
+        client.connectToHost("127.0.0.1", share.findChild<QTcpServer*>()->serverPort());
+        QVERIFY(client.waitForConnected(1000));
+        const QString rx = "get_ptt:\nPTT: 0\nRPRT 0\n";
+        const QString tx = "get_ptt:\nPTT: 1\nRPRT 0\n";
+        server.received.clear();
+        server.settlingFrequencies = {14074000, 14074000};
+        server.pttReplies = {rx, rx, rx, tx, rx};
+        client.write("F 14075000\nT 1\n");
+        QCOMPARE(repliesFrom(client, 2), QByteArray("RPRT 0\nRPRT 0\n"));
+        QCOMPARE(server.received, QStringList({"+F 14075000", "+f", "+f", "+f", "+T 1",
+                                               "+t", "+t", "+t", "+t"}));
+        client.write("T 0\n");
+        QCOMPARE(repliesFrom(client, 1), QByteArray("RPRT 0\n"));
+        // A stop while the dial is settling must invalidate the scheduled read.
+        server.received.clear();
+        server.settlingFrequencies = {14075000, 14075000, 14075000};
+        client.write("F 14074000\nT 1\n");
+        QCOMPARE(repliesFrom(client, 1), QByteArray("RPRT 0\n"));
+        QTRY_VERIFY_WITH_TIMEOUT(server.received.contains("+f"), 150);
+        client.write("T 0\n");
+        QCOMPARE(repliesFrom(client, 2), QByteArray("RPRT -9\nRPRT 0\n"));
+        QTest::qWait(220);
+        QVERIFY(!server.received.contains("+T 1"));
+        QVERIFY(failures.isEmpty());
+    }
+
+    void sharedTxMeterRequests()
+    {
+        FakeRigctld server;
+        server.simulatedPttEnabled = true;
+        RigControl rig;
+        rig.setRigModel(1037);
+        rig.connectTo("127.0.0.1", server.serverPort());
+        QTRY_COMPARE(rig.vfo(), QString("VFOA"));
+        rig.refresh();
+        QTRY_VERIFY(rig.swrKnown() && rig.alcKnown() && rig.rfPowerKnown());
+        CatShare share;
+        share.setRigProvider([&] { return &rig; });
+        QVERIFY(share.configure(true, 0, true, true));
+        QTcpSocket owner, observer;
+        for (auto* socket : {&owner, &observer}) {
+            socket->connectToHost("127.0.0.1", share.findChild<QTcpServer*>()->serverPort());
+            QVERIFY(socket->waitForConnected(1000));
+        }
+        owner.write("T 1\n");
+        QCOMPARE(repliesFrom(owner, 1), QByteArray("RPRT 0\n"));
+        server.received.clear();
+        rig.refresh();
+        observer.write("l SWR\n");
+        QCOMPARE(repliesFrom(observer, 1), QByteArray("RPRT -11\n"));
+        QVERIFY(!server.received.contains("+l SWR"));
+        owner.write("l SWR\nl SWR\n+l ALC\nl RFPOWER_METER_WATTS\n");
+        QCOMPARE(repliesFrom(owner, 6), QByteArray("1.200000\n1.200000\nget_level: ALC\n"
+            "Level Value: 0.250000\nRPRT 0\n4.750000\n"));
+        QCOMPARE(server.received.count("+l SWR"), 1);
+        owner.write("T 0\n");
+        QCOMPARE(repliesFrom(owner, 1), QByteArray("RPRT 0\n"));
+        QVERIFY(!rig.swrKnown() && !rig.alcKnown() && !rig.rfPowerKnown());
+        owner.write("T 1\n");
+        QCOMPARE(repliesFrom(owner, 1), QByteArray("RPRT 0\n"));
+        server.holdNext = "+l ALC";
+        owner.write("l ALC\n");
+        QTRY_VERIFY_WITH_TIMEOUT(!server.heldReply.isEmpty(), 150);
+        owner.write("T 0\n");
+        QCOMPARE(repliesFrom(owner, 2, 250), QByteArray("RPRT -11\nRPRT 0\n"));
+        QVERIFY(!server.simulatedPttState);
+        server.heldSocket->write(server.heldReply);
+        QTest::qWait(320);
+        QCOMPARE(owner.bytesAvailable(), 0);
+        QVERIFY(!rig.alcKnown());
+    }
+
+    void sharedPttReleaseBudget_data()
+    {
+        QTest::addColumn<int>("model");
+        QTest::addColumn<int>("delay");
+        QTest::newRow("FT-DX3000") << 1037 << 430;
+        QTest::newRow("external rigctld") << 0 << 430;
+        QTest::newRow("FT-DX3000 no RX") << 1037 << -1;
+    }
+
+    void sharedPttReleaseBudget()
+    {
+        QFETCH(int, model);
+        QFETCH(int, delay);
+        FakeRigctld server;
+        RigControl rig;
+        rig.setRigModel(model);
+        rig.connectTo("127.0.0.1", server.serverPort());
+        QTRY_COMPARE(rig.vfo(), QString("VFOA"));
+        QSignalSpy failures(&rig, &RigControl::failed);
+        CatShare share;
+        share.setRigProvider([&] { return &rig; });
+        QVERIFY(share.configure(true, 0, true, true));
+        QTcpSocket client;
+        client.connectToHost("127.0.0.1", share.findChild<QTcpServer*>()->serverPort());
+        QVERIFY(client.waitForConnected(1000));
+        server.simulatedPttEnabled = true;
+        client.write("F 14075000\nT 1\n");
+        QCOMPARE(repliesFrom(client, 2), QByteArray("RPRT 0\nRPRT 0\n"));
+        server.received.clear();
+        if (delay < 0)
+            server.omit = {"+T 0", "+t", "+T 0", "+t", "+T 0", "+t"};
+        else
+            server.replyDelayMs = delay;
+        client.write("T 0\nF 14074000\n");
+        QTRY_VERIFY_WITH_TIMEOUT(server.received.contains("+T 0"), 150);
+        QTest::qWait(290);
+        QCOMPARE(client.bytesAvailable(), 0);
+        QCOMPARE(server.received, QStringList({"+T 0", "+t"}));
+        const auto result = repliesFrom(client, 2, 900);
+        if (delay < 0) {
+            QVERIFY(result.startsWith("RPRT -9\n"));
+            QVERIFY(!failures.isEmpty());
+            QTest::qWait(1250);
+            QCOMPARE(server.received.count("+T 0"), 3);
+            QVERIFY(!server.received.contains("+F 14074000"));
+            client.write("T 1\n");
+            QCOMPARE(repliesFrom(client, 1), QByteArray("RPRT -9\n"));
+            QVERIFY(!server.received.contains("+T 1"));
+            return;
+        }
+        QCOMPARE(result, QByteArray("RPRT 0\nRPRT 0\n"));
+        QTRY_COMPARE(server.frequency, 14074000LL);
+        QTest::qWait(300);
+        QCOMPARE(server.received.count("+T 0"), 1);
+        QVERIFY(failures.isEmpty());
+    }
+
     void sharedPttOfflineOrExpired()
     {
         FakeRigctld server;
@@ -461,12 +605,15 @@ private slots:
         client.connectToHost("127.0.0.1", share.findChild<QTcpServer*>()->serverPort());
         QVERIFY(client.waitForConnected(1000));
         server.received.clear();
-        server.replyDelayMs = 1050;
+        // Hold the answer until the client sees the timeout. A second wall
+        // clock timer racing the deadline makes this test load-dependent.
+        server.holdNext = "+f";
         client.write("+\\set_ptt 1\n");
+        QTRY_VERIFY_WITH_TIMEOUT(!server.heldReply.isEmpty(), 300);
         QCOMPARE(repliesFrom(client, 1, 1000), QByteArray("RPRT -9\n"));
+        server.heldSocket->write(server.heldReply);
         QTest::qWait(220);
         QVERIFY(!server.received.contains("+T 1"));
-        server.replyDelayMs = 0;
         server.pttReply = "get_ptt:\nPTT: 3\nRPRT 0\n";
         client.write("T 1\n");
         QCOMPARE(repliesFrom(client, 1, 400), QByteArray("RPRT 0\n"));
@@ -516,6 +663,7 @@ private slots:
     {
         FakeRigctld server;
         RigControl rig;
+        rig.setRigModel(3073);
         rig.connectTo("127.0.0.1", server.serverPort());
         QTRY_COMPARE(rig.vfo(), QString("VFOA"));
         CatShare share;
