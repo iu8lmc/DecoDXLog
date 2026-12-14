@@ -6,6 +6,9 @@
 #include "core/Modes.h"
 
 #include <QSignalSpy>
+#include <QElapsedTimer>
+#include <QProcess>
+#include <QFileInfo>
 #include <QTcpServer>
 #include <QTcpSocket>
 #include <QTest>
@@ -30,6 +33,9 @@ public:
     int connections{0};
     int replyDelayMs{0};
     bool failFrequencyWrite{false};
+    bool simulatedPttState{false};
+    bool simulatedPttEnabled{false};
+    bool simulatedPttDelayed{false};
     int repliesLostOnDisconnect{0};
     // Il ponte CAT di Decodium risponde col valore e basta: niente eco del
     // comando, niente RPRT. DecoDXLog deve capire anche quello.
@@ -77,7 +83,11 @@ public:
                         const QByteArray reply = prefix + answer(raw).toUtf8() + suffix;
                         prefix.clear();
                         suffix.clear();
-                        if (!holdNext.isEmpty() && line == holdNext) {
+                        if (simulatedPttEnabled && simulatedPttDelayed && simulatedPttState && line == QLatin1String("+t")) {
+                            simulatedPttDelayed = false;
+                            const QPointer<QTcpSocket> socket(s);
+                            QTimer::singleShot(450, this, [socket, reply] { if (socket) socket->write(reply); });
+                        } else if (!holdNext.isEmpty() && line == holdNext) {
                             holdNext.clear();
                             heldReply = reply;
                             heldSocket = s;
@@ -103,6 +113,10 @@ public:
     QString answer(const QString& line)
     {
         const QString cmd = line.startsWith(QLatin1Char('+')) ? line.mid(1) : line;
+        if (simulatedPttEnabled && cmd.startsWith(QLatin1String("T ")))
+            simulatedPttState = cmd.mid(2).trimmed().toInt() != 0;
+        if (simulatedPttEnabled && cmd == QLatin1String("t"))
+            return QStringLiteral("get_ptt:\nPTT: %1\nRPRT 0\n").arg(simulatedPttState ? 1 : 0);
         if (cmd == QLatin1String("t"))
             return pttReplies.isEmpty() ? pttReply : pttReplies.takeFirst();
         if (plainAnswers) {
@@ -226,6 +240,93 @@ class TestRig : public QObject {
     Q_OBJECT
 
 private slots:
+    void jtdxHamlibNetPttStaysOn_data()
+    {
+        QTest::addColumn<int>("readbackCase");
+        QTest::addColumn<QString>("tool");
+        const QString jtdx = QStringLiteral("/Applications/jtdx.app/Contents/MacOS/rigctl-jtdx");
+        const QString decodiumHamlib = QStringLiteral("/opt/homebrew/bin/rigctl");
+        QTest::newRow("JTDX immediate") << 0 << jtdx;
+        QTest::newRow("JTDX delayed 450ms") << 1 << jtdx;
+        QTest::newRow("JTDX missing") << 2 << jtdx;
+        QTest::newRow("Decodium Hamlib immediate") << 0 << decodiumHamlib;
+        QTest::newRow("Decodium Hamlib delayed 450ms") << 1 << decodiumHamlib;
+        QTest::newRow("Decodium Hamlib missing") << 2 << decodiumHamlib;
+    }
+    void sharedPttLatencyAB_data()
+    {
+        QTest::addColumn<bool>("delayed");
+        QTest::newRow("immediate") << false;
+        QTest::newRow("delayed 450ms") << true;
+    }
+    void sharedPttLatencyAB()
+    {
+        QFETCH(bool, delayed);
+        FakeRigctld server;
+        RigControl rig;
+        rig.connectTo("127.0.0.1", server.serverPort());
+        QTRY_COMPARE(rig.vfo(), QString("VFOA"));
+        CatShare share;
+        share.setRigProvider([&] { return &rig; });
+        QVERIFY(share.configure(true, 0, true, true));
+        server.simulatedPttEnabled = true;
+        server.simulatedPttDelayed = delayed;
+        QTcpSocket client;
+        client.connectToHost("127.0.0.1", share.findChild<QTcpServer*>()->serverPort());
+        QVERIFY(client.waitForConnected(1000));
+        QElapsedTimer timer; timer.start();
+        client.write("T 1\n");
+        QCOMPARE(repliesFrom(client, 1, 1500), QByteArray("RPRT 0\n"));
+        const qint64 elapsed = timer.elapsed();
+        if (delayed) QVERIFY2(elapsed >= 400, qPrintable(QString::number(elapsed)));
+        else QVERIFY2(elapsed < 300, qPrintable(QString::number(elapsed)));
+        qInfo("PTT acknowledgement: %lld ms", static_cast<long long>(elapsed));
+        client.write("T 0\n");
+        QCOMPARE(repliesFrom(client, 1, 1000), QByteArray("RPRT 0\n"));
+    }
+    void jtdxHamlibNetPttStaysOn()
+    {
+        QFETCH(int, readbackCase);
+        QFETCH(QString, tool);
+        if (!QFileInfo::exists(tool)) QSKIP("Selected rigctl is not installed");
+        FakeRigctld server;
+        RigControl rig;
+        QSignalSpy failures(&rig, &RigControl::failed);
+        rig.connectTo("127.0.0.1", server.serverPort());
+        QTRY_COMPARE(rig.vfo(), QString("VFOA"));
+        CatShare share;
+        share.setRigProvider([&] { return &rig; });
+        QVERIFY(share.configure(true, 0, true, true));
+        server.simulatedPttEnabled = true;
+        server.received.clear();
+        if (readbackCase == 1) server.simulatedPttDelayed = true;
+        if (readbackCase == 2) server.holdNext = "+t";
+        QProcess client;
+        client.setProgram(tool);
+        client.setArguments({"-m", "2", "-r", QString("127.0.0.1:%1").arg(share.findChild<QTcpServer*>()->serverPort())});
+        client.start();
+        QVERIFY(client.waitForStarted(3000));
+        // Fake It: the digital client retunes before asserting PTT.
+        client.write("F 14075000\nT 1\n");
+        QTRY_VERIFY_WITH_TIMEOUT(server.received.contains("+T 1"), 5000);
+        if (readbackCase == 2) {
+            QTRY_VERIFY_WITH_TIMEOUT(server.received.contains("+T 0"), 1500);
+            QVERIFY(!failures.isEmpty());
+        } else {
+            QCOMPARE(server.frequency, 14075000LL);
+            QTest::qWait(200); // WSJT-X TX delay
+            client.write("t\n");
+            QTest::qWait(2000);
+            QVERIFY2(client.state() == QProcess::Running, client.readAllStandardError().constData());
+            QVERIFY(!server.received.contains("+T 0"));
+            QVERIFY(failures.isEmpty());
+            server.pttReply = "get_ptt:\nPTT: 0\nRPRT 0\n";
+            client.write("T 0\n");
+            QTRY_VERIFY_WITH_TIMEOUT(server.received.contains("+T 0"), 3000);
+        }
+        client.write("q\n");
+        QTRY_COMPARE_WITH_TIMEOUT(client.state(), QProcess::NotRunning, 3000);
+    }
     void sharedPttReply_data()
     {
         QTest::addColumn<QString>("onReply");
@@ -272,7 +373,7 @@ private slots:
         QVERIFY(server.heldSocket);
         QCOMPARE(client.bytesAvailable(), 0);
         server.heldSocket->write(server.heldReply);
-        QByteArray result = repliesFrom(client, 2, 600);
+        QByteArray result = repliesFrom(client, 2, 1200);
         QCOMPARE(result, success ? QByteArray("RPRT 0\n14074000\n") : QByteArray("RPRT -9\n14074000\n"));
         QCOMPARE(server.received.mid(0, 2), QStringList({"+f", "+T 1"}));
         // OFF also has its own readback. Only the third command can
@@ -360,9 +461,9 @@ private slots:
         client.connectToHost("127.0.0.1", share.findChild<QTcpServer*>()->serverPort());
         QVERIFY(client.waitForConnected(1000));
         server.received.clear();
-        server.replyDelayMs = 430;
+        server.replyDelayMs = 1050;
         client.write("+\\set_ptt 1\n");
-        QCOMPARE(repliesFrom(client, 1, 400), QByteArray("RPRT -9\n"));
+        QCOMPARE(repliesFrom(client, 1, 1000), QByteArray("RPRT -9\n"));
         QTest::qWait(220);
         QVERIFY(!server.received.contains("+T 1"));
         server.replyDelayMs = 0;

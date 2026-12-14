@@ -21,7 +21,7 @@ constexpr int kRetryMs = 5000;
 // Decodium, se il CAT passa da li') ci mette un momento a confermarlo.
 constexpr int kSplitCheckMs = 3000;
 constexpr int kStopFallbackMs = 500;
-constexpr int kSharedPttMs = 300;
+constexpr int kSharedPttMs = 900;
 constexpr int kMinPttBudgetMs = 100;
 constexpr int kPttSettleMs = 25;
 constexpr int kPttOffAckMs = 220;
@@ -484,6 +484,7 @@ void RigControl::finishSharedPtt(bool accepted, bool release)
     const bool keyed = std::exchange(m_sharedPttSent, false);
     accepted = accepted && connected() && !m_sharedPttDeadline.hasExpired();
     if (!accepted && keyed && release) {
+        emit failed(tr("Shared CAT: TX could not be confirmed; releasing PTT. Check the radio connection and PTT readback."));
         // The key-up might have reached the radio even when its reply is lost.
         if (connected())
             setPtt(false);

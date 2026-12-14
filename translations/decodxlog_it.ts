@@ -15779,6 +15779,10 @@ Referenze aggiuntive: %7</translation></message>
 <context>
     <name>decolog::core::RigControl</name>
     <message>
+        <source>Shared CAT: TX could not be confirmed; releasing PTT. Check the radio connection and PTT readback.</source>
+        <translation>CAT condiviso: impossibile confermare la trasmissione; rilascio il PTT. Controlla il collegamento radio e la lettura dello stato PTT.</translation>
+    </message>
+    <message>
         <source>Radio connected (rigctld %1:%2)</source>
         <translation>Radio collegata (rigctld %1:%2)</translation>
     </message>
