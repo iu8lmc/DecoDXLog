@@ -17,6 +17,7 @@ GlassPanel {
     readonly property alias incomingBalloonItem: incomingCard
     readonly property alias incomingBalloonWindow: incomingWindow
     readonly property alias incomingBalloonPosition: incomingPosition
+    Settings { id: queueSettings; category: "newQsoQueue"; property bool shown: true }
     Settings {
         id: incomingPosition
         category: "incomingBalloon"
@@ -397,6 +398,8 @@ GlassPanel {
     SpotDialog { id: spotDialog }
     NewQsoFieldsDialog {
         id: fieldsDialog
+        queueVisible: queueSettings.shown
+        onQueueVisibilitySaved: function(shown) { queueSettings.shown = shown }
         transientParent: root.Window.window
     }
 
@@ -758,7 +761,8 @@ GlassPanel {
                         EntryTextField { id: forcedItuZone; objectName: "forcedItuZone"; Layout.fillWidth: true; placeholderText: "1–90"; inputMethodHints: Qt.ImhDigitsOnly } }
                 }
                 RowLayout {
-                    Layout.fillWidth: true; spacing: 6
+                    objectName: "localQueueEntry"
+                    Layout.fillWidth: true; spacing: 6; visible: queueSettings.shown
                     EntryTextField { id: queueInput; trackManualEntry: false; Layout.fillWidth: true; uppercase: true; placeholderText: qsTr("Call for local queue (not saved)")
                         onAccepted: { queueError.text=decolog.net.queueCall(text); if (!queueError.text) text="" } }
                     GlassButton { text: qsTr("Queue"); enabled: queueInput.text.trim().length>0
@@ -766,13 +770,13 @@ GlassPanel {
                 }
                 RowLayout {
                     Layout.fillWidth: true; spacing: 6
-                    visible: decolog.net.queuedCalls.length>0
+                    visible: queueSettings.shown && decolog.net.queuedCalls.length>0
                     StyledComboBox { id: queueChoice; Layout.fillWidth: true; model: decolog.net.queuedCalls }
                     GlassButton { text: qsTr("Remove"); enabled: queueChoice.currentIndex>=0; onClicked: decolog.net.removeQueuedCall(queueChoice.currentIndex) }
                 }
                 RowLayout {
                     Layout.fillWidth: true; spacing: 6
-                    visible: decolog.net.queuedCalls.length>0
+                    visible: queueSettings.shown && decolog.net.queuedCalls.length>0
                     GlassButton { text: "↑"; Accessible.name: qsTr("Move queued call up"); enabled: queueChoice.currentIndex>0
                         onClicked: { const i=queueChoice.currentIndex; if (decolog.net.moveQueuedCall(i,-1)) queueChoice.currentIndex=i-1 } }
                     GlassButton { text: "↓"; Accessible.name: qsTr("Move queued call down"); enabled: queueChoice.currentIndex>=0 && queueChoice.currentIndex<decolog.net.queuedCalls.length-1
@@ -780,7 +784,7 @@ GlassPanel {
                     Item { Layout.fillWidth: true }
                     GlassButton { text: qsTr("Load next"); onClicked: root.loadNextQueuedCall() }
                 }
-                Text { id: queueError; Layout.fillWidth: true; visible: text.length>0; color: Theme.warningColor; wrapMode: Text.WordWrap; font.pixelSize: 11 }
+                Text { id: queueError; Layout.fillWidth: true; visible: queueSettings.shown && text.length>0; color: Theme.warningColor; wrapMode: Text.WordWrap; font.pixelSize: 11 }
                 RowLayout {
                     Layout.fillWidth: true
                     spacing: 8

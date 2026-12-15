@@ -245,6 +245,7 @@ private:
     QDate sinceFor(const QString& service) const;
     QString m_tqslLocation;
     QString m_busyService;
+    quint64 m_uploadGeneration{0};
     QList<qint64> m_batch;          // i QSO dell'invio in corso
     QSet<qint64> m_uploadChanges;
     bool m_clubLogRestJournalThisRun{false};

@@ -1361,6 +1361,7 @@ void QslController::startNextAutomaticUpload()
 
 void QslController::startNext()
 {
+    ++m_uploadGeneration;
     decolog::StartupSpan trace("QSL start upload");
     m_accepted = m_duplicates = m_rejected = m_removed = 0;
     m_batchMode = isBatchService(m_busyService);
@@ -1814,17 +1815,26 @@ void QslController::uploadNextWeb()
             m_credential = credential;
             m_account = m_ctx.credentials ? m_ctx.credentials->account(credential) : QString();
             m_secret.clear();
-            readSecret(credential, [this](const QString& secret, const QString& error) {
-                if (m_batch.isEmpty())
+            const quint64 generation = m_uploadGeneration;
+            readSecret(credential, [this, generation, currentId](const QString& secret, const QString& error) {
+                if (generation != m_uploadGeneration || m_batch.isEmpty() || m_batch.first() != currentId)
                     return;
                 if (secret.isEmpty()) {
                     // Questo QSO resta da mandare, con il motivo; si va avanti.
                     QslUploadResult failed;
                     failed.message = tr("%1: no credentials (%2)").arg(m_busyService, error);
-                    markSent(m_batch.first(), m_busyService, failed);
+                    failed.rejected = 1;
+                    if (!markSent(m_batch.first(), m_busyService, failed)) {
+                        failed.message = tr("%1: could not save the upload status locally. Check the remote log before retrying.").arg(m_busyService);
+                        finishBatch(failed);
+                        return;
+                    }
                     m_batch.removeFirst();
                     m_credential.clear();
-                    uploadNextWeb();
+                    QTimer::singleShot(0, this, [this, generation] {
+                        if (generation == m_uploadGeneration && !m_busyService.isEmpty())
+                            uploadNextWeb();
+                    });
                     return;
                 }
                 m_secret = secret;
@@ -2127,6 +2137,7 @@ bool QslController::saveBatchStates(const QString& service, const QslUploadResul
 
 void QslController::finishBatch(const QslUploadResult& result)
 {
+    ++m_uploadGeneration;
     m_wavelogSecretBound=false;
     countsDirty();
     const QString service = m_busyService;
@@ -2312,6 +2323,7 @@ void QslController::cancel()
     // Do not clear a checkpoint: a submitted network request may have reached
     // Club Log even if the user cancels the local operation.
     m_clubLogRestJournalThisRun = false;
+    ++m_uploadGeneration;
     m_clubLogRestStage.clear();
     m_clubLogRestCall.clear();
     m_tqsl.cancel();

@@ -39,6 +39,80 @@ class QslControllerTest : public QObject {
     Q_OBJECT
     QTemporaryDir m_dir;
 private slots:
+    void missingCredentialsLargeQueueRemainsResponsive_data()
+    {
+        QTest::addColumn<QString>("service");
+        QTest::newRow("eqsl") << QStringLiteral("eqsl");
+        QTest::newRow("qrz") << QStringLiteral("qrz");
+    }
+    void missingCredentialsLargeQueueRemainsResponsive()
+    {
+        QFETCH(QString, service);
+        LogDatabase db; QVERIFY(db.open(":memory:"));
+        CredentialStore credentials("test-only");
+        QSettings().remove("credentials/eqsl");
+        QSettings().remove("credentials/qrzlogbook");
+        QList<qint64> ids;
+        for (int i = 0; i < 1200; ++i) {
+            const auto result = db.insertQso({{"CALL", QString("K%1ABC").arg(i)}, {"QSO_DATE", "20261215"},
+                                             {"TIME_ON", "1200"}, {"BAND", "20m"}, {"MODE", "FT8"}}, "test");
+            QVERIFY(result.id > 0); ids.append(result.id);
+        }
+        QslController::Context ctx; ctx.db = &db; ctx.credentials = &credentials;
+        QslController controller(ctx);
+        controller.m_busyService = service;
+        controller.m_batch = ids;
+        int ticks = 0;
+        QTimer heartbeat; heartbeat.setInterval(0);
+        connect(&heartbeat, &QTimer::timeout, this, [&] { ++ticks; }); heartbeat.start();
+        controller.startNext();
+        QVERIFY(controller.busy());
+        QTRY_VERIFY_WITH_TIMEOUT(!controller.busy(), 30000);
+        QVERIFY(ticks > 5);
+        QCOMPARE(db.uploadPendingCount(service), ids.size());
+        QVERIFY(controller.m_lastResult.value(service).contains("1200"));
+    }
+    void missingProfileCredentialsUseGeneralAccount()
+    {
+        CredentialStore credentials("test-only");
+        QSettings().remove("credentials/eqsl@17");
+        QSettings().setValue("credentials/eqsl/stored", true);
+        QSettings().setValue("credentials/eqsl/account", "K1TEST");
+        QCOMPARE(credentials.serviceFor("eqsl", 17), QString("eqsl"));
+        QSettings().remove("credentials/eqsl");
+    }
+    void cancelledMissingCredentialsDoesNotResumeOldBatch()
+    {
+        LogDatabase db; QVERIFY(db.open(":memory:"));
+        const auto first = db.insertQso({{"CALL","K1AAA"},{"QSO_DATE","20261215"},{"TIME_ON","1200"},{"BAND","20m"},{"MODE","FT8"}},"test");
+        const auto second = db.insertQso({{"CALL","K1BBB"},{"QSO_DATE","20261215"},{"TIME_ON","1201"},{"BAND","20m"},{"MODE","FT8"}},"test");
+        QVERIFY(first.id > 0 && second.id > 0);
+        QslController::Context ctx; ctx.db = &db;
+        QslController controller(ctx);
+        controller.m_busyService = "eqsl"; controller.m_batch = {first.id, second.id};
+        controller.startNext(); QVERIFY(controller.busy());
+        controller.cancel(); QTest::qWait(50);
+        QVERIFY(!controller.busy()); QCOMPARE(db.uploadPendingCount("eqsl"), 2);
+        QCOMPARE(db.qslStatus(second.id).size(), 0);
+    }
+    void loggedQsoWithMissingCredentialsKeepsContact()
+    {
+        LogDatabase db; QVERIFY(db.open(":memory:"));
+        QSettings().remove("credentials/eqsl");
+        CredentialStore credentials("test-only");
+        QslController::Context ctx; ctx.db = &db; ctx.credentials = &credentials;
+        QslController controller(ctx);
+        controller.setAutoUpload("eqsl", true);
+        controller.m_autoDelay.setInterval(1);
+        const auto qso = db.insertQso({{"CALL","K1AAA"},{"QSO_DATE","20261215"},{"TIME_ON","1200"},{"BAND","20m"},{"MODE","FT8"}},"test");
+        QVERIFY(qso.id > 0);
+        controller.qsoLogged(qso.id);
+        QTRY_VERIFY_WITH_TIMEOUT(!controller.m_lastResult.value("eqsl").isEmpty(), 5000);
+        QVERIFY(db.record(qso.id));
+        QCOMPARE(db.uploadPendingCount("eqsl"), 1);
+        QVERIFY(db.qslStatus(qso.id).first().lastError.contains("credentials"));
+        controller.setAutoUpload("eqsl", false);
+    }
     void explicitRetryWorksWithFreshSettingsDirectory()
     {
         QTemporaryDir temp; QVERIFY(temp.isValid());

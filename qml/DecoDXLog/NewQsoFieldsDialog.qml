@@ -18,6 +18,8 @@ DialogFrame {
     minimumHeight: 480
 
     property var options: []
+    property bool queueVisible: true
+    signal queueVisibilitySaved(bool shown)
     property var originalCustomFields: []
     property var repairState: ({})
     property var recoveryRows: []
@@ -45,6 +47,7 @@ DialogFrame {
     function reload(useDefaults = false) {
         root.options = decolog.newQsoFieldOptions()
         enterToLogToggle.checked = !useDefaults && decolog.enterToLogQso
+        queueVisibilityToggle.checked = useDefaults ? true : root.queueVisible
         customModel.clear()
         if (!useDefaults) {
             for (const field of decolog.newQsoCustomFields)
@@ -77,8 +80,10 @@ DialogFrame {
         }
         const error = decolog.saveNewQsoPanelSettingsGuarded(visible, custom, enterToLogToggle.checked, originalCustomFields)
         settingsError.text = error
-        if (error.length === 0)
+        if (error.length === 0) {
+            root.queueVisibilitySaved(queueVisibilityToggle.checked)
             root.accept()
+        }
     }
 
     onOpened: { repairState = decolog.customFieldSettingsForRepair(); loadRecovery(0); originalCustomFields = decolog.newQsoCustomFields; reload() }
@@ -184,6 +189,12 @@ DialogFrame {
             objectName: "enterToLogToggle"
             Layout.fillWidth: true
             text: qsTr("Enter logs the QSO in manual entry fields")
+        }
+        ToggleSwitch {
+            id: queueVisibilityToggle
+            objectName: "localQueueVisibilityToggle"
+            Layout.fillWidth: true
+            text: qsTr("Show local callsign queue")
         }
 
         Text {
