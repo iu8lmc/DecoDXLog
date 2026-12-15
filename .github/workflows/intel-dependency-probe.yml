@@ -1,0 +1,23 @@
+name: Intel dependency probe
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: macos-15-intel
+    timeout-minutes: 15
+    steps:
+      - name: Check Python and pip without modifying system packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          brew install python@3.15 || true
+          brew link --overwrite python@3.15
+          python="$(brew --prefix python@3.15)/bin/python3.15"
+          "$python" -m pip --version
+          "$python" -m venv "$RUNNER_TEMP/decodxlog-python-probe"
+          "$RUNNER_TEMP/decodxlog-python-probe/bin/python" -m pip --version
+      - name: Probe gobject-introspection
+        timeout-minutes: 10
+        run: brew reinstall gobject-introspection || brew install gobject-introspection
