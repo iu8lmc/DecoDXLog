@@ -47,6 +47,13 @@ jobs:
           # Intel hosted images can have a broken gobject-introspection keg;
           # repair it before Homebrew resolves Qt/harfbuzz dependencies.
           if [[ "${{ matrix.arch }}" == "x86_64" ]]; then
+            # The hosted image may already contain a framework Python with
+            # conflicting links. Link Homebrew's Python before building its
+            # dependants, then check that pip is actually runnable.
+            brew install python@3.15 || true
+            brew link --overwrite python@3.15
+            "$(brew --prefix python@3.15)/bin/python3.15" -m ensurepip --upgrade
+            "$(brew --prefix python@3.15)/bin/python3.15" -m pip --version
             brew reinstall gobject-introspection || brew install gobject-introspection
           fi
           brew install cmake ninja qt qtkeychain openssl@3 brotli webp
