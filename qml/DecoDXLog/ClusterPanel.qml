@@ -33,7 +33,7 @@ GlassPanel {
     readonly property var cluster: decolog.cluster
     readonly property var model: cluster.spots
     readonly property var recommendations: { model.count; return cluster.assistantRecommendations() }
-    readonly property var quickBands: ["160m", "80m", "40m", "30m", "20m", "17m", "15m", "12m", "10m", "6m"]
+    readonly property var quickBands: ["160m", "80m", "60m", "40m", "30m", "20m", "17m", "15m", "12m", "10m", "6m"]
     readonly property var quickModes: ["FT2", "FT8", "FT4", "CW", "SSB"]
     readonly property string lotwHint: qsTr("LoTW user (uploaded within the last 365 days according to the loaded ARRL list). This is not a QSO confirmation.")
 
@@ -704,7 +704,7 @@ GlassPanel {
                 Item { width: 6; height: 22 }
                 Repeater {
                     model: root.cluster.followDecodiumBand ? [] : root.quickBands
-                    Chip { required property string modelData; label: modelData; on: root.has("bands", modelData); onToggled: root.toggle("bands", modelData) }
+                    Chip { required property string modelData; objectName: "quickBand_" + modelData; label: modelData; on: root.has("bands", modelData); onToggled: root.toggle("bands", modelData) }
                 }
                 Item { width: 6; height: 22 }
                 Repeater {

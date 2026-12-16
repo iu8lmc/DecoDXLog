@@ -3,6 +3,7 @@
 #include "core/RigLink.h"
 
 #include <QPointer>
+#include <QNetworkInterface>
 #include <QSignalSpy>
 #include <QTcpServer>
 #include <QTcpSocket>
@@ -64,6 +65,33 @@ class TestCatShare : public QObject {
     Q_OBJECT
 
 private slots:
+    void lanExposureAB()
+    {
+        QHostAddress address;
+        for (const auto& candidate : QNetworkInterface::allAddresses()) {
+            const quint32 ip = candidate.toIPv4Address();
+            if ((ip >> 24) == 10 || (ip >> 20) == 0xAC1 || (ip >> 16) == 0xC0A8) { address = candidate; break; }
+        }
+        if (address.isNull()) QSKIP("No private IPv4 interface available");
+        FakeRig rig; CatShare share; share.setRigProvider([&] { return &rig; });
+        QVERIFY(share.configure(true, 0, true, true));
+        const auto server = share.findChild<QTcpServer*>();
+        QTcpSocket local; local.connectToHost(QHostAddress::LocalHost, server->serverPort());
+        QVERIFY(local.waitForConnected(1000));
+        QTcpSocket remoteBefore; remoteBefore.connectToHost(address, server->serverPort());
+        QVERIFY(!remoteBefore.waitForConnected(1000));
+        QVERIFY(share.configure(true, 0, true, true, true));
+        QCoreApplication::sendPostedEvents(nullptr, QEvent::DeferredDelete);
+        QTcpSocket remoteAfter; remoteAfter.connectToHost(address, share.findChild<QTcpServer*>()->serverPort());
+        QVERIFY(remoteAfter.waitForConnected(1000));
+        remoteAfter.write("f\n");
+        QByteArray response; QTRY_VERIFY((response += remoteAfter.readAll()).contains('\n'));
+        QCOMPARE(response, QByteArray("14074000\n"));
+        QVERIFY(share.configure(true, 0, true, true, false));
+        QCoreApplication::sendPostedEvents(nullptr, QEvent::DeferredDelete);
+        QTcpSocket remoteDisabled; remoteDisabled.connectToHost(address, share.findChild<QTcpServer*>()->serverPort());
+        QVERIFY(!remoteDisabled.waitForConnected(1000));
+    }
     void protocol()
     {
         FakeRig rig;

@@ -41,6 +41,13 @@ public:
 };
 
 namespace {
+QQuickItem* visualChild(QQuickItem* root, const QString& name)
+{
+    if (root->objectName() == name) return root;
+    for (auto* child : root->childItems())
+        if (auto* found = visualChild(child, name)) return found;
+    return nullptr;
+}
 EnrichedSpot spot(const QString& call, int status)
 {
     EnrichedSpot result;
@@ -251,6 +258,25 @@ private slots:
         view.show();
         QVERIFY(QTest::qWaitForWindowExposed(&view));
         QQuickItem* panel = view.rootObject();
+        if (!compact && !contest && !hideEntity) {
+            cluster.setFollowDecodiumBand(false);
+            QTest::qWait(50);
+            auto* sixty = visualChild(panel, QStringLiteral("quickBand_60m"));
+            QVERIFY(sixty);
+            auto sixtySpot = spot("K160M", StatusNewDxcc);
+            sixtySpot.spot.band = "60m"; sixtySpot.spot.freqKhz = 5357.0;
+            model->add(sixtySpot, nullptr);
+            const int allBands = model->count();
+            QVERIFY(QMetaObject::invokeMethod(sixty, "toggled"));
+            QTRY_COMPARE(model->count(), 1);
+            QCOMPARE(model->get(0).value("band").toString(), QString("60m"));
+            QVERIFY(QMetaObject::invokeMethod(sixty, "toggled"));
+            QTRY_COMPARE(model->count(), allBands);
+            model->clear();
+            model->add(spot("K1BAD", StatusNewDxcc), nullptr);
+            model->add(spot("K1UNKNOWN", StatusNewDxcc), nullptr);
+            model->add(spot("4O4A", StatusLotwUser | StatusWorkedBand | StatusUnconfirmed), nullptr);
+        }
         if (contest) QTRY_COMPARE(unknownContestBadges(panel), 1);
         QTRY_COMPARE(outsideBandBadges(panel), contest ? 1 : 0);
         QTRY_COMPARE(outsideContestBadges(panel), contest ? 1 : 0);

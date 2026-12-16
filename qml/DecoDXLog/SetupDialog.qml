@@ -3185,6 +3185,16 @@ DialogFrame {
                                                                   shareControl.checked, checked)
                         }
                     }
+                    ToggleSwitch {
+                        text: qsTr("Allow connections from the local network")
+                        checked: decolog.rig.shareLan
+                        onToggled: decolog.rig.setShareLan(checked)
+                    }
+                    Text {
+                        Layout.fillWidth: true; wrapMode: Text.Wrap; color: Theme.warningColor
+                        visible: decolog.rig.shareLan
+                        text: qsTr("Local network clients can connect without a password. Control and transmit permissions apply to all connected clients. Protect this port with your firewall and never forward it to the Internet.")
+                    }
                     Text {
                         Layout.fillWidth: true
                         wrapMode: Text.Wrap
@@ -3192,7 +3202,7 @@ DialogFrame {
                         color: decolog.rig.shareListening ? Theme.accentColor
                              : decolog.rig.shareEnabled ? Theme.errorColor : Theme.textSecondary
                         text: decolog.rig.shareListening
-                              ? qsTr("Listening on 127.0.0.1:%1 · connected programs: %2 · in the other programs choose \"Hamlib NET rigctl\" with 127.0.0.1:%1")
+                              ? (decolog.rig.shareLan ? qsTr("Listening on the local network, port %1 · connected programs: %2") : qsTr("Listening on 127.0.0.1:%1 · connected programs: %2 · in the other programs choose \"Hamlib NET rigctl\" with 127.0.0.1:%1"))
                                     .arg(decolog.rig.sharePort).arg(decolog.rig.shareClients)
                               : decolog.rig.shareEnabled
                                 ? qsTr("Sharing not started: %1").arg(decolog.rig.shareError)

@@ -41,11 +41,12 @@ public:
     void setRigProvider(std::function<RigLink*()> provider) { m_rig = std::move(provider); }
 
     // Apre o chiude la porta. false se l'ascolto era chiesto ma non e' riuscito.
-    bool configure(bool enabled, int port, bool allowControl, bool allowPtt);
+    bool configure(bool enabled, int port, bool allowControl, bool allowPtt, bool allowLan = false);
 
     bool enabled() const { return m_enabled; }
     bool allowControl() const { return m_allowControl; }
     bool allowPtt() const { return m_allowPtt; }
+    bool allowLan() const { return m_allowLan; }
     int port() const { return m_port; }
     bool listening() const;
     int clientCount() const { return static_cast<int>(m_buffers.size()); }
@@ -75,6 +76,7 @@ private:
     bool m_enabled{false};
     bool m_allowControl{false};
     bool m_allowPtt{false};
+    bool m_allowLan{false};
     struct RequestedDial {
         qint64 hz;
         QDeadlineTimer deadline;

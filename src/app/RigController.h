@@ -129,6 +129,7 @@ class RigController : public QObject {
     Q_PROPERTY(int sharePort READ sharePort NOTIFY shareChanged)
     Q_PROPERTY(bool shareControl READ shareControl NOTIFY shareChanged)
     Q_PROPERTY(bool sharePtt READ sharePtt NOTIFY shareChanged)
+    Q_PROPERTY(bool shareLan READ shareLan NOTIFY shareChanged)
     Q_PROPERTY(bool shareListening READ shareListening NOTIFY shareChanged)
     Q_PROPERTY(int shareClients READ shareClients NOTIFY shareChanged)
     Q_PROPERTY(QString shareError READ shareError NOTIFY shareChanged)
@@ -338,6 +339,8 @@ public:
     int sharePort() const { return m_share.port(); }
     bool shareControl() const { return m_share.allowControl(); }
     bool sharePtt() const { return m_share.allowPtt(); }
+    bool shareLan() const { return m_share.allowLan(); }
+    Q_INVOKABLE void setShareLan(bool enabled);
     bool shareListening() const { return m_share.listening(); }
     int shareClients() const { return m_share.clientCount(); }
     QString shareError() const { return m_share.lastError(); }

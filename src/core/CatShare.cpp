@@ -51,9 +51,10 @@ bool CatShare::listening() const
     return m_server && m_server->isListening();
 }
 
-bool CatShare::configure(bool enabled, int port, bool allowControl, bool allowPtt)
+bool CatShare::configure(bool enabled, int port, bool allowControl, bool allowPtt, bool allowLan)
 {
-    const bool restart = enabled != m_enabled || port != m_port || (enabled && !listening());
+    const bool restart = enabled != m_enabled || port != m_port || allowLan != m_allowLan || (enabled && !listening());
+    m_allowLan = allowLan;
     m_allowControl = allowControl;
     // La trasmissione ha un interruttore suo: senza il controllo non c'e' comunque.
     m_allowPtt = allowPtt && allowControl;
@@ -80,7 +81,7 @@ bool CatShare::configure(bool enabled, int port, bool allowControl, bool allowPt
             connect(m_server, &QTcpServer::newConnection, this, &CatShare::onNewConnection);
             // Solo questo computer, come in Decodium: la rete locale vorrebbe una
             // lista di indirizzi ammessi, Internet autenticazione e cifratura.
-            if (!m_server->listen(QHostAddress::LocalHost, static_cast<quint16>(m_port))) {
+            if (!m_server->listen(m_allowLan ? QHostAddress::AnyIPv4 : QHostAddress::LocalHost, static_cast<quint16>(m_port))) {
                 m_lastError = m_server->errorString();
                 m_server->deleteLater();
                 m_server = nullptr;
@@ -99,6 +100,10 @@ void CatShare::onNewConnection()
         QTcpSocket* s = m_server->nextPendingConnection();
         if (!s)
             break;
+        const quint32 ip = s->peerAddress().toIPv4Address();
+        const bool local = (ip >> 24) == 127 || (ip >> 24) == 10 || (ip >> 20) == 0xAC1
+                           || (ip >> 16) == 0xC0A8 || (ip >> 16) == 0xA9FE;
+        if (!local) { s->disconnectFromHost(); s->deleteLater(); continue; }
         m_buffers.insert(s, QByteArray());
         connect(s, &QTcpSocket::readyRead, this, [this, s] { onReadyRead(s); });
         connect(s, &QTcpSocket::disconnected, this, [this, s] {

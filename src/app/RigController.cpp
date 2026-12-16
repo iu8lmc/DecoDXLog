@@ -88,8 +88,9 @@ RigController::RigController(Context context, QObject* parent)
         const int port = s.value(QStringLiteral("rig/share/port"), 4533).toInt();
         const bool control = s.value(QStringLiteral("rig/share/control"), false).toBool();
         const bool ptt = s.value(QStringLiteral("rig/share/ptt"), false).toBool();
-        QTimer::singleShot(0, this, [this, on, port, control, ptt] {
-            if (!m_share.configure(on, port, control, ptt) && m_ctx.activity)
+        const bool lan = s.value(QStringLiteral("rig/share/lan"), false).toBool();
+        QTimer::singleShot(0, this, [this, on, port, control, ptt, lan] {
+            if (!m_share.configure(on, port, control, ptt, lan) && m_ctx.activity)
                 m_ctx.activity(QStringLiteral("CAT"), tr("Shared CAT not started on port %1: %2").arg(port).arg(m_share.lastError()),
                                QStringLiteral("warning"));
         });
@@ -858,7 +859,7 @@ void RigController::configureShare(bool enabled, int port, bool allowControl, bo
     s.setValue(QStringLiteral("rig/share/control"), allowControl);
     s.setValue(QStringLiteral("rig/share/ptt"), allowPtt && allowControl);
     const bool hadSharedPtt = m_share.enabled() && m_share.allowPtt();
-    const bool ok = m_share.configure(enabled, clean, allowControl, allowPtt);
+    const bool ok = m_share.configure(enabled, clean, allowControl, allowPtt, m_share.allowLan());
     if (ok && !hadSharedPtt && enabled && m_share.allowPtt() && m_rigctld
         && !core::sharedPttArguments(m_rigModel, m_pttType, m_serialCapabilities).isEmpty())
         scheduleSerialRestart();
@@ -866,12 +867,19 @@ void RigController::configureShare(bool enabled, int port, bool allowControl, bo
         if (!enabled)
             m_ctx.activity(QStringLiteral("CAT"), tr("Shared CAT off"), QStringLiteral("info"));
         else if (ok)
-            m_ctx.activity(QStringLiteral("CAT"), tr("Shared CAT on 127.0.0.1:%1: other programs connect as \"Hamlib NET rigctl\"")
-                                                      .arg(clean), QStringLiteral("success"));
+            m_ctx.activity(QStringLiteral("CAT"), m_share.allowLan()
+                               ? tr("Shared CAT available on local network port %1").arg(clean)
+                               : tr("Shared CAT on 127.0.0.1:%1: other programs connect as \"Hamlib NET rigctl\"").arg(clean), QStringLiteral("success"));
         else
             m_ctx.activity(QStringLiteral("CAT"), tr("Shared CAT not started on port %1: %2").arg(clean).arg(m_share.lastError()),
                            QStringLiteral("warning"));
     }
+}
+
+void RigController::setShareLan(bool enabled)
+{
+    QSettings().setValue(QStringLiteral("rig/share/lan"), enabled);
+    m_share.configure(m_share.enabled(), m_share.port(), m_share.allowControl(), m_share.allowPtt(), enabled);
 }
 
 void RigController::useSharedCat(const QString& host, int port)
