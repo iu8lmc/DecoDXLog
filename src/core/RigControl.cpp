@@ -24,6 +24,7 @@ constexpr int kStopFallbackMs = 500;
 constexpr int kSharedPttMs = 900;
 constexpr int kMinPttBudgetMs = 100;
 constexpr int kFtdx3000 = 1037;
+constexpr int kTs590s = 2031;
 
 struct ReleaseTiming {
     int retryMs;
@@ -34,8 +35,9 @@ ReleaseTiming releaseTiming(int model)
 {
     // Hamlib newcat_set_ptt sleeps 300 ms *after* TX0 on the FT-DX3000
     // outside CW. The full command and readback take about 430 ms. An
-    // external daemon can hide the model. Never delay sending the first OFF.
-    if (model == kFtdx3000 || model == 0)
+    // external daemon can hide the model. The TS-590S backend also needs
+    // time for serial PTT release and readback. Never delay the first OFF.
+    if (model == kFtdx3000 || model == kTs590s || model == 0)
         return {650, 900};
     return {220, 260};
 }
@@ -491,7 +493,7 @@ void RigControl::retrySharedPttOff(quint64 seq, int retries)
     emit failed(tr("PTT release was not acknowledged. Check the radio's TX state."));
 }
 
-bool RigControl::requestSharedPttOn(PttReply reply, qint64 expectedHz)
+bool RigControl::requestSharedPttOn(PttReply reply, qint64 expectedHz, int pttKind)
 {
     // A connected TCP socket does not mean rigctld has finished rig_open().
     // Never leave a key-up queued behind a stalled poll or retune. Ask for
@@ -504,6 +506,9 @@ bool RigControl::requestSharedPttOn(PttReply reply, qint64 expectedHz)
         return false;
     m_sharedPttReply = std::move(reply);
     m_sharedPttHz = expectedHz;
+    // Explicit MIC/DATA requests take precedence; the radio profile chooses
+    // the source only for the generic PTT command.
+    m_sharedPttKind = pttKind == 2 || pttKind == 3 ? pttKind : (m_dataPtt ? 3 : 1);
     m_sharedPttCanRead = m_pttReadbackAvailable;
     m_sharedReadRetries = 0;
     const quint64 id = ++m_sharedPttId;
@@ -603,9 +608,10 @@ void RigControl::handleSharedPttReply(const Pending& what, const QStringList& li
             m_meterSeq = 0;
             m_meterReady = {};
         }
-        send(what.kind, QStringLiteral("T %1").arg(m_dataPtt ? 3 : 1), 0, what.text);
+        send(what.kind, QStringLiteral("T %1").arg(m_sharedPttKind), 0, what.text);
         m_sharedPttOnSeq = m_seq;
-    } else if (what.command == QLatin1String("T 1") || what.command == QLatin1String("T 3")) {
+    } else if (what.command == QLatin1String("T 1") || what.command == QLatin1String("T 2")
+               || what.command == QLatin1String("T 3")) {
         const bool confirmed = ok && lines.size() == 2 && lines.first() == QStringLiteral("set_ptt: %1").arg(what.command.mid(2));
         if (!confirmed || !m_sharedPttCanRead) {
             finishSharedPtt(confirmed);

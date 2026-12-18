@@ -136,7 +136,7 @@ void CatShare::releaseSharedPtt()
     m_pttPending = false;
 }
 
-void CatShare::requestPttOn(QTcpSocket* s, RigLink* rig)
+void CatShare::requestPttOn(QTcpSocket* s, RigLink* rig, int pttKind)
 {
     // Never let a duplicate ON take ownership of an earlier successful
     // transaction. Its eventual disconnect must still release that PTT.
@@ -172,7 +172,7 @@ void CatShare::requestPttOn(QTcpSocket* s, RigLink* rig)
     };
     const auto dial = m_dials.constFind(s);
     const qint64 hz = dial != m_dials.cend() && !dial->deadline.hasExpired() ? dial->hz : 0;
-    if (!rig->requestSharedPttOn(finish, hz))
+    if (!rig->requestSharedPttOn(finish, hz, pttKind))
         finish(false);
 }
 
@@ -275,7 +275,7 @@ void CatShare::onReadyRead(QTcpSocket* s)
             if (refuseWrite(command, true) || (value && hasRelease) || !rig || !rig->connected())
                 s->write(kRefused);
             else if (value)
-                requestPttOn(s, rig);
+                requestPttOn(s, rig, value);
             else
                 requestPttOff(s, rig);
             continue;
@@ -348,7 +348,7 @@ void CatShare::onReadyRead(QTcpSocket* s)
     }
 }
 
-QString CatShare::dumpState()
+QString CatShare::dumpState() const
 {
     // Tale e quale Decodium 4: il modello 1 (dummy), non quello vero, cosi' il
     // client non si aspetta capacita' che questo canale non ha.
@@ -374,10 +374,12 @@ QString CatShare::dumpState()
         // that this rigctld endpoint implements it.
         "0x40000000\n0x40000000\n0x8130004000\n0x4000\n0x0\n0x0\n"
         "vfo_ops=0x0\n"
-        "ptt_type=0x1\n"
+        "ptt_type=%1\n"
         "targetable_vfo=0x0\n"
         "done\n";
-    return QString::fromLatin1(kState);
+    const auto* rig = m_rig ? m_rig() : nullptr;
+    return QString::fromLatin1(kState).arg(rig && rig->sharedPttMicDataSupported()
+                                              ? QStringLiteral("0x5") : QStringLiteral("0x1"));
 }
 
 bool CatShare::refuseWrite(const QString& command, bool pttCommand)
@@ -499,8 +501,12 @@ QString CatShare::handleLine(const QString& line)
     if (cmd == QLatin1String("T") || cmd == QLatin1String("\\set_ptt")) {
         if (refuseWrite(cmd, true) || parts.size() < 2 || !up)
             return QString::fromLatin1(kRefused);
-        if (parts.last().toInt() != 0)
-            return QString::fromLatin1(rig->requestSharedPttOn({}) ? kOk : kRefused);
+        bool valid = false;
+        const int value = parts.last().toInt(&valid);
+        if (!valid || value < 0 || value > 3)
+            return QString::fromLatin1(kRefused);
+        if (value != 0)
+            return QString::fromLatin1(rig->requestSharedPttOn({}, 0, value) ? kOk : kRefused);
         if (m_pttRig && m_pttRig != rig)
             releaseSharedPtt();
         m_pttClient.clear();

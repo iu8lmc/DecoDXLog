@@ -2834,7 +2834,7 @@ DialogFrame {
                     }
                     Note {
                         visible: decolog.rig.link === "serial" && decolog.rig.rigModel === 2031
-                        text: qsTr("TS-590S: CAT DATA SEND uses the radio's USB/ACC2 data input for every CAT transmission, independently of mode. Select the input in the radio's menu 63. For the front microphone, select The CAT itself (RIG).")
+                        text: qsTr("TS-590S: CAT DATA SEND selects the radio's USB/ACC2 data input for generic CAT PTT commands, independently of mode. Explicit microphone or data requests from a CAT client are respected. Select the input in the radio's menu 63. For generic front-microphone PTT, select The CAT itself (RIG).")
                     }
                     Note {
                         visible: decolog.rig.link === "serial"

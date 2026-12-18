@@ -59,11 +59,14 @@ public:
     }
 
     virtual void setPtt(bool on) = 0;
+    // True only when the connected backend is known to support distinct
+    // CAT microphone and data PTT requests.
+    virtual bool sharedPttMicDataSupported() const { return false; }
 
     // CatShare may only report success once an asynchronous backend has
     // confirmed PTT. A refused request never takes ownership of the callback.
     using PttReply = std::function<void(bool)>;
-    virtual bool requestSharedPttOn(PttReply reply, qint64 /*expectedHz*/ = 0)
+    virtual bool requestSharedPttOn(PttReply reply, qint64 /*expectedHz*/ = 0, int /*pttKind*/ = 1)
     {
         setPtt(true);
         if (reply)

@@ -54,7 +54,7 @@ public:
 
     // Una riga del protocollo e la risposta; vuota (null) = chiudere. Per i test.
     QString handleLine(const QString& line);
-    static QString dumpState();
+    QString dumpState() const;
 
 signals:
     void stateChanged();
@@ -65,7 +65,7 @@ signals:
 private:
     void onNewConnection();
     void onReadyRead(QTcpSocket* s);
-    void requestPttOn(QTcpSocket* socket, RigLink* rig);
+    void requestPttOn(QTcpSocket* socket, RigLink* rig, int pttKind);
     void requestPttOff(QTcpSocket* socket, RigLink* rig);
     void releaseSharedPtt();
     bool refuseWrite(const QString& command, bool pttCommand);

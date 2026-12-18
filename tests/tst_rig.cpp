@@ -263,6 +263,97 @@ private slots:
         client.write("T 0\n"); QCOMPARE(repliesFrom(client, 1, 1500), QByteArray("RPRT 0\n"));
         QVERIFY(!server.simulatedPttState);
     }
+    void sharedPttAudioSourceAB_data()
+    {
+        QTest::addColumn<bool>("dataProfile");
+        QTest::addColumn<int>("requested");
+        QTest::addColumn<int>("forwarded");
+        QTest::newRow("default-generic") << false << 1 << 1;
+        QTest::newRow("data-generic") << true << 1 << 3;
+        QTest::newRow("default-mic") << false << 2 << 2;
+        QTest::newRow("data-mic") << true << 2 << 2;
+        QTest::newRow("default-data") << false << 3 << 3;
+        QTest::newRow("data-data") << true << 3 << 3;
+    }
+    void sharedPttAudioSourceAB()
+    {
+        QFETCH(bool, dataProfile);
+        QFETCH(int, requested);
+        QFETCH(int, forwarded);
+        FakeRigctld server; server.simulatedPttEnabled = true;
+        RigControl rig; rig.setRigModel(2031); rig.setDataPtt(dataProfile);
+        rig.connectTo("127.0.0.1", server.serverPort());
+        QTRY_COMPARE(rig.vfo(), QString("VFOA"));
+        CatShare share; share.setRigProvider([&] { return &rig; });
+        QVERIFY(share.configure(true, 0, true, true));
+        QTcpSocket client; client.connectToHost("127.0.0.1", share.findChild<QTcpServer*>()->serverPort());
+        QVERIFY(client.waitForConnected(1000));
+        server.received.clear();
+        client.write(QByteArray("T ") + QByteArray::number(requested) + '\n');
+        QCOMPARE(repliesFrom(client, 1, 1500), QByteArray("RPRT 0\n"));
+        QVERIFY(server.received.contains(QStringLiteral("+T %1").arg(forwarded)));
+        QVERIFY(server.simulatedPttState);
+        client.write("T 0\n");
+        QCOMPARE(repliesFrom(client, 1, 1500), QByteArray("RPRT 0\n"));
+        QVERIFY(!server.simulatedPttState);
+    }
+    void jtdxMicDataCapabilityAB_data()
+    {
+        QTest::addColumn<int>("model");
+        QTest::addColumn<bool>("dataProfile");
+        QTest::addColumn<QString>("expectedCapability");
+        QTest::addColumn<QString>("expectedCommand");
+        QTest::newRow("ts590-standard") << 2031 << false << "0x1" << "+T 1";
+        QTest::newRow("ts590-data") << 2031 << true << "0x5" << "+T 3";
+        QTest::newRow("other-model") << 3073 << false << "0x1" << "+T 1";
+    }
+    void sharedPttCapabilityChangesWithRadioProfile()
+    {
+        FakeRigctld server;
+        RigControl rig; rig.setRigModel(2031); rig.setDataPtt(true);
+        CatShare share; share.setRigProvider([&] { return &rig; });
+        QVERIFY(share.dumpState().contains("ptt_type=0x1\n")); // no backend yet
+        rig.connectTo("127.0.0.1", server.serverPort());
+        QTRY_COMPARE(rig.vfo(), QString("VFOA"));
+        QVERIFY(share.dumpState().contains("ptt_type=0x5\n"));
+        rig.setDataPtt(false);
+        QVERIFY(share.dumpState().contains("ptt_type=0x1\n"));
+        rig.setDataPtt(true);
+        rig.setRigModel(3073);
+        QVERIFY(share.dumpState().contains("ptt_type=0x1\n"));
+        rig.setRigModel(2031);
+        QVERIFY(share.dumpState().contains("ptt_type=0x5\n"));
+        rig.disconnectFromRig();
+        QVERIFY(share.dumpState().contains("ptt_type=0x1\n"));
+    }
+    void jtdxMicDataCapabilityAB()
+    {
+        QFETCH(int, model);
+        QFETCH(bool, dataProfile);
+        QFETCH(QString, expectedCapability);
+        QFETCH(QString, expectedCommand);
+        const QString tool = QStringLiteral("/Applications/jtdx.app/Contents/MacOS/rigctl-jtdx");
+        if (!QFileInfo::exists(tool)) QSKIP("JTDX rigctl is not installed");
+        FakeRigctld server; server.simulatedPttEnabled = true;
+        RigControl rig; rig.setRigModel(model); rig.setDataPtt(dataProfile);
+        rig.connectTo("127.0.0.1", server.serverPort());
+        QTRY_COMPARE(rig.vfo(), QString("VFOA"));
+        CatShare share; share.setRigProvider([&] { return &rig; });
+        QVERIFY(share.configure(true, 0, true, true));
+        QVERIFY(share.dumpState().contains(QStringLiteral("ptt_type=%1\n").arg(expectedCapability)));
+        QProcess client;
+        client.setProgram(tool);
+        client.setArguments({"-m", "2", "-r", QString("127.0.0.1:%1").arg(share.findChild<QTcpServer*>()->serverPort())});
+        client.start();
+        QVERIFY(client.waitForStarted(3000));
+        server.received.clear();
+        client.write("T 3\n");
+        QTRY_VERIFY_WITH_TIMEOUT(server.received.contains(expectedCommand), 5000);
+        client.write("T 0\nq\n");
+        QTRY_COMPARE_WITH_TIMEOUT(client.state(), QProcess::NotRunning, 5000);
+        QCOMPARE(client.exitCode(), 0);
+        QVERIFY(server.received.contains("+T 0"));
+    }
     void jtdxHamlibNetPttStaysOn_data()
     {
         QTest::addColumn<int>("readbackCase");
@@ -389,7 +480,7 @@ private slots:
         server.pttOnReply = onReply;
         server.pttReply = feedback;
         server.holdNext = "+f";
-        client.write("T 3\nf\n");
+        client.write("T 1\nf\n");
         QDeadlineTimer waitForRead(150);
         while (!server.heldSocket && !waitForRead.hasExpired())
             QTest::qWait(1);
@@ -424,12 +515,12 @@ private slots:
         server.received.clear();
         server.failFrequencyWrite = true;
         server.pttReply = "get_ptt:\nPTT: 1\nRPRT 0\n";
-        client.write("F 7072500\nT 3\n");
+        client.write("F 7072500\nT 1\n");
         QByteArray result = repliesFrom(client, 2, 400);
         QCOMPARE(result, QByteArray("RPRT 0\nRPRT -9\n"));
         QVERIFY(!server.received.contains("+T 1"));
         server.failFrequencyWrite = false;
-        client.write("F 7072500\nT 3\n");
+        client.write("F 7072500\nT 1\n");
         result = repliesFrom(client, 2, 400);
         QCOMPARE(result, QByteArray("RPRT 0\nRPRT 0\n"));
         QCOMPARE(server.received.count("+T 1"), 1);
@@ -561,6 +652,8 @@ private slots:
         QTest::addColumn<int>("model");
         QTest::addColumn<int>("delay");
         QTest::newRow("FT-DX3000") << 1037 << 430;
+        QTest::newRow("TS-590S") << 2031 << 430;
+        QTest::newRow("TS-590S no RX") << 2031 << -1;
         QTest::newRow("external rigctld") << 0 << 430;
         QTest::newRow("FT-DX3000 no RX") << 1037 << -1;
     }

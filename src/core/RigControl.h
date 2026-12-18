@@ -45,13 +45,14 @@ public:
     void setFrequency(qint64 hz) override;
     void setMode(const QString& mode) override;
     void setPtt(bool on) override;
-    bool requestSharedPttOn(PttReply reply, qint64 expectedHz = 0) override;
+    bool requestSharedPttOn(PttReply reply, qint64 expectedHz = 0, int pttKind = 1) override;
     void cancelSharedPttOn() override;
     void requestSharedPttOff(PttReply reply) override;
     bool requestSharedMeter(const QString& level, std::function<void()> ready) override;
     // Zero for an external rigctld whose physical model is unknown.
     void setRigModel(int model) { m_rigModel = model; }
     void setDataPtt(bool enabled) { m_dataPtt = enabled; }
+    bool sharedPttMicDataSupported() const override { return connected() && m_rigModel == 2031 && m_dataPtt; }
     void setPttReadbackAvailable(bool available) { m_pttReadbackAvailable = available; }
     bool powerOn() const override { return m_powerOn; }
     bool powerStateKnown() const override { return m_powerStateKnown; }
@@ -187,6 +188,7 @@ private:
     QDeadlineTimer m_sharedPttDeadline;
     quint64 m_sharedPttId{0};
     qint64 m_sharedPttHz{0};
+    int m_sharedPttKind{1};
     bool m_sharedPttSent{false};
     int m_sharedReadRetries{0};
     bool m_sharedPttCanRead{true};
