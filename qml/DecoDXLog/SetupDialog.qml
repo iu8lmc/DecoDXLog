@@ -2833,6 +2833,10 @@ DialogFrame {
                         }
                     }
                     Note {
+                        visible: decolog.rig.link === "serial" && decolog.rig.rigModel === 2031
+                        text: qsTr("TS-590S: CAT DATA SEND uses the radio's USB/ACC2 data input for every CAT transmission, independently of mode. Select the input in the radio's menu 63. For the front microphone, select The CAT itself (RIG).")
+                    }
+                    Note {
                         visible: decolog.rig.link === "serial"
                         text: qsTr("Reserved ports are not offered in the lists, are skipped when looking for the radio and are never opened for the CAT, the PTT, the CW key, the rotor or the SO2R box. To share the radio with Decodium, use its shared virtual port (DecoPort, a COM pair created by com0com): pick that port here, the same radio model as Decodium and its speed, or press Find the radio.")
                     }
@@ -2850,9 +2854,10 @@ DialogFrame {
                             label: qsTr("PTT")
                             StyledComboBox {
                                 Layout.preferredWidth: 220
-                                readonly property var kinds: ["RIG", "RTS", "DTR", "NONE"]
+                                readonly property var kinds: ["RIG", "RTS", "DTR", "NONE"].concat(decolog.rig.rigModel === 2031 ? ["RIGDATA"] : [])
                                 model: [qsTr("The CAT itself (RIG)"), qsTr("RTS on another port"),
                                         qsTr("DTR on another port"), qsTr("None")]
+                                       .concat(decolog.rig.rigModel === 2031 ? [qsTr("CAT DATA SEND (USB/ACC2)")] : [])
                                 currentIndex: Math.max(0, kinds.indexOf(decolog.rig.pttType))
                                 onActivated: decolog.rig.pttType = kinds[currentIndex]
                             }

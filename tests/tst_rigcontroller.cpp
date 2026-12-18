@@ -46,6 +46,17 @@ class TestRigController : public QObject {
     Q_OBJECT
 
 private slots:
+    void ts590DataPttSelectionIsModelSpecific()
+    {
+        app::RigController controller{app::RigController::Context{}};
+        controller.setRigModel(2031);
+        controller.setPttType(QStringLiteral("RIGDATA"));
+        QCOMPARE(controller.pttType(), QStringLiteral("RIGDATA"));
+        controller.setRigModel(3073);
+        QCOMPARE(controller.pttType(), QStringLiteral("RIG"));
+        controller.setPttType(QStringLiteral("RIGDATA"));
+        QCOMPARE(controller.pttType(), QStringLiteral("RIG"));
+    }
     void radioProfileCountExposedAndUpdatesAB()
     {
         app::RigController controller{app::RigController::Context{}};

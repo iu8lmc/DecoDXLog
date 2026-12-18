@@ -415,7 +415,7 @@ void RigControl::setPtt(bool on)
             sendSharedPttOff(2);
         return;
     }
-    send(QStringLiteral("set"), QStringLiteral("T %1").arg(on ? 1 : 0), 0);
+    send(QStringLiteral("set"), QStringLiteral("T %1").arg(on ? (m_dataPtt ? 3 : 1) : 0), 0);
     if (!on && connected())
         m_socket->flush();
 }
@@ -603,10 +603,10 @@ void RigControl::handleSharedPttReply(const Pending& what, const QStringList& li
             m_meterSeq = 0;
             m_meterReady = {};
         }
-        send(what.kind, QStringLiteral("T 1"), 0, what.text);
+        send(what.kind, QStringLiteral("T %1").arg(m_dataPtt ? 3 : 1), 0, what.text);
         m_sharedPttOnSeq = m_seq;
-    } else if (what.command == QLatin1String("T 1")) {
-        const bool confirmed = ok && lines.size() == 2 && lines.first() == QLatin1String("set_ptt: 1");
+    } else if (what.command == QLatin1String("T 1") || what.command == QLatin1String("T 3")) {
+        const bool confirmed = ok && lines.size() == 2 && lines.first() == QStringLiteral("set_ptt: %1").arg(what.command.mid(2));
         if (!confirmed || !m_sharedPttCanRead) {
             finishSharedPtt(confirmed);
             return;
@@ -997,7 +997,7 @@ void RigControl::handleReply(const QStringList& lines, quint64 through)
                 // A missing ON reply must not swallow a positively identified
                 // OFF sent after cancellation or timeout. Never infer ON.
                 if (header == QLatin1String("set_ptt: 0") && !m_sharedPttReply
-                    && p.kind == QLatin1String("sharedPtt") && p.command == QLatin1String("T 1"))
+                    && p.kind == QLatin1String("sharedPtt") && (p.command == QLatin1String("T 1") || p.command == QLatin1String("T 3")))
                     continue;
                 // Redundant OFF attempts after one confirmed release must
                 // not trap subsequent reads behind a missing duplicate reply.

@@ -51,6 +51,7 @@ public:
     bool requestSharedMeter(const QString& level, std::function<void()> ready) override;
     // Zero for an external rigctld whose physical model is unknown.
     void setRigModel(int model) { m_rigModel = model; }
+    void setDataPtt(bool enabled) { m_dataPtt = enabled; }
     void setPttReadbackAvailable(bool available) { m_pttReadbackAvailable = available; }
     bool powerOn() const override { return m_powerOn; }
     bool powerStateKnown() const override { return m_powerStateKnown; }
@@ -180,6 +181,7 @@ private:
     // con la frequenza TX ("I"), e solo se in Decodium lo split non e' "nessuno".
     bool m_plainBridge{false};
     int m_rigModel{0};
+    bool m_dataPtt{false};
     bool m_pttReadbackAvailable{true};
     PttReply m_sharedPttReply;
     QDeadlineTimer m_sharedPttDeadline;

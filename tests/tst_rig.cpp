@@ -242,6 +242,27 @@ class TestRig : public QObject {
     Q_OBJECT
 
 private slots:
+    void kenwoodDataPttAB()
+    {
+        FakeRigctld server; server.simulatedPttEnabled = true;
+        RigControl rig; rig.setRigModel(2031); rig.connectTo("127.0.0.1", server.serverPort());
+        QTRY_COMPARE(rig.vfo(), QString("VFOA"));
+        server.received.clear();
+        rig.setPtt(true); QTRY_VERIFY(server.received.contains("+T 1"));
+        rig.setPtt(false); QTRY_VERIFY(server.received.contains("+T 0"));
+        server.received.clear(); rig.setDataPtt(true);
+        rig.setPtt(true); QTRY_VERIFY(server.received.contains("+T 3"));
+        rig.setPtt(false); QTRY_VERIFY(server.received.contains("+T 0"));
+        server.received.clear();
+        CatShare share; share.setRigProvider([&] { return &rig; });
+        QVERIFY(share.configure(true, 0, true, true));
+        QTcpSocket client; client.connectToHost("127.0.0.1", share.findChild<QTcpServer*>()->serverPort());
+        QVERIFY(client.waitForConnected(1000));
+        client.write("T 1\n"); QCOMPARE(repliesFrom(client, 1, 1500), QByteArray("RPRT 0\n"));
+        QVERIFY(server.received.contains("+T 3"));
+        client.write("T 0\n"); QCOMPARE(repliesFrom(client, 1, 1500), QByteArray("RPRT 0\n"));
+        QVERIFY(!server.simulatedPttState);
+    }
     void jtdxHamlibNetPttStaysOn_data()
     {
         QTest::addColumn<int>("readbackCase");

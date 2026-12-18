@@ -479,7 +479,9 @@ void RigController::probeFinish(bool found, const QString& port, int baud)
 
 void RigController::setPttType(const QString& type)
 {
-    const QString clean = type.trimmed().toUpper();
+    QString clean = type.trimmed().toUpper();
+    if (clean == QLatin1String("RIGDATA") && m_rigModel != 2031)
+        clean = QStringLiteral("RIG");
     if (clean == m_pttType)
         return;
     m_pttType = clean;
@@ -616,9 +618,10 @@ void RigController::connectNow()
             && m_pttType != QLatin1String("RIGMICDATA") ? QStringLiteral("TX0;") : QString());
     m_hamlib.setYaesuKeyerMemoryMode(directYaesuCwUsesKeyerMemory());
     m_hamlib.setRigModel(m_link == QLatin1String("serial") ? m_rigModel : 0);
+    m_hamlib.setDataPtt(m_link == QLatin1String("serial") && m_rigModel == 2031 && m_pttType == QLatin1String("RIGDATA"));
     // A locally managed external PTT line cannot confirm physical receive.
     m_hamlib.setPttReadbackAvailable(m_link != QLatin1String("serial")
-            || m_pttType == QLatin1String("RIG") || m_pttType == QLatin1String("RIGMICDATA"));
+            || m_pttType == QLatin1String("RIG") || m_pttType == QLatin1String("RIGMICDATA") || m_pttType == QLatin1String("RIGDATA"));
     if (m_link == QLatin1String("flrig") || m_link == QLatin1String("omnirig")) {
         // flrig o OmniRig: la radio la tiene un altro programma, noi chiediamo a lui.
         m_hamlib.disconnectFromRig();
@@ -695,7 +698,7 @@ void RigController::startLocalRigctld()
     }
     // Una porta di un altro programma (di serie, quella di Decodium) non si apre:
     // se la prende DecoDXLog, Decodium resta senza radio.
-    for (const QString& used : {m_serialPort, m_pttType == QLatin1String("RIG") ? QString() : m_pttPort}) {
+    for (const QString& used : {m_serialPort, (m_pttType == QLatin1String("RTS") || m_pttType == QLatin1String("DTR")) ? m_pttPort : QString()}) {
         if (used.isEmpty() || !core::isSerialPortReserved(used))
             continue;
         if (m_ctx.activity) {
@@ -995,6 +998,10 @@ void RigController::setRigModel(int model)
     if (model == m_rigModel)
         return;
     m_rigModel = model;
+    if (m_rigModel != 2031 && m_pttType == QLatin1String("RIGDATA")) {
+        m_pttType = QStringLiteral("RIG");
+        QSettings().setValue(QStringLiteral("rig/pttType"), m_pttType);
+    }
     m_capabilitiesForModel = 0;
     QSettings().setValue(QStringLiteral("rig/model"), model);
     refreshSerialCapabilities();
@@ -1144,8 +1151,8 @@ QStringList RigController::localRigctldArguments(const QString& port, int baud, 
     // Il PTT su un'altra porta: e' il caso di tante stazioni, dove il CAT sta
     // su una COM e il PTT alza RTS o DTR sull'altra.
     if (m_pttType != QLatin1String("RIG") && !m_pttType.isEmpty()) {
-        arguments << QStringLiteral("-P") << m_pttType;
-        if (!m_pttPort.isEmpty())
+        arguments << QStringLiteral("-P") << (m_pttType == QLatin1String("RIGDATA") ? QStringLiteral("RIGMICDATA") : m_pttType);
+        if (m_pttType != QLatin1String("RIGDATA") && !m_pttPort.isEmpty())
             arguments << QStringLiteral("-p") << m_pttPort;
     }
     return arguments;
@@ -1315,8 +1322,10 @@ void RigController::applyRadioProfile(const QVariantMap& profile)
     m_rtsState = value(QStringLiteral("rtsState"), m_rtsState).toString();
     m_civAddress = value(QStringLiteral("civAddress"), m_civAddress).toString().trimmed();
     m_pttType = value(QStringLiteral("pttType"), m_pttType).toString().trimmed().toUpper();
-    if (m_pttType != QLatin1String("RIG") && m_pttType != QLatin1String("RTS")
+    if (m_pttType != QLatin1String("RIG") && m_pttType != QLatin1String("RIGDATA") && m_pttType != QLatin1String("RTS")
         && m_pttType != QLatin1String("DTR") && m_pttType != QLatin1String("NONE"))
+        m_pttType = QStringLiteral("RIG");
+    if (m_pttType == QLatin1String("RIGDATA") && m_rigModel != 2031)
         m_pttType = QStringLiteral("RIG");
     m_pttPort = value(QStringLiteral("pttPort"), m_pttPort).toString().trimmed();
     m_keyerPort = value(QStringLiteral("keyerPort"), m_keyerPort).toString().trimmed();

@@ -8678,6 +8678,8 @@ Referenze aggiuntive: %7</translation></message>
 </context>
 <context>
     <name>SetupDialog</name>
+    <message><source>CAT DATA SEND (USB/ACC2)</source><translation>CAT DATA SEND (USB/ACC2)</translation></message>
+    <message><source>TS-590S: CAT DATA SEND uses the radio's USB/ACC2 data input for every CAT transmission, independently of mode. Select the input in the radio's menu 63. For the front microphone, select The CAT itself (RIG).</source><translation>TS-590S: CAT DATA SEND usa l'ingresso dati USB/ACC2 della radio per ogni trasmissione CAT, indipendentemente dal modo. Seleziona l'ingresso nel menu 63 della radio. Per il microfono frontale seleziona CAT della radio (RIG).</translation></message>
     <message><source>CRX recovery reviews (latest first; retained locally, up to 100)</source><translation>Verifiche di recupero CRX (più recenti prima; conservate localmente, fino a 100)</translation></message>
     <message><source>Recover CRX request without original log</source><translation>Recupera richiesta CRX senza il log originale</translation></message>
     <message><source>Use this only if the original log file is unavailable or was replaced. Have you checked the remote CRX log? This records your review, clears the warning and permits another request. It does not update any local QSO; a retry may create a duplicate.</source><translation>Usa questa funzione solo se il file del log originale non è disponibile o è stato sostituito. Hai controllato il log remoto CRX? La conferma registra la verifica, chiude l'avviso e permette una nuova richiesta. Non modifica i QSO locali; riprovare può creare un duplicato.</translation></message>
