@@ -970,7 +970,13 @@ GlassPanel {
                 // moltiplicatori copriva tutto l'elenco in gara. Quello che conta
                 // lo dicono il filo a sinistra e la pasticca, in un colore solo.
                 readonly property bool chosen: root.selectedKey.length > 0 && spotKey === root.selectedKey
-                color: chosen ? Qt.rgba(Theme.primaryColor.r, Theme.primaryColor.g, Theme.primaryColor.b,
+                Accessible.role: Accessible.ListItem
+                Accessible.name: [call, freq, band, mode, statusLabel, entity, comment].filter(Boolean).join(", ")
+                Accessible.selected: chosen
+                border.width: Theme.highContrast && chosen ? 2 : 0
+                border.color: Theme.accentColor
+                color: Theme.highContrast && chosen ? Theme.rowMatchBg
+                     : chosen ? Qt.rgba(Theme.primaryColor.r, Theme.primaryColor.g, Theme.primaryColor.b,
                                         list.activeFocus ? 0.22 : 0.12)
                      : area.containsMouse ? Theme.glassOverlay
                      : !root.contestMode && fresh && (status & 15)
@@ -1211,9 +1217,11 @@ GlassPanel {
                             root.cluster.lookupSpot(line.spotKey)
                     }
                     onDoubleClicked: root.cluster.tune(line.spotKey)
-                    ToolTip.visible: containsMouse && (line.lotw || line.spotCount > 1)
+                    ToolTip.visible: containsMouse && (line.lotw || line.spotCount > 1 || line.comment || line.entity)
                     ToolTip.delay: 700
-                    ToolTip.text: (line.lotw ? root.lotwHint : "")
+                    ToolTip.text: [line.entity, line.comment].filter(Boolean).join(" — ")
+                                  + (line.lotw || line.spotCount > 1 ? "\n" : "")
+                                  + (line.lotw ? root.lotwHint : "")
                                   + (line.lotw && line.spotCount > 1 ? "\n" : "")
                                   + (line.spotCount > 1 ? qsTr("Spotted by %1").arg(line.spotters) : "")
                 }

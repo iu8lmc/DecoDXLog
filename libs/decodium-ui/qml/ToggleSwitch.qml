@@ -7,7 +7,7 @@ AbstractButton {
     id: root
 
     checkable: true
-    implicitHeight: 22
+    implicitHeight: 22 + (Theme.increasedSpacing ? 6 : 0)
     implicitWidth: track.width + 8 + caption.implicitWidth
 
     contentItem: Item {
@@ -40,4 +40,6 @@ AbstractButton {
             font.pixelSize: 12
         }
     }
+
+    FocusOutline {}
 }

@@ -16,12 +16,19 @@ Rectangle {
     property bool interactive: false
     signal clicked()
 
-    implicitHeight: pillHeight
+    activeFocusOnTab: interactive
+    Accessible.role: interactive ? Accessible.Button : Accessible.StaticText
+    Accessible.name: text + (detail ? " " + detail : "")
+    Accessible.onPressAction: if (interactive) clicked()
+    Keys.onSpacePressed: if (interactive) clicked()
+    Keys.onReturnPressed: if (interactive) clicked()
+
+    implicitHeight: pillHeight + (interactive && Theme.increasedSpacing ? 6 : 0)
     implicitWidth: row.implicitWidth + 20
     radius: rounded ? height / 2 : 4
     color: mouse.containsMouse && mouse.enabled ? Qt.rgba(tone.r, tone.g, tone.b, 0.12) : "transparent"
-    border.width: 1
-    border.color: tone
+    border.width: activeFocus ? 3 : 1
+    border.color: activeFocus ? Theme.accentColor : tone
 
     Row {
         id: row

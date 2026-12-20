@@ -128,6 +128,22 @@ TestCase {
         fakeDecolog.incoming = []
     }
 
+    function test_headerKeyboardAndNames() {
+        const panel = createTemporaryObject(panelComponent, testCase)
+        const configure = findChild(panel, "configureQsoFields")
+        const expand = findChild(panel, "expandQsoForm")
+        verify(configure && expand)
+        compare(configure.Accessible.name, "Configure New QSO fields")
+        compare(expand.Accessible.name, "Full form (Ctrl+N)")
+        verify(configure.activeFocusOnTab && expand.activeFocusOnTab)
+        compare(configure.nextItemInFocusChain(true), expand)
+        let opened = false
+        panel.expandRequested.connect(function() { opened = true })
+        expand.forceActiveFocus()
+        keyClick(Qt.Key_Space)
+        verify(opened)
+    }
+
     function test_incomingBalloonDoesNotMoveFormAndExpires() {
         fakeDecolog.incoming=[]
         const panel=createTemporaryObject(panelComponent,testCase)

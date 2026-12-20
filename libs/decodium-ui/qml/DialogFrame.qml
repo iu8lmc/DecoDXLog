@@ -16,6 +16,8 @@ RoundedWindow {
     property string info: ""
     // Il contenuto della finestra, assegnato come `body: ColumnLayout { … }`.
     property Item body: null
+    property int minimumBodyWidth: 0
+    property int minimumBodyHeight: 0
     // Con che nome si ricordano misura e posizione. Vuoto: non si ricordano.
     property string dialogKey: ""
 
@@ -27,6 +29,10 @@ RoundedWindow {
 
     function open() {
         if (!root.visible) {
+            if (Screen.desktopAvailableWidth > 0 && Screen.desktopAvailableHeight > 0) {
+                width = Math.min(width, Screen.desktopAvailableWidth)
+                height = Math.min(height, Screen.desktopAvailableHeight)
+            }
             root.placeOnce()
             root.show()
         }
@@ -104,9 +110,13 @@ RoundedWindow {
         onActivated: root.reject()
     }
 
-    Item {
-        id: holder
-        anchors.fill: parent
+    AccessibleViewport {
+        minimumContentWidth: root.minimumBodyWidth
+        minimumContentHeight: root.minimumBodyHeight
+        Item {
+            id: holder
+            anchors.fill: parent
+        }
     }
 
     onBodyChanged: {

@@ -416,6 +416,8 @@ DialogFrame {
     // Larga quanto serve alla pagina piu' fitta: in italiano le etichette sono
     // piu' lunghe, e una pagina stretta finiva sopra la colonna di sinistra.
     dialogKey: "setup"
+    minimumBodyWidth: 940
+    minimumBodyHeight: 660
     width: 960
     height: 720
 
@@ -798,6 +800,8 @@ DialogFrame {
                         required property string modelData
                         required property int index
                         readonly property bool active: root.page === index
+                        Accessible.name: modelData
+                        Accessible.selected: active
                         Layout.fillWidth: true
                         implicitHeight: 30
                         contentItem: Text {
@@ -812,7 +816,7 @@ DialogFrame {
                         background: Rectangle {
                             radius: 4
                             color: navItem.active ? Theme.glassOverlay : navItem.hovered ? Qt.rgba(Theme.primaryColor.r, Theme.primaryColor.g, Theme.primaryColor.b, 0.08) : "transparent"
-                            border.width: navItem.active ? 1 : 0
+                            border.width: navItem.visualFocus ? 3 : navItem.active ? 1 : 0
                             border.color: Theme.primaryColor
                         }
                         onClicked: root.page = index
@@ -1160,6 +1164,30 @@ DialogFrame {
                 // ── Theme & density ─────────────────────────────────────────
                 ColumnLayout {
                     spacing: 12
+                    SectionTitle { text: qsTr("Accessibility") }
+                    RowLayout {
+                        spacing: 14
+                        FieldLabel { text: qsTr("Interface size") }
+                        StyledComboBox {
+                            Layout.preferredWidth: 240
+                            Accessible.name: qsTr("Interface size")
+                            Accessible.description: scaleNote.text
+                            model: [qsTr("Normal (100%)"), qsTr("Large (125%)"), qsTr("Very large (150%)")]
+                            currentIndex: [100, 125, 150].indexOf(Theme.interfaceScale)
+                            onActivated: index => Theme.interfaceScale = [100, 125, 150][index]
+                        }
+                    }
+                    Note { id: scaleNote; text: qsTr("Restart DecoDXLog to apply the interface size.") }
+                    ToggleSwitch {
+                        text: qsTr("High contrast")
+                        checked: Theme.highContrast
+                        onClicked: Theme.highContrast = checked
+                    }
+                    ToggleSwitch {
+                        text: qsTr("Increased spacing")
+                        checked: Theme.increasedSpacing
+                        onClicked: Theme.increasedSpacing = checked
+                    }
                     GridLayout {
                         columns: 2
                         columnSpacing: 14

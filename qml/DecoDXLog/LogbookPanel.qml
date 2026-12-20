@@ -1818,7 +1818,12 @@ GlassPanel {
 
                 implicitHeight: Theme.rowHeight
                 clip: true
-                color: selected ? Qt.rgba(Theme.primaryColor.r, Theme.primaryColor.g, Theme.primaryColor.b, 0.24)
+                Accessible.selected: selected
+                Accessible.name: display
+                border.width: Theme.highContrast && (selected || current) ? 2 : 0
+                border.color: selected ? Theme.accentColor : Theme.primaryColor
+                color: Theme.highContrast ? (selected ? Theme.rowMatchBg : Theme.panelColor)
+                     : selected ? Qt.rgba(Theme.primaryColor.r, Theme.primaryColor.g, Theme.primaryColor.b, 0.24)
                      : current ? Qt.rgba(Theme.primaryColor.r, Theme.primaryColor.g, Theme.primaryColor.b, 0.10)
                      : isNew ? Theme.rowMatchBg
                      : logStore.qslTint && qslState > 0 ? root.qslTintColor(qslState)
@@ -1846,11 +1851,15 @@ GlassPanel {
                     anchors.rightMargin: 4
                     verticalAlignment: Text.AlignVCenter
                     text: cell.display
+                    HoverHandler { id: valueHover }
+                    ToolTip.visible: truncated && valueHover.hovered
+                    ToolTip.delay: 450
+                    ToolTip.text: text
                     elide: Text.ElideRight
                     font.pixelSize: cell.columnKey === "source" ? 10 : Theme.fontSize
                     font.family: cell.columnKey === "name" || cell.columnKey === "tags" ? Theme.uiFamily : Theme.monoFamily
                     font.bold: cell.columnKey === "call"
-                    color: cell.paintFg.length > 0 ? cell.paintFg
+                    color: Theme.highContrast ? Theme.textPrimary : cell.paintFg.length > 0 ? cell.paintFg
                          : cell.columnKey === "utc" || cell.columnKey === "dxcc" ? Theme.textSecondary
                          : cell.columnKey === "mode" ? root.modeColor(cell.display)
                          : cell.columnKey === "source" ? root.sourceColor(cell.display)
@@ -2130,6 +2139,7 @@ GlassPanel {
         }
     }
 
+    activeFocusOnTab: true
     Keys.onPressed: (event) => {
         if (event.key === Qt.Key_Down || event.key === Qt.Key_Up) {
             const next = Math.max(0, Math.min(root.model.count - 1, root.selectedRow + (event.key === Qt.Key_Down ? 1 : -1)))

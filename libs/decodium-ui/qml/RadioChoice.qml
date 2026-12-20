@@ -6,7 +6,7 @@ import Decodium.UI
 RadioButton {
     id: root
 
-    implicitHeight: 22
+    implicitHeight: 22 + (Theme.increasedSpacing ? 6 : 0)
     spacing: 6
 
     indicator: Rectangle {
@@ -35,4 +35,6 @@ RadioButton {
         font.pixelSize: 12
         verticalAlignment: Text.AlignVCenter
     }
+
+    FocusOutline {}
 }

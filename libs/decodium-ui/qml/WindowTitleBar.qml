@@ -139,19 +139,25 @@ Rectangle {
         required property string accessibleName
         signal clicked()
 
-        implicitWidth: 14
-        implicitHeight: 14
+        activeFocusOnTab: true
+        Accessible.role: Accessible.Button
+        Accessible.name: trafficLight.accessibleName
+        Accessible.onPressAction: clicked()
+        Keys.onSpacePressed: clicked()
+        Keys.onReturnPressed: clicked()
+        implicitWidth: Theme.increasedSpacing ? 22 : 14
+        implicitHeight: implicitWidth
         radius: width / 2
         color: pointer.containsMouse ? Qt.lighter(lightColor, 1.08) : lightColor
-        border.width: 1
-        border.color: Qt.darker(lightColor, 1.25)
+        border.width: activeFocus ? 3 : 1
+        border.color: activeFocus ? Theme.textPrimary : Qt.darker(lightColor, 1.25)
         antialiasing: true
 
         Text {
             anchors.centerIn: parent
             text: trafficLight.glyph
-            color: "#4a2922"
-            opacity: pointer.containsMouse ? 0.9 : 0.0
+            color: Theme.highContrast ? Theme.bgDeep : "#4a2922"
+            opacity: Theme.highContrast || trafficLight.activeFocus || pointer.containsMouse ? 1 : 0
             font.pixelSize: 11
             font.bold: true
             verticalAlignment: Text.AlignVCenter
@@ -161,7 +167,6 @@ Rectangle {
             anchors.fill: parent
             hoverEnabled: true
             cursorShape: Qt.PointingHandCursor
-            Accessible.name: trafficLight.accessibleName
             onClicked: trafficLight.clicked()
         }
     }

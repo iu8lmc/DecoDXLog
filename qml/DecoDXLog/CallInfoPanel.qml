@@ -151,7 +151,7 @@ GlassPanel {
 
         ColumnLayout {
             width: parent.width
-            spacing: 10
+            spacing: Theme.increasedSpacing ? 16 : 10
 
             Text {
                 visible: !root.hasCall

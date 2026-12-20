@@ -11,7 +11,7 @@ MenuItem {
     implicitWidth: Math.max(170, label.implicitWidth + 56)
     font.family: Theme.monoFamily
     font.pixelSize: 12
-    opacity: enabled ? 1.0 : 0.45
+    opacity: enabled ? 1.0 : Theme.highContrast ? 0.8 : 0.45
 
     indicator: Text {
         x: 8
@@ -37,7 +37,9 @@ MenuItem {
         leftPadding: 22
         rightPadding: 18
         text: root.text
-        font: root.font
+        font.family: root.font.family
+        font.pixelSize: root.font.pixelSize
+        font.italic: Theme.highContrast && !root.enabled
         color: root.highlighted ? Theme.primaryColor : Theme.textPrimary
         verticalAlignment: Text.AlignVCenter
         elide: Text.ElideRight
@@ -49,4 +51,6 @@ MenuItem {
         border.width: root.highlighted ? 1 : 0
         border.color: Theme.primaryColor
     }
+
+    FocusOutline {}
 }

@@ -59,5 +59,11 @@ QtObject {
         keeper.target.y = s.y + Math.max(0, (s.h - keeper.target.height) / 2)
     }
 
-    Component.onCompleted: keeper.bringBack()
+    Component.onCompleted: {
+        if (target && target.Screen.desktopAvailableWidth > 0 && target.Screen.desktopAvailableHeight > 0) {
+            target.width = Math.min(target.width, target.Screen.desktopAvailableWidth)
+            target.height = Math.min(target.height, target.Screen.desktopAvailableHeight)
+        }
+        keeper.bringBack()
+    }
 }

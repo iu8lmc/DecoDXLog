@@ -73,7 +73,7 @@ RoundedWindow {
     // Su uno schermo piccolo la finestra non puo' chiedere piu' di quello che c'e':
     // la barra in alto va a capo, e il resto si stringe.
     minimumWidth: Math.min(1100, Screen.desktopAvailableWidth > 0 ? Screen.desktopAvailableWidth : 1100)
-    minimumHeight: 640
+    minimumHeight: Math.min(640, Screen.desktopAvailableHeight || 640)
     visible: true
     title: "DecoDXLog " + decolog.version
            + (decolog.stationProfiles.activeProfile.stationCallsign
@@ -4059,62 +4059,66 @@ RoundedWindow {
     Shortcut { sequence: "Ctrl+Shift+T"; onActivated: window.openContest() }
     Shortcut { sequence: "Ctrl+R"; onActivated: window.openRotor() }
 
-    ColumnLayout {
-        anchors.fill: parent
-        spacing: 0
+    AccessibleViewport {
+        minimumContentWidth: Theme.increasedSpacing ? 1280 : 1100
+        minimumContentHeight: Theme.increasedSpacing ? 740 : 640
+        ColumnLayout {
+            anchors.fill: parent
+            spacing: 0
 
-        TopBar {
-            id: topBar
-            Layout.fillWidth: true
-            onSetupRequested: setupDialog.open()
-            onLogsRequested: logsDialog.openDialog()
-            onImportRequested: importSourceGuide.open()
-            onUndoImportRequested: decolog.previewImportUndo()
-            onExportRequested: exportDialog.open()
-            onExportPeriodRequested: exportPeriodDialog.openDialog()
-            onSpotRequested: spotDialog.openCurrent()
-            onAwardsRequested: awardsDialog.openAt("")
-            onVuccRequested: awardsDialog.openVucc()
-            onMarathonRequested: awardsDialog.openMarathon()
-            onClusterRequested: window.openCluster(0)
-            onActivationRequested: activationDialog.openDialog()
-            onRadioNetRequested: radioNetDialog.open()
-            onRoverRequested: roverDialog.open()
-            onHistoricalEntryRequested: historicalQsoDialog.open()
-            onPredictRequested: predictDialog.open()
-            contestModeOn: window.contestModeOn
-            contestOpenPanels: contestLayout.shownList
-            onContestCommand: (what, arg) => window.deskDo(what, arg)
-            onProfilesRequested: profilesDialog.open()
-            closedPanels: window.contestModeOn
-                          ? contestLayout.allKeys.filter(k => !contestLayout.isShown(k)).length
-                          : window.hiddenPanels.length
-            onPanelsRequested: function(opener) {
-                if (panelsPopup.opened)
-                    panelsPopup.close()
-                else
-                    panelsPopup.openFrom(opener)
+            TopBar {
+                id: topBar
+                Layout.fillWidth: true
+                onSetupRequested: setupDialog.open()
+                onLogsRequested: logsDialog.openDialog()
+                onImportRequested: importSourceGuide.open()
+                onUndoImportRequested: decolog.previewImportUndo()
+                onExportRequested: exportDialog.open()
+                onExportPeriodRequested: exportPeriodDialog.openDialog()
+                onSpotRequested: spotDialog.openCurrent()
+                onAwardsRequested: awardsDialog.openAt("")
+                onVuccRequested: awardsDialog.openVucc()
+                onMarathonRequested: awardsDialog.openMarathon()
+                onClusterRequested: window.openCluster(0)
+                onActivationRequested: activationDialog.openDialog()
+                onRadioNetRequested: radioNetDialog.open()
+                onRoverRequested: roverDialog.open()
+                onHistoricalEntryRequested: historicalQsoDialog.open()
+                onPredictRequested: predictDialog.open()
+                contestModeOn: window.contestModeOn
+                contestOpenPanels: contestLayout.shownList
+                onContestCommand: (what, arg) => window.deskDo(what, arg)
+                onProfilesRequested: profilesDialog.open()
+                closedPanels: window.contestModeOn
+                              ? contestLayout.allKeys.filter(k => !contestLayout.isShown(k)).length
+                              : window.hiddenPanels.length
+                onPanelsRequested: function(opener) {
+                    if (panelsPopup.opened)
+                        panelsPopup.close()
+                    else
+                        panelsPopup.openFrom(opener)
+                }
+                onAboutRequested: aboutDialog.open()
+                onChatRequested: window.openChat()
+                onTrafficRequested: trafficWindow.open()
+                onLogFolderRequested: decolog.openDatabaseFolder()
+                onQuitRequested: { window.quitting = true; Qt.quit() }
             }
-            onAboutRequested: aboutDialog.open()
-            onChatRequested: window.openChat()
-            onTrafficRequested: trafficWindow.open()
-            onLogFolderRequested: decolog.openDatabaseFolder()
-            onQuitRequested: { window.quitting = true; Qt.quit() }
-        }
 
-        // Lo spazio delle lavagne: quella di tutti i giorni e quella della
-        // gara ci stanno sopra, una alla volta.
-        Item {
-            id: boardArea
-            Layout.fillWidth: true
-            Layout.fillHeight: true
-            Layout.margins: 8
-        }
+            // Lo spazio delle lavagne: quella di tutti i giorni e quella della
+            // gara ci stanno sopra, una alla volta.
+            Item {
+                id: boardArea
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+                Layout.margins: 8
+            }
 
-        StatusRail {
-            id: statusRail
-            Layout.fillWidth: true
-            onWorldClockRequested: worldClockWindow.opened ? worldClockWindow.close() : worldClockWindow.open()
+            StatusRail {
+                id: statusRail
+                Layout.fillWidth: true
+                onWorldClockRequested: worldClockWindow.opened ? worldClockWindow.close() : worldClockWindow.open()
+            }
         }
     }
 
@@ -4161,12 +4165,8 @@ RoundedWindow {
         emptyText: qsTr("All the panels are closed: open them again from Panels, up in the bar.")
         floatingText: qsTr("All the panels are in their own windows: ↩ in a panel brings it back here.")
         titleOf: (key) => window.panelTitle(key)
-        // boardArea sta nella colonna, che copre tutta la finestra: le sue
-        // coordinate sono quelle della finestra.
-        x: boardArea.x
-        y: boardArea.y
-        width: boardArea.width
-        height: boardArea.height
+        parent: boardArea
+        anchors.fill: parent
         visible: !window.contestModeOn
         onCloseRequested: (key) => window.closePanel(key)
         onDetachRequested: (key) => window.detachPanel(key)
@@ -4187,12 +4187,8 @@ RoundedWindow {
         quitting: window.quitting
         titleOf: (key) => window.panelTitle(key)
         Component.onCompleted: window.settleContestMode()
-        // boardArea sta nella colonna, che copre tutta la finestra: le sue
-        // coordinate sono quelle della finestra.
-        x: boardArea.x
-        y: boardArea.y
-        width: boardArea.width
-        height: boardArea.height
+        parent: boardArea
+        anchors.fill: parent
         z: 20
         visible: window.contestModeOn
         onOpenQso: (id) => window.openQso(id)

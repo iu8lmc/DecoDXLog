@@ -5,7 +5,7 @@ import Decodium.UI
 
 Rectangle {
     id: rail
-    implicitHeight: 46
+    implicitHeight: Theme.increasedSpacing ? 54 : 46
     // Il pulsante dell'orologio mondiale, per ridargli il focus.
     readonly property alias clockButton: clockButton
     signal worldClockRequested()

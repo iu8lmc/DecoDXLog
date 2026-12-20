@@ -20,6 +20,10 @@ class ThemeManager : public QObject {
     QML_NAMED_ELEMENT(Theme)
     QML_SINGLETON
 
+    Q_PROPERTY(int interfaceScale READ interfaceScale WRITE setInterfaceScale NOTIFY densityChanged)
+    Q_PROPERTY(bool highContrast READ highContrast WRITE setHighContrast NOTIFY paletteChanged)
+    Q_PROPERTY(bool increasedSpacing READ increasedSpacing WRITE setIncreasedSpacing NOTIFY densityChanged)
+
     Q_PROPERTY(QColor bgDeep         READ bgDeep         NOTIFY paletteChanged)
     Q_PROPERTY(QColor bgMedium       READ bgMedium       NOTIFY paletteChanged)
     Q_PROPERTY(QColor bgLight        READ bgLight        NOTIFY paletteChanged)
@@ -70,6 +74,15 @@ class ThemeManager : public QObject {
     Q_PROPERTY(QString uiFamily READ uiFamily CONSTANT)
 
 public:
+    static int savedScale();
+    static QByteArray startupScale(const QByteArray& environmentScale);
+    int interfaceScale() const { return m_scale; }
+    bool highContrast() const { return m_contrast; }
+    bool increasedSpacing() const { return m_spacing; }
+    void setInterfaceScale(int value);
+    void setHighContrast(bool value);
+    void setIncreasedSpacing(bool value);
+
     explicit ThemeManager(QObject* parent = nullptr);
 
     // Le impostazioni sono cambiate sotto i piedi — il tema e' arrivato da un
@@ -98,7 +111,7 @@ public:
     QColor accentDim() const;
     QColor accentDeep() const;
     bool   isLightTheme() const;
-    bool   isGlassTheme() const { return m_theme == QStringLiteral("Liquid Glass"); }
+    bool   isGlassTheme() const { return !m_contrast && m_theme == QStringLiteral("Liquid Glass"); }
 
     QStringList availableThemes() const;
     QStringList availableVariants() const;
@@ -159,6 +172,9 @@ private:
     static QColor elevate(const QColor& base, double factor);
     void store(const QString& key, const QVariant& value) const;
 
+    int m_scale = 100;
+    bool m_contrast = false;
+    bool m_spacing = false;
     QString m_theme{QStringLiteral("Ocean Blue")};
     QString m_variant{QStringLiteral("phosphor")};
     QString m_density{QStringLiteral("regular")};

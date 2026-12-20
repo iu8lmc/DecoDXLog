@@ -6,6 +6,7 @@ import Decodium.UI
 TextField {
     id: root
 
+    Accessible.name: parent instanceof LabeledField ? parent.label : placeholderText
     property bool mono: true
     property bool uppercase: false
     // Chi usa il campo puo' segnalare un valore formalmente errato senza
@@ -14,7 +15,7 @@ TextField {
     property int fieldHeight: 30
     property color accentBorder: Theme.primaryColor
 
-    implicitHeight: fieldHeight
+    implicitHeight: fieldHeight + (Theme.increasedSpacing ? 6 : 0)
     // Larghezza naturale piccola: nei layout decide lo spazio disponibile, non il
     // testo segnaposto, cosi' le colonne di una scheda restano uguali.
     implicitWidth: 60
@@ -37,4 +38,6 @@ TextField {
         border.color: root.invalid ? Theme.errorColor
                       : root.activeFocus ? root.accentBorder : Theme.glassBorder
     }
+
+    FocusOutline {}
 }

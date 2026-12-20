@@ -73,10 +73,27 @@ ThemeManager::ThemeManager(QObject* parent)
     reload();
 }
 
+int ThemeManager::savedScale()
+{
+    const int value = QSettings().value(QStringLiteral("theme/interfaceScale"), 100).toInt();
+    return value == 125 || value == 150 ? value : 100;
+}
+
+QByteArray ThemeManager::startupScale(const QByteArray& environmentScale)
+{
+    const int scale = savedScale();
+    if (scale == 100) return environmentScale;
+    const double base = environmentScale.toDouble();
+    return QByteArray::number((base > 0 ? base : 1.0) * scale / 100.0);
+}
+
 void ThemeManager::reload()
 {
     QSettings s;
     s.beginGroup(QStringLiteral("theme"));
+    m_scale = savedScale();
+    m_contrast = s.value(QStringLiteral("highContrast"), false).toBool();
+    m_spacing = s.value(QStringLiteral("increasedSpacing"), false).toBool();
     const QString theme = s.value(QStringLiteral("current"), kOcean).toString();
     if (availableThemes().contains(theme))
         m_theme = theme;
@@ -90,6 +107,31 @@ void ThemeManager::reload()
     m_customBg      = s.value(QStringLiteral("customBg")).toString();
     m_customText    = s.value(QStringLiteral("customText")).toString();
     emit paletteChanged();
+    emit densityChanged();
+}
+
+void ThemeManager::setInterfaceScale(int value)
+{
+    if (value != 100 && value != 125 && value != 150) return;
+    if (m_scale == value) return;
+    m_scale = value;
+    store(QStringLiteral("interfaceScale"), value);
+    emit densityChanged();
+}
+
+void ThemeManager::setHighContrast(bool value)
+{
+    if (m_contrast == value) return;
+    m_contrast = value;
+    store(QStringLiteral("highContrast"), value);
+    emit paletteChanged();
+}
+
+void ThemeManager::setIncreasedSpacing(bool value)
+{
+    if (m_spacing == value) return;
+    m_spacing = value;
+    store(QStringLiteral("increasedSpacing"), value);
     emit densityChanged();
 }
 
@@ -116,6 +158,16 @@ QStringList ThemeManager::availableDensities() const
 // esattamente la duplicazione che il modulo condiviso deve eliminare.
 const ThemeManager::Palette& ThemeManager::palette() const
 {
+    static const Palette contrast{
+        QColor("#000000"), QColor("#101010"), QColor("#202020"),
+        QColor("#66EFFF"), QColor("#BBDDFF"), QColor("#FFFF55"),
+        QColor("#FFDD77"), QColor("#FF9999"), QColor("#80FFAA"),
+        QColor("#FFFFFF"), QColor("#DDDDDD"),
+        QColor("#202020"), QColor("#CCCCCC"), QColor("#CCCCCC"), QColor("#999999"),
+        QColor("#080808"), QColor("#181818"), QColor("#003C60"), QColor("#FFFF55"),
+        false
+    };
+    if (m_contrast) return contrast;
     static const Palette ocean{
         QColor("#0A0F1A"), QColor("#111827"), QColor("#1E2D42"),
         QColor("#4A90E2"), QColor("#00D4FF"), QColor("#00FF88"),
@@ -183,6 +235,7 @@ void ThemeManager::accentTriple(QColor& accent, QColor& dim, QColor& deep) const
 
 QColor ThemeManager::customBg() const
 {
+    if (m_contrast) return {};
     if (!m_customEnabled) return {};
     QColor c(m_customBg);
     return c.isValid() ? c : QColor();
@@ -190,6 +243,7 @@ QColor ThemeManager::customBg() const
 
 QColor ThemeManager::customText() const
 {
+    if (m_contrast) return {};
     if (!m_customEnabled) return {};
     QColor c(m_customText);
     return c.isValid() ? c : QColor();
@@ -253,6 +307,7 @@ QColor ThemeManager::textSecondary() const
 
 QColor ThemeManager::accentColor() const
 {
+    if (m_contrast) return palette().accent;
     if (m_theme == kDark) {
         QColor a, d, p;
         accentTriple(a, d, p);
@@ -263,6 +318,7 @@ QColor ThemeManager::accentColor() const
 
 QColor ThemeManager::accentDim() const
 {
+    if (m_contrast) return QColor("#FFEE88");
     if (m_theme == kDark) {
         QColor a, d, p;
         accentTriple(a, d, p);
@@ -273,6 +329,7 @@ QColor ThemeManager::accentDim() const
 
 QColor ThemeManager::accentDeep() const
 {
+    if (m_contrast) return QColor("#003C60");
     if (m_theme == kDark) {
         QColor a, d, p;
         accentTriple(a, d, p);
@@ -340,6 +397,7 @@ void ThemeManager::setCustomTextColor(const QString& hex)
 
 int ThemeManager::rowHeight() const
 {
+    if (m_spacing) return 34;
     if (m_density == QLatin1String("compact")) return 22;
     if (m_density == QLatin1String("comfy"))   return 30;
     return 26;
@@ -354,6 +412,7 @@ int ThemeManager::fontSize() const
 
 int ThemeManager::panelHeight() const
 {
+    if (m_spacing) return 38;
     if (m_density == QLatin1String("compact")) return 26;
     if (m_density == QLatin1String("comfy"))   return 38;
     return 30;

@@ -18,8 +18,8 @@ RoundedWindow {
 
     width: 1280
     height: 760
-    minimumWidth: 820
-    minimumHeight: 480
+    minimumWidth: Math.min(820, Screen.desktopAvailableWidth || 820)
+    minimumHeight: Math.min(480, Screen.desktopAvailableHeight || 480)
     visible: true
     title: qsTr("DecoDXLog — DX Cluster")
     surfaceColor: Theme.bgDeep
@@ -92,7 +92,14 @@ RoundedWindow {
         }
     }
 
+    AccessibleViewport {
+        id: clusterViewport
+        minimumContentWidth: Theme.increasedSpacing ? 960 : 820
+        minimumContentHeight: Theme.increasedSpacing ? 540 : 480
+    }
+
     ColumnLayout {
+        parent: clusterViewport.contentItem
         anchors.fill: parent
         anchors.margins: 8
         spacing: 8

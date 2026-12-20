@@ -6,13 +6,14 @@ import Decodium.UI
 ComboBox {
     id: root
 
+    Accessible.name: parent instanceof LabeledField ? parent.label : displayText
     property bool mono: true
     property int fieldHeight: 30
     // Alcuni valori (porte seriali, percorsi, URL) sono piu' larghi del campo
     // nel layout. Chi li usa puo' allargare solo la tendina, non la schermata.
     property int popupMinimumWidth: 160
 
-    implicitHeight: fieldHeight
+    implicitHeight: fieldHeight + (Theme.increasedSpacing ? 6 : 0)
     // Larghezza naturale piccola: nei layout decide lo spazio disponibile, non il
     // testo segnaposto, cosi' le colonne di una scheda restano uguali.
     implicitWidth: 60
@@ -32,6 +33,7 @@ ComboBox {
         font: root.font
         color: root.enabled ? Theme.textPrimary : Theme.textSecondary
         selectionColor: Theme.primaryColor
+        selectedTextColor: Theme.bgDeep
         verticalAlignment: Text.AlignVCenter
         background: Item {}
         onTextEdited: if (root.editable) root.editText = text
@@ -62,7 +64,7 @@ ComboBox {
     background: Rectangle {
         radius: 4
         color: Theme.bgMedium
-        border.width: 1
+        border.width: root.visualFocus ? 2 : 1
         border.color: root.activeFocus || root.popup.visible ? Theme.primaryColor : Theme.glassBorder
     }
 
@@ -76,6 +78,11 @@ ComboBox {
         readonly property var rowValue: typeof modelData !== "undefined" ? modelData : model
         readonly property bool chosen: root.highlightedIndex === rowIndex || root.currentIndex === rowIndex
 
+        Accessible.role: Accessible.ListItem
+        Accessible.name: optionText.text
+        Accessible.selected: root.currentIndex === rowIndex
+        border.width: Theme.highContrast && root.highlightedIndex === rowIndex ? 2 : 0
+        border.color: Theme.accentColor
         width: ListView.view ? ListView.view.width : root.width
         height: Theme.rowHeight + 2
         color: area.containsMouse || chosen
@@ -83,12 +90,17 @@ ComboBox {
                : "transparent"
 
         Text {
+            id: optionText
             anchors.fill: parent
             anchors.leftMargin: 8
+            ToolTip.visible: truncated && area.containsMouse
+            ToolTip.text: text
             anchors.rightMargin: 8
             verticalAlignment: Text.AlignVCenter
             elide: Text.ElideRight
-            font: root.font
+            font.family: root.font.family
+            font.pixelSize: root.font.pixelSize
+            font.underline: Theme.highContrast && root.currentIndex === option.rowIndex
             color: Theme.textPrimary
             text: {
                 const value = option.rowValue

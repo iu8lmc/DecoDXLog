@@ -34,8 +34,8 @@ Rectangle {
     signal moveEnded(real screenX, real screenY)
 
     color: Theme.panelColor
-    border.color: Theme.glassBorder
-    border.width: 1
+    border.color: activeFocus ? Theme.accentColor : Theme.glassBorder
+    border.width: activeFocus ? 2 : 1
     radius: 6
     clip: true
 
@@ -47,19 +47,25 @@ Rectangle {
         required property string hint
         signal clicked()
 
-        implicitWidth: 14
-        implicitHeight: 14
+        activeFocusOnTab: true
+        Accessible.role: Accessible.Button
+        Accessible.name: trafficLight.hint
+        Accessible.onPressAction: clicked()
+        Keys.onSpacePressed: clicked()
+        Keys.onReturnPressed: clicked()
+        implicitWidth: Theme.increasedSpacing ? 22 : 14
+        implicitHeight: implicitWidth
         radius: width / 2
         color: pointer.containsMouse ? Qt.lighter(lightColor, 1.08) : lightColor
-        border.width: 1
-        border.color: Qt.darker(lightColor, 1.25)
+        border.width: activeFocus ? 3 : 1
+        border.color: activeFocus ? Theme.textPrimary : Qt.darker(lightColor, 1.25)
         antialiasing: true
 
         Text {
             anchors.centerIn: parent
             text: trafficLight.glyph
-            color: "#4a2922"
-            opacity: pointer.containsMouse ? 0.9 : 0.0
+            color: Theme.highContrast ? Theme.bgDeep : "#4a2922"
+            opacity: Theme.highContrast || trafficLight.activeFocus || pointer.containsMouse ? 1 : 0
             font.pixelSize: 11
             font.bold: true
             verticalAlignment: Text.AlignVCenter
@@ -69,7 +75,6 @@ Rectangle {
             anchors.fill: parent
             hoverEnabled: true
             cursorShape: Qt.PointingHandCursor
-            Accessible.name: trafficLight.hint
             onClicked: trafficLight.clicked()
         }
         ToolTip.visible: pointer.containsMouse

@@ -7,7 +7,7 @@ import Decodium.UI
 ColumnLayout {
     property alias label: caption.text
 
-    spacing: 4
+    spacing: Theme.increasedSpacing ? 8 : 4
 
     FieldLabel {
         id: caption

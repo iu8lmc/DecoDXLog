@@ -3,6 +3,7 @@
 // densita' scelta.
 import QtQuick
 import QtQuick.Layouts
+import QtQuick.Controls
 import Decodium.UI
 
 Rectangle {
@@ -112,6 +113,12 @@ Rectangle {
         }
         Text {
             id: label
+            Layout.minimumWidth: 0
+            Layout.maximumWidth: implicitWidth
+            elide: Text.ElideRight
+            ToolTip.visible: truncated && titleHover.hovered
+            ToolTip.text: text
+            HoverHandler { id: titleHover }
             color: Theme.textPrimary
             font.family: Theme.monoFamily
             font.pixelSize: Theme.fontSize

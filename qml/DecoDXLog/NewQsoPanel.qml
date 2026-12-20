@@ -215,43 +215,25 @@ GlassPanel {
     headerTools: [
         Text {
             anchors.verticalCenter: parent.verticalCenter
+            visible: root.width >= (Theme.increasedSpacing ? 320 : 280)
             text: qsTr("manual")
             color: Theme.textSecondary
             font.family: Theme.monoFamily
             font.pixelSize: 11
         },
-        Text {
+        PanelControl {
             anchors.verticalCenter: parent.verticalCenter
-            text: "⚙"
-            color: settingsArea.containsMouse ? Theme.primaryColor : Theme.textSecondary
-            font.pixelSize: Theme.fontSize + 1
-            MouseArea {
-                id: settingsArea
-                anchors.fill: parent
-                anchors.margins: -4
-                hoverEnabled: true
-                cursorShape: Qt.PointingHandCursor
-                Accessible.name: qsTr("Configure New QSO fields")
-                onClicked: root.showFieldSettings()
-            }
-            ToolTip.visible: settingsArea.containsMouse
-            ToolTip.text: qsTr("Choose fields")
+            objectName: "configureQsoFields"
+            glyph: "⚙"
+            hint: qsTr("Configure New QSO fields")
+            onClicked: root.showFieldSettings()
         },
-        Text {
+        PanelControl {
             anchors.verticalCenter: parent.verticalCenter
-            text: "⤢"
-            color: expandArea.containsMouse ? Theme.primaryColor : Theme.textSecondary
-            font.pixelSize: Theme.fontSize + 2
-            MouseArea {
-                id: expandArea
-                anchors.fill: parent
-                anchors.margins: -4
-                hoverEnabled: true
-                cursorShape: Qt.PointingHandCursor
-                onClicked: root.expandRequested()
-            }
-            ToolTip.visible: expandArea.containsMouse
-            ToolTip.text: qsTr("Full form (Ctrl+N)")
+            objectName: "expandQsoForm"
+            glyph: "⤢"
+            hint: qsTr("Full form (Ctrl+N)")
+            onClicked: root.expandRequested()
         }
     ]
 
@@ -721,7 +703,7 @@ GlassPanel {
             ColumnLayout {
                 Layout.fillWidth: true
                 Layout.margins: 10
-                spacing: 8
+                spacing: Theme.increasedSpacing ? 14 : 8
                 RowLayout {
                     Layout.fillWidth: true
                     spacing: 8

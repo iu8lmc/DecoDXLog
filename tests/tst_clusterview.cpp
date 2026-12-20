@@ -38,6 +38,7 @@ class ViewContext : public QQmlPropertyMap {
     Q_OBJECT
 public:
     ViewContext() : QQmlPropertyMap(this, nullptr) {}
+    Q_INVOKABLE void publishSharedPanelPreference(const QString&, const QString&, const QVariant&) {}
 };
 
 namespace {

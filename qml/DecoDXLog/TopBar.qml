@@ -82,7 +82,7 @@ Rectangle {
 
     // Sugli schermi piccoli la barra va a capo: i riquadri scendono sulla riga
     // sotto invece di uscire dalla finestra, e la barra si alza con loro.
-    implicitHeight: bar.implicitHeight + 16
+    implicitHeight: bar.implicitHeight + (Theme.increasedSpacing ? 24 : 16)
     color: Theme.bgMedium
 
     Rectangle {
@@ -101,13 +101,18 @@ Rectangle {
         // apre il menu. Il MouseArea sta qui e non fra il contenuto, perche'
         // li' dentro c'e' un layout e gli anchors non ci vanno.
         property bool clickable: false
+        activeFocusOnTab: clickable
+        Accessible.role: clickable ? Accessible.Button : Accessible.Grouping
+        Accessible.onPressAction: if (clickable) clicked()
+        Keys.onSpacePressed: if (clickable) clicked()
+        Keys.onReturnPressed: if (clickable) clicked()
         signal clicked()
         implicitHeight: 48
         implicitWidth: blockRow.implicitWidth + hPadding * 2
         radius: 6
         color: Theme.panelColor
-        border.width: 1
-        border.color: outline
+        border.width: activeFocus ? 3 : 1
+        border.color: activeFocus ? Theme.accentColor : outline
         MouseArea {
             anchors.fill: parent
             enabled: blockRoot.clickable
@@ -146,6 +151,7 @@ Rectangle {
         // Marchio e versione.
         FixedBlock {
             id: brandBlock
+            Accessible.name: qsTr("Main menu")
             hPadding: 14
 
             // Tutto il riquadro del marchio apre il menu: le tre righette da
@@ -263,6 +269,7 @@ Rectangle {
         Block {
             visible: !!(decolog.rover && decolog.rover.session && decolog.rover.session.id)
             clickable: true
+            Accessible.name: qsTr("Rover")
             onClicked: root.roverRequested()
             Text { text: qsTr("Rover: %1").arg(decolog.rover && decolog.rover.session ? decolog.rover.session.grid || "—" : "—"); color: Theme.warningColor; font.bold: true }
         }
@@ -634,6 +641,8 @@ Rectangle {
                 implicitWidth: 30
                 fontPixelSize: 14
                 enabled: decolog.cloud.linked && !decolog.cloud.busy
+                Accessible.name: qsTr("Sync now")
+                Accessible.description: ToolTip.text
                 onClicked: decolog.cloud.syncNow()
                 ToolTip.visible: hovered
                 ToolTip.text: decolog.cloud.linked ? qsTr("Sync now") : qsTr("Sign in from Setup → Sync & Cloud")
@@ -690,6 +699,7 @@ Rectangle {
                 implicitWidth: 30
                 buttonHeight: 30
                 fontPixelSize: 14
+                Accessible.name: ToolTip.text
                 ToolTip.visible: hovered && searchBlock.compact
                 ToolTip.text: decolog.qsoModel.filterText.length > 0
                               ? qsTr("Search: %1").arg(decolog.qsoModel.filterText) : qsTr("Search… (Ctrl+F)")

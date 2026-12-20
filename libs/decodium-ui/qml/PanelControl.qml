@@ -11,8 +11,24 @@ Item {
     property string hint: ""
     signal clicked()
 
-    implicitWidth: 18
-    implicitHeight: 18
+    implicitWidth: Theme.increasedSpacing ? 26 : 18
+    implicitHeight: implicitWidth
+    activeFocusOnTab: true
+    Accessible.role: Accessible.Button
+    Accessible.name: hint || glyph
+    Accessible.description: hint
+    Accessible.onPressAction: clicked()
+    Keys.onSpacePressed: clicked()
+    Keys.onReturnPressed: clicked()
+    Keys.onEnterPressed: clicked()
+
+    Rectangle {
+        anchors.fill: parent
+        visible: root.activeFocus
+        color: "transparent"
+        border.width: 2
+        border.color: Theme.accentColor
+    }
 
     Text {
         anchors.centerIn: parent

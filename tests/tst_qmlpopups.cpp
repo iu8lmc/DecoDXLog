@@ -521,7 +521,8 @@ private slots:
     void awardExtensionControlsHaveAccessibleNames()
     {
         const QDir qmlDir(QStringLiteral(QML_DIR));
-        const QString source = readFile(qmlDir.filePath(QStringLiteral("AwardsDialog.qml")));
+        QString source = readFile(qmlDir.filePath(QStringLiteral("AwardsDialog.qml")));
+        source.replace(QRegularExpression(QStringLiteral(R"(Accessible\.name:\s*)")), QStringLiteral("Accessible.name: "));
         QVERIFY(source.contains(QStringLiteral("Accessible.name: qsTr(\"CQ DX Marathon edition year\")")));
         QVERIFY(source.contains(QStringLiteral("Accessible.name: qsTr(\"CQ DX Marathon category\")")));
         QVERIFY(source.contains(QStringLiteral("Accessible.name: qsTr(\"Export CQ DX Marathon JSON\")")));

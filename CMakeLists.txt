@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.21)
 
 project(DecoDXLog
-    VERSION 1.17.86
+    VERSION 1.17.87
     DESCRIPTION "Station logbook for the Decodium family"
     LANGUAGES C CXX)
 
@@ -947,6 +947,15 @@ if(DECODXLOG_BUILD_TESTS)
     target_link_libraries(tst_qmlpopups PRIVATE Qt6::Test)
     set_target_properties(tst_qmlpopups PROPERTIES WIN32_EXECUTABLE OFF)
     add_test(NAME qmlpopups COMMAND tst_qmlpopups)
+
+    qt_add_executable(tst_accessibility tests/tst_accessibility.cpp
+        libs/decodium-ui/src/ThemeManager.cpp libs/decodium-ui/src/ThemeManager.h)
+    target_include_directories(tst_accessibility PRIVATE libs/decodium-ui/src)
+    target_compile_definitions(tst_accessibility PRIVATE
+        UI_QML_DIR="${CMAKE_SOURCE_DIR}/libs/decodium-ui/qml")
+    target_link_libraries(tst_accessibility PRIVATE Qt6::Test Qt6::Quick Qt6::QuickControls2)
+    set_target_properties(tst_accessibility PROPERTIES WIN32_EXECUTABLE OFF)
+    add_test(NAME accessibility COMMAND tst_accessibility -platform offscreen)
 
     qt_add_executable(tst_journeycolumn tests/tst_journeycolumn.cpp)
     target_compile_definitions(tst_journeycolumn PRIVATE DECOLOG_APP="$<TARGET_FILE:decolog>")

@@ -22,6 +22,8 @@ set(DECODIUM_UI_QML_FILES
     qml/RadioChoice.qml
     qml/SectionTitle.qml
     qml/TabChip.qml
+    qml/AccessibleViewport.qml
+    qml/FocusOutline.qml
     qml/DialogFrame.qml
     qml/Led.qml
     qml/StyledMenu.qml

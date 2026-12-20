@@ -19,10 +19,10 @@ Button {
     // Testo piccolo a destra, per la scorciatoia da tastiera.
     property string hint: ""
 
-    implicitHeight: buttonHeight
+    implicitHeight: buttonHeight + (Theme.increasedSpacing ? 6 : 0)
     implicitWidth: Math.max(minimumWidth, contentRow.implicitWidth + 24)
     focusPolicy: Qt.TabFocus
-    opacity: enabled ? 1.0 : 0.45
+    opacity: enabled ? 1.0 : Theme.highContrast ? 0.8 : 0.45
 
     contentItem: Item {
         Row {
@@ -35,7 +35,8 @@ Button {
                 font.family: Theme.monoFamily
                 font.pixelSize: root.fontPixelSize
                 font.bold: true
-                color: !root.enabled ? Theme.textSecondary : (root.toned ? root.tone : Theme.textPrimary)
+                font.italic: Theme.highContrast && !root.enabled
+                color: !root.enabled ? Theme.textSecondary : Theme.highContrast ? Theme.textPrimary : (root.toned ? root.tone : Theme.textPrimary)
             }
             Text {
                 anchors.verticalCenter: parent.verticalCenter
@@ -51,6 +52,7 @@ Button {
     background: Rectangle {
         radius: 5
         color: {
+            if (Theme.highContrast) return root.pressed || root.hovered ? Theme.rowMatchBg : Theme.bgMedium
             const base = root.toned ? root.tone : Theme.primaryColor
             if (root.pressed)
                 return Qt.rgba(base.r, base.g, base.b, 0.30)
@@ -58,8 +60,10 @@ Button {
                 return Qt.rgba(base.r, base.g, base.b, 0.14)
             return root.filled ? Theme.glassOverlay : "transparent"
         }
-        border.width: 1
+        border.width: Theme.highContrast && root.enabled ? 2 : 1
         border.color: root.activeFocus ? Theme.primaryColor : (root.toned ? root.tone : Theme.glassBorder)
         Behavior on color { ColorAnimation { duration: 120 } }
     }
+
+    FocusOutline {}
 }

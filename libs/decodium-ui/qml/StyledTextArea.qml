@@ -26,12 +26,13 @@ ScrollView {
     background: Rectangle {
         radius: 4
         color: Theme.bgMedium
-        border.width: 1
+        border.width: area.activeFocus ? 2 : 1
         border.color: area.activeFocus ? Theme.primaryColor : Theme.glassBorder
     }
 
     TextArea {
         id: area
+        Accessible.name: placeholderText
         readOnly: root.readOnly
         wrapMode: TextArea.Wrap
         selectByMouse: true

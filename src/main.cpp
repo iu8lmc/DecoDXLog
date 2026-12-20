@@ -443,7 +443,27 @@ int main(int argc, char* argv[])
     }
     const GraphicsSelection graphicsSelection = configureGraphicsEnvironment(argc, argv);
     decolog::startupTrace("QGuiApplication begin");
+    // Qt reads the global scale during platform initialization. Keep the
+    // operator's system/environment scaling as the baseline.
+    QSettings::setDefaultFormat(QSettings::IniFormat);
+    QCoreApplication::setOrganizationName(QStringLiteral("Decodium"));
+    QCoreApplication::setApplicationName(QStringLiteral("DecoDXLog"));
+    for (int i = 1; i + 1 < argc; ++i) {
+        if (QByteArray(argv[i]) == "--settings") {
+            QSettings::setPath(QSettings::IniFormat, QSettings::UserScope, QString::fromLocal8Bit(argv[i + 1]));
+            break;
+        }
+    }
+    const auto originalScale = qgetenv("QT_SCALE_FACTOR");
+    const auto startupScale = decodium::ui::ThemeManager::startupScale(originalScale);
+    if (startupScale != originalScale)
+        qputenv("QT_SCALE_FACTOR", startupScale);
     QGuiApplication app(argc, argv);
+    // Child processes should inherit only the original system setting.
+    if (startupScale != originalScale) {
+        if (originalScale.isNull()) qunsetenv("QT_SCALE_FACTOR");
+        else qputenv("QT_SCALE_FACTOR", originalScale);
+    }
     decolog::startupTrace("QGuiApplication ready; fonts begin");
 #if defined(Q_OS_MACOS)
     const QStringList uiFontCandidates = {QStringLiteral("SF Pro Text"), QStringLiteral("Helvetica Neue"), QStringLiteral("Arial")};
