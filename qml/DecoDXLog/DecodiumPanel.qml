@@ -28,6 +28,29 @@ GlassPanel {
         property real splitColumns: 0.58
         property bool newestOnTop: true
     }
+    property bool applyingSharedPreference: false
+    function publishSharedPreference(key, value) {
+        if (root.applyingSharedPreference) return
+        store.setValue(key, value); decolog.publishSharedPanelPreference("decodiumpanel", key, value)
+    }
+    Connections {
+        target: store
+        function onSplitRowsChanged() { root.publishSharedPreference("splitRows", store.splitRows) }
+        function onSplitColumnsChanged() { root.publishSharedPreference("splitColumns", store.splitColumns) }
+        function onNewestOnTopChanged() { root.publishSharedPreference("newestOnTop", store.newestOnTop) }
+    }
+    Connections {
+        target: decolog
+        function onSharedPanelPreferenceChanged(scope, key, value) {
+            if (scope !== "decodiumpanel") return
+            root.applyingSharedPreference = true; store[key] = value; root.applyingSharedPreference = false
+        }
+    }
+    function probeImmediateTransferPreferences(second) {
+        store.splitRows = second ? 0.7 : 0.3
+        store.splitColumns = second ? 0.8 : 0.4
+        store.newestOnTop = second
+    }
 
     // Per le schermate di prova.
     function showMenu(name) {

@@ -82,6 +82,85 @@ static QString accountGoalKey(int profileId, const QString& account)
     const auto digest=QCryptographicHash::hash(account.toUtf8(),QCryptographicHash::Sha256).toHex();
     return QStringLiteral("qslplanner.goals.v2.profile.%1.account.%2").arg(profileId).arg(QString::fromLatin1(digest));
 }
+bool normalizeTransferSelections(const QJsonValue& input,QJsonArray* output,QString* error)
+{
+    if (!output) return false;
+    *output={};
+    if (input.isUndefined() || input.isNull()) return true;
+    if (!input.isArray() || input.toArray().size()>10000) { if (error) *error=QStringLiteral("Invalid QSL selections"); return false; }
+    static const QRegularExpression digest(QStringLiteral("\\A[0-9a-f]{64}\\z"));
+    QSet<QPair<QString,QString>> seen;
+    for (const auto& value:input.toArray()) {
+        const auto row=value.toObject();
+        if (!value.isObject() || !row.value("profileUuid").isString() || !row.value("accountKey").isString() || !row.value("goals").isArray()) {
+            if (error) *error=QStringLiteral("Invalid QSL selection"); return false;
+        }
+        const QString uuid=row.value("profileUuid").toString(), account=row.value("accountKey").toString();
+        QStringList goals;
+        for (const auto& goal:row.value("goals").toArray()) {
+            if (!goal.isString()) { if (error) *error=QStringLiteral("Invalid QSL selection"); return false; }
+            goals << goal.toString();
+        }
+        const QPair<QString,QString> key{uuid,account};
+        if (uuid.size()>128 || (!account.isEmpty() && !digest.match(account).hasMatch())
+            || !validGoalSelection(0,goals) || seen.contains(key)) {
+            if (error) *error=QStringLiteral("Invalid or duplicated QSL selection"); return false;
+        }
+        seen.insert(key);
+        output->append(QJsonObject{{"profileUuid",uuid},{"accountKey",account},{"goals",QJsonArray::fromStringList(goals)}});
+    }
+    if (error) error->clear(); return true;
+}
+bool exportTransferSelections(const LogDatabase& db,QJsonArray* output,QString* error)
+{
+    if (!db.isOpen() || !db.fileIdentityMatchesOpen()) { if (error) *error=QStringLiteral("Log unavailable"); return false; }
+    static const QRegularExpression keyPattern(QStringLiteral("\\Aqslplanner\\.goals\\.(?:v1\\.profile\\.(0|[1-9][0-9]*)|v2\\.profile\\.(0|[1-9][0-9]*)\\.account\\.([0-9a-f]{64}))\\z"));
+    const QString prefix=QStringLiteral("qslplanner.goals."); QSqlQuery query(db.connection());
+    query.prepare(QStringLiteral("SELECT key,value FROM app_setting WHERE substr(key,1,?)=? ORDER BY key LIMIT 10001"));
+    query.addBindValue(prefix.size()); query.addBindValue(prefix);
+    if (!query.exec()) { if (error) *error=QStringLiteral("Cannot read QSL selections"); return false; }
+    QJsonArray rows;
+    while (query.next()) {
+        if (rows.size()>=10000) { if (error) *error=QStringLiteral("Too many QSL selections"); return false; }
+        const auto match=keyPattern.match(query.value(0).toString());
+        bool ok=false; const int id=(match.captured(1).isEmpty()?match.captured(2):match.captured(1)).toInt(&ok);
+        if (!match.hasMatch() || !ok) { if (error) *error=QStringLiteral("Invalid QSL selection key"); return false; }
+        QString uuid;
+        if (id) {
+            const auto profile=db.stationProfile(id);
+            if (!profile || profile->deleted || profile->uuid.isEmpty()) { if (error) *error=QStringLiteral("QSL selection station profile unavailable"); return false; }
+            uuid=profile->uuid;
+        }
+        const auto doc=QJsonDocument::fromJson(query.value(1).toString().toUtf8());
+        if (!doc.isArray()) { if (error) *error=QStringLiteral("Invalid QSL selection"); return false; }
+        rows.append(QJsonObject{{"profileUuid",uuid},{"accountKey",match.captured(3)},{"goals",doc.array()}});
+    }
+    if (query.lastError().isValid()) { if (error) *error=QStringLiteral("Cannot read QSL selections"); return false; }
+    return normalizeTransferSelections(rows,output,error);
+}
+bool importTransferSelections(LogDatabase& db,const QJsonArray& input,QStringList* kept,QString* error)
+{
+    QJsonArray rows;
+    if (!db.isOpen() || !db.fileIdentityMatchesOpen() || !normalizeTransferSelections(input,&rows,error)) return false;
+    QHash<QString,int> profiles;
+    for (const auto& profile:db.stationProfiles(false)) profiles.insert(profile.uuid,int(profile.id));
+    QSqlQuery query(db.connection());
+    if (!query.exec(QStringLiteral("SAVEPOINT transfer_qsl_goals"))) { if (error) *error=QStringLiteral("Cannot prepare QSL selections"); return false; }
+    bool ok=true; QString detail;
+    for (const auto& value:rows) {
+        const auto row=value.toObject(); const QString uuid=row.value("profileUuid").toString();
+        if (!uuid.isEmpty() && !profiles.contains(uuid)) { ok=false; detail=QStringLiteral("QSL selection station profile unavailable"); break; }
+        const int id=uuid.isEmpty()?0:profiles.value(uuid); const QString account=row.value("accountKey").toString();
+        const QString key=account.isEmpty()?goalSelectionKey(id):QStringLiteral("qslplanner.goals.v2.profile.%1.account.%2").arg(id).arg(account);
+        query.prepare(QStringLiteral("INSERT OR IGNORE INTO app_setting(key,value) VALUES(?,?)"));
+        query.addBindValue(key); query.addBindValue(QString::fromUtf8(QJsonDocument(row.value("goals").toArray()).toJson(QJsonDocument::Compact)));
+        if (!query.exec()) { ok=false; break; }
+        if (query.numRowsAffected()==0 && kept) kept->append(key);
+    }
+    if (ok && query.exec(QStringLiteral("RELEASE transfer_qsl_goals"))) { if (error) error->clear(); return true; }
+    query.exec(QStringLiteral("ROLLBACK TO transfer_qsl_goals")); query.exec(QStringLiteral("RELEASE transfer_qsl_goals"));
+    if (error) *error=detail.isEmpty()?QStringLiteral("Cannot import QSL selections"):detail; return false;
+}
 std::optional<QStringList> loadGoalSelectionForAccount(const LogDatabase& db, int profileId, const QString& account, QString* error)
 {
     if (account.isEmpty()) return loadGoalSelection(db,profileId,error);
@@ -171,6 +250,72 @@ bool validCost(const RouteCost& cost)
     }
     return true;
 }
+}
+bool normalizeTransferCosts(const QJsonValue& input,QJsonArray* output,QString* error)
+{
+    if (!output) return false;
+    *output={};
+    if (input.isUndefined() || input.isNull()) return true;
+    if (!input.isArray() || input.toArray().size()>10000) { if (error) *error=QStringLiteral("Invalid QSL route costs"); return false; }
+    QSet<QString> keys;
+    for (const auto& value:input.toArray()) {
+        const auto row=value.toObject();
+        for (const auto* field : {"manager","channel","amount","currency","basis","source","observedDate"})
+            if (!value.isObject() || !row.value(QLatin1String(field)).isString()) {
+                if (error) *error=QStringLiteral("Invalid QSL route cost"); return false;
+            }
+        const QString manager=row.value("manager").toString(), channel=row.value("channel").toString();
+        const QString key=costKey(manager,channel);
+        const RouteCost cost{row.value("amount").toString(),row.value("currency").toString(),row.value("basis").toString(),
+                             row.value("source").toString(),row.value("observedDate").toString()};
+        if (key.isEmpty() || manager!=manager.simplified().toUpper() || channel!=channel.trimmed().toUpper()
+            || !validCost(cost) || keys.contains(key)) {
+            if (error) *error=QStringLiteral("Invalid or duplicated QSL route cost"); return false;
+        }
+        keys.insert(key);
+        output->append(QJsonObject{{"manager",manager},{"channel",channel},{"amount",cost.amount},{"currency",cost.currency},
+                                   {"basis",cost.basis},{"source",cost.source},{"observedDate",cost.observedDate}});
+    }
+    if (error) error->clear(); return true;
+}
+bool exportTransferCosts(const LogDatabase& db,QJsonArray* output,QString* error)
+{
+    if (!db.isOpen() || !db.fileIdentityMatchesOpen()) { if (error) *error=QStringLiteral("Log unavailable"); return false; }
+    const QString prefix=QStringLiteral("qslplanner.paper-cost."); QSqlQuery query(db.connection());
+    query.prepare(QStringLiteral("SELECT key,value FROM app_setting WHERE substr(key,1,?)=? ORDER BY key LIMIT 10001"));
+    query.addBindValue(prefix.size()); query.addBindValue(prefix);
+    if (!query.exec()) { if (error) *error=QStringLiteral("Cannot read QSL route costs"); return false; }
+    QJsonArray rows;
+    while (query.next()) {
+        if (rows.size()>=10000) { if (error) *error=QStringLiteral("Too many QSL route costs"); return false; }
+        const auto doc=QJsonDocument::fromJson(query.value(1).toString().toUtf8()); QJsonArray clean;
+        if (!doc.isObject() || !normalizeTransferCosts(QJsonArray{doc.object()},&clean,error)) return false;
+        const auto row=clean.first().toObject();
+        if (query.value(0).toString()!=costKey(row.value("manager").toString(),row.value("channel").toString())) {
+            if (error) *error=QStringLiteral("QSL route cost does not match its key"); return false;
+        }
+        rows.append(row);
+    }
+    if (query.lastError().isValid()) { if (error) *error=QStringLiteral("Cannot read QSL route costs"); return false; }
+    return normalizeTransferCosts(rows,output,error);
+}
+bool importTransferCosts(LogDatabase& db,const QJsonArray& input,QStringList* kept,QString* error)
+{
+    QJsonArray rows;
+    if (!db.isOpen() || !db.fileIdentityMatchesOpen() || !normalizeTransferCosts(input,&rows,error)) return false;
+    QSqlQuery query(db.connection());
+    if (!query.exec(QStringLiteral("SAVEPOINT transfer_qsl_costs"))) { if (error) *error=QStringLiteral("Cannot prepare QSL costs"); return false; }
+    bool ok=true;
+    for (const auto& value:rows) {
+        const auto row=value.toObject(); const QString key=costKey(row.value("manager").toString(),row.value("channel").toString());
+        query.prepare(QStringLiteral("INSERT OR IGNORE INTO app_setting(key,value) VALUES(?,?)"));
+        query.addBindValue(key); query.addBindValue(QString::fromUtf8(QJsonDocument(row).toJson(QJsonDocument::Compact)));
+        if (!query.exec()) { ok=false; break; }
+        if (query.numRowsAffected()==0 && kept) kept->append(key);
+    }
+    if (ok && query.exec(QStringLiteral("RELEASE transfer_qsl_costs"))) { if (error) error->clear(); return true; }
+    query.exec(QStringLiteral("ROLLBACK TO transfer_qsl_costs")); query.exec(QStringLiteral("RELEASE transfer_qsl_costs"));
+    if (error) *error=QStringLiteral("Cannot import QSL route costs"); return false;
 }
 std::optional<RouteCost> routeCost(const LogDatabase& db, const QString& manager, const QString& channel, QString* error)
 {

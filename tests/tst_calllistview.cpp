@@ -3,6 +3,9 @@
 #include <QFile>
 #include <QFontDatabase>
 #include <QImage>
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QJsonObject>
 #include <QQmlEngine>
 #include <QQuickItem>
 #include <QQuickStyle>
@@ -37,6 +40,31 @@ private slots:
         QSettings::setPath(QSettings::IniFormat, QSettings::UserScope, m_settings.path());
         QQuickStyle::setStyle("Basic");
         QGuiApplication::setFont(QFontDatabase::systemFont(QFontDatabase::GeneralFont));
+    }
+    void importedListCanChooseSourceAB() {
+        QTemporaryDir temp; QVERIFY(temp.isValid());
+        const auto storage=temp.filePath("cache"), oldFile=temp.filePath("old.csv"), newFile=temp.filePath("new.csv");
+        QVERIFY(writeFake(oldFile,"Call,Name\nZZ0TEST1,Original\n"));
+        QVERIFY(writeFake(newFile,"Call,Name\nZZ0TEST2,Replacement\n"));
+        { CallListController source(storage); source.add(QUrl::fromLocalFile(oldFile),"List",{}); QTRY_VERIFY(!source.busy()); }
+        const auto manifest=QDir(storage).filePath("lists.json"); QFile file(manifest); QVERIFY(file.open(QIODevice::ReadOnly));
+        auto object=QJsonDocument::fromJson(file.readAll()).object(); file.close(); auto rows=object.value("sources").toArray();
+        auto row=rows.first().toObject(); row.insert("path",QString()); rows[0]=row; object.insert("sources",rows);
+        QVERIFY(file.open(QIODevice::WriteOnly|QIODevice::Truncate)); file.write(QJsonDocument(object).toJson()); file.close();
+        CallListController lists(storage); lists.start(); QTRY_VERIFY(!lists.busy());
+        QQuickView view; view.setResizeMode(QQuickView::SizeRootObjectToView); view.resize(760,800);
+        view.setInitialProperties({{"controller",QVariant::fromValue<QObject*>(&lists)}});
+        view.setSource(QUrl::fromLocalFile(QStringLiteral(QML_DIR "/CallListSettings.qml")));
+        QCOMPARE(view.status(),QQuickView::Ready); view.show();
+        QTRY_COMPARE(items(view.rootObject(),"callListReload").size(),1);
+        auto reload=items(view.rootObject(),"callListReload").first(); QVERIFY(!reload->isEnabled());
+        auto choose=items(view.rootObject(),"callListChooseSource"); QCOMPARE(choose.size(),1); QVERIFY(choose.first()->isEnabled());
+        QVERIFY(QMetaObject::invokeMethod(choose.first(),"clicked"));
+        auto dialog=view.rootObject()->findChild<QObject*>("callListSourceDialog"); QVERIFY(dialog);
+        QVERIFY(dialog->setProperty("selectedFile",QUrl::fromLocalFile(newFile)));
+        QVERIFY(QMetaObject::invokeMethod(dialog,"accepted")); QTRY_VERIFY(!lists.busy());
+        QTRY_COMPARE(lists.lookup("ZZ0TEST2").size(),1); QVERIFY(lists.lookup("ZZ0TEST1").isEmpty());
+        QTRY_VERIFY(items(view.rootObject(),"callListReload").first()->isEnabled());
     }
     void realViews_data() {
         QTest::addColumn<int>("width"); QTest::addColumn<QString>("theme"); QTest::addColumn<QString>("format");

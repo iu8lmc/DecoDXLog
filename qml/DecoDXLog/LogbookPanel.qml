@@ -40,6 +40,36 @@ GlassPanel {
         property string sortKey: "utc"
         property bool sortAscending: false
     }
+    // Keep every live Settings object in step: an older view can otherwise
+    // write its cached value back when it closes, after a successful export.
+    property bool applyingSharedLogPreference: false
+    function publishLogPreference(key, value) {
+        if (root.applyingSharedLogPreference) return
+        if (key === "savedFilters") decolog.persistLogbookSavedFilters(value)
+        else {
+            logStore.setValue(key, value)
+            decolog.publishLogbookPreference(key, value)
+        }
+    }
+    Connections {
+        target: logStore
+        function onHiddenColumnsChanged() { root.publishLogPreference("hiddenColumns", logStore.hiddenColumns) }
+        function onColumnLayoutChanged() { root.publishLogPreference("columnLayout", logStore.columnLayout) }
+        function onJourneyColumnMigratedChanged() { root.publishLogPreference("journeyColumnMigrated", logStore.journeyColumnMigrated) }
+        function onColumnWidthsChanged() { root.publishLogPreference("columnWidths", logStore.columnWidths) }
+        function onSavedFiltersChanged() { root.publishLogPreference("savedFilters", logStore.savedFilters) }
+        function onQslTintChanged() { root.publishLogPreference("qslTint", logStore.qslTint) }
+        function onSortKeyChanged() { root.publishLogPreference("sortKey", logStore.sortKey) }
+        function onSortAscendingChanged() { root.publishLogPreference("sortAscending", logStore.sortAscending) }
+    }
+    Connections {
+        target: decolog
+        function onLogbookPreferenceChanged(key, value) {
+            root.applyingSharedLogPreference = true
+            logStore[key] = value
+            root.applyingSharedLogPreference = false
+        }
+    }
     Connections {
         target: root.model
         function onSortChanged() {
@@ -273,6 +303,28 @@ GlassPanel {
         return src === "udp" || src === "rec" ? Theme.secondaryColor : src === "cld" ? Theme.warningColor : Theme.textSecondary
     }
     property string probeCustomKey: "custom:APP_MY_ANTENNA"
+    function probeImmediateTransferPreferences() {
+        root.hiddenColumnsEdited("dxcc,source")
+        root.columnWidthsEdited('{"call":173}')
+        root.savedFiltersEdited({"Recent": {bands: ["20m"], text: "SYNTHETIC"}})
+    }
+    function probeTransferHiddenAndFilter() {
+        root.hiddenColumnsEdited("dxcc,source")
+        root.savedFiltersEdited({"Recent": {bands: ["20m"], text: "SYNTHETIC"}})
+    }
+    function probeTransferWidths() { root.columnWidthsEdited('{"call":173}') }
+    function probePortableSavedFilter() {
+        const id=decolog.stationProfiles.activeProfileId
+        logStore.savedFilters = {"Fixture station": {profile: id, bands: ["20m"], text: "SYNTHETIC"}}
+        logStore.sync()
+        console.warn("PROBE transfer savedFilter profile=" + id + " name=" + Object.keys(logStore.savedFilters).join(","))
+    }
+    function probePortableSavedFilterRead() {
+        const row=logStore.savedFilters["Fixture station"]
+        if (row) root.model.applyFilterState(row)
+        console.warn("PROBE transfer savedFilter restored=" + !!row + " profile=" + root.model.profileFilter
+                     + " text=" + (row ? row.text : ""))
+    }
     property string probeCustomValue: "Dipole"
     function probeCustomFilter(key, value) {
         probeCustomKey=key || "custom:APP_MY_ANTENNA"; probeCustomValue=value || "Dipole"

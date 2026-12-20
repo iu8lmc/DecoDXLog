@@ -227,6 +227,8 @@ struct AwardItem {
     QString name;               // nome leggibile, se c'e'
     QSet<QString> bandsWorked;
     QSet<QString> bandsConfirmed;
+    QHash<QString, QString> bandCalls; // representative QSO, preferring confirmed evidence
+    QSet<QString> bandsWithConfirmedCall;
     bool confirmedInScope{false};
     int qsoCount{0};
     QDateTime first;

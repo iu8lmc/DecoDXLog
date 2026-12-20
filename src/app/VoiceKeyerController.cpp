@@ -266,8 +266,38 @@ bool VoiceKeyerController::hasMessage(int slot) const
     return slot >= 0 && slot < kSlots && f.exists() && f.size() > 44;
 }
 
+bool VoiceKeyerController::transferReviewRequired() const
+{
+    return QSettings().value(QStringLiteral("dvk/transferReview"),false).toBool();
+}
+
+QString VoiceKeyerController::confirmTransferReview()
+{
+    QSettings settings;
+    if (settings.contains(QStringLiteral("settingsTransfer/pending")))
+        return tr("Finish or cancel the pending settings import first.");
+    const auto review=settings.value(QStringLiteral("dvk/transferReview"));
+    const auto canceled=settings.value(QStringLiteral("dvk/transferReviewCanceled"));
+    settings.remove(QStringLiteral("dvk/transferReview"));
+    settings.remove(QStringLiteral("dvk/transferReviewCanceled")); settings.sync();
+    if (settings.status()!=QSettings::NoError) {
+        // QSettings caches removals even when the underlying write fails.
+        // Keep playback blocked in this process as well as on disk.
+        if (review.isValid()) settings.setValue(QStringLiteral("dvk/transferReview"),review);
+        if (canceled.isValid()) settings.setValue(QStringLiteral("dvk/transferReviewCanceled"),canceled);
+        return tr("Could not save the voice message review.");
+    }
+    emit stateChanged();
+    return {};
+}
+
 void VoiceKeyerController::play(int slot)
 {
+    if (transferReviewRequired()) {
+        stop();
+        if (m_ctx.activity) m_ctx.activity(QStringLiteral("DVK"),tr("Review voice messages and labels after the interrupted settings import."),QStringLiteral("warning"));
+        return;
+    }
     if (core::testAudioSilent()) {
         stop();
         return;

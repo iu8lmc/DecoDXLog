@@ -29,6 +29,8 @@ public:
     Q_INVOKABLE void inspect(const QUrl& file, const QVariantMap& options);
     Q_INVOKABLE void add(const QUrl& file, const QString& label, const QVariantMap& options);
     Q_INVOKABLE void reload(const QString& id);
+    // Reconnect a transferred list to a source file on this computer.
+    Q_INVOKABLE void chooseSource(const QString& id, const QUrl& file);
     Q_INVOKABLE void setEnabled(const QString& id, bool enabled);
     Q_INVOKABLE void remove(const QString& id);
     Q_INVOKABLE QVariantList lookup(const QString& call) const;

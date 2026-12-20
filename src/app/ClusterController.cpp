@@ -276,7 +276,7 @@ void ClusterController::createConnection(const ClusterSource& source)
 {
     auto* c = new ClusterConnection(source, this);
     c->setLoginProvider([this] { return m_ctx.stationCall ? m_ctx.stationCall() : QString(); });
-    c->setSecretReader([this](const QString& service, std::function<void(const QString&, const QString&)> done) {
+    c->setSecretReader([this, c](const QString& service, std::function<void(const QString&, const QString&)> done) {
         if (!m_ctx.credentials) {
             done({}, tr("no keystore"));
             return;
@@ -286,6 +286,11 @@ void ClusterController::createConnection(const ClusterSource& source)
         // non decifrabile" sono due diagnosi diverse e richiedono azioni diverse.
         if (!m_ctx.credentials->hasSecret(service)) {
             done({}, {});
+            return;
+        }
+        if (service.startsWith(QLatin1String("cluster:"))
+            && !m_ctx.credentials->clusterBindingMatches(service,c->source().toMap())) {
+            done({},tr("the saved node password belongs to a different source endpoint; review and save it again"));
             return;
         }
         m_ctx.credentials->readSecret(service, std::move(done));
@@ -340,9 +345,13 @@ QVariantList ClusterController::sources() const
         m.insert(QStringLiteral("lastSpot"), c->lastSpotAt().isValid() ? c->lastSpotAt().toString(QStringLiteral("HH:mm")) : QString());
         m.insert(QStringLiteral("checking"), m_checking.contains(c->source().id));
         m.insert(QStringLiteral("checkText"), m_checkText.value(c->source().id));
-        m.insert(QStringLiteral("passwordStored"),
-                 m_ctx.credentials && m_ctx.credentials->hasSecret(clusterCredential(c->source().id)));
-        m.insert(QStringLiteral("passwordStatus"), m_passwordStatus.value(c->source().id));
+        const QString service=clusterCredential(c->source().id);
+        const bool stored=m_ctx.credentials && m_ctx.credentials->hasSecret(service);
+        m.insert(QStringLiteral("passwordStored"),stored);
+        QString status=m_passwordStatus.value(c->source().id);
+        if (stored && status.isEmpty() && !m_ctx.credentials->clusterBindingMatches(service,c->source().toMap()))
+            status=tr("The saved node password belongs to a different source endpoint; review and save it again.");
+        m.insert(QStringLiteral("passwordStatus"),status);
         out << m;
     }
     return out;
@@ -400,6 +409,22 @@ void ClusterController::updateSource(const QString& id, const QVariantMap& map)
     emit sourcesChanged();
 }
 
+bool ClusterController::restoreProtectedCommands(const QVariantMap& expected, const QString& commands)
+{
+    auto* c=connectionFor(expected.value("id").toString());
+    if (!c || commands.isEmpty()) return false;
+    auto source=c->source();
+    if (source.enabled || !source.commands.isEmpty()
+        || source.host.trimmed().compare(expected.value("host").toString().trimmed(),Qt::CaseInsensitive)!=0
+        || source.port!=expected.value("port").toInt()
+        || source.login.trimmed()!=expected.value("login").toString().trimmed()
+        || source.type!=expected.value("type").toString()) return false;
+    source.commands=commands; c->setSource(source); saveSources();
+    QSettings settings; settings.sync();
+    emit sourcesChanged();
+    return settings.status()==QSettings::NoError;
+}
+
 void ClusterController::removeSource(const QString& id)
 {
     ClusterConnection* c = connectionFor(id);
@@ -422,6 +447,10 @@ void ClusterController::saveSourcePassword(const QString& id, const QString& pas
     ClusterConnection* c = connectionFor(id);
     if (!c || !m_ctx.credentials || password.isEmpty())
         return;
+    if (!m_ctx.credentials->prepareClusterPasswordReplacement(clusterCredential(id),c->source().toMap())) {
+        m_passwordStatus.insert(id,tr("Cannot save the node password endpoint; the password was not changed."));
+        emit sourcesChanged(); return;
+    }
     m_passwordStatus.insert(id, tr("Saving the node password in the system keystore…"));
     m_restartAfterPasswordSave.insert(id);
     emit sourcesChanged();

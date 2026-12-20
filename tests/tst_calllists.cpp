@@ -2,11 +2,13 @@
 // exclusively in QTemporaryDir and are removed automatically, including on failure.
 #include "app/CallListController.h"
 #include "core/CallList.h"
+#include "core/SettingsTransfer.h"
 #include <QDir>
 #include <QElapsedTimer>
 #include <QFile>
 #include <QJsonDocument>
 #include <QSignalSpy>
+#include <QSettings>
 #include <QTemporaryDir>
 #include <QTest>
 #include <QTimer>
@@ -26,6 +28,74 @@ class TestCallLists : public QObject {
         return {};
     }
 private slots:
+    void transferSharedSnapshotsAndChooseSourceAB() {
+        using namespace decolog::core::settingstransfer;
+        for (const bool removeFirst : {false,true}) {
+            QTemporaryDir temp; QVERIFY(temp.isValid());
+            const auto sourceRoot=temp.filePath("source"), targetRoot=temp.filePath("target");
+            const auto original=temp.filePath("original.csv"), replacement=temp.filePath("replacement.csv");
+            QVERIFY(write(original,"Call,Name\nZZ0TEST1,Original\n"));
+            QVERIFY(write(replacement,"Call,Name\nZZ0TEST2,Replacement\n"));
+            { CallListController source(QDir(sourceRoot).filePath("call-lists"));
+              source.start(); QTRY_VERIFY(!source.busy());
+              source.add(QUrl::fromLocalFile(original),"First",{}); QTRY_VERIFY(!source.busy());
+              source.add(QUrl::fromLocalFile(original),"Second",{}); QTRY_VERIFY(!source.busy()); }
+            QSettings settings(temp.filePath("settings.ini"),QSettings::IniFormat); QByteArray json=exportSettings(settings); QString error;
+            QVERIFY2(attachResources(&json,sourceRoot,&error),qPrintable(error)); QVariantMap resources;
+            QVERIFY2(readResources(json,&resources,&error),qPrintable(error));
+            const auto imported=importResources(resources,targetRoot); QVERIFY2(imported.error.isEmpty(),qPrintable(imported.error));
+            const auto storage=QDir(targetRoot).filePath("call-lists");
+            { CallListController target(storage); target.start(); QTRY_VERIFY(!target.busy());
+              QCOMPARE(target.sources().size(),2); QCOMPARE(target.lookup("ZZ0TEST1").size(),2);
+              const auto first=target.sources().first().toMap(); const auto id=first.value("id").toString();
+              QVERIFY(first.value("path").toString().isEmpty());
+              if (removeFirst) { target.remove(id); QTRY_VERIFY(!target.busy()); }
+              else {
+                  target.chooseSource(id,QUrl::fromLocalFile(temp.filePath("missing.csv"))); QTRY_VERIFY(!target.busy());
+                  QCOMPARE(target.lookup("ZZ0TEST1").size(),2); QVERIFY(target.sources().first().toMap().value("path").toString().isEmpty());
+                  target.chooseSource(id,QUrl::fromLocalFile(replacement)); QTRY_VERIFY(!target.busy());
+                  QCOMPARE(target.lookup("ZZ0TEST2").size(),1); QCOMPARE(target.sources().first().toMap().value("id").toString(),id);
+                  QCOMPARE(target.sources().first().toMap().value("path").toString(),replacement);
+              }
+              QCOMPARE(target.lookup("ZZ0TEST1").size(),1); }
+            { CallListController reopened(storage); reopened.start(); QTRY_VERIFY(!reopened.busy());
+              QCOMPARE(reopened.lookup("ZZ0TEST1").size(),1); QCOMPARE(reopened.lookup("ZZ0TEST2").size(),removeFirst ? 0 : 1); }
+        }
+    }
+    void transferReloadsOfflineListsAB() {
+        using namespace decolog::core::settingstransfer;
+        QTemporaryDir temp;
+        const QString sourceRoot = temp.filePath("source");
+        const QString targetRoot = temp.filePath("target");
+        const QString sourceFile = temp.filePath("source.csv");
+        const QString targetFile = temp.filePath("target.csv");
+        QVERIFY(write(sourceFile, "Call,Name\nZZ0TEST1,Remote\n"));
+        QVERIFY(write(targetFile, "Call,Name\nZZ0TEST2,Local\n"));
+        {
+            CallListController source(QDir(sourceRoot).filePath("call-lists"));
+            source.start(); QTRY_VERIFY(!source.busy());
+            source.add(QUrl::fromLocalFile(sourceFile), "Remote list", {}); QTRY_VERIFY(!source.busy());
+            QCOMPARE(source.lookup("ZZ0TEST1").size(), 1);
+            CallListController target(QDir(targetRoot).filePath("call-lists"));
+            target.start(); QTRY_VERIFY(!target.busy());
+            target.add(QUrl::fromLocalFile(targetFile), "Local list", {}); QTRY_VERIFY(!target.busy());
+            QCOMPARE(target.lookup("ZZ0TEST2").size(), 1);
+            QVERIFY(target.lookup("ZZ0TEST1").isEmpty());
+        }
+        QSettings settings(temp.filePath("settings.ini"), QSettings::IniFormat);
+        QByteArray json = exportSettings(settings); QString error;
+        QVERIFY2(attachResources(&json, sourceRoot, &error), qPrintable(error));
+        QVariantMap resources;
+        QVERIFY2(readResources(json, &resources, &error), qPrintable(error));
+        const auto result = importResources(resources, targetRoot);
+        QVERIFY2(result.error.isEmpty(), qPrintable(result.error));
+        QVERIFY(QFile::remove(sourceFile));
+        CallListController restored(QDir(targetRoot).filePath("call-lists"));
+        restored.start(); QTRY_VERIFY(!restored.busy());
+        QCOMPARE(restored.sources().size(), 2);
+        QCOMPARE(restored.lookup("ZZ0TEST1").size(), 1);
+        QCOMPARE(restored.lookup("ZZ0TEST2").size(), 1);
+    }
     void csvQuotingAndEncodings() {
         const auto data = CallList::parse(QByteArray("\xef\xbb\xbf") +
             "Call,Name,Club,Number,QTH\r\nzz0test1,\"Invented, \"\"Name\"\"\",Fake A,001,\"Line one\nLine two\"\r\n");

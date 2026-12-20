@@ -2,6 +2,7 @@
 #include "app/So2rController.h"
 #include "app/RotorController.h"
 #include "core/RotorGateway.h"
+#include "core/SettingsTransfer.h"
 
 #include <QSettings>
 #include <QSignalSpy>
@@ -12,6 +13,7 @@
 #include <QTimer>
 #include <QProcess>
 #include <QStandardPaths>
+#include <QTemporaryDir>
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <limits>
@@ -35,6 +37,40 @@ private slots:
     {
         QCOMPARE(core::otrsp::commands(1, false), QStringList({"TX1", "RX1"}));
         QCOMPARE(core::otrsp::commands(2, true), QStringList({"TX2", "RX2S"}));
+    }
+
+    void importedRotorRequiresExplicitEnableAB()
+    {
+        using namespace core::settingstransfer;
+        QTemporaryDir dir; QVERIFY(dir.isValid());
+        QTcpServer local,foreign; QVERIFY(local.listen(QHostAddress::LocalHost,0));
+        QVERIFY(foreign.listen(QHostAddress::LocalHost,0));
+        QSettings source(dir.filePath("source.ini"),QSettings::IniFormat);
+        source.setValue("rotor/backend","rotctld"); source.setValue("rotor/host","127.0.0.1");
+        source.setValue("rotor/port",foreign.serverPort()); source.setValue("rotor/enabled",true);
+        source.setValue("ui/theme","synthetic-theme");
+        QVariantMap portable,device; QString error; const auto document=exportSettings(source);
+        QVERIFY2(readSettings(document,&portable,&error),qPrintable(error));
+        QVERIFY2(readDeviceSettings(document,&device,&error),qPrintable(error));
+        for (const bool includeDevice : {false,true}) {
+            QSettings settings; settings.clear();
+            settings.setValue("rotor/backend","rotctld"); settings.setValue("rotor/host","127.0.0.1");
+            settings.setValue("rotor/port",local.serverPort()); settings.setValue("rotor/enabled",true); settings.sync();
+            importSettings(settings,portable); importDeviceSettings(settings,device,includeDevice); settings.sync();
+            QCOMPARE(settings.value("ui/theme").toString(),QString("synthetic-theme"));
+            app::RotorController rotor({}); rotor.start();
+            if (includeDevice) {
+                QVERIFY(!rotor.enabled()); QTest::qWait(250);
+                QVERIFY(!local.hasPendingConnections()); QVERIFY(!foreign.hasPendingConnections());
+                rotor.setEnabled(true);
+            } else QVERIFY(rotor.enabled());
+            auto& expected=includeDevice ? foreign : local;
+            auto& unexpected=includeDevice ? local : foreign;
+            QTRY_VERIFY_WITH_TIMEOUT(expected.hasPendingConnections(),3000); QVERIFY(!unexpected.hasPendingConnections());
+            auto* connection=expected.nextPendingConnection(); QVERIFY(connection);
+            connection->close(); delete connection; rotor.setEnabled(false);
+        }
+        QSettings().clear();
     }
 
     void builtinGatewayForwardsExternalRotorCommand()

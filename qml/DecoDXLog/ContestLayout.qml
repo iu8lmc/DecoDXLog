@@ -100,6 +100,14 @@ Item {
         property string order: ""
     }
 
+    function flushSettingsForTransfer() {
+        for (const key of ["shown", "floating", "geometry", "order"])
+            saved.setValue(key, saved[key])
+        saved.sync()
+    }
+
+    function probeTransferOrder(value) { saved.order = value }
+
     function listOf(text, fallback) {
         const out = []
         const parts = text === "-" ? [] : text.length > 0 ? text.split(",") : fallback

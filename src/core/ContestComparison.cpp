@@ -115,6 +115,85 @@ bool writeGoal(const QSqlDatabase &db,const QString &contest,QDate from,QDate to
     return true;
 }
 }
+bool normalizeTransferGoals(const QJsonValue& input,QJsonArray* output,QString* error)
+{
+    if (!output) return false;
+    *output={};
+    if (input.isUndefined() || input.isNull()) return true;
+    if (!input.isArray() || input.toArray().size()>1000) { if (error) *error=QStringLiteral("Invalid contest goals"); return false; }
+    QSet<QString> keys;
+    for (const auto& value:input.toArray()) {
+        const auto row=value.toObject();
+        const QString contest=row.value("contest").toString();
+        const auto from=QDate::fromString(row.value("from").toString(),Qt::ISODate);
+        const auto to=QDate::fromString(row.value("to").toString(),Qt::ISODate);
+        const double target=row.value("target").toDouble(-1);
+        if (!value.isObject() || contest!=contest.trimmed().toUpper() || !validGoalKey(contest,from,to)
+            || from.toString(Qt::ISODate)!=row.value("from").toString() || to.toString(Qt::ISODate)!=row.value("to").toString()
+            || target<0 || target>100000 || target!=int(target)) {
+            if (error) *error=QStringLiteral("Invalid contest goal"); return false;
+        }
+        const QString key=goalKey(contest,from,to);
+        if (keys.contains(key)) { if (error) *error=QStringLiteral("Duplicated contest goal"); return false; }
+        keys.insert(key);
+        output->append(QJsonObject{{"contest",contest},{"from",from.toString(Qt::ISODate)},
+                                  {"to",to.toString(Qt::ISODate)},{"target",int(target)}});
+    }
+    if (error) error->clear(); return true;
+}
+bool exportTransferGoals(const QSqlDatabase& db,QJsonArray* output,QString* error)
+{
+    if (!db.isOpen() || !output) { if (error) *error=QStringLiteral("Log is not open"); return false; }
+    QSqlQuery query(db);
+    query.prepare(QStringLiteral("SELECT key,value FROM app_setting WHERE substr(key,1,?)=? ORDER BY key LIMIT 1001"));
+    query.addBindValue(goalPrefix.size()); query.addBindValue(goalPrefix);
+    if (!query.exec()) { if (error) *error=QStringLiteral("Cannot read contest goals"); return false; }
+    QJsonArray rows;
+    while (query.next()) {
+        if (rows.size()>=1000) { if (error) *error=QStringLiteral("Too many contest goals"); return false; }
+        const auto doc=QJsonDocument::fromJson(query.value(1).toString().toUtf8());
+        QJsonArray one;
+        if (!doc.isObject() || doc.object().value("format").toInt()!=1
+            || !normalizeTransferGoals(QJsonArray{doc.object()},&one,error)) return false;
+        const auto row=one.first().toObject();
+        const auto from=QDate::fromString(row.value("from").toString(),Qt::ISODate);
+        const auto to=QDate::fromString(row.value("to").toString(),Qt::ISODate);
+        Goal goal; QString detail;
+        if (query.value(0).toString()!=goalKey(row.value("contest").toString(),from,to)
+            || !readGoal(db,row.value("contest").toString(),from,to,goal,detail) || goal.revision<1) {
+            if (error) *error=QStringLiteral("Invalid saved contest goal"); return false;
+        }
+        rows.append(row);
+    }
+    if (query.lastError().isValid()) { if (error) *error=QStringLiteral("Cannot read contest goals"); return false; }
+    return normalizeTransferGoals(rows,output,error);
+}
+bool importTransferGoals(const QSqlDatabase& db,const QJsonArray& input,QStringList* kept,QString* error)
+{
+    QJsonArray rows;
+    if (!db.isOpen() || !normalizeTransferGoals(input,&rows,error)) return false;
+    QSqlQuery query(db);
+    if (!query.exec(QStringLiteral("SAVEPOINT transfer_contest_goals"))) { if (error) *error=QStringLiteral("Cannot prepare contest goals"); return false; }
+    bool ok=true, changed=false;
+    int clock=0,next=0; QString detail;
+    ok=readClock(db,clock,detail);
+    for (const auto& value:rows) {
+        if (!ok) break;
+        const auto row=value.toObject(); const QString contest=row.value("contest").toString();
+        const auto from=QDate::fromString(row.value("from").toString(),Qt::ISODate);
+        const auto to=QDate::fromString(row.value("to").toString(),Qt::ISODate);
+        Goal current; ok=readGoal(db,contest,from,to,current,detail);
+        if (!ok) break;
+        if (current.revision) { if (kept) kept->append(goalKey(contest,from,to)); continue; }
+        Goal imported; ok=writeGoal(db,contest,from,to,row.value("target").toInt(),0,imported,detail);
+        changed|=ok;
+    }
+    if (ok && changed) ok=advanceClock(db,clock,next,detail);
+    if (ok && query.exec(QStringLiteral("RELEASE transfer_contest_goals"))) { if (error) error->clear(); return true; }
+    query.exec(QStringLiteral("ROLLBACK TO transfer_contest_goals")); query.exec(QStringLiteral("RELEASE transfer_contest_goals"));
+    if (error) *error=detail.isEmpty()?QStringLiteral("Cannot import contest goals"):detail;
+    return false;
+}
 GoalPair loadGoals(const QSqlDatabase &db,const QString &contestId,QDate fromA,QDate toA,QDate fromB,QDate toB)
 {
     GoalPair result; const QString contest=contestId.trimmed().toUpper();

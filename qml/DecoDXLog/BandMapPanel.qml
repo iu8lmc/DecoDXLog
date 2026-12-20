@@ -96,6 +96,31 @@ GlassPanel {
         property bool useFilter: false
         property bool follow: true
     }
+    property bool applyingSharedPreference: false
+    function publishSharedPreference(key, value) {
+        if (root.applyingSharedPreference) return
+        store.setValue(key, value); decolog.publishSharedPanelPreference("bandmap", key, value)
+    }
+    Connections {
+        target: store
+        function onBandChanged() { root.publishSharedPreference("band", store.band) }
+        function onZoomChanged() { root.publishSharedPreference("zoom", store.zoom) }
+        function onUseFilterChanged() { root.publishSharedPreference("useFilter", store.useFilter) }
+        function onFollowChanged() { root.publishSharedPreference("follow", store.follow) }
+    }
+    Connections {
+        target: decolog
+        function onSharedPanelPreferenceChanged(scope, key, value) {
+            if (scope !== "bandmap") return
+            root.applyingSharedPreference = true; store[key] = value; root.applyingSharedPreference = false
+        }
+    }
+    function probeImmediateTransferPreferences(second) {
+        store.band = second ? "20m" : "40m"
+        store.zoom = second ? 3 : 1
+        store.useFilter = second
+        store.follow = !second
+    }
 
     // Gli spot arrivano a raffiche: la mappa si rifa' al massimo una volta al secondo.
     Timer {

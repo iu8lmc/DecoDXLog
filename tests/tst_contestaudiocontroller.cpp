@@ -1,4 +1,5 @@
 #include "app/ContestAudioController.h"
+#include "core/SettingsTransfer.h"
 #include <QFile>
 #include <QAudioDevice>
 #include <QAudioFormat>
@@ -14,6 +15,7 @@
 #include <QSettings>
 #include <QLockFile>
 #include <QProcess>
+#include <QScopeGuard>
 #include <cstdio>
 #include <QTest>
 class Feed : public QIODevice {
@@ -31,6 +33,30 @@ class Feed : public QIODevice {
 class TestContestAudioController : public QObject {
     Q_OBJECT
   private slots:
+    void importedUnavailableAudioDevicesRequireExplicitSelectionAB()
+    {
+        using namespace decolog::core::settingstransfer;
+        QTemporaryDir dir; QVERIFY(dir.isValid());
+        QSettings source(dir.filePath("source.ini"),QSettings::IniFormat), target;
+        const QStringList keys{"contestAudio/inputDefault","contestAudio/inputId","contestAudio/outputDefault","contestAudio/outputId"};
+        QMap<QString,QVariant> previous; for (const auto& key : keys) if (target.contains(key)) previous.insert(key,target.value(key));
+        const auto restore=qScopeGuard([&] { for (const auto& key : keys) { if (previous.contains(key)) target.setValue(key,previous.value(key)); else target.remove(key); } target.sync(); });
+        const QByteArray input=QByteArray::fromHex("ff004e6f745265616c496e707574"), output=QByteArray::fromHex("ff004e6f745265616c4f7574707574");
+        source.setValue(keys[0],false); source.setValue(keys[1],input); source.setValue(keys[2],false); source.setValue(keys[3],output);
+        target.setValue(keys[0],true); target.setValue(keys[2],true); target.sync();
+        QVariantMap portable,device; QString error; const auto document=exportSettings(source);
+        QVERIFY2(readSettings(document,&portable,&error),qPrintable(error));
+        QVERIFY2(readDeviceSettings(document,&device,&error),qPrintable(error));
+        for (const auto& key : keys) { QVERIFY(!portable.contains(key)); QVERIFY(device.contains(key)); }
+        importDeviceSettings(target,device,false);
+        { decolog::app::ContestAudioController local; QCOMPARE(local.inputIndex(),0); QCOMPARE(local.outputIndex(),0); }
+        importDeviceSettings(target,device,true); target.sync();
+        QCOMPARE(target.value(keys[1]).toByteArray(),input); QCOMPARE(target.value(keys[3]).toByteArray(),output);
+        decolog::app::ContestAudioController imported;
+        QCOMPARE(imported.inputIndex(),-1); QCOMPARE(imported.outputIndex(),-1);
+        QVERIFY(!imported.recording()); QVERIFY(!imported.playing());
+    }
+
     void silentPlaybackRejectsDefaultOutput()
     {
         QTemporaryDir dir;

@@ -128,6 +128,12 @@ bool categoryMatches(const Entry& entry, const QString& category)
     if (c == QLatin1String("cw")) return group == QLatin1String("CW");
     if (c == QLatin1String("phone")) return group == QLatin1String("PHONE");
     if (c == QLatin1String("digital")) return group == QLatin1String("DATA");
+    if (c.startsWith(QLatin1String("mode:"))) {
+        const QString wanted=c.mid(5).toUpper();
+        const QString effective=entry.submode.trimmed().isEmpty()?mode.toUpper():entry.submode.trimmed().toUpper();
+        if (wanted==QLatin1String("SSB")) return effective==QLatin1String("SSB") || effective==QLatin1String("USB") || effective==QLatin1String("LSB");
+        return effective==wanted;
+    }
     return false;
 }
 bool knownMarathonMode(const QString& value)
@@ -154,7 +160,9 @@ bool Result::isValid(QString* error) const
         if (error) *error = QStringLiteral("invalid CQ DX Marathon edition year");
         return false;
     }
-    if (!QStringList{QStringLiteral("mixed"), QStringLiteral("cw"), QStringLiteral("phone"), QStringLiteral("digital")}
+    if (!QStringList{QStringLiteral("mixed"), QStringLiteral("cw"), QStringLiteral("phone"), QStringLiteral("digital"),
+                     QStringLiteral("mode:ft8"), QStringLiteral("mode:ft4"), QStringLiteral("mode:ft2"),
+                     QStringLiteral("mode:rtty"), QStringLiteral("mode:ssb")}
             .contains(normalizedCategory(rules.category))) {
         if (error) *error = QStringLiteral("unsupported CQ DX Marathon category");
         return false;
@@ -387,7 +395,7 @@ QList<Entry> loadEntries(const LogDatabase& db, QString* error)
     QSqlQuery query(db.connection());
     query.setForwardOnly(true);
     if (!query.exec(QStringLiteral(
-            "SELECT id, call, dxcc, cqz, band, mode, qso_datetime_on, station_profile_id, adif_extra, prop_mode, sat_name, freq "
+            "SELECT id, call, dxcc, cqz, band, mode, qso_datetime_on, station_profile_id, adif_extra, prop_mode, sat_name, freq, submode "
             "FROM qso WHERE deleted = 0 ORDER BY qso_datetime_on, id"))) {
         if (error) *error = query.lastError().text();
         return {};
@@ -400,6 +408,7 @@ QList<Entry> loadEntries(const LogDatabase& db, QString* error)
         entry.cqZone = query.value(3).toInt();
         entry.band = query.value(4).toString();
         entry.mode = query.value(5).toString();
+        entry.submode = query.value(12).toString();
         const auto timestamp=logtime::fromStoredQso(query.value(6).toString());
         if (timestamp.isValid()) entry.timestamp=timestamp;
         entry.stationProfileId = query.value(7).toLongLong();
@@ -424,7 +433,7 @@ QList<Entry> loadEntries(const LogDatabase& db, QString* error)
                     if (object.contains(key)) { if (error) *error=QStringLiteral("QSO %1: ambiguous ADIF fields differing only by case").arg(entry.qsoId); return {}; }
                     object.insert(key,it.value());
                 }
-                for (const char* name : {"PROP_MODE","SAT_NAME","CALL","BAND","MODE","DXCC","CQZ","FREQ","QSO_DATE","TIME_ON"}) {
+                for (const char* name : {"PROP_MODE","SAT_NAME","CALL","BAND","MODE","SUBMODE","DXCC","CQZ","FREQ","QSO_DATE","TIME_ON"}) {
                     const auto value=object.value(QLatin1String(name));
                     if (!value.isUndefined() && !value.isString()) {
                         if (error) *error=QStringLiteral("QSO %1: invalid Marathon field type").arg(entry.qsoId);
@@ -435,7 +444,7 @@ QList<Entry> loadEntries(const LogDatabase& db, QString* error)
                     const auto value=object.value(QLatin1String(name)); if (!value.isUndefined()) target=value.toString();
                 };
                 overrideString("PROP_MODE",entry.propMode); overrideString("SAT_NAME",entry.satName);
-                overrideString("CALL",entry.call); overrideString("BAND",entry.band); overrideString("MODE",entry.mode);
+                overrideString("CALL",entry.call); overrideString("BAND",entry.band); overrideString("MODE",entry.mode); overrideString("SUBMODE",entry.submode);
                 for (const auto pair : {qMakePair("DXCC",&entry.dxcc),qMakePair("CQZ",&entry.cqZone)}) {
                     const auto value=object.value(QLatin1String(pair.first));
                     if (!value.isUndefined()) { bool ok=false; const int parsed=value.toString().toInt(&ok); *pair.second=ok ? parsed : 0; }
@@ -479,6 +488,7 @@ QJsonDocument Result::toJson() const
                                 {QStringLiteral("mode"), entry.mode},
                                 {QStringLiteral("timestamp"), entry.timestamp.toUTC().toString(Qt::ISODateWithMs)}};
         if (!entry.propMode.isEmpty()) object.insert(QStringLiteral("propMode"),entry.propMode);
+        if (!entry.submode.isEmpty()) object.insert(QStringLiteral("submode"),entry.submode);
         if (!entry.satName.isEmpty()) object.insert(QStringLiteral("satName"),entry.satName);
         if (entry.frequencyMhz) object.insert(QStringLiteral("frequencyMhz"),*entry.frequencyMhz);
         if (entry.invalidFrequency) object.insert(QStringLiteral("invalidFrequency"),true);

@@ -387,6 +387,7 @@ RoundedWindow {
     }
 
     Settings {
+        id: windowSettings
         category: "contestWindow"
         property alias width: root.width
         property alias height: root.height
@@ -397,6 +398,13 @@ RoundedWindow {
         property alias band: root.band
         property alias mode: root.mode
         property alias audioFolder: contestAudioDialog.folder
+    }
+    function persistTransferPlacement() {
+        windowSettings.setValue("width", root.width); windowSettings.setValue("height", root.height)
+        windowSettings.setValue("windowX", root.x); windowSettings.setValue("windowY", root.y)
+        windowSettings.setValue("band", root.band); windowSettings.setValue("mode", root.mode)
+        windowSettings.setValue("audioFolder", contestAudioDialog.folder)
+        windowSettings.sync()
     }
 
     Connections {

@@ -54,6 +54,7 @@ ColumnLayout {
         text: qsTr("Import local CSV/TXT or N1MM Call History files. Several lists can be active together, outside Contest Mode too. Results appear in Call info; they never replace QSO, callbook or contest fields.")
     }
     Note { text: qsTr("Changes here are saved immediately. An offline copy is kept; Reload reads the original file again.") }
+    Note { text: qsTr("Choosing a new source keeps this list's existing column settings.") }
     Repeater {
         model: root.controller ? root.controller.sources : []
         ColumnLayout {
@@ -70,10 +71,11 @@ ColumnLayout {
                 }
                 Note { text: modelData.label; color: Theme.textPrimary }
             }
-            Note { text: modelData.path + "\n" + qsTr("%1 entries · imported %2").arg(modelData.records).arg(modelData.importedAt) }
+            Note { text: (modelData.path || qsTr("Offline copy only; choose a source file to enable reload.")) + "\n" + qsTr("%1 entries · imported %2").arg(modelData.records).arg(modelData.importedAt) }
             Note { visible: modelData.error.length > 0; text: modelData.error; color: Theme.warningColor }
             RowLayout {
-                GlassButton { text: qsTr("Reload"); enabled: !root.controller.busy; onClicked: root.controller.reload(modelData.id) }
+                GlassButton { objectName: "callListReload"; text: qsTr("Reload"); enabled: !root.controller.busy && modelData.path.length > 0; onClicked: root.controller.reload(modelData.id) }
+                GlassButton { objectName: "callListChooseSource"; text: qsTr("Choose source…"); enabled: !root.controller.busy; onClicked: { sourceDialog.sourceId = modelData.id; sourceDialog.open() } }
                 GlassButton {
                     text: qsTr("Remove")
                     enabled: !root.controller.busy
@@ -193,6 +195,14 @@ ColumnLayout {
         title: qsTr("Import a callsign list")
         nameFilters: [qsTr("Call lists (*.csv *.txt *.tsv)"), qsTr("All files (*)")]
         onAccepted: { root.fileUrl = selectedFile; listName.text = ""; root.inspectFile() }
+    }
+    FileDialog {
+        id: sourceDialog
+        objectName: "callListSourceDialog"
+        property string sourceId
+        title: qsTr("Choose a local source for this list")
+        nameFilters: [qsTr("Call lists (*.csv *.txt *.tsv)"), qsTr("All files (*)")]
+        onAccepted: root.controller.chooseSource(sourceId, selectedFile)
     }
     MessageDialog {
         id: removeDialog

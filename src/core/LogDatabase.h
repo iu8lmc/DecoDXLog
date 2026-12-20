@@ -754,7 +754,7 @@ public:
     QList<StationProfile> stationProfiles(bool includeDeleted = true) const;
     std::optional<StationProfile> stationProfile(qint64 id) const;
     // Crea (id 0) o aggiorna. Restituisce l'id, 0 in caso d'errore.
-    qint64 saveStationProfile(const StationProfile& profile);
+    qint64 saveStationProfile(const StationProfile& profile, bool preserveSharedMetadata = false);
     bool deleteStationProfile(qint64 id);
     // Il profilo che corrisponde a un nominativo di stazione (il predefinito, se piu' d'uno).
     qint64 profileForCallsign(const QString& stationCallsign) const;

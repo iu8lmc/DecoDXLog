@@ -6,6 +6,8 @@
 #include "StartupTrace.h"
 #include "app/DecoLogController.h"
 #include "core/Dates.h"
+#include "core/SettingsTransfer.h"
+#include "core/LogDatabase.h"
 #include "app/WindowMirror.h"
 #include "app/WorldMapItem.h"
 #include "ThemeManager.h"
@@ -501,44 +503,6 @@ int main(int argc, char* argv[])
             ? rawArguments.at(settingsAt + 1)
             : QDir(QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation)).filePath(QStringLiteral("crash")));
 
-    // Lingua dell'interfaccia: quella scelta, o quella del sistema. L'inglese e'
-    // la lingua dei sorgenti, quindi non ha un file da caricare.
-    const QString configured = QSettings().value(QStringLiteral("ui/language"), QStringLiteral("auto")).toString();
-    // "auto" vuol dire come il sistema. Il cinese va distinto: tradizionale a
-    // Taiwan, Hong Kong e Macao, semplificato altrove — e la differenza non si
-    // vede dalle prime due lettere.
-    QString language = configured;
-    if (configured == QLatin1String("auto")) {
-        const QString whole = QLocale::system().name();          // it_IT, zh_TW…
-        language = whole.left(2);
-        if (language == QLatin1String("zh")) {
-            language = whole.endsWith(QLatin1String("TW")) || whole.endsWith(QLatin1String("HK"))
-                       || whole.endsWith(QLatin1String("MO"))
-                       ? QStringLiteral("zh_TW") : QStringLiteral("zh");
-        }
-    }
-    QTranslator appTranslator;
-    QTranslator qtTranslator;
-    if (language != QLatin1String("en")) {
-        // Se la lingua chiesta non c'e', si prova quella senza variante
-        // (zh_TW → zh); altrimenti si resta in inglese, mai a meta'.
-        if (appTranslator.load(QStringLiteral(":/i18n/decodxlog_") + language)
-            || (language.contains(QLatin1Char('_'))
-                && appTranslator.load(QStringLiteral(":/i18n/decodxlog_")
-                                      + language.section(QLatin1Char('_'), 0, 0))))
-            app.installTranslator(&appTranslator);
-        // Le finestre di dialogo di Qt (se presenti accanto all'eseguibile).
-        if (qtTranslator.load(QStringLiteral("qtbase_") + language.section(QLatin1Char('_'), 0, 0),
-                              QLibraryInfo::path(QLibraryInfo::TranslationsPath)))
-            app.installTranslator(&qtTranslator);
-    }
-    // I caratteri vengono dopo la lingua: Consolas e Segoe UI non hanno gli
-    // ideogrammi, e in giapponese o in cinese mezza finestra sarebbe una fila
-    // di quadratini. In quelle lingue si parte da MS Gothic, NSimSun, MingLiU.
-    decodium::ui::ThemeManager::setLanguage(language);
-    // E le date nella forma di quella lingua: in italiano giorno/mese/anno.
-    decolog::core::dates::setLanguage(language);
-
     // L'interfaccia disegna le proprie superfici; uno stile di piattaforma
     // combatterebbe i pannelli invece di aiutarli.
     QQuickStyle::setStyle(QStringLiteral("Basic"));
@@ -668,6 +632,77 @@ int main(int argc, char* argv[])
         || QGuiApplication::platformName() == QLatin1String("offscreen"))
         qputenv("DECODXLOG_TEST_SILENT", "1");
 
+    // Apply staged settings before constructing controllers, which cache
+    // settings at construction. Keep failed imports staged for recovery.
+    QString settingsImportError;
+    QStringList settingsResourcesKept;
+    bool settingsImportAttempted = false;
+    QSettings importSettings;
+    if (importSettings.contains(QStringLiteral("settingsTransfer/pending"))) {
+        settingsImportAttempted = true;
+        if (!decolog::core::settingstransfer::recoverPendingProfileSelections(importSettings, &settingsImportError)) {
+            // Keep the import pending and surface the recovery error.
+        } else if (parser.isSet(restoreOption)) {
+            settingsImportError = QStringLiteral("A log restore is also pending; restart after it completes");
+        } else if (!decolog::core::settingstransfer::stagedLogMatches(importSettings, dbPath)) {
+            settingsImportError = QStringLiteral("The pending settings import belongs to a different log");
+        } else if (!QFileInfo(dbPath).isFile()) {
+            settingsImportError = QStringLiteral("The destination log does not exist");
+        } else {
+            decolog::core::LogDatabase importDb;
+            if (!importDb.open(dbPath)) settingsImportError = importDb.lastError();
+            else {
+                const QString testRoot = qEnvironmentVariable("DECODXLOG_DATA_ROOT");
+                const QString resourceRoot = testRoot.isEmpty()
+                    ? QStandardPaths::writableLocation(QStandardPaths::AppDataLocation)
+                    : QDir(testRoot).filePath(QStringLiteral("Decodium/DecoDXLog"));
+                const QString localResourceRoot = testRoot.isEmpty()
+                    ? QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation)
+                    : QDir(testRoot).filePath(QStringLiteral("Decodium-local/DecoDXLog"));
+                decolog::core::settingstransfer::applyStagedImport(importSettings, importDb, dbPath, &settingsImportError,
+                    resourceRoot, &settingsResourcesKept, localResourceRoot);
+            }
+            importDb.close();
+        }
+    }
+    // Lingua dell'interfaccia: quella scelta, o quella del sistema. L'inglese e'
+    // la lingua dei sorgenti, quindi non ha un file da caricare.
+    const QString configured = QSettings().value(QStringLiteral("ui/language"), QStringLiteral("auto")).toString();
+    // "auto" vuol dire come il sistema. Il cinese va distinto: tradizionale a
+    // Taiwan, Hong Kong e Macao, semplificato altrove — e la differenza non si
+    // vede dalle prime due lettere.
+    QString language = configured;
+    if (configured == QLatin1String("auto")) {
+        const QString whole = QLocale::system().name();          // it_IT, zh_TW…
+        language = whole.left(2);
+        if (language == QLatin1String("zh")) {
+            language = whole.endsWith(QLatin1String("TW")) || whole.endsWith(QLatin1String("HK"))
+                       || whole.endsWith(QLatin1String("MO"))
+                       ? QStringLiteral("zh_TW") : QStringLiteral("zh");
+        }
+    }
+    QTranslator appTranslator;
+    QTranslator qtTranslator;
+    if (language != QLatin1String("en")) {
+        // Se la lingua chiesta non c'e', si prova quella senza variante
+        // (zh_TW → zh); altrimenti si resta in inglese, mai a meta'.
+        if (appTranslator.load(QStringLiteral(":/i18n/decodxlog_") + language)
+            || (language.contains(QLatin1Char('_'))
+                && appTranslator.load(QStringLiteral(":/i18n/decodxlog_")
+                                      + language.section(QLatin1Char('_'), 0, 0))))
+            app.installTranslator(&appTranslator);
+        // Le finestre di dialogo di Qt (se presenti accanto all'eseguibile).
+        if (qtTranslator.load(QStringLiteral("qtbase_") + language.section(QLatin1Char('_'), 0, 0),
+                              QLibraryInfo::path(QLibraryInfo::TranslationsPath)))
+            app.installTranslator(&qtTranslator);
+    }
+    // I caratteri vengono dopo la lingua: Consolas e Segoe UI non hanno gli
+    // ideogrammi, e in giapponese o in cinese mezza finestra sarebbe una fila
+    // di quadratini. In quelle lingue si parte da MS Gothic, NSimSun, MingLiU.
+    decodium::ui::ThemeManager::setLanguage(language);
+    // E le date nella forma di quella lingua: in italiano giorno/mese/anno.
+    decolog::core::dates::setLanguage(language);
+
     decolog::startupTrace("controller begin");
     decolog::app::DecoLogController controller;
     decolog::startupTrace("controller ready; database begin");
@@ -680,6 +715,8 @@ int main(int argc, char* argv[])
                                                               QStandardPaths::writableLocation(QStandardPaths::AppDataLocation));
     }
     controller.openDatabase(dbPath);
+    if (settingsImportAttempted) controller.reportSettingsImport(settingsImportError,settingsResourcesKept);
+    controller.reportSettingsResourcesKept(settingsResourcesKept);
     if (restored)
         controller.reportRestore(*restored, parser.value(restoreOption));
     decolog::startupTrace("database ready; services begin");
@@ -875,6 +912,8 @@ int main(int argc, char* argv[])
     const bool bulkTestProbeAllowed = qEnvironmentVariableIntValue("DECODXLOG_BULK_TEST_MODE") == 1
         && parser.isSet(dbOption) && !bulkTestRoot.isEmpty() && bulkTestRoot != QDir::rootPath()
         && bulkTestDb.startsWith(rootPrefix) && bulkTestSettings.startsWith(rootPrefix) && markerValid;
+    if (bulkTestProbeAllowed && parser.value(showOption) == QLatin1String("settingsscpprobe"))
+        if (auto* scp = qobject_cast<decolog::app::SuperCheckController*>(controller.scp())) scp->start();
     engine.rootContext()->setContextProperty(QStringLiteral("bulkTestProbeAllowed"), bulkTestProbeAllowed);
     // La finestra principale puo' sparire prima che QObject inizi a distruggere
     // i controller. Chiudiamo esplicitamente socket, timer e code mentre Qt e'

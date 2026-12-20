@@ -43,7 +43,14 @@ DUI.RoundedWindow {
         property alias nightMode: root.nightMode
     }
 
-    function persistPlacement() { rotorWindowSettings.sync() }
+    function persistPlacement() {
+        rotorWindowSettings.setValue("width", root.width)
+        rotorWindowSettings.setValue("height", root.height)
+        rotorWindowSettings.setValue("windowX", root.x)
+        rotorWindowSettings.setValue("windowY", root.y)
+        rotorWindowSettings.setValue("nightMode", root.nightMode)
+        rotorWindowSettings.sync()
+    }
     Component.onDestruction: root.persistPlacement()
 
     // Il quadrante chiaro o notturno e' una scelta che resta: alla riapertura

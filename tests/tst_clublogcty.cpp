@@ -76,6 +76,42 @@ private slots:
         QVERIFY(clubLogCtyRequest({}, {}).url().isEmpty());
     }
 
+    void storedLegacyKeyDecisionAB()
+    {
+        QVERIFY(clubLogCtyNeedsStoredLegacyKey({}, {}, true));
+        QVERIFY(clubLogCtyNeedsStoredLegacyKey("legacy-password", {}, true));
+        QVERIFY(!clubLogCtyNeedsStoredLegacyKey("cl_personal", {}, true));
+        QVERIFY(!clubLogCtyNeedsStoredLegacyKey("legacy-password", "local-key", true));
+        QVERIFY(!clubLogCtyNeedsStoredLegacyKey({}, {}, false));
+        const auto afterRead=clubLogCtyRequest("legacy-password","synthetic-restored-key");
+        QCOMPARE(QUrlQuery(afterRead.url()).queryItemValue("api"),QString("synthetic-restored-key"));
+        const auto personal=clubLogCtyRequest("cl_personal",{});
+        QCOMPARE(personal.rawHeader("Authorization"),QByteArray("Bearer cl_personal"));
+        QVERIFY(!personal.url().toString().contains("synthetic-restored-key"));
+    }
+
+    void storedLegacyKeyAsyncResolutionAB()
+    {
+        int reads=0, completions=0; ClubLogCtyKeyCallback pending; QString selected, error;
+        const ClubLogCtyKeyReader reader=[&](ClubLogCtyKeyCallback done) { ++reads; pending=std::move(done); };
+        const ClubLogCtyKeyCallback completed=[&](const QString& value,const QString& message) { ++completions; selected=value; error=message; };
+        resolveClubLogCtyKey("cl_personal",{},true,reader,completed);
+        QCOMPARE(reads,0); QCOMPARE(completions,1); QVERIFY(selected.isEmpty());
+        QCOMPARE(clubLogCtyRequest("cl_personal",selected).rawHeader("Authorization"),QByteArray("Bearer cl_personal"));
+        completions=0;
+        resolveClubLogCtyKey("legacy-password",{},true,reader,completed);
+        QCOMPARE(reads,1); QCOMPARE(completions,0); QVERIFY(bool(pending));
+        auto done=std::move(pending); done("synthetic-restored-key",{});
+        QCOMPARE(completions,1); QVERIFY(error.isEmpty());
+        QCOMPARE(QUrlQuery(clubLogCtyRequest("legacy-password",selected).url()).queryItemValue("api"),QString("synthetic-restored-key"));
+        completions=0; resolveClubLogCtyKey({}, {},true,reader,completed);
+        QCOMPARE(reads,2); QCOMPARE(completions,0); done=std::move(pending); done({},"keychain unavailable");
+        QCOMPARE(completions,1); QVERIFY(selected.isEmpty()); QCOMPARE(error,QString("keychain unavailable"));
+        QVERIFY(clubLogCtyRequest({},selected).url().isEmpty());
+        completions=0; resolveClubLogCtyKey("legacy-password","local-key",true,reader,completed);
+        QCOMPARE(reads,2); QCOMPARE(completions,1); QCOMPARE(selected,QString("local-key"));
+    }
+
     void liveReferenceFileWhenProvided()
     {
         const QString path = qEnvironmentVariable("DECODXLOG_TEST_CLUBLOG_CTY");
@@ -178,6 +214,9 @@ private slots:
             "0700b4ef170634000000");
         QCOMPARE(ClubLogCty::gunzip(gz), QByteArray("<clublog date=\"2026-09-01T00:00:00+00:00\"></clublog>"));
         QString error;
+        QVERIFY(ClubLogCty::gunzip(gz, &error, 10).isEmpty()); QVERIFY(!error.isEmpty());
+        error.clear(); QVERIFY(ClubLogCty::gunzip(gz.left(gz.size()-4), &error).isEmpty()); QVERIFY(!error.isEmpty());
+        error.clear(); QCOMPARE(ClubLogCty::gunzip(gz, &error, 100),QByteArray("<clublog date=\"2026-09-01T00:00:00+00:00\"></clublog>"));
         QVERIFY(ClubLogCty::gunzip("not gzip", &error).isEmpty());
         QVERIFY(!error.isEmpty());
 

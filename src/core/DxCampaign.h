@@ -3,6 +3,7 @@
 #include <QDateTime>
 #include <QList>
 #include <QJsonObject>
+#include <QJsonArray>
 #include <QVariantList>
 #include <QStringList>
 #include <optional>
@@ -37,6 +38,8 @@ std::optional<Campaign> load(const LogDatabase& db, const QString& id, QString* 
 // Decoding is read-only and fails until the referenced active profile exists.
 std::optional<QJsonObject> portableSnapshot(const LogDatabase& db, const Campaign& campaign, QString* error = nullptr);
 std::optional<Campaign> readPortableSnapshot(const LogDatabase& db, const QJsonObject& snapshot, QString* error = nullptr);
+bool validatePortableSnapshot(const QJsonObject& snapshot, QString* error = nullptr);
+bool importTransferSnapshots(LogDatabase& db, const QJsonArray& snapshots, QStringList* kept, QString* error = nullptr);
 // Install or replay; advance only when the local version matches this account's saved base.
 bool installPortableSnapshot(LogDatabase& db, const QJsonObject& snapshot, const QString& account, QString* error = nullptr);
 bool resolvePortableConflict(LogDatabase& db, const QJsonObject& expectedLocal, const QJsonObject& verifiedRemote,

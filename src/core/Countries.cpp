@@ -297,4 +297,11 @@ QList<DxccEntity> Countries::entities() const
     return out;
 }
 
+QList<QPair<QString,int>> Countries::entityPrefixMappings() const
+{
+    QList<QPair<QString,int>> result; result.reserve(m_entities.size());
+    for (const auto& entity : m_entities) result.append(qMakePair(entity.prefix,entity.dxcc));
+    return result;
+}
+
 } // namespace decolog::core

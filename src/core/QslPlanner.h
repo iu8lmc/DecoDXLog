@@ -2,6 +2,7 @@
 #include "core/Awards.h"
 #include "core/LogDatabase.h"
 #include <QSharedPointer>
+#include <QJsonArray>
 
 namespace decolog::core::qslplanner {
 // No value means there is no saved selection for this log/profile.
@@ -12,6 +13,9 @@ bool saveGoalSelectionForAccount(LogDatabase& db, int profileId, const QString& 
 QString goalSelectionToken(const LogDatabase& db, int profileId, const QString& account, QString* error = nullptr);
 bool saveGoalSelectionGuarded(LogDatabase& db, int profileId, const QString& account, const QStringList& goals,
                               const QString& expectedToken, QString* error = nullptr);
+bool normalizeTransferSelections(const QJsonValue& input, QJsonArray* output, QString* error = nullptr);
+bool exportTransferSelections(const LogDatabase& db, QJsonArray* output, QString* error = nullptr);
+bool importTransferSelections(LogDatabase& db, const QJsonArray& input, QStringList* kept, QString* error = nullptr);
 
 struct PendingDetail { QString service, date, rawDate, dateStatus; int days{-1}; };
 PendingDetail pendingSince(const QslState& state, QDate today);
@@ -22,6 +26,9 @@ struct RouteCost {
     QString source;
     QString observedDate; // ISO date, optional for estimates
 };
+bool normalizeTransferCosts(const QJsonValue& input, QJsonArray* output, QString* error = nullptr);
+bool exportTransferCosts(const LogDatabase& db, QJsonArray* output, QString* error = nullptr);
+bool importTransferCosts(LogDatabase& db, const QJsonArray& input, QStringList* kept, QString* error = nullptr);
 std::optional<RouteCost> routeCost(const LogDatabase& db, const QString& manager, const QString& channel, QString* error = nullptr);
 bool saveRouteCost(LogDatabase& db, const QString& manager, const QString& channel,
                    const RouteCost& cost, QString* error = nullptr);

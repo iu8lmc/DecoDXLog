@@ -66,6 +66,7 @@ class RigController : public QObject {
     Q_PROPERTY(QString keyerPort READ keyerPort WRITE setKeyerPort NOTIFY changed)
     Q_PROPERTY(QString keyerLine READ keyerLine WRITE setKeyerLine NOTIFY changed)
     Q_PROPERTY(bool keyerOn READ keyerOn NOTIFY stateChanged)
+    Q_PROPERTY(bool keyerNeedsReview READ keyerNeedsReview NOTIFY changed)
     // L'ultima macro mandata: serve alla UI per illuminare il tasto giusto,
     // non sempre F1. -1 significa che non c'e' una macro in corso.
     Q_PROPERTY(int activeMacroIndex READ activeMacroIndex NOTIFY stateChanged)
@@ -89,6 +90,8 @@ class RigController : public QObject {
     // La correzione delle parole (Q-code, abbreviazioni, parole comuni): attiva di serie.
     Q_PROPERTY(bool decoderLexicon READ decoderLexicon WRITE setDecoderLexicon NOTIFY decoderChanged)
     Q_PROPERTY(QString decoderModel READ decoderModel NOTIFY decoderChanged)
+    Q_PROPERTY(bool decoderModelNeedsReview READ decoderModelNeedsReview NOTIFY decoderChanged)
+    Q_PROPERTY(QString decoderModelReviewPath READ decoderModelReviewPath NOTIFY decoderChanged)
     Q_PROPERTY(bool decoderNeural READ decoderNeural NOTIFY decoderChanged)
     Q_PROPERTY(bool neuralDecoderAvailable READ neuralDecoderAvailable CONSTANT)
     // Il grafico del decoder, come quello di ggmorse: {signal: [0..1],
@@ -221,6 +224,8 @@ public:
     QString keyerLine() const { return m_keyerLine; }
     void setKeyerLine(const QString& line);
     bool keyerOn() const { return m_keyer.isOpen() || m_winKeyer.isOpen(); }
+    bool keyerNeedsReview() const;
+    Q_INVOKABLE void enableKeyerAfterReview();
     int activeMacroIndex() const { return m_activeMacroIndex; }
     // Il WinKeyer, se e' quello scelto: la versione del firmware (0 = non risponde).
     Q_PROPERTY(int winKeyerVersion READ winKeyerVersion NOTIFY stateChanged)
@@ -286,6 +291,8 @@ public:
     bool decoderLexicon() const { return m_decoder.lexicon(); }
     void setDecoderLexicon(bool on);
     QString decoderModel() const { return m_decoderModel; }
+    bool decoderModelNeedsReview() const;
+    QString decoderModelReviewPath() const;
     bool decoderNeural() const { return m_decoder.neural(); }
     bool neuralDecoderAvailable() const { return core::CwDecoder::neuralAvailable(); }
     // Sceglie il modello ONNX del decodificatore neurale (vuoto: si torna a ggmorse). Torna

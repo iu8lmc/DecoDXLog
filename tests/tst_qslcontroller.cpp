@@ -9,6 +9,11 @@
 #include "core/CredentialStore.h"
 #include "core/Adif.h"
 #include "core/LogDatabase.h"
+#include "core/SettingsTransfer.h"
+#include "core/CredentialTransfer.h"
+#include "core/CredentialTransferJob.h"
+#include "core/SecretVault.h"
+#include <QCryptographicHash>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -26,6 +31,7 @@
 #include <QTest>
 #include <QElapsedTimer>
 #include <QSignalSpy>
+#include <QUuid>
 #include <QLibrary>
 #include <QSqlDriver>
 #include <cstring>
@@ -39,6 +45,153 @@ class QslControllerTest : public QObject {
     Q_OBJECT
     QTemporaryDir m_dir;
 private slots:
+    void adoptSecureLegacyClubLogKeyKeepsLocalValueAB()
+    {
+        QSettings settings; settings.remove("qsl/clubLogApiKey"); settings.sync();
+        LogDatabase db; QVERIFY(db.open(":memory:"));
+        QslController::Context ctx; ctx.db=&db; QslController controller(ctx);
+        QVERIFY(!controller.adoptSecureLegacyClubLogApiKey("cl_personal-token"));
+        QVERIFY(controller.adoptSecureLegacyClubLogApiKey("synthetic-legacy-key"));
+        QCOMPARE(controller.clubLogApiKey(),QString("synthetic-legacy-key"));
+        QVERIFY(!settings.contains("qsl/clubLogApiKey"));
+        QVERIFY(!controller.adoptSecureLegacyClubLogApiKey("different-key"));
+        QCOMPARE(controller.clubLogApiKey(),QString("synthetic-legacy-key"));
+        settings.remove("qsl/clubLogApiKey"); settings.sync();
+    }
+    void protectedLegacyClubLogKeyUpdatesQslControllerAB()
+    {
+        if (!CredentialStore::compiledWithKeychain() || !vault::available()) QSKIP("keychain or OpenSSL unavailable");
+        QTemporaryDir dir; QVERIFY(dir.isValid()); LogDatabase db; QVERIFY(db.open(dir.filePath("source.sqlite")));
+        QSettings settings; settings.remove("credentials"); settings.setValue("qsl/clubLogApiKey","synthetic-legacy-key"); settings.sync();
+        CredentialStore store("synthetic-legacy-integration");
+        QString secureKey;
+        store.m_presenceBackendForTest=[](const QString&,std::function<void(CredentialStore::Presence)> done){done(CredentialStore::Presence::Absent);};
+        store.m_writeBackendForTest=[&](const QString& id,const QString&,const QString& key,std::function<void(bool)> done){
+            secureKey=key; QSettings s; s.setValue("credentials/"+id+"/stored",true); s.sync(); done(true);
+        };
+        store.m_readBackendForTest=[&](const QString&,CredentialStore::ReadCallback done){done(secureKey,{});};
+        CredentialTransferJob job(&store,&db); QSignalSpy finished(&job,&CredentialTransferJob::finished);
+        const auto path=QUrl::fromLocalFile(dir.filePath("protected.json"));
+        job.exportFile(path,"synthetic-long-password");
+        QTRY_COMPARE_WITH_TIMEOUT(finished.size(),1,5000); QVERIFY(finished.takeFirst().at(0).toBool());
+        settings.remove("qsl/clubLogApiKey"); settings.sync();
+        QslController::Context ctx; ctx.db=&db; ctx.credentials=&store; QslController controller(ctx);
+        QVERIFY(controller.clubLogApiKey().isEmpty());
+        job.setImportPreflight([] { return true; });
+        job.setLegacyClubLogKeyLoaded([&](const QString& key) { return controller.adoptSecureLegacyClubLogApiKey(key); });
+        job.importFile(path,"synthetic-long-password");
+        QTRY_COMPARE_WITH_TIMEOUT(finished.size(),1,5000); QVERIFY(finished.takeFirst().at(0).toBool());
+        QCOMPARE(controller.clubLogApiKey(),QString("synthetic-legacy-key"));
+        QVERIFY(!settings.contains("qsl/clubLogApiKey")); QCOMPARE(secureKey,QString("synthetic-legacy-key"));
+        QslController restarted(ctx); QCOMPARE(restarted.clubLogApiKey(),QString("synthetic-legacy-key"));
+        settings.remove("qsl/clubLogApiKey"); settings.remove("credentials/clublog-legacy-apikey"); settings.sync();
+    }
+    void protectedLegacyClubLogNativeKeychainAB()
+    {
+        if (!CredentialStore::compiledWithKeychain() || !vault::available()) QSKIP("keychain or OpenSSL unavailable");
+        QTemporaryDir dir; QVERIFY(dir.isValid()); LogDatabase db; QVERIFY(db.open(dir.filePath("source.sqlite")));
+        QSettings settings; settings.remove("credentials"); settings.setValue("qsl/clubLogApiKey","synthetic-native-key"); settings.sync();
+        const QString serviceName=QStringLiteral("DecoDXLog-test-legacy-")+QUuid::createUuid().toString(QUuid::WithoutBraces);
+        CredentialStore store(serviceName);
+        bool probed=false; CredentialStore::Presence presence=CredentialStore::Presence::Unavailable;
+        store.probePresence("clublog-legacy-apikey",[&](CredentialStore::Presence result) { presence=result; probed=true; });
+        QTRY_VERIFY_WITH_TIMEOUT(probed,20000);
+        if (presence==CredentialStore::Presence::Unavailable) QSKIP("native keychain is unavailable");
+        QCOMPARE(presence,CredentialStore::Presence::Absent);
+        struct Cleanup { CredentialStore& store; bool done{false}; ~Cleanup() {
+            if (done) return; QSignalSpy spy(&store,&CredentialStore::finished);
+            store.remove(QStringLiteral("clublog-legacy-apikey")); if (spy.isEmpty()) spy.wait(15000);
+        } } cleanup{store};
+        CredentialTransferJob job(&store,&db); QSignalSpy finished(&job,&CredentialTransferJob::finished);
+        const auto path=QUrl::fromLocalFile(dir.filePath("protected.json"));
+        job.exportFile(path,"synthetic-long-password");
+        QTRY_COMPARE_WITH_TIMEOUT(finished.size(),1,5000); QVERIFY2(finished.first().at(0).toBool(),qPrintable(finished.first().at(1).toString())); finished.clear();
+        settings.remove("qsl/clubLogApiKey"); settings.sync();
+        QslController::Context ctx; ctx.db=&db; ctx.credentials=&store; QslController controller(ctx);
+        job.setImportPreflight([] { return true; });
+        job.setLegacyClubLogKeyLoaded([&](const QString& key) { return controller.adoptSecureLegacyClubLogApiKey(key); });
+        job.importFile(path,"synthetic-long-password");
+        QTRY_COMPARE_WITH_TIMEOUT(finished.size(),1,20000); QVERIFY2(finished.first().at(0).toBool(),qPrintable(finished.first().at(1).toString()));
+        QCOMPARE(controller.clubLogApiKey(),QString("synthetic-native-key")); QVERIFY(!settings.contains("qsl/clubLogApiKey"));
+        CredentialStore freshStore(serviceName); QslController::Context freshCtx; freshCtx.db=&db; freshCtx.credentials=&freshStore;
+        QslController restarted(freshCtx); QTRY_COMPARE_WITH_TIMEOUT(restarted.clubLogApiKey(),QString("synthetic-native-key"),20000);
+        QSignalSpy removed(&store,&CredentialStore::finished); store.remove("clublog-legacy-apikey");
+        QTRY_COMPARE_WITH_TIMEOUT(removed.size(),1,20000); QVERIFY2(removed.first().at(1).toBool(),qPrintable(removed.first().at(2).toString()));
+        cleanup.done=true; settings.remove("credentials"); settings.remove("qsl/clubLogApiKey"); settings.sync();
+    }
+    void legacyClubLogWaitsForKeychainAndHonoursCancelAB()
+    {
+        QSettings settings; settings.remove("qsl/clubLogApiKey"); settings.remove("credentials");
+        settings.setValue("credentials/clublog/stored",true); settings.setValue("credentials/clublog/account","synthetic@example.test");
+        settings.setValue("credentials/clublog-legacy-apikey/stored",true); settings.sync();
+        LogDatabase db; QVERIFY(db.open(":memory:"));
+        const auto qso=db.insertQso({{"CALL","K1TEST"},{"QSO_DATE","20261220"},{"TIME_ON","1200"},
+                                     {"BAND","20m"},{"MODE","FT8"},{"STATION_CALLSIGN","K1LOCAL"}},"test");
+        QVERIFY(qso.id>0);
+        CredentialStore store("synthetic-legacy-wait"); CredentialStore::ReadCallback pending;
+        store.m_readBackendForTest=[&](const QString& service,CredentialStore::ReadCallback done) {
+            if (service==QLatin1String("clublog")) done("legacy-app-password",{});
+            else pending=std::move(done);
+        };
+        QslController::Context ctx; ctx.db=&db; ctx.credentials=&store; ctx.stationCallsign=[] { return QString("K1LOCAL"); };
+        QslController controller(ctx); controller.m_busyService="clublog"; controller.m_batch={qso.id};
+        controller.startNext(); QVERIFY(controller.busy()); QVERIFY(bool(pending));
+        QVERIFY(controller.clubLogApiKey().isEmpty());
+        controller.cancel(); QVERIFY(!controller.busy());
+        pending("synthetic-legacy-key",{}); QCoreApplication::processEvents();
+        QVERIFY(!controller.busy());
+        settings.remove("credentials"); settings.sync();
+    }
+    void protectedLegacyClubLogReportsLateConflictAB()
+    {
+        if (!CredentialStore::compiledWithKeychain() || !vault::available()) QSKIP("keychain or OpenSSL unavailable");
+        QTemporaryDir dir; QVERIFY(dir.isValid()); LogDatabase db; QVERIFY(db.open(dir.filePath("source.sqlite")));
+        QSettings settings; settings.remove("credentials"); settings.setValue("qsl/clubLogApiKey","synthetic-source-key"); settings.sync();
+        CredentialStore store("synthetic-legacy-late"); CredentialTransferJob job(&store,&db);
+        QSignalSpy finished(&job,&CredentialTransferJob::finished);
+        const auto path=QUrl::fromLocalFile(dir.filePath("protected.json"));
+        job.exportFile(path,"synthetic-long-password");
+        QTRY_COMPARE_WITH_TIMEOUT(finished.size(),1,5000); QVERIFY(finished.takeFirst().at(0).toBool());
+        settings.remove("qsl/clubLogApiKey"); settings.sync();
+        QslController::Context ctx; ctx.db=&db; ctx.credentials=&store; QslController controller(ctx);
+        store.m_presenceBackendForTest=[](const QString&,std::function<void(CredentialStore::Presence)> done){done(CredentialStore::Presence::Absent);};
+        std::function<void(bool)> pending;
+        store.m_writeBackendForTest=[&](const QString&,const QString&,const QString&,std::function<void(bool)> done){pending=std::move(done);};
+        job.setImportPreflight([] { return true; });
+        job.setLegacyClubLogKeyLoaded([&](const QString& key) { return controller.adoptSecureLegacyClubLogApiKey(key) || controller.clubLogApiKey()==key; });
+        job.importFile(path,"synthetic-long-password"); QTRY_VERIFY_WITH_TIMEOUT(bool(pending),1000);
+        controller.setClubLogApiKey("synthetic-local-key");
+        settings.setValue("credentials/clublog-legacy-apikey/stored",true); settings.sync(); pending(true);
+        QTRY_COMPARE_WITH_TIMEOUT(finished.size(),1,5000); const auto result=finished.takeFirst();
+        QVERIFY(!result.at(0).toBool()); QVERIFY(result.at(1).toString().contains("another key is active"));
+        QCOMPARE(controller.clubLogApiKey(),QString("synthetic-local-key"));
+        QCOMPARE(settings.value("qsl/clubLogApiKey").toString(),QString("synthetic-local-key"));
+        settings.remove("credentials"); settings.remove("qsl/clubLogApiKey"); settings.sync();
+    }
+    void secureLegacyClubLogEditingAB()
+    {
+        QSettings settings; settings.remove("qsl/clubLogApiKey"); settings.remove("credentials");
+        settings.setValue("credentials/clublog-legacy-apikey/stored",true); settings.sync();
+        LogDatabase db; QVERIFY(db.open(":memory:")); CredentialStore store("synthetic-legacy-edit");
+        store.m_readBackendForTest=[](const QString&,CredentialStore::ReadCallback done){done("old-key",{});};
+        std::function<void(bool)> pendingWrite, pendingRemove; QString written;
+        store.m_writeBackendForTest=[&](const QString&,const QString&,const QString& secret,std::function<void(bool)> done){written=secret; pendingWrite=std::move(done);};
+        store.m_removeBackendForTest=[&](const QString&,std::function<void(bool)> done){pendingRemove=std::move(done);};
+        QslController::Context ctx; ctx.db=&db; ctx.credentials=&store; QslController controller(ctx);
+        QCOMPARE(controller.clubLogApiKey(),QString("old-key"));
+        controller.setClubLogApiKey("new-key"); QVERIFY(bool(pendingWrite)); QCOMPARE(written,QString("new-key"));
+        QCOMPARE(controller.clubLogApiKey(),QString("old-key")); QVERIFY(!settings.contains("qsl/clubLogApiKey"));
+        auto write=std::move(pendingWrite); write(true); QCOMPARE(controller.clubLogApiKey(),QString("new-key"));
+        controller.setClubLogApiKey("failed-key"); QVERIFY(bool(pendingWrite)); write=std::move(pendingWrite); write(false);
+        QCOMPARE(controller.clubLogApiKey(),QString("new-key")); QVERIFY(!settings.contains("qsl/clubLogApiKey"));
+        QVERIFY(settings.value("credentials/clublog-legacy-apikey/replacementPending").toBool());
+        controller.setClubLogApiKey({}); QVERIFY(bool(pendingRemove)); auto remove=std::move(pendingRemove); remove(false);
+        QCOMPARE(controller.clubLogApiKey(),QString("new-key"));
+        QVERIFY(settings.value("credentials/clublog-legacy-apikey/replacementPending").toBool());
+        controller.setClubLogApiKey({}); QVERIFY(bool(pendingRemove)); remove=std::move(pendingRemove); remove(true);
+        QVERIFY(controller.clubLogApiKey().isEmpty()); QVERIFY(!store.hasStoredOrPending("clublog-legacy-apikey"));
+        QVERIFY(!settings.contains("qsl/clubLogApiKey")); settings.remove("credentials"); settings.sync();
+    }
     void missingCredentialsLargeQueueRemainsResponsive_data()
     {
         QTest::addColumn<QString>("service");
@@ -174,6 +327,72 @@ private slots:
         child.setProcessEnvironment(env); child.start(QCoreApplication::applicationFilePath(),{"wavelogExternalAccountSettingChild"});
         QVERIFY(child.waitForFinished(5000)); QCOMPARE(child.exitCode(),0);
         QslController changed(ctx); QVERIFY(changed.wavelogStationId().isEmpty());
+    }
+    void importedWavelogStationWaitsForMatchingServerAB()
+    {
+        QTemporaryDir dir; LogDatabase db; QVERIFY(db.open(dir.filePath("log.sqlite")));
+        const QString original="https://source.example";
+        const auto hash=QString::fromLatin1(QCryptographicHash::hash(original.toUtf8(),QCryptographicHash::Sha256).toHex());
+        QSettings source(dir.filePath("source.ini"),QSettings::IniFormat);
+        source.setValue("qsl/wavelogStationId","3"); source.setValue("qsl/wavelogStationServerHash",hash);
+        QVariantMap portable; QString error;
+        QVERIFY(settingstransfer::readSettings(settingstransfer::exportSettings(source),&portable,&error));
+        for (const bool same : {true,false}) {
+            QSettings settings; settings.clear(); settingstransfer::importSettings(settings,portable); settings.sync();
+            QVERIFY(settings.value("qsl/wavelogTransferPending").toBool());
+            QProcess child; auto env=QProcessEnvironment::systemEnvironment();
+            env.insert("DECOLOG_WAVE_SETTING_CHILD_ROOT",m_dir.path());
+            env.insert("DECOLOG_WAVE_TRANSFER_ACCOUNT",same ? original : QString("https://other.example"));
+            child.setProcessEnvironment(env);
+            child.start(QCoreApplication::applicationFilePath(),{"wavelogImportedStationChild"});
+            QVERIFY(child.waitForFinished(5000));
+            QVERIFY2(child.exitCode()==0,child.readAllStandardOutput().constData());
+            settings.sync(); QVERIFY(!settings.contains("qsl/wavelogTransferPending"));
+            CredentialStore credentials("unused-synthetic-test"); QslController::Context ctx; ctx.db=&db; ctx.credentials=&credentials;
+            QslController controller(ctx);
+            QCOMPARE(controller.wavelogStationId(),same ? QString("3") : QString());
+        }
+    }
+    void wavelogImportedStationChild()
+    {
+        if (qEnvironmentVariableIsEmpty("DECOLOG_WAVE_TRANSFER_ACCOUNT")) QSKIP("Child fixture only");
+        LogDatabase db; QVERIFY(db.open(":memory:")); CredentialStore credentials("unused-synthetic-test");
+        QslController::Context ctx; ctx.db=&db; ctx.credentials=&credentials;
+        { QslController before(ctx); QCOMPARE(before.wavelogStationId(),QString("3")); }
+        { QslController after(ctx); QCOMPARE(after.wavelogStationId(),QString("3"));
+          credentials.save("wavelog",qEnvironmentVariable("DECOLOG_WAVE_TRANSFER_ACCOUNT"),{}); }
+    }
+    void protectedWavelogTransferReconcilesStationAB()
+    {
+        if (!CredentialStore::compiledWithKeychain() || !vault::available()) QSKIP("keychain or OpenSSL unavailable");
+        QTemporaryDir dir; LogDatabase db; const auto log=dir.filePath("log.sqlite"); QVERIFY(db.open(log));
+        const QString original="https://source.example";
+        const auto binding=QString::fromLatin1(QCryptographicHash::hash(original.toUtf8(),QCryptographicHash::Sha256).toHex());
+        QSettings source(dir.filePath("source.ini"),QSettings::IniFormat);
+        source.setValue("qsl/wavelogStationId","3"); source.setValue("qsl/wavelogStationServerHash",binding);
+        const auto settingsFile=settingstransfer::exportSettings(source); QString error;
+        for (const bool same : {true,false}) {
+            QSettings settings; settings.clear();
+            QVERIFY2(settingstransfer::stageImport(settings,settingsFile,log,false,&error),qPrintable(error));
+            QVERIFY2(settingstransfer::applyStagedImport(settings,db,log,&error,dir.filePath("resources")),qPrintable(error));
+            CredentialStore credentials("unused-synthetic-test");
+            credentials.m_presenceBackendForTest=[](const QString&,std::function<void(CredentialStore::Presence)> done){done(CredentialStore::Presence::Absent);};
+            int writes=0;
+            credentials.m_writeBackendForTest=[&](const QString& service,const QString&,const QString& secret,std::function<void(bool)> done){
+                QCOMPARE(service,QString("wavelog")); QCOMPARE(secret,QString("synthetic-secret")); ++writes; done(true);
+            };
+            QslController::Context ctx; ctx.db=&db; ctx.credentials=&credentials; QslController controller(ctx);
+            QCOMPARE(controller.wavelogStationId(),QString("3"));
+            QByteArray envelope;
+            QVERIFY2(credentialtransfer::seal({{"wavelog",{},same ? original : QString("https://other.example"),"synthetic-secret"}},"synthetic-file-password",&envelope,&error),qPrintable(error));
+            QFile file(dir.filePath("credentials.json")); QVERIFY(file.open(QIODevice::WriteOnly)); QCOMPARE(file.write(envelope),qint64(envelope.size())); file.close();
+            CredentialTransferJob job(&credentials,&db); job.setImportPreflight([]{return true;}); QSignalSpy finished(&job,&CredentialTransferJob::finished);
+            job.importFile(QUrl::fromLocalFile(file.fileName()),"synthetic-file-password");
+            QTRY_COMPARE_WITH_TIMEOUT(finished.size(),1,5000); QVERIFY2(finished.first().at(0).toBool(),qPrintable(finished.first().at(1).toString()));
+            QCOMPARE(writes,1); QVERIFY(credentials.hasSecret("wavelog"));
+            QCOMPARE(controller.wavelogStationId(),same ? QString("3") : QString());
+            settings.sync(); QVERIFY(!settings.contains("qsl/wavelogTransferPending"));
+        }
     }
     void wavelogCheckpointRejectsStationFromDifferentServer()
     {

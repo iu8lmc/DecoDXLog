@@ -35,6 +35,260 @@ DialogFrame {
         ].join("\n")
     }
     property int page: 3
+    property var settingsTransferPreview: ({})
+    property var settingsTransferMatches: ({})
+    property string importedLinkMessage: ""
+    property string importedNetworkMessage: ""
+    function importedLinkSummary(service) {
+        const row=decolog.importedInterAppLinks[service] || ({})
+        const state=row.enabled === undefined ? qsTr("unchanged") : row.enabled ? qsTr("on") : qsTr("off")
+        const port=row.port === undefined ? qsTr("unchanged") : String(row.port)
+        return qsTr("Imported settings: state %1 · port %2. Applying changes the link immediately.").arg(state).arg(port)
+    }
+    property int settingsMatchPage: 0
+    onSettingsTransferPreviewChanged: settingsMatchPage = 0
+    function probeSettingsMatchPages() {
+        const rows = []
+        for (let i=0; i<11; ++i) rows.push({sourceUuid: "source-" + i, label: "QSO " + i,
+            candidates: [{uuid: "target-" + i, label: "Candidate " + i}]})
+        settingsTransferMatches = ({})
+        settingsTransferPreview = {fingerprint: "synthetic", awardClaimChoices: rows}
+        Qt.callLater(function() {
+            const first = matchRepeater.itemAt(0)
+            if (!first) { console.warn("PROBE match pages missing first page"); return }
+            first.selector.currentIndex=1; first.selector.activated(1)
+            settingsMatchPage=1
+            Qt.callLater(function() {
+                const second = matchRepeater.itemAt(0)
+                const nextVisible = !!second && second.modelData.sourceUuid === "source-10"
+                if (second) { second.selector.currentIndex=1; second.selector.activated(1) }
+                settingsMatchPage=0
+                Qt.callLater(function() {
+                    const restored = matchRepeater.itemAt(0)
+                    console.warn("PROBE match pages next=" + nextVisible + " restored=" + (!!restored && restored.selector.currentIndex===1)
+                                 + " selections=" + Object.keys(settingsTransferMatches).length)
+                })
+            })
+        })
+    }
+    function probeSettingsMatch(url, selectCandidate, reviewOnly) {
+        settingsTransferMatches = ({})
+        settingsTransferFile = url
+        settingsTransferPreview = decolog.previewSettingsFile(url)
+        Qt.callLater(function() {
+            const row = matchRepeater.itemAt(0)
+            const shown = !!row && row.selector.count > 1
+            const empty = Object.keys(settingsTransferMatches).length === 0
+            if (selectCandidate && shown) { row.selector.currentIndex = 1; row.selector.activated(1) }
+            const chosen = Object.keys(settingsTransferMatches).length
+            if (shown && !reviewOnly) transferPrepare.clicked()
+            console.warn("PROBE match shown=" + shown + " empty=" + empty + " selected=" + chosen
+                         + " pending=" + !!settingsTransferPending.pending + " message=" + settingsTransferMessage)
+        })
+    }
+    property url settingsTransferFile: ""
+    property string settingsTransferMessage: ""
+    property var settingsTransferPending: ({})
+    function probeImportedN1mmPort() {
+        const imported=decolog.importedN1mmPort
+        const before=decolog.n1mmPort
+        n1mmUseImported.clicked()
+        const onlyField=decolog.n1mmPort===before && Number(n1mmField.text)===imported
+        apply()
+        console.warn("PROBE imported N1MM fieldOnly=" + onlyField + " applied=" + (decolog.n1mmPort===imported)
+                     + " listening=" + decolog.n1mmListening + " cleared=" + (decolog.importedN1mmPort<0))
+    }
+    function probeImportedApiPort() {
+        const imported=decolog.importedApiPort
+        const before=decolog.apiPort
+        apiUseImported.clicked()
+        const onlyField=decolog.apiPort===before && Number(apiField.text)===imported
+        apply()
+        console.warn("PROBE imported API fieldOnly=" + onlyField + " applied=" + (decolog.apiPort===imported)
+                     + " listening=" + decolog.apiListening + " cleared=" + (decolog.importedApiPort<0))
+    }
+    function probeImportedUdpSettings() {
+        const values=decolog.importedUdpSettings
+        const beforePort=decolog.udpPort, beforeGroup=decolog.multicastGroup, beforeForward=decolog.udpForward
+        udpUseImported.clicked()
+        const onlyFields=decolog.udpPort===beforePort && decolog.multicastGroup===beforeGroup && decolog.udpForward===beforeForward
+        const fields=(values.port===undefined || Number(portField.text)===Number(values.port))
+            && (values.multicastGroup===undefined || groupField.text===values.multicastGroup)
+            && (values.forward===undefined || forwardField.text===values.forward)
+        apply()
+        console.warn("PROBE imported UDP fieldOnly=" + onlyFields + " fields=" + fields
+                     + " applied=" + ((values.port===undefined || decolog.udpPort===Number(values.port))
+                         && (values.multicastGroup===undefined || decolog.multicastGroup===values.multicastGroup)
+                         && (values.forward===undefined || decolog.udpForward===values.forward))
+                     + " cleared=" + (Object.keys(decolog.importedUdpSettings).length===0))
+    }
+    function probeImportedInterAppLinks() {
+        const before=!decolog.decoLinkEnabled && !decolog.hamHubLinkEnabled
+        const available=!!decolog.importedInterAppLinks.decolink && !!decolog.importedInterAppLinks.hamhublink
+        decoUseImported.clicked(); hamhubUseImported.clicked()
+        console.warn("PROBE imported links beforeOff=" + before + " available=" + available
+                     + " decoEnabled=" + decolog.decoLinkEnabled + " decoListening=" + decolog.decoLinkListening
+                     + " hamEnabled=" + decolog.hamHubLinkEnabled + " hamHasPassword=" + decolog.hamHubLinkHasPassword
+                     + " cleared=" + (Object.keys(decolog.importedInterAppLinks).length===0) + " error=" + importedLinkMessage)
+    }
+    function probeDiscardImportedInterAppLink() {
+        const before=!!decolog.importedInterAppLinks.decolink
+        const error=decolog.discardImportedInterAppLink("decolink")
+        console.warn("PROBE discard imported link before=" + before + " kept=" + !!decolog.importedInterAppLinks.decolink + " error=" + error)
+    }
+    function probeDiscardImportedNetwork() {
+        const before = Object.keys(decolog.importedUdpSettings).length === 3 && decolog.importedN1mmPort >= 0 && decolog.importedApiPort >= 0
+        const udp = decolog.clearImportedUdpSettings(false)
+        const n1mm = decolog.clearImportedN1mmPort()
+        const api = decolog.clearImportedApiPort()
+        console.warn("PROBE discard network before=" + before + " udpKept=" + Object.keys(decolog.importedUdpSettings).length
+                     + " n1mmKept=" + (decolog.importedN1mmPort >= 0) + " apiKept=" + (decolog.importedApiPort >= 0)
+                     + " errors=" + (!!udp) + "," + (!!n1mm) + "," + (!!api))
+    }
+    function probeApplyImportedNetwork() {
+        const values=decolog.importedUdpSettings
+        const beforeUdp=decolog.udpPort, beforeN1mm=decolog.n1mmPort, beforeApi=decolog.apiPort
+        portField.text=values.port; groupField.text=values.multicastGroup; forwardField.text=values.forward
+        n1mmField.text=decolog.importedN1mmPort; apiField.text=decolog.importedApiPort
+        const ok=apply()
+        console.warn("PROBE apply network ok=" + ok + " old=" + (decolog.udpPort===beforeUdp && decolog.n1mmPort===beforeN1mm && decolog.apiPort===beforeApi)
+                     + " udp=" + decolog.udpPort + " n1mm=" + decolog.n1mmPort + " api=" + decolog.apiPort
+                     + " pending=" + Object.keys(decolog.importedUdpSettings).length + "," + (decolog.importedN1mmPort>=0) + "," + (decolog.importedApiPort>=0)
+                     + " error=" + root.importedNetworkMessage)
+    }
+    function probePartialImportedNetwork() {
+        const values=decolog.importedUdpSettings
+        portField.text=values.port; groupField.text=values.multicastGroup; forwardField.text=values.forward
+        n1mmField.text=decolog.importedN1mmPort; apiField.text=0
+        const ok=apply()
+        console.warn("PROBE partial network ok=" + ok + " udp=" + decolog.udpPort + " n1mm=" + decolog.n1mmPort
+                     + " api=" + decolog.apiPort + " pending=" + Object.keys(decolog.importedUdpSettings).length
+                     + "," + (decolog.importedN1mmPort>=0) + "," + decolog.importedApiPort)
+    }
+    function probeRestartedNetwork() {
+        console.warn("PROBE restart network udp=" + decolog.udpPort + " group=" + decolog.multicastGroup
+                     + " forward=" + decolog.udpForward + " n1mm=" + decolog.n1mmPort + " api=" + decolog.apiPort
+                     + " pending=" + Object.keys(decolog.importedUdpSettings).length + "," + decolog.importedN1mmPort + "," + decolog.importedApiPort)
+    }
+    function probeSettingsScope() {
+        root.scrollTo(0)
+        console.warn("PROBE settings scope visible=" + settingsScopeNotice.visible + " text=" + settingsScopeNotice.text)
+    }
+    function probePendingSettingsReview(cancel) {
+        root.scrollToBottom()
+        console.warn("PROBE pending settings pending=" + !!settingsTransferPending.pending
+                     + " errorShown=" + pendingSettingsError.visible + " error=" + pendingSettingsError.text
+                     + " cancelShown=" + transferCancel.visible)
+        if (cancel && transferCancel.visible) {
+            transferCancel.clicked()
+            console.warn("PROBE pending settings afterCancel=" + !!settingsTransferPending.pending
+                         + " message=" + settingsTransferMessage)
+        }
+    }
+    function probeRadioProfileRecovery(useImported) {
+        root.scrollTo(0)
+        console.warn("PROBE radio profile recovery warning=" + radioProfileRecoveryNotice.visible
+                     + " controlsEnabled=" + radioProfileControls.enabled + " text=" + radioProfileRecoveryNotice.text)
+        console.warn("PROBE imported radio available=" + radioProfileRecoveryButton.visible
+                     + " names=" + decolog.rig.radioProfiles.importedRecoveryNames.join(", "))
+        if (useImported && radioProfileRecoveryButton.visible) {
+            radioProfileRecoveryButton.clicked()
+            console.warn("PROBE radio profile prepared=" + decolog.rig.radioProfiles.recoveryRestartRequired
+                         + " message=" + radioRecoveryResult.text)
+        }
+    }
+    function probeProtectedCredentialControls() {
+        root.scrollTo(100)
+        const empty=!protectedCredentialsExportButton.enabled && !protectedCredentialsImportButton.enabled
+        credentialTransferPassword.text="synthetic-test-password"
+        credentialTransferConfirm.text="different"
+        const mismatch=!protectedCredentialsExportButton.enabled && protectedCredentialsImportButton.enabled
+        credentialTransferConfirm.text=credentialTransferPassword.text
+        const matched=protectedCredentialsExportButton.enabled && protectedCredentialsImportButton.enabled
+        const masked=credentialTransferPassword.echoMode===TextInput.Password && credentialTransferConfirm.echoMode===TextInput.Password
+        const partialOff=!credentialTransferPartial.checked && !credentialTransferPartialNote.visible
+        credentialTransferPartial.checked=true
+        const partialWarn=credentialTransferPartial.checked && credentialTransferPartialNote.visible
+        credentialTransferPartial.checked=false
+        credentialTransferPassword.text=""; credentialTransferConfirm.text=""
+        console.warn("PROBE credential transfer available=" + decolog.credentialTransfer.available + " empty=" + empty
+                     + " mismatch=" + mismatch + " matched=" + matched + " masked=" + masked
+                     + " partialOff=" + partialOff + " partialWarn=" + partialWarn
+                     + " cloudNotice=" + credentialTransferCloudNote.visible)
+    }
+    function probeSettingsReview(url) {
+        settingsTransferFile = url
+        settingsTransferPreview = decolog.previewSettingsFile(url)
+        console.warn("PROBE settings review ready=" + !!settingsTransferPreview.fingerprint
+                     + " reports=" + (settingsTransferPreview.savedReportCount || 0)
+                     + " activity=" + !!settingsTransferPreview.hasActivityReport
+                     + " backupNotice=" + backupRetentionNotice.visible
+                     + " awardClaims=" + (settingsTransferPreview.awardClaimCount || 0)
+                     + " claimNotice=" + awardClaimNotice.visible + " claimText=" + awardClaimNotice.text)
+    }
+    function probeSettingsExportProtection(logUrl, safeUrl, aliasUrl, walUrl) {
+        const blocked = decolog.exportSettingsFile(logUrl)
+        const blockedAlias = decolog.exportSettingsFile(aliasUrl)
+        const blockedWal = decolog.exportSettingsFile(walUrl)
+        const safe = decolog.exportSettingsFile(safeUrl)
+        console.warn("PROBE settings export protection blocked=" + (blocked !== "")
+                     + " alias=" + (blockedAlias !== "") + " wal=" + (blockedWal !== "")
+                     + " safe=" + (safe === "") + " message=" + blocked)
+    }
+    function probeSettingsTransfer(url) {
+        saveSettingsTransfer(url)
+        const exportMessage = settingsTransferMessage
+        settingsTransferFile = url
+        settingsTransferPreview = decolog.previewSettingsFile(url)
+        const previewOk = !settingsTransferPreview.error && !!settingsTransferPreview.fingerprint
+        if (previewOk) transferPrepare.clicked()
+        console.warn("PROBE settings export message=" + exportMessage)
+        console.warn("PROBE settings transfer export=" + previewOk
+                     + " preview=" + previewOk + " prepared=" + !settingsTransferPreview.fingerprint
+                     + " message=" + settingsTransferMessage)
+    }
+    function saveSettingsTransfer(url) {
+        root.flushSettingsForTransfer()
+        const error = decolog.exportSettingsFile(url)
+        if (error) {
+            settingsTransferMessage = error
+        } else {
+            const review = decolog.previewSettingsFile(url)
+            if (review.error) {
+                settingsTransferMessage = qsTr("Settings file saved, but its summary could not be read: %1").arg(review.error)
+            } else {
+                settingsTransferMessage = qsTr("Settings file saved. Excluded: %1 credential-related entries and %2 unclassified entries.")
+                    .arg(review.omittedSensitiveCount || 0).arg(review.omittedUnknownCount || 0)
+            }
+        }
+    }
+    function probeSettingsExportMessage(url) {
+        saveSettingsTransfer(url)
+        console.warn("PROBE settings export message=" + settingsTransferMessage)
+    }
+    function probeSettingsImport(url, includeDevice) {
+        settingsTransferFile = url
+        settingsTransferPreview = decolog.previewSettingsFile(url)
+        settingsTransferMessage = settingsTransferPreview.error || ""
+        const previewOk = !settingsTransferPreview.error && !!settingsTransferPreview.fingerprint
+        if (includeDevice) transferDevice.checked = true
+        if (previewOk) transferPrepare.clicked()
+        console.warn("PROBE settings import device=" + !!includeDevice + " preview=" + previewOk
+                     + " prepared=" + (previewOk && !settingsTransferPreview.fingerprint)
+                     + " error=" + (settingsTransferPreview.error || "")
+                     + " messageVisible=" + settingsTransferResult.visible + " message=" + settingsTransferMessage)
+    }
+    function probeSettingsCancel(url) {
+        const exported = decolog.exportSettingsFile(url)
+        settingsTransferFile = url
+        settingsTransferPreview = decolog.previewSettingsFile(url)
+        if (settingsTransferPreview.fingerprint) transferPrepare.clicked()
+        const before = !!settingsTransferPending.pending && transferCancel.visible
+        if (before) transferCancel.clicked()
+        console.warn("PROBE settings cancel export=" + (exported === "")
+                     + " before=" + before + " after=" + !!settingsTransferPending.pending
+                     + " message=" + settingsTransferMessage)
+    }
     onPageChanged: {
         if (pageScroll && pageScroll.contentItem) {
             pageScroll.contentItem.cancelFlick()
@@ -154,6 +408,7 @@ DialogFrame {
     // La pillola «c'e' una versione nuova» apre la finestra dell'aggiornamento,
     // che sta in Main: da qui si chiede e basta.
     signal updateRequested()
+    signal flushSettingsForTransfer()
     signal restoreRequested()
 
     title: qsTr("Setup")
@@ -335,6 +590,7 @@ DialogFrame {
     }
 
     onOpened: {
+        root.settingsTransferPending = decolog.pendingSettingsImport()
         root.apiPendingShown = false; root.apiPendingReview = ({})
         portField.text = decolog.udpPort
         groupField.text = decolog.multicastGroup
@@ -361,20 +617,18 @@ DialogFrame {
     function apply() {
         setupMacros.commit()
         const port = parseInt(portField.text)
-        if (!isNaN(port))
-            decolog.udpPort = port
-        decolog.multicastGroup = groupField.text.trim()
-        decolog.udpForward = forwardField.text.trim()
         const n1mm = parseInt(n1mmField.text)
-        decolog.n1mmPort = isNaN(n1mm) ? 0 : n1mm
         const api = parseInt(apiField.text)
-        decolog.apiPort = isNaN(api) ? 0 : api
+        root.importedNetworkMessage = decolog.applyNetworkSettings(isNaN(port) ? decolog.udpPort : port,
+            groupField.text.trim(), forwardField.text.trim(), isNaN(n1mm) ? 0 : n1mm, isNaN(api) ? 0 : api)
+        if (root.importedNetworkMessage) return false
         decolog.cloud.server = serverField.text.trim()
         decolog.backupDir = backupDirField.text.trim()
         decolog.backupTime = backupTimeField.text.trim()
         const keep = parseInt(keepField.text)
         if (!isNaN(keep))
             decolog.backupKeep = keep
+        return true
     }
 
     // Cancellare tutto non si fa con un clic: si scrive DELETE, come su GitHub.
@@ -430,6 +684,54 @@ DialogFrame {
         }
     }
 
+    FileDialog {
+        id: settingsExportDialog
+        title: qsTr("Export settings")
+        fileMode: FileDialog.SaveFile
+        defaultSuffix: "json"
+        nameFilters: [qsTr("JSON files (*.json)")]
+        onAccepted: root.saveSettingsTransfer(selectedFile)
+    }
+    FileDialog {
+        id: settingsImportDialog
+        title: qsTr("Review settings file")
+        nameFilters: [qsTr("JSON files (*.json)")]
+        onAccepted: {
+            root.settingsTransferMatches = ({})
+            root.settingsTransferFile = selectedFile
+            root.settingsTransferPreview = decolog.previewSettingsFile(selectedFile)
+            root.settingsTransferMessage = root.settingsTransferPreview.error || ""
+        }
+    }
+    FileDialog {
+        id: protectedCredentialsExport
+        title: qsTr("Export protected credentials")
+        fileMode: FileDialog.SaveFile
+        defaultSuffix: "json"
+        nameFilters: [qsTr("JSON files (*.json)")]
+        onAccepted: {
+            const password=credentialTransferPassword.text
+            credentialTransferPassword.text=""; credentialTransferConfirm.text=""
+            if (credentialTransferPartial.checked)
+                decolog.credentialTransfer.exportAvailableFile(selectedFile,password)
+            else
+                decolog.credentialTransfer.exportFile(selectedFile,password)
+            credentialTransferPartial.checked=false
+        }
+        onRejected: { credentialTransferPassword.text=""; credentialTransferConfirm.text="" }
+    }
+    FileDialog {
+        id: protectedCredentialsImport
+        title: qsTr("Import protected credentials")
+        fileMode: FileDialog.OpenFile
+        nameFilters: [qsTr("JSON files (*.json)")]
+        onAccepted: {
+            const password=credentialTransferPassword.text
+            credentialTransferPassword.text=""; credentialTransferConfirm.text=""
+            decolog.credentialTransfer.importFile(selectedFile,password)
+        }
+        onRejected: { credentialTransferPassword.text=""; credentialTransferConfirm.text="" }
+    }
     FileDialog {
         id: ctyDialog
         title: qsTr("cty.csv from country-files.com")
@@ -555,6 +857,124 @@ DialogFrame {
                     Note {
                         text: qsTr("DecoDXLog %1 · Qt %2 · %3").arg(decolog.version).arg(decolog.qtVersion).arg(decolog.buildInfo)
                     }
+
+                    SectionTitle { text: qsTr("Transfer settings") }
+                    Note { text: qsTr("Export portable settings and station profiles to JSON. Passwords are excluded. Some settings and external resources are not yet included; keep a full backup of your log.") }
+                    Note { id: settingsScopeNotice; text: qsTr("Contest and activation sessions, their serial numbers, and local API access keys stay with the original log or computer. Keep a log backup and create new API keys on the destination.") }
+                    Note { text: qsTr("The settings file can contain identifying details of QSOs referenced by award claims.") }
+                    RowLayout {
+                        GlassButton { text: qsTr("Export settings…"); onClicked: settingsExportDialog.open() }
+                        GlassButton { text: qsTr("Review settings file…"); onClicked: settingsImportDialog.open() }
+                    }
+                    Note { visible: !!root.settingsTransferPending.pending; text: qsTr("A settings import is pending for: %1").arg(root.settingsTransferPending.logPath || "") }
+                    Note { id: pendingSettingsError; visible: !!root.settingsTransferPending.pending && !!root.settingsTransferPending.error; text: root.settingsTransferPending.error || "" }
+                    GlassButton {
+                        id: transferCancel
+                        visible: !!root.settingsTransferPending.pending
+                        text: qsTr("Cancel pending settings import")
+                        onClicked: {
+                            const error = decolog.cancelSettingsImport()
+                            root.settingsTransferMessage = error || qsTr("Pending settings import cancelled.")
+                            root.settingsTransferPending = decolog.pendingSettingsImport()
+                        }
+                    }
+                    Note { visible: !!root.settingsTransferPreview.fingerprint; text: qsTr("Portable settings: %1 · Device settings: %2 · Station profiles: %3 (%4 new) · Resources: %5. Existing profiles and conflicting resources are kept.").arg(root.settingsTransferPreview.portableCount || 0).arg(root.settingsTransferPreview.deviceCount || 0).arg(root.settingsTransferPreview.profileCount || 0).arg(root.settingsTransferPreview.newProfileCount || 0).arg(root.settingsTransferPreview.resourceCount || 0) }
+                    Note { visible: !!root.settingsTransferPreview.fingerprint; text: qsTr("Saved reports: %1 · Contest goals: %2 · DX campaigns: %3 · QSL costs: %4 · QSL selections: %5 · Current activity report: %6. Existing items with the same identity are kept.").arg(root.settingsTransferPreview.savedReportCount || 0).arg(root.settingsTransferPreview.contestGoalCount || 0).arg(root.settingsTransferPreview.campaignCount || 0).arg(root.settingsTransferPreview.qslCostCount || 0).arg(root.settingsTransferPreview.qslSelectionCount || 0).arg(root.settingsTransferPreview.hasActivityReport ? qsTr("yes") : qsTr("no")) }
+                    Note { id: awardClaimNotice; visible: !!root.settingsTransferPreview.fingerprint; text: qsTr("Award claims: %1 · ready: %2 · already present: %3 · with missing QSOs: %4. These counts are checked again at import; see the activity log for skipped claims.").arg(root.settingsTransferPreview.awardClaimCount || 0).arg(root.settingsTransferPreview.awardClaimsReady || 0).arg(root.settingsTransferPreview.awardClaimsExisting || 0).arg(root.settingsTransferPreview.awardClaimsMissing || 0) }
+                    Note { visible: !!root.settingsTransferPreview.fingerprint && (root.settingsTransferPreview.awardClaimsMissing || 0) > 0; textFormat: Text.PlainText; text: qsTr("Claims with missing QSOs (first five): %1").arg((root.settingsTransferPreview.awardClaimsMissingDetails || []).join(", ")) }
+                    Note { visible: !!root.settingsTransferPreview.fingerprint && (root.settingsTransferPreview.awardClaimSuggestions || []).length > 0; textFormat: Text.PlainText; text: qsTr("Possible matching QSOs (candidate count in parentheses): %1. Suggestions are not linked automatically.").arg((root.settingsTransferPreview.awardClaimSuggestions || []).join(", ")) }
+                    Note { visible: !!root.settingsTransferPreview.fingerprint && (root.settingsTransferPreview.awardClaimChoices || []).length > 0; text: qsTr("Review each suggested QSO before choosing it. Only selected matches are imported; changed or deleted QSOs stop the import.") }
+                    RowLayout {
+                        visible: (root.settingsTransferPreview.awardClaimChoices || []).length > 10
+                        GlassButton { text: qsTr("Previous"); enabled: root.settingsMatchPage > 0; onClicked: --root.settingsMatchPage }
+                        Note { text: qsTr("Page %1 of %2").arg(root.settingsMatchPage + 1).arg(Math.ceil((root.settingsTransferPreview.awardClaimChoices || []).length / 10)) }
+                        GlassButton { text: qsTr("Next"); enabled: (root.settingsMatchPage + 1) * 10 < (root.settingsTransferPreview.awardClaimChoices || []).length; onClicked: ++root.settingsMatchPage }
+                    }
+                    Repeater {
+                        id: matchRepeater
+                        model: (root.settingsTransferPreview.awardClaimChoices || []).slice(root.settingsMatchPage * 10, (root.settingsMatchPage + 1) * 10)
+                        delegate: ColumnLayout {
+                            required property var modelData
+                            property alias selector: matchSelector
+                            Layout.fillWidth: true
+                            Note { textFormat: Text.PlainText; text: modelData.label }
+                            StyledComboBox {
+                                id: matchSelector
+                                Layout.fillWidth: true
+                                model: [qsTr("Do not associate")].concat(modelData.candidates.map(function(row) { return row.label }))
+                                currentIndex: {
+                                    const selected = root.settingsTransferMatches[modelData.sourceUuid]
+                                    const index = modelData.candidates.findIndex(function(row) { return row.uuid === selected })
+                                    return index + 1
+                                }
+                                onActivated: function(index) {
+                                    const next = Object.assign({}, root.settingsTransferMatches)
+                                    if (index > 0) next[modelData.sourceUuid] = modelData.candidates[index - 1].uuid
+                                    else delete next[modelData.sourceUuid]
+                                    root.settingsTransferMatches = next
+                                }
+                            }
+                        }
+                    }
+                    Note { visible: !!root.settingsTransferPreview.fingerprint && !!root.settingsTransferPreview.hasActivityReport; text: qsTr("The imported activity report replaces the current report filter in this log.") }
+                    Note { visible: !!root.settingsTransferPreview.fingerprint; text: qsTr("Excluded from export: %1 credential-related entries and %2 unclassified entries.").arg(root.settingsTransferPreview.omittedSensitiveCount || 0).arg(root.settingsTransferPreview.omittedUnknownCount || 0) }
+                    Note { visible: !!root.settingsTransferPreview.fingerprint; text: qsTr("Imported portable settings replace the corresponding settings on this computer when you restart.") }
+                    Note {
+                        id: backupRetentionNotice
+                        visible: !!root.settingsTransferPreview.fingerprint && (root.settingsTransferPreview.portableKeys || []).indexOf("backup/keep") >= 0
+                        text: qsTr("This file includes the number of backups to keep. A lower number can remove older backup copies during future cleanup. Check the backup settings after import.")
+                    }
+                    Note { visible: !!root.settingsTransferPreview.fingerprint; text: qsTr("Saved log filters are merged by name. Existing conflicting filters are kept; filters from older files with an unidentifiable station are skipped.") }
+                    Note { visible: !!root.settingsTransferPreview.fingerprint; text: qsTr("Existing CRX logbook and Wavelog station selections are kept when these services are already configured here.") }
+                    Note { visible: !!root.settingsTransferPreview.fingerprint; text: qsTr("An existing cloud account keeps its server and synchronization preferences.") }
+                    Note { visible: !!root.settingsTransferPreview.fingerprint; text: qsTr("Cluster sources are merged by identity. Login commands are included only in the protected credentials file; restart after importing settings and disable the matching source before restoring commands.") }
+                    ToggleSwitch { id: transferDevice; visible: !!root.settingsTransferPreview.fingerprint; checked: false; text: qsTr("Include device settings (review ports and paths after import)") }
+                    Note { visible: transferDevice.visible && transferDevice.checked; text: qsTr("Imported watched files and Decodium recovery are disabled until you review their paths. CAT sharing, automatic rotor following and band routing also stay off.") }
+                    Note { visible: transferDevice.visible && transferDevice.checked && (root.settingsTransferPreview.deviceKeys || []).indexOf("n1mm/port") >= 0; text: qsTr("The imported N1MM port waits for review in the connection settings; the local port is kept.") }
+                    Note { visible: transferDevice.visible && transferDevice.checked && (root.settingsTransferPreview.deviceKeys || []).indexOf("api/port") >= 0; text: qsTr("The imported local API port waits for review in the connection settings; the local port is kept.") }
+                    Note { visible: transferDevice.visible && transferDevice.checked && ["udp/port", "udp/multicastGroup", "udp/forward"].some(function(key) { return (root.settingsTransferPreview.deviceKeys || []).indexOf(key) >= 0 }); text: qsTr("Imported UDP addresses and port wait for review in the connection settings; local values are kept.") }
+                    Note { visible: transferDevice.visible && transferDevice.checked && ["decolink/enabled", "decolink/port", "hamhublink/enabled", "hamhublink/port"].some(function(key) { return (root.settingsTransferPreview.deviceKeys || []).indexOf(key) >= 0 }); text: qsTr("Imported DecoLink and HamHub settings wait for review in the connection settings; local values are kept.") }
+                    Note { visible: transferDevice.visible && transferDevice.checked; text: qsTr("Radio profiles are merged by identity. Existing profiles and the active local selection are kept.") }
+                    Note { visible: transferDevice.visible && transferDevice.checked; text: qsTr("Existing window mirrors are kept. Imported mirrors start with mouse forwarding disabled; review their target before enabling it.") }
+                    GlassButton {
+                        id: transferPrepare
+                        visible: !!root.settingsTransferPreview.fingerprint
+                        text: qsTr("Prepare import for next start")
+                        onClicked: {
+                            const error = decolog.stageSettingsFile(root.settingsTransferFile, root.settingsTransferPreview.fingerprint, transferDevice.checked, root.settingsTransferMatches)
+                            root.settingsTransferMessage = error || qsTr("Import prepared. Close and reopen DecoDXLog with this log to apply it.")
+                            if (!error) { root.settingsTransferPreview = ({}); root.settingsTransferMatches = ({}); root.settingsTransferPending = decolog.pendingSettingsImport() }
+                        }
+                    }
+                    Note { id: settingsTransferResult; visible: !!root.settingsTransferMessage; text: root.settingsTransferMessage }
+                    SectionTitle { text: qsTr("Protected service credentials") }
+                    Note { text: qsTr("Optional separate encrypted file for service accounts, including station-specific accounts. Import station profiles first. Existing credentials stay unchanged. Automatic QSL uploads are paused during import and can be re-enabled afterwards.") }
+                    Note { id: credentialTransferCloudNote; text: qsTr("The DecoDXLog Cloud sign-in is not included. Sign in again on the destination computer after importing.") }
+                    Note { text: qsTr("If a HamHub credential is imported, the HamHub link stays off until you enable it again.") }
+                    Note { text: qsTr("New cluster sources are imported disabled. Restore their credentials and commands, then enable them when ready. Existing sources are unchanged.") }
+                    Note { text: qsTr("The protected file also contains cluster login commands. Import settings and restart first, then disable each matching cluster source before restoring commands. Restored commands are stored in the normal settings file.") }
+                    Note { text: qsTr("A restored legacy Club Log application API key is saved in the system keystore. Older existing keys may still be in the normal settings file.") }
+                    ToggleSwitch { id: credentialTransferPartial; checked: false; text: qsTr("Export available credentials even if some need review") }
+                    Note { id: credentialTransferPartialNote; visible: credentialTransferPartial.checked; text: qsTr("The file will be incomplete if credentials are unavailable. They remain unchanged on this computer; the result reports how many were omitted.") }
+                    Note { visible: !decolog.credentialTransfer.available; text: qsTr("Protected credential transfer needs the system keychain and OpenSSL.") }
+                    RowLayout {
+                        Layout.fillWidth: true
+                        StyledTextField { id: credentialTransferPassword; Layout.fillWidth: true; echoMode: TextInput.Password
+                            inputMethodHints: Qt.ImhSensitiveData | Qt.ImhNoPredictiveText; maximumLength: 1024
+                            placeholderText: qsTr("File password (at least 12 characters for export)") }
+                        StyledTextField { id: credentialTransferConfirm; Layout.fillWidth: true; echoMode: TextInput.Password
+                            inputMethodHints: Qt.ImhSensitiveData | Qt.ImhNoPredictiveText; maximumLength: 1024
+                            placeholderText: qsTr("Repeat password for export") }
+                    }
+                    RowLayout {
+                        GlassButton { id: protectedCredentialsExportButton; text: qsTr("Export protected credentials…"); enabled: decolog.credentialTransfer.available && !decolog.credentialTransfer.busy
+                            && credentialTransferPassword.text.length >= 12 && credentialTransferPassword.text === credentialTransferConfirm.text
+                            onClicked: protectedCredentialsExport.open() }
+                        GlassButton { id: protectedCredentialsImportButton; text: qsTr("Import protected credentials…"); enabled: decolog.credentialTransfer.available && !decolog.credentialTransfer.busy
+                            && credentialTransferPassword.text.length > 0
+                            onClicked: protectedCredentialsImport.open() }
+                    }
+                    Note { visible: !!decolog.credentialTransfer.message; text: decolog.credentialTransfer.message }
 
                     SectionTitle { text: qsTr("Log file") }
                     RowLayout {
@@ -893,6 +1313,22 @@ DialogFrame {
                         }
                     }
                     SectionTitle { text: qsTr("Decodium / WSJT-X UDP") }
+                    Note { visible: Object.keys(decolog.importedUdpSettings).length > 0; text: qsTr("Imported UDP settings are waiting for review. Loading them below does not change the connection until you press Apply.") }
+                    RowLayout {
+                        visible: Object.keys(decolog.importedUdpSettings).length > 0
+                        GlassButton {
+                            id: udpUseImported
+                            text: qsTr("Use imported UDP settings")
+                            onClicked: {
+                                const values=decolog.importedUdpSettings
+                                if (values.port !== undefined) portField.text=values.port
+                                if (values.multicastGroup !== undefined) groupField.text=values.multicastGroup
+                                if (values.forward !== undefined) forwardField.text=values.forward
+                            }
+                        }
+                        GlassButton { text: qsTr("Discard imported UDP settings"); onClicked: root.importedNetworkMessage = decolog.clearImportedUdpSettings(false) }
+                    }
+                    Note { visible: !!root.importedNetworkMessage; text: root.importedNetworkMessage }
                     GridLayout {
                         Layout.fillWidth: true
                         columns: 3
@@ -1051,6 +1487,13 @@ DialogFrame {
 
                     // ── N1MM Logger+ ────────────────────────────────────────
                     SectionTitle { text: "N1MM Logger+" }
+                    Note { visible: decolog.importedN1mmPort >= 0; text: qsTr("Imported N1MM port %1 is waiting for review. Loading it below does not start the listener until you press Apply.").arg(decolog.importedN1mmPort) }
+                    RowLayout {
+                        visible: decolog.importedN1mmPort >= 0
+                        GlassButton { id: n1mmUseImported; text: qsTr("Use imported port"); onClicked: n1mmField.text = decolog.importedN1mmPort }
+                        GlassButton { text: qsTr("Discard imported port"); onClicked: root.importedNetworkMessage = decolog.clearImportedN1mmPort() }
+                    }
+                    Note { visible: !!root.importedNetworkMessage; text: root.importedNetworkMessage }
                     RowLayout {
                         spacing: 12
                         LabeledField {
@@ -1080,6 +1523,13 @@ DialogFrame {
 
                     // ── L'interfaccia HTTP locale ───────────────────────────
                     SectionTitle { text: qsTr("Local interface for other programs") }
+                    Note { visible: decolog.importedApiPort >= 0; text: qsTr("Imported API port %1 is waiting for review. Loading it below does not start the interface until you press Apply.").arg(decolog.importedApiPort) }
+                    RowLayout {
+                        visible: decolog.importedApiPort >= 0
+                        GlassButton { id: apiUseImported; text: qsTr("Use imported port"); onClicked: apiField.text = decolog.importedApiPort }
+                        GlassButton { text: qsTr("Discard imported port"); onClicked: root.importedNetworkMessage = decolog.clearImportedApiPort() }
+                    }
+                    Note { visible: !!root.importedNetworkMessage; text: root.importedNetworkMessage }
                     RowLayout {
                         Layout.fillWidth: true
                         spacing: 12
@@ -1313,6 +1763,13 @@ DialogFrame {
                     }
 
                     SectionTitle { text: qsTr("DecoLink · log towards Decodium") }
+                    Note { visible: !!decolog.importedInterAppLinks.decolink; text: root.importedLinkSummary("decolink") }
+                    RowLayout {
+                        visible: !!decolog.importedInterAppLinks.decolink
+                        GlassButton { id: decoUseImported; text: qsTr("Apply imported link settings"); onClicked: root.importedLinkMessage=decolog.applyImportedInterAppLink("decolink") }
+                        GlassButton { text: qsTr("Discard imported link settings"); onClicked: root.importedLinkMessage=decolog.discardImportedInterAppLink("decolink") }
+                    }
+                    Note { visible: !!root.importedLinkMessage; text: root.importedLinkMessage }
                     RowLayout {
                         Layout.fillWidth: true
                         spacing: 12
@@ -1359,6 +1816,13 @@ DialogFrame {
                     }
 
                     SectionTitle { text: qsTr("HamHub · QSOs towards HH") }
+                    Note { visible: !!decolog.importedInterAppLinks.hamhublink; text: root.importedLinkSummary("hamhublink") }
+                    RowLayout {
+                        visible: !!decolog.importedInterAppLinks.hamhublink
+                        GlassButton { id: hamhubUseImported; text: qsTr("Apply imported link settings"); onClicked: root.importedLinkMessage=decolog.applyImportedInterAppLink("hamhublink") }
+                        GlassButton { text: qsTr("Discard imported link settings"); onClicked: root.importedLinkMessage=decolog.discardImportedInterAppLink("hamhublink") }
+                    }
+                    Note { visible: !!root.importedLinkMessage; text: root.importedLinkMessage }
                     RowLayout {
                         Layout.fillWidth: true
                         spacing: 12
@@ -2153,11 +2617,16 @@ DialogFrame {
                         LabeledField {
                             label: qsTr("Legacy API key")
                             StyledTextField {
+                                id: clubLogLegacyKeyField
                                 Layout.preferredWidth: 280
                                 mono: false
                                 text: decolog.qsl.clubLogApiKey
                                 placeholderText: qsTr("the key Club Log gave you")
                                 onEditingFinished: { decolog.qsl.clubLogApiKey = text; text = decolog.qsl.clubLogApiKey }
+                                Connections {
+                                    target: decolog.qsl
+                                    function onChanged() { if (!clubLogLegacyKeyField.activeFocus) clubLogLegacyKeyField.text=decolog.qsl.clubLogApiKey }
+                                }
                             }
                         }
                     }
@@ -2633,8 +3102,34 @@ DialogFrame {
                             : qsTr("Radio via Hamlib (rigctld)")
                     }
                     SectionTitle { text: qsTr("CAT profiles") }
+                    Note {
+                        id: radioProfileRecoveryNotice
+                        visible: decolog.rig.radioProfiles.recoveryRequired
+                        text: qsTr("Radio profiles could not be read. The original settings were kept; restore a settings backup before changing radio profiles.")
+                    }
+                    Note {
+                        visible: decolog.rig.radioProfiles.importedRecoveryAvailable
+                        text: qsTr("Imported radio profiles: %1. You can use them while keeping the unreadable original locally. Restart DecoDXLog to apply them; the radio remains disconnected.").arg(decolog.rig.radioProfiles.importedRecoveryNames.join(", "))
+                    }
+                    GlassButton {
+                        id: radioProfileRecoveryButton
+                        visible: decolog.rig.radioProfiles.importedRecoveryAvailable
+                        text: qsTr("Use imported radio profiles")
+                        onClicked: {
+                            radioRecoveryResult.text = decolog.rig.radioProfiles.restoreImportedProfiles()
+                                ? qsTr("Imported profiles are ready. Restart DecoDXLog to use them.")
+                                : qsTr("Could not prepare radio profile recovery. The original settings are still kept.")
+                        }
+                    }
+                    Note {
+                        id: radioRecoveryResult
+                        visible: text.length > 0
+                        text: ""
+                    }
                     RowLayout {
+                        id: radioProfileControls
                         spacing: 12
+                        enabled: !decolog.rig.radioProfiles.recoveryRequired
                         LabeledField {
                             label: qsTr("Radio profile")
                             StyledComboBox {
@@ -3325,6 +3820,13 @@ DialogFrame {
                         GlassButton {
                             Layout.alignment: Qt.AlignBottom
                             Layout.bottomMargin: 2
+                            visible: decolog.rig.keyerNeedsReview && decolog.rig.keyerPort.length > 0
+                            text: qsTr("Enable reviewed keyer")
+                            onClicked: decolog.rig.enableKeyerAfterReview()
+                        }
+                        GlassButton {
+                            Layout.alignment: Qt.AlignBottom
+                            Layout.bottomMargin: 2
                             text: qsTr("Send VVV")
                             enabled: decolog.rig.keyerOn
                             onClicked: decolog.rig.testKeyer()
@@ -3333,7 +3835,8 @@ DialogFrame {
                             Layout.alignment: Qt.AlignBottom
                             Layout.bottomMargin: 6
                             visible: decolog.rig.keyerPort.length > 0
-                            text: !decolog.rig.keyerOn ? qsTr("port not open")
+                            text: decolog.rig.keyerNeedsReview ? qsTr("review port before opening")
+                                  : !decolog.rig.keyerOn ? qsTr("port not open")
                                   : decolog.rig.keyerLine === "WINKEYER"
                                     ? (decolog.rig.winKeyerVersion > 0 ? qsTr("WinKeyer v%1 ready").arg(decolog.rig.winKeyerVersion)
                                                                        : qsTr("WinKeyer does not answer"))
@@ -3861,13 +4364,13 @@ DialogFrame {
                             text: qsTr("Back up now")
                             tone: Theme.primaryColor
                             filled: true
-                            onClicked: { root.apply(); decolog.backupNow() }
+                            onClicked: { if (root.apply()) decolog.backupNow() }
                         }
                         // Una copia che non si sa rimettere non serve a niente.
                         GlassButton {
                             text: qsTr("Restore a backup…")
                             tone: Theme.warningColor
-                            onClicked: { root.apply(); root.restoreRequested() }
+                            onClicked: { if (root.apply()) root.restoreRequested() }
                         }
                     }
                     Note { text: qsTr("A consistent copy made with SQLite VACUUM INTO, even while DecoDXLog is logging. If the PC is off at the chosen time, the copy is made as soon as DecoDXLog is open.") }
@@ -3893,12 +4396,13 @@ DialogFrame {
                 font.family: Theme.monoFamily
                 font.pixelSize: 11
             }
+            Text { visible: !!root.importedNetworkMessage; text: root.importedNetworkMessage; color: Theme.errorColor; wrapMode: Text.Wrap; Layout.maximumWidth: 350 }
             GlassButton { text: qsTr("Cancel"); onClicked: root.reject() }
             GlassButton {
                 text: qsTr("Apply")
                 tone: Theme.accentColor
                 filled: true
-                onClicked: { root.apply(); root.accept() }
+                onClicked: { if (root.apply()) root.accept() }
             }
         }
     }

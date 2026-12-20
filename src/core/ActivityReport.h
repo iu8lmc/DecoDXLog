@@ -17,6 +17,9 @@ struct Definition {
     QStringList dimensions;
     int year{0}, revision{0};
 };
+// Used by portable settings transfer as well as local persistence.
+QString serializeDefinition(const Definition& definition);
+std::optional<Definition> parseDefinition(const QString& text);
 bool saveDefinition(LogDatabase& db, Definition& definition, QString* error = nullptr);
 std::optional<Definition> loadDefinition(const LogDatabase& db, const QString& id, QString* error = nullptr);
 QList<Definition> listDefinitions(const LogDatabase& db, QString* error = nullptr);

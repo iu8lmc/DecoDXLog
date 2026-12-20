@@ -6842,24 +6842,33 @@ std::optional<StationProfile> LogDatabase::stationProfile(qint64 id) const
     return std::nullopt;
 }
 
-qint64 LogDatabase::saveStationProfile(const StationProfile& p)
+qint64 LogDatabase::saveStationProfile(const StationProfile& p, bool preserveSharedMetadata)
 {
     QSqlDatabase db = connection();
-    if (!db.transaction()) {
-        m_lastError = db.lastError().text();
+    QSqlQuery transaction(db);
+    if (!transaction.exec(QStringLiteral("SAVEPOINT station_profile_write"))) {
+        m_lastError = transaction.lastError().text();
         return 0;
     }
+    bool released=false;
+    const auto rollback=qScopeGuard([&] {
+        if (!released) {
+            transaction.exec(QStringLiteral("ROLLBACK TO station_profile_write"));
+            transaction.exec(QStringLiteral("RELEASE station_profile_write"));
+        }
+    });
     auto nullableInt = [](int v) { return v > 0 ? QVariant(v) : QVariant(); };
     auto nullableText = [](const QString& s) { return s.trimmed().isEmpty() ? QVariant() : QVariant(s.trimmed()); };
     const QString timestamp = nowIso();
+    QString normalizationError;
 
     auto operatorId = [&]() -> qint64 {
         const QString callsign = p.operatorCall.trimmed().toUpper();
         if (callsign.isEmpty()) return 0;
         QSqlQuery normalized(db);
-        normalized.prepare(QStringLiteral(
-            "INSERT INTO operator_profile(callsign, display_name, updated_at) VALUES (?, ?, ?) "
-            "ON CONFLICT(callsign) DO UPDATE SET display_name = excluded.display_name, updated_at = excluded.updated_at"));
+        normalized.prepare(preserveSharedMetadata
+            ? QStringLiteral("INSERT INTO operator_profile(callsign, display_name, updated_at) VALUES (?, ?, ?) ON CONFLICT(callsign) DO NOTHING")
+            : QStringLiteral("INSERT INTO operator_profile(callsign, display_name, updated_at) VALUES (?, ?, ?) ON CONFLICT(callsign) DO UPDATE SET display_name = excluded.display_name, updated_at = excluded.updated_at"));
         normalized.addBindValue(callsign);
         normalized.addBindValue(callsign);
         normalized.addBindValue(timestamp);
@@ -6872,26 +6881,30 @@ qint64 LogDatabase::saveStationProfile(const StationProfile& p)
         const QString key = p.operatingLocation.trimmed();
         if (key.isEmpty()) return 0;
         QSqlQuery normalized(db);
-        normalized.prepare(QStringLiteral(
-            "INSERT INTO operating_location(location_key, label, gridsquare, dxcc, updated_at) VALUES (?, ?, ?, ?, ?) "
-            "ON CONFLICT(location_key) DO UPDATE SET label = excluded.label, gridsquare = excluded.gridsquare, "
-            "dxcc = excluded.dxcc, updated_at = excluded.updated_at"));
+        normalized.prepare(preserveSharedMetadata
+            ? QStringLiteral("INSERT INTO operating_location(location_key, label, gridsquare, dxcc, updated_at) VALUES (?, ?, ?, ?, ?) ON CONFLICT(location_key) DO NOTHING")
+            : QStringLiteral("INSERT INTO operating_location(location_key, label, gridsquare, dxcc, updated_at) VALUES (?, ?, ?, ?, ?) ON CONFLICT(location_key) DO UPDATE SET label = excluded.label, gridsquare = excluded.gridsquare, dxcc = excluded.dxcc, updated_at = excluded.updated_at"));
         normalized.addBindValue(key);
         normalized.addBindValue(key);
         normalized.addBindValue(nullableText(p.myGridsquare));
         normalized.addBindValue(nullableInt(p.myDxcc));
         normalized.addBindValue(timestamp);
         if (!normalized.exec()) return 0;
-        normalized.prepare(QStringLiteral("SELECT id FROM operating_location WHERE location_key = ?"));
+        normalized.prepare(QStringLiteral("SELECT id, gridsquare, dxcc FROM operating_location WHERE location_key = ?"));
         normalized.addBindValue(key);
-        return normalized.exec() && normalized.next() ? normalized.value(0).toLongLong() : 0;
+        if (!normalized.exec() || !normalized.next()) return 0;
+        if (preserveSharedMetadata && (normalized.value(1).toString().trimmed().compare(p.myGridsquare.trimmed(),Qt::CaseInsensitive)!=0
+                                      || normalized.value(2).toInt()!=qMax(0,p.myDxcc))) {
+            normalizationError=QStringLiteral("Operating location conflicts with the destination: %1").arg(key);
+            return 0;
+        }
+        return normalized.value(0).toLongLong();
     };
     const qint64 normalizedOperatorId = operatorId();
     const qint64 normalizedLocationId = locationId();
     if ((!p.operatorCall.trimmed().isEmpty() && normalizedOperatorId <= 0)
         || (!p.operatingLocation.trimmed().isEmpty() && normalizedLocationId <= 0)) {
-        m_lastError = QStringLiteral("cannot normalize station profile entities");
-        db.rollback();
+        m_lastError = normalizationError.isEmpty() ? QStringLiteral("cannot normalize station profile entities") : normalizationError;
         return 0;
     }
     if (p.myDxcc > 0) {
@@ -6903,7 +6916,6 @@ qint64 LogDatabase::saveStationProfile(const StationProfile& p)
         normalized.addBindValue(timestamp);
         if (!normalized.exec()) {
             m_lastError = normalized.lastError().text();
-            db.rollback();
             return 0;
         }
     }
@@ -6916,7 +6928,7 @@ qint64 LogDatabase::saveStationProfile(const StationProfile& p)
             "WHERE is_default = 1 AND id <> ?"));
         clear.addBindValue(nowIso());
         clear.addBindValue(p.id);
-        clear.exec();
+        if (!clear.exec()) { m_lastError=clear.lastError().text(); return 0; }
     }
 
     QSqlQuery q(db);
@@ -6962,10 +6974,12 @@ qint64 LogDatabase::saveStationProfile(const StationProfile& p)
         q.addBindValue(p.id);
     if (!q.exec()) {
         m_lastError = q.lastError().text();
-        db.rollback();
         return 0;
     }
-    db.commit();
+    if (!transaction.exec(QStringLiteral("RELEASE station_profile_write"))) {
+        m_lastError=transaction.lastError().text(); return 0;
+    }
+    released=true;
     return p.id > 0 ? p.id : q.lastInsertId().toLongLong();
 }
 

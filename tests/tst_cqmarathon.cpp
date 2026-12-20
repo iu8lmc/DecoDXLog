@@ -12,6 +12,41 @@ using namespace decolog::core::cqmarathon;
 class TestCqMarathon : public QObject {
     Q_OBJECT
 private slots:
+    void annualBandAndSpecificModeCountsAB()
+    {
+        const QDateTime inYear(QDate(2026,6,1),QTime(12,0),QTimeZone::UTC);
+        Entry ft8{1,"K1AAA",291,5,"20m","MFSK",QDateTime(QDate(2026,1,1),QTime(0,0),QTimeZone::UTC)}; ft8.submode="FT8";
+        Entry ft4{2,"DL1AAA",230,14,"20m","FT4",QDateTime(QDate(2026,12,31),QTime(23,59),QTimeZone::UTC)};
+        Entry cw{3,"JA1AAA",339,25,"40m","CW",inYear};
+        Entry previous{4,"VK1AAA",150,30,"20m","FT8",QDateTime(QDate(2025,12,31),QTime(23,59),QTimeZone::UTC)};
+        const QList<Entry> entries{ft8,ft4,cw,previous};
+        const auto mixed=select(entries,{2026,"mixed",1,0,""});
+        QVERIFY(mixed.isValid()); QCOMPARE(mixed.selected.size(),3); QCOMPARE(mixed.zoneCandidates.size(),3);
+        const auto band=select(entries,{2026,"mixed",1,0,"20m"});
+        QCOMPARE(band.selected.size(),2); QCOMPARE(band.zoneCandidates.size(),2);
+        const auto specific=select(entries,{2026,"mode:ft8",1,0,"20m"});
+        QVERIFY(specific.isValid()); QCOMPARE(specific.selected.size(),1); QCOMPARE(specific.zoneCandidates.size(),1);
+        QCOMPARE(specific.selected.first().qsoId,qint64(1));
+        QCOMPARE(specific.toJson().object().value("selected").toArray().first().toObject().value("submode").toString(),QString("FT8"));
+        QCOMPARE(select(entries,{2026,"mode:ft4",1,0,"20m"}).selected.first().qsoId,qint64(2));
+        QVERIFY(!select(entries,{2026,"mode:bogus",1,0,""}).isValid());
+    }
+    void specificModeReadsStoredAdifSubmodeAB()
+    {
+        using namespace decolog::core; LogDatabase db; QVERIFY(db.open(":memory:"));
+        AdifRecord q{{"CALL","K1AAA"},{"QSO_DATE","20260301"},{"TIME_ON","120000"},{"BAND","20m"},
+                     {"MODE","MFSK"},{"SUBMODE","FT8"},{"DXCC","291"},{"CQZ","5"}};
+        QVERIFY(db.insertQso(q,"fixture",{},true,0,false).id>0);
+        QString error; const auto entries=loadEntries(db,&error); QVERIFY2(error.isEmpty(),qPrintable(error));
+        QCOMPARE(entries.first().submode,QString("FT8"));
+        QCOMPARE(select(entries,{2026,"mode:ft8",1,0,"20m"}).selected.size(),1);
+        QCOMPARE(select(entries,{2026,"mode:ft4",1,0,"20m"}).selected.size(),0);
+        QSqlQuery query(db.connection()); QVERIFY(query.exec("UPDATE qso SET adif_extra=json_object('submode','FT4')"));
+        const auto overridden=loadEntries(db,&error); QVERIFY2(error.isEmpty(),qPrintable(error));
+        QCOMPARE(overridden.first().submode,QString("FT4"));
+        QCOMPARE(select(overridden,{2026,"mode:ft8",1,0,"20m"}).selected.size(),0);
+        QCOMPARE(select(overridden,{2026,"mode:ft4",1,0,"20m"}).selected.size(),1);
+    }
     void reviewExportFailsIfQslStatesCannotBeRead()
     {
         using namespace decolog::core; LogDatabase db; QVERIFY(db.open(":memory:"));

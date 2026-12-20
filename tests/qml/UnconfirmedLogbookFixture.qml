@@ -5,6 +5,9 @@ LogbookPanel {
     id: logbook
     width: 610; height: 360
     property QtObject controller: QtObject {
+        signal logbookPreferenceChanged(string key, var value)
+        function publishLogbookPreference(key, value) { logbookPreferenceChanged(key, value) }
+        function persistLogbookSavedFilters(value) { logbookPreferenceChanged("savedFilters", value) }
         property var qsoModel: records
         property string lookupCall: ""
         function lookupLogbookRow(row) { lookupCall = qsoModel.callAt(row) }

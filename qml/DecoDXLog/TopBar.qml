@@ -16,6 +16,10 @@ Rectangle {
     signal exportPeriodRequested()
     signal spotRequested()
     signal awardsRequested()
+    signal vuccRequested()
+    signal marathonRequested()
+    function probeVuccButton() { vuccButton.clicked() }
+    function probeMarathonButton() { marathonButton.clicked() }
     signal clusterRequested()
     signal chatRequested()
     signal trafficRequested()
@@ -475,6 +479,8 @@ Rectangle {
             GlassButton { text: qsTr("Import"); onClicked: root.importRequested() }
             GlassButton { text: qsTr("Export"); onClicked: root.exportRequested() }
             GlassButton { text: qsTr("Awards"); onClicked: root.awardsRequested() }
+            GlassButton { id: vuccButton; text: qsTr("VUCC"); onClicked: root.vuccRequested() }
+            GlassButton { id: marathonButton; text: qsTr("Marathon"); onClicked: root.marathonRequested() }
             GlassButton {
                 id: contestButton
                 readonly property var act: decolog.activation

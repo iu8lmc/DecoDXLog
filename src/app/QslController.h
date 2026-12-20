@@ -93,6 +93,7 @@ public:
     bool tqslReady() const;
     QString clubLogApiKey() const { return m_clubLogApiKey; }
     void setClubLogApiKey(const QString& key);
+    bool adoptSecureLegacyClubLogApiKey(const QString& key);
     QVariantMap lotwPendingInfo() const;
     Q_INVOKABLE bool acknowledgeLotwPending(const QString& nonce);
     QVariantMap crxPendingInfo() const;
@@ -232,6 +233,7 @@ private:
     bool m_oqrsBusy{false};
     QString m_tqslPath;
     QString m_clubLogApiKey;
+    bool m_legacyClubLogKeyChangePending{false};
     qint64 m_crxLogId{0};
     QString m_crxLogName;
     QVariantList m_crxLogs;

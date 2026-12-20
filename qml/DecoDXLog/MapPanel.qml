@@ -29,7 +29,12 @@ GlassPanel {
         category: "Map"
         property real nightOpacity: 0.30
     }
+    Connections {
+        target: mapSettings
+        function onNightOpacityChanged() { mapSettings.setValue("nightOpacity", mapSettings.nightOpacity) }
+    }
     onNightOpacityChanged: root.repaintBackground()
+    function probeImmediateTransferPreferences(second) { root.nightOpacity = second ? 0.6 : 0.2 }
 
     // Impostato dal C++ prima del caricamento QML. Su Linux e con il renderer
     // software e' vero per impostazione predefinita; --map-renderer canvas lo

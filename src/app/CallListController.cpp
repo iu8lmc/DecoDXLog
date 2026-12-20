@@ -22,8 +22,11 @@ bool validCacheName(const QString& name)
 
 CallListController::CallListController(const QString& directory, QObject* parent) : QObject(parent)
 {
+    const QString testRoot=qEnvironmentVariable("DECODXLOG_DATA_ROOT");
+    const QString dataRoot=testRoot.isEmpty() ? QStandardPaths::writableLocation(QStandardPaths::AppDataLocation)
+                                               : QDir(testRoot).filePath(QStringLiteral("Decodium/DecoDXLog"));
     m_directory = directory.isEmpty()
-        ? QDir(QStandardPaths::writableLocation(QStandardPaths::AppDataLocation)).filePath(QStringLiteral("call-lists"))
+        ? QDir(dataRoot).filePath(QStringLiteral("call-lists"))
         : directory;
     m_pool.setMaxThreadCount(1);
 }
@@ -171,8 +174,12 @@ void CallListController::importFile(const QUrl& file, const QString& label, cons
             r.error = cache.errorString(); return r;
         }
         if (!save(directory, r.sources, r.error)) { QFile::remove(cachePath); return r; }
-        // Only delete our previous snapshot, after the new manifest is durable.
-        if (validCacheName(oldCache)) QFile::remove(QDir(directory).filePath(oldCache));
+        // Transferred lists may share one snapshot. Remove it only when no
+        // remaining list refers to it, after the new manifest is durable.
+        bool stillUsed=false;
+        for (const auto& entry : r.sources)
+            if (entry.cache.compare(oldCache,Qt::CaseInsensitive)==0) { stillUsed=true; break; }
+        if (validCacheName(oldCache) && !stillUsed) QFile::remove(QDir(directory).filePath(oldCache));
         r.replace = true;
         r.status = tr("Imported %1 entries; %2 skipped or duplicate rows.").arg(s.data.records).arg(s.data.skipped);
         return r;
@@ -183,6 +190,13 @@ void CallListController::reload(const QString& id)
 {
     for (const auto& s : m_sources) if (s.id == id) {
         importFile(QUrl::fromLocalFile(s.path), s.label, s.options, id); return;
+    }
+}
+
+void CallListController::chooseSource(const QString& id, const QUrl& file)
+{
+    for (const auto& source : m_sources) if (source.id == id) {
+        importFile(file, source.label, source.options, id); return;
     }
 }
 
@@ -210,7 +224,10 @@ void CallListController::remove(const QString& id)
     const QString directory = m_directory;
     run([updated, directory, cache] {
         Result r; r.sources = updated; r.replace = save(directory, updated, r.error);
-        if (r.replace && validCacheName(cache)) QFile::remove(QDir(directory).filePath(cache));
+        bool stillUsed=false;
+        for (const auto& entry : updated)
+            if (entry.cache.compare(cache,Qt::CaseInsensitive)==0) { stillUsed=true; break; }
+        if (r.replace && validCacheName(cache) && !stillUsed) QFile::remove(QDir(directory).filePath(cache));
         r.status = tr("List removed. The original file was not deleted."); return r;
     });
 }

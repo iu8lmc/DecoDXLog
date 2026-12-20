@@ -17,6 +17,20 @@ GlassPanel {
     readonly property alias incomingBalloonItem: incomingCard
     readonly property alias incomingBalloonWindow: incomingWindow
     readonly property alias incomingBalloonPosition: incomingPosition
+    function persistIncomingPosition() {
+        incomingPosition.screenX = incomingWindow.x
+        incomingPosition.screenY = incomingWindow.y
+        incomingPosition.hasScreenPosition = true
+        incomingPosition.setValue("screenX", incomingPosition.screenX)
+        incomingPosition.setValue("screenY", incomingPosition.screenY)
+        incomingPosition.setValue("hasScreenPosition", true)
+        incomingPosition.sync()
+    }
+    function probeIncomingPositionTransfer(second) {
+        incomingWindow.x = second ? 1400 : -800
+        incomingWindow.y = second ? 200 : 100
+        root.persistIncomingPosition()
+    }
     Settings { id: queueSettings; category: "newQsoQueue"; property bool shown: true }
     Settings {
         id: incomingPosition
@@ -399,9 +413,14 @@ GlassPanel {
     NewQsoFieldsDialog {
         id: fieldsDialog
         queueVisible: queueSettings.shown
-        onQueueVisibilitySaved: function(shown) { queueSettings.shown = shown }
+        onQueueVisibilitySaved: function(shown) {
+            queueSettings.shown = shown
+            // Settings property writes can be deferred past an immediate export.
+            queueSettings.setValue("shown", shown)
+        }
         transientParent: root.Window.window
     }
+    function probeQueueTransferVisibility(shown) { fieldsDialog.queueVisibilitySaved(shown) }
 
     function submitOnEnter(event) {
         if (decolog.enterToLogQso && !event.isAutoRepeat && (event.modifiers & ~Qt.KeypadModifier) === 0)
@@ -681,10 +700,7 @@ GlassPanel {
                 incomingPosition.hasScreenPosition = true
             }
             onReleased: if (moved) {
-                incomingPosition.screenX = incomingWindow.x
-                incomingPosition.screenY = incomingWindow.y
-                incomingPosition.hasScreenPosition = true
-                incomingPosition.sync()
+                root.persistIncomingPosition()
             }
             onClicked: if (!moved && root.balloonIncoming) decolog.lookupCall = root.balloonIncoming.call
         }

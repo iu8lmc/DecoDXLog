@@ -135,6 +135,10 @@ RoundedWindow {
     }
     function persistPlacement() {
         placementSave.stop()
+        panelSettings.setValue("windowWidth", root.width)
+        panelSettings.setValue("windowHeight", root.height)
+        panelSettings.setValue("windowX", root.x)
+        panelSettings.setValue("windowY", root.y)
         panelSettings.sync()
     }
     onXChanged: root.schedulePlacementSave()
@@ -145,7 +149,7 @@ RoundedWindow {
     Timer {
         id: placementSave
         interval: 300
-        onTriggered: panelSettings.sync()
+        onTriggered: root.persistPlacement()
     }
 
     Component.onCompleted: {
@@ -181,6 +185,7 @@ RoundedWindow {
                 item.showPopButton = false
         }
     }
+    readonly property var loadedPanelForProbe: holder.item
 
     // I segnali dei pannelli sono tanti e diversi: si ascolta quello che c'e'.
     Connections {

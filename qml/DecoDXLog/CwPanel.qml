@@ -46,6 +46,23 @@ GlassPanel {
         category: "layout/cwpanel"
         property bool skimmerDetail: false
     }
+    property bool applyingSharedPreference: false
+    Connections {
+        target: view
+        function onSkimmerDetailChanged() {
+            if (root.applyingSharedPreference) return
+            view.setValue("skimmerDetail", view.skimmerDetail)
+            decolog.publishSharedPanelPreference("cwpanel", "skimmerDetail", view.skimmerDetail)
+        }
+    }
+    Connections {
+        target: decolog
+        function onSharedPanelPreferenceChanged(scope, key, value) {
+            if (scope !== "cwpanel") return
+            root.applyingSharedPreference = true; view[key] = value; root.applyingSharedPreference = false
+        }
+    }
+    function probeImmediateTransferPreferences(second) { view.skimmerDetail = second }
 
     // Il colore del nominativo, dallo stato che ne da' il log (nuovo, gia' lavorato, mancante…).
     function statusColor(status) {
@@ -348,7 +365,8 @@ GlassPanel {
                 ToolTip.visible: hovered
                 ToolTip.delay: 500
                 ToolTip.text: root.rig.decoderNeural ? qsTr("Click to go back to ggmorse")
-                                                     : qsTr("Choose the neural CW model (.onnx) for the decoder")
+                            : root.rig.decoderModelNeedsReview ? qsTr("Review and choose the imported model: %1").arg(root.rig.decoderModelReviewPath)
+                            : qsTr("Choose the neural CW model (.onnx) for the decoder")
             }
             FileDialog {
                 id: neuralModelDialog

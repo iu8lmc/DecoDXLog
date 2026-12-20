@@ -16,12 +16,12 @@ DialogFrame {
     signal openQso(var id)
     signal openPaperQueue()
 
-    function showEntityQsos(key, name) {
+    function showEntityQsos(key, name, band) {
         entityQsos.requestToken = Date.now().toString() + Math.random().toString()
         entityQsos.rows = []; entityQsos.loading = true; entityQsos.failed = false
-        entityQsos.title = (current.title || awardId) + " · " + (name || key)
+        entityQsos.title = (current.title || awardId) + " · " + (name || key) + (band ? " · " + band : "")
         entityQsos.show(); entityQsos.raise()
-        decolog.requestAwardEntityQsos(entityQsos.requestToken, awardId, key)
+        decolog.requestAwardEntityQsos(entityQsos.requestToken, awardId, key, band || "")
     }
     Window {
         id: entityQsos
@@ -96,11 +96,27 @@ DialogFrame {
     readonly property bool hasMissing: decolog.awardHasMissing(awardId)
     readonly property string effectiveView: view === "missing" && !hasMissing ? "all" : view
     readonly property bool mapView: showMap && awardId === "grids"
-    readonly property var items: { revision; return decolog.awardItems(awardId, search, effectiveView) }
+    readonly property bool entityAward: ["dxcc", "dxcc_sat", "ft2", "waac"].indexOf(awardId) >= 0
+    readonly property var items: {
+        revision
+        const rows = decolog.awardItems(awardId, search, effectiveView)
+        if (!entityAward) return rows
+        const byPrefix = awardSortSettings.dxccOrder === "prefix"
+        return rows.slice().sort((a, b) => {
+            const first = byPrefix ? (a.prefix || "") : (a.name || "")
+            const second = byPrefix ? (b.prefix || "") : (b.name || "")
+            if (!first && second) return 1
+            if (first && !second) return -1
+            return first.localeCompare(second) || (a.name || "").localeCompare(b.name || "")
+                || String(a.key).localeCompare(String(b.key))
+        })
+    }
     readonly property var totals: { revision; return decolog.awardBandTotals(awardId) }
     readonly property var grids: { revision; return awardId === "grids" ? decolog.awardGrids() : [] }
     readonly property var bands: decolog.awardBands
     readonly property var claims: { revision; return decolog.awardClaims() }
+    property int marathonProfile: 0
+    onMarathonProfileChanged: marathonPreview=({})
     property int marathonYear: new Date().getUTCFullYear()
     property string marathonCategory: "mixed"
     property string marathonBand: ""
@@ -144,6 +160,53 @@ DialogFrame {
     property bool plannerExternalProbe: false
     property bool plannerExternalSawStale: false
     Settings { id: plannerSettings; category: "qslPlanner"; property string goalsJson: '["dxcc"]' }
+    Connections {
+        target: plannerSettings
+        function onGoalsJsonChanged() { plannerSettings.setValue("goalsJson", plannerSettings.goalsJson) }
+    }
+    Settings { id: awardSortSettings; category: "awards"; property string dxccOrder: "name" }
+    Connections {
+        target: awardSortSettings
+        function onDxccOrderChanged() { awardSortSettings.setValue("dxccOrder", awardSortSettings.dxccOrder) }
+    }
+
+    function probeImmediateTransferSort(value) { awardSortSettings.dxccOrder = value }
+    function probeImmediateTransferPlanner(second) { plannerSettings.goalsJson = second ? '["waz"]' : '["dxcc"]' }
+
+    function probeDxccSort() {
+        openAt("dxcc")
+        search = ""; view = "all"; awardSortSettings.dxccOrder = "name"
+        dxccSortProbeTimer.start()
+    }
+    Timer {
+        id: dxccSortProbeTimer; interval: 1200
+        onTriggered: {
+            const names = items.map(row => row.name + ":" + row.prefix + ":" + row.key)
+            const keysA = items.map(row => row.key).sort().join(",")
+            awardSortSettings.dxccOrder = "prefix"
+            Qt.callLater(() => {
+                const prefixes = items.map(row => row.prefix + ":" + row.key)
+                const keysB = items.map(row => row.key).sort().join(",")
+                const searchRows = decolog.awardItems("dxcc", "JA", "all")
+                const missing = decolog.awardItems("dxcc", "EA8", "missing")
+                const unconfirmed = decolog.awardItems("dxcc", "", "unconfirmed")
+                console.log("PROBE dxcc sort names=" + names.join("|") + " prefixes=" + prefixes.join("|")
+                            + " sameKeys=" + (keysA === keysB) + " prefixSearch=" + searchRows.some(r => r.prefix === "JA")
+                            + " missingPrefix=" + missing.some(r => r.prefix === "EA8") + " unconfirmed=" + unconfirmed.length)
+                const row = items.find(r => r.key === "291") || items[0]
+                const delegate = row ? table.itemAtIndex(items.indexOf(row)) : null
+                const cell = delegate ? delegate.bandCell("20m") : null
+                console.log("PROBE dxcc cell available=" + !!cell + " call=" + (cell ? cell.call : ""))
+                if (cell) cell.openQsos()
+                dxccDetailProbeTimer.start()
+            })
+        }
+    }
+    Timer { id: dxccDetailProbeTimer; interval: 500; onTriggered: {
+        console.log("PROBE dxcc detail loaded=" + (!entityQsos.loading && !entityQsos.failed) + " rows=" + entityQsos.rows.length
+                    + " only20=" + entityQsos.rows.every(r => r.band === "20m"))
+        entityQsos.close()
+    } }
 
     Component.onCompleted: {
         try {
@@ -903,7 +966,7 @@ DialogFrame {
     function refreshMarathon() {
         marathonExportMessage = ""
         marathonPreview = decolog.cqMarathonPreview(marathonYear, marathonCategory,
-                                                     marathonMaxPerEntity, decolog.awardProfile, marathonBand)
+                                                     marathonMaxPerEntity, marathonProfile, marathonBand)
         marathonWorkingEntities = (marathonPreview.selected || []).slice()
         marathonWorkingZones = (marathonPreview.zoneCandidates || []).slice()
     }
@@ -926,7 +989,7 @@ DialogFrame {
         return false
     }
     function probeMarathonReview(profile) {
-        openAt("dxcc"); decolog.awardProfile=Number(profile); marathonYear=2026; marathonCategory="mixed"
+        openMarathon(); marathonProfile=Number(profile); marathonYear=2026; marathonCategory="mixed"
         marathonReviewProbeTimer.attempts = 0
         marathonReviewProbeTimer.started = false
         marathonReviewProbeTimer.restart()
@@ -956,7 +1019,7 @@ DialogFrame {
         }
     }
     function probeMarathonAlternatives(profile) {
-        openAt("dxcc"); decolog.awardProfile=Number(profile); marathonYear=2026; marathonCategory="mixed"; refreshMarathon(); marathonReview.open()
+        openMarathon(); marathonProfile=Number(profile); marathonYear=2026; marathonCategory="mixed"; refreshMarathon(); marathonReview.open()
         const beforeEntity=marathonWorkingEntities[0].qsoId, beforeZone=marathonWorkingZones[0].qsoId
         const entityChanged=cycleMarathonCandidate("entity",0), zoneAfterEntity=marathonWorkingZones[0].qsoId
         const zoneChanged=cycleMarathonCandidate("zone",0)
@@ -964,7 +1027,7 @@ DialogFrame {
             console.warn("PROBE marathonAlternatives before="+beforeEntity+","+beforeZone+" entityChanged="+entityChanged+" zoneAfterEntity="+zoneAfterEntity+" zoneChanged="+zoneChanged+" entity="+(e?e.text:"missing")+" zone="+(z?z.text:"missing")) })
     }
     function saveMarathonReviewed(file, snapshot) {
-        if (marathonPreview.valid !== true || marathonPreview.stationProfileId !== decolog.awardProfile ||
+        if (marathonPreview.valid !== true || marathonPreview.stationProfileId !== marathonProfile ||
             marathonPreview.edition !== marathonYear || marathonPreview.category !== marathonCategory ||
             marathonPreview.band !== marathonBand ||
             marathonPreview.maxPerEntity !== marathonMaxPerEntity || !marathonPreview.snapshot)
@@ -974,7 +1037,7 @@ DialogFrame {
                  marathonWorkingEntities.map(x => x.qsoId), marathonWorkingZones.map(x => x.qsoId), marathonBand)
     }
     function loadMarathonReviewed(file) {
-        if (marathonPreview.valid !== true || marathonPreview.stationProfileId !== decolog.awardProfile ||
+        if (marathonPreview.valid !== true || marathonPreview.stationProfileId !== marathonProfile ||
             marathonPreview.edition !== marathonYear || marathonPreview.category !== marathonCategory ||
             marathonPreview.band !== marathonBand ||
             marathonPreview.maxPerEntity !== marathonMaxPerEntity || !marathonPreview.snapshot)
@@ -987,7 +1050,7 @@ DialogFrame {
         return ""
     }
     function probeMarathonReviewedRoundTrip(path,profile) {
-        openAt("dxcc"); decolog.awardProfile=Number(profile); marathonYear=2026; marathonCategory="mixed"; refreshMarathon()
+        openMarathon(); marathonProfile=Number(profile); marathonYear=2026; marathonCategory="mixed"; refreshMarathon()
         cycleMarathonCandidate("entity",0); cycleMarathonCandidate("zone",0)
         const saved=saveMarathonReviewed(root.probeLocalFileUrl(path),marathonPreview.snapshot)
         refreshMarathon(); const before=marathonWorkingEntities[0].qsoId+","+marathonWorkingZones[0].qsoId
@@ -995,32 +1058,32 @@ DialogFrame {
         console.warn("PROBE marathonReviewedRoundTrip saved="+saved+" before="+before+" loaded="+loaded+" after="+marathonWorkingEntities[0].qsoId+","+marathonWorkingZones[0].qsoId)
     }
     function probeMarathonSingleBand(path,profile) {
-        openAt("dxcc"); decolog.awardProfile=Number(profile); marathonYear=2026; marathonCategory="cw"; marathonBand="20m"; refreshMarathon()
+        openMarathon(); marathonProfile=Number(profile); marathonYear=2026; marathonCategory="cw"; marathonBand="20m"; refreshMarathon()
         const count=marathonWorkingEntities.length, zones=marathonWorkingZones.length
         const saved=saveMarathonReviewed(root.probeLocalFileUrl(path),marathonPreview.snapshot)
         const loaded=loadMarathonReviewed(root.probeLocalFileUrl(path))
         console.warn("PROBE marathonSingleBand band="+marathonPreview.band+" count="+count+" zones="+zones+" saved="+saved+" loaded="+loaded+" exclusions="+marathonPreview.exclusions.join("|"))
     }
     function probeMarathonEntityLimit(profile) {
-        openAt("dxcc"); decolog.awardProfile=Number(profile); marathonYear=2025; marathonMaxPerEntity=2
+        openMarathon(); marathonProfile=Number(profile); marathonYear=2025; marathonMaxPerEntity=2
         const before=marathonMaxPerEntity+","+marathonEntityLimit.enabled
         marathonYear=2026; refreshMarathon()
         console.warn("PROBE marathonEntityLimit before="+before+" after="+marathonMaxPerEntity+","+marathonEntityLimit.enabled+" entities="+marathonWorkingEntities.length+" zones="+marathonWorkingZones.length)
     }
     function probeMarathonUnknownMode(profile) {
-        openAt("dxcc"); decolog.awardProfile=Number(profile); marathonYear=2026; marathonCategory="digital"; refreshMarathon()
+        openMarathon(); marathonProfile=Number(profile); marathonYear=2026; marathonCategory="digital"; refreshMarathon()
         const digital=marathonWorkingZones.length, excluded=marathonPreview.exclusions.join("|")
         marathonCategory="mixed"; refreshMarathon()
         console.warn("PROBE marathonUnknownMode digital="+digital+" excluded="+excluded+" mixed="+marathonWorkingZones.length+" warnings="+marathonPreview.warnings.join("|"))
     }
     function probeMarathonReviewedImport(path,profile) {
-        openAt("dxcc"); decolog.awardProfile=Number(profile); marathonYear=2026; marathonCategory="mixed"; refreshMarathon()
+        openMarathon(); marathonProfile=Number(profile); marathonYear=2026; marathonCategory="mixed"; refreshMarathon()
         const before=marathonWorkingEntities[0].qsoId+","+marathonWorkingZones[0].qsoId
         const error=loadMarathonReviewed(root.probeLocalFileUrl(path))
         console.warn("PROBE marathonReviewedImport error="+error+" before="+before+" after="+marathonWorkingEntities[0].qsoId+","+marathonWorkingZones[0].qsoId+" notice="+marathonImportNotice)
     }
     function probeMarathonReviewedExport(path,profile,dbPath) {
-        openAt("dxcc"); decolog.awardProfile=Number(profile); marathonYear=2026; marathonCategory="mixed"; refreshMarathon()
+        openMarathon(); marathonProfile=Number(profile); marathonYear=2026; marathonCategory="mixed"; refreshMarathon()
         cycleMarathonCandidate("entity",0); cycleMarathonCandidate("zone",0)
         const success=saveMarathonReviewed(root.probeLocalFileUrl(path),marathonPreview.snapshot)
         const stale=saveMarathonReviewed(root.probeLocalFileUrl(path),"stale")
@@ -1034,7 +1097,7 @@ DialogFrame {
         marathonAdifMessage=decolog.exportCqMarathonReviewAdif(file,year,profile)
         if (marathonAdifProbe && marathonAdifMessage.length) console.warn("PROBE marathonAdif start="+marathonAdifMessage)
     }
-    function probeMarathonAdif(path,profile) { openAt("dxcc"); marathonAdifProbe=true; beginMarathonAdif(root.probeLocalFileUrl(path),2026,Number(profile)) }
+    function probeMarathonAdif(path,profile) { openMarathon(); marathonAdifProbe=true; beginMarathonAdif(root.probeLocalFileUrl(path),2026,Number(profile)) }
     Connections { target:decolog
         function onCqMarathonAdifFinished(success,count,invalidTimestamp,error) {
             root.marathonAdifMessage=success ? qsTr("Exported %1 QSO; %2 invalid UTC timestamps skipped. Review before uploading.").arg(count).arg(invalidTimestamp) : qsTr("Export failed: %1").arg(error)
@@ -1152,14 +1215,14 @@ DialogFrame {
         vuccScopePicker.currentIndex=1; console.warn("PROBE vuccThreshold satellite="+vuccInitial+" target="+vuccTarget)
     }
 
-    FileDialog { id:vuccSaveReview; title:qsTr("Save VUCC review"); fileMode:FileDialog.SaveFile
+    FileDialog { id:vuccSaveReview; parentWindow:vuccReview; title:qsTr("Save VUCC review"); fileMode:FileDialog.SaveFile
         currentFile:"decodxlog-vucc-review.json"; nameFilters:[qsTr("JSON files (*.json)"),qsTr("All files (*)")]
         onAccepted: {
             const error=decolog.saveVuccReview(selectedFile,root.vuccBand,root.vuccAccount,root.vuccSite,root.vuccTarget,root.vuccScope,root.vuccChoices,root.vuccOffsets,root.vuccResult.snapshot || "",root.vuccGrounded)
             root.vuccExportMessage=error.length ? qsTr("Save failed: %1").arg(error) : qsTr("Review saved locally; it is not an ARRL application.")
         }
     }
-    FileDialog { id:vuccLoadReview; title:qsTr("Open VUCC review"); fileMode:FileDialog.OpenFile
+    FileDialog { id:vuccLoadReview; parentWindow:vuccMain; title:qsTr("Open VUCC review"); fileMode:FileDialog.OpenFile
         nameFilters:[qsTr("JSON files (*.json)"),qsTr("All files (*)")]
         onAccepted: {
             const saved=decolog.loadVuccReview(selectedFile)
@@ -1171,7 +1234,7 @@ DialogFrame {
             if (root.vuccResult.valid === true) vuccReview.open()
         }
     }
-    FileDialog { id:vuccReviewCsv; title:qsTr("Export VUCC working list"); fileMode:FileDialog.SaveFile
+    FileDialog { id:vuccReviewCsv; parentWindow:vuccReview; title:qsTr("Export VUCC working list"); fileMode:FileDialog.SaveFile
         currentFile:"decodxlog-vucc-working-list.csv"; nameFilters:[qsTr("CSV files (*.csv)"),qsTr("All files (*)")]
         onAccepted: {
             const error=decolog.exportVuccReviewCsv(selectedFile,root.vuccBand,root.vuccAccount,root.vuccSite,root.vuccTarget,root.vuccScope,root.vuccChoices,root.vuccOffsets,root.vuccResult.snapshot || "",root.vuccGrounded)
@@ -1179,7 +1242,7 @@ DialogFrame {
         }
     }
     DialogFrame {
-        id:vuccReview; title:qsTr("VUCC candidate review"); dialogKey:"vuccReview"; width:720; height:600; dotColor:Theme.secondaryColor
+        id:vuccReview; transientParent:vuccMain; title:qsTr("VUCC candidate review"); dialogKey:"vuccReview"; width:720; height:600; dotColor:Theme.secondaryColor
         body:ColumnLayout { anchors.margins:12; spacing:6
             Text { id:vuccReviewNotice; Layout.fillWidth:true; wrapMode:Text.Wrap; color:Theme.warningColor; font.pixelSize:12
                 text:qsTr("Local LoTW or paper confirmation status only. Non-satellite contacts without propagation data are assumed non-satellite and require review. Verify confirmation, propagation, grids, location, band and account with ARRL; these candidates are not award credit.") }
@@ -1266,8 +1329,71 @@ DialogFrame {
         }
     }
 
+    property var vuccOwner: null
+    function openVucc() { vuccMain.open() }
+    function probeVuccMain() {
+        root.refreshVucc()
+        console.warn("PROBE vucc standalone=" + vuccMain.visible + " awards=" + root.visible
+                     + " valid=" + root.vuccResult.valid + " target=" + root.vuccTarget)
+        if (root.vuccResult.valid === true) {
+            vuccReview.open()
+            console.warn("PROBE vucc review=" + vuccReview.visible + " owner=" + (vuccReview.transientParent === vuccMain))
+            console.warn("PROBE vucc files loadOwner=" + (vuccLoadReview.parentWindow === vuccMain)
+                         + " saveOwner=" + (vuccSaveReview.parentWindow === vuccReview)
+                         + " csvOwner=" + (vuccReviewCsv.parentWindow === vuccReview))
+            vuccReview.close()
+        }
+    }
     DialogFrame {
-        id:vuccHistory; title:qsTr("LoTW grid observation history"); dialogKey:"vuccLotwHistory"; width:680; height:480; dotColor:Theme.secondaryColor
+        id: vuccMain
+        title: qsTr("VUCC")
+        dialogKey: "vuccMain"
+        transientParent: root.vuccOwner
+        width: 780; height: 420; minimumWidth: 560; minimumHeight: 330
+        dotColor: Theme.secondaryColor
+        body: ColumnLayout {
+            anchors.margins: 14; spacing: 10
+            Text { Layout.fillWidth: true; wrapMode: Text.Wrap; color: Theme.textSecondary
+                text: qsTr("VUCC is an ARRL award for confirmed grids on eligible VHF and higher bands. This local preview is not official award credit.") }
+            RowLayout {
+                Layout.fillWidth: true
+                StyledComboBox { id:vuccScopePicker; Layout.preferredWidth:145; Accessible.name:qsTr("VUCC category"); model:[qsTr("Non-satellite"),qsTr("Satellite")]; onCurrentIndexChanged:root.vuccScope=currentIndex===1 ? "satellite" : "terrestrial" }
+                StyledTextField { Layout.preferredWidth: 80; enabled:root.vuccScope === "terrestrial"; Accessible.name:qsTr("VUCC band"); text:root.vuccBand; onEditingFinished:root.vuccBand=text }
+                StyledTextField { Layout.fillWidth:true; Accessible.name:qsTr("VUCC award account"); placeholderText:qsTr("Award account"); text:root.vuccAccount; onEditingFinished:root.vuccAccount=text }
+                StyledTextField { Layout.fillWidth:true; Accessible.name:qsTr("VUCC operating site"); placeholderText:qsTr("Operating site"); text:root.vuccSite; onEditingFinished:root.vuccSite=text }
+                StyledTextField { id:vuccTargetField; Layout.preferredWidth:65; Accessible.name:qsTr("VUCC target"); text:String(root.vuccTarget); inputMethodHints:Qt.ImhDigitsOnly; onEditingFinished:root.vuccTarget=Math.max(1,parseInt(text)||1) }
+            }
+            RowLayout {
+                Layout.fillWidth: true
+                GlassButton { Accessible.name:qsTr("Preview VUCC selection"); text:qsTr("Preview"); onClicked:root.refreshVucc() }
+                GlassButton { text:qsTr("Open review…"); onClicked:vuccLoadReview.open() }
+                GlassButton { Accessible.name:qsTr("Review VUCC candidates"); text:qsTr("Review"); enabled:root.vuccResult.valid === true; onClicked:vuccReview.open() }
+                Item { Layout.fillWidth:true }
+                GlassButton { id:vuccUseMinimum; text:qsTr("Use initial threshold"); enabled:root.vuccInitial>0; onClicked:root.vuccTarget=root.vuccInitial }
+            }
+            Text { id:vuccThresholdLabel; Layout.fillWidth:true; color:Theme.textSecondary; wrapMode:Text.Wrap; font.pixelSize:11
+                text:root.vuccInitial ? qsTr("ARRL initial threshold: %1 grids (January 2026); your target remains editable.").arg(root.vuccInitial) : qsTr("No supported initial threshold for this selection.") }
+            Text {
+                Layout.fillWidth:true; wrapMode:Text.Wrap
+                text:root.vuccResult.valid === undefined ? qsTr("Confirmed evidence is required; configure the band/account/site and preview.")
+                    : root.vuccResult.valid === false ? qsTr("Cannot preview: %1").arg(root.vuccResult.error || qsTr("invalid request"))
+                    : qsTr("Candidate GRID4: %1 / %2 · excluded: %3 · external rules verified: %4")
+                        .arg(root.vuccResult.eligible.length || 0).arg(root.vuccTarget).arg(root.vuccResult.exclusions.length || 0)
+                        .arg(root.vuccResult.officialRulesVerified ? qsTr("yes") : qsTr("no"))
+                color:root.vuccResult.valid === false ? Theme.warningColor : Theme.textSecondary; font.pixelSize:11
+            }
+            Text { Layout.fillWidth:true; wrapMode:Text.Wrap; visible:root.vuccExportMessage.length>0; color:Theme.warningColor; text:root.vuccExportMessage }
+            Item { Layout.fillHeight:true }
+            RowLayout {
+                Layout.fillWidth:true
+                Item { Layout.fillWidth:true }
+                GlassButton { text:qsTr("Close"); onClicked:vuccMain.close() }
+            }
+        }
+    }
+
+    DialogFrame {
+        id:vuccHistory; transientParent:vuccReview; title:qsTr("LoTW grid observation history"); dialogKey:"vuccLotwHistory"; width:680; height:480; dotColor:Theme.secondaryColor
         property var qso:({}); property string generation:""; property var cursors:[""]; property int page:0; property var result:({})
         function load() { result=decolog.vuccLotwObservationPage(qso.qsoId,qso.qsoUuid,qso.qsoRevision,generation,cursors[page]) }
         body:ColumnLayout { anchors.margins:12; spacing:6
@@ -1289,8 +1415,110 @@ DialogFrame {
         }
     }
 
+    function openMarathon() {
+        if (marathonProfile <= 0 && decolog.stationProfiles.activeProfileId > 0)
+            marathonProfile = decolog.stationProfiles.activeProfileId
+        marathonMain.open()
+    }
+    function probeMarathonMain(profile) {
+        const oldAwardProfile=decolog.awardProfile
+        if (Number(profile)>0) root.marathonProfile=Number(profile)
+        console.warn("PROBE marathon standalone=" + marathonMain.visible + " awards=" + root.visible
+                     + " profile=" + root.marathonProfile + " category=" + root.marathonCategory)
+        console.warn("PROBE marathon files jsonOwner=" + (marathonFileDialog.parentWindow === marathonMain)
+                     + " importOwner=" + (marathonImportDialog.parentWindow === marathonMain)
+                     + " adifOwner=" + (marathonAdifDialog.parentWindow === marathonMain))
+        if (root.marathonProfile>0) {
+            root.marathonYear=2026; root.marathonCategory="mixed"; root.marathonBand=""; root.refreshMarathon()
+            const mixedEntities=(root.marathonPreview.selected || []).length, mixedZones=root.marathonPreview.zoneCandidateCount || 0
+            root.marathonCategory="mode:ft8"; root.marathonBand="20m"; root.refreshMarathon()
+            console.warn("PROBE marathon counts mixed=" + mixedEntities + "/" + mixedZones
+                         + " ft8=" + (root.marathonPreview.selected || []).length + "/" + (root.marathonPreview.zoneCandidateCount || 0)
+                         + " independent=" + (oldAwardProfile === decolog.awardProfile) + " valid=" + root.marathonPreview.valid)
+            if (root.marathonPreview.valid === true) {
+                marathonReview.open()
+                console.warn("PROBE marathon review=" + marathonReview.visible + " owner=" + (marathonReview.transientParent === marathonMain))
+                marathonReview.close()
+            }
+        }
+    }
+    DialogFrame {
+        id: marathonMain
+        title: qsTr("CQ DX Marathon")
+        dialogKey: "cqDxMarathon"
+        transientParent: root.vuccOwner
+        width: 900; height: 520; minimumWidth: 620; minimumHeight: 420
+        dotColor: Theme.secondaryColor
+        body: ColumnLayout {
+            anchors.margins: 14; spacing: 10
+            Text { Layout.fillWidth:true; wrapMode:Text.Wrap; color:Theme.textSecondary
+                text:qsTr("Annual UTC programme: 1 January to 31 December. This local preview is not an official result.") }
+            RowLayout {
+                Layout.fillWidth:true
+                StyledComboBox {
+                    id:marathonProfilePicker; Layout.fillWidth:true; Accessible.name:qsTr("CQ DX Marathon station profile")
+                    readonly property var ids: {
+                        const list=[0]
+                        for (let i=0;i<decolog.stationProfiles.count;++i) {
+                            const profile=decolog.stationProfiles.get(i)
+                            if (!profile.deleted) list.push(profile.id)
+                        }
+                        return list
+                    }
+                    model:ids.map(id => id===0 ? qsTr("Choose station profile") : decolog.stationProfiles.byId(id).name)
+                    currentIndex:Math.max(0,ids.indexOf(root.marathonProfile))
+                    onActivated:root.marathonProfile=ids[currentIndex]
+                }
+                StyledTextField { Layout.preferredWidth:85; Accessible.name:qsTr("CQ DX Marathon edition year"); text:String(root.marathonYear); inputMethodHints:Qt.ImhDigitsOnly; onEditingFinished:root.marathonYear=parseInt(text)||0 }
+                StyledComboBox { Layout.preferredWidth:130; Accessible.name:qsTr("CQ DX Marathon category")
+                    model:[qsTr("Mixed"),"CW",qsTr("Phone"),qsTr("Digital"),"FT8","FT4","FT2","RTTY","SSB"]
+                    readonly property var values:["mixed","cw","phone","digital","mode:ft8","mode:ft4","mode:ft2","mode:rtty","mode:ssb"]
+                    currentIndex:Math.max(0,values.indexOf(root.marathonCategory)); onActivated:root.marathonCategory=values[currentIndex] }
+                StyledComboBox { Accessible.name:qsTr("CQ DX Marathon band filter"); Layout.preferredWidth:140
+                    model:[qsTr("All bands"),"160m","80m","60m","40m","30m","20m","17m","15m","12m","10m","6m"]
+                    readonly property var values:["","160m","80m","60m","40m","30m","20m","17m","15m","12m","10m","6m"]
+                    currentIndex:Math.max(0,values.indexOf(root.marathonBand)); onActivated:root.marathonBand=values[currentIndex] }
+                StyledTextField { id:marathonEntityLimit; Layout.preferredWidth:60; Accessible.name:qsTr("CQ DX Marathon maximum contacts per entity")
+                    enabled:root.marathonYear !== 2026; text:String(root.marathonMaxPerEntity); inputMethodHints:Qt.ImhDigitsOnly
+                    onEditingFinished:root.marathonMaxPerEntity=Math.max(1,parseInt(text)||1) }
+            }
+            RowLayout {
+                Layout.fillWidth:true
+                GlassButton { Accessible.name:qsTr("Preview CQ DX Marathon selection"); text:qsTr("Preview"); enabled:root.marathonProfile>0; onClicked:root.refreshMarathon() }
+                GlassButton { text:qsTr("Review candidates"); enabled:root.marathonPreview.valid === true && root.marathonPreview.stationProfileId === root.marathonProfile && root.marathonPreview.edition === root.marathonYear && root.marathonPreview.category === root.marathonCategory && root.marathonPreview.band === root.marathonBand && root.marathonPreview.maxPerEntity === root.marathonMaxPerEntity; onClicked:marathonReview.open() }
+                GlassButton { Accessible.name:qsTr("Export CQ DX Marathon JSON"); text:qsTr("Export JSON"); enabled:root.marathonPreview.valid === true && root.marathonPreview.stationProfileId === root.marathonProfile && root.marathonPreview.edition === root.marathonYear && root.marathonPreview.category === root.marathonCategory && root.marathonPreview.band === root.marathonBand && root.marathonPreview.maxPerEntity === root.marathonMaxPerEntity; onClicked:marathonFileDialog.open() }
+                GlassButton { text:qsTr("Open reviewed JSON"); enabled:root.marathonPreview.valid === true && root.marathonPreview.stationProfileId === root.marathonProfile && root.marathonPreview.edition === root.marathonYear && root.marathonPreview.category === root.marathonCategory && root.marathonPreview.band === root.marathonBand && root.marathonPreview.maxPerEntity === root.marathonMaxPerEntity; onClicked:marathonImportDialog.open() }
+                GlassButton { text:qsTr("Export review ADIF"); enabled:root.marathonProfile>0 && !decolog.exportBusy; onClicked:{ root.marathonAdifYear=root.marathonYear; root.marathonAdifProfile=root.marathonProfile; marathonAdifDialog.open() } }
+            }
+            Text { visible:root.marathonYear===2026; Layout.fillWidth:true; wrapMode:Text.Wrap; color:Theme.textSecondary
+                text:qsTr("2026: one candidate per entity; zones are selected separately.") }
+            Text { Layout.fillWidth:true; wrapMode:Text.Wrap; color:Theme.textSecondary
+                text:qsTr("Confirm that this station profile's QSOs are from one operating location; the profile alone does not verify this.") }
+            Text { Layout.fillWidth:true; wrapMode:Text.Wrap; color:Theme.textSecondary; visible:root.marathonCategory.indexOf("mode:")===0
+                text:qsTr("A specific mode is a local analysis filter, not an official entry category.") }
+            Text { Layout.fillWidth:true; wrapMode:Text.Wrap; color:Theme.textSecondary; font.pixelSize:11
+                text:qsTr("Review ADIF contains all QSO for the selected profile and year, including alternatives and stored fields. Inspect it and review eligibility in the official submission tool; exporting does not submit an entry.") }
+            Text { Layout.fillWidth:true; wrapMode:Text.Wrap; color:Theme.textSecondary; visible:root.marathonAdifMessage.length>0; text:root.marathonAdifMessage }
+            Text { Layout.fillWidth:true; wrapMode:Text.Wrap; color:Theme.textSecondary; visible:root.marathonExportMessage.length>0; text:root.marathonExportMessage }
+            Text { Layout.fillWidth:true; wrapMode:Text.Wrap; color:root.marathonPreview.valid === false ? Theme.warningColor : Theme.textPrimary
+                text:root.marathonPreview.valid === undefined ? qsTr("Configure edition, category and entity limit, then preview.")
+                    : root.marathonPreview.valid === false ? qsTr("Cannot preview: %1").arg(root.marathonPreview.error || qsTr("invalid request"))
+                    : qsTr("DXCC / Marathon entities: %1 · WAZ zones: %2 · total: %3 · excluded: %4")
+                        .arg((root.marathonPreview.selected || []).length).arg(root.marathonPreview.zoneCandidateCount || 0)
+                        .arg((root.marathonPreview.selected || []).length + (root.marathonPreview.zoneCandidateCount || 0))
+                        .arg((root.marathonPreview.exclusions || []).length) }
+            Item { Layout.fillHeight:true }
+            RowLayout {
+                Layout.fillWidth:true
+                Item { Layout.fillWidth:true }
+                GlassButton { text:qsTr("Close"); onClicked:marathonMain.close() }
+            }
+        }
+    }
+
     FileDialog {
         id: marathonFileDialog
+        parentWindow: marathonMain
         title: qsTr("Export CQ DX Marathon JSON")
         fileMode: FileDialog.SaveFile
         currentFile: "decodxlog-cq-marathon-" + root.marathonPreview.edition + ".json"
@@ -1298,11 +1526,11 @@ DialogFrame {
         onAccepted: { const error=root.saveMarathonReviewed(selectedFile,root.marathonPreview.snapshot)
             root.marathonExportMessage=error.length ? qsTr("Export failed: %1").arg(error) : qsTr("Reviewed JSON exported") }
     }
-    FileDialog { id:marathonImportDialog; title:qsTr("Open CQ DX Marathon reviewed JSON"); fileMode:FileDialog.OpenFile
+    FileDialog { id:marathonImportDialog; parentWindow:marathonMain; title:qsTr("Open CQ DX Marathon reviewed JSON"); fileMode:FileDialog.OpenFile
         nameFilters:[qsTr("JSON files (*.json)"),qsTr("All files (*)")]
         onAccepted: { const error=root.loadMarathonReviewed(selectedFile)
             root.marathonExportMessage=error.length ? qsTr("Import failed: %1").arg(error) : (root.marathonImportNotice || qsTr("Reviewed choices restored")) } }
-    DialogFrame { id:marathonReview; title:qsTr("CQ DX Marathon candidate review"); dialogKey:"marathonReview"; width:740; height:650; dotColor:Theme.secondaryColor
+    DialogFrame { id:marathonReview; transientParent:marathonMain; title:qsTr("CQ DX Marathon candidate review"); dialogKey:"marathonReview"; width:740; height:650; dotColor:Theme.secondaryColor
         body:ColumnLayout { anchors.margins:12; spacing:6
             Text { Layout.fillWidth:true; wrapMode:Text.Wrap; color:Theme.warningColor
                 text:qsTr("Preliminary data, not official credit. The 2026 list v1.1 is described as of 2023. Missing propagation does not prove a direct contact. JSON includes reviewed choices; review ADIF includes all alternatives. Review the entry in the official tool.") }
@@ -1313,13 +1541,13 @@ DialogFrame {
             Text { color:Theme.textPrimary; font.bold:true; text:qsTr("Entity candidates") }
             ListView { id:marathonEntityRows; Layout.fillWidth:true; Layout.fillHeight:true; clip:true; model:root.marathonWorkingEntities; ScrollBar.vertical:PanelScrollBar {}
                 delegate:RowLayout { required property var modelData; required property int index; width:marathonEntityRows.width
-                    readonly property string text: qsTr("QSO %1 · %2 · Marathon entity %3 · DXCC %4 · REGION %5 · %6 · CQ zone %7 · %8 %9 · %10").arg(modelData.qsoId).arg(modelData.call).arg(modelData.entityCode).arg(modelData.dxcc || qsTr("unknown")).arg(modelData.region || qsTr("not recorded")).arg(modelData.entityBasis).arg(modelData.cqZone || qsTr("unknown")).arg(modelData.band).arg(modelData.mode).arg(modelData.timestamp) + (modelData.frequencyMhz ? qsTr(" · %1 MHz").arg(modelData.frequencyMhz) : "")
+                    readonly property string text: qsTr("QSO %1 · %2 · Marathon entity %3 · DXCC %4 · REGION %5 · %6 · CQ zone %7 · %8 %9 · %10").arg(modelData.qsoId).arg(modelData.call).arg(modelData.entityCode).arg(modelData.dxcc || qsTr("unknown")).arg(modelData.region || qsTr("not recorded")).arg(modelData.entityBasis).arg(modelData.cqZone || qsTr("unknown")).arg(modelData.band).arg(modelData.submode || modelData.mode).arg(modelData.timestamp) + (modelData.frequencyMhz ? qsTr(" · %1 MHz").arg(modelData.frequencyMhz) : "")
                     Text { Layout.fillWidth:true; wrapMode:Text.Wrap; color:Theme.textSecondary; text:parent.text }
                     GlassButton { text:qsTr("Next alternative"); onClicked:root.cycleMarathonCandidate("entity",index) } } }
             Text { color:Theme.textPrimary; font.bold:true; text:qsTr("Independent zone candidates") }
             ListView { id:marathonZoneRows; Layout.fillWidth:true; Layout.fillHeight:true; clip:true; model:root.marathonWorkingZones; ScrollBar.vertical:PanelScrollBar {}
                 delegate:RowLayout { required property var modelData; required property int index; width:marathonZoneRows.width
-                    readonly property string text: qsTr("QSO %1 · %2 · CQ zone %3 · DXCC %4 · %5 %6 · %7").arg(modelData.qsoId).arg(modelData.call).arg(modelData.cqZone).arg(modelData.dxcc || qsTr("unknown")).arg(modelData.band).arg(modelData.mode).arg(modelData.timestamp)
+                    readonly property string text: qsTr("QSO %1 · %2 · CQ zone %3 · DXCC %4 · %5 %6 · %7").arg(modelData.qsoId).arg(modelData.call).arg(modelData.cqZone).arg(modelData.dxcc || qsTr("unknown")).arg(modelData.band).arg(modelData.submode || modelData.mode).arg(modelData.timestamp)
                     Text { Layout.fillWidth:true; wrapMode:Text.Wrap; color:Theme.textSecondary; text:parent.text }
                     GlassButton { text:qsTr("Next alternative"); onClicked:root.cycleMarathonCandidate("zone",index) } } }
             Text { color:Theme.textPrimary; font.bold:true; text:qsTr("Automatic selection exclusions and review warnings") }
@@ -1328,9 +1556,9 @@ DialogFrame {
             GlassButton { text:qsTr("Close"); onClicked:marathonReview.close() }
         }
     }
-    FileDialog { id:marathonAdifDialog; title:qsTr("Export CQ DX Marathon review ADIF"); fileMode:FileDialog.SaveFile
+    FileDialog { id:marathonAdifDialog; parentWindow:marathonMain; title:qsTr("Export CQ DX Marathon review ADIF"); fileMode:FileDialog.SaveFile
         defaultSuffix:"adi"; nameFilters:[qsTr("ADIF files (*.adi *.adif)")]
-        onAccepted: { if (root.marathonAdifYear!==root.marathonYear || root.marathonAdifProfile!==decolog.awardProfile) root.marathonAdifMessage=qsTr("Year or profile changed; select the file again."); else root.beginMarathonAdif(selectedFile,root.marathonAdifYear,root.marathonAdifProfile) }
+        onAccepted: { if (root.marathonAdifYear!==root.marathonYear || root.marathonAdifProfile!==root.marathonProfile) root.marathonAdifMessage=qsTr("Year or profile changed; select the file again."); else root.beginMarathonAdif(selectedFile,root.marathonAdifYear,root.marathonAdifProfile) }
     }
 
     title: qsTr("Awards")
@@ -1348,7 +1576,7 @@ DialogFrame {
     }
     Connections {
         target: decolog
-        function onAwardsChanged() { root.revision++; root.marathonPreview=({}); marathonReview.close(); if (qslPlanner.visible) root.loadPlannerScope(false) }
+        function onAwardsChanged() { root.revision++; if (qslPlanner.visible) root.loadPlannerScope(false) }
         function onLogChanged() { if (qslPlanner.visible) root.loadPlannerScope(false) }
     }
 
@@ -1594,6 +1822,16 @@ DialogFrame {
                     currentIndex: Math.max(0, tags.findIndex(t => t.toLowerCase() === decolog.awardTag.toLowerCase()))
                     onActivated: decolog.awardTag = tags[currentIndex]
                 }
+                Text { visible: root.entityAward; text: qsTr("Sort by"); color: Theme.textSecondary; font.pixelSize: 11 }
+                StyledComboBox {
+                    id: dxccSort
+                    objectName: "dxccSort"
+                    visible: root.entityAward
+                    Layout.preferredWidth: 130
+                    model: [qsTr("Name"), qsTr("Prefix")]
+                    currentIndex: awardSortSettings.dxccOrder === "prefix" ? 1 : 0
+                    onActivated: awardSortSettings.dxccOrder = currentIndex === 1 ? "prefix" : "name"
+                }
             }
 
             Rectangle {
@@ -1695,166 +1933,6 @@ DialogFrame {
                 }
             }
 
-            Rectangle {
-                Layout.fillWidth: true
-                implicitHeight: marathonColumn.implicitHeight + 12
-                color: Theme.glassOverlay
-                radius: 4
-                ColumnLayout {
-                    id: marathonColumn
-                    anchors.fill: parent
-                    anchors.margins: 6
-                    spacing: 5
-                    RowLayout {
-                        Layout.fillWidth: true
-                        Text {
-                            text: qsTr("CQ DX Marathon preview")
-                            color: Theme.secondaryColor
-                            font.family: Theme.monoFamily
-                            font.bold: true
-                        }
-                        Text {
-                            Layout.fillWidth: true
-                            text: qsTr("local selection/export · not an official result")
-                            color: Theme.textSecondary
-                            font.pixelSize: 11
-                        }
-                        StyledTextField {
-                            Layout.preferredWidth: 80
-                            Accessible.name: qsTr("CQ DX Marathon edition year")
-                            text: String(root.marathonYear)
-                            inputMethodHints: Qt.ImhDigitsOnly
-                            onEditingFinished: { root.marathonYear = parseInt(text) || 0 }
-                        }
-                        StyledComboBox {
-                            Layout.preferredWidth: 120
-                            Accessible.name: qsTr("CQ DX Marathon category")
-                            model: [qsTr("Mixed"), "CW", qsTr("Phone"), qsTr("Digital")]
-                            readonly property var values: ["mixed", "cw", "phone", "digital"]
-                            currentIndex: Math.max(0, values.indexOf(root.marathonCategory))
-                            onActivated: root.marathonCategory = values[currentIndex]
-                        }
-                        StyledTextField {
-                            id:marathonEntityLimit
-                            Layout.preferredWidth: 55
-                            Accessible.name: qsTr("CQ DX Marathon maximum contacts per entity")
-                            enabled: root.marathonYear !== 2026
-                            text: String(root.marathonMaxPerEntity)
-                            inputMethodHints: Qt.ImhDigitsOnly
-                            onEditingFinished: { root.marathonMaxPerEntity = Math.max(1, parseInt(text) || 1) }
-                        }
-                        GlassButton {
-                            Accessible.name: qsTr("Preview CQ DX Marathon selection")
-                            text: qsTr("Preview")
-                            enabled: decolog.awardProfile > 0
-                            onClicked: root.refreshMarathon()
-                        }
-                        GlassButton {
-                            Accessible.name: qsTr("Export CQ DX Marathon JSON")
-                            enabled: root.marathonPreview.valid === true
-                                     && root.marathonPreview.stationProfileId === decolog.awardProfile
-                                     && root.marathonPreview.edition === root.marathonYear
-                                     && root.marathonPreview.category === root.marathonCategory
-                                     && root.marathonPreview.band === root.marathonBand
-                                     && root.marathonPreview.maxPerEntity === root.marathonMaxPerEntity
-                            text: qsTr("Export JSON")
-                            onClicked: marathonFileDialog.open()
-                        }
-                        GlassButton { text:qsTr("Export review ADIF"); enabled:decolog.awardProfile>0 && !decolog.exportBusy
-                            onClicked: { root.marathonAdifYear=root.marathonYear; root.marathonAdifProfile=decolog.awardProfile; marathonAdifDialog.open() } }
-                        GlassButton { text:qsTr("Open reviewed JSON"); enabled:root.marathonPreview.valid === true && root.marathonPreview.stationProfileId === decolog.awardProfile && root.marathonPreview.edition === root.marathonYear && root.marathonPreview.category === root.marathonCategory && root.marathonPreview.band === root.marathonBand && root.marathonPreview.maxPerEntity === root.marathonMaxPerEntity; onClicked:marathonImportDialog.open() }
-                        GlassButton { text:qsTr("Review candidates"); enabled:root.marathonPreview.valid === true && root.marathonPreview.stationProfileId === decolog.awardProfile && root.marathonPreview.edition === root.marathonYear && root.marathonPreview.category === root.marathonCategory && root.marathonPreview.band === root.marathonBand && root.marathonPreview.maxPerEntity === root.marathonMaxPerEntity; onClicked:marathonReview.open() }
-                    }
-                    RowLayout { Layout.fillWidth:true
-                        Text { text:qsTr("Band filter"); color:Theme.textSecondary }
-                        StyledComboBox { Accessible.name:qsTr("CQ DX Marathon band filter"); Layout.preferredWidth:140
-                            model:[qsTr("All bands"),"160m","80m","60m","40m","30m","20m","17m","15m","12m","10m","6m"]
-                            readonly property var values:["","160m","80m","60m","40m","30m","20m","17m","15m","12m","10m","6m"]
-                            currentIndex:Math.max(0,values.indexOf(root.marathonBand)); onActivated:root.marathonBand=values[currentIndex] }
-                        Text { visible:root.marathonYear===2026; text:qsTr("2026: one candidate per entity; zones are selected separately."); color:Theme.textSecondary; wrapMode:Text.Wrap; Layout.fillWidth:true }
-                    }
-                    Text {
-                        Layout.fillWidth: true
-                        text: qsTr("Select a station profile above. Confirm that its QSOs are from one operating location; the profile alone does not verify this.")
-                        color: Theme.textSecondary
-                        font.pixelSize: 11
-                        wrapMode: Text.WordWrap
-                    }
-                    Text { Layout.fillWidth:true; wrapMode:Text.Wrap; color:Theme.textSecondary; font.pixelSize:11
-                        text:qsTr("Review ADIF contains all QSO for the selected profile and year, including alternatives and stored fields. Inspect it and review eligibility in the official submission tool; exporting does not submit an entry.") }
-                    Text { Layout.fillWidth:true; wrapMode:Text.Wrap; color:Theme.textSecondary; visible:root.marathonAdifMessage.length>0; text:root.marathonAdifMessage }
-                    Text { Layout.fillWidth:true; wrapMode:Text.Wrap; color:Theme.textSecondary; visible:root.marathonExportMessage.length>0; text:root.marathonExportMessage }
-                    Text {
-                        Layout.fillWidth: true
-                        text: root.marathonPreview.valid === undefined
-                              ? qsTr("Configure edition, category and entity limit, then preview.")
-                              : root.marathonPreview.valid === false ? qsTr("Cannot preview: %1").arg(root.marathonPreview.error || qsTr("invalid request"))
-                              : qsTr("Entity candidates: %1 · zone candidates: %2 · excluded: %3")
-                                .arg(root.marathonPreview.selected.length || 0)
-                                .arg(root.marathonPreview.zoneCandidateCount || 0)
-                                .arg(root.marathonPreview.exclusions.length || 0)
-                        color: root.marathonPreview.valid === false ? Theme.warningColor : Theme.textSecondary
-                        font.pixelSize: 11
-                        elide: Text.ElideRight
-                    }
-                }
-            }
-
-            Rectangle {
-                Layout.fillWidth: true
-                implicitHeight: vuccColumn.implicitHeight + 12
-                color: Theme.glassOverlay
-                radius: 4
-                ColumnLayout {
-                    id: vuccColumn
-                    anchors.fill: parent
-                    anchors.margins: 6
-                    spacing: 5
-                    RowLayout {
-                        Layout.fillWidth: true
-                        Text {
-                            text: qsTr("VUCC preview")
-                            color: Theme.secondaryColor
-                            font.family: Theme.monoFamily
-                            font.bold: true
-                        }
-                        Text {
-                            Layout.fillWidth: true
-                            text: qsTr("separate from statistical locator totals")
-                            color: Theme.textSecondary
-                            font.pixelSize: 11
-                        }
-                        StyledComboBox { id:vuccScopePicker; Layout.preferredWidth:145; Accessible.name:qsTr("VUCC category"); model:[qsTr("Non-satellite"),qsTr("Satellite")]; onCurrentIndexChanged:root.vuccScope=currentIndex===1 ? "satellite" : "terrestrial" }
-                        StyledTextField { Layout.preferredWidth: 65; enabled:root.vuccScope === "terrestrial"; Accessible.name: qsTr("VUCC band"); text: root.vuccBand; onEditingFinished: root.vuccBand = text }
-                        StyledTextField { Layout.preferredWidth: 120; Accessible.name: qsTr("VUCC award account"); placeholderText: qsTr("Award account"); text: root.vuccAccount; onEditingFinished: root.vuccAccount = text }
-                        StyledTextField { Layout.preferredWidth: 120; Accessible.name: qsTr("VUCC operating site"); placeholderText: qsTr("Operating site"); text: root.vuccSite; onEditingFinished: root.vuccSite = text }
-                        StyledTextField { id:vuccTargetField; Layout.preferredWidth: 55; Accessible.name: qsTr("VUCC target"); text: String(root.vuccTarget); inputMethodHints: Qt.ImhDigitsOnly; onEditingFinished: root.vuccTarget = Math.max(1, parseInt(text) || 1) }
-                        GlassButton { Accessible.name: qsTr("Preview VUCC selection"); text: qsTr("Preview"); onClicked: root.refreshVucc() }
-                        GlassButton { text:qsTr("Open review…"); onClicked:vuccLoadReview.open() }
-                        GlassButton { Accessible.name:qsTr("Review VUCC candidates"); text:qsTr("Review"); enabled:root.vuccResult.valid === true; onClicked:vuccReview.open() }
-                    }
-                    Text { Layout.fillWidth:true; wrapMode:Text.Wrap; visible:root.vuccExportMessage.length>0; color:Theme.warningColor; text:root.vuccExportMessage }
-                    RowLayout {
-                        Text { id:vuccThresholdLabel; Layout.fillWidth:true; color:Theme.textSecondary; wrapMode:Text.Wrap; font.pixelSize:11
-                            text:root.vuccInitial ? qsTr("ARRL initial threshold: %1 grids (January 2026); your target remains editable.").arg(root.vuccInitial) : qsTr("No supported initial threshold for this selection.") }
-                        GlassButton { id:vuccUseMinimum; text:qsTr("Use initial threshold"); enabled:root.vuccInitial>0; onClicked:root.vuccTarget=root.vuccInitial }
-                    }
-                    Text {
-                        Layout.fillWidth: true
-                        text: root.vuccResult.valid === undefined
-                              ? qsTr("Confirmed evidence is required; configure the band/account/site and preview.")
-                              : root.vuccResult.valid === false ? qsTr("Cannot preview: %1").arg(root.vuccResult.error || qsTr("invalid request"))
-                              : qsTr("Candidate GRID4: %1 / %2 · excluded: %3 · external rules verified: %4")
-                                .arg(root.vuccResult.eligible.length || 0).arg(root.vuccTarget)
-                                .arg(root.vuccResult.exclusions.length || 0)
-                                .arg(root.vuccResult.officialRulesVerified ? qsTr("yes") : qsTr("no"))
-                        color: root.vuccResult.valid === false ? Theme.warningColor : Theme.textSecondary
-                        font.pixelSize: 11
-                        elide: Text.ElideRight
-                    }
-                }
-            }
-
             // Le conferme valide per questo diploma: quelle del regolamento
             // (il DXCC e il WAS solo LoTW e cartolina), quelle generali, o
             // quelle scelte a mano.
@@ -1919,6 +1997,22 @@ DialogFrame {
                 grids: root.grids
             }
 
+            Flickable {
+                id: awardTableHorizontal
+                visible: !root.mapView
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+                Layout.minimumWidth: 0
+                clip: true
+                contentWidth: Math.max(width, 550 + root.bands.length * 108)
+                contentHeight: height
+                flickableDirection: Flickable.HorizontalFlick
+                boundsBehavior: Flickable.StopAtBounds
+                ScrollBar.horizontal: ScrollBar { policy: awardTableHorizontal.contentWidth > awardTableHorizontal.width ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff }
+                ColumnLayout {
+                width: awardTableHorizontal.contentWidth
+                height: awardTableHorizontal.height - (awardTableHorizontal.contentWidth > awardTableHorizontal.width ? 12 : 0)
+                spacing: 0
             // Intestazione della tabella.
             Rectangle {
                 visible: !root.mapView
@@ -1939,17 +2033,18 @@ DialogFrame {
                     }
                     Head {
                         Layout.preferredWidth: 80
-                        text: root.awardId === "was" ? qsTr("State")
+                        text: root.entityAward ? qsTr("Prefix")
+                            : root.awardId === "was" ? qsTr("State")
                             : root.awardId === "waz" ? qsTr("Zone")
                             : root.awardId === "jcc" || root.awardId === "jcg" ? qsTr("JARL number")
                             : qsTr("Key")
                     }
-                    Head { Layout.fillWidth: true; text: qsTr("Name / first QSO") }
+                    Head { Layout.preferredWidth: 252; text: qsTr("Name / first QSO") }
                     Repeater {
                         model: root.bands
                         Head {
                             required property string modelData
-                            Layout.preferredWidth: 44
+                            Layout.preferredWidth: 100
                             horizontalAlignment: Text.AlignHCenter
                             text: modelData
                         }
@@ -1973,19 +2068,28 @@ DialogFrame {
                     id: line
                     required property var modelData
                     required property int index
+                    function bandCell(band) { const i = root.bands.indexOf(band); return i >= 0 ? bandCells.itemAt(i) : null }
                     width: ListView.view.width
                     height: Theme.rowHeight
                     color: lineArea.containsMouse ? Theme.glassOverlay : "transparent"
                     Rectangle { anchors { left: parent.left; right: parent.right; bottom: parent.bottom } height: 1; color: Theme.borderSoft }
 
+                    MouseArea {
+                        id: lineArea
+                        anchors.fill: parent
+                        hoverEnabled: true
+                        onClicked: if (!line.modelData.missing) root.showEntityQsos(line.modelData.key, line.modelData.name)
+                    }
+
                     RowLayout {
+                        z: 1
                         anchors.fill: parent
                         anchors.leftMargin: 10
                         anchors.rightMargin: 10
                         spacing: 8
                         Text {
                             Layout.preferredWidth: 80
-                            text: line.modelData.key
+                            text: root.entityAward ? (line.modelData.prefix || "—") : line.modelData.key
                             color: line.modelData.confirmed ? Theme.accentColor : Theme.textPrimary
                             font.family: Theme.monoFamily
                             font.pixelSize: Theme.fontSize
@@ -1998,7 +2102,7 @@ DialogFrame {
                             onToggled: root.toggleQso(line.modelData.firstQsoId)
                         }
                         Text {
-                            Layout.fillWidth: true
+                            Layout.preferredWidth: 216
                             elide: Text.ElideRight
                             textFormat: Text.StyledText
                             text: (line.modelData.name.length ? line.modelData.name + "  " : "")
@@ -2009,16 +2113,35 @@ DialogFrame {
                             font.pixelSize: Theme.fontSize
                         }
                         Repeater {
+                            id: bandCells
                             model: root.bands
-                            Text {
+                            Item {
                                 required property string modelData
                                 readonly property bool conf: line.modelData.bandsConfirmed.indexOf(modelData) >= 0
                                 readonly property bool work: line.modelData.bandsWorked.indexOf(modelData) >= 0
-                                Layout.preferredWidth: 44
-                                horizontalAlignment: Text.AlignHCenter
-                                text: conf ? "●" : work ? "○" : "·"
-                                color: conf ? Theme.accentColor : work ? Theme.warningColor : Theme.borderSoft
-                                font.pixelSize: Theme.fontSize + 1
+                                readonly property string call: (line.modelData.bandCalls || {})[modelData] || ""
+                                function openQsos() { if (work) root.showEntityQsos(line.modelData.key, line.modelData.name, modelData) }
+                                Layout.preferredWidth: 100
+                                Layout.fillHeight: true
+                                Text {
+                                    anchors.fill: parent
+                                    verticalAlignment: Text.AlignVCenter
+                                    horizontalAlignment: Text.AlignHCenter
+                                    elide: Text.ElideRight
+                                    text: parent.call ? parent.call : parent.conf ? "●" : parent.work ? "○" : "·"
+                                    color: parent.conf ? Theme.accentColor : parent.work ? Theme.warningColor : Theme.borderSoft
+                                    font.pixelSize: Theme.fontSize
+                                    font.underline: parent.work
+                                }
+                                MouseArea {
+                                    anchors.fill: parent
+                                    enabled: parent.work
+                                    hoverEnabled: true
+                                    cursorShape: Qt.PointingHandCursor
+                                    onClicked: parent.openQsos()
+                                    ToolTip.visible: containsMouse
+                                    ToolTip.text: parent.call + " · " + parent.modelData + " · " + (parent.conf ? qsTr("Confirmed") : qsTr("Worked"))
+                                }
                             }
                         }
                         Text {
@@ -2036,12 +2159,6 @@ DialogFrame {
                             font.family: Theme.monoFamily
                             font.pixelSize: Theme.fontSize
                         }
-                    }
-                    MouseArea {
-                        id: lineArea
-                        anchors.fill: parent
-                        hoverEnabled: true
-                        onClicked: if (!line.modelData.missing) root.showEntityQsos(line.modelData.key, line.modelData.name)
                     }
                 }
 
@@ -2081,7 +2198,7 @@ DialogFrame {
                         font.bold: true
                     }
                     Text {
-                        Layout.fillWidth: true
+                        Layout.preferredWidth: 252
                         text: qsTr("worked / confirmed")
                         color: Theme.textSecondary
                         font.pixelSize: 11
@@ -2090,9 +2207,9 @@ DialogFrame {
                         model: root.totals
                         Column {
                             required property var modelData
-                            Layout.preferredWidth: 44
+                            Layout.preferredWidth: 100
                             Text {
-                                width: 44
+                                width: parent.width
                                 horizontalAlignment: Text.AlignHCenter
                                 text: modelData.worked
                                 color: modelData.worked ? Theme.warningColor : Theme.textSecondary
@@ -2100,7 +2217,7 @@ DialogFrame {
                                 font.pixelSize: 10
                             }
                             Text {
-                                width: 44
+                                width: parent.width
                                 horizontalAlignment: Text.AlignHCenter
                                 text: modelData.confirmed
                                 color: modelData.confirmed ? Theme.accentColor : Theme.textSecondary
@@ -2114,11 +2231,12 @@ DialogFrame {
                     Item { Layout.preferredWidth: 90 }
                 }
             }
+                }
+            }
 
             Text {
                 Layout.fillWidth: true
-                text: qsTr("● confirmed  ○ worked  ·  double-click opens the first QSO. DXCC counts entities with a DXCC number; "
-                           + "use Setup → General → Fill missing DXCC for older QSOs.")
+                text: qsTr("Green: confirmed · amber: worked. Click a callsign to see the QSOs for that band; click the row for all bands.")
                 wrapMode: Text.Wrap
                 color: Theme.textSecondary
                 font.pixelSize: 11

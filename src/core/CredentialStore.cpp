@@ -116,6 +116,82 @@ bool CredentialStore::hasSecret(const QString& service) const
         && !settings.value(settingsKey(service, "replacementPending"), false).toBool();
 }
 
+bool CredentialStore::hasStoredOrPending(const QString& service) const
+{
+    QSettings settings;
+    return settings.value(settingsKey(service,"stored"),false).toBool()
+        || settings.value(settingsKey(service,"replacementPending"),false).toBool();
+}
+
+bool CredentialStore::clusterBindingMatches(const QString& service, const QVariantMap& source) const
+{
+    if (!service.startsWith(QLatin1String("cluster:"))) return false;
+    QSettings settings; settings.sync();
+    if (settings.status()!=QSettings::NoError) return false;
+    const auto key=settingsKey(service,"endpointBinding");
+    if (!settings.contains(key)) return true; // legacy node password
+    const QVariant stored=settings.value(key);
+    if (stored.typeId()!=QMetaType::QVariantMap) return false;
+    const auto binding=stored.toMap();
+    return binding.size()==5 && binding.value("id").toString()==source.value("id").toString()
+        && service==QStringLiteral("cluster:")+source.value("id").toString()
+        && binding.value("host").toString().compare(source.value("host").toString().trimmed(),Qt::CaseInsensitive)==0
+        && binding.value("port").toInt()==source.value("port").toInt()
+        && binding.value("login").toString()==source.value("login").toString().trimmed()
+        && binding.value("type").toString()==source.value("type").toString();
+}
+
+bool CredentialStore::setClusterBinding(const QString& service, const QVariantMap& source)
+{
+    const QString id=source.value("id").toString();
+    if (id.isEmpty() || service!=QStringLiteral("cluster:")+id) return false;
+    QSettings settings;
+    settings.setValue(settingsKey(service,"endpointBinding"),QVariantMap{
+        {"id",id},{"host",source.value("host").toString().trimmed()}, {"port",source.value("port").toInt()},
+        {"login",source.value("login").toString().trimmed()},{"type",source.value("type").toString()}});
+    settings.sync(); return settings.status()==QSettings::NoError;
+}
+
+bool CredentialStore::prepareClusterPasswordReplacement(const QString& service, const QVariantMap& source)
+{
+    if (m_busy.value(service, false) || !service.startsWith(QLatin1String("cluster:"))
+        || service != QStringLiteral("cluster:") + source.value("id").toString()) return false;
+    QSettings settings;
+    settings.setValue(settingsKey(service, "replacementPending"), true);
+    settings.sync();
+    if (settings.status() != QSettings::NoError) return false;
+    m_secretCache.remove(service);
+    return setClusterBinding(service, source);
+}
+
+void CredentialStore::probePresence(const QString& service, std::function<void(Presence)> done)
+{
+    if (hasStoredOrPending(service) || m_secretCache.contains(service)) { done(Presence::Present); return; }
+#ifdef DECODXLOG_HAVE_KEYCHAIN
+    const quint64 generation=m_secretGeneration.value(service);
+    const auto completed=std::make_shared<bool>(false);
+    QPointer<CredentialStore> self(this);
+    auto complete=[self,service,generation,completed,done=std::move(done)](Presence result) {
+        if (std::exchange(*completed,true) || !self) return;
+        if (self->m_secretGeneration.value(service)!=generation) result=Presence::Unavailable;
+        else if (self->hasStoredOrPending(service)) result=Presence::Present;
+        done(result);
+    };
+    QTimer::singleShot(m_readTimeoutMs,this,[complete] { complete(Presence::Unavailable); });
+    if (m_presenceBackendForTest) { m_presenceBackendForTest(service,complete); return; }
+    auto* job=new QKeychain::ReadPasswordJob(m_keychainService,this);
+    job->setAutoDelete(true); job->setInsecureFallback(false); job->setKey(service);
+    connect(job,&QKeychain::Job::finished,this,[complete](QKeychain::Job* result) {
+        complete(result->error()==QKeychain::NoError ? Presence::Present
+                 : result->error()==QKeychain::EntryNotFound ? Presence::Absent : Presence::Unavailable);
+    });
+    job->start();
+#else
+    Q_UNUSED(service);
+    done(Presence::Unavailable);
+#endif
+}
+
 QStringList CredentialStore::profileServiceBases()
 {
     return {QStringLiteral("qrzlogbook"), QStringLiteral("eqsl")};
@@ -212,7 +288,7 @@ void CredentialStore::saveWithCallback(const QString& service, const QString& ac
         return;
     }
     ++m_secretGeneration[service];
-    if (m_writeBackendForTest && service != QLatin1String("wavelog")) {
+    if (m_writeBackendForTest && service != QLatin1String("wavelog") && service != QLatin1String("clublog-legacy-apikey") && !service.startsWith(QLatin1String("cluster:"))) {
         setBusy(service, true);
         QPointer<CredentialStore> self(this);
         m_writeBackendForTest(service, accountName, secret, [self, service, done = std::move(done)](bool ok) {
@@ -248,7 +324,9 @@ void CredentialStore::saveWithCallback(const QString& service, const QString& ac
     }
 
     m_secretCache.remove(service);
-    if (service == QLatin1String("clublog") || service == QLatin1String("wavelog")) {
+    if (service == QLatin1String("clublog") || service == QLatin1String("wavelog")
+        || (service == QLatin1String("clublog-legacy-apikey") && hasStoredOrPending(service))
+        || service.startsWith(QLatin1String("cluster:"))) {
         // A failed replacement must not silently reactivate an older token.
         QSettings settings;
         settings.setValue(settingsKey(service, "replacementPending"), true);
@@ -262,12 +340,13 @@ void CredentialStore::saveWithCallback(const QString& service, const QString& ac
             return;
         }
     }
-    if (m_writeBackendForTest && service == QLatin1String("wavelog")) {
+    if (m_writeBackendForTest && (service == QLatin1String("wavelog") || service == QLatin1String("clublog-legacy-apikey") || service.startsWith(QLatin1String("cluster:")))) {
         setBusy(service, true); QPointer<CredentialStore> self(this);
         m_writeBackendForTest(service,accountName,secret,[self,service,done=std::move(done)](bool ok) {
             if (self) {
                 if (ok) { QSettings settings; settings.setValue(self->settingsKey(service,"stored"),true); settings.remove(self->settingsKey(service,"replacementPending")); settings.sync(); ok=settings.status()==QSettings::NoError; }
-                self->m_wavelogWriteLock.reset(); self->setBusy(service,false);
+                if (service == QLatin1String("wavelog")) self->m_wavelogWriteLock.reset();
+                self->setBusy(service,false);
             }
             if (done) done(ok);
         });
@@ -286,7 +365,7 @@ void CredentialStore::saveWithCallback(const QString& service, const QString& ac
         if (ok) {
             QSettings settings;
             settings.setValue(settingsKey(service, "stored"), true);
-            if (service == QLatin1String("clublog") || service == QLatin1String("wavelog"))
+            if (service == QLatin1String("clublog") || service == QLatin1String("wavelog") || service == QLatin1String("clublog-legacy-apikey") || service.startsWith(QLatin1String("cluster:")))
                 settings.remove(settingsKey(service, "replacementPending"));
             settings.sync();
             if (settings.status() != QSettings::NoError) {
@@ -341,7 +420,7 @@ void CredentialStore::remove(const QString& service)
     }
 
     QSettings s;
-    if (service == QLatin1String("clublog") || service == QLatin1String("wavelog")) {
+    if (service == QLatin1String("clublog") || service == QLatin1String("wavelog") || service == QLatin1String("clublog-legacy-apikey")) {
         // Do not reactivate a token if the keystore deletion fails or the
         // process exits before its asynchronous completion.
         s.setValue(settingsKey(service, "replacementPending"), true);
@@ -357,6 +436,19 @@ void CredentialStore::remove(const QString& service)
         s.remove(QStringLiteral("credentials/%1").arg(service));
     }
 
+    if (m_removeBackendForTest) {
+        setBusy(service,true); QPointer<CredentialStore> self(this);
+        m_removeBackendForTest(service,[self,service](bool ok) {
+            if (!self) return;
+            if (ok) {
+                QSettings settings; settings.remove(QStringLiteral("credentials/%1").arg(service)); settings.sync();
+                ok=settings.status()==QSettings::NoError;
+            }
+            self->setBusy(service,false);
+            emit self->finished(service,ok,ok ? self->tr("Removed") : self->tr("Could not remove the credential"));
+        });
+        return;
+    }
 #ifdef DECODXLOG_HAVE_KEYCHAIN
     auto* job = new QKeychain::DeletePasswordJob(m_keychainService, this);
     job->setAutoDelete(true);
@@ -365,7 +457,7 @@ void CredentialStore::remove(const QString& service)
         // Un segreto che non c'era gia' e' comunque tolto.
         bool ok = j->error() == QKeychain::NoError || j->error() == QKeychain::EntryNotFound;
         QString error = j->errorString();
-        if (ok && (service == QLatin1String("clublog") || service == QLatin1String("wavelog"))) {
+        if (ok && (service == QLatin1String("clublog") || service == QLatin1String("wavelog") || service == QLatin1String("clublog-legacy-apikey"))) {
             QSettings settings;
             settings.remove(QStringLiteral("credentials/%1").arg(service));
             settings.sync();
@@ -383,7 +475,7 @@ void CredentialStore::remove(const QString& service)
     job->start();
 #else
     if (service == QLatin1String("wavelog")) m_wavelogWriteLock.reset();
-    if (service == QLatin1String("clublog") || service == QLatin1String("wavelog")) {
+    if (service == QLatin1String("clublog") || service == QLatin1String("wavelog") || service == QLatin1String("clublog-legacy-apikey")) {
         setError(service, tr("No system keystore in this build: the secret could not be removed"));
         emit changed();
         emit finished(service, false, m_errors.value(service));

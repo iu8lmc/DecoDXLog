@@ -6,6 +6,8 @@
 #include "core/Diagnostics.h"
 #include "core/Performance.h"
 #include "core/CloudSettings.h"
+#include "core/SettingsTransfer.h"
+#include "core/LotwReportText.h"
 #include "core/QslUpload.h"
 #include "core/QslPlanner.h"
 #include "core/FileIdentity.h"
@@ -181,7 +183,7 @@ QVariantList marathonRows(const QList<cqmarathon::Entry>& entries)
     for (const auto& entry : entries) list << QVariantMap{{QStringLiteral("qsoId"),entry.qsoId}, {QStringLiteral("call"),entry.call},
         {QStringLiteral("dxcc"),entry.dxcc}, {QStringLiteral("region"),entry.region}, {QStringLiteral("myGrid"),entry.myGrid}, {QStringLiteral("entityCode"),entry.entityCode},
         {QStringLiteral("entityBasis"),entry.entityBasis}, {QStringLiteral("cqZone"),entry.cqZone}, {QStringLiteral("band"),entry.band},
-        {QStringLiteral("mode"),entry.mode}, {QStringLiteral("propMode"),entry.propMode}, {QStringLiteral("satName"),entry.satName},
+        {QStringLiteral("mode"),entry.mode}, {QStringLiteral("submode"),entry.submode}, {QStringLiteral("propMode"),entry.propMode}, {QStringLiteral("satName"),entry.satName},
         {QStringLiteral("frequencyMhz"),entry.frequencyMhz ? QVariant(*entry.frequencyMhz) : QVariant()}, {QStringLiteral("invalidFrequency"),entry.invalidFrequency},
         {QStringLiteral("timestamp"),entry.timestamp.toUTC().toString(Qt::ISODateWithMs)}};
     return list;
@@ -220,7 +222,10 @@ QString serviceLabel(const QString& service)
 
 QList<core::awards::AwardRulePackage> localAwardRulePackages()
 {
-    const QString directory = QDir(QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation))
+    const QString testRoot=qEnvironmentVariable("DECODXLOG_DATA_ROOT");
+    const QString base=testRoot.isEmpty() ? QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation)
+                                          : QDir(testRoot).filePath(QStringLiteral("Decodium-local/DecoDXLog"));
+    const QString directory = QDir(base)
                                   .filePath(QStringLiteral("awards"));
     return core::awards::AwardRuleCatalog::loadDirectory(directory).packages();
 }
@@ -502,7 +507,13 @@ DecoLogController::DecoLogController(QObject* parent)
     const QFileInfo initialDat(countriesDatPath());
     if (!initialDat.exists() || m_countriesDat.isEmpty() || m_countriesDat.version()<m_countriesCsv.version()
         || initialDat.lastModified().daysTo(QDateTime::currentDateTime()) > 30)
-        QTimer::singleShot(initialDat.exists() ? 5000 : 0, this, [this] { updateCountriesDat(); });
+        QTimer::singleShot(initialDat.exists() ? 5000 : 0, this, [this] {
+            // A pending transfer may need this exact destination file state
+            // for the operator to resolve a CSV/DAT conflict. Manual update
+            // remains available from Setup while the conflict is reviewed.
+            if (m_countryImportConflict) m_countryUpdateDeferred=true;
+            else updateCountriesDat();
+        });
 
     m_awardFilter.band = s.value(QStringLiteral("awards/band")).toString();
     m_awardFilter.modeGroup = s.value(QStringLiteral("awards/modeGroup")).toString();
@@ -629,6 +640,27 @@ DecoLogController::DecoLogController(QObject* parent)
     });
 
     m_credentials = new CredentialStore(QStringLiteral("DecoDXLog"), this);
+    m_credentialTransfer = new core::CredentialTransferJob(m_credentials, &m_db, this);
+    m_credentialTransfer->setLegacyClubLogKeyLoaded([this](const QString& key) {
+        return m_qsl && (m_qsl->adoptSecureLegacyClubLogApiKey(key) || m_qsl->clubLogApiKey()==key.trimmed());
+    });
+    m_credentialTransfer->setClusterCommandsImporter([this](const QVariantMap& source,const QString& commands) {
+        return m_cluster && m_cluster->restoreProtectedCommands(source,commands);
+    });
+    m_credentialTransfer->setImportPreflight([this] {
+        if (!m_qsl || m_qsl->busy()) return false;
+        for (const auto* service : {"lotw", "qrzlogbook", "clublog", "eqsl", "crx", "hrdlog", "wavelog"})
+            m_qsl->setAutoUpload(QLatin1String(service), false);
+        return true;
+    });
+    m_credentialTransfer->setServicePreflight([this](const QString& service) {
+        if (service != QLatin1String("hamhub")) return true;
+        setHamHubLinkEnabled(false);
+        QSettings settings;
+        settings.setValue(QStringLiteral("hamhublink/enabled"), false);
+        settings.sync();
+        return settings.status() == QSettings::NoError && !m_hamHubLinkEnabled && !m_hamHubLink.isListening();
+    });
     for (auto* verifier : {&m_qrzProfile, &m_hamqthProfile})
         verifier->setCredentialReaders(
             [this](const QString& service) {
@@ -1754,6 +1786,63 @@ void DecoLogController::setDecoLinkEnabled(bool enabled)
     startDecoLink();
 }
 
+QVariantMap DecoLogController::importedInterAppLinks() const
+{
+    QSettings settings; QVariantMap result;
+    for (const auto& service : {QStringLiteral("decolink"),QStringLiteral("hamhublink")}) {
+        QVariantMap link;
+        if (settings.contains(service+QStringLiteral("/importedEnabled"))) link.insert(QStringLiteral("enabled"),settings.value(service+QStringLiteral("/importedEnabled")).toBool());
+        if (settings.contains(service+QStringLiteral("/importedPort"))) link.insert(QStringLiteral("port"),settings.value(service+QStringLiteral("/importedPort")).toInt());
+        if (!link.isEmpty()) result.insert(service,link);
+    }
+    return result;
+}
+
+QString DecoLogController::discardImportedInterAppLink(const QString& service)
+{
+    if (service!=QLatin1String("decolink") && service!=QLatin1String("hamhublink")) return tr("Invalid link");
+    QSettings settings; const auto enabled=service+QStringLiteral("/importedEnabled"), port=service+QStringLiteral("/importedPort");
+    const bool hadEnabled=settings.contains(enabled), hadPort=settings.contains(port);
+    const auto oldEnabled=settings.value(enabled), oldPort=settings.value(port);
+    settings.remove(enabled); settings.remove(port); settings.sync();
+    if (settings.status()!=QSettings::NoError) {
+        if (hadEnabled) settings.setValue(enabled,oldEnabled);
+        if (hadPort) settings.setValue(port,oldPort);
+        settings.sync(); emit udpChanged(); return tr("Could not save link settings; the proposal is kept for review.");
+    }
+    emit udpChanged(); return {};
+}
+
+QString DecoLogController::applyImportedInterAppLink(const QString& service)
+{
+    if (service!=QLatin1String("decolink") && service!=QLatin1String("hamhublink")) return tr("Invalid link");
+    const auto row=importedInterAppLinks().value(service).toMap();
+    if (row.isEmpty()) return tr("No imported link settings to apply.");
+    bool ok=false; const int port=row.value(QStringLiteral("port")).toInt(&ok);
+    if (row.contains(QStringLiteral("port")) && (!ok || port<1 || port>65535)) return tr("Invalid imported link port.");
+    QSettings settings;
+    const auto enabledKey=service+QStringLiteral("/enabled"), portKey=service+QStringLiteral("/port");
+    const auto pendingEnabled=service+QStringLiteral("/importedEnabled"), pendingPort=service+QStringLiteral("/importedPort");
+    const QStringList keys{enabledKey,portKey,pendingEnabled,pendingPort}; QVariantMap previous; QSet<QString> present;
+    for (const auto& key : keys) if (settings.contains(key)) { present.insert(key); previous.insert(key,settings.value(key)); }
+    if (row.contains(QStringLiteral("enabled"))) settings.setValue(enabledKey,row.value(QStringLiteral("enabled")).toBool());
+    if (row.contains(QStringLiteral("port"))) settings.setValue(portKey,port);
+    settings.remove(pendingEnabled); settings.remove(pendingPort); settings.sync();
+    if (settings.status()!=QSettings::NoError) {
+        for (const auto& key : keys) { if (present.contains(key)) settings.setValue(key,previous.value(key)); else settings.remove(key); }
+        settings.sync(); emit udpChanged(); return tr("Could not save link settings; the proposal is kept for review.");
+    }
+    const bool isDeco=service==QLatin1String("decolink");
+    if (row.contains(QStringLiteral("enabled")) && !row.value(QStringLiteral("enabled")).toBool()) {
+        if (isDeco) setDecoLinkEnabled(false); else setHamHubLinkEnabled(false);
+    }
+    if (row.contains(QStringLiteral("port"))) { if (isDeco) setDecoLinkPort(port); else setHamHubLinkPort(port); }
+    if (row.contains(QStringLiteral("enabled")) && row.value(QStringLiteral("enabled")).toBool()) {
+        if (isDeco) setDecoLinkEnabled(true); else setHamHubLinkEnabled(true);
+    }
+    emit udpChanged(); return {};
+}
+
 void DecoLogController::setDecoLinkPort(int port)
 {
     if (port == m_decoLinkPort || port <= 0 || port > 65535)
@@ -1971,6 +2060,38 @@ void DecoLogController::startN1mm()
     emit udpChanged();
 }
 
+int DecoLogController::importedN1mmPort() const
+{
+    QSettings settings; const auto key=QStringLiteral("n1mm/importedPort");
+    if (!settings.contains(key)) return -1;
+    bool ok=false; const int value=settings.value(key).toInt(&ok);
+    return ok && value>=0 && value<=65535 ? value : -1;
+}
+
+namespace {
+bool removeImportedSettings(QSettings& settings, const QStringList& keys)
+{
+    QVariantMap previous;
+    for (const auto& key : keys)
+        if (settings.contains(key)) previous.insert(key, settings.value(key));
+    if (previous.isEmpty()) return true;
+    for (auto it=previous.cbegin(); it!=previous.cend(); ++it) settings.remove(it.key());
+    settings.sync();
+    if (settings.status()==QSettings::NoError) return true;
+    for (auto it=previous.cbegin(); it!=previous.cend(); ++it) settings.setValue(it.key(),it.value());
+    settings.sync();
+    return false;
+}
+}
+
+QString DecoLogController::clearImportedN1mmPort()
+{
+    QSettings settings;
+    const bool saved=removeImportedSettings(settings,{QStringLiteral("n1mm/importedPort")});
+    emit udpChanged();
+    return saved ? QString() : tr("Could not save network settings; the proposal is kept for review.");
+}
+
 void DecoLogController::setN1mmPort(int port)
 {
     if (port == m_n1mmPort || port < 0 || port > 65535)
@@ -2056,6 +2177,70 @@ QString DecoLogController::buildInfo() const
 }
 
 // ── Impostazioni del collegamento ─────────────────────────────────────────────
+
+QVariantMap DecoLogController::importedUdpSettings() const
+{
+    QSettings settings; QVariantMap result;
+    for (const auto& pair : {qMakePair(QStringLiteral("udp/importedPort"),QStringLiteral("port")),
+                             qMakePair(QStringLiteral("udp/importedMulticastGroup"),QStringLiteral("multicastGroup")),
+                             qMakePair(QStringLiteral("udp/importedForward"),QStringLiteral("forward"))})
+        if (settings.contains(pair.first)) result.insert(pair.second,settings.value(pair.first));
+    return result;
+}
+
+QString DecoLogController::clearImportedUdpSettings(bool onlyMatching)
+{
+    QSettings settings; QStringList keys;
+    for (const auto& pair : {qMakePair(QStringLiteral("udp/importedPort"),QStringLiteral("udp/port")),
+                             qMakePair(QStringLiteral("udp/importedMulticastGroup"),QStringLiteral("udp/multicastGroup")),
+                             qMakePair(QStringLiteral("udp/importedForward"),QStringLiteral("udp/forward"))}) {
+        if (!settings.contains(pair.first)) continue;
+        const QVariant value=settings.value(pair.first);
+        const QVariant current=settings.value(pair.second,pair.second==QLatin1String("udp/port") ? QVariant(2237) : QVariant(QString()));
+        const bool same=pair.second==QLatin1String("udp/port") ? value.toInt()==current.toInt() : value.toString()==current.toString();
+        if (!onlyMatching || same) keys.append(pair.first);
+    }
+    const bool saved=removeImportedSettings(settings,keys);
+    emit udpChanged();
+    return saved ? QString() : tr("Could not save network settings; the proposal is kept for review.");
+}
+
+QString DecoLogController::applyNetworkSettings(int udpPort, const QString& multicastGroup,
+                                                 const QString& udpForward, int n1mmPort, int apiPort)
+{
+    if (udpPort<0 || udpPort>65535 || n1mmPort<0 || n1mmPort>65535 || apiPort<0 || apiPort>65535)
+        return tr("Invalid network port.");
+    const QVariantMap values{{QStringLiteral("udp/port"),udpPort},
+                             {QStringLiteral("udp/multicastGroup"),multicastGroup.trimmed()},
+                             {QStringLiteral("udp/forward"),udpForward.simplified()},
+                             {QStringLiteral("n1mm/port"),n1mmPort},
+                             {QStringLiteral("api/port"),apiPort}};
+    const QMap<QString,QString> pending{{QStringLiteral("udp/importedPort"),QStringLiteral("udp/port")},
+        {QStringLiteral("udp/importedMulticastGroup"),QStringLiteral("udp/multicastGroup")},
+        {QStringLiteral("udp/importedForward"),QStringLiteral("udp/forward")},
+        {QStringLiteral("n1mm/importedPort"),QStringLiteral("n1mm/port")},
+        {QStringLiteral("api/importedPort"),QStringLiteral("api/port")}};
+    QSettings settings; QVariantMap previous; QSet<QString> present; QStringList keys=values.keys();
+    keys.append(pending.keys());
+    for (const auto& key : keys) if (settings.contains(key)) { present.insert(key); previous.insert(key,settings.value(key)); }
+    for (auto it=values.cbegin();it!=values.cend();++it) settings.setValue(it.key(),it.value());
+    for (auto it=pending.cbegin();it!=pending.cend();++it) {
+        if (!settings.contains(it.key())) continue;
+        const auto candidate=settings.value(it.key()), selected=values.value(it.value());
+        const bool same=it.value().endsWith(QLatin1String("/port"))
+            ? candidate.toInt()==selected.toInt() : candidate.toString()==selected.toString();
+        if (same) settings.remove(it.key());
+    }
+    settings.sync();
+    if (settings.status()!=QSettings::NoError) {
+        for (const auto& key : keys) { if (present.contains(key)) settings.setValue(key,previous.value(key)); else settings.remove(key); }
+        settings.sync(); emit udpChanged();
+        return tr("Could not save network settings; the proposal is kept for review.");
+    }
+    setUdpPort(udpPort); setMulticastGroup(multicastGroup.trimmed()); setUdpForward(udpForward);
+    setN1mmPort(n1mmPort); setApiPort(apiPort); emit udpChanged();
+    return {};
+}
 
 void DecoLogController::setUdpPort(int port)
 {
@@ -2630,7 +2815,10 @@ bool DecoLogController::applyEntity(AdifRecord& record) const
 
 QString DecoLogController::clublogCtyPath() const
 {
-    return QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation) + QStringLiteral("/clublog-cty.xml");
+    const QString testRoot=qEnvironmentVariable("DECODXLOG_DATA_ROOT");
+    const QString directory=testRoot.isEmpty() ? QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation)
+                                               : QDir(testRoot).filePath(QStringLiteral("Decodium-local/DecoDXLog"));
+    return QDir(directory).filePath(QStringLiteral("clublog-cty.xml"));
 }
 
 AwardCalculator DecoLogController::awardCalculator(const QHash<int, QString>& names) const
@@ -3186,7 +3374,8 @@ QVariantMap DecoLogController::clublogCty() const
         {QStringLiteral("status"), m_ctyXmlStatus},
         {QStringLiteral("busy"), m_ctyXmlBusy},
         {QStringLiteral("hasKey"), (m_qsl && !m_qsl->clubLogApiKey().isEmpty())
-                                  || (m_credentials && m_credentials->hasSecret(QStringLiteral("clublog")))},
+                                  || (m_credentials && (m_credentials->hasSecret(QStringLiteral("clublog"))
+                                      || m_credentials->hasSecret(QStringLiteral("clublog-legacy-apikey"))))},
         {QStringLiteral("age"), file.exists() ? int(file.lastModified().daysTo(QDateTime::currentDateTime())) : -1},
     };
 }
@@ -3197,17 +3386,18 @@ void DecoLogController::updateClubLogCty()
         return;
     const QString key = m_qsl ? m_qsl->clubLogApiKey() : QString();
     const bool hasCredential = m_credentials && m_credentials->hasSecret(QStringLiteral("clublog"));
-    if (key.isEmpty() && !hasCredential) {
+    const bool hasSecureLegacy = m_credentials && m_credentials->hasSecret(QStringLiteral("clublog-legacy-apikey"));
+    if (key.isEmpty() && !hasCredential && !hasSecureLegacy) {
         m_ctyXmlStatus = tr("A Club Log personal token or legacy API key is needed (Setup → QSL services)");
         emit ctyChanged();
         return;
     }
     m_ctyXmlBusy = true;
     const quint64 generation = ++m_ctyDownloadGeneration;
-    m_ctyXmlStatus = hasCredential ? tr("Reading the Club Log credential from the system keystore…")
+    m_ctyXmlStatus = (hasCredential || (key.isEmpty() && hasSecureLegacy)) ? tr("Reading the Club Log credential from the system keystore…")
                                    : tr("Downloading cty.xml from Club Log…");
     emit ctyChanged();
-    const auto download = [this, key, generation](const QString& credential) {
+    const auto download = [this, generation](const QString& credential, const QString& key) {
     if (generation != m_ctyDownloadGeneration || !m_ctyXmlBusy) return;
     m_ctyXmlStatus = tr("Downloading cty.xml from Club Log…");
     emit ctyChanged();
@@ -3280,7 +3470,25 @@ void DecoLogController::updateClubLogCty()
         emit ctyChanged();
     });
     };
-    if (hasCredential) {
+    const auto resolveKey = [this, download, key, hasSecureLegacy, generation](const QString& credential) {
+        if (generation != m_ctyDownloadGeneration || !m_ctyXmlBusy) return;
+        const QString currentKey=m_qsl && !m_qsl->clubLogApiKey().isEmpty() ? m_qsl->clubLogApiKey() : key;
+        const bool needsKey=clubLogCtyNeedsStoredLegacyKey(credential,currentKey,hasSecureLegacy);
+        m_ctyCredentialPending=needsKey;
+        resolveClubLogCtyKey(credential,currentKey,hasSecureLegacy,
+          [this](ClubLogCtyKeyCallback done) { m_credentials->readSecret(QStringLiteral("clublog-legacy-apikey"),std::move(done)); },
+          [this,download,credential,generation,needsKey](const QString& legacy,const QString& error) {
+            if (generation != m_ctyDownloadGeneration || !m_ctyXmlBusy) return;
+            m_ctyCredentialPending=false;
+            if (needsKey && m_qsl && !legacy.isEmpty()) m_qsl->adoptSecureLegacyClubLogApiKey(legacy);
+            const QString selected=needsKey && m_qsl ? m_qsl->clubLogApiKey() : legacy;
+            if (needsKey && selected.isEmpty()) {
+                m_ctyXmlBusy=false; m_ctyXmlStatus=tr("Club Log credential unavailable: %1").arg(error); emit ctyChanged(); return;
+            }
+            download(credential,selected);
+          });
+    };
+    if (hasCredential || hasSecureLegacy) {
         m_ctyCredentialPending = true;
         QTimer::singleShot(15000, this, [this, generation] {
             if (generation != m_ctyDownloadGeneration || !m_ctyXmlBusy || !m_ctyCredentialPending) return;
@@ -3290,19 +3498,21 @@ void DecoLogController::updateClubLogCty()
             m_ctyXmlStatus = tr("Club Log: the system keystore did not respond. Check for a permission request and try again.");
             emit ctyChanged();
         });
-        m_credentials->readSecret(QStringLiteral("clublog"), [this, download, key, generation](const QString& secret, const QString& error) {
+    }
+    if (hasCredential) {
+        m_credentials->readSecret(QStringLiteral("clublog"), [this, resolveKey, key, hasSecureLegacy, generation](const QString& secret, const QString& error) {
             if (generation != m_ctyDownloadGeneration || !m_ctyXmlBusy) return;
-            m_ctyCredentialPending = false;
-            if (secret.isEmpty() && key.isEmpty()) {
+            if (secret.isEmpty() && key.isEmpty() && !hasSecureLegacy) {
+                m_ctyCredentialPending = false;
                 m_ctyXmlBusy = false;
                 m_ctyXmlStatus = tr("Club Log credential unavailable: %1").arg(error);
                 emit ctyChanged();
                 return;
             }
-            download(secret);
+            resolveKey(secret);
         });
     } else {
-        download({});
+        resolveKey({});
     }
 }
 
@@ -4079,8 +4289,15 @@ QVariantList DecoLogController::awardItems(const QString& awardId, const QString
 {
     QVariantList out;
     const QString needle = search.trimmed().toUpper();
-    auto matches = [&needle](const QString& key, const QString& name) {
-        return needle.isEmpty() || key.toUpper().contains(needle) || name.toUpper().contains(needle);
+    const bool entityAward = awardId == QLatin1String("dxcc") || awardId == QLatin1String("dxcc_sat")
+        || awardId == QLatin1String("ft2") || awardId == QLatin1String("waac");
+    QHash<QString, QString> prefixes;
+    if (entityAward)
+        for (const DxccEntity& entity : m_countries.entities())
+            prefixes.insert(QString::number(entity.dxcc), entity.prefix);
+    auto matches = [&needle, &prefixes](const QString& key, const QString& name) {
+        return needle.isEmpty() || key.toUpper().contains(needle) || name.toUpper().contains(needle)
+            || prefixes.value(key).toUpper().contains(needle);
     };
 
     if (view == QLatin1String("missing")) {
@@ -4097,7 +4314,9 @@ QVariantList DecoLogController::awardItems(const QString& awardId, const QString
                 return;
             out << QVariantMap{
                 {QStringLiteral("key"), key}, {QStringLiteral("name"), name},
+                {QStringLiteral("prefix"), prefixes.value(key)},
                 {QStringLiteral("bandsWorked"), QStringList()}, {QStringLiteral("bandsConfirmed"), QStringList()},
+                {QStringLiteral("bandCalls"), QVariantMap()},
                 {QStringLiteral("qsoCount"), 0}, {QStringLiteral("first"), QString()}, {QStringLiteral("last"), QString()},
                 {QStringLiteral("firstQsoId"), 0}, {QStringLiteral("firstCall"), QString()},
                 {QStringLiteral("confirmed"), false}, {QStringLiteral("missing"), true},
@@ -4105,7 +4324,7 @@ QVariantList DecoLogController::awardItems(const QString& awardId, const QString
         };
         if (awardId == QLatin1String("dxcc") || awardId == QLatin1String("dxcc_sat") || awardId == QLatin1String("ft2")) {
             for (const DxccEntity& e : m_countries.entities())
-                missing(QString::number(e.dxcc), QStringLiteral("%1 · %2 · %3").arg(e.name, e.prefix, e.continent));
+                missing(QString::number(e.dxcc), e.name);
         } else if (awardId == QLatin1String("waz")) {
             for (int zone = 1; zone <= 40; ++zone)
                 missing(QString::number(zone), QString());
@@ -4124,14 +4343,17 @@ QVariantList DecoLogController::awardItems(const QString& awardId, const QString
         for (const AwardItem& i : r.items) {
             if (onlyUnconfirmed && i.confirmed())
                 continue;
-            if (!needle.isEmpty() && !i.key.toUpper().contains(needle) && !i.name.toUpper().contains(needle)
-                && !i.firstCall.contains(needle))
+            if (!matches(i.key, i.name) && !i.firstCall.toUpper().contains(needle))
                 continue;
+            QVariantMap bandCalls;
+            for (auto it = i.bandCalls.cbegin(); it != i.bandCalls.cend(); ++it) bandCalls.insert(it.key(), it.value());
             out << QVariantMap{
                 {QStringLiteral("key"), i.key},
                 {QStringLiteral("name"), i.name},
+                {QStringLiteral("prefix"), prefixes.value(i.key)},
                 {QStringLiteral("bandsWorked"), QStringList(i.bandsWorked.cbegin(), i.bandsWorked.cend())},
                 {QStringLiteral("bandsConfirmed"), QStringList(i.bandsConfirmed.cbegin(), i.bandsConfirmed.cend())},
+                {QStringLiteral("bandCalls"), bandCalls},
                 {QStringLiteral("qsoCount"), i.qsoCount},
                 {QStringLiteral("first"), i.first.isValid() ? i.first.toString(dates::format()) : QString()},
                 {QStringLiteral("last"), i.last.isValid() ? i.last.toString(dates::format()) : QString()},
@@ -4653,6 +4875,22 @@ void DecoLogController::finalizeIncomingQso(const AdifRecord& input, const AdifR
 // Per chi scrive un programma accanto a DecoDXLog: sapere se un nominativo e'
 // gia' stato lavorato, leggere gli ultimi QSO, registrarne uno. Tutto JSON, e
 // la chiave in ogni richiesta (X-DecoDXLog-Token o Authorization: Bearer).
+
+int DecoLogController::importedApiPort() const
+{
+    QSettings settings; const auto key=QStringLiteral("api/importedPort");
+    if (!settings.contains(key)) return -1;
+    bool ok=false; const int value=settings.value(key).toInt(&ok);
+    return ok && value>=0 && value<=65535 ? value : -1;
+}
+
+QString DecoLogController::clearImportedApiPort()
+{
+    QSettings settings;
+    const bool saved=removeImportedSettings(settings,{QStringLiteral("api/importedPort")});
+    emit udpChanged();
+    return saved ? QString() : tr("Could not save network settings; the proposal is kept for review.");
+}
 
 void DecoLogController::setApiPort(int port)
 {
@@ -7969,6 +8207,212 @@ QString newStationBackupPath(const QString& backupDir)
 
 } // namespace
 
+void DecoLogController::persistLogbookSavedFilters(const QVariantMap& filters)
+{
+    QSettings().setValue(QStringLiteral("layout/savedFilters"), filters);
+    emit logbookPreferenceChanged(QStringLiteral("savedFilters"), filters);
+}
+
+void DecoLogController::publishLogbookPreference(const QString& key, const QVariant& value)
+{
+    static const QSet<QString> keys{QStringLiteral("hiddenColumns"), QStringLiteral("columnLayout"),
+        QStringLiteral("journeyColumnMigrated"), QStringLiteral("columnWidths"), QStringLiteral("qslTint"),
+        QStringLiteral("sortKey"), QStringLiteral("sortAscending")};
+    if (keys.contains(key)) emit logbookPreferenceChanged(key, value);
+}
+
+void DecoLogController::publishSharedPanelPreference(const QString& scope, const QString& key, const QVariant& value)
+{
+    static const QHash<QString,QSet<QString>> keys{
+        {QStringLiteral("clusterColumns"), {QStringLiteral("clusterColumns"), QStringLiteral("clusterColumnsContest"),
+            QStringLiteral("clusterWidths"), QStringLiteral("clusterWidthsContest")}},
+        {QStringLiteral("bandmap"), {QStringLiteral("band"), QStringLiteral("zoom"), QStringLiteral("useFilter"), QStringLiteral("follow")}},
+        {QStringLiteral("decodiumpanel"), {QStringLiteral("splitRows"), QStringLiteral("splitColumns"), QStringLiteral("newestOnTop")}},
+        {QStringLiteral("cwpanel"), {QStringLiteral("skimmerDetail")}}
+    };
+    if (keys.value(scope).contains(key))
+        emit sharedPanelPreferenceChanged(scope, key, value);
+}
+
+QString DecoLogController::exportSettingsFile(const QUrl& file)
+{
+    if (!file.isLocalFile()) return tr("Choose a local settings file.");
+    if (!m_db.isOpen()) return tr("Open a log before exporting settings.");
+    if (reportDestinationIsProtected(file.toLocalFile(), m_db.path()))
+        return tr("Choose a file other than the log database");
+    QSettings settings;
+    if (core::settingstransfer::protectedKnownLogDestination(settings,file.toLocalFile()))
+        return tr("Choose a file other than the log database");
+    const QFileInfo target(file.toLocalFile()), configuration(settings.fileName());
+    if (!settings.fileName().isEmpty()) {
+        const auto targetIdentity=core::fileidentity::read(target.absoluteFilePath());
+        const auto configurationIdentity=core::fileidentity::read(configuration.absoluteFilePath());
+        if (target.absoluteFilePath()==configuration.absoluteFilePath()
+            || (!target.canonicalFilePath().isEmpty() && target.canonicalFilePath()==configuration.canonicalFilePath())
+            || (!targetIdentity.isEmpty() && targetIdentity==configurationIdentity))
+            return tr("Choose a file other than the active application settings.");
+    }
+    const auto active = m_db.stationProfile(settings.value(QStringLiteral("station/activeProfile")).toLongLong());
+    auto data = core::settingstransfer::exportSettings(settings, m_db.stationProfiles(false),
+                                                        active && !active->deleted ? active->uuid : QString());
+    QString error;
+    const QString testRoot = qEnvironmentVariable("DECODXLOG_DATA_ROOT");
+    const QString localRoot = testRoot.isEmpty()
+        ? QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation)
+        : QDir(testRoot).filePath(QStringLiteral("Decodium-local/DecoDXLog"));
+    if (!core::settingstransfer::attachReportSettings(&data, m_db, &error)
+        || !core::settingstransfer::attachResources(&data, countriesDataDirectory(), &error, localRoot))
+        return tr("Could not export settings resources: %1").arg(error);
+    if (!core::settingstransfer::writeSettingsFile(file.toLocalFile(), data, &error))
+        return tr("Could not export settings: %1").arg(error);
+    return {};
+}
+
+QVariantMap DecoLogController::previewSettingsFile(const QUrl& file) const
+{
+    if (!file.isLocalFile()) return {{QStringLiteral("error"), tr("Choose a local settings file.")}};
+    QByteArray data;
+    QString error, active;
+    QVariantMap portable, device, resources;
+    QList<core::StationProfile> profiles;
+    if (!core::settingstransfer::readSettingsFile(file.toLocalFile(), &data, &error)
+        || !core::settingstransfer::readSettings(data, &portable, &error)
+        || !core::settingstransfer::readDeviceSettings(data, &device, &error)
+        || !core::settingstransfer::readProfiles(data, &profiles, &active, &error)
+        || !core::settingstransfer::readResources(data, &resources, &error)
+        || !core::settingstransfer::validateTransferMetadata(data, &error))
+        return {{QStringLiteral("error"), error}};
+    QSet<QString> existing;
+    if (m_db.isOpen())
+        for (const auto& profile : m_db.stationProfiles(true)) existing.insert(profile.uuid);
+    int newProfiles = 0;
+    for (const auto& profile : profiles)
+        if (!existing.contains(profile.uuid)) ++newProfiles;
+    const auto root = QJsonDocument::fromJson(data).object();
+    QVariantMap claimPreview;
+    if (!root.value(QStringLiteral("awardClaims")).toArray().isEmpty()
+        && !core::settingstransfer::previewAwardClaims(data,m_db,&claimPreview,&error))
+        return {{QStringLiteral("error"),error}};
+    return {{QStringLiteral("error"), QString()},
+            {QStringLiteral("portableCount"), portable.size()},
+            {QStringLiteral("deviceCount"), device.size()},
+            {QStringLiteral("profileCount"), profiles.size()},
+            {QStringLiteral("resourceCount"), resources.size()},
+            {QStringLiteral("savedReportCount"), root.value(QStringLiteral("savedReports")).toArray().size()},
+            {QStringLiteral("contestGoalCount"), root.value(QStringLiteral("contestGoals")).toArray().size()},
+            {QStringLiteral("campaignCount"), root.value(QStringLiteral("dxCampaigns")).toArray().size()},
+            {QStringLiteral("qslCostCount"), root.value(QStringLiteral("qslRouteCosts")).toArray().size()},
+            {QStringLiteral("qslSelectionCount"), root.value(QStringLiteral("qslSelections")).toArray().size()},
+            {QStringLiteral("awardClaimCount"), root.value(QStringLiteral("awardClaims")).toArray().size()},
+            {QStringLiteral("awardClaimsReady"),claimPreview.value(QStringLiteral("ready")).toStringList().size()},
+            {QStringLiteral("awardClaimsExisting"),claimPreview.value(QStringLiteral("existing")).toStringList().size()},
+            {QStringLiteral("awardClaimsMissing"),claimPreview.value(QStringLiteral("missing")).toStringList().size()},
+            {QStringLiteral("awardClaimsMissingDetails"),claimPreview.value(QStringLiteral("missingDetails")).toStringList()},
+            {QStringLiteral("awardClaimSuggestions"),claimPreview.value(QStringLiteral("suggestions")).toStringList()},
+            {QStringLiteral("awardClaimChoices"),claimPreview.value(QStringLiteral("choices")).toList()},
+            {QStringLiteral("hasActivityReport"), root.value(QStringLiteral("activityReport")).isObject()},
+            {QStringLiteral("omittedUnknownCount"), root.value(QStringLiteral("omittedUnknownCount")).toInt()},
+            {QStringLiteral("omittedSensitiveCount"), root.value(QStringLiteral("omittedSensitiveCount")).toInt()},
+            {QStringLiteral("newProfileCount"), newProfiles},
+            {QStringLiteral("portableKeys"), portable.keys()},
+            {QStringLiteral("deviceKeys"), device.keys()},
+            {QStringLiteral("fingerprint"), QString::fromLatin1(QCryptographicHash::hash(data, QCryptographicHash::Sha256).toHex())},
+            {QStringLiteral("activeStationUuid"), active}};
+}
+
+QString DecoLogController::stageSettingsFile(const QUrl& file, const QString& fingerprint, bool includeDevice, const QVariantMap& approvedQsoMatches)
+{
+    if (!file.isLocalFile() || !m_db.isOpen() || m_db.path().isEmpty() || m_db.path() == QLatin1String(":memory:"))
+        return tr("Open a saved log and choose a local settings file.");
+    QByteArray data;
+    QString error;
+    if (!core::settingstransfer::readSettingsFile(file.toLocalFile(), &data, &error))
+        return tr("Could not read settings: %1").arg(error);
+    const auto actual = QString::fromLatin1(QCryptographicHash::hash(data, QCryptographicHash::Sha256).toHex());
+    if (fingerprint.isEmpty() || actual != fingerprint)
+        return tr("The file changed after the preview. Please review it again.");
+    if (!approvedQsoMatches.isEmpty()) {
+        QVariantMap preview;
+        if (!core::settingstransfer::previewAwardClaims(data,m_db,&preview,&error))
+            return tr("Could not review QSO matches: %1").arg(error);
+        QHash<QString,QSet<QString>> available;
+        for (const auto& value : preview.value(QStringLiteral("choices")).toList()) {
+            const auto row=value.toMap();
+            auto& ids=available[row.value(QStringLiteral("sourceUuid")).toString()];
+            for (const auto& candidate : row.value(QStringLiteral("candidates")).toList())
+                ids.insert(candidate.toMap().value(QStringLiteral("uuid")).toString());
+        }
+        for (auto it=approvedQsoMatches.cbegin();it!=approvedQsoMatches.cend();++it)
+            if (!available.value(it.key()).contains(it.value().toString()))
+                return tr("A QSO match changed. Please review the settings file again.");
+    }
+    QSettings settings;
+    if (!core::settingstransfer::stageImport(settings, data, m_db.path(), includeDevice, &error, approvedQsoMatches))
+        return tr("Could not prepare settings import: %1").arg(error);
+    return {};
+}
+
+QVariantMap DecoLogController::pendingSettingsImport() const
+{
+    QSettings settings;
+    return {{QStringLiteral("pending"), settings.contains(QStringLiteral("settingsTransfer/pending"))},
+            {QStringLiteral("logPath"), settings.value(QStringLiteral("settingsTransfer/logPath")).toString()},
+            {QStringLiteral("includeDevice"), settings.value(QStringLiteral("settingsTransfer/device")).toBool()},
+            {QStringLiteral("error"), m_settingsImportError}};
+}
+
+QString DecoLogController::cancelSettingsImport()
+{
+    QSettings settings; QString error;
+    if (!core::settingstransfer::cancelStagedImport(settings, &error))
+        return tr("Could not cancel settings import: %1").arg(error);
+    const bool resumeCountryUpdate=m_countryUpdateDeferred;
+    m_settingsImportError.clear();
+    m_countryImportConflict=false;
+    m_countryUpdateDeferred=false;
+    if (resumeCountryUpdate)
+        QTimer::singleShot(0,this,[this] { if (!m_countryImportConflict) updateCountriesDat(); });
+    return {};
+}
+
+void DecoLogController::reportSettingsImport(const QString& error, const QStringList& kept)
+{
+    m_settingsImportError=error;
+    const QString conflict=QStringLiteral("Operating location conflicts with the destination: ");
+    const QString incoming=QStringLiteral("Imported station profiles disagree about operating location: ");
+    const QString countryConflict=QStringLiteral("CTY.DAT is incompatible with the destination CTY.CSV;");
+    m_countryImportConflict=error.startsWith(countryConflict);
+    if (error.startsWith(conflict))
+        m_settingsImportError=tr("Operating location %1 has a different grid or DXCC in this log. Review the station profiles, then restart to retry.").arg(error.mid(conflict.size()));
+    else if (error.startsWith(incoming))
+        m_settingsImportError=tr("Imported station profiles disagree about the grid or DXCC for operating location %1. Correct the source profiles and export again.").arg(error.mid(incoming.size()));
+    else if (error.startsWith(countryConflict))
+        m_settingsImportError=tr("CTY.DAT and CTY.CSV would not work together on this computer. Update the country files so they match, then restart to retry, or cancel the import.");
+    const QString message=!error.isEmpty()
+        ? tr("Settings import is pending: %1. Some items may already have been imported. Fix the problem and restart to retry, or cancel the pending import in Settings.").arg(m_settingsImportError)
+        : !kept.isEmpty() ? tr("Settings import finished with items kept or not imported. Check the details below, device connections and service credentials.")
+        : tr("Settings import completed. Check device connections and service credentials.");
+    addActivity(QStringLiteral("SETTINGS"),message,
+        !error.isEmpty() ? QStringLiteral("error") : !kept.isEmpty() ? QStringLiteral("warning") : QStringLiteral("success"));
+}
+
+void DecoLogController::reportSettingsResourcesKept(const QStringList& paths)
+{
+    QStringList other, missing, existing;
+    for (const auto& path : paths) {
+        if (path.startsWith(QLatin1String("award-claim-unmatched/"))) missing.append(path.mid(22));
+        else if (path.startsWith(QLatin1String("award-claim-existing/"))) existing.append(path.mid(21));
+        else other.append(path);
+    }
+    if (!other.isEmpty())
+        addActivity(QStringLiteral("SETTINGS"), tr("Existing items kept: %1").arg(other.join(QStringLiteral(", "))),
+                    QStringLiteral("warning"));
+    if (!existing.isEmpty())
+        addActivity(QStringLiteral("SETTINGS"), tr("Existing award claims kept: %1").arg(existing.join(QStringLiteral(", "))),QStringLiteral("warning"));
+    if (!missing.isEmpty())
+        addActivity(QStringLiteral("SETTINGS"), tr("Award claims not imported: referenced QSOs were not found or were deleted: %1").arg(missing.join(QStringLiteral(", "))),QStringLiteral("warning"));
+}
+
 void DecoLogController::backupNow()
 {
     if (m_backupRunning)
@@ -8775,6 +9219,19 @@ void DecoLogController::clearQslImport()
     m_qslImport.clear();
     m_db.setSetting(QStringLiteral("qsl.import_summary"), QString());
     emit qslImportChanged();
+}
+
+QString DecoLogController::exportLotwReport(const QUrl& file) const
+{
+    if (!file.isLocalFile()) return tr("Choose a local file.");
+    if (reportDestinationIsProtected(file.toLocalFile(),m_db.path())) return tr("Choose a file other than the log database");
+    const QString report=core::lotwreporttext::format(m_qslImport);
+    if (report.isEmpty()) return tr("No LoTW download report is available.");
+    QSaveFile out(file.toLocalFile());
+    const QByteArray bytes=report.toUtf8();
+    if (!out.open(QIODevice::WriteOnly) || out.write(bytes)!=bytes.size() || !out.commit())
+        return tr("Could not save LoTW report: %1").arg(out.errorString());
+    return {};
 }
 
 QString DecoLogController::requestEqslCard(const QVariantMap& row)
@@ -11042,11 +11499,12 @@ void DecoLogController::requestBandModeQsos(const QString& token, const QString&
     });
 }
 
-void DecoLogController::requestAwardEntityQsos(const QString& token, const QString& award, const QString& key)
+void DecoLogController::requestAwardEntityQsos(const QString& token, const QString& award, const QString& key, const QString& band)
 {
     const QString path = m_db.path(), identity = m_db.identity();
     const quint64 generation = m_db.openGeneration(), version = m_logVersion, statsGeneration = m_statsGeneration;
-    const AwardFilter filter = m_awardFilter;
+    AwardFilter filter = m_awardFilter;
+    if (!band.isEmpty()) filter.band = band;
     QHash<int, QString> names;
     for (const auto& entity : m_countries.entities()) names.insert(entity.dxcc, entity.name);
     const AwardCalculator calc = awardCalculator(names);

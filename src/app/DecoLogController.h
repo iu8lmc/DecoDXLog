@@ -48,6 +48,7 @@
 #include "core/DecoLinkServer.h"
 #include "core/DecoPortLog.h"
 #include "core/CredentialStore.h"
+#include "core/CredentialTransferJob.h"
 #include "core/LogBackup.h"
 #include "core/LogDatabase.h"
 #include "core/Lotw.h"
@@ -88,6 +89,7 @@ class DecoLogController : public QObject {
     Q_PROPERTY(QObject* qsoModel READ qsoModel CONSTANT)
     Q_PROPERTY(QObject* stationProfiles READ stationProfiles CONSTANT)
     Q_PROPERTY(QObject* credentials READ credentials CONSTANT)
+    Q_PROPERTY(QObject* credentialTransfer READ credentialTransfer CONSTANT)
     Q_PROPERTY(QObject* cluster READ cluster CONSTANT)
     Q_PROPERTY(QObject* qsl READ qsl CONSTANT)
     Q_PROPERTY(QObject* cards READ cards CONSTANT)
@@ -126,6 +128,7 @@ class DecoLogController : public QObject {
 
     // ── Collegamento con Decodium ──────────────────────────────────────────
     Q_PROPERTY(int udpPort READ udpPort WRITE setUdpPort NOTIFY udpChanged)
+    Q_PROPERTY(QVariantMap importedUdpSettings READ importedUdpSettings NOTIFY udpChanged)
     Q_PROPERTY(QString multicastGroup READ multicastGroup WRITE setMulticastGroup NOTIFY udpChanged)
     // Ripetitore UDP: a chi inoltrare i pacchetti di Decodium ("host:porta, ...").
     Q_PROPERTY(QString udpForward READ udpForward WRITE setUdpForward NOTIFY udpChanged)
@@ -133,10 +136,13 @@ class DecoLogController : public QObject {
     Q_PROPERTY(bool udpResendBusy READ udpResendBusy NOTIFY udpChanged)
     // I QSO di N1MM Logger+ (XML su UDP, di solito la 12060). 0 = spento.
     Q_PROPERTY(int n1mmPort READ n1mmPort WRITE setN1mmPort NOTIFY udpChanged)
+    Q_PROPERTY(int importedN1mmPort READ importedN1mmPort NOTIFY udpChanged)
     Q_PROPERTY(bool n1mmListening READ n1mmListening NOTIFY udpChanged)
     Q_PROPERTY(QString n1mmError READ n1mmError NOTIFY udpChanged)
     // L'interfaccia HTTP locale per altri programmi (solo 127.0.0.1, con chiave).
     Q_PROPERTY(int apiPort READ apiPort WRITE setApiPort NOTIFY udpChanged)
+    Q_PROPERTY(int importedApiPort READ importedApiPort NOTIFY udpChanged)
+    Q_PROPERTY(QVariantMap importedInterAppLinks READ importedInterAppLinks NOTIFY udpChanged)
     Q_PROPERTY(QString apiToken READ apiToken NOTIFY udpChanged)
     Q_PROPERTY(QString apiReadOnlyToken READ apiReadOnlyToken NOTIFY udpChanged)
     Q_PROPERTY(QVariantList apiExtensionCredentials READ apiExtensionCredentials NOTIFY udpChanged)
@@ -359,6 +365,7 @@ public:
     QObject* predictPassPlanner() const { return m_predictPassPlanner; }
     QObject* predictPassSchedule() const { return m_predictPassSchedule; }
     QObject* credentials() const { return m_credentials; }
+    QObject* credentialTransfer() const { return m_credentialTransfer; }
     QObject* cluster() const { return m_cluster; }
     QObject* qsl() const { return m_qsl; }
     QObject* cards() const { return m_cards; }
@@ -393,6 +400,10 @@ public:
     void startCloud(bool automatic);
 
     int udpPort() const { return m_udpPort; }
+    QVariantMap importedUdpSettings() const;
+    Q_INVOKABLE QString clearImportedUdpSettings(bool onlyMatching);
+    Q_INVOKABLE QString applyNetworkSettings(int udpPort, const QString& multicastGroup,
+                                              const QString& udpForward, int n1mmPort, int apiPort);
     void setUdpPort(int port);
     QString multicastGroup() const { return m_multicast; }
     QString udpForward() const { return m_udpForward; }
@@ -400,10 +411,17 @@ public:
     QString udpForwardError() const { return m_udpForwardError; }
     bool udpResendBusy() const { return m_udpResendActive; }
     int n1mmPort() const { return m_n1mmPort; }
+    int importedN1mmPort() const;
+    Q_INVOKABLE QString clearImportedN1mmPort();
     void setN1mmPort(int port);
     bool n1mmListening() const { return m_n1mm.isListening(); }
     QString n1mmError() const { return m_n1mm.lastError(); }
     int apiPort() const { return m_apiPort; }
+    int importedApiPort() const;
+    Q_INVOKABLE QString clearImportedApiPort();
+    QVariantMap importedInterAppLinks() const;
+    Q_INVOKABLE QString applyImportedInterAppLink(const QString& service);
+    Q_INVOKABLE QString discardImportedInterAppLink(const QString& service);
     void setApiPort(int port);
     QString apiToken() const { return m_apiToken; }
     QString apiReadOnlyToken() const { return m_apiReadOnlyToken; }
@@ -740,6 +758,7 @@ public:
         m_confirmDownloader.cancel();
     }
     QVariantMap qslImport() const { return m_qslImport; }
+    Q_INVOKABLE QString exportLotwReport(const QUrl& file) const;
     Q_INVOKABLE void clearQslImport();
     // Chiede la cartolina eQSL di una riga del riepilogo (una alla volta, e
     // non piu' di sei al minuto, come vuole eQSL). Torna la chiave con cui
@@ -913,6 +932,16 @@ public:
     // Dove portare la radio quando si sceglie banda e modo (MHz), 0 se non si sa.
     Q_INVOKABLE double bandFrequency(const QString& band, const QString& mode) const;
     Q_INVOKABLE void backupNow();
+    Q_INVOKABLE void persistLogbookSavedFilters(const QVariantMap& filters);
+    Q_INVOKABLE void publishLogbookPreference(const QString& key, const QVariant& value);
+    Q_INVOKABLE void publishSharedPanelPreference(const QString& scope, const QString& key, const QVariant& value);
+    Q_INVOKABLE QString exportSettingsFile(const QUrl& file);
+    Q_INVOKABLE QVariantMap previewSettingsFile(const QUrl& file) const;
+    Q_INVOKABLE QString stageSettingsFile(const QUrl& file, const QString& fingerprint, bool includeDevice, const QVariantMap& approvedQsoMatches);
+    Q_INVOKABLE QVariantMap pendingSettingsImport() const;
+    Q_INVOKABLE QString cancelSettingsImport();
+    void reportSettingsImport(const QString& error, const QStringList& kept = {});
+    void reportSettingsResourcesKept(const QStringList& paths);
     // Il ripristino. Le copie della cartella dei backup, dalla piu' recente:
     // {path, name, when, size, safety}.
     Q_INVOKABLE QVariantList backupFiles() const;
@@ -951,13 +980,15 @@ public:
     Q_INVOKABLE void recordUiLatency(const QString& scenario, qint64 elapsedMs);
     Q_INVOKABLE void requestBandModeQsos(const QString& token, const QString& call, int dxcc,
                                          const QString& band, const QString& group);
-    Q_INVOKABLE void requestAwardEntityQsos(const QString& token, const QString& award, const QString& key);
+    Q_INVOKABLE void requestAwardEntityQsos(const QString& token, const QString& award, const QString& key, const QString& band);
     // Per le prove: un evento del mouse vero ("press", "move", "release") nel
     // punto x, y della finestra, come se l'avesse fatto l'operatore. Serve a
     // provare che un clic arrivi davvero al pulsante giusto.
     Q_INVOKABLE void testPointer(QObject* window, const QString& kind, qreal x, qreal y);
 
 signals:
+    void logbookPreferenceChanged(const QString& key, const QVariant& value);
+    void sharedPanelPreferenceChanged(const QString& scope, const QString& key, const QVariant& value);
     void udpChanged();
     void clientChanged();
     void logChanged();
@@ -1151,6 +1182,7 @@ private:
     core::Countries   m_countriesCsv;
     bool m_countriesDatUpdating{false};
     core::CredentialStore* m_credentials{nullptr};
+    core::CredentialTransferJob* m_credentialTransfer{nullptr};
     core::CallbookClient m_callbook;
     core::EqslMemberList m_eqslMembers;
     int m_eqslMemberRevision{0};
@@ -1497,6 +1529,9 @@ private:
     QString      m_lookupSpotBand; // Retained for asynchronous callbook updates.
     QVariantMap  m_callInfo;
 
+    QString m_settingsImportError;
+    bool m_countryImportConflict{false};
+    bool m_countryUpdateDeferred{false};
     bool    m_backupEnabled{true};
     QString m_backupDir;
     QString m_backupTime{QStringLiteral("02:00")};

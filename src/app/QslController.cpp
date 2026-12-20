@@ -132,6 +132,13 @@ QslController::QslController(Context context, QObject* parent)
         m_tqslPath = qsl::findTqsl();
     m_tqslLocation = s.value(QStringLiteral("qsl/tqslLocation")).toString();
     m_clubLogApiKey = s.value(QStringLiteral("qsl/clubLogApiKey")).toString();
+    if (m_clubLogApiKey.isEmpty() && m_ctx.credentials
+        && m_ctx.credentials->hasSecret(QStringLiteral("clublog-legacy-apikey"))) {
+        QPointer<QslController> self(this);
+        m_ctx.credentials->readSecret(QStringLiteral("clublog-legacy-apikey"),[self](const QString& key,const QString& error) {
+            if (self && error.isEmpty()) self->adoptSecureLegacyClubLogApiKey(key);
+        });
+    }
     if (m_clubLogApiKey.trimmed().startsWith(QStringLiteral("cl_"))) {
         // Older configurations may contain a personal token in the legacy
         // key field. Remove the plaintext first and migrate only if doing so
@@ -820,11 +827,51 @@ void QslController::setClubLogApiKey(const QString& key)
         emit changed();
         return;
     }
-    if (key.trimmed() == m_clubLogApiKey)
+    const auto clean=key.trimmed();
+    if (m_legacyClubLogKeyChangePending) {
+        note(tr("Club Log: wait for the keychain operation to finish"),QStringLiteral("warning")); emit changed(); return;
+    }
+    const auto service=QStringLiteral("clublog-legacy-apikey");
+    const bool recovery=m_ctx.credentials && m_ctx.credentials->hasStoredOrPending(service) && !m_ctx.credentials->hasSecret(service);
+    if (clean == m_clubLogApiKey && !recovery)
         return;
-    m_clubLogApiKey = key.trimmed();
+    if (m_ctx.credentials && m_ctx.credentials->hasStoredOrPending(service)
+        && QSettings().value(QStringLiteral("qsl/clubLogApiKey")).toString().isEmpty()) {
+        m_legacyClubLogKeyChangePending=true;
+        QPointer<QslController> self(this);
+        if (clean.isEmpty()) {
+            auto connection=std::make_shared<QMetaObject::Connection>();
+            *connection=connect(m_ctx.credentials,&CredentialStore::finished,this,[self,service,connection](const QString& name,bool ok,const QString& message) {
+                if (!self || name!=service) return;
+                QObject::disconnect(*connection); self->m_legacyClubLogKeyChangePending=false;
+                if (ok) self->m_clubLogApiKey.clear();
+                else self->note(self->tr("Club Log: could not remove the legacy API key (%1)").arg(message),QStringLiteral("warning"));
+                emit self->changed();
+            });
+            m_ctx.credentials->remove(service);
+        } else {
+            m_ctx.credentials->saveWithCallback(service,{},clean,[self,clean](bool ok) {
+                if (!self) return; self->m_legacyClubLogKeyChangePending=false;
+                if (ok) self->m_clubLogApiKey=clean;
+                else self->note(self->tr("Club Log: could not save the legacy API key in the system keystore"),QStringLiteral("warning"));
+                emit self->changed();
+            });
+        }
+        emit changed(); return;
+    }
+    m_clubLogApiKey = clean;
     QSettings().setValue(QStringLiteral("qsl/clubLogApiKey"), m_clubLogApiKey);
     emit changed();
+}
+
+bool QslController::adoptSecureLegacyClubLogApiKey(const QString& key)
+{
+    const auto clean=key.trimmed();
+    if (clean.isEmpty() || clean.startsWith(QLatin1String("cl_")) || !m_clubLogApiKey.isEmpty()) return false;
+    QSettings settings; settings.sync();
+    const auto setting=QStringLiteral("qsl/clubLogApiKey");
+    if (settings.status()!=QSettings::NoError || !settings.value(setting).toString().isEmpty()) return false;
+    m_clubLogApiKey=clean; emit changed(); return true;
 }
 
 void QslController::setCrxLogId(qint64 id)
@@ -871,6 +918,7 @@ void QslController::setWavelogStationId(const QString& id)
     m_wavelogStationId = id;
     ++m_wavelogStationGeneration;
     QSettings stationSettings;
+    stationSettings.remove(QStringLiteral("qsl/wavelogTransferPending"));
     stationSettings.setValue(QStringLiteral("qsl/wavelogStationId"), id);
     stationSettings.setValue(QStringLiteral("qsl/wavelogStationRevision"),QUuid::createUuid().toString(QUuid::WithoutBraces));
     if (m_ctx.credentials) {
@@ -888,6 +936,11 @@ void QslController::reconcileWavelogStationServer()
     const QString account=m_ctx.credentials->account(QStringLiteral("wavelog")).trimmed();
     const QString current=account.isEmpty() ? QString() : QString::fromLatin1(QCryptographicHash::hash(account.toUtf8(),QCryptographicHash::Sha256).toHex());
     QSettings settings; const QString recorded=settings.value(QStringLiteral("qsl/wavelogStationServerHash")).toString();
+    if (settings.value(QStringLiteral("qsl/wavelogTransferPending"),false).toBool()) {
+        if (current.isEmpty() && !recorded.isEmpty()) return;
+        settings.remove(QStringLiteral("qsl/wavelogTransferPending"));
+        settings.sync();
+    }
     if (settings.value(QStringLiteral("qsl/wavelogStationRevision")).toString().isEmpty())
         settings.setValue(QStringLiteral("qsl/wavelogStationRevision"),QUuid::createUuid().toString(QUuid::WithoutBraces));
     if (recorded.isEmpty() && !current.isEmpty()) { settings.setValue(QStringLiteral("qsl/wavelogStationServerHash"),current); return; }
@@ -1507,10 +1560,30 @@ void QslController::startNext()
         }
         m_account = m_ctx.credentials ? m_ctx.credentials->account(QStringLiteral("clublog")) : QString();
         readSecret(QStringLiteral("clublog"), [this, call](const QString& secret, const QString& error) {
+            if (m_busyService!=QLatin1String("clublog")) return;
             if (secret.isEmpty()) {
                 QslUploadResult failed;
                 failed.message = tr("%1: no credentials (%2)").arg(m_busyService, error);
                 finishBatch(failed);
+                return;
+            }
+            if (!secret.startsWith(QLatin1String("cl_")) && m_ctx.credentials
+                && (m_legacyClubLogKeyChangePending || (m_ctx.credentials->hasStoredOrPending(QStringLiteral("clublog-legacy-apikey"))
+                    && !m_ctx.credentials->hasSecret(QStringLiteral("clublog-legacy-apikey"))))
+                && QSettings().value(QStringLiteral("qsl/clubLogApiKey")).toString().isEmpty()) {
+                QslUploadResult failed; failed.message=tr("Club Log: finish reviewing the legacy API key in the system keystore");
+                finishBatch(failed); return;
+            }
+            if (!secret.startsWith(QLatin1String("cl_")) && m_clubLogApiKey.isEmpty()
+                && m_ctx.credentials && m_ctx.credentials->hasSecret(QStringLiteral("clublog-legacy-apikey"))) {
+                readSecret(QStringLiteral("clublog-legacy-apikey"),[this](const QString& key,const QString& readError) {
+                    if (m_busyService!=QLatin1String("clublog")) return;
+                    if (key.isEmpty() || (!adoptSecureLegacyClubLogApiKey(key) && m_clubLogApiKey.isEmpty())) {
+                        QslUploadResult failed; failed.message=tr("Club Log: the legacy API key could not be read (%1)").arg(readError);
+                        finishBatch(failed); return;
+                    }
+                    QTimer::singleShot(0,this,&QslController::startNext);
+                });
                 return;
             }
             ClubLogAuth auth;

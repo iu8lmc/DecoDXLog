@@ -70,7 +70,7 @@ public:
     const CtyEntity* entity(int adif) const;
 
     // gzip → dati; vuoto con l'errore se non si riesce.
-    static QByteArray gunzip(const QByteArray& gz, QString* error = nullptr);
+    static QByteArray gunzip(const QByteArray& gz, QString* error = nullptr, qint64 maxBytes = -1);
 
 private:
     struct Rule {

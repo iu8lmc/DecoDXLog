@@ -31,6 +31,29 @@ class TestAwards : public QObject {
     }
 
 private slots:
+    void localRuleVersionsFollowQsoDateAB()
+    {
+        using namespace decolog::core::awards;
+        QString error;
+        const auto oldRule=AwardRulePackage::fromJson(R"({"format":"decodxlog-award-rule-1","id":"club_dx","title":"Club 2025","source":"fixture","version":"2025","validFrom":"2025-01-01","validTo":"2025-12-31","keyField":"DXCC","conditions":[{"field":"BAND","values":["20m"]}],"target":1})",&error);
+        const auto newRule=AwardRulePackage::fromJson(R"({"format":"decodxlog-award-rule-1","id":"club_dx","title":"Club 2026","source":"fixture","version":"2026","validFrom":"2026-01-01","validTo":"2026-12-31","keyField":"DXCC","conditions":[{"field":"BAND","values":["40m"]}],"target":2})",&error);
+        QVERIFY2(oldRule.has_value() && newRule.has_value(),qPrintable(error));
+        LogDatabase db; QVERIFY(db.open(":memory:"));
+        const auto add=[&](const char* call,const char* date,const char* band,const char* dxcc) {
+            AdifRecord row{{"CALL",call},{"QSO_DATE",date},{"TIME_ON","1200"},{"BAND",band},{"MODE","CW"},{"DXCC",dxcc}};
+            QCOMPARE(db.insertQso(row,"fixture").status,InsertResult::Status::Inserted);
+        };
+        add("K1OLD","20250301","20m","291"); add("DL1NEW","20260301","40m","230");
+        add("F1BAD","20250302","40m","227"); add("I1BAD","20260302","20m","248");
+        add("EA1OUT","20270302","40m","281");
+        for (const bool reverse : {false,true}) {
+            AwardCalculator calc; calc.setRulePackages(reverse ? QList<AwardRulePackage>{*newRule,*oldRule} : QList<AwardRulePackage>{*oldRule,*newRule});
+            const auto result=find(calc.compute(db,AwardFilter{}),"club_dx");
+            QCOMPARE(result.title,QString("Club 2026")); QCOMPARE(result.target,2); QCOMPARE(result.worked(),2);
+            QSet<QString> keys; for (const auto& item:result.items) keys.insert(item.key);
+            QCOMPARE(keys,(QSet<QString>{QStringLiteral("291"),QStringLiteral("230")}));
+        }
+    }
     void realWasRoundTripOptIn()
     {
         const QString path=qEnvironmentVariable("DECODXLOG_WAS_ROUNDTRIP_ADIF");
@@ -271,8 +294,10 @@ private slots:
         QVERIFY(!db.applyConfirmation("lotw",reply).detailsUpdated);
         saved=db.record(inserted.id); QCOMPARE(saved->value("STATE"),QString("TX")); QCOMPARE(saved->value("GRIDSQUARE"),QString("EM12")); QCOMPARE(saved->value("CQZ"),QString("5"));
         reply.set("GRIDSQUARE","EM12AB"); QVERIFY(db.applyConfirmation("lotw",reply).detailsUpdated);
-        reply.set("GRIDSQUARE","EM12"); QVERIFY(db.applyConfirmation("lotw",reply).detailsUpdated);
-        QCOMPARE(db.record(inserted.id)->value("GRIDSQUARE"),QString("EM12"));
+        // A shorter, compatible LoTW square must not erase a more precise
+        // locator already saved for the contact.
+        reply.set("GRIDSQUARE","EM12"); QVERIFY(!db.applyConfirmation("lotw",reply).detailsUpdated);
+        QCOMPARE(db.record(inserted.id)->value("GRIDSQUARE"),QString("EM12AB"));
     }
     void explicitWacCreditsKeepMixedAndBandSeparate()
     {
@@ -711,12 +736,42 @@ private slots:
         QVERIFY(a.id > 0 && b.id > 0 && c.id > 0);
         AwardContributions contributions; contributions.awards.insert("was");
         AwardFilter filter;
-        AwardCalculator().compute(db, filter, &contributions);
+        const auto allWas = find(AwardCalculator().compute(db, filter, &contributions), "was");
         QCOMPARE(contributions.qsoIds.value("was").value("HI"), QSet<qint64>({a.id, b.id}));
         QCOMPARE(contributions.qsoIds.value("was").value("CT"), QSet<qint64>({c.id}));
+        const auto hi=std::find_if(allWas.items.cbegin(),allWas.items.cend(),[](const AwardItem& item) { return item.key == "HI"; });
+        QVERIFY(hi != allWas.items.cend());
+        QCOMPARE(hi->bandCalls.value("20m"),QString("KH6AAA"));
+        QCOMPARE(hi->bandCalls.value("40m"),QString("KH6BBB"));
         filter.band = "20m";
         AwardCalculator().compute(db, filter, &contributions);
         QCOMPARE(contributions.qsoIds.value("was").value("HI"), QSet<qint64>({a.id}));
+    }
+
+    void bandCallPrefersEligibleConfirmationAB()
+    {
+        LogDatabase db; QVERIFY(db.open(":memory:"));
+        const auto add = [&db](const char* call, const char* date, const char* band, const char* lotw) {
+            return db.insertQso(AdifRecord{{"CALL",call},{"QSO_DATE",date},{"TIME_ON","120000"},
+                {"BAND",band},{"MODE","CW"},{"DXCC","291"},{"LOTW_QSL_RCVD",lotw}},"fixture").id;
+        };
+        const auto first=add("K1AAA","20260101","20m","N");
+        const auto confirmed=add("K1BBB","20260102","20m","Y");
+        const auto other=add("K1CCC","20260103","40m","N");
+        QVERIFY(first>0 && confirmed>0 && other>0);
+        AwardFilter filter; AwardContributions contributions; contributions.awards.insert("dxcc");
+        auto item=find(AwardCalculator().compute(db,filter,&contributions),"dxcc").items.first();
+        QCOMPARE(item.bandCalls.value("20m"),QString("K1BBB"));
+        QCOMPARE(item.bandCalls.value("40m"),QString("K1CCC"));
+        QCOMPARE(item.bandsConfirmed,QSet<QString>({"20m"}));
+        QCOMPARE(contributions.qsoIds.value("dxcc").value("291"),QSet<qint64>({first,confirmed,other}));
+        filter.band="20m";
+        item=find(AwardCalculator().compute(db,filter,&contributions),"dxcc").items.first();
+        QCOMPARE(contributions.qsoIds.value("dxcc").value("291"),QSet<qint64>({first,confirmed}));
+        filter.band.clear(); filter.confirmLotw=false;
+        item=find(AwardCalculator().compute(db,filter),"dxcc").items.first();
+        QCOMPARE(item.bandCalls.value("20m"),QString("K1AAA"));
+        QVERIFY(item.bandsConfirmed.isEmpty());
     }
 
     void satelliteDxccExternalAdif()

@@ -970,7 +970,7 @@ QList<AwardResult> AwardCalculator::compute(const LogDatabase& db, const AwardFi
         builders.insert(b.result.id, b);
     };
     QStringList allAwardIds = awardIds();
-    QHash<QString, awards::AwardRulePackage> rulePackages;
+    QHash<QString, QList<awards::AwardRulePackage>> rulePackages;
     define("dxcc", QStringLiteral("DXCC"), 100, 340);
     define("dxcc_sat", QStringLiteral("DXCC Satellite"), 100, 340);
     define("ft2", QStringLiteral("FT2 Award"), 100, 0);
@@ -1028,13 +1028,28 @@ QList<AwardResult> AwardCalculator::compute(const LogDatabase& db, const AwardFi
         QStringLiteral("https://www.arrl.org/vucc");
     builders[QStringLiteral("grids")].result.verifier =
         QStringLiteral("ARRL VUCC award manager");
-    for (const awards::AwardRulePackage& package : m_rulePackages) {
+    auto sortedPackages = m_rulePackages;
+    std::sort(sortedPackages.begin(), sortedPackages.end(), [](const auto& a, const auto& b) {
+        if (a.id != b.id) return a.id < b.id;
+        if (a.validFrom != b.validFrom) return a.validFrom < b.validFrom;
+        if (a.version != b.version) return a.version < b.version;
+        return a.fingerprint < b.fingerprint;
+    });
+    awards::AwardRuleCatalog acceptedPackages;
+    for (const awards::AwardRulePackage& package : std::as_const(sortedPackages)) {
         QString error;
-        if (!package.isValid(&error) || allAwardIds.contains(package.id) || rulePackages.contains(package.id))
+        if (!package.isValid(&error) || allAwardIds.contains(package.id) || !acceptedPackages.add(package, &error))
             continue;
-        define(package.id.toUtf8().constData(), package.title, package.target, package.total);
-        rulePackages.insert(package.id, package);
-        allAwardIds << package.id;
+        auto& versions = rulePackages[package.id];
+        if (std::none_of(versions.cbegin(), versions.cend(), [&](const auto& item) { return item.version == package.version; }))
+            versions.append(package);
+    }
+    QStringList customIds = rulePackages.keys();
+    customIds.sort();
+    for (const QString& id : std::as_const(customIds)) {
+        const auto& latest = rulePackages[id].last();
+        define(id.toUtf8().constData(), latest.title, latest.target, latest.total);
+        allAwardIds << id;
     }
 
     QSqlQuery q(db.connection());
@@ -1276,6 +1291,10 @@ QList<AwardResult> AwardCalculator::compute(const LogDatabase& db, const AwardFi
             item.last = on;
             ++item.qsoCount;
             item.bandsWorked.insert(band);
+            if (!call.isEmpty() && (!item.bandCalls.contains(band)
+                || (isConfirmed && !item.bandsWithConfirmedCall.contains(band))))
+                item.bandCalls.insert(band, call);
+            if (isConfirmed && !call.isEmpty()) item.bandsWithConfirmedCall.insert(band);
             item.confirmedInScope |= isConfirmed;
             if (isConfirmed)
                 item.bandsConfirmed.insert(band);
@@ -1288,6 +1307,11 @@ QList<AwardResult> AwardCalculator::compute(const LogDatabase& db, const AwardFi
                 item.confirmedInScope |= bandFilter ? (modeFilter ? dxccBandModeCredit : dxccBandCredit)
                                                     : (modeFilter ? dxccModeCredit : dxccMixedCredit);
                 if (dxccBandCredit && (!modeFilter || dxccBandModeCredit)) item.bandsConfirmed.insert(band);
+                if (dxccBandCredit && (!modeFilter || dxccBandModeCredit) && !call.isEmpty()
+                    && !item.bandsWithConfirmedCall.contains(band)) {
+                    item.bandCalls.insert(band, call);
+                    item.bandsWithConfirmedCall.insert(band);
+                }
             }
             if (QLatin1String(award)==QLatin1String("waz") && !key.isEmpty()) {
                 auto& item=builders[QLatin1String(award)].items[key];
@@ -1450,8 +1474,9 @@ QList<AwardResult> AwardCalculator::compute(const LogDatabase& db, const AwardFi
         add("pota", q.value(10).toString().trimmed().toUpper(), QString());
         add("sota", q.value(11).toString().trimmed().toUpper(), QString());
         add("wwff", q.value(12).toString().trimmed().toUpper(), QString());
-        for (const awards::AwardRulePackage& package : std::as_const(rulePackages))
-            addRulePackage(package);
+        for (const auto& versions : std::as_const(rulePackages))
+            for (const auto& package : versions)
+                addRulePackage(package);
     }
 
     if (q.lastError().isValid()) {

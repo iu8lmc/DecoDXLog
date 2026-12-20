@@ -55,6 +55,17 @@ public:
 
     QString account(const QString& service) const;
     bool hasSecret(const QString& service) const;
+    // A replacement may be incomplete while an older keychain entry still exists.
+    bool hasStoredOrPending(const QString& service) const;
+    enum class Presence { Present, Absent, Unavailable };
+    // Checks the keychain even if settings metadata is missing. Never returns
+    // the secret; an error or timeout is not treated as an empty keychain.
+    void probePresence(const QString& service, std::function<void(Presence)> done);
+    // Imported node passwords may only be used for their recorded endpoint.
+    // Existing unbound node credentials retain their original behaviour.
+    bool clusterBindingMatches(const QString& service, const QVariantMap& source) const;
+    bool setClusterBinding(const QString& service, const QVariantMap& source);
+    bool prepareClusterPasswordReplacement(const QString& service, const QVariantMap& source);
     quint64 generation(const QString& service) const { return m_secretGeneration.value(service); }
     QString sharedRevision(const QString& service) const;
     static QString wavelogWriteLockPath();
@@ -110,6 +121,8 @@ private:
     int m_readTimeoutMs{14000};
     std::function<void(const QString&, ReadCallback)> m_readBackendForTest;
     std::function<void(const QString&, const QString&, const QString&, std::function<void(bool)>)> m_writeBackendForTest;
+    std::function<void(const QString&, std::function<void(bool)>)> m_removeBackendForTest;
+    std::function<void(const QString&, std::function<void(Presence)>)> m_presenceBackendForTest;
 };
 
 } // namespace decolog::core

@@ -41,10 +41,18 @@ RoundedWindow {
         property alias popX: root.x
         property alias popY: root.y
     }
+    function persistTransferPlacement() {
+        shared.setValue("popWidth", root.width); shared.setValue("popHeight", root.height)
+        shared.setValue("popX", root.x); shared.setValue("popY", root.y)
+        shared.sync()
+    }
 
     QsoDetailDialog { id: qsoDialog }
+    function probeTransferHiddenAndFilter() { logPanel.probeTransferHiddenAndFilter() }
+    function probeTransferWidths() { logPanel.probeTransferWidths() }
 
     LogbookPanel {
+        id: logPanel
         anchors.fill: parent
         anchors.margins: 8
         showPopButton: false

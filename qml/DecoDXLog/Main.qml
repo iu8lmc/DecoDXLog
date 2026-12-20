@@ -105,7 +105,7 @@ RoundedWindow {
     }
 
     // Se lo schermo dove stava non c'e' piu', si torna su questo.
-    OnScreen { target: window }
+    OnScreen { id: windowOnScreen; target: window }
 
     Settings {
         id: layout
@@ -156,6 +156,25 @@ RoundedWindow {
         // Chi sta in quale casella: "casella=pannello", separati da virgola.
         // Vuoto vuol dire la disposizione di partenza.
         property string panelSlots: ""
+    }
+
+    function flushDashboardForTransfer() {
+        // QtCore Settings may defer property writes until after this event
+        // turn; write the current layout explicitly before exporting.
+        for (const key of ["windowWidth", "windowHeight", "windowX", "windowY",
+                           "leftWidth", "rightWidth", "bottomHeight", "clusterBottomHeight", "mapWidth",
+                           "hiddenPanels", "detachedPanels", "clusterWindowOpen", "dxCalendarIntroduced",
+                           "bandMapIntroduced", "decodiumIntroduced", "decodiumWindowsIntroduced",
+                           "contestModeOn", "preContestHidden", "preContestDetached", "preContestVisibility",
+                           "layoutLocked", "firstRunGuideSeen", "panelSlots"])
+            layout.setValue(key, layout[key])
+        layout.sync()
+        mainBoard.flushSettingsForTransfer()
+        contestLayout.flushSettingsForTransfer()
+        window.persistDetachedWindowState()
+        for (const loader of [statsWindow, cardsWindow, chatWindow, popWindow, contestWindow])
+            if (loader.item && loader.item.persistTransferPlacement)
+                loader.item.persistTransferPlacement()
     }
 
     readonly property real defaultLeftWidth: 300
@@ -1347,6 +1366,7 @@ RoundedWindow {
         else if (what[0] === "qslplannarrowprobe") Qt.callLater(() => awardsDialog.probeQslPlanNarrow())
         else if (what[0] === "qslcostrepairprobe") Qt.callLater(() => awardsDialog.probeQslCostRepair())
         else if (what[0] === "dxccfacetprobe") Qt.callLater(() => awardsDialog.probeDxccFacet())
+        else if (what[0] === "dxccsortprobe" && bulkTestProbeAllowed) Qt.callLater(() => awardsDialog.probeDxccSort())
         else if (what[0] === "satdxccfacetprobe") Qt.callLater(() => awardsDialog.probeSatelliteDxccFacet())
         else if (what[0] === "customcollisionprobe") Qt.callLater(() => {
             const common = {call:"K1ABC", date:"2026-11-30", time:"12:00", band:"20m", mode:"CW"}
@@ -1528,6 +1548,8 @@ RoundedWindow {
         else if (what[0] === "vuccloadprobe") Qt.callLater(() => awardsDialog.probeVuccLoad(what[1]))
         else if (what[0] === "vucccsvprobe") Qt.callLater(() => awardsDialog.probeVuccCsv(decodeURIComponent(what[1]), decodeURIComponent(what[2])))
         else if (what[0] === "vuccboundary") Qt.callLater(() => console.warn("PROBE vuccBoundary " + JSON.stringify(decolog.vuccPreview("6m", "", "", 100))))
+        else if (what[0] === "vuccmainprobe" && bulkTestProbeAllowed) Qt.callLater(() => { topBar.probeVuccButton(); awardsDialog.probeVuccMain() })
+        else if (what[0] === "marathonmainprobe" && bulkTestProbeAllowed) Qt.callLater(() => { topBar.probeMarathonButton(); awardsDialog.probeMarathonMain(what[1]) })
         else if (what[0] === "vuccreviewprobe" || what[0] === "vuccsatelliteprobe") Qt.callLater(() => awardsDialog.probeVuccReview(what[0] === "vuccsatelliteprobe"))
         else if (what[0] === "vuccintegrityprobe") Qt.callLater(() => awardsDialog.probeVuccIntegrity())
         else if (what[0] === "vuccairmanyprobe") Qt.callLater(() => awardsDialog.probeVuccManyAir())
@@ -1638,6 +1660,280 @@ RoundedWindow {
         else if (what[0] === "apidispatchconfirmprobe") { setupDialog.page=2; setupDialog.open(); Qt.callLater(() => setupDialog.probeApiDispatchPages(true)) }
         else if (what[0] === "apipendingprobe") { setupDialog.page=2; setupDialog.open(); Qt.callLater(() => setupDialog.probeApiPendingReview()) }
         else if (what[0] === "apireviewprobe") { setupDialog.page=2; setupDialog.probeApiMark=true; setupDialog.open(); Qt.callLater(() => setupDialog.probeApiPendingReview()) }
+        else if (what[0] === "settingstransferprobe" && bulkTestProbeAllowed) { setupDialog.page=0; setupDialog.open(); Qt.callLater(() => setupDialog.probeSettingsTransfer(window.probeLocalFileUrl(what.slice(1).join(":")))) }
+        else if (what[0] === "settingsexportmessageprobe" && bulkTestProbeAllowed) { setupDialog.page=0; setupDialog.open(); Qt.callLater(() => setupDialog.probeSettingsExportMessage(window.probeLocalFileUrl(what.slice(1).join(":")))) }
+        else if (what[0] === "settingsimportprobe" && bulkTestProbeAllowed) { setupDialog.page=0; setupDialog.open(); Qt.callLater(() => setupDialog.probeSettingsImport(window.probeLocalFileUrl(what.slice(1).join(":")))) }
+        else if (what[0] === "settingsimportdeviceprobe" && bulkTestProbeAllowed) { setupDialog.page=0; setupDialog.open(); Qt.callLater(() => setupDialog.probeSettingsImport(window.probeLocalFileUrl(what.slice(1).join(":")),true)) }
+        else if (what[0] === "settingsreviewprobe" && bulkTestProbeAllowed) { setupDialog.page=0; setupDialog.open(); Qt.callLater(() => setupDialog.probeSettingsReview(window.probeLocalFileUrl(what.slice(1).join(":")))) }
+        else if (what[0] === "settingscontestlayoutprobe" && bulkTestProbeAllowed) {
+            layout.hiddenPanels="cw,bandmap"; layout.detachedPanels="callinfo"
+            if (what[1] === "active") window.openContestDesk()
+            Qt.callLater(function() {
+                layout.layoutLocked=true
+                mainBoard.probeTransferOrder("newqso,logbook")
+                contestLayout.probeTransferOrder("contest,score")
+                const url=window.probeLocalFileUrl(what.slice(2).join(":"))
+                setupDialog.saveSettingsTransfer(url)
+                const result=decolog.previewSettingsFile(url)
+                console.warn("PROBE contest layout active=" + layout.contestModeOn + " exported=" + !!result.fingerprint + " error=" + (result.error || ""))
+            })
+        }
+        else if (what[0] === "settingslogbookflushprobe" && bulkTestProbeAllowed) {
+            if (what[1] === "detached") window.detachPanel("logbook")
+            Qt.callLater(function() {
+                const container = what[1] === "detached" ? window.panelWindowFor("logbook") : window.panelItem("logbook")
+                const panel = container ? (what[1] === "detached" ? container.loadedPanelForProbe : container.item) : null
+                if (!panel) { console.warn("PROBE logbook transfer missing panel"); return }
+                panel.probeImmediateTransferPreferences()
+                const url = window.probeLocalFileUrl(what.slice(2).join(":"))
+                setupDialog.saveSettingsTransfer(url)
+                const result = decolog.previewSettingsFile(url)
+                console.warn("PROBE logbook transfer detached=" + (what[1] === "detached") + " exported=" + !!result.fingerprint)
+            })
+        }
+        else if (what[0] === "settingsduallogflushprobe" && bulkTestProbeAllowed) {
+            popWindow.active = true
+            Qt.callLater(function() {
+                const entry = window.panelItem("logbook"), docked = entry ? entry.item : null, popped = popWindow.item
+                if (!docked || !popped) { console.warn("PROBE dual log transfer missing panel"); return }
+                const swap = what[1] === "swap"
+                const first = swap ? popped : docked, second = swap ? docked : popped
+                first.probeTransferHiddenAndFilter(); second.probeTransferWidths()
+                const url = window.probeLocalFileUrl(what.slice(2).join(":"))
+                setupDialog.saveSettingsTransfer(url)
+                const result = decolog.previewSettingsFile(url)
+                console.warn("PROBE dual log transfer swap=" + swap + " exported=" + !!result.fingerprint)
+            })
+        }
+        else if (what[0] === "settingsduallogreadprobe" && bulkTestProbeAllowed) {
+            Qt.callLater(function() {
+                const entry = window.panelItem("logbook"), panel = entry ? entry.item : null
+                if (!panel) { console.warn("PROBE dual log read missing panel"); return }
+                const saved = panel.savedFilters["Recent"]
+                console.warn("PROBE dual log read hidden=" + panel.hiddenColumns + " widths=" + panel.columnWidths
+                             + " filter=" + (saved ? saved.text : "missing"))
+            })
+        }
+        else if (what[0] === "settingsqueueflushprobe" && bulkTestProbeAllowed) {
+            Qt.callLater(function() {
+                const container = window.panelItem("newqso"), panel = container ? container.item : null
+                if (!panel) { console.warn("PROBE queue transfer missing panel"); return }
+                const shown = what[1] === "shown"
+                panel.probeQueueTransferVisibility(shown)
+                const url = window.probeLocalFileUrl(what.slice(2).join(":"))
+                setupDialog.saveSettingsTransfer(url)
+                const result = decolog.previewSettingsFile(url)
+                console.warn("PROBE queue transfer shown=" + shown + " exported=" + !!result.fingerprint)
+            })
+        }
+        else if (what[0] === "settingsballoonflushprobe" && bulkTestProbeAllowed) {
+            Qt.callLater(function() {
+                const container = window.panelItem("newqso"), panel = container ? container.item : null
+                if (!panel) { console.warn("PROBE balloon transfer missing panel"); return }
+                const second = what[1] === "second"
+                panel.probeIncomingPositionTransfer(second)
+                const url = window.probeLocalFileUrl(what.slice(2).join(":"))
+                setupDialog.saveSettingsTransfer(url)
+                const result = decolog.previewSettingsFile(url)
+                console.warn("PROBE balloon transfer second=" + second + " exported=" + !!result.fingerprint)
+            })
+        }
+        else if (what[0] === "settingsballoonrecoveryprobe" && bulkTestProbeAllowed) {
+            Qt.callLater(function() {
+                const container = window.panelItem("newqso"), panel = container ? container.item : null
+                if (!panel) { console.warn("PROBE balloon recovery missing panel"); return }
+                panel.balloonIncoming = {call:"K1TEST", grid:"FN31", status:"logged", message:"LoggedADIF",
+                                         freq:"14.074", mode:"FT8", rstSent:"-10", rstRcvd:"-09", time:"12:00"}
+                Qt.callLater(function() {
+                    const balloon = panel.incomingBalloonWindow
+                    let inside = false
+                    for (const s of Qt.application.screens)
+                        if (balloon.x >= s.virtualX && balloon.y >= s.virtualY && balloon.x + balloon.width <= s.virtualX + s.width
+                                && balloon.y + balloon.height <= s.virtualY + s.height) inside = true
+                    console.warn("PROBE balloon recovery visible=" + panel.incomingBalloonWindow.visible
+                                 + " savedX=" + panel.incomingBalloonPosition.screenX
+                                 + " x=" + Math.round(panel.incomingBalloonWindow.x) + " y=" + Math.round(panel.incomingBalloonWindow.y)
+                                 + " inside=" + inside)
+                })
+            })
+        }
+        else if (what[0] === "settingsballoonudprecoveryprobe" && bulkTestProbeAllowed) { balloonUdpRecoveryProbe.start() }
+        else if (what[0] === "settingscountryexceptionsprobe" && bulkTestProbeAllowed) {
+            Qt.callLater(function() {
+                const added=decolog.dxccZoneSuggestion("K1TEST",0), conflict=decolog.dxccZoneSuggestion("VP0SG",0)
+                console.warn("PROBE country exceptions added=" + (added.dxcc || 0) + " conflict=" + (conflict.dxcc || 0))
+            })
+        }
+        else if (what[0] === "settingsawardrulesprobe" && bulkTestProbeAllowed) {
+            awardRulesTransferProbe.start()
+        }
+        else if (what[0] === "settingsscpprobe" && bulkTestProbeAllowed) {
+            scpTransferProbe.start()
+        }
+        else if (what[0] === "settingscalllistsprobe" && bulkTestProbeAllowed) {
+            callListsTransferProbe.start()
+        }
+        else if (what[0] === "settingscardprobe" && bulkTestProbeAllowed) {
+            Qt.callLater(function() {
+                const fields = decolog.cards.cardFields
+                console.warn("PROBE card width=" + decolog.cards.cardSize.width + " height=" + decolog.cards.cardSize.height
+                             + " text=" + (fields.length ? fields[0].text : ""))
+            })
+        }
+        else if (what[0] === "settingsclubctyprobe" && bulkTestProbeAllowed) {
+            clubCtyTransferProbe.start()
+        }
+        else if (what[0] === "settingsctydatprobe" && bulkTestProbeAllowed) {
+            Qt.callLater(function() {
+                const suggestion=decolog.dxccZoneSuggestion("AA0BY", 0)
+                console.warn("PROBE cty dat dxcc=" + (suggestion.dxcc || 0) + " cq=" + (suggestion.cqZone || 0)
+                             + " itu=" + (suggestion.ituZone || 0))
+            })
+        }
+        else if (what[0] === "settingsawardflushprobe" && bulkTestProbeAllowed) {
+            Qt.callLater(function() {
+                awardsDialog.probeImmediateTransferSort(what[1])
+                const url = window.probeLocalFileUrl(what.slice(2).join(":"))
+                setupDialog.saveSettingsTransfer(url)
+                const result = decolog.previewSettingsFile(url)
+                console.warn("PROBE award transfer order=" + what[1] + " exported=" + !!result.fingerprint)
+            })
+        }
+        else if (what[0] === "settingspanelsflushprobe" && bulkTestProbeAllowed) {
+            window.showPanel("bandmap"); window.showPanel("decodium"); window.showPanel("cw")
+            Qt.callLater(function() {
+                const bandmap = window.panelItem("bandmap"), dec = window.panelItem("decodium"), cw = window.panelItem("cw")
+                if (!bandmap || !bandmap.item || !dec || !dec.item || !cw || !cw.item) {
+                    console.warn("PROBE panels transfer missing panel"); return
+                }
+                const second = what[1] === "second"
+                bandmap.item.probeImmediateTransferPreferences(second)
+                dec.item.probeImmediateTransferPreferences(second)
+                cw.item.probeImmediateTransferPreferences(second)
+                awardsDialog.probeImmediateTransferPlanner(second)
+                const url = window.probeLocalFileUrl(what.slice(2).join(":"))
+                setupDialog.saveSettingsTransfer(url)
+                const result = decolog.previewSettingsFile(url)
+                console.warn("PROBE panels transfer second=" + second + " exported=" + !!result.fingerprint)
+            })
+        }
+        else if (what[0] === "settingscontestflushprobe" && bulkTestProbeAllowed) {
+            window.openContestDesk(); contestLayout.setShown("mults", true)
+            Qt.callLater(function() {
+                const entry = contestLayout.panelFor("contest"), mults = contestLayout.panelFor("mults"), cluster = contestLayout.panelFor("cluster")
+                if (!entry || !entry.item || !mults || !mults.item || !cluster || !cluster.item) {
+                    console.warn("PROBE contest preferences missing panel"); return
+                }
+                const second = what[1] === "second"
+                entry.item.probeImmediateTransferPreferences(second)
+                mults.item.probeImmediateTransferPreferences(second)
+                cluster.item.probeImmediateTransferPreferences(second)
+                const url = window.probeLocalFileUrl(what.slice(2).join(":"))
+                setupDialog.saveSettingsTransfer(url)
+                const result = decolog.previewSettingsFile(url)
+                console.warn("PROBE contest preferences second=" + second + " exported=" + !!result.fingerprint)
+            })
+        }
+        else if (what[0] === "settingsclusterflushprobe" && bulkTestProbeAllowed) {
+            window.openCluster(0)
+            Qt.callLater(function() {
+                if (!clusterWindow.item) { console.warn("PROBE cluster preferences missing window"); return }
+                const second = what[1] === "second"
+                clusterWindow.item.probeImmediateTransferPreferences(second)
+                const url = window.probeLocalFileUrl(what.slice(2).join(":"))
+                setupDialog.saveSettingsTransfer(url)
+                const result = decolog.previewSettingsFile(url)
+                console.warn("PROBE cluster preferences second=" + second + " exported=" + !!result.fingerprint)
+            })
+        }
+        else if (what[0] === "settingsdualclusterflushprobe" && bulkTestProbeAllowed) {
+            window.openContestDesk(); window.openCluster(0)
+            Qt.callLater(function() {
+                const panel = contestLayout.panelFor("cluster"), separate = clusterWindow.item
+                if (!panel || !panel.item || !separate) { console.warn("PROBE dual cluster missing panel"); return }
+                const swap = what[1] === "swap"
+                if (swap) { panel.item.probeImmediateTransferPreferences(true); separate.probeImmediateTransferPreferences(false) }
+                else { separate.probeImmediateTransferPreferences(false); panel.item.probeImmediateTransferPreferences(true) }
+                const url = window.probeLocalFileUrl(what.slice(2).join(":"))
+                setupDialog.saveSettingsTransfer(url)
+                const result = decolog.previewSettingsFile(url)
+                console.warn("PROBE dual cluster swap=" + swap + " exported=" + !!result.fingerprint)
+            })
+        }
+        else if (what[0] === "settingsdualpanelsflushprobe" && bulkTestProbeAllowed) {
+            window.showPanel("bandmap"); window.showPanel("decodium"); window.showPanel("cw"); window.showPanel("map")
+            Qt.callLater(function() {
+                window.openContestDesk()
+                contestLayout.setShown("bandmap", true); contestLayout.setShown("decodium", true); contestLayout.setShown("cw", true); contestLayout.setShown("map", true)
+                Qt.callLater(function() {
+                    const keys = ["bandmap", "decodium", "cw", "map"], swap = what[1] === "swap"
+                    for (const key of keys) {
+                        const a = mainBoard.panelFor(key), b = contestLayout.panelFor(key)
+                        if (!a || !a.item || !b || !b.item) { console.warn("PROBE dual panels missing " + key); return }
+                        const first = swap ? b.item : a.item, second = swap ? a.item : b.item
+                        first.probeImmediateTransferPreferences(false); second.probeImmediateTransferPreferences(true)
+                    }
+                    const url = window.probeLocalFileUrl(what.slice(2).join(":"))
+                    setupDialog.saveSettingsTransfer(url)
+                    const result = decolog.previewSettingsFile(url)
+                    console.warn("PROBE dual panels swap=" + swap + " exported=" + !!result.fingerprint)
+                })
+            })
+        }
+        else if (what[0] === "settingsgeometryflushprobe" && bulkTestProbeAllowed) {
+            window.showPanel("map"); window.detachPanel("logbook"); window.openCluster(0); window.openRotor()
+            Qt.callLater(function() {
+                const panel = window.panelItem("map"), detached = window.panelWindowFor("logbook")
+                if (!panel || !panel.item || !detached || !clusterWindow.item || !rotorWindow.item) { console.warn("PROBE geometry transfer missing panel"); return }
+                const second = what[1] === "second"
+                panel.item.nightOpacity = second ? 0.6 : 0.2
+                detached.width = second ? 860 : 700
+                detached.height = second ? 640 : 500
+                clusterWindow.item.width = second ? 1120 : 920
+                rotorWindow.item.width = second ? 1100 : 1000
+                rotorWindow.item.nightMode = second
+                const url = window.probeLocalFileUrl(what.slice(2).join(":"))
+                setupDialog.saveSettingsTransfer(url)
+                const result = decolog.previewSettingsFile(url)
+                console.warn("PROBE geometry transfer second=" + second + " width=" + detached.width + " height=" + detached.height + " exported=" + !!result.fingerprint)
+            })
+        }
+        else if (what[0] === "settingswindowsflushprobe" && bulkTestProbeAllowed) {
+            statsWindow.active = true; cardsWindow.active = true; chatWindow.active = true; popWindow.active = true; contestWindow.active = true
+            Qt.callLater(function() {
+                const windows = [statsWindow.item, cardsWindow.item, chatWindow.item, popWindow.item, contestWindow.item]
+                if (windows.some(w => !w)) { console.warn("PROBE windows transfer missing window"); return }
+                const second = what[1] === "second", width = second ? 1100 : 1000
+                for (const w of windows) w.width = width
+                const url = window.probeLocalFileUrl(what.slice(2).join(":"))
+                setupDialog.saveSettingsTransfer(url)
+                const result = decolog.previewSettingsFile(url)
+                console.warn("PROBE windows transfer second=" + second + " width=" + width + " exported=" + !!result.fingerprint)
+            })
+        }
+        else if (what[0] === "settingswindowrecoveryprobe" && bulkTestProbeAllowed) {
+            Qt.callLater(() => console.warn("PROBE window recovery visible=" + windowOnScreen.isVisibleSomewhere()
+                                           + " x=" + Math.round(window.x) + " y=" + Math.round(window.y)))
+        }
+        else if (what[0] === "voicetransferreviewprobe" && bulkTestProbeAllowed) { window.showPanel("dvk"); voiceTransferReviewProbe.start() }
+        else if (what[0] === "settingsmatchprobe" && bulkTestProbeAllowed) { setupDialog.page=0; setupDialog.open(); Qt.callLater(() => setupDialog.probeSettingsMatch(window.probeLocalFileUrl(what.slice(2).join(":")),what[1] === "choose",what[1] === "show")) }
+        else if (what[0] === "settingsmatchpagesprobe" && bulkTestProbeAllowed) { setupDialog.page=0; setupDialog.open(); Qt.callLater(() => setupDialog.probeSettingsMatchPages()) }
+        else if (what[0] === "settingsn1mmreviewprobe" && bulkTestProbeAllowed) { setupDialog.page=2; setupDialog.open(); Qt.callLater(() => setupDialog.probeImportedN1mmPort()) }
+        else if (what[0] === "settingsapireviewprobe" && bulkTestProbeAllowed) { setupDialog.page=2; setupDialog.open(); Qt.callLater(() => setupDialog.probeImportedApiPort()) }
+        else if (what[0] === "settingsudpreviewprobe" && bulkTestProbeAllowed) { setupDialog.page=2; setupDialog.open(); Qt.callLater(() => setupDialog.probeImportedUdpSettings()) }
+        else if (what[0] === "settingslinksreviewprobe" && bulkTestProbeAllowed) { setupDialog.page=2; setupDialog.open(); Qt.callLater(() => setupDialog.probeImportedInterAppLinks()) }
+        else if (what[0] === "settingslinksdiscardprobe" && bulkTestProbeAllowed) { setupDialog.page=2; setupDialog.open(); Qt.callLater(() => setupDialog.probeDiscardImportedInterAppLink()) }
+        else if (what[0] === "settingsnetworkdiscardprobe" && bulkTestProbeAllowed) { setupDialog.page=2; setupDialog.open(); Qt.callLater(() => setupDialog.probeDiscardImportedNetwork()) }
+        else if (what[0] === "settingsnetworkapplyprobe" && bulkTestProbeAllowed) { setupDialog.page=2; setupDialog.open(); Qt.callLater(() => setupDialog.probeApplyImportedNetwork()) }
+        else if (what[0] === "settingsnetworkpartialprobe" && bulkTestProbeAllowed) { setupDialog.page=2; setupDialog.open(); Qt.callLater(() => setupDialog.probePartialImportedNetwork()) }
+        else if (what[0] === "settingsnetworkrestartprobe" && bulkTestProbeAllowed) { setupDialog.page=2; setupDialog.open(); Qt.callLater(() => setupDialog.probeRestartedNetwork()) }
+        else if (what[0] === "settingsscopeprobe" && bulkTestProbeAllowed) { setupDialog.page=0; setupDialog.open(); Qt.callLater(() => setupDialog.probeSettingsScope()) }
+        else if (what[0] === "settingspendingprobe" && bulkTestProbeAllowed) { setupDialog.page=0; setupDialog.open(); Qt.callLater(() => setupDialog.probePendingSettingsReview(what[1] === "cancel")) }
+        else if (what[0] === "radioprofilerecoveryprobe" && bulkTestProbeAllowed) { setupDialog.page=6; setupDialog.open(); Qt.callLater(() => setupDialog.probeRadioProfileRecovery(what[1] === "use")) }
+        else if (what[0] === "credentialtransfercontrolsprobe" && bulkTestProbeAllowed) { setupDialog.page=0; setupDialog.open(); Qt.callLater(() => setupDialog.probeProtectedCredentialControls()) }
+        else if (what[0] === "settingsexportguardprobe" && bulkTestProbeAllowed) { setupDialog.page=0; setupDialog.open(); Qt.callLater(() => setupDialog.probeSettingsExportProtection(window.probeLocalFileUrl(decolog.databasePath), window.probeLocalFileUrl(what.slice(1).join(":")), window.probeLocalFileUrl(what.slice(1).join(":") + ".alias"), window.probeLocalFileUrl(decolog.databasePath + "-wal"))) }
+        else if (what[0] === "settingslibraryguardprobe" && bulkTestProbeAllowed) { setupDialog.page=0; setupDialog.open(); Qt.callLater(() => setupDialog.probeSettingsExportProtection(window.probeLocalFileUrl(what.slice(1).join(":")), window.probeLocalFileUrl(what.slice(1).join(":") + ".json"), window.probeLocalFileUrl(what.slice(1).join(":") + ".alias"), window.probeLocalFileUrl(what.slice(1).join(":") + "-wal"))) }
+        else if (what[0] === "settingscancelprobe" && bulkTestProbeAllowed) { setupDialog.page=0; setupDialog.open(); Qt.callLater(() => setupDialog.probeSettingsCancel(window.probeLocalFileUrl(what.slice(1).join(":")))) }
         else if (what[0] === "setupscrollprobe") { setupDialog.open(); Qt.callLater(() => setupDialog.probePageScrollReset()) }
         else if (what[0] === "setup") { setupDialog.page = parseInt(what[1] || "3"); setupDialog.open(); if (what[2] === "end") Qt.callLater(setupDialog.scrollToBottom); else if (what[2]) { const y = parseInt(what[2]); Qt.callLater(() => setupDialog.scrollTo(y)) } }
         else if (what[0] === "menu") window.panelItem("logbook").showMenu(what[1])
@@ -1737,6 +2033,7 @@ RoundedWindow {
         else if (what[0] === "cluster") openCluster(parseInt(what[1] || "0"))
         else if (what[0] === "logs") logsDialog.openDialog()
         else if (what[0] === "qslimport") qslImportDialog.open()
+        else if (what[0] === "qslreportprobe" && bulkTestProbeAllowed) { qslImportDialog.open(); Qt.callLater(() => qslImportDialog.probeLotwReport(window.probeLocalFileUrl(what.slice(1).join(":")), window.probeLocalFileUrl(decolog.databasePath))) }
         else if (what[0] === "qslimportambiguousprobe") { qslImportDialog.open(); Qt.callLater(() => qslImportDialog.probeAmbiguous()) }
         // Il pannello Decodium; "decodium demo" ci mette qualche decodifica finta.
         // Le finestre vere di Decodium: "decwin" apre Full Spectrum e Signal RX.
@@ -1995,6 +2292,8 @@ RoundedWindow {
         else if (what[0] === "rttyentryprobe") { if (what[1] === "contest") decolog.activation.start({kind:"contest",contestId:"CQ-WW-RTTY",serialEnabled:false}); rttyEntryProbe.start() }
         else if (what[0] === "wpxentryprobe") { decolog.activation.start({kind:"contest",contestId:"CQ-WPX-CW",serialEnabled:true}); wpxEntryProbe.start() }
         else if (what[0] === "customfilterprobe") customFilterProbe.start()
+        else if (what[0] === "portablefilterfixture" && bulkTestProbeAllowed) portableFilterFixture.start()
+        else if (what[0] === "portablefilterread" && bulkTestProbeAllowed) portableFilterFixture.start()
         else if (what[0] === "qslcustomfilterprobe") qslCustomFilterProbe.start()
         else if (what[0] === "datecustomfilterprobe") dateCustomFilterProbe.start()
         else if (what[0] === "crosscustomfilterprobe") crossCustomFilterProbe.start()
@@ -2012,7 +2311,62 @@ RoundedWindow {
             awardsDialog.openAt(what[1] || "dxcc")
         }
     }
+    Timer {
+        id: voiceTransferReviewProbe
+        interval: 1000
+        onTriggered: {
+            const win=window.panelWindowFor("dvk")
+            if (win && win.loadedPanelForProbe) win.loadedPanelForProbe.probeTransferReview()
+            else console.warn("PROBE voice transfer panel missing")
+        }
+    }
 
+    Timer {
+        id: balloonUdpRecoveryProbe; interval: 100; repeat: true
+        onTriggered: {
+            const entry = window.panelItem("newqso"), panel = entry ? entry.item : null
+            if (!panel || !panel.balloonIncoming || panel.balloonIncoming.call !== "K1TEST") return
+            const balloon = panel.incomingBalloonWindow
+            if (!balloon.visible) return
+            let inside = false
+            for (const s of Qt.application.screens)
+                if (balloon.x >= s.virtualX && balloon.y >= s.virtualY && balloon.x + balloon.width <= s.virtualX + s.width
+                        && balloon.y + balloon.height <= s.virtualY + s.height) inside = true
+            console.warn("PROBE UDP balloon recovery visible=" + balloon.visible + " savedX=" + panel.incomingBalloonPosition.screenX
+                         + " x=" + Math.round(balloon.x) + " y=" + Math.round(balloon.y) + " inside=" + inside)
+            stop()
+        }
+    }
+    Timer {
+        id: awardRulesTransferProbe; interval: 100; repeat: true
+        onTriggered: {
+            const row = decolog.awardSummary.find(r => r.id === "club_dx")
+            if (!row) return
+            console.warn("PROBE award rules found=true title=" + row.title + " worked=" + row.worked); stop()
+        }
+    }
+    Timer {
+        id: scpTransferProbe; interval: 100; repeat: true
+        onTriggered: {
+            if (decolog.scp.fileCount < 1) return
+            console.warn("PROBE scp source=" + decolog.scp.known("K1SRC") + " local=" + decolog.scp.known("W1LOCAL")); stop()
+        }
+    }
+    Timer {
+        id: callListsTransferProbe; interval: 100; repeat: true
+        onTriggered: {
+            if (decolog.callLists.busy) return
+            console.warn("PROBE call lists source=" + decolog.callLists.lookup("K1SRC").length
+                         + " local=" + decolog.callLists.lookup("W1LOCAL").length); stop()
+        }
+    }
+    Timer {
+        id: clubCtyTransferProbe; interval: 100; repeat: true
+        onTriggered: {
+            if (!decolog.clublogCty.loaded) return
+            console.warn("PROBE club cty entities=" + decolog.clublogCty.entities); stop()
+        }
+    }
     Timer { id:cloudHistoryUiProbe; interval:1200; onTriggered: qsoDialog.probeCloudHistoryUi() }
     Timer { id:dxCampaignProbe; interval:1000; onTriggered: { const p=window.panelItem("dxcalendar"); if (p && p.item) p.item.probeCampaign(); else console.warn("PROBE dxcampaign missing panel") } }
     Timer { id:dxCampaignRestoreProbe; interval:1000; onTriggered: { const p=window.panelItem("dxcalendar"); if (p && p.item) p.item.probeCampaignRestore(); else console.warn("PROBE dxcampaign missing panel") } }
@@ -2346,6 +2700,13 @@ RoundedWindow {
         id:customFilterProbe; interval:1000
         onTriggered: { const panel=window.panelItem("logbook"); if (panel && panel.item) panel.item.probeCustomFilter() }
     }
+    Timer { id:portableFilterFixture; interval:1000; onTriggered: {
+        const panel=window.panelItem("logbook"); if (panel && panel.item) {
+            if (startupShow === "portablefilterread") panel.item.probePortableSavedFilterRead()
+            else panel.item.probePortableSavedFilter()
+        }
+        else console.warn("PROBE transfer savedFilter missing panel")
+    } }
     Timer {
         id:qslCustomFilterProbe; interval:1000
         onTriggered: { const panel=window.panelItem("logbook"); if (panel && panel.item) panel.item.probeCustomFilter("custom:LOTW_QSL_RCVD","Y") }
@@ -2486,6 +2847,7 @@ RoundedWindow {
 
     SetupDialog {
         id: setupDialog
+        onFlushSettingsForTransfer: window.flushDashboardForTransfer()
         onUpdateRequested: updateDialog.open()
         onRestoreRequested: restoreDialog.openDialog()
     }
@@ -2725,6 +3087,7 @@ RoundedWindow {
     }
     AwardsDialog {
         id: awardsDialog
+        vuccOwner: window
         onOpenQso: (id) => window.openQso(id)
         onOpenPaperQueue: {
             window.openCards("queue")
@@ -3711,6 +4074,8 @@ RoundedWindow {
             onExportPeriodRequested: exportPeriodDialog.openDialog()
             onSpotRequested: spotDialog.openCurrent()
             onAwardsRequested: awardsDialog.openAt("")
+            onVuccRequested: awardsDialog.openVucc()
+            onMarathonRequested: awardsDialog.openMarathon()
             onClusterRequested: window.openCluster(0)
             onActivationRequested: activationDialog.openDialog()
             onRadioNetRequested: radioNetDialog.open()

@@ -73,6 +73,32 @@ GlassPanel {
         property string clusterWidths: ""
         property string clusterWidthsContest: ""
     }
+    property bool applyingSharedColumnPreference: false
+    function publishColumnPreference(key, value) {
+        if (root.applyingSharedColumnPreference) return
+        columnStore.setValue(key, value)
+        decolog.publishSharedPanelPreference("clusterColumns", key, value)
+    }
+    Connections {
+        target: columnStore
+        function onClusterColumnsChanged() { root.publishColumnPreference("clusterColumns", columnStore.clusterColumns) }
+        function onClusterColumnsContestChanged() { root.publishColumnPreference("clusterColumnsContest", columnStore.clusterColumnsContest) }
+        function onClusterWidthsChanged() { root.publishColumnPreference("clusterWidths", columnStore.clusterWidths) }
+        function onClusterWidthsContestChanged() { root.publishColumnPreference("clusterWidthsContest", columnStore.clusterWidthsContest) }
+    }
+    Connections {
+        target: decolog
+        function onSharedPanelPreferenceChanged(scope, key, value) {
+            if (scope !== "clusterColumns") return
+            root.applyingSharedColumnPreference = true
+            columnStore[key] = value
+            root.applyingSharedColumnPreference = false
+        }
+    }
+    function probeImmediateTransferPreferences(second) {
+        root.setLayout(second ? ["call", "band", "mode"] : ["call", "mode", "band"])
+        root.setWidth("call", second ? 175 : 115)
+    }
     // Le larghezze salvate, e quella che si sta tirando adesso col mouse (si
     // salva quando si lascia: non a ogni pixel).
     readonly property var storedWidths: {

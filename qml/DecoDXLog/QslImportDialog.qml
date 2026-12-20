@@ -7,6 +7,7 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
+import QtQuick.Dialogs
 import Decodium.UI
 
 DialogFrame {
@@ -51,6 +52,25 @@ DialogFrame {
     }
     property var selected: null
     property string candidateError: ""
+    property string reportMessage: ""
+    readonly property bool hasLotwReport: root.runs.some(run => run.service === "lotw")
+    function probeLotwReport(url, logUrl) {
+        const blocked = decolog.exportLotwReport(logUrl)
+        const error = decolog.exportLotwReport(url)
+        console.warn("PROBE LoTW report available=" + root.hasLotwReport + " saved=" + (error === "")
+                     + " protected=" + (blocked !== "") + " error=" + error)
+    }
+    FileDialog {
+        id: lotwReportDialog
+        title: qsTr("Save LoTW report")
+        fileMode: FileDialog.SaveFile
+        defaultSuffix: "txt"
+        nameFilters: [qsTr("Text files (*.txt)")]
+        onAccepted: {
+            const error = decolog.exportLotwReport(selectedFile)
+            root.reportMessage = error || qsTr("LoTW report saved.")
+        }
+    }
     onSelectedChanged: candidateError = ""
     function openCandidate(row, id) {
         root.candidateError = ""
@@ -436,6 +456,11 @@ DialogFrame {
             Layout.fillWidth: true
             spacing: 8
             GlassButton {
+                text: qsTr("Save LoTW report…")
+                enabled: root.hasLotwReport
+                onClicked: lotwReportDialog.open()
+            }
+            GlassButton {
                 text: qsTr("Copy as text")
                 enabled: root.runs.length > 0
                 onClicked: {
@@ -451,6 +476,7 @@ DialogFrame {
                 text: qsTr("copied")
                 tone: Theme.accentColor
             }
+            Label { visible: !!root.reportMessage; text: root.reportMessage; color: Theme.textSecondary; elide: Text.ElideRight; Layout.maximumWidth: 250 }
             Item { Layout.fillWidth: true }
             GlassButton {
                 text: qsTr("Clear the summary")

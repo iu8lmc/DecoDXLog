@@ -14,6 +14,18 @@ GlassPanel {
     readonly property var dvk: decolog.dvk
     property int importSlot: -1
     property string lastError: ""
+    function probeTransferReview() {
+        const flick = voiceScroll.contentItem
+        const previous = flick.contentY
+        flick.contentY = Math.max(0, flick.contentHeight - flick.height)
+        const scrolled = flick.contentY > 0
+        flick.contentY = previous
+        console.warn("PROBE voice transfer review=" + !!root.dvk.transferReviewRequired
+                     + " notice=" + transferReviewNotice.visible + " confirm=" + transferReviewButton.visible
+                     + " scrollable=" + (voiceScroll.contentHeight > voiceScroll.availableHeight)
+                     + " scrolled=" + scrolled
+                     + " text=" + transferReviewNotice.text)
+    }
 
     title: qsTr("Voice keyer")
     dotColor: root.dvk.playing >= 0 ? Theme.errorColor : root.dvk.recording >= 0 ? Theme.warningColor : Theme.accentColor
@@ -29,12 +41,33 @@ GlassPanel {
         }
     }
 
-    ColumnLayout {
+    ScrollView {
+        id: voiceScroll
         anchors.fill: parent
+        contentWidth: availableWidth
+        clip: true
+        ColumnLayout {
+        width: voiceScroll.availableWidth
         spacing: 6
+
+        Text {
+            id: transferReviewNotice
+            Layout.fillWidth: true
+            visible: root.dvk.transferReviewRequired
+            text: qsTr("Settings import was interrupted. Check voice recordings and labels before transmitting.")
+            color: Theme.warningColor
+            wrapMode: Text.Wrap
+        }
+        GlassButton {
+            id: transferReviewButton
+            visible: root.dvk.transferReviewRequired
+            text: qsTr("Review confirmed")
+            onClicked: root.lastError = root.dvk.confirmTransferReview()
+        }
 
         GridLayout {
             Layout.fillWidth: true
+            Layout.minimumWidth: 0
             columns: root.width > 520 ? 4 : 2
             columnSpacing: 6
             rowSpacing: 6
@@ -46,6 +79,7 @@ GlassPanel {
                     readonly property bool isPlaying: root.dvk.playing === modelData.slot
                     readonly property bool isRecording: root.dvk.recording === modelData.slot
                     Layout.fillWidth: true
+                    Layout.minimumWidth: 0
                     implicitHeight: 58
                     radius: 6
                     color: isPlaying ? Qt.rgba(Theme.errorColor.r, Theme.errorColor.g, Theme.errorColor.b, 0.25)
@@ -112,6 +146,7 @@ GlassPanel {
             spacing: 8
             LabeledField {
                 Layout.fillWidth: true
+                Layout.minimumWidth: 0
                 label: qsTr("Audio to the radio")
                 StyledComboBox {
                     Layout.fillWidth: true
@@ -123,6 +158,7 @@ GlassPanel {
             }
             LabeledField {
                 Layout.fillWidth: true
+                Layout.minimumWidth: 0
                 label: qsTr("Microphone")
                 StyledComboBox {
                     Layout.fillWidth: true
@@ -133,7 +169,8 @@ GlassPanel {
                 }
             }
         }
-        RowLayout {
+        Flow {
+            Layout.fillWidth: true
             spacing: 12
             ToggleSwitch {
                 text: qsTr("PTT from the radio")
@@ -142,7 +179,7 @@ GlassPanel {
             }
             Text { text: qsTr("Repeat CQ every"); color: Theme.textSecondary; font.pixelSize: 12 }
             StyledComboBox {
-                Layout.preferredWidth: 90
+                width: 90
                 readonly property var values: [0, 3, 5, 8, 10, 15]
                 model: [qsTr("never"), "3 s", "5 s", "8 s", "10 s", "15 s"]
                 currentIndex: Math.max(0, values.indexOf(root.dvk.repeatSeconds))
@@ -166,5 +203,6 @@ GlassPanel {
             font.pixelSize: 11
         }
         Item { Layout.fillHeight: true }
+        }
     }
 }

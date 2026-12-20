@@ -84,7 +84,8 @@ RigController::RigController(Context context, QObject* parent)
                            QStringLiteral("warning"));
     });
     {
-        const bool on = s.value(QStringLiteral("rig/share/enabled"), false).toBool();
+        const bool on = s.value(QStringLiteral("rig/share/enabled"), false).toBool()
+            && !m_radioProfiles.recoveryRequired();
         const int port = s.value(QStringLiteral("rig/share/port"), 4533).toInt();
         const bool control = s.value(QStringLiteral("rig/share/control"), false).toBool();
         const bool ptt = s.value(QStringLiteral("rig/share/ptt"), false).toBool();
@@ -134,13 +135,19 @@ RigController::RigController(Context context, QObject* parent)
     m_pttPort = s.value(QStringLiteral("rig/pttPort")).toString();
     m_audioInput = s.value(QStringLiteral("cw/audioInput")).toString();
     m_audioInputId = s.value(QStringLiteral("cw/audioInputId")).toString();
-    if (m_radioProfiles.count() == 0) {
+    if (m_radioProfiles.recoveryRequired()) {
+        // Keep the stored preferences for recovery, but do not open CAT or
+        // the keyer automatically while the selected profile is unreadable.
+        m_enabled=false;
+        if (m_ctx.activity)
+            m_ctx.activity(QStringLiteral("CAT"),tr("Radio profiles could not be read. The original settings were kept; restore a settings backup before changing radio profiles."),QStringLiteral("warning"));
+    } else if (m_radioProfiles.count() == 0) {
         const QString id = m_radioProfiles.create(QStringLiteral("Radio 1"), captureRadioProfile());
         m_radioProfiles.setActiveId(id);
     } else {
         applyRadioProfile(m_radioProfiles.byId(m_radioProfiles.activeId()));
     }
-    if (!m_keyerPort.isEmpty())
+    if (!m_keyerPort.isEmpty() && !m_radioProfiles.recoveryRequired())
         QTimer::singleShot(0, this, [this] { openKeyer(); });
     m_decoderToneLock = s.value(QStringLiteral("cw/decoderToneLock"), 0).toInt();
     // Le versioni vecchie non hanno questa chiave; valori fuori dal campo
@@ -158,7 +165,8 @@ RigController::RigController(Context context, QObject* parent)
     m_typeToSend = s.value(QStringLiteral("cw/typeToSend"), false).toBool();
     m_skimmer.setLexicon(s.value(QStringLiteral("cw/lexicon"), true).toBool());
     m_decoder.setLexicon(s.value(QStringLiteral("cw/lexicon"), true).toBool());
-    m_decoderModel = s.value(QStringLiteral("cw/neuralModel")).toString();
+    m_decoderModel = s.value(QStringLiteral("cw/neuralModelAutoLoad"),true).toBool()
+        ? s.value(QStringLiteral("cw/neuralModel")).toString() : QString();
     if (!m_decoderModel.isEmpty() && !m_decoder.setNeuralModel(m_decoderModel))
         m_decoderModel.clear();   // il file non c'e' piu', o questa build non ha la rete: si torna a ggmorse
     loadMacros();
@@ -1359,7 +1367,12 @@ void RigController::syncRadioProfile()
 {
     if (m_applyingRadioProfile || m_initializing || m_radioProfiles.activeId().isEmpty())
         return;
-    m_radioProfiles.update(m_radioProfiles.activeId(), captureRadioProfile());
+    // Keep fields belonging to a newer profile format while updating the
+    // fields this version understands. Import deliberately preserves them.
+    auto profile=m_radioProfiles.byId(m_radioProfiles.activeId());
+    const auto current=captureRadioProfile();
+    for (auto it=current.cbegin();it!=current.cend();++it) profile.insert(it.key(),it.value());
+    m_radioProfiles.update(m_radioProfiles.activeId(), profile);
 }
 
 bool RigController::selectRadioProfile(const QString& id)
@@ -1376,6 +1389,7 @@ bool RigController::selectRadioProfile(const QString& id)
 QString RigController::createRadioProfile(const QString& name)
 {
     const QString id = m_radioProfiles.create(name, captureRadioProfile(), true);
+    if (id.isEmpty()) return {};
     applyRadioProfile(m_radioProfiles.byId(id));
     return id;
 }
@@ -1664,6 +1678,18 @@ void RigController::publishSkimmer(bool force)
     emit skimmerChanged();
 }
 
+bool RigController::decoderModelNeedsReview() const
+{
+    QSettings settings;
+    return !settings.value(QStringLiteral("cw/neuralModelAutoLoad"),true).toBool()
+        && !settings.value(QStringLiteral("cw/neuralModel")).toString().isEmpty();
+}
+
+QString RigController::decoderModelReviewPath() const
+{
+    return decoderModelNeedsReview() ? QSettings().value(QStringLiteral("cw/neuralModel")).toString() : QString();
+}
+
 bool RigController::chooseDecoderModel(const QUrl& file)
 {
     const QString path = file.isLocalFile() ? file.toLocalFile() : file.toString();
@@ -1679,7 +1705,8 @@ bool RigController::chooseDecoderModel(const QUrl& file)
         return false;
     }
     m_decoderModel = path;
-    QSettings().setValue(QStringLiteral("cw/neuralModel"), path);
+    QSettings settings; settings.setValue(QStringLiteral("cw/neuralModel"), path);
+    settings.setValue(QStringLiteral("cw/neuralModelAutoLoad"),true);
     m_decoder.reset();
     publishScope(true);
     emit decoderChanged();
@@ -1694,6 +1721,7 @@ void RigController::clearDecoderModel()
     m_decoder.setNeuralModel(QString());
     m_decoderModel.clear();
     QSettings().remove(QStringLiteral("cw/neuralModel"));
+    QSettings().remove(QStringLiteral("cw/neuralModelAutoLoad"));
     m_decoder.reset();
     publishScope(true);
     emit decoderChanged();
@@ -2195,7 +2223,7 @@ void RigController::openKeyer()
 {
     m_keyer.close();
     m_winKeyer.close();
-    if (m_keyerPort.isEmpty()) {
+    if (m_keyerPort.isEmpty() || keyerNeedsReview()) {
         emit stateChanged();
         return;
     }
@@ -2216,13 +2244,29 @@ void RigController::openKeyer()
     emit stateChanged();
 }
 
+bool RigController::keyerNeedsReview() const
+{
+    return !QSettings().value(QStringLiteral("rig/keyerAutoOpen"),true).toBool();
+}
+
+void RigController::enableKeyerAfterReview()
+{
+    if (!keyerNeedsReview() || m_keyerPort.isEmpty()) return;
+    QSettings settings; settings.setValue(QStringLiteral("rig/keyerAutoOpen"),true); settings.sync();
+    if (settings.status()!=QSettings::NoError) return;
+    openKeyer(); emit changed();
+}
+
 void RigController::setKeyerPort(const QString& port)
 {
     const QString clean = port.trimmed();
-    if (clean == m_keyerPort)
+    if (clean == m_keyerPort) {
+        if (!clean.isEmpty()) enableKeyerAfterReview();
         return;
+    }
     m_keyerPort = clean;
-    QSettings().setValue(QStringLiteral("rig/keyerPort"), m_keyerPort);
+    QSettings settings; settings.setValue(QStringLiteral("rig/keyerPort"), m_keyerPort);
+    if (!clean.isEmpty()) settings.setValue(QStringLiteral("rig/keyerAutoOpen"),true);
     openKeyer();
     syncRadioProfile();
     emit changed();

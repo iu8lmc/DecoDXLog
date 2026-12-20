@@ -43,6 +43,7 @@ class VoiceKeyerController : public QObject {
     Q_PROPERTY(int playing READ playing NOTIFY stateChanged)       // -1 = niente
     Q_PROPERTY(int recording READ recording NOTIFY stateChanged)   // -1 = niente
     Q_PROPERTY(int repeatSeconds READ repeatSeconds WRITE setRepeatSeconds NOTIFY settingsChanged)
+    Q_PROPERTY(bool transferReviewRequired READ transferReviewRequired NOTIFY stateChanged)
 
 public:
     static constexpr int kSlots = 8;
@@ -78,6 +79,8 @@ public:
 
     Q_INVOKABLE bool hasMessage(int slot) const;
     Q_INVOKABLE void play(int slot);
+    bool transferReviewRequired() const;
+    Q_INVOKABLE QString confirmTransferReview();
     // Ripete il messaggio (di solito il CQ) ogni `repeatSeconds`, finche' non si ferma.
     Q_INVOKABLE void playRepeating(int slot);
     Q_INVOKABLE void stop();

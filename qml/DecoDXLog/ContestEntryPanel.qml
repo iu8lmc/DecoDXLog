@@ -73,6 +73,12 @@ GlassPanel {
         property bool esm: true
         property bool run: true
     }
+    Connections {
+        target: esmStore
+        function onEsmChanged() { esmStore.setValue("esm", esmStore.esm) }
+        function onRunChanged() { esmStore.setValue("run", esmStore.run) }
+    }
+    function probeImmediateTransferPreferences(second) { esmStore.esm = second; esmStore.run = !second }
     readonly property bool phone: root.mode === "SSB"
     function macroContext() {
         return {

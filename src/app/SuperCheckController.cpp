@@ -30,7 +30,10 @@ SuperCheckController::SuperCheckController(Context context, QObject* parent)
 
 QString SuperCheckController::filePath()
 {
-    return QDir(QStandardPaths::writableLocation(QStandardPaths::AppDataLocation)).filePath(QStringLiteral("MASTER.SCP"));
+    const QString testRoot=qEnvironmentVariable("DECODXLOG_DATA_ROOT");
+    const QString directory=testRoot.isEmpty() ? QStandardPaths::writableLocation(QStandardPaths::AppDataLocation)
+                                               : QDir(testRoot).filePath(QStringLiteral("Decodium/DecoDXLog"));
+    return QDir(directory).filePath(QStringLiteral("MASTER.SCP"));
 }
 
 void SuperCheckController::start()

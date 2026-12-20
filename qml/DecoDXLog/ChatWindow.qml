@@ -36,11 +36,17 @@ RoundedWindow {
     }
 
     Settings {
+        id: windowSettings
         category: "chatWindow"
         property alias width: root.width
         property alias height: root.height
         property alias windowX: root.x
         property alias windowY: root.y
+    }
+    function persistTransferPlacement() {
+        windowSettings.setValue("width", root.width); windowSettings.setValue("height", root.height)
+        windowSettings.setValue("windowX", root.x); windowSettings.setValue("windowY", root.y)
+        windowSettings.sync()
     }
 
     onActiveChanged: if (active) root.chat.markRead()

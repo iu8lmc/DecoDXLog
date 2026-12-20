@@ -23,6 +23,12 @@ GlassPanel {
         property bool onlyMissing: false
     }
     Connections {
+        target: store
+        function onKindChanged() { store.setValue("kind", store.kind) }
+        function onOnlyMissingChanged() { store.setValue("onlyMissing", store.onlyMissing) }
+    }
+    function probeImmediateTransferPreferences(second) { store.kind = second ? 1 : 0; store.onlyMissing = second }
+    Connections {
         target: decolog
         function onLogChanged() { refresh.restart() }
     }

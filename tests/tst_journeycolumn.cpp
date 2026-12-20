@@ -5,9 +5,12 @@
 #include <QJsonObject>
 #include <QFileInfo>
 #include <QFile>
+#include <QImage>
+#include <QColor>
 #include <QProcess>
 #include <QProcessEnvironment>
 #include <QTcpServer>
+#include <QTcpSocket>
 #include <QSettings>
 #include <QStandardPaths>
 #include <QStringConverter>
@@ -18,6 +21,7 @@
 #include <QTemporaryDir>
 #include <QTest>
 #include "core/LogDatabase.h"
+#include "core/SettingsTransfer.h"
 #include "core/ContestNet.h"
 #include "core/ContestHandoff.h"
 #include "core/ContestNetSecure.h"
@@ -88,6 +92,1351 @@ private:
         return app.exitStatus() == QProcess::NormalExit && app.exitCode() == 0;
     }
 private slots:
+    void settingsCountryFileConflictRetryAB()
+    {
+        using namespace decolog::core::settingstransfer;
+        QTemporaryDir dir; QVERIFY(dir.isValid());
+        const auto settings=dir.filePath("settings"),log=dir.filePath("test.sqlite"),sourceRoot=dir.filePath("source"),
+                   destinationRoot=dir.filePath("Decodium/DecoDXLog");
+        QVERIFY(QDir().mkpath(QDir(settings).filePath("Decodium"))); QVERIFY(QDir().mkpath(sourceRoot)); QVERIFY(QDir().mkpath(destinationRoot));
+        { decolog::core::LogDatabase db; QVERIFY(db.open(log)); }
+        const QByteArray csv("ZZ99,New Entity,999,NA,5,8,37,-91,-5,ZZ99 =VER99991231;\n");
+        const QByteArray dat("New Entity: 05: 08: NA: 37: 91: 5: ZZ99:\n ZZ99,=VER99991231;\n");
+        for (const auto& pair : {qMakePair(QStringLiteral("cty.csv"),csv),qMakePair(QStringLiteral("cty.dat"),dat)}) {
+            QFile file(QDir(sourceRoot).filePath(pair.first)); QVERIFY(file.open(QIODevice::WriteOnly)); QCOMPARE(file.write(pair.second),qint64(pair.second.size()));
+        }
+        QFile bundled(QStringLiteral(QT_TESTCASE_SOURCEDIR)+QStringLiteral("/resources/cty/cty.csv")); QVERIFY(bundled.open(QIODevice::ReadOnly));
+        const auto oldBytes=bundled.readAll(); QFile local(QDir(destinationRoot).filePath("cty.csv")); QVERIFY(local.open(QIODevice::WriteOnly));
+        QCOMPARE(local.write(oldBytes),qint64(oldBytes.size())); local.close();
+        { QSettings src(dir.filePath("source.ini"),QSettings::IniFormat); QByteArray transfer=exportSettings(src); QString error;
+          QVERIFY2(attachResources(&transfer,sourceRoot,&error),qPrintable(error));
+          QSettings target(QDir(settings).filePath("Decodium/DecoDXLog.ini"),QSettings::IniFormat);
+          target.setValue("ui/language","it"); target.setValue("rig/enabled",false); target.setValue("cluster/sources",QStringLiteral("[]")); target.sync();
+          QVERIFY2(stageImport(target,transfer,log,false,&error),qPrintable(error)); }
+        QFile marker(dir.filePath(".decodxlog-bulk-test")); QVERIFY(marker.open(QIODevice::WriteOnly)); QCOMPARE(marker.write("synthetic-test-only\n"),qint64(20)); marker.close();
+        QTcpServer updates; QVERIFY(updates.listen(QHostAddress::LocalHost,0));
+        const auto run=[&](QByteArray* output,bool cancel=false) {
+            QProcessEnvironment env=QProcessEnvironment::systemEnvironment(); env.insert("QT_QPA_PLATFORM","offscreen"); env.insert("QT_QUICK_BACKEND","software");
+            env.insert("DECODXLOG_TEST_SILENT","1"); env.insert("DECODXLOG_DATA_ROOT",dir.path()); env.insert("DECODXLOG_BULK_TEST_MODE","1"); env.insert("DECODXLOG_GRAB_MS","3000");
+            env.insert("DECODXLOG_TEST_CTY_URL",QStringLiteral("http://127.0.0.1:%1/cty.dat").arg(updates.serverPort()));
+            QProcess app; app.setProcessEnvironment(env); app.setProcessChannelMode(QProcess::MergedChannels);
+            app.start(QStringLiteral(DECOLOG_APP),{"--software-renderer","--settings",settings,"--db",log,"--port","0","--show",cancel ? "settingspendingprobe:cancel" : "settingspendingprobe:review","--grab",dir.filePath("screen.png")});
+            if (!app.waitForStarted(10000) || !app.waitForFinished(30000)) return false;
+            *output=app.readAll(); return app.exitStatus()==QProcess::NormalExit && app.exitCode()==0;
+        };
+        QByteArray output; QVERIFY2(run(&output),output.constData());
+        QVERIFY2(output.contains("PROBE pending settings pending=true errorShown=true") && output.contains("non sarebbero compatibili") && output.contains("cancelShown=true"),output.constData());
+        QVERIFY(!QFileInfo::exists(QDir(destinationRoot).filePath("cty.dat")));
+        QVERIFY(!updates.waitForNewConnection(250));
+        QVERIFY(local.open(QIODevice::WriteOnly|QIODevice::Truncate)); QCOMPARE(local.write(csv),qint64(csv.size())); local.close();
+        QVERIFY2(run(&output),output.constData());
+        QSettings after(QDir(settings).filePath("Decodium/DecoDXLog.ini"),QSettings::IniFormat); after.sync(); QVERIFY(!after.contains("settingsTransfer/pending"));
+        QFile restored(QDir(destinationRoot).filePath("cty.dat")); QVERIFY(restored.open(QIODevice::ReadOnly)); QCOMPARE(restored.readAll(),dat);
+        restored.close(); QVERIFY(restored.remove());
+        QVERIFY2(run(&output),output.constData());
+        QVERIFY(updates.hasPendingConnections() || updates.waitForNewConnection(1000));
+        if (auto* connection=updates.nextPendingConnection()) { connection->close(); delete connection; }
+        QVERIFY(local.open(QIODevice::WriteOnly|QIODevice::Truncate)); QCOMPARE(local.write(oldBytes),qint64(oldBytes.size())); local.close();
+        { QSettings src(dir.filePath("source.ini"),QSettings::IniFormat); QByteArray transfer=exportSettings(src); QString error;
+          QVERIFY2(attachResources(&transfer,sourceRoot,&error),qPrintable(error));
+          QSettings target(QDir(settings).filePath("Decodium/DecoDXLog.ini"),QSettings::IniFormat);
+          QVERIFY2(stageImport(target,transfer,log,false,&error),qPrintable(error)); }
+        QVERIFY2(run(&output,true),output.constData());
+        QVERIFY2(output.contains("PROBE pending settings afterCancel=false"),output.constData());
+        QVERIFY(updates.hasPendingConnections() || updates.waitForNewConnection(1000));
+    }
+    void settingsImportedCtyDatAB()
+    {
+        using namespace decolog::core::settingstransfer;
+        for (const bool conflict : {false,true}) {
+            QTemporaryDir dir; QVERIFY(dir.isValid());
+            const auto settings=dir.filePath("settings"),log=dir.filePath("test.sqlite"),sourceRoot=dir.filePath("source"),
+                       destinationRoot=dir.filePath("Decodium/DecoDXLog");
+            QVERIFY(QDir().mkpath(QDir(settings).filePath("Decodium"))); QVERIFY(QDir().mkpath(sourceRoot)); QVERIFY(QDir().mkpath(destinationRoot));
+            { decolog::core::LogDatabase db; QVERIFY(db.open(log)); }
+            const auto dat=[](bool local) { return QByteArray("United States: 05: 08: NA: 37: 91: 5: K:\n AA,K,=AA0BY")
+                +(local ? QByteArray("(4)[7]") : QByteArray("(3)[6]"))+",=VER20261219;\n"; };
+            const auto sourceFile=QDir(sourceRoot).filePath("cty.dat");
+            { QFile f(sourceFile); QVERIFY(f.open(QIODevice::WriteOnly)); const auto bytes=dat(false); QCOMPARE(f.write(bytes),qint64(bytes.size())); }
+            if (conflict) { QFile f(QDir(destinationRoot).filePath("cty.dat")); QVERIFY(f.open(QIODevice::WriteOnly)); const auto bytes=dat(true); QCOMPARE(f.write(bytes),qint64(bytes.size())); }
+            { QSettings src(dir.filePath("source.ini"),QSettings::IniFormat); QByteArray transfer=exportSettings(src); QString error;
+              QVERIFY2(attachResources(&transfer,sourceRoot,&error),qPrintable(error));
+              QSettings target(QDir(settings).filePath("Decodium/DecoDXLog.ini"),QSettings::IniFormat);
+              target.setValue("rig/enabled",false); target.setValue("cluster/sources",QStringLiteral("[]")); target.sync();
+              QVERIFY2(stageImport(target,transfer,log,false,&error),qPrintable(error)); }
+            QVERIFY(QFile::remove(sourceFile));
+            QFile marker(dir.filePath(".decodxlog-bulk-test")); QVERIFY(marker.open(QIODevice::WriteOnly));
+            QCOMPARE(marker.write("synthetic-test-only\n"),qint64(20)); marker.close();
+            QProcessEnvironment env=QProcessEnvironment::systemEnvironment(); env.insert("QT_QPA_PLATFORM","offscreen"); env.insert("QT_QUICK_BACKEND","software");
+            env.insert("DECODXLOG_TEST_SILENT","1"); env.insert("DECODXLOG_DATA_ROOT",dir.path()); env.insert("DECODXLOG_BULK_TEST_MODE","1"); env.insert("DECODXLOG_GRAB_MS","4000");
+            QProcess app; app.setProcessEnvironment(env); app.setProcessChannelMode(QProcess::MergedChannels);
+            app.start(QStringLiteral(DECOLOG_APP),{"--software-renderer","--settings",settings,"--db",log,"--port","0","--show","settingsctydatprobe","--grab",dir.filePath("screen.png")});
+            QVERIFY(app.waitForStarted(10000)); QVERIFY(app.waitForFinished(30000)); const auto output=app.readAll(); QCOMPARE(app.exitCode(),0);
+            QVERIFY2(output.contains(conflict ? "PROBE cty dat dxcc=291 cq=4 itu=7" : "PROBE cty dat dxcc=291 cq=3 itu=6"),output.constData());
+            QFile restored(QDir(destinationRoot).filePath("cty.dat")); QVERIFY(restored.open(QIODevice::ReadOnly)); QCOMPARE(restored.readAll(),dat(conflict));
+        }
+    }
+    void settingsImportedClubCtyAB()
+    {
+        using namespace decolog::core::settingstransfer;
+        for (const bool conflict : {false,true}) {
+            QTemporaryDir dir; QVERIFY(dir.isValid());
+            const auto settings=dir.filePath("settings"),log=dir.filePath("test.sqlite"),sourceRoot=dir.filePath("source"),
+                       sourceLocal=dir.filePath("source-local"),destinationLocal=dir.filePath("Decodium-local/DecoDXLog");
+            QVERIFY(QDir().mkpath(QDir(settings).filePath("Decodium"))); QVERIFY(QDir().mkpath(sourceRoot));
+            QVERIFY(QDir().mkpath(sourceLocal)); QVERIFY(QDir().mkpath(destinationLocal));
+            { decolog::core::LogDatabase db; QVERIFY(db.open(log)); }
+            const QByteArray first("<entity><adif>1</adif><name>Test A</name><prefix>VE</prefix></entity>");
+            const QByteArray second("<entity><adif>291</adif><name>Test B</name><prefix>K</prefix></entity>");
+            const auto xml=[&](bool two) { return QByteArray("<clublog date=\"2026-01-01T00:00:00Z\"><entities>")+first+(two?second:QByteArray())+"</entities></clublog>"; };
+            const auto sourceFile=QDir(sourceLocal).filePath("clublog-cty.xml");
+            { QFile f(sourceFile); QVERIFY(f.open(QIODevice::WriteOnly)); const auto bytes=xml(false); QCOMPARE(f.write(bytes),qint64(bytes.size())); }
+            if (conflict) { QFile f(QDir(destinationLocal).filePath("clublog-cty.xml")); QVERIFY(f.open(QIODevice::WriteOnly)); const auto bytes=xml(true); QCOMPARE(f.write(bytes),qint64(bytes.size())); }
+            { QSettings src(dir.filePath("source.ini"),QSettings::IniFormat); QByteArray transfer=exportSettings(src); QString error;
+              QVERIFY2(attachResources(&transfer,sourceRoot,&error,sourceLocal),qPrintable(error));
+              QSettings target(QDir(settings).filePath("Decodium/DecoDXLog.ini"),QSettings::IniFormat);
+              target.setValue("rig/enabled",false); target.setValue("cluster/sources",QStringLiteral("[]")); target.sync();
+              QVERIFY2(stageImport(target,transfer,log,false,&error),qPrintable(error)); }
+            QVERIFY(QFile::remove(sourceFile));
+            QFile marker(dir.filePath(".decodxlog-bulk-test")); QVERIFY(marker.open(QIODevice::WriteOnly));
+            QCOMPARE(marker.write("synthetic-test-only\n"),qint64(20)); marker.close();
+            QProcessEnvironment env=QProcessEnvironment::systemEnvironment(); env.insert("QT_QPA_PLATFORM","offscreen"); env.insert("QT_QUICK_BACKEND","software");
+            env.insert("DECODXLOG_TEST_SILENT","1"); env.insert("DECODXLOG_DATA_ROOT",dir.path()); env.insert("DECODXLOG_BULK_TEST_MODE","1"); env.insert("DECODXLOG_GRAB_MS","4000");
+            QProcess app; app.setProcessEnvironment(env); app.setProcessChannelMode(QProcess::MergedChannels);
+            app.start(QStringLiteral(DECOLOG_APP),{"--software-renderer","--settings",settings,"--db",log,"--port","0","--show","settingsclubctyprobe","--grab",dir.filePath("screen.png")});
+            QVERIFY(app.waitForStarted(10000)); QVERIFY(app.waitForFinished(30000)); const auto output=app.readAll(); QCOMPARE(app.exitCode(),0);
+            QVERIFY2(output.contains(conflict ? "PROBE club cty entities=2" : "PROBE club cty entities=1"),output.constData());
+            QFile restored(QDir(destinationLocal).filePath("clublog-cty.xml")); QVERIFY(restored.open(QIODevice::ReadOnly)); QCOMPARE(restored.readAll(),xml(conflict));
+        }
+    }
+    void settingsImportedQslCardAB()
+    {
+        using namespace decolog::core::settingstransfer;
+        for (const bool conflict : {false,true}) {
+            QTemporaryDir dir; QVERIFY(dir.isValid());
+            const auto settings=dir.filePath("settings"),log=dir.filePath("test.sqlite"),sourceRoot=dir.filePath("source"),
+                       destinationRoot=dir.filePath("Decodium/DecoDXLog"),sourceImage=dir.filePath("source.png"),localImage=dir.filePath("local.png");
+            QVERIFY(QDir().mkpath(QDir(settings).filePath("Decodium"))); QVERIFY(QDir().mkpath(sourceRoot));
+            QVERIFY(QDir().mkpath(destinationRoot)); { decolog::core::LogDatabase db; QVERIFY(db.open(log)); }
+            QImage source(16,12,QImage::Format_ARGB32); source.fill(QColor(210,45,70)); QVERIFY(source.save(sourceImage));
+            QImage local(24,12,QImage::Format_ARGB32); local.fill(QColor(20,40,60)); QVERIFY(local.save(localImage));
+            const auto card=[](const QString& path,const QString& text) {
+                return QString::fromUtf8(QJsonDocument(QJsonObject{{"template",path},{"fields",QJsonArray{QJsonObject{{"key","text"},{"text",text}}}}}).toJson(QJsonDocument::Compact));
+            };
+            QSettings src(dir.filePath("source.ini"),QSettings::IniFormat); src.setValue("cards/card",card(sourceImage,"source"));
+            QByteArray transfer=exportSettings(src); QString error;
+            QVERIFY2(attachResources(&transfer,sourceRoot,&error),qPrintable(error));
+            QVERIFY(!transfer.contains(sourceImage.toUtf8())); QVariantMap resources;
+            QVERIFY2(readResources(transfer,&resources,&error),qPrintable(error));
+            if (conflict) {
+                QString name; for (auto it=resources.cbegin();it!=resources.cend();++it) if (it.key().startsWith("cards/template-")) name=it.key();
+                QVERIFY(!name.isEmpty()); const auto path=QDir(destinationRoot).filePath(name);
+                QVERIFY(QDir().mkpath(QFileInfo(path).absolutePath())); QFile blocker(path); QVERIFY(blocker.open(QIODevice::WriteOnly));
+                QCOMPARE(blocker.write("different local file"),qint64(20)); blocker.close();
+            }
+            { QSettings target(QDir(settings).filePath("Decodium/DecoDXLog.ini"),QSettings::IniFormat);
+              target.setValue("rig/enabled",false); target.setValue("cluster/sources",QStringLiteral("[]")); target.setValue("cards/card",card(localImage,"local")); target.sync();
+              QVERIFY2(stageImport(target,transfer,log,false,&error),qPrintable(error)); }
+            QVERIFY(QFile::remove(sourceImage));
+            QFile marker(dir.filePath(".decodxlog-bulk-test")); QVERIFY(marker.open(QIODevice::WriteOnly));
+            QCOMPARE(marker.write("synthetic-test-only\n"),qint64(20)); marker.close();
+            QProcessEnvironment env=QProcessEnvironment::systemEnvironment(); env.insert("QT_QPA_PLATFORM","offscreen"); env.insert("QT_QUICK_BACKEND","software");
+            env.insert("DECODXLOG_TEST_SILENT","1"); env.insert("DECODXLOG_DATA_ROOT",dir.path()); env.insert("DECODXLOG_BULK_TEST_MODE","1"); env.insert("DECODXLOG_GRAB_MS","4000");
+            QProcess app; app.setProcessEnvironment(env); app.setProcessChannelMode(QProcess::MergedChannels);
+            app.start(QStringLiteral(DECOLOG_APP),{"--software-renderer","--settings",settings,"--db",log,"--port","0","--show","settingscardprobe","--grab",dir.filePath("screen.png")});
+            QVERIFY(app.waitForStarted(10000)); QVERIFY(app.waitForFinished(30000)); const auto output=app.readAll(); QCOMPARE(app.exitCode(),0);
+            QVERIFY2(output.contains(conflict ? "PROBE card width=24 height=12 text=local" : "PROBE card width=16 height=12 text=source"),output.constData());
+            QSettings target(QDir(settings).filePath("Decodium/DecoDXLog.ini"),QSettings::IniFormat); target.sync();
+            QCOMPARE(target.contains("settingsTransfer/pending"),conflict);
+        }
+    }
+    void settingsImportedCallListsAB()
+    {
+        using namespace decolog::core::settingstransfer;
+        for (const bool conflict : {false,true}) {
+            QTemporaryDir dir; QVERIFY(dir.isValid());
+            const auto settings=dir.filePath("settings"),log=dir.filePath("test.sqlite"),source=dir.filePath("source"),
+                       destination=dir.filePath("Decodium/DecoDXLog");
+            QVERIFY(QDir().mkpath(QDir(settings).filePath("Decodium")));
+            QVERIFY(QDir().mkpath(QDir(source).filePath("call-lists"))); QVERIFY(QDir().mkpath(QDir(destination).filePath("call-lists")));
+            { decolog::core::LogDatabase db; QVERIFY(db.open(log)); }
+            const auto writeList=[](const QString& root,const QByteArray& csv) {
+                const QDir folder(QDir(root).filePath("call-lists")); QFile data(folder.filePath("source.txt"));
+                if (!data.open(QIODevice::WriteOnly) || data.write(csv)!=csv.size()) return false;
+                data.close();
+                const QJsonObject row{{"id","shared"},{"label","Test"},{"path",QString()}, {"cache","source.txt"},
+                    {"importedAt","2026-01-01"},{"enabled",true},{"options",QJsonObject{}}};
+                const auto bytes=QJsonDocument(QJsonObject{{"version",1},{"sources",QJsonArray{row}}}).toJson();
+                QFile manifest(folder.filePath("lists.json")); return manifest.open(QIODevice::WriteOnly) && manifest.write(bytes)==bytes.size();
+            };
+            QVERIFY(writeList(source,"Call,Name\nK1SRC,Source\n"));
+            if (conflict) QVERIFY(writeList(destination,"Call,Name\nW1LOCAL,Local\n"));
+            { QSettings src(dir.filePath("source.ini"),QSettings::IniFormat); QByteArray transfer=exportSettings(src); QString error;
+              QVERIFY2(attachResources(&transfer,source,&error),qPrintable(error));
+              QSettings target(QDir(settings).filePath("Decodium/DecoDXLog.ini"),QSettings::IniFormat);
+              target.setValue("rig/enabled",false); target.setValue("cluster/sources",QStringLiteral("[]")); target.sync();
+              QVERIFY2(stageImport(target,transfer,log,false,&error),qPrintable(error)); }
+            QFile marker(dir.filePath(".decodxlog-bulk-test")); QVERIFY(marker.open(QIODevice::WriteOnly));
+            QCOMPARE(marker.write("synthetic-test-only\n"),qint64(20)); marker.close();
+            QProcessEnvironment env=QProcessEnvironment::systemEnvironment(); env.insert("QT_QPA_PLATFORM","offscreen"); env.insert("QT_QUICK_BACKEND","software");
+            env.insert("DECODXLOG_TEST_SILENT","1"); env.insert("DECODXLOG_DATA_ROOT",dir.path()); env.insert("DECODXLOG_BULK_TEST_MODE","1"); env.insert("DECODXLOG_GRAB_MS","4000");
+            QProcess app; app.setProcessEnvironment(env); app.setProcessChannelMode(QProcess::MergedChannels);
+            app.start(QStringLiteral(DECOLOG_APP),{"--software-renderer","--settings",settings,"--db",log,"--port","0","--show","settingscalllistsprobe","--grab",dir.filePath("screen.png")});
+            QVERIFY(app.waitForStarted(10000)); QVERIFY(app.waitForFinished(30000)); const auto output=app.readAll(); QCOMPARE(app.exitCode(),0);
+            QVERIFY2(output.contains(conflict ? "PROBE call lists source=0 local=1" : "PROBE call lists source=1 local=0"),output.constData());
+        }
+    }
+    void settingsImportedSuperCheckAB()
+    {
+        using namespace decolog::core::settingstransfer;
+        for (const bool conflict : {false,true}) {
+            QTemporaryDir dir; QVERIFY(dir.isValid());
+            const auto settings=dir.filePath("settings"), log=dir.filePath("test.sqlite"), source=dir.filePath("source"),
+                       destination=dir.filePath("Decodium/DecoDXLog");
+            QVERIFY(QDir().mkpath(QDir(settings).filePath("Decodium"))); QVERIFY(QDir().mkpath(source)); QVERIFY(QDir().mkpath(destination));
+            { decolog::core::LogDatabase db; QVERIFY(db.open(log)); }
+            { QFile f(QDir(source).filePath("MASTER.SCP")); QVERIFY(f.open(QIODevice::WriteOnly)); QCOMPARE(f.write("K1SRC\n"),qint64(6)); }
+            if (conflict) { QFile f(QDir(destination).filePath("MASTER.SCP")); QVERIFY(f.open(QIODevice::WriteOnly)); QCOMPARE(f.write("W1LOCAL\n"),qint64(8)); }
+            { QSettings src(dir.filePath("source.ini"),QSettings::IniFormat); QByteArray transfer=exportSettings(src); QString error;
+              QVERIFY2(attachResources(&transfer,source,&error),qPrintable(error));
+              QSettings target(QDir(settings).filePath("Decodium/DecoDXLog.ini"),QSettings::IniFormat);
+              target.setValue("rig/enabled",false); target.setValue("cluster/sources",QStringLiteral("[]")); target.sync();
+              QVERIFY2(stageImport(target,transfer,log,false,&error),qPrintable(error)); }
+            QFile marker(dir.filePath(".decodxlog-bulk-test")); QVERIFY(marker.open(QIODevice::WriteOnly));
+            QCOMPARE(marker.write("synthetic-test-only\n"),qint64(20)); marker.close();
+            QProcessEnvironment env=QProcessEnvironment::systemEnvironment(); env.insert("QT_QPA_PLATFORM","offscreen"); env.insert("QT_QUICK_BACKEND","software");
+            env.insert("DECODXLOG_TEST_SILENT","1"); env.insert("DECODXLOG_DATA_ROOT",dir.path()); env.insert("DECODXLOG_BULK_TEST_MODE","1"); env.insert("DECODXLOG_GRAB_MS","4000");
+            QProcess app; app.setProcessEnvironment(env); app.setProcessChannelMode(QProcess::MergedChannels);
+            app.start(QStringLiteral(DECOLOG_APP),{"--software-renderer","--settings",settings,"--db",log,"--port","0","--show","settingsscpprobe","--grab",dir.filePath("screen.png")});
+            QVERIFY(app.waitForStarted(10000)); QVERIFY(app.waitForFinished(30000)); const auto output=app.readAll(); QCOMPARE(app.exitCode(),0);
+            QVERIFY2(output.contains(conflict ? "PROBE scp source=false local=true" : "PROBE scp source=true local=false"),output.constData());
+        }
+    }
+    void settingsImportedAwardRulesAB()
+    {
+        using namespace decolog::core::settingstransfer;
+        for (const bool conflict : {false,true}) {
+            QTemporaryDir dir; QVERIFY(dir.isValid());
+            const auto settings=dir.filePath("settings"),log=dir.filePath("test.sqlite"),sourceRoot=dir.filePath("source"),
+                       sourceLocal=dir.filePath("source-local"),destinationLocal=dir.filePath("Decodium-local/DecoDXLog");
+            QVERIFY(QDir().mkpath(QDir(settings).filePath("Decodium"))); QVERIFY(QDir().mkpath(sourceRoot));
+            QVERIFY(QDir().mkpath(QDir(sourceLocal).filePath("awards/.history"))); QVERIFY(QDir().mkpath(QDir(destinationLocal).filePath("awards")));
+            { using namespace decolog::core; LogDatabase db; QVERIFY(db.open(log));
+              for (const auto& row : QList<AdifRecord>{
+                       {{"CALL","K1OLD"},{"QSO_DATE","20250301"},{"TIME_ON","1200"},{"BAND","20m"},{"MODE","CW"},{"DXCC","291"}},
+                       {{"CALL","DL1NEW"},{"QSO_DATE","20260301"},{"TIME_ON","1200"},{"BAND","20m"},{"MODE","CW"},{"DXCC","230"}}})
+                  QCOMPARE(db.insertQso(row,"fixture").status,InsertResult::Status::Inserted); }
+            const QByteArray incoming=R"({"format":"decodxlog-award-rule-1","id":"club_dx","title":"Source rule","source":"fixture","version":"2026","validFrom":"2026-01-01","validTo":"2026-12-31","keyField":"DXCC","target":1})";
+            const QByteArray history=R"({"format":"decodxlog-award-rule-1","id":"club_dx","title":"Older rule","source":"fixture","version":"2025","validFrom":"2025-01-01","validTo":"2025-12-31","keyField":"DXCC","target":1})";
+            const QByteArray local=R"({"format":"decodxlog-award-rule-1","id":"club_dx","title":"Local rule","source":"fixture","version":"2026","validFrom":"2026-01-01","validTo":"2026-12-31","keyField":"DXCC","target":2})";
+            { QFile f(QDir(sourceLocal).filePath("awards/source.json")); QVERIFY(f.open(QIODevice::WriteOnly)); QCOMPARE(f.write(incoming),qint64(incoming.size())); }
+            { QFile f(QDir(sourceLocal).filePath("awards/.history/older.json")); QVERIFY(f.open(QIODevice::WriteOnly)); QCOMPARE(f.write(history),qint64(history.size())); }
+            if (conflict) { QFile f(QDir(destinationLocal).filePath("awards/local.json")); QVERIFY(f.open(QIODevice::WriteOnly)); QCOMPARE(f.write(local),qint64(local.size())); }
+            { QSettings source(dir.filePath("source.ini"),QSettings::IniFormat); QByteArray transfer=exportSettings(source); QString error;
+              QVERIFY2(attachResources(&transfer,sourceRoot,&error,sourceLocal),qPrintable(error));
+              QSettings target(QDir(settings).filePath("Decodium/DecoDXLog.ini"),QSettings::IniFormat);
+              target.setValue("ui/language","en"); target.setValue("rig/enabled",false); target.setValue("cluster/sources",QStringLiteral("[]")); target.sync();
+              QVERIFY2(stageImport(target,transfer,log,false,&error),qPrintable(error)); }
+            QFile marker(dir.filePath(".decodxlog-bulk-test")); QVERIFY(marker.open(QIODevice::WriteOnly));
+            QCOMPARE(marker.write("synthetic-test-only\n"),qint64(20)); marker.close();
+            QProcessEnvironment env=QProcessEnvironment::systemEnvironment(); env.insert("QT_QPA_PLATFORM","offscreen"); env.insert("QT_QUICK_BACKEND","software");
+            env.insert("DECODXLOG_TEST_SILENT","1"); env.insert("DECODXLOG_TRACE_ACTIVITY","1"); env.insert("DECODXLOG_DATA_ROOT",dir.path());
+            env.insert("DECODXLOG_BULK_TEST_MODE","1"); env.insert("DECODXLOG_GRAB_MS","4000");
+            QProcess app; app.setProcessEnvironment(env); app.setProcessChannelMode(QProcess::MergedChannels);
+            app.start(QStringLiteral(DECOLOG_APP),{"--software-renderer","--settings",settings,"--db",log,"--port","0","--show","settingsawardrulesprobe","--grab",dir.filePath("screen.png")});
+            QVERIFY(app.waitForStarted(10000)); QVERIFY(app.waitForFinished(30000)); const auto output=app.readAll(); QCOMPARE(app.exitCode(),0);
+            QVERIFY2(output.contains(conflict ? "PROBE award rules found=true title=Local rule worked=2" : "PROBE award rules found=true title=Source rule worked=2"),output.constData());
+            if (conflict) QVERIFY2(output.contains("award-rules/active/club_dx--2026--"),output.constData());
+            QSettings target(QDir(settings).filePath("Decodium/DecoDXLog.ini"),QSettings::IniFormat); target.sync(); QVERIFY(!target.contains("settingsTransfer/pending"));
+        }
+    }
+    void settingsImportedCountryExceptionsAB()
+    {
+        using namespace decolog::core::settingstransfer;
+        for (const bool conflict : {false,true}) {
+            QTemporaryDir dir; QVERIFY(dir.isValid());
+            const auto settings=dir.filePath("settings"),log=dir.filePath("test.sqlite"),sourceRoot=dir.filePath("source"),
+                       destinationRoot=dir.filePath("Decodium/DecoDXLog");
+            QVERIFY(QDir().mkpath(QDir(settings).filePath("Decodium"))); QVERIFY(QDir().mkpath(sourceRoot)); QVERIFY(QDir().mkpath(destinationRoot));
+            { decolog::core::LogDatabase db; QVERIFY(db.open(log)); }
+            { QFile source(QDir(sourceRoot).filePath("cty-eccezioni.txt")); QVERIFY(source.open(QIODevice::WriteOnly));
+              source.write("=K1TEST 248\n=VP0SG 240\n"); }
+            { QFile local(QDir(destinationRoot).filePath("cty-eccezioni.txt")); QVERIFY(local.open(QIODevice::WriteOnly));
+              local.write(conflict ? "# destination\n=VP0SG 250\n" : "# destination\n"); }
+            { QSettings source(dir.filePath("source.ini"),QSettings::IniFormat); QByteArray transfer=exportSettings(source); QString error;
+              QVERIFY2(attachResources(&transfer,sourceRoot,&error),qPrintable(error));
+              QSettings target(QDir(settings).filePath("Decodium/DecoDXLog.ini"),QSettings::IniFormat);
+              target.setValue("ui/language","en"); target.setValue("rig/enabled",false); target.setValue("cluster/sources",QStringLiteral("[]")); target.sync();
+              QVERIFY2(stageImport(target,transfer,log,false,&error),qPrintable(error)); }
+            QFile marker(dir.filePath(".decodxlog-bulk-test")); QVERIFY(marker.open(QIODevice::WriteOnly));
+            QCOMPARE(marker.write("synthetic-test-only\n"),qint64(20)); marker.close();
+            QProcessEnvironment env=QProcessEnvironment::systemEnvironment(); env.insert("QT_QPA_PLATFORM","offscreen"); env.insert("QT_QUICK_BACKEND","software");
+            env.insert("DECODXLOG_TEST_SILENT","1"); env.insert("DECODXLOG_TRACE_ACTIVITY","1"); env.insert("DECODXLOG_DATA_ROOT",dir.path());
+            env.insert("DECODXLOG_BULK_TEST_MODE","1"); env.insert("DECODXLOG_GRAB_MS","4000");
+            QProcess app; app.setProcessEnvironment(env); app.setProcessChannelMode(QProcess::MergedChannels);
+            app.start(QStringLiteral(DECOLOG_APP),{"--software-renderer","--settings",settings,"--db",log,"--port","0","--show","settingscountryexceptionsprobe","--grab",dir.filePath("screen.png")});
+            QVERIFY(app.waitForStarted(10000)); QVERIFY(app.waitForFinished(30000)); const auto output=app.readAll(); QCOMPARE(app.exitCode(),0);
+            QVERIFY2(output.contains(conflict ? "PROBE country exceptions added=248 conflict=250" : "PROBE country exceptions added=248 conflict=240"),output.constData());
+            if (conflict) QVERIFY2(output.contains("cty-eccezioni.txt/=VP0SG"),output.constData());
+            QSettings target(QDir(settings).filePath("Decodium/DecoDXLog.ini"),QSettings::IniFormat); target.sync();
+            QVERIFY(!target.contains("settingsTransfer/pending"));
+        }
+    }
+    void settingsImportedBalloonViaUdpAB()
+    {
+        using namespace decolog::core;
+        using namespace decolog::core::settingstransfer;
+        for (const bool includeDevice : {false,true}) {
+            QTemporaryDir dir; QVERIFY(dir.isValid());
+            const auto settings=dir.filePath("settings"),log=dir.filePath("test.sqlite");
+            QVERIFY(QDir().mkpath(QDir(settings).filePath("Decodium")));
+            { LogDatabase db; QVERIFY(db.open(log)); }
+            { QSettings source(dir.filePath("source.ini"),QSettings::IniFormat);
+              source.setValue("incomingBalloon/screenX",200000); source.setValue("incomingBalloon/screenY",100);
+              source.setValue("incomingBalloon/hasScreenPosition",true); source.sync();
+              QSettings target(QDir(settings).filePath("Decodium/DecoDXLog.ini"),QSettings::IniFormat);
+              target.setValue("ui/language","en"); target.setValue("rig/enabled",false); target.setValue("cluster/sources",QStringLiteral("[]"));
+              target.setValue("incomingBalloon/screenX",100); target.setValue("incomingBalloon/screenY",100);
+              target.setValue("incomingBalloon/hasScreenPosition",true); target.sync();
+              QString error; QVERIFY2(stageImport(target,exportSettings(source),log,includeDevice,&error),qPrintable(error)); }
+            QFile marker(dir.filePath(".decodxlog-bulk-test")); QVERIFY(marker.open(QIODevice::WriteOnly));
+            QCOMPARE(marker.write("synthetic-test-only\n"),qint64(20)); marker.close();
+            quint16 port=0; { QUdpSocket probe; QVERIFY(probe.bind(QHostAddress::LocalHost,0)); port=probe.localPort(); }
+            QProcessEnvironment env=QProcessEnvironment::systemEnvironment(); env.insert("QT_QPA_PLATFORM","offscreen"); env.insert("QT_QUICK_BACKEND","software");
+            env.insert("DECODXLOG_TEST_SILENT","1"); env.insert("DECODXLOG_TRACE_ACTIVITY","1"); env.insert("DECODXLOG_DATA_ROOT",dir.path());
+            env.insert("DECODXLOG_BULK_TEST_MODE","1"); env.insert("DECODXLOG_GRAB_MS","8000");
+            QProcess app; app.setProcessEnvironment(env); app.setProcessChannelMode(QProcess::MergedChannels);
+            app.start(QStringLiteral(DECOLOG_APP),{"--software-renderer","--settings",settings,"--db",log,"--port",QString::number(port),"--show","settingsballoonudprecoveryprobe","--grab",dir.filePath("screen.png")});
+            QVERIFY(app.waitForStarted(10000)); QByteArray output; QElapsedTimer timer; timer.start();
+            while (!output.contains("[activity] UDP|info|") && timer.elapsed()<15000 && app.state()!=QProcess::NotRunning) { app.waitForReadyRead(100); output+=app.readAll(); }
+            QVERIFY2(output.contains("[activity] UDP|info|"),output.constData());
+            const auto now=QDateTime::currentDateTimeUtc();
+            AdifRecord record{{"CALL","K1TEST"},{"QSO_DATE",now.toString("yyyyMMdd")},{"TIME_ON",now.toString("HHmmss")},
+                              {"BAND","20m"},{"MODE","FT8"},{"GRIDSQUARE","FN31"},{"RST_SENT","-10"},{"RST_RCVD","-09"}};
+            const QByteArray data=wsjtx::buildLoggedAdif("WSJT-X",adif::writeRecord(record).toUtf8());
+            QUdpSocket sender; QCOMPARE(sender.writeDatagram(data,QHostAddress::LocalHost,port),qint64(data.size()));
+            QVERIFY(app.waitForFinished(20000)); output+=app.readAll(); QCOMPARE(app.exitCode(),0);
+            const auto match=QRegularExpression(QStringLiteral("PROBE UDP balloon recovery visible=true savedX=(-?\\d+) x=(-?\\d+) y=(-?\\d+) inside=true")).match(QString::fromUtf8(output));
+            QVERIFY2(match.hasMatch(),output.constData()); const int savedX=match.captured(1).toInt(), x=match.captured(2).toInt(), y=match.captured(3).toInt();
+            QCOMPARE(savedX,includeDevice ? 200000 : 100); QVERIFY(x!=200000);
+            if (!includeDevice) { QCOMPARE(x,100); QCOMPARE(y,100); }
+            QSettings target(QDir(settings).filePath("Decodium/DecoDXLog.ini"),QSettings::IniFormat); target.sync();
+            QVERIFY(!target.contains("settingsTransfer/pending"));
+            LogDatabase db; QVERIFY(db.open(log)); QCOMPARE(db.qsoCount(),qint64(1));
+        }
+    }
+    void settingsImportedBalloonPositionRecoveryAB()
+    {
+        using namespace decolog::core::settingstransfer;
+        for (const bool includeDevice : {false,true}) {
+            QTemporaryDir dir; QVERIFY(dir.isValid());
+            const auto settings=dir.filePath("settings"),log=dir.filePath("test.sqlite");
+            QVERIFY(QDir().mkpath(QDir(settings).filePath("Decodium")));
+            { decolog::core::LogDatabase db; QVERIFY(db.open(log)); }
+            { QSettings source(dir.filePath("source.ini"),QSettings::IniFormat);
+              source.setValue("incomingBalloon/screenX",200000); source.setValue("incomingBalloon/screenY",100);
+              source.setValue("incomingBalloon/hasScreenPosition",true); source.setValue("logColors/colorB4","#123456"); source.sync();
+              QSettings target(QDir(settings).filePath("Decodium/DecoDXLog.ini"),QSettings::IniFormat);
+              target.setValue("ui/language","en"); target.setValue("rig/enabled",false); target.setValue("cluster/sources",QStringLiteral("[]"));
+              target.setValue("incomingBalloon/screenX",100); target.setValue("incomingBalloon/screenY",100);
+              target.setValue("incomingBalloon/hasScreenPosition",true); target.setValue("logColors/colorB4","#654321"); target.sync();
+              QString error; QVERIFY2(stageImport(target,exportSettings(source),log,includeDevice,&error),qPrintable(error)); }
+            QFile marker(dir.filePath(".decodxlog-bulk-test")); QVERIFY(marker.open(QIODevice::WriteOnly));
+            QCOMPARE(marker.write("synthetic-test-only\n"),qint64(20)); marker.close();
+            QProcessEnvironment env=QProcessEnvironment::systemEnvironment(); env.insert("QT_QPA_PLATFORM","offscreen"); env.insert("QT_QUICK_BACKEND","software");
+            env.insert("DECODXLOG_TEST_SILENT","1"); env.insert("DECODXLOG_DATA_ROOT",dir.path()); env.insert("DECODXLOG_BULK_TEST_MODE","1"); env.insert("DECODXLOG_GRAB_MS","4000");
+            QProcess app; app.setProcessEnvironment(env); app.setProcessChannelMode(QProcess::MergedChannels);
+            app.start(QStringLiteral(DECOLOG_APP),{"--software-renderer","--settings",settings,"--db",log,"--port","0","--show","settingsballoonrecoveryprobe","--grab",dir.filePath("screen.png")});
+            QVERIFY(app.waitForStarted(10000)); QVERIFY(app.waitForFinished(30000)); const auto output=app.readAll(); QCOMPARE(app.exitCode(),0);
+            const auto match=QRegularExpression(QStringLiteral("PROBE balloon recovery visible=true savedX=(-?\\d+) x=(-?\\d+) y=(-?\\d+)")).match(QString::fromUtf8(output));
+            QVERIFY2(match.hasMatch(),output.constData()); const int savedX=match.captured(1).toInt(), x=match.captured(2).toInt(), y=match.captured(3).toInt();
+            QVERIFY2(output.contains(" inside=true"),output.constData());
+            QCOMPARE(savedX,includeDevice ? 200000 : 100); QVERIFY(x!=200000);
+            if (!includeDevice) { QCOMPARE(x,100); QCOMPARE(y,100); }
+            QSettings target(QDir(settings).filePath("Decodium/DecoDXLog.ini"),QSettings::IniFormat); target.sync();
+            QVERIFY(!target.contains("settingsTransfer/pending")); QCOMPARE(target.value("logColors/colorB4").toString(),QString("#123456"));
+        }
+    }
+    void settingsExportImmediateBalloonPositionAB()
+    {
+        for (const bool second : {false,true}) {
+            QTemporaryDir dir; QVERIFY(dir.isValid());
+            const auto settings=dir.filePath("settings"),log=dir.filePath("test.sqlite"),outputFile=dir.filePath("export.json");
+            QVERIFY(QDir().mkpath(QDir(settings).filePath("Decodium")));
+            { decolog::core::LogDatabase db; QVERIFY(db.open(log)); }
+            { QSettings s(QDir(settings).filePath("Decodium/DecoDXLog.ini"),QSettings::IniFormat);
+              s.setValue("ui/language","en"); s.setValue("rig/enabled",false); s.setValue("cluster/sources",QStringLiteral("[]"));
+              s.setValue("incomingBalloon/screenX",second ? -800 : 1400); s.setValue("incomingBalloon/screenY",second ? 100 : 200);
+              s.setValue("incomingBalloon/hasScreenPosition",false); s.sync(); }
+            QFile marker(dir.filePath(".decodxlog-bulk-test")); QVERIFY(marker.open(QIODevice::WriteOnly));
+            QCOMPARE(marker.write("synthetic-test-only\n"),qint64(20)); marker.close();
+            QProcessEnvironment env=QProcessEnvironment::systemEnvironment(); env.insert("QT_QPA_PLATFORM","offscreen"); env.insert("QT_QUICK_BACKEND","software");
+            env.insert("DECODXLOG_TEST_SILENT","1"); env.insert("DECODXLOG_DATA_ROOT",dir.path()); env.insert("DECODXLOG_BULK_TEST_MODE","1"); env.insert("DECODXLOG_GRAB_MS","4000");
+            QProcess app; app.setProcessEnvironment(env); app.setProcessChannelMode(QProcess::MergedChannels);
+            const auto probe=QStringLiteral("settingsballoonflushprobe:")+(second?QStringLiteral("second:"):QStringLiteral("first:"))+outputFile;
+            app.start(QStringLiteral(DECOLOG_APP),{"--software-renderer","--settings",settings,"--db",log,"--port","0","--show",probe,"--grab",dir.filePath("screen.png")});
+            QVERIFY(app.waitForStarted(10000)); QVERIFY(app.waitForFinished(30000)); const auto output=app.readAll(); QCOMPARE(app.exitCode(),0);
+            QVERIFY2(output.contains(second ? "PROBE balloon transfer second=true exported=true" : "PROBE balloon transfer second=false exported=true"),output.constData());
+            QFile file(outputFile); QVERIFY(file.open(QIODevice::ReadOnly)); const auto json=file.readAll(); QVariantMap portable,device; QString error;
+            QVERIFY2(decolog::core::settingstransfer::readSettings(json,&portable,&error),qPrintable(error));
+            QVERIFY2(decolog::core::settingstransfer::readDeviceSettings(json,&device,&error),qPrintable(error));
+            QVERIFY(!portable.contains("incomingBalloon/screenX"));
+            QCOMPARE(decolog::core::settingstransfer::decodeValue(device.value("incomingBalloon/screenX")).toInt(),second ? 1400 : -800);
+            QCOMPARE(decolog::core::settingstransfer::decodeValue(device.value("incomingBalloon/screenY")).toInt(),second ? 200 : 100);
+            QCOMPARE(decolog::core::settingstransfer::decodeValue(device.value("incomingBalloon/hasScreenPosition")).toBool(),true);
+        }
+    }
+    void settingsExportConcurrentPanelViewsAB()
+    {
+        for (const bool swap : {false,true}) {
+            QTemporaryDir dir; QVERIFY(dir.isValid());
+            const auto settings=dir.filePath("settings"),log=dir.filePath("test.sqlite"),outputFile=dir.filePath("export.json");
+            QVERIFY(QDir().mkpath(QDir(settings).filePath("Decodium")));
+            { decolog::core::LogDatabase db; QVERIFY(db.open(log)); }
+            { QSettings s(QDir(settings).filePath("Decodium/DecoDXLog.ini"),QSettings::IniFormat);
+              s.setValue("ui/language","en"); s.setValue("rig/enabled",false); s.setValue("cluster/sources",QStringLiteral("[]")); s.sync(); }
+            QFile marker(dir.filePath(".decodxlog-bulk-test")); QVERIFY(marker.open(QIODevice::WriteOnly));
+            QCOMPARE(marker.write("synthetic-test-only\n"),qint64(20)); marker.close();
+            QProcessEnvironment env=QProcessEnvironment::systemEnvironment(); env.insert("QT_QPA_PLATFORM","offscreen"); env.insert("QT_QUICK_BACKEND","software");
+            env.insert("DECODXLOG_TEST_SILENT","1"); env.insert("DECODXLOG_DATA_ROOT",dir.path()); env.insert("DECODXLOG_BULK_TEST_MODE","1"); env.insert("DECODXLOG_GRAB_MS","4000");
+            QProcess app; app.setProcessEnvironment(env); app.setProcessChannelMode(QProcess::MergedChannels);
+            const auto probe=QStringLiteral("settingsdualpanelsflushprobe:")+(swap?QStringLiteral("swap:"):QStringLiteral("normal:"))+outputFile;
+            app.start(QStringLiteral(DECOLOG_APP),{"--software-renderer","--settings",settings,"--db",log,"--port","0","--show",probe,"--grab",dir.filePath("screen.png")});
+            QVERIFY(app.waitForStarted(10000)); QVERIFY(app.waitForFinished(30000)); const auto output=app.readAll(); QCOMPARE(app.exitCode(),0);
+            QVERIFY2(output.contains(swap ? "PROBE dual panels swap=true exported=true" : "PROBE dual panels swap=false exported=true"),output.constData());
+            QFile file(outputFile); QVERIFY(file.open(QIODevice::ReadOnly)); QVariantMap portable; QString error;
+            QVERIFY2(decolog::core::settingstransfer::readSettings(file.readAll(),&portable,&error),qPrintable(error));
+            const QVariantMap expected{{"bandmap/band","20m"},{"bandmap/zoom",3},{"bandmap/useFilter",true},{"bandmap/follow",false},
+                {"layout/decodiumpanel/splitRows",0.7},{"layout/decodiumpanel/splitColumns",0.8},{"layout/decodiumpanel/newestOnTop",true},
+                {"layout/cwpanel/skimmerDetail",true},{"Map/nightOpacity",0.6}};
+            QSettings persisted(QDir(settings).filePath("Decodium/DecoDXLog.ini"),QSettings::IniFormat); persisted.sync();
+            for (auto it=expected.cbegin(); it!=expected.cend(); ++it) {
+                QCOMPARE(decolog::core::settingstransfer::decodeValue(portable.value(it.key())).toString(),it.value().toString());
+                QCOMPARE(persisted.value(it.key()).toString(),it.value().toString());
+            }
+        }
+    }
+    void settingsExportConcurrentClusterViewsAB()
+    {
+        for (const bool swap : {false,true}) {
+            QTemporaryDir dir; QVERIFY(dir.isValid());
+            const auto settings=dir.filePath("settings"),log=dir.filePath("test.sqlite"),outputFile=dir.filePath("export.json");
+            QVERIFY(QDir().mkpath(QDir(settings).filePath("Decodium")));
+            { decolog::core::LogDatabase db; QVERIFY(db.open(log)); }
+            { QSettings s(QDir(settings).filePath("Decodium/DecoDXLog.ini"),QSettings::IniFormat);
+              s.setValue("ui/language","en"); s.setValue("rig/enabled",false); s.setValue("cluster/sources",QStringLiteral("[]"));
+              s.setValue("layout/clusterColumns","call,spotter"); s.setValue("layout/clusterWidths","{\"call\":111}");
+              s.setValue("layout/clusterColumnsContest","call,spotter"); s.setValue("layout/clusterWidthsContest","{\"call\":111}"); s.sync(); }
+            QFile marker(dir.filePath(".decodxlog-bulk-test")); QVERIFY(marker.open(QIODevice::WriteOnly));
+            QCOMPARE(marker.write("synthetic-test-only\n"),qint64(20)); marker.close();
+            QProcessEnvironment env=QProcessEnvironment::systemEnvironment(); env.insert("QT_QPA_PLATFORM","offscreen"); env.insert("QT_QUICK_BACKEND","software");
+            env.insert("DECODXLOG_TEST_SILENT","1"); env.insert("DECODXLOG_DATA_ROOT",dir.path()); env.insert("DECODXLOG_BULK_TEST_MODE","1"); env.insert("DECODXLOG_GRAB_MS","4000");
+            QProcess app; app.setProcessEnvironment(env); app.setProcessChannelMode(QProcess::MergedChannels);
+            const auto probe=QStringLiteral("settingsdualclusterflushprobe:")+(swap?QStringLiteral("swap:"):QStringLiteral("normal:"))+outputFile;
+            app.start(QStringLiteral(DECOLOG_APP),{"--software-renderer","--settings",settings,"--db",log,"--port","0","--show",probe,"--grab",dir.filePath("screen.png")});
+            QVERIFY(app.waitForStarted(10000)); QVERIFY(app.waitForFinished(30000)); const auto output=app.readAll(); QCOMPARE(app.exitCode(),0);
+            QVERIFY2(output.contains(swap ? "PROBE dual cluster swap=true exported=true" : "PROBE dual cluster swap=false exported=true"),output.constData());
+            QFile file(outputFile); QVERIFY(file.open(QIODevice::ReadOnly)); QVariantMap portable; QString error;
+            QVERIFY2(decolog::core::settingstransfer::readSettings(file.readAll(),&portable,&error),qPrintable(error));
+            const QMap<QString,QString> expected{{"layout/clusterColumns","call,mode,band"}, {"layout/clusterWidths","{\"call\":115}"},
+                {"layout/clusterColumnsContest","call,band,mode"}, {"layout/clusterWidthsContest","{\"call\":175}"}};
+            QSettings persisted(QDir(settings).filePath("Decodium/DecoDXLog.ini"),QSettings::IniFormat); persisted.sync();
+            for (auto it=expected.cbegin(); it!=expected.cend(); ++it) {
+                QCOMPARE(decolog::core::settingstransfer::decodeValue(portable.value(it.key())).toString(),it.value());
+                QCOMPARE(persisted.value(it.key()).toString(),it.value());
+            }
+        }
+    }
+    void settingsExportConcurrentLogbookViewsAB()
+    {
+        for (const bool swap : {false,true}) {
+            QTemporaryDir dir; QVERIFY(dir.isValid());
+            const auto settings=dir.filePath("settings"),log=dir.filePath("test.sqlite"),outputFile=dir.filePath("export.json");
+            QVERIFY(QDir().mkpath(QDir(settings).filePath("Decodium")));
+            { decolog::core::LogDatabase db; QVERIFY(db.open(log)); }
+            { QSettings s(QDir(settings).filePath("Decodium/DecoDXLog.ini"),QSettings::IniFormat);
+              s.setValue("ui/language","en"); s.setValue("rig/enabled",false); s.setValue("cluster/sources",QStringLiteral("[]"));
+              s.setValue("layout/hiddenColumns","name"); s.setValue("layout/columnWidths","{\"call\":111}");
+              s.setValue("layout/savedFilters",QVariantMap{{"Old",QVariantMap{{"text","OLD"}}}}); s.sync(); }
+            QFile marker(dir.filePath(".decodxlog-bulk-test")); QVERIFY(marker.open(QIODevice::WriteOnly));
+            QCOMPARE(marker.write("synthetic-test-only\n"),qint64(20)); marker.close();
+            QProcessEnvironment env=QProcessEnvironment::systemEnvironment(); env.insert("QT_QPA_PLATFORM","offscreen"); env.insert("QT_QUICK_BACKEND","software");
+            env.insert("DECODXLOG_TEST_SILENT","1"); env.insert("DECODXLOG_DATA_ROOT",dir.path()); env.insert("DECODXLOG_BULK_TEST_MODE","1"); env.insert("DECODXLOG_GRAB_MS","4000");
+            QProcess app; app.setProcessEnvironment(env); app.setProcessChannelMode(QProcess::MergedChannels);
+            const auto probe=QStringLiteral("settingsduallogflushprobe:")+(swap?QStringLiteral("swap:"):QStringLiteral("normal:"))+outputFile;
+            app.start(QStringLiteral(DECOLOG_APP),{"--software-renderer","--settings",settings,"--db",log,"--port","0","--show",probe,"--grab",dir.filePath("screen.png")});
+            QVERIFY(app.waitForStarted(10000)); QVERIFY(app.waitForFinished(30000)); const auto output=app.readAll(); QCOMPARE(app.exitCode(),0);
+            QVERIFY2(output.contains(swap ? "PROBE dual log transfer swap=true exported=true" : "PROBE dual log transfer swap=false exported=true"),output.constData());
+            QFile file(outputFile); QVERIFY(file.open(QIODevice::ReadOnly)); QVariantMap portable; QString error;
+            QVERIFY2(decolog::core::settingstransfer::readSettings(file.readAll(),&portable,&error),qPrintable(error));
+            QCOMPARE(decolog::core::settingstransfer::decodeValue(portable.value("layout/hiddenColumns")).toString(),QString("dxcc,source"));
+            QCOMPARE(decolog::core::settingstransfer::decodeValue(portable.value("layout/columnWidths")).toString(),QString("{\"call\":173}"));
+            QCOMPARE(decolog::core::settingstransfer::decodeValue(portable.value("layout/savedFilters")).toMap().value("Recent").toMap().value("text").toString(),QString("SYNTHETIC"));
+            QSettings persisted(QDir(settings).filePath("Decodium/DecoDXLog.ini"),QSettings::IniFormat); persisted.sync();
+            QCOMPARE(persisted.value("layout/hiddenColumns").toString(),QString("dxcc,source"));
+            QCOMPARE(persisted.value("layout/columnWidths").toString(),QString("{\"call\":173}"));
+            QCOMPARE(persisted.value("layout/savedFilters").toMap().value("Recent").toMap().value("text").toString(),QString("SYNTHETIC"));
+            QProcess reopened; reopened.setProcessEnvironment(env); reopened.setProcessChannelMode(QProcess::MergedChannels);
+            reopened.start(QStringLiteral(DECOLOG_APP),{"--software-renderer","--settings",settings,"--db",log,"--port","0","--show","settingsduallogreadprobe","--grab",dir.filePath("reopened.png")});
+            QVERIFY(reopened.waitForStarted(10000)); QVERIFY(reopened.waitForFinished(30000)); const auto readOutput=reopened.readAll(); QCOMPARE(reopened.exitCode(),0);
+            QVERIFY2(readOutput.contains("PROBE dual log read hidden=dxcc,source widths={\"call\":173} filter=SYNTHETIC"),readOutput.constData());
+        }
+    }
+    void settingsImportedWindowPositionRecoveryAB()
+    {
+        using namespace decolog::core::settingstransfer;
+        for (const bool includeDevice : {false,true}) {
+            QTemporaryDir dir; QVERIFY(dir.isValid());
+            const auto settings=dir.filePath("settings"),log=dir.filePath("test.sqlite");
+            QVERIFY(QDir().mkpath(QDir(settings).filePath("Decodium")));
+            { decolog::core::LogDatabase db; QVERIFY(db.open(log)); }
+            { QSettings source(dir.filePath("source.ini"),QSettings::IniFormat);
+              source.setValue("layout/windowX",200000); source.setValue("layout/windowY",100);
+              source.setValue("logColors/colorB4","#123456"); source.sync();
+              QSettings target(QDir(settings).filePath("Decodium/DecoDXLog.ini"),QSettings::IniFormat);
+              target.setValue("ui/language","en"); target.setValue("rig/enabled",false); target.setValue("cluster/sources",QStringLiteral("[]"));
+              target.setValue("layout/windowX",100); target.setValue("layout/windowY",100); target.setValue("logColors/colorB4","#654321"); target.sync();
+              QString error; QVERIFY2(stageImport(target,exportSettings(source),log,includeDevice,&error),qPrintable(error)); }
+            QFile marker(dir.filePath(".decodxlog-bulk-test")); QVERIFY(marker.open(QIODevice::WriteOnly));
+            QCOMPARE(marker.write("synthetic-test-only\n"),qint64(20)); marker.close();
+            QProcessEnvironment env=QProcessEnvironment::systemEnvironment(); env.insert("QT_QPA_PLATFORM","offscreen"); env.insert("QT_QUICK_BACKEND","software");
+            env.insert("DECODXLOG_TEST_SILENT","1"); env.insert("DECODXLOG_DATA_ROOT",dir.path()); env.insert("DECODXLOG_BULK_TEST_MODE","1"); env.insert("DECODXLOG_GRAB_MS","4000");
+            QProcess app; app.setProcessEnvironment(env); app.setProcessChannelMode(QProcess::MergedChannels);
+            app.start(QStringLiteral(DECOLOG_APP),{"--software-renderer","--settings",settings,"--db",log,"--port","0","--show","settingswindowrecoveryprobe","--grab",dir.filePath("screen.png")});
+            QVERIFY(app.waitForStarted(10000)); QVERIFY(app.waitForFinished(30000)); const auto output=app.readAll(); QCOMPARE(app.exitCode(),0);
+            const auto match=QRegularExpression(QStringLiteral("PROBE window recovery visible=true x=(-?\\d+) y=(-?\\d+)")).match(QString::fromUtf8(output));
+            QVERIFY2(match.hasMatch(),output.constData()); const int x=match.captured(1).toInt();
+            QVERIFY(x!=200000);
+            if (includeDevice) QVERIFY2(x!=100,output.constData()); else QCOMPARE(x,100);
+            QSettings target(QDir(settings).filePath("Decodium/DecoDXLog.ini"),QSettings::IniFormat); target.sync();
+            QVERIFY(!target.contains("settingsTransfer/pending")); QCOMPARE(target.value("logColors/colorB4").toString(),QString("#123456"));
+        }
+    }
+    void settingsWindowPositionRecoveryAB()
+    {
+        for (const bool offscreen : {false,true}) {
+            QTemporaryDir dir; QVERIFY(dir.isValid());
+            const auto settings=dir.filePath("settings"),log=dir.filePath("test.sqlite");
+            QVERIFY(QDir().mkpath(QDir(settings).filePath("Decodium")));
+            { decolog::core::LogDatabase db; QVERIFY(db.open(log)); }
+            { QSettings s(QDir(settings).filePath("Decodium/DecoDXLog.ini"),QSettings::IniFormat);
+              s.setValue("ui/language","en"); s.setValue("rig/enabled",false); s.setValue("cluster/sources",QStringLiteral("[]"));
+              s.setValue("layout/windowX",offscreen ? 200000 : 100); s.setValue("layout/windowY",100); s.sync(); }
+            QFile marker(dir.filePath(".decodxlog-bulk-test")); QVERIFY(marker.open(QIODevice::WriteOnly));
+            QCOMPARE(marker.write("synthetic-test-only\n"),qint64(20)); marker.close();
+            QProcessEnvironment env=QProcessEnvironment::systemEnvironment(); env.insert("QT_QPA_PLATFORM","offscreen"); env.insert("QT_QUICK_BACKEND","software");
+            env.insert("DECODXLOG_TEST_SILENT","1"); env.insert("DECODXLOG_DATA_ROOT",dir.path()); env.insert("DECODXLOG_BULK_TEST_MODE","1"); env.insert("DECODXLOG_GRAB_MS","4000");
+            QProcess app; app.setProcessEnvironment(env); app.setProcessChannelMode(QProcess::MergedChannels);
+            app.start(QStringLiteral(DECOLOG_APP),{"--software-renderer","--settings",settings,"--db",log,"--port","0","--show","settingswindowrecoveryprobe","--grab",dir.filePath("screen.png")});
+            QVERIFY(app.waitForStarted(10000)); QVERIFY(app.waitForFinished(30000)); const auto output=app.readAll(); QCOMPARE(app.exitCode(),0);
+            QVERIFY2(output.contains("PROBE window recovery visible=true"),output.constData());
+            QVERIFY2(!output.contains("PROBE window recovery visible=true x=200000"),output.constData());
+            if (!offscreen) QVERIFY2(output.contains("PROBE window recovery visible=true x=100 y=100"),output.constData());
+        }
+    }
+    void settingsExportImmediateWindowPlacementsAB()
+    {
+        for (const bool second : {false,true}) {
+            QTemporaryDir dir; QVERIFY(dir.isValid());
+            const auto settings=dir.filePath("settings"),log=dir.filePath("test.sqlite"),outputFile=dir.filePath("export.json");
+            QVERIFY(QDir().mkpath(QDir(settings).filePath("Decodium")));
+            { decolog::core::LogDatabase db; QVERIFY(db.open(log)); }
+            { QSettings s(QDir(settings).filePath("Decodium/DecoDXLog.ini"),QSettings::IniFormat);
+              s.setValue("ui/language","en"); s.setValue("rig/enabled",false); s.setValue("cluster/sources",QStringLiteral("[]"));
+              for (const auto* key : {"statsWindow/width","cardsWindow/width","chatWindow/width","layout/popWidth","contestWindow/width"})
+                  s.setValue(QLatin1String(key),second ? 1000 : 1100);
+              s.sync(); }
+            QFile marker(dir.filePath(".decodxlog-bulk-test")); QVERIFY(marker.open(QIODevice::WriteOnly));
+            QCOMPARE(marker.write("synthetic-test-only\n"),qint64(20)); marker.close();
+            QProcessEnvironment env=QProcessEnvironment::systemEnvironment(); env.insert("QT_QPA_PLATFORM","offscreen"); env.insert("QT_QUICK_BACKEND","software");
+            env.insert("DECODXLOG_TEST_SILENT","1"); env.insert("DECODXLOG_DATA_ROOT",dir.path()); env.insert("DECODXLOG_BULK_TEST_MODE","1"); env.insert("DECODXLOG_GRAB_MS","4000");
+            QProcess app; app.setProcessEnvironment(env); app.setProcessChannelMode(QProcess::MergedChannels);
+            const auto probe=QStringLiteral("settingswindowsflushprobe:")+(second?QStringLiteral("second:"):QStringLiteral("first:"))+outputFile;
+            app.start(QStringLiteral(DECOLOG_APP),{"--software-renderer","--settings",settings,"--db",log,"--port","0","--show",probe,"--grab",dir.filePath("screen.png")});
+            QVERIFY(app.waitForStarted(10000)); QVERIFY(app.waitForFinished(30000)); const auto output=app.readAll(); QCOMPARE(app.exitCode(),0);
+            QVERIFY2(output.contains(second ? "PROBE windows transfer second=true width=1100 exported=true" : "PROBE windows transfer second=false width=1000 exported=true"),output.constData());
+            QFile file(outputFile); QVERIFY(file.open(QIODevice::ReadOnly)); const auto json=file.readAll(); QVariantMap device; QString error;
+            QVERIFY2(decolog::core::settingstransfer::readDeviceSettings(json,&device,&error),qPrintable(error));
+            for (const auto* key : {"statsWindow/width","cardsWindow/width","chatWindow/width","layout/popWidth","contestWindow/width"})
+                QCOMPARE(decolog::core::settingstransfer::decodeValue(device.value(QLatin1String(key))).toInt(),second ? 1100 : 1000);
+        }
+    }
+    void settingsExportImmediateGeometryAndMapAB()
+    {
+        for (const bool second : {false,true}) {
+            QTemporaryDir dir; QVERIFY(dir.isValid());
+            const auto settings=dir.filePath("settings"),log=dir.filePath("test.sqlite"),outputFile=dir.filePath("export.json");
+            QVERIFY(QDir().mkpath(QDir(settings).filePath("Decodium")));
+            { decolog::core::LogDatabase db; QVERIFY(db.open(log)); }
+            { QSettings s(QDir(settings).filePath("Decodium/DecoDXLog.ini"),QSettings::IniFormat);
+              s.setValue("ui/language","en"); s.setValue("rig/enabled",false); s.setValue("cluster/sources",QStringLiteral("[]"));
+              s.setValue("Map/nightOpacity",second ? 0.2 : 0.6);
+              s.setValue("layout/panel/logbook/windowWidth",second ? 700 : 860); s.setValue("layout/panel/logbook/windowHeight",second ? 500 : 640);
+              s.setValue("rotor/enabled",false); s.setValue("rotorWindow/nightMode",!second);
+              s.setValue("clusterWindow/width",second ? 920 : 1120); s.setValue("rotorWindow/width",second ? 1000 : 1100); s.sync(); }
+            QFile marker(dir.filePath(".decodxlog-bulk-test")); QVERIFY(marker.open(QIODevice::WriteOnly));
+            QCOMPARE(marker.write("synthetic-test-only\n"),qint64(20)); marker.close();
+            QProcessEnvironment env=QProcessEnvironment::systemEnvironment(); env.insert("QT_QPA_PLATFORM","offscreen"); env.insert("QT_QUICK_BACKEND","software");
+            env.insert("DECODXLOG_TEST_SILENT","1"); env.insert("DECODXLOG_DATA_ROOT",dir.path()); env.insert("DECODXLOG_BULK_TEST_MODE","1"); env.insert("DECODXLOG_GRAB_MS","4000");
+            QProcess app; app.setProcessEnvironment(env); app.setProcessChannelMode(QProcess::MergedChannels);
+            const auto probe=QStringLiteral("settingsgeometryflushprobe:")+(second?QStringLiteral("second:"):QStringLiteral("first:"))+outputFile;
+            app.start(QStringLiteral(DECOLOG_APP),{"--software-renderer","--settings",settings,"--db",log,"--port","0","--show",probe,"--grab",dir.filePath("screen.png")});
+            QVERIFY(app.waitForStarted(10000)); QVERIFY(app.waitForFinished(30000)); const auto output=app.readAll(); QCOMPARE(app.exitCode(),0);
+            QVERIFY2(output.contains(second ? "PROBE geometry transfer second=true width=860 height=640 exported=true" : "PROBE geometry transfer second=false width=700 height=500 exported=true"),output.constData());
+            QFile file(outputFile); QVERIFY(file.open(QIODevice::ReadOnly)); const auto json=file.readAll(); QVariantMap portable,device; QString error;
+            QVERIFY2(decolog::core::settingstransfer::readSettings(json,&portable,&error),qPrintable(error));
+            QVERIFY2(decolog::core::settingstransfer::readDeviceSettings(json,&device,&error),qPrintable(error));
+            QCOMPARE(decolog::core::settingstransfer::decodeValue(device.value("layout/panel/logbook/windowWidth")).toInt(),second ? 860 : 700);
+            QCOMPARE(decolog::core::settingstransfer::decodeValue(device.value("layout/panel/logbook/windowHeight")).toInt(),second ? 640 : 500);
+            QCOMPARE(decolog::core::settingstransfer::decodeValue(portable.value("Map/nightOpacity")).toDouble(),second ? 0.6 : 0.2);
+            QCOMPARE(decolog::core::settingstransfer::decodeValue(device.value("clusterWindow/width")).toInt(),second ? 1120 : 920);
+            QCOMPARE(decolog::core::settingstransfer::decodeValue(device.value("rotorWindow/width")).toInt(),second ? 1100 : 1000);
+            QCOMPARE(decolog::core::settingstransfer::decodeValue(portable.value("rotorWindow/nightMode")).toBool(),second);
+        }
+    }
+    void settingsExportImmediateClusterPreferencesAB()
+    {
+        for (const bool second : {false,true}) {
+            QTemporaryDir dir; QVERIFY(dir.isValid());
+            const auto settings=dir.filePath("settings"),log=dir.filePath("test.sqlite"),outputFile=dir.filePath("export.json");
+            QVERIFY(QDir().mkpath(QDir(settings).filePath("Decodium")));
+            { decolog::core::LogDatabase db; QVERIFY(db.open(log)); }
+            { QSettings s(QDir(settings).filePath("Decodium/DecoDXLog.ini"),QSettings::IniFormat);
+              s.setValue("ui/language","en"); s.setValue("rig/enabled",false); s.setValue("cluster/sources",QStringLiteral("[]"));
+              s.setValue("layout/clusterColumns",second ? "call,mode,band" : "call,band,mode");
+              s.setValue("layout/clusterWidths",second ? "{\"call\":115}" : "{\"call\":175}");
+              s.setValue("layout/clusterColumnsContest","call,spotter"); s.sync(); }
+            QFile marker(dir.filePath(".decodxlog-bulk-test")); QVERIFY(marker.open(QIODevice::WriteOnly));
+            QCOMPARE(marker.write("synthetic-test-only\n"),qint64(20)); marker.close();
+            QProcessEnvironment env=QProcessEnvironment::systemEnvironment(); env.insert("QT_QPA_PLATFORM","offscreen"); env.insert("QT_QUICK_BACKEND","software");
+            env.insert("DECODXLOG_TEST_SILENT","1"); env.insert("DECODXLOG_DATA_ROOT",dir.path()); env.insert("DECODXLOG_BULK_TEST_MODE","1"); env.insert("DECODXLOG_GRAB_MS","4000");
+            QProcess app; app.setProcessEnvironment(env); app.setProcessChannelMode(QProcess::MergedChannels);
+            const auto probe=QStringLiteral("settingsclusterflushprobe:")+(second?QStringLiteral("second:"):QStringLiteral("first:"))+outputFile;
+            app.start(QStringLiteral(DECOLOG_APP),{"--software-renderer","--settings",settings,"--db",log,"--port","0","--show",probe,"--grab",dir.filePath("screen.png")});
+            QVERIFY(app.waitForStarted(10000)); QVERIFY(app.waitForFinished(30000)); const auto output=app.readAll(); QCOMPARE(app.exitCode(),0);
+            QVERIFY2(output.contains(second ? "PROBE cluster preferences second=true exported=true" : "PROBE cluster preferences second=false exported=true"),output.constData());
+            QFile file(outputFile); QVERIFY(file.open(QIODevice::ReadOnly)); QVariantMap portable; QString error;
+            QVERIFY2(decolog::core::settingstransfer::readSettings(file.readAll(),&portable,&error),qPrintable(error));
+            auto value=[&](const char* key) { return decolog::core::settingstransfer::decodeValue(portable.value(QLatin1String(key))); };
+            QCOMPARE(value("layout/clusterColumns").toString(),second ? QString("call,band,mode") : QString("call,mode,band"));
+            QCOMPARE(value("layout/clusterWidths").toString(),second ? QString("{\"call\":175}") : QString("{\"call\":115}"));
+            QCOMPARE(value("layout/clusterColumnsContest").toString(),QString("call,spotter"));
+        }
+    }
+    void settingsExportImmediateContestPreferencesAB()
+    {
+        for (const bool second : {false,true}) {
+            QTemporaryDir dir; QVERIFY(dir.isValid());
+            const auto settings=dir.filePath("settings"),log=dir.filePath("test.sqlite"),outputFile=dir.filePath("export.json");
+            QVERIFY(QDir().mkpath(QDir(settings).filePath("Decodium")));
+            { decolog::core::LogDatabase db; QVERIFY(db.open(log)); }
+            { QSettings s(QDir(settings).filePath("Decodium/DecoDXLog.ini"),QSettings::IniFormat);
+              s.setValue("ui/language","en"); s.setValue("rig/enabled",false); s.setValue("cluster/sources",QStringLiteral("[]"));
+              s.setValue("contest/esm",!second); s.setValue("contest/run",second);
+              s.setValue("contest/mults/kind",second ? 0 : 1); s.setValue("contest/mults/onlyMissing",!second);
+              s.setValue("layout/clusterColumnsContest",second ? "call,mode,band" : "call,band,mode");
+              s.setValue("layout/clusterWidthsContest",second ? "{\"call\":115}" : "{\"call\":175}"); s.sync(); }
+            QFile marker(dir.filePath(".decodxlog-bulk-test")); QVERIFY(marker.open(QIODevice::WriteOnly));
+            QCOMPARE(marker.write("synthetic-test-only\n"),qint64(20)); marker.close();
+            QProcessEnvironment env=QProcessEnvironment::systemEnvironment(); env.insert("QT_QPA_PLATFORM","offscreen"); env.insert("QT_QUICK_BACKEND","software");
+            env.insert("DECODXLOG_TEST_SILENT","1"); env.insert("DECODXLOG_DATA_ROOT",dir.path()); env.insert("DECODXLOG_BULK_TEST_MODE","1"); env.insert("DECODXLOG_GRAB_MS","4000");
+            QProcess app; app.setProcessEnvironment(env); app.setProcessChannelMode(QProcess::MergedChannels);
+            const auto probe=QStringLiteral("settingscontestflushprobe:")+(second?QStringLiteral("second:"):QStringLiteral("first:"))+outputFile;
+            app.start(QStringLiteral(DECOLOG_APP),{"--software-renderer","--settings",settings,"--db",log,"--port","0","--show",probe,"--grab",dir.filePath("screen.png")});
+            QVERIFY(app.waitForStarted(10000)); QVERIFY(app.waitForFinished(30000)); const auto output=app.readAll(); QCOMPARE(app.exitCode(),0);
+            QVERIFY2(output.contains(second ? "PROBE contest preferences second=true exported=true" : "PROBE contest preferences second=false exported=true"),output.constData());
+            QFile file(outputFile); QVERIFY(file.open(QIODevice::ReadOnly)); QVariantMap portable; QString error;
+            QVERIFY2(decolog::core::settingstransfer::readSettings(file.readAll(),&portable,&error),qPrintable(error));
+            auto value=[&](const char* key) { return decolog::core::settingstransfer::decodeValue(portable.value(QLatin1String(key))); };
+            QCOMPARE(value("contest/esm").toBool(),second); QCOMPARE(value("contest/run").toBool(),!second);
+            QCOMPARE(value("contest/mults/kind").toInt(),second ? 1 : 0); QCOMPARE(value("contest/mults/onlyMissing").toBool(),second);
+            QCOMPARE(value("layout/clusterColumnsContest").toString(),second ? QString("call,band,mode") : QString("call,mode,band"));
+            QCOMPARE(value("layout/clusterWidthsContest").toString(),second ? QString("{\"call\":175}") : QString("{\"call\":115}"));
+        }
+    }
+    void settingsExportImmediatePanelPreferencesAB()
+    {
+        for (const bool second : {false,true}) {
+            QTemporaryDir dir; QVERIFY(dir.isValid());
+            const auto settings=dir.filePath("settings"),log=dir.filePath("test.sqlite"),outputFile=dir.filePath("export.json");
+            QVERIFY(QDir().mkpath(QDir(settings).filePath("Decodium")));
+            { decolog::core::LogDatabase db; QVERIFY(db.open(log)); }
+            { QSettings s(QDir(settings).filePath("Decodium/DecoDXLog.ini"),QSettings::IniFormat);
+              s.setValue("ui/language","en"); s.setValue("rig/enabled",false); s.setValue("cluster/sources",QStringLiteral("[]"));
+              s.setValue("bandmap/band",second ? "40m" : "20m"); s.setValue("bandmap/zoom",second ? 1 : 3);
+              s.setValue("bandmap/useFilter",!second); s.setValue("bandmap/follow",second);
+              s.setValue("layout/decodiumpanel/splitRows",second ? 0.3 : 0.7); s.setValue("layout/decodiumpanel/splitColumns",second ? 0.4 : 0.8);
+              s.setValue("layout/decodiumpanel/newestOnTop",!second); s.setValue("layout/cwpanel/skimmerDetail",!second);
+              s.setValue("qslPlanner/goalsJson",second ? "[\"dxcc\"]" : "[\"waz\"]"); s.sync(); }
+            QFile marker(dir.filePath(".decodxlog-bulk-test")); QVERIFY(marker.open(QIODevice::WriteOnly));
+            QCOMPARE(marker.write("synthetic-test-only\n"),qint64(20)); marker.close();
+            QProcessEnvironment env=QProcessEnvironment::systemEnvironment(); env.insert("QT_QPA_PLATFORM","offscreen"); env.insert("QT_QUICK_BACKEND","software");
+            env.insert("DECODXLOG_TEST_SILENT","1"); env.insert("DECODXLOG_DATA_ROOT",dir.path()); env.insert("DECODXLOG_BULK_TEST_MODE","1"); env.insert("DECODXLOG_GRAB_MS","4000");
+            QProcess app; app.setProcessEnvironment(env); app.setProcessChannelMode(QProcess::MergedChannels);
+            const auto probe=QStringLiteral("settingspanelsflushprobe:")+(second?QStringLiteral("second:"):QStringLiteral("first:"))+outputFile;
+            app.start(QStringLiteral(DECOLOG_APP),{"--software-renderer","--settings",settings,"--db",log,"--port","0","--show",probe,"--grab",dir.filePath("screen.png")});
+            QVERIFY(app.waitForStarted(10000)); QVERIFY(app.waitForFinished(30000)); const auto output=app.readAll(); QCOMPARE(app.exitCode(),0);
+            QVERIFY2(output.contains(second ? "PROBE panels transfer second=true exported=true" : "PROBE panels transfer second=false exported=true"),output.constData());
+            QFile file(outputFile); QVERIFY(file.open(QIODevice::ReadOnly)); QVariantMap portable; QString error;
+            QVERIFY2(decolog::core::settingstransfer::readSettings(file.readAll(),&portable,&error),qPrintable(error));
+            auto value=[&](const char* key) { return decolog::core::settingstransfer::decodeValue(portable.value(QLatin1String(key))); };
+            QCOMPARE(value("bandmap/band").toString(),second ? QString("20m") : QString("40m"));
+            QCOMPARE(value("bandmap/zoom").toInt(),second ? 3 : 1);
+            QCOMPARE(value("bandmap/useFilter").toBool(),second); QCOMPARE(value("bandmap/follow").toBool(),!second);
+            QCOMPARE(value("layout/decodiumpanel/splitRows").toDouble(),second ? 0.7 : 0.3);
+            QCOMPARE(value("layout/decodiumpanel/splitColumns").toDouble(),second ? 0.8 : 0.4);
+            QCOMPARE(value("layout/decodiumpanel/newestOnTop").toBool(),second);
+            QCOMPARE(value("layout/cwpanel/skimmerDetail").toBool(),second);
+            QCOMPARE(value("qslPlanner/goalsJson").toString(),second ? QString("[\"waz\"]") : QString("[\"dxcc\"]"));
+            QSettings persisted(QDir(settings).filePath("Decodium/DecoDXLog.ini"),QSettings::IniFormat);
+            QCOMPARE(persisted.value("bandmap/band").toString(),second ? QString("20m") : QString("40m"));
+            QCOMPARE(persisted.value("layout/decodiumpanel/newestOnTop").toBool(),second);
+            QCOMPARE(persisted.value("layout/cwpanel/skimmerDetail").toBool(),second);
+            QCOMPARE(persisted.value("qslPlanner/goalsJson").toString(),second ? QString("[\"waz\"]") : QString("[\"dxcc\"]"));
+        }
+    }
+    void settingsExportImmediateAwardSortAB()
+    {
+        for (const bool prefix : {false,true}) {
+            QTemporaryDir dir; QVERIFY(dir.isValid());
+            const auto settings=dir.filePath("settings"),log=dir.filePath("test.sqlite"),outputFile=dir.filePath("export.json");
+            QVERIFY(QDir().mkpath(QDir(settings).filePath("Decodium")));
+            { decolog::core::LogDatabase db; QVERIFY(db.open(log)); }
+            { QSettings s(QDir(settings).filePath("Decodium/DecoDXLog.ini"),QSettings::IniFormat);
+              s.setValue("ui/language","en"); s.setValue("rig/enabled",false); s.setValue("cluster/sources",QStringLiteral("[]"));
+              s.setValue("awards/dxccOrder",prefix ? "name" : "prefix"); s.sync(); }
+            QFile marker(dir.filePath(".decodxlog-bulk-test")); QVERIFY(marker.open(QIODevice::WriteOnly));
+            QCOMPARE(marker.write("synthetic-test-only\n"),qint64(20)); marker.close();
+            QProcessEnvironment env=QProcessEnvironment::systemEnvironment(); env.insert("QT_QPA_PLATFORM","offscreen"); env.insert("QT_QUICK_BACKEND","software");
+            env.insert("DECODXLOG_TEST_SILENT","1"); env.insert("DECODXLOG_DATA_ROOT",dir.path()); env.insert("DECODXLOG_BULK_TEST_MODE","1"); env.insert("DECODXLOG_GRAB_MS","4000");
+            QProcess app; app.setProcessEnvironment(env); app.setProcessChannelMode(QProcess::MergedChannels);
+            const auto order=prefix ? QStringLiteral("prefix") : QStringLiteral("name");
+            app.start(QStringLiteral(DECOLOG_APP),{"--software-renderer","--settings",settings,"--db",log,"--port","0","--show",QStringLiteral("settingsawardflushprobe:")+order+":"+outputFile,"--grab",dir.filePath("screen.png")});
+            QVERIFY(app.waitForStarted(10000)); QVERIFY(app.waitForFinished(30000)); const auto output=app.readAll(); QCOMPARE(app.exitCode(),0);
+            QVERIFY2(output.contains(QByteArray("PROBE award transfer order=")+order.toUtf8()+" exported=true"),output.constData());
+            QFile file(outputFile); QVERIFY(file.open(QIODevice::ReadOnly)); QVariantMap portable; QString error;
+            QVERIFY2(decolog::core::settingstransfer::readSettings(file.readAll(),&portable,&error),qPrintable(error));
+            QCOMPARE(decolog::core::settingstransfer::decodeValue(portable.value("awards/dxccOrder")).toString(),order);
+        }
+    }
+    void settingsExportImmediateQueueVisibilityAB()
+    {
+        for (const bool shown : {false,true}) {
+            QTemporaryDir dir; QVERIFY(dir.isValid());
+            const auto settings=dir.filePath("settings"),log=dir.filePath("test.sqlite"),outputFile=dir.filePath("export.json");
+            QVERIFY(QDir().mkpath(QDir(settings).filePath("Decodium")));
+            { decolog::core::LogDatabase db; QVERIFY(db.open(log)); }
+            { QSettings s(QDir(settings).filePath("Decodium/DecoDXLog.ini"),QSettings::IniFormat);
+              s.setValue("ui/language","en"); s.setValue("rig/enabled",false); s.setValue("cluster/sources",QStringLiteral("[]"));
+              s.setValue("newQsoQueue/shown",!shown); s.sync(); }
+            QFile marker(dir.filePath(".decodxlog-bulk-test")); QVERIFY(marker.open(QIODevice::WriteOnly));
+            QCOMPARE(marker.write("synthetic-test-only\n"),qint64(20)); marker.close();
+            QProcessEnvironment env=QProcessEnvironment::systemEnvironment(); env.insert("QT_QPA_PLATFORM","offscreen"); env.insert("QT_QUICK_BACKEND","software");
+            env.insert("DECODXLOG_TEST_SILENT","1"); env.insert("DECODXLOG_DATA_ROOT",dir.path()); env.insert("DECODXLOG_BULK_TEST_MODE","1"); env.insert("DECODXLOG_GRAB_MS","4000");
+            QProcess app; app.setProcessEnvironment(env); app.setProcessChannelMode(QProcess::MergedChannels);
+            const auto probe=QStringLiteral("settingsqueueflushprobe:")+(shown?QStringLiteral("shown:"):QStringLiteral("hidden:"))+outputFile;
+            app.start(QStringLiteral(DECOLOG_APP),{"--software-renderer","--settings",settings,"--db",log,"--port","0","--show",probe,"--grab",dir.filePath("screen.png")});
+            QVERIFY(app.waitForStarted(10000)); QVERIFY(app.waitForFinished(30000)); const auto output=app.readAll(); QCOMPARE(app.exitCode(),0);
+            QVERIFY2(output.contains(shown ? "PROBE queue transfer shown=true exported=true" : "PROBE queue transfer shown=false exported=true"),output.constData());
+            QFile file(outputFile); QVERIFY(file.open(QIODevice::ReadOnly)); QVariantMap portable; QString error;
+            QVERIFY2(decolog::core::settingstransfer::readSettings(file.readAll(),&portable,&error),qPrintable(error));
+            QVERIFY(portable.contains("newQsoQueue/shown"));
+            QCOMPARE(decolog::core::settingstransfer::decodeValue(portable.value("newQsoQueue/shown")).toBool(),shown);
+        }
+    }
+    void settingsExportImmediateLogbookAB()
+    {
+        for (const bool detached : {false,true}) {
+            QTemporaryDir dir; QVERIFY(dir.isValid());
+            const auto settings=dir.filePath("settings"),log=dir.filePath("test.sqlite"),outputFile=dir.filePath("export.json");
+            QVERIFY(QDir().mkpath(QDir(settings).filePath("Decodium")));
+            { decolog::core::LogDatabase db; QVERIFY(db.open(log)); }
+            { QSettings s(QDir(settings).filePath("Decodium/DecoDXLog.ini"),QSettings::IniFormat);
+              s.setValue("ui/language","en"); s.setValue("rig/enabled",false); s.setValue("cluster/sources",QStringLiteral("[]")); s.sync(); }
+            QFile marker(dir.filePath(".decodxlog-bulk-test")); QVERIFY(marker.open(QIODevice::WriteOnly));
+            QCOMPARE(marker.write("synthetic-test-only\n"),qint64(20)); marker.close();
+            QProcessEnvironment env=QProcessEnvironment::systemEnvironment(); env.insert("QT_QPA_PLATFORM","offscreen"); env.insert("QT_QUICK_BACKEND","software");
+            env.insert("DECODXLOG_TEST_SILENT","1"); env.insert("DECODXLOG_DATA_ROOT",dir.path()); env.insert("DECODXLOG_BULK_TEST_MODE","1"); env.insert("DECODXLOG_GRAB_MS","4000");
+            QProcess app; app.setProcessEnvironment(env); app.setProcessChannelMode(QProcess::MergedChannels);
+            const auto probe=QStringLiteral("settingslogbookflushprobe:")+(detached?QStringLiteral("detached:"):QStringLiteral("docked:"))+outputFile;
+            app.start(QStringLiteral(DECOLOG_APP),{"--software-renderer","--settings",settings,"--db",log,"--port","0","--show",probe,"--grab",dir.filePath("screen.png")});
+            QVERIFY(app.waitForStarted(10000)); QVERIFY(app.waitForFinished(30000)); const auto output=app.readAll(); QCOMPARE(app.exitCode(),0);
+            QVERIFY2(output.contains(detached ? "PROBE logbook transfer detached=true exported=true" : "PROBE logbook transfer detached=false exported=true"),output.constData());
+            QFile file(outputFile); QVERIFY(file.open(QIODevice::ReadOnly)); QVariantMap portable; QString error;
+            QVERIFY2(decolog::core::settingstransfer::readSettings(file.readAll(),&portable,&error),qPrintable(error));
+            QCOMPARE(decolog::core::settingstransfer::decodeValue(portable.value("layout/hiddenColumns")).toString(),QString("dxcc,source"));
+            QCOMPARE(decolog::core::settingstransfer::decodeValue(portable.value("layout/columnWidths")).toString(),QString("{\"call\":173}"));
+            const auto filters=decolog::core::settingstransfer::decodeValue(portable.value("layout/savedFilters")).toMap();
+            QCOMPARE(filters.value("Recent").toMap().value("text").toString(),QString("SYNTHETIC"));
+        }
+    }
+    void settingsExportDuringContestLayoutAB()
+    {
+        for (const bool active : {false,true}) {
+            QTemporaryDir dir; QVERIFY(dir.isValid());
+            const auto settings=dir.filePath("settings"),log=dir.filePath("test.sqlite"),outputFile=dir.filePath("export.json");
+            QVERIFY(QDir().mkpath(QDir(settings).filePath("Decodium")));
+            { decolog::core::LogDatabase db; QVERIFY(db.open(log)); }
+            { QSettings s(QDir(settings).filePath("Decodium/DecoDXLog.ini"),QSettings::IniFormat);
+              s.setValue("ui/language","en"); s.setValue("rig/enabled",false); s.setValue("cluster/sources",QStringLiteral("[]")); s.sync(); }
+            QFile marker(dir.filePath(".decodxlog-bulk-test")); QVERIFY(marker.open(QIODevice::WriteOnly));
+            QCOMPARE(marker.write("synthetic-test-only\n"),qint64(20)); marker.close();
+            QProcessEnvironment env=QProcessEnvironment::systemEnvironment(); env.insert("QT_QPA_PLATFORM","offscreen"); env.insert("QT_QUICK_BACKEND","software");
+            env.insert("DECODXLOG_TEST_SILENT","1"); env.insert("DECODXLOG_DATA_ROOT",dir.path()); env.insert("DECODXLOG_BULK_TEST_MODE","1"); env.insert("DECODXLOG_GRAB_MS","4000");
+            QProcess app; app.setProcessEnvironment(env); app.setProcessChannelMode(QProcess::MergedChannels);
+            const auto probe=QStringLiteral("settingscontestlayoutprobe:")+(active?QStringLiteral("active:"):QStringLiteral("inactive:"))+outputFile;
+            app.start(QStringLiteral(DECOLOG_APP),{"--software-renderer","--settings",settings,"--db",log,"--port","0","--show",probe,"--grab",dir.filePath("screen.png")});
+            QVERIFY(app.waitForStarted(10000)); QVERIFY(app.waitForFinished(30000)); const auto output=app.readAll(); QCOMPARE(app.exitCode(),0);
+            const QByteArray expected=active ? "PROBE contest layout active=true exported=true" : "PROBE contest layout active=false exported=true";
+            QVERIFY2(output.contains(expected),output.constData()); QFile file(outputFile); QVERIFY(file.open(QIODevice::ReadOnly));
+            QVariantMap portable; QString error; const auto content=file.readAll();
+            QVERIFY2(decolog::core::settingstransfer::readSettings(content,&portable,&error),qPrintable(error));
+            QVERIFY2(portable.contains("layout/hiddenPanels"),content.constData());
+            QCOMPARE(decolog::core::settingstransfer::decodeValue(portable.value("layout/hiddenPanels")).toString(),QString("cw,bandmap"));
+            QCOMPARE(decolog::core::settingstransfer::decodeValue(portable.value("layout/detachedPanels")).toString(),QString("callinfo"));
+            QCOMPARE(decolog::core::settingstransfer::decodeValue(portable.value("layout/layoutLocked")).toBool(),true);
+            QCOMPARE(decolog::core::settingstransfer::decodeValue(portable.value("layout/mainboard/order")).toString(),QString("newqso,logbook"));
+            QCOMPARE(decolog::core::settingstransfer::decodeValue(portable.value("layout/board/order")).toString(),QString("contest,score"));
+            QVERIFY(!portable.contains("layout/contestModeOn"));
+        }
+    }
+    void voiceTransferReviewPanelAB()
+    {
+        for (const bool needsReview : {false,true}) {
+            QTemporaryDir dir; QVERIFY(dir.isValid());
+            const auto settings=dir.filePath("settings"),log=dir.filePath("test.sqlite");
+            QVERIFY(QDir().mkpath(QDir(settings).filePath("Decodium")));
+            { decolog::core::LogDatabase db; QVERIFY(db.open(log)); }
+            { QSettings s(QDir(settings).filePath("Decodium/DecoDXLog.ini"),QSettings::IniFormat);
+              s.setValue("ui/language","it"); s.setValue("rig/enabled",false); s.setValue("cluster/sources",QStringLiteral("[]"));
+              s.setValue("layout/panel/dvk/windowWidth",360); s.setValue("layout/panel/dvk/windowHeight",250);
+              s.setValue("dvk/transferReview",needsReview); s.sync(); }
+            QFile marker(dir.filePath(".decodxlog-bulk-test")); QVERIFY(marker.open(QIODevice::WriteOnly));
+            QCOMPARE(marker.write("synthetic-test-only\n"),qint64(20)); marker.close();
+            QProcessEnvironment env=QProcessEnvironment::systemEnvironment(); env.insert("QT_QPA_PLATFORM","offscreen"); env.insert("QT_QUICK_BACKEND","software");
+            env.insert("DECODXLOG_TEST_SILENT","1"); env.insert("DECODXLOG_DATA_ROOT",dir.path()); env.insert("DECODXLOG_BULK_TEST_MODE","1"); env.insert("DECODXLOG_GRAB_MS","4000");
+            QProcess app; app.setProcessEnvironment(env); app.setProcessChannelMode(QProcess::MergedChannels);
+            app.start(QStringLiteral(DECOLOG_APP),{"--software-renderer","--settings",settings,"--db",log,"--port","0","--show","voicetransferreviewprobe","--grab",dir.filePath("screen.png")});
+            QVERIFY(app.waitForStarted(10000)); QVERIFY(app.waitForFinished(30000));
+            const auto output=app.readAll(); QCOMPARE(app.exitCode(),0);
+            const QByteArray expected=needsReview ? "PROBE voice transfer review=true notice=true confirm=true" : "PROBE voice transfer review=false notice=false confirm=false";
+            QVERIFY2(output.contains(expected),output.constData());
+            QVERIFY2(output.contains("scrollable=true"),output.constData());
+            QVERIFY2(output.contains("scrolled=true"),output.constData());
+            if (needsReview) QVERIFY2(output.contains("Importazione delle impostazioni interrotta"),output.constData());
+        }
+    }
+    void settingsUnsupportedSectionIsVisibleAB()
+    {
+        using namespace decolog::core;
+        QTemporaryDir dir; QVERIFY(dir.isValid());
+        const auto settings=dir.filePath("settings"),log=dir.filePath("test.sqlite");
+        QVERIFY(QDir().mkpath(QDir(settings).filePath("Decodium")));
+        { LogDatabase db; QVERIFY(db.open(log)); }
+        const auto ini=QDir(settings).filePath("Decodium/DecoDXLog.ini");
+        { QSettings s(ini,QSettings::IniFormat); s.setValue("ui/language","it"); s.setValue("rig/enabled",false); s.setValue("cluster/sources",QStringLiteral("[]")); s.sync(); }
+        QFile marker(dir.filePath(".decodxlog-bulk-test")); QVERIFY(marker.open(QIODevice::WriteOnly));
+        QCOMPARE(marker.write("synthetic-test-only\n"),qint64(20)); marker.close();
+        QSettings source(dir.filePath("source.ini"),QSettings::IniFormat); source.setValue("ui/language","it");
+        const auto valid=settingstransfer::exportSettings(source); auto invalid=QJsonDocument::fromJson(valid).object();
+        invalid.insert("futureSection",true);
+        auto run=[&](const QByteArray& data,QByteArray& output) {
+            const auto file=dir.filePath("transfer.json"); QFile f(file); if (!f.open(QIODevice::WriteOnly|QIODevice::Truncate)) return false;
+            if (f.write(data)!=data.size()) return false; f.close();
+            QProcessEnvironment env=QProcessEnvironment::systemEnvironment(); env.insert("QT_QPA_PLATFORM","offscreen"); env.insert("QT_QUICK_BACKEND","software");
+            env.insert("DECODXLOG_TEST_SILENT","1"); env.insert("DECODXLOG_DATA_ROOT",dir.path()); env.insert("DECODXLOG_BULK_TEST_MODE","1"); env.insert("DECODXLOG_GRAB_MS","3500");
+            QProcess app; app.setProcessEnvironment(env); app.setProcessChannelMode(QProcess::MergedChannels);
+            app.start(QStringLiteral(DECOLOG_APP),{"--software-renderer","--settings",settings,"--db",log,"--port","0","--show",QStringLiteral("settingsimportprobe:")+file,"--grab",dir.filePath("screen.png")});
+            if (!app.waitForStarted(10000) || !app.waitForFinished(30000)) { output=app.errorString().toUtf8()+app.readAll(); return false; }
+            output=app.readAll(); return app.exitStatus()==QProcess::NormalExit && app.exitCode()==0;
+        };
+        QByteArray output; QVERIFY2(run(QJsonDocument(invalid).toJson(),output),output.constData());
+        QVERIFY2(output.contains("preview=false prepared=false"),output.constData());
+        QVERIFY2(output.contains("messageVisible=true"),output.constData());
+        QVERIFY2(output.contains("Sezione delle impostazioni non supportata: futureSection"),output.constData());
+        QVERIFY2(run(valid,output),output.constData());
+        QVERIFY2(output.contains("preview=true prepared=true"),output.constData());
+    }
+    void savedFilterProfileTransfersBetweenRunningAppsAB()
+    {
+        using namespace decolog::core;
+        QTemporaryDir dir; QVERIFY(dir.isValid());
+        const auto srcSettings=dir.filePath("source/settings"),dstSettings=dir.filePath("destination/settings");
+        const auto srcLog=dir.filePath("source/log.sqlite"),dstLog=dir.filePath("destination/log.sqlite");
+        QVERIFY(QDir().mkpath(QDir(srcSettings).filePath("Decodium"))); QVERIFY(QDir().mkpath(QDir(dstSettings).filePath("Decodium")));
+        qint64 sourceId=0,localId=0;
+        { LogDatabase db; QVERIFY(db.open(srcLog)); StationProfile p; p.uuid="source-station"; p.name="Source"; p.stationCallsign="K1SRC"; p.isDefault=true; sourceId=db.saveStationProfile(p); QVERIFY(sourceId>0); }
+        { LogDatabase db; QVERIFY(db.open(dstLog)); StationProfile p; p.uuid="local-station"; p.name="Local"; p.stationCallsign="K1LOC"; p.isDefault=true; localId=db.saveStationProfile(p); QVERIFY(localId>0); }
+        for (const auto& pair : {qMakePair(srcSettings,sourceId),qMakePair(dstSettings,localId)}) {
+            QSettings s(QDir(pair.first).filePath("Decodium/DecoDXLog.ini"),QSettings::IniFormat);
+            s.setValue("ui/language","en"); s.setValue("station/activeProfile",pair.second); s.setValue("rig/enabled",false); s.setValue("cluster/sources",QStringLiteral("[]")); s.sync();
+        }
+        QFile marker(dir.filePath(".decodxlog-bulk-test")); QVERIFY(marker.open(QIODevice::WriteOnly));
+        QCOMPARE(marker.write("synthetic-test-only\n"),qint64(20)); marker.close();
+        auto run=[&](const QString& settings,const QString& log,const QString& probe,QByteArray& output) {
+            QProcessEnvironment env=QProcessEnvironment::systemEnvironment(); env.insert("QT_QPA_PLATFORM","offscreen"); env.insert("QT_QUICK_BACKEND","software");
+            env.insert("DECODXLOG_TEST_SILENT","1"); env.insert("DECODXLOG_DATA_ROOT",dir.path()); env.insert("DECODXLOG_BULK_TEST_MODE","1"); env.insert("DECODXLOG_GRAB_MS","3500");
+            QProcess app; app.setProcessEnvironment(env); app.setProcessChannelMode(QProcess::MergedChannels);
+            app.start(QStringLiteral(DECOLOG_APP),{"--software-renderer","--settings",settings,"--db",log,"--port","0","--show",probe,"--grab",dir.filePath("screen.png")});
+            if (!app.waitForStarted(10000) || !app.waitForFinished(30000)) { output=app.errorString().toUtf8()+app.readAll(); return false; }
+            output=app.readAll(); return app.exitStatus()==QProcess::NormalExit && app.exitCode()==0;
+        };
+        QByteArray output; const auto archive=dir.filePath("settings.json");
+        QVERIFY2(run(srcSettings,srcLog,"portablefilterfixture",output),output.constData());
+        QVERIFY2(output.contains("PROBE transfer savedFilter profile="),output.constData());
+        QVERIFY2(run(srcSettings,srcLog,QStringLiteral("settingstransferprobe:")+archive,output),output.constData());
+        QVERIFY2(output.contains("PROBE settings transfer export=true preview=true prepared=true"),output.constData());
+        QVERIFY2(run(dstSettings,dstLog,QStringLiteral("settingsimportprobe:")+archive,output),output.constData());
+        QVERIFY2(output.contains("PROBE settings import device=false preview=true prepared=true"),output.constData());
+        QVERIFY2(run(dstSettings,dstLog,"portablefilterread",output),output.constData());
+        qint64 importedId=0;
+        { LogDatabase db; QVERIFY(db.open(dstLog)); for (const auto& p : db.stationProfiles(false)) if (p.uuid==QLatin1String("source-station")) importedId=p.id; }
+        QVERIFY(importedId>0); QVERIFY(importedId!=localId); QVERIFY(importedId!=sourceId);
+        const auto expected=QByteArray("PROBE transfer savedFilter restored=true profile=")+QByteArray::number(importedId)+" text=SYNTHETIC";
+        QVERIFY2(output.contains(expected),output.constData());
+    }
+
+    void settingsConflictIsVisibleAndCancellableAB_data()
+    {
+        QTest::addColumn<bool>("cancel");
+        QTest::newRow("leave-pending") << false;
+        QTest::newRow("cancel-pending") << true;
+    }
+    void settingsConflictIsVisibleAndCancellableAB()
+    {
+        using namespace decolog::core;
+        using namespace decolog::core::settingstransfer;
+        QFETCH(bool,cancel); QTemporaryDir dir; QVERIFY(dir.isValid());
+        const auto dbPath=dir.filePath("test.sqlite"), settingsRoot=dir.filePath("settings");
+        { LogDatabase db; QVERIFY(db.open(dbPath)); StationProfile local;
+          local.uuid="local"; local.name="Local"; local.stationCallsign="K1LOC";
+          local.operatingLocation="Home"; local.myGridsquare="FN31"; local.myDxcc=291;
+          QVERIFY(db.saveStationProfile(local)>0); }
+        QVERIFY(QDir().mkpath(QDir(settingsRoot).filePath("Decodium")));
+        { QSettings source(dir.filePath("source.ini"),QSettings::IniFormat), settings(iniPath(dir),QSettings::IniFormat);
+          settings.setValue("ui/language","en"); settings.setValue("rig/enabled",false); settings.setValue("cluster/sources",QStringLiteral("[]"));
+          StationProfile incoming; incoming.uuid="incoming"; incoming.name="Incoming"; incoming.stationCallsign="K1SRC";
+          incoming.operatingLocation="Home"; incoming.myGridsquare="EM10"; incoming.myDxcc=291;
+          QString error; QVERIFY2(stageImport(settings,exportSettings(source,{incoming},{}),dbPath,false,&error),qPrintable(error)); }
+        QFile marker(dir.filePath(".decodxlog-bulk-test")); QVERIFY(marker.open(QIODevice::WriteOnly));
+        QCOMPARE(marker.write("synthetic-test-only\n"),qint64(20)); marker.close();
+        QProcessEnvironment env=QProcessEnvironment::systemEnvironment(); env.insert("QT_QPA_PLATFORM","offscreen");
+        env.insert("QT_QUICK_BACKEND","software"); env.insert("DECODXLOG_TEST_SILENT","1");
+        env.insert("DECODXLOG_DATA_ROOT",dir.path()); env.insert("DECODXLOG_BULK_TEST_MODE","1"); env.insert("DECODXLOG_GRAB_MS","2500");
+        QProcess app; app.setProcessEnvironment(env); app.setProcessChannelMode(QProcess::MergedChannels);
+        app.start(QStringLiteral(DECOLOG_APP),{"--software-renderer","--settings",settingsRoot,"--db",dbPath,"--port","0",
+                  "--show",cancel ? "settingspendingprobe:cancel" : "settingspendingprobe:review","--grab",dir.filePath("screen.png")});
+        QVERIFY(app.waitForStarted(10000)); QVERIFY(app.waitForFinished(30000));
+        const auto output=app.readAll(); QVERIFY2(app.exitStatus()==QProcess::NormalExit && app.exitCode()==0,output.constData());
+        QVERIFY2(output.contains("PROBE pending settings pending=true errorShown=true") && output.contains("different grid or DXCC")
+                 && output.contains("cancelShown=true"),output.constData());
+        if (cancel) QVERIFY2(output.contains("PROBE pending settings afterCancel=false"),output.constData());
+        QSettings after(iniPath(dir),QSettings::IniFormat); after.sync(); QCOMPARE(after.contains("settingsTransfer/pending"),!cancel);
+        LogDatabase db; QVERIFY(db.open(dbPath)); QCOMPARE(db.stationProfiles(false).size(),1);
+        QCOMPARE(db.stationProfiles(false).first().myGridsquare,QString("FN31"));
+    }
+
+    void settingsWindowExportImportAcrossProcessesAB_data()
+    {
+        QTest::addColumn<bool>("includeDevice");
+        QTest::newRow("portable-only") << false;
+        QTest::newRow("include-device") << true;
+    }
+    void settingsWindowExportImportAcrossProcessesAB()
+    {
+        using namespace decolog::core;
+        QFETCH(bool,includeDevice);
+        QTemporaryDir dir; QVERIFY(dir.isValid());
+        const auto srcDir=dir.filePath("source"), dstDir=dir.filePath("destination");
+        const auto srcSettings=QDir(srcDir).filePath("settings"), dstSettings=QDir(dstDir).filePath("settings");
+        const auto srcLog=QDir(srcDir).filePath("source.sqlite"), dstLog=QDir(dstDir).filePath("destination.sqlite");
+        QVERIFY(QDir().mkpath(QDir(srcSettings).filePath("Decodium")));
+        QVERIFY(QDir().mkpath(QDir(dstSettings).filePath("Decodium")));
+        { LogDatabase db; QVERIFY(db.open(srcLog)); }
+        { LogDatabase db; QVERIFY(db.open(dstLog)); }
+        const auto srcIni=QDir(srcSettings).filePath("Decodium/DecoDXLog.ini");
+        const auto dstIni=QDir(dstSettings).filePath("Decodium/DecoDXLog.ini");
+        { QSettings source(srcIni,QSettings::IniFormat); source.setValue("ui/language","en");
+          source.setValue("logColors/colorB4","#123456"); source.setValue("logColors/colorB4_on",true);
+          source.setValue("custom/password",QStringLiteral("synthetic-source-private"));
+          source.setValue("credentials/fixture/account",QStringLiteral("synthetic-source-account"));
+          source.setValue("rig/profiles",QByteArray(R"([{"id":"source-radio","name":"Source","serialPort":"source-port"},{"id":"local-radio","name":"Alternate","serialPort":"alternate-port"}])"));
+          source.setValue("rig/activeProfile","source-radio");
+          source.setValue("rig/serialPort","source-port"); source.setValue("rig/enabled",false); source.setValue("cluster/sources",QStringLiteral("[]")); source.sync(); }
+        { QSettings target(dstIni,QSettings::IniFormat); target.setValue("ui/language","en");
+          target.setValue("logColors/colorB4","#654321"); target.setValue("rig/serialPort","local-port");
+          target.setValue("custom/password",QStringLiteral("synthetic-local-private"));
+          target.setValue("rig/profiles",QByteArray(R"([{"id":"local-radio","name":"Local","serialPort":"local-port"}])"));
+          target.setValue("rig/activeProfile","local-radio");
+          target.setValue("rig/enabled",false); target.setValue("cluster/sources",QStringLiteral("[]")); target.sync(); }
+        QFile marker(dir.filePath(".decodxlog-bulk-test")); QVERIFY(marker.open(QIODevice::WriteOnly));
+        QCOMPARE(marker.write("synthetic-test-only\n"),qint64(20)); marker.close();
+        const auto archive=dir.filePath("settings-export.json");
+        auto run=[&](const QString& settings,const QString& log,const QString& probe,QByteArray& output) {
+            QProcessEnvironment env=QProcessEnvironment::systemEnvironment();
+            env.insert("QT_QPA_PLATFORM","offscreen"); env.insert("QT_QUICK_BACKEND","software");
+            env.insert("DECODXLOG_TEST_SILENT","1"); env.insert("DECODXLOG_DATA_ROOT",dir.path());
+            env.insert("DECODXLOG_BULK_TEST_MODE","1"); env.insert("DECODXLOG_GRAB_MS","2500");
+            QProcess app; app.setProcessEnvironment(env); app.setProcessChannelMode(QProcess::MergedChannels);
+            app.start(QStringLiteral(DECOLOG_APP),{"--software-renderer","--settings",settings,"--db",log,"--port","0","--show",probe,"--grab",dir.filePath("screen.png")});
+            if (!app.waitForStarted(10000) || !app.waitForFinished(30000)) { output=app.errorString().toUtf8()+app.readAll(); return false; }
+            output=app.readAll(); return app.exitStatus()==QProcess::NormalExit && app.exitCode()==0;
+        };
+        QByteArray output;
+        QVERIFY2(run(srcSettings,srcLog,QStringLiteral("settingstransferprobe:")+archive,output),output.constData());
+        QVERIFY2(output.contains("PROBE settings transfer export=true preview=true prepared=true"),output.constData());
+        QVERIFY(QFileInfo::exists(archive));
+        { QFile exported(archive); QVERIFY(exported.open(QIODevice::ReadOnly)); const auto bytes=exported.readAll();
+          QVERIFY(!bytes.contains("synthetic-source-private")); QVERIFY(!bytes.contains("synthetic-source-account"));
+          const auto root=QJsonDocument::fromJson(bytes).object(); QVERIFY(root.value("omittedSensitiveCount").toInt()>=2); }
+        const auto probe=includeDevice ? QStringLiteral("settingsimportdeviceprobe:") : QStringLiteral("settingsimportprobe:");
+        QVERIFY2(run(dstSettings,dstLog,probe+archive,output),output.constData());
+        const auto expected=includeDevice ? QByteArray("PROBE settings import device=true preview=true prepared=true") : QByteArray("PROBE settings import device=false preview=true prepared=true");
+        QVERIFY2(output.contains(expected),output.constData());
+        { QSettings target(dstIni,QSettings::IniFormat); QVERIFY(target.contains("settingsTransfer/pending"));
+          QCOMPARE(target.value("logColors/colorB4").toString(),QString("#654321")); }
+        QVERIFY2(run(dstSettings,dstLog,QStringLiteral("badge"),output),output.constData());
+        QSettings target(dstIni,QSettings::IniFormat); target.sync();
+        QVERIFY(!target.contains("settingsTransfer/pending"));
+        QCOMPARE(target.value("logColors/colorB4").toString(),QString("#123456"));
+        QVERIFY(target.value("logColors/colorB4_on").toBool());
+        QCOMPARE(target.value("rig/serialPort").toString(),QString("local-port"));
+        QCOMPARE(target.value("custom/password").toString(),QString("synthetic-local-private"));
+        QCOMPARE(target.value("rig/activeProfile").toString(),QString("local-radio"));
+        const auto profiles=QJsonDocument::fromJson(target.value("rig/profiles").toByteArray()).array();
+        bool foundSource=false, foundLocal=false, foundAlternative=false;
+        for (const auto& value : profiles) {
+            const auto profile=value.toObject();
+            if (profile.value("id").toString()==QLatin1String("source-radio")) {
+                foundSource=true; QCOMPARE(profile.value("serialPort").toString(),QString("source-port"));
+            }
+            if (profile.value("id").toString()==QLatin1String("local-radio")) foundLocal=true;
+            if (profile.value("name").toString()==QLatin1String("Alternate [alternative]")) {
+                foundAlternative=true; QCOMPARE(profile.value("serialPort").toString(),QString("alternate-port"));
+            }
+        }
+        QVERIFY(foundLocal); QCOMPARE(foundSource,includeDevice); QCOMPARE(foundAlternative,includeDevice);
+    }
+
+    void profileImportStartupConflictAB_data()
+    {
+        QTest::addColumn<bool>("conflict");
+        QTest::newRow("matching-location") << false;
+        QTest::newRow("conflicting-location") << true;
+    }
+    void profileImportStartupConflictAB()
+    {
+        using namespace decolog::core;
+        using namespace decolog::core::settingstransfer;
+        QFETCH(bool,conflict); QTemporaryDir dir; QVERIFY(dir.isValid());
+        const auto logPath=dir.filePath("test.sqlite");
+        {
+            LogDatabase db; QVERIFY(db.open(logPath));
+            StationProfile local; local.uuid="local"; local.name="Local"; local.stationCallsign="K1LOC";
+            local.operatingLocation="Home"; local.myGridsquare="FN31"; local.myDxcc=291;
+            QVERIFY(db.saveStationProfile(local)>0);
+        }
+        QDir().mkpath(QFileInfo(iniPath(dir)).absolutePath());
+        {
+            QSettings source(dir.filePath("source.ini"),QSettings::IniFormat), settings(iniPath(dir),QSettings::IniFormat);
+            settings.setValue("ui/language","en"); settings.setValue("rig/enabled",false); settings.setValue("cluster/sources",QStringLiteral("[]"));
+            StationProfile incoming; incoming.uuid="incoming"; incoming.name="Incoming"; incoming.stationCallsign="K1SRC";
+            incoming.operatingLocation="Home"; incoming.myGridsquare=conflict ? "EM10" : "FN31"; incoming.myDxcc=291;
+            QString error; QVERIFY2(stageImport(settings,exportSettings(source,{incoming},{}),logPath,false,&error),qPrintable(error));
+        }
+        QByteArray output; QVERIFY2(launch(dir,QStringLiteral("badge"),output,2000,true),output.constData());
+        QSettings after(iniPath(dir),QSettings::IniFormat); after.sync();
+        QCOMPARE(after.contains("settingsTransfer/pending"),conflict);
+        LogDatabase db; QVERIFY(db.open(logPath));
+        QCOMPARE(db.stationProfiles(false).size(),conflict ? 1 : 2);
+        if (conflict) {
+            QVERIFY2(output.contains("[activity] SETTINGS|error|") && output.contains("different grid or DXCC"),output.constData());
+            QCOMPARE(db.stationProfiles(false).first().myGridsquare,QString("FN31"));
+        } else QVERIFY2(output.contains("[activity] SETTINGS|success|"),output.constData());
+    }
+
+    void radioImportOutcomeAtStartupAB_data()
+    {
+        QTest::addColumn<bool>("malformed");
+        QTest::newRow("valid") << false;
+        QTest::newRow("malformed-kept") << true;
+    }
+    void radioImportOutcomeAtStartupAB()
+    {
+        using namespace decolog::core;
+        using namespace decolog::core::settingstransfer;
+        QFETCH(bool,malformed); QTemporaryDir dir; QVERIFY(dir.isValid());
+        const auto path=dir.filePath("test.sqlite"); { LogDatabase db; QVERIFY(db.open(path)); }
+        QDir().mkpath(QFileInfo(iniPath(dir)).absolutePath());
+        const QByteArray original=R"({"password":"synthetic")";
+        {
+            QSettings source(dir.filePath("source.ini"),QSettings::IniFormat),settings(iniPath(dir),QSettings::IniFormat);
+            source.setValue("rig/profiles",QByteArray(R"([{"id":"incoming","name":"Incoming"}])"));
+            settings.setValue("ui/language","en"); settings.setValue("rig/enabled",false);
+            settings.setValue("cluster/sources",QStringLiteral("[]"));
+            if (malformed) { settings.setValue("rig/profiles",original); settings.setValue("rig/activeProfile","local"); }
+            QString error; QVERIFY2(stageImport(settings,exportSettings(source),path,true,&error),qPrintable(error));
+        }
+        QByteArray output; QVERIFY2(launch(dir,QStringLiteral("badge"),output,2000,true),output.constData());
+        QSettings after(iniPath(dir),QSettings::IniFormat); after.sync();
+        if (malformed) {
+            QVERIFY2(output.contains("[activity] SETTINGS|warning|Settings import finished with items kept or not imported"),output.constData());
+            QVERIFY2(output.contains("Existing items kept: rig/profiles"),output.constData());
+            QCOMPARE(after.value("rig/profiles").toByteArray(),original);
+        } else {
+            QVERIFY2(output.contains("[activity] SETTINGS|success|Settings import completed"),output.constData());
+            QCOMPARE(QJsonDocument::fromJson(after.value("rig/profiles").toByteArray()).array().size(),1);
+        }
+        QVERIFY(!after.contains("settingsTransfer/pending"));
+    }
+
+    void importedRadioRecoveryThroughSetup()
+    {
+        using namespace decolog::core;
+        using namespace decolog::core::settingstransfer;
+        QTemporaryDir dir; QVERIFY(dir.isValid()); const auto path=dir.filePath("test.sqlite");
+        { LogDatabase db; QVERIFY(db.open(path)); }
+        QDir().mkpath(QFileInfo(iniPath(dir)).absolutePath());
+        const QByteArray original=R"({"password":"synthetic")";
+        {
+            QSettings source(dir.filePath("source.ini"),QSettings::IniFormat),settings(iniPath(dir),QSettings::IniFormat);
+            source.setValue("rig/profiles",QByteArray(R"([{"id":"incoming","name":"Incoming"}])"));
+            settings.setValue("ui/language","en"); settings.setValue("rig/enabled",false); settings.setValue("rig/profiles",original);
+            settings.setValue("rig/activeProfile","old"); settings.setValue("cluster/sources",QStringLiteral("[]"));
+            QString error; QVERIFY2(stageImport(settings,exportSettings(source),path,true,&error),qPrintable(error));
+        }
+        QByteArray output; QVERIFY2(launch(dir,QStringLiteral("badge"),output,2000,true),output.constData());
+        { QSettings staged(iniPath(dir),QSettings::IniFormat); staged.sync();
+          QCOMPARE(staged.value("rig/profiles").toByteArray(),original);
+          QVERIFY(!staged.value("rig/importedProfilesPending").toByteArray().isEmpty()); }
+        {
+            QSettings source(dir.filePath("source-second.ini"),QSettings::IniFormat),settings(iniPath(dir),QSettings::IniFormat);
+            source.setValue("rig/profiles",QByteArray(R"([{"id":"incoming","name":"Different"},{"id":"second","name":"Second"}])"));
+            QString error; QVERIFY2(stageImport(settings,exportSettings(source),path,true,&error),qPrintable(error));
+        }
+        QVERIFY2(launch(dir,QStringLiteral("badge"),output,2000,true),output.constData());
+        QFile marker(dir.filePath(".decodxlog-bulk-test")); QVERIFY(marker.open(QIODevice::WriteOnly));
+        QCOMPARE(marker.write("synthetic-test-only\n"),qint64(20)); marker.close();
+        QProcessEnvironment env=QProcessEnvironment::systemEnvironment(); env.insert("QT_QPA_PLATFORM","offscreen");
+        env.insert("QT_QUICK_BACKEND","software"); env.insert("DECODXLOG_TEST_SILENT","1");
+        env.insert("DECODXLOG_DATA_ROOT",dir.path()); env.insert("DECODXLOG_BULK_TEST_MODE","1"); env.insert("DECODXLOG_GRAB_MS","2500");
+        QProcess app; app.setProcessEnvironment(env); app.setProcessChannelMode(QProcess::MergedChannels);
+        app.start(QStringLiteral(DECOLOG_APP),{"--software-renderer","--settings",dir.filePath("settings"),"--db",path,
+            "--port","0","--show","radioprofilerecoveryprobe:use","--grab",dir.filePath("screen.png")});
+        QVERIFY(app.waitForStarted(10000)); QVERIFY(app.waitForFinished(30000)); output=app.readAll();
+        QVERIFY2(app.exitStatus()==QProcess::NormalExit && app.exitCode()==0,output.constData());
+        QVERIFY2(output.contains("PROBE imported radio available=true names=Incoming, Different [alternative], Second"),output.constData());
+        QVERIFY2(output.contains("PROBE radio profile prepared=true"),output.constData());
+        { QSettings prepared(iniPath(dir),QSettings::IniFormat); prepared.sync();
+          QCOMPARE(prepared.value("rig/profilesRecovery").toByteArray(),original);
+          QCOMPARE(prepared.value("rig/activeProfile").toString(),QString("incoming"));
+          QVERIFY(!prepared.value("rig/enabled").toBool()); QVERIFY(!prepared.value("rig/keyerAutoOpen",true).toBool());
+          QVERIFY(!prepared.contains("rig/importedProfilesPending")); }
+        QVERIFY2(launch(dir,QStringLiteral("badge"),output,2000,true),output.constData());
+        QVERIFY(!output.contains("Radio profiles could not be read"));
+        QSettings final(iniPath(dir),QSettings::IniFormat); final.sync();
+        QCOMPARE(final.value("rig/profilesRecovery").toByteArray(),original);
+        QCOMPARE(final.value("rig/activeProfile").toString(),QString("incoming"));
+        QCOMPARE(QJsonDocument::fromJson(final.value("rig/profiles").toByteArray()).array().size(),3);
+    }
+
+    void interruptedImportRecoversAtStartup_data()
+    {
+        QTest::addColumn<bool>("sameLog");
+        QTest::newRow("matching-log-retries") << true;
+        QTest::newRow("different-log-keeps-pending") << false;
+    }
+    void interruptedImportRecoversAtStartup()
+    {
+        using namespace decolog::core;
+        using namespace decolog::core::settingstransfer;
+        QFETCH(bool,sameLog);
+        QTemporaryDir dir; QVERIFY(dir.isValid());
+        const auto otherPath=dir.filePath("test.sqlite"), originalPath=sameLog ? otherPath : dir.filePath("source-log.sqlite");
+        qint64 localId=0;
+        {
+            if (!sameLog) { LogDatabase original; QVERIFY(original.open(originalPath)); }
+            LogDatabase other; QVERIFY(other.open(otherPath));
+            StationProfile p; p.uuid="other-local"; p.name="Local"; p.stationCallsign="K1LOC"; p.isDefault=true;
+            localId=other.saveStationProfile(p); QVERIFY(localId>0);
+        }
+        QDir().mkpath(QFileInfo(iniPath(dir)).absolutePath());
+        {
+            QSettings source(dir.filePath("source.ini"),QSettings::IniFormat), settings(iniPath(dir),QSettings::IniFormat);
+            settings.setValue("station/activeProfile",localId); settings.setValue("awards/profile",0);
+            const QVariantMap filters{{"Local",QVariantMap{{"profile",localId},{"text","K1AAA"}}}};
+            settings.setValue("layout/savedFilters",filters);
+            settings.setValue("rig/enabled",false); settings.setValue("cluster/sources",QStringLiteral("[]"));
+            QString error; QVERIFY2(stageImport(settings,exportSettings(source),originalPath,false,&error),qPrintable(error));
+            settings.setValue("settingsTransfer/selectionRecovery",QVariantMap{{"stationPresent",true},{"stationValue",localId},{"awardPresent",true},{"awardValue",0},{"filtersPresent",true},{"filtersValue",filters},
+                {"reviewSnapshot",QVariantMap{{"udp/importedForward","127.0.0.1:26000"}}}});
+            settings.setValue("station/activeProfile",qint64(999)); settings.setValue("awards/profile",qint64(999));
+            settings.setValue("api/importedPort",4521); settings.setValue("udp/importedForward","127.0.0.1:25002");
+            settings.setValue("layout/savedFilters",QVariantMap{{"Stale",QVariantMap{{"profile",qint64(999)}}}}); settings.sync();
+            QCOMPARE(settings.status(),QSettings::NoError);
+        }
+        QByteArray output; QVERIFY2(launch(dir,QStringLiteral("badge"),output,2000),output.constData());
+        QSettings after(iniPath(dir),QSettings::IniFormat); after.sync();
+        QCOMPARE(after.value("station/activeProfile").toLongLong(),localId);
+        QCOMPARE(after.value("awards/profile").toLongLong(),qint64(0));
+        QVERIFY(!after.contains("api/importedPort"));
+        QCOMPARE(after.value("udp/importedForward").toString(),QString("127.0.0.1:26000"));
+        const auto filters=after.value("layout/savedFilters").toMap();
+        QVERIFY(!filters.contains("Stale")); QCOMPARE(filters.value("Local").toMap().value("profile").toLongLong(),localId);
+        QCOMPARE(after.contains("settingsTransfer/pending"),!sameLog);
+        QVERIFY(!after.contains("settingsTransfer/selectionRecovery"));
+    }
+
+    void killedImportRecoversAtStartup_data()
+    {
+        QTest::addColumn<bool>("legacyRadio");
+        QTest::newRow("radio-profile") << false;
+        QTest::newRow("legacy-radio-fields") << true;
+    }
+    void killedImportRecoversAtStartup()
+    {
+        using namespace decolog::core;
+        using namespace decolog::core::settingstransfer;
+        QFETCH(bool,legacyRadio);
+        QTemporaryDir dir; QVERIFY(dir.isValid()); const auto path=dir.filePath("test.sqlite");
+        { LogDatabase db; QVERIFY(db.open(path)); }
+        QDir().mkpath(QFileInfo(iniPath(dir)).absolutePath());
+        {
+            QSettings source(dir.filePath("source.ini"),QSettings::IniFormat), settings(iniPath(dir),QSettings::IniFormat);
+            source.setValue("api/port",4521); source.setValue("ui/theme","light");
+            if (legacyRadio) { source.setValue("rig/model",2031); source.setValue("rig/serialPort","COM3"); }
+            else source.setValue("rig/profiles",QByteArray(R"([{"id":"local-radio","name":"Incoming"}])"));
+            settings.setValue("rig/profiles",QByteArray(R"([{"id":"local-radio","name":"Local","password":"synthetic-radio-secret"}])"));
+            settings.setValue("rig/activeProfile","local-radio");
+            settings.setValue("ui/theme","dark"); settings.setValue("udp/importedForward","127.0.0.1:26000");
+            settings.setValue("credentials/synthetic/secret","synthetic-test-secret");
+            const auto cluster=[](const QString& id,const QString& commands) {
+                return QString::fromUtf8(QJsonDocument(QJsonArray{QJsonObject{{"id",id},{"name",id},{"type","cluster"},
+                    {"host","example.test"},{"port",7300},{"login","K1AAA"},{"enabled",false},{"commands",commands}}}).toJson(QJsonDocument::Compact));
+            };
+            source.setValue("cluster/sources",cluster("incoming",""));
+            settings.setValue("rig/enabled",false); settings.setValue("cluster/sources",cluster("local","PASSWORD synthetic-local-secret"));
+            StationProfile incoming; incoming.uuid="killed-import"; incoming.name="Imported"; incoming.stationCallsign="K1AAA";
+            QString error; QVERIFY2(stageImport(settings,exportSettings(source,{incoming},incoming.uuid),path,true,&error),qPrintable(error));
+        }
+        const QString connectionName=QStringLiteral("transfer-kill-reader");
+        QString importedRadioId;
+        {
+            QSqlDatabase reader=QSqlDatabase::addDatabase(QStringLiteral("QSQLITE"),connectionName);
+            reader.setDatabaseName(path); QVERIFY(reader.open()); QSqlQuery query(reader);
+            QVERIFY2(query.exec("PRAGMA journal_mode=DELETE"),qPrintable(query.lastError().text())); query.finish();
+            QVERIFY(query.exec("BEGIN")); QVERIFY(query.exec("SELECT count(*) FROM station_profile")); QVERIFY(query.next());
+            QProcessEnvironment env=QProcessEnvironment::systemEnvironment(); env.insert("QT_QPA_PLATFORM","offscreen");
+            env.insert("QT_QUICK_BACKEND","software"); env.insert("DECODXLOG_TEST_SILENT","1");
+            env.insert("DECODXLOG_DATA_ROOT",dir.filePath("data")); env.insert("DECODXLOG_GRAB_MS","2000");
+            QProcess app; app.setProcessEnvironment(env); app.setProcessChannelMode(QProcess::MergedChannels);
+            app.start(QStringLiteral(DECOLOG_APP),{"--software-renderer","--settings",dir.filePath("settings"),
+                "--db",path,"--port","0","--show","badge","--grab",dir.filePath("screen.png")});
+            QVERIFY2(app.waitForStarted(10000),qPrintable(app.errorString()));
+            QElapsedTimer timer; timer.start(); bool staged=false;
+            while (timer.elapsed()<10000 && app.state()!=QProcess::NotRunning) {
+                QSettings observed(iniPath(dir),QSettings::IniFormat); observed.sync();
+                if (observed.value("api/importedPort").toInt()==4521 && observed.contains("settingsTransfer/selectionRecovery")) {
+                    const auto recovery=observed.value("settingsTransfer/selectionRecovery").toMap();
+                    const auto snapshot=recovery.value("settingsSnapshot").toMap();
+                    QCOMPARE(snapshot.value("ui/theme").toString(),QString("dark"));
+                    QVERIFY(!snapshot.contains("credentials/synthetic/secret"));
+                    QVERIFY(!snapshot.contains("dvk/transferReview"));
+                    QVERIFY(!snapshot.contains("cluster/sources"));
+                    QCOMPARE(recovery.value("clusterAddedIds").toStringList(),QStringList{"incoming"});
+                    QVERIFY(!snapshot.contains("rig/profiles"));
+                    const auto ids=recovery.value("radioAddedIds").toStringList(); QCOMPARE(ids.size(),1);
+                    importedRadioId=ids.first(); QVERIFY(importedRadioId!=QLatin1String("local-radio"));
+                    staged=true; break;
+                }
+                QTest::qWait(10);
+            }
+            QVERIFY2(staged,app.readAll().constData());
+            // The held reader prevents the log transaction from committing in
+            // DELETE mode after settings have been persisted.
+            QVERIFY(app.state()!=QProcess::NotRunning); app.kill(); QVERIFY(app.waitForFinished(5000));
+            query.finish(); QVERIFY(query.exec("ROLLBACK")); reader.close();
+        }
+        QSqlDatabase::removeDatabase(connectionName);
+        { LogDatabase db; QVERIFY(db.open(path)); QVERIFY(db.stationProfiles(false).isEmpty()); }
+        // A separate instance may save an unrelated preference before recovery.
+        { QSettings independent(iniPath(dir),QSettings::IniFormat); independent.setValue("ui/language","it"); independent.sync(); }
+        const auto otherPath=dir.filePath("other.sqlite"); { LogDatabase other; QVERIFY(other.open(otherPath)); }
+        QProcessEnvironment env=QProcessEnvironment::systemEnvironment(); env.insert("QT_QPA_PLATFORM","offscreen");
+        env.insert("QT_QUICK_BACKEND","software"); env.insert("DECODXLOG_TEST_SILENT","1");
+        env.insert("DECODXLOG_DATA_ROOT",dir.filePath("data")); env.insert("DECODXLOG_GRAB_MS","2000");
+        QProcess other; other.setProcessEnvironment(env); other.setProcessChannelMode(QProcess::MergedChannels);
+        other.start(QStringLiteral(DECOLOG_APP),{"--software-renderer","--settings",dir.filePath("settings"),
+            "--db",otherPath,"--port","0","--show","badge","--grab",dir.filePath("other-screen.png")});
+        QVERIFY(other.waitForStarted(10000)); QVERIFY2(other.waitForFinished(40000),qPrintable(other.errorString()));
+        QCOMPARE(other.exitStatus(),QProcess::NormalExit); QCOMPARE(other.exitCode(),0);
+        { QSettings recovered(iniPath(dir),QSettings::IniFormat); recovered.sync();
+          QVERIFY(!recovered.contains("api/importedPort")); QVERIFY(recovered.contains("settingsTransfer/pending"));
+          QCOMPARE(recovered.value("ui/theme").toString(),QString("dark"));
+          QCOMPARE(recovered.value("ui/language").toString(),QString("it"));
+          QCOMPARE(recovered.value("credentials/synthetic/secret").toString(),QString("synthetic-test-secret"));
+          const auto clusters=QJsonDocument::fromJson(recovered.value("cluster/sources").toByteArray()).array();
+          QCOMPARE(clusters.size(),1); QCOMPARE(clusters.first().toObject().value("commands").toString(),QString("PASSWORD synthetic-local-secret"));
+          const auto radios=QJsonDocument::fromJson(recovered.value("rig/profiles").toByteArray()).array();
+          QCOMPARE(radios.size(),1); QCOMPARE(radios.first().toObject().value("password").toString(),QString("synthetic-radio-secret"));
+          QCOMPARE(recovered.value("udp/importedForward").toString(),QString("127.0.0.1:26000")); }
+        QByteArray output; QVERIFY2(launch(dir,QStringLiteral("badge"),output,2000),output.constData());
+        QSettings after(iniPath(dir),QSettings::IniFormat); after.sync();
+        QCOMPARE(after.value("api/importedPort").toInt(),4521);
+        QCOMPARE(after.value("udp/importedForward").toString(),QString("127.0.0.1:26000"));
+        QCOMPARE(QJsonDocument::fromJson(after.value("cluster/sources").toByteArray()).array().size(),2);
+        const auto finalRadios=QJsonDocument::fromJson(after.value("rig/profiles").toByteArray()).array();
+        QCOMPARE(finalRadios.size(),2); QCOMPARE(finalRadios.last().toObject().value("id").toString(),importedRadioId);
+        QVERIFY(!after.contains("settingsTransfer/pending")); QVERIFY(!after.contains("settingsTransfer/selectionRecovery"));
+        LogDatabase db; QVERIFY(db.open(path)); QCOMPARE(db.stationProfiles(false).size(),1);
+    }
+
+    void radioProfileRecoveryNoticeAB_data()
+    {
+        QTest::addColumn<bool>("malformed");
+        QTest::newRow("malformed") << true;
+        QTest::newRow("valid") << false;
+    }
+    void radioProfileRecoveryNoticeAB()
+    {
+        QFETCH(bool,malformed); QTemporaryDir dir; QVERIFY(dir.isValid()); seed(dir,"",true);
+        const QByteArray original=malformed ? QByteArray(R"({"password":"synthetic")")
+            : QByteArray(R"([{"id":"original","name":"Local"}])");
+        { QSettings settings(iniPath(dir),QSettings::IniFormat); settings.setValue("rig/profiles",original);
+          settings.setValue("rig/activeProfile","original"); settings.setValue("rig/enabled",false); settings.setValue("ui/language","en"); settings.sync(); }
+        QFile marker(dir.filePath(".decodxlog-bulk-test")); QVERIFY(marker.open(QIODevice::WriteOnly));
+        QCOMPARE(marker.write("synthetic-test-only\n"),qint64(20)); marker.close();
+        QProcessEnvironment env=QProcessEnvironment::systemEnvironment(); env.insert("QT_QPA_PLATFORM","offscreen");
+        env.insert("QT_QUICK_BACKEND","software"); env.insert("DECODXLOG_TEST_SILENT","1");
+        env.insert("DECODXLOG_DATA_ROOT",dir.path()); env.insert("DECODXLOG_BULK_TEST_MODE","1"); env.insert("DECODXLOG_GRAB_MS","2500");
+        QProcess app; app.setProcessEnvironment(env); app.setProcessChannelMode(QProcess::MergedChannels);
+        app.start(QStringLiteral(DECOLOG_APP),{"--software-renderer","--settings",dir.filePath("settings"),"--db",dir.filePath("test.sqlite"),
+            "--port","0","--show","radioprofilerecoveryprobe","--grab",dir.filePath("screen.png")});
+        QVERIFY(app.waitForStarted(10000)); QVERIFY(app.waitForFinished(30000));
+        const auto output=app.readAll(); QVERIFY2(app.exitStatus()==QProcess::NormalExit && app.exitCode()==0,output.constData());
+        const auto expected=malformed ? "PROBE radio profile recovery warning=true controlsEnabled=false"
+                                      : "PROBE radio profile recovery warning=false controlsEnabled=true";
+        QVERIFY2(output.contains(expected),output.constData());
+        QSettings after(iniPath(dir),QSettings::IniFormat); after.sync(); QCOMPARE(after.value("rig/profiles").toByteArray(),original);
+    }
+    void malformedRadioProfilesSurviveAppStartup()
+    {
+        QTemporaryDir dir; QVERIFY(dir.isValid()); seed(dir,"",true);
+        QTcpServer radio; QVERIFY(radio.listen(QHostAddress::LocalHost,0));
+        const QByteArray original=R"({"password":"synthetic")";
+        { QSettings settings(iniPath(dir),QSettings::IniFormat); settings.setValue("rig/profiles",original);
+          settings.setValue("rig/activeProfile","original"); settings.setValue("rig/enabled",true);
+          settings.setValue("rig/link","network"); settings.setValue("rig/host","127.0.0.1");
+          settings.setValue("rig/port",radio.serverPort()); settings.setValue("ui/language","en"); settings.sync(); }
+        QByteArray output; QVERIFY2(launch(dir,QStringLiteral("badge"),output,2000,true),output.constData());
+        QVERIFY(!radio.hasPendingConnections());
+        QSettings after(iniPath(dir),QSettings::IniFormat); after.sync();
+        QCOMPARE(after.value("rig/profiles").toByteArray(),original);
+        QCOMPARE(after.value("rig/activeProfile").toString(),QString("original"));
+        QVERIFY(after.value("rig/enabled").toBool());
+        QVERIFY2(output.contains("[activity] CAT|warning|") && output.contains("Radio profiles could not be read"),output.constData());
+    }
+
     void csvEncodingErrorsReachDesktopPreview()
     {
         using namespace decolog::core;

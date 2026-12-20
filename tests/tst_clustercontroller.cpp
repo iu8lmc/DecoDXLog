@@ -3,6 +3,10 @@
 #include "app/ClusterController.h"
 #include "core/DecoLinkServer.h"
 #include "core/LogDatabase.h"
+#include "core/CredentialStore.h"
+#include "core/CredentialTransferJob.h"
+#include "core/SettingsTransfer.h"
+#include "core/SecretVault.h"
 #include "core/Modes.h"
 
 #include <QElapsedTimer>
@@ -225,6 +229,123 @@ printf '%s\n' "$*" >> "$DECOLOG_SPEECH_TRACE"
         QCoreApplication::setApplicationName("tst_clustercontroller");
         QSettings::setDefaultFormat(QSettings::IniFormat);
         QSettings().clear();
+    }
+
+    void portableClusterSettingsControllerAB()
+    {
+        using namespace decolog::core::settingstransfer;
+        QSettings settings; settings.clear(); settings.sync();
+        QVariantMap beforeFilter,beforeSaved,beforeAssistant; QVariantList beforeRules; QByteArray json;
+        {
+            ClusterController source({});
+            source.setFilter({{"bands",QStringList{"60m"}},{"modes",QStringList{"FT8"}},{"onlyLotw",true}});
+            source.saveFilter("60m FT8");
+            source.saveAlertRule({{"name","Fixture alert"},{"enabled",true},{"voice",false},{"decodium",false},
+                                  {"popup",true},{"filter",source.filter()}});
+            auto preferences=source.assistantPreferences(); preferences["newEntityWeight"]=73;
+            preferences["availableRadios"]=QStringList{"IC-9700"}; source.setAssistantPreferences(preferences);
+            beforeFilter=source.filter(); beforeSaved=source.savedFilters(); beforeRules=source.alertRules();
+            beforeAssistant=source.assistantPreferences(); settings.sync(); json=exportSettings(settings);
+        }
+        settings.clear(); settings.sync();
+        {
+            ClusterController baseline({});
+            QVERIFY(baseline.filter()!=beforeFilter);
+            QVERIFY(!baseline.savedFilters().contains("60m FT8"));
+        }
+        QVariantMap portable; QString error; QVERIFY2(readSettings(json,&portable,&error),qPrintable(error));
+        for (const auto* key : {"cluster/filter","cluster/savedFilters","cluster/rules","cluster/assistantPreferences"})
+            QVERIFY2(portable.contains(QLatin1String(key)),key);
+        importSettings(settings,portable); settings.sync(); QVERIFY(settings.status()==QSettings::NoError);
+        {
+            ClusterController restored({});
+            QCOMPARE(QJsonDocument::fromVariant(restored.filter()).object(),QJsonDocument::fromVariant(beforeFilter).object());
+            QCOMPARE(QJsonDocument::fromVariant(restored.savedFilters()).object(),QJsonDocument::fromVariant(beforeSaved).object());
+            QCOMPARE(QJsonDocument::fromVariant(restored.alertRules()).array(),QJsonDocument::fromVariant(beforeRules).array());
+            QCOMPARE(QJsonDocument::fromVariant(restored.assistantPreferences()).object(),QJsonDocument::fromVariant(beforeAssistant).object());
+            EnrichedSpot spot; spot.spot.band="60m"; spot.spot.mode="FT8"; spot.status=StatusLotwUser;
+            QVERIFY(restored.acceptsSpot(spot)); spot.spot.band="20m"; QVERIFY(!restored.acceptsSpot(spot));
+            restored.setFilter({}); QVERIFY(restored.acceptsSpot(spot));
+            restored.applySavedFilter("60m FT8"); QVERIFY(!restored.acceptsSpot(spot));
+            spot.spot.band="60m"; QVERIFY(restored.acceptsSpot(spot));
+        }
+        settings.clear(); settings.sync();
+    }
+
+    void protectedCommandsRestoreAB()
+    {
+        ClusterController::Context ctx; ClusterController cluster(std::move(ctx));
+        const auto id=cluster.addSource({{"name","Fixture"},{"type","cluster"},{"host","example.invalid"},
+                                         {"port",7300},{"login","K1AAA"},{"commands",""},{"enabled",false}});
+        QVERIFY(!id.isEmpty());
+        const QVariantMap source{{"id",id},{"type","cluster"},{"host","example.invalid"},{"port",7300},{"login","K1AAA"}};
+        auto wrong=source; wrong["host"]="other.invalid";
+        QVERIFY(!cluster.restoreProtectedCommands(wrong,"synthetic command"));
+        QVERIFY(cluster.restoreProtectedCommands(source,"synthetic command"));
+        QVERIFY(!cluster.restoreProtectedCommands(source,"replacement"));
+        const auto rows=cluster.sources(); QCOMPARE(rows.size(),1);
+        QCOMPARE(rows.first().toMap().value("commands").toString(),QString("synthetic command"));
+        QVERIFY(!rows.first().toMap().value("enabled").toBool());
+        cluster.removeSource(id);
+    }
+
+    void importedSourceDoesNotConnectUntilEnabledAB()
+    {
+        using namespace decolog::core::settingstransfer;
+        QTemporaryDir dir; QVERIFY(dir.isValid()); LogDatabase db;
+        const auto log=dir.filePath("log.sqlite"); QVERIFY(db.open(log));
+        QTcpServer server; QVERIFY(server.listen(QHostAddress::LocalHost,0));
+        QSettings source(dir.filePath("source.ini"),QSettings::IniFormat), destination;
+        const auto previous=destination.value("cluster/sources");
+        const bool existed=destination.contains("cluster/sources");
+        const auto restore=qScopeGuard([&] { if (existed) destination.setValue("cluster/sources",previous); else destination.remove("cluster/sources"); destination.sync(); });
+        destination.remove("cluster/sources"); destination.sync();
+        QJsonObject row{{"id","imported-fixture"},{"name","fixture"},{"type","cluster"},
+                        {"host","127.0.0.1"},{"port",int(server.serverPort())},
+                        {"login","K1AAA"},{"enabled",true},{"commands",""}};
+        source.setValue("cluster/sources",QString::fromUtf8(QJsonDocument(QJsonArray{row}).toJson(QJsonDocument::Compact)));
+        QString error; const auto json=exportSettings(source);
+        QVERIFY2(stageImport(destination,json,log,false,&error),qPrintable(error));
+        QVERIFY2(applyStagedImport(destination,db,log,&error,dir.filePath("resources")),qPrintable(error));
+        ClusterController::Context ctx; ClusterController cluster(std::move(ctx));
+        cluster.start();
+        QCOMPARE(cluster.sources().size(),1);
+        QVERIFY(!cluster.sources().first().toMap().value("enabled").toBool());
+        QVERIFY(!server.waitForNewConnection(300));
+        cluster.setSourceEnabled("imported-fixture",true);
+        QTRY_VERIFY_WITH_TIMEOUT(server.hasPendingConnections(),3000);
+        cluster.setSourceEnabled("imported-fixture",false);
+    }
+
+    void protectedCommandsControllerRoundTripAB()
+    {
+        if (!CredentialStore::compiledWithKeychain() || !vault::available()) QSKIP("keychain or OpenSSL unavailable");
+        QTemporaryDir dir; QVERIFY(dir.isValid()); LogDatabase db; QVERIFY(db.open(dir.filePath("log.sqlite")));
+        CredentialStore credentials("synthetic-cluster-transfer");
+        ClusterController::Context ctx; ClusterController cluster(std::move(ctx));
+        auto source=QVariantMap{{"name","Fixture"},{"type","cluster"},{"host","example.invalid"},
+                                {"port",7300},{"login","K1AAA"},{"commands","set test-synthetic-secret"},{"enabled",false}};
+        const auto id=cluster.addSource(source); QVERIFY(!id.isEmpty());
+        CredentialTransferJob job(&credentials,&db); QSignalSpy finished(&job,&CredentialTransferJob::finished);
+        job.setImportPreflight([] { return true; });
+        job.setClusterCommandsImporter([&](const QVariantMap& expected,const QString& commands) {
+            return cluster.restoreProtectedCommands(expected,commands);
+        });
+        const auto path=QUrl::fromLocalFile(dir.filePath("protected.json"));
+        job.exportFile(path,"synthetic-passphrase");
+        QTRY_COMPARE_WITH_TIMEOUT(finished.size(),1,5000); QVERIFY2(finished.first().at(0).toBool(),qPrintable(finished.first().at(1).toString())); finished.clear();
+        QFile protectedFile(path.toLocalFile()); QVERIFY(protectedFile.open(QIODevice::ReadOnly));
+        QVERIFY(!protectedFile.readAll().contains("test-synthetic-secret")); protectedFile.close();
+        source["commands"]=""; cluster.updateSource(id,source);
+        job.importFile(path,"synthetic-passphrase");
+        QTRY_COMPARE_WITH_TIMEOUT(finished.size(),1,5000); QVERIFY2(finished.first().at(0).toBool(),qPrintable(finished.first().at(1).toString())); finished.clear();
+        QCOMPARE(cluster.sources().first().toMap().value("commands").toString(),QString("set test-synthetic-secret"));
+        QVERIFY(!cluster.sources().first().toMap().value("enabled").toBool());
+        source["commands"]="local command"; cluster.updateSource(id,source);
+        job.importFile(path,"synthetic-passphrase");
+        QTRY_COMPARE_WITH_TIMEOUT(finished.size(),1,5000); QVERIFY(finished.first().at(0).toBool());
+        QCOMPARE(cluster.sources().first().toMap().value("commands").toString(),QString("local command"));
+        cluster.removeSource(id);
     }
 
     void spotsAlertsAndDecodium()

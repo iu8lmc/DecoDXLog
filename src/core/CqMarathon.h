@@ -27,11 +27,12 @@ struct Entry {
     QString satName;
     std::optional<double> frequencyMhz;
     bool invalidFrequency{false};
+    QString submode; // recorded ADIF SUBMODE, used for specific-mode views
 };
 
 struct Rules {
     int year{0};
-    QString category; // e.g. "mixed", "cw", "phone", "digital"
+    QString category; // "mixed", mode groups, or a local "mode:ft8" filter
     int maxPerEntity{1};
     qint64 stationProfileId{0}; // mandatory scope when non-zero
     QString band; // empty means all bands

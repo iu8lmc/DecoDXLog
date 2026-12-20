@@ -1,8 +1,13 @@
 // Lo specchio delle finestre di Decodium: la geometria (dove cade un clic,
 // quale zona si e' scelta) e il riconoscimento del programma.
 #include "app/WindowMirror.h"
+#include "core/SettingsTransfer.h"
 
 #include <QTest>
+#include <QCoreApplication>
+#include <QSettings>
+#include <QScopeGuard>
+#include <QTemporaryDir>
 
 #ifdef Q_OS_WIN
 #include <windows.h>
@@ -14,6 +19,29 @@ class TestWindowMirror : public QObject {
     Q_OBJECT
 
 private slots:
+    void importedMirrorKeepsInputDisabledAB()
+    {
+        using namespace decolog::core::settingstransfer;
+        QTemporaryDir dir; QVERIFY(dir.isValid());
+        const auto oldFormat=QSettings::defaultFormat();
+        const auto oldOrg=QCoreApplication::organizationName(),oldApp=QCoreApplication::applicationName();
+        const auto restore=qScopeGuard([&] { QSettings::setDefaultFormat(oldFormat); QCoreApplication::setOrganizationName(oldOrg); QCoreApplication::setApplicationName(oldApp); });
+        QSettings::setDefaultFormat(QSettings::IniFormat); QSettings::setPath(QSettings::IniFormat,QSettings::UserScope,dir.path());
+        QCoreApplication::setOrganizationName("decolog-mirror-transfer-test"); QCoreApplication::setApplicationName("source");
+        { QSettings s; s.clear(); s.sync(); }
+        { WindowMirror source; source.setSettingsKey("transfer"); source.setTarget("synthetic-window");
+          source.setRegion(QRectF(0.1,0.2,0.5,0.6)); source.setForwardInput(true); QVERIFY(source.forwardInput()); }
+        QSettings sourceSettings; const auto json=exportSettings(sourceSettings); QVariantMap device; QString error;
+        QVERIFY2(readDeviceSettings(json,&device,&error),qPrintable(error));
+        QCoreApplication::setApplicationName("destination");
+        { QSettings settings; settings.clear(); importDeviceSettings(settings,device,true); }
+        { WindowMirror restored; restored.setSettingsKey("transfer");
+          QCOMPARE(restored.target(),QString("synthetic-window")); QCOMPARE(restored.region(),QRectF(0.1,0.2,0.5,0.6));
+          QVERIFY(!restored.forwardInput()); restored.setForwardInput(true); }
+        { QSettings settings; importDeviceSettings(settings,device,true); }
+        WindowMirror local; local.setSettingsKey("transfer"); QVERIFY(local.forwardInput());
+        QCOMPARE(local.target(),QString("synthetic-window"));
+    }
     void recognisesDecodium()
     {
         QVERIFY(mirror::isDecodiumImage("decodium.exe"));

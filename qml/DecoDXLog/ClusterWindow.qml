@@ -50,7 +50,13 @@ RoundedWindow {
         property alias windowY: root.y
     }
 
-    function persistPlacement() { clusterWindowSettings.sync() }
+    function persistPlacement() {
+        clusterWindowSettings.setValue("width", root.width)
+        clusterWindowSettings.setValue("height", root.height)
+        clusterWindowSettings.setValue("windowX", root.x)
+        clusterWindowSettings.setValue("windowY", root.y)
+        clusterWindowSettings.sync()
+    }
     function probeManyFilterPresets() { spotsPanel.probeManyFilterPresets() }
     function probeEmptyFilterPresets() { spotsPanel.probeEmptyFilterPresets() }
     function probeAlertFilterEditor() { ruleEditor.openFor({name:"Fixture alert",filter:{},voice:false,decodium:false}); alertFilterProbe.start() }
@@ -60,6 +66,7 @@ RoundedWindow {
         const saved=root.cluster.alertRules.some(r => r.name==="Fixture alert" && (r.filter.bands || []).indexOf("20m")>=0)
         console.warn("PROBE alertFilter chipsFit=" + fits + " toggled=" + toggled + " saved=" + saved + " closed=" + !ruleEditor.visible)
     } }
+    function probeImmediateTransferPreferences(second) { spotsPanel.probeImmediateTransferPreferences(second) }
     Component.onDestruction: root.persistPlacement()
 
     component Section: SectionTitle { Layout.fillWidth: true }

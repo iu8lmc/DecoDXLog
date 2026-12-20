@@ -9,6 +9,18 @@ using namespace decolog;
 class TestStationProfile : public QObject {
     Q_OBJECT
 private slots:
+    void nestedProfileSaveRespectsOuterRollbackAB()
+    {
+        core::LogDatabase db; QVERIFY(db.open(QStringLiteral(":memory:")));
+        core::StationProfile p; p.uuid=QStringLiteral("nested"); p.name=QStringLiteral("Nested");
+        p.stationCallsign=QStringLiteral("K1AAA");
+        QSqlQuery query(db.connection()); QVERIFY(query.exec(QStringLiteral("SAVEPOINT outer_test")));
+        QVERIFY(db.saveStationProfile(p)>0); QCOMPARE(db.stationProfiles().size(),1);
+        QVERIFY(query.exec(QStringLiteral("ROLLBACK TO outer_test")));
+        QVERIFY(query.exec(QStringLiteral("RELEASE outer_test"))); QVERIFY(db.stationProfiles().isEmpty());
+        QVERIFY(db.saveStationProfile(p)>0); QCOMPARE(db.stationProfiles().size(),1);
+    }
+
     void reportsConflictingAwardAggregationWithoutChangingProfiles()
     {
         core::LogDatabase db;

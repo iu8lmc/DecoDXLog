@@ -27,24 +27,28 @@ QtObject {
         return list
     }
 
-    function isVisibleSomewhere() {
+    function isVisibleSomewhere(screenList) {
         if (!keeper.target)
             return true
-        const screens = keeper.screensRect()
+        const screens = screenList === undefined ? keeper.screensRect() : screenList
+        // A visible strip at the bottom of a window is not enough: the user
+        // must be able to grab its title bar after moving to another display.
+        const titleHeight = Math.min(30, Math.max(1, keeper.target.height))
+        const requiredTitleHeight = Math.min(20, titleHeight)
         for (let i = 0; i < screens.length; ++i) {
             const s = screens[i]
             const overlapX = Math.min(keeper.target.x + keeper.target.width, s.x + s.w) - Math.max(keeper.target.x, s.x)
-            const overlapY = Math.min(keeper.target.y + keeper.target.height, s.y + s.h) - Math.max(keeper.target.y, s.y)
-            if (overlapX >= keeper.margin && overlapY >= keeper.margin)
+            const overlapY = Math.min(keeper.target.y + titleHeight, s.y + s.h) - Math.max(keeper.target.y, s.y)
+            if (overlapX >= Math.min(keeper.margin, keeper.target.width) && overlapY >= requiredTitleHeight)
                 return true
         }
         return false
     }
 
-    function bringBack() {
-        if (!keeper.target || keeper.isVisibleSomewhere())
+    function bringBack(screenList) {
+        const screens = screenList === undefined ? keeper.screensRect() : screenList
+        if (!keeper.target || keeper.isVisibleSomewhere(screens))
             return
-        const screens = keeper.screensRect()
         if (screens.length === 0)
             return
         const s = screens[0]

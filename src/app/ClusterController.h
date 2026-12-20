@@ -180,6 +180,7 @@ public:
     // Fonti.
     Q_INVOKABLE QString addSource(const QVariantMap& source);
     Q_INVOKABLE void updateSource(const QString& id, const QVariantMap& source);
+    bool restoreProtectedCommands(const QVariantMap& expectedSource, const QString& commands);
     Q_INVOKABLE void removeSource(const QString& id);
     Q_INVOKABLE void setSourceEnabled(const QString& id, bool enabled);
     // Le password dei nodi telnet non finiscono mai nelle impostazioni della

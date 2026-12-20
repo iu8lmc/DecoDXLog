@@ -3,6 +3,8 @@
 
 #include <QAbstractListModel>
 #include <QVariantMap>
+#include <QByteArray>
+#include <QStringList>
 
 namespace decolog::app {
 
@@ -11,6 +13,10 @@ class RadioProfileModel : public QAbstractListModel {
     Q_PROPERTY(QString activeId READ activeId NOTIFY activeChanged)
     Q_PROPERTY(QString activeName READ activeName NOTIFY activeChanged)
     Q_PROPERTY(int count READ count NOTIFY profilesChanged)
+    Q_PROPERTY(bool recoveryRequired READ recoveryRequired CONSTANT)
+    Q_PROPERTY(bool importedRecoveryAvailable READ importedRecoveryAvailable NOTIFY profilesChanged)
+    Q_PROPERTY(QStringList importedRecoveryNames READ importedRecoveryNames NOTIFY profilesChanged)
+    Q_PROPERTY(bool recoveryRestartRequired READ recoveryRestartRequired NOTIFY profilesChanged)
 
 public:
     enum Roles { IdRole = Qt::UserRole + 1, NameRole };
@@ -24,6 +30,11 @@ public:
     QString activeId() const { return m_activeId; }
     QString activeName() const;
     int count() const { return m_profiles.size(); }
+    bool recoveryRequired() const { return m_recoveryRequired; }
+    bool importedRecoveryAvailable() const;
+    QStringList importedRecoveryNames() const;
+    bool recoveryRestartRequired() const { return m_recoveryRestartRequired; }
+    Q_INVOKABLE bool restoreImportedProfiles();
 
     Q_INVOKABLE QVariantMap get(int row) const;
     Q_INVOKABLE QVariantMap byId(const QString& id) const;
@@ -54,6 +65,9 @@ private:
 
     QList<Profile> m_profiles;
     QString m_activeId;
+    bool m_recoveryRequired{false};
+    bool m_recoveryRestartRequired{false};
+    QByteArray m_unreadableOriginal;
 };
 
 } // namespace decolog::app

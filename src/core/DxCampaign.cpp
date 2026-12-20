@@ -147,28 +147,41 @@ std::optional<QJsonObject> portableSnapshot(const LogDatabase& db,const Campaign
     if (error) error->clear();
     return data;
 }
-std::optional<Campaign> readPortableSnapshot(const LogDatabase& db,const QJsonObject& snapshot,QString* error)
+bool validatePortableSnapshot(const QJsonObject& snapshot,QString* error)
 {
-    if (!db.isOpen() || snapshot.contains(QStringLiteral("stationProfileId")) || snapshot.contains(QStringLiteral("basedOnRevision")) ||
+    if (snapshot.contains(QStringLiteral("stationProfileId")) || snapshot.contains(QStringLiteral("basedOnRevision")) ||
         !snapshot.value(QStringLiteral("stationProfileUuid")).isString()) {
-        fail(error,QStringLiteral("Invalid portable campaign")); return {};
+        return fail(error,QStringLiteral("Invalid portable campaign"));
     }
     static const QSet<QString> allowed={QStringLiteral("format"),QStringLiteral("id"),QStringLiteral("title"),QStringLiteral("calls"),
         QStringLiteral("start"),QStringLiteral("end"),QStringLiteral("source"),QStringLiteral("verifiedAt"),QStringLiteral("bands"),
         QStringLiteral("modes"),QStringLiteral("stationProfileUuid"),QStringLiteral("archived"),QStringLiteral("watched"),
         QStringLiteral("watchGoalsOnly"),QStringLiteral("goals"),QStringLiteral("revision")};
     for (auto it=snapshot.constBegin();it!=snapshot.constEnd();++it)
-        if (!allowed.contains(it.key())) { fail(error,QStringLiteral("Unsupported portable campaign field")); return {}; }
+        if (!allowed.contains(it.key())) return fail(error,QStringLiteral("Unsupported portable campaign field"));
     if (snapshot.value(QStringLiteral("goals")).isArray()) {
         for (const auto& value : snapshot.value(QStringLiteral("goals")).toArray()) {
-            if (!value.isObject()) { fail(error,QStringLiteral("Invalid portable campaign goal")); return {}; }
+            if (!value.isObject()) return fail(error,QStringLiteral("Invalid portable campaign goal"));
             const auto goal=value.toObject();
             for (auto it=goal.constBegin();it!=goal.constEnd();++it)
                 if (it.key()!=QLatin1String("band") && it.key()!=QLatin1String("mode") && it.key()!=QLatin1String("target")) {
-                    fail(error,QStringLiteral("Unsupported portable campaign goal field")); return {};
+                    return fail(error,QStringLiteral("Unsupported portable campaign goal field"));
                 }
         }
     }
+    if (snapshot.value(QStringLiteral("stationProfileUuid")).toString().size()>128)
+        return fail(error,QStringLiteral("Invalid campaign station profile"));
+    QJsonObject local=snapshot;
+    local.remove(QStringLiteral("stationProfileUuid"));
+    local.insert(QStringLiteral("stationProfileId"),QStringLiteral("0"));
+    if (!decode(QString::fromUtf8(QJsonDocument(local).toJson(QJsonDocument::Compact))))
+        return fail(error,QStringLiteral("Invalid portable campaign"));
+    if (error) error->clear(); return true;
+}
+std::optional<Campaign> readPortableSnapshot(const LogDatabase& db,const QJsonObject& snapshot,QString* error)
+{
+    if (!db.isOpen()) { fail(error,QStringLiteral("Log is not open")); return {}; }
+    if (!validatePortableSnapshot(snapshot,error)) return {};
     const QString uuid=snapshot.value(QStringLiteral("stationProfileUuid")).toString();
     qint64 id=0;
     if (!uuid.isEmpty()) {
@@ -187,6 +200,31 @@ std::optional<Campaign> readPortableSnapshot(const LogDatabase& db,const QJsonOb
     if (!campaign) { fail(error,QStringLiteral("Invalid portable campaign")); return {}; }
     if (error) error->clear();
     return campaign;
+}
+bool importTransferSnapshots(LogDatabase& db,const QJsonArray& snapshots,QStringList* kept,QString* error)
+{
+    if (!db.isOpen() || snapshots.size()>1000) return fail(error,QStringLiteral("Invalid campaign transfer"));
+    QSet<QString> ids;
+    QList<Campaign> campaigns;
+    for (const auto& value:snapshots) {
+        if (!value.isObject()) return fail(error,QStringLiteral("Invalid campaign transfer"));
+        const auto campaign=readPortableSnapshot(db,value.toObject(),error);
+        if (!campaign || ids.contains(campaign->id)) return fail(error,QStringLiteral("Invalid or duplicated campaign"));
+        ids.insert(campaign->id); campaigns.append(*campaign);
+    }
+    QSqlQuery query(db.connection());
+    if (!query.exec(QStringLiteral("SAVEPOINT transfer_campaigns"))) return fail(error,QStringLiteral("Cannot prepare campaign import"));
+    bool ok=true;
+    for (const auto& campaign:campaigns) {
+        query.prepare(QStringLiteral("INSERT OR IGNORE INTO app_setting(key,value) VALUES(?,?)"));
+        query.addBindValue(prefix+campaign.id);
+        query.addBindValue(QString::fromUtf8(QJsonDocument(encode(campaign)).toJson(QJsonDocument::Compact)));
+        if (!query.exec()) { ok=false; break; }
+        if (query.numRowsAffected()==0 && kept) kept->append(prefix+campaign.id);
+    }
+    if (ok && query.exec(QStringLiteral("RELEASE transfer_campaigns"))) { if (error) error->clear(); return true; }
+    query.exec(QStringLiteral("ROLLBACK TO transfer_campaigns")); query.exec(QStringLiteral("RELEASE transfer_campaigns"));
+    return fail(error,QStringLiteral("Cannot import campaigns"));
 }
 bool installPortableSnapshot(LogDatabase& db,const QJsonObject& snapshot,const QString& account,QString* error)
 {

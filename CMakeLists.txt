@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.21)
 
 project(DecoDXLog
-    VERSION 1.17.85
+    VERSION 1.17.86
     DESCRIPTION "Station logbook for the Decodium family"
     LANGUAGES C CXX)
 
@@ -137,6 +137,9 @@ add_library(decolog_core STATIC
     src/core/EqslMemberList.cpp
     src/core/EqslMemberList.h
     src/core/CloudSettings.cpp
+    src/core/SettingsTransfer.cpp
+    src/core/LotwReportText.cpp
+    src/core/LotwReportText.h
     src/core/CloudSettings.h
     src/core/CloudSync.cpp
     src/core/CloudSync.h
@@ -162,6 +165,10 @@ add_library(decolog_core STATIC
     src/core/Diagnostics.h
     src/core/CredentialStore.cpp
     src/core/CredentialStore.h
+    src/core/CredentialTransfer.cpp
+    src/core/CredentialTransfer.h
+    src/core/CredentialTransferJob.cpp
+    src/core/CredentialTransferJob.h
     src/core/MailSender.cpp
     src/core/MailSender.h
     src/core/Maidenhead.cpp
@@ -824,7 +831,7 @@ if(DECODXLOG_BUILD_TESTS)
             $<TARGET_FILE:clublog_live50> $<TARGET_FILE:clublog_stage_existing>)
         set_tests_properties(clublog_live50_simulation PROPERTIES TIMEOUT 60)
     endif()
-    foreach(name contestcomparison contestaudio contestreport potacatalogue sotacatalogue adif protocol database countries uscallzones credentials callbook callbookprofile eqslmemberlist awards qslplanner activityreport dxcampaign decolink decoportlog lotw spots cluster qsl cabrillo solar rotor rig modes newqsofields updates cw cwkeyer cloud cloudsettings vault mailsender dates tci rotorgateway worldclock propagation kstchat flrig supercheck contestnet winkeyer catshare logbackup qsldownload decodiumlog n1mm localapi clublogcty migration voacap connectionprobe ctcdecoder lexicon cwcalls cwskimmer slowop diagnostics architecture serialports dxassistant netcontroller cqmarathon cqmarathon_db vucc radionet predicttracker predictpass roversession tesseractocr)
+    foreach(name lotwreporttext contestcomparison contestaudio contestreport potacatalogue sotacatalogue adif protocol database countries uscallzones credentials callbook callbookprofile eqslmemberlist awards qslplanner activityreport dxcampaign decolink decoportlog lotw spots cluster qsl cabrillo solar rotor rig modes newqsofields updates cw cwkeyer cloud cloudsettings vault mailsender dates tci rotorgateway worldclock propagation kstchat flrig supercheck contestnet winkeyer catshare logbackup qsldownload decodiumlog n1mm localapi clublogcty migration voacap connectionprobe ctcdecoder lexicon cwcalls cwskimmer slowop diagnostics architecture serialports dxassistant netcontroller cqmarathon cqmarathon_db vucc radionet predicttracker predictpass roversession tesseractocr)
         qt_add_executable(tst_${name} tests/tst_${name}.cpp)
         target_link_libraries(tst_${name} PRIVATE decolog_core Qt6::Test)
         set_target_properties(tst_${name} PROPERTIES WIN32_EXECUTABLE OFF)
@@ -833,6 +840,8 @@ if(DECODXLOG_BUILD_TESTS)
 
     target_sources(tst_cloud PRIVATE src/app/CloudController.cpp src/app/CloudController.h)
     target_include_directories(tst_cloud PRIVATE src)
+    target_sources(tst_cloudsettings PRIVATE src/app/WorldClockController.cpp src/app/WorldClockController.h src/app/SolarController.cpp src/app/SolarController.h src/core/QslDesign.cpp src/core/QslDesign.h)
+    target_link_libraries(tst_cloudsettings PRIVATE Qt6::Qml)
 
     qt_add_executable(tst_contestaudiocontroller tests/tst_contestaudiocontroller.cpp src/app/ContestAudioController.cpp src/app/ContestAudioController.h src/app/AudioDevices.cpp src/app/AudioDevices.h)
     target_link_libraries(tst_contestaudiocontroller PRIVATE decolog_core Qt6::Multimedia Qt6::Test)
@@ -905,6 +914,8 @@ if(DECODXLOG_BUILD_TESTS)
     set_target_properties(tst_maplayers PROPERTIES WIN32_EXECUTABLE OFF)
     add_test(NAME qsojourney COMMAND tst_maplayers -input ${CMAKE_SOURCE_DIR}/tests/qml/tst_qsojourney.qml)
     add_test(NAME maplayers COMMAND tst_maplayers -input ${CMAKE_SOURCE_DIR}/tests/qml/tst_maplayers.qml)
+    add_test(NAME onscreen COMMAND tst_maplayers -input ${CMAKE_SOURCE_DIR}/tests/qml/tst_onscreen.qml)
+    set_tests_properties(onscreen PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_QUICK_BACKEND=software;QT_QUICK_CONTROLS_STYLE=Basic")
     set_tests_properties(maplayers PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_QUICK_BACKEND=software;QT_QUICK_CONTROLS_STYLE=Basic")
     add_test(NAME dxcalendar COMMAND tst_maplayers -input ${CMAKE_SOURCE_DIR}/tests/qml/tst_dxcalendar.qml)
     set_tests_properties(dxcalendar PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_QUICK_BACKEND=software;QT_QUICK_CONTROLS_STYLE=Basic")
@@ -1072,6 +1083,12 @@ if(DECODXLOG_BUILD_TESTS)
     target_link_libraries(tst_rigcontroller PRIVATE decolog_core Qt6::Multimedia Qt6::Test)
     set_target_properties(tst_rigcontroller PROPERTIES WIN32_EXECUTABLE OFF)
     add_test(NAME rigcontroller COMMAND tst_rigcontroller)
+    qt_add_executable(tst_voicekeyertransfer tests/tst_voicekeyertransfer.cpp src/app/VoiceKeyerController.cpp src/app/VoiceKeyerController.h src/app/AudioDevices.cpp src/app/AudioDevices.h)
+    target_include_directories(tst_voicekeyertransfer PRIVATE src)
+    target_link_libraries(tst_voicekeyertransfer PRIVATE decolog_core Qt6::Multimedia Qt6::Test)
+    set_target_properties(tst_voicekeyertransfer PROPERTIES WIN32_EXECUTABLE OFF)
+    add_test(NAME voicekeyertransfer COMMAND tst_voicekeyertransfer)
+    set_tests_properties(voicekeyertransfer PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;DECODXLOG_TEST_SILENT=1")
     set_tests_properties(rigcontroller PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
     qt_add_executable(tst_windowmirror tests/tst_windowmirror.cpp src/app/WindowMirror.cpp src/app/WindowMirror.h)
     target_include_directories(tst_windowmirror PRIVATE src)

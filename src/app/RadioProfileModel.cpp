@@ -1,9 +1,14 @@
 #include "app/RadioProfileModel.h"
+#include "core/SettingsTransfer.h"
 
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QSettings>
+#include <QSet>
+#include <QLockFile>
+#include <QDir>
+#include <QStandardPaths>
 #include <QUuid>
 
 namespace decolog::app {
@@ -83,12 +88,16 @@ void RadioProfileModel::load()
     const QSettings settings;
     const QByteArray raw = settings.value(QString::fromLatin1(kProfilesKey)).toByteArray();
     const QJsonDocument document = QJsonDocument::fromJson(raw);
+    if (!raw.isEmpty() && !document.isArray()) { m_unreadableOriginal=raw; m_recoveryRequired=true; return; }
     if (document.isArray()) {
+        QSet<QString> ids;
         for (const QJsonValue& value : document.array()) {
             const QJsonObject object = value.toObject();
             const QString id = object.value(QStringLiteral("id")).toString().trimmed();
-            if (id.isEmpty())
-                continue;
+            if (!value.isObject() || id.isEmpty() || ids.contains(id)) {
+                m_profiles.clear(); m_unreadableOriginal=raw; m_recoveryRequired=true; return;
+            }
+            ids.insert(id);
             Profile profile;
             profile.id = id;
             profile.name = object.value(QStringLiteral("name")).toString().trimmed();
@@ -103,6 +112,66 @@ void RadioProfileModel::load()
     }
     m_activeId = settings.value(QString::fromLatin1(kActiveKey)).toString().trimmed();
     ensureActive();
+}
+
+bool RadioProfileModel::importedRecoveryAvailable() const
+{
+    if (!m_recoveryRequired || m_recoveryRestartRequired) return false;
+    const QSettings settings;
+    return core::settingstransfer::validRecoveryRadioProfiles(settings.value(QStringLiteral("rig/importedProfilesPending")).toByteArray());
+}
+
+QStringList RadioProfileModel::importedRecoveryNames() const
+{
+    if (!importedRecoveryAvailable()) return {};
+    const auto pending=QSettings().value(QStringLiteral("rig/importedProfilesPending")).toByteArray();
+    QStringList names;
+    for (const auto& value : QJsonDocument::fromJson(pending).array()) {
+        const auto row=value.toObject();
+        const auto name=row.value(QStringLiteral("name")).toString().trimmed();
+        names.append(name.isEmpty() ? row.value(QStringLiteral("id")).toString() : name);
+    }
+    return names;
+}
+
+bool RadioProfileModel::restoreImportedProfiles()
+{
+    if (!m_recoveryRequired || m_recoveryRestartRequired) return false;
+    QSettings settings;
+    // Native Windows QSettings uses a registry path, not a filesystem path.
+    const auto lockDir=QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation);
+    if (lockDir.isEmpty() || !QDir().mkpath(lockDir)) return false;
+    QLockFile lock(QDir(lockDir).filePath(QStringLiteral("radio-profile-recovery.lock")));
+    if (!lock.tryLock(0)) return false;
+    settings.sync(); if (settings.status()!=QSettings::NoError) return false;
+    const auto pending=settings.value(QStringLiteral("rig/importedProfilesPending")).toByteArray();
+    const auto original=settings.value(QString::fromLatin1(kProfilesKey)).toByteArray();
+    if (original!=m_unreadableOriginal || !core::settingstransfer::validRecoveryRadioProfiles(pending)) return false;
+    const auto backupKey=QStringLiteral("rig/profilesRecovery");
+    if (settings.contains(backupKey) && settings.value(backupKey).toByteArray()!=original) return false;
+    const auto oldId=settings.value(QString::fromLatin1(kActiveKey));
+    const bool hadId=settings.contains(QString::fromLatin1(kActiveKey));
+    const QStringList safetyKeys{QStringLiteral("rig/enabled"),QStringLiteral("rig/keyerAutoOpen"),
+        QStringLiteral("rig/share/enabled"),QStringLiteral("rig/share/lan")};
+    // Persist the original and disable automatic device/network access before
+    // changing the active profile. Native stores can write keys individually.
+    settings.setValue(backupKey,original);
+    for (const auto& key : safetyKeys) settings.setValue(key,false);
+    settings.sync(); if (settings.status()!=QSettings::NoError) return false;
+    const auto first=QJsonDocument::fromJson(pending).array().first().toObject().value(QStringLiteral("id")).toString();
+    settings.setValue(QString::fromLatin1(kProfilesKey),pending);
+    settings.setValue(QString::fromLatin1(kActiveKey),first);
+    settings.remove(QStringLiteral("rig/importedProfilesPending")); settings.sync();
+    if (settings.status()!=QSettings::NoError) {
+        settings.setValue(QString::fromLatin1(kProfilesKey),original);
+        if (hadId) settings.setValue(QString::fromLatin1(kActiveKey),oldId); else settings.remove(QString::fromLatin1(kActiveKey));
+        // A native store can partially write. Keep automatic access disabled
+        // if restoring the old profile or saving the recovery record failed.
+        for (const auto& key : safetyKeys) settings.setValue(key,false);
+        settings.setValue(QStringLiteral("rig/importedProfilesPending"),pending); settings.sync(); return false;
+    }
+    m_recoveryRestartRequired=true; emit profilesChanged();
+    return true;
 }
 
 void RadioProfileModel::save() const
@@ -136,6 +205,7 @@ void RadioProfileModel::ensureActive()
 
 QString RadioProfileModel::create(const QString& name, const QVariantMap& values, bool makeActive)
 {
+    if (m_recoveryRequired) return {};
     Profile profile;
     profile.id = QUuid::createUuid().toString(QUuid::WithoutBraces);
     profile.name = name.trimmed().isEmpty() ? QStringLiteral("Radio %1").arg(m_profiles.size() + 1) : name.trimmed();
@@ -156,6 +226,7 @@ QString RadioProfileModel::create(const QString& name, const QVariantMap& values
 
 bool RadioProfileModel::update(const QString& id, const QVariantMap& values)
 {
+    if (m_recoveryRequired) return false;
     const int row = rowForId(id);
     if (row < 0)
         return false;
@@ -175,6 +246,7 @@ bool RadioProfileModel::update(const QString& id, const QVariantMap& values)
 
 bool RadioProfileModel::remove(const QString& id)
 {
+    if (m_recoveryRequired) return false;
     const int row = rowForId(id);
     if (row < 0 || m_profiles.size() <= 1)
         return false;
@@ -191,6 +263,7 @@ bool RadioProfileModel::remove(const QString& id)
 
 bool RadioProfileModel::setActiveId(const QString& id)
 {
+    if (m_recoveryRequired) return false;
     if (rowForId(id) < 0 || id == m_activeId)
         return rowForId(id) >= 0;
     m_activeId = id;

@@ -42,7 +42,7 @@ bool ClubLogCty::Rule::covers(const QDateTime& when) const
     return true;
 }
 
-QByteArray ClubLogCty::gunzip(const QByteArray& gz, QString* error)
+QByteArray ClubLogCty::gunzip(const QByteArray& gz, QString* error, qint64 maxBytes)
 {
     if (gz.isEmpty())
         return {};
@@ -68,9 +68,14 @@ QByteArray ClubLogCty::gunzip(const QByteArray& gz, QString* error)
                 *error = QStringLiteral("not a gzip file");
             return {};
         }
-        out.append(buffer, static_cast<qsizetype>(sizeof(buffer) - s.avail_out));
+        const auto produced=static_cast<qsizetype>(sizeof(buffer) - s.avail_out);
+        if (maxBytes>=0 && (out.size()>maxBytes || produced>maxBytes-out.size())) {
+            inflateEnd(&s); if (error) *error=QStringLiteral("decompressed file is too large"); return {};
+        }
+        out.append(buffer, produced);
     } while (status != Z_STREAM_END && s.avail_in > 0);
     inflateEnd(&s);
+    if (status != Z_STREAM_END) { if (error) *error=QStringLiteral("incomplete gzip file"); return {}; }
     return out;
 }
 

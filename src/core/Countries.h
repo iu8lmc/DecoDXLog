@@ -55,6 +55,8 @@ public:
     int callbookDxccMismatch(const QString& callsign, int dxcc, const QString& country) const;
     // Una voce per entita' DXCC (senza le voci solo WAE), in ordine di numero.
     QList<DxccEntity> entities() const;
+    // All parsed primary prefixes, including additional records sharing a DXCC.
+    QList<QPair<QString,int>> entityPrefixMappings() const;
 
 private:
     struct Match {

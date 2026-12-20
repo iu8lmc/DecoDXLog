@@ -68,6 +68,12 @@ std::optional<Definition> decodeDefinition(const QString& text)
     if (d.id.isEmpty() || d.revision<1 || !validDefinition(d)) return {}; return d;
 }
 }
+QString serializeDefinition(const Definition& definition)
+{
+    return definition.id.isEmpty() || definition.revision < 1 || !validDefinition(definition)
+        ? QString() : encodeDefinition(definition);
+}
+std::optional<Definition> parseDefinition(const QString& text) { return decodeDefinition(text); }
 bool saveDefinition(LogDatabase& db,Definition& d,QString* error)
 {
     if (!db.isOpen()) return definitionFailure(error,QStringLiteral("Log is not open"));
