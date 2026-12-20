@@ -97,6 +97,21 @@
     </message>
 </context>
 <context>
+    <name>Activation</name>
+    <message>
+        <source>Unsupported or invalid additional program: %1</source>
+        <translation>不支持或无效的额外程序 : %1</translation>
+    </message>
+    <message>
+        <source>Too many references for %1</source>
+        <translation>引用过多 %1</translation>
+    </message>
+    <message>
+        <source>Invalid or duplicate %1 reference: %2</source>
+        <translation>无效或重复 %1 参考: %2</translation>
+    </message>
+</context>
+<context>
     <name>ActivationController</name>
     <message>
         <source>Activation references cannot contain empty items</source>
@@ -105,6 +120,10 @@
     <message>
         <source>Activation references cannot contain duplicates: %1</source>
         <translation>激活引用不能包含重复项：%1</translation>
+    </message>
+    <message>
+        <source>The additional %1 reference conflicts with the primary reference.</source>
+        <translation>额外的 %1 参考编号与主要参考编号冲突。</translation>
     </message>
     <message>
         <source>Zones</source>
@@ -133,6 +152,30 @@
     <message>
         <source>W/VE QTH</source>
         <translation>W/VE QTH</translation>
+    </message>
+    <message>
+        <source>Cannot complete the log preview.</source>
+        <translation>无法完成日志预览 。</translation>
+    </message>
+    <message>
+        <source>Cannot fingerprint the session QSO.</source>
+        <translation>无法按下会话的指纹 QSO. .  ⁇ .</translation>
+    </message>
+    <message>
+        <source>Cannot open a consistent preview of the log.</source>
+        <translation>无法打开日志的一致预览 。</translation>
+    </message>
+    <message>
+        <source>Cannot read the session QSO.</source>
+        <translation>无法读取会话 QSO. .  ⁇ .</translation>
+    </message>
+    <message>
+        <source>Preview cancelled.</source>
+        <translation>预览已取消 。</translation>
+    </message>
+    <message>
+        <source>The session journal is unavailable or inconsistent.</source>
+        <translation>届会日记没有或不一致。</translation>
     </message>
 </context>
 <context>
@@ -210,6 +253,14 @@
         <translation>竞赛与激活</translation>
     </message>
     <message>
+        <source>The log or QSO changed; recalculate the preview before opening it.</source>
+        <translation>该日志或 QSO 更改; 在打开前重新计算预览。</translation>
+    </message>
+    <message>
+        <source>Partition file saved. Review it before submission.</source>
+        <translation>分区文件已保存。 在提交前审查它 。</translation>
+    </message>
+    <message>
         <source>Call history file (N1MM format)</source>
         <translation>呼号历史文件（N1MM 格式）</translation>
     </message>
@@ -220,6 +271,50 @@
     <message>
         <source>All files (*)</source>
         <translation>所有文件 (*)</translation>
+    </message>
+    <message>
+        <source>Save programme partition</source>
+        <translation>保存程序分区</translation>
+    </message>
+    <message>
+        <source>Cannot start the export. Recalculate the preview and choose a different file.</source>
+        <translation>无法启动导出。 重新计算预览并选择不同的文件 。</translation>
+    </message>
+    <message>
+        <source>Import SOTA summit list CSV</source>
+        <translation>导入 SOTA 首脑列表 CSV</translation>
+    </message>
+    <message>
+        <source>CSV files (*.csv)</source>
+        <translation>CSV 文件 (*.csv)</translation>
+    </message>
+    <message>
+        <source>Cannot start the catalogue import.</source>
+        <translation>无法启动目录导入 。</translation>
+    </message>
+    <message>
+        <source>SOTA catalogue downloaded over HTTPS and installed. The list is not signed.</source>
+        <translation>SOTA 目录在 HTTPS 上下载并安装。列表没有签名。</translation>
+    </message>
+    <message>
+        <source>SOTA catalogue imported. File origin was not independently verified.</source>
+        <translation>SOTA 输入目录。文件来源未独立核实。</translation>
+    </message>
+    <message>
+        <source>Import POTA park list CSV</source>
+        <translation>导入 POTA 公园列表 CSV</translation>
+    </message>
+    <message>
+        <source>POTA snapshot imported. File origin was not independently verified.</source>
+        <translation>POTA 已导入快照。 文件来源未独立验证 。</translation>
+    </message>
+    <message>
+        <source>Could not count QSO awaiting activation-period review.</source>
+        <translation>无法计算 QSO 等待启动期审查。</translation>
+    </message>
+    <message>
+        <source>%1 QSO awaiting activation-period review are excluded from session totals and exports. Identify them in the programme preview, then open each QSO for review.</source>
+        <translation>%1 QSO 正在等待启动期审查的,会议总数和导出中不包含。在程序预览中注明,然后打开每个程序。 QSO 供审查。</translation>
     </message>
     <message>
         <source>pick it from the list</source>
@@ -264,6 +359,10 @@
     <message>
         <source>Shared on the network</source>
         <translation>在网络中共享</translation>
+    </message>
+    <message>
+        <source>Shared serials are assigned on save. Without a received grant, a local number may be used; a network split or lost reply can cause duplicates. Uniqueness is not guaranteed.</source>
+        <translation>共享的序列被分配到保存上。 如果没有获得赠款, 可以使用本地号码; 网络拆分或丢失的回复会导致重复 。 无法保证独有性 。</translation>
     </message>
     <message>
         <source>Bands of this edition</source>
@@ -314,6 +413,334 @@
         <translation>QSO 会带上激活者字段 (MY_SIG、MY_SIG_INFO、MY_SOTA_REF…)、该地点的网格和标签。本次会话中已在同一波段、同一模式通联过的呼号，无论什么时候，都算重复。</translation>
     </message>
     <message>
+        <source>Offline SOTA catalogue · list date %1 · %2 summits · installed %3 · file %4 · SHA-256 %5. %6</source>
+        <translation>离线 SOTA · 清单日期 %1 · 妇女 %2 · 安装了首脑会议 %3 * 文件 %4 · 第HA-256号决定 %5. .  ⁇ . %6</translation>
+    </message>
+    <message>
+        <source>HTTPS source: %1; list is not signed.</source>
+        <translation>HTTPS 来源 : %1;列表没有签名。</translation>
+    </message>
+    <message>
+        <source>File origin is unverified.</source>
+        <translation>文件来源未验证 。</translation>
+    </message>
+    <message>
+        <source>No offline SOTA catalogue installed. Download the official list, then import the CSV.</source>
+        <translation>没有下线 SOTA 已安装目录。下载正式列表,然后导入 CSV。</translation>
+    </message>
+    <message>
+        <source>Update SOTA list online</source>
+        <translation>更新 SOTA 在线列表</translation>
+    </message>
+    <message>
+        <source>Cannot start SOTA update.</source>
+        <translation>无法启动 SOTA 更新。</translation>
+    </message>
+    <message>
+        <source>Cancel SOTA import</source>
+        <translation>取消( E) SOTA 导入</translation>
+    </message>
+    <message>
+        <source>Import SOTA CSV…</source>
+        <translation>导入 SOTA CSV... 电视剧... CSV...</translation>
+    </message>
+    <message>
+        <source>Summit reference, e.g. I/LM-001</source>
+        <translation>首脑会议参考文件,例如I/LM-001</translation>
+    </message>
+    <message>
+        <source>Check offline</source>
+        <translation>检查下线</translation>
+    </message>
+    <message>
+        <source>SOTA lookup: %1 · %2 · %3–%4. Catalogue presence and dates do not prove activation eligibility.</source>
+        <translation>SOTA 查询 : %1 · 妇女 %2 · 妇女 %3- – 说吧 –%4. 目录的存在和日期不能证明具有激活资格。</translation>
+    </message>
+    <message>
+        <source>in list for this date</source>
+        <translation>此日期在列表中</translation>
+    </message>
+    <message>
+        <source>outside listed dates</source>
+        <translation>列出日期以外的日期</translation>
+    </message>
+    <message>
+        <source>not found in imported list</source>
+        <translation>在导入列表中找不到</translation>
+    </message>
+    <message>
+        <source>catalogue unavailable</source>
+        <translation>无法使用目录</translation>
+    </message>
+    <message>
+        <source>invalid date</source>
+        <translation>无效的日期</translation>
+    </message>
+    <message>
+        <source>Offline POTA snapshot · %1 parks · imported %2 · file %3 · SHA-256 %4. Local file origin is unverified.</source>
+        <translation>离线 POTA 快照 ・ %1 · 进口 %2 * 文件 %3 · 第HA-256号决定 %4。本地文件来源未验证。</translation>
+    </message>
+    <message>
+        <source>No offline POTA snapshot installed. Download the park list, then import the CSV.</source>
+        <translation>没有下线 POTA 已安装快照。 下载公园列表, 然后导入 CSV 。</translation>
+    </message>
+    <message>
+        <source>Open POTA list source</source>
+        <translation>打开 POTA 列表来源</translation>
+    </message>
+    <message>
+        <source>Cancel POTA import</source>
+        <translation>取消( E) POTA 导入</translation>
+    </message>
+    <message>
+        <source>Import POTA CSV…</source>
+        <translation>导入 POTA CSV... 电视剧... CSV...</translation>
+    </message>
+    <message>
+        <source>Park reference, e.g. US-0015@US-MD</source>
+        <translation>公园参考,例如 US-0015@US-MD</translation>
+    </message>
+    <message>
+        <source>Check snapshot</source>
+        <translation>检查快照</translation>
+    </message>
+    <message>
+        <source>POTA snapshot: %1 · %2 · listed locations %3 · requested location %4. This snapshot does not establish historical status or eligibility.</source>
+        <translation>POTA 抓图 : %1 · 妇女 %2 • 所列地点 %3 · 要求的地点 %4。该简介没有确定历史地位或资格。</translation>
+    </message>
+    <message>
+        <source>active in snapshot</source>
+        <translation>活动在快照中</translation>
+    </message>
+    <message>
+        <source>inactive in snapshot</source>
+        <translation>不活跃的快照</translation>
+    </message>
+    <message>
+        <source>invalid reference</source>
+        <translation>无效的引用</translation>
+    </message>
+    <message>
+        <source>listed in snapshot</source>
+        <translation>在快照中列出</translation>
+    </message>
+    <message>
+        <source>not listed in snapshot</source>
+        <translation>未在快照中列出</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>不详</translation>
+    </message>
+    <message>
+        <source>Closed tracked sessions: select one to review its reported QSO. Older untracked sessions are not inferred.</source>
+        <translation>非公开跟踪会议:选择一次来审查其报告 QSO。不推断旧的无轨会话。</translation>
+    </message>
+    <message>
+        <source>%1 · %2 – %3 UTC</source>
+        <translation>%1 · 妇女 %2 - – 说吧 – %3 UTC</translation>
+    </message>
+    <message>
+        <source>Session</source>
+        <translation>会话</translation>
+    </message>
+    <message>
+        <source>Preview</source>
+        <translation>预览</translation>
+    </message>
+    <message>
+        <source>Newer sessions</source>
+        <translation>更新会议</translation>
+    </message>
+    <message>
+        <source>Older sessions</source>
+        <translation>更年长的会议</translation>
+    </message>
+    <message>
+        <source>Cancel programme preview</source>
+        <translation>取消程序预览</translation>
+    </message>
+    <message>
+        <source>Preview reported programme groups</source>
+        <translation>预览报告的方案组</translation>
+    </message>
+    <message>
+        <source>Cancel partition export</source>
+        <translation>取消分区导出</translation>
+    </message>
+    <message>
+        <source>%1 QSO report this session. Groups are not eligibility checks or submission files; imported or edited identifiers can be inaccurate. Network QSO may be missing. Missing station call, operator or grid is shown as —. Recalculate after changes.</source>
+        <translation>%1 QSO 。组不是资格检查或提交文件;导入或编辑的标识符可能不准确。 QSO 。丢失的站点呼叫、操作员或网格显示为 。在变化后重新计算。</translation>
+    </message>
+    <message>
+        <source>Excluded from grouping: %1 missing/invalid UTC date; %2 without operator programme references; %3 awaiting activation-period review. %4 groups.</source>
+        <translation>不包括分组: %1 丢失/无效 UTC 日期; %2 没有操作程序参考; %3 等待启动期审查。 %4 组合。</translation>
+    </message>
+    <message>
+        <source>Excluded QSO #%1 · %2 · %3: %4</source>
+        <translation>不包括 QSO # # # # # # # 爱的爱的爱的爱的爱的爱的爱的爱的爱的爱的爱的爱的爱的爱的爱的爱的爱 #%1 · 妇女 %2 · 妇女 %3显示 : %4</translation>
+    </message>
+    <message>
+        <source>missing or invalid UTC date</source>
+        <translation>缺少或无效 UTC 日期</translation>
+    </message>
+    <message>
+        <source>activation period needs review</source>
+        <translation>启动期需要审查</translation>
+    </message>
+    <message>
+        <source>no operator programme reference</source>
+        <translation>无操作程序参考</translation>
+    </message>
+    <message>
+        <source>Open QSO…</source>
+        <translation>打开 QSO. . . . . . . .</translation>
+    </message>
+    <message>
+        <source>Previous exclusions</source>
+        <translation>以往不适用的情况</translation>
+    </message>
+    <message>
+        <source>Page %1</source>
+        <translation>页次 %1</translation>
+    </message>
+    <message>
+        <source>Next exclusions</source>
+        <translation>下一个不适用情形</translation>
+    </message>
+    <message>
+        <source>Possible POTA duplicates: %1 QSO. Account and location are not verified and other duplicates may be missed.</source>
+        <translation>可能 POTA 复制: %1 QSO。账户和位置未经核实,其他重复可能丢失。</translation>
+    </message>
+    <message>
+        <source>Possible duplicate QSO #%1 · %2 · %3 · %4</source>
+        <translation>可能的重复 QSO # # # # # # # 爱的爱的爱的爱的爱的爱的爱的爱的爱的爱的爱的爱的爱的爱的爱的爱的爱 #%1 · 妇女 %2 · 妇女 %3 · 妇女 %4</translation>
+    </message>
+    <message>
+        <source>Previous duplicates</source>
+        <translation>先前的重复</translation>
+    </message>
+    <message>
+        <source>Next duplicates</source>
+        <translation>下一次重复次数</translation>
+    </message>
+    <message>
+        <source>POTA correspondent references to review: %1 QSO. Open a QSO to inspect its fields.</source>
+        <translation>POTA 评论的代理参考: %1 QSO打开 a QSO 检查它的田地。</translation>
+    </message>
+    <message>
+        <source>POTA review QSO #%1 · %2 · %3: %4</source>
+        <translation>POTA 审查 QSO # # # # # # # 爱的爱的爱的爱的爱的爱的爱的爱的爱的爱的爱的爱的爱的爱的爱的爱的爱 #%1 · 妇女 %2 · 妇女 %3显示 : %4</translation>
+    </message>
+    <message>
+        <source>multiple correspondent parks</source>
+        <translation>多个代理园区</translation>
+    </message>
+    <message>
+        <source>unrecognized correspondent reference</source>
+        <translation>未识别通讯员的引用</translation>
+    </message>
+    <message>
+        <source>SIG fields differ or are incomplete</source>
+        <translation>SIG 字段不同或不完整</translation>
+    </message>
+    <message>
+        <source>Previous review QSO</source>
+        <translation>上次审查 QSO</translation>
+    </message>
+    <message>
+        <source>Next review QSO</source>
+        <translation>下一次审查 QSO</translation>
+    </message>
+    <message>
+        <source>POTA group checks use the imported snapshot from %1 (SHA-256 %2). File origin is unverified; status is not historical and does not establish eligibility.</source>
+        <translation>POTA 分组检查使用从 %1 (沙特阿拉伯) %2。文件来源未经核实;状态不是历史的,也没有确定资格。</translation>
+    </message>
+    <message>
+        <source>POTA snapshot unavailable; references could not be checked against a list.</source>
+        <translation>POTA 无法提供快照; 无法对照列表检查引用 。</translation>
+    </message>
+    <message>
+        <source>SOTA group checks use list %1 (SHA-256 %2). %3 A listed date is not activation eligibility.</source>
+        <translation>SOTA 分组检查使用列表 %1 (沙特阿拉伯) %2) (中文(简体) ). %3 所列日期不是启动资格。</translation>
+    </message>
+    <message>
+        <source>Downloaded over HTTPS; the list is not signed.</source>
+        <translation>已下载到 HTTPS; 列表未签名 。</translation>
+    </message>
+    <message>
+        <source>SOTA catalogue unavailable; references could not be checked against a list.</source>
+        <translation>SOTA 目录无法提供;无法对照列表检查引用。</translation>
+    </message>
+    <message>
+        <source>Review missing station and operator calls. POTA requires at least one; WWFF identifies the station and the individual operator separately. Counts do not validate callsigns or eligibility.</source>
+        <translation>检查缺失的车站和接线员的电话。 POTA 要求至少一个; WWFF 将站台和单个操作员分别识别。计数不验证呼号或资格。</translation>
+    </message>
+    <message>
+        <source>%1 · %2 · %3 UTC · station %4 · operator %5 · grid %6: %7 QSO</source>
+        <translation>%1 · 妇女 %2 · 妇女 %3 UTC · 站点 %4 运营商 %5 电网 %6显示 : %7 QSO</translation>
+    </message>
+    <message>
+        <source> · missing station call: %1; missing operator: %2; missing both: %3</source>
+        <translation> · 缺失的信号: %1; 缺少运算符 : %2; 缺少两个: %3</translation>
+    </message>
+    <message>
+        <source> · reference does not match local syntax; verify it</source>
+        <translation> * 引用与本地语法不符;验证</translation>
+    </message>
+    <message>
+        <source> · correspondent park needs review: %1 QSO</source>
+        <translation> · 需要审查对应的公园: %1 QSO</translation>
+    </message>
+    <message>
+        <source> · POTA snapshot: %1%2%3</source>
+        <translation> · 妇女 POTA 抓图 : %1%2%3</translation>
+    </message>
+    <message>
+        <source>not in imported snapshot</source>
+        <translation>导入快照中未显示</translation>
+    </message>
+    <message>
+        <source>unavailable</source>
+        <translation>无</translation>
+    </message>
+    <message>
+        <source>location listed in snapshot</source>
+        <translation>速记中列出的位置</translation>
+    </message>
+    <message>
+        <source>location not listed in snapshot</source>
+        <translation>未在快照中列出的位置</translation>
+    </message>
+    <message>
+        <source>location unknown</source>
+        <translation>位置不详</translation>
+    </message>
+    <message>
+        <source> · SOTA list: %1%2</source>
+        <translation> · 妇女 SOTA 列表 : %1%2</translation>
+    </message>
+    <message>
+        <source>listed for this day</source>
+        <translation>列出此日期</translation>
+    </message>
+    <message>
+        <source>not in imported list</source>
+        <translation>未输入列表</translation>
+    </message>
+    <message>
+        <source>Export…</source>
+        <translation>导出…</translation>
+    </message>
+    <message>
+        <source>Previous groups</source>
+        <translation>以往各组</translation>
+    </message>
+    <message>
+        <source>Next groups</source>
+        <translation>下一组</translation>
+    </message>
+    <message>
         <source>Export ADIF (%1)</source>
         <translation>导出 ADIF (%1)</translation>
     </message>
@@ -357,19 +784,19 @@
     </message>
     <message>
         <source>Additional operator references (format checked; catalogue and eligibility not verified). Changes apply to future QSO only.</source>
-        <translation type="unfinished"></translation>
+        <translation>其他操作员参考(格式检查;目录和资格未核实) QSO 仅此而已。</translation>
     </message>
     <message>
         <source>If an additional program is also the primary kind, its references must match the primary reference.</source>
-        <translation type="unfinished"></translation>
+        <translation>如果一个附加程序也是主类,其引用必须匹配主参考.</translation>
     </message>
     <message>
         <source>Local QSO total; programme eligibility not verified</source>
-        <translation type="unfinished"></translation>
+        <translation>当地 QSO 共计;方案资格未经核实</translation>
     </message>
     <message>
         <source>The existing ADIF export is not split by programme, reference or UTC day. Review and prepare separate submission files as required.</source>
-        <translation type="unfinished"></translation>
+        <translation>现有 ADIF 导出不按程序、参考或 UTC 日。根据需要审查和编写单独的提交文件。</translation>
     </message>
 </context>
 <context>
@@ -381,6 +808,14 @@
     <message>
         <source>Grid statistics</source>
         <translation>网格统计</translation>
+    </message>
+    <message>
+        <source>QSO %1: invalid ADIF extra fields</source>
+        <translation>QSO %1无效 ADIF 额外字段</translation>
+    </message>
+    <message>
+        <source>QSO %1: ambiguous or invalid CREDIT_GRANTED field</source>
+        <translation>QSO %1: 模棱两可或无效 CREDIT_GRANTED 字段</translation>
     </message>
     <message>
         <source>Diploma: 30 castles in 5 different regions (20 for stations outside Italy), at least one in the province of Cuneo. So far: %1 in %2 regions, Cuneo %3.</source>
@@ -413,6 +848,10 @@
     <message>
         <source>Official WAC counts six continents; Antarctica is shown but not counted.</source>
         <translation>官方 WAC 统计六个大洲；南极洲会显示，但不计入。</translation>
+    </message>
+    <message>
+        <source>Satellite DXCC preview: satellite contacts since 1 March 1965; LoTW or paper confirmations. Confirmation must identify a satellite QSO. Verify eligibility and credit with ARRL/LoTW; this is not official credit.</source>
+        <translation>卫星 DXCC 预览:1965年3月1日以来的卫星联系人; LoTW 肯定必须识别卫星 QSO核查资格和信用 ARRL编号 /LoTW这不是官方的信用。</translation>
     </message>
     <message>
         <source>QSOs on 60 m are counted here, but the ARRL does not accept them: for the official count switch off &quot;60 m&quot;.</source>
@@ -532,8 +971,854 @@
         <translation>数字</translation>
     </message>
     <message>
+        <source>Loading QSOs…</source>
+        <translation>正在加载 QSO…</translation>
+    </message>
+    <message>
+        <source>Could not load QSOs; the log may have changed. Try again.</source>
+        <translation>无法装入 QSOs;日志可能已经更改。再试一次。</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n QSO(s) with the current award filters · click a row to open</source>
+        <translation>
+            <numerusform>%n个 QSO 使用当前奖项过滤器 ^ 单击行打开</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>No received QSL</source>
+        <translation>未收到 QSL</translation>
+    </message>
+    <message>
+        <source>Recorded ADIF credits: %1</source>
+        <translation>已录制 ADIF 贷方: %1</translation>
+    </message>
+    <message>
+        <source>Open a log before saving goals</source>
+        <translation>保存目标前打开日志</translation>
+    </message>
+    <message>
+        <source>The saved QSL goals changed. Reload them before saving.</source>
+        <translation>保存的 QSL 目标已更改, 在保存前重新装入 。</translation>
+    </message>
+    <message>
+        <source>recorded sent %1 · %2 days ago (UTC)</source>
+        <translation>已发送记录 %1 · 妇女 %2 几天前(约前)UTC) (中文(简体) ).</translation>
+    </message>
+    <message>
+        <source>recorded sent date %1 is in the future; verify</source>
+        <translation>记录发送日期 %1 未来; 验证</translation>
+    </message>
+    <message>
+        <source>sent date not recorded</source>
+        <translation>未记录的发送日期</translation>
+    </message>
+    <message>
+        <source>invalid sent date: %1</source>
+        <translation>无效的发送日期 : %1</translation>
+    </message>
+    <message>
+        <source>Potential QSL plan</source>
+        <translation>可能的QSL计划</translation>
+    </message>
+    <message>
+        <source>Review before requesting; no messages are sent</source>
+        <translation>请求前复查;没有发送信件</translation>
+    </message>
+    <message>
+        <source>Potential benefits use current award filters and rules. Candidates are shown by QSO ID; priority greedily covers new benefits, with ties favouring sent/unconfirmed accepted services, then QSO ID. Costs and success probabilities are not ranked. Review before action.</source>
+        <translation>潜在好处使用当前授标过滤器和规则。 QSO 身份证;优先贪婪地涵盖新的福利,关系有利于被发送/未确认接受的服务,然后 QSO ID. 成本和成功概率不排序,在采取行动前进行审查。</translation>
+    </message>
+    <message>
+        <source>Station: %1 · award account (exact local match): %2</source>
+        <translation>车站: %1 奖励账户(当地匹配): %2</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>不详</translation>
+    </message>
+    <message>
+        <source>all stations</source>
+        <translation>所有站点</translation>
+    </message>
+    <message>
+        <source>all accounts</source>
+        <translation>全部账户</translation>
+    </message>
+    <message>
+        <source>Calculating…</source>
+        <translation>正在计算...</translation>
+    </message>
+    <message>
+        <source>Build plan</source>
+        <translation>构建计划</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>清除</translation>
+    </message>
+    <message>
+        <source>Reload saved goals</source>
+        <translation>重新装入已保存的目标</translation>
+    </message>
+    <message>
+        <source>Select at least one award.</source>
+        <translation>选择至少一个奖项 。</translation>
+    </message>
+    <message>
+        <source>Calculating from a log snapshot…</source>
+        <translation>从日志快照中计算...</translation>
+    </message>
+    <message>
+        <source>The log or award settings changed. Updating the plan…</source>
+        <translation>日志或奖项设置已更改 。 更新计划...</translation>
+    </message>
+    <message>
+        <source>%1 potential benefits · %2 candidate QSO</source>
+        <translation>%1 潜在利益 . %2 候选人 QSO</translation>
+    </message>
+    <message>
+        <source>Select awards and build a plan.</source>
+        <translation>选择奖项并构建计划.</translation>
+    </message>
+    <message>
+        <source>Paper routes by recorded QSL via text and channel; group benefits can overlap · %1 candidate(s) missing one or both</source>
+        <translation>按记录的QSL通过文本和通道的纸质路由;组的好处可以重叠 。 %1 缺少一个或两个候选人</translation>
+    </message>
+    <message>
+        <source>Recorded electronic requests awaiting confirmation; potential benefits may overlap between services.</source>
+        <translation>已记录在案的电子请求有待确认;各种服务之间可能存在重叠。</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · %3 potential benefits</source>
+        <translation>%1显示 : %2 QSO · 妇女 %3 潜在效益</translation>
+    </message>
+    <message>
+        <source>Show QSO</source>
+        <translation>显示 QSO</translation>
+    </message>
+    <message>
+        <source>Show QSO awaiting %1</source>
+        <translation>显示 QSO 等待时间 %1</translation>
+    </message>
+    <message>
+        <source>Potential benefits without a recorded sent or received confirmation; some may be queued. Station use of these services is unknown: verify independently. Benefits can overlap across services.</source>
+        <translation>潜在的效益没有记录发送或收到的确认;有些可能会排队. 车站使用这些服务的情况不明:独立核实. 效益可以跨服务重叠.</translation>
+    </message>
+    <message>
+        <source> · queued %1 · requested by you %2</source>
+        <translation> 队列已排队 %1 · 应你的要求 %2</translation>
+    </message>
+    <message>
+        <source>Show unverified QSO for %1</source>
+        <translation>显示未验证 QSO (单位:千美元) %1</translation>
+    </message>
+    <message>
+        <source>Queued</source>
+        <translation>队列</translation>
+    </message>
+    <message>
+        <source>Show queued QSO for %1</source>
+        <translation>显示队列 QSO (单位:千美元) %1</translation>
+    </message>
+    <message>
+        <source>Requested</source>
+        <translation>请求</translation>
+    </message>
+    <message>
+        <source>Show requested QSO for %1</source>
+        <translation>显示请求 QSO (单位:千美元) %1</translation>
+    </message>
+    <message>
+        <source>Showing queued QSO for %1</source>
+        <translation>显示队列 QSO (单位:千美元) %1</translation>
+    </message>
+    <message>
+        <source>Showing requested QSO for %1</source>
+        <translation>请求显示 QSO (单位:千美元) %1</translation>
+    </message>
+    <message>
+        <source>Showing unverified QSO for %1</source>
+        <translation>显示未验证 QSO (单位:千美元) %1</translation>
+    </message>
+    <message>
+        <source>Showing QSO awaiting %1</source>
+        <translation>显示 QSO 等待时间 %1</translation>
+    </message>
+    <message>
+        <source>Show all candidates</source>
+        <translation>显示所有候选人</translation>
+    </message>
+    <message>
+        <source>bureau</source>
+        <translation>局转</translation>
+    </message>
+    <message>
+        <source>direct</source>
+        <translation>直寄</translation>
+    </message>
+    <message>
+        <source>QSO: %1 · potential benefits: %2</source>
+        <translation>QSO显示 : %1 潜在利益: %2</translation>
+    </message>
+    <message>
+        <source>Cost error: %1 — edit or clear it</source>
+        <translation>成本错误 : %1 ——编辑或清除.</translation>
+    </message>
+    <message>
+        <source>cost unknown</source>
+        <translation>费用未知</translation>
+    </message>
+    <message>
+        <source>%1 %2 · %3</source>
+        <translation>%1 %2 · 妇女 %3</translation>
+    </message>
+    <message>
+        <source>operator estimate</source>
+        <translation>操作员估计</translation>
+    </message>
+    <message>
+        <source>operator-supplied source: %1 (%2)</source>
+        <translation>运营商提供源 : %1 (单位:千美元)%2) (中文(简体) ).</translation>
+    </message>
+    <message>
+        <source>Edit cost</source>
+        <translation>编辑成本</translation>
+    </message>
+    <message>
+        <source>manager unknown</source>
+        <translation>管理器未知</translation>
+    </message>
+    <message>
+        <source>Priority %1 · adds %2 · %3 already sent/unconfirmed</source>
+        <translation>优先权 %1 · 添加 %2 · 妇女 %3 已发送/ 未确认</translation>
+    </message>
+    <message>
+        <source>Review required: no accepted confirmation route is available</source>
+        <translation>需要审查:没有可接受的确认路线</translation>
+    </message>
+    <message>
+        <source>Alternative: its benefits are covered by higher-priority candidates</source>
+        <translation>备选办法:其福利由高度优先候选人支付</translation>
+    </message>
+    <message>
+        <source>alternatives: %1</source>
+        <translation>选项: %1</translation>
+    </message>
+    <message>
+        <source> (first %1 of %2)</source>
+        <translation> (第一届) %1 页:1 %2) (中文(简体) ).</translation>
+    </message>
+    <message>
+        <source>sent/unconfirmed alternatives: %1</source>
+        <translation>已发送/未确认的替代品: %1</translation>
+    </message>
+    <message>
+        <source>Sent/unconfirmed services: %1 · route source: %2 · observed: %3 · %4</source>
+        <translation>已发送/未确认服务: %1 路线来源: %2 * 观察到: %3 · 妇女 %4</translation>
+    </message>
+    <message>
+        <source>none recorded</source>
+        <translation>无记录</translation>
+    </message>
+    <message>
+        <source>route age unknown</source>
+        <translation>路由年龄未知</translation>
+    </message>
+    <message>
+        <source>route evidence older than 180 days; verify</source>
+        <translation>超过180天的路由证据; 验证</translation>
+    </message>
+    <message>
+        <source>verify route</source>
+        <translation>校验路径</translation>
+    </message>
+    <message>
+        <source>Queued to send: %1 · Requested by you: %2 · Requested by the contacted station: %3</source>
+        <translation>已排队发送 : %1 请您: %2 联系站要求: %3</translation>
+    </message>
+    <message>
+        <source>Confirmation marked ignored or invalid: %1. Review its QSL status before using this route.</source>
+        <translation>已忽略或无效的确认 : %1。在使用此路径之前,先审查其QSL状态。</translation>
+    </message>
+    <message>
+        <source>Sending marked ignored or invalid: %1. Review its QSL status before queueing.</source>
+        <translation>发送被忽略或无效的标记 : %1。在排队前审查其QSL状态。</translation>
+    </message>
+    <message>
+        <source>Open QSO</source>
+        <translation>打开 QSO</translation>
+    </message>
+    <message>
+        <source>View all alternatives</source>
+        <translation>查看所有选项</translation>
+    </message>
+    <message>
+        <source>Review paper queue</source>
+        <translation>审查纸张队列</translation>
+    </message>
+    <message>
+        <source>Open paper QSL queue</source>
+        <translation>打开纸张 QSL 队列</translation>
+    </message>
+    <message>
+        <source>Review paper QSL queue</source>
+        <translation>审查纸张 QSL 队列</translation>
+    </message>
+    <message>
+        <source>No QSL will be sent</source>
+        <translation>不发送 QSL</translation>
+    </message>
+    <message>
+        <source>Add %1 · QSO #%2 to the paper queue?</source>
+        <translation>添加 %1 · 妇女 QSO # # # # # # # 爱的爱的爱的爱的爱的爱的爱的爱的爱的爱的爱的爱的爱的爱的爱的爱的爱 #%2 排到纸排队?</translation>
+    </message>
+    <message>
+        <source>Review the QSO and route first. Already queued, sent, confirmed, ignored, edited or changed-route records are left unchanged. A request from the contacted station can be queued. This does not send a request.</source>
+        <translation>审查《公约》执行情况 QSO 。已排队、发送、确认、忽略、编辑或更改的路由记录保持不变。可以排队联系站的请求。这不会发出请求。</translation>
+    </message>
+    <message>
+        <source>Bureau</source>
+        <translation>主席团</translation>
+    </message>
+    <message>
+        <source>Direct</source>
+        <translation>直接</translation>
+    </message>
+    <message>
+        <source>Confirm queue</source>
+        <translation>确认队列</translation>
+    </message>
+    <message>
+        <source>The plan changed. Rebuild and review the QSO.</source>
+        <translation>计划有所改变,重建并审查 QSO. .  ⁇ .</translation>
+    </message>
+    <message>
+        <source>The operation could not be started. Check the log and queue status.</source>
+        <translation>无法启动操作。 请检查日志和队列状态 。</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>QSO alternatives</source>
+        <translation>QSO 备选案文</translation>
+    </message>
+    <message>
+        <source>Potential alternatives for one benefit</source>
+        <translation>一种福利的可能替代办法</translation>
+    </message>
+    <message>
+        <source>Alternatives for %1</source>
+        <translation>替代品: %1</translation>
+    </message>
+    <message>
+        <source>No alternatives</source>
+        <translation>无替代品</translation>
+    </message>
+    <message>
+        <source>%1 alternatives · page starts at %2</source>
+        <translation>%1 备选页开始于 %2</translation>
+    </message>
+    <message>
+        <source>QSO #%1</source>
+        <translation>QSO # # # # # # # 爱的爱的爱的爱的爱的爱的爱的爱的爱的爱的爱的爱的爱的爱的爱的爱的爱 #%1</translation>
+    </message>
+    <message>
+        <source>sent/unconfirmed on an accepted service</source>
+        <translation>已发出/未确认已接受服务</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>上一个</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>下一个</translation>
+    </message>
+    <message>
+        <source>Paper route cost</source>
+        <translation>纸张路由费</translation>
+    </message>
+    <message>
+        <source>User supplied; not independently verified</source>
+        <translation>用户已提供; 未独立核查</translation>
+    </message>
+    <message>
+        <source>The reviewed log or plan changed; reopen the cost editor.</source>
+        <translation>经审查的日志或计划已更改;重新启用成本编辑器。</translation>
+    </message>
+    <message>
+        <source>%1 · %2. Amount is per route as entered; no currency conversion or source verification is performed.</source>
+        <translation>%1 · 妇女 %2金额按输入的路线计算;没有进行货币兑换或源码核查。</translation>
+    </message>
+    <message>
+        <source>Amount, e.g. 12.50</source>
+        <translation>数额,例如12.50</translation>
+    </message>
+    <message>
+        <source>Route cost amount</source>
+        <translation>路线费用数额</translation>
+    </message>
+    <message>
+        <source>Currency</source>
+        <translation>货币</translation>
+    </message>
+    <message>
+        <source>Route cost currency</source>
+        <translation>路线成本货币</translation>
+    </message>
+    <message>
+        <source>Estimate</source>
+        <translation>估计数</translation>
+    </message>
+    <message>
+        <source>Source supplied</source>
+        <translation>提供来源</translation>
+    </message>
+    <message>
+        <source>Source or note (required for source supplied)</source>
+        <translation>来源或说明(提供来源需要)</translation>
+    </message>
+    <message>
+        <source>Cost source</source>
+        <translation>费用来源</translation>
+    </message>
+    <message>
+        <source>Observation date YYYY-MM-DD (required for source supplied)</source>
+        <translation>观察日期 YYYY-MM-DD (供应源需要)</translation>
+    </message>
+    <message>
+        <source>Cost observation date</source>
+        <translation>费用观察日期</translation>
+    </message>
+    <message>
+        <source>Save cost</source>
+        <translation>节省费用</translation>
+    </message>
+    <message>
+        <source>The open log changed. Reopen this editor.</source>
+        <translation>打开日志已更改。 重新打开此编辑器 。</translation>
+    </message>
+    <message>
+        <source>Clear cost</source>
+        <translation>净成本</translation>
+    </message>
+    <message>
+        <source>QSO %1: unrecognised propagation %2; review recorded path</source>
+        <translation>QSO %1:未识别传播 %2; 审查录制路径</translation>
+    </message>
+    <message>
+        <source>The preview changed; refresh it before exporting</source>
+        <translation>预览更改; 导出前刷新</translation>
+    </message>
+    <message>
+        <source>The preview changed; refresh it before importing</source>
+        <translation>预览更改; 导入前刷新</translation>
+    </message>
+    <message>
+        <source>Exported %1 QSO; %2 invalid UTC timestamps skipped. Review before uploading.</source>
+        <translation>导出 %1 QSO; ; ; ; %2 无效 UTC 时间戳跳过。在上传前审查 。</translation>
+    </message>
+    <message>
+        <source>Export failed: %1</source>
+        <translation>导出失败 : %1</translation>
+    </message>
+    <message>
+        <source>Save VUCC review</source>
+        <translation>保存 VUCC 审查</translation>
+    </message>
+    <message>
+        <source>Save failed: %1</source>
+        <translation>保存失败 : %1</translation>
+    </message>
+    <message>
+        <source>Review saved locally; it is not an ARRL application.</source>
+        <translation>本地保存的审查; 它不是 ARRL 应用。</translation>
+    </message>
+    <message>
+        <source>Open VUCC review</source>
+        <translation>开放 VUCC 审查</translation>
+    </message>
+    <message>
+        <source>Open failed: %1</source>
+        <translation>打开失败 : %1</translation>
+    </message>
+    <message>
+        <source>Review restored; verify current evidence before applying.</source>
+        <translation>恢复审查;在申请前核实现有证据。</translation>
+    </message>
+    <message>
+        <source>The review changed; refresh and check it.</source>
+        <translation>检讨更改;刷新并检查.</translation>
+    </message>
+    <message>
+        <source>Export VUCC working list</source>
+        <translation>导出 VUCC 工作列表</translation>
+    </message>
+    <message>
+        <source>CSV files (*.csv)</source>
+        <translation>CSV 文件 (*.csv)</translation>
+    </message>
+    <message>
+        <source>Working list exported. It is not an ARRL application.</source>
+        <translation>工作列表已导出。 它不是 ARRL 应用。</translation>
+    </message>
+    <message>
+        <source>VUCC candidate review</source>
+        <translation>VUCC候选人审查</translation>
+    </message>
+    <message>
+        <source>Local LoTW or paper confirmation status only. Non-satellite contacts without propagation data are assumed non-satellite and require review. Verify confirmation, propagation, grids, location, band and account with ARRL; these candidates are not award credit.</source>
+        <translation>当地 LoTW 假定非卫星的非卫星接触不具有传播数据,需要审查。 ARRL;这些候选人不是获得荣誉的。</translation>
+    </message>
+    <message>
+        <source>Cannot preview: %1</source>
+        <translation>无法预览 : %1</translation>
+    </message>
+    <message>
+        <source>invalid request</source>
+        <translation>无效的请求</translation>
+    </message>
+    <message>
+        <source>Reset selections and refresh</source>
+        <translation>重置选择和刷新</translation>
+    </message>
+    <message>
+        <source>Aeronautical calls need review. Confirm only if the other station was on the ground; contacts with aircraft in flight do not count.</source>
+        <translation>航空通话需要审查,只有在另一站点在地面时才能确认;与飞行中的飞机的接触不算数.</translation>
+    </message>
+    <message>
+        <source>%1 · QSO %2 · %3</source>
+        <translation>%1 · 妇女 QSO %2 · 妇女 %3</translation>
+    </message>
+    <message>
+        <source>Undo ground confirmation</source>
+        <translation>撤销地面确认</translation>
+    </message>
+    <message>
+        <source>Confirm on ground</source>
+        <translation>实地确认</translation>
+    </message>
+    <message>
+        <source>Operating-site screen: %1 QSO without usable location; %2 with incomplete, invalid or conflicting coordinates; %3 location pairs exceed %4 km under the assumptions below. Compared %5 of %6 unique locations; showing up to ten warnings. Coordinates are assumed WGS84 and accurate within 10 m; locator cells are broad. All positions and eligibility require review.%7</source>
+        <translation>操作现场屏幕 : %1 QSO (a) 无法使用的地点; %2 坐标不完整、无效或相互冲突; %3 位置对数超过 %4 根据以下假设,为公里。 %5 页:1 %6 坐标假定为WGS84,在10米以内准确;定位单元格宽广。所有位置和资格都需要审查。%7</translation>
+    </message>
+    <message>
+        <source> The screen is incomplete because there are too many locations.</source>
+        <translation> 屏幕不完整,因为位置太多。</translation>
+    </message>
+    <message>
+        <source>Grids shown come from the local QSO; their presence on the confirmation has not been verified.</source>
+        <translation>显示的网格来自本地 QSO;确认书上他们的存在未经核实。</translation>
+    </message>
+    <message>
+        <source>Candidate grids and recorded evidence</source>
+        <translation>候选网格和记录的证据</translation>
+    </message>
+    <message>
+        <source>%1 · %7 · QSO %2 · local confirmation: %3%4 · %5 · %6</source>
+        <translation>%1 · 妇女 %7 · 妇女 QSO %2 地方确认: %3%4 · 妇女 %5 · 妇女 %6</translation>
+    </message>
+    <message>
+        <source> · other recorded: %1</source>
+        <translation> 其他记录: %1</translation>
+    </message>
+    <message>
+        <source>propagation unreported; verify</source>
+        <translation>未报告的传播;核查</translation>
+    </message>
+    <message>
+        <source>satellite name missing; verify</source>
+        <translation>卫星名称缺失; 校验</translation>
+    </message>
+    <message>
+        <source>satellite %1 · TX %2 / RX %3</source>
+        <translation>卫星 %1 · TX %2 / RX 类型 %3</translation>
+    </message>
+    <message>
+        <source>propagation %1</source>
+        <translation>传播 %1</translation>
+    </message>
+    <message>
+        <source>callsign missing</source>
+        <translation>缺少调用符号</translation>
+    </message>
+    <message>
+        <source> · on ground: operator confirmed</source>
+        <translation> * 现场:操作员确认</translation>
+    </message>
+    <message>
+        <source> · Alternatives (showing %1 of %2): %3</source>
+        <translation> 替代品(展示) %1 页:1 %2⁇ : %3</translation>
+    </message>
+    <message>
+        <source> · LoTW observations (match unverified; showing %1 of %2): %3</source>
+        <translation> · 妇女 LoTW 观察( 匹配未验证; 显示) %1 页:1 %2⁇ : %3</translation>
+    </message>
+    <message>
+        <source>local grid listed</source>
+        <translation>列出本地网格</translation>
+    </message>
+    <message>
+        <source>different grid</source>
+        <translation>不同网格</translation>
+    </message>
+    <message>
+        <source>grid data unusable</source>
+        <translation>网格数据无法使用</translation>
+    </message>
+    <message>
+        <source> · from previously merged QSO %1</source>
+        <translation> · 以前合并的 QSO %1</translation>
+    </message>
+    <message>
+        <source>‹</source>
+        <translation>⁇</translation>
+    </message>
+    <message>
+        <source>Previous alternatives for %1</source>
+        <translation>先前的备选方案 %1</translation>
+    </message>
+    <message>
+        <source>%1/%2</source>
+        <translation>%1编号 /%2</translation>
+    </message>
+    <message>
+        <source>›</source>
+        <translation>⁇</translation>
+    </message>
+    <message>
+        <source>Next alternatives for %1</source>
+        <translation>下一个备选方案 %1</translation>
+    </message>
+    <message>
+        <source>Choose QSO…</source>
+        <translation>选择 QSO. . . . . . . .</translation>
+    </message>
+    <message>
+        <source>History…</source>
+        <translation>历史...</translation>
+    </message>
+    <message>
+        <source>Excluded or duplicate candidates</source>
+        <translation>被排除在外或重复的候选人</translation>
+    </message>
+    <message>
+        <source>Use this working list to review grid/callsign pairs against the ARRL record sheet or LoTW. It is not an application or proof of award credit.</source>
+        <translation>使用此工作列表来审查网格/调用符号对 ARRL 记录表或 LoTW这不是授予信贷的申请或证明。</translation>
+    </message>
+    <message>
+        <source>Save review…</source>
+        <translation>保存检讨...</translation>
+    </message>
+    <message>
+        <source>Export working CSV…</source>
+        <translation>导出正在工作的 CSV...</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>关闭</translation>
+    </message>
+    <message>
+        <source>VUCC</source>
+        <translation>VUCC 维基百科中的相关条目: 维基百科</translation>
+    </message>
+    <message>
+        <source>VUCC is an ARRL award for confirmed grids on eligible VHF and higher bands. This local preview is not official award credit.</source>
+        <translation>VUCC是一个 ARRL 授予符合资格的甚高频段和更高频段的确认网格。此本地预览不是官方授奖信用。</translation>
+    </message>
+    <message>
+        <source>VUCC category</source>
+        <translation>VUCC 类别</translation>
+    </message>
+    <message>
+        <source>Non-satellite</source>
+        <translation>非卫星</translation>
+    </message>
+    <message>
+        <source>Satellite</source>
+        <translation>卫星</translation>
+    </message>
+    <message>
+        <source>Open review…</source>
+        <translation>打开复议...</translation>
+    </message>
+    <message>
+        <source>Review VUCC candidates</source>
+        <translation>审查VUCC候选人</translation>
+    </message>
+    <message>
+        <source>Review</source>
+        <translation>审查</translation>
+    </message>
+    <message>
+        <source>Use initial threshold</source>
+        <translation>使用初始阈值</translation>
+    </message>
+    <message>
+        <source>ARRL initial threshold: %1 grids (January 2026); your target remains editable.</source>
+        <translation>ARRL 初始阈值 : %1 网格( 2026年1月); 您的目标仍然可以编辑 。</translation>
+    </message>
+    <message>
+        <source>No supported initial threshold for this selection.</source>
+        <translation>未支持此选择的初始阈值 。</translation>
+    </message>
+    <message>
+        <source>LoTW grid observation history</source>
+        <translation>LoTW 网格观测历史</translation>
+    </message>
+    <message>
+        <source>Stored observations are based on a local heuristic match and are not proof of award credit.</source>
+        <translation>存储的观测数据是基于当地热度匹配,不是授标信用的证明.</translation>
+    </message>
+    <message>
+        <source>%1 · grid %2 · boundary grids %3</source>
+        <translation>%1 电网 %2 边界网 %3</translation>
+    </message>
+    <message>
+        <source> · latest match: %1 seconds apart, station %2, LoTW update %3 (%4 contexts)</source>
+        <translation> 最新匹配 : %1 相隔数秒, 站台 %2, , (中文). LoTW 更新 %3 (单位:千美元)%4 (背景)</translation>
+    </message>
+    <message>
+        <source>Page %1</source>
+        <translation>页次 %1</translation>
+    </message>
+    <message>
+        <source>CQ DX Marathon</source>
+        <translation>CQ DX 马拉松</translation>
+    </message>
+    <message>
+        <source>Annual UTC programme: 1 January to 31 December. This local preview is not an official result.</source>
+        <translation>每年 UTC 此本地预览不是正式结果。</translation>
+    </message>
+    <message>
+        <source>CQ DX Marathon station profile</source>
+        <translation>CQ DX马拉松站简介</translation>
+    </message>
+    <message>
+        <source>Choose station profile</source>
+        <translation>选择站点配置</translation>
+    </message>
+    <message>
         <source>Phone</source>
         <translation>话音</translation>
+    </message>
+    <message>
+        <source>CQ DX Marathon band filter</source>
+        <translation>CQ DX 马拉松带过滤器</translation>
+    </message>
+    <message>
+        <source>Review candidates</source>
+        <translation>审查候选人</translation>
+    </message>
+    <message>
+        <source>Open reviewed JSON</source>
+        <translation>打开已审查的 JSON</translation>
+    </message>
+    <message>
+        <source>Export review ADIF</source>
+        <translation>出口审查 ADIF</translation>
+    </message>
+    <message>
+        <source>2026: one candidate per entity; zones are selected separately.</source>
+        <translation>2026年:每个实体选出一名候选人;区块分别选定.</translation>
+    </message>
+    <message>
+        <source>Confirm that this station profile&apos;s QSOs are from one operating location; the profile alone does not verify this.</source>
+        <translation>确认本站简介 QSOs 是一个操作地点; 光是配置文件并不能验证这一点。</translation>
+    </message>
+    <message>
+        <source>A specific mode is a local analysis filter, not an official entry category.</source>
+        <translation>一个特定的模式是局部分析过滤器,而不是官方的条目类别.</translation>
+    </message>
+    <message>
+        <source>Review ADIF contains all QSO for the selected profile and year, including alternatives and stored fields. Inspect it and review eligibility in the official submission tool; exporting does not submit an entry.</source>
+        <translation>审查 ADIF 包含全部 QSO 对所选配置文件和年份,包括替代品和存储的字段。检查并审查正式提交工具中的资格;导出时不提交条目。</translation>
+    </message>
+    <message>
+        <source>DXCC / Marathon entities: %1 · WAZ zones: %2 · total: %3 · excluded: %4</source>
+        <translation>DXCC /马拉松实体: %1 · 妇女 WAZ 区域 : %2 总计: %3 · 不包括: %4</translation>
+    </message>
+    <message>
+        <source>Reviewed JSON exported</source>
+        <translation>审查的 JSON 输出</translation>
+    </message>
+    <message>
+        <source>Open CQ DX Marathon reviewed JSON</source>
+        <translation>打开 CQ DX马拉松审查 JSON</translation>
+    </message>
+    <message>
+        <source>Import failed: %1</source>
+        <translation>导入失败 : %1</translation>
+    </message>
+    <message>
+        <source>Reviewed choices restored</source>
+        <translation>恢复审查的选择</translation>
+    </message>
+    <message>
+        <source>CQ DX Marathon candidate review</source>
+        <translation>CQ DX马拉松候选人审查</translation>
+    </message>
+    <message>
+        <source>Preliminary data, not official credit. The 2026 list v1.1 is described as of 2023. Missing propagation does not prove a direct contact. JSON includes reviewed choices; review ADIF includes all alternatives. Review the entry in the official tool.</source>
+        <translation>初步数据,而非官方信用. 2026年列表v1.1被描述为2023年. 缺失的传播不能证明直接接触. JSON包括经过审查的选择;审查. ADIF 包括所有选项。审查正式工具中的条目。</translation>
+    </message>
+    <message>
+        <source>Recorded own grid squares: %1 · missing: %2 · invalid: %3. Different squares require review; matching squares do not prove a single location.</source>
+        <translation>已录制的自网格方格 : %1 缺少 : %2 无效 : %3。不同的方块需要审查;匹配方块不能证明一个单一的位置。</translation>
+    </message>
+    <message>
+        <source>Entity candidates</source>
+        <translation>实体候选人</translation>
+    </message>
+    <message>
+        <source>QSO %1 · %2 · Marathon entity %3 · DXCC %4 · REGION %5 · %6 · CQ zone %7 · %8 %9 · %10</source>
+        <translation>QSO %1 · 妇女 %2 马拉松实体 %3 · 妇女 DXCC %4 • 区域 %5 · 妇女 %6 · 妇女 CQ 区域 %7 · 妇女 %8 %9 · 妇女 %10</translation>
+    </message>
+    <message>
+        <source>not recorded</source>
+        <translation>未记录</translation>
+    </message>
+    <message>
+        <source> · %1 MHz</source>
+        <translation> · 妇女 %1 兆赫( MHz)</translation>
+    </message>
+    <message>
+        <source>Next alternative</source>
+        <translation>下一个备选方案</translation>
+    </message>
+    <message>
+        <source>Independent zone candidates</source>
+        <translation>独立区候选人</translation>
+    </message>
+    <message>
+        <source>QSO %1 · %2 · CQ zone %3 · DXCC %4 · %5 %6 · %7</source>
+        <translation>QSO %1 · 妇女 %2 · 妇女 CQ 区域 %3 · 妇女 DXCC %4 · 妇女 %5 %6 · 妇女 %7</translation>
+    </message>
+    <message>
+        <source>Automatic selection exclusions and review warnings</source>
+        <translation>自动选择排除和审查警告</translation>
+    </message>
+    <message>
+        <source>Export CQ DX Marathon review ADIF</source>
+        <translation>导出 CQ DX马拉松审查 ADIF</translation>
+    </message>
+    <message>
+        <source>ADIF files (*.adi *.adif)</source>
+        <translation>ADIF 文件 (*.adi *.adif)</translation>
+    </message>
+    <message>
+        <source>Year or profile changed; select the file again.</source>
+        <translation>年份或配置已更改; 再次选择文件 。</translation>
+    </message>
+    <message>
+        <source>Could not calculate awards: %1</source>
+        <translation>无法计算裁定赔偿额 : %1</translation>
+    </message>
+    <message>
+        <source>QSL plan</source>
+        <translation>QSL 计划</translation>
     </message>
     <message>
         <source>Confirmed by</source>
@@ -548,8 +1833,40 @@
         <translation>所有电台</translation>
     </message>
     <message>
+        <source>Select recorded award account</source>
+        <translation>选择已记录的授奖账户</translation>
+    </message>
+    <message>
+        <source>All accounts</source>
+        <translation>所有账户</translation>
+    </message>
+    <message>
+        <source>Choose account</source>
+        <translation>选择账户</translation>
+    </message>
+    <message>
+        <source>Award account (exact)</source>
+        <translation>授奖账户(准确)</translation>
+    </message>
+    <message>
+        <source>Account (exact match)</source>
+        <translation>账户( 准确匹配)</translation>
+    </message>
+    <message>
         <source>All tags</source>
         <translation>所有标签</translation>
+    </message>
+    <message>
+        <source>Sort by</source>
+        <translation>排序为</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>姓名</translation>
+    </message>
+    <message>
+        <source>Prefix</source>
+        <translation>前缀</translation>
     </message>
     <message>
         <source>Claims</source>
@@ -640,6 +1957,14 @@
         <translation>从未通联</translation>
     </message>
     <message>
+        <source>Confirmed</source>
+        <translation>已确认</translation>
+    </message>
+    <message>
+        <source>Worked</source>
+        <translation>已参加工作</translation>
+    </message>
+    <message>
         <source>Everything worked. Well done.</source>
         <translation>全部都通联到了。干得漂亮。</translation>
     </message>
@@ -668,6 +1993,10 @@
         <translation>已通联 / 已确认</translation>
     </message>
     <message>
+        <source>Green: confirmed · amber: worked. Click a callsign to see the QSOs for that band; click the row for all bands.</source>
+        <translation>绿色: 确认 ^ 琥珀 : 工作。 单击调用符号查看 QSOs 用于该乐队;单击所有乐队的行。</translation>
+    </message>
+    <message>
         <source>● confirmed  ○ worked  ·  double-click opens the first QSO. DXCC counts entities with a DXCC number; use Setup → General → Fill missing DXCC for older QSOs.</source>
         <translation>● 已确认  ○ 已通联  ·  双击打开第一个 QSO。DXCC 统计带 DXCC 号码的实体；较早的 QSO 请用 设置 → 通用 → 补上缺少的 DXCC。</translation>
     </message>
@@ -685,7 +2014,7 @@
     </message>
     <message>
         <source>All files (*)</source>
-        <translation type="unfinished">所有文件 (*)</translation>
+        <translation>所有文件 (*)</translation>
     </message>
     <message>
         <source>Paste verified external result JSON</source>
@@ -740,14 +2069,6 @@
         <translation>已选择：%1 · 已排除：%2</translation>
     </message>
     <message>
-        <source>Entity candidates: %1 · zone candidates: %2 · excluded: %3</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Select a station profile above. Confirm that its QSOs are from one operating location; the profile alone does not verify this.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>VUCC preview</source>
         <translation>VUCC 预览</translation>
     </message>
@@ -789,7 +2110,7 @@
     </message>
     <message>
         <source>Candidate GRID4: %1 / %2 · excluded: %3 · external rules verified: %4</source>
-        <translation type="unfinished"></translation>
+        <translation>候选人 GRID4显示 : %1 编号 / %2 · 不包括: %3 经核查的外部规则: %4</translation>
     </message>
     <message>
         <source>yes</source>
@@ -798,6 +2119,14 @@
     <message>
         <source>no</source>
         <translation>否</translation>
+    </message>
+    <message>
+        <source>Entity candidates: %1 · zone candidates: %2 · excluded: %3</source>
+        <translation>实体候选人: %1 地区候选人: %2 · 不包括: %3</translation>
+    </message>
+    <message>
+        <source>Select a station profile above. Confirm that its QSOs are from one operating location; the profile alone does not verify this.</source>
+        <translation>上方选择一个站名简介。确认其 QSOs 是一个操作地点; 光是配置文件并不能验证这一点。</translation>
     </message>
 </context>
 <context>
@@ -883,6 +2212,10 @@
     <message>
         <source>Propagation</source>
         <translation>传播</translation>
+    </message>
+    <message>
+        <source>FreeDV Reporter</source>
+        <translation>自由DVD 报告器</translation>
     </message>
     <message>
         <source>Open statistics</source>
@@ -1052,6 +2385,10 @@
 <context>
     <name>BulkEditDialog</name>
     <message>
+        <source>Changed: %1 · unchanged: %2 · failed: %3</source>
+        <translation>已更改 : %1 · 不变: %2 失败 : %3</translation>
+    </message>
+    <message>
         <source>CHANGE A FIELD ON %1 QSO</source>
         <translation>修改 %1 个 QSO 的字段</translation>
     </message>
@@ -1072,6 +2409,10 @@
         <translation>仅在字段为空时</translation>
     </message>
     <message>
+        <source>For QSL statuses, N is treated as empty. Other existing values are left unchanged when this option is enabled.</source>
+        <translation>对于 QSL 状态, N 被视为空。 当启用此选项时, 其他已有值保持不变 。</translation>
+    </message>
+    <message>
         <source>With this many QSO the change runs in the background: the log stays usable and the progress shows in its header.</source>
         <translation>QSO 这么多时修改在后台进行：日志仍可使用，进度显示在其标题栏。</translation>
     </message>
@@ -1080,19 +2421,199 @@
         <translation>取消</translation>
     </message>
     <message>
+        <source>Hide</source>
+        <translation>隐藏</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>关闭</translation>
+    </message>
+    <message>
         <source>Change %1 QSO</source>
         <translation>修改 %1 个 QSO</translation>
+    </message>
+    <message>
+        <source>Applying changes… Hiding this window does not cancel the operation.</source>
+        <translation>正在应用更改... 隐藏此窗口不会取消操作 。</translation>
     </message>
 </context>
 <context>
     <name>Cabrillo</name>
     <message>
+        <source>A header field contains a control character; correct it before export.</source>
+        <translation>一个信头字段包含一个控制字符;在导出前纠正它.</translation>
+    </message>
+    <message>
         <source>The station callsign is missing</source>
         <translation>缺少电台呼号</translation>
     </message>
     <message>
+        <source>The station callsign contains invalid characters.</source>
+        <translation>车站呼号包含无效字符.</translation>
+    </message>
+    <message>
         <source>The contest name is missing</source>
         <translation>缺少比赛名称</translation>
+    </message>
+    <message>
+        <source>CQ WPX RTTY requires RTTY category mode.</source>
+        <translation>CQ WPX号卫星 RTTY 要求 RTTY 类别模式。</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter requires MIXED, CW or SSB as the mode category; phone contacts may include FM.</source>
+        <translation>ARRL 10米需要MIXED, CW 或SSB作为模式类别;电话联系人可能包括调频.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter multi-operator entries require the mixed mode category.</source>
+        <translation>ARRL 10Meter多操作器条目需要混合模式类别.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter multi-operator entries require the operator callsigns.</source>
+        <translation>ARRL 10Meter多操作器条目需要操作员调用符号.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter requires the 10-meter band category.</source>
+        <translation>ARRL 10Meter需要10米的波段类别.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter has no multi-operator QRP category.</source>
+        <translation>ARRL 10Meter没有多操作者QRP类别.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter multi-operator entries use one transmitter.</source>
+        <translation>ARRL 10Meter多操作器条目使用一个发射机.</translation>
+    </message>
+    <message>
+        <source>CQ WPX multi-operator entries require the operator callsigns.</source>
+        <translation>CQ WPX多操作器条目需要操作员的调用符号.</translation>
+    </message>
+    <message>
+        <source>CQ WPX multi-operator entries require the all band category.</source>
+        <translation>CQ WPX多操作器条目要求所有频段类别.</translation>
+    </message>
+    <message>
+        <source>CQ WPX category band is not available for the selected contest.</source>
+        <translation>CQ 选定的比赛没有WPX类频段。</translation>
+    </message>
+    <message>
+        <source>CQ WPX category mode must match the selected contest.</source>
+        <translation>CQ WPX 类模式必须匹配所选的比赛.</translation>
+    </message>
+    <message>
+        <source>CQ WW RTTY: QSO %1 has a missing or invalid callsign, UTC date or time.</source>
+        <translation>CQ WW 时 RTTY显示 : QSO %1 有缺失或无效的呼号, UTC 日期或时间。</translation>
+    </message>
+    <message>
+        <source>CQ WW RTTY: QSO %1 has a missing or invalid sent or received signal report.</source>
+        <translation>CQ WW 时 RTTY显示 : QSO %1 有缺失或无效的发送或接收信号报告。</translation>
+    </message>
+    <message>
+        <source>CQ WW RTTY: QSO %1 needs a contest band or a frequency consistent with its band.</source>
+        <translation>CQ WW 时 RTTY显示 : QSO %1 需要一个比赛乐队或者一个与其乐队一致的频率.</translation>
+    </message>
+    <message>
+        <source>CQ WW RTTY: QSO %1 requires transmitter ID 0 or 1 in APP_DECOLOG_CONTEST_TX_ID.</source>
+        <translation>CQ WW 时 RTTY显示 : QSO %1 需要发送器 ID 0 或 1 英寸 APP_DECOLOG_CONTEST_TX_ID. .  ⁇ .</translation>
+    </message>
+    <message>
+        <source>CQ WW RTTY: QSO %1 is not in RTTY mode.</source>
+        <translation>CQ WW 时 RTTY显示 : QSO %1 不在时段 RTTY 模式。</translation>
+    </message>
+    <message>
+        <source>CQ WW RTTY: QSO %1 requires sent and received exchanges with zone and location.</source>
+        <translation>CQ WW 时 RTTY显示 : QSO %1 要求发送和接收与区和地点的交换。</translation>
+    </message>
+    <message>
+        <source>CQ WW RTTY: QSO %1 has a sent location inconsistent with the DX station header.</source>
+        <translation>CQ WW 时 RTTY显示 : QSO %1 有与DX站头不一致的发送位置.</translation>
+    </message>
+    <message>
+        <source>CQ WW RTTY: QSO %1 has a received location inconsistent with its recorded DXCC; review the log.</source>
+        <translation>CQ WW 时 RTTY显示 : QSO %1 接收地点与其记录不一致; DXCC;审查日志。</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter: QSO %1 has cross-band, relayed or satellite data, or an invalid receive frequency; review it before export.</source>
+        <translation>ARRL 10 度计 : QSO %1 (a) 具有跨波段、中继或卫星数据,或无效的接收频率;</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter: QSO %1 has a station callsign different from the header; review it before export.</source>
+        <translation>ARRL 10 度计 : QSO %1 有不同于信头的站点呼号;在导出前审查.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter: QSO %1 has a missing or invalid contest frequency, band or mode; correct it before export.</source>
+        <translation>ARRL 10 度计 : QSO %1 有缺失或无效的比赛频率、频段或模式;在导出前改正。</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter: QSO %1 is missing a sent or received signal report; correct it before export.</source>
+        <translation>ARRL 10 度计 : QSO %1 缺少发送或收到的信号报告;在导出前纠正。</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter: QSO %1 has a signal report that does not fit the Cabrillo field; correct it before export.</source>
+        <translation>ARRL 10 度计 : QSO %1 拥有一个与卡布里略字段不符的信号报告;在导出前改正。</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter: QSO %1 is missing a recorded sent or received exchange; correct it before export.</source>
+        <translation>ARRL 10 度计 : QSO %1 缺少已发送或收到的记录交换;在导出前更正。</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter: QSO %1 has an exchange that does not fit the Cabrillo field; correct it before export.</source>
+        <translation>ARRL 10 度计 : QSO %1 拥有一个不符合卡布里略字段的交换机;在出口前改正。</translation>
+    </message>
+    <message>
+        <source>CQ WPX RTTY: QSO %1 has a mode or band outside the contest; review it before export.</source>
+        <translation>CQ WPX号卫星 RTTY显示 : QSO %1 在比赛之外有一个模式或带; 在导出前审查它。</translation>
+    </message>
+    <message>
+        <source>CQ WPX: QSO %1 has a mode or band outside the contest; review it before export.</source>
+        <translation>CQ WPX: 科学与科学研究所 QSO %1 在比赛之外有一个模式或带; 在导出前审查它。</translation>
+    </message>
+    <message>
+        <source>CQ WPX: QSO %1 is missing a sent or received signal report; correct it before export.</source>
+        <translation>CQ WPX: 科学与科学研究所 QSO %1 缺少发送或收到的信号报告;在导出前纠正。</translation>
+    </message>
+    <message>
+        <source>CQ WPX: QSO %1 has a signal report that does not fit the Cabrillo field; correct it before export.</source>
+        <translation>CQ WPX: 科学与科学研究所 QSO %1 拥有一个与卡布里略字段不符的信号报告;在导出前改正。</translation>
+    </message>
+    <message>
+        <source>CQ WPX: QSO %1 requires transmitter ID 0 or 1 for MULTI-TWO.</source>
+        <translation>CQ WPX: 科学与科学研究所 QSO %1 MULTI-TWO需要发送器ID 0或1.</translation>
+    </message>
+    <message>
+        <source>CQ WPX: QSO %1 has no valid recorded sent serial; correct it before export.</source>
+        <translation>CQ WPX: 科学与科学研究所 QSO %1 没有有效的记录发送序列; 在导出前更正它。</translation>
+    </message>
+    <message>
+        <source>CQ WPX: QSO %1 has no valid recorded received serial; correct it before export.</source>
+        <translation>CQ WPX: 科学与科学研究所 QSO %1 没有有效的记录收到序列; 在导出前纠正它。</translation>
+    </message>
+    <message>
+        <source>QSO %1 has no mode; correct it before export.</source>
+        <translation>QSO %1 没有模式; 在导出前纠正它。</translation>
+    </message>
+    <message>
+        <source>QSO %1 has a missing or invalid frequency or band; correct it before export.</source>
+        <translation>QSO %1 有缺失或无效的频率或频段;在导出前纠正。</translation>
+    </message>
+    <message>
+        <source>QSO %1 has whitespace or control characters in a signal report; correct it before export.</source>
+        <translation>QSO %1 在信号报告中有空白或控制字符;在导出前改正。</translation>
+    </message>
+    <message>
+        <source>QSO %1 has a line break in its contest exchange; correct it before export.</source>
+        <translation>QSO %1 在其竞争交换中有一个换行符; 在导出前纠正它。</translation>
+    </message>
+    <message>
+        <source>QSO %1 has a missing or invalid callsign; correct it before export.</source>
+        <translation>QSO %1 带有缺失或无效的调用符号;在导出前更正。</translation>
+    </message>
+    <message>
+        <source>CQ WPX: QSO %1 is too long to place the transmitter ID in column 81; review its fields.</source>
+        <translation>CQ WPX: 科学与科学研究所 QSO %1 将发报机ID放入第81栏太长; 检查其字段。</translation>
+    </message>
+    <message>
+        <source>QSO %1 has a missing callsign or a missing or invalid date or time; correct it before export.</source>
+        <translation>QSO %1 有缺失的呼号,或缺失或无效的日期或时间;在导出前纠正。</translation>
     </message>
     <message>
         <source>No usable QSO</source>
@@ -1138,6 +2659,18 @@ Decodium 正在通联的呼号会自己出现在这里。</translation>
     <message>
         <source>NEW DXCC on %1</source>
         <translation>%1 上的新 DXCC</translation>
+    </message>
+    <message>
+        <source>Show map</source>
+        <translation>显示地图</translation>
+    </message>
+    <message>
+        <source>Preview the flight from your station to this callsign</source>
+        <translation>预览从您所在的站点到这个呼号的航班</translation>
+    </message>
+    <message>
+        <source>The station and destination positions are needed to show the map</source>
+        <translation>显示地图需要车站和目的地位置</translation>
     </message>
     <message>
         <source>Distance</source>
@@ -1197,7 +2730,7 @@ Decodium 正在通联的呼号会自己出现在这里。</translation>
     </message>
     <message>
         <source>Entity</source>
-        <translation type="unfinished">实体</translation>
+        <translation>实体</translation>
     </message>
     <message>
         <source>Loading QSOs…</source>
@@ -1220,6 +2753,10 @@ Decodium 正在通联的呼号会自己出现在这里。</translation>
     <message>
         <source>Unconfirmed</source>
         <translation>未确认</translation>
+    </message>
+    <message>
+        <source>DXCC differs: CTY %1 (%2); callbook %3 (%4). Verify before logging.</source>
+        <translation>DXCC 不同: CTY %1 (单位:千美元)%2; 呼叫簿 %3 (单位:千美元)%4。在登录前进行校验。</translation>
     </message>
     <message>
         <source>View on QRZ.com</source>
@@ -1292,16 +2829,28 @@ Decodium 正在通联的呼号会自己出现在这里。</translation>
         <translation>此处的更改会立即保存。系统会保留一份离线副本；“重新加载”会再次读取原始文件。</translation>
     </message>
     <message>
+        <source>Choosing a new source keeps this list&apos;s existing column settings.</source>
+        <translation>选择新源保存此列表的现有列设置 。</translation>
+    </message>
+    <message>
         <source>%1 entries · imported %2</source>
         <translation>%1 条记录 · 导入于 %2</translation>
+    </message>
+    <message>
+        <source>Offline copy only; choose a source file to enable reload.</source>
+        <translation>仅从线下复制; 选择一个源文件以允许重新装入 。</translation>
     </message>
     <message>
         <source>Reload</source>
         <translation>重新加载</translation>
     </message>
     <message>
+        <source>Choose source…</source>
+        <translation>选择源...</translation>
+    </message>
+    <message>
         <source>Remove</source>
-        <translation type="unfinished">移除</translation>
+        <translation>移除</translation>
     </message>
     <message>
         <source>Add a list…</source>
@@ -1321,7 +2870,7 @@ Decodium 正在通联的呼号会自己出现在这里。</translation>
     </message>
     <message>
         <source>Auto</source>
-        <translation type="unfinished">自动</translation>
+        <translation>自动</translation>
     </message>
     <message>
         <source>Comma</source>
@@ -1393,7 +2942,11 @@ Decodium 正在通联的呼号会自己出现在这里。</translation>
     </message>
     <message>
         <source>All files (*)</source>
-        <translation type="unfinished">所有文件 (*)</translation>
+        <translation>所有文件 (*)</translation>
+    </message>
+    <message>
+        <source>Choose a local source for this list</source>
+        <translation>选择此列表的本地来源</translation>
     </message>
     <message>
         <source>Remove list</source>
@@ -1476,6 +3029,18 @@ Decodium 正在通联的呼号会自己出现在这里。</translation>
         <translation>DX 集群</translation>
     </message>
     <message>
+        <source>%1 · radio %2 · rotor %3</source>
+        <translation>%1 · 无线电台 %2 旋转器 %3</translation>
+    </message>
+    <message>
+        <source>No spot selected</source>
+        <translation>未选中点</translation>
+    </message>
+    <message>
+        <source>Last: %1</source>
+        <translation>最后一个 : %1</translation>
+    </message>
+    <message>
         <source>%1/%2 online</source>
         <translation>%1/%2 在线</translation>
     </message>
@@ -1525,11 +3090,11 @@ Decodium 正在通联的呼号会自己出现在这里。</translation>
     </message>
     <message>
         <source>DXCC</source>
-        <translation type="unfinished">DXCC</translation>
+        <translation>DXCC</translation>
     </message>
     <message>
         <source>Propagation</source>
-        <translation type="unfinished">传播</translation>
+        <translation>传播</translation>
     </message>
     <message>
         <source>Freshness min</source>
@@ -1546,6 +3111,22 @@ Decodium 正在通联的呼号会自己出现在这里。</translation>
     <message>
         <source>Show in Call info</source>
         <translation>在呼号信息里显示</translation>
+    </message>
+    <message>
+        <source>Tune on radio 1</source>
+        <translation>1号无线电台的电筒</translation>
+    </message>
+    <message>
+        <source>Tune on radio 2</source>
+        <translation>2号无线电台的台子</translation>
+    </message>
+    <message>
+        <source>Point rotor 1</source>
+        <translation>点旋转器 1</translation>
+    </message>
+    <message>
+        <source>Point rotor 2</source>
+        <translation>点旋转器 2</translation>
     </message>
     <message>
         <source>Point the rotor at %1 (%2°)</source>
@@ -1672,6 +3253,18 @@ Decodium 正在通联的呼号会自己出现在这里。</translation>
         <translation>倍增</translation>
     </message>
     <message>
+        <source>Outside contest</source>
+        <translation>外部比赛</translation>
+    </message>
+    <message>
+        <source>Outside band</source>
+        <translation>外部频段</translation>
+    </message>
+    <message>
+        <source>Points ?</source>
+        <translation>点数?</translation>
+    </message>
+    <message>
         <source>unconf.</source>
         <translation>未确认</translation>
     </message>
@@ -1721,7 +3314,7 @@ Decodium 正在通联的呼号会自己出现在这里。</translation>
     </message>
     <message>
         <source>Modes</source>
-        <translation type="unfinished">模式</translation>
+        <translation>模式</translation>
     </message>
     <message>
         <source>DX Assistant available modes</source>
@@ -2144,6 +3737,10 @@ Decodium 正在通联的呼号会自己出现在这里。</translation>
         <translation>竞赛</translation>
     </message>
     <message>
+        <source>Unavailable</source>
+        <translation>无法获取</translation>
+    </message>
+    <message>
         <source>Contest entry · no session</source>
         <translation>竞赛录入 · 无会话</translation>
     </message>
@@ -2188,6 +3785,14 @@ Decodium 正在通联的呼号会自己出现在这里。</translation>
         <translation>号 收</translation>
     </message>
     <message>
+        <source>Band-scoped serial macros are unavailable while radio 2 has focus; select radio 1.</source>
+        <translation>在无线电2有焦点时,没有带宽的串行宏;选择无线电1.</translation>
+    </message>
+    <message>
+        <source>The selected serial grant changed; review it before transmitting.</source>
+        <translation>选定的系列赠款有所改变;在发放前审查。</translation>
+    </message>
+    <message>
         <source>%1 · log</source>
         <translation>%1 · 日志</translation>
     </message>
@@ -2202,6 +3807,22 @@ Decodium 正在通联的呼号会自己出现在这里。</translation>
     <message>
         <source>Log</source>
         <translation>日志</translation>
+    </message>
+    <message>
+        <source>Use experimental serial %1 · band %2 · event %3 · authority %4</source>
+        <translation>使用实验序列 %1 · 频段 %2 · 活动 %3 权力 %4</translation>
+    </message>
+    <message>
+        <source>Use experimental serial %1 · scope %2 · authority %3</source>
+        <translation>使用实验序列 %1 范围 %2 权力 %3</translation>
+    </message>
+    <message>
+        <source>Use experimental serial: no grant available</source>
+        <translation>使用实验序列:没有可用的赠款</translation>
+    </message>
+    <message>
+        <source>UDP IDs are unauthenticated; multiple authorities can issue the same number. Verify before transmitting.</source>
+        <translation>UDP ID是不认证的; 多个当局可以发出相同的号码。 在发送前进行校验 。</translation>
     </message>
     <message>
         <source>no known call</source>
@@ -2257,6 +3878,30 @@ Decodium 正在通联的呼号会自己出现在这里。</translation>
 <context>
     <name>ContestNetPanel</name>
     <message>
+        <source>None</source>
+        <translation>无</translation>
+    </message>
+    <message>
+        <source>Offered</source>
+        <translation>提供</translation>
+    </message>
+    <message>
+        <source>Pending</source>
+        <translation>待决</translation>
+    </message>
+    <message>
+        <source>Accepted</source>
+        <translation>已接受(第6条)</translation>
+    </message>
+    <message>
+        <source>Declined</source>
+        <translation>已减少</translation>
+    </message>
+    <message>
+        <source>Completed</source>
+        <translation>已完成</translation>
+    </message>
+    <message>
         <source>Station network</source>
         <translation>电台网络</translation>
     </message>
@@ -2284,6 +3929,22 @@ Decodium 正在通联的呼号会自己出现在这里。</translation>
         <source> · sent %1 · received %2</source>
         <translation> · 已发 %1 · 已收 %2</translation>
     </message>
+    <message>
+        <source>Serial experiment…</source>
+        <translation>连环实验...</translation>
+    </message>
+    <message>
+        <source>Multiplier handoff…</source>
+        <translation>倍数交接...</translation>
+    </message>
+    <message>
+        <source>Compare logs…</source>
+        <translation>比较日志...</translation>
+    </message>
+    <message>
+        <source>QSO transfer experiment…</source>
+        <translation>QSO 传输实验...</translation>
+    </message>
     <message numerus="yes">
         <source>%n QSO</source>
         <translation>
@@ -2305,6 +3966,630 @@ Decodium 正在通联的呼号会自己出现在这里。</translation>
     <message>
         <source>Spot %1</source>
         <translation>Spot %1</translation>
+    </message>
+    <message>
+        <source>Multiplier handoff</source>
+        <translation>倍数交接</translation>
+    </message>
+    <message>
+        <source>Experimental station network</source>
+        <translation>实验站网.</translation>
+    </message>
+    <message>
+        <source>Enter a frequency in whole hertz.</source>
+        <translation>输入整个赫兹的频率。</translation>
+    </message>
+    <message>
+        <source>Station identities are not authenticated and delivery is not confirmed. Agree the same contest scope with the other station. This station ID: %1</source>
+        <translation>车站身份未经认证,交付也未确认。 与另一车站商定相同的竞价范围。 本车站编号 : %1</translation>
+    </message>
+    <message>
+        <source>Status messages can be lost and station identities can be impersonated. Retry or verify status with the other operator.</source>
+        <translation>状态消息可能会丢失,站点身份也会被冒充。 重复或验证其它操作员的状态 。</translation>
+    </message>
+    <message>
+        <source>Accepted incoming skeds appear in Activity once per app session, from five minutes before to ten minutes after the scheduled time while this scope is configured.</source>
+        <translation>接受的冲锋枪出现在每个应用程序会话的活动中一次,从预定时间之前的5分钟到之后的10分钟不等,而这个范围是配置的。</translation>
+    </message>
+    <message>
+        <source>Contest scope</source>
+        <translation>竞争范围</translation>
+    </message>
+    <message>
+        <source>Same scope on every station</source>
+        <translation>每个车站都一样</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>应用</translation>
+    </message>
+    <message>
+        <source>Active scope: %1</source>
+        <translation>活动范围 : %1</translation>
+    </message>
+    <message>
+        <source>none</source>
+        <translation>无</translation>
+    </message>
+    <message>
+        <source>Recipient station ID</source>
+        <translation>接收站编号</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>呼号</translation>
+    </message>
+    <message>
+        <source>Frequency (Hz)</source>
+        <translation>频率(赫兹)</translation>
+    </message>
+    <message>
+        <source>Send offer</source>
+        <translation>发送要约</translation>
+    </message>
+    <message>
+        <source>Sked time UTC (optional)</source>
+        <translation>滑动时间 UTC (可选)</translation>
+    </message>
+    <message>
+        <source>Skeds require a station version that supports them.</source>
+        <translation>Skeds需要支持它们的站台版本.</translation>
+    </message>
+    <message>
+        <source>Received offers</source>
+        <translation>收到要约</translation>
+    </message>
+    <message>
+        <source>%1 · %2 Hz · from %3 · %4 UTC</source>
+        <translation>%1 · 妇女 %2 发件人: %3 · 妇女 %4 UTC</translation>
+    </message>
+    <message>
+        <source>Sked: %1</source>
+        <translation>滑动 : %1</translation>
+    </message>
+    <message>
+        <source>Accept</source>
+        <translation>接受( E)</translation>
+    </message>
+    <message>
+        <source>Decline</source>
+        <translation>缩写</translation>
+    </message>
+    <message>
+        <source>Complete</source>
+        <translation>完成</translation>
+    </message>
+    <message>
+        <source>Resend status</source>
+        <translation>重新发送状态</translation>
+    </message>
+    <message>
+        <source>History</source>
+        <translation>历史</translation>
+    </message>
+    <message>
+        <source>Sent offers — reported status is unauthenticated</source>
+        <translation>已发出要约——报告的状况未经证实</translation>
+    </message>
+    <message>
+        <source>%1 · %2 Hz · to %3 · %4 UTC</source>
+        <translation>%1 · 妇女 %2 * 改为 %3 · 妇女 %4 UTC</translation>
+    </message>
+    <message>
+        <source>No status received</source>
+        <translation>未收到任何状况</translation>
+    </message>
+    <message>
+        <source>Retry</source>
+        <translation>重试</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>关闭</translation>
+    </message>
+    <message>
+        <source>Handoff history</source>
+        <translation>交接历史</translation>
+    </message>
+    <message>
+        <source>History begins when this feature is installed; older changes may be missing. Remote states are unauthenticated.</source>
+        <translation>历史开始于此特性安装时; 旧的更改可能缺失。 远程状态是不真实的 。</translation>
+    </message>
+    <message>
+        <source>%1 UTC · %2 → %3</source>
+        <translation>%1 UTC · 妇女 %2 —— (中文(简体) ). %3</translation>
+    </message>
+    <message>
+        <source>Contest serial event review</source>
+        <translation>竞赛系列活动审查</translation>
+    </message>
+    <message>
+        <source>Event: %1 · session: %2</source>
+        <translation>事件 : %1 · 届会: %2</translation>
+    </message>
+    <message>
+        <source>No band serial event is bound to this session.</source>
+        <translation>没有乐队串联活动被绑定在本会话中.</translation>
+    </message>
+    <message>
+        <source>Pending or unused granted requests from this station can be retired. Check whether a granted number was already sent on air; never reuse a retired number.</source>
+        <translation>尚未或未使用的该站申请可取消。 请检查是否已经将一个已批准申请的号码发送到空中; 永远不要重新使用已取消申请的号码 。</translation>
+    </message>
+    <message>
+        <source>%1 · %2 · serial %3 · authority %4 · requester %5 · request %6</source>
+        <translation>%1 · 妇女 %2 · 序列 %3 权力 %4 · 请求者 %5 · 请求 %6</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>退休人员</translation>
+    </message>
+    <message>
+        <source>paused: serial %1 already assigned</source>
+        <translation>暂停: 串行 %1 已经指定</translation>
+    </message>
+    <message>
+        <source>paused: retired serial %1 returned</source>
+        <translation>暂停: 已退休序列 %1 返回( E)</translation>
+    </message>
+    <message>
+        <source>Retire…</source>
+        <translation>退职...</translation>
+    </message>
+    <message>
+        <source>Requests may change while you browse. Refresh before making decisions.</source>
+        <translation>浏览时请求会更改。 在作出决定前刷新 。</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>上一个</translation>
+    </message>
+    <message>
+        <source>Page %1</source>
+        <translation>页次 %1</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>下一个</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>刷新</translation>
+    </message>
+    <message>
+        <source>Retire serial request?</source>
+        <translation>退休的连载请求?</translation>
+    </message>
+    <message>
+        <source>Serial request retired. The authority may have reserved a serial; do not reuse it.</source>
+        <translation>串行请求已取消。 当局可能保留了串行请求; 不重复使用 。</translation>
+    </message>
+    <message>
+        <source>Retire granted serial %1 for %2? Check whether it was sent on air. It will be permanently unavailable for this request; never reuse it. A QSO already logged cannot be retired this way.</source>
+        <translation>已获准退休的系列 %1 (单位:千美元) %2检查它是否是空投的。它将永远无法用于此请求;永远不再重复使用。 QSO 已登录的状态无法以这种方式退出 。</translation>
+    </message>
+    <message>
+        <source>Retire request %1 for %2? The authority may already have reserved a serial. Never reuse that number.</source>
+        <translation>退休申请 %1 (单位:千美元) %2当局可能已经预留了序列,永远不要重复使用该号码。</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>Retire request</source>
+        <translation>退休申请</translation>
+    </message>
+    <message>
+        <source>Experimental serial authority</source>
+        <translation>实验序列权威</translation>
+    </message>
+    <message>
+        <source>Test only · configured for this session</source>
+        <translation>只测试 ^ 为此会话配置</translation>
+    </message>
+    <message>
+        <source>Experimental UDP serials. Sender IDs are not authenticated; multiple authorities can issue the same number. A grant must be selected explicitly for each manual QSO.</source>
+        <translation>实验 UDP 序列。 发件人ID 未经认证; 多个当局可以发出相同的号码。 必须为每本手册明确选择赠款 。 QSO. .  ⁇ .</translation>
+    </message>
+    <message>
+        <source>This station ID: %1. Select one authority for the contest. Configuration is cleared on restart; after reconfiguration a saved request resumes when the network is on. Leave both fields empty to disable.</source>
+        <translation>本站站名代码: %1。为比赛选择一个权限。重启时将清除配置;在网络启动时,在重新配置保存的请求后恢复。将两个字段空置禁用。</translation>
+    </message>
+    <message>
+        <source>CQ WPX serials by band (experimental)</source>
+        <translation>CQ 按波段分列的WPX系列(实验性)</translation>
+    </message>
+    <message>
+        <source>Event ID</source>
+        <translation>事件编号</translation>
+    </message>
+    <message>
+        <source>Band for this station</source>
+        <translation>本站的乐队</translation>
+    </message>
+    <message>
+        <source>For example: 20m</source>
+        <translation>例如:20米</translation>
+    </message>
+    <message>
+        <source>Use the same event ID and one authority on every station. Apply the new band before requesting a serial. Check the QSO band before transmitting.</source>
+        <translation>使用同一事件ID 和每个站台上的一个权限。在请求序列前应用新带。请检查 QSO 传输前的乐队。</translation>
+    </message>
+    <message>
+        <source>Authority station ID</source>
+        <translation>管理局站名</translation>
+    </message>
+    <message>
+        <source>Explicit authority ID</source>
+        <translation>明确授权身份</translation>
+    </message>
+    <message>
+        <source>Minimum serial</source>
+        <translation>最小序列数</translation>
+    </message>
+    <message>
+        <source>Review the old request before associating it with the current contest. Verify scope and authority with the other stations. Scope: %1 · authority: %2 · state: %3 · serial: %4 · request: %5 · contest session: %6 · contest: %7</source>
+        <translation>审查旧的请求,然后将其与当前竞争联系起来。 与其他台站核对范围和权限。 范围 : %1 权力: %2 * 说明: %3 · 序列: %4 · 请: %5 · 竞赛: %6 · 竞赛: %7</translation>
+    </message>
+    <message>
+        <source>Review band event</source>
+        <translation>审查带活动</translation>
+    </message>
+    <message>
+        <source>Review old request</source>
+        <translation>审查旧的请求</translation>
+    </message>
+    <message>
+        <source>No unbound request is available for review.</source>
+        <translation>没有任何不受约束的请求可供审查。</translation>
+    </message>
+    <message>
+        <source>Associate with this contest</source>
+        <translation>参加这次比赛</translation>
+    </message>
+    <message>
+        <source>Request associated with this contest.</source>
+        <translation>与本次比赛相关的请求 。</translation>
+    </message>
+    <message>
+        <source>Applied for this session.</source>
+        <translation>适用于本届会议。</translation>
+    </message>
+    <message>
+        <source>Request / retry</source>
+        <translation>请求/ 重试</translation>
+    </message>
+    <message>
+        <source>Checking the saved request…</source>
+        <translation>正在检查保存的请求...</translation>
+    </message>
+    <message>
+        <source>Experimental QSO transfer</source>
+        <translation>实验 QSO 转让</translation>
+    </message>
+    <message>
+        <source>Shared-key mode encrypts only this experimental transfer. Group and station IDs remain visible; anyone with the key can impersonate a station. Legacy QSO and other network messages remain unencrypted. Use a new random key and transfer ID, and share the key separately.</source>
+        <translation>共享密钥模式加密仅此实验性传输. 组和站ID仍然可见; 任何有密钥的人都可以冒充一个站. Legacy. QSO 和其他网络消息保持未加密。使用新的随机密钥并传输ID,并分别共享密钥。</translation>
+    </message>
+    <message>
+        <source>Experimental UDP broadcast: QSO data is not encrypted and any listener on the network may read it. Station IDs are not authenticated. Only share data with trusted stations and networks.</source>
+        <translation>UDP实验广播: QSO 数据没有加密,网络上的任何听者都可以读取。站点ID没有认证。只有与可信任的站点和网络共享数据。</translation>
+    </message>
+    <message>
+        <source>Your station ID: %1. Both stations must enter the same transfer ID. The receiver arms first; the sender then sends one QSO. Received data is added only after review and confirmation.</source>
+        <translation>你的车站号: %1。两个站必须输入相同的传输ID。接收器先发武器,然后发送武器。 QSO。只有在审查和确认后,才添加所收到数据。</translation>
+    </message>
+    <message>
+        <source>Shared key (64 hexadecimal characters; optional)</source>
+        <translation>共享密钥( 64 十六进制字符; 可选)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>显示</translation>
+    </message>
+    <message>
+        <source>Generate</source>
+        <translation>生成</translation>
+    </message>
+    <message>
+        <source>Use key</source>
+        <translation>使用密钥</translation>
+    </message>
+    <message>
+        <source>Set the same random key on both stations before arming or sending. Leave it empty and choose Use key for unencrypted mode. Keys are not saved and are removed from this session when this window closes.</source>
+        <translation>解除或发送前在两个站设置相同的随机密钥。 留空后选择未加密模式的密钥。 当窗口关闭时, 密钥不被保存, 并被从此会话中删除 。</translation>
+    </message>
+    <message>
+        <source>Other station ID</source>
+        <translation>其他车站编号</translation>
+    </message>
+    <message>
+        <source>Transfer ID</source>
+        <translation>传输标识</translation>
+    </message>
+    <message>
+        <source>QSO UUID to send</source>
+        <translation>QSO 要发送的 UUID</translation>
+    </message>
+    <message>
+        <source>Arm receiver</source>
+        <translation>武装接收器</translation>
+    </message>
+    <message>
+        <source>Send QSO</source>
+        <translation>发送 QSO</translation>
+    </message>
+    <message>
+        <source>Request missing</source>
+        <translation>请求缺失</translation>
+    </message>
+    <message>
+        <source>Review received QSO…</source>
+        <translation>收到的审查 QSO. . . . . . . .</translation>
+    </message>
+    <message>
+        <source>Cannot review the received QSO; check the current log.</source>
+        <translation>无法审查收到的文件 QSO; 检查当前日志。</translation>
+    </message>
+    <message>
+        <source>Received %1 · UUID %2 · revision %3 · deleted %4</source>
+        <translation>实收 %1 · UUID(UUID) %2 · 修订 %3 · 删除 %4</translation>
+    </message>
+    <message>
+        <source>yes</source>
+        <translation>有</translation>
+    </message>
+    <message>
+        <source>no</source>
+        <translation>否</translation>
+    </message>
+    <message>
+        <source>The receiver automatically requests the first or missing fragments every two seconds. Transfer state expires after five minutes of inactivity. If integrity verification fails, arm the receiver again. Closing this window clears the transfer.</source>
+        <translation>接收器每隔两秒自动请求第一个或缺失的片段。 传输状态在停止活动5分钟后到期。 如果完整性验证失败, 请再次解除接收器。 关闭此窗口即可清除传输 。</translation>
+    </message>
+    <message>
+        <source>Choose another DecoDXLog log</source>
+        <translation>选择另一个decoDXLog日志</translation>
+    </message>
+    <message>
+        <source>DecoDXLog logs (*.sqlite *.db)</source>
+        <translation>DecoDXLog 日志 (*.sqlite *.db)</translation>
+    </message>
+    <message>
+        <source>All files (*)</source>
+        <translation>所有文件 (*)</translation>
+    </message>
+    <message>
+        <source>Cannot start comparison; choose an existing log and reopen the current log if necessary.</source>
+        <translation>无法开始比较; 选择一个已有的日志, 必要时重新打开当前日志 。</translation>
+    </message>
+    <message>
+        <source>Compare station logs</source>
+        <translation>比较站台日志</translation>
+    </message>
+    <message>
+        <source>Snapshot comparison · imports require confirmation</source>
+        <translation>· 进口需要确认</translation>
+    </message>
+    <message>
+        <source>Only current log</source>
+        <translation>仅当前日志</translation>
+    </message>
+    <message>
+        <source>Only selected log</source>
+        <translation>仅选择日志</translation>
+    </message>
+    <message>
+        <source>Revision differs</source>
+        <translation>修订不同</translation>
+    </message>
+    <message>
+        <source>Content differs</source>
+        <translation>内容不同</translation>
+    </message>
+    <message>
+        <source>Deletion differs</source>
+        <translation>删除不同</translation>
+    </message>
+    <message>
+        <source>Compare the open log with a local copy from another station. The comparison does not contact the station. Missing QSO can be imported after inspection and confirmation. Matching covers ADIF fields only; attachments and local metadata are excluded.</source>
+        <translation>将开放日志与另一个站点的本地副本进行比较。 比较不会与站点联系。 缺少 QSO 检查和确认后可以进口。 ADIF 字段;附件和本地元数据除外。</translation>
+    </message>
+    <message>
+        <source>Choose log…</source>
+        <translation>选择日志...</translation>
+    </message>
+    <message>
+        <source>Cancel comparison</source>
+        <translation>取消比较</translation>
+    </message>
+    <message>
+        <source>Comparing snapshots…</source>
+        <translation>比较快照...</translation>
+    </message>
+    <message>
+        <source>A log changed or was replaced; compare again.</source>
+        <translation>日志已更改或被替换; 再次比较 。</translation>
+    </message>
+    <message>
+        <source>Matching %1 · only current %2 · only selected %3 · revision %4 · content %5 · deletion %6</source>
+        <translation>匹配 %1 · 仅当前 %2 * 仅选定 %3 · 修订 %4 * 内容 %5 · 删除 %6</translation>
+    </message>
+    <message>
+        <source>Showing the first 200 differences; counts include all records.</source>
+        <translation>显示前200种差异; 计数包括所有记录 。</translation>
+    </message>
+    <message>
+        <source>Current: %1 %2 %3 %4 · rev %5</source>
+        <translation>当前 : %1 %2 %3 %4 · 反省 %5</translation>
+    </message>
+    <message>
+        <source>Selected: %1 %2 %3 %4 · rev %5</source>
+        <translation>选中 : %1 %2 %3 %4 · 反省 %5</translation>
+    </message>
+    <message>
+        <source>Inspect all fields…</source>
+        <translation>检查所有田间...</translation>
+    </message>
+    <message>
+        <source>A log changed; compare again.</source>
+        <translation>日志已更改; 再次比较 。</translation>
+    </message>
+    <message>
+        <source>%1: current %2 · selected %3</source>
+        <translation>%1: 当前 %2 选定数 %3</translation>
+    </message>
+    <message>
+        <source>not present</source>
+        <translation>未见</translation>
+    </message>
+    <message>
+        <source>%1 additional fields omitted</source>
+        <translation>%1 其它字段省略</translation>
+    </message>
+    <message>
+        <source>Inspect QSO fields</source>
+        <translation>检查 QSO 字段</translation>
+    </message>
+    <message>
+        <source>Read-only snapshot · no changes applied</source>
+        <translation>只读快照 ^ 没有应用更改</translation>
+    </message>
+    <message>
+        <source>Fields are shown up to 2048 characters. Long values are marked; attachments and local metadata are not shown.</source>
+        <translation>字段显示最多为2048个字符。标记了长值;附件和本地元数据不显示。</translation>
+    </message>
+    <message>
+        <source>Sender %1 · source log %2</source>
+        <translation>发件人 %1 * 源日志 %2</translation>
+    </message>
+    <message>
+        <source>Received over the network with a shared key. Any key holder can impersonate a station; verify the source before applying.</source>
+        <translation>使用共享密钥从网络接收。 任何密钥持有者都可以冒充一个站台; 在申请前验证源 。</translation>
+    </message>
+    <message>
+        <source>Received over the network without authentication. The sender can be impersonated; verify the source before applying.</source>
+        <translation>在没有认证的情况下通过网络接收。 发送者可以冒充; 在应用前验证源 。</translation>
+    </message>
+    <message>
+        <source>The received snapshot may no longer match the sender&apos;s current log.</source>
+        <translation>接收到的快照可能不再符合发送者当前日志.</translation>
+    </message>
+    <message>
+        <source>Open and read every page of each long field before importing or applying. Remaining: %1</source>
+        <translation>导入或应用前打开并读取每个长字段的每页。 剩余 : %1</translation>
+    </message>
+    <message>
+        <source>Reading QSO snapshots…</source>
+        <translation>阅读 QSO 快照... ! ! 快照... !</translation>
+    </message>
+    <message>
+        <source>Read field name…</source>
+        <translation>读取字段名称...</translation>
+    </message>
+    <message>
+        <source>Read current value…</source>
+        <translation>读取当前值...</translation>
+    </message>
+    <message>
+        <source>Read selected value…</source>
+        <translation>读取所选值...</translation>
+    </message>
+    <message>
+        <source>Import this missing QSO…</source>
+        <translation>导入此缺失 QSO. . . . . . . .</translation>
+    </message>
+    <message>
+        <source>Review deletion…</source>
+        <translation>复议删除...</translation>
+    </message>
+    <message>
+        <source>Review selected changes…</source>
+        <translation>审查所选的更改...</translation>
+    </message>
+    <message>
+        <source>Read long field</source>
+        <translation>读取长字段</translation>
+    </message>
+    <message>
+        <source>Read through position %1 of %2</source>
+        <translation>通过位置读取 %1 页:1 %2</translation>
+    </message>
+    <message>
+        <source>Restart</source>
+        <translation>重新启动</translation>
+    </message>
+    <message>
+        <source>Next page</source>
+        <translation>下一页</translation>
+    </message>
+    <message>
+        <source>Import reviewed QSO?</source>
+        <translation>进口审查 QSO? ? ! ? ! ! ! ! ! ! ! ! ! !</translation>
+    </message>
+    <message>
+        <source>Received QSO imported.</source>
+        <translation>实收 QSO 进口。</translation>
+    </message>
+    <message>
+        <source>QSO imported. Compare the logs again.</source>
+        <translation>QSO 输入。再次比较日志。</translation>
+    </message>
+    <message>
+        <source>Import this QSO into the current log? Its ADIF fields and QSL states will be copied. Attachments, local service metadata and station profile are not copied. The QSO may be included in the normal Cloud sync.</source>
+        <translation>导入此 QSO 输入当前日志吗 ? ADIF 字段和 QSL 状态将被复制。附件、本地服务元数据和站点配置文件不复制。 QSO 可能包含在通常的云同步中。</translation>
+    </message>
+    <message>
+        <source>The current log will be checked again. Existing or duplicate QSO are not overwritten.</source>
+        <translation>将再次检查当前日志。 现有或重复 QSO 未覆盖。</translation>
+    </message>
+    <message>
+        <source>The current log and selected log will be checked again. Existing or duplicate QSO are not overwritten.</source>
+        <translation>将再次检查当前日志和所选日志。 现有或重复 QSO 未覆盖。</translation>
+    </message>
+    <message>
+        <source>Import QSO</source>
+        <translation>导入 QSO</translation>
+    </message>
+    <message>
+        <source>Delete current QSO?</source>
+        <translation>删除当前 QSO? ? ! ? ! ! ! ! ! ! ! ! ! !</translation>
+    </message>
+    <message>
+        <source>Apply selected QSO fields?</source>
+        <translation>应用选中的 QSO 字段吗 ?</translation>
+    </message>
+    <message>
+        <source>Received change applied.</source>
+        <translation>收到更改。</translation>
+    </message>
+    <message>
+        <source>Change applied. Compare the logs again.</source>
+        <translation>应用更改。 再次比较日志 。</translation>
+    </message>
+    <message>
+        <source>Delete the current QSO? It remains in history, and configured services may receive a deletion.</source>
+        <translation>删除当前 QSO它仍然保留在历史中,而配置的服务可能会收到删除。</translation>
+    </message>
+    <message>
+        <source>Replace the current QSO&apos;s ADIF fields and QSL states with the received values? Existing station profile and attachments remain. Configured services may receive the change.</source>
+        <translation>替换当前 QSO- 说吧 ADIF 字段和 QSL 状态中包含已接收的值? 现有的站点配置和附件仍然保留。配置的服务可能会收到更改。</translation>
+    </message>
+    <message>
+        <source>Replace the current QSO&apos;s ADIF fields and QSL states with the selected log&apos;s values? Existing station profile and attachments remain. Configured services may receive the change.</source>
+        <translation>替换当前 QSO- 说吧 ADIF 字段和 QSL 状态中含有所选日志的值 ? 现有的站名配置和附件仍然保留。配置的服务可能会收到更改。</translation>
+    </message>
+    <message>
+        <source>The QSO will be checked again. This is an explicit choice, not an automatic merge.</source>
+        <translation>该 QSO 将再次检查。这是一个明确的选择,而不是自动合并。</translation>
+    </message>
+    <message>
+        <source>Delete QSO</source>
+        <translation>删除 QSO</translation>
+    </message>
+    <message>
+        <source>Apply changes</source>
+        <translation>应用更改</translation>
     </message>
 </context>
 <context>
@@ -2420,8 +4705,520 @@ Decodium 正在通联的呼号会自己出现在这里。</translation>
         <translation>程序里没有 %1 的规则：QSO 会进日志和 Cabrillo，但分数要在别处计算。</translation>
     </message>
     <message>
+        <source>The contest score changed. Reopen this list to refresh it.</source>
+        <translation>比赛分数改变,重新打开此列表以刷新它 。</translation>
+    </message>
+    <message>
+        <source>The QSO or session changed. Refresh the contest score.</source>
+        <translation>该 QSO 或会话更改。刷新比赛成绩。</translation>
+    </message>
+    <message>
+        <source>The QSO or log changed. Run the review again.</source>
+        <translation>该 QSO 或日志已更改。再次运行复读。</translation>
+    </message>
+    <message>
+        <source>callsign missing</source>
+        <translation>缺少调用符号</translation>
+    </message>
+    <message>
+        <source>band missing</source>
+        <translation>带缺失</translation>
+    </message>
+    <message>
+        <source>not on 10 metres</source>
+        <translation>不在10米高处</translation>
+    </message>
+    <message>
+        <source>mode missing</source>
+        <translation>模式缺失</translation>
+    </message>
+    <message>
+        <source>mode not eligible</source>
+        <translation>模式不合格</translation>
+    </message>
+    <message>
+        <source>received report missing</source>
+        <translation>缺少已收到报告</translation>
+    </message>
+    <message>
+        <source>received report needs review</source>
+        <translation>已收到的报告需要审查</translation>
+    </message>
+    <message>
+        <source>frequency invalid</source>
+        <translation>频率无效</translation>
+    </message>
+    <message>
+        <source>frequency missing</source>
+        <translation>频率缺失</translation>
+    </message>
+    <message>
+        <source>frequency outside 10 metres</source>
+        <translation>频率在10米以外</translation>
+    </message>
+    <message>
+        <source>CW frequency outside contest limit</source>
+        <translation>CW 竞技限制以外的频率</translation>
+    </message>
+    <message>
+        <source>cross-band contact</source>
+        <translation>跨波段联系人</translation>
+    </message>
+    <message>
+        <source>receive frequency invalid; review the contact</source>
+        <translation>接收频率无效; 审查联系人</translation>
+    </message>
+    <message>
+        <source>contact through a repeater or gateway</source>
+        <translation>通过中继器或网关联系</translation>
+    </message>
+    <message>
+        <source>internet-assisted path requires review; remote control alone may be permitted</source>
+        <translation>互联网辅助路径需要审查;仅允许远程控制</translation>
+    </message>
+    <message>
+        <source>unrecognised propagation requires review</source>
+        <translation>未识别的传播需要审查</translation>
+    </message>
+    <message>
+        <source>satellite contact requires rule review</source>
+        <translation>卫星联系需要规则审查</translation>
+    </message>
+    <message>
+        <source>station origin not reviewed</source>
+        <translation>未审查的站点来源</translation>
+    </message>
+    <message>
+        <source>received serial invalid</source>
+        <translation>收到序列无效</translation>
+    </message>
+    <message>
+        <source>DXCC not verified or conflicts with origin</source>
+        <translation>DXCC 未核实或与原产地冲突</translation>
+    </message>
+    <message>
+        <source>received exchange invalid</source>
+        <translation>收到交换无效</translation>
+    </message>
+    <message>
+        <source>contest period not reviewed</source>
+        <translation>评选期未审查</translation>
+    </message>
+    <message>
+        <source>QSO time unavailable</source>
+        <translation>QSO 无可用时间</translation>
+    </message>
+    <message>
+        <source>outside contest period</source>
+        <translation>比赛期外</translation>
+    </message>
+    <message>
+        <source>QSO crosses contest start; review timing</source>
+        <translation>QSO 横跨比赛开始; 审查时间</translation>
+    </message>
+    <message>
+        <source>recorded QSO end time is invalid</source>
+        <translation>记录 QSO 结束时间无效</translation>
+    </message>
+    <message>
+        <source>QSO end is at or beyond contest end; review timing</source>
+        <translation>QSO 结束在比赛结束或之后;审查时间</translation>
+    </message>
+    <message>
+        <source>contest-call identity not reviewed</source>
+        <translation>未审查的竞拍身份</translation>
+    </message>
+    <message>
+        <source>duplicate contacts have different multipliers; review both</source>
+        <translation>重复联系人有不同的乘数;审查两者</translation>
+    </message>
+    <message>
+        <source>excluded by operator from this preview</source>
+        <translation>被运算符从此预览中排除</translation>
+    </message>
+    <message>
+        <source>outside the selected mode category</source>
+        <translation>在选定模式类别之外</translation>
+    </message>
+    <message>
+        <source>needs review</source>
+        <translation>需要审查</translation>
+    </message>
+    <message>
+        <source>candidate: %1 points, %2</source>
+        <translation>候选人: %1 点, %2</translation>
+    </message>
+    <message>
+        <source>duplicate candidate</source>
+        <translation>重复候选人</translation>
+    </message>
+    <message>
+        <source>excluded: %1</source>
+        <translation>不包括: %1</translation>
+    </message>
+    <message>
+        <source>check: %1</source>
+        <translation>检查 : %1</translation>
+    </message>
+    <message>
+        <source>The log or session changed. Run the review again.</source>
+        <translation>日志或会话已更改。 再次运行复读 。</translation>
+    </message>
+    <message>
+        <source>Declared operating time</source>
+        <translation>宣布的运营时间</translation>
+    </message>
+    <message>
+        <source>Enter every operating interval within the contest period, one UTC start/end pair per line. Silence between logged QSO does not establish an off period. Times and completeness are your declaration.</source>
+        <translation>输入比赛期间的每个操作间隔 1 UTC 开始/ 结束对每行。 已登录之间保持安静 QSO 时间和完整性是您的声明。</translation>
+    </message>
+    <message>
+        <source>I included all operating intervals for this period</source>
+        <translation>我包括了这段时间的所有手术间隔</translation>
+    </message>
+    <message>
+        <source>Check declared time</source>
+        <translation>检查已声明的时间</translation>
+    </message>
+    <message>
+        <source>Declared: %1 h · Counted including short breaks: %2 h · Over 36 h: %3 · Breaks under 30 min: %4 · QSO outside declared intervals: %5 · Uncertain QSO: %6 · Duration needs review: %7. Verify the declaration and rules.</source>
+        <translation>宣布为: %1 h) 计算包括短间休息: %2 (h) 超过36小时: %3 30分钟以下的休息时间: %4 · 妇女 QSO 声明间隔外 : %5 • 不确定 QSO显示 : %6 · 持续时间审查: %7核查申报和规则。</translation>
+    </message>
+    <message>
+        <source>yes</source>
+        <translation>有</translation>
+    </message>
+    <message>
+        <source>no</source>
+        <translation>否</translation>
+    </message>
+    <message>
+        <source>No declaration checked yet.</source>
+        <translation>尚未检查声明 。</translation>
+    </message>
+    <message>
+        <source>Begins before contest; ends after start</source>
+        <translation>比赛前开始; 比赛后结束</translation>
+    </message>
+    <message>
+        <source>Ends outside operation</source>
+        <translation>外部操作结束</translation>
+    </message>
+    <message>
+        <source>Starts outside operation</source>
+        <translation>启动外部操作</translation>
+    </message>
+    <message>
+        <source>Invalid end time</source>
+        <translation>无效的结束时间</translation>
+    </message>
+    <message>
+        <source>Start and end are identical</source>
+        <translation>开始和结束都是一样的</translation>
+    </message>
+    <message>
+        <source>Uncertain session assignment</source>
+        <translation>不确定的会话分配</translation>
+    </message>
+    <message>
+        <source>Start time unavailable</source>
+        <translation>启动时间不可用</translation>
+    </message>
+    <message>
+        <source>End time unavailable</source>
+        <translation>结束时间不可用</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>关闭</translation>
+    </message>
+    <message>
+        <source>Review QSO: %1</source>
+        <translation>审查 QSO显示 : %1</translation>
+    </message>
+    <message>
+        <source>Recorded: %1 · %2 · %3 MHz · report %4 · exchange %5 · DXCC %6</source>
+        <translation>录音: %1 · 妇女 %2 · 妇女 %3 MHz 报告 %4 · 交流 %5 · 妇女 DXCC %6</translation>
+    </message>
+    <message>
+        <source>Propagation: %1 · satellite: %2 · receive band: %3 · receive frequency: %4 MHz</source>
+        <translation>宣传 : %1 · 卫星: %2 · 接收带: %3 · 频率: %4 兆赫( MHz)</translation>
+    </message>
+    <message>
+        <source>Review the station&apos;s actual operating location and its contest-call identity. These are your assertions, not automatic verification. Edit the QSO separately if recorded data is wrong.</source>
+        <translation>检查空间站的实际运行地点及其竞拍身份。这些是您的断言,而不是自动验证。请编辑 QSO 如果记录的数据有误,则单独进行。</translation>
+    </message>
+    <message>
+        <source>Select station origin…</source>
+        <translation>选择站点来源...</translation>
+    </message>
+    <message>
+        <source>United States (including Alaska and Hawaii)</source>
+        <translation>美国(包括阿拉斯加和夏威夷)</translation>
+    </message>
+    <message>
+        <source>Canada</source>
+        <translation>加拿大</translation>
+    </message>
+    <message>
+        <source>Mexico</source>
+        <translation>乌干达</translation>
+    </message>
+    <message>
+        <source>Other DX entity</source>
+        <translation>其他DX实体</translation>
+    </message>
+    <message>
+        <source>Maritime mobile</source>
+        <translation>海上移动</translation>
+    </message>
+    <message>
+        <source>Reviewed contest-call identity without portable suffix</source>
+        <translation>已审查的无便携式后缀的竞拍身份</translation>
+    </message>
+    <message>
+        <source>I reviewed the station origin and contest-call identity</source>
+        <translation>我检视了车站的起源和竞技身份</translation>
+    </message>
+    <message>
+        <source>I verified this DXCC entity is eligible</source>
+        <translation>我查过了 DXCC 实体有资格</translation>
+    </message>
+    <message>
+        <source>Exclude this QSO from this preview only</source>
+        <translation>不包括这个 QSO 仅从此预览</translation>
+    </message>
+    <message>
+        <source>Remove review</source>
+        <translation>删除复议</translation>
+    </message>
+    <message>
+        <source>Exclude</source>
+        <translation>不包括</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>Use review</source>
+        <translation>使用审查</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter · period review</source>
+        <translation>ARRL 10米 周期审查</translation>
+    </message>
+    <message>
+        <source>Enter the official edition start in UTC. Reviews up to 1,000 tracked session QSO; uncertain assignments require separate review. Period counts are a snapshot; the provisional score is not official or an eligibility check.</source>
+        <translation>输入正式版本开始于 UTC最多1 000次跟踪审评 QSO; 不确定的任务需要单独审查。 周期计数为快照; 临时分数不是正式的,也不是资格检查。</translation>
+    </message>
+    <message>
+        <source>Year</source>
+        <translation>年</translation>
+    </message>
+    <message>
+        <source>Suggest start</source>
+        <translation>建议开始</translation>
+    </message>
+    <message>
+        <source>Enter a year between 1900 and 9998.</source>
+        <translation>进入1900年至9998年间的一年时间.</translation>
+    </message>
+    <message>
+        <source>Suggestion follows the recurring ARRL 10-Meter rule v1.3b. Verify the official calendar for the edition; you can edit the start.</source>
+        <translation>重复性建议 ARRL 10Meter rule v1.3b. 校验版本的官方日历; 您可以编辑开始 。</translation>
+    </message>
+    <message>
+        <source>The start changed. Run the review again.</source>
+        <translation>开始改变了,再检查一遍</translation>
+    </message>
+    <message>
+        <source>Review</source>
+        <translation>审查</translation>
+    </message>
+    <message>
+        <source>Inside: %1 · Outside: %2 · Check time: %3 · Uncertain assignment: %4</source>
+        <translation>内部 : %1 · 外部: %2 检查时间: %3 · 不确定的任务: %4</translation>
+    </message>
+    <message>
+        <source>No review run yet.</source>
+        <translation>尚未进行复审。</translation>
+    </message>
+    <message>
+        <source>time unavailable</source>
+        <translation>无可用时间</translation>
+    </message>
+    <message>
+        <source>inside</source>
+        <translation>内部</translation>
+    </message>
+    <message>
+        <source>outside</source>
+        <translation>外部</translation>
+    </message>
+    <message>
+        <source>crosses contest start</source>
+        <translation>横跨比赛开始</translation>
+    </message>
+    <message>
+        <source>uncertain assignment</source>
+        <translation>不确定的转让</translation>
+    </message>
+    <message>
+        <source>check time</source>
+        <translation>检查时间</translation>
+    </message>
+    <message>
+        <source>excluded by you</source>
+        <translation>被你排除在外</translation>
+    </message>
+    <message>
+        <source>reviewed</source>
+        <translation>已审查</translation>
+    </message>
+    <message>
+        <source>Provisional %1 score: %2 points × %3 multipliers = %4 · usable %5 · review %6 · excluded %7 · duplicates %8. Not an official score.</source>
+        <translation>临时 %1 分数 : %2 点× %3 乘数= %4 ● 可使用 %5 · 审查 %6 · 排除在外 %7 * 复制品 %8没有正式得分</translation>
+    </message>
+    <message>
+        <source>Reviews are temporary. Only explicitly reviewed QSO can contribute; category, operating time and official eligibility are not checked.</source>
+        <translation>审查是临时性的,只有经过明确审查 QSO 可贡献; 类别、操作时间和正式资格不检查。</translation>
+    </message>
+    <message>
+        <source>Declared-time review: %1 conflicts, %2 uncertain QSO, %3 durations to review, %4 short breaks; over 36 h: %5. It does not change the candidate score; category and eligibility remain unchecked.</source>
+        <translation>申报时间审查: %1 冲突, %2 不确定 QSO, , (中文). %3 审评期限, %4 短间歇;36小时以上: %5. 它不会改变候选人的分数;类别和资格仍然不受限制。</translation>
+    </message>
+    <message>
+        <source>Declared operating time not reviewed. Category and eligibility remain unchecked.</source>
+        <translation>申报的运营时间未审查,类别和资格仍未受到限制。</translation>
+    </message>
+    <message>
+        <source>Mixed</source>
+        <translation>混合</translation>
+    </message>
+    <message>
+        <source>CW only</source>
+        <translation>CW 仅限</translation>
+    </message>
+    <message>
+        <source>Phone only</source>
+        <translation>仅限电话</translation>
+    </message>
+    <message>
+        <source>Calculate provisional score</source>
+        <translation>计算暂定分数</translation>
+    </message>
+    <message>
+        <source>Operating time…</source>
+        <translation>操作时间...</translation>
+    </message>
+    <message>
+        <source>Repeated QSO with conflicting details</source>
+        <translation>重复 QSO 与相互矛盾的细节</translation>
+    </message>
+    <message>
+        <source>Showing %1 of %2 conflicts. Open either QSO to review its exchange.</source>
+        <translation>显示 %1 页:1 %2 冲突。打开其中之一 QSO 以审查交换。</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>上一个</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>下一个</translation>
+    </message>
+    <message>
+        <source>QSO outside contest rules</source>
+        <translation>QSO 比赛规则外</translation>
+    </message>
+    <message>
+        <source>Showing %1 of %2 QSO. Review the mode, band and date/time in each QSO.</source>
+        <translation>显示 %1 页:1 %2 QSO审查每个模式、波段和日期/时间 QSO. .  ⁇ .</translation>
+    </message>
+    <message>
+        <source>invalid date/time</source>
+        <translation>无效的日期/时间</translation>
+    </message>
+    <message>
+        <source>Open QSO</source>
+        <translation>打开 QSO</translation>
+    </message>
+    <message>
+        <source>QSO needing exchange review</source>
+        <translation>QSO 需要交流审查</translation>
+    </message>
+    <message>
+        <source>Showing %1 of %2 QSO. Review the received exchange in each QSO.</source>
+        <translation>显示 %1 页:1 %2 QSO。审查收到的每笔交换 QSO. .  ⁇ .</translation>
+    </message>
+    <message>
+        <source>QSO needing geography review</source>
+        <translation>QSO 需要地理审查</translation>
+    </message>
+    <message>
+        <source>Showing %1 of %2 QSO. Review the saved data and lookup; neither is automatically assumed correct.</source>
+        <translation>显示 %1 页:1 %2 QSO。审查保存的数据和查找;两者都不自动假定正确。</translation>
+    </message>
+    <message>
+        <source>saved continent: %1; lookup: %2</source>
+        <translation>保存的大陆 : %1; 查询 : %2</translation>
+    </message>
+    <message>
+        <source>country, continent or zone needs review</source>
+        <translation>国家、大陆或地区需要审查</translation>
+    </message>
+    <message>
+        <source>Use saved…</source>
+        <translation>使用已保存的...</translation>
+    </message>
+    <message>
+        <source>Confirm saved continent</source>
+        <translation>确认已保存的大陆</translation>
+    </message>
+    <message>
+        <source>Use the saved continent %1 for %2 in this contest, despite lookup suggesting %3? Confirm only after checking the contact. This affects the provisional score.</source>
+        <translation>使用已保存的大陆 %1 (单位:千美元) %2 这场比赛尽管有人建议 %3检查联系人后才确认。这影响了暂定分数 。</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter scoring is provisional. The Cabrillo header offers a provisional export for operator review.</source>
+        <translation>ARRL 10Meter评分为临时评分,Cabrillo头条提供临时出口供运营商审查.</translation>
+    </message>
+    <message>
+        <source>The rules of %1 are not in the program: QSO remain in the log, but scoring and Cabrillo export require a verified rule sheet.</source>
+        <translation>规则 %1 未在程序内 : QSO 保留在日志中,但评分和卡布里略出口需要经过核实的规则表。</translation>
+    </message>
+    <message>
         <source>No contest session open.</source>
         <translation>没有打开的竞赛会话。</translation>
+    </message>
+    <message>
+        <source>Review contest period…</source>
+        <translation>评选期...</translation>
+    </message>
+    <message>
+        <source>%1 QSO excluded from the score need mode, band or date/time review: %2</source>
+        <translation>%1 QSO 从评分需求模式、频段或日期/时间审查中排除: %2</translation>
+    </message>
+    <message>
+        <source>Review QSO…</source>
+        <translation>审查 QSO. . . . . . . .</translation>
+    </message>
+    <message>
+        <source>%1 QSO have a missing or invalid received exchange; review them in the log: %2</source>
+        <translation>%1 QSO 缺少或无效的交换; 在日志中查看 : %2</translation>
+    </message>
+    <message>
+        <source>%1 QSO need country, continent or zone review; their points are not included.</source>
+        <translation>%1 QSO 需要国家、大陆或区域审查;其要点不包括在内。</translation>
+    </message>
+    <message>
+        <source>%1 repeated QSO have conflicting details; review them in the log: %2</source>
+        <translation>%1 重复 QSO 详细情况相互矛盾; 在日志中审查: %2</translation>
+    </message>
+    <message>
+        <source>Review conflicting QSO…</source>
+        <translation>审查冲突 QSO. . . . . . . .</translation>
     </message>
     <message>
         <source>Points</source>
@@ -2485,6 +5282,46 @@ Decodium 正在通联的呼号会自己出现在这里。</translation>
     <message>
         <source>Contest</source>
         <translation>竞赛</translation>
+    </message>
+    <message>
+        <source>Station location (DX or state/province)</source>
+        <translation>车站位置(DX或状态/省)</translation>
+    </message>
+    <message>
+        <source>Sent zone and location</source>
+        <translation>发送区和地点</translation>
+    </message>
+    <message>
+        <source>%1 QSO need band, mode or time review. The log can be exported, but its incomplete score will not be added automatically.</source>
+        <translation>%1 QSO 需要带、 模式或时间审查。 日志可以导出, 但其不完整的分数不会自动添加 。</translation>
+    </message>
+    <message>
+        <source>%1 QSO have a missing or invalid received exchange. Review the log; the score will not be added automatically.</source>
+        <translation>%1 QSO 有缺失或无效的已收交换。审查日志;分数不会自动添加。</translation>
+    </message>
+    <message>
+        <source>%1 repeated QSO have conflicting provinces. Check the log; the score will not be added automatically.</source>
+        <translation>%1 重复 QSO 有相冲突的边框。检查日志;分数不会自动添加。</translation>
+    </message>
+    <message>
+        <source>Provisional score: verify each station&apos;s operating location and licence, the contest period and all other eligibility rules before submitting.</source>
+        <translation>暂定分数:在提交前核实每个站的运营地点和执照,比赛期和所有其他资格规则.</translation>
+    </message>
+    <message>
+        <source>%1 QSO need geography review. The log can be exported, but its incomplete score will not be added automatically.</source>
+        <translation>%1 QSO 需要地理审查。该日志可以导出,但其不完整的分数不会自动添加。</translation>
+    </message>
+    <message>
+        <source>Quick export is unavailable. Use the Cabrillo header in the contest window for a provisional log requiring review.</source>
+        <translation>无法快速导出。 使用比赛窗口中的 Cabrillo 头条进行临时日志审查 。</translation>
+    </message>
+    <message>
+        <source>Cabrillo export is unavailable because this contest has no verified rule sheet.</source>
+        <translation>Cabrillo 输出无法使用, 因为本次比赛没有经过验证的规则表 。</translation>
+    </message>
+    <message>
+        <source>The contest score is unavailable and will not be added automatically.</source>
+        <translation>比赛分数不可用,不会自动添加.</translation>
     </message>
     <message>
         <source>QSO</source>
@@ -2634,6 +5471,42 @@ Decodium 正在通联的呼号会自己出现在这里。</translation>
         <translation>号 收</translation>
     </message>
     <message>
+        <source>Cannot start report review.</source>
+        <translation>无法开始报告审查 。</translation>
+    </message>
+    <message>
+        <source>Selection changed; load goals again. A save may have completed for the previous selection.</source>
+        <translation>选择已更改; 重装目标。 保存可能已经完成了上一个选择 。</translation>
+    </message>
+    <message>
+        <source>Saved goals removed from this log.</source>
+        <translation>从此日志中删除了已保存的目标 。</translation>
+    </message>
+    <message>
+        <source>Goals saved in this log.</source>
+        <translation>目标保存在本日志中。</translation>
+    </message>
+    <message>
+        <source>Goals loaded; edit and save explicitly.</source>
+        <translation>目标已装入; 已编辑并明确保存 。</translation>
+    </message>
+    <message>
+        <source>The selection changed; compare again.</source>
+        <translation>选择更改; 重新比较 。</translation>
+    </message>
+    <message>
+        <source>Band-scoped serial macros are unavailable while radio 2 has focus; select radio 1.</source>
+        <translation>在无线电2有焦点时,没有带宽的串行宏;选择无线电1.</translation>
+    </message>
+    <message>
+        <source>The selected serial grant changed; review it before transmitting.</source>
+        <translation>选定的系列赠款有所改变;在发放前审查。</translation>
+    </message>
+    <message>
+        <source>Log changed; load goals again before saving.</source>
+        <translation>日志已更改; 在保存前再次加载目标 。</translation>
+    </message>
+    <message>
         <source>%1 · log</source>
         <translation>%1 · 日志</translation>
     </message>
@@ -2646,8 +5519,28 @@ Decodium 正在通联的呼号会自己出现在这里。</translation>
         <translation>%1 · 国家</translation>
     </message>
     <message>
+        <source>Unavailable</source>
+        <translation>无法获取</translation>
+    </message>
+    <message>
         <source>Log</source>
         <translation>日志</translation>
+    </message>
+    <message>
+        <source>Use experimental serial %1 · band %2 · event %3 · authority %4</source>
+        <translation>使用实验序列 %1 · 频段 %2 · 活动 %3 权力 %4</translation>
+    </message>
+    <message>
+        <source>Use experimental serial %1 · scope %2 · authority %3</source>
+        <translation>使用实验序列 %1 范围 %2 权力 %3</translation>
+    </message>
+    <message>
+        <source>Use experimental serial: no grant available</source>
+        <translation>使用实验序列:没有可用的赠款</translation>
+    </message>
+    <message>
+        <source>UDP IDs are unauthenticated; multiple authorities can issue the same number. Verify before transmitting.</source>
+        <translation>UDP ID是不认证的; 多个当局可以发出相同的号码。 在发送前进行校验 。</translation>
     </message>
     <message>
         <source>CW macros</source>
@@ -2702,6 +5595,10 @@ Decodium 正在通联的呼号会自己出现在这里。</translation>
         <translation>本次会话最后几个 QSO</translation>
     </message>
     <message>
+        <source>Audio…</source>
+        <translation>音频...</translation>
+    </message>
+    <message>
         <source>No QSO in this session yet.</source>
         <translation>这次会话里还没有 QSO。</translation>
     </message>
@@ -2714,8 +5611,498 @@ Decodium 正在通联的呼号会自己出现在这里。</translation>
         <translation>会话的 ADIF…</translation>
     </message>
     <message>
+        <source>Review CQ WW report…</source>
+        <translation>审查 CQ WW报告...</translation>
+    </message>
+    <message>
+        <source>Compare periods…</source>
+        <translation>比较时期...</translation>
+    </message>
+    <message>
+        <source>Report history…</source>
+        <translation>报告历史...</translation>
+    </message>
+    <message>
+        <source>Audio recording…</source>
+        <translation>录音...</translation>
+    </message>
+    <message>
+        <source>Session audio…</source>
+        <translation>会话音频...</translation>
+    </message>
+    <message>
         <source>Enter logs · Esc clears · space moves to the report</source>
         <translation>Enter 记录 · Esc 清空 · 空格跳到信号报告</translation>
+    </message>
+    <message>
+        <source>Export original report</source>
+        <translation>导出原始报表</translation>
+    </message>
+    <message>
+        <source>Text reports (*.rpt *.txt)</source>
+        <translation>文本报告(*.rpt *.txt)</translation>
+    </message>
+    <message>
+        <source>Choose a CQ WW log checking report</source>
+        <translation>选择一个 CQ WW 日志检查报告</translation>
+    </message>
+    <message>
+        <source>Cannot export: reload history and choose a destination other than the log database.</source>
+        <translation>无法导出: 重新装入历史并选择日志数据库以外的目的地 。</translation>
+    </message>
+    <message>
+        <source>Archived CQ WW reports</source>
+        <translation>已存档 CQ 妇女世界首脑会议报告</translation>
+    </message>
+    <message>
+        <source>Cannot load report history.</source>
+        <translation>无法装入报告历史 。</translation>
+    </message>
+    <message>
+        <source>The log or report changed; reload the history.</source>
+        <translation>日志或报告已更改; 重新装入历史 。</translation>
+    </message>
+    <message>
+        <source>Original report copies in the current log. Opening a copy does not change QSO.</source>
+        <translation>原始报告副本载于当前日志。打开副本不会改变 QSO. .  ⁇ .</translation>
+    </message>
+    <message>
+        <source>Loading…</source>
+        <translation>正在装入...</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>导出</translation>
+    </message>
+    <message>
+        <source>Review</source>
+        <translation>审查</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>上一个</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>下一个</translation>
+    </message>
+    <message>
+        <source>The log changed or the reviewed copy is unavailable; review the report again.</source>
+        <translation>日志已更改,或无法收到审查过的复制件;再次审查该报告。</translation>
+    </message>
+    <message>
+        <source>CQ WW report review</source>
+        <translation>CQ 妇女世界首脑会议报告审查</translation>
+    </message>
+    <message>
+        <source>Read-only review. Only three own-log error sections are interpreted; line previews are limited to 1024 characters. The original file and QSO are unchanged.</source>
+        <translation>只读重读。 仅解释三个自有日志错误部分; 行预览仅限于 1024 个字符。 原始文件和 QSO 不变。</translation>
+    </message>
+    <message>
+        <source>Reading report…</source>
+        <translation>正在读取报告...</translation>
+    </message>
+    <message>
+        <source>%1 · %2 · NIL %3 · calls %4 · exchanges %5 · unrecognised %6</source>
+        <translation>%1 · 妇女 %2 · NIL(荷兰) %3 电话 %4 · 交流 %5 · 未得到承认 %6</translation>
+    </message>
+    <message>
+        <source>Showing up to 500 findings and 200 unrecognised lines; review the original file for the complete text.</source>
+        <translation>显示最多500条发现和200条未识别行;审查原始文件以获取完整文本.</translation>
+    </message>
+    <message>
+        <source>Line %1 · %2 · %3</source>
+        <translation>线条 %1 · 妇女 %2 · 妇女 %3</translation>
+    </message>
+    <message>
+        <source>Find QSO</source>
+        <translation>查找 QSO</translation>
+    </message>
+    <message>
+        <source>Save reviewed copy to log</source>
+        <translation>保存已审查的副本到日志</translation>
+    </message>
+    <message>
+        <source>Compare contest periods</source>
+        <translation>比较比赛期间</translation>
+    </message>
+    <message>
+        <source>Enter the contest ID and both dates for each period.</source>
+        <translation>输入每个期间的参赛ID和两个日期.</translation>
+    </message>
+    <message>
+        <source>Cannot save or load these goals; reload them for the current log.</source>
+        <translation>无法保存或装入这些目标; 为当前日志重新装入它们 。</translation>
+    </message>
+    <message>
+        <source>Day %1 · A %2 · B %3</source>
+        <translation>日数 %1 A级 %2 B. 妇女 %3</translation>
+    </message>
+    <message>
+        <source>Counts QSO with the recorded contest ID in each inclusive UTC date range. Days align by position in the selected ranges; only days with activity are listed. Counts do not measure operating time. Missing operator or own radio stays unknown. Overlapping dates count in both periods. QSO goals are optional; load and save them explicitly in this log. These are logged activity counts, not scores, credit or eligibility.</source>
+        <translation>计数 QSO 包含每个参赛者中记录的参赛身份 UTC 日期范围。 日期按选定区域的位置排列; 仅列出活动天数。 计数不计量运行时间。 缺少操作员或自有无线电仍然未知。 重叠日期在两个期间都计算 。 QSO 目标是可选的; 装入并明确保存在本日志中。这些是记录的活动计数,而不是分数、信用或资格。</translation>
+    </message>
+    <message>
+        <source>Contest ID</source>
+        <translation>竞技ID</translation>
+    </message>
+    <message>
+        <source>Recorded CONTEST_ID</source>
+        <translation>已录制 CONTEST_ID</translation>
+    </message>
+    <message>
+        <source>Period A from</source>
+        <translation>A期间从</translation>
+    </message>
+    <message>
+        <source>Period B from</source>
+        <translation>B期间</translation>
+    </message>
+    <message>
+        <source>QSO goals (0 = unset)</source>
+        <translation>QSO 目标 (0 = 未设定)</translation>
+    </message>
+    <message>
+        <source>A</source>
+        <translation>A</translation>
+    </message>
+    <message>
+        <source>Period A QSO goal</source>
+        <translation>A期间 QSO 目标</translation>
+    </message>
+    <message>
+        <source>B</source>
+        <translation>乙级</translation>
+    </message>
+    <message>
+        <source>Period B QSO goal</source>
+        <translation>B期间 QSO 目标</translation>
+    </message>
+    <message>
+        <source>Load goals</source>
+        <translation>装入目标</translation>
+    </message>
+    <message>
+        <source>Save goals</source>
+        <translation>保存目标</translation>
+    </message>
+    <message>
+        <source>Remove saved A and B</source>
+        <translation>删除已保存的 A 和 B</translation>
+    </message>
+    <message>
+        <source>Compare</source>
+        <translation>比较</translation>
+    </message>
+    <message>
+        <source>Enter both dates for each period.</source>
+        <translation>输入每个周期的这两个日期。</translation>
+    </message>
+    <message>
+        <source>Cannot compare this log now.</source>
+        <translation>现在无法比较此日志 。</translation>
+    </message>
+    <message>
+        <source>Compare CQ WW reports</source>
+        <translation>比较 CQ 妇女世界首脑会议报告</translation>
+    </message>
+    <message>
+        <source>Comparing…</source>
+        <translation>比较...</translation>
+    </message>
+    <message>
+        <source>A: %1 QSO · B: %2 QSO</source>
+        <translation>答复: %1 QSO · B: %2 QSO</translation>
+    </message>
+    <message>
+        <source>Goal A: %1 / %2 · %3% · %4 remaining</source>
+        <translation>目标A: %1 编号 / %2 · 妇女 %3妇女 妇女 妇女 %4 剩余</translation>
+    </message>
+    <message>
+        <source>Goal B: %1 / %2 · %3% · %4 remaining</source>
+        <translation>目标B: %1 编号 / %2 · 妇女 %3妇女 妇女 妇女 %4 剩余</translation>
+    </message>
+    <message>
+        <source>%1 records have an invalid UTC timestamp and were excluded.</source>
+        <translation>%1 记录无效 UTC 时间戳和排除。</translation>
+    </message>
+    <message>
+        <source>Own radio</source>
+        <translation>自有无线电</translation>
+    </message>
+    <message>
+        <source>Operator</source>
+        <translation>操作员</translation>
+    </message>
+    <message>
+        <source>UTC hour</source>
+        <translation>UTC 小时</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>不详</translation>
+    </message>
+    <message>
+        <source>A %1 · B %2 · Δ —</source>
+        <translation>A 个 %1 B. 妇女 %2 · ————</translation>
+    </message>
+    <message>
+        <source>A %1 · B %2 · Δ %3</source>
+        <translation>A 个 %1 B. 妇女 %2 · %3</translation>
+    </message>
+    <message>
+        <source>Choose CQ WW report for period A</source>
+        <translation>选择 CQ A期间妇女世界首脑会议报告</translation>
+    </message>
+    <message>
+        <source>Choose CQ WW report for period B</source>
+        <translation>选择 CQ B期间妇女世界首脑会议报告</translation>
+    </message>
+    <message>
+        <source>Compare CQ WW report findings</source>
+        <translation>比较 CQ 妇女网报告的结论</translation>
+    </message>
+    <message>
+        <source>Uses the contest ID and UTC periods in the comparison window. Only NIL, incorrect call and incorrect exchange sections are counted. Unrecognised lines and unsupported sections are not evidence of no errors. Findings are not matched to QSO, scores or eligibility; verify station and edition.</source>
+        <translation>使用比赛的ID和 UTC 。只计算NIL、不正确的呼叫和不正确的交换区段。未识别的行和未支持的区段不是没有错误的证据。结果不匹配到 QSO、分数或资格; 校验站和版本。</translation>
+    </message>
+    <message>
+        <source>Select report A</source>
+        <translation>选择报告 A</translation>
+    </message>
+    <message>
+        <source>Select report B</source>
+        <translation>选择报告 B</translation>
+    </message>
+    <message>
+        <source>Compare findings</source>
+        <translation>比较结果</translation>
+    </message>
+    <message>
+        <source>Select two local report files.</source>
+        <translation>选择两个本地报告文件 。</translation>
+    </message>
+    <message>
+        <source>A: %1 · %2 · %3
+NIL %4 · incorrect call %5 · incorrect exchange %6
+Unrecognised lines %7 · findings outside period %8</source>
+        <translation>答复: %1 · 妇女 %2 · 妇女 %3
+尼尔 %4 电话不正确 %5 · 交换不正确 %6
+无法识别行 %7 · 期外调查结果 %8</translation>
+    </message>
+    <message>
+        <source>B: %1 · %2 · %3
+NIL %4 · incorrect call %5 · incorrect exchange %6
+Unrecognised lines %7 · findings outside period %8</source>
+        <translation>乙:  ⁇ . %1 · 妇女 %2 · 妇女 %3
+尼尔 %4 电话不正确 %5 · 交换不正确 %6
+无法识别行 %7 · 期外调查结果 %8</translation>
+    </message>
+    <message>
+        <source>Contest session audio</source>
+        <translation>竞技会话音频</translation>
+    </message>
+    <message>
+        <source>%1 interrupted recordings%2</source>
+        <translation>%1 中断的录音%2</translation>
+    </message>
+    <message>
+        <source> · scan limited</source>
+        <translation> * 扫描有限</translation>
+    </message>
+    <message>
+        <source>%1 possible recordings · %2 files checked%3</source>
+        <translation>%1 · 可能的录音 %2 已检查文件%3</translation>
+    </message>
+    <message>
+        <source> · search limited</source>
+        <translation> 搜索有限</translation>
+    </message>
+    <message>
+        <source>Optional local audio recording. The folder limit counts contest WAV and partial files and never deletes them. Select the receiving input and a folder; this does not control the radio or PTT. Recording continues if this window is closed.</source>
+        <translation>可选本地音频录制。 文件夹限制数为参加 WAV 和部分文件, 并且永远不会删除它们。 选择接收输入和文件夹; 这并不控制收音机或 PTT。如果关闭此窗口,则继续录制。</translation>
+    </message>
+    <message>
+        <source>Input</source>
+        <translation>投入</translation>
+    </message>
+    <message>
+        <source>The saved audio input is unavailable. Choose an input before recording.</source>
+        <translation>保存的音频输入无法使用。 在录制前选择一个输入 。</translation>
+    </message>
+    <message>
+        <source>Choose folder…</source>
+        <translation>选择文件夹...</translation>
+    </message>
+    <message>
+        <source>No folder selected</source>
+        <translation>未选择文件夹</translation>
+    </message>
+    <message>
+        <source>Total contest audio folder limit (MiB)</source>
+        <translation>总的参赛音频文件夹限制 (MiB)</translation>
+    </message>
+    <message>
+        <source>Start recording</source>
+        <translation>开始录音</translation>
+    </message>
+    <message>
+        <source> · %1 bytes</source>
+        <translation> · 妇女 %1 字节</translation>
+    </message>
+    <message>
+        <source>Interrupted recordings…</source>
+        <translation>录音中断...</translation>
+    </message>
+    <message>
+        <source>Choose partial…</source>
+        <translation>选择部分...</translation>
+    </message>
+    <message>
+        <source>Review QSO %1 at %2. Choose the recording covering its UTC time; playback starts up to 10 seconds earlier. Timing is approximate and does not prove an association.</source>
+        <translation>审查 QSO %1 时间 %2。选择覆盖其 UTC 时间; 重播时间在10秒前开始。时间是大致的,不能证明关联。</translation>
+    </message>
+    <message>
+        <source>Find recordings in folder</source>
+        <translation>在文件夹中查找录音</translation>
+    </message>
+    <message>
+        <source>Searching…</source>
+        <translation>搜索中…</translation>
+    </message>
+    <message>
+        <source>Choose a folder and a valid UTC QSO time.</source>
+        <translation>选择一个文件夹和一个有效的文件夹 UTC QSO 时间。</translation>
+    </message>
+    <message>
+        <source>Start %1 · duration %2 s · QSO offset %3 s</source>
+        <translation>开始 %1 · 期限 %2 · 妇女 QSO 页:1 %3 s (韩语).</translation>
+    </message>
+    <message>
+        <source>Select</source>
+        <translation>选择</translation>
+    </message>
+    <message>
+        <source>Choose recording…</source>
+        <translation>选择录音...</translation>
+    </message>
+    <message>
+        <source>No recording selected</source>
+        <translation>未选择录制</translation>
+    </message>
+    <message>
+        <source>Playback output</source>
+        <translation>回放输出</translation>
+    </message>
+    <message>
+        <source>Play for QSO</source>
+        <translation>播放时间 QSO</translation>
+    </message>
+    <message>
+        <source>Stop playback</source>
+        <translation>停止播放</translation>
+    </message>
+    <message>
+        <source>The saved audio output is unavailable. Choose an output before playback.</source>
+        <translation>保存的音频输出无法使用。 在重播前选择输出 。</translation>
+    </message>
+    <message>
+        <source>−10 s</source>
+        <translation>- 10s (单位:千美元)</translation>
+    </message>
+    <message>
+        <source>+10 s</source>
+        <translation>+10 秒( +10 s)</translation>
+    </message>
+    <message>
+        <source>Approx. %1 s / %2 s</source>
+        <translation>约曰. %1 s/ 翻译: %2 s (韩语).</translation>
+    </message>
+    <message>
+        <source>Interrupted contest recordings</source>
+        <translation>比赛录音中断</translation>
+    </message>
+    <message>
+        <source>Review partial files before recovery. A file being recorded by another instance cannot be recovered. No file is recovered automatically.</source>
+        <translation>恢复前审查部分文件。 无法恢复另一个实例记录的文件。 没有文件是自动恢复的 。</translation>
+    </message>
+    <message>
+        <source>Recover</source>
+        <translation>恢复</translation>
+    </message>
+    <message>
+        <source>Choose interrupted contest recording</source>
+        <translation>选择中断的比赛录音</translation>
+    </message>
+    <message>
+        <source>Partial contest audio (*.wav.part)</source>
+        <translation>部分竞演音频 (*.wav.part)</translation>
+    </message>
+    <message>
+        <source>Choose contest recording</source>
+        <translation>选择竞赛录制</translation>
+    </message>
+    <message>
+        <source>WAV audio (*.wav)</source>
+        <translation>WAV 音频 (*.wav)</translation>
+    </message>
+    <message>
+        <source>Choose audio recording folder</source>
+        <translation>选择录音文件夹</translation>
+    </message>
+    <message>
+        <source>Cannot search this log now.</source>
+        <translation>现在无法搜索此日志 。</translation>
+    </message>
+    <message>
+        <source>This QSO or log changed; search again before opening.</source>
+        <translation>这个 QSO 或日志已更改;打开前再次搜索。</translation>
+    </message>
+    <message>
+        <source>Possible local QSO</source>
+        <translation>可能为当地 QSO</translation>
+    </message>
+    <message>
+        <source>Suggestions share the reported or suggested corrected call, band and mode family within the selected UTC minute window. Ordered by time proximity, then call basis. Check time, station, frequency, exchange and context; current profile data may have changed. No QSO is changed.</source>
+        <translation>建议在选定的区域中共享报告或建议更正的呼号、频段和模式家族 UTC 分钟窗口。按时间距离排序,然后调用。检查时间、站点、频率、交换和上下文;当前剖面数据可能已经改变。 QSO 改为。</translation>
+    </message>
+    <message>
+        <source>Additional minutes before and after</source>
+        <translation>前后增加几分钟</translation>
+    </message>
+    <message>
+        <source>Search again</source>
+        <translation>再搜索一次 。</translation>
+    </message>
+    <message>
+        <source>Line %1 · %2 · ±%3 min · %4 shown%5</source>
+        <translation>线条 %1 · 妇女 %2 • ±%3 分钟 – %4 显示%5</translation>
+    </message>
+    <message>
+        <source> · more matches exist</source>
+        <translation> · 存在更多的匹配</translation>
+    </message>
+    <message>
+        <source>QSO #%1 · %2 · station %3 (%4)
+Frequency: QSO %5 kHz / report %6 kHz · received: QSO %7 / report %8 · contest %9</source>
+        <translation>QSO # # # # # # # 爱的爱的爱的爱的爱的爱的爱的爱的爱的爱的爱的爱的爱的爱的爱的爱的爱 #%1 · 妇女 %2 · 站点 %3 (单位:千美元)%4) (中文(简体) ).
+频率 : QSO %5 kHz/报告 %6 kHz 接收: QSO %7 报告 %8 · 竞争 %9</translation>
+    </message>
+    <message>
+        <source>Call: %1 (%2)</source>
+        <translation>电话 : %1 (单位:千美元)%2) (中文(简体) ).</translation>
+    </message>
+    <message>
+        <source>report correction</source>
+        <translation>报告更正</translation>
+    </message>
+    <message>
+        <source>as reported</source>
+        <translation>已报告</translation>
+    </message>
+    <message>
+        <source>Open QSO</source>
+        <translation>打开 QSO</translation>
     </message>
     <message>
         <source>ADIF of the session</source>
@@ -2738,6 +6125,26 @@ Decodium 正在通联的呼号会自己出现在这里。</translation>
         <translation>所有文件 (*)</translation>
     </message>
     <message>
+        <source>Repeated sent serials (band / serial / count): %1</source>
+        <translation>重复发送序列( 带 / 串 / 计数) : %1</translation>
+    </message>
+    <message>
+        <source>No repeated valid sent serials found on the same band. Check missing values, sequence and source log before submission.</source>
+        <translation>在同一频段上找不到重复的有效发送序列。 在提交前检查缺失的值、 序列和源日志 。</translation>
+    </message>
+    <message>
+        <source>%1 additional findings are not shown.</source>
+        <translation>%1 其他调查结果未显示。</translation>
+    </message>
+    <message>
+        <source>Sent serials decreasing over time (band / earlier maximum / later / call): %1</source>
+        <translation>发送序列随时间而减少(波段 / 较早最大 / 较晚 / 呼叫) : %1</translation>
+    </message>
+    <message>
+        <source>Review is advisory: check missing or invalid values, equal timestamps and the source log.</source>
+        <translation>审查是咨询:检查缺失或无效的值,等值的时间戳和源日志.</translation>
+    </message>
+    <message>
         <source>Cabrillo header</source>
         <translation>Cabrillo 文件头</translation>
     </message>
@@ -2754,6 +6161,10 @@ Decodium 正在通联的呼号会自己出现在这里。</translation>
         <translation>位置（分区、区域）</translation>
     </message>
     <message>
+        <source>Sent zone and location</source>
+        <translation>发送区和地点</translation>
+    </message>
+    <message>
         <source>Operators</source>
         <translation>操作员</translation>
     </message>
@@ -2764,6 +6175,14 @@ Decodium 正在通联的呼号会自己出现在这里。</translation>
     <message>
         <source>Category</source>
         <translation>类别</translation>
+    </message>
+    <message>
+        <source>Transmitters</source>
+        <translation>传送器</translation>
+    </message>
+    <message>
+        <source>Review sent serial numbers separately for each band before export. Automatic serial allocation does not manage unlimited-transmitter sequences.</source>
+        <translation>审查在导出前为每个波段分别发送序列号。 自动序列分配不会管理无限传输序列 。</translation>
     </message>
     <message>
         <source>Power</source>
@@ -2782,12 +6201,52 @@ Decodium 正在通联的呼号会自己出现在这里。</translation>
         <translation>感言</translation>
     </message>
     <message>
+        <source>Provisional ARRL 10-Meter export: review all QSO, category, dates and exchanges before submission. No score is claimed. SSB is the phone category and may include FM contacts.</source>
+        <translation>临时 ARRL 10Meter 导出: 全部审查 QSO、类别、日期和交换,提交前不要求得分。SSB是电话类别,可能包括调频联系人。</translation>
+    </message>
+    <message>
+        <source>Year</source>
+        <translation>年</translation>
+    </message>
+    <message>
+        <source>Suggest start</source>
+        <translation>建议开始</translation>
+    </message>
+    <message>
+        <source>Enter a year between 1900 and 9998.</source>
+        <translation>进入1900年至9998年间的一年时间.</translation>
+    </message>
+    <message>
+        <source>Verified contest start UTC, e.g. 2026-12-12T00:00:00Z</source>
+        <translation>已验证的比赛开始 UTC,例如,2026-12-12T00:00Z</translation>
+    </message>
+    <message>
+        <source>I will review the provisional log before submission</source>
+        <translation>在提交之前,我将审查临时日志。</translation>
+    </message>
+    <message>
         <source>The exchange sent is the serial number of the session; the received one is what was typed in “Nr r”. Frequencies go out in kHz, VHF and up as the band number.</source>
         <translation>发出的交换码就是本次会话的流水号；收到的是填在「号 收」里的那个。频率以 kHz 写出，VHF 以上写波段号。</translation>
     </message>
     <message>
         <source>Close</source>
         <translation>关闭</translation>
+    </message>
+    <message>
+        <source>Open QSO to review</source>
+        <translation>打开 QSO 将审查</translation>
+    </message>
+    <message>
+        <source>Reviewing sent serials…</source>
+        <translation>正在审查发送的系列...</translation>
+    </message>
+    <message>
+        <source>Review sent serials</source>
+        <translation>审查发送的序列</translation>
+    </message>
+    <message>
+        <source>Cannot start serial review; reopen the log and retry.</source>
+        <translation>无法启动序列审查; 重新打开日志并重试 。</translation>
     </message>
     <message>
         <source>Write the file…</source>
@@ -2855,6 +6314,10 @@ Decodium 正在通联的呼号会自己出现在这里。</translation>
     <message>
         <source>REST token: email is not required. The log callsign comes from the active station profile: %1.</source>
         <translation>REST 令牌：无需电子邮件。日志呼号取自当前电台配置：%1。</translation>
+    </message>
+    <message>
+        <source>Credential change incomplete — save the secret again</source>
+        <translation>证书更改不完整——再次保存密钥</translation>
     </message>
     <message>
         <source>Check confirms the secret is in the system keystore; it does not test the Club Log connection.</source>
@@ -2993,6 +6456,10 @@ Right click: change it</source>
     <message>
         <source>Click to go back to ggmorse</source>
         <translation>点击以切换回 ggmorse</translation>
+    </message>
+    <message>
+        <source>Review and choose the imported model: %1</source>
+        <translation>审查和选择导入的模型 : %1</translation>
     </message>
     <message>
         <source>Choose the neural CW model (.onnx) for the decoder</source>
@@ -3197,6 +6664,17 @@ Right click: change it</source>
     </message>
 </context>
 <context>
+    <name>DecodiumLog</name>
+    <message>
+        <source>Conflicting repeated field %1 in the recovered ADIF segment; review the source log.</source>
+        <translation>重复冲突字段 %1 追回的 ADIF 段; 检查源日志。</translation>
+    </message>
+    <message>
+        <source>Malformed ADIF in the recovered segment; review the source log.</source>
+        <translation>格式错误 ADIF ; 审查源日志。</translation>
+    </message>
+</context>
+<context>
     <name>DecodiumPanel</name>
     <message>
         <source>Decodium</source>
@@ -3379,6 +6857,10 @@ In Decodium: Settings → Reporting → UDP Server 127.0.0.1, port %1, and &quot
         <translation>找到 %1 组，已勾选 %2 组</translation>
     </message>
     <message>
+        <source>Duplicate review: %1</source>
+        <translation>重复审查: %1</translation>
+    </message>
+    <message>
         <source>%1 QSO</source>
         <translation>%1 QSO</translation>
     </message>
@@ -3440,6 +6922,14 @@ In Decodium: Settings → Reporting → UDP Server 127.0.0.1, port %1, and &quot
     <message>
         <source>WAV audio (*.wav)</source>
         <translation>WAV 音频 (*.wav)</translation>
+    </message>
+    <message>
+        <source>Settings import was interrupted. Check voice recordings and labels before transmitting.</source>
+        <translation>设置导入中断。 在发送前检查录音和标签 。</translation>
+    </message>
+    <message>
+        <source>Review confirmed</source>
+        <translation>审查确认</translation>
     </message>
     <message>
         <source>stop</source>
@@ -3528,6 +7018,306 @@ In Decodium: Settings → Reporting → UDP Server 127.0.0.1, port %1, and &quot
         <translation>更新失败。显示上次保存的日历。</translation>
     </message>
     <message>
+        <source>Use previous campaign revision</source>
+        <translation>使用先前的竞选修改</translation>
+    </message>
+    <message>
+        <source>Replace the current editor contents with this revision? Unsaved edits in the editor will be lost. The campaign is not changed until you save.</source>
+        <translation>将当前编辑器内容替换为此修订版吗? 编辑器中未保存的编辑将会丢失。 要保存此项活动, 将不更改 。</translation>
+    </message>
+    <message>
+        <source>Campaign history</source>
+        <translation>竞选历史</translation>
+    </message>
+    <message>
+        <source>Previous saved revisions</source>
+        <translation>上一个已保存的修订</translation>
+    </message>
+    <message>
+        <source>The log changed; reopen the campaign history.</source>
+        <translation>日志更改;重新开放竞选历史.</translation>
+    </message>
+    <message>
+        <source>The campaign changed; reopen its history.</source>
+        <translation>竞选活动改变了;重新开启了历史.</translation>
+    </message>
+    <message>
+        <source>The previous station profile is unavailable; restore it before using this revision.</source>
+        <translation>上一个车站简介无法使用;在使用此修订版前恢复它.</translation>
+    </message>
+    <message>
+        <source>Previous revision %1 loaded as a draft. Review all fields and save to create a new revision.</source>
+        <translation>以往订正数 %1 载入为草稿。审查所有字段并保存以创建新的修改。</translation>
+    </message>
+    <message>
+        <source>Only changes saved after history was introduced are available. Older revisions cannot be recovered here.</source>
+        <translation>只有历史介绍后保存的更改。 旧的修改无法在这里恢复 。</translation>
+    </message>
+    <message>
+        <source>Revision %1 · %2
+Calls: %3 · %4 → %5
+Source: %6 · observed: %7
+Bands: %8 · modes: %9
+Profile: %10 · archived: %11 · watched: %12
+Goals: %13</source>
+        <translation>订正 %1 · 妇女 %2
+3. 呼吁: %3 · 妇女 %4 —— (中文(简体) ). %5
+资料来源: %6 * 观察到: %7
+乐队 : %8 模式 : %9
+简介 : %10 存档 : %11 * 观看: %12
+目标: %13</translation>
+    </message>
+    <message>
+        <source>Replaced at (UTC): %1</source>
+        <translation>替换于(UTC⁇ : %1</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>不详</translation>
+    </message>
+    <message>
+        <source>Edited from revision %1</source>
+        <translation>从修订中编辑 %1</translation>
+    </message>
+    <message>
+        <source>Use as draft</source>
+        <translation>用作草稿</translation>
+    </message>
+    <message>
+        <source>Use revision %1 as draft</source>
+        <translation>使用修订版 %1 作为草案</translation>
+    </message>
+    <message>
+        <source>Newer revisions</source>
+        <translation>较新的订正</translation>
+    </message>
+    <message>
+        <source>Older revisions</source>
+        <translation>旧订正</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>关闭</translation>
+    </message>
+    <message>
+        <source>Review announced dates</source>
+        <translation>审查宣布的日期</translation>
+    </message>
+    <message>
+        <source>Choose the campaign explicitly</source>
+        <translation>明确选择竞选活动</translation>
+    </message>
+    <message>
+        <source>Choose a campaign first.</source>
+        <translation>先选择竞选.</translation>
+    </message>
+    <message>
+        <source>The open log changed; review again.</source>
+        <translation>开放日志更改; 复检 。</translation>
+    </message>
+    <message>
+        <source>The calendar observation time is unavailable. Update the calendar and review again.</source>
+        <translation>日历观测时间没有。 更新日历并再次审查 。</translation>
+    </message>
+    <message>
+        <source>The station profile is unavailable or changed; select a profile again.</source>
+        <translation>站名配置文件没有可用或更改; 再次选择配置文件 。</translation>
+    </message>
+    <message>
+        <source>The feed has no stable event identity. Select the intended campaign and compare the announcement yourself; calls alone do not establish a match.</source>
+        <translation>种子没有稳定的事件身份。 选择要进行的竞选活动, 并自己比较公告; 单靠呼叫无法建立匹配 。</translation>
+    </message>
+    <message>
+        <source>Announcement: %1 · %2 · %3 → %4
+Source: %5 · observed: %6</source>
+        <translation>通知: %1 · 妇女 %2 · 妇女 %3 —— (中文(简体) ). %4
+资料来源: %5 * 观察到: %6</translation>
+    </message>
+    <message>
+        <source>archived</source>
+        <translation>存档</translation>
+    </message>
+    <message>
+        <source>No campaign selected</source>
+        <translation>未选择运动</translation>
+    </message>
+    <message>
+        <source>Selected: %1 · %2
+Current: %3 → %4 · source: %5
+Proposed: %6 → %7 · source: %8</source>
+        <translation>选中 : %1 · 妇女 %2
+当前 : %3 —— (中文(简体) ). %4 来源: %5
+提议: %6 —— (中文(简体) ). %7 来源: %8</translation>
+    </message>
+    <message>
+        <source>Apply dates to selected campaign</source>
+        <translation>将日期应用到选定的活动</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>DX campaigns</source>
+        <translation>DX运动</translation>
+    </message>
+    <message>
+        <source>Local log · source data requires review</source>
+        <translation>本地日志 · 需要审查源数据</translation>
+    </message>
+    <message>
+        <source>This revision was edited from revision %1.</source>
+        <translation>本修订经修订后编辑。 %1. .  ⁇ .</translation>
+    </message>
+    <message>
+        <source>The open log changed; reopen the campaign.</source>
+        <translation>开放日志更改了; 重新开始竞选.</translation>
+    </message>
+    <message>
+        <source>Saved campaigns</source>
+        <translation>节省的活动</translation>
+    </message>
+    <message>
+        <source>New campaign</source>
+        <translation>新运动</translation>
+    </message>
+    <message>
+        <source>Review the announcement and operating period before saving.</source>
+        <translation>节约前先审查公告和运行时间.</translation>
+    </message>
+    <message>
+        <source>Campaign name</source>
+        <translation>运动名称</translation>
+    </message>
+    <message>
+        <source>Callsigns, comma separated</source>
+        <translation>调用, 逗号分隔</translation>
+    </message>
+    <message>
+        <source>Start YYYY-MM-DD UTC</source>
+        <translation>开始 YYYY-MM-DD UTC</translation>
+    </message>
+    <message>
+        <source>End YYYY-MM-DD UTC, inclusive</source>
+        <translation>结束 YYYY-MM-DD UTC,包含</translation>
+    </message>
+    <message>
+        <source>Source</source>
+        <translation>来源</translation>
+    </message>
+    <message>
+        <source>Source observed at YYYY-MM-DDTHH:MM:SSZ</source>
+        <translation>在YYYY-MM-DDTH:MM:SSZ观测到的资料来源</translation>
+    </message>
+    <message>
+        <source>Bands, comma separated</source>
+        <translation>带,逗号分离</translation>
+    </message>
+    <message>
+        <source>Modes, comma separated</source>
+        <translation>模式, 逗号分隔</translation>
+    </message>
+    <message>
+        <source>All station profiles</source>
+        <translation>所有车站简介</translation>
+    </message>
+    <message>
+        <source>Archived</source>
+        <translation>已存档</translation>
+    </message>
+    <message>
+        <source>Watch spots</source>
+        <translation>观察点</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>保存</translation>
+    </message>
+    <message>
+        <source>History</source>
+        <translation>历史</translation>
+    </message>
+    <message>
+        <source>Refresh matrix</source>
+        <translation>刷新矩阵</translation>
+    </message>
+    <message>
+        <source>Watched active campaigns add matching fresh spots to the activity log, respecting the cluster filter and active station profile. Repeated alerts are limited.</source>
+        <translation>观察活动运动在活动日志中添加匹配的新点,尊重集群过滤器和活动站配置. 重复的提醒是有限的.</translation>
+    </message>
+    <message>
+        <source>Alert only for open campaign goals</source>
+        <translation>仅对公开竞选目标发出警报</translation>
+    </message>
+    <message>
+        <source>Matrix uses saved bands, modes and dates; goals are saved with the campaign. LoTW/card confirmations are local observations, not award credit. With goal-only alerts, cells without a selected goal are excluded.</source>
+        <translation>矩阵使用保存的带,模式和日期;目标随运动而保存. LoTW/ 牌确认是本地观察, 而不是授予信用。 仅限目标提示, 没有选定目标的单元格会被排除在外 。</translation>
+    </message>
+    <message>
+        <source>Goals: %1%2</source>
+        <translation>目标: %1%2</translation>
+    </message>
+    <message>
+        <source> · unsaved</source>
+        <translation> 未保存</translation>
+    </message>
+    <message>
+        <source>Clear goals</source>
+        <translation>明确目标</translation>
+    </message>
+    <message>
+        <source>%1 goal(s) are outside the entered matrix and remain saved until cleared.</source>
+        <translation>%1 目标位于输入的矩阵之外,并一直保存到清除为止。</translation>
+    </message>
+    <message>
+        <source>confirmed</source>
+        <translation>已确认</translation>
+    </message>
+    <message>
+        <source>worked</source>
+        <translation>已通联</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>缺少</translation>
+    </message>
+    <message>
+        <source>goal open</source>
+        <translation>目标打开</translation>
+    </message>
+    <message>
+        <source>No goal</source>
+        <translation>无目标</translation>
+    </message>
+    <message>
+        <source>Work</source>
+        <translation>工作</translation>
+    </message>
+    <message>
+        <source>Confirm</source>
+        <translation>确认</translation>
+    </message>
+    <message>
+        <source>Fresh spots for the saved campaign (30 min, current cluster filters). Open campaign goals rank first when the matrix is ready; DX Assistant ranks within each group using the cluster&apos;s global log context. This is not verified award credit.</source>
+        <translation>保存的竞选活动新鲜点( 30分钟, 当前集群过滤器) 。 当矩阵准备好时, 开放式竞选目标排在首位; DX 助理使用集群的全球日志背景在每组中排位 。 此选项没有被校验授标 。</translation>
+    </message>
+    <message>
+        <source>score %1</source>
+        <translation>分数 %1</translation>
+    </message>
+    <message>
+        <source>source unknown</source>
+        <translation>来源未知</translation>
+    </message>
+    <message>
+        <source>goal met</source>
+        <translation>目标实现</translation>
+    </message>
+    <message>
+        <source>Campaigns</source>
+        <translation>运动</translation>
+    </message>
+    <message>
         <source>Updating…</source>
         <translation>正在更新…</translation>
     </message>
@@ -3553,11 +7343,19 @@ In Decodium: Settings → Reporting → UDP Server 127.0.0.1, port %1, and &quot
     </message>
     <message>
         <source>All</source>
-        <translation type="unfinished">全部</translation>
+        <translation>全部</translation>
     </message>
     <message>
         <source>No details provided</source>
         <translation>未提供详情</translation>
+    </message>
+    <message>
+        <source>Plan campaign</source>
+        <translation>计划运动</translation>
+    </message>
+    <message>
+        <source>Review date update</source>
+        <translation>审查日期最新情况</translation>
     </message>
     <message>
         <source>No matching operations</source>
@@ -3574,6 +7372,49 @@ In Decodium: Settings → Reporting → UDP Server 127.0.0.1, port %1, and &quot
     <message>
         <source>Open DXCAL feed</source>
         <translation>打开 DXCAL 订阅源</translation>
+    </message>
+</context>
+<context>
+    <name>DxccPicker</name>
+    <message>
+        <source>exact callsign exception</source>
+        <translation>确切的调用符号例外</translation>
+    </message>
+    <message>
+        <source>prefix exception</source>
+        <translation>前缀例外</translation>
+    </message>
+    <message>
+        <source>entity default</source>
+        <translation>实体默认</translation>
+    </message>
+    <message>
+        <source>Force DXCC entity for this QSO</source>
+        <translation>强制 DXCC 用于此目的实体 QSO</translation>
+    </message>
+    <message>
+        <source>Select the entity explicitly. CQ and ITU zones can vary within an entity: verify the state and zones for this station before saving. Leave unknown zones empty.</source>
+        <translation>明确选择实体。 CQ 财务报告和已审计财务报表 ITU 区域可以在实体内变化: 在保存前验证此站的状态和区域。 留下未知的区域 。</translation>
+    </message>
+    <message>
+        <source>%1 %2: %3 (DXCC %4), CQ %5 (%6), ITU %7 (%8)</source>
+        <translation>%1 %2显示 : %3 (单位:千美元)DXCC %4),(a), CQ %5 (单位:千美元)%6),(a), ITU %7 (单位:千美元)%8) (中文(简体) ).</translation>
+    </message>
+    <message>
+        <source>Select a source to use its zones…</source>
+        <translation>选择要使用其区域的来源...</translation>
+    </message>
+    <message>
+        <source>Replace CQ and ITU with suggestions when DXCC matches</source>
+        <translation>替换 CQ 财务报告和已审计财务报表 ITU 以及何时提出建议 DXCC 匹配</translation>
+    </message>
+    <message>
+        <source>Search by name, prefix or DXCC number</source>
+        <translation>按名称、前缀或搜索 DXCC 编号</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>取消</translation>
     </message>
 </context>
 <context>
@@ -3707,6 +7548,81 @@ In Decodium: Settings → Reporting → UDP Server 127.0.0.1, port %1, and &quot
     <message>
         <source>flrig at %1</source>
         <translation>flrig %1</translation>
+    </message>
+</context>
+<context>
+    <name>FreeDvReporterPanel</name>
+    <message>
+        <source>Disconnect</source>
+        <translation>断开</translation>
+    </message>
+    <message>
+        <source>Connect</source>
+        <translation>连接</translation>
+    </message>
+    <message>
+        <source>Connected to the public feed</source>
+        <translation>已连接到公共种子</translation>
+    </message>
+    <message>
+        <source>Connecting to FreeDV Reporter…</source>
+        <translation>正在连接到 FreeDV Reporter...</translation>
+    </message>
+    <message>
+        <source>Disconnected</source>
+        <translation>断开连接</translation>
+    </message>
+    <message>
+        <source>%1 stations</source>
+        <translation>%1 站点</translation>
+    </message>
+    <message>
+        <source>Public station reports from FreeDV Reporter. This panel is read-only and sends no station, frequency, or transmission reports.</source>
+        <translation>FreeDV Reporter 的公开站点报告。这个面板只读,没有发送站点、频率或传输报告。</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>呼号</translation>
+    </message>
+    <message>
+        <source>Grid</source>
+        <translation>网格</translation>
+    </message>
+    <message>
+        <source>Frequency</source>
+        <translation>频率</translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <translation>模式</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>州</translation>
+    </message>
+    <message>
+        <source>Message / heard station</source>
+        <translation>消息/ 听觉站</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>不详</translation>
+    </message>
+    <message>
+        <source>Hears %1%2</source>
+        <translation>耳语 %1%2</translation>
+    </message>
+    <message>
+        <source>Heard by %1%2</source>
+        <translation>听说 %1%2</translation>
+    </message>
+    <message>
+        <source>No station reports are currently available.</source>
+        <translation>目前没有观测站报告。</translation>
+    </message>
+    <message>
+        <source>Connect to load the current public station reports.</source>
+        <translation>连接到当前公共站点报告上载.</translation>
     </message>
 </context>
 <context>
@@ -3984,6 +7900,256 @@ In Decodium: Settings → Reporting → UDP Server 127.0.0.1, port %1, and &quot
     </message>
 </context>
 <context>
+    <name>LogDatabase</name>
+    <message>
+        <source>ADIF contains an invalid field length or incomplete tag; review the source before importing.</source>
+        <translation>ADIF 包含无效的字段长度或不完整的标记;在导入前审查源。</translation>
+    </message>
+    <message>
+        <source>ADIF record %1 has conflicting values for repeated field %2; review the source before importing.</source>
+        <translation>ADIF 记录 %1 重复字段的值有冲突 %2; 在导入前审查来源。</translation>
+    </message>
+    <message>
+        <source>Incomplete log database: essential QSO or QSL tables are missing.</source>
+        <translation>不完整的日志数据库:必需 QSO 或 QSL 表格缺失。</translation>
+    </message>
+    <message>
+        <source>Incomplete log database: essential QSO or QSL columns are missing.</source>
+        <translation>不完整的日志数据库:必需 QSO 或 QSL 列缺失。</translation>
+    </message>
+    <message>
+        <source>Invalid or unreadable database schema version.</source>
+        <translation>无效或无法读取的数据库计划版本 。</translation>
+    </message>
+    <message>
+        <source>This log uses a newer database schema. Open it with a newer version of DecoDXLog.</source>
+        <translation>此日志使用较新的数据库计划。 打开时使用较新的版本 DecoDXLog 。</translation>
+    </message>
+    <message>
+        <source>Existing database has no DecoDXLog schema; it was not initialized.</source>
+        <translation>现有数据库没有DecoDXLog计划;没有初始化。</translation>
+    </message>
+    <message>
+        <source>Rover session or position changed; review the locator before saving.</source>
+        <translation>Rover 会话或位置改变;在保存前审查定位符.</translation>
+    </message>
+    <message>
+        <source>Contest event changed; refresh the review</source>
+        <translation>比赛活动更改; 刷新审查</translation>
+    </message>
+    <message>
+        <source>A contest serial request is missing; the review is incomplete.</source>
+        <translation>缺少一个参赛序列请求;审查不完整.</translation>
+    </message>
+    <message>
+        <source>This QSO has a consumed band serial; reconcile it before changing its session, band or sent serial.</source>
+        <translation>这个 QSO 具有一个已消耗的频段序列; 在更改其会话、频段或发送序列之前调节它。</translation>
+    </message>
+    <message>
+        <source>Contest serial history is incomplete; review this QSO before editing.</source>
+        <translation>竞技串行历史不完整; 请审查此操作 QSO 在编辑前。</translation>
+    </message>
+    <message>
+        <source>Confirmation has an invalid frequency; review it before matching</source>
+        <translation>确认频率无效; 在匹配前先审查它</translation>
+    </message>
+    <message>
+        <source>Confirmation has an unrecognized frequency; review it before matching</source>
+        <translation>确认有未识别的频率; 匹配前先审查它</translation>
+    </message>
+    <message>
+        <source>Confirmation frequency and band disagree; review it before matching</source>
+        <translation>确认频率和频段有异议; 匹配前先审查它</translation>
+    </message>
+    <message>
+        <source>Confirmation has an invalid receive frequency; review it before matching</source>
+        <translation>确认的接收频率无效; 匹配前先审查它</translation>
+    </message>
+    <message>
+        <source>Confirmation has an unrecognized receive frequency; review it before matching</source>
+        <translation>确认有一个未识别的接收频率; 在匹配前先审查它</translation>
+    </message>
+    <message>
+        <source>Confirmation receive frequency and band disagree; review it before matching</source>
+        <translation>确认收到频率和波段异议; 在匹配前审查它</translation>
+    </message>
+    <message>
+        <source>Confirmation has no mode; review it before matching</source>
+        <translation>确认没有模式; 在匹配前先审查它</translation>
+    </message>
+    <message>
+        <source>Satellite confirmation has no satellite name; review it before matching</source>
+        <translation>卫星确认没有卫星名称;在匹配前先审查它</translation>
+    </message>
+    <message>
+        <source>Confirmation names a satellite without satellite propagation; review it before matching</source>
+        <translation>确认不进行卫星传播的卫星名称;在匹配前审查该名称</translation>
+    </message>
+    <message>
+        <source>Confirmation has no receive band and matching satellite QSOs have different receive bands</source>
+        <translation>确定没有接收带和匹配的卫星 QSOs 有不同的接收带</translation>
+    </message>
+    <message>
+        <source>Confirmation and a possible satellite QSO lack a reliable receive band</source>
+        <translation>确认和可能的卫星 QSO 缺少可靠的接收带</translation>
+    </message>
+    <message>
+        <source>A possible matching QSO has invalid or inconsistent receive frequency and band</source>
+        <translation>一个可能的匹配 QSO 接收频率和频段无效或不一致</translation>
+    </message>
+    <message>
+        <source>A possible matching QSO has no receive band; review it before matching</source>
+        <translation>一个可能的匹配 QSO 没有收件带; 在匹配前审查它</translation>
+    </message>
+    <message>
+        <source>A possible matching QSO has contradictory satellite information</source>
+        <translation>一个可能的匹配 QSO 拥有自相矛盾的卫星信息</translation>
+    </message>
+    <message>
+        <source>A possible matching QSO has incomplete satellite information</source>
+        <translation>一个可能的匹配 QSO 卫星信息不全</translation>
+    </message>
+    <message>
+        <source>Confirmation lacks propagation information for a possible satellite QSO</source>
+        <translation>无法为可能的卫星提供传播信息 QSO</translation>
+    </message>
+    <message>
+        <source>No matching QSO for satellite %1</source>
+        <translation>无匹配 QSO 用于卫星 %1</translation>
+    </message>
+    <message>
+        <source>The log file changed during import; remaining QSO were not imported.</source>
+        <translation>导入时日志文件已更改; 尚存 QSO 未进口。</translation>
+    </message>
+</context>
+<context>
+    <name>LogMigration</name>
+    <message>
+        <source>UTF-32 CSV is not supported</source>
+        <translation>UTF-32 CSV 不支持</translation>
+    </message>
+    <message>
+        <source>CSV declares UTF-16 but contains invalid or incomplete data</source>
+        <translation>CSV 声明 UTF-16 但包含无效或不完整的数据</translation>
+    </message>
+    <message>
+        <source>CSV declares UTF-8 but contains invalid byte sequences</source>
+        <translation>CSV 声明 UTF-8 但包含无效的字节序列</translation>
+    </message>
+    <message>
+        <source>row %1: unclosed quoted field</source>
+        <translation>线条 %1: 未关闭引用字段</translation>
+    </message>
+    <message>
+        <source>row %1: invalid CSV quoting</source>
+        <translation>线条 %1引用无效 CSV</translation>
+    </message>
+    <message>
+        <source>row %1: conflicting values for mapped field %2</source>
+        <translation>线条 %1: 映射字段的相冲突值 %2</translation>
+    </message>
+    <message>
+        <source>row %1: extra CSV values have no column header</source>
+        <translation>线条 %1: 额外的 CSV 值没有列标题</translation>
+    </message>
+    <message>
+        <source>row %1: offset end time requires a separate date and explicit offset</source>
+        <translation>线条 %1:抵消结束时间需要单独日期和明确抵销</translation>
+    </message>
+    <message>
+        <source>row %1: invalid end timestamp or offset</source>
+        <translation>线条 %1: 无效的末端时间戳或偏移</translation>
+    </message>
+    <message>
+        <source>row %1: combined start date conflicts with separate start date</source>
+        <translation>线条 %1: 合并起始日期与单独起始日期发生冲突</translation>
+    </message>
+    <message>
+        <source>row %1: unsupported or ambiguous separate timestamp and offset</source>
+        <translation>线条 %1:不支持或模棱两可的单独时间戳和冲抵</translation>
+    </message>
+    <message>
+        <source>row %1: separate offset time requires one valid date</source>
+        <translation>线条 %1: 单独抵消时间需要一个有效日期</translation>
+    </message>
+    <message>
+        <source>row %1: offset timestamp conflicts with separate date or time, or an end time requiring conversion</source>
+        <translation>线条 %1: 与不同日期或时间或需要转换的结束时间相冲突的时间戳抵消</translation>
+    </message>
+    <message>
+        <source>row %1: invalid timestamp or UTC offset</source>
+        <translation>线条 %1: 无效的时间戳或 UTC 页:1</translation>
+    </message>
+    <message>
+        <source>row %1: offset end timestamp requires explicit offset on start</source>
+        <translation>线条 %1: 结束时间戳需要明确冲销</translation>
+    </message>
+    <message>
+        <source>row %1: end timestamp precedes start</source>
+        <translation>线条 %1: 结束时间戳在开始前</translation>
+    </message>
+    <message>
+        <source>row %1: invalid start time</source>
+        <translation>线条 %1: 无效的启动时间</translation>
+    </message>
+    <message>
+        <source>row %1: invalid start date</source>
+        <translation>线条 %1: 无效的开始日期</translation>
+    </message>
+    <message>
+        <source>row %1: invalid end date</source>
+        <translation>线条 %1: 无效的结束日期</translation>
+    </message>
+    <message>
+        <source>row %1: combined end date conflicts with separate end date</source>
+        <translation>线条 %1: 合并结束日期与单独结束日期发生冲突</translation>
+    </message>
+    <message>
+        <source>row %1: invalid end time</source>
+        <translation>线条 %1: 无效的结束时间</translation>
+    </message>
+    <message>
+        <source>row %1: invalid frequency</source>
+        <translation>线条 %1: 无效频率</translation>
+    </message>
+    <message>
+        <source>row %1: frequency does not match the stated band</source>
+        <translation>线条 %1: 频率与指定的频段不符</translation>
+    </message>
+    <message>
+        <source>row %1: frequency unit is ambiguous; specify a matching band</source>
+        <translation>线条 %1: 频率单位模糊; 指定匹配带</translation>
+    </message>
+    <message>
+        <source>row %1: unmapped CSV data conflicts with a supplied preservation field</source>
+        <translation>线条 %1: 未映射的 CSV 数据与所提供保存字段发生冲突</translation>
+    </message>
+    <message>
+        <source>row %1: original timestamp field conflicts with CSV input</source>
+        <translation>线条 %1: 原始时间戳字段与 CSV 输入冲突</translation>
+    </message>
+    <message>
+        <source>row %1: original end timestamp field conflicts with CSV input</source>
+        <translation>线条 %1: 原末端时间戳字段与 CSV 输入冲突</translation>
+    </message>
+    <message>
+        <source>row %1: callsign is missing; review the source before importing</source>
+        <translation>线条 %1: 缺少呼叫符号; 在导入前审查来源</translation>
+    </message>
+    <message>
+        <source>N1MM DXLOG is missing the TS timestamp column; review the source before importing</source>
+        <translation>N1MM DXLOG 缺少 TS 时间戳栏; 在导入前审查来源</translation>
+    </message>
+    <message>
+        <source>N1MM record %1 has no callsign; review the source before importing</source>
+        <translation>N1MM 记录 %1 没有调用符号; 在导入前审查来源</translation>
+    </message>
+    <message>
+        <source>N1MM record %1 has an invalid frequency</source>
+        <translation>N1MM 记录 %1 有无效的频率</translation>
+    </message>
+</context>
+<context>
     <name>LogbookPanel</name>
     <message>
         <source>confirmed</source>
@@ -4006,6 +8172,10 @@ In Decodium: Settings → Reporting → UDP Server 127.0.0.1, port %1, and &quot
         <translation>未确认</translation>
     </message>
     <message>
+        <source>HRDLog upload pending</source>
+        <translation>尚未上传HRDLog</translation>
+    </message>
+    <message>
         <source>Logbook</source>
         <translation>日志</translation>
     </message>
@@ -4015,11 +8185,11 @@ In Decodium: Settings → Reporting → UDP Server 127.0.0.1, port %1, and &quot
     </message>
     <message>
         <source>Undoing import %1%</source>
-        <translation type="unfinished"></translation>
+        <translation>撤消导入 %1百分比(%)</translation>
     </message>
     <message>
         <source>Checking import %1%</source>
-        <translation type="unfinished"></translation>
+        <translation>正在检查导入 %1百分比(%)</translation>
     </message>
     <message>
         <source>Importing %1%</source>
@@ -4202,6 +8372,10 @@ Open it once in DecoDXLog to bring it up to date.</source>
     <message>
         <source>Counting the log…</source>
         <translation>正在统计日志…</translation>
+    </message>
+    <message>
+        <source>The log changed or values could not be loaded. Reopen this filter.</source>
+        <translation>日志已更改或无法加载值。 重新打开此过滤器 。</translation>
     </message>
     <message>
         <source>No QSO in the log has this field filled in.</source>
@@ -4536,6 +8710,10 @@ Open it once in DecoDXLog to bring it up to date.</source>
         <translation>正在使用</translation>
     </message>
     <message>
+        <source>default</source>
+        <translation>默认</translation>
+    </message>
+    <message>
         <source>%1 — the file is not there any more</source>
         <translation>%1 — 文件已不在</translation>
     </message>
@@ -4544,6 +8722,14 @@ Open it once in DecoDXLog to bring it up to date.</source>
         <translation>
             <numerusform>%1 · %n QSO</numerusform>
         </translation>
+    </message>
+    <message>
+        <source>Set as default</source>
+        <translation>设定为默认</translation>
+    </message>
+    <message>
+        <source>Default log saved. It will open at startup.</source>
+        <translation>默认日志已保存。 它将在启动时打开 。</translation>
     </message>
     <message>
         <source>Open</source>
@@ -4591,7 +8777,7 @@ Open it once in DecoDXLog to bring it up to date.</source>
     </message>
     <message>
         <source>Contest</source>
-        <translation type="unfinished">竞赛</translation>
+        <translation>竞赛</translation>
     </message>
     <message>
         <source>Award</source>
@@ -4619,11 +8805,11 @@ Open it once in DecoDXLog to bring it up to date.</source>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">取消</translation>
+        <translation>取消</translation>
     </message>
     <message>
         <source>Delete</source>
-        <translation type="unfinished">删除</translation>
+        <translation>删除</translation>
     </message>
     <message>
         <source>Log deleted: it is in the Recycle Bin.</source>
@@ -4651,6 +8837,22 @@ Open it once in DecoDXLog to bring it up to date.</source>
     <message>
         <source>LoTW: unexpected answer</source>
         <translation>LoTW：回复出乎意料</translation>
+    </message>
+    <message>
+        <source>LoTW: incomplete report (unterminated record or tag)</source>
+        <translation>LoTW: 报告不完整(未终止的记录或标签)</translation>
+    </message>
+    <message>
+        <source>LoTW: invalid ADIF field length in report</source>
+        <translation>LoTW无效 ADIF 报告字段长度</translation>
+    </message>
+    <message>
+        <source>LoTW: conflicting repeated field %1 in record %2; review the report</source>
+        <translation>LoTW: 相冲突重复字段 %1 记录中 %2; 审查报告</translation>
+    </message>
+    <message>
+        <source>LoTW: incomplete report (expected %1 records, received %2)</source>
+        <translation>LoTW: 报告不完整(预期) %1 收到的记录 %2) (中文(简体) ).</translation>
     </message>
 </context>
 <context>
@@ -4775,8 +8977,56 @@ Open it once in DecoDXLog to bring it up to date.</source>
         <translation>便携</translation>
     </message>
     <message>
+        <source>Radio net reminders unavailable — open Net Manager</source>
+        <translation>无线电网无法收到提醒——打开网络管理器</translation>
+    </message>
+    <message>
+        <source>Radio net reminder due: %1 — open Net Manager</source>
+        <translation>应发无线电净额催复通知: %1 ——开放网管.</translation>
+    </message>
+    <message>
         <source>Import a log</source>
         <translation>导入日志</translation>
+    </message>
+    <message>
+        <source>Choose the source, then review the file before importing</source>
+        <translation>选择源, 然后导入前审查文件</translation>
+    </message>
+    <message>
+        <source>Other or generic</source>
+        <translation>其他或一般类</translation>
+    </message>
+    <message>
+        <source>Choose an ADIF, CSV/TSV or supported N1MM database file.</source>
+        <translation>选择一个 ADIF,CSV/TSV或支持的N1MM数据库文件.</translation>
+    </message>
+    <message>
+        <source>In Log4OM 2, use File → Export ADIF and select the fields you want to keep.</source>
+        <translation>在Log4OM 2 中,使用文件 → 导出 ADIF ,并选择要保存的字段。</translation>
+    </message>
+    <message>
+        <source>In DXKeeper, export the desired Log Page Display as ADIF; check its filters and selected records.</source>
+        <translation>在 DXkeeper 中,导出想要的日志页面显示为 ADIF;检查它的过滤器和选定的记录。</translation>
+    </message>
+    <message>
+        <source>Export the desired Logger32 log to ADIF and check the exported record range.</source>
+        <translation>导出想要的 Logger32 日志到 ADIF 并检查导出的记录范围。</translation>
+    </message>
+    <message>
+        <source>In Ham Radio Deluxe Logbook, use File → Export and select ADIF and the fields to include.</source>
+        <translation>在Ham Radio Deluxe日志中,使用文件 → 导出并选择 ADIF 和包括的田地。</translation>
+    </message>
+    <message>
+        <source>In MacLoggerDX, use File → Export ADIF; a selection can limit the records exported.</source>
+        <translation>在MacLoggerDX中,使用文件 → 导出 ADIF; 选择可以限制导出的记录。</translation>
+    </message>
+    <message>
+        <source>Choose an N1MM Logger+ .s3db database or an ADIF export of the desired contest log.</source>
+        <translation>选择一个 N1MM Logger+.s3db 数据库或一个 ADIF 导出想要的比赛日志。</translation>
+    </message>
+    <message>
+        <source>An ADIF export is not a complete backup. Keep the original log and review profiles, confirmations, attachments and extra fields.</source>
+        <translation>一个 ADIF 导出不是一个完整的备份。保留原始日志和审查配置文件、确认文件、附件和额外字段。</translation>
     </message>
     <message>
         <source>ADIF files (*.adi *.adif)</source>
@@ -4799,48 +9049,76 @@ Open it once in DecoDXLog to bring it up to date.</source>
         <translation>所有文件 (*)</translation>
     </message>
     <message>
+        <source>Source program</source>
+        <translation>源代码程序</translation>
+    </message>
+    <message>
+        <source>The source choice suggests file types; it does not verify the exporter or change the import parser.</source>
+        <translation>源选择建议文件类型;它不核查出口商,也不修改导入解析器。</translation>
+    </message>
+    <message>
+        <source>Choose file…</source>
+        <translation>选择文件...</translation>
+    </message>
+    <message>
+        <source>Preparing import preview</source>
+        <translation>准备导入预览</translation>
+    </message>
+    <message>
+        <source>Checking the log and source file. Cancelling may wait for the current file or database operation to finish.</source>
+        <translation>正在检查日志和源文件。 取消可能会等待当前文件或数据库操作完成 。</translation>
+    </message>
+    <message>
+        <source>Cancel preview</source>
+        <translation>取消预览</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>关闭</translation>
+    </message>
+    <message>
         <source>Undo last import</source>
-        <translation type="unfinished"></translation>
+        <translation>撤消上次导入</translation>
     </message>
     <message>
         <source>Move unchanged QSO from the latest recorded import to the recycle history? Changed, unavailable and older unverified entries remain in the log for review.</source>
-        <translation type="unfinished"></translation>
+        <translation>不变移动 QSO 从最近记录的导入到回收历史? 日志中保留了已更改、无法使用和旧的未经核实的条目以供审查。</translation>
     </message>
     <message>
         <source>Import undo result</source>
-        <translation type="unfinished"></translation>
+        <translation>导入撤消结果</translation>
     </message>
     <message>
         <source>Moved to recycle: %1 · already there: %2 · changed: %3 · unavailable: %4 · failed: %5</source>
-        <translation type="unfinished"></translation>
+        <translation>移动到回收 : %1 · 已经: %2 · 改变: %3 · 无法使用 : %4 失败 : %5</translation>
     </message>
     <message>
         <source>Stopped before all QSO were processed. You can retry.</source>
-        <translation type="unfinished"></translation>
+        <translation>在所有时间之前已停止 QSO 已处理。您可以重试 。</translation>
     </message>
     <message>
         <source>Showing the first 200 issues; %1 more are not shown.</source>
-        <translation type="unfinished"></translation>
+        <translation>展示前200期; %1 更多未显示。</translation>
     </message>
     <message>
         <source>QSO %1 · %2 · %3</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO %1 · 妇女 %2 · 妇女 %3</translation>
     </message>
     <message>
         <source>Candidates: %1 · already in recycle: %2 · changed: %3 · unavailable: %4 · failed: %5</source>
-        <translation type="unfinished"></translation>
+        <translation>候选人: %1 已经回收的: %2 · 改变: %3 · 无法使用 : %4 失败 : %5</translation>
     </message>
     <message>
         <source>Preview stopped; run it again before undoing.</source>
-        <translation type="unfinished"></translation>
+        <translation>预览已停止; 在撤消前再次运行 。</translation>
     </message>
     <message>
         <source>No recorded import is available to undo.</source>
-        <translation type="unfinished"></translation>
+        <translation>没有记录的导入可撤销 。</translation>
     </message>
     <message>
         <source>The preview can change while the log is active; each QSO is checked again before it is moved.</source>
-        <translation type="unfinished"></translation>
+        <translation>当日志活动时, 预览可以更改; 每个 QSO 在移动前再次检查。</translation>
     </message>
     <message>
         <source>Import preview</source>
@@ -4875,6 +9153,54 @@ QSL 状态：%6 · UTC 不完整：%7。
     <message>
         <source>Cancel</source>
         <translation>取消</translation>
+    </message>
+    <message>
+        <source>Default log unavailable</source>
+        <translation>默认日志不可用</translation>
+    </message>
+    <message>
+        <source>The default log could not be found: %1. A log at the original location was opened instead. Reconnect the drive or choose a log in the Log window.</source>
+        <translation>无法找到默认日志 : %1中打开了原位置的日志。将驱动器重新连接,或在日志窗口中选择日志。</translation>
+    </message>
+    <message>
+        <source>%1 records read from %2. The reviewed snapshot will be imported.
+Estimated result: %3 new · %4 duplicates · %5 rejected.
+QSL status: %6 · incomplete UTC: %7.
+Additional fields found (review mapping after import): %8</source>
+        <translation>%1 记录从 %2。将输入经过审查的快照。
+估计结果: %3 · 新增 %4 重复 ・ %5 拒绝。
+QSL 状态 : %6 · 不完整 UTC显示 : %7. .  ⁇ .
+找到的更多字段( 导入后审查映射) : %8</translation>
+    </message>
+    <message>
+        <source>The last ADIF record has no end marker. Check the source file for truncation before importing.</source>
+        <translation>最后一个 ADIF 记录没有结束标记。在导入前检查源文件是否切换 。</translation>
+    </message>
+    <message>
+        <source>Unrecognized CSV columns in %1 record(s) are preserved as additional data and are not mapped to log fields. Column numbers and headings (up to 100): %2</source>
+        <translation>未识别的 CSV 列 %1 记录作为额外数据保存,不绘制为日志字段。列号和标题(最多100个): %2</translation>
+    </message>
+    <message>
+        <source>Unrecognized N1MM columns in %1 record(s) are preserved as additional data and are not mapped to log fields. Column numbers and names (up to 100): %2</source>
+        <translation>未识别的 N1MM 列 %1 记录作为额外数据保存,不绘制为日志字段。列号和名称(最多100个): %2</translation>
+    </message>
+    <message>
+        <source>Program-field mappings detected in the source (including records that may be rejected or duplicates):
+%1</source>
+        <translation>源头中检测到的程序-场映射(包括可能被拒绝或重复的记录):
+%1</translation>
+    </message>
+    <message>
+        <source>Keep all possible duplicates</source>
+        <translation>保留所有可能的重复</translation>
+    </message>
+    <message>
+        <source>This imports all valid records, including possible duplicates. Estimated: %1 new · %2 rejected. Review duplicates afterward.</source>
+        <translation>该记录输入所有有效记录,包括可能的重复。 %1 · 新增 %2 拒绝。</translation>
+    </message>
+    <message>
+        <source>Possible duplicates are skipped and may contain different information. Select the option above to keep all valid records for review.</source>
+        <translation>可能的重复被跳过, 可能包含不同的信息。 选择以上选项来保存所有有效的记录以供审查 。</translation>
     </message>
     <message>
         <source>Import</source>
@@ -5019,6 +9345,54 @@ QSL 状态：%6 · UTC 不完整：%7。
         <translation>没有电台配置</translation>
     </message>
     <message>
+        <source>Cannot refresh while %1 contains a value and is removed or calculated. Copy or clear that value first.</source>
+        <translation>无法刷新时 %1 包含一个值,并删除或计算。首先复制或清除该值。</translation>
+    </message>
+    <message>
+        <source>Tracker frequencies are a fixed snapshot; review them before saving. The band follows TX frequency; changing mode or band does not tune the radio or replace the frequencies.</source>
+        <translation>Tracker频率是固定的快照;保存前审查它们. 频段遵循TX频率; 改变模式或频段不调谐收音机或替换频率.</translation>
+    </message>
+    <message>
+        <source>At the tracker snapshot, %1 was below the tracker station&apos;s horizon (%2°). Verify the pass and station location before operating.</source>
+        <translation>在追踪器的快照, %1 在追踪车站的地平线下%2o. 操作前核查通过和站点位置。</translation>
+    </message>
+    <message>
+        <source>The satellite, propagation mode or frequencies differ from the tracker snapshot; its timestamp will not be saved with this QSO.</source>
+        <translation>卫星、传播模式或频率与跟踪器快照不同;其时间戳将无法用这个保存 QSO. .  ⁇ .</translation>
+    </message>
+    <message>
+        <source>Tracker snapshot received at %1. This is not confirmation of the radio frequency.</source>
+        <translation>追踪器快照收到时间 %1。这不是确认无线电频率。</translation>
+    </message>
+    <message>
+        <source>The tracker snapshot has expired. Frequencies in this draft do not update automatically; verify them before saving.</source>
+        <translation>跟踪器快照已过期 。 此草稿中的格式不会自动更新; 在保存前验证它们 。</translation>
+    </message>
+    <message>
+        <source>Custom field settings changed. Refresh the fields and review their values before saving.</source>
+        <translation>自定义字段设置已更改。 在保存前刷新字段并查看其值 。</translation>
+    </message>
+    <message>
+        <source>Refresh fields</source>
+        <translation>刷新字段</translation>
+    </message>
+    <message>
+        <source>Received zone and location</source>
+        <translation>接收区和地点</translation>
+    </message>
+    <message>
+        <source>Received serial</source>
+        <translation>收到序列</translation>
+    </message>
+    <message>
+        <source>Contest transmitter</source>
+        <translation>竞技发射机</translation>
+    </message>
+    <message>
+        <source>Not assigned</source>
+        <translation>未分配</translation>
+    </message>
+    <message>
         <source>Callsign</source>
         <translation>呼号</translation>
     </message>
@@ -5067,16 +9441,20 @@ QSL 状态：%6 · UTC 不完整：%7。
         <translation>新电台</translation>
     </message>
     <message>
+        <source>Force DXCC…</source>
+        <translation>强制 DXCC. . . . . . . .</translation>
+    </message>
+    <message>
         <source>Band</source>
         <translation>波段</translation>
     </message>
     <message>
         <source>Freq / TX MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>Freq / TX MHz 图像</translation>
     </message>
     <message>
         <source>RX frequency MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>RX 频率 MHz</translation>
     </message>
     <message>
         <source>Freq MHz</source>
@@ -5175,6 +9553,30 @@ QSL 状态：%6 · UTC 不完整：%7。
         <translation>pota、portable</translation>
     </message>
     <message>
+        <source>required if %1 = %2</source>
+        <translation>需要时,如果 %1 ============================= (==================================================================================================================================== %2</translation>
+    </message>
+    <message>
+        <source>calculated: %1</source>
+        <translation>计算: %1</translation>
+    </message>
+    <message>
+        <source>Calculated when logging</source>
+        <translation>记录时计算</translation>
+    </message>
+    <message>
+        <source>YYYY-MM-DD</source>
+        <translation>YYYY-MM-DD</translation>
+    </message>
+    <message>
+        <source>Y or N</source>
+        <translation>Y 或 N 类型</translation>
+    </message>
+    <message>
+        <source>%1 (%2) value</source>
+        <translation>%1 (%2) 的值</translation>
+    </message>
+    <message>
         <source>CLEAR</source>
         <translation>清除</translation>
     </message>
@@ -5187,56 +9589,56 @@ QSL 状态：%6 · UTC 不完整：%7。
         <translation>记录 QSO</translation>
     </message>
     <message>
-        <source>Tracker frequencies are a fixed snapshot; review them before saving.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>My grid (optional)</source>
-        <translation type="unfinished"></translation>
+        <translation>我的网格( 可选)</translation>
     </message>
     <message>
         <source>Historical QSO entry</source>
-        <translation type="unfinished"></translation>
+        <translation>历史 QSO 条目</translation>
     </message>
     <message>
         <source>Enter a valid UTC date first.</source>
-        <translation type="unfinished"></translation>
+        <translation>输入一个有效的 UTC 先约会吧</translation>
     </message>
     <message>
         <source>Cannot advance this UTC date.</source>
-        <translation type="unfinished"></translation>
+        <translation>无法推进此功能 UTC 日期。 日期。</translation>
     </message>
     <message>
         <source>Enter an explicit valid UTC date and time.</source>
-        <translation type="unfinished"></translation>
+        <translation>输入一个明确有效的 UTC 日期和时间。</translation>
     </message>
     <message>
         <source>The time is earlier on the same date. Confirm it or advance the UTC date.</source>
-        <translation type="unfinished"></translation>
+        <translation>时间是同一日期的较早日期。 UTC 日期。 日期。</translation>
     </message>
     <message>
         <source>Use the selected station profile for historical QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>使用所选站名描述文件进行历史 QSO</translation>
     </message>
     <message>
         <source>Use selected station profile details</source>
-        <translation type="unfinished"></translation>
+        <translation>使用选中的站名配置细节</translation>
     </message>
     <message>
         <source>Next UTC day</source>
-        <translation type="unfinished"></translation>
+        <translation>ưμ㼯A UTC 日数</translation>
     </message>
     <message>
         <source>Confirm earlier time on the same UTC date</source>
-        <translation type="unfinished"></translation>
+        <translation>在同一时间确认较早的时间 UTC 日期</translation>
     </message>
     <message>
         <source>Confirm the earlier time on this same UTC date, or use Next UTC day.</source>
-        <translation type="unfinished"></translation>
+        <translation>确认之前在同一时间 UTC 日期, 或使用下一个 UTC 日报.</translation>
     </message>
     <message>
         <source>Historical data: review before saving</source>
-        <translation type="unfinished"></translation>
+        <translation>历史数据:保存前的审查</translation>
+    </message>
+    <message>
+        <source>Tracker frequencies are a fixed snapshot; review them before saving.</source>
+        <translation>跟踪频率是固定的快照;在保存前审查.</translation>
     </message>
 </context>
 <context>
@@ -5250,8 +9652,60 @@ QSL 状态：%6 · UTC 不完整：%7。
         <translation>新建 QSO 字段</translation>
     </message>
     <message>
+        <source>Custom field recovery archive</source>
+        <translation>自定义字段恢复归档</translation>
+    </message>
+    <message>
+        <source>Read-only originals saved during repair. Showing %1 of %2, starting at %3.</source>
+        <translation>修复时保存的只读原件。 显示 %1 页:1 %2,开始于 %3. .  ⁇ .</translation>
+    </message>
+    <message>
+        <source>This entry is truncated in the viewer.</source>
+        <translation>本条目在收视器中截图.</translation>
+    </message>
+    <message>
+        <source>Previous part</source>
+        <translation>上一个部分</translation>
+    </message>
+    <message>
+        <source>Next part</source>
+        <translation>下半场</translation>
+    </message>
+    <message>
+        <source>Characters %1–%2 of %3</source>
+        <translation>字符 %1- – 说吧 –%2 页:1 %3</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>上一个</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>下一个</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>关闭</translation>
+    </message>
+    <message>
+        <source>Repair custom fields</source>
+        <translation>修复自定义字段</translation>
+    </message>
+    <message>
+        <source>Correct the JSON array below. The original invalid text will be kept in the settings recovery archive.</source>
+        <translation>校正下面的 JSON 阵列。 原始无效文本将保存在设置恢复档案中 。</translation>
+    </message>
+    <message>
+        <source>Save correction</source>
+        <translation>保存更正</translation>
+    </message>
+    <message>
         <source>Choose the optional fields shown in the compact New QSO panel. Callsign, UTC, band, frequency, mode and reports always remain available.</source>
         <translation>选择在精简的“新建 QSO”面板中显示的可选字段。呼号、UTC、波段、频率、模式和报告始终可用。</translation>
+    </message>
+    <message>
+        <source>Show local callsign queue</source>
+        <translation>显示本地调用符号队列</translation>
     </message>
     <message>
         <source>STANDARD FIELDS</source>
@@ -5260,6 +9714,10 @@ QSL 状态：%6 · UTC 不完整：%7。
     <message>
         <source>Show %1 in New QSO</source>
         <translation>在新建 QSO 中显示 %1</translation>
+    </message>
+    <message>
+        <source>Recovery archive…</source>
+        <translation>恢复归档...</translation>
     </message>
     <message>
         <source>CUSTOM ADIF FIELDS</source>
@@ -5272,6 +9730,10 @@ QSL 状态：%6 · UTC 不完整：%7。
     <message>
         <source>Add fields such as RDA or an APP_ field. Use the exact ADIF name; the optional label is what appears in the panel. STATE and TX_PWR are already available above.</source>
         <translation>添加 RDA 或 APP_ 字段等。请使用准确的 ADIF 名称；可选的标签就是面板中显示的文字。STATE 和 TX_PWR 已在上方提供。</translation>
+    </message>
+    <message>
+        <source>Numeric formulas use {FIELD}, decimal constants with a dot, +, -, *, / and parentheses. Refer only to configured numeric custom fields. Missing inputs leave the result empty; the formula and input locale are recorded with the QSO.</source>
+        <translation>使用的数字公式 {FIELD}中,带有点、+、-、*、/和括号的小数常数。只参考已配置的自定义数字字段。缺少输入值后结果会空置;公式和输入语法将记录在 QSO. .  ⁇ .</translation>
     </message>
     <message>
         <source>No custom fields configured.</source>
@@ -5306,16 +9768,84 @@ QSL 状态：%6 · UTC 不完整：%7。
         <translation>移除自定义字段 %1</translation>
     </message>
     <message>
+        <source>Text</source>
+        <translation>文字</translation>
+    </message>
+    <message>
+        <source>Number</source>
+        <translation>编号</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>日期</translation>
+    </message>
+    <message>
+        <source>Boolean</source>
+        <translation>布尔</translation>
+    </message>
+    <message>
+        <source>List</source>
+        <translation>列表</translation>
+    </message>
+    <message>
+        <source>Custom field type</source>
+        <translation>自定义字段类型</translation>
+    </message>
+    <message>
+        <source>Unit</source>
+        <translation>单位</translation>
+    </message>
+    <message>
+        <source>Custom field unit</source>
+        <translation>自定义字段单位</translation>
+    </message>
+    <message>
+        <source>Allowed values, comma separated</source>
+        <translation>允许值, 逗号分隔</translation>
+    </message>
+    <message>
+        <source>Custom field allowed values</source>
+        <translation>自定义允许的值字段</translation>
+    </message>
+    <message>
+        <source>Required if custom field…</source>
+        <translation>如果自定义字段需要的话...</translation>
+    </message>
+    <message>
+        <source>Required if custom field</source>
+        <translation>如果自定义字段需要的话</translation>
+    </message>
+    <message>
+        <source>…equals this value</source>
+        <translation>...等于这个值</translation>
+    </message>
+    <message>
+        <source>Required if field equals</source>
+        <translation>如果字段相等,则需要</translation>
+    </message>
+    <message>
+        <source>Optional formula, e.g. {APP_POWER} * 2</source>
+        <translation>可选配方,例如: {APP_POWER} * * 2个</translation>
+    </message>
+    <message>
+        <source>Numeric derived field formula</source>
+        <translation>数字导出字段公式</translation>
+    </message>
+    <message>
+        <source>Repair invalid definitions…</source>
+        <translation>修复无效的定义...</translation>
+    </message>
+    <message>
         <source>Restore defaults</source>
         <translation>恢复默认值</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">取消</translation>
+        <translation>取消</translation>
     </message>
     <message>
         <source>Save</source>
-        <translation type="unfinished">保存</translation>
+        <translation>保存</translation>
     </message>
 </context>
 <context>
@@ -5335,6 +9865,14 @@ QSL 状态：%6 · UTC 不完整：%7。
     <message>
         <source>Choose fields</source>
         <translation>选择字段</translation>
+    </message>
+    <message>
+        <source>Cannot refresh while %1 contains a value and is removed or calculated. Copy or clear that value first.</source>
+        <translation>无法刷新时 %1 包含一个值,并删除或计算。首先复制或清除该值。</translation>
+    </message>
+    <message>
+        <source>Clear the current callsign before loading the queue.</source>
+        <translation>装入队列前清除当前调用符号 。</translation>
     </message>
     <message>
         <source>Full form (Ctrl+N)</source>
@@ -5359,6 +9897,46 @@ QSL 状态：%6 · UTC 不完整：%7。
     <message>
         <source>Callsign</source>
         <translation>呼号</translation>
+    </message>
+    <message>
+        <source>Force DXCC…</source>
+        <translation>强制 DXCC. . . . . . . .</translation>
+    </message>
+    <message>
+        <source>Selected: %1 (%2)</source>
+        <translation>选中 : %1 (单位:千美元)%2) (中文(简体) ).</translation>
+    </message>
+    <message>
+        <source>CQ zone (verify)</source>
+        <translation>CQ 区域( 核实)</translation>
+    </message>
+    <message>
+        <source>ITU zone (verify)</source>
+        <translation>ITU 区域( 核实)</translation>
+    </message>
+    <message>
+        <source>Call for local queue (not saved)</source>
+        <translation>呼叫本地队列( 未保存)</translation>
+    </message>
+    <message>
+        <source>Queue</source>
+        <translation>队列</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>移除</translation>
+    </message>
+    <message>
+        <source>Move queued call up</source>
+        <translation>移动已队列调用</translation>
+    </message>
+    <message>
+        <source>Move queued call down</source>
+        <translation>将队列调用下移</translation>
+    </message>
+    <message>
+        <source>Load next</source>
+        <translation>装入下一个</translation>
     </message>
     <message>
         <source>Date UTC</source>
@@ -5406,11 +9984,11 @@ QSL 状态：%6 · UTC 不完整：%7。
     </message>
     <message>
         <source>State</source>
-        <translation type="unfinished">州</translation>
+        <translation>州</translation>
     </message>
     <message>
         <source>TX pwr W</source>
-        <translation type="unfinished">发射功率 W</translation>
+        <translation>发射功率 W</translation>
     </message>
     <message>
         <source>Prop</source>
@@ -5425,6 +10003,26 @@ QSL 状态：%6 · UTC 不完整：%7。
         <translation>卫星模式</translation>
     </message>
     <message>
+        <source>Shared serial is assigned on save. Without a received grant, a local number may be used and may duplicate another station&apos;s number. Check the saved QSO before transmitting.</source>
+        <translation>共享序列被分配到保存上。 如果没有获得赠款, 可以使用本地号码, 也可以重复另一个站的编号 。 请检查所保存的 QSO 在发送前。</translation>
+    </message>
+    <message>
+        <source>Use experimental serial %1 · band %2 · event %3 · authority %4</source>
+        <translation>使用实验序列 %1 · 频段 %2 · 活动 %3 权力 %4</translation>
+    </message>
+    <message>
+        <source>Use experimental serial %1 (scope %2, authority %3) for this QSO</source>
+        <translation>使用实验序列 %1 (范围) %2,权限 %3用于此 。 QSO</translation>
+    </message>
+    <message>
+        <source>Use experimental serial: no grant available</source>
+        <translation>使用实验序列:没有可用的赠款</translation>
+    </message>
+    <message>
+        <source>UDP IDs are unauthenticated; multiple authorities can issue the same number. Verify before transmitting.</source>
+        <translation>UDP ID是不认证的; 多个当局可以发出相同的号码。 在发送前进行校验 。</translation>
+    </message>
+    <message>
         <source>Nr rcvd</source>
         <translation>收到的号</translation>
     </message>
@@ -5433,12 +10031,60 @@ QSL 状态：%6 · UTC 不完整：%7。
         <translation>发出的号</translation>
     </message>
     <message>
+        <source>Unavailable</source>
+        <translation>无法获取</translation>
+    </message>
+    <message>
+        <source>On save</source>
+        <translation>保存时</translation>
+    </message>
+    <message>
         <source>Comment</source>
         <translation>备注</translation>
     </message>
     <message>
+        <source>Received zone and location</source>
+        <translation>接收区和地点</translation>
+    </message>
+    <message>
+        <source>Contest transmitter</source>
+        <translation>竞技发射机</translation>
+    </message>
+    <message>
+        <source>Not assigned</source>
+        <translation>未分配</translation>
+    </message>
+    <message>
+        <source>required if %1 = %2</source>
+        <translation>需要时,如果 %1 ============================= (==================================================================================================================================== %2</translation>
+    </message>
+    <message>
+        <source>calculated: %1</source>
+        <translation>计算: %1</translation>
+    </message>
+    <message>
+        <source>Calculated when logging</source>
+        <translation>记录时计算</translation>
+    </message>
+    <message>
+        <source>YYYY-MM-DD</source>
+        <translation>YYYY-MM-DD</translation>
+    </message>
+    <message>
+        <source>Y or N</source>
+        <translation>Y 或 N 类型</translation>
+    </message>
+    <message>
         <source>%1 (%2) value</source>
         <translation>%1 (%2) 的值</translation>
+    </message>
+    <message>
+        <source>Custom field settings changed. Refresh the fields and review their values before saving.</source>
+        <translation>自定义字段设置已更改。 在保存前刷新字段并查看其值 。</translation>
+    </message>
+    <message>
+        <source>Refresh fields</source>
+        <translation>刷新字段</translation>
     </message>
     <message>
         <source>LOG QSO</source>
@@ -5621,6 +10267,520 @@ QSL 状态：%6 · UTC 不完整：%7。
     </message>
 </context>
 <context>
+    <name>PotaCatalogue</name>
+    <message>
+        <source>Cannot commit the catalogue file.</source>
+        <translation>无法输入目录文件 。</translation>
+    </message>
+    <message>
+        <source>Cannot commit the catalogue.</source>
+        <translation>无法输入目录 。</translation>
+    </message>
+    <message>
+        <source>Cannot copy the CSV snapshot.</source>
+        <translation>无法复制 CSV 快照 。</translation>
+    </message>
+    <message>
+        <source>Cannot create a CSV snapshot.</source>
+        <translation>无法创建 CSV 快照 。</translation>
+    </message>
+    <message>
+        <source>Cannot create a temporary catalogue.</source>
+        <translation>无法创建临时目录 。</translation>
+    </message>
+    <message>
+        <source>Cannot create the catalogue directory.</source>
+        <translation>无法创建目录目录 。</translation>
+    </message>
+    <message>
+        <source>Cannot create the temporary catalogue.</source>
+        <translation>无法创建临时目录 。</translation>
+    </message>
+    <message>
+        <source>Cannot initialise the catalogue.</source>
+        <translation>无法打开目录 。</translation>
+    </message>
+    <message>
+        <source>Cannot save the catalogue.</source>
+        <translation>无法保存目录 。</translation>
+    </message>
+    <message>
+        <source>Cannot store catalogue metadata.</source>
+        <translation>无法存储目录元数据 。</translation>
+    </message>
+    <message>
+        <source>Catalogue import cancelled or cannot read the CSV.</source>
+        <translation>目录导入已取消或无法读取 CSV 。</translation>
+    </message>
+    <message>
+        <source>Catalogue import cancelled or cannot read the catalogue.</source>
+        <translation>目录导入已取消或无法读取目录 。</translation>
+    </message>
+    <message>
+        <source>Catalogue import cancelled.</source>
+        <translation>目录导入已取消 。</translation>
+    </message>
+    <message>
+        <source>Invalid POTA CSV header.</source>
+        <translation>无效 POTA CSV头版.</translation>
+    </message>
+    <message>
+        <source>The CSV contains a malformed record.</source>
+        <translation>CSV包含一个错误的纪录.</translation>
+    </message>
+    <message>
+        <source>The CSV contains an invalid reference or status.</source>
+        <translation>CSV包含一个无效的引用或状态.</translation>
+    </message>
+    <message>
+        <source>The CSV contains duplicate references or cannot be stored.</source>
+        <translation>CSV包含重复的引用或无法存储.</translation>
+    </message>
+    <message>
+        <source>The CSV is empty or cannot be read.</source>
+        <translation>CSV 是空的或无法读取的 。</translation>
+    </message>
+    <message>
+        <source>The CSV is unavailable or exceeds the size limit.</source>
+        <translation>CSV 不可用或超过大小限制 。</translation>
+    </message>
+    <message>
+        <source>The POTA CSV is missing required columns.</source>
+        <translation>该 POTA CSV 缺少所需的列 。</translation>
+    </message>
+    <message>
+        <source>The destination changed and is not a POTA catalogue.</source>
+        <translation>目的地变了,不是 POTA 目录。</translation>
+    </message>
+    <message>
+        <source>The destination exists and is not a POTA catalogue.</source>
+        <translation>目的地已经存在,不是 POTA 目录。</translation>
+    </message>
+</context>
+<context>
+    <name>PredictDialog</name>
+    <message>
+        <source>PREDICT satellite tracker</source>
+        <translation>PREDICT 卫星跟踪仪</translation>
+    </message>
+    <message>
+        <source>PREDICT UDP server</source>
+        <translation>PREDICT UDP 服务器</translation>
+    </message>
+    <message>
+        <source>IP address</source>
+        <translation>IP 地址</translation>
+    </message>
+    <message>
+        <source>Tracker IP address</source>
+        <translation>跟踪IP地址</translation>
+    </message>
+    <message>
+        <source>Tracker port</source>
+        <translation>跟踪端口</translation>
+    </message>
+    <message>
+        <source>Exact satellite name</source>
+        <translation>精确的卫星名称</translation>
+    </message>
+    <message>
+        <source>Read snapshot</source>
+        <translation>读取快照</translation>
+    </message>
+    <message>
+        <source>Snapshot received</source>
+        <translation>已收到快照</translation>
+    </message>
+    <message>
+        <source>Tracker error: %1</source>
+        <translation>跟踪器错误 : %1</translation>
+    </message>
+    <message>
+        <source>Enter a numeric IP, port and satellite name (up to 25 characters).</source>
+        <translation>输入一个数字IP,端口和卫星名称(最多25个字符).</translation>
+    </message>
+    <message>
+        <source>Tracker is read-only. Rotor 1 moves only when you request or enable pointing.</source>
+        <translation>Tracker是只读的。 Rotor 1 只在您请求或启用指针时移动 。</translation>
+    </message>
+    <message>
+        <source>Enter a valid UTC start in YYYY-MM-DDTHH:MM:SSZ format, or leave it empty for now.</source>
+        <translation>输入一个有效的 UTC 以YYY-MM-DDTHH:MM:SSZ格式开始,或暂时留空.</translation>
+    </message>
+    <message>
+        <source>Read the selected satellite before pointing the rotor.</source>
+        <translation>在指向转子前先读取选定的卫星 。</translation>
+    </message>
+    <message>
+        <source>Rotor 1 must be connected and support azimuth and elevation.</source>
+        <translation>旋转1号必须连接,支持方位角和高程。</translation>
+    </message>
+    <message>
+        <source>Turn off Follow DX on rotor 1 before satellite pointing.</source>
+        <translation>在卫星指向前跟随转子1的DX关闭.</translation>
+    </message>
+    <message>
+        <source>Rotor 1 is no longer ready for satellite pointing.</source>
+        <translation>旋转1号已经无法进行卫星定位了</translation>
+    </message>
+    <message>
+        <source>Pointing requested for rotor 1; verify the rotor position.</source>
+        <translation>请求指向转子1;验证转子位置.</translation>
+    </message>
+    <message>
+        <source>Stop requested. Verify that rotor 1 has stopped.</source>
+        <translation>停止请求。 请检查旋转器 1 已停止 。</translation>
+    </message>
+    <message>
+        <source>No stop command was sent. Rotor 1 may still be moving.</source>
+        <translation>没有发出停止命令 旋转1号可能还在移动</translation>
+    </message>
+    <message>
+        <source>Automatic rotor tracking stopped: the rotor reported an error.</source>
+        <translation>自动转子跟踪停止:转子报告出错.</translation>
+    </message>
+    <message>
+        <source>Automatic rotor tracking stopped: rotor unavailable or Follow DX enabled.</source>
+        <translation>自动转子跟踪已停止: 转子不可用或已启用跟随 DX 。</translation>
+    </message>
+    <message>
+        <source>Automatic rotor tracking stopped for another rotor command.</source>
+        <translation>自动转子跟踪停止了, 用于另一个转子命令 。</translation>
+    </message>
+    <message>
+        <source>Automatic rotor tracking stopped because rotor limits are changing.</source>
+        <translation>自动转子跟踪由于转子限制正在改变而停止 。</translation>
+    </message>
+    <message>
+        <source>Select a transponder model.</source>
+        <translation>选择一个转发器模型 。</translation>
+    </message>
+    <message>
+        <source>Pass selected for review; no radio command sent.</source>
+        <translation>选中要复核的通过; 没有发送无线电命令 。</translation>
+    </message>
+    <message>
+        <source>Reading…</source>
+        <translation>正在读取...</translation>
+    </message>
+    <message>
+        <source>Passes received; orbital data changed, so the previous tracker reading was cleared.</source>
+        <translation>收到通行证;轨道数据改变,因此之前的跟踪器读数被清除.</translation>
+    </message>
+    <message>
+        <source>Requested passes received</source>
+        <translation>收到的申请通行证</translation>
+    </message>
+    <message>
+        <source>Incomplete schedule: %1</source>
+        <translation>不完整的时间表 : %1</translation>
+    </message>
+    <message>
+        <source>Pass received; orbital data changed, so the previous tracker reading was cleared.</source>
+        <translation>收到通过;轨道数据变更,因此之前的跟踪器读数被清除.</translation>
+    </message>
+    <message>
+        <source>Pass received; orbital data changed, so the previous schedule was cleared.</source>
+        <translation>收到通过;轨道数据改变,因此先前的时间表被清除.</translation>
+    </message>
+    <message>
+        <source>Snapshot received; orbital data changed, so previous predictions were cleared.</source>
+        <translation>收到快照;轨道数据发生变化,因此先前的预测被清除.</translation>
+    </message>
+    <message>
+        <source>Automatic rotor tracking stopped; review the tracker and rotor.</source>
+        <translation>自动转子跟踪停止;审查跟踪器和转子.</translation>
+    </message>
+    <message>
+        <source>Automatic rotor tracking stopped.</source>
+        <translation>自动转子跟踪停止 。</translation>
+    </message>
+    <message>
+        <source>Point rotor 1 to satellite</source>
+        <translation>点转子 1 到 卫星</translation>
+    </message>
+    <message>
+        <source>Point rotor 1 to the current satellite position</source>
+        <translation>1号点转子到目前的卫星位置</translation>
+    </message>
+    <message>
+        <source>Other clients of an external rotor server may issue commands that this tracker cannot detect.</source>
+        <translation>外部转子服务器的其他客户端可能发布命令,而该跟踪器无法检测到.</translation>
+    </message>
+    <message>
+        <source>Track satellite with rotor 1 automatically</source>
+        <translation>自动带转子1的跟踪卫星</translation>
+    </message>
+    <message>
+        <source>Automatic rotor tracking stopped; verify the rotor has stopped.</source>
+        <translation>自动转子跟踪已停止; 验证转子已停止 。</translation>
+    </message>
+    <message>
+        <source>Transponder model</source>
+        <translation>转发器模型</translation>
+    </message>
+    <message>
+        <source>Independent frequencies / FM</source>
+        <translation>独立频率/调频</translation>
+    </message>
+    <message>
+        <source>Linear: inverting</source>
+        <translation>线性:反转</translation>
+    </message>
+    <message>
+        <source>Linear: non-inverting</source>
+        <translation>线性:非倒置</translation>
+    </message>
+    <message>
+        <source>Uplink centre offset (kHz)</source>
+        <translation>上行链路中心偏移 (kHz)</translation>
+    </message>
+    <message>
+        <source>Uplink centre offset in kHz</source>
+        <translation>上行链路中心( kHz) 折抵</translation>
+    </message>
+    <message>
+        <source>Half bandwidth (kHz)</source>
+        <translation>半带宽( kHz)</translation>
+    </message>
+    <message>
+        <source>Linear half bandwidth in kHz</source>
+        <translation>线性半带宽( kHz)</translation>
+    </message>
+    <message>
+        <source>Enter nominal uplink/downlink centre frequencies and half bandwidth for this transponder. This ideal 1:1 mapping is not a satellite catalogue; verify current limits and operating mode.</source>
+        <translation>输入此转发器的名义上行/ 下行链路中心频率和半带宽。 此理想的 1: 1 映射不是卫星目录; 验证当前限制和操作模式 。</translation>
+    </message>
+    <message>
+        <source>Uplink centre TX MHz</source>
+        <translation>TX MHz 上链中心</translation>
+    </message>
+    <message>
+        <source>Downlink centre RX MHz</source>
+        <translation>下行链路中心RX MHz</translation>
+    </message>
+    <message>
+        <source>Planning start UTC: YYYY-MM-DDTHH:MM:SSZ (empty = now)</source>
+        <translation>规划开始 UTC:YYY-MM-DDTH:MM:SSZ(空=现在)</translation>
+    </message>
+    <message>
+        <source>Optional UTC planning start</source>
+        <translation>可选 UTC 规划开始</translation>
+    </message>
+    <message>
+        <source>Minimum sampled elevation (°)</source>
+        <translation>最低采样海拔(°)</translation>
+    </message>
+    <message>
+        <source>Minimum sampled elevation in degrees</source>
+        <translation>最低采样高度(度)</translation>
+    </message>
+    <message>
+        <source>Number of passes</source>
+        <translation>通行证数目</translation>
+    </message>
+    <message>
+        <source>Number of predicted passes</source>
+        <translation>预计通行证数</translation>
+    </message>
+    <message>
+        <source>Plan passes</source>
+        <translation>计划通行证</translation>
+    </message>
+    <message>
+        <source>Predicting passes…</source>
+        <translation>预示性通行证...</translation>
+    </message>
+    <message>
+        <source>Enter a valid server and satellite name.</source>
+        <translation>输入有效的服务器和卫星名称 。</translation>
+    </message>
+    <message>
+        <source>Cancel plan</source>
+        <translation>取消计划</translation>
+    </message>
+    <message>
+        <source>Predicting pass %1 of %2…</source>
+        <translation>预测通过 %1 页:1 %2. . . . . . . .</translation>
+    </message>
+    <message>
+        <source>Showing %1 of %2 predicted passes at or above the minimum sampled elevation.</source>
+        <translation>显示 %1 页:1 %2 预测通过时,或高于取样的最低海拔。</translation>
+    </message>
+    <message>
+        <source>Predictions use sampled elevations and the same TLE. Check the TLE epoch and current operating conditions before use.</source>
+        <translation>预测会使用抽样高程和相同的 TLE. 在使用前检查 TLE 时代和当前操作条件 。</translation>
+    </message>
+    <message>
+        <source>UTC %1 – %2 · maximum sampled elevation %3° · TLE epoch %4</source>
+        <translation>UTC %1 - – 说吧 – %2 • 最大取样海拔 %3° − TLE 时代 %4</translation>
+    </message>
+    <message>
+        <source>Selected</source>
+        <translation>选中</translation>
+    </message>
+    <message>
+        <source>Select</source>
+        <translation>选择</translation>
+    </message>
+    <message>
+        <source>Select pass %1</source>
+        <translation>选择通过 %1</translation>
+    </message>
+    <message>
+        <source>Selected pass UTC: %1 – %2 · maximum sampled elevation %3°</source>
+        <translation>选中的传球 UTC显示 : %1 - – 说吧 – %2 • 最大取样海拔 %3°</translation>
+    </message>
+    <message>
+        <source>Satellite: %1</source>
+        <translation>卫星: %1</translation>
+    </message>
+    <message>
+        <source>Azimuth: %1° · Elevation: %2°</source>
+        <translation>半径 : %1° − 高度: %2°</translation>
+    </message>
+    <message>
+        <source>Below the tracker station&apos;s horizon at this snapshot. Verify the pass and station location before operating.</source>
+        <translation>追踪车站的地平线下方,请在运行前验证通过和车站位置.</translation>
+    </message>
+    <message>
+        <source>Next AOS/LOS (Unix UTC): %1</source>
+        <translation>下届AOS/LOS( UNix) UTC⁇ : %1</translation>
+    </message>
+    <message>
+        <source>Doppler at 100 MHz: %1 Hz</source>
+        <translation>100兆赫的多普勒: %1 赫兹</translation>
+    </message>
+    <message>
+        <source>Received (UTC): %1</source>
+        <translation>实收(UTC⁇ : %1</translation>
+    </message>
+    <message>
+        <source>TLE epoch (UTC): %1</source>
+        <translation>TLE 时代 (UTC⁇ : %1</translation>
+    </message>
+    <message>
+        <source>TLE age unavailable</source>
+        <translation>无法使用 TLE 年龄</translation>
+    </message>
+    <message>
+        <source>TLE epoch is in the future; check clocks.</source>
+        <translation>TLE epoch is in the future; 检查时钟.</translation>
+    </message>
+    <message>
+        <source>TLE is %1 days old; update orbital data before use.</source>
+        <translation>TLE是,我们... %1 天数;在使用前更新轨道数据。</translation>
+    </message>
+    <message>
+        <source>TLE age: %1 days (check suitability for this satellite).</source>
+        <translation>TLE 年龄 : %1 天数(检查是否适合该卫星)。</translation>
+    </message>
+    <message>
+        <source>A received snapshot does not guarantee current tracking. PREDICT must be running and its orbital data must be maintained.</source>
+        <translation>收到快照并不能保证目前的跟踪,PREDICT必须运行,其轨道数据必须维护.</translation>
+    </message>
+    <message>
+        <source>Port</source>
+        <translation>端口</translation>
+    </message>
+    <message>
+        <source>Load satellites</source>
+        <translation>装入卫星</translation>
+    </message>
+    <message>
+        <source>Available tracked satellites</source>
+        <translation>现有跟踪卫星</translation>
+    </message>
+    <message>
+        <source>Satellite list received</source>
+        <translation>收到卫星名单</translation>
+    </message>
+    <message>
+        <source>Enter a numeric IP and a valid port.</source>
+        <translation>输入一个数字IP和一个有效的端口。</translation>
+    </message>
+    <message>
+        <source>Refresh automatically (2.5 s after each reading)</source>
+        <translation>自动刷新( 每次读完2.5 s)</translation>
+    </message>
+    <message>
+        <source>Predict next pass</source>
+        <translation>预想下一关</translation>
+    </message>
+    <message>
+        <source>Following pass</source>
+        <translation>传球后</translation>
+    </message>
+    <message>
+        <source>Cancel prediction</source>
+        <translation>取消预测</translation>
+    </message>
+    <message>
+        <source>Predicting pass…</source>
+        <translation>预知的传球...</translation>
+    </message>
+    <message>
+        <source>Pass received</source>
+        <translation>收到通行证</translation>
+    </message>
+    <message>
+        <source>Enter a valid server and satellite name for pass prediction.</source>
+        <translation>输入有效的服务器和卫星名称用于通过预测 。</translation>
+    </message>
+    <message>
+        <source>Prediction TLE epoch: %1</source>
+        <translation>预测 TLE 时代 : %1</translation>
+    </message>
+    <message>
+        <source>Orbital data may be stale; verify before use.</source>
+        <translation>轨道数据可能已经过时;在使用前进行核实。</translation>
+    </message>
+    <message>
+        <source>Read the selected satellite first.</source>
+        <translation>先读取所选卫星.</translation>
+    </message>
+    <message>
+        <source>Finish or close the existing satellite QSO draft first.</source>
+        <translation>完成或关闭现有卫星 QSO 草案初稿。</translation>
+    </message>
+    <message>
+        <source>Review the draft before saving; no radio command was sent.</source>
+        <translation>保存前先审查草稿;没有发出无线电命令。</translation>
+    </message>
+    <message>
+        <source>Nominal uplink TX MHz</source>
+        <translation>名义上连通 TX MHz</translation>
+    </message>
+    <message>
+        <source>Nominal downlink RX MHz</source>
+        <translation>名义下行链路RX MHz</translation>
+    </message>
+    <message>
+        <source>Preview Doppler</source>
+        <translation>预览多普勒</translation>
+    </message>
+    <message>
+        <source>Corrected TX %1 MHz · RX %2 MHz</source>
+        <translation>更正 TX %1 MHz − RX 电源 %2 兆赫( MHz)</translation>
+    </message>
+    <message>
+        <source>Prepare QSO…</source>
+        <translation>准备 QSO. . . . . . . .</translation>
+    </message>
+    <message>
+        <source>Tracker reading expired; read it again.</source>
+        <translation>跟踪器读取过期; 重新读取 。</translation>
+    </message>
+    <message>
+        <source>Read-only: the tracker controls neither radio nor rotor</source>
+        <translation>只读: 跟踪器既不控制收音机,也不控制旋转器</translation>
+    </message>
+    <message>
+        <source>Pass UTC: %1 – %2 · maximum sampled elevation %3°</source>
+        <translation>传球 UTC显示 : %1 - – 说吧 – %2 • 最大取样海拔 %3°</translation>
+    </message>
+</context>
+<context>
     <name>PropagationPanel</name>
     <message>
         <source>good</source>
@@ -5734,6 +10894,10 @@ QSL 状态：%6 · UTC 不完整：%7。
         <translation>Club Log 下载包含其他电台呼号；未导入任何内容</translation>
     </message>
     <message>
+        <source>Cannot estimate this import: %1</source>
+        <translation>无法估计此导入 : %1</translation>
+    </message>
+    <message>
         <source>Club Log download contains an invalid remote QSO identifier; nothing was imported</source>
         <translation>Club Log 下载包含无效的远程 QSO 标识符；未导入任何内容</translation>
     </message>
@@ -5746,12 +10910,36 @@ QSL 状态：%6 · UTC 不完整：%7。
         <translation>无法为预览准备临时 Club Log 下载</translation>
     </message>
     <message>
+        <source>Log file changed before the paper QSL operation</source>
+        <translation>在纸质 QSL 操作前更改日志文件</translation>
+    </message>
+    <message>
+        <source>Log identity changed before the paper QSL operation</source>
+        <translation>在纸张 QSL 操作前更改了日志身份</translation>
+    </message>
+    <message>
+        <source>Log file changed during the paper QSL operation</source>
+        <translation>在纸质 QSL 操作中更改日志文件</translation>
+    </message>
+    <message>
         <source>The original QSO no longer matches the log.</source>
         <translation>原始 QSO 已与日志不再一致。</translation>
     </message>
     <message>
+        <source>Cannot read current QSL status: %1</source>
+        <translation>无法读取当前 QSL 状态 : %1</translation>
+    </message>
+    <message>
         <source>The original log is unavailable.</source>
         <translation>原始日志不可用。</translation>
+    </message>
+    <message>
+        <source>The original log file changed.</source>
+        <translation>原日志文件已更改 。</translation>
+    </message>
+    <message>
+        <source>Log identity changed during email preparation</source>
+        <translation>在电子邮件准备中更改了日志身份</translation>
     </message>
 </context>
 <context>
@@ -5809,8 +10997,44 @@ QSL 状态：%6 · UTC 不完整：%7。
         <translation>API 密钥未被接受%1：请在 crx.cloud（用户 → My account → my-api）核对，然后在 设置 → QSL 服务 中重新粘贴</translation>
     </message>
     <message>
+        <source>TQSL cancelled after launch; check LoTW before retrying</source>
+        <translation>发射后 TQSL 已取消; 请检查 LoTW 重试前</translation>
+    </message>
+    <message>
+        <source>TQSL received an unexpected LoTW response; check LoTW before retrying (%1)</source>
+        <translation>TQSL 收到了一个出乎意料的 LoTW 响应; 检查 LoTW 重试前( E)%1) (中文(简体) ).</translation>
+    </message>
+    <message>
+        <source>TQSL network failure; check LoTW before retrying (%1)</source>
+        <translation>TQSL 网络失败; 检查 LoTW 重试前( E)%1) (中文(简体) ).</translation>
+    </message>
+    <message>
+        <source>TQSL: error %1 %2; check LoTW before retrying</source>
+        <translation>TQSL: 错误 %1 %2; 检查 LoTW 重试前</translation>
+    </message>
+    <message>
+        <source>CRX Logbook: unrecognised response; check the remote log before retrying</source>
+        <translation>CRX 日志: 无法识别的响应; 在重试前检查远程日志</translation>
+    </message>
+    <message>
+        <source>CRX Logbook: conflicting success and error; check the remote log before retrying</source>
+        <translation>CRX 日志: 成功与错误冲突; 在重试前检查远程日志</translation>
+    </message>
+    <message>
+        <source>CRX Logbook: contradictory HTTP status %1; check the remote log before retrying</source>
+        <translation>CRX 日志: 矛盾的 HTTP 状态 %1; 在重试前检查远程日志</translation>
+    </message>
+    <message>
+        <source>CRX Logbook: duplicate response is ambiguous; check the remote log before retrying</source>
+        <translation>CRX 日志: 重复响应模糊; 在重试前检查远程日志</translation>
+    </message>
+    <message>
         <source>unexpected answer</source>
         <translation>意外的响应</translation>
+    </message>
+    <message>
+        <source>Wavelog: response uncertain; check the remote log before retrying</source>
+        <translation>Wavelog: 响应不确定; 重试前检查远程日志</translation>
     </message>
     <message>
         <source>Wavelog: already there</source>
@@ -5915,7 +11139,7 @@ QSL 状态：%6 · UTC 不完整：%7。
     <name>QslCardController</name>
     <message>
         <source>No QSO to make a card for.</source>
-        <translation type="unfinished">没有可以做卡片的 QSO。</translation>
+        <translation>没有可以做卡片的 QSO。</translation>
     </message>
 </context>
 <context>
@@ -6324,6 +11548,18 @@ QSL 状态：%6 · UTC 不完整：%7。
 <context>
     <name>QslDownload</name>
     <message>
+        <source>eQSL: conflicting repeated field %1 in record %2; review the response</source>
+        <translation>eQSL: 相冲突重复字段 %1 记录中 %2; 审查答复</translation>
+    </message>
+    <message>
+        <source>eQSL: invalid or incomplete ADIF response</source>
+        <translation>eQSL无效或不完整 ADIF 回应</translation>
+    </message>
+    <message>
+        <source>QRZ: invalid or incomplete ADIF response</source>
+        <translation>QRZ无效或不完整 ADIF 回应</translation>
+    </message>
+    <message>
         <source>QRZ: unexpected answer</source>
         <translation>QRZ：意外的回应</translation>
     </message>
@@ -6334,6 +11570,14 @@ QSL 状态：%6 · UTC 不完整：%7。
     <message>
         <source>QRZ: %1</source>
         <translation>QRZ：%1</translation>
+    </message>
+    <message>
+        <source>QRZ: conflicting repeated field %1 in record %2; review the response</source>
+        <translation>QRZ: 相冲突重复字段 %1 记录中 %2; 审查答复</translation>
+    </message>
+    <message>
+        <source>eQSL: username and password are required</source>
+        <translation>eQSL: 需要用户名和密码</translation>
     </message>
     <message>
         <source>eQSL: download stopped</source>
@@ -6352,8 +11596,20 @@ QSL 状态：%6 · UTC 不完整：%7。
         <translation>eQSL：文件没有生成（%1）</translation>
     </message>
     <message>
+        <source>QRZ: logbook API key is required</source>
+        <translation>QRZ: 需要日志 API 密钥</translation>
+    </message>
+    <message>
+        <source>QRZ Logbook refused the confirmation request (HTTP %1). Check the Logbook API key and subscription.</source>
+        <translation>QRZ 日志拒绝了确认请求( HTTP) %1。检查日志 API 密钥和订阅。</translation>
+    </message>
+    <message>
         <source>QRZ: download stopped</source>
         <translation>QRZ：下载已停止</translation>
+    </message>
+    <message>
+        <source>QRZ: pagination could not continue safely; no confirmations were imported</source>
+        <translation>QRZ: 无法安全地继续页盖;没有输入确认文件</translation>
     </message>
 </context>
 <context>
@@ -6431,6 +11687,62 @@ QSL 状态：%6 · UTC 不完整：%7。
         <translation>错误</translation>
     </message>
     <message>
+        <source>Save LoTW report</source>
+        <translation>保存 LoTW 报告</translation>
+    </message>
+    <message>
+        <source>Text files (*.txt)</source>
+        <translation>文本文件 (*.txt)</translation>
+    </message>
+    <message>
+        <source>LoTW report saved.</source>
+        <translation>LoTW 已保存报告。</translation>
+    </message>
+    <message>
+        <source>This candidate has changed or is no longer available. Run the download again.</source>
+        <translation>此候选人已经更改或不再可用 。 再次运行下载 。</translation>
+    </message>
+    <message>
+        <source>own location updated</source>
+        <translation>自己更新位置</translation>
+    </message>
+    <message>
+        <source>details updated</source>
+        <translation>更新的详情</translation>
+    </message>
+    <message>
+        <source>other profile</source>
+        <translation>其他简介</translation>
+    </message>
+    <message>
+        <source>ambiguous</source>
+        <translation>含糊不清</translation>
+    </message>
+    <message>
+        <source>location differs</source>
+        <translation>地点不同</translation>
+    </message>
+    <message>
+        <source>database error</source>
+        <translation>数据库错误</translation>
+    </message>
+    <message>
+        <source>invalid</source>
+        <translation>无效</translation>
+    </message>
+    <message>
+        <source>QSO IDs: %1</source>
+        <translation>QSO 身份证: %1</translation>
+    </message>
+    <message>
+        <source>%1 (%2): %3 new, %4 already marked, %5 not matched, %6 invalid, %7 ambiguous, %8 database errors</source>
+        <translation>%1 (单位:千美元)%2⁇ : %3 新设, %4 已经标记, %5 未匹配, 无法匹配 。 %6 无效, %7 模棱两可 %8 数据库错误</translation>
+    </message>
+    <message>
+        <source>database errors</source>
+        <translation>数据库错误</translation>
+    </message>
+    <message>
         <source>No confirmations downloaded yet: use LoTW, eQSL or QRZ in the QSL tab.</source>
         <translation>尚未下载确认：请在 QSL 选项卡中使用 LoTW、eQSL 或 QRZ。</translation>
     </message>
@@ -6455,6 +11767,22 @@ QSL 状态：%6 · UTC 不完整：%7。
         <translation>全部</translation>
     </message>
     <message>
+        <source>Details updated</source>
+        <translation>更新的细节</translation>
+    </message>
+    <message>
+        <source>Own location updated</source>
+        <translation>本地位置已更新</translation>
+    </message>
+    <message>
+        <source>Ambiguous</source>
+        <translation>含蓄</translation>
+    </message>
+    <message>
+        <source>Location differences</source>
+        <translation>地点差异</translation>
+    </message>
+    <message>
         <source>only new DXCC</source>
         <translation>仅新 DXCC</translation>
     </message>
@@ -6465,6 +11793,14 @@ QSL 状态：%6 · UTC 不完整：%7。
     <message>
         <source>Pick a row</source>
         <translation>选择一行</translation>
+    </message>
+    <message>
+        <source>Candidates are from the saved download summary; recheck the current log before acting.</source>
+        <translation>候选人来自已保存的下载摘要; 在动作前重新检查当前日志 。</translation>
+    </message>
+    <message>
+        <source>Open QSO</source>
+        <translation>打开 QSO</translation>
     </message>
     <message>
         <source>The eQSL card of a row shows up here.</source>
@@ -6483,6 +11819,10 @@ QSL 状态：%6 · UTC 不完整：%7。
         <translation>打开 QSO</translation>
     </message>
     <message>
+        <source>Save LoTW report…</source>
+        <translation>保存 LoTW 报告...</translation>
+    </message>
+    <message>
         <source>Copy as text</source>
         <translation>复制为文本</translation>
     </message>
@@ -6497,6 +11837,462 @@ QSL 状态：%6 · UTC 不完整：%7。
     <message>
         <source>Close</source>
         <translation>关闭</translation>
+    </message>
+</context>
+<context>
+    <name>QslOcrDialog</name>
+    <message>
+        <source>Read QSL image locally</source>
+        <translation>本地读取 QSL 图像</translation>
+    </message>
+    <message>
+        <source>Review every result</source>
+        <translation>审查每一项结果</translation>
+    </message>
+    <message>
+        <source>Select a local QSL image</source>
+        <translation>选择本地的 QSL 图像</translation>
+    </message>
+    <message>
+        <source>Images (*.png *.jpg *.jpeg *.tif *.tiff *.bmp *.webp)</source>
+        <translation>图片 (*.png *.jpg *.jpeg *.tif *.tiff *.bmp *.webp) 互联网档案馆的存檔,存档日期2013-03-02.</translation>
+    </message>
+    <message>
+        <source>All files (*)</source>
+        <translation>所有文件 (*)</translation>
+    </message>
+    <message>
+        <source>Local OCR is a suggestion only. Verify calls, dates, times and every other field against the image. It does not change the QSO or confirmation status.</source>
+        <translation>本地 OCR 仅仅是一个建议。 请对照图像校验电话、 日期、 时间和每个其它字段。 它不会改变 QSO 或确认状态。</translation>
+    </message>
+    <message>
+        <source>Choose image…</source>
+        <translation>选择图像...</translation>
+    </message>
+    <message>
+        <source>No image selected</source>
+        <translation>未选择图像</translation>
+    </message>
+    <message>
+        <source>Read image</source>
+        <translation>读取图像</translation>
+    </message>
+    <message>
+        <source>Engine: %1 · English model</source>
+        <translation>引擎数 : %1 · 英语模式</translation>
+    </message>
+    <message>
+        <source>Tesseract OCR is not installed or not on the search path.</source>
+        <translation>魔方OCR没有安装或不安装在搜索路径上.</translation>
+    </message>
+    <message>
+        <source>Reading locally…</source>
+        <translation>本地读取...</translation>
+    </message>
+    <message>
+        <source>Recognized text</source>
+        <translation>公认文本</translation>
+    </message>
+    <message>
+        <source>Unverified suggestions — choose a callsign or enter one manually. Optional date and time filters use UTC and apply only when selected.</source>
+        <translation>未验证的建议——选择一个调用符号或手动输入一个。可选日期和时间过滤器使用 UTC ,并仅在选定时适用。</translation>
+    </message>
+    <message>
+        <source>Choose a callsign…</source>
+        <translation>选择调用符号...</translation>
+    </message>
+    <message>
+        <source>Manual callsign</source>
+        <translation>手动调用符号</translation>
+    </message>
+    <message>
+        <source>similar calls</source>
+        <translation>类似电话</translation>
+    </message>
+    <message>
+        <source>Include similar calls (one character added, removed, substituted or adjacent swap)</source>
+        <translation>包含类似调用( 添加、 删除、 替换或相邻的互换一个字符)</translation>
+    </message>
+    <message>
+        <source>Similar matches are suggestions only; verify each callsign on the image, including any slash.</source>
+        <translation>类似的匹配只是建议;验证图像上的每个调用符号,包括任何斜线.</translation>
+    </message>
+    <message>
+        <source>A suggested time may be local. Confirm the UTC time and date before searching; no time-zone conversion is applied.</source>
+        <translation>建议的时间可以是当地时间。 UTC 搜索前的时间和日期;没有应用时间区转换。</translation>
+    </message>
+    <message>
+        <source>Manual UTC date YYYY-MM-DD</source>
+        <translation>手动 UTC 日期 YYYY-MM-DD</translation>
+    </message>
+    <message>
+        <source>Manual UTC date</source>
+        <translation>手动 UTC 日期</translation>
+    </message>
+    <message>
+        <source>Manual UTC time HH:MM</source>
+        <translation>手动 UTC 时间 HH:MM</translation>
+    </message>
+    <message>
+        <source>Manual UTC time</source>
+        <translation>手动 UTC 时间</translation>
+    </message>
+    <message>
+        <source>Manual date or time overrides its selected suggestion. Date and time filter the search; band and mode remain suggestions for review. Ambiguous dates require an explicit choice.</source>
+        <translation>手动日期或时间会取代它选定的建议。搜索日期和时间过滤器;频段和模式仍然是审查建议。模糊的日期需要明确的选择。</translation>
+    </message>
+    <message>
+        <source>Results for: %1</source>
+        <translation>以下方面的结果: %1</translation>
+    </message>
+    <message>
+        <source>No matches for the selected search criteria in the current log.</source>
+        <translation>在当前日志中没有选中的搜索标准匹配 。</translation>
+    </message>
+    <message>
+        <source>similar — verify</source>
+        <translation>类似——核查</translation>
+    </message>
+    <message>
+        <source>invalid recorded timestamp: %1</source>
+        <translation>无效的录制时间戳 : %1</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>移除</translation>
+    </message>
+    <message>
+        <source>Remove QSO %1 from selection</source>
+        <translation>删除 QSO %1 从选择中</translation>
+    </message>
+    <message>
+        <source>Low-confidence words (below 75/100; not a probability)</source>
+        <translation>低自信词( 低于 75/ 100; 不为概率)</translation>
+    </message>
+    <message>
+        <source>Suggested callsigns</source>
+        <translation>建议的呼号</translation>
+    </message>
+    <message>
+        <source>Find exact callsign</source>
+        <translation>查找确切的呼号</translation>
+    </message>
+    <message>
+        <source>Cancel search</source>
+        <translation>取消搜索</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>日期</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>时间</translation>
+    </message>
+    <message>
+        <source>Band</source>
+        <translation>波段</translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <translation>模式</translation>
+    </message>
+    <message>
+        <source>Showing the first 100 matches; refine the search separately.</source>
+        <translation>显示前100个匹配点; 分别完善搜索.</translation>
+    </message>
+    <message>
+        <source>Some suggestions are omitted; review the complete OCR text.</source>
+        <translation>略去一些建议;审查完整的OCR文本.</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>Temporary image copy · SHA-256 %1…</source>
+        <translation>临时图像复制件 · SHA-256 %1. . . . . . . .</translation>
+    </message>
+    <message>
+        <source>Selected for attachment: %1</source>
+        <translation>选中附件 : %1</translation>
+    </message>
+    <message>
+        <source>Approval stores the OCR image copy and recognized text with the selected QSO; it does not mark them confirmed.</source>
+        <translation>批准将 OCR 图像复制件和已识别文本与所选文本保存在一起 QSO;它没有标记它们得到确认。</translation>
+    </message>
+    <message>
+        <source>Approve and attach copy</source>
+        <translation>核准并附上副本</translation>
+    </message>
+    <message>
+        <source>Cancel save</source>
+        <translation>取消保存</translation>
+    </message>
+    <message>
+        <source>Saved: %1 QSO, %2 new links</source>
+        <translation>已保存 : %1 QSO, , (中文). %2 新链接</translation>
+    </message>
+    <message>
+        <source>Use Import scan or image in the QSO detail to attach a different file separately.</source>
+        <translation>使用导入扫描或图像 QSO 细节以单独附加不同的文件。</translation>
+    </message>
+    <message>
+        <source>Select QSO %1 for attachment</source>
+        <translation>选择 QSO %1 用于附件</translation>
+    </message>
+    <message>
+        <source>Use Import scan or image in the QSO detail to attach the original separately.</source>
+        <translation>使用导入扫描或图像 QSO 细节将单独附上原件。</translation>
+    </message>
+    <message>
+        <source>Unverified suggestions — select a callsign to search the current log.</source>
+        <translation>未经验证的建议——选择一个调用符号来搜索当前日志.</translation>
+    </message>
+    <message>
+        <source>No exact callsign matches in the current log.</source>
+        <translation>当前日志中没有精确的呼号匹配 。</translation>
+    </message>
+</context>
+<context>
+    <name>QslOcrHistoryDialog</name>
+    <message>
+        <source>OCR acquisition history</source>
+        <translation>OCR 购置历史</translation>
+    </message>
+    <message>
+        <source>Review every affected QSO</source>
+        <translation>审查每一个受影响的人 QSO</translation>
+    </message>
+    <message>
+        <source>Undo links created by this acquisition for up to %1 QSO? Existing or later-used links are protected. The image and audit record remain.</source>
+        <translation>撤消此获取创建的链接最多 %1 QSO现有或后用的链接受到保护。图像和审计记录保持不变。</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>Undo acquisition links</source>
+        <translation>撤消获取链接</translation>
+    </message>
+    <message>
+        <source>An acquisition can involve several QSO. Review every target before undoing it.</source>
+        <translation>一项收购可能涉及若干项 QSO检查每个目标,然后解除它。</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>刷新</translation>
+    </message>
+    <message>
+        <source>Newer</source>
+        <translation>更新</translation>
+    </message>
+    <message>
+        <source>Saved transcription revisions</source>
+        <translation>已保存的抄录订正</translation>
+    </message>
+    <message>
+        <source>Older</source>
+        <translation>老年人</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>关闭</translation>
+    </message>
+    <message>
+        <source>Revision %1 · %2</source>
+        <translation>订正 %1 · 妇女 %2</translation>
+    </message>
+    <message>
+        <source>No saved revisions.</source>
+        <translation>没有保存的修改 。</translation>
+    </message>
+    <message>
+        <source>This revision is truncated in the viewer.</source>
+        <translation>此修订在观者中截断.</translation>
+    </message>
+    <message>
+        <source>Working…</source>
+        <translation>处理中…</translation>
+    </message>
+    <message>
+        <source>Undone</source>
+        <translation>解开</translation>
+    </message>
+    <message>
+        <source>No OCR acquisitions for this QSO.</source>
+        <translation>没有为此购买OCR QSO. .  ⁇ .</translation>
+    </message>
+    <message>
+        <source>Image SHA-256: %1</source>
+        <translation>图片 SHA-256: %1</translation>
+    </message>
+    <message>
+        <source>Affected QSO (new links are marked +):</source>
+        <translation>受影响 QSO (新链接标记为+):</translation>
+    </message>
+    <message>
+        <source>changed or unavailable</source>
+        <translation>已更改或无法使用</translation>
+    </message>
+    <message>
+        <source>Recognized text (first 4096 characters)</source>
+        <translation>已识别文本( 前 4096 字符)</translation>
+    </message>
+    <message>
+        <source>Operator-reviewed transcription (optional; previous revisions are retained)</source>
+        <translation>操作员审查的抄录(可选;保留以前的修订)</translation>
+    </message>
+    <message>
+        <source>The OCR preview is truncated; enter the reviewed text explicitly.</source>
+        <translation>OCR预览被截断;明确输入已审文本.</translation>
+    </message>
+    <message>
+        <source>Save reviewed text</source>
+        <translation>保存已审查的文本</translation>
+    </message>
+    <message>
+        <source>Review history…</source>
+        <translation>检讨历史...</translation>
+    </message>
+    <message>
+        <source>Latest review: %1</source>
+        <translation>最近审查: %1</translation>
+    </message>
+    <message>
+        <source>No reviewed transcription saved</source>
+        <translation>未保存已审查的抄录</translation>
+    </message>
+    <message>
+        <source>Undo is unavailable because a link is legacy, changed or missing. Review manually.</source>
+        <translation>无法撤销, 因为链接是遗留的, 更改或缺失。 手动审查 。</translation>
+    </message>
+    <message>
+        <source>Undo acquisition…</source>
+        <translation>撤销获取...</translation>
+    </message>
+    <message>
+        <source>Undone at %1</source>
+        <translation>解开到 %1</translation>
+    </message>
+</context>
+<context>
+    <name>QslPlanner</name>
+    <message>
+        <source>Log unavailable or route invalid</source>
+        <translation>日志不可用或路由无效</translation>
+    </message>
+    <message>
+        <source>Invalid saved QSL route cost</source>
+        <translation>无效保存的 QSL 路由成本</translation>
+    </message>
+    <message>
+        <source>Saved QSL route cost does not match the route</source>
+        <translation>保存的 QSL 路由成本与路由不符</translation>
+    </message>
+    <message>
+        <source>Cannot read award data while planning: %1</source>
+        <translation>规划时无法读取授标数据 : %1</translation>
+    </message>
+    <message>
+        <source>Invalid ADIF extra fields</source>
+        <translation>无效 ADIF 额外字段</translation>
+    </message>
+    <message>
+        <source>Invalid ADIF extra field value</source>
+        <translation>无效 ADIF 额外字段值</translation>
+    </message>
+    <message>
+        <source>Ambiguous ADIF extra fields</source>
+        <translation>含蓄 ADIF 额外字段</translation>
+    </message>
+    <message>
+        <source>Cannot read QSO %1 while planning: %2</source>
+        <translation>无法读取 QSO %1 在规划时: %2</translation>
+    </message>
+</context>
+<context>
+    <name>QslServiceHints</name>
+    <message>
+        <source>LoTW · ARRL</source>
+        <translation>LoTW · 妇女 ARRL</translation>
+    </message>
+    <message>
+        <source>LoTW · callbook</source>
+        <translation>LoTW · 电话簿</translation>
+    </message>
+    <message>
+        <source>LoTW</source>
+        <translation>LoTW</translation>
+    </message>
+    <message>
+        <source>eQSL · member</source>
+        <translation>eQSL • 成员</translation>
+    </message>
+    <message>
+        <source>eQSL · callbook</source>
+        <translation>eQSL · 电话簿</translation>
+    </message>
+    <message>
+        <source>eQSL</source>
+        <translation>eQSL</translation>
+    </message>
+    <message>
+        <source>ARRL list: uploaded to LoTW within the last 365 days; not a QSO confirmation.</source>
+        <translation>ARRL 列表: 上传到 LoTW (a) 过去365天之内; QSO 证实。</translation>
+    </message>
+    <message>
+        <source>Callbook indication if available; dim means unknown, not a negative result.</source>
+        <translation>如果有电话簿指示,暗指未知,而不是负结果。</translation>
+    </message>
+    <message>
+        <source>Listed in the official eQSL membership directory.</source>
+        <translation>列入正式名单 eQSL 会员名录.</translation>
+    </message>
+    <message>
+        <source>The callbook reports that this station accepts eQSL.</source>
+        <translation>电话簿上说本站接受 eQSL. .  ⁇ .</translation>
+    </message>
+    <message>
+        <source>eQSL membership is unknown for this callsign.</source>
+        <translation>eQSL 此调用符号的会员身份未知 。</translation>
+    </message>
+    <message>
+        <source>QRZ profile</source>
+        <translation>QRZ 配置文件</translation>
+    </message>
+    <message>
+        <source>QRZ</source>
+        <translation>QRZ</translation>
+    </message>
+    <message>
+        <source>Callbook profile lookup; it does not verify QRZ Logbook use.</source>
+        <translation>Callbook 配置文件查询; 它没有校验 QRZ 日志的使用.</translation>
+    </message>
+    <message>
+        <source>HamQTH profile</source>
+        <translation>HamQTH 简介</translation>
+    </message>
+    <message>
+        <source>HamQTH</source>
+        <translation>汉堡</translation>
+    </message>
+    <message>
+        <source>Callbook profile lookup; it does not verify logbook use.</source>
+        <translation>Callbook 配置文件查询; 它不验证日志的使用 。</translation>
+    </message>
+    <message>
+        <source>CRX</source>
+        <translation>CRX 主题</translation>
+    </message>
+    <message>
+        <source>The other station&apos;s service status is unavailable.</source>
+        <translation>另一站的服务状况不详.</translation>
+    </message>
+    <message>
+        <source>HRDLog</source>
+        <translation>人力资源开发日志</translation>
     </message>
 </context>
 <context>
@@ -6694,12 +12490,240 @@ QSL 状态：%6 · UTC 不完整：%7。
         <translation>我的网格</translation>
     </message>
     <message>
+        <source>Review contest serial association</source>
+        <translation>评选系列协会</translation>
+    </message>
+    <message>
+        <source>Verify this association against your contest records. The request will be linked to this QSO; the QSO and serial will not be changed. Other conflicts can still prevent the repair.</source>
+        <translation>以您的参赛记录验证此关联。 请求将与此相关 QSO; 编号: QSO 其他冲突仍然可以阻止修复。</translation>
+    </message>
+    <message>
+        <source>QSO %1 · serial %2 · band %3 · event %4
+Session %5
+Authority %6 · station %7
+Request %8</source>
+        <translation>QSO %1 · 序列 %2 · 频段 %3 · 活动 %4
+届会 %5
+权力 %6 · 站点 %7
+请求 %8</translation>
+    </message>
+    <message>
+        <source>Restore association</source>
+        <translation>恢复关联</translation>
+    </message>
+    <message>
+        <source>ADIF repair history</source>
+        <translation>ADIF 修补历史</translation>
+    </message>
+    <message>
+        <source>Most recent 20 repairs. Original values are kept for review; this view does not restore them.</source>
+        <translation>最近的20项修复。 原值保存在保存中以供审查; 此视图无法恢复 。</translation>
+    </message>
+    <message>
+        <source>Revision %1 · %2</source>
+        <translation>订正 %1 · 妇女 %2</translation>
+    </message>
+    <message>
+        <source>Original:</source>
+        <translation>原文:英文</translation>
+    </message>
+    <message>
+        <source>(truncated)</source>
+        <translation>(结)</translation>
+    </message>
+    <message>
+        <source>Kept keys:</source>
+        <translation>按键:</translation>
+    </message>
+    <message>
+        <source>After repair:</source>
+        <translation>修复后:</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>关闭</translation>
+    </message>
+    <message>
+        <source>Cloud conflict history · read only</source>
+        <translation>云冲突历史 ^ 只读</translation>
+    </message>
+    <message>
+        <source>These are versions retained by the cloud server. They do not change the local QSO.</source>
+        <translation>这些是云端服务器保留的版本。它们不会更改本地 QSO. .  ⁇ .</translation>
+    </message>
+    <message>
+        <source>Loading cloud history…</source>
+        <translation>正在装入云历史...</translation>
+    </message>
+    <message>
+        <source>No cloud conflict history for this QSO.</source>
+        <translation>没有云冲突历史 QSO. .  ⁇ .</translation>
+    </message>
+    <message>
+        <source>Revision %1 · %2 · deleted: %3</source>
+        <translation>订正 %1 · 妇女 %2 · 删除: %3</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>不详</translation>
+    </message>
+    <message>
+        <source>yes</source>
+        <translation>有</translation>
+    </message>
+    <message>
+        <source>no</source>
+        <translation>否</translation>
+    </message>
+    <message>
+        <source>Older history: metadata unavailable</source>
+        <translation>旧历史:无元数据</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>上一个</translation>
+    </message>
+    <message>
+        <source>Page %1</source>
+        <translation>页次 %1</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>下一个</translation>
+    </message>
+    <message>
+        <source>Recorded activation changes</source>
+        <translation>已录制激活更改</translation>
+    </message>
+    <message>
+        <source>These are application-recorded changes, not proof of the physical site or operator. Profile IDs refer to the recorded selection, not historical profile contents. Long values may be shortened.</source>
+        <translation>这些是应用程序记录的更改,而不是物理站点或操作员的证明。配置文件ID指的是所记录的选择,而不是历史剖面内容。长值可能会缩短 。</translation>
+    </message>
+    <message>
+        <source>%1 · %2 · programme %3 · reference %4 · grid %5 · profile ID %6
+Additional references: %7</source>
+        <translation>%1 · 妇女 %2 · 方案 %3 参考文献 %4 电网 %5 • 剖面识别 %6
+其他参考文献: %7</translation>
+    </message>
+    <message>
+        <source>%1 · %2 · recorded state is invalid or too large to display</source>
+        <translation>%1 · 妇女 %2 记录状态无效或太大无法显示</translation>
+    </message>
+    <message>
+        <source>Keep the existing association</source>
+        <translation>保持现有联系</translation>
+    </message>
+    <message>
+        <source>Active session: %1</source>
+        <translation>活动会话 : %1</translation>
+    </message>
+    <message>
+        <source>The session could not be checked; reload and review it before saving.</source>
+        <translation>无法检查会话; 在保存前重新装入并审查它 。</translation>
+    </message>
+    <message>
+        <source>Review recovered activation</source>
+        <translation>审查回收的激活</translation>
+    </message>
+    <message>
+        <source>The QSO overlaps an uncertain activation period. Check the original records and enter only known values. Review any existing session association below. Applying changes the draft; save the QSO separately.</source>
+        <translation>该 QSO 重复不确定的激活期。检查原始记录,只输入已知值。请检查下面是否有会话关联。应用更改草稿;保存 QSO 分别。</translation>
+    </message>
+    <message>
+        <source>Existing session identifier: %1</source>
+        <translation>现有会话标识符 : %1</translation>
+    </message>
+    <message>
+        <source>Remove this session association</source>
+        <translation>删除此会话关联</translation>
+    </message>
+    <message>
+        <source>Optional: choose a recorded session only after checking its dates and your records. Selection does not prove the QSO belongs to it.</source>
+        <translation>可选: 仅在检查会议日期和记录后选择一个有记录的会话。 选择无法证明 QSO 属于它。</translation>
+    </message>
+    <message>
+        <source>Review recorded changes…</source>
+        <translation>审查记录的更改...</translation>
+    </message>
+    <message>
+        <source>Previous sessions</source>
+        <translation>前几届会议</translation>
+    </message>
+    <message>
+        <source>Next sessions</source>
+        <translation>下几届会议</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>选中 : %1</translation>
+    </message>
+    <message>
         <source>Station call</source>
         <translation>电台呼号</translation>
     </message>
     <message>
         <source>Operator</source>
         <translation>操作员</translation>
+    </message>
+    <message>
+        <source>My POTA reference</source>
+        <translation>我的 POTA 编号</translation>
+    </message>
+    <message>
+        <source>My SOTA reference</source>
+        <translation>我的 SOTA 编号</translation>
+    </message>
+    <message>
+        <source>My WWFF reference</source>
+        <translation>我的 WWFF 编号</translation>
+    </message>
+    <message>
+        <source>My IOTA reference</source>
+        <translation>我的,你给我看看 My IOTA 参考文献</translation>
+    </message>
+    <message>
+        <source>Apply reviewed values</source>
+        <translation>应用已审查的值</translation>
+    </message>
+    <message>
+        <source>Review derived values</source>
+        <translation>审查衍生价值</translation>
+    </message>
+    <message>
+        <source>Uses the formulas and numeric locale recorded with this QSO (%1). Review the proposed values; applying changes the draft only. Save the QSO separately.</source>
+        <translation>使用在此记录的公式和数字方位 QSO (单位:千美元)%1)审查提议的数值;只应用修改草案。 QSO 分别。</translation>
+    </message>
+    <message>
+        <source>Apply to draft</source>
+        <translation>应用到草稿</translation>
+    </message>
+    <message>
+        <source>The QSO or draft changed; review the calculation again.</source>
+        <translation>该 QSO 或修改草稿; 重新审查计算。</translation>
+    </message>
+    <message>
+        <source>Recovered activation period is uncertain. Review the site, references and operator against your records.</source>
+        <translation>恢复的激活期不确定。 请对照您的记录查看网站、 引用和操作符 。</translation>
+    </message>
+    <message>
+        <source>Review activation…</source>
+        <translation>检讨激活...</translation>
+    </message>
+    <message>
+        <source>Derived values may be stale: %1. Recorded inputs or results may have changed, or the calculation may be inconsistent; values are not recalculated automatically.</source>
+        <translation>衍生值可能已经停滞: %1。记录输入或结果可能已经改变,或者计算不一致;数值不会自动重新计算。</translation>
+    </message>
+    <message>
+        <source>Derived-field provenance cannot be checked for this QSO. Review the stored values and formula manually.</source>
+        <translation>无法检查衍生出的地方 QSO。手动审查存储值和公式。</translation>
+    </message>
+    <message>
+        <source>Review calculation…</source>
+        <translation>审查计算...</translation>
+    </message>
+    <message>
+        <source>Force DXCC…</source>
+        <translation>强制 DXCC. . . . . . . .</translation>
     </message>
     <message>
         <source>Band RX</source>
@@ -6738,8 +12762,44 @@ QSL 状态：%6 · UTC 不完整：%7。
         <translation>Y 是 · N 否 · R 已请求 · Q 在队列 · I 忽略 · M 已修改 · V 已核验</translation>
     </message>
     <message>
+        <source>Contest transmitter</source>
+        <translation>竞技发射机</translation>
+    </message>
+    <message>
+        <source>Not assigned</source>
+        <translation>未分配</translation>
+    </message>
+    <message>
+        <source>Invalid saved value: %1</source>
+        <translation>无效的保存值 : %1</translation>
+    </message>
+    <message>
+        <source>Received zone and location</source>
+        <translation>接收区和地点</translation>
+    </message>
+    <message>
+        <source>Clearing the received exchange also clears its saved numeric SRX value.</source>
+        <translation>清除接收的交换器也清除了它保存的数值SRX值.</translation>
+    </message>
+    <message>
         <source>Fields without a column of their own, kept exactly as they arrived (adif_extra). They go back out on export.</source>
         <translation>没有单独列的字段，按收到的原样保存 (adif_extra)。导出时会原样写回去。</translation>
+    </message>
+    <message>
+        <source>(empty)</source>
+        <translation>（空）</translation>
+    </message>
+    <message>
+        <source>This QSO contains repeated identical ADIF field names. The guided repair cannot safely choose between them. Keep a backup and ask for assistance before changing this QSO.</source>
+        <translation>这个 QSO 包含重复的相同的 ADIF 字段名称。引导修补无法安全地在它们之间选择。在更改前请保留备份并请求帮助 QSO. .  ⁇ .</translation>
+    </message>
+    <message>
+        <source>I reviewed the selected original values</source>
+        <translation>我检阅了选取的原值</translation>
+    </message>
+    <message>
+        <source>Resolve conflicting fields</source>
+        <translation>解决相互冲突的领域</translation>
     </message>
     <message>
         <source>FIELD_NAME</source>
@@ -6752,6 +12812,14 @@ QSL 状态：%6 · UTC 不完整：%7。
     <message>
         <source>+ Add</source>
         <translation>+ 添加</translation>
+    </message>
+    <message>
+        <source>Cloud conflict history…</source>
+        <translation>云冲突史......</translation>
+    </message>
+    <message>
+        <source>ADIF repair history…</source>
+        <translation>ADIF 修补历史...</translation>
     </message>
     <message>
         <source>No earlier revisions: this QSO has never been edited.</source>
@@ -6798,6 +12866,10 @@ QSL 状态：%6 · UTC 不完整：%7。
         <translation>空</translation>
     </message>
     <message>
+        <source>Confirm state</source>
+        <translation>确认状态</translation>
+    </message>
+    <message>
         <source>Undo</source>
         <translation>撤销</translation>
     </message>
@@ -6838,6 +12910,30 @@ QSL 状态：%6 · UTC 不完整：%7。
         <translation>未确认</translation>
     </message>
     <message>
+        <source>This QSO contains conflicting ADIF fields. Some displayed values may be incomplete. Saving and exporting this QSO are disabled until the conflict is resolved.</source>
+        <translation>这个 QSO 包含冲突 ADIF 字段。一些显示的值可能不完整。保存并导出此值 QSO 在冲突得到解决之前,已禁用。</translation>
+    </message>
+    <message>
+        <source>This QSO could not be read safely. Some displayed values may be incomplete. Saving and exporting are disabled; keep a backup and ask for assistance.</source>
+        <translation>这个 QSO 无法安全读取。一些显示的值可能不完整。保存和导出被禁用;保存备份并请求援助。</translation>
+    </message>
+    <message>
+        <source>Could not read the contest serial association; review before changing this QSO.</source>
+        <translation>无法读取比赛串联; 更改前先审查 QSO. .  ⁇ .</translation>
+    </message>
+    <message>
+        <source>Contest serial: %1 · %2 · event %3 · authority %4. Band, session and sent serial are locked; a correction workflow is not yet available.</source>
+        <translation>比赛序列 : %1 · 妇女 %2 · 活动 %3 权力 %4。带、会话和发送序列被锁定;一个更正工作流程尚未可用。</translation>
+    </message>
+    <message>
+        <source>Review serial association…</source>
+        <translation>连环评论协会...</translation>
+    </message>
+    <message>
+        <source>No unambiguous missing association was found.</source>
+        <translation>没有发现明确缺失的关联。</translation>
+    </message>
+    <message>
         <source>soft delete · kept in history</source>
         <translation>软删除 · 留在历史里</translation>
     </message>
@@ -6855,11 +12951,11 @@ QSL 状态：%6 · UTC 不完整：%7。
     </message>
     <message>
         <source>Read image with local OCR…</source>
-        <translation type="unfinished"></translation>
+        <translation>用本地 OCR 读取图像...</translation>
     </message>
     <message>
         <source>OCR acquisition history…</source>
-        <translation type="unfinished"></translation>
+        <translation>OCR收购历史......</translation>
     </message>
 </context>
 <context>
@@ -6869,16 +12965,24 @@ QSL 状态：%6 · UTC 不完整：%7。
         <translation>QSO 地图</translation>
     </message>
     <message>
+        <source>Path preview</source>
+        <translation>路径预览</translation>
+    </message>
+    <message>
         <source>Station or contact coordinates missing</source>
         <translation>缺少电台或通联的坐标</translation>
     </message>
     <message>
+        <source>Approximate destination (DXCC centre)</source>
+        <translation>近似目的地(DXCC 中间)</translation>
+    </message>
+    <message>
         <source>Satellite</source>
-        <translation type="unfinished">卫星</translation>
+        <translation>卫星</translation>
     </message>
     <message>
         <source>Replay</source>
-        <translation type="unfinished">重发解码</translation>
+        <translation>重发解码</translation>
     </message>
 </context>
 <context>
@@ -7126,6 +13230,297 @@ QSL 状态：%6 · UTC 不完整：%7。
     <message>
         <source>LoTW confirmation (month)</source>
         <translation>LoTW 确认（月）</translation>
+    </message>
+</context>
+<context>
+    <name>RadioNetDialog</name>
+    <message>
+        <source>Radio net manager</source>
+        <translation>无线电网管理员</translation>
+    </message>
+    <message>
+        <source>Roster entries do not create QSO</source>
+        <translation>名册条目不创建 QSO</translation>
+    </message>
+    <message>
+        <source>Edit participant</source>
+        <translation>编辑参与者</translation>
+    </message>
+    <message>
+        <source>Save participant</source>
+        <translation>保存参与者</translation>
+    </message>
+    <message>
+        <source>The log changed; reopen the editor.</source>
+        <translation>日志已更改; 重新打开编辑器 。</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>Details updated · %1 · %2</source>
+        <translation>详细情况得到更新 %1 · 妇女 %2</translation>
+    </message>
+    <message>
+        <source>Details updated</source>
+        <translation>更新的细节</translation>
+    </message>
+    <message>
+        <source>Radio net session</source>
+        <translation>无线电会议净额</translation>
+    </message>
+    <message>
+        <source>New session name</source>
+        <translation>新会话名称</translation>
+    </message>
+    <message>
+        <source>New radio net session name</source>
+        <translation>新建广播净会话名称</translation>
+    </message>
+    <message>
+        <source>Start session</source>
+        <translation>开始会话</translation>
+    </message>
+    <message>
+        <source>Close session</source>
+        <translation>闭会</translation>
+    </message>
+    <message>
+        <source>Reopen</source>
+        <translation>重新打开</translation>
+    </message>
+    <message>
+        <source>Radio net reminders unavailable: %1</source>
+        <translation>无法使用无线电网提醒 : %1</translation>
+    </message>
+    <message>
+        <source>Reminder due for %1 — select session</source>
+        <translation>应提醒 %1 - 选定会议</translation>
+    </message>
+    <message>
+        <source>Started: %1 UTC</source>
+        <translation>开始 : %1 UTC</translation>
+    </message>
+    <message>
+        <source>Start or select a session.</source>
+        <translation>启动或选择会话 。</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>呼号</translation>
+    </message>
+    <message>
+        <source>Participant callsign</source>
+        <translation>参与者呼号</translation>
+    </message>
+    <message>
+        <source>Participant differs from QSO call</source>
+        <translation>参加人数与 QSO 电话</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>姓名</translation>
+    </message>
+    <message>
+        <source>Participant name</source>
+        <translation>参与者名称</translation>
+    </message>
+    <message>
+        <source>Notes</source>
+        <translation>备注</translation>
+    </message>
+    <message>
+        <source>Participant notes</source>
+        <translation>与会者说明</translation>
+    </message>
+    <message>
+        <source>Check in</source>
+        <translation>报到</translation>
+    </message>
+    <message>
+        <source>Next turn</source>
+        <translation>下一个回合</translation>
+    </message>
+    <message>
+        <source>Participants</source>
+        <translation>参加者</translation>
+    </message>
+    <message>
+        <source>Participant status for %1</source>
+        <translation>参加情况 %1</translation>
+    </message>
+    <message>
+        <source>Present</source>
+        <translation>现</translation>
+    </message>
+    <message>
+        <source>Waiting</source>
+        <translation>正在等待时</translation>
+    </message>
+    <message>
+        <source>Absent</source>
+        <translation>缺席</translation>
+    </message>
+    <message>
+        <source>Departed</source>
+        <translation>离开</translation>
+    </message>
+    <message>
+        <source>Move %1 up</source>
+        <translation>移动 %1 向上移动</translation>
+    </message>
+    <message>
+        <source>Move %1 down</source>
+        <translation>移动 %1 下来</translation>
+    </message>
+    <message>
+        <source>Participants: %1 · Present: %2 · Waiting: %3 · Absent: %4 · Departed: %5 · Check-ins: %6</source>
+        <translation>与会者: %1 · 现职: %2 等待: %3 · 缺席: %4 · 离开: %5 登记: %6</translation>
+    </message>
+    <message>
+        <source>Session history</source>
+        <translation>会话历史</translation>
+    </message>
+    <message>
+        <source>Newer</source>
+        <translation>更新</translation>
+    </message>
+    <message>
+        <source>Older</source>
+        <translation>老年人</translation>
+    </message>
+    <message>
+        <source>Reminder set for %1 UTC</source>
+        <translation>提醒设置 %1 UTC</translation>
+    </message>
+    <message>
+        <source>Reminder cleared</source>
+        <translation>已清除提醒</translation>
+    </message>
+    <message>
+        <source>Reminder (seconds)</source>
+        <translation>提醒( 秒)</translation>
+    </message>
+    <message>
+        <source>Reminder duration in seconds</source>
+        <translation>以秒计的提醒持续时间</translation>
+    </message>
+    <message>
+        <source>Set reminder</source>
+        <translation>设置提醒</translation>
+    </message>
+    <message>
+        <source>Clear reminder</source>
+        <translation>清除提醒</translation>
+    </message>
+    <message>
+        <source>Reminder in %1 s</source>
+        <translation>提醒输入 %1 s (韩语).</translation>
+    </message>
+    <message>
+        <source>Reminder due</source>
+        <translation>应提醒</translation>
+    </message>
+    <message>
+        <source>Session started</source>
+        <translation>会话开始</translation>
+    </message>
+    <message>
+        <source>Session closed</source>
+        <translation>闭会</translation>
+    </message>
+    <message>
+        <source>Session reopened</source>
+        <translation>重新开会</translation>
+    </message>
+    <message>
+        <source>Checked in · %1 · %2</source>
+        <translation>已登记在... %1 · 妇女 %2</translation>
+    </message>
+    <message>
+        <source>Checked in</source>
+        <translation>已经注册了</translation>
+    </message>
+    <message>
+        <source>Turn</source>
+        <translation>转身</translation>
+    </message>
+    <message>
+        <source>Order changed</source>
+        <translation>命令已更改</translation>
+    </message>
+    <message>
+        <source>Status: %1</source>
+        <translation>状态 : %1</translation>
+    </message>
+    <message>
+        <source>Export radio net session</source>
+        <translation>导出无线电网会话</translation>
+    </message>
+    <message>
+        <source>JSON files (*.json)</source>
+        <translation>JSON 文件 (*.json)</translation>
+    </message>
+    <message>
+        <source>Session exported.</source>
+        <translation>会话导出 。</translation>
+    </message>
+    <message>
+        <source>Export failed: %1</source>
+        <translation>导出失败 : %1</translation>
+    </message>
+    <message>
+        <source>Export JSON…</source>
+        <translation>导出 JSON...</translation>
+    </message>
+    <message>
+        <source>Cancel export</source>
+        <translation>取消导出</translation>
+    </message>
+    <message>
+        <source>Finish or close the existing radio-net QSO draft first.</source>
+        <translation>完成或关闭现有的无线电网 QSO 草案初稿。</translation>
+    </message>
+    <message>
+        <source>Edit…</source>
+        <translation>编辑...</translation>
+    </message>
+    <message>
+        <source>Edit participant %1</source>
+        <translation>编辑参与者 %1</translation>
+    </message>
+    <message>
+        <source>New QSO…</source>
+        <translation>新设 QSO. . . . . . . .</translation>
+    </message>
+    <message>
+        <source>Prepare QSO for %1</source>
+        <translation>准备 QSO (单位:千美元) %1</translation>
+    </message>
+    <message>
+        <source>Reported session QSO</source>
+        <translation>会议报告会议 QSO</translation>
+    </message>
+    <message>
+        <source>Show history</source>
+        <translation>显示历史</translation>
+    </message>
+    <message>
+        <source>Show reported QSO</source>
+        <translation>显示已报告 QSO</translation>
+    </message>
+    <message>
+        <source>Reported metadata may come from an imported log and does not prove local participation.</source>
+        <translation>所报告的元数据可能来自进口的日志,不能证明当地参与。</translation>
+    </message>
+    <message>
+        <source>Reported participant: %1</source>
+        <translation>报告的与会者: %1</translation>
+    </message>
+    <message>
+        <source>Recent session history (latest 200)</source>
+        <translation>近期会议历史(最新200次)</translation>
     </message>
 </context>
 <context>
@@ -7712,6 +14107,88 @@ QSL 状态：%6 · UTC 不完整：%7。
     </message>
 </context>
 <context>
+    <name>RoverDialog</name>
+    <message>
+        <source>Rover location history</source>
+        <translation>漫游者位置历史</translation>
+    </message>
+    <message>
+        <source>Manual QSO locations; no radio control</source>
+        <translation>手动 QSO 位置; 无无线电控制</translation>
+    </message>
+    <message>
+        <source>A session records locator changes. New manual QSO use the position for their UTC minute. Other incoming QSO are not changed.</source>
+        <translation>会话记录定位器更改。新手册 QSO 将位置用于它们 UTC 分钟。 QSO 不变。</translation>
+    </message>
+    <message>
+        <source>If positions change in the same minute, or an activation is active, enter My grid explicitly in the full QSO dialog.</source>
+        <translation>如果在同一分钟内位置发生变化,或激活激活,请明确输入我的网格 QSO 对话框 。</translation>
+    </message>
+    <message>
+        <source>New rover session name</source>
+        <translation>新建 Rover 会话名称</translation>
+    </message>
+    <message>
+        <source>Station locator</source>
+        <translation>车站定位器</translation>
+    </message>
+    <message>
+        <source>Rover station locator</source>
+        <translation>漫游车站定位器</translation>
+    </message>
+    <message>
+        <source>Start rover</source>
+        <translation>开始狂欢吧</translation>
+    </message>
+    <message>
+        <source>Record position</source>
+        <translation>记录位置</translation>
+    </message>
+    <message>
+        <source>Close rover</source>
+        <translation>关闭漫游</translation>
+    </message>
+    <message>
+        <source>Active: %1 · current locator: %2</source>
+        <translation>活动 : %1 · 当前定位器: %2</translation>
+    </message>
+    <message>
+        <source>No active rover session</source>
+        <translation>没有活动 Rover 会话</translation>
+    </message>
+    <message>
+        <source>Rover session history</source>
+        <translation>漫游会历史</translation>
+    </message>
+</context>
+<context>
+    <name>SettingsTransfer</name>
+    <message>
+        <source>Unsupported station profile field: %1</source>
+        <translation>不支持的站点配置字段 : %1</translation>
+    </message>
+    <message>
+        <source>Unsupported settings section: %1</source>
+        <translation>不支持的设置 : %1</translation>
+    </message>
+    <message>
+        <source>Invalid or unsupported cluster sources</source>
+        <translation>无效或不支持的集群来源</translation>
+    </message>
+    <message>
+        <source>Invalid or unsupported radio profile field</source>
+        <translation>无效或不支持的无线电配置字段</translation>
+    </message>
+    <message>
+        <source>Invalid or unsupported rotor gateway configuration</source>
+        <translation>无效或不支持的转子网关配置</translation>
+    </message>
+    <message>
+        <source>Invalid or unsupported watched files</source>
+        <translation>无效或不支持的被监视文件</translation>
+    </message>
+</context>
+<context>
     <name>SetupDialog</name>
     <message>
         <source>Setup</source>
@@ -7802,6 +14279,174 @@ QSL 状态：%6 · UTC 不完整：%7。
         <translation>ADIF 日志 (*.adi *.adif)</translation>
     </message>
     <message>
+        <source>Yes</source>
+        <translation>对</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>没有</translation>
+    </message>
+    <message>
+        <source>Title: %1</source>
+        <translation>标题 : %1</translation>
+    </message>
+    <message>
+        <source>Revision: %1</source>
+        <translation>修订版 : %1</translation>
+    </message>
+    <message>
+        <source>Callsigns: %1</source>
+        <translation>调用符 : %1</translation>
+    </message>
+    <message>
+        <source>Dates: %1 – %2</source>
+        <translation>日期 : %1 - – 说吧 – %2</translation>
+    </message>
+    <message>
+        <source>Source: %1</source>
+        <translation>来源：%1</translation>
+    </message>
+    <message>
+        <source>Verified: %1</source>
+        <translation>已验证 : %1</translation>
+    </message>
+    <message>
+        <source>Bands: %1</source>
+        <translation>乐队 : %1</translation>
+    </message>
+    <message>
+        <source>Modes: %1</source>
+        <translation>模式 : %1</translation>
+    </message>
+    <message>
+        <source>Objectives: %1</source>
+        <translation>目标: %1</translation>
+    </message>
+    <message>
+        <source>Station profile UUID: %1</source>
+        <translation>站名简介 UUID : %1</translation>
+    </message>
+    <message>
+        <source>All profiles</source>
+        <translation>所有配置文件</translation>
+    </message>
+    <message>
+        <source>Archived: %1</source>
+        <translation>已存档 : %1</translation>
+    </message>
+    <message>
+        <source>Watch: %1</source>
+        <translation>监视 : %1</translation>
+    </message>
+    <message>
+        <source>Watch objectives only: %1</source>
+        <translation>只观察目标 : %1</translation>
+    </message>
+    <message>
+        <source>unchanged</source>
+        <translation>不变</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>开</translation>
+    </message>
+    <message>
+        <source>Imported settings: state %1 · port %2. Applying changes the link immediately.</source>
+        <translation>导入的设置: 状态 %1 港口 %2。应用立即更改链接。</translation>
+    </message>
+    <message>
+        <source>Settings file saved, but its summary could not be read: %1</source>
+        <translation>设置文件已保存, 但其摘要无法读取 : %1</translation>
+    </message>
+    <message>
+        <source>Settings file saved. Excluded: %1 credential-related entries and %2 unclassified entries.</source>
+        <translation>设置文件已保存 。 已排除 : %1 与证书有关的条目和 %2 未分类条目 。</translation>
+    </message>
+    <message>
+        <source>Mark API request reviewed</source>
+        <translation>已审查 API 请求</translation>
+    </message>
+    <message>
+        <source>Have you checked the original request, the log and any external effects? This records that you reviewed an unknown outcome; it does not modify or resend any QSO. The reviewed key remains blocked without automatic expiry. Do not retry blindly with another key.</source>
+        <translation>您是否检查了原始请求、 日志和任何外部效果 ? 此记录显示您检查了未知结果; 它不修改或重发任何 QSO。经过审查的密钥仍然被屏蔽,不会自动过期。不要用另一个密钥盲目重试。</translation>
+    </message>
+    <message>
+        <source>Review recorded; the original outcome remains unknown.</source>
+        <translation>审查记录;原始结果仍不明。</translation>
+    </message>
+    <message>
+        <source>Review uncertain API notifications</source>
+        <translation>审查不确定的API通知</translation>
+    </message>
+    <message>
+        <source>Have you checked these contacts and the affected services? The delivery outcome can remain unknown. This clears the warning without sending anything and retains the recorded API response for another 30 days.</source>
+        <translation>您是否检查过这些联系人和受影响的服务? 发送结果仍然未知。 这样可以清除警告, 无需发送任何信息, 并且将记录的 API 回复再保留30天 。</translation>
+    </message>
+    <message>
+        <source>Warning cleared; delivery may still be unknown.</source>
+        <translation>警告已清除;交货可能仍不明。</translation>
+    </message>
+    <message>
+        <source>Review LoTW batch</source>
+        <translation>审查 LoTW 批次</translation>
+    </message>
+    <message>
+        <source>After an application crash, TQSL may still be running; wait until it stops. Clear this checkpoint only after checking the original batch in LoTW and correcting local QSO statuses. Clearing does not mark any QSO as sent and can allow another upload.</source>
+        <translation>程序崩溃后, TQSL 可能仍在运行; 等待它停止。 检查原始批次进入后, 才能清除此检查点 LoTW 并纠正当地 QSO 状态。清除时没有标记 QSO ,并允许再次上传。</translation>
+    </message>
+    <message>
+        <source>Review HRDLog request</source>
+        <translation>审查HRDLog请求</translation>
+    </message>
+    <message>
+        <source>Check the original QSO in HRDLog and correct its local status before clearing this warning. Clearing it does not mark the QSO as sent and can permit another request.</source>
+        <translation>检查原件 QSO 在 HRDLog 中,在清除此警告之前纠正其本地状态。 QSO 并且可以允许另一个请求。</translation>
+    </message>
+    <message>
+        <source>Review Wavelog request</source>
+        <translation>复核波浪日志请求</translation>
+    </message>
+    <message>
+        <source>Check the original QSO in the Wavelog station identified below and correct its local status before clearing this warning. Clearing it does not mark the QSO as sent and can permit another request.</source>
+        <translation>检查原件 QSO 在下面确定的Wavelog站中,在清除此警告之前纠正其本地状态。 QSO 并且可以允许另一个请求。</translation>
+    </message>
+    <message>
+        <source>Review CRX request</source>
+        <translation>审查 CRX 请求</translation>
+    </message>
+    <message>
+        <source>Check the original QSO in the remote CRX log and correct its local status before clearing this warning. Clearing it does not mark the QSO as sent and permits another request.</source>
+        <translation>检查原件 QSO 在远程 CRX 日志中,并在清除此警告之前纠正其本地状态。清除时不标记 QSO 并允许另一项请求。</translation>
+    </message>
+    <message>
+        <source>Recover CRX request without original log</source>
+        <translation>在没有原始日志的情况下恢复 CRX 请求</translation>
+    </message>
+    <message>
+        <source>Use this only if the original log file is unavailable or was replaced. Have you checked the remote CRX log? This records your review, clears the warning and permits another request. It does not update any local QSO; a retry may create a duplicate.</source>
+        <translation>仅在原始日志文件没有可用或已被替换的情况下使用 。 您是否检查过远程 CRX 日志 ? 此记录您的审查、 清除警告并允许其它请求 。 它不会更新本地文件 QSO; 重试可能会产生重复。</translation>
+    </message>
+    <message>
+        <source>Export settings</source>
+        <translation>导出设置</translation>
+    </message>
+    <message>
+        <source>JSON files (*.json)</source>
+        <translation>JSON 文件 (*.json)</translation>
+    </message>
+    <message>
+        <source>Review settings file</source>
+        <translation>审查设置文件</translation>
+    </message>
+    <message>
+        <source>Export protected credentials</source>
+        <translation>导出受保护的证书</translation>
+    </message>
+    <message>
+        <source>Import protected credentials</source>
+        <translation>导入受保护的证书</translation>
+    </message>
+    <message>
         <source>Backup folder</source>
         <translation>备份文件夹</translation>
     </message>
@@ -7812,6 +14457,218 @@ QSL 状态：%6 · UTC 不完整：%7。
     <message>
         <source>DecoDXLog %1 · Qt %2 · %3</source>
         <translation>DecoDXLog %1 · Qt %2 · %3</translation>
+    </message>
+    <message>
+        <source>Transfer settings</source>
+        <translation>传输设置</translation>
+    </message>
+    <message>
+        <source>Export portable settings and station profiles to JSON. Passwords are excluded. Some settings and external resources are not yet included; keep a full backup of your log.</source>
+        <translation>导出可移植设置和站点配置文件到 JSON。 密码不包含。 有些设置和外部资源尚未包含; 保存您日志的完整备份 。</translation>
+    </message>
+    <message>
+        <source>Contest and activation sessions, their serial numbers, and local API access keys stay with the original log or computer. Keep a log backup and create new API keys on the destination.</source>
+        <translation>竞技和激活会话,它们的序列号,以及本地API访问密钥与原始日志或计算机一起停留. 保留日志备份,并在目的地创建新的API密钥.</translation>
+    </message>
+    <message>
+        <source>The settings file can contain identifying details of QSOs referenced by award claims.</source>
+        <translation>设置文件可以包含下列识别细节: QSOs 裁定赔偿额索赔中提及的内容。</translation>
+    </message>
+    <message>
+        <source>Export settings…</source>
+        <translation>导出设置...</translation>
+    </message>
+    <message>
+        <source>Review settings file…</source>
+        <translation>审查设置文件...</translation>
+    </message>
+    <message>
+        <source>A settings import is pending for: %1</source>
+        <translation>正在等待设置导入 : %1</translation>
+    </message>
+    <message>
+        <source>Cancel pending settings import</source>
+        <translation>取消待定设置导入</translation>
+    </message>
+    <message>
+        <source>Pending settings import cancelled.</source>
+        <translation>待办设置导入已取消 。</translation>
+    </message>
+    <message>
+        <source>Portable settings: %1 · Device settings: %2 · Station profiles: %3 (%4 new) · Resources: %5. Existing profiles and conflicting resources are kept.</source>
+        <translation>可移植设置 : %1 设备设置 : %2 站点简介: %3 (单位:千美元)%4 资源: %5保持现有概况和相互冲突的资源。</translation>
+    </message>
+    <message>
+        <source>Saved reports: %1 · Contest goals: %2 · DX campaigns: %3 · QSL costs: %4 · QSL selections: %5 · Current activity report: %6. Existing items with the same identity are kept.</source>
+        <translation>保存的报告 : %1 竞赛目标: %2 DX运动: %3 QSL费用: %4 QSL 选择 : %5 目前的活动报告: %6。保留同一身份的现有物品。</translation>
+    </message>
+    <message>
+        <source>yes</source>
+        <translation>有</translation>
+    </message>
+    <message>
+        <source>no</source>
+        <translation>否</translation>
+    </message>
+    <message>
+        <source>Award claims: %1 · ready: %2 · already present: %3 · with missing QSOs: %4. These counts are checked again at import; see the activity log for skipped claims.</source>
+        <translation>裁定赔偿额: %1 * 准备: %2 · 已经参加: %3 · 失踪 QSOs显示 : %4。在导入时将再次检查这些计数;关于跳过的索赔,请查看活动日志。</translation>
+    </message>
+    <message>
+        <source>Claims with missing QSOs (first five): %1</source>
+        <translation>失踪索赔 QSOs (前五节): %1</translation>
+    </message>
+    <message>
+        <source>Possible matching QSOs (candidate count in parentheses): %1. Suggestions are not linked automatically.</source>
+        <translation>可能的匹配 QSOs (括号内为可选数字): %1。建议不自动链接。</translation>
+    </message>
+    <message>
+        <source>Review each suggested QSO before choosing it. Only selected matches are imported; changed or deleted QSOs stop the import.</source>
+        <translation>审查每项建议 QSO 在选择它之前,只导入选中的匹配; 更改或删除 QSOs 停止导入。</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>上一个</translation>
+    </message>
+    <message>
+        <source>Page %1 of %2</source>
+        <translation>页次 %1 页:1 %2</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>下一个</translation>
+    </message>
+    <message>
+        <source>Do not associate</source>
+        <translation>不关联</translation>
+    </message>
+    <message>
+        <source>The imported activity report replaces the current report filter in this log.</source>
+        <translation>导入的活动报告取代本日志中当前的报告过滤器。</translation>
+    </message>
+    <message>
+        <source>Excluded from export: %1 credential-related entries and %2 unclassified entries.</source>
+        <translation>不包括在导出中 : %1 与证书有关的条目和 %2 未分类条目 。</translation>
+    </message>
+    <message>
+        <source>Imported portable settings replace the corresponding settings on this computer when you restart.</source>
+        <translation>导入的便携设置在重新启动时替换此计算机上的相应设置 。</translation>
+    </message>
+    <message>
+        <source>This file includes the number of backups to keep. A lower number can remove older backup copies during future cleanup. Check the backup settings after import.</source>
+        <translation>此文件包括要保存的备份数量。 更低的数字可以在未来的清理过程中删除旧的备份副本。 导入后检查备份设置 。</translation>
+    </message>
+    <message>
+        <source>Saved log filters are merged by name. Existing conflicting filters are kept; filters from older files with an unidentifiable station are skipped.</source>
+        <translation>已保存的日志过滤器按名称合并。 现有的相互冲突的过滤器被保存; 旧文件中带有不可识别站的过滤器被跳过 。</translation>
+    </message>
+    <message>
+        <source>Existing CRX logbook and Wavelog station selections are kept when these services are already configured here.</source>
+        <translation>现有的CRX日志和Wavelog站选择,当这些服务已经在这里配置时,会保留.</translation>
+    </message>
+    <message>
+        <source>An existing cloud account keeps its server and synchronization preferences.</source>
+        <translation>已有的云账户保留其服务器和同步偏好.</translation>
+    </message>
+    <message>
+        <source>Cluster sources are merged by identity. Login commands are included only in the protected credentials file; restart after importing settings and disable the matching source before restoring commands.</source>
+        <translation>集群源通过身份合并。 登录命令仅包含在受保护的证书文件中; 在导入设置后重新启动, 并在恢复命令前禁用匹配源 。</translation>
+    </message>
+    <message>
+        <source>Include device settings (review ports and paths after import)</source>
+        <translation>包含设备设置( 导入后审查端口和路径)</translation>
+    </message>
+    <message>
+        <source>Imported watched files and Decodium recovery are disabled until you review their paths. CAT sharing, automatic rotor following and band routing also stay off.</source>
+        <translation>已导入的被监视文件以及解密恢复被禁用,直到您审查它们的路径为止. CAT 共享、自动转子跟随和频段路由也停止。</translation>
+    </message>
+    <message>
+        <source>The imported N1MM port waits for review in the connection settings; the local port is kept.</source>
+        <translation>导入的 N1MM 端口在连接设置中等待审查; 本地端口被保存.</translation>
+    </message>
+    <message>
+        <source>The imported local API port waits for review in the connection settings; the local port is kept.</source>
+        <translation>导入的本地 API 端口在连接设置中等待审查; 保存本地端口.</translation>
+    </message>
+    <message>
+        <source>Imported UDP addresses and port wait for review in the connection settings; local values are kept.</source>
+        <translation>导入的 UDP 地址和端口在连接设置中等待审查; 本地值被保存 。</translation>
+    </message>
+    <message>
+        <source>Imported DecoLink and HamHub settings wait for review in the connection settings; local values are kept.</source>
+        <translation>导入的 DecoLink 和 HamHub 设置在连接设置中等待审查; 本地值被保存 。</translation>
+    </message>
+    <message>
+        <source>Radio profiles are merged by identity. Existing profiles and the active local selection are kept.</source>
+        <translation>无线电简介按身份合并,保留现有简介和活跃的本地选择。</translation>
+    </message>
+    <message>
+        <source>Existing window mirrors are kept. Imported mirrors start with mouse forwarding disabled; review their target before enabling it.</source>
+        <translation>保存现有的窗口镜像。 导入的镜像从鼠标转发开始, 已禁用; 在启用前审查其目标 。</translation>
+    </message>
+    <message>
+        <source>Prepare import for next start</source>
+        <translation>为下次启动准备导入</translation>
+    </message>
+    <message>
+        <source>Import prepared. Close and reopen DecoDXLog with this log to apply it.</source>
+        <translation>导入已准备。 关闭并重开 DicoDXLog, 并使用此日志来应用 。</translation>
+    </message>
+    <message>
+        <source>Protected service credentials</source>
+        <translation>受保护服务证书</translation>
+    </message>
+    <message>
+        <source>Optional separate encrypted file for service accounts, including station-specific accounts. Import station profiles first. Existing credentials stay unchanged. Automatic QSL uploads are paused during import and can be re-enabled afterwards.</source>
+        <translation>用于服务账户的可选单独加密文件, 包括站点专用账户。 导入站配置文件首先。 现有证书保持不变 。 自动 QSL 上传在导入时暂停, 之后可以重新启用 。</translation>
+    </message>
+    <message>
+        <source>The DecoDXLog Cloud sign-in is not included. Sign in again on the destination computer after importing.</source>
+        <translation>DecoDXLog Cloud 签名不包含。 导入后再次在目的地计算机上签名 。</translation>
+    </message>
+    <message>
+        <source>If a HamHub credential is imported, the HamHub link stays off until you enable it again.</source>
+        <translation>如果导入了 HamHub 证书, HamHub 链接将关闭, 直到您再次启用它 。</translation>
+    </message>
+    <message>
+        <source>New cluster sources are imported disabled. Restore their credentials and commands, then enable them when ready. Existing sources are unchanged.</source>
+        <translation>已禁用新的集群源。 恢复它们的证书和命令, 并准备就绪时启用它们。 现有源没有变化 。</translation>
+    </message>
+    <message>
+        <source>The protected file also contains cluster login commands. Import settings and restart first, then disable each matching cluster source before restoring commands. Restored commands are stored in the normal settings file.</source>
+        <translation>受保护的文件还包含集群登录命令。 首先导入设置并重新启动, 然后在恢复命令之前禁用每个匹配的集群源。 恢复的命令存储在正常的设置文件中 。</translation>
+    </message>
+    <message>
+        <source>A restored legacy Club Log application API key is saved in the system keystore. Older existing keys may still be in the normal settings file.</source>
+        <translation>系统 keytore 中保存了已恢复的 Club Log 应用程序 API 密钥。 旧的已有密钥可能仍在普通设置文件中 。</translation>
+    </message>
+    <message>
+        <source>Export available credentials even if some need review</source>
+        <translation>即使有些证书需要审查,也要出口现有证书</translation>
+    </message>
+    <message>
+        <source>The file will be incomplete if credentials are unavailable. They remain unchanged on this computer; the result reports how many were omitted.</source>
+        <translation>如果无法提供证书, 文档将不完整。 这些证书在本计算机上保持不变; 结果报告省略了多少文件 。</translation>
+    </message>
+    <message>
+        <source>Protected credential transfer needs the system keychain and OpenSSL.</source>
+        <translation>受保护的证书传输需要系统密钥链和OpenSSL.</translation>
+    </message>
+    <message>
+        <source>File password (at least 12 characters for export)</source>
+        <translation>文件密码( 导出至少 12 个字符)</translation>
+    </message>
+    <message>
+        <source>Repeat password for export</source>
+        <translation>重复导出密码</translation>
+    </message>
+    <message>
+        <source>Export protected credentials…</source>
+        <translation>导出受保护的证书...</translation>
+    </message>
+    <message>
+        <source>Import protected credentials…</source>
+        <translation>导入受保护的证书...</translation>
     </message>
     <message>
         <source>Log file</source>
@@ -7848,6 +14705,10 @@ QSL 状态：%6 · UTC 不完整：%7。
     <message>
         <source>Load newer cty.csv…</source>
         <translation>载入更新的 cty.csv…</translation>
+    </message>
+    <message>
+        <source>CTY.DAT: %1. Updated automatically; CTY.CSV supplies DXCC numbers and remains the fallback.</source>
+        <translation>奇特・达特: %1自动更新; CPY.CSV 用品 DXCC 数字和仍然是倒数。</translation>
     </message>
     <message>
         <source>Source: %1. Updated files: country-files.com (AD1C). New QSOs from Decodium and manual entries get DXCC, country, zones and continent automatically; imported ADIF is kept as it is.</source>
@@ -7914,6 +14775,38 @@ QSL 状态：%6 · UTC 不完整：%7。
         <translation>在这个时间窗口内，同样的呼号、波段和模式/子模式算作同一个 QSO。</translation>
     </message>
     <message>
+        <source>Accessibility</source>
+        <translation>无障碍</translation>
+    </message>
+    <message>
+        <source>Interface size</source>
+        <translation>接口大小</translation>
+    </message>
+    <message>
+        <source>Normal (100%)</source>
+        <translation>正常( 100%)</translation>
+    </message>
+    <message>
+        <source>Large (125%)</source>
+        <translation>大型(125%)</translation>
+    </message>
+    <message>
+        <source>Very large (150%)</source>
+        <translation>非常大(150%)</translation>
+    </message>
+    <message>
+        <source>Restart DecoDXLog to apply the interface size.</source>
+        <translation>重新启动DecoDXLog以应用接口大小.</translation>
+    </message>
+    <message>
+        <source>High contrast</source>
+        <translation>高对比度</translation>
+    </message>
+    <message>
+        <source>Increased spacing</source>
+        <translation>间隔增加</translation>
+    </message>
+    <message>
         <source>Theme</source>
         <translation>主题</translation>
     </message>
@@ -7978,6 +14871,18 @@ QSL 状态：%6 · UTC 不完整：%7。
         <translation>Decodium / WSJT-X UDP</translation>
     </message>
     <message>
+        <source>Imported UDP settings are waiting for review. Loading them below does not change the connection until you press Apply.</source>
+        <translation>已导入的 UDP 设置正在等待审查。 在下面装入不会改变连接, 直到您按下应用程序 。</translation>
+    </message>
+    <message>
+        <source>Use imported UDP settings</source>
+        <translation>使用导入的 UDP 设置</translation>
+    </message>
+    <message>
+        <source>Discard imported UDP settings</source>
+        <translation>丢弃导入的 UDP 设置</translation>
+    </message>
+    <message>
         <source>Port</source>
         <translation>端口</translation>
     </message>
@@ -8030,8 +14935,196 @@ QSL 状态：%6 · UTC 不完整：%7。
         <translation>没找到：请选择</translation>
     </message>
     <message>
+        <source>Imported N1MM port %1 is waiting for review. Loading it below does not start the listener until you press Apply.</source>
+        <translation>已导入 N1MM 端口 %1 正在等待审查。在下面装入它不会启动听众,直到您按下应用程序。</translation>
+    </message>
+    <message>
+        <source>Use imported port</source>
+        <translation>使用导入端口</translation>
+    </message>
+    <message>
+        <source>Discard imported port</source>
+        <translation>丢弃导入端口</translation>
+    </message>
+    <message>
+        <source>Imported API port %1 is waiting for review. Loading it below does not start the interface until you press Apply.</source>
+        <translation>导入的 API 端口 %1 正在等待审查。在下面装入它不会启动接口,直到您按下应用程序。</translation>
+    </message>
+    <message>
+        <source>Full access key (can log QSO)</source>
+        <translation>完全访问密钥( 可日志) QSO) (中文(简体) ).</translation>
+    </message>
+    <message>
+        <source>Read-only key (cannot log QSO)</source>
+        <translation>只读密钥( 无法日志) QSO) (中文(简体) ).</translation>
+    </message>
+    <message>
+        <source>Replace read-only key</source>
+        <translation>替换只读密钥</translation>
+    </message>
+    <message>
+        <source>Create read-only key</source>
+        <translation>创建只读密钥</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>撤销</translation>
+    </message>
+    <message>
+        <source>Extension read-only keys</source>
+        <translation>扩展只读密钥</translation>
+    </message>
+    <message>
+        <source>Keys are stored in local settings. Give each trusted extension only the reads it needs; removing an extension does not revoke its key automatically.</source>
+        <translation>密钥被存储在本地设置中。 只给每个信任的扩展名所需的读数; 删除扩展名不会自动撤销其密钥 。</translation>
+    </message>
+    <message>
+        <source>Extension ID</source>
+        <translation>扩展名 ID</translation>
+    </message>
+    <message>
+        <source>Create extension key</source>
+        <translation>创建扩展密钥</translation>
+    </message>
+    <message>
+        <source>QSO</source>
+        <translation>QSO</translation>
+    </message>
+    <message>
+        <source>Tracker</source>
+        <translation>跟踪器</translation>
+    </message>
+    <message>
+        <source>Worked status</source>
+        <translation>工作状况</translation>
+    </message>
+    <message>
+        <source>App status</source>
+        <translation>App 状态</translation>
+    </message>
+    <message>
+        <source>QSO events</source>
+        <translation>QSO 事件</translation>
+    </message>
+    <message>
+        <source>Review unresolved API requests</source>
+        <translation>审查尚未解决的 API 请求</translation>
+    </message>
+    <message>
+        <source>A request may still be running or may have stopped before or after saving QSO. Check the log before any retry; this view does not clear requests. Showing at most 50 requests per page and 10 contacts each.</source>
+        <translation>请求可能仍在运行, 或在保存之前或之后已停止 QSO。在重试前检查日志;此视图不会清除请求。每页最多显示50个请求,每页显示10个联系人。</translation>
+    </message>
+    <message>
+        <source>No unresolved API requests found in this log.</source>
+        <translation>在此日志中找不到未解决的 API 请求 。</translation>
+    </message>
+    <message>
+        <source>No unresolved requests on this page; refresh the list.</source>
+        <translation>此页面没有未解决的请求; 刷新列表 。</translation>
+    </message>
+    <message>
+        <source>Request %1 · %2 · source %3</source>
+        <translation>请求 %1 · 妇女 %2 来源 %3</translation>
+    </message>
+    <message>
+        <source>Requested serial: %1 · exchange: %2</source>
+        <translation>请求序列 : %1 · 交换: %2</translation>
+    </message>
+    <message>
+        <source>not supplied</source>
+        <translation>未提供</translation>
+    </message>
+    <message>
+        <source>Possible match in log</source>
+        <translation>在日志中可能匹配</translation>
+    </message>
+    <message>
+        <source>No duplicate found</source>
+        <translation>未找到重复文件</translation>
+    </message>
+    <message>
+        <source>Match not checked</source>
+        <translation>未选中匹配</translation>
+    </message>
+    <message>
+        <source>Repeated field %1 has conflicting values; inspect the original request.</source>
+        <translation>重复字段 %1 含有相互冲突的值;检查原始请求。</translation>
+    </message>
+    <message>
+        <source>Contact details are incomplete; inspect the original request.</source>
+        <translation>联系方式不全;检查原始请求.</translation>
+    </message>
+    <message>
+        <source>Mark reviewed…</source>
+        <translation>马克审查过...</translation>
+    </message>
+    <message>
+        <source>Matches use the duplicate check at review time; verify each contact in the log before acting.</source>
+        <translation>匹配者在审查时使用重复检查;在行动前在日志中验证每个联系人.</translation>
+    </message>
+    <message>
+        <source>Page %1</source>
+        <translation>页次 %1</translation>
+    </message>
+    <message>
+        <source>Notifications may still be in progress or may have stopped. Check the QSO and each service before taking action. Remote delivery is not guaranteed.</source>
+        <translation>通知可能仍在进行中或可能已经停止。请检查 QSO 和每项服务在行动前进行,远程交付不能保证。</translation>
+    </message>
+    <message>
+        <source>No uncertain API notifications on this page.</source>
+        <translation>在本页上没有不确定的 API 通知 。</translation>
+    </message>
+    <message>
+        <source>The log changed; reload the notification.</source>
+        <translation>日志更改; 重新装入通知 。</translation>
+    </message>
+    <message>
+        <source>Request %1 · %2 · %3 QSO</source>
+        <translation>请求 %1 · 妇女 %2 · 妇女 %3 QSO</translation>
+    </message>
+    <message>
+        <source>QSO ID %1 · original contact no longer found · UUID %2</source>
+        <translation>QSO 身份证 %1 · 已找不到原始联系人 ^ UUID %2</translation>
+    </message>
+    <message>
+        <source>%1 · %2 UTC · %3 · %4 · ID %5 · %6</source>
+        <translation>%1 · 妇女 %2 UTC · 妇女 %3 · 妇女 %4 身份证; %5 · 妇女 %6</translation>
+    </message>
+    <message>
+        <source>deleted; current log data</source>
+        <translation>删除; 当前日志数据</translation>
+    </message>
+    <message>
+        <source>changed since save; current log data</source>
+        <translation>自保存以来更改; 当前日志数据</translation>
+    </message>
+    <message>
+        <source>unchanged since save</source>
+        <translation>自保存以来保持不变</translation>
+    </message>
+    <message>
+        <source>Could not load this page; reload the notification.</source>
+        <translation>无法装入此页面; 重新装入通知 。</translation>
+    </message>
+    <message>
+        <source>QSO page %1</source>
+        <translation>QSO 页 次 %1</translation>
+    </message>
+    <message>
+        <source>View every QSO page before marking this notification reviewed.</source>
+        <translation>查看每个 QSO 标注本通知之前的页码。</translation>
+    </message>
+    <message>
         <source>DecoLink · log towards Decodium</source>
         <translation>DecoLink · 把日志送向 Decodium</translation>
+    </message>
+    <message>
+        <source>Apply imported link settings</source>
+        <translation>应用导入的链接设置</translation>
+    </message>
+    <message>
+        <source>Discard imported link settings</source>
+        <translation>丢弃导入的链接设置</translation>
     </message>
     <message>
         <source>Share the log with Decodium</source>
@@ -8220,6 +15313,46 @@ QSL 状态：%6 · UTC 不完整：%7。
         <translation>取消</translation>
     </message>
     <message>
+        <source>Campaign conflict. Local: %1, revision %2, %3, %4 to %5. Cloud: %6, revision %7, %8, %9 to %10.</source>
+        <translation>运动冲突。 %1,修订版 %2, , (中文). %3, , (中文). %4 改为: %5. 云: 师曰. %6,修订版 %7, , (中文). %8, , (中文). %9 改为: %10. .  ⁇ .</translation>
+    </message>
+    <message>
+        <source>Local campaign details</source>
+        <translation>地方竞选详情</translation>
+    </message>
+    <message>
+        <source>Cloud campaign details</source>
+        <translation>云竞选详情</translation>
+    </message>
+    <message>
+        <source>Keep local campaign</source>
+        <translation>保持地方竞选</translation>
+    </message>
+    <message>
+        <source>Use Cloud campaign</source>
+        <translation>使用云运动</translation>
+    </message>
+    <message>
+        <source>%1 was deleted remotely but has local edits. Keep local to send it again, or accept the remote deletion; the local version remains in history.</source>
+        <translation>%1 已远程删除, 但有本地编辑。 保留本地文本以再次发送, 或接受远程删除; 本地版本仍保留在历史中 。</translation>
+    </message>
+    <message>
+        <source>Keep local QSO</source>
+        <translation>保持本地状态 QSO</translation>
+    </message>
+    <message>
+        <source>Accept remote deletion</source>
+        <translation>接受远程删除</translation>
+    </message>
+    <message>
+        <source>Cloud passwords may replace passwords already on this device, or a previous import was interrupted. Allowing a retry can replace local service passwords with the cloud versions. You can turn password sync off to keep the local values.</source>
+        <translation>云密码可以替换此设备上的密码, 或中断了先前的导入。 允许重试可以将本地服务密码替换为云版本 。 您可以关闭密码同步以保留本地值 。</translation>
+    </message>
+    <message>
+        <source>Allow cloud retry</source>
+        <translation>允许云重试</translation>
+    </message>
+    <message>
         <source>Danger zone</source>
         <translation>危险区</translation>
     </message>
@@ -8256,6 +15389,18 @@ QSL 状态：%6 · UTC 不完整：%7。
         <translation>每天一次</translation>
     </message>
     <message>
+        <source>Confirmations are matched by call, band, mode group (data, CW, phone) and time within 30 minutes, as LoTW does. A confirmed QSO becomes a new revision; grid, zones, state and county from LoTW update the matched contact. Earlier values remain in its history. Uploading to LoTW still goes through TQSL.</source>
+        <translation>与确认相匹配的有呼叫、波段、模式组(data, CW,电话)和30分钟内的时间,例如 LoTW 已经确认 QSO 成为新的修订;网格、区域、州和县从 LoTW 更新匹配的联系人。其历史中保留了较早的数值。上传到 LoTW 仍然通过 TQSL 。</translation>
+    </message>
+    <message>
+        <source>Include QRZ Logbook</source>
+        <translation>包含 QRZ 日志</translation>
+    </message>
+    <message>
+        <source>eQSL: the eQSLs received in the Inbox, without the SWL reports. QRZ Logbook: the QSOs of your logbook on QRZ that the other station confirmed. Only what arrived after the last download. Auto sync uses credentials from QSL services or a station profile. Enable QRZ Logbook here to include it in automatic confirmation checks. Confirmations are matched as for LoTW.</source>
+        <translation>eQSL:收件箱中接收到的eQSL,没有SWL报告. QRZ 日志: QSOs 您的日志 QRZ 自动同步使用 QSL 服务或站名配置的证书。启用 QRZ 这里的日志将它包含在自动确认检查中。 验证结果与 LoTW. .  ⁇ .</translation>
+    </message>
+    <message>
         <source>Sending to LoTW (TQSL)</source>
         <translation>发送到 LoTW (TQSL)</translation>
     </message>
@@ -8272,8 +15417,36 @@ QSL 状态：%6 · UTC 不完整：%7。
         <translation>证书留在 TQSL 里：DecoDXLog 写一个临时 ADIF，由 TQSL 签名并发送。重复不是错误，LoTW 只是保留它已经有的那一条。发送、自动发送和计数都在下面的 QSL 标签页里。</translation>
     </message>
     <message>
+        <source>LoTW batch awaiting review: %1 contacts, location %2, log %3. No new LoTW upload can start until reviewed.</source>
+        <translation>LoTW 有待审查的批次: %1 联系人、地点 %2日志 %3无新内容 LoTW 上传可以开始直到审查.</translation>
+    </message>
+    <message>
+        <source>Acknowledge reviewed LoTW batch…</source>
+        <translation>承认已审查 LoTW 批量...</translation>
+    </message>
+    <message>
         <source>the key Club Log gave you</source>
         <translation>Club Log 给你的密钥</translation>
+    </message>
+    <message>
+        <source>CRX request awaiting review: %1 · %2 · %3 %4 UTC · %5 · log %6. Check the remote log before retrying.</source>
+        <translation>CRX 请求等待审查 : %1 · 妇女 %2 · 妇女 %3 %4 UTC · 妇女 %5 记录 %6。在重试前检查远程日志。</translation>
+    </message>
+    <message>
+        <source>CRX log ID: %1 · CRX QSO ID: %2 · Local QSO ID: %3</source>
+        <translation>CRX 日志标识 : %1 CRX: 国家税务局 QSO 编号: %2 当地 QSO 编号: %3</translation>
+    </message>
+    <message>
+        <source>Acknowledge reviewed CRX request…</source>
+        <translation>确认已审查的 CRX 请求...</translation>
+    </message>
+    <message>
+        <source>Original log unavailable: review CRX request…</source>
+        <translation>原始日志无法使用: 审查 CRX 请求...</translation>
+    </message>
+    <message>
+        <source>CRX recovery reviews (latest first; retained locally, up to 100)</source>
+        <translation>CRX回收审查(最近一次;当地保留,最多100次)</translation>
     </message>
     <message>
         <source>Logbook on CRX</source>
@@ -8290,6 +15463,14 @@ QSL 状态：%6 · UTC 不完整：%7。
     <message>
         <source>Send QSOs from</source>
         <translation>从此日期起发送 QSO</translation>
+    </message>
+    <message>
+        <source>HRDLog request awaiting review: %1 · %2 %3 UTC · %4 · local QSO %5 · log %6. Check HRDLog before retrying.</source>
+        <translation>有待审查的人力资源开发记录请求: %1 · 妇女 %2 %3 UTC · 妇女 %4 地方 QSO %5 记录 %6。在重试前检查HRDLog。</translation>
+    </message>
+    <message>
+        <source>Acknowledge reviewed HRDLog request…</source>
+        <translation>承认已审查的HRDLog请求...</translation>
     </message>
     <message>
         <source>QSL by email</source>
@@ -8868,6 +16049,34 @@ QSL 状态：%6 · UTC 不完整：%7。
         <translation>Wavelog（和 Cloudlog）是你自己网站上的网页日志。下面需要网站地址（例如 log.mysite.cn）和一个有读写权限的 API 密钥（在 Wavelog 的 Account → API keys 里创建），然后选要写入的电台。发送、自动发送和计数在下方的 QSL 标签里。</translation>
     </message>
     <message>
+        <source>Wavelog request awaiting review: %1 · %2 %3 UTC · %4 · local QSO %5 · log %6 · server %7 · station %8. Check the original Wavelog server before retrying.</source>
+        <translation>等待审查的Wablog请求: %1 · 妇女 %2 %3 UTC · 妇女 %4 地方 QSO %5 记录 %6 服务器 %7 · 站点 %8。在重试前检查原始的Wavelog服务器。</translation>
+    </message>
+    <message>
+        <source>Acknowledge reviewed Wavelog request…</source>
+        <translation>接受审查的Wavelog请求...</translation>
+    </message>
+    <message>
+        <source>Radio profiles could not be read. The original settings were kept; restore a settings backup before changing radio profiles.</source>
+        <translation>无法读取无线电配置文件。 原设置被保存; 在更改无线电配置文件前恢复设置备份 。</translation>
+    </message>
+    <message>
+        <source>Imported radio profiles: %1. You can use them while keeping the unreadable original locally. Restart DecoDXLog to apply them; the radio remains disconnected.</source>
+        <translation>导入的无线电配置 : %1。您可以在本地保存无法读取的原始文本的同时使用它们。重新启动DecoDXLog来应用它们;收音机仍然断开。</translation>
+    </message>
+    <message>
+        <source>Use imported radio profiles</source>
+        <translation>使用导入的无线电配置文件</translation>
+    </message>
+    <message>
+        <source>Imported profiles are ready. Restart DecoDXLog to use them.</source>
+        <translation>已导入配置文件已准备好。 重新启动 DecoDXLog 以使用它们 。</translation>
+    </message>
+    <message>
+        <source>Could not prepare radio profile recovery. The original settings are still kept.</source>
+        <translation>无法准备恢复无线电配置文件。 原始设置仍然保留 。</translation>
+    </message>
+    <message>
         <source>flrig (XML-RPC)</source>
         <translation>flrig (XML-RPC)</translation>
     </message>
@@ -8892,12 +16101,20 @@ QSL 状态：%6 · UTC 不完整：%7。
         <translation>例如 COM5, COM9</translation>
     </message>
     <message>
+        <source>TS-590S: CAT DATA SEND selects the radio&apos;s USB/ACC2 data input for generic CAT PTT commands, independently of mode. Explicit microphone or data requests from a CAT client are respected. Select the input in the radio&apos;s menu 63. For generic front-microphone PTT, select The CAT itself (RIG).</source>
+        <translation>TS-590S: (英语). CAT DATA SEND 选择无线电的 USB/ACC2 数据输入用于通用 CAT PTT 命令,不拘泥于模式。 CAT 客户端得到尊重。选择收音机菜单中的输入 63。用于通用前置麦克风 PTT中,选择 CAT (原始内容存档于2018-03-21) (英语). Reports.com. (RIG).</translation>
+    </message>
+    <message>
         <source>Reserved ports are not offered in the lists, are skipped when looking for the radio and are never opened for the CAT, the PTT, the CW key, the rotor or the SO2R box. To share the radio with Decodium, use its shared virtual port (DecoPort, a COM pair created by com0com): pick that port here, the same radio model as Decodium and its speed, or press Find the radio.</source>
         <translation>保留的端口不会出现在列表中，查找电台时会跳过，也绝不会被用于 CAT、PTT、CW 键、转台或 SO2R 盒。要与 Decodium 共用电台，请使用它的共享虚拟端口（DecoPort，由 com0com 创建的 COM 对）：在此选择该端口、与 Decodium 相同的电台型号及其速率，或点击“查找电台”。</translation>
     </message>
     <message>
         <source>The port chosen above is reserved: DecoDXLog will not open it. Pick another one.</source>
         <translation>上面选择的端口已被保留：DecoDXLog 不会打开它。请选择另一个。</translation>
+    </message>
+    <message>
+        <source>CAT DATA SEND (USB/ACC2)</source>
+        <translation>CAT 数据发送(USB/ACC2)</translation>
     </message>
     <message>
         <source>Advanced serial parameters</source>
@@ -8976,8 +16193,20 @@ QSL 状态：%6 · UTC 不完整：%7。
         <translation>允许发射</translation>
     </message>
     <message>
+        <source>Allow connections from the local network</source>
+        <translation>允许从本地网络连接</translation>
+    </message>
+    <message>
+        <source>Local network clients can connect without a password. Control and transmit permissions apply to all connected clients. Protect this port with your firewall and never forward it to the Internet.</source>
+        <translation>本地网络客户端可以在没有密码的情况下连接。 控制和传输权限适用于所有连接的客户端。 用防火墙保护这个端口, 并永远不要将其转发到互联网 。</translation>
+    </message>
+    <message>
         <source>Listening on 127.0.0.1:%1 · connected programs: %2 · in the other programs choose &quot;Hamlib NET rigctl&quot; with 127.0.0.1:%1</source>
         <translation>正在监听 127.0.0.1:%1 · 已连接程序：%2 · 在其他程序中选择“Hamlib NET rigctl”并填 127.0.0.1:%1</translation>
+    </message>
+    <message>
+        <source>Listening on the local network, port %1 · connected programs: %2</source>
+        <translation>在本地网络、 端口听 %1 · 相关方案: %2</translation>
     </message>
     <message>
         <source>Sharing not started: %1</source>
@@ -9020,6 +16249,14 @@ QSL 状态：%6 · UTC 不完整：%7。
         <translation>K1EL WinKeyer</translation>
     </message>
     <message>
+        <source>Enable reviewed keyer</source>
+        <translation>启用已审查的密钥</translation>
+    </message>
+    <message>
+        <source>review port before opening</source>
+        <translation>打开前审查端口</translation>
+    </message>
+    <message>
         <source>WinKeyer v%1 ready</source>
         <translation>WinKeyer v%1 就绪</translation>
     </message>
@@ -9034,6 +16271,66 @@ QSL 状态：%6 · UTC 不完整：%7。
     <message>
         <source>SO2R · two radios</source>
         <translation>SO2R · 两部电台</translation>
+    </message>
+    <message>
+        <source>Spot routing by band. Routed spots tune only the selected radio and do not change the active entry, transmit focus or Decodium. Unavailable radios are not substituted.</source>
+        <translation>按波段的斑点路由 。 路由斑点只调用选定的收音机, 不改变活动条目、 传输焦点或解密。 不替换无法获取的收音机 。</translation>
+    </message>
+    <message>
+        <source>Apply radio rules to band changes too</source>
+        <translation>也应用无线电规则来改变波段</translation>
+    </message>
+    <message>
+        <source>Routed tuning requires the selected radio to report RX. A transmission reported by Decodium also blocks tuning.</source>
+        <translation>路由调音需要选定的无线电报告RX. Decodium报告的一个传输也会阻断调音.</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>默认</translation>
+    </message>
+    <message>
+        <source>Radio 1</source>
+        <translation>无线电1</translation>
+    </message>
+    <message>
+        <source>Radio 2</source>
+        <translation>无线电台2</translation>
+    </message>
+    <message>
+        <source>Second rotor</source>
+        <translation>第二转子</translation>
+    </message>
+    <message>
+        <source>Protocol</source>
+        <translation>议定书</translation>
+    </message>
+    <message>
+        <source>rotor 2 connected</source>
+        <translation>旋转器 2 已连接</translation>
+    </message>
+    <message>
+        <source>rotor 2 not connected</source>
+        <translation>转子 2 未连接</translation>
+    </message>
+    <message>
+        <source>Stop rotor 2</source>
+        <translation>停止旋转器 2</translation>
+    </message>
+    <message>
+        <source>Automatically point the assigned rotor when tuning a routed spot</source>
+        <translation>调试路由点时自动指向指定的旋转器</translation>
+    </message>
+    <message>
+        <source>Rotor 2 antenna offsets are in degrees; zero means the antenna follows the rotor heading.</source>
+        <translation>旋转2号天线的偏移以度为单位;0表示天线沿着旋转器的航向.</translation>
+    </message>
+    <message>
+        <source>Rotor 1</source>
+        <translation>旋转器 1</translation>
+    </message>
+    <message>
+        <source>Rotor 2</source>
+        <translation>旋转 2</translation>
     </message>
     <message>
         <source>Second radio</source>
@@ -9261,7 +16558,7 @@ QSL 状态：%6 · UTC 不完整：%7。
     </message>
     <message>
         <source>Profile name</source>
-        <translation type="unfinished">配置文件名称</translation>
+        <translation>配置文件名称</translation>
     </message>
     <message>
         <source>New</source>
@@ -9273,7 +16570,7 @@ QSL 状态：%6 · UTC 不完整：%7。
     </message>
     <message>
         <source>Delete</source>
-        <translation type="unfinished">删除</translation>
+        <translation>删除</translation>
     </message>
     <message>
         <source>Each profile stores the CAT link, radio model, serial parameters, PTT/keyer ports and decoder audio device. Changes are saved automatically. The selected profile is restored when DecoDXLog starts again.</source>
@@ -9334,6 +16631,97 @@ QSL 状态：%6 · UTC 不完整：%7。
     <message>
         <source>Updating DXCC in the background…</source>
         <translation>正在后台更新 DXCC…</translation>
+    </message>
+</context>
+<context>
+    <name>SotaCatalogue</name>
+    <message>
+        <source>Cannot commit the catalogue file.</source>
+        <translation>无法输入目录文件 。</translation>
+    </message>
+    <message>
+        <source>Cannot commit the catalogue.</source>
+        <translation>无法输入目录 。</translation>
+    </message>
+    <message>
+        <source>Cannot copy the CSV snapshot.</source>
+        <translation>无法复制 CSV 快照 。</translation>
+    </message>
+    <message>
+        <source>Cannot create a CSV snapshot.</source>
+        <translation>无法创建 CSV 快照 。</translation>
+    </message>
+    <message>
+        <source>Cannot create a temporary catalogue.</source>
+        <translation>无法创建临时目录 。</translation>
+    </message>
+    <message>
+        <source>Cannot create the catalogue directory.</source>
+        <translation>无法创建目录目录 。</translation>
+    </message>
+    <message>
+        <source>Cannot create the temporary catalogue.</source>
+        <translation>无法创建临时目录 。</translation>
+    </message>
+    <message>
+        <source>Cannot initialise the catalogue.</source>
+        <translation>无法打开目录 。</translation>
+    </message>
+    <message>
+        <source>Cannot save the catalogue.</source>
+        <translation>无法保存目录 。</translation>
+    </message>
+    <message>
+        <source>Cannot store catalogue metadata.</source>
+        <translation>无法存储目录元数据 。</translation>
+    </message>
+    <message>
+        <source>Catalogue import cancelled or cannot read the CSV.</source>
+        <translation>目录导入已取消或无法读取 CSV 。</translation>
+    </message>
+    <message>
+        <source>Catalogue import cancelled or cannot read the catalogue.</source>
+        <translation>目录导入已取消或无法读取目录 。</translation>
+    </message>
+    <message>
+        <source>Catalogue import cancelled.</source>
+        <translation>目录导入已取消 。</translation>
+    </message>
+    <message>
+        <source>The CSV contains a malformed record.</source>
+        <translation>CSV包含一个错误的纪录.</translation>
+    </message>
+    <message>
+        <source>The CSV contains an invalid reference or validity period.</source>
+        <translation>CSV包含一个无效的引用或有效期.</translation>
+    </message>
+    <message>
+        <source>The CSV contains duplicate references or cannot be stored.</source>
+        <translation>CSV包含重复的引用或无法存储.</translation>
+    </message>
+    <message>
+        <source>The CSV is empty or cannot be read.</source>
+        <translation>CSV 是空的或无法读取的 。</translation>
+    </message>
+    <message>
+        <source>The CSV is unavailable or exceeds the size limit.</source>
+        <translation>CSV 不可用或超过大小限制 。</translation>
+    </message>
+    <message>
+        <source>The SOTA CSV header or version is invalid.</source>
+        <translation>该 SOTA CSV 头或版本无效 。</translation>
+    </message>
+    <message>
+        <source>The SOTA CSV is missing required columns.</source>
+        <translation>该 SOTA CSV 缺少所需的列 。</translation>
+    </message>
+    <message>
+        <source>The destination changed and is not a SOTA catalogue.</source>
+        <translation>目的地变了,不是 SOTA 目录。</translation>
+    </message>
+    <message>
+        <source>The destination exists and is not a SOTA catalogue.</source>
+        <translation>目的地已经存在,不是 SOTA 目录。</translation>
     </message>
 </context>
 <context>
@@ -9710,8 +17098,88 @@ QSL 状态：%6 · UTC 不完整：%7。
 <context>
     <name>StatsWindow</name>
     <message>
+        <source>Loaded report: %1</source>
+        <translation>已装入的报告 : %1</translation>
+    </message>
+    <message>
+        <source>Enter a four-digit year or leave it empty.</source>
+        <translation>输入四位数年份或留空.</translation>
+    </message>
+    <message>
+        <source>Load a saved report before updating it.</source>
+        <translation>在更新前装入已保存的报告 。</translation>
+    </message>
+    <message>
+        <source>Saved report: %1</source>
+        <translation>保存的报告 : %1</translation>
+    </message>
+    <message>
+        <source>UTC day</source>
+        <translation>UTC 日数</translation>
+    </message>
+    <message>
+        <source>UTC hour</source>
+        <translation>UTC 小时</translation>
+    </message>
+    <message>
+        <source>No grouping</source>
+        <translation>无分组</translation>
+    </message>
+    <message>
         <source>DecoDXLog — Statistics</source>
         <translation>DecoDXLog — 统计</translation>
+    </message>
+    <message>
+        <source>PDF exported.</source>
+        <translation>PDF 导出.</translation>
+    </message>
+    <message>
+        <source>Export activity report</source>
+        <translation>出口活动报告</translation>
+    </message>
+    <message>
+        <source>CSV files (*.csv)</source>
+        <translation>CSV 文件 (*.csv)</translation>
+    </message>
+    <message>
+        <source>CSV exported.</source>
+        <translation>CSV输出.</translation>
+    </message>
+    <message>
+        <source>Export report context</source>
+        <translation>导出报告背景</translation>
+    </message>
+    <message>
+        <source>JSON files (*.json)</source>
+        <translation>JSON 文件 (*.json)</translation>
+    </message>
+    <message>
+        <source>Report context exported.</source>
+        <translation>报告背景导出 。</translation>
+    </message>
+    <message>
+        <source>Export report PDF</source>
+        <translation>导出报告 PDF</translation>
+    </message>
+    <message>
+        <source>PDF files (*.pdf)</source>
+        <translation>PDF 文件 (*.pdf)</translation>
+    </message>
+    <message>
+        <source>Remove saved report &apos;%1&apos; from this log?</source>
+        <translation>删除已保存的报表 。%1从这个日志?</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>移除</translation>
+    </message>
+    <message>
+        <source>Saved report removed.</source>
+        <translation>已保存的报告已删除 。</translation>
     </message>
     <message>
         <source>no QSO</source>
@@ -9744,6 +17212,10 @@ QSL 状态：%6 · UTC 不完整：%7。
     <message>
         <source>Awards and rankings</source>
         <translation>奖项与排行</translation>
+    </message>
+    <message>
+        <source>Activity report</source>
+        <translation>活动报告</translation>
     </message>
     <message>
         <source>Refresh</source>
@@ -9816,6 +17288,242 @@ QSL 状态：%6 · UTC 不完整：%7。
     <message>
         <source>no continent on these QSOs (fill in the DXCC)</source>
         <translation>这些 QSO 没有大洲（请补上 DXCC）</translation>
+    </message>
+    <message>
+        <source>Group recorded values by one to three dimensions and choose an aggregation. Custom fields use their stored ADIF text; missing values remain blank. Results do not establish award credit and are a read snapshot.</source>
+        <translation>按1至3维分组记录值并选择聚合。自定义字段使用其存储 ADIF 文本; 缺少的数值为空白。结果不能建立授标信用,而是读取快照。</translation>
+    </message>
+    <message>
+        <source>Annual activity by station callsign and operator recorded in each QSO. Enter the club station callsign to restrict the report; blank station or operator values are not inferred. The log does not establish club membership. Results are a read snapshot.</source>
+        <translation>按站点呼号及每个站点记录的操作员分列的年度活动 QSO。输入俱乐部站的呼号以限制报告;不推断空白站或操作员的值。该日志并不确定俱乐部成员。结果为读快照。</translation>
+    </message>
+    <message>
+        <source>Confirmed records by service and elapsed UTC calendar days from QSO to recorded receipt date. Missing, invalid or earlier dates are excluded from the average. A QSO can appear under multiple services; this is not official award credit. Results are a read snapshot and may not include later changes.</source>
+        <translation>按服务情况确认的记录已使用 UTC 日历日 QSO 中未包括失踪、无效或较早的日期。 QSO 可以在多个服务下出现;这不是官方授标信用。结果是一个读取快照,可能不包括以后的修改。</translation>
+    </message>
+    <message>
+        <source>Activity by reported antenna, band and own grid. Blank values were not recorded in the QSO; current station profiles are not used to fill gaps. Results are a read snapshot and may not include later changes.</source>
+        <translation>报告天线、波段和自网格的活动。 QSO;当前站点配置不用于填补空白。结果是一个读快照,可能不包括以后的更改。</translation>
+    </message>
+    <message>
+        <source>Station activity</source>
+        <translation>车站活动</translation>
+    </message>
+    <message>
+        <source>Confirmation times</source>
+        <translation>确认时间</translation>
+    </message>
+    <message>
+        <source>Annual club activity</source>
+        <translation>年度俱乐部活动</translation>
+    </message>
+    <message>
+        <source>Custom report</source>
+        <translation>自定义报表</translation>
+    </message>
+    <message>
+        <source>Report type</source>
+        <translation>报告类型</translation>
+    </message>
+    <message>
+        <source>UTC year (all)</source>
+        <translation>UTC 年份(全部)</translation>
+    </message>
+    <message>
+        <source>Report UTC year</source>
+        <translation>报告 UTC 年份</translation>
+    </message>
+    <message>
+        <source>Band (all)</source>
+        <translation>带( 全部)</translation>
+    </message>
+    <message>
+        <source>Report band</source>
+        <translation>报告带</translation>
+    </message>
+    <message>
+        <source>Run report</source>
+        <translation>运行报告</translation>
+    </message>
+    <message>
+        <source>Export context separately to preserve filters even for an empty CSV. Its SHA-256 identifies the CSV from this report snapshot.</source>
+        <translation>单独导出上下文以保存过滤器, 即使对于空的 CSV 。 它的 SHA-256 从此报告快照中识别 CSV 。</translation>
+    </message>
+    <message>
+        <source>Save filters</source>
+        <translation>保存过滤器</translation>
+    </message>
+    <message>
+        <source>Filters saved in this log.</source>
+        <translation>此日志中保存的过滤器 。</translation>
+    </message>
+    <message>
+        <source>Load filters</source>
+        <translation>装入过滤器</translation>
+    </message>
+    <message>
+        <source>Filters loaded from this log.</source>
+        <translation>从此日志中装入的过滤器 。</translation>
+    </message>
+    <message>
+        <source>Export CSV…</source>
+        <translation>导出 CSV...</translation>
+    </message>
+    <message>
+        <source>Export PDF…</source>
+        <translation>导出 PDF...</translation>
+    </message>
+    <message>
+        <source>Export context…</source>
+        <translation>导出上下文...</translation>
+    </message>
+    <message>
+        <source>Saved reports</source>
+        <translation>已保存的报告</translation>
+    </message>
+    <message>
+        <source>Reload list</source>
+        <translation>重新装入列表</translation>
+    </message>
+    <message>
+        <source>Load report</source>
+        <translation>装入报告</translation>
+    </message>
+    <message>
+        <source>Remove…</source>
+        <translation>删除...</translation>
+    </message>
+    <message>
+        <source>Saved report name</source>
+        <translation>保存的报告名称</translation>
+    </message>
+    <message>
+        <source>Save as new</source>
+        <translation>保存为新</translation>
+    </message>
+    <message>
+        <source>Update loaded report</source>
+        <translation>更新已载入的报告</translation>
+    </message>
+    <message>
+        <source>Recorded club station callsign (all if blank)</source>
+        <translation>录音俱乐部站呼号(如果是空白)</translation>
+    </message>
+    <message>
+        <source>Recorded club station callsign</source>
+        <translation>录音的俱乐部站呼叫标志</translation>
+    </message>
+    <message>
+        <source>Recorded mode or submode (all if blank)</source>
+        <translation>已录制模式或子模式( 如果为空白)</translation>
+    </message>
+    <message>
+        <source>Report recorded mode or submode</source>
+        <translation>报告记录模式或子模式</translation>
+    </message>
+    <message>
+        <source>Mode filter matches the recorded submode when present, otherwise the recorded mode; it does not expand mode families.</source>
+        <translation>模式过滤器在存在时匹配所记录的子模式,否则则匹配所记录的模式;它不会扩展模式家族.</translation>
+    </message>
+    <message>
+        <source>First grouping dimension</source>
+        <translation>第一个分组维度</translation>
+    </message>
+    <message>
+        <source>Second grouping dimension</source>
+        <translation>第二组问题</translation>
+    </message>
+    <message>
+        <source>Third grouping dimension</source>
+        <translation>第三组问题</translation>
+    </message>
+    <message>
+        <source>Count QSO</source>
+        <translation>计数 QSO</translation>
+    </message>
+    <message>
+        <source>Distinct calls</source>
+        <translation>不同的电话</translation>
+    </message>
+    <message>
+        <source>Distinct UTC days</source>
+        <translation>区分 UTC 天数</translation>
+    </message>
+    <message>
+        <source>Mean TX power (W)</source>
+        <translation>平均 TX 功率( W)</translation>
+    </message>
+    <message>
+        <source>Distinct recorded DXCC</source>
+        <translation>不同记录 DXCC</translation>
+    </message>
+    <message>
+        <source>Aggregation</source>
+        <translation>合计</translation>
+    </message>
+    <message>
+        <source>Preparing report…</source>
+        <translation>正在准备报告...</translation>
+    </message>
+    <message>
+        <source>Snapshot %1 · year %2 · band %3 · %4 groups%5</source>
+        <translation>抓图 %1 年 数 %2 · 频段 %3 · 妇女 %4 组合%5</translation>
+    </message>
+    <message>
+        <source>all</source>
+        <translation>全部</translation>
+    </message>
+    <message>
+        <source> · truncated; refine filters before export</source>
+        <translation> 切换;在导出前精细过滤器</translation>
+    </message>
+    <message>
+        <source>Recorded mode or submode: %1</source>
+        <translation>已录制模式或子模式 : %1</translation>
+    </message>
+    <message>
+        <source>Recorded station filter: %1</source>
+        <translation>录音站过滤器 : %1</translation>
+    </message>
+    <message>
+        <source>Mean TX power (W) · samples · excluded</source>
+        <translation>平均TX功率( W) − 样本 → 不包括</translation>
+    </message>
+    <message>
+        <source>UTC year · recorded station · recorded operator · QSO</source>
+        <translation>UTC · 记录站/记录操作员; QSO</translation>
+    </message>
+    <message>
+        <source>Service · confirmed · dated · missing · invalid · earlier · average days</source>
+        <translation>服务 证实日期 失踪 无效 较早 平均天数</translation>
+    </message>
+    <message>
+        <source>Antenna · band · own grid · QSO</source>
+        <translation>天线 乐队 自己的网格 QSO</translation>
+    </message>
+    <message>
+        <source>Counts distinct UTC calendar dates with at least one recorded QSO; unparseable dates are excluded. This does not measure operating duration or award eligibility.</source>
+        <translation>不同的计数 UTC 至少有一个记录的日历日期 QSO; 无法分割的日期除外。这不衡量运行期限或授予资格。</translation>
+    </message>
+    <message>
+        <source>Uses recorded TX power, not measured output. Missing, invalid and negative values are excluded; zero is included.</source>
+        <translation>记录的用途为 TX 功率,而非测量输出。 缺失、 无效和负值不包括在内; 零 包含在内。</translation>
+    </message>
+    <message>
+        <source>Day and hour use recorded timestamps in UTC; invalid timestamps are grouped as not recorded.</source>
+        <translation>每日和小时使用记录的时间戳 UTC; 无效的时间戳被归类为未记录。</translation>
+    </message>
+    <message>
+        <source>DXCC groups use the numeric entity recorded in each QSO. Missing or zero values are grouped as not recorded; entity and award eligibility are not verified.</source>
+        <translation>DXCC 组合使用每个组中记录的数值实体 QSO。缺失值或零值归为未记录值;实体和授标资格未经核实。</translation>
+    </message>
+    <message>
+        <source>Counts distinct positive DXCC numbers recorded in matching QSO; missing values are excluded. This does not validate entities, identify new ones, or establish award credit.</source>
+        <translation>显著的正数 DXCC 匹配中记录的数字 QSO; 缺失的值不包括在内。这不会验证实体、识别新实体或建立授标信用。</translation>
+    </message>
+    <message>
+        <source>(not recorded)</source>
+        <translation>(未记录)</translation>
     </message>
 </context>
 <context>
@@ -9893,11 +17601,11 @@ QSL 状态：%6 · UTC 不完整：%7。
     </message>
     <message>
         <source>PREDICT satellite tracker…</source>
-        <translation type="unfinished"></translation>
+        <translation>PREDICT卫星跟踪器...</translation>
     </message>
     <message>
         <source>Radio net manager…</source>
-        <translation type="unfinished"></translation>
+        <translation>无线电网经理...</translation>
     </message>
     <message>
         <source>Decodium traffic monitor…</source>
@@ -9905,15 +17613,23 @@ QSL 状态：%6 · UTC 不完整：%7。
     </message>
     <message>
         <source>Undo last import…</source>
-        <translation type="unfinished"></translation>
+        <translation>撤消上次导入...</translation>
     </message>
     <message>
         <source>Import a log (ADIF, CSV, N1MM)…</source>
         <translation>导入日志（ADIF、CSV、N1MM）…</translation>
     </message>
     <message>
+        <source>Main menu</source>
+        <translation>主菜单</translation>
+    </message>
+    <message>
         <source>Export a period (from… to…)…</source>
         <translation>导出时间段 (从… 到…)…</translation>
+    </message>
+    <message>
+        <source>Rover</source>
+        <translation>漫游车</translation>
     </message>
     <message>
         <source>Split off</source>
@@ -9938,6 +17654,14 @@ QSL 状态：%6 · UTC 不完整：%7。
     <message>
         <source>Setup ▾</source>
         <translation>设置 ▾</translation>
+    </message>
+    <message>
+        <source>VUCC</source>
+        <translation>VUCC 维基百科中的相关条目: 维基百科</translation>
+    </message>
+    <message>
+        <source>Marathon</source>
+        <translation>马拉松</translation>
     </message>
     <message>
         <source>Contest Mode · %1 · %2/%3 ▾</source>
@@ -10014,6 +17738,10 @@ QSL 状态：%6 · UTC 不完整：%7。
     <message>
         <source>Panels</source>
         <translation>面板</translation>
+    </message>
+    <message>
+        <source>A complete callsign matches exactly. Use call: for partial calls, or all: to search calls, locators, names, QTH and comments.</source>
+        <translation>一个完整的呼号完全匹配。 使用呼号: 用于部分呼叫, 或全部: 用于搜索呼叫、 定位器、 名称、 QTH 和注释 。</translation>
     </message>
     <message>
         <source>Search: %1</source>
@@ -10105,15 +17833,15 @@ QSL 状态：%6 · UTC 不完整：%7。
     </message>
     <message>
         <source>Rover location history…</source>
-        <translation type="unfinished"></translation>
+        <translation>漫游者的位置历史...</translation>
     </message>
     <message>
         <source>Rover: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>罗弗: %1</translation>
     </message>
     <message>
         <source>Historical QSO entry…</source>
-        <translation type="unfinished"></translation>
+        <translation>历史 QSO 条目...</translation>
     </message>
 </context>
 <context>
@@ -10422,6 +18150,25 @@ QSL 状态：%6 · UTC 不完整：%7。
     </message>
 </context>
 <context>
+    <name>Vucc</name>
+    <message>
+        <source>QSO %1: invalid receive frequency needs review</source>
+        <translation>QSO %1: 无效的接收频率需求审查</translation>
+    </message>
+    <message>
+        <source>QSO %1: unrecognized receive frequency needs review</source>
+        <translation>QSO %1: 未确认的接收频率需求审查</translation>
+    </message>
+    <message>
+        <source>QSO %1: recorded crossband or inconsistent receive frequency needs review</source>
+        <translation>QSO %1:记录的跨段或不一致的接收频率需求审查</translation>
+    </message>
+    <message>
+        <source>QSO %1: ambiguous ADIF extra fields</source>
+        <translation>QSO %1: 含糊不清 ADIF 额外字段</translation>
+    </message>
+</context>
+<context>
     <name>WebClusterButton</name>
     <message>
         <source>Open the web cluster</source>
@@ -10724,6 +18471,33 @@ QSL 状态：%6 · UTC 不完整：%7。
     </message>
 </context>
 <context>
+    <name>decolog::app</name>
+    <message>
+        <source>Cannot open a consistent preview of the log.</source>
+        <translation>无法打开日志的一致预览 。</translation>
+    </message>
+    <message>
+        <source>The session journal is unavailable or inconsistent.</source>
+        <translation>届会日记没有或不一致。</translation>
+    </message>
+    <message>
+        <source>Cannot read the session QSO.</source>
+        <translation>无法读取会话 QSO. .  ⁇ .</translation>
+    </message>
+    <message>
+        <source>Preview cancelled.</source>
+        <translation>预览已取消 。</translation>
+    </message>
+    <message>
+        <source>Cannot fingerprint the session QSO.</source>
+        <translation>无法按下会话的指纹 QSO. .  ⁇ .</translation>
+    </message>
+    <message>
+        <source>Cannot complete the log preview.</source>
+        <translation>无法完成日志预览 。</translation>
+    </message>
+</context>
+<context>
     <name>decolog::app::ActivationController</name>
     <message>
         <source>Choose what kind of session it is</source>
@@ -10738,8 +18512,16 @@ QSL 状态：%6 · UTC 不完整：%7。
         <translation>比赛需要它的名称 (CONTEST_ID)</translation>
     </message>
     <message>
+        <source>Cannot save activation session</source>
+        <translation>无法保存激活会话</translation>
+    </message>
+    <message>
         <source>Session open: %1 · grid %2</source>
         <translation>会话已开启：%1 · 网格 %2</translation>
+    </message>
+    <message>
+        <source>Cannot change the contest. Check for a pending or granted serial and database errors.</source>
+        <translation>无法更改比赛 。 请检查是否存在待决或已获得的串行和数据库错误 。</translation>
     </message>
     <message numerus="yes">
         <source>Session closed: %1 · %n QSO</source>
@@ -10762,12 +18544,312 @@ QSL 状态：%6 · UTC 不完整：%7。
         </translation>
     </message>
     <message>
+        <source>Open a tracked ARRL-10 contest session first.</source>
+        <translation>打开跟踪器 ARRL- 10场比赛先进行</translation>
+    </message>
+    <message>
+        <source>Enter the reviewed contest start with an explicit UTC offset.</source>
+        <translation>输入已审查的比赛, 以明确开头 UTC 页:1</translation>
+    </message>
+    <message>
+        <source>The open log file cannot be verified; reopen it before reviewing.</source>
+        <translation>无法校验打开的日志文件; 在审查前重新打开它 。</translation>
+    </message>
+    <message>
+        <source>Cannot verify the log revision.</source>
+        <translation>无法校验日志修订 。</translation>
+    </message>
+    <message>
+        <source>Cannot open a consistent session review.</source>
+        <translation>无法打开一致的会话审查 。</translation>
+    </message>
+    <message>
+        <source>Cannot read the session QSO.</source>
+        <translation>无法读取会话 QSO. .  ⁇ .</translation>
+    </message>
+    <message>
+        <source>Session exceeds the 1,000-QSO review limit.</source>
+        <translation>会话超过1000...QSO 复审限制。</translation>
+    </message>
+    <message>
+        <source>Cannot read a session QSO: %1</source>
+        <translation>无法读取会话 QSO显示 : %1</translation>
+    </message>
+    <message>
+        <source>Cannot finish reading the session QSO.</source>
+        <translation>无法读完会话 QSO. .  ⁇ .</translation>
+    </message>
+    <message>
+        <source>Cannot finish the consistent session review.</source>
+        <translation>无法完成一致的会话审查 。</translation>
+    </message>
+    <message>
+        <source>The log file changed; run the review again.</source>
+        <translation>日志文件已更改; 再次运行审查 。</translation>
+    </message>
+    <message>
+        <source>The log changed; run the review again.</source>
+        <translation>日志更改; 运行审查 。</translation>
+    </message>
+    <message>
+        <source>Select a valid contest mode category.</source>
+        <translation>选择一个有效的竞技模式类别。</translation>
+    </message>
+    <message>
+        <source>The session review changed; run it again before scoring.</source>
+        <translation>会议审查有所改变;在评分前再次运行。</translation>
+    </message>
+    <message>
+        <source>Too many review entries.</source>
+        <translation>太多的审查条目。</translation>
+    </message>
+    <message>
+        <source>A review entry is invalid or duplicated.</source>
+        <translation>复议项无效或重复。</translation>
+    </message>
+    <message>
+        <source>Review the DXCC eligibility before using a DX entry.</source>
+        <translation>审查《公约》执行情况 DXCC 使用 DX 条目之前的资格。</translation>
+    </message>
+    <message>
+        <source>Cannot open a consistent score preview.</source>
+        <translation>无法打开一致的分数预览 。</translation>
+    </message>
+    <message>
+        <source>Resolve the uncertain session assignment before reviewing this QSO.</source>
+        <translation>在审查之前先解决不确定的会话任务 QSO. .  ⁇ .</translation>
+    </message>
+    <message>
+        <source>Cannot finish the consistent score preview.</source>
+        <translation>无法完成一致的分数预览 。</translation>
+    </message>
+    <message>
+        <source>Confirm that all operating intervals for this period are included.</source>
+        <translation>确认包括这一时期的所有运行间隔.</translation>
+    </message>
+    <message>
+        <source>The interval list is too long.</source>
+        <translation>间隔列表太长 。</translation>
+    </message>
+    <message>
+        <source>The session review changed; run it again.</source>
+        <translation>会议审查有所改变;再次运行。</translation>
+    </message>
+    <message>
+        <source>Use one UTC start/end interval per line.</source>
+        <translation>使用一个 UTC 每行开始/结束间隔。</translation>
+    </message>
+    <message>
+        <source>Each interval endpoint must have an explicit UTC offset.</source>
+        <translation>每个间隔终点必须有一个明确的 UTC 页:1</translation>
+    </message>
+    <message>
+        <source>Use at most 100 operating intervals.</source>
+        <translation>最多使用100个运行间隔.</translation>
+    </message>
+    <message>
+        <source>Operating intervals overlap.</source>
+        <translation>运行间隔重叠.</translation>
+    </message>
+    <message>
+        <source>Check that each UTC interval is valid and inside the 48-hour contest period.</source>
+        <translation>检查一下每个 UTC 间隔是有效的,在48小时的比赛期间之内.</translation>
+    </message>
+    <message>
+        <source>Invalid review page.</source>
+        <translation>无效的审查页面 。</translation>
+    </message>
+    <message>
+        <source>This session has no tracked identity; its QSO cannot be attributed automatically.</source>
+        <translation>本届会议没有跟踪身份; QSO 无法自动归属 。</translation>
+    </message>
+    <message>
+        <source>The log is not open.</source>
+        <translation>日志没有打开 。</translation>
+    </message>
+    <message>
+        <source>The log or session changed; recalculate the preview.</source>
+        <translation>日志或会话已更改; 重新计算预览 。</translation>
+    </message>
+    <message>
+        <source>The activation history cannot be checked.</source>
+        <translation>激活历史无法检查 。</translation>
+    </message>
+    <message>
+        <source>The activation session changed; select it again.</source>
+        <translation>激活会话已更改; 再次选择 。</translation>
+    </message>
+    <message>
+        <source>The log identity changed.</source>
+        <translation>日志身份改变 。</translation>
+    </message>
+    <message>
+        <source>The log changed; the change may have completed in the previous log.</source>
+        <translation>日志已更改; 更改可能已经完成于上一个日志 。</translation>
+    </message>
+    <message>
+        <source>The log changed; load goals again.</source>
+        <translation>日志更改; 又加载目标 。</translation>
+    </message>
+    <message>
+        <source>Cannot open the selected report file.</source>
+        <translation>无法打开选中的报告文件 。</translation>
+    </message>
+    <message>
+        <source>Could not read the complete report file.</source>
+        <translation>无法读取完整的报告文件 。</translation>
+    </message>
+    <message>
+        <source>The log changed; compare again.</source>
+        <translation>日志已更改; 再次比较 。</translation>
+    </message>
+    <message>
+        <source>The reviewed log identity changed.</source>
+        <translation>经审查的日志身份已改变。</translation>
+    </message>
+    <message>
+        <source>The log changed; search again.</source>
+        <translation>日志已更改; 重新搜索 。</translation>
+    </message>
+    <message>
+        <source>The log changed; reload report history.</source>
+        <translation>日志更改; 重新装入报告历史 。</translation>
+    </message>
+    <message>
+        <source>The archived report is no longer available.</source>
+        <translation>存档报告已无存.</translation>
+    </message>
+    <message>
+        <source>The archived report changed or is damaged.</source>
+        <translation>存档报告更改或损坏 。</translation>
+    </message>
+    <message>
+        <source>Choose a file other than the log database and its SQLite files.</source>
+        <translation>选择日志数据库及其 SQLite 文件以外的文件 。</translation>
+    </message>
+    <message>
+        <source>Exported to %1.</source>
+        <translation>导出至 %1. .  ⁇ .</translation>
+    </message>
+    <message>
+        <source>Saved in %1 (report %2).</source>
+        <translation>保存在 %1 (报告) %2) (中文(简体) ).</translation>
+    </message>
+    <message>
+        <source>Could not archive the report.</source>
+        <translation>无法归档报表 。</translation>
+    </message>
+    <message>
+        <source>A tracked session and an open file-backed log are required.</source>
+        <translation>需要跟踪会话和打开文件备份日志。</translation>
+    </message>
+    <message>
+        <source>Cannot open the log for preview.</source>
+        <translation>无法打开日志进行预览 。</translation>
+    </message>
+    <message>
+        <source>Preview cancelled.</source>
+        <translation>预览已取消 。</translation>
+    </message>
+    <message>
+        <source>Cannot open the log for export.</source>
+        <translation>无法打开日志以导出 。</translation>
+    </message>
+    <message>
+        <source>Cannot open a consistent export snapshot.</source>
+        <translation>无法打开一致的导出快照 。</translation>
+    </message>
+    <message>
+        <source>The selected group changed; calculate the preview again.</source>
+        <translation>选中的组已更改; 再次计算预览 。</translation>
+    </message>
+    <message>
+        <source>Cannot read QSO %1: %2</source>
+        <translation>无法读取 QSO %1显示 : %2</translation>
+    </message>
+    <message>
+        <source>QSO %1 is missing the required POTA field %2.</source>
+        <translation>QSO %1 缺少所需的内容 POTA 字段 %2. .  ⁇ .</translation>
+    </message>
+    <message>
+        <source>QSO %1 has an unrecognized ADIF band for POTA.</source>
+        <translation>QSO %1 拥有未识别的 ADIF 带用于 POTA. .  ⁇ .</translation>
+    </message>
+    <message>
+        <source>QSO %1 has invalid characters in POTA field %2.</source>
+        <translation>QSO %1 中含有无效字符 POTA 字段 %2. .  ⁇ .</translation>
+    </message>
+    <message>
+        <source>QSO %1 has the same CALL and %2; POTA does not accept contacts with yourself.</source>
+        <translation>QSO %1 有同样的呼吁, %2; ; ; ; POTA 不接受与自己接触。</translation>
+    </message>
+    <message>
+        <source>QSO %1 has a future UTC date, which POTA does not accept.</source>
+        <translation>QSO %1 有未来 UTC 日期,哪个日期 POTA 不接受。</translation>
+    </message>
+    <message>
+        <source>Cannot complete the export snapshot.</source>
+        <translation>无法完成导出快照 。</translation>
+    </message>
+    <message>
+        <source>Export cancelled.</source>
+        <translation>导出已取消 。</translation>
+    </message>
+    <message>
+        <source>Cannot write the export or export cancelled.</source>
+        <translation>无法写入已取消的导出或导出 。</translation>
+    </message>
+    <message>
+        <source>The log is unavailable; reopen it and retry.</source>
+        <translation>该日志没有可用; 重新打开并重试 。</translation>
+    </message>
+    <message>
+        <source>The log changed during export; retry with the current score.</source>
+        <translation>导出时日志更改; 重试当前分数 。</translation>
+    </message>
+    <message>
+        <source>The log is unavailable; reopen it and retry the export.</source>
+        <translation>该日志没有可用; 重新打开并重试导出 。</translation>
+    </message>
+    <message>
+        <source>Cannot open a consistent export snapshot; retry the export.</source>
+        <translation>无法打开一致的导出快照; 重试导出 。</translation>
+    </message>
+    <message>
+        <source>The contest differs from the active session; select the correct contest before exporting.</source>
+        <translation>比赛与活动会话不同;在导出前选择正确的比赛.</translation>
+    </message>
+    <message>
+        <source>The log or contest session changed; review the provisional export again.</source>
+        <translation>日志或竞赛会话更改;再次审查临时导出.</translation>
+    </message>
+    <message>
+        <source>Cannot check session assignments; retry the export.</source>
+        <translation>无法检查会话任务; 重试导出 。</translation>
+    </message>
+    <message>
+        <source>QSO %1 (%2) has an uncertain session assignment; review it before exporting.</source>
+        <translation>QSO %1 (单位:千美元)%2)有不确定的会话任务;在出口前审查。</translation>
+    </message>
+    <message>
         <source>No QSO in this session yet</source>
         <translation>这次会话里还没有 QSO</translation>
     </message>
     <message>
         <source>Cabrillo export is unavailable: this contest has no verified rule sheet</source>
         <translation>Cabrillo 导出不可用：此竞赛没有经过验证的规则表</translation>
+    </message>
+    <message>
+        <source>The Cabrillo band category differs from the active session; select the same band before using the automatic score.</source>
+        <translation>卡布里略乐队类别与活动会话不同;在使用自动分数之前选择同一乐队.</translation>
+    </message>
+    <message>
+        <source>QSO %1 (%2) has a time outside or uncertain for the reviewed contest period; review it before exporting.</source>
+        <translation>QSO %1 (单位:千美元)%2被审查的参赛期有一段时间在外或不确定;在出口前审查。</translation>
+    </message>
+    <message>
+        <source>Cannot finish the export snapshot; retry the export.</source>
+        <translation>无法完成导出快照; 重试导出 。</translation>
     </message>
     <message>
         <source>Nothing to write</source>
@@ -10783,6 +18865,10 @@ QSL 状态：%6 · UTC 不完整：%7。
             <numerusform>已写出 Cabrillo：%1（%n 个 QSO）</numerusform>
         </translation>
     </message>
+    <message>
+        <source>Cannot export ADIF: %1</source>
+        <translation>无法导出 ADIF显示 : %1</translation>
+    </message>
     <message numerus="yes">
         <source>%n QSO of the session → %1</source>
         <translation>
@@ -10794,16 +18880,16 @@ QSL 状态：%6 · UTC 不完整：%7。
         <translation>交换</translation>
     </message>
     <message>
-        <source>The additional %1 reference conflicts with the primary reference.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Additional programs must be a map of references.</source>
-        <translation type="unfinished"></translation>
+        <translation>其他程序必须是参考地图.</translation>
     </message>
     <message>
         <source>Open a session first</source>
-        <translation type="unfinished"></translation>
+        <translation>先开会</translation>
+    </message>
+    <message>
+        <source>The additional %1 reference conflicts with the primary reference.</source>
+        <translation>额外的 %1 参考编号与主要参考编号冲突。</translation>
     </message>
 </context>
 <context>
@@ -10945,6 +19031,18 @@ QSL 状态：%6 · UTC 不完整：%7。
         <translation>Cloud：%1</translation>
     </message>
     <message>
+        <source>Cloud: the log or account changed; sync again</source>
+        <translation>云:日志或账户已更改;再次同步</translation>
+    </message>
+    <message>
+        <source>Cloud: this server cannot safely sync campaigns yet</source>
+        <translation>Cloud: 此服务器尚无法安全同步运动</translation>
+    </message>
+    <message>
+        <source>Cloud: history is unavailable or the log changed</source>
+        <translation>云:没有历史或日志已更改</translation>
+    </message>
+    <message>
         <source>Invite created: give the code to the operator. It is shown only now.</source>
         <translation>邀请已创建：把代码交给操作员。它只显示这一次。</translation>
     </message>
@@ -10955,6 +19053,66 @@ QSL 状态：%6 · UTC 不完整：%7。
     <message>
         <source>Cloud: you joined the shared log of %1</source>
         <translation>Cloud：你已加入 %1 的共享日志</translation>
+    </message>
+    <message>
+        <source>Cloud: the log or account changed during download; sync again</source>
+        <translation>云:下载时更改日志或账户;再次同步</translation>
+    </message>
+    <message>
+        <source>Cloud: campaign changed or could not be saved; sync and review again</source>
+        <translation>云:运动改变或无法保存;同步和复议</translation>
+    </message>
+    <message>
+        <source>Cloud: campaign decision saved; sync again</source>
+        <translation>云:竞选决定保存;再次同步</translation>
+    </message>
+    <message>
+        <source>Cloud: the remote QSO changed; sync again before resolving the deletion</source>
+        <translation>云:遥也. QSO 更改; 在解析删除前再次同步</translation>
+    </message>
+    <message>
+        <source>Cloud: the QSO changed; sync again before resolving the deletion</source>
+        <translation>云: ⁇ . QSO 更改; 在解析删除前再次同步</translation>
+    </message>
+    <message>
+        <source>Cloud: deletion decision saved; sync again</source>
+        <translation>云: 删除决定已保存;再次同步</translation>
+    </message>
+    <message>
+        <source>Cloud: download could not be fully saved; sync again</source>
+        <translation>云:下载无法全部保存;再次同步</translation>
+    </message>
+    <message>
+        <source>Cloud: a remote deletion conflicts with a local edit; review the QSO</source>
+        <translation>云:远程删除与本地编辑冲突;审查 QSO</translation>
+    </message>
+    <message>
+        <source>Cloud: review the downloaded settings before continuing sync</source>
+        <translation>云:在继续同步前审查下载的设置</translation>
+    </message>
+    <message>
+        <source>Cloud: campaign %1 needs review before sync can continue</source>
+        <translation>云:运动 %1 需要审查才能继续同步</translation>
+    </message>
+    <message>
+        <source>Cloud: the log changed during upload; sync again</source>
+        <translation>云:上传时日志已更改;再次同步</translation>
+    </message>
+    <message>
+        <source>Cloud: a newer remote QSO exists; the local edit is retained. Sync again to review it in history</source>
+        <translation>云:一个较新的遥控器 QSO 存在; 保留本地编辑。 再次同步以在历史中审查它</translation>
+    </message>
+    <message>
+        <source>Cloud: upload response incomplete or could not be applied; sync again</source>
+        <translation>云:上传响应不完整或无法应用;再次同步</translation>
+    </message>
+    <message>
+        <source>Cloud: campaign queue requires review</source>
+        <translation>云:竞选队列需要审查</translation>
+    </message>
+    <message>
+        <source>Cloud: status could not be refreshed: %1</source>
+        <translation>云:状态无法刷新 : %1</translation>
     </message>
     <message>
         <source>Cloud: linked — sync will unlock it when needed</source>
@@ -11017,12 +19175,28 @@ QSL 状态：%6 · UTC 不完整：%7。
         <translation>Cloud：还没有关联</translation>
     </message>
     <message>
+        <source>Cloud: open the log before syncing</source>
+        <translation>云:同步前打开日志</translation>
+    </message>
+    <message>
         <source>Cloud: syncing…</source>
         <translation>Cloud：正在同步…</translation>
     </message>
     <message>
+        <source>Cloud: remote passwords may replace local passwords; review before retrying</source>
+        <translation>云:远程密码可以替换本地密码;重试前审查</translation>
+    </message>
+    <message>
         <source>Cloud: sign in first</source>
         <translation>Cloud：请先登录</translation>
+    </message>
+    <message>
+        <source>Cloud: the log changed; reopen it and sync again</source>
+        <translation>云:日志已更改;重新打开并再次同步</translation>
+    </message>
+    <message>
+        <source>Cloud: the log changed during upload preparation; sync again</source>
+        <translation>云:上传准备时日志已更改;再次同步</translation>
     </message>
     <message numerus="yes">
         <source>Cloud: settings waiting for confirmation (%n change(s))</source>
@@ -11037,8 +19211,44 @@ QSL 状态：%6 · UTC 不完整：%7。
         </translation>
     </message>
     <message>
+        <source>Cloud: the log or account changed; download settings again</source>
+        <translation>云:日志或账户已更改;再次下载设置</translation>
+    </message>
+    <message>
+        <source>Cloud: could not save the settings decision; try again</source>
+        <translation>云: 无法保存设置决定; 重试</translation>
+    </message>
+    <message>
         <source>Cloud: remote settings discarded on this device</source>
         <translation>云端：已在此设备上丢弃远程设置</translation>
+    </message>
+    <message>
+        <source>Cloud: sign in and select a QSO to view its history</source>
+        <translation>云:签入并选择一个 QSO 以查看其历史</translation>
+    </message>
+    <message>
+        <source>Cloud: checking the remote campaign…</source>
+        <translation>云:检查远征......</translation>
+    </message>
+    <message>
+        <source>Cloud: checking the remote deletion…</source>
+        <translation>云:检查远程删除......</translation>
+    </message>
+    <message>
+        <source>Cloud: cannot reset the password import; try again</source>
+        <translation>云: 无法重置密码导入; 重试</translation>
+    </message>
+    <message>
+        <source>Cloud: password import ready to retry; sync again</source>
+        <translation>云: 已准备好重试导入密码; 再次同步</translation>
+    </message>
+    <message>
+        <source>Cloud: wait for the current sync before enabling password sync</source>
+        <translation>云:在启用密码同步前等待当前同步</translation>
+    </message>
+    <message>
+        <source>Cloud: cannot enable password sync; cursor could not be reset</source>
+        <translation>云: 无法启用密码同步; 光标无法重设</translation>
     </message>
     <message>
         <source>Cloud: the vault did not open</source>
@@ -11047,6 +19257,10 @@ QSL 状态：%6 · UTC 不完整：%7。
     <message>
         <source>Cloud: vault open on this device</source>
         <translation>Cloud：保险箱已在这台设备上打开</translation>
+    </message>
+    <message>
+        <source>Cloud: review the interrupted password import before retrying</source>
+        <translation>云:在重试前审查中断的密码导入</translation>
     </message>
     <message>
         <source>Cloud: the service passwords are waiting for you to sign in on this device</source>
@@ -11082,6 +19296,22 @@ QSL 状态：%6 · UTC 不完整：%7。
             <numerusform>Cloud：认出了 %n 个重复</numerusform>
         </translation>
     </message>
+    <message>
+        <source>Cloud: password import checkpoint could not be cleared</source>
+        <translation>云:密码导入检查点无法清除</translation>
+    </message>
+    <message>
+        <source>Cloud: password sync state could not be saved; sync again</source>
+        <translation>云:无法保存密码同步状态;再次同步</translation>
+    </message>
+    <message>
+        <source>Cloud: service passwords saved; sync again</source>
+        <translation>云:服务密码已保存;再次同步</translation>
+    </message>
+    <message>
+        <source>Cloud: service passwords were not fully saved; sync again</source>
+        <translation>云:服务密码未全部保存;再次同步</translation>
+    </message>
 </context>
 <context>
     <name>decolog::app::ClusterController</name>
@@ -11096,6 +19326,18 @@ QSL 状态：%6 · UTC 不完整：%7。
     <message>
         <source>no keystore</source>
         <translation>没有密钥库</translation>
+    </message>
+    <message>
+        <source>the saved node password belongs to a different source endpoint; review and save it again</source>
+        <translation>保存的节点密码属于不同的源端点; 审查和再次保存</translation>
+    </message>
+    <message>
+        <source>The saved node password belongs to a different source endpoint; review and save it again.</source>
+        <translation>保存的节点密码属于不同的源端点;审查后再次保存.</translation>
+    </message>
+    <message>
+        <source>Cannot save the node password endpoint; the password was not changed.</source>
+        <translation>无法保存节点密码端点; 密码没有更改 。</translation>
     </message>
     <message>
         <source>Saving the node password in the system keystore…</source>
@@ -11150,6 +19392,10 @@ QSL 状态：%6 · UTC 不完整：%7。
         <translation>正在重建已通联名单：%1 秒</translation>
     </message>
     <message>
+        <source>Default radio / Decodium</source>
+        <translation>默认收音机/ 解码器</translation>
+    </message>
+    <message>
         <source>Tune radio and Decodium: %1</source>
         <translation>已把电台和 Decodium 调过去：%1</translation>
     </message>
@@ -11164,6 +19410,30 @@ QSL 状态：%6 · UTC 不完整：%7。
     <message>
         <source>Nowhere to send %1: the radio is not connected and Decodium is not there either.</source>
         <translation>%1 无处可送：电台没连接，Decodium 也不在。</translation>
+    </message>
+    <message>
+        <source>Radio %1 · checking TX state</source>
+        <translation>无线电 %1 检查 TX 状态</translation>
+    </message>
+    <message>
+        <source>Radio %1 · command sent</source>
+        <translation>无线电 %1 * 发出命令</translation>
+    </message>
+    <message>
+        <source>Radio %1 · command not sent</source>
+        <translation>无线电 %1 命令未发送</translation>
+    </message>
+    <message>
+        <source>Radio unavailable</source>
+        <translation>无收音机</translation>
+    </message>
+    <message>
+        <source>Rotor %1 · command sent</source>
+        <translation>旋转器 %1 * 发出命令</translation>
+    </message>
+    <message>
+        <source>Rotor %1 unavailable or bearing unknown</source>
+        <translation>旋转器 %1 不详或不明</translation>
     </message>
     <message>
         <source>Alert</source>
@@ -11188,6 +19458,125 @@ QSL 状态：%6 · UTC 不完整：%7。
     <message>
         <source>%1 LoTW users · updated today</source>
         <translation>%1 个 LoTW 用户 · 今天更新</translation>
+    </message>
+</context>
+<context>
+    <name>decolog::app::ContestAudioController</name>
+    <message>
+        <source>Audio input disconnected; recording left partial for recovery.</source>
+        <translation>音频输入断开; 录制部分用于恢复 。</translation>
+    </message>
+    <message>
+        <source>Audio output disconnected; playback stopped.</source>
+        <translation>音频输出断开; 播放停止 。</translation>
+    </message>
+    <message>
+        <source>System default</source>
+        <translation>系统默认</translation>
+    </message>
+    <message>
+        <source>Select a completed local WAV and a valid UTC QSO time; stop recording first.</source>
+        <translation>选择已完成的本地 WAV 和有效 UTC QSO 时间; 先停止录制 。</translation>
+    </message>
+    <message>
+        <source>Playback is disabled during tests.</source>
+        <translation>测试时禁用播放。</translation>
+    </message>
+    <message>
+        <source>Selected playback output is unavailable or does not support this recording format.</source>
+        <translation>选中的回放输出不可用或不支持此记录格式 。</translation>
+    </message>
+    <message>
+        <source>Cannot open or seek the recording.</source>
+        <translation>无法打开或寻找录音 。</translation>
+    </message>
+    <message>
+        <source>Audio playback stopped unexpectedly.</source>
+        <translation>音频回放意外停止 。</translation>
+    </message>
+    <message>
+        <source>Playback finished.</source>
+        <translation>播放完成 。</translation>
+    </message>
+    <message>
+        <source>Playing from up to ten seconds before the QSO timestamp; timing is approximate.</source>
+        <translation>播放时间: 离比赛还有十秒 QSO 时间戳;时间是大致的。</translation>
+    </message>
+    <message>
+        <source>Cannot seek the recording.</source>
+        <translation>无法寻找录音 。</translation>
+    </message>
+    <message>
+        <source>Playback position changed; timing is approximate.</source>
+        <translation>回放位置已更改; 时间是大致的 。</translation>
+    </message>
+    <message>
+        <source>Stop recording and playback, then select a local partial file.</source>
+        <translation>停止录制和播放,然后选择本地部分文件.</translation>
+    </message>
+    <message>
+        <source>Audio folder is in use by another recording or recovery.</source>
+        <translation>音频文件夹被另一个录音或恢复使用 。</translation>
+    </message>
+    <message>
+        <source>Recovery failed: %1</source>
+        <translation>恢复失败 : %1</translation>
+    </message>
+    <message>
+        <source>Recording recovered. Review its timing and audio before use.</source>
+        <translation>录音恢复,在使用前检查时间和音频。</translation>
+    </message>
+    <message>
+        <source>Choose a local folder and a limit between 1 and 1024 MiB.</source>
+        <translation>选择本地文件夹和1至1024 MiB之间的限制 。</translation>
+    </message>
+    <message>
+        <source>Selected audio input is unavailable.</source>
+        <translation>无法使用选中的音频输入 。</translation>
+    </message>
+    <message>
+        <source>Selected input has an unsupported audio format.</source>
+        <translation>选中的输入有不支持的音频格式 。</translation>
+    </message>
+    <message>
+        <source>Audio folder is in use or unavailable.</source>
+        <translation>音频文件夹正在使用或无法使用 。</translation>
+    </message>
+    <message>
+        <source>Contest audio folder limit reached; choose a larger limit or another folder.</source>
+        <translation>已达到竞拍音频文件夹限制; 选择更大的限制或另一个文件夹 。</translation>
+    </message>
+    <message>
+        <source>Audio input stopped unexpectedly.</source>
+        <translation>音频输入意外停止 。</translation>
+    </message>
+    <message>
+        <source>Cannot start audio input.</source>
+        <translation>无法启动音频输入 。</translation>
+    </message>
+    <message>
+        <source>Unsupported audio format.</source>
+        <translation>不支持的音频格式 。</translation>
+    </message>
+    <message>
+        <source>Recording session audio.</source>
+        <translation>记录会话音频 。</translation>
+    </message>
+    <message>
+        <source>Audio stream ended unexpectedly.</source>
+        <translation>音频流意外结束.</translation>
+    </message>
+    <message>
+        <source>Recording stopped at the size limit.</source>
+        <translation>记录在大小限制时停止 。</translation>
+    </message>
+    <message>
+        <source>Recording stopped.</source>
+        <translation>录音停止。</translation>
+    </message>
+    <message>
+        <source>Incomplete audio frame; recover the partial recording.</source>
+        <translation>不完全的音频帧; 恢复部分录音 。</translation>
     </message>
 </context>
 <context>
@@ -11459,7 +19848,7 @@ QSL 状态：%6 · UTC 不完整：%7。
     </message>
     <message>
         <source>QTH</source>
-        <translation type="unfinished">QTH</translation>
+        <translation>QTH</translation>
     </message>
     <message>
         <source>State / province</source>
@@ -11503,11 +19892,451 @@ QSL 状态：%6 · UTC 不完整：%7。
     </message>
     <message>
         <source>Enter a valid receive frequency in MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>以 MHz 输入有效的接收频率</translation>
     </message>
     <message>
         <source>Enter a valid UTC date</source>
         <translation>请输入有效的 UTC 日期</translation>
+    </message>
+    <message>
+        <source>%1: ADIF rejected because repeated fields have different values; checking for a structured QSO.</source>
+        <translation>%1显示 : ADIF 拒绝,因为重复字段有不同的值; 检查结构化 QSO. .  ⁇ .</translation>
+    </message>
+    <message>
+        <source>%1: malformed ADIF rejected; checking for a structured QSO.</source>
+        <translation>%1: 结构错误 ADIF 拒绝; 检查结构 QSO. .  ⁇ .</translation>
+    </message>
+    <message>
+        <source>no credentials configured</source>
+        <translation>未配置证书</translation>
+    </message>
+    <message>
+        <source>Cannot open the log for award calculation; check the file and reopen it.</source>
+        <translation>无法打开日志进行授标计算; 请检查文件并重新打开 。</translation>
+    </message>
+    <message>
+        <source>Radio unavailable or duplicate connection</source>
+        <translation>无法使用或重复连接的无线电</translation>
+    </message>
+    <message>
+        <source>The digital client is transmitting</source>
+        <translation>数字客户端正在传输</translation>
+    </message>
+    <message>
+        <source>CAT cannot confirm that the radio is receiving</source>
+        <translation>CAT 无法确认收音机是否收到</translation>
+    </message>
+    <message>
+        <source>Radio selection or connection changed</source>
+        <translation>无线电选择或连接已更改</translation>
+    </message>
+    <message>
+        <source>Transmission in progress</source>
+        <translation>正在传送</translation>
+    </message>
+    <message>
+        <source>updating QSL upload status in the log table</source>
+        <translation>更新日志表格中的 QSL 上传状态</translation>
+    </message>
+    <message>
+        <source>Invalid link</source>
+        <translation>无效的链接</translation>
+    </message>
+    <message>
+        <source>Could not save link settings; the proposal is kept for review.</source>
+        <translation>无法保存链接设置; 提案将保存以供审查 。</translation>
+    </message>
+    <message>
+        <source>No imported link settings to apply.</source>
+        <translation>没有导入的链接设置可应用 。</translation>
+    </message>
+    <message>
+        <source>Invalid imported link port.</source>
+        <translation>无效的导入链接端口 。</translation>
+    </message>
+    <message>
+        <source>Could not save network settings; the proposal is kept for review.</source>
+        <translation>无法保存网络设置; 提案将保留以供审查 。</translation>
+    </message>
+    <message>
+        <source>Invalid network port.</source>
+        <translation>无效的网络端口 。</translation>
+    </message>
+    <message>
+        <source>%1 (CSV %2)</source>
+        <translation>%1 (中文(简体) ). %2) (中文(简体) ).</translation>
+    </message>
+    <message>
+        <source>Not loaded: %1</source>
+        <translation>未装入 : %1</translation>
+    </message>
+    <message>
+        <source>Not installed</source>
+        <translation>未安装</translation>
+    </message>
+    <message>
+        <source>CTY.DAT %1 (DXCC mapping: CTY.CSV)</source>
+        <translation>(简体中文)CTY.DAT %1 (单位:千美元)DXCC 映射: CCTY.CSV).</translation>
+    </message>
+    <message>
+        <source>Updating CTY.DAT in the background…</source>
+        <translation>在背景中更新 CCTY. DAT...</translation>
+    </message>
+    <message>
+        <source>Update failed; using the saved country data</source>
+        <translation>更新失败; 使用已保存的国家数据</translation>
+    </message>
+    <message>
+        <source>Could not save CTY.DAT; using saved country data</source>
+        <translation>无法保存 CCTY.DAT; 使用已保存的国家数据</translation>
+    </message>
+    <message>
+        <source>Cannot load campaigns: %1</source>
+        <translation>无法装入活动 : %1</translation>
+    </message>
+    <message>
+        <source>%1 campaign(s) could not be read and are not shown or watched.</source>
+        <translation>%1 无法读取和显示或观看活动。</translation>
+    </message>
+    <message>
+        <source>Cannot load campaign watchlist: %1</source>
+        <translation>无法装入活动监视列表 : %1</translation>
+    </message>
+    <message>
+        <source>Watched %1: %2 · %3 · %4 (%5 kHz)</source>
+        <translation>监视 %1显示 : %2 · 妇女 %3 · 妇女 %4 (单位:千美元)%5 (千赫兹)</translation>
+    </message>
+    <message>
+        <source>The log changed; reopen the campaign review.</source>
+        <translation>日志已更改;重新开展竞选审查。</translation>
+    </message>
+    <message>
+        <source>The station profile changed; review the campaign again.</source>
+        <translation>车站简介变更;再次检讨竞选.</translation>
+    </message>
+    <message>
+        <source>Log changed</source>
+        <translation>日志已更改</translation>
+    </message>
+    <message>
+        <source>Cannot check campaign log changes</source>
+        <translation>无法检查活动日志更改</translation>
+    </message>
+    <message>
+        <source>The saved QSL goals changed. Reload them before saving.</source>
+        <translation>保存的 QSL 目标已更改, 在保存前重新装入 。</translation>
+    </message>
+    <message>
+        <source>Cannot save QSL goals</source>
+        <translation>无法保存 QSL 目标</translation>
+    </message>
+    <message>
+        <source>Choose at least one award and open a log</source>
+        <translation>选择至少一个奖项并打开日志</translation>
+    </message>
+    <message>
+        <source>Log file changed; reopen it before planning</source>
+        <translation>日志文件已更改; 在规划前重新打开</translation>
+    </message>
+    <message>
+        <source>Cannot verify the log snapshot</source>
+        <translation>无法校验日志快照</translation>
+    </message>
+    <message>
+        <source>Plan is no longer current</source>
+        <translation>计划不再适用</translation>
+    </message>
+    <message>
+        <source>QSO is not in the plan</source>
+        <translation>QSO 不在计划之内</translation>
+    </message>
+    <message>
+        <source>Benefit is not in the plan</source>
+        <translation>福利不在计划之内</translation>
+    </message>
+    <message>
+        <source>The reviewed log or plan changed; reopen the cost editor.</source>
+        <translation>经审查的日志或计划已更改;重新启用成本编辑器。</translation>
+    </message>
+    <message>
+        <source>Reading the Club Log credential from the system keystore…</source>
+        <translation>从系统密钥托读取 Club 日志证书...</translation>
+    </message>
+    <message>
+        <source>Club Log: cty.xml download timed out; try again.</source>
+        <translation>Club Log: cty.xml 下载超时; 再次尝试.</translation>
+    </message>
+    <message>
+        <source>Club Log: the system keystore did not respond. Check for a permission request and try again.</source>
+        <translation>Club Log: 系统 keystore 没有响应。 请检查权限请求并再次尝试 。</translation>
+    </message>
+    <message>
+        <source>Choose a local JSON file</source>
+        <translation>选择本地 JSON 文件</translation>
+    </message>
+    <message>
+        <source>The log or station profile is unavailable</source>
+        <translation>日志或站点配置文件没有可用</translation>
+    </message>
+    <message>
+        <source>Choose a file other than the log database</source>
+        <translation>选择日志数据库以外的文件</translation>
+    </message>
+    <message>
+        <source>The preview changed; refresh it before exporting</source>
+        <translation>预览更改; 导出前刷新</translation>
+    </message>
+    <message>
+        <source>Invalid reviewed choices</source>
+        <translation>无效的已审查选项</translation>
+    </message>
+    <message>
+        <source>Review file exceeds 128 MiB</source>
+        <translation>审查文件超过128 MiB</translation>
+    </message>
+    <message>
+        <source>Invalid review JSON</source>
+        <translation>无效的审查 JSON</translation>
+    </message>
+    <message>
+        <source>The preview changed; refresh it before importing</source>
+        <translation>预览更改; 导入前刷新</translation>
+    </message>
+    <message>
+        <source>Restored an older review; recheck current location, propagation and frequency evidence</source>
+        <translation>恢复了以往的审查;重新检查当前位置、传播和频率证据</translation>
+    </message>
+    <message>
+        <source>A Marathon export is already running</source>
+        <translation>马拉松导出已运行</translation>
+    </message>
+    <message>
+        <source>Choose a file-backed log, valid year and station profile</source>
+        <translation>选择一个基于文件的日志, 有效的年份和站点配置</translation>
+    </message>
+    <message>
+        <source>The log file changed or cannot be identified; reopen it before exporting.</source>
+        <translation>日志文件已更改或无法识别; 导出前重新打开 。</translation>
+    </message>
+    <message>
+        <source>Choose a local ADIF file</source>
+        <translation>选择本地 ADIF 文件</translation>
+    </message>
+    <message>
+        <source>Too many VUCC choices.</source>
+        <translation>太多VUCC的选择。</translation>
+    </message>
+    <message>
+        <source>A selected QSO changed; refresh the VUCC review.</source>
+        <translation>选中的 QSO 已更改; 刷新 VUCC 审查 。</translation>
+    </message>
+    <message>
+        <source>Too many VUCC pages.</source>
+        <translation>太多VUCC页面.</translation>
+    </message>
+    <message>
+        <source>Invalid VUCC alternative page.</source>
+        <translation>无效的 VUCC 替代页面 。</translation>
+    </message>
+    <message>
+        <source>A selected QSO no longer qualifies for this preview.</source>
+        <translation>选中的 QSO 不再符合此预览条件 。</translation>
+    </message>
+    <message>
+        <source>Choose a local JSON file.</source>
+        <translation>选择本地的 JSON 文件 。</translation>
+    </message>
+    <message>
+        <source>The log changed; reopen it.</source>
+        <translation>日志已更改; 重新打开 。</translation>
+    </message>
+    <message>
+        <source>Choose a file other than the log database.</source>
+        <translation>选择日志数据库以外的文件 。</translation>
+    </message>
+    <message>
+        <source>The VUCC preview changed; refresh it before saving.</source>
+        <translation>VUCC 预览更改; 在保存前刷新 。</translation>
+    </message>
+    <message>
+        <source>The review is too large to save.</source>
+        <translation>检阅量太大,无法保存.</translation>
+    </message>
+    <message>
+        <source>Could not save the VUCC review.</source>
+        <translation>无法保存 VUCC 审查 。</translation>
+    </message>
+    <message>
+        <source>Cannot open the VUCC review.</source>
+        <translation>无法打开 VUCC 审查 。</translation>
+    </message>
+    <message>
+        <source>The VUCC review is too large.</source>
+        <translation>VUCC审查太大.</translation>
+    </message>
+    <message>
+        <source>Invalid VUCC review file.</source>
+        <translation>无效的 VUCC 审查文件 。</translation>
+    </message>
+    <message>
+        <source>This VUCC review is invalid or belongs to another log file.</source>
+        <translation>此 VUCC 审查无效或属于另一个日志文件 。</translation>
+    </message>
+    <message>
+        <source>The log or VUCC preview changed; this review cannot be restored.</source>
+        <translation>日志或 VUCC 预览已更改; 此审查无法恢复 。</translation>
+    </message>
+    <message>
+        <source>Choose a local CSV file.</source>
+        <translation>选择本地 CSV 文件 。</translation>
+    </message>
+    <message>
+        <source>The VUCC preview changed; refresh it before exporting.</source>
+        <translation>VUCC 预览更改; 导出前刷新 。</translation>
+    </message>
+    <message>
+        <source>A candidate has no callsign; review it before exporting.</source>
+        <translation>候选人没有呼号;在出口前审查。</translation>
+    </message>
+    <message>
+        <source>Could not write the VUCC review file.</source>
+        <translation>无法写入 VUCC 审查文件 。</translation>
+    </message>
+    <message>
+        <source>The log changed; refresh the preview.</source>
+        <translation>日志已更改; 刷新预览 。</translation>
+    </message>
+    <message>
+        <source>A band-scoped serial grant is required for this contest; QSO not saved.</source>
+        <translation>本次比赛需要带宽范围连环补助金; QSO 未保存 。</translation>
+    </message>
+    <message>
+        <source>Invalid supplied contest serial; QSO not saved.</source>
+        <translation>无效的竞技串列; QSO 未保存 。</translation>
+    </message>
+    <message>
+        <source>Sent serial and numeric exchange do not match; QSO not saved.</source>
+        <translation>发送的序列和数字交换不匹配; QSO 未保存 。</translation>
+    </message>
+    <message>
+        <source>Cannot check contest serials; QSO not saved.</source>
+        <translation>无法检查比赛序列 ; QSO 未保存 。</translation>
+    </message>
+    <message>
+        <source>Contest serial %1 is already used in this session; QSO not saved.</source>
+        <translation>竞技系列 %1 已在本会话中使用; QSO 未保存 。</translation>
+    </message>
+    <message>
+        <source>Contest serial unavailable or exhausted; QSO not saved.</source>
+        <translation>竞技系列赛无缘或已耗尽; QSO 未保存 。</translation>
+    </message>
+    <message>
+        <source>Incoming QSO %1 has an identity conflicting with the activation profile; profile fields were not filled and the profile is unassigned.</source>
+        <translation>来了 QSO %1 具有与激活配置文件相冲突的身份;配置文件字段未填充,配置文件未指定。</translation>
+    </message>
+    <message>
+        <source>Extension credential configuration is invalid.</source>
+        <translation>扩展证书配置无效 。</translation>
+    </message>
+    <message>
+        <source>An extension with this ID already has a key.</source>
+        <translation>带有此ID的扩展名已经有一个密钥 。</translation>
+    </message>
+    <message>
+        <source>Invalid extension ID or permissions.</source>
+        <translation>无效的扩展ID或权限 。</translation>
+    </message>
+    <message>
+        <source>Could not save extension credentials.</source>
+        <translation>无法保存扩展名片 。</translation>
+    </message>
+    <message>
+        <source>Extension key was not found.</source>
+        <translation>未找到扩展密钥 。</translation>
+    </message>
+    <message>
+        <source>The log changed; reload the notification.</source>
+        <translation>日志更改; 重新装入通知 。</translation>
+    </message>
+    <message>
+        <source>The request is in use, changed, or could not be reviewed; reload and try again.</source>
+        <translation>请求正在使用、更改或无法审查;重新装入并再次尝试。</translation>
+    </message>
+    <message>
+        <source>The log changed; reload the request before review.</source>
+        <translation>日志已更改; 在审查前重新装入请求 。</translation>
+    </message>
+    <message>
+        <source>Invalid extension credentials; extension access is disabled</source>
+        <translation>无效的扩展权限; 扩展访问被禁用</translation>
+    </message>
+    <message>
+        <source>Enter valid custom field definitions as a JSON array.</source>
+        <translation>输入有效的自定义字段定义为 JSON 数组 。</translation>
+    </message>
+    <message>
+        <source>Custom field settings changed; reopen and review before saving.</source>
+        <translation>自定义字段设置已更改; 在保存前重新打开并审查 。</translation>
+    </message>
+    <message>
+        <source>Invalid type for custom field %1.</source>
+        <translation>自定义字段无效的类型 %1. .  ⁇ .</translation>
+    </message>
+    <message>
+        <source>Provide unique, non-empty allowed values for %1.</source>
+        <translation>提供唯一、非空允许的值 %1. .  ⁇ .</translation>
+    </message>
+    <message>
+        <source>The unit for %1 is too long.</source>
+        <translation>单位: %1 时间太长了</translation>
+    </message>
+    <message>
+        <source>The condition for %1 must refer to a different configured custom field and have a value.</source>
+        <translation>条件 %1 必须使用不同的配置自定义字段,并具有一个值。</translation>
+    </message>
+    <message>
+        <source>The formula for %1 is invalid, has an invalid dependency or forms a cycle.</source>
+        <translation>计算公式 %1 无效,有无效的依赖性或形成循环。</translation>
+    </message>
+    <message>
+        <source>Saved custom field settings are invalid; repair them before saving.</source>
+        <translation>已保存的自定义字段设置无效; 在保存前修复它们 。</translation>
+    </message>
+    <message>
+        <source>Open a serial-enabled contest session to use an experimental grant.</source>
+        <translation>开设连环赛段,使用实验性赠款.</translation>
+    </message>
+    <message>
+        <source>No matching experimental serial grant is available; request one first.</source>
+        <translation>无法提供相应的实验性系列赠款;首先申请一次。</translation>
+    </message>
+    <message>
+        <source>The selected serial grant changed; review it before logging.</source>
+        <translation>选定的系列赠款有所改变;在登录前审查。</translation>
+    </message>
+    <message>
+        <source>Enter a valid satellite transmit frequency in MHz.</source>
+        <translation>以 MHz 输入有效的卫星传输频率 。</translation>
+    </message>
+    <message>
+        <source>Enter a valid satellite receive frequency in MHz.</source>
+        <translation>输入有效的卫星接收频率为MHz。</translation>
+    </message>
+    <message>
+        <source>The satellite transmit frequency does not match the selected band.</source>
+        <translation>卫星传输频率与所选频段不匹配.</translation>
+    </message>
+    <message>
+        <source>Cannot read custom field settings; the QSO was not saved.</source>
+        <translation>无法读取自定义字段设置 ; QSO 未保存 。</translation>
+    </message>
+    <message>
+        <source>Custom field settings are being edited. Retry saving the QSO shortly.</source>
+        <translation>自定义字段设置正在编辑中。 重试保存 QSO 马上就来</translation>
+    </message>
+    <message>
+        <source>Custom field settings changed while this draft was open. Refresh the fields and review their values before saving.</source>
+        <translation>此草稿打开时自定义字段设置已更改。 在保存前刷新字段并查看其值 。</translation>
     </message>
     <message>
         <source>Invalid custom ADIF field: %1</source>
@@ -11522,6 +20351,30 @@ QSL 状态：%6 · UTC 不完整：%7。
         <translation>请使用标准的 %1 字段，而不是自定义字段。</translation>
     </message>
     <message>
+        <source>%1 conflicts with derived-field provenance; remove that custom value before logging.</source>
+        <translation>%1 与衍生字段的出处冲突;在日志记录前删除该自定义值。</translation>
+    </message>
+    <message>
+        <source>Cannot record derived-field provenance</source>
+        <translation>无法记录衍生字段出处</translation>
+    </message>
+    <message>
+        <source>Contest transmitter must be 0 or 1.</source>
+        <translation>竞技发射机必须是0或1.</translation>
+    </message>
+    <message>
+        <source>The radio net draft&apos;s log or session changed; reopen the draft.</source>
+        <translation>广播网草案的记录或会议有所改变;重新开放草案。</translation>
+    </message>
+    <message>
+        <source>Cannot read rover session: %1</source>
+        <translation>无法读取 Rover 会话 : %1</translation>
+    </message>
+    <message>
+        <source>Enter a valid %1 zone (1–%2), or leave it empty.</source>
+        <translation>输入一个有效的 %1 区( 1 - )%2)),或者让它空空.</translation>
+    </message>
+    <message>
         <source>Logged %1 %2 %3 (manual)</source>
         <translation>已记录 %1 %2 %3（手工）</translation>
     </message>
@@ -11532,12 +20385,64 @@ QSL 状态：%6 · UTC 不完整：%7。
         </translation>
     </message>
     <message>
+        <source>The log changed; reopen and review the QSO.</source>
+        <translation>日志更改;重新打开并审查 QSO. .  ⁇ .</translation>
+    </message>
+    <message>
+        <source>Choose one value for each conflicting field.</source>
+        <translation>为每个冲突字段选择一个值 。</translation>
+    </message>
+    <message>
+        <source>Could not resolve the fields; reopen and review the QSO. %1</source>
+        <translation>无法解析字段; 重新打开并审查 QSO. .  ⁇ . %1</translation>
+    </message>
+    <message>
+        <source>The QSO or log changed; review the serial association again.</source>
+        <translation>该 QSO 或日志已更改; 再次审查序列关联。</translation>
+    </message>
+    <message>
+        <source>The QSO band, frequency or serial does not match the contest event.</source>
+        <translation>该 QSO 频段,频率或序列与比赛事件不符.</translation>
+    </message>
+    <message>
+        <source>This serial is already used by another QSO in the same band.</source>
+        <translation>此序列已被另一个序列使用 QSO 在同一乐队。</translation>
+    </message>
+    <message>
+        <source>More than one request uses this serial in the log.</source>
+        <translation>不止一项请求在日志中使用此序列.</translation>
+    </message>
+    <message>
+        <source>This serial has also been retired.</source>
+        <translation>此系列也已经退役.</translation>
+    </message>
+    <message>
+        <source>The consumed request or contest session is no longer available.</source>
+        <translation>已耗尽的请求或比赛会话已无存.</translation>
+    </message>
+    <message>
+        <source>Could not restore the serial association: %1</source>
+        <translation>无法恢复串联 : %1</translation>
+    </message>
+    <message>
+        <source>Cannot read ADIF repair history.</source>
+        <translation>无法读取 ADIF 修复历史。</translation>
+    </message>
+    <message>
         <source>Cannot read attachment: %1</source>
         <translation>无法读取附件：%1</translation>
     </message>
     <message>
+        <source>A selected QSO is unavailable; select the contacts again</source>
+        <translation>选中的 QSO 无法使用; 再次选择联系人</translation>
+    </message>
+    <message>
         <source>Choose at least one QSO and a non-empty file</source>
         <translation>请至少选择一个 QSO 和一个非空文件</translation>
+    </message>
+    <message>
+        <source>The existing attachment does not match this file; review the QSL archive</source>
+        <translation>现有附件不匹配此文件; 审查 QSL 存档</translation>
     </message>
     <message>
         <source>Cannot store QSL attachment</source>
@@ -11546,6 +20451,10 @@ QSL 状态：%6 · UTC 不完整：%7。
     <message>
         <source>Attached %1 to %n QSO(s)</source>
         <translation>已将 %1 附加到 %n 个 QSO</translation>
+    </message>
+    <message>
+        <source>The archived attachment is damaged; review the QSL archive before exporting</source>
+        <translation>存档附件损坏; 导出前审查 QSL 归档</translation>
     </message>
     <message>
         <source>Attachment not found</source>
@@ -11654,6 +20563,18 @@ QSL 状态：%6 · UTC 不完整：%7。
     <message>
         <source>A callsign has no spaces</source>
         <translation>呼号中不能有空格</translation>
+    </message>
+    <message>
+        <source>The QSO changed; reload and review before saving.</source>
+        <translation>该 QSO 已更改; 保存前重新装入并审查 。</translation>
+    </message>
+    <message>
+        <source>The QSO or activation session changed; reload and review before saving.</source>
+        <translation>该 QSO 或激活会话已更改;在保存前重新装入并审查。</translation>
+    </message>
+    <message>
+        <source>The QSL status changed; reload and review before saving.</source>
+        <translation>QSL 状态已更改; 在保存前重新装入并审查 。</translation>
     </message>
     <message>
         <source>Cannot save the QSO</source>
@@ -11944,52 +20865,88 @@ QSL 状态：%6 · UTC 不完整：%7。
         <translation>已保留未映射的 ADIF 字段：%1</translation>
     </message>
     <message>
-        <source>An import finished on a log that is no longer open</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Import undo: %1 changed, %2 unavailable, %3 failed. Review these QSO before proceeding.</source>
-        <translation type="unfinished"></translation>
+        <translation>导入撤消 : %1 换了, %2 无 %3 失败。 请检查这些 QSO 在行动之前</translation>
     </message>
     <message>
         <source>Import undo finished on a log that is no longer open</source>
-        <translation type="unfinished"></translation>
+        <translation>在已关闭的日志中导入已撤销的</translation>
     </message>
     <message>
         <source>Import undo cancelled; unprocessed QSO remain available for retry.</source>
-        <translation type="unfinished"></translation>
+        <translation>导入撤消已取消; 未处理 QSO 仍然可供重试。</translation>
     </message>
     <message>
         <source>No recorded import is available to undo.</source>
-        <translation type="unfinished"></translation>
+        <translation>没有记录的导入可撤销 。</translation>
     </message>
     <message>
         <source>No verified import baseline</source>
-        <translation type="unfinished"></translation>
+        <translation>没有经过核实的进口基准</translation>
     </message>
     <message>
         <source>QSO edited after import</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO 导入后编辑</translation>
     </message>
     <message>
         <source>QSO, QSL or attachment changed</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO, QSL 或附件已更改</translation>
     </message>
     <message>
         <source>QSO unavailable or identity changed</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO 无法提供或身份更改</translation>
     </message>
     <message>
         <source>Could not move QSO to recycle history</source>
-        <translation type="unfinished"></translation>
+        <translation>无法移动 QSO 用于回收历史</translation>
     </message>
     <message>
         <source>The log or import changed; preview the undo again</source>
-        <translation type="unfinished"></translation>
+        <translation>日志或导入已更改; 再次预览撤销</translation>
+    </message>
+    <message>
+        <source>Select QSO and a field first.</source>
+        <translation>选择 QSO 和一块田地先。</translation>
+    </message>
+    <message>
+        <source>Cannot verify the open log; reopen it and search again</source>
+        <translation>无法校验打开的日志; 重新打开并再次搜索</translation>
+    </message>
+    <message>
+        <source>The log changed during the search; search again</source>
+        <translation>搜索时日志已更改; 再次搜索</translation>
+    </message>
+    <message>
+        <source>Some duplicate groups could not be merged; search and review again</source>
+        <translation>无法合并一些重复的分组; 搜索和审查</translation>
+    </message>
+    <message>
+        <source>The log changed after review; search again</source>
+        <translation>日志在审核后更改; 再次搜索</translation>
+    </message>
+    <message>
+        <source>Preview the import again before keeping possible duplicates.</source>
+        <translation>在保留可能的重复之前再次预览导入 。</translation>
+    </message>
+    <message>
+        <source>Log identity changed; import cancelled.</source>
+        <translation>日志身份已更改; 导入已取消 。</translation>
+    </message>
+    <message>
+        <source>Import finished on a different or replaced log: %1. %2 QSO saved, %3 duplicates, %4 rejected. Review the original log before retrying.</source>
+        <translation>导入完成的、 已替换日志 : %1. .  ⁇ . %2 QSO 已保存过 %3 重复的, 重复的, 重复的, 重复的, %4 已拒绝。在重试前审查原始日志。</translation>
+    </message>
+    <message>
+        <source>Import undo moved %1 QSO in the original log before its context changed; inspect that log before retrying.</source>
+        <translation>导入撤消已移动 %1 QSO 在上下文更改前的原始日志中; 在重新试验前检查该日志。</translation>
     </message>
     <message>
         <source>Undid the last import: %1 QSO(s) moved to the recycle history.</source>
         <translation>已撤销上次导入：%1 个 QSO 已移入回收历史。</translation>
+    </message>
+    <message>
+        <source>LoTW grid observation added or linked after import</source>
+        <translation>LoTW 导入后添加或链接的网格观察</translation>
     </message>
     <message>
         <source>Cannot write %1: %2</source>
@@ -12006,6 +20963,10 @@ QSL 状态：%6 · UTC 不完整：%7。
         <translation>正在导出到 %1…</translation>
     </message>
     <message>
+        <source>ADIF export failed</source>
+        <translation>ADIF 导出失败</translation>
+    </message>
+    <message>
         <source>Choose the first or the last day of the period</source>
         <translation>请选择时间段的第一天或最后一天</translation>
     </message>
@@ -12016,6 +20977,90 @@ QSL 状态：%6 · UTC 不完整：%7。
     <message>
         <source>%1 · %2 MB</source>
         <translation>%1 · %2 MB</translation>
+    </message>
+    <message>
+        <source>Choose a local settings file.</source>
+        <translation>选择本地设置文件 。</translation>
+    </message>
+    <message>
+        <source>Open a log before exporting settings.</source>
+        <translation>导出设置前打开日志 。</translation>
+    </message>
+    <message>
+        <source>Choose a file other than the active application settings.</source>
+        <translation>选择活动应用程序设置以外的文件 。</translation>
+    </message>
+    <message>
+        <source>Could not export settings resources: %1</source>
+        <translation>无法导出设置资源 : %1</translation>
+    </message>
+    <message>
+        <source>Could not export settings: %1</source>
+        <translation>无法导出设置 : %1</translation>
+    </message>
+    <message>
+        <source>Open a saved log and choose a local settings file.</source>
+        <translation>打开保存的日志并选择本地设置文件 。</translation>
+    </message>
+    <message>
+        <source>Could not read settings: %1</source>
+        <translation>无法读取设置 : %1</translation>
+    </message>
+    <message>
+        <source>The file changed after the preview. Please review it again.</source>
+        <translation>文件在预览后更改了。 请再次审查 。</translation>
+    </message>
+    <message>
+        <source>Could not review QSO matches: %1</source>
+        <translation>无法审查 QSO 匹配 : %1</translation>
+    </message>
+    <message>
+        <source>A QSO match changed. Please review the settings file again.</source>
+        <translation>A 类 QSO 匹配已更改。 请再次审查设置文件 。</translation>
+    </message>
+    <message>
+        <source>Could not prepare settings import: %1</source>
+        <translation>无法准备设置导入 : %1</translation>
+    </message>
+    <message>
+        <source>Could not cancel settings import: %1</source>
+        <translation>无法取消设置导入 : %1</translation>
+    </message>
+    <message>
+        <source>Operating location %1 has a different grid or DXCC in this log. Review the station profiles, then restart to retry.</source>
+        <translation>业务地点 %1 具有不同的网格或 DXCC 在此日志中。审查站点配置,然后重新启动以重试。</translation>
+    </message>
+    <message>
+        <source>Imported station profiles disagree about the grid or DXCC for operating location %1. Correct the source profiles and export again.</source>
+        <translation>导入的站点配置文件对网格有异议或 DXCC 运行地点 %1。纠正源配置文件,然后再次导出。</translation>
+    </message>
+    <message>
+        <source>CTY.DAT and CTY.CSV would not work together on this computer. Update the country files so they match, then restart to retry, or cancel the import.</source>
+        <translation>CTY.DAT 和 CTY.CSV 将不会在此计算机上合作。 更新国家文件, 使其匹配, 然后重新启动重试, 或取消导入 。</translation>
+    </message>
+    <message>
+        <source>Settings import is pending: %1. Some items may already have been imported. Fix the problem and restart to retry, or cancel the pending import in Settings.</source>
+        <translation>设置导入待决 : %1。有些项目可能已经导入。解决问题并重新启动以重试,或者取消设置中的待补导入。</translation>
+    </message>
+    <message>
+        <source>Settings import finished with items kept or not imported. Check the details below, device connections and service credentials.</source>
+        <translation>设置已导入, 是否保存或未导入 。 请检查下面的细节、 设备连接及服务证书 。</translation>
+    </message>
+    <message>
+        <source>Settings import completed. Check device connections and service credentials.</source>
+        <translation>设置导入完成 。 请检查设备连接和服务证书 。</translation>
+    </message>
+    <message>
+        <source>Existing items kept: %1</source>
+        <translation>保留的现有项目: %1</translation>
+    </message>
+    <message>
+        <source>Existing award claims kept: %1</source>
+        <translation>现有裁定赔偿额索赔保存如下: %1</translation>
+    </message>
+    <message>
+        <source>Award claims not imported: referenced QSOs were not found or were deleted: %1</source>
+        <translation>未输入的赔偿金索赔:参考文献 QSOs 未找到或删除: %1</translation>
     </message>
     <message>
         <source>Backup failed: %1</source>
@@ -12062,6 +21107,10 @@ QSL 状态：%6 · UTC 不完整：%7。
         <translation>LoTW：请在 设置 → QSL 服务 里填上用户名和密码</translation>
     </message>
     <message>
+        <source>LoTW: cannot verify the open log; reopen it before syncing</source>
+        <translation>LoTW: 无法校验打开的日志; 在同步前重新打开该日志</translation>
+    </message>
+    <message>
         <source>LoTW: downloading the confirmations of the QSOs from %1 to %2…</source>
         <translation>LoTW：正在下载 %1 到 %2 的 QSO 确认…</translation>
     </message>
@@ -12074,12 +21123,36 @@ QSL 状态：%6 · UTC 不完整：%7。
         <translation>LoTW：正在下载 %1 以来的确认…</translation>
     </message>
     <message>
+        <source>LoTW: the log changed during download; no confirmations were applied</source>
+        <translation>LoTW: 下载时日志已更改; 没有应用确认</translation>
+    </message>
+    <message>
         <source>LoTW: password not available (%1)</source>
         <translation>LoTW：拿不到密码 (%1)</translation>
     </message>
     <message>
         <source>LoTW: %1 new confirmations, %2 already marked, %3 not in the log</source>
         <translation>LoTW：新确认 %1 条，本来就标好的 %2 条，日志里没有的 %3 条</translation>
+    </message>
+    <message>
+        <source>; %1 previously confirmed QSO(s) updated with LoTW location details</source>
+        <translation>; ; ; ; %1 先前确认 QSO(s) 更新 LoTW 地点细节</translation>
+    </message>
+    <message>
+        <source>; %1 QSO(s) have location differences to review (first 10 in activity)</source>
+        <translation>; ; ; ; %1 QSO(s) 有地点差异需要审查(活动头10个)</translation>
+    </message>
+    <message>
+        <source>; %1 database error(s), download cursor not advanced</source>
+        <translation>; ; ; ; %1 数据库错误, 下载光标未提前</translation>
+    </message>
+    <message>
+        <source>; %1 ambiguous and %2 invalid records, download cursor not advanced</source>
+        <translation>; ; ; ; %1 含糊不清和 %2 无效的记录, 下载光标未提前</translation>
+    </message>
+    <message>
+        <source>; the next sync will recheck the full history</source>
+        <translation>; 下一次同步将重新检查全部历史</translation>
     </message>
     <message>
         <source>  not in the log: %1</source>
@@ -12102,6 +21175,18 @@ QSL 状态：%6 · UTC 不完整：%7。
         <translation>缺少呼号、波段或日期</translation>
     </message>
     <message>
+        <source>Choose a local file.</source>
+        <translation>选择本地文件 。</translation>
+    </message>
+    <message>
+        <source>No LoTW download report is available.</source>
+        <translation>没有 LoTW 下载报告已提供。</translation>
+    </message>
+    <message>
+        <source>Could not save LoTW report: %1</source>
+        <translation>无法保存 LoTW 报告: %1</translation>
+    </message>
+    <message>
         <source>eQSL: no account in Setup → QSL services</source>
         <translation>eQSL：设置 → QSL 服务 中没有账户</translation>
     </message>
@@ -12122,12 +21207,28 @@ QSL 状态：%6 · UTC 不完整：%7。
         <translation>%1：期间的开始晚于结束</translation>
     </message>
     <message>
+        <source>Confirmations: cannot verify the open log; reopen it before syncing</source>
+        <translation>确认: 无法校验打开的日志; 在同步前重新打开它</translation>
+    </message>
+    <message>
         <source>QRZ: add the logbook API key in Setup → QSL services</source>
         <translation>QRZ：请在 设置 → QSL 服务 里填上日志本的 API 密钥</translation>
     </message>
     <message>
         <source>eQSL: add username and password in Setup → QSL services</source>
         <translation>eQSL：请在 设置 → QSL 服务 里填上用户名和密码</translation>
+    </message>
+    <message>
+        <source>Confirmations: the log changed during download; no further confirmations were applied</source>
+        <translation>确认:下载时日志更改;没有进一步确认</translation>
+    </message>
+    <message>
+        <source>Confirmation download cancelled</source>
+        <translation>确认下载已取消</translation>
+    </message>
+    <message>
+        <source>Cannot save confirmation retry state; download not started</source>
+        <translation>无法保存确认重试状态; 下载未启动</translation>
     </message>
     <message>
         <source>%1: downloading the confirmations of the QSOs from %2 to %3…</source>
@@ -12189,6 +21290,12 @@ QSL 状态：%6 · UTC 不完整：%7。
             <numerusform> · %n 个作为打开的活动“%1”里的重复被跳过</numerusform>
         </translation>
     </message>
+    <message numerus="yes">
+        <source> · %n QSO(s) need activation-period review</source>
+        <translation>
+            <numerusform> - %n个 QSO 需求启动期审查</numerusform>
+        </translation>
+    </message>
     <message>
         <source>Not recovered: %1 (%2)</source>
         <translation>没有找回：%1（%2）</translation>
@@ -12202,12 +21309,76 @@ QSL 状态：%6 · UTC 不完整：%7。
         <translation>从 %1 找回 → %2 %3 %4 %5</translation>
     </message>
     <message>
+        <source>General QSL settings</source>
+        <translation>常规 QSL 设置</translation>
+    </message>
+    <message>
+        <source>Station profile: %1</source>
+        <translation>车站简介 : %1</translation>
+    </message>
+    <message>
         <source>%1: %2 new confirmations in the period, %3 already marked, %4 not in the log</source>
         <translation>%1：期间内新确认 %2 条，本来就标好的 %3 条，日志里没有的 %4 条</translation>
     </message>
     <message>
         <source>%1: %2 new confirmations, %3 already marked, %4 not in the log</source>
         <translation>%1：新确认 %2 条，本来就标好的 %3 条，日志里没有的 %4 条</translation>
+    </message>
+    <message>
+        <source>; %1 ambiguous and %2 invalid records require review</source>
+        <translation>; ; ; ; %1 含糊不清和 %2 无效的记录需要复核</translation>
+    </message>
+    <message>
+        <source>Choose a file-backed log and valid report filters</source>
+        <translation>选择一个基于文件的日志和有效报告过滤器</translation>
+    </message>
+    <message>
+        <source>Invalid report definition</source>
+        <translation>无效的报表定义</translation>
+    </message>
+    <message>
+        <source>Cannot save report filters</source>
+        <translation>无法保存报告过滤器</translation>
+    </message>
+    <message>
+        <source>Invalid report filters</source>
+        <translation>无效的报表过滤器</translation>
+    </message>
+    <message>
+        <source>Run a complete report for the current log first</source>
+        <translation>首先运行当前日志的完整报告</translation>
+    </message>
+    <message>
+        <source>Choose a local CSV file</source>
+        <translation>选择本地 CSV 文件</translation>
+    </message>
+    <message>
+        <source>Cannot write the CSV file</source>
+        <translation>无法写入 CSV 文件</translation>
+    </message>
+    <message>
+        <source>Cannot prepare the CSV report</source>
+        <translation>无法编写 CSV 报告</translation>
+    </message>
+    <message>
+        <source>Cannot write the report context</source>
+        <translation>无法写入报告上下文</translation>
+    </message>
+    <message>
+        <source>A report PDF is already being exported</source>
+        <translation>报告 PDF 已导出</translation>
+    </message>
+    <message>
+        <source>Choose a local PDF file</source>
+        <translation>选择本地 PDF 文件</translation>
+    </message>
+    <message>
+        <source>The open log changed; reload the report list</source>
+        <translation>打开日志已更改; 重新装入报表列表</translation>
+    </message>
+    <message>
+        <source>Invalid report year</source>
+        <translation>无效的报告年份</translation>
     </message>
     <message numerus="yes">
         <source>Completing %n QSO from the callbook…</source>
@@ -12366,40 +21537,76 @@ QSL 状态：%6 · UTC 不完整：%7。
         <translation>已合并 %1 组重复记录：删除 %2 条 QSO（保留在历史记录中）；%3 条失败</translation>
     </message>
     <message>
+        <source>  %1 records need review because required data is missing or inconsistent</source>
+        <translation>  %1 记录需要审查,因为所需数据缺失或不一致</translation>
+    </message>
+    <message>
+        <source>%1 %2 %3: location differs from LoTW (%4); review the QSO</source>
+        <translation>%1 %2 %3: 位置与 LoTW (单位:千美元)%4(b) 审查 QSO</translation>
+    </message>
+    <message>
+        <source>QSO belongs to another station profile; check its account download</source>
+        <translation>QSO 属于另一个站名配置文件; 请检查它的账户下载</translation>
+    </message>
+    <message>
+        <source>no QSO with this call within 30 minutes on this band and mode for satellite %1</source>
+        <translation>无 QSO 30分钟内在卫星的频段和模式上打这个电话 %1</translation>
+    </message>
+    <message>
         <source>Repaired %1 QSO from an old import; %2 failed (previous text stays in history)</source>
         <translation>已修复旧导入中的 %1 条 QSO；%2 条失败（原文本保留在历史记录中）</translation>
     </message>
     <message>
         <source>Enter a valid station locator</source>
-        <translation type="unfinished"></translation>
+        <translation>输入有效的站点定位符</translation>
     </message>
     <message>
         <source>Enter the station locator explicitly when rover and activation are both active.</source>
-        <translation type="unfinished"></translation>
+        <translation>在Rover和激活同时激活时明确输入站台定位器.</translation>
     </message>
     <message>
         <source>The rover session uses a different station profile; enter the locator explicitly.</source>
-        <translation type="unfinished"></translation>
+        <translation>rover会话使用不同的站名配置;明确输入定位符.</translation>
     </message>
     <message>
         <source>The rover locator is unavailable</source>
-        <translation type="unfinished"></translation>
+        <translation>漫游者定位器没有可用</translation>
     </message>
     <message>
         <source>The radio net session or participant no longer matches this QSO.</source>
-        <translation type="unfinished"></translation>
+        <translation>广播网会话或参与者不再符合此规定 QSO. .  ⁇ .</translation>
     </message>
     <message>
         <source>The radio net session uses a different station profile.</source>
-        <translation type="unfinished"></translation>
+        <translation>广播网会话使用不同的台站简介.</translation>
     </message>
     <message>
         <source>Enter an explicit valid historical UTC time</source>
-        <translation type="unfinished"></translation>
+        <translation>输入一个明确有效的历史 UTC 时间</translation>
     </message>
     <message>
         <source>Historical entry cannot be assigned to a current radio net session.</source>
-        <translation type="unfinished"></translation>
+        <translation>历史条目不能分配到当前无线电网会话中 。</translation>
+    </message>
+    <message>
+        <source>; accounts requiring review: %1</source>
+        <translation>; 需要审查的账户: %1</translation>
+    </message>
+    <message>
+        <source>Campaign data changed; updating</source>
+        <translation>运动数据改变;更新</translation>
+    </message>
+    <message>
+        <source>The open log changed</source>
+        <translation>打开的日志已更改</translation>
+    </message>
+    <message>
+        <source>The open log changed. Check the original log for the result.</source>
+        <translation>打开的日志已更改。 请检查原始日志中的结果 。</translation>
+    </message>
+    <message>
+        <source>An import finished on a log that is no longer open</source>
+        <translation>已打开的日志上的导入完成</translation>
     </message>
 </context>
 <context>
@@ -12437,6 +21644,14 @@ QSL 状态：%6 · UTC 不完整：%7。
         <translation>正在使用的日志无法删除：请先打开另一个日志。</translation>
     </message>
     <message>
+        <source>The log file is not available.</source>
+        <translation>日志文件不可用 。</translation>
+    </message>
+    <message>
+        <source>The default log could not be saved.</source>
+        <translation>无法保存默认日志 。</translation>
+    </message>
+    <message>
         <source>This log is not in the list.</source>
         <translation>该日志不在列表中。</translation>
     </message>
@@ -12448,8 +21663,196 @@ QSL 状态：%6 · UTC 不完整：%7。
 <context>
     <name>decolog::app::NetController</name>
     <message>
+        <source>Fragments sent; missing fragments can be requested.</source>
+        <translation>已发送碎片; 可请求缺失碎片 。</translation>
+    </message>
+    <message>
+        <source>Retry stopped: the network or log changed. Reconfigure and retry.</source>
+        <translation>重试停止: 网络或日志已更改。 重构和重试 。</translation>
+    </message>
+    <message>
         <source>off</source>
         <translation>关</translation>
+    </message>
+    <message>
+        <source>Review the current comparison again before importing.</source>
+        <translation>在导入前再次审查当前比较 。</translation>
+    </message>
+    <message>
+        <source>Review the current comparison again before applying changes.</source>
+        <translation>在应用修改之前,再次审查目前的比较。</translation>
+    </message>
+    <message>
+        <source>Use a random 64-character hexadecimal key, or leave it empty for unencrypted transfer.</source>
+        <translation>使用随机的64字符十六进制键,或留空用于未加密的传输.</translation>
+    </message>
+    <message>
+        <source>Unencrypted transfer selected.</source>
+        <translation>未加密的传输已选中 。</translation>
+    </message>
+    <message>
+        <source>Shared-key protection selected for this session.</source>
+        <translation>为本届会议选择的共享关键保护 。</translation>
+    </message>
+    <message>
+        <source>Protected datagram too large; shorten station or network identifiers.</source>
+        <translation>保护数据图太大; 缩短站点或网络标识符 。</translation>
+    </message>
+    <message>
+        <source>Enter a running network, a different sender ID and a valid transfer ID.</source>
+        <translation>输入运行中的网络, 不同的发件人ID 和有效传输ID 。</translation>
+    </message>
+    <message>
+        <source>Waiting for the selected sender and transfer.</source>
+        <translation>正在等待选中的发送和传输 。</translation>
+    </message>
+    <message>
+        <source>Enter a valid QSO UUID, recipient and transfer ID on a running network.</source>
+        <translation>输入一个有效的 QSO UUID, 接收者和在运行的网络上传输ID.</translation>
+    </message>
+    <message>
+        <source>A QSO transfer is already being prepared or sent.</source>
+        <translation>A 类 QSO 正在准备或发送转移。</translation>
+    </message>
+    <message>
+        <source>Cannot identify the source log.</source>
+        <translation>无法识别源日志 。</translation>
+    </message>
+    <message>
+        <source>Preparing the selected QSO…</source>
+        <translation>准备选中的 QSO. . . . . . . .</translation>
+    </message>
+    <message>
+        <source>No incomplete QSO transfer is ready.</source>
+        <translation>无不完整 QSO 调剂准备就绪。</translation>
+    </message>
+    <message>
+        <source>Enter both a contest scope and an authority ID, or leave both empty to disable.</source>
+        <translation>输入竞技范围及权限标识, 或将两者都留空以禁用 。</translation>
+    </message>
+    <message>
+        <source>Experimental serials disabled.</source>
+        <translation>实验序列已禁用.</translation>
+    </message>
+    <message>
+        <source>Configured; no request checked yet.</source>
+        <translation>已配置; 尚未检查请求 。</translation>
+    </message>
+    <message>
+        <source>Enter a valid contest event, band and authority ID.</source>
+        <translation>输入有效的比赛活动、 带和权限 ID 。</translation>
+    </message>
+    <message>
+        <source>Open the original log before configuring band serials.</source>
+        <translation>在配置乐队系列之前打开原始日志 。</translation>
+    </message>
+    <message>
+        <source>Cannot check the contest event in the log.</source>
+        <translation>无法在日志中检查比赛事件 。</translation>
+    </message>
+    <message>
+        <source>Could not set the contest event: %1</source>
+        <translation>无法设置比赛事件 : %1</translation>
+    </message>
+    <message>
+        <source>Enter a positive minimum serial.</source>
+        <translation>输入正数最小序列 。</translation>
+    </message>
+    <message>
+        <source>Enable the network and configure the contest scope and authority first.</source>
+        <translation>启用网络并首先配置比赛范围和权限 。</translation>
+    </message>
+    <message>
+        <source>Serial operation in progress; retry shortly.</source>
+        <translation>串行操作正在进行中;很快重试.</translation>
+    </message>
+    <message>
+        <source>Open the original file-backed log before requesting a serial.</source>
+        <translation>在请求序列前打开文件备份的原始日志 。</translation>
+    </message>
+    <message>
+        <source>Open a tracked serial-enabled contest session first.</source>
+        <translation>首开履带式连载赛段.</translation>
+    </message>
+    <message>
+        <source>A file-backed log is required.</source>
+        <translation>需要一个文件备份日志 。</translation>
+    </message>
+    <message>
+        <source>Authority returned a serial already assigned for this band. Request paused; review the authorities and request.</source>
+        <translation>当局归还了已经为这个频段分配的序列。 请求暂停; 审查当局和请求 。</translation>
+    </message>
+    <message>
+        <source>Authority returned a serial already retired for this band. Request paused; review the authority and request.</source>
+        <translation>管理局为这个频段返回了已退出的序列。 请求暂停; 审查权限和请求 。</translation>
+    </message>
+    <message>
+        <source>Request failed: %1</source>
+        <translation>请求失败 : %1</translation>
+    </message>
+    <message>
+        <source>The serial grant changed; review the current request.</source>
+        <translation>连续赠款已改变;审查目前的申请。</translation>
+    </message>
+    <message>
+        <source>Experimental grant: %1; select it explicitly for a manual QSO.</source>
+        <translation>实验补助金: %1; 明确选择手册 QSO. .  ⁇ .</translation>
+    </message>
+    <message>
+        <source>The serial request or contest changed; review it again.</source>
+        <translation>连载请求或比赛变更;再审.</translation>
+    </message>
+    <message>
+        <source>Pending; no serial granted. Retrying while the authority is unavailable.</source>
+        <translation>待定; 未批准序列。 无法使用权限时进行重试 。</translation>
+    </message>
+    <message>
+        <source>Saved serial request belongs to another activation or needs review.</source>
+        <translation>保存的串行请求属于另一个激活或需要审查.</translation>
+    </message>
+    <message>
+        <source>No saved serial request for this scope.</source>
+        <translation>此范围没有保存序列请求 。</translation>
+    </message>
+    <message>
+        <source>Cannot recover serial request: %1</source>
+        <translation>无法恢复序列请求 : %1</translation>
+    </message>
+    <message>
+        <source>The saved serial request names a different authority; review the configuration.</source>
+        <translation>保存的序列请求名称是不同的权限; 审查配置 。</translation>
+    </message>
+    <message>
+        <source>Open the original log before reviewing contest serials.</source>
+        <translation>在审查比赛系列之前打开原始日志.</translation>
+    </message>
+    <message>
+        <source>The contest session changed; refresh the review.</source>
+        <translation>比赛会话更改;刷新审查.</translation>
+    </message>
+    <message>
+        <source>Could not retire the serial request: %1</source>
+        <translation>无法取消序列请求 : %1</translation>
+    </message>
+    <message>
+        <source>Serial request retired. The authority may have reserved a serial; do not reuse it.</source>
+        <translation>串行请求已取消。 当局可能保留了串行请求; 不重复使用 。</translation>
+    </message>
+    <message>
+        <source>Could not bind the reviewed serial request: %1</source>
+        <translation>无法绑定已审查的序列请求 : %1</translation>
+    </message>
+    <message>
+        <source>Serial request associated with the current contest; verify the authority before use.</source>
+        <translation>与当前比赛相关的序列请求; 在使用前验证权限 。</translation>
+    </message>
+    <message>
+        <source>Experimental grant used; request the next serial.</source>
+        <translation>使用的实验性赠款; 请求下一序列。</translation>
+    </message>
+    <message>
+        <source>Unable to save serial grant. Request paused; check the log before retrying.</source>
+        <translation>无法保存序列授权 。 请暂停; 请在重试前检查日志 。</translation>
     </message>
     <message>
         <source>on the network %1 (UDP %2) as %3</source>
@@ -12464,8 +21867,88 @@ QSL 状态：%6 · UTC 不完整：%7。
         <translation>%1 离开了网络</translation>
     </message>
     <message>
+        <source>Enter up to 32 letters, digits, / or ? without spaces.</source>
+        <translation>输入最多32个字母,数字, / 或? 没有空格 。</translation>
+    </message>
+    <message>
+        <source>This callsign is already queued.</source>
+        <translation>此调用符号已排队 。</translation>
+    </message>
+    <message>
+        <source>The callsign queue is full (100 entries).</source>
+        <translation>呼号队列已满( 100 个条目).</translation>
+    </message>
+    <message>
+        <source>Contest serial unavailable or exhausted; no grant sent.</source>
+        <translation>连环比赛没有机会或耗尽;没有发放赠款。</translation>
+    </message>
+    <message>
         <source>spot %1 %2 %3</source>
         <translation>spot %1 %2 %3</translation>
+    </message>
+    <message>
+        <source>Enter a valid contest scope with an open file-backed log.</source>
+        <translation>输入一个使用打开的文件备份日志的有效竞争范围。</translation>
+    </message>
+    <message>
+        <source>Handoff offers are unauthenticated; delivery is not confirmed.</source>
+        <translation>交接报价未经认证;交货未经确认。</translation>
+    </message>
+    <message>
+        <source>Log or network changed; configure the handoff scope again.</source>
+        <translation>日志或网络已更改; 再次配置交接范围 。</translation>
+    </message>
+    <message>
+        <source>Cannot read handoff history: %1</source>
+        <translation>无法读取传递历史 : %1</translation>
+    </message>
+    <message>
+        <source>Cannot read handoff offers: %1</source>
+        <translation>无法读取交接要约 : %1</translation>
+    </message>
+    <message>
+        <source>Enter the sked time in UTC.</source>
+        <translation>输入滑动时间 UTC. .  ⁇ .</translation>
+    </message>
+    <message>
+        <source>Configure a running network and the current log&apos;s handoff scope first.</source>
+        <translation>先配置运行中的网络和当前日志的交接范围 。</translation>
+    </message>
+    <message>
+        <source>Enter a valid recipient, callsign, frequency and UTC sked time.</source>
+        <translation>输入有效的收件人、 呼叫符号、 频率和 UTC 时间到了</translation>
+    </message>
+    <message>
+        <source>Handoff datagram is too large; shorten station or network identifiers.</source>
+        <translation>掌上电脑数据格图太大;缩短站台或网络标识符.</translation>
+    </message>
+    <message>
+        <source>Cannot save handoff offer: %1</source>
+        <translation>无法保存交割报价 : %1</translation>
+    </message>
+    <message>
+        <source>Offer transmission attempted; delivery is not confirmed.</source>
+        <translation>试图提供传输;交货未确认。</translation>
+    </message>
+    <message>
+        <source>Handoff offer not found in this log and scope.</source>
+        <translation>本日志和范围中找不到 Handoff 报价 。</translation>
+    </message>
+    <message>
+        <source>Cannot change handoff state: %1</source>
+        <translation>无法更改交接状态 : %1</translation>
+    </message>
+    <message>
+        <source>Handoff state saved locally, but the datagram is too large.</source>
+        <translation>Handoff状态在本地保存, 但数据格图太大了 。</translation>
+    </message>
+    <message>
+        <source>Status transmission attempted; delivery and station identity are not confirmed.</source>
+        <translation>试图传输状态;未确认投递和站点身份。</translation>
+    </message>
+    <message>
+        <source>Sked %1 at %2 UTC on %3 Hz from %4</source>
+        <translation>滑动 %1 时间 %2 UTC 打开 %3 赫兹从 %4</translation>
     </message>
     <message>
         <source>%1 joined the network</source>
@@ -12474,6 +21957,50 @@ QSL 状态：%6 · UTC 不完整：%7。
     <message>
         <source>Serial collision detected: %1 was already assigned locally; verify the contest log</source>
         <translation>检测到序号冲突：%1 已在本地分配；请检查竞赛日志</translation>
+    </message>
+    <message>
+        <source>Replay limit reached; start a new transfer with a new key.</source>
+        <translation>重放限制已到达; 以新密钥启动新传输 。</translation>
+    </message>
+    <message>
+        <source>Handoff offer received; sender identity is not authenticated.</source>
+        <translation>收到了交接报价;发件人身份没有认证.</translation>
+    </message>
+    <message>
+        <source>Remote handoff status received; station identity is not authenticated.</source>
+        <translation>收到远程交接状态;站点身份未认证.</translation>
+    </message>
+    <message>
+        <source>QSO received for inspection; nothing was added to the log.</source>
+        <translation>QSO 收到检查;记录中未添加任何内容。</translation>
+    </message>
+    <message>
+        <source>Receiving QSO fragments…</source>
+        <translation>接收 QSO 碎片...</translation>
+    </message>
+    <message>
+        <source>A log changed; compare again.</source>
+        <translation>日志已更改; 再次比较 。</translation>
+    </message>
+    <message>
+        <source>Cannot recover shared serials; allocation is paused.</source>
+        <translation>无法恢复共享序列; 分配暂停 。</translation>
+    </message>
+    <message>
+        <source>Comparison cancelled</source>
+        <translation>比较已取消</translation>
+    </message>
+    <message>
+        <source>Sending QSO fragments…</source>
+        <translation>发送中 QSO 碎片...</translation>
+    </message>
+    <message>
+        <source>The log or received transfer changed; review again.</source>
+        <translation>日志或收到的转账已更改;再次审查。</translation>
+    </message>
+    <message>
+        <source>The network or source log changed.</source>
+        <translation>网络或源日志已更改 。</translation>
     </message>
 </context>
 <context>
@@ -12509,6 +22036,10 @@ QSL 状态：%6 · UTC 不完整：%7。
         </translation>
     </message>
     <message>
+        <source>Cannot verify log or file identity</source>
+        <translation>无法校验日志或文件身份</translation>
+    </message>
+    <message>
         <source>no QSL waiting for an answer</source>
         <translation>没有在等回复的 QSL</translation>
     </message>
@@ -12523,6 +22054,10 @@ QSL 状态：%6 · UTC 不完整：%7。
         <translation>
             <numerusform>把 %n 个 QSO 从队列里拿了出来</numerusform>
         </translation>
+    </message>
+    <message>
+        <source>; unchanged: already queued, sent, confirmed or route changed</source>
+        <translation>; 不变: 已排队、 发送、 确认或更改路线</translation>
     </message>
     <message numerus="yes">
         <source>%n label(s) written</source>
@@ -12649,6 +22184,10 @@ QSL 状态：%6 · UTC 不完整：%7。
         <translation>QSL 卡片：%1 (%2)</translation>
     </message>
     <message>
+        <source>The original log or QSO identity is missing.</source>
+        <translation>原始日志或 QSO 身份不见了。</translation>
+    </message>
+    <message>
         <source>%1: the Cloud is not linked, so there is nowhere to send from</source>
         <translation>%1：云未连接，无处可寄</translation>
     </message>
@@ -12671,6 +22210,10 @@ QSL 状态：%6 · UTC 不完整：%7。
     <message>
         <source>Sending by email is not available.</source>
         <translation>用邮件发送暂时不可用。</translation>
+    </message>
+    <message>
+        <source>Cannot verify log identity</source>
+        <translation>无法校验日志身份</translation>
     </message>
     <message numerus="yes">
         <source>Looking up %n address(es)…</source>
@@ -12960,6 +22503,66 @@ QSL 状态：%6 · UTC 不完整：%7。
         <translation>个人 Club Log 令牌已从旧密钥字段删除；请检查安全凭据</translation>
     </message>
     <message>
+        <source>Wavelog: settings changed; request the stations again</source>
+        <translation>Wavelog: 设置已更改; 再次请求站点</translation>
+    </message>
+    <message>
+        <source>LoTW automatic upload paused: review the previous batch before retrying</source>
+        <translation>LoTW 自动上传暂停: 在重试前审查上一批</translation>
+    </message>
+    <message>
+        <source>CRX: a previous request needs review before another upload</source>
+        <translation>CRX: 在上传前需要先审查前的请求</translation>
+    </message>
+    <message>
+        <source>HRDLog: a previous request needs review before another upload</source>
+        <translation>HRDLog: 上传前需要先审查前的请求</translation>
+    </message>
+    <message>
+        <source>CRX: cannot clear the recovery checkpoint; review the request</source>
+        <translation>CRX: 无法清除回收检查站; 审查请求</translation>
+    </message>
+    <message>
+        <source>CRX: could not confirm deletion of QSO %1. The remote link was kept; check the remote log before retrying. %2</source>
+        <translation>CRX: 无法确认删除 QSO %1。远程链接被保存;在重新尝试前检查远程日志。 %2</translation>
+    </message>
+    <message>
+        <source>CRX: deletion of QSO %1 was confirmed, but the local status could not be saved. Check the remote log before retrying.</source>
+        <translation>CRX: 删除 QSO %1 已确认, 但无法保存本地状态。 在重试前检查远程日志 。</translation>
+    </message>
+    <message>
+        <source>CRX: upload stopped after the current request</source>
+        <translation>CRX: 在当前请求后停止上传</translation>
+    </message>
+    <message>
+        <source>Club Log: cannot read local QSL status; the batch remains awaiting review</source>
+        <translation>Club 日志: 无法读取本地 QSL 状态; 批次仍在等待审查</translation>
+    </message>
+    <message>
+        <source>%1: could not save the status of QSO %2 locally. Check the remote log before retrying; automatic upload was stopped.</source>
+        <translation>%1: 无法保存状态 QSO %2 本地状态。在重试前检查远程日志; 自动上传被停止 。</translation>
+    </message>
+    <message>
+        <source>Wavelog: cannot clear the recovery checkpoint; review the request</source>
+        <translation>Wavelog: 无法清除回收检查站; 审查请求</translation>
+    </message>
+    <message>
+        <source>HRDLog: cannot clear the recovery checkpoint; review the request</source>
+        <translation>HRDLog: 无法清除回收检查站; 审查请求</translation>
+    </message>
+    <message>
+        <source>QSO %1: %2</source>
+        <translation>QSO %1显示 : %2</translation>
+    </message>
+    <message>
+        <source>Wavelog: upload stopped after the current request</source>
+        <translation>Wavelog: 在当前请求后停止上传</translation>
+    </message>
+    <message>
+        <source>HRDLog: upload stopped after the current request</source>
+        <translation>HRDLog: 在当前请求后停止上传</translation>
+    </message>
+    <message>
         <source>Station changed; refresh the OQRS requests</source>
         <translation>电台已更改；请刷新 OQRS 请求</translation>
     </message>
@@ -13004,6 +22607,10 @@ QSL 状态：%6 · UTC 不完整：%7。
         <translation>Club Log：已保存的 QSO 列表无效；需要核对</translation>
     </message>
     <message>
+        <source>Club Log: cannot review pending QSO data: %1</source>
+        <translation>Club 日志 : 无法等待审查 QSO 数据 : %1</translation>
+    </message>
+    <message>
         <source>Club Log: local QSO data changed; review the pending upload before resuming</source>
         <translation>Club Log：本地 QSO 数据已更改；恢复前请检查待处理的上传</translation>
     </message>
@@ -13020,8 +22627,112 @@ QSL 状态：%6 · UTC 不完整：%7。
         <translation>Club Log 个人令牌必须保存在安全的 Club Log 凭据字段中，而不是旧版 API 密钥字段</translation>
     </message>
     <message>
+        <source>Club Log: wait for the keychain operation to finish</source>
+        <translation>Club 日志: 等待键链操作完成</translation>
+    </message>
+    <message>
+        <source>Wavelog: server changed; choose the station again</source>
+        <translation>Wavelog: 服务器已更改; 再次选择站点</translation>
+    </message>
+    <message>
+        <source>Wavelog: a previous request needs review before another upload</source>
+        <translation>Wavelog: 上传前需要审查前的一次请求</translation>
+    </message>
+    <message>
+        <source>LoTW: an earlier batch needs review before another upload</source>
+        <translation>LoTW: 在上传前需要先审查早先的批次</translation>
+    </message>
+    <message>
+        <source>no credentials configured</source>
+        <translation>未配置证书</translation>
+    </message>
+    <message>
+        <source>Wavelog: cannot clear the checkpoint; open its original log and review the remote QSO</source>
+        <translation>Wavelog: 无法清除检查点; 打开其原始日志并审查远程 QSO</translation>
+    </message>
+    <message>
+        <source>Wavelog: checkpoint cleared after operator review; QSO statuses were not changed</source>
+        <translation>Wavelog:检查站经操作员审查后清关; QSO 状态未更改</translation>
+    </message>
+    <message>
+        <source>HRDLog: cannot clear the checkpoint; open its original log and review the remote QSO</source>
+        <translation>HRDLog: 无法清除检查站; 打开其原始日志并审查远程 QSO</translation>
+    </message>
+    <message>
+        <source>HRDLog: checkpoint cleared after operator review; QSO statuses were not changed</source>
+        <translation>HRDLOG:检查站经操作员审查后清关; QSO 状态未更改</translation>
+    </message>
+    <message>
+        <source>CRX: cannot clear the checkpoint; open its original log and review the remote QSO</source>
+        <translation>CRX: 无法清除检查点; 打开其原始日志并审查远程 QSO</translation>
+    </message>
+    <message>
+        <source>CRX: checkpoint cleared after operator review; QSO statuses were not changed</source>
+        <translation>CRX:经操作员审查后,检查站得到清关; QSO 状态未更改</translation>
+    </message>
+    <message>
+        <source>CRX: cannot complete recovery; the request may have changed or still be running</source>
+        <translation>CRX: 无法完成恢复; 请求可能已经更改或仍在运行</translation>
+    </message>
+    <message>
+        <source>CRX: operator review recorded; local QSO statuses were not changed</source>
+        <translation>CRX: 记录的操作员审查; 本地 QSO 状态未更改</translation>
+    </message>
+    <message>
+        <source>LoTW: an upload is still running; review it after it stops</source>
+        <translation>LoTW: 上传仍在运行; 停止后审查</translation>
+    </message>
+    <message>
+        <source>LoTW: cannot clear the checkpoint; open its original log and review the batch</source>
+        <translation>LoTW: 无法清除检查站; 打开其原始日志并审查批次</translation>
+    </message>
+    <message>
+        <source>LoTW: checkpoint cleared after operator review; QSO statuses were not changed</source>
+        <translation>LoTW检查站经操作员审查后清关; QSO 状态未更改</translation>
+    </message>
+    <message>
+        <source>%1: an upload is still in progress; try again shortly</source>
+        <translation>%1: 上传仍在进行中; 很快再试一次</translation>
+    </message>
+    <message>
+        <source>%1: the previous operation needs attention before retrying</source>
+        <translation>%1: 在重试前需要注意前一个操作</translation>
+    </message>
+    <message>
+        <source>%1: retrying the previous upload; the earlier result was not confirmed</source>
+        <translation>%1: 正在重试上传; 先前的结果未确认</translation>
+    </message>
+    <message>
         <source>Club Log: this contact is already awaiting verification</source>
         <translation>Club Log：此通联已在等待核实</translation>
+    </message>
+    <message>
+        <source>LoTW: cannot lock the upload checkpoint; no upload started</source>
+        <translation>LoTW: 无法锁定上传检查点; 没有开始上传</translation>
+    </message>
+    <message>
+        <source>LoTW: another upload or review is in progress</source>
+        <translation>LoTW: 另一个上传或审查正在进行中</translation>
+    </message>
+    <message>
+        <source>LoTW: cannot verify the open log</source>
+        <translation>LoTW: 无法校验打开的日志</translation>
+    </message>
+    <message>
+        <source>LoTW: cannot prepare the batch</source>
+        <translation>LoTW: 无法准备批次</translation>
+    </message>
+    <message>
+        <source>LoTW: cannot prepare the batch: %1</source>
+        <translation>LoTW: 无法准备批次 : %1</translation>
+    </message>
+    <message>
+        <source>LoTW: cannot save the batch checkpoint; no upload started</source>
+        <translation>LoTW: 无法保存批量检查点; 没有开始上传</translation>
+    </message>
+    <message>
+        <source>LoTW: cannot write the temporary ADIF</source>
+        <translation>LoTW: 无法写入临时 ADIF</translation>
     </message>
     <message numerus="yes">
         <source>Club Log: %n QSO belong to another station and remain pending</source>
@@ -13034,12 +22745,72 @@ QSL 状态：%6 · UTC 不完整：%7。
         <translation>Club Log：没有待处理的通联属于当前电台</translation>
     </message>
     <message>
+        <source>Club Log: finish reviewing the legacy API key in the system keystore</source>
+        <translation>Club Log: 完成对系统密钥托尔中遗留的 API 密钥的审查</translation>
+    </message>
+    <message>
+        <source>Club Log: the legacy API key could not be read (%1)</source>
+        <translation>Club 日志: 遗留的 API 密钥无法读取( C)%1) (中文(简体) ).</translation>
+    </message>
+    <message>
+        <source>Club Log: cannot prepare batch: %1</source>
+        <translation>Club 日志: 无法准备批次 : %1</translation>
+    </message>
+    <message>
+        <source>Club Log: invalid or conflicting ADIF; review the QSO before sending.</source>
+        <translation>Club 日志: 无效或冲突 ADIF; 审查 QSO 发送前。</translation>
+    </message>
+    <message>
         <source>Club Log: an upload is unresolved or its checkpoint could not be saved; review it before sending</source>
         <translation>Club Log：某个上传未解决，或其检查点无法保存；发送前请检查</translation>
     </message>
     <message>
+        <source>Wavelog: credentials are being changed; try again</source>
+        <translation>Wavelog: 证书正在更改中; 再次尝试</translation>
+    </message>
+    <message>
+        <source>CRX: cannot create the recovery checkpoint; no request was sent</source>
+        <translation>CRX: 无法创建回收检查站; 没有发出请求</translation>
+    </message>
+    <message>
+        <source>%1: cannot prepare QSO %2: %3</source>
+        <translation>%1: 无法准备 QSO %2显示 : %3</translation>
+    </message>
+    <message>
+        <source>CRX: QSO changed while preparing the request; try again</source>
+        <translation>CRX:  ⁇ . QSO 编写请求时更改; 重试</translation>
+    </message>
+    <message>
+        <source>%1: could not save the upload status locally. Check the remote log before retrying.</source>
+        <translation>%1: 无法在本地保存上传状态。 在重试前检查远程日志 。</translation>
+    </message>
+    <message>
+        <source>Wavelog: server or station changed; choose the station again. No request was sent.</source>
+        <translation>Wavelog: 服务器或站台已更改; 再次选择站台。 没有发送请求 。</translation>
+    </message>
+    <message>
+        <source>Wavelog: cannot create the recovery checkpoint; no request was sent</source>
+        <translation>Wavelog: 无法创建恢复检查点; 没有发出请求</translation>
+    </message>
+    <message>
+        <source>HRDLog: cannot create the recovery checkpoint; no request was sent</source>
+        <translation>HRDLog: 无法创建回收检查站; 没有发出请求</translation>
+    </message>
+    <message>
+        <source>Wavelog: QSO changed while preparing the request; try again</source>
+        <translation>波浪日志 : QSO 编写请求时更改; 重试</translation>
+    </message>
+    <message>
+        <source>HRDLog: QSO changed while preparing the request; try again</source>
+        <translation>HRDLOG: (英语). QSO 编写请求时更改; 重试</translation>
+    </message>
+    <message>
         <source>Club Log: every contact was found in the log; upload processing details are unavailable</source>
         <translation>Club Log：所有通联都已在日志中找到；上传处理详情不可用</translation>
+    </message>
+    <message>
+        <source>Club Log: cannot review remaining QSO data: %1</source>
+        <translation>Club 日志: 无法审查剩余 QSO 数据 : %1</translation>
     </message>
     <message>
         <source>Club Log: %1 contacts found; %2 still awaiting verification</source>
@@ -13058,6 +22829,10 @@ QSL 状态：%6 · UTC 不完整：%7。
         <translation>Club Log 自动上传已暂停：重试前请更正被拒绝的通联</translation>
     </message>
     <message>
+        <source>LoTW: checkpoint could not be cleared; review the batch before retrying</source>
+        <translation>LoTW: 检查站无法清理;在重新试验前审查批次</translation>
+    </message>
+    <message>
         <source>Club Log: could not clear upload checkpoint; check before sending again</source>
         <translation>Club Log：无法清除上传检查点；再次发送前请检查</translation>
     </message>
@@ -13066,8 +22841,32 @@ QSL 状态：%6 · UTC 不完整：%7。
         <translation>Club Log：已收到远程结果但本地保存失败；检查点已保留以便核对</translation>
     </message>
     <message>
+        <source>Wavelog request is still in progress; wait for its result before reviewing the checkpoint</source>
+        <translation>Wavelog请求仍在处理中;在检查检查站之前等待结果</translation>
+    </message>
+    <message>
+        <source>HRDLog request is still in progress; wait for its result before reviewing the checkpoint</source>
+        <translation>HRDLog请求仍在处理之中;在检查检查站之前等待结果</translation>
+    </message>
+    <message>
+        <source>CRX request is still in progress; wait for its result before reviewing the checkpoint</source>
+        <translation>CRX 请求仍在进行中; 等待结果后再审查检查站</translation>
+    </message>
+    <message>
+        <source>LoTW upload cancelled after launch; check the original batch in LoTW before retrying</source>
+        <translation>LoTW 发射后上传已取消; 请检查原始批次 。 LoTW 重试前</translation>
+    </message>
+    <message>
         <source>Download received; see the import preview</source>
         <translation>已收到下载；请查看导入预览</translation>
+    </message>
+    <message>
+        <source>Club Log: could not remove the legacy API key (%1)</source>
+        <translation>Club 日志: 无法删除遗留的 API 密钥( C)%1) (中文(简体) ).</translation>
+    </message>
+    <message>
+        <source>Club Log: could not save the legacy API key in the system keystore</source>
+        <translation>Club 日志: 无法保存系统密钥tore 中遗留的 API 密钥</translation>
     </message>
 </context>
 <context>
@@ -13230,12 +23029,20 @@ QSL 状态：%6 · UTC 不完整：%7。
         <translation>Hamlib 已在 %1 上启动（型号 %2，%3 波特）</translation>
     </message>
     <message>
+        <source>Radio profiles could not be read. The original settings were kept; restore a settings backup before changing radio profiles.</source>
+        <translation>无法读取无线电配置文件。 原设置被保存; 在更改无线电配置文件前恢复设置备份 。</translation>
+    </message>
+    <message>
         <source>%1 is reserved for another program (Decodium): DecoDXLog does not open it. Pick another port in Setup → Radio, for instance the shared virtual port of Decodium, or change the reservation there</source>
         <translation>%1 已保留给另一个程序 (Decodium)：DecoDXLog 不会打开它。请在 设置 → 电台 中选择其他端口，例如 Decodium 的共享虚拟端口，或在那里更改保留设置</translation>
     </message>
     <message>
         <source>Shared CAT off</source>
         <translation>共享 CAT 已关闭</translation>
+    </message>
+    <message>
+        <source>Shared CAT available on local network port %1</source>
+        <translation>共享 CAT 本地网络端口可用 %1</translation>
     </message>
     <message>
         <source>Shared CAT on 127.0.0.1:%1: other programs connect as &quot;Hamlib NET rigctl&quot;</source>
@@ -13391,6 +23198,18 @@ QSL 状态：%6 · UTC 不完整：%7。
     <message>
         <source>Rotor: memory &quot;%1&quot; at %2°</source>
         <translation>旋转器：记忆位「%1」在 %2°</translation>
+    </message>
+    <message>
+        <source>Elevation control is unavailable with the ARCO connection.</source>
+        <translation>ARCO的连接无法控制电梯。</translation>
+    </message>
+    <message>
+        <source>Connect the rotor before sending elevation.</source>
+        <translation>在发送升空前连接转子 。</translation>
+    </message>
+    <message>
+        <source>Enter a valid azimuth.</source>
+        <translation>输入一个有效的方位角 。</translation>
     </message>
     <message>
         <source>Simulated control box, starting…</source>
@@ -13727,6 +23546,18 @@ QSL 状态：%6 · UTC 不完整：%7。
 <context>
     <name>decolog::app::VoiceKeyerController</name>
     <message>
+        <source>Finish or cancel the pending settings import first.</source>
+        <translation>先完成或取消待定的设置导入 。</translation>
+    </message>
+    <message>
+        <source>Could not save the voice message review.</source>
+        <translation>无法保存语音消息审查 。</translation>
+    </message>
+    <message>
+        <source>Review voice messages and labels after the interrupted settings import.</source>
+        <translation>中断设置导入后审查语音消息和标签 。</translation>
+    </message>
+    <message>
         <source>F%1 has no recorded message</source>
         <translation>F%1 没有录制的消息</translation>
     </message>
@@ -13779,6 +23610,117 @@ QSL 状态：%6 · UTC 不完整：%7。
     </message>
 </context>
 <context>
+    <name>decolog::core</name>
+    <message>
+        <source>The destination exists and is not a POTA catalogue.</source>
+        <translation>目的地已经存在,不是 POTA 目录。</translation>
+    </message>
+    <message>
+        <source>The CSV is unavailable or exceeds the size limit.</source>
+        <translation>CSV 不可用或超过大小限制 。</translation>
+    </message>
+    <message>
+        <source>Cannot create a CSV snapshot.</source>
+        <translation>无法创建 CSV 快照 。</translation>
+    </message>
+    <message>
+        <source>Cannot copy the CSV snapshot.</source>
+        <translation>无法复制 CSV 快照 。</translation>
+    </message>
+    <message>
+        <source>Catalogue import cancelled or cannot read the CSV.</source>
+        <translation>目录导入已取消或无法读取 CSV 。</translation>
+    </message>
+    <message>
+        <source>Invalid POTA CSV header.</source>
+        <translation>无效 POTA CSV头版.</translation>
+    </message>
+    <message>
+        <source>The POTA CSV is missing required columns.</source>
+        <translation>该 POTA CSV 缺少所需的列 。</translation>
+    </message>
+    <message>
+        <source>Cannot create the catalogue directory.</source>
+        <translation>无法创建目录目录 。</translation>
+    </message>
+    <message>
+        <source>Cannot create a temporary catalogue.</source>
+        <translation>无法创建临时目录 。</translation>
+    </message>
+    <message>
+        <source>Cannot create the temporary catalogue.</source>
+        <translation>无法创建临时目录 。</translation>
+    </message>
+    <message>
+        <source>Cannot initialise the catalogue.</source>
+        <translation>无法打开目录 。</translation>
+    </message>
+    <message>
+        <source>The CSV contains a malformed record.</source>
+        <translation>CSV包含一个错误的纪录.</translation>
+    </message>
+    <message>
+        <source>The CSV contains an invalid reference or status.</source>
+        <translation>CSV包含一个无效的引用或状态.</translation>
+    </message>
+    <message>
+        <source>The CSV contains duplicate references or cannot be stored.</source>
+        <translation>CSV包含重复的引用或无法存储.</translation>
+    </message>
+    <message>
+        <source>Catalogue import cancelled.</source>
+        <translation>目录导入已取消 。</translation>
+    </message>
+    <message>
+        <source>The CSV is empty or cannot be read.</source>
+        <translation>CSV 是空的或无法读取的 。</translation>
+    </message>
+    <message>
+        <source>Cannot store catalogue metadata.</source>
+        <translation>无法存储目录元数据 。</translation>
+    </message>
+    <message>
+        <source>Cannot commit the catalogue.</source>
+        <translation>无法输入目录 。</translation>
+    </message>
+    <message>
+        <source>The destination changed and is not a POTA catalogue.</source>
+        <translation>目的地变了,不是 POTA 目录。</translation>
+    </message>
+    <message>
+        <source>Cannot save the catalogue.</source>
+        <translation>无法保存目录 。</translation>
+    </message>
+    <message>
+        <source>Catalogue import cancelled or cannot read the catalogue.</source>
+        <translation>目录导入已取消或无法读取目录 。</translation>
+    </message>
+    <message>
+        <source>Cannot commit the catalogue file.</source>
+        <translation>无法输入目录文件 。</translation>
+    </message>
+    <message>
+        <source>The destination exists and is not a SOTA catalogue.</source>
+        <translation>目的地已经存在,不是 SOTA 目录。</translation>
+    </message>
+    <message>
+        <source>The SOTA CSV header or version is invalid.</source>
+        <translation>该 SOTA CSV 头或版本无效 。</translation>
+    </message>
+    <message>
+        <source>The SOTA CSV is missing required columns.</source>
+        <translation>该 SOTA CSV 缺少所需的列 。</translation>
+    </message>
+    <message>
+        <source>The CSV contains an invalid reference or validity period.</source>
+        <translation>CSV包含一个无效的引用或有效期.</translation>
+    </message>
+    <message>
+        <source>The destination changed and is not a SOTA catalogue.</source>
+        <translation>目的地变了,不是 SOTA 目录。</translation>
+    </message>
+</context>
+<context>
     <name>decolog::core::CallbookClient</name>
     <message>
         <source>%1 not found on %2</source>
@@ -13802,6 +23744,21 @@ QSL 状态：%6 · UTC 不完整：%7。
     </message>
 </context>
 <context>
+    <name>decolog::core::CatShare</name>
+    <message>
+        <source>Shared CAT client disconnected before releasing PTT. Release requested.</source>
+        <translation>共享 CAT 释放前客户端已断开 PTT。请求释放。</translation>
+    </message>
+    <message>
+        <source>The radio reported RX before the shared CAT client released PTT.</source>
+        <translation>电台在共享前报道了RX CAT 客户端已发布 PTT. .  ⁇ .</translation>
+    </message>
+    <message>
+        <source>PTT status unavailable during shared CAT transmission.</source>
+        <translation>PTT 共享时不可用状态 CAT 传输。</translation>
+    </message>
+</context>
+<context>
     <name>decolog::core::CloudSync</name>
     <message>
         <source>This Cloud server does not know shared logs yet: it has to be updated.</source>
@@ -13810,6 +23767,10 @@ QSL 状态：%6 · UTC 不完整：%7。
     <message>
         <source>This Cloud server does not know this request (%1): it is older than your DecoDXLog and has to be updated.</source>
         <translation>这台 Cloud 服务器不认识这个请求 (%1)：它比你的 DecoDXLog 旧，需要更新。</translation>
+    </message>
+    <message>
+        <source>Invalid Cloud download response</source>
+        <translation>无效的云下载响应</translation>
     </message>
 </context>
 <context>
@@ -14076,6 +24037,18 @@ QSL 状态：%6 · UTC 不完整：%7。
         <translation>只用于这个配置的 QSO；留空 = 通用账户</translation>
     </message>
     <message>
+        <source>A credential operation is already in progress for this service</source>
+        <translation>目前这项服务的认证业务正在进行中</translation>
+    </message>
+    <message>
+        <source>Wavelog credentials are being changed by another process</source>
+        <translation>正在通过另一个进程更改Wavelog 证书</translation>
+    </message>
+    <message>
+        <source>Cannot record the credential change</source>
+        <translation>无法记录证书更改</translation>
+    </message>
+    <message>
         <source>Account saved</source>
         <translation>账户已保存</translation>
     </message>
@@ -14090,6 +24063,10 @@ QSL 状态：%6 · UTC 不完整：%7。
     <message>
         <source>Removed</source>
         <translation>已移除</translation>
+    </message>
+    <message>
+        <source>System keystore did not respond; check for a permission request</source>
+        <translation>系统密钥tore没有响应; 检查权限请求</translation>
     </message>
     <message>
         <source>No system keystore in this build</source>
@@ -14143,6 +24120,157 @@ QSL 状态：%6 · UTC 不完整：%7。
         <source>Cannot read the system keystore</source>
         <translation>无法读取系统密钥库</translation>
     </message>
+    <message>
+        <source>Could not remove the credential</source>
+        <translation>无法删除证书</translation>
+    </message>
+</context>
+<context>
+    <name>decolog::core::CredentialTransferJob</name>
+    <message>
+        <source>Open a saved log, choose a safe local file and use a password of at least 12 characters.</source>
+        <translation>打开保存的日志,选择安全的本地文件,并使用至少12个字符的密码.</translation>
+    </message>
+    <message>
+        <source>Cannot read credential settings; no file was written.</source>
+        <translation>无法读取证书设置; 没有写入文件 。</translation>
+    </message>
+    <message>
+        <source>Some credentials need review: %1. You can export the available credentials separately.</source>
+        <translation>一些全权证书需要审查: %1。您可以单独导出可用的证书。</translation>
+    </message>
+    <message>
+        <source>A saved cluster password has no matching source or needs review; no file was written.</source>
+        <translation>保存的集群密码没有匹配的源码或需要审查; 没有写入文件 。</translation>
+    </message>
+    <message>
+        <source>Cannot read the cluster sources; no file was written.</source>
+        <translation>无法读取集群来源; 没有写入文件 。</translation>
+    </message>
+    <message>
+        <source>A cluster source changed; no file was written.</source>
+        <translation>集群源已更改; 没有写入文件 。</translation>
+    </message>
+    <message>
+        <source>There are no stored service credentials to export.</source>
+        <translation>没有存储的服务证书可以输出.</translation>
+    </message>
+    <message>
+        <source>A credential or station changed during export; no file was written.</source>
+        <translation>导出时更改了证书或站点; 没有写入文件 。</translation>
+    </message>
+    <message>
+        <source>Reading credentials from the system keychain…</source>
+        <translation>从系统密钥链读取证书...</translation>
+    </message>
+    <message>
+        <source>The log changed; no credential file was written.</source>
+        <translation>日志已更改; 没有写入证书文件 。</translation>
+    </message>
+    <message>
+        <source>Could not protect the credentials; no file was written.</source>
+        <translation>无法保护证书; 没有写入文件 。</translation>
+    </message>
+    <message>
+        <source>Choose a safe file outside the log database.</source>
+        <translation>在日志数据库外选择一个安全文件 。</translation>
+    </message>
+    <message>
+        <source>Could not write the protected credential file.</source>
+        <translation>无法写入受保护的证书文件 。</translation>
+    </message>
+    <message>
+        <source>Protected credentials exported; %1 unavailable credentials were omitted.</source>
+        <translation>出口受保护的证书; %1 未提供全权证书被省略。</translation>
+    </message>
+    <message>
+        <source>Protected credentials exported.</source>
+        <translation>受保护的证书出口。</translation>
+    </message>
+    <message>
+        <source>Open a saved log and choose a protected credential file.</source>
+        <translation>打开保存的日志并选择受保护的证书文件 。</translation>
+    </message>
+    <message>
+        <source>Could not read the protected credential file.</source>
+        <translation>无法读取受保护的证书文件 。</translation>
+    </message>
+    <message>
+        <source>Password incorrect or protected credential file invalid.</source>
+        <translation>密码错误或受保护的证书文件无效 。</translation>
+    </message>
+    <message>
+        <source>A cluster source is missing or differs in host, port or login. Import and review the sources first.</source>
+        <translation>在主机、端口或登录中缺少或不同集群源。首先导入并审查源 。</translation>
+    </message>
+    <message>
+        <source>A station profile is missing. Import the settings and profiles first.</source>
+        <translation>缺少站名配置文件。 先导入设置和配置文件 。</translation>
+    </message>
+    <message>
+        <source>No credentials imported; %1 already exist. The file omitted %2 unavailable credentials.</source>
+        <translation>没有进口证书; %1 已存在。文件已省略 %2 无法获取证书 。</translation>
+    </message>
+    <message>
+        <source>No credentials imported; %1 already exist.</source>
+        <translation>没有进口证书; %1 已经存在。</translation>
+    </message>
+    <message>
+        <source>Wait for the current QSL upload to finish before importing credentials.</source>
+        <translation>等待当前 QSL 上传完成后再导入证书 。</translation>
+    </message>
+    <message>
+        <source>Saving credentials in the system keychain…</source>
+        <translation>在系统密钥链中保存证书...</translation>
+    </message>
+    <message>
+        <source>The log changed; %1 credentials were imported.</source>
+        <translation>日志已更改; %1 证书是进口的。</translation>
+    </message>
+    <message>
+        <source>Imported %1 credentials; %2 existing credentials were kept. The file omitted %3 unavailable credentials.</source>
+        <translation>已导入 %1 全权证书; %2 保存了已有的证书。文件省略了 %3 无法获取证书 。</translation>
+    </message>
+    <message>
+        <source>Imported %1 credentials; %2 existing credentials were kept.</source>
+        <translation>已导入 %1 全权证书; %2 保留了现有的全权证书。</translation>
+    </message>
+    <message>
+        <source>A station profile changed; %1 credentials were imported.</source>
+        <translation>车站简介变更; %1 证书是进口的。</translation>
+    </message>
+    <message>
+        <source>Could not restore cluster commands; disconnect the source and retry. %1 entries were imported.</source>
+        <translation>无法恢复集群命令; 断开源头并重试 。 %1 输入条目。</translation>
+    </message>
+    <message>
+        <source>A credential could not be read or changed during export; no file was written.</source>
+        <translation>导出时无法读取或更改证书; 没有写入文件 。</translation>
+    </message>
+    <message>
+        <source>Could not bind the node password to its source; %1 credentials were imported.</source>
+        <translation>无法将节点密码绑定到其来源; %1 证书是进口的。</translation>
+    </message>
+    <message>
+        <source>Could not check the system keychain; %1 credentials were imported. You can retry.</source>
+        <translation>无法检查系统密钥链; %1 证书已经导入。 您可以重试 。</translation>
+    </message>
+    <message>
+        <source>Could not prepare the services for credential import.</source>
+        <translation>无法为证书导入准备服务 。</translation>
+    </message>
+    <message>
+        <source>Could not save a credential; %1 were imported. You can retry.</source>
+        <translation>无法保存证书; %1 已导入。您可以重试 。</translation>
+    </message>
+    <message>
+        <source>The legacy Club Log key was stored securely, but another key is active. Review the setting.</source>
+        <translation>遗留的 Club Log 密钥被安全存储, 但另一个密钥正在激活。 请检查设置 。</translation>
+    </message>
+    <message>
+        <source>Waiting for the system keychain. Check for an authorization request.</source>
+        <translation>正在等待系统密钥链。 请检查授权请求 。</translation>
+    </message>
 </context>
 <context>
     <name>decolog::core::CwKeyer</name>
@@ -14163,7 +24291,26 @@ QSL 状态：%6 · UTC 不完整：%7。
     </message>
 </context>
 <context>
+    <name>decolog::core::DecoPortLogServer</name>
+    <message>
+        <source>no password: DecoPort does not run unsigned</source>
+        <translation>没有密码：DecoPort 没有签名就无法运行</translation>
+    </message>
+    <message>
+        <source>DecoPort: %1 ignored for %2 minutes, wrong or missing signature</source>
+        <translation>DecoPort：%1 被忽略 %2 分钟，签名错误或缺失</translation>
+    </message>
+    <message>
+        <source>DecoPort: QSO %1 not sent, the record is empty or too long</source>
+        <translation>DecoPort：QSO %1 未发送，记录为空或过长</translation>
+    </message>
+</context>
+<context>
     <name>decolog::core::LotwClient</name>
+    <message>
+        <source>LoTW: username and password are required</source>
+        <translation>LoTW: 需要用户名和密码</translation>
+    </message>
     <message>
         <source>LoTW: download cancelled</source>
         <translation>LoTW：下载已取消</translation>
@@ -14201,6 +24348,357 @@ QSL 状态：%6 · UTC 不完整：%7。
     </message>
 </context>
 <context>
+    <name>decolog::core::PredictPassPlanner</name>
+    <message>
+        <source>Invalid pass response size</source>
+        <translation>无效的通过响应大小</translation>
+    </message>
+</context>
+<context>
+    <name>decolog::core::PredictTracker</name>
+    <message>
+        <source>A current tracker reading and current orbital data are required.</source>
+        <translation>需要有当前跟踪器读取和当前轨道数据。</translation>
+    </message>
+    <message>
+        <source>Read the selected satellite before pointing the rotor.</source>
+        <translation>在指向转子前先读取选定的卫星 。</translation>
+    </message>
+    <message>
+        <source>The satellite is below the horizon or its position is invalid.</source>
+        <translation>卫星位于地平线以下,或位置无效.</translation>
+    </message>
+    <message>
+        <source>Enter finite positive nominal frequencies.</source>
+        <translation>输入有限的正值频率 。</translation>
+    </message>
+    <message>
+        <source>Independent frequencies do not use a transponder offset.</source>
+        <translation>独立频率不使用转发器抵消。</translation>
+    </message>
+    <message>
+        <source>Enter a positive half bandwidth and an offset inside it.</source>
+        <translation>输入正半带宽和内部的偏移 。</translation>
+    </message>
+    <message>
+        <source>Unsupported transponder mapping.</source>
+        <translation>不支持的转发器映射 。</translation>
+    </message>
+    <message>
+        <source>The resulting nominal frequencies are invalid.</source>
+        <translation>由此产生的标称频率无效 。</translation>
+    </message>
+    <message>
+        <source>A current PREDICT reading is required</source>
+        <translation>需要当前 PREDICT 读取</translation>
+    </message>
+    <message>
+        <source>Enter valid positive TX and RX frequencies in MHz</source>
+        <translation>以 MHz 输入有效的正 TX 和 RX 频率</translation>
+    </message>
+    <message>
+        <source>The tracker reading has expired; read it again</source>
+        <translation>跟踪器读取已过期; 重新读取</translation>
+    </message>
+    <message>
+        <source>Orbital data is old or dated in the future</source>
+        <translation>轨道数据已陈旧或未来有日期</translation>
+    </message>
+    <message>
+        <source>Doppler correction produced an invalid frequency</source>
+        <translation>Doppler 校正产生了无效的频率</translation>
+    </message>
+</context>
+<context>
+    <name>decolog::core::QslOcrAcquisition</name>
+    <message>
+        <source>Choose a completed OCR image and one to 100 QSO</source>
+        <translation>选择已完成的 OCR 图像和 1 到 100 QSO</translation>
+    </message>
+    <message>
+        <source>Cannot open review history</source>
+        <translation>无法打开审查历史</translation>
+    </message>
+    <message>
+        <source>Acquisition is unavailable</source>
+        <translation>无法购买</translation>
+    </message>
+    <message>
+        <source>Cannot read review history</source>
+        <translation>无法读取回顾历史</translation>
+    </message>
+    <message>
+        <source>Review history cancelled</source>
+        <translation>审查历史已取消</translation>
+    </message>
+    <message>
+        <source>Choose an open file-backed log</source>
+        <translation>选择一个文件备份的打开日志</translation>
+    </message>
+    <message>
+        <source>Choose an acquisition and a reviewed text of at most 65536 characters</source>
+        <translation>最多选择65536个字符的获取和已审查文本</translation>
+    </message>
+    <message>
+        <source>Acquisition is unavailable or undone</source>
+        <translation>无法购买或无法购买</translation>
+    </message>
+    <message>
+        <source>Review changed; refresh before saving</source>
+        <translation>审查更改; 保存前刷新</translation>
+    </message>
+    <message>
+        <source>Cannot save the reviewed text</source>
+        <translation>无法保存已审查的文本</translation>
+    </message>
+    <message>
+        <source>Invalid OCR acquisition</source>
+        <translation>无效的 OCR 获取</translation>
+    </message>
+    <message>
+        <source>The selected log is unavailable</source>
+        <translation>所选日志不可用</translation>
+    </message>
+    <message>
+        <source>Invalid or duplicate QSO selection</source>
+        <translation>无效或重复 QSO 选择</translation>
+    </message>
+    <message>
+        <source>The OCR image copy is unavailable</source>
+        <translation>OCR 图像副本无法使用</translation>
+    </message>
+    <message>
+        <source>Acquisition cancelled</source>
+        <translation>购置取消</translation>
+    </message>
+    <message>
+        <source>The OCR image copy changed; read the image again</source>
+        <translation>OCR 图像副本已更改; 再次读取图像</translation>
+    </message>
+    <message>
+        <source>A selected QSO changed or is no longer available; search again</source>
+        <translation>选中的 QSO 已更改或已无法使用; 再次搜索</translation>
+    </message>
+    <message>
+        <source>The existing attachment does not match the image copy; review the QSL archive</source>
+        <translation>现有附件与图像副本不匹配; 审查 QSL 存档</translation>
+    </message>
+    <message>
+        <source>Cannot save the OCR acquisition</source>
+        <translation>无法保存 OCR 获取</translation>
+    </message>
+    <message>
+        <source>Choose a QSO in an open file-backed log</source>
+        <translation>选择一个 QSO 在打开的文件备份日志中</translation>
+    </message>
+    <message>
+        <source>Cannot open the log for reviewing acquisitions</source>
+        <translation>无法打开日志以审查获取</translation>
+    </message>
+    <message>
+        <source>Cannot review OCR acquisitions</source>
+        <translation>无法审查 OCR 采购</translation>
+    </message>
+    <message>
+        <source>Review cancelled</source>
+        <translation>审查已取消</translation>
+    </message>
+    <message>
+        <source>The open log changed</source>
+        <translation>打开的日志已更改</translation>
+    </message>
+    <message>
+        <source>The operation was saved in the original log; the open log has changed. Review the original log before repeating it.</source>
+        <translation>操作被保存在原日志中; 打开日志已经更改。 在重复之前审查原日志 。</translation>
+    </message>
+    <message>
+        <source>The operation failed in the original log; the open log has changed. %1</source>
+        <translation>操作在原始日志中失败; 打开日志已更改 。 %1</translation>
+    </message>
+    <message>
+        <source>Choose a saved OCR acquisition</source>
+        <translation>选择保存的 OCR 获取</translation>
+    </message>
+    <message>
+        <source>Undo cancelled</source>
+        <translation>撤消已取消</translation>
+    </message>
+    <message>
+        <source>Acquisition is unavailable or already undone</source>
+        <translation>无法获取或已取消</translation>
+    </message>
+    <message>
+        <source>A QSO or attachment link changed; undo requires manual review</source>
+        <translation>A 类 QSO 或附件链接更改; 撤销需要手动审查</translation>
+    </message>
+    <message>
+        <source>Acquisition has no recorded QSO</source>
+        <translation>购置没有记录 QSO</translation>
+    </message>
+    <message>
+        <source>Cannot undo the OCR acquisition</source>
+        <translation>无法取消 OCR 获取</translation>
+    </message>
+</context>
+<context>
+    <name>decolog::core::QslOcrSearch</name>
+    <message>
+        <source>Choose a valid UTC date and time</source>
+        <translation>选择一个有效的 UTC 日期和时间</translation>
+    </message>
+    <message>
+        <source>Choose a callsign and an open file-backed log</source>
+        <translation>选择调用符号和打开文件备份日志</translation>
+    </message>
+    <message>
+        <source>Cannot open the log for searching</source>
+        <translation>无法打开搜索日志</translation>
+    </message>
+    <message>
+        <source>Cannot search the log</source>
+        <translation>无法搜索日志</translation>
+    </message>
+    <message>
+        <source>Search cancelled</source>
+        <translation>搜索已取消</translation>
+    </message>
+    <message>
+        <source>The open log changed</source>
+        <translation>打开的日志已更改</translation>
+    </message>
+</context>
+<context>
+    <name>decolog::core::RadioNet</name>
+    <message>
+        <source>Log is not open</source>
+        <translation>日志未打开</translation>
+    </message>
+    <message>
+        <source>Radio net session not found</source>
+        <translation>未找到无线电净会话</translation>
+    </message>
+    <message>
+        <source>Enter a session name (up to 160 characters)</source>
+        <translation>输入会话名称( 最多160个字符)</translation>
+    </message>
+    <message>
+        <source>Enter a reminder duration from 1 to 86400 seconds</source>
+        <translation>输入1至86400秒的提醒持续时间</translation>
+    </message>
+    <message>
+        <source>Cannot save session</source>
+        <translation>无法保存会话</translation>
+    </message>
+    <message>
+        <source>Open an active radio net first</source>
+        <translation>先打开一个活跃的无线电网</translation>
+    </message>
+    <message>
+        <source>The log file changed; reopen it</source>
+        <translation>日志文件已更改; 重新打开</translation>
+    </message>
+    <message>
+        <source>Invalid radio net reminder deadline</source>
+        <translation>无效的无线电网提醒截止日期</translation>
+    </message>
+    <message>
+        <source>Radio net session changed; select it again</source>
+        <translation>广播净会话更改; 再次选择</translation>
+    </message>
+    <message>
+        <source>Use 2–32 letters, digits or slashes for the callsign</source>
+        <translation>对调用符号使用 2 - 32 个字母、 数字或斜线</translation>
+    </message>
+    <message>
+        <source>Name or notes are too long</source>
+        <translation>名字或笔记都太长了</translation>
+    </message>
+    <message>
+        <source>Cannot save check-in</source>
+        <translation>无法保存登录</translation>
+    </message>
+    <message>
+        <source>Participant changed; reopen the editor</source>
+        <translation>参与者已更改; 重新打开编辑器</translation>
+    </message>
+    <message>
+        <source>Cannot save participant</source>
+        <translation>无法保存参与者</translation>
+    </message>
+    <message>
+        <source>Invalid participant status</source>
+        <translation>无效的参与者状态</translation>
+    </message>
+    <message>
+        <source>Participant not found</source>
+        <translation>未找到参与者</translation>
+    </message>
+    <message>
+        <source>Cannot save status</source>
+        <translation>无法保存状态</translation>
+    </message>
+    <message>
+        <source>No available participants</source>
+        <translation>无可用的与会者</translation>
+    </message>
+    <message>
+        <source>Cannot save turn</source>
+        <translation>无法保存转弯</translation>
+    </message>
+    <message>
+        <source>Invalid movement</source>
+        <translation>无效的移动</translation>
+    </message>
+    <message>
+        <source>Participant is already at the edge</source>
+        <translation>参赛者已经到了边缘</translation>
+    </message>
+    <message>
+        <source>Cannot reorder participant</source>
+        <translation>无法重新排序参与者</translation>
+    </message>
+    <message>
+        <source>Cannot close session</source>
+        <translation>无法关闭会话</translation>
+    </message>
+    <message>
+        <source>Select a closed session</source>
+        <translation>选择一个非公开会话</translation>
+    </message>
+    <message>
+        <source>Cannot reopen session</source>
+        <translation>无法重开会话</translation>
+    </message>
+    <message>
+        <source>Select a session and a local export file</source>
+        <translation>选择会话和本地导出文件</translation>
+    </message>
+    <message>
+        <source>A file-backed log is required for export</source>
+        <translation>导出需要文件备份日志</translation>
+    </message>
+    <message>
+        <source>The log file changed; reopen it before exporting</source>
+        <translation>日志文件已更改; 导出前重新打开</translation>
+    </message>
+    <message>
+        <source>Choose a file outside the open log database</source>
+        <translation>选择打开日志数据库外的文件</translation>
+    </message>
+    <message>
+        <source>Export cancelled</source>
+        <translation>导出已取消</translation>
+    </message>
+    <message>
+        <source>Export saved from the original log %1; the current log or session changed.</source>
+        <translation>从原始日志导出 %1; 当前日志或会话已更改。</translation>
+    </message>
+    <message>
+        <source>Export from the original log %1 failed: %2</source>
+        <translation>从原始日志导出 %1 失败 : %2</translation>
+    </message>
+</context>
+<context>
     <name>decolog::core::RigControl</name>
     <message>
         <source>Radio connected (rigctld %1:%2)</source>
@@ -14217,6 +24715,30 @@ QSL 状态：%6 · UTC 不完整：%7。
     <message>
         <source>Radio off</source>
         <translation>电台已关闭</translation>
+    </message>
+    <message>
+        <source>Shared CAT: the radio has not confirmed RX yet. PTT release is still in progress.</source>
+        <translation>共享 CAT:电台尚未确认RX. PTT 释放仍在进行中。</translation>
+    </message>
+    <message>
+        <source>PTT release was not acknowledged. Check the radio&apos;s TX state.</source>
+        <translation>PTT 请检查收音机的TX状态。</translation>
+    </message>
+    <message>
+        <source>Shared CAT: frequency check timed out before transmission.</source>
+        <translation>共享 CAT: 传输前频段检查超时.</translation>
+    </message>
+    <message>
+        <source>Shared CAT: TX could not be confirmed; releasing PTT. Check the radio connection and PTT readback.</source>
+        <translation>共享 CAT: TX 无法确认; 释放 PTT。检查无线电连接和 PTT 读取。</translation>
+    </message>
+    <message>
+        <source>Shared CAT: requested %1 Hz, radio reports %2 Hz. Transmission cancelled.</source>
+        <translation>共享 CAT: 请求 %1 Hz,电台报道 %2 Hz 传输取消</translation>
+    </message>
+    <message>
+        <source>Shared CAT: could not verify the frequency before transmission.</source>
+        <translation>共享 CAT: 无法在传输前验证频率。</translation>
     </message>
     <message>
         <source>The radio is not connected: nothing sent in CW</source>
@@ -14321,6 +24843,10 @@ QSL 状态：%6 · UTC 不完整：%7。
 <context>
     <name>decolog::core::RotorLink</name>
     <message>
+        <source>rotctld position has expired</source>
+        <translation>rotctld 位置已过期</translation>
+    </message>
+    <message>
         <source>Rotor: connected to DecoRotor on %1:%2</source>
         <translation>旋转器：已连上 %1:%2 上的 DecoRotor</translation>
     </message>
@@ -14356,12 +24882,110 @@ QSL 状态：%6 · UTC 不完整：%7。
         <source>Rotor: connected to MicroHAM ARCO on %1</source>
         <translation>旋转器：已连接 %1 上的 MicroHAM ARCO</translation>
     </message>
+    <message>
+        <source>Rotor gateway reported an unspecified error</source>
+        <translation>旋转网关报告一个未指明错误</translation>
+    </message>
+    <message>
+        <source>rotctld command rejected: %1</source>
+        <translation>Rotctld 命令被拒绝 : %1</translation>
+    </message>
+    <message>
+        <source>Invalid rotctld position response</source>
+        <translation>无效的 Rotctld 位置响应</translation>
+    </message>
+</context>
+<context>
+    <name>decolog::core::RoverSession</name>
+    <message>
+        <source>Log is not open</source>
+        <translation>日志未打开</translation>
+    </message>
+    <message>
+        <source>Enter a session name and a valid locator</source>
+        <translation>输入会话名称和有效定位符</translation>
+    </message>
+    <message>
+        <source>The selected station profile is not available</source>
+        <translation>所选站名简介不可用</translation>
+    </message>
+    <message>
+        <source>Cannot save rover session</source>
+        <translation>无法保存 Rover 会话</translation>
+    </message>
+    <message>
+        <source>Enter a valid locator</source>
+        <translation>输入有效的定位符</translation>
+    </message>
+    <message>
+        <source>Start a rover session first</source>
+        <translation>先开始一个rover会话</translation>
+    </message>
+    <message>
+        <source>Cannot save rover position</source>
+        <translation>无法保存 Rover 位置</translation>
+    </message>
+    <message>
+        <source>No active rover session</source>
+        <translation>没有活动 Rover 会话</translation>
+    </message>
+    <message>
+        <source>Rover session not found</source>
+        <translation>未找到 Rover 会话</translation>
+    </message>
+    <message>
+        <source>Cannot read rover session</source>
+        <translation>无法读取 Rover 会话</translation>
+    </message>
+    <message>
+        <source>The QSO time is outside the rover position history</source>
+        <translation>该 QSO 时间已超出漫游位置历史</translation>
+    </message>
+    <message>
+        <source>Several rover positions were recorded in this minute; resolve the QSO locator manually</source>
+        <translation>这分钟记录了几处路过阵地; QSO 手动定位器</translation>
+    </message>
+    <message>
+        <source>Cannot read rover position history</source>
+        <translation>无法读取 Rover 位置历史</translation>
+    </message>
+    <message>
+        <source>System clock moved backwards; cannot record rover position</source>
+        <translation>系统时钟向后移动; 无法记录 Rover 位置</translation>
+    </message>
 </context>
 <context>
     <name>decolog::core::SolarFetcher</name>
     <message>
         <source>The solar data cannot be read</source>
         <translation>太阳数据读不出来</translation>
+    </message>
+</context>
+<context>
+    <name>decolog::core::SotaCatalogue</name>
+    <message>
+        <source>The download exceeds the size limit.</source>
+        <translation>下载超过大小限制 。</translation>
+    </message>
+    <message>
+        <source>The download is too large or cannot be saved.</source>
+        <translation>下载量太大或无法保存 。</translation>
+    </message>
+    <message>
+        <source>Catalogue update cancelled.</source>
+        <translation>目录更新已取消 。</translation>
+    </message>
+    <message>
+        <source>The catalogue redirect is not permitted.</source>
+        <translation>不允许重新调整目录。</translation>
+    </message>
+    <message>
+        <source>Cannot reset the download file.</source>
+        <translation>无法重置下载文件 。</translation>
+    </message>
+    <message>
+        <source>The catalogue download failed or was incomplete.</source>
+        <translation>目录下载失败或不完整 。</translation>
     </message>
 </context>
 <context>
@@ -14396,6 +25020,49 @@ QSL 状态：%6 · UTC 不完整：%7。
     </message>
 </context>
 <context>
+    <name>decolog::core::TesseractOcr</name>
+    <message>
+        <source>OCR timed out</source>
+        <translation>OCR 超时</translation>
+    </message>
+    <message>
+        <source>Cannot start the OCR engine</source>
+        <translation>无法启动 OCR 引擎</translation>
+    </message>
+    <message>
+        <source>OCR cancelled</source>
+        <translation>OCR 已取消</translation>
+    </message>
+    <message>
+        <source>OCR output is too large</source>
+        <translation>OCR 输出太大</translation>
+    </message>
+    <message>
+        <source>OCR engine failed</source>
+        <translation>OCR 引擎失败</translation>
+    </message>
+    <message>
+        <source>Choose a readable local image up to 32 MB</source>
+        <translation>选择一个可读的本地图像, 最多为 32 MB</translation>
+    </message>
+    <message>
+        <source>Unsupported image or image dimensions too large</source>
+        <translation>不支持的图像或图像尺寸太大</translation>
+    </message>
+    <message>
+        <source>Tesseract OCR was not found</source>
+        <translation>未找到 OCR 交易器 。</translation>
+    </message>
+    <message>
+        <source>Cannot create a temporary image copy</source>
+        <translation>无法创建临时图像副本</translation>
+    </message>
+    <message>
+        <source>Cannot read the image</source>
+        <translation>无法读取图像</translation>
+    </message>
+</context>
+<context>
     <name>decolog::core::TqslUploader</name>
     <message>
         <source>TQSL not found: install Trusted QSL, or set its path in Setup → QSL services</source>
@@ -14404,6 +25071,10 @@ QSL 状态：%6 · UTC 不完整：%7。
     <message>
         <source>TQSL has no certificate: import your LoTW certificate in TQSL first</source>
         <translation>TQSL 没有证书：请先把你的 LoTW 证书导入 TQSL</translation>
+    </message>
+    <message>
+        <source>TQSL stopped after launch; check LoTW before retrying</source>
+        <translation>TQSL 发射后停止; 检查 LoTW 重试前</translation>
     </message>
     <message>
         <source>TQSL stopped unexpectedly</source>
@@ -14454,6 +25125,30 @@ QSL 状态：%6 · UTC 不完整：%7。
     <message>
         <source>Club Log: invalid real-time batch</source>
         <translation>Club Log：实时批次无效</translation>
+    </message>
+    <message>
+        <source>QRZ: API key is required</source>
+        <translation>QRZ: 需要 API 密钥</translation>
+    </message>
+    <message>
+        <source>eQSL: username and password are required</source>
+        <translation>eQSL: 需要用户名和密码</translation>
+    </message>
+    <message>
+        <source>HRDLog: callsign and upload code are required</source>
+        <translation>HRDLog: 需要调用签名和上传代码</translation>
+    </message>
+    <message>
+        <source>Wavelog: API key and station are required</source>
+        <translation>Wavelog:需要API密钥和站点</translation>
+    </message>
+    <message>
+        <source>API key is required</source>
+        <translation>需要 API 密钥</translation>
+    </message>
+    <message>
+        <source>Club Log: invalid or conflicting ADIF; review the QSO before sending.</source>
+        <translation>Club 日志: 无效或冲突 ADIF; 审查 QSO 发送前。</translation>
     </message>
     <message>
         <source>Club Log: real-time batch HTTP %1; verify contacts before retrying</source>
@@ -14568,6 +25263,34 @@ QSL 状态：%6 · UTC 不完整：%7。
         <translation>Club Log REST：需要且仅需一个 QSO 和电台呼号</translation>
     </message>
     <message>
+        <source>CRX: API key is required</source>
+        <translation>CRX: 需要 API 密钥</translation>
+    </message>
+    <message>
+        <source>CRX: QSO date or UTC time is missing or invalid</source>
+        <translation>CRX:  ⁇ . QSO 日期或时间 UTC 时间缺失或无效</translation>
+    </message>
+    <message>
+        <source>HRDLog: response uncertain; check the remote log before retrying (%1)</source>
+        <translation>HRDLog: 响应不确定; 在重试前检查远程日志( R)%1) (中文(简体) ).</translation>
+    </message>
+    <message>
+        <source>CRX: response lost; check the remote log before retrying (%1)</source>
+        <translation>CRX: 响应丢失; 在重试前检查远程日志( C) :%1) (中文(简体) ).</translation>
+    </message>
+    <message>
+        <source>CRX: response has a missing, invalid or unexpected QSO ID; check the remote log before retrying</source>
+        <translation>CRX: 响应有缺失、 无效或意外的 QSO ID; 重试前检查远程日志</translation>
+    </message>
+    <message>
+        <source>CRX: response uncertain; check the remote log before retrying (%1)</source>
+        <translation>CRX: 响应不确定; 在重试前检查远程日志( CRX) :%1) (中文(简体) ).</translation>
+    </message>
+    <message>
+        <source>Club Log REST: ambiguous response; check the remote log before retrying</source>
+        <translation>Club Log REST: 模糊的响应; 在重试前检查远程日志</translation>
+    </message>
+    <message>
         <source>Club Log REST: HTTP %1 (%2)</source>
         <translation>Club Log REST：HTTP %1 (%2)</translation>
     </message>
@@ -14575,1059 +25298,13 @@ QSL 状态：%6 · UTC 不完整：%7。
         <source>Club Log REST: HTTP %1: %2</source>
         <translation>Club Log REST：HTTP %1: %2</translation>
     </message>
-</context>
-
-<context>
-    <name>RadioNetDialog</name>
     <message>
-        <source>Radio net manager</source>
-        <translation type="unfinished"></translation>
+        <source>Wavelog: response uncertain; check the remote log before retrying (%1)</source>
+        <translation>Wavelog: 响应不确定; 在重试前检查远程日志( V)%1) (中文(简体) ).</translation>
     </message>
     <message>
-        <source>Roster entries do not create QSO</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Radio net session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>New session name</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>New radio net session name</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Start session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Close session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reopen</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Started: %1 UTC</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Start or select a session.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Callsign</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Participant callsign</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Name</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Participant name</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Notes</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Participant notes</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Check in</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Next turn</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Participants</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Participant status for %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Present</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Waiting</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Absent</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Departed</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Move %1 up</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Move %1 down</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Participants: %1 · Present: %2 · Waiting: %3 · Absent: %4 · Departed: %5 · Check-ins: %6</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Session history</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Newer</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Older</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reminder set for %1 UTC</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reminder cleared</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reminder (seconds)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reminder duration in seconds</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Set reminder</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Clear reminder</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reminder in %1 s</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reminder due</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Recent session history (latest 200)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Session started</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Session closed</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Session reopened</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Checked in · %1 · %2</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Checked in</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Turn</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Order changed</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Status: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Export radio net session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>JSON files (*.json)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Session exported.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Export failed: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Export JSON…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cancel export</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Finish or close the existing radio-net QSO draft first.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>New QSO…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Prepare QSO for %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reported session QSO</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Show history</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Show reported QSO</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reported metadata may come from an imported log and does not prove local participation.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reported participant: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-
-<context>
-    <name>decolog::core::RadioNet</name>
-    <message>
-        <source>Log is not open</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Radio net session not found</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Enter a session name (up to 160 characters)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Enter a reminder duration from 1 to 86400 seconds</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot save session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Open an active radio net first</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Use 2–32 letters, digits or slashes for the callsign</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Name or notes are too long</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot save check-in</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Invalid participant status</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Participant not found</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot save status</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>No available participants</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot save turn</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Invalid movement</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Participant is already at the edge</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot reorder participant</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot close session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Select a closed session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot reopen session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Select a session and a local export file</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>A file-backed log is required for export</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Choose a file outside the open log database</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Export cancelled</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>PredictDialog</name>
-    <message>
-        <source>PREDICT satellite tracker</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Read-only: the tracker controls neither radio nor rotor</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>PREDICT UDP server</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>IP address</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Tracker IP address</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Tracker port</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Exact satellite name</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Read snapshot</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Snapshot received</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Tracker error: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Enter a numeric IP, port and satellite name (up to 25 characters).</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reading…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Satellite: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Azimuth: %1° · Elevation: %2°</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Next AOS/LOS (Unix UTC): %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Doppler at 100 MHz: %1 Hz</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Received (UTC): %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>TLE epoch (UTC): %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>TLE age unavailable</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>TLE epoch is in the future; check clocks.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>TLE is %1 days old; update orbital data before use.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>TLE age: %1 days (check suitability for this satellite).</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>A received snapshot does not guarantee current tracking. PREDICT must be running and its orbital data must be maintained.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Port</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Load satellites</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Available tracked satellites</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Satellite list received</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Enter a numeric IP and a valid port.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Refresh automatically (2.5 s after each reading)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Predict next pass</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Following pass</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cancel prediction</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Predicting pass…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Pass received</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Enter a valid server and satellite name for pass prediction.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Pass UTC: %1 – %2 · maximum sampled elevation %3°</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Prediction TLE epoch: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Orbital data may be stale; verify before use.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Read the selected satellite first.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Finish or close the existing satellite QSO draft first.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Review the draft before saving; no radio command was sent.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Nominal uplink TX MHz</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Nominal downlink RX MHz</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Preview Doppler</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Corrected TX %1 MHz · RX %2 MHz</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Prepare QSO…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Tracker reading expired; read it again.</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>decolog::core::PredictTracker</name>
-    <message>
-        <source>A current PREDICT reading is required</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Enter valid positive TX and RX frequencies in MHz</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The tracker reading has expired; read it again</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Orbital data is old or dated in the future</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Doppler correction produced an invalid frequency</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>RoverDialog</name>
-    <message>
-        <source>Rover location history</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Manual QSO locations; no radio control</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>A session records locator changes. New manual QSO use the position for their UTC minute. Other incoming QSO are not changed.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>If positions change in the same minute, or an activation is active, enter My grid explicitly in the full QSO dialog.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>New rover session name</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Station locator</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Rover station locator</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Start rover</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Record position</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Close rover</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Active: %1 · current locator: %2</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>No active rover session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Rover session history</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>decolog::core::RoverSession</name>
-    <message>
-        <source>Log is not open</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Enter a session name and a valid locator</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The selected station profile is not available</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot save rover session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Enter a valid locator</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Start a rover session first</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot save rover position</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>No active rover session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Rover session not found</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The QSO time is outside the rover position history</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Several rover positions were recorded in this minute; resolve the QSO locator manually</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot read rover position history</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>System clock moved backwards; cannot record rover position</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>QslOcrDialog</name>
-    <message>
-        <source>Read QSL image locally</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Review every result</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Select a local QSL image</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Images (*.png *.jpg *.jpeg *.tif *.tiff *.bmp *.webp)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Local OCR is a suggestion only. Verify calls, dates, times and every other field against the image. It does not change the QSO or confirmation status.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Choose image…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>No image selected</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Read image</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Engine: %1 · English model</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Tesseract OCR is not installed or not on the search path.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reading locally…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Recognized text</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Low-confidence words (below 75/100; not a probability)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Use Import scan or image in the QSO detail to attach the original separately.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Unverified suggestions — select a callsign to search the current log.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Suggested callsigns</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Find exact callsign</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cancel search</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Date</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Time</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Band</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Mode</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Showing the first 100 matches; refine the search separately.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>No exact callsign matches in the current log.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Some suggestions are omitted; review the complete OCR text.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cancel</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Temporary image copy · SHA-256 %1…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Selected for attachment: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Approval stores the OCR image copy and recognized text with the selected QSO; it does not mark them confirmed.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Approve and attach copy</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cancel save</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Saved: %1 QSO, %2 new links</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Use Import scan or image in the QSO detail to attach a different file separately.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Select QSO %1 for attachment</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>decolog::core::TesseractOcr</name>
-    <message>
-        <source>OCR timed out</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot start the OCR engine</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>OCR cancelled</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>OCR output is too large</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>OCR engine failed</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Choose a readable local image up to 32 MB</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Unsupported image or image dimensions too large</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Tesseract OCR was not found</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot create a temporary image copy</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot read the image</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>decolog::core::QslOcrSearch</name>
-    <message>
-        <source>Choose a callsign and an open file-backed log</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot open the log for searching</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot search the log</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Search cancelled</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The open log changed</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>decolog::core::QslOcrAcquisition</name>
-    <message>
-        <source>Choose a completed OCR image and one to 100 QSO</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Invalid OCR acquisition</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The selected log is unavailable</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Invalid or duplicate QSO selection</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The OCR image copy is unavailable</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Acquisition cancelled</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The OCR image copy changed; read the image again</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>A selected QSO changed or is no longer available; search again</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot save the OCR acquisition</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Choose a QSO in an open file-backed log</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot open the log for reviewing acquisitions</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot review OCR acquisitions</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Review cancelled</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The open log changed</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Choose a saved OCR acquisition</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Undo cancelled</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Acquisition is unavailable or already undone</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>A QSO or attachment link changed; undo requires manual review</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Acquisition has no recorded QSO</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot undo the OCR acquisition</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>QslOcrHistoryDialog</name>
-    <message>
-        <source>OCR acquisition history</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Review every affected QSO</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Undo links created by this acquisition for up to %1 QSO? Existing or later-used links are protected. The image and audit record remain.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cancel</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Undo acquisition links</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>An acquisition can involve several QSO. Review every target before undoing it.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Refresh</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Newer</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Older</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Working…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Undone</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>No OCR acquisitions for this QSO.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Image SHA-256: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Affected QSO (new links are marked +):</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>changed or unavailable</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Recognized text (first 4096 characters)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Undo is unavailable because a link is legacy, changed or missing. Review manually.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Undo acquisition…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Undone at %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>Activation</name>
-    <message>
-        <source>Unsupported or invalid additional program: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Too many references for %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Invalid or duplicate %1 reference: %2</source>
-        <translation type="unfinished"></translation>
+        <source>unexpected QSO count</source>
+        <translation>出乎意料的 QSO 计数</translation>
     </message>
 </context>
 </TS>

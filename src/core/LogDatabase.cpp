@@ -2226,7 +2226,7 @@ InsertResult LogDatabase::resolveAmbiguousExtra(qint64 id,const QString& expecte
     static const QRegularExpression pairPattern(QStringLiteral(R"re(\s*"(?:[^"\\]|\\.)*"\s*:\s*"(?:[^"\\]|\\.)*"\s*(?:,|(?=\})))re"));
     qsizetype pos=expectedRaw.indexOf(QLatin1Char('{'))+1; int pairCount=0;
     while (pos>0) {
-        const auto match=pairPattern.match(expectedRaw,pos,QRegularExpression::NormalMatch,QRegularExpression::AnchoredMatchOption);
+        const auto match=pairPattern.match(expectedRaw,pos,QRegularExpression::NormalMatch,QRegularExpression::AnchorAtOffsetMatchOption);
         if (!match.hasMatch()) break;
         ++pairCount; pos=match.capturedEnd();
     }

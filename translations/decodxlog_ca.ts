@@ -97,6 +97,21 @@
     </message>
 </context>
 <context>
+    <name>Activation</name>
+    <message>
+        <source>Unsupported or invalid additional program: %1</source>
+        <translation>Programa addicional no compatible o no vàlid: %1</translation>
+    </message>
+    <message>
+        <source>Too many references for %1</source>
+        <translation>Massa referències per a %1</translation>
+    </message>
+    <message>
+        <source>Invalid or duplicate %1 reference: %2</source>
+        <translation>Referència %1 no vàlida o duplicada: %2</translation>
+    </message>
+</context>
+<context>
     <name>ActivationController</name>
     <message>
         <source>Activation references cannot contain empty items</source>
@@ -105,6 +120,10 @@
     <message>
         <source>Activation references cannot contain duplicates: %1</source>
         <translation>Les referències d&apos;activació no poden contenir duplicats: %1</translation>
+    </message>
+    <message>
+        <source>The additional %1 reference conflicts with the primary reference.</source>
+        <translation>La referència addicional %1 entra en conflicte amb la referència principal.</translation>
     </message>
     <message>
         <source>Zones</source>
@@ -133,6 +152,30 @@
     <message>
         <source>W/VE QTH</source>
         <translation>QTH W/VE</translation>
+    </message>
+    <message>
+        <source>Cannot complete the log preview.</source>
+        <translation>No es pot completar la previsualització del registre.</translation>
+    </message>
+    <message>
+        <source>Cannot fingerprint the session QSO.</source>
+        <translation>No es pot fer empremta digital de la sessió QSO.</translation>
+    </message>
+    <message>
+        <source>Cannot open a consistent preview of the log.</source>
+        <translation>No es pot obrir una vista prèvia coherent del registre.</translation>
+    </message>
+    <message>
+        <source>Cannot read the session QSO.</source>
+        <translation>No es pot llegir el QSO de la sessió.</translation>
+    </message>
+    <message>
+        <source>Preview cancelled.</source>
+        <translation>S&apos;ha cancel·lat la vista prèvia.</translation>
+    </message>
+    <message>
+        <source>The session journal is unavailable or inconsistent.</source>
+        <translation>El diari de sessió no està disponible o no és coherent.</translation>
     </message>
 </context>
 <context>
@@ -210,6 +253,14 @@
         <translation>Concursos i activacions</translation>
     </message>
     <message>
+        <source>The log or QSO changed; recalculate the preview before opening it.</source>
+        <translation>El registre o QSO ha canviat; torneu a calcular la vista prèvia abans d&apos;obrir-la.</translation>
+    </message>
+    <message>
+        <source>Partition file saved. Review it before submission.</source>
+        <translation>Fitxer de partició desat. Reviseu-lo abans d&apos;enviar-lo.</translation>
+    </message>
+    <message>
         <source>Call history file (N1MM format)</source>
         <translation>Fitxer call history (format N1MM)</translation>
     </message>
@@ -220,6 +271,50 @@
     <message>
         <source>All files (*)</source>
         <translation>Tots els fitxers (*)</translation>
+    </message>
+    <message>
+        <source>Save programme partition</source>
+        <translation>Desa la partició del programa</translation>
+    </message>
+    <message>
+        <source>Cannot start the export. Recalculate the preview and choose a different file.</source>
+        <translation>No es pot iniciar l&apos;exportació. Torneu a calcular la vista prèvia i trieu un fitxer diferent.</translation>
+    </message>
+    <message>
+        <source>Import SOTA summit list CSV</source>
+        <translation>Importa la llista de cimeres SOTA CSV</translation>
+    </message>
+    <message>
+        <source>CSV files (*.csv)</source>
+        <translation>Fitxers CSV (*.csv)</translation>
+    </message>
+    <message>
+        <source>Cannot start the catalogue import.</source>
+        <translation>No es pot iniciar la importació del catàleg.</translation>
+    </message>
+    <message>
+        <source>SOTA catalogue downloaded over HTTPS and installed. The list is not signed.</source>
+        <translation>Catàleg SOTA descarregat mitjançant HTTPS i instal·lat. La llista no està signada.</translation>
+    </message>
+    <message>
+        <source>SOTA catalogue imported. File origin was not independently verified.</source>
+        <translation>SOTA catàleg importat. L&apos;origen del fitxer no s&apos;ha verificat de manera independent.</translation>
+    </message>
+    <message>
+        <source>Import POTA park list CSV</source>
+        <translation>Importa la llista de parcs POTA CSV</translation>
+    </message>
+    <message>
+        <source>POTA snapshot imported. File origin was not independently verified.</source>
+        <translation>S&apos;ha importat la instantània de POTA. L&apos;origen del fitxer no s&apos;ha verificat de manera independent.</translation>
+    </message>
+    <message>
+        <source>Could not count QSO awaiting activation-period review.</source>
+        <translation>No s&apos;ha pogut comptar el QSO pendent de revisió del període d&apos;activació.</translation>
+    </message>
+    <message>
+        <source>%1 QSO awaiting activation-period review are excluded from session totals and exports. Identify them in the programme preview, then open each QSO for review.</source>
+        <translation>%1 Els QSO pendents de revisió del període d&apos;activació s&apos;exclouen dels totals de la sessió i de les exportacions. Identifiqueu-los a la vista prèvia del programa i, a continuació, obriu cada QSO per revisar-lo.</translation>
     </message>
     <message>
         <source>pick it from the list</source>
@@ -264,6 +359,10 @@
     <message>
         <source>Shared on the network</source>
         <translation>Compartit a la xarxa</translation>
+    </message>
+    <message>
+        <source>Shared serials are assigned on save. Without a received grant, a local number may be used; a network split or lost reply can cause duplicates. Uniqueness is not guaranteed.</source>
+        <translation>Les sèries compartides s&apos;assignen en desar. Sense una subvenció rebuda, es pot utilitzar un número local; una divisió de xarxa o una resposta perduda pot provocar duplicats. La singularitat no està garantida.</translation>
     </message>
     <message>
         <source>Bands of this edition</source>
@@ -314,6 +413,334 @@
         <translation>Els QSO reben els camps d&apos;activació (MY_SIG, MY_SIG_INFO, MY_SOTA_REF…), el locator del lloc i l&apos;etiqueta. Un indicatiu ja treballat en aquesta sessió a la mateixa banda i mode compta com a duplicat, sigui quan sigui.</translation>
     </message>
     <message>
+        <source>Offline SOTA catalogue · list date %1 · %2 summits · installed %3 · file %4 · SHA-256 %5. %6</source>
+        <translation>Catàleg SOTA fora de línia · data de llista %1 · cims %2 · instal·lat %3 · fitxer %4 · SHA-256 %5. %6</translation>
+    </message>
+    <message>
+        <source>HTTPS source: %1; list is not signed.</source>
+        <translation>Font HTTPS: %1; llista no està signada.</translation>
+    </message>
+    <message>
+        <source>File origin is unverified.</source>
+        <translation>L&apos;origen del fitxer no està verificat.</translation>
+    </message>
+    <message>
+        <source>No offline SOTA catalogue installed. Download the official list, then import the CSV.</source>
+        <translation>No s&apos;ha instal·lat cap catàleg SOTA fora de línia. Baixeu la llista oficial i, a continuació, importeu el CSV.</translation>
+    </message>
+    <message>
+        <source>Update SOTA list online</source>
+        <translation>Actualitza la llista SOTA en línia</translation>
+    </message>
+    <message>
+        <source>Cannot start SOTA update.</source>
+        <translation>No es pot iniciar l&apos;actualització SOTA.</translation>
+    </message>
+    <message>
+        <source>Cancel SOTA import</source>
+        <translation>Cancel·la la importació SOTA</translation>
+    </message>
+    <message>
+        <source>Import SOTA CSV…</source>
+        <translation>Importa SOTA CSV...</translation>
+    </message>
+    <message>
+        <source>Summit reference, e.g. I/LM-001</source>
+        <translation>Referència de la cimera, p. I/LM-001</translation>
+    </message>
+    <message>
+        <source>Check offline</source>
+        <translation>Comprova fora de línia</translation>
+    </message>
+    <message>
+        <source>SOTA lookup: %1 · %2 · %3–%4. Catalogue presence and dates do not prove activation eligibility.</source>
+        <translation>Cerca SOTA: %1 · %2 · %3–%4. La presència i les dates del catàleg no demostren l&apos;elegibilitat per a l&apos;activació.</translation>
+    </message>
+    <message>
+        <source>in list for this date</source>
+        <translation>a la llista d&apos;aquesta data</translation>
+    </message>
+    <message>
+        <source>outside listed dates</source>
+        <translation>fora de les dates indicades</translation>
+    </message>
+    <message>
+        <source>not found in imported list</source>
+        <translation>no es troba a la llista importada</translation>
+    </message>
+    <message>
+        <source>catalogue unavailable</source>
+        <translation>catàleg no disponible</translation>
+    </message>
+    <message>
+        <source>invalid date</source>
+        <translation>data no vàlida</translation>
+    </message>
+    <message>
+        <source>Offline POTA snapshot · %1 parks · imported %2 · file %3 · SHA-256 %4. Local file origin is unverified.</source>
+        <translation>Instantània POTA fora de línia · Parcs %1 · %2 importat · fitxer %3 · SHA-256 %4. L&apos;origen del fitxer local no està verificat.</translation>
+    </message>
+    <message>
+        <source>No offline POTA snapshot installed. Download the park list, then import the CSV.</source>
+        <translation>No s&apos;ha instal·lat cap instantània POTA fora de línia. Baixeu la llista de parcs i, a continuació, importeu el CSV.</translation>
+    </message>
+    <message>
+        <source>Open POTA list source</source>
+        <translation>Obriu la font de la llista POTA</translation>
+    </message>
+    <message>
+        <source>Cancel POTA import</source>
+        <translation>Cancel·la la importació POTA</translation>
+    </message>
+    <message>
+        <source>Import POTA CSV…</source>
+        <translation>Importa POTA CSV...</translation>
+    </message>
+    <message>
+        <source>Park reference, e.g. US-0015@US-MD</source>
+        <translation>Referència del parc, p. EUA-0015@US-MD</translation>
+    </message>
+    <message>
+        <source>Check snapshot</source>
+        <translation>Comproveu la instantània</translation>
+    </message>
+    <message>
+        <source>POTA snapshot: %1 · %2 · listed locations %3 · requested location %4. This snapshot does not establish historical status or eligibility.</source>
+        <translation>Instantània POTA: %1 · %2 · ubicacions enumerades %3 · ubicació sol·licitada %4. Aquesta instantània no estableix l&apos;estat històric ni l&apos;elegibilitat.</translation>
+    </message>
+    <message>
+        <source>active in snapshot</source>
+        <translation>actiu a la instantània</translation>
+    </message>
+    <message>
+        <source>inactive in snapshot</source>
+        <translation>inactiu a la instantània</translation>
+    </message>
+    <message>
+        <source>invalid reference</source>
+        <translation>referència no vàlida</translation>
+    </message>
+    <message>
+        <source>listed in snapshot</source>
+        <translation>llistat a la instantània</translation>
+    </message>
+    <message>
+        <source>not listed in snapshot</source>
+        <translation>no apareix a la instantània</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>desconegut</translation>
+    </message>
+    <message>
+        <source>Closed tracked sessions: select one to review its reported QSO. Older untracked sessions are not inferred.</source>
+        <translation>Sessions de seguiment tancades: seleccioneu-ne una per revisar el QSO informat. No es dedueixen sessions antigues sense seguiment.</translation>
+    </message>
+    <message>
+        <source>%1 · %2 – %3 UTC</source>
+        <translation>%1 · %2 – %3 UTC</translation>
+    </message>
+    <message>
+        <source>Session</source>
+        <translation>Sessió</translation>
+    </message>
+    <message>
+        <source>Preview</source>
+        <translation>Previsualització</translation>
+    </message>
+    <message>
+        <source>Newer sessions</source>
+        <translation>Sessions més noves</translation>
+    </message>
+    <message>
+        <source>Older sessions</source>
+        <translation>Sessions més antigues</translation>
+    </message>
+    <message>
+        <source>Cancel programme preview</source>
+        <translation>Cancel·la la vista prèvia del programa</translation>
+    </message>
+    <message>
+        <source>Preview reported programme groups</source>
+        <translation>Previsualitza els grups de programes informats</translation>
+    </message>
+    <message>
+        <source>Cancel partition export</source>
+        <translation>Cancel·la l&apos;exportació de la partició</translation>
+    </message>
+    <message>
+        <source>%1 QSO report this session. Groups are not eligibility checks or submission files; imported or edited identifiers can be inaccurate. Network QSO may be missing. Missing station call, operator or grid is shown as —. Recalculate after changes.</source>
+        <translation>%1 QSO informa d&apos;aquesta sessió. Els grups no són comprovacions d&apos;elegibilitat ni fitxers d&apos;enviament; els identificadors importats o editats poden ser inexactes. Pot ser que falti QSO de xarxa. La trucada de l&apos;estació, l&apos;operador o la graella que falta es mostra com a —. Torna a calcular després dels canvis.</translation>
+    </message>
+    <message>
+        <source>Excluded from grouping: %1 missing/invalid UTC date; %2 without operator programme references; %3 awaiting activation-period review. %4 groups.</source>
+        <translation>Exclòs de l&apos;agrupació: falta %1/data UTC no vàlida; %2 sense referències de programa d&apos;operador; %3 pendent de revisió del període d&apos;activació. Grups %4.</translation>
+    </message>
+    <message>
+        <source>Excluded QSO #%1 · %2 · %3: %4</source>
+        <translation>QSO exclòs #%1 · %2 · %3: %4</translation>
+    </message>
+    <message>
+        <source>missing or invalid UTC date</source>
+        <translation>falta la data UTC o no és vàlida</translation>
+    </message>
+    <message>
+        <source>activation period needs review</source>
+        <translation>cal revisar el període d&apos;activació</translation>
+    </message>
+    <message>
+        <source>no operator programme reference</source>
+        <translation>cap referència del programa de l&apos;operador</translation>
+    </message>
+    <message>
+        <source>Open QSO…</source>
+        <translation>Obre QSO...</translation>
+    </message>
+    <message>
+        <source>Previous exclusions</source>
+        <translation>Exclusions prèvies</translation>
+    </message>
+    <message>
+        <source>Page %1</source>
+        <translation>Pàgina %1</translation>
+    </message>
+    <message>
+        <source>Next exclusions</source>
+        <translation>Pròximes exclusions</translation>
+    </message>
+    <message>
+        <source>Possible POTA duplicates: %1 QSO. Account and location are not verified and other duplicates may be missed.</source>
+        <translation>Possibles duplicats de POTA: %1 QSO. El compte i la ubicació no estan verificats i és possible que es perdin altres duplicats.</translation>
+    </message>
+    <message>
+        <source>Possible duplicate QSO #%1 · %2 · %3 · %4</source>
+        <translation>Possible QSO duplicat #%1 · %2 · %3 · %4</translation>
+    </message>
+    <message>
+        <source>Previous duplicates</source>
+        <translation>Duplicats anteriors</translation>
+    </message>
+    <message>
+        <source>Next duplicates</source>
+        <translation>Següents duplicats</translation>
+    </message>
+    <message>
+        <source>POTA correspondent references to review: %1 QSO. Open a QSO to inspect its fields.</source>
+        <translation>Referències de corresponsal POTA per revisar: %1 QSO. Obriu un QSO per inspeccionar els seus camps.</translation>
+    </message>
+    <message>
+        <source>POTA review QSO #%1 · %2 · %3: %4</source>
+        <translation>QSO de revisió de POTA #%1 · %2 · %3: %4</translation>
+    </message>
+    <message>
+        <source>multiple correspondent parks</source>
+        <translation>múltiples parcs de corresponsals</translation>
+    </message>
+    <message>
+        <source>unrecognized correspondent reference</source>
+        <translation>referència de corresponsal no reconeguda</translation>
+    </message>
+    <message>
+        <source>SIG fields differ or are incomplete</source>
+        <translation>Els camps SIG són diferents o estan incomplets</translation>
+    </message>
+    <message>
+        <source>Previous review QSO</source>
+        <translation>Revisió anterior QSO</translation>
+    </message>
+    <message>
+        <source>Next review QSO</source>
+        <translation>Pròxima revisió QSO</translation>
+    </message>
+    <message>
+        <source>POTA group checks use the imported snapshot from %1 (SHA-256 %2). File origin is unverified; status is not historical and does not establish eligibility.</source>
+        <translation>Les comprovacions de grup POTA utilitzen la instantània importada de %1 (SHA-256 %2). L&apos;origen del fitxer no està verificat; L&apos;estatus no és històric i no estableix l&apos;elegibilitat.</translation>
+    </message>
+    <message>
+        <source>POTA snapshot unavailable; references could not be checked against a list.</source>
+        <translation>La instantània POTA no està disponible; les referències no s&apos;han pogut contrastar amb una llista.</translation>
+    </message>
+    <message>
+        <source>SOTA group checks use list %1 (SHA-256 %2). %3 A listed date is not activation eligibility.</source>
+        <translation>Llista d&apos;ús de comprovacions del grup SOTA %1 (SHA-256 %2). %3 Una data indicada no és elegibilitat per a l&apos;activació.</translation>
+    </message>
+    <message>
+        <source>Downloaded over HTTPS; the list is not signed.</source>
+        <translation>Descarregat mitjançant HTTPS; la llista no està signada.</translation>
+    </message>
+    <message>
+        <source>SOTA catalogue unavailable; references could not be checked against a list.</source>
+        <translation>El catàleg SOTA no està disponible; les referències no s&apos;han pogut contrastar amb una llista.</translation>
+    </message>
+    <message>
+        <source>Review missing station and operator calls. POTA requires at least one; WWFF identifies the station and the individual operator separately. Counts do not validate callsigns or eligibility.</source>
+        <translation>Reviseu les trucades que falten a l&apos;estació i a l&apos;operador. POTA requereix almenys un; WWFF identifica l&apos;estació i l&apos;operador individual per separat. Els recomptes no validen els indicatius ni l&apos;elegibilitat.</translation>
+    </message>
+    <message>
+        <source>%1 · %2 · %3 UTC · station %4 · operator %5 · grid %6: %7 QSO</source>
+        <translation>%1 · %2 · %3 UTC · estació %4 · operador %5 · quadrícula %6: %7 QSO</translation>
+    </message>
+    <message>
+        <source> · missing station call: %1; missing operator: %2; missing both: %3</source>
+        <translation> · trucada a l&apos;estació desapareguda: %1; falta l&apos;operador: %2; falten tots dos: %3</translation>
+    </message>
+    <message>
+        <source> · reference does not match local syntax; verify it</source>
+        <translation> · la referència no coincideix amb la sintaxi local; comprovar-ho</translation>
+    </message>
+    <message>
+        <source> · correspondent park needs review: %1 QSO</source>
+        <translation> · El parc corresponsal necessita revisió: %1 QSO</translation>
+    </message>
+    <message>
+        <source> · POTA snapshot: %1%2%3</source>
+        <translation> · Instantània POTA: %1%2%3</translation>
+    </message>
+    <message>
+        <source>not in imported snapshot</source>
+        <translation>no a la instantània importada</translation>
+    </message>
+    <message>
+        <source>unavailable</source>
+        <translation>no disponible</translation>
+    </message>
+    <message>
+        <source>location listed in snapshot</source>
+        <translation>ubicació indicada a la instantània</translation>
+    </message>
+    <message>
+        <source>location not listed in snapshot</source>
+        <translation>ubicació no indicada a la instantània</translation>
+    </message>
+    <message>
+        <source>location unknown</source>
+        <translation>ubicació desconeguda</translation>
+    </message>
+    <message>
+        <source> · SOTA list: %1%2</source>
+        <translation> · Llista SOTA: %1%2</translation>
+    </message>
+    <message>
+        <source>listed for this day</source>
+        <translation>llistat per aquest dia</translation>
+    </message>
+    <message>
+        <source>not in imported list</source>
+        <translation>no a la llista importada</translation>
+    </message>
+    <message>
+        <source>Export…</source>
+        <translation>Exporta…</translation>
+    </message>
+    <message>
+        <source>Previous groups</source>
+        <translation>Grups anteriors</translation>
+    </message>
+    <message>
+        <source>Next groups</source>
+        <translation>Grups següents</translation>
+    </message>
+    <message>
         <source>Export ADIF (%1)</source>
         <translation>Exporta ADIF (%1)</translation>
     </message>
@@ -358,19 +785,19 @@
     </message>
     <message>
         <source>Additional operator references (format checked; catalogue and eligibility not verified). Changes apply to future QSO only.</source>
-        <translation type="unfinished"></translation>
+        <translation>Referències d&apos;operadors addicionals (format comprovat; catàleg i elegibilitat no verificats). Els canvis només s&apos;apliquen als QSO futurs.</translation>
     </message>
     <message>
         <source>If an additional program is also the primary kind, its references must match the primary reference.</source>
-        <translation type="unfinished"></translation>
+        <translation>Si un programa addicional també és el tipus principal, les seves referències han de coincidir amb la referència principal.</translation>
     </message>
     <message>
         <source>Local QSO total; programme eligibility not verified</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO total local; l&apos;elegibilitat del programa no s&apos;ha verificat</translation>
     </message>
     <message>
         <source>The existing ADIF export is not split by programme, reference or UTC day. Review and prepare separate submission files as required.</source>
-        <translation type="unfinished"></translation>
+        <translation>L&apos;exportació ADIF existent no es divideix per programa, referència o dia UTC. Reviseu i prepareu fitxers d&apos;enviament separats segons sigui necessari.</translation>
     </message>
 </context>
 <context>
@@ -382,6 +809,14 @@
     <message>
         <source>Grid statistics</source>
         <translation>Estadístiques de locators</translation>
+    </message>
+    <message>
+        <source>QSO %1: invalid ADIF extra fields</source>
+        <translation>QSO %1: camps addicionals ADIF no vàlids</translation>
+    </message>
+    <message>
+        <source>QSO %1: ambiguous or invalid CREDIT_GRANTED field</source>
+        <translation>QSO %1: camp CREDIT_GRANTED ambigu o no vàlid</translation>
     </message>
     <message>
         <source>Diploma: 30 castles in 5 different regions (20 for stations outside Italy), at least one in the province of Cuneo. So far: %1 in %2 regions, Cuneo %3.</source>
@@ -414,6 +849,10 @@
     <message>
         <source>Official WAC counts six continents; Antarctica is shown but not counted.</source>
         <translation>El WAC oficial compta sis continents; l&apos;Antàrtida es mostra però no es compta.</translation>
+    </message>
+    <message>
+        <source>Satellite DXCC preview: satellite contacts since 1 March 1965; LoTW or paper confirmations. Confirmation must identify a satellite QSO. Verify eligibility and credit with ARRL/LoTW; this is not official credit.</source>
+        <translation>Vista prèvia de DXCC per satèl·lit: contactes per satèl·lit des de l&apos;1 de març de 1965; LoTW o confirmacions en paper. La confirmació ha d&apos;identificar un QSO de satèl·lit. Verifiqueu l&apos;elegibilitat i el crèdit amb ARRL/LoTW; això no és crèdit oficial.</translation>
     </message>
     <message>
         <source>QSOs on 60 m are counted here, but the ARRL does not accept them: for the official count switch off &quot;60 m&quot;.</source>
@@ -534,8 +973,855 @@
         <translation>Digital</translation>
     </message>
     <message>
+        <source>Loading QSOs…</source>
+        <translation>S&apos;estan carregant els QSO…</translation>
+    </message>
+    <message>
+        <source>Could not load QSOs; the log may have changed. Try again.</source>
+        <translation>No s&apos;han pogut carregar els QSO; el registre pot haver canviat. Torna-ho a provar.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n QSO(s) with the current award filters · click a row to open</source>
+        <translation>
+            <numerusform>%n QSO amb els filtres de premi actual</numerusform>
+            <numerusform>%n QSOs amb els filtres de premi actual</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>No received QSL</source>
+        <translation>No s&apos;ha rebut cap QSL</translation>
+    </message>
+    <message>
+        <source>Recorded ADIF credits: %1</source>
+        <translation>Crèdits ADIF enregistrats: %1</translation>
+    </message>
+    <message>
+        <source>Open a log before saving goals</source>
+        <translation>Obriu un registre abans de desar els objectius</translation>
+    </message>
+    <message>
+        <source>The saved QSL goals changed. Reload them before saving.</source>
+        <translation>Els objectius QSL guardats han canviat. Torneu-los a carregar abans de desar-los.</translation>
+    </message>
+    <message>
+        <source>recorded sent %1 · %2 days ago (UTC)</source>
+        <translation>enviat enregistrat %1 · %2 fa dies (UTC)</translation>
+    </message>
+    <message>
+        <source>recorded sent date %1 is in the future; verify</source>
+        <translation>la data d&apos;enviament registrada %1 és en el futur; verificar</translation>
+    </message>
+    <message>
+        <source>sent date not recorded</source>
+        <translation>data d&apos;enviament no registrada</translation>
+    </message>
+    <message>
+        <source>invalid sent date: %1</source>
+        <translation>data d&apos;enviament no vàlida: %1</translation>
+    </message>
+    <message>
+        <source>Potential QSL plan</source>
+        <translation>Pla de QSL potencial</translation>
+    </message>
+    <message>
+        <source>Review before requesting; no messages are sent</source>
+        <translation>Revisar abans de sol·licitar; no s&apos;envien missatges</translation>
+    </message>
+    <message>
+        <source>Potential benefits use current award filters and rules. Candidates are shown by QSO ID; priority greedily covers new benefits, with ties favouring sent/unconfirmed accepted services, then QSO ID. Costs and success probabilities are not ranked. Review before action.</source>
+        <translation>Els possibles beneficis utilitzen els filtres i les regles de premis actuals. Els candidats es mostren mitjançant QSO ID; La prioritat cobreix amb avidesa nous beneficis, amb llaços que afavoreixen els serveis acceptats enviats/no confirmats, i després l&apos;identificador de QSO. Els costos i les probabilitats d&apos;èxit no es classifiquen. Revisió abans de l&apos;acció.</translation>
+    </message>
+    <message>
+        <source>Station: %1 · award account (exact local match): %2</source>
+        <translation>Estació: %1 · compte de premi (concordança local exacta): %2</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>desconegut</translation>
+    </message>
+    <message>
+        <source>all stations</source>
+        <translation>totes les estacions</translation>
+    </message>
+    <message>
+        <source>all accounts</source>
+        <translation>tots els comptes</translation>
+    </message>
+    <message>
+        <source>Calculating…</source>
+        <translation>S&apos;està calculant...</translation>
+    </message>
+    <message>
+        <source>Build plan</source>
+        <translation>Construeix el pla</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>Clar</translation>
+    </message>
+    <message>
+        <source>Reload saved goals</source>
+        <translation>Torneu a carregar els objectius desats</translation>
+    </message>
+    <message>
+        <source>Select at least one award.</source>
+        <translation>Seleccioneu almenys un premi.</translation>
+    </message>
+    <message>
+        <source>Calculating from a log snapshot…</source>
+        <translation>S&apos;està calculant a partir d&apos;una instantània de registre...</translation>
+    </message>
+    <message>
+        <source>The log or award settings changed. Updating the plan…</source>
+        <translation>La configuració del registre o del premi ha canviat. S&apos;està actualitzant el pla...</translation>
+    </message>
+    <message>
+        <source>%1 potential benefits · %2 candidate QSO</source>
+        <translation>Beneficis potencials de %1 · QSO candidat %2</translation>
+    </message>
+    <message>
+        <source>Select awards and build a plan.</source>
+        <translation>Seleccioneu els premis i creeu un pla.</translation>
+    </message>
+    <message>
+        <source>Paper routes by recorded QSL via text and channel; group benefits can overlap · %1 candidate(s) missing one or both</source>
+        <translation>Rutes en paper per QSL enregistrada mitjançant text i canal; els beneficis del grup poden superposar-se · %1 candidat(s) que falten un o tots dos</translation>
+    </message>
+    <message>
+        <source>Recorded electronic requests awaiting confirmation; potential benefits may overlap between services.</source>
+        <translation>Sol·licituds electròniques registrades a l&apos;espera de confirmació; els beneficis potencials es poden solapar entre els serveis.</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · %3 potential benefits</source>
+        <translation>%1: %2 QSO · %3 beneficis potencials</translation>
+    </message>
+    <message>
+        <source>Show QSO</source>
+        <translation>Mostra QSO</translation>
+    </message>
+    <message>
+        <source>Show QSO awaiting %1</source>
+        <translation>Mostra QSO esperant %1</translation>
+    </message>
+    <message>
+        <source>Potential benefits without a recorded sent or received confirmation; some may be queued. Station use of these services is unknown: verify independently. Benefits can overlap across services.</source>
+        <translation>Beneficis potencials sense una confirmació enviada o rebuda registrada; alguns poden estar a la cua. L&apos;ús de l&apos;estació d&apos;aquests serveis és desconegut: verifiqueu de manera independent. Els beneficis es poden solapar entre els serveis.</translation>
+    </message>
+    <message>
+        <source> · queued %1 · requested by you %2</source>
+        <translation> · a la cua %1 · sol·licitat per tu %2</translation>
+    </message>
+    <message>
+        <source>Show unverified QSO for %1</source>
+        <translation>Mostra el QSO no verificat per a %1</translation>
+    </message>
+    <message>
+        <source>Queued</source>
+        <translation>En cua</translation>
+    </message>
+    <message>
+        <source>Show queued QSO for %1</source>
+        <translation>Mostra el QSO a la cua per a %1</translation>
+    </message>
+    <message>
+        <source>Requested</source>
+        <translation>Sol·licitat</translation>
+    </message>
+    <message>
+        <source>Show requested QSO for %1</source>
+        <translation>Mostra el QSO sol·licitat per a %1</translation>
+    </message>
+    <message>
+        <source>Showing queued QSO for %1</source>
+        <translation>S&apos;està mostrant el QSO a la cua per a %1</translation>
+    </message>
+    <message>
+        <source>Showing requested QSO for %1</source>
+        <translation>S&apos;està mostrant el QSO sol·licitat per a %1</translation>
+    </message>
+    <message>
+        <source>Showing unverified QSO for %1</source>
+        <translation>S&apos;està mostrant el QSO no verificat per a %1</translation>
+    </message>
+    <message>
+        <source>Showing QSO awaiting %1</source>
+        <translation>S&apos;està mostrant QSO esperant %1</translation>
+    </message>
+    <message>
+        <source>Show all candidates</source>
+        <translation>Mostra tots els candidats</translation>
+    </message>
+    <message>
+        <source>bureau</source>
+        <translation>bureau</translation>
+    </message>
+    <message>
+        <source>direct</source>
+        <translation>directa</translation>
+    </message>
+    <message>
+        <source>QSO: %1 · potential benefits: %2</source>
+        <translation>QSO: %1 · beneficis potencials: %2</translation>
+    </message>
+    <message>
+        <source>Cost error: %1 — edit or clear it</source>
+        <translation>Error de cost: %1: editeu-lo o netegeu-lo</translation>
+    </message>
+    <message>
+        <source>cost unknown</source>
+        <translation>cost desconegut</translation>
+    </message>
+    <message>
+        <source>%1 %2 · %3</source>
+        <translation>%1 %2 · %3</translation>
+    </message>
+    <message>
+        <source>operator estimate</source>
+        <translation>estimació de l&apos;operador</translation>
+    </message>
+    <message>
+        <source>operator-supplied source: %1 (%2)</source>
+        <translation>font subministrada per l&apos;operador: %1 (%2)</translation>
+    </message>
+    <message>
+        <source>Edit cost</source>
+        <translation>Edita el cost</translation>
+    </message>
+    <message>
+        <source>manager unknown</source>
+        <translation>gerent desconegut</translation>
+    </message>
+    <message>
+        <source>Priority %1 · adds %2 · %3 already sent/unconfirmed</source>
+        <translation>Prioritat %1 · afegeix %2 · %3 ja enviat/no confirmat</translation>
+    </message>
+    <message>
+        <source>Review required: no accepted confirmation route is available</source>
+        <translation>Revisió necessària: no hi ha cap ruta de confirmació acceptada disponible</translation>
+    </message>
+    <message>
+        <source>Alternative: its benefits are covered by higher-priority candidates</source>
+        <translation>Alternativa: els seus beneficis estan coberts per candidats de major prioritat</translation>
+    </message>
+    <message>
+        <source>alternatives: %1</source>
+        <translation>alternatives: %1</translation>
+    </message>
+    <message>
+        <source> (first %1 of %2)</source>
+        <translation> (primer %1 de %2)</translation>
+    </message>
+    <message>
+        <source>sent/unconfirmed alternatives: %1</source>
+        <translation>alternatives enviades/no confirmades: %1</translation>
+    </message>
+    <message>
+        <source>Sent/unconfirmed services: %1 · route source: %2 · observed: %3 · %4</source>
+        <translation>Serveis enviats/no confirmats: %1 · font de la ruta: %2 · observat: %3 · %4</translation>
+    </message>
+    <message>
+        <source>none recorded</source>
+        <translation>cap gravat</translation>
+    </message>
+    <message>
+        <source>route age unknown</source>
+        <translation>edat de la ruta desconeguda</translation>
+    </message>
+    <message>
+        <source>route evidence older than 180 days; verify</source>
+        <translation>evidència de ruta de més de 180 dies; verificar</translation>
+    </message>
+    <message>
+        <source>verify route</source>
+        <translation>verificar la ruta</translation>
+    </message>
+    <message>
+        <source>Queued to send: %1 · Requested by you: %2 · Requested by the contacted station: %3</source>
+        <translation>En cua per enviar: %1 · Sol·licitat per vostè: %2 · Sol·licitat per l&apos;estació contactada: %3</translation>
+    </message>
+    <message>
+        <source>Confirmation marked ignored or invalid: %1. Review its QSL status before using this route.</source>
+        <translation>Confirmació marcada com ignorada o no vàlida: %1. Reviseu el seu estat QSL abans d&apos;utilitzar aquesta ruta.</translation>
+    </message>
+    <message>
+        <source>Sending marked ignored or invalid: %1. Review its QSL status before queueing.</source>
+        <translation>Enviament marcat com a ignorat o no vàlid: %1. Reviseu el seu estat QSL abans de posar-vos en cua.</translation>
+    </message>
+    <message>
+        <source>Open QSO</source>
+        <translation>Obre QSO</translation>
+    </message>
+    <message>
+        <source>View all alternatives</source>
+        <translation>Veure totes les alternatives</translation>
+    </message>
+    <message>
+        <source>Review paper queue</source>
+        <translation>Revisar la cua de paper</translation>
+    </message>
+    <message>
+        <source>Open paper QSL queue</source>
+        <translation>Obre la cua QSL de paper</translation>
+    </message>
+    <message>
+        <source>Review paper QSL queue</source>
+        <translation>Reviseu la cua de QSL en paper</translation>
+    </message>
+    <message>
+        <source>No QSL will be sent</source>
+        <translation>No s&apos;enviarà cap QSL</translation>
+    </message>
+    <message>
+        <source>Add %1 · QSO #%2 to the paper queue?</source>
+        <translation>Afegiu %1 · QSO #%2 a la cua de paper?</translation>
+    </message>
+    <message>
+        <source>Review the QSO and route first. Already queued, sent, confirmed, ignored, edited or changed-route records are left unchanged. A request from the contacted station can be queued. This does not send a request.</source>
+        <translation>Reviseu primer el QSO i la ruta. Els registres de ruta ja a la cua, enviats, confirmats, ignorats, editats o canviats es deixen sense canvis. Es pot posar en cua una sol·licitud de l&apos;estació contactada. Això no envia cap sol·licitud.</translation>
+    </message>
+    <message>
+        <source>Bureau</source>
+        <translation>Oficina</translation>
+    </message>
+    <message>
+        <source>Direct</source>
+        <translation>Directe</translation>
+    </message>
+    <message>
+        <source>Confirm queue</source>
+        <translation>Confirmeu la cua</translation>
+    </message>
+    <message>
+        <source>The plan changed. Rebuild and review the QSO.</source>
+        <translation>El pla va canviar. Reconstrueix i revisa el QSO.</translation>
+    </message>
+    <message>
+        <source>The operation could not be started. Check the log and queue status.</source>
+        <translation>No s&apos;ha pogut iniciar l&apos;operació. Comproveu el registre i l&apos;estat de la cua.</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancel·la</translation>
+    </message>
+    <message>
+        <source>QSO alternatives</source>
+        <translation>Alternatives de QSO</translation>
+    </message>
+    <message>
+        <source>Potential alternatives for one benefit</source>
+        <translation>Alternatives potencials per a un benefici</translation>
+    </message>
+    <message>
+        <source>Alternatives for %1</source>
+        <translation>Alternatives per a %1</translation>
+    </message>
+    <message>
+        <source>No alternatives</source>
+        <translation>Sense alternatives</translation>
+    </message>
+    <message>
+        <source>%1 alternatives · page starts at %2</source>
+        <translation>Alternatives a %1 · La pàgina comença a %2</translation>
+    </message>
+    <message>
+        <source>QSO #%1</source>
+        <translation>QSO #%1</translation>
+    </message>
+    <message>
+        <source>sent/unconfirmed on an accepted service</source>
+        <translation>enviat/no confirmat en un servei acceptat</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>Anterior</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>Pròxim</translation>
+    </message>
+    <message>
+        <source>Paper route cost</source>
+        <translation>Cost de la ruta en paper</translation>
+    </message>
+    <message>
+        <source>User supplied; not independently verified</source>
+        <translation>subministrat per l&apos;usuari; no verificat de manera independent</translation>
+    </message>
+    <message>
+        <source>The reviewed log or plan changed; reopen the cost editor.</source>
+        <translation>El registre o pla revisat ha canviat; tornar a obrir l&apos;editor de costos.</translation>
+    </message>
+    <message>
+        <source>%1 · %2. Amount is per route as entered; no currency conversion or source verification is performed.</source>
+        <translation>%1 · %2. L&apos;import és per ruta tal com s&apos;ha introduït; no es realitza cap conversió de moneda ni verificació de la font.</translation>
+    </message>
+    <message>
+        <source>Amount, e.g. 12.50</source>
+        <translation>Import, p. ex. 12.50</translation>
+    </message>
+    <message>
+        <source>Route cost amount</source>
+        <translation>Import del cost de la ruta</translation>
+    </message>
+    <message>
+        <source>Currency</source>
+        <translation>Moneda</translation>
+    </message>
+    <message>
+        <source>Route cost currency</source>
+        <translation>Moneda del cost de la ruta</translation>
+    </message>
+    <message>
+        <source>Estimate</source>
+        <translation>Estimació</translation>
+    </message>
+    <message>
+        <source>Source supplied</source>
+        <translation>Font subministrada</translation>
+    </message>
+    <message>
+        <source>Source or note (required for source supplied)</source>
+        <translation>Font o nota (necessari per a la font subministrada)</translation>
+    </message>
+    <message>
+        <source>Cost source</source>
+        <translation>Font del cost</translation>
+    </message>
+    <message>
+        <source>Observation date YYYY-MM-DD (required for source supplied)</source>
+        <translation>Data de l&apos; observació YYYY-MM-DD (requerit per al codi font proporcionat)</translation>
+    </message>
+    <message>
+        <source>Cost observation date</source>
+        <translation>Data d&apos;observació de costos</translation>
+    </message>
+    <message>
+        <source>Save cost</source>
+        <translation>Estalvieu costos</translation>
+    </message>
+    <message>
+        <source>The open log changed. Reopen this editor.</source>
+        <translation>El registre obert ha canviat. Torneu a obrir aquest editor.</translation>
+    </message>
+    <message>
+        <source>Clear cost</source>
+        <translation>Cost clar</translation>
+    </message>
+    <message>
+        <source>QSO %1: unrecognised propagation %2; review recorded path</source>
+        <translation>QSO %1: propagació no reconeguda %2; revisa el camí enregistrat</translation>
+    </message>
+    <message>
+        <source>The preview changed; refresh it before exporting</source>
+        <translation>La vista prèvia va canviar; Actualitzeu-lo abans d&apos;exportar-lo</translation>
+    </message>
+    <message>
+        <source>The preview changed; refresh it before importing</source>
+        <translation>La vista prèvia va canviar; actualitzeu-lo abans d&apos;importar-lo</translation>
+    </message>
+    <message>
+        <source>Exported %1 QSO; %2 invalid UTC timestamps skipped. Review before uploading.</source>
+        <translation>Exportat %1 QSO; %2 S&apos;han omès les marques d&apos;hora UTC no vàlides. Revisa abans de pujar.</translation>
+    </message>
+    <message>
+        <source>Export failed: %1</source>
+        <translation>Ha fallat l&apos;exportació: %1</translation>
+    </message>
+    <message>
+        <source>Save VUCC review</source>
+        <translation>Desa la revisió de VUCC</translation>
+    </message>
+    <message>
+        <source>Save failed: %1</source>
+        <translation>No s&apos;ha pogut desar: %1</translation>
+    </message>
+    <message>
+        <source>Review saved locally; it is not an ARRL application.</source>
+        <translation>Ressenya desada localment; no és una aplicació ARRL.</translation>
+    </message>
+    <message>
+        <source>Open VUCC review</source>
+        <translation>Obriu la revisió VUCC</translation>
+    </message>
+    <message>
+        <source>Open failed: %1</source>
+        <translation>Error d&apos;obertura: %1</translation>
+    </message>
+    <message>
+        <source>Review restored; verify current evidence before applying.</source>
+        <translation>Revisió restaurada; verificar l&apos;evidència actual abans de sol·licitar.</translation>
+    </message>
+    <message>
+        <source>The review changed; refresh and check it.</source>
+        <translation>La revisió va canviar; actualitzeu-lo i comproveu-lo.</translation>
+    </message>
+    <message>
+        <source>Export VUCC working list</source>
+        <translation>Exporta la llista de treball de VUCC</translation>
+    </message>
+    <message>
+        <source>CSV files (*.csv)</source>
+        <translation>Fitxers CSV (*.csv)</translation>
+    </message>
+    <message>
+        <source>Working list exported. It is not an ARRL application.</source>
+        <translation>S&apos;ha exportat la llista de treball. No és una aplicació ARRL.</translation>
+    </message>
+    <message>
+        <source>VUCC candidate review</source>
+        <translation>Revisió del candidat VUCC</translation>
+    </message>
+    <message>
+        <source>Local LoTW or paper confirmation status only. Non-satellite contacts without propagation data are assumed non-satellite and require review. Verify confirmation, propagation, grids, location, band and account with ARRL; these candidates are not award credit.</source>
+        <translation>LoTW local o estat de confirmació en paper només. Els contactes no satèl·lits sense dades de propagació es consideren no satèl·lits i requereixen una revisió. Verifiqueu la confirmació, la propagació, les graelles, la ubicació, la banda i el compte amb ARRL; aquests candidats no són crèdit de premi.</translation>
+    </message>
+    <message>
+        <source>Cannot preview: %1</source>
+        <translation>No es pot previsualitzar: %1</translation>
+    </message>
+    <message>
+        <source>invalid request</source>
+        <translation>sol·licitud no vàlida</translation>
+    </message>
+    <message>
+        <source>Reset selections and refresh</source>
+        <translation>Restableix les seleccions i actualitza</translation>
+    </message>
+    <message>
+        <source>Aeronautical calls need review. Confirm only if the other station was on the ground; contacts with aircraft in flight do not count.</source>
+        <translation>Les trucades aeronàutiques necessiten una revisió. Confirmeu només si l&apos;altra estació estava a terra; els contactes amb aeronaus en vol no compten.</translation>
+    </message>
+    <message>
+        <source>%1 · QSO %2 · %3</source>
+        <translation>%1 · QSO %2 · %3</translation>
+    </message>
+    <message>
+        <source>Undo ground confirmation</source>
+        <translation>Desfer la confirmació de terra</translation>
+    </message>
+    <message>
+        <source>Confirm on ground</source>
+        <translation>Confirmar a terra</translation>
+    </message>
+    <message>
+        <source>Operating-site screen: %1 QSO without usable location; %2 with incomplete, invalid or conflicting coordinates; %3 location pairs exceed %4 km under the assumptions below. Compared %5 of %6 unique locations; showing up to ten warnings. Coordinates are assumed WGS84 and accurate within 10 m; locator cells are broad. All positions and eligibility require review.%7</source>
+        <translation>Pantalla del lloc d&apos;operació: %1 QSO sense ubicació utilitzable; %2 amb coordenades incompletes, no vàlides o conflictives; Els parells d&apos;ubicacions %3 superen els km %4 segons els supòsits següents. Ubicacions úniques comparades entre %5 i %6; mostrant fins a deu avisos. Les coordenades s&apos;assumeixen WGS84 i precises a 10 m; les cèl·lules localitzadores són àmplies. Totes les posicions i l&apos;elegibilitat requereixen una revisió.%7</translation>
+    </message>
+    <message>
+        <source> The screen is incomplete because there are too many locations.</source>
+        <translation> La pantalla està incompleta perquè hi ha massa ubicacions.</translation>
+    </message>
+    <message>
+        <source>Grids shown come from the local QSO; their presence on the confirmation has not been verified.</source>
+        <translation>Les graelles mostrades provenen del QSO local; la seva presència a la confirmació no s&apos;ha verificat.</translation>
+    </message>
+    <message>
+        <source>Candidate grids and recorded evidence</source>
+        <translation>Graelles de candidats i proves registrades</translation>
+    </message>
+    <message>
+        <source>%1 · %7 · QSO %2 · local confirmation: %3%4 · %5 · %6</source>
+        <translation>%1 · %7 · QSO %2 · confirmació local: %3%4 · %5 · %6</translation>
+    </message>
+    <message>
+        <source> · other recorded: %1</source>
+        <translation> · un altre enregistrat: %1</translation>
+    </message>
+    <message>
+        <source>propagation unreported; verify</source>
+        <translation>propagació no informada; verificar</translation>
+    </message>
+    <message>
+        <source>satellite name missing; verify</source>
+        <translation>falta el nom del satèl·lit; verificar</translation>
+    </message>
+    <message>
+        <source>satellite %1 · TX %2 / RX %3</source>
+        <translation>satèl·lit %1 · TX %2 / RX %3</translation>
+    </message>
+    <message>
+        <source>propagation %1</source>
+        <translation>propagació %1</translation>
+    </message>
+    <message>
+        <source>callsign missing</source>
+        <translation>falta indicatiu</translation>
+    </message>
+    <message>
+        <source> · on ground: operator confirmed</source>
+        <translation> · a terra: operador confirmat</translation>
+    </message>
+    <message>
+        <source> · Alternatives (showing %1 of %2): %3</source>
+        <translation> · Alternatives (mostrant %1 de %2): %3</translation>
+    </message>
+    <message>
+        <source> · LoTW observations (match unverified; showing %1 of %2): %3</source>
+        <translation> · Observacions de LoTW (concordança no verificada; mostra %1 de %2): %3</translation>
+    </message>
+    <message>
+        <source>local grid listed</source>
+        <translation>la xarxa local llistada</translation>
+    </message>
+    <message>
+        <source>different grid</source>
+        <translation>graella diferent</translation>
+    </message>
+    <message>
+        <source>grid data unusable</source>
+        <translation>dades de la graella inutilitzables</translation>
+    </message>
+    <message>
+        <source> · from previously merged QSO %1</source>
+        <translation> · de QSO %1 prèviament fusionat</translation>
+    </message>
+    <message>
+        <source>‹</source>
+        <translation>‹</translation>
+    </message>
+    <message>
+        <source>Previous alternatives for %1</source>
+        <translation>Alternatives anteriors per a %1</translation>
+    </message>
+    <message>
+        <source>%1/%2</source>
+        <translation>%1/%2</translation>
+    </message>
+    <message>
+        <source>›</source>
+        <translation>›</translation>
+    </message>
+    <message>
+        <source>Next alternatives for %1</source>
+        <translation>Següents alternatives per a %1</translation>
+    </message>
+    <message>
+        <source>Choose QSO…</source>
+        <translation>Tria QSO...</translation>
+    </message>
+    <message>
+        <source>History…</source>
+        <translation>Història…</translation>
+    </message>
+    <message>
+        <source>Excluded or duplicate candidates</source>
+        <translation>Candidats exclosos o duplicats</translation>
+    </message>
+    <message>
+        <source>Use this working list to review grid/callsign pairs against the ARRL record sheet or LoTW. It is not an application or proof of award credit.</source>
+        <translation>Utilitzeu aquesta llista de treball per revisar els parells de graella/indicatius amb el full de registre ARRL o LoTW. No és una sol·licitud ni una prova de crèdit d&apos;adjudicació.</translation>
+    </message>
+    <message>
+        <source>Save review…</source>
+        <translation>Desa la ressenya...</translation>
+    </message>
+    <message>
+        <source>Export working CSV…</source>
+        <translation>Exporta un CSV en funcionament...</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Tancar</translation>
+    </message>
+    <message>
+        <source>VUCC</source>
+        <translation>VUCC</translation>
+    </message>
+    <message>
+        <source>VUCC is an ARRL award for confirmed grids on eligible VHF and higher bands. This local preview is not official award credit.</source>
+        <translation>VUCC és un premi ARRL per a les graelles confirmades en bandes VHF i superiors elegibles. Aquesta previsualització local no és un crèdit de premi oficial.</translation>
+    </message>
+    <message>
+        <source>VUCC category</source>
+        <translation>Categoria VUCC</translation>
+    </message>
+    <message>
+        <source>Non-satellite</source>
+        <translation>No satèl·lit</translation>
+    </message>
+    <message>
+        <source>Satellite</source>
+        <translation>Satèl·lit</translation>
+    </message>
+    <message>
+        <source>Open review…</source>
+        <translation>Obre ressenya...</translation>
+    </message>
+    <message>
+        <source>Review VUCC candidates</source>
+        <translation>Revisa els candidats de VUCC</translation>
+    </message>
+    <message>
+        <source>Review</source>
+        <translation>Revisió</translation>
+    </message>
+    <message>
+        <source>Use initial threshold</source>
+        <translation>Utilitzeu el llindar inicial</translation>
+    </message>
+    <message>
+        <source>ARRL initial threshold: %1 grids (January 2026); your target remains editable.</source>
+        <translation>Llindar inicial ARRL: quadrícules %1 (gener de 2026); el vostre objectiu continua sent editable.</translation>
+    </message>
+    <message>
+        <source>No supported initial threshold for this selection.</source>
+        <translation>No s&apos;admet cap llindar inicial per a aquesta selecció.</translation>
+    </message>
+    <message>
+        <source>LoTW grid observation history</source>
+        <translation>Historial d&apos;observació de la graella de LoTW</translation>
+    </message>
+    <message>
+        <source>Stored observations are based on a local heuristic match and are not proof of award credit.</source>
+        <translation>Les observacions emmagatzemades es basen en una concordança heurística local i no són una prova del crèdit del premi.</translation>
+    </message>
+    <message>
+        <source>%1 · grid %2 · boundary grids %3</source>
+        <translation>%1 · quadrícula %2 · quadrícules de límit %3</translation>
+    </message>
+    <message>
+        <source> · latest match: %1 seconds apart, station %2, LoTW update %3 (%4 contexts)</source>
+        <translation> · últim partit: %1 segons segons, estació %2, actualització de LoTW %3 (contextos %4)</translation>
+    </message>
+    <message>
+        <source>Page %1</source>
+        <translation>Pàgina %1</translation>
+    </message>
+    <message>
+        <source>CQ DX Marathon</source>
+        <translation>Marató CQ DX</translation>
+    </message>
+    <message>
+        <source>Annual UTC programme: 1 January to 31 December. This local preview is not an official result.</source>
+        <translation>Programa anual UTC: de l&apos;1 de gener al 31 de desembre. Aquesta previsualització local no és un resultat oficial.</translation>
+    </message>
+    <message>
+        <source>CQ DX Marathon station profile</source>
+        <translation>Perfil de l&apos;estació CQ DX Marathon</translation>
+    </message>
+    <message>
+        <source>Choose station profile</source>
+        <translation>Trieu el perfil de l&apos;estació</translation>
+    </message>
+    <message>
         <source>Phone</source>
         <translation>Fonia</translation>
+    </message>
+    <message>
+        <source>CQ DX Marathon band filter</source>
+        <translation>Filtre de banda CQ DX Marathon</translation>
+    </message>
+    <message>
+        <source>Review candidates</source>
+        <translation>Revisar els candidats</translation>
+    </message>
+    <message>
+        <source>Open reviewed JSON</source>
+        <translation>Obre JSON revisat</translation>
+    </message>
+    <message>
+        <source>Export review ADIF</source>
+        <translation>Exportar revisió ADIF</translation>
+    </message>
+    <message>
+        <source>2026: one candidate per entity; zones are selected separately.</source>
+        <translation>2026: un candidat per entitat; les zones es seleccionen per separat.</translation>
+    </message>
+    <message>
+        <source>Confirm that this station profile&apos;s QSOs are from one operating location; the profile alone does not verify this.</source>
+        <translation>Confirmeu que els QSO d&apos;aquest perfil d&apos;estació provenen d&apos;una ubicació operativa; el perfil per si sol no verifica això.</translation>
+    </message>
+    <message>
+        <source>A specific mode is a local analysis filter, not an official entry category.</source>
+        <translation>Un mode específic és un filtre d&apos;anàlisi local, no una categoria d&apos;entrada oficial.</translation>
+    </message>
+    <message>
+        <source>Review ADIF contains all QSO for the selected profile and year, including alternatives and stored fields. Inspect it and review eligibility in the official submission tool; exporting does not submit an entry.</source>
+        <translation>La revisió ADIF conté tots els QSO del perfil i l&apos;any seleccionats, incloses les alternatives i els camps emmagatzemats. Inspeccioneu-lo i reviseu l&apos;elegibilitat a l&apos;eina de presentació oficial; exportar no envia cap entrada.</translation>
+    </message>
+    <message>
+        <source>DXCC / Marathon entities: %1 · WAZ zones: %2 · total: %3 · excluded: %4</source>
+        <translation>Entitats DXCC / Marató: %1 · Zones WAZ: %2 · total: %3 · excloses: %4</translation>
+    </message>
+    <message>
+        <source>Reviewed JSON exported</source>
+        <translation>S&apos;ha exportat JSON revisat</translation>
+    </message>
+    <message>
+        <source>Open CQ DX Marathon reviewed JSON</source>
+        <translation>Open CQ DXMathon repassat JSON</translation>
+    </message>
+    <message>
+        <source>Import failed: %1</source>
+        <translation>Ha fallat la importació: %1</translation>
+    </message>
+    <message>
+        <source>Reviewed choices restored</source>
+        <translation>S&apos; han restaurat les opcions crítiques</translation>
+    </message>
+    <message>
+        <source>CQ DX Marathon candidate review</source>
+        <translation>Comprovació del candidat CQ DXMathon</translation>
+    </message>
+    <message>
+        <source>Preliminary data, not official credit. The 2026 list v1.1 is described as of 2023. Missing propagation does not prove a direct contact. JSON includes reviewed choices; review ADIF includes all alternatives. Review the entry in the official tool.</source>
+        <translation>Dades preliminars, no de crèdit oficials. La llista 2026 v 1. 1, 1,2. Falta la propulsió no provarà cap contacte directe. JSON inclou les opcions revisades; revisacions ADIF inclou totes les alternatives. Reviseu l&apos; entrada a l&apos; eina oficial.</translation>
+    </message>
+    <message>
+        <source>Recorded own grid squares: %1 · missing: %2 · invalid: %3. Different squares require review; matching squares do not prove a single location.</source>
+        <translation>Rementades quadrats de xarxa: %1 S&apos; ha perdut: %2 No vàlida: %3Els quadrats diferents requereixen revisar; els quadrats que coincideixin no demostren una sola ubicació.</translation>
+    </message>
+    <message>
+        <source>Entity candidates</source>
+        <translation>candidats d&apos; entitat</translation>
+    </message>
+    <message>
+        <source>QSO %1 · %2 · Marathon entity %3 · DXCC %4 · REGION %5 · %6 · CQ zone %7 · %8 %9 · %10</source>
+        <translation>QSO %1 · %2 · Entitat roató %3 · DXCC %4 · REICCIÓ %5 · %6 · CQ zona %7 · %8 %9 · %10</translation>
+    </message>
+    <message>
+        <source>not recorded</source>
+        <translation>no gravat</translation>
+    </message>
+    <message>
+        <source> · %1 MHz</source>
+        <translation> · %1 MHz</translation>
+    </message>
+    <message>
+        <source>Next alternative</source>
+        <translation>Següent alternativa</translation>
+    </message>
+    <message>
+        <source>Independent zone candidates</source>
+        <translation>candidats de zona independent</translation>
+    </message>
+    <message>
+        <source>QSO %1 · %2 · CQ zone %3 · DXCC %4 · %5 %6 · %7</source>
+        <translation>QSO %1 · %2 · CQ zona %3 · DXCC %4 · %5 %6 · %7</translation>
+    </message>
+    <message>
+        <source>Automatic selection exclusions and review warnings</source>
+        <translation>Excloïcions de selecció automàtica i avisos de revisió</translation>
+    </message>
+    <message>
+        <source>Export CQ DX Marathon review ADIF</source>
+        <translation>Exporta CQ Comprovació del DXMathon ADIF</translation>
+    </message>
+    <message>
+        <source>ADIF files (*.adi *.adif)</source>
+        <translation>Fitxers ADIF (*.adi *.adif)</translation>
+    </message>
+    <message>
+        <source>Year or profile changed; select the file again.</source>
+        <translation>Any o perfil canviat; seleccioneu el fitxer un altre cop.</translation>
+    </message>
+    <message>
+        <source>Could not calculate awards: %1</source>
+        <translation>No es poden calcular els premis: %1</translation>
+    </message>
+    <message>
+        <source>QSL plan</source>
+        <translation>Planificació QSL</translation>
     </message>
     <message>
         <source>Confirmed by</source>
@@ -550,8 +1836,40 @@
         <translation>Totes les estacions</translation>
     </message>
     <message>
+        <source>Select recorded award account</source>
+        <translation>Escolliu un compte de premis gravat</translation>
+    </message>
+    <message>
+        <source>All accounts</source>
+        <translation>Tots els comptes</translation>
+    </message>
+    <message>
+        <source>Choose account</source>
+        <translation>Escolliu un compte</translation>
+    </message>
+    <message>
+        <source>Award account (exact)</source>
+        <translation>Compte de Premi (exact)</translation>
+    </message>
+    <message>
+        <source>Account (exact match)</source>
+        <translation>Compte (coincidència exacta)</translation>
+    </message>
+    <message>
         <source>All tags</source>
         <translation>Totes les etiquetes</translation>
+    </message>
+    <message>
+        <source>Sort by</source>
+        <translation>Ordena per</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Nom</translation>
+    </message>
+    <message>
+        <source>Prefix</source>
+        <translation>Prefix</translation>
     </message>
     <message>
         <source>Claims</source>
@@ -642,6 +1960,14 @@
         <translation>mai treballat</translation>
     </message>
     <message>
+        <source>Confirmed</source>
+        <translation>Confirmats</translation>
+    </message>
+    <message>
+        <source>Worked</source>
+        <translation>Treballat</translation>
+    </message>
+    <message>
         <source>Everything worked. Well done.</source>
         <translation>Tot treballat. Ben fet.</translation>
     </message>
@@ -670,6 +1996,10 @@
         <translation>treballats / confirmats</translation>
     </message>
     <message>
+        <source>Green: confirmed · amber: worked. Click a callsign to see the QSOs for that band; click the row for all bands.</source>
+        <translation>Verd: confirmat · ambre: treballat. Feu clic a un indicatiu per veure els QSO d&apos;aquesta banda; feu clic a la fila de totes les bandes.</translation>
+    </message>
+    <message>
         <source>● confirmed  ○ worked  ·  double-click opens the first QSO. DXCC counts entities with a DXCC number; use Setup → General → Fill missing DXCC for older QSOs.</source>
         <translation>● confirmat  ○ treballat  ·  el doble clic obre el primer QSO. DXCC compta entitats amb número DXCC; fes servir Configuració → General → Omple els DXCC que falten per als QSO més antics.</translation>
     </message>
@@ -687,7 +2017,7 @@
     </message>
     <message>
         <source>All files (*)</source>
-        <translation type="unfinished">Tots els fitxers (*)</translation>
+        <translation>Tots els fitxers (*)</translation>
     </message>
     <message>
         <source>Paste verified external result JSON</source>
@@ -742,14 +2072,6 @@
         <translation>Seleccionats: %1 · exclosos: %2</translation>
     </message>
     <message>
-        <source>Entity candidates: %1 · zone candidates: %2 · excluded: %3</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Select a station profile above. Confirm that its QSOs are from one operating location; the profile alone does not verify this.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>VUCC preview</source>
         <translation>Previsualització de VUCC</translation>
     </message>
@@ -791,7 +2113,7 @@
     </message>
     <message>
         <source>Candidate GRID4: %1 / %2 · excluded: %3 · external rules verified: %4</source>
-        <translation type="unfinished"></translation>
+        <translation>Candidat GRID4: %1 / %2 · exclòs: %3 · regles externes verificades: %4</translation>
     </message>
     <message>
         <source>yes</source>
@@ -800,6 +2122,14 @@
     <message>
         <source>no</source>
         <translation>no</translation>
+    </message>
+    <message>
+        <source>Entity candidates: %1 · zone candidates: %2 · excluded: %3</source>
+        <translation>candidats de l&apos; entitat: %1 · candidats de zona: %2 · Exclòs: %3</translation>
+    </message>
+    <message>
+        <source>Select a station profile above. Confirm that its QSOs are from one operating location; the profile alone does not verify this.</source>
+        <translation>Seleccioneu un perfil d&apos; estació més amunt. Confirmar que el seu QSOs són d&apos; una ubicació operada; el perfil sol no ho verificar.</translation>
     </message>
 </context>
 <context>
@@ -887,6 +2217,10 @@
     <message>
         <source>Propagation</source>
         <translation>Propagació</translation>
+    </message>
+    <message>
+        <source>FreeDV Reporter</source>
+        <translation>FreeDV Reporter</translation>
     </message>
     <message>
         <source>Open statistics</source>
@@ -1056,6 +2390,10 @@
 <context>
     <name>BulkEditDialog</name>
     <message>
+        <source>Changed: %1 · unchanged: %2 · failed: %3</source>
+        <translation>Canviat: %1 · sense canvis: %2 · error: %3</translation>
+    </message>
+    <message>
         <source>CHANGE A FIELD ON %1 QSO</source>
         <translation>CANVIA UN CAMP EN %1 QSO</translation>
     </message>
@@ -1076,6 +2414,10 @@
         <translation>Només on el camp és buit</translation>
     </message>
     <message>
+        <source>For QSL statuses, N is treated as empty. Other existing values are left unchanged when this option is enabled.</source>
+        <translation>Per als estats QSL, N es tracta com a buit. Els altres valors existents es deixen sense canvis quan aquesta opció està activada.</translation>
+    </message>
+    <message>
         <source>With this many QSO the change runs in the background: the log stays usable and the progress shows in its header.</source>
         <translation>Amb tants QSO el canvi es fa en segon pla: el log continua usable i l&apos;avanç es veu a la seva capçalera.</translation>
     </message>
@@ -1084,19 +2426,199 @@
         <translation>Cancel·la</translation>
     </message>
     <message>
+        <source>Hide</source>
+        <translation>Amaga</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Tancar</translation>
+    </message>
+    <message>
         <source>Change %1 QSO</source>
         <translation>Canvia %1 QSO</translation>
+    </message>
+    <message>
+        <source>Applying changes… Hiding this window does not cancel the operation.</source>
+        <translation>S&apos;estan aplicant canvis... Si amagueu aquesta finestra, l&apos;operació no es cancel·la.</translation>
     </message>
 </context>
 <context>
     <name>Cabrillo</name>
     <message>
+        <source>A header field contains a control character; correct it before export.</source>
+        <translation>Un camp de capçalera conté un caràcter de control; corregiu-lo abans de l&apos;exportació.</translation>
+    </message>
+    <message>
         <source>The station callsign is missing</source>
         <translation>Falta l&apos;indicatiu de l&apos;estació</translation>
     </message>
     <message>
+        <source>The station callsign contains invalid characters.</source>
+        <translation>L&apos;indicatiu de l&apos;estació conté caràcters no vàlids.</translation>
+    </message>
+    <message>
         <source>The contest name is missing</source>
         <translation>Falta el nom del concurs</translation>
+    </message>
+    <message>
+        <source>CQ WPX RTTY requires RTTY category mode.</source>
+        <translation>CQ WPX RTTY requereix el mode de categoria RTTY.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter requires MIXED, CW or SSB as the mode category; phone contacts may include FM.</source>
+        <translation>ARRL 10-Meter requereix MIXED, CW o SSB com a categoria de mode; els contactes telefònics poden incloure FM.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter multi-operator entries require the mixed mode category.</source>
+        <translation>Les entrades multioperador de 10 metres ARRL requereixen la categoria de mode mixt.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter multi-operator entries require the operator callsigns.</source>
+        <translation>Les entrades de diversos operadors ARRL de 10 metres requereixen els indicatius de l&apos;operador.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter requires the 10-meter band category.</source>
+        <translation>ARRL 10-Meter requereix la categoria de banda de 10 metres.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter has no multi-operator QRP category.</source>
+        <translation>ARRL 10-Meter no té una categoria de QRP multioperador.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter multi-operator entries use one transmitter.</source>
+        <translation>Les entrades multioperador de 10 metres ARRL utilitzen un transmissor.</translation>
+    </message>
+    <message>
+        <source>CQ WPX multi-operator entries require the operator callsigns.</source>
+        <translation>Les entrades de diversos operadors CQ WPX requereixen els indicatius de l&apos;operador.</translation>
+    </message>
+    <message>
+        <source>CQ WPX multi-operator entries require the all band category.</source>
+        <translation>Les entrades multioperador CQ WPX requereixen la categoria de totes les bandes.</translation>
+    </message>
+    <message>
+        <source>CQ WPX category band is not available for the selected contest.</source>
+        <translation>La banda de categoria CQ WPX no està disponible per al concurs seleccionat.</translation>
+    </message>
+    <message>
+        <source>CQ WPX category mode must match the selected contest.</source>
+        <translation>El mode de categoria CQ WPX ha de coincidir amb el concurs seleccionat.</translation>
+    </message>
+    <message>
+        <source>CQ WW RTTY: QSO %1 has a missing or invalid callsign, UTC date or time.</source>
+        <translation>CQ WW RTTY: QSO %1 té un indicatiu de trucada, data o hora UTC que falta o no és vàlid.</translation>
+    </message>
+    <message>
+        <source>CQ WW RTTY: QSO %1 has a missing or invalid sent or received signal report.</source>
+        <translation>CQ WW RTTY: QSO %1 té un informe de senyal enviat o rebut que falta o no és vàlid.</translation>
+    </message>
+    <message>
+        <source>CQ WW RTTY: QSO %1 needs a contest band or a frequency consistent with its band.</source>
+        <translation>CQ WW RTTY: QSO %1 necessita una banda de concurs o una freqüència coherent amb la seva banda.</translation>
+    </message>
+    <message>
+        <source>CQ WW RTTY: QSO %1 requires transmitter ID 0 or 1 in APP_DECOLOG_CONTEST_TX_ID.</source>
+        <translation>CQ WW RTTY: QSO %1 requereix l&apos;ID del transmissor 0 o 1 a APP_DECOLOG_CONTEST_TX_ID.</translation>
+    </message>
+    <message>
+        <source>CQ WW RTTY: QSO %1 is not in RTTY mode.</source>
+        <translation>CQ WW RTTY: QSO %1 no està en mode RTTY.</translation>
+    </message>
+    <message>
+        <source>CQ WW RTTY: QSO %1 requires sent and received exchanges with zone and location.</source>
+        <translation>CQ WW RTTY: QSO %1 requereix intercanvis enviats i rebuts amb zona i ubicació.</translation>
+    </message>
+    <message>
+        <source>CQ WW RTTY: QSO %1 has a sent location inconsistent with the DX station header.</source>
+        <translation>CQ WW RTTY: QSO %1 té una ubicació enviada incompatible amb la capçalera de l&apos;estació DX.</translation>
+    </message>
+    <message>
+        <source>CQ WW RTTY: QSO %1 has a received location inconsistent with its recorded DXCC; review the log.</source>
+        <translation>CQ WW RTTY: QSO %1 té una ubicació rebuda incompatible amb el seu DXCC gravat; revisa el registre.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter: QSO %1 has cross-band, relayed or satellite data, or an invalid receive frequency; review it before export.</source>
+        <translation>ARRL 10-Meter: QSO %1 té dades de banda creuada, retransmesa o per satèl·lit, o una freqüència de recepció no vàlida; revisar-lo abans de l&apos;exportació.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter: QSO %1 has a station callsign different from the header; review it before export.</source>
+        <translation>ARRL 10-Meter: QSO %1 té un indicatiu d&apos;estació diferent de la capçalera; revisar-lo abans de l&apos;exportació.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter: QSO %1 has a missing or invalid contest frequency, band or mode; correct it before export.</source>
+        <translation>ARRL 10-Meter: QSO %1 té una freqüència, una banda o un mode de concurs que falta o no són vàlids; corregiu-lo abans de l&apos;exportació.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter: QSO %1 is missing a sent or received signal report; correct it before export.</source>
+        <translation>ARRL 10-Meter: QSO %1 no té un informe de senyal enviat o rebut; corregiu-lo abans de l&apos;exportació.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter: QSO %1 has a signal report that does not fit the Cabrillo field; correct it before export.</source>
+        <translation>ARRL 10-Meter: QSO %1 té un informe de senyal que no s&apos;adapta al camp Cabrillo; corregiu-lo abans de l&apos;exportació.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter: QSO %1 is missing a recorded sent or received exchange; correct it before export.</source>
+        <translation>ARRL 10-Meter: QSO %1 no té un intercanvi enviat o rebut registrat; corregiu-lo abans de l&apos;exportació.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter: QSO %1 has an exchange that does not fit the Cabrillo field; correct it before export.</source>
+        <translation>ARRL 10-Metre: QSO %1 té un intercanvi que no s&apos;adapta al camp de Cabrillo; corregiu-lo abans de l&apos;exportació.</translation>
+    </message>
+    <message>
+        <source>CQ WPX RTTY: QSO %1 has a mode or band outside the contest; review it before export.</source>
+        <translation>CQ WPX RTTY: QSO %1 té un mode o banda fora del concurs; revisar-lo abans de l&apos;exportació.</translation>
+    </message>
+    <message>
+        <source>CQ WPX: QSO %1 has a mode or band outside the contest; review it before export.</source>
+        <translation>CQ WPX: QSO %1 té un mode o banda fora del concurs; revisar-lo abans de l&apos;exportació.</translation>
+    </message>
+    <message>
+        <source>CQ WPX: QSO %1 is missing a sent or received signal report; correct it before export.</source>
+        <translation>CQ WPX: falta un informe de senyal enviat o rebut al QSO %1; corregiu-lo abans de l&apos;exportació.</translation>
+    </message>
+    <message>
+        <source>CQ WPX: QSO %1 has a signal report that does not fit the Cabrillo field; correct it before export.</source>
+        <translation>CQ WPX: QSO %1 té un informe de senyal que no s&apos;adapta al camp Cabrillo; corregiu-lo abans de l&apos;exportació.</translation>
+    </message>
+    <message>
+        <source>CQ WPX: QSO %1 requires transmitter ID 0 or 1 for MULTI-TWO.</source>
+        <translation>CQ WPX: QSO %1 requereix l&apos;ID del transmissor 0 o 1 per a MULTI-TWO.</translation>
+    </message>
+    <message>
+        <source>CQ WPX: QSO %1 has no valid recorded sent serial; correct it before export.</source>
+        <translation>CQ WPX: QSO %1 no té cap sèrie enviada registrada vàlida; corregiu-lo abans de l&apos;exportació.</translation>
+    </message>
+    <message>
+        <source>CQ WPX: QSO %1 has no valid recorded received serial; correct it before export.</source>
+        <translation>CQ WPX: QSO %1 no té cap sèrie rebuda registrada vàlida; corregiu-lo abans de l&apos;exportació.</translation>
+    </message>
+    <message>
+        <source>QSO %1 has no mode; correct it before export.</source>
+        <translation>QSO %1 no té cap mode; corregiu-lo abans de l&apos;exportació.</translation>
+    </message>
+    <message>
+        <source>QSO %1 has a missing or invalid frequency or band; correct it before export.</source>
+        <translation>QSO %1 té una freqüència o banda no vàlida o faltant; corregiu-lo abans de l&apos;exportació.</translation>
+    </message>
+    <message>
+        <source>QSO %1 has whitespace or control characters in a signal report; correct it before export.</source>
+        <translation>QSO %1 té espais en blanc o caràcters de control en un informe de senyal; corregiu-lo abans de l&apos;exportació.</translation>
+    </message>
+    <message>
+        <source>QSO %1 has a line break in its contest exchange; correct it before export.</source>
+        <translation>QSO %1 té un salt de línia al seu intercanvi de concurs; corregiu-lo abans de l&apos;exportació.</translation>
+    </message>
+    <message>
+        <source>QSO %1 has a missing or invalid callsign; correct it before export.</source>
+        <translation>QSO %1 té un indicatiu que falta o no és vàlid; corregiu-lo abans de l&apos;exportació.</translation>
+    </message>
+    <message>
+        <source>CQ WPX: QSO %1 is too long to place the transmitter ID in column 81; review its fields.</source>
+        <translation>CQ WPX: QSO %1 és massa llarg per col·locar l&apos;ID del transmissor a la columna 81; revisar els seus camps.</translation>
+    </message>
+    <message>
+        <source>QSO %1 has a missing callsign or a missing or invalid date or time; correct it before export.</source>
+        <translation>QSO %1 té un indicatiu que falta o una data o hora faltant o no vàlides; corregiu-lo abans de l&apos;exportació.</translation>
     </message>
     <message>
         <source>No usable QSO</source>
@@ -1142,6 +2664,18 @@ L&apos;indicatiu que Decodium treballa hi surt tot sol.</translation>
     <message>
         <source>NEW DXCC on %1</source>
         <translation>DXCC NOU a %1</translation>
+    </message>
+    <message>
+        <source>Show map</source>
+        <translation>Mostra mapa</translation>
+    </message>
+    <message>
+        <source>Preview the flight from your station to this callsign</source>
+        <translation>Previsualitza el vol des de la teva estació fins a aquest indicatiu</translation>
+    </message>
+    <message>
+        <source>The station and destination positions are needed to show the map</source>
+        <translation>Les posicions de l&apos;estació i la destinació són necessàries per mostrar el mapa</translation>
     </message>
     <message>
         <source>Distance</source>
@@ -1201,7 +2735,7 @@ L&apos;indicatiu que Decodium treballa hi surt tot sol.</translation>
     </message>
     <message>
         <source>Entity</source>
-        <translation type="unfinished">Entitat</translation>
+        <translation>Entitat</translation>
     </message>
     <message>
         <source>Loading QSOs…</source>
@@ -1225,6 +2759,10 @@ L&apos;indicatiu que Decodium treballa hi surt tot sol.</translation>
     <message>
         <source>Unconfirmed</source>
         <translation>No confirmat</translation>
+    </message>
+    <message>
+        <source>DXCC differs: CTY %1 (%2); callbook %3 (%4). Verify before logging.</source>
+        <translation>DXCC difereix: CTY %1 (%2); llibreta de trucades %3 (%4). Comproveu abans d&apos;iniciar sessió.</translation>
     </message>
     <message>
         <source>View on QRZ.com</source>
@@ -1297,16 +2835,28 @@ L&apos;indicatiu que Decodium treballa hi surt tot sol.</translation>
         <translation>Els canvis es desen a l’instant. Es conserva una còpia fora de línia; «Recarrega» torna a llegir el fitxer original.</translation>
     </message>
     <message>
+        <source>Choosing a new source keeps this list&apos;s existing column settings.</source>
+        <translation>Si escolliu una font nova, es manté la configuració de columna existent d&apos;aquesta llista.</translation>
+    </message>
+    <message>
         <source>%1 entries · imported %2</source>
         <translation>%1 entrades · importada el %2</translation>
+    </message>
+    <message>
+        <source>Offline copy only; choose a source file to enable reload.</source>
+        <translation>Només còpia fora de línia; trieu un fitxer font per habilitar la recàrrega.</translation>
     </message>
     <message>
         <source>Reload</source>
         <translation>Recarrega</translation>
     </message>
     <message>
+        <source>Choose source…</source>
+        <translation>Tria la font...</translation>
+    </message>
+    <message>
         <source>Remove</source>
-        <translation type="unfinished">Treu</translation>
+        <translation>Treu</translation>
     </message>
     <message>
         <source>Add a list…</source>
@@ -1326,7 +2876,7 @@ L&apos;indicatiu que Decodium treballa hi surt tot sol.</translation>
     </message>
     <message>
         <source>Auto</source>
-        <translation type="unfinished">Auto</translation>
+        <translation>Auto</translation>
     </message>
     <message>
         <source>Comma</source>
@@ -1398,7 +2948,11 @@ L&apos;indicatiu que Decodium treballa hi surt tot sol.</translation>
     </message>
     <message>
         <source>All files (*)</source>
-        <translation type="unfinished">Tots els fitxers (*)</translation>
+        <translation>Tots els fitxers (*)</translation>
+    </message>
+    <message>
+        <source>Choose a local source for this list</source>
+        <translation>Trieu una font local per a aquesta llista</translation>
     </message>
     <message>
         <source>Remove list</source>
@@ -1481,6 +3035,18 @@ L&apos;indicatiu que Decodium treballa hi surt tot sol.</translation>
         <translation>Clúster DX</translation>
     </message>
     <message>
+        <source>%1 · radio %2 · rotor %3</source>
+        <translation>%1 · ràdio %2 · rotor %3</translation>
+    </message>
+    <message>
+        <source>No spot selected</source>
+        <translation>No s&apos;ha seleccionat cap lloc</translation>
+    </message>
+    <message>
+        <source>Last: %1</source>
+        <translation>Últim: %1</translation>
+    </message>
+    <message>
         <source>%1/%2 online</source>
         <translation>%1/%2 en línia</translation>
     </message>
@@ -1530,11 +3096,11 @@ L&apos;indicatiu que Decodium treballa hi surt tot sol.</translation>
     </message>
     <message>
         <source>DXCC</source>
-        <translation type="unfinished">DXCC</translation>
+        <translation>DXCC</translation>
     </message>
     <message>
         <source>Propagation</source>
-        <translation type="unfinished">Propagació</translation>
+        <translation>Propagació</translation>
     </message>
     <message>
         <source>Freshness min</source>
@@ -1551,6 +3117,22 @@ L&apos;indicatiu que Decodium treballa hi surt tot sol.</translation>
     <message>
         <source>Show in Call info</source>
         <translation>Mostra a Informació de l&apos;indicatiu</translation>
+    </message>
+    <message>
+        <source>Tune on radio 1</source>
+        <translation>Sintonitza a la ràdio 1</translation>
+    </message>
+    <message>
+        <source>Tune on radio 2</source>
+        <translation>Sintonitza la ràdio 2</translation>
+    </message>
+    <message>
+        <source>Point rotor 1</source>
+        <translation>Rotor puntual 1</translation>
+    </message>
+    <message>
+        <source>Point rotor 2</source>
+        <translation>Rotor puntual 2</translation>
     </message>
     <message>
         <source>Point the rotor at %1 (%2°)</source>
@@ -1677,6 +3259,18 @@ L&apos;indicatiu que Decodium treballa hi surt tot sol.</translation>
         <translation>mult</translation>
     </message>
     <message>
+        <source>Outside contest</source>
+        <translation>Concurs exterior</translation>
+    </message>
+    <message>
+        <source>Outside band</source>
+        <translation>Banda exterior</translation>
+    </message>
+    <message>
+        <source>Points ?</source>
+        <translation>Punts?</translation>
+    </message>
+    <message>
         <source>unconf.</source>
         <translation>no conf.</translation>
     </message>
@@ -1726,7 +3320,7 @@ L&apos;indicatiu que Decodium treballa hi surt tot sol.</translation>
     </message>
     <message>
         <source>Modes</source>
-        <translation type="unfinished">Modes</translation>
+        <translation>Modes</translation>
     </message>
     <message>
         <source>DX Assistant available modes</source>
@@ -1845,11 +3439,11 @@ L&apos;indicatiu que Decodium treballa hi surt tot sol.</translation>
     </message>
     <message>
         <source>Log filtered spot alerts in Activity log</source>
-        <translation>Registra els avisos dels spots filtrats al registre d'activitat</translation>
+        <translation>Registra els avisos dels spots filtrats al registre d&apos;activitat</translation>
     </message>
     <message>
         <source>Rules can send alerts to Decodium, announce them by voice, or trigger a popup or sound. Activity log records an alert only when the spot also matches the current spot filters. The same DX on the same band and mode alerts at most once every %1 minutes.</source>
-        <translation>Les regles poden enviar avisos a Decodium, anunciar-los per veu, obrir una finestra emergent o fer sonar un avís. El registre d'activitat només desa un avís si l'spot també compleix els filtres actuals. Per al mateix DX a la mateixa banda i en el mateix mode, s'emet com a màxim un avís cada %1 minuts.</translation>
+        <translation>Les regles poden enviar avisos a Decodium, anunciar-los per veu, obrir una finestra emergent o fer sonar un avís. El registre d&apos;activitat només desa un avís si l&apos;spot també compleix els filtres actuals. Per al mateix DX a la mateixa banda i en el mateix mode, s&apos;emet com a màxim un avís cada %1 minuts.</translation>
     </message>
     <message>
         <source>DX in %1</source>
@@ -2149,6 +3743,10 @@ L&apos;indicatiu que Decodium treballa hi surt tot sol.</translation>
         <translation>Contest</translation>
     </message>
     <message>
+        <source>Unavailable</source>
+        <translation>No disponible</translation>
+    </message>
+    <message>
         <source>Contest entry · no session</source>
         <translation>Entrada de concurs · cap sessió</translation>
     </message>
@@ -2193,6 +3791,14 @@ L&apos;indicatiu que Decodium treballa hi surt tot sol.</translation>
         <translation>Nr r</translation>
     </message>
     <message>
+        <source>Band-scoped serial macros are unavailable while radio 2 has focus; select radio 1.</source>
+        <translation>Les macros sèrie amb abast de banda no estan disponibles mentre Radio 2 té el focus; seleccioneu la ràdio 1.</translation>
+    </message>
+    <message>
+        <source>The selected serial grant changed; review it before transmitting.</source>
+        <translation>La subvenció en sèrie seleccionada ha canviat; revisa-ho abans de transmetre.</translation>
+    </message>
+    <message>
         <source>%1 · log</source>
         <translation>%1 · log</translation>
     </message>
@@ -2207,6 +3813,22 @@ L&apos;indicatiu que Decodium treballa hi surt tot sol.</translation>
     <message>
         <source>Log</source>
         <translation>Registre</translation>
+    </message>
+    <message>
+        <source>Use experimental serial %1 · band %2 · event %3 · authority %4</source>
+        <translation>Utilitzeu la sèrie experimental %1 · banda %2 · esdeveniment %3 · autoritat %4</translation>
+    </message>
+    <message>
+        <source>Use experimental serial %1 · scope %2 · authority %3</source>
+        <translation>Utilitzeu la sèrie experimental %1 · abast %2 · autoritat %3</translation>
+    </message>
+    <message>
+        <source>Use experimental serial: no grant available</source>
+        <translation>Utilitzeu una sèrie experimental: no hi ha subvenció disponible</translation>
+    </message>
+    <message>
+        <source>UDP IDs are unauthenticated; multiple authorities can issue the same number. Verify before transmitting.</source>
+        <translation>Els ID UDP no estan autenticats; diverses autoritats poden emetre el mateix número. Comproveu abans de transmetre.</translation>
     </message>
     <message>
         <source>no known call</source>
@@ -2262,6 +3884,30 @@ L&apos;indicatiu que Decodium treballa hi surt tot sol.</translation>
 <context>
     <name>ContestNetPanel</name>
     <message>
+        <source>None</source>
+        <translation>Cap</translation>
+    </message>
+    <message>
+        <source>Offered</source>
+        <translation>S&apos;ofereix</translation>
+    </message>
+    <message>
+        <source>Pending</source>
+        <translation>Pendent</translation>
+    </message>
+    <message>
+        <source>Accepted</source>
+        <translation>Acceptat</translation>
+    </message>
+    <message>
+        <source>Declined</source>
+        <translation>Declinat</translation>
+    </message>
+    <message>
+        <source>Completed</source>
+        <translation>Completat</translation>
+    </message>
+    <message>
         <source>Station network</source>
         <translation>Xarxa d&apos;estació</translation>
     </message>
@@ -2289,6 +3935,22 @@ L&apos;indicatiu que Decodium treballa hi surt tot sol.</translation>
         <source> · sent %1 · received %2</source>
         <translation> · enviats %1 · rebuts %2</translation>
     </message>
+    <message>
+        <source>Serial experiment…</source>
+        <translation>Experiment en sèrie...</translation>
+    </message>
+    <message>
+        <source>Multiplier handoff…</source>
+        <translation>Entrega del multiplicador...</translation>
+    </message>
+    <message>
+        <source>Compare logs…</source>
+        <translation>Compara els registres...</translation>
+    </message>
+    <message>
+        <source>QSO transfer experiment…</source>
+        <translation>Experiment de transferència de QSO...</translation>
+    </message>
     <message numerus="yes">
         <source>%n QSO</source>
         <translation>
@@ -2311,6 +3973,630 @@ L&apos;indicatiu que Decodium treballa hi surt tot sol.</translation>
     <message>
         <source>Spot %1</source>
         <translation>Spot %1</translation>
+    </message>
+    <message>
+        <source>Multiplier handoff</source>
+        <translation>Entrega del multiplicador</translation>
+    </message>
+    <message>
+        <source>Experimental station network</source>
+        <translation>Xarxa d&apos;estacions experimentals</translation>
+    </message>
+    <message>
+        <source>Enter a frequency in whole hertz.</source>
+        <translation>Introduïu una freqüència en hertz sencer.</translation>
+    </message>
+    <message>
+        <source>Station identities are not authenticated and delivery is not confirmed. Agree the same contest scope with the other station. This station ID: %1</source>
+        <translation>Les identitats de l&apos;estació no s&apos;autentiquen i no es confirma el lliurament. Acordeu el mateix àmbit del concurs amb l&apos;altra emissora. ID d&apos;aquesta estació: %1</translation>
+    </message>
+    <message>
+        <source>Status messages can be lost and station identities can be impersonated. Retry or verify status with the other operator.</source>
+        <translation>Els missatges d&apos;estat es poden perdre i les identitats de l&apos;estació es poden suplantar. Torna a provar o verifica l&apos;estat amb l&apos;altre operador.</translation>
+    </message>
+    <message>
+        <source>Accepted incoming skeds appear in Activity once per app session, from five minutes before to ten minutes after the scheduled time while this scope is configured.</source>
+        <translation>Els skeds entrants acceptats apareixen a Activitat un cop per sessió d&apos;aplicació, des de cinc minuts abans fins a deu minuts després de l&apos;hora programada mentre aquest abast està configurat.</translation>
+    </message>
+    <message>
+        <source>Contest scope</source>
+        <translation>Àmbit del concurs</translation>
+    </message>
+    <message>
+        <source>Same scope on every station</source>
+        <translation>El mateix abast a cada estació</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>Aplica</translation>
+    </message>
+    <message>
+        <source>Active scope: %1</source>
+        <translation>Àmbit actiu: %1</translation>
+    </message>
+    <message>
+        <source>none</source>
+        <translation>cap</translation>
+    </message>
+    <message>
+        <source>Recipient station ID</source>
+        <translation>Identificador de l&apos;estació receptora</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Indicatiu</translation>
+    </message>
+    <message>
+        <source>Frequency (Hz)</source>
+        <translation>Freqüència (Hz)</translation>
+    </message>
+    <message>
+        <source>Send offer</source>
+        <translation>Enviar oferta</translation>
+    </message>
+    <message>
+        <source>Sked time UTC (optional)</source>
+        <translation>Hora programada UTC (opcional)</translation>
+    </message>
+    <message>
+        <source>Skeds require a station version that supports them.</source>
+        <translation>Els Sked requereixen una versió d&apos;estació que els admeti.</translation>
+    </message>
+    <message>
+        <source>Received offers</source>
+        <translation>Ofertes rebudes</translation>
+    </message>
+    <message>
+        <source>%1 · %2 Hz · from %3 · %4 UTC</source>
+        <translation>%1 · %2 Hz · des de %3 · %4 UTC</translation>
+    </message>
+    <message>
+        <source>Sked: %1</source>
+        <translation>Registre: %1</translation>
+    </message>
+    <message>
+        <source>Accept</source>
+        <translation>Acceptar</translation>
+    </message>
+    <message>
+        <source>Decline</source>
+        <translation>Declinar</translation>
+    </message>
+    <message>
+        <source>Complete</source>
+        <translation>Completa</translation>
+    </message>
+    <message>
+        <source>Resend status</source>
+        <translation>Torna a enviar l&apos;estat</translation>
+    </message>
+    <message>
+        <source>History</source>
+        <translation>Historial</translation>
+    </message>
+    <message>
+        <source>Sent offers — reported status is unauthenticated</source>
+        <translation>Ofertes enviades: l&apos;estat informat no està autenticat</translation>
+    </message>
+    <message>
+        <source>%1 · %2 Hz · to %3 · %4 UTC</source>
+        <translation>%1 · %2 Hz · a %3 · %4 UTC</translation>
+    </message>
+    <message>
+        <source>No status received</source>
+        <translation>No s&apos;ha rebut cap estat</translation>
+    </message>
+    <message>
+        <source>Retry</source>
+        <translation>Torna-ho a provar</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Tancar</translation>
+    </message>
+    <message>
+        <source>Handoff history</source>
+        <translation>Història d&apos;entrega</translation>
+    </message>
+    <message>
+        <source>History begins when this feature is installed; older changes may be missing. Remote states are unauthenticated.</source>
+        <translation>L&apos;historial comença quan s&apos;instal·la aquesta funció; És possible que faltin canvis anteriors. Els estats remots no s&apos;autentiquen.</translation>
+    </message>
+    <message>
+        <source>%1 UTC · %2 → %3</source>
+        <translation>%1 UTC · %2 → %3</translation>
+    </message>
+    <message>
+        <source>Contest serial event review</source>
+        <translation>Revisió d&apos;esdeveniments en sèrie del concurs</translation>
+    </message>
+    <message>
+        <source>Event: %1 · session: %2</source>
+        <translation>Esdeveniment: %1 · sessió: %2</translation>
+    </message>
+    <message>
+        <source>No band serial event is bound to this session.</source>
+        <translation>No hi ha cap esdeveniment en sèrie de la banda vinculat a aquesta sessió.</translation>
+    </message>
+    <message>
+        <source>Pending or unused granted requests from this station can be retired. Check whether a granted number was already sent on air; never reuse a retired number.</source>
+        <translation>Les sol·licituds concedides pendents o no utilitzades d&apos;aquesta estació es poden retirar. Comproveu si un número concedit ja s&apos;ha enviat a l&apos;aire; mai reutilitzeu un número retirat.</translation>
+    </message>
+    <message>
+        <source>%1 · %2 · serial %3 · authority %4 · requester %5 · request %6</source>
+        <translation>%1 · %2 · sèrie %3 · autoritat %4 · sol·licitant %5 · sol·licitud %6</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>jubilat</translation>
+    </message>
+    <message>
+        <source>paused: serial %1 already assigned</source>
+        <translation>en pausa: la sèrie %1 ja està assignada</translation>
+    </message>
+    <message>
+        <source>paused: retired serial %1 returned</source>
+        <translation>en pausa: s&apos;ha retornat la sèrie retirada %1</translation>
+    </message>
+    <message>
+        <source>Retire…</source>
+        <translation>Jubilar-se...</translation>
+    </message>
+    <message>
+        <source>Requests may change while you browse. Refresh before making decisions.</source>
+        <translation>Les sol·licituds poden canviar mentre navegueu. Actualitzar abans de prendre decisions.</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>Anterior</translation>
+    </message>
+    <message>
+        <source>Page %1</source>
+        <translation>Pàgina %1</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>Pròxim</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>Actualitza</translation>
+    </message>
+    <message>
+        <source>Retire serial request?</source>
+        <translation>Retirar la sol·licitud en sèrie?</translation>
+    </message>
+    <message>
+        <source>Serial request retired. The authority may have reserved a serial; do not reuse it.</source>
+        <translation>S&apos;ha retirat la sol·licitud en sèrie. L&apos;autoritat pot haver reservat una sèrie; no el reutilitzeu.</translation>
+    </message>
+    <message>
+        <source>Retire granted serial %1 for %2? Check whether it was sent on air. It will be permanently unavailable for this request; never reuse it. A QSO already logged cannot be retired this way.</source>
+        <translation>Retirar la sèrie %1 concedida per a %2? Comproveu si s&apos;ha enviat a l&apos;aire. No estarà disponible permanentment per a aquesta sol·licitud; mai el reutilitzeu. Un QSO ja registrat no es pot retirar d&apos;aquesta manera.</translation>
+    </message>
+    <message>
+        <source>Retire request %1 for %2? The authority may already have reserved a serial. Never reuse that number.</source>
+        <translation>Retirar la sol·licitud %1 per a %2? És possible que l&apos;autoritat ja hagi reservat una sèrie. No reutilitzeu mai aquest número.</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancel·la</translation>
+    </message>
+    <message>
+        <source>Retire request</source>
+        <translation>Sol·licitud de retirada</translation>
+    </message>
+    <message>
+        <source>Experimental serial authority</source>
+        <translation>Autoritat de sèrie experimental</translation>
+    </message>
+    <message>
+        <source>Test only · configured for this session</source>
+        <translation>Només prova · configurat per a aquesta sessió</translation>
+    </message>
+    <message>
+        <source>Experimental UDP serials. Sender IDs are not authenticated; multiple authorities can issue the same number. A grant must be selected explicitly for each manual QSO.</source>
+        <translation>Sèries UDP experimentals. Els identificadors del remitent no estan autenticats; diverses autoritats poden emetre el mateix número. S&apos;ha de seleccionar una subvenció explícitament per a cada QSO manual.</translation>
+    </message>
+    <message>
+        <source>This station ID: %1. Select one authority for the contest. Configuration is cleared on restart; after reconfiguration a saved request resumes when the network is on. Leave both fields empty to disable.</source>
+        <translation>ID d&apos;aquesta estació: %1. Seleccioneu una autoritat per al concurs. La configuració s&apos;esborra en reiniciar; després de la reconfiguració, es reprèn una sol·licitud desada quan la xarxa està activada. Deixeu els dos camps buits per desactivar-los.</translation>
+    </message>
+    <message>
+        <source>CQ WPX serials by band (experimental)</source>
+        <translation>CQ WPX sèries per banda (experimental)</translation>
+    </message>
+    <message>
+        <source>Event ID</source>
+        <translation>Identificador d&apos;esdeveniment</translation>
+    </message>
+    <message>
+        <source>Band for this station</source>
+        <translation>Banda per a aquesta emissora</translation>
+    </message>
+    <message>
+        <source>For example: 20m</source>
+        <translation>Per exemple: 20m</translation>
+    </message>
+    <message>
+        <source>Use the same event ID and one authority on every station. Apply the new band before requesting a serial. Check the QSO band before transmitting.</source>
+        <translation>Utilitzeu el mateix identificador d&apos;esdeveniment i una autoritat a cada estació. Apliqueu la nova banda abans de sol·licitar una sèrie. Comproveu la banda QSO abans de transmetre.</translation>
+    </message>
+    <message>
+        <source>Authority station ID</source>
+        <translation>Identificador de l&apos;estació d&apos;autoritat</translation>
+    </message>
+    <message>
+        <source>Explicit authority ID</source>
+        <translation>Identificador d&apos;autoritat explícit</translation>
+    </message>
+    <message>
+        <source>Minimum serial</source>
+        <translation>Serial mínima</translation>
+    </message>
+    <message>
+        <source>Review the old request before associating it with the current contest. Verify scope and authority with the other stations. Scope: %1 · authority: %2 · state: %3 · serial: %4 · request: %5 · contest session: %6 · contest: %7</source>
+        <translation>Reviseu la sol·licitud antiga abans d&apos;associar-la al concurs actual. Verificar l&apos;abast i l&apos;autoritat amb les altres estacions. Àmbit: %1 · autoritat: %2 · estat: %3 · sèrie: %4 · sol·licitud: %5 · sessió del concurs: %6 · concurs: %7</translation>
+    </message>
+    <message>
+        <source>Review band event</source>
+        <translation>Revisió de l&apos;esdeveniment de la banda</translation>
+    </message>
+    <message>
+        <source>Review old request</source>
+        <translation>Revisa la sol·licitud antiga</translation>
+    </message>
+    <message>
+        <source>No unbound request is available for review.</source>
+        <translation>No hi ha cap sol·licitud no vinculada disponible per a la seva revisió.</translation>
+    </message>
+    <message>
+        <source>Associate with this contest</source>
+        <translation>Associa&apos;t a aquest concurs</translation>
+    </message>
+    <message>
+        <source>Request associated with this contest.</source>
+        <translation>Sol·licitud associada a aquest concurs.</translation>
+    </message>
+    <message>
+        <source>Applied for this session.</source>
+        <translation>Sol·licitat per a aquesta sessió.</translation>
+    </message>
+    <message>
+        <source>Request / retry</source>
+        <translation>Sol·licitar/tornar-ho</translation>
+    </message>
+    <message>
+        <source>Checking the saved request…</source>
+        <translation>S&apos;està comprovant la sol·licitud desada...</translation>
+    </message>
+    <message>
+        <source>Experimental QSO transfer</source>
+        <translation>Transferència de QSO experimental</translation>
+    </message>
+    <message>
+        <source>Shared-key mode encrypts only this experimental transfer. Group and station IDs remain visible; anyone with the key can impersonate a station. Legacy QSO and other network messages remain unencrypted. Use a new random key and transfer ID, and share the key separately.</source>
+        <translation>El mode de clau compartida només xifra aquesta transferència experimental. Els identificadors de grups i estacions romanen visibles; qualsevol persona amb la clau pot suplantar una emissora. QSO heretat i altres missatges de xarxa romanen sense xifrar. Utilitzeu una clau aleatòria i un identificador de transferència nous i compartiu la clau per separat.</translation>
+    </message>
+    <message>
+        <source>Experimental UDP broadcast: QSO data is not encrypted and any listener on the network may read it. Station IDs are not authenticated. Only share data with trusted stations and networks.</source>
+        <translation>Transmissió UDP experimental: les dades de QSO no estan xifrades i qualsevol oient de la xarxa pot llegir-les. Els identificadors d&apos;estació no estan autenticats. Comparteix dades només amb estacions i xarxes de confiança.</translation>
+    </message>
+    <message>
+        <source>Your station ID: %1. Both stations must enter the same transfer ID. The receiver arms first; the sender then sends one QSO. Received data is added only after review and confirmation.</source>
+        <translation>Identificador de l&apos;estació: %1. Les dues estacions han d&apos;introduir el mateix identificador de transferència. El receptor s&apos;arma primer; aleshores l&apos;emissor envia un QSO. Les dades rebudes només s&apos;afegeixen després de la revisió i confirmació.</translation>
+    </message>
+    <message>
+        <source>Shared key (64 hexadecimal characters; optional)</source>
+        <translation>Clau compartida (64 caràcters hexadecimals; opcional)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Mostra</translation>
+    </message>
+    <message>
+        <source>Generate</source>
+        <translation>Generar</translation>
+    </message>
+    <message>
+        <source>Use key</source>
+        <translation>Utilitza la clau</translation>
+    </message>
+    <message>
+        <source>Set the same random key on both stations before arming or sending. Leave it empty and choose Use key for unencrypted mode. Keys are not saved and are removed from this session when this window closes.</source>
+        <translation>Establiu la mateixa tecla aleatòria a les dues estacions abans d&apos;armar o enviar. Deixeu-lo buit i trieu Utilitza la clau per al mode sense xifrar. Les claus no es guarden i s&apos;eliminen d&apos;aquesta sessió quan es tanca aquesta finestra.</translation>
+    </message>
+    <message>
+        <source>Other station ID</source>
+        <translation>Identificador d&apos;una altra estació</translation>
+    </message>
+    <message>
+        <source>Transfer ID</source>
+        <translation>ID de transferència</translation>
+    </message>
+    <message>
+        <source>QSO UUID to send</source>
+        <translation>QSO UUID per enviar</translation>
+    </message>
+    <message>
+        <source>Arm receiver</source>
+        <translation>Receptor de braç</translation>
+    </message>
+    <message>
+        <source>Send QSO</source>
+        <translation>Envia QSO</translation>
+    </message>
+    <message>
+        <source>Request missing</source>
+        <translation>Falta la sol·licitud</translation>
+    </message>
+    <message>
+        <source>Review received QSO…</source>
+        <translation>Ressenya rebuda QSO...</translation>
+    </message>
+    <message>
+        <source>Cannot review the received QSO; check the current log.</source>
+        <translation>No es pot revisar el QSO rebut; comproveu el registre actual.</translation>
+    </message>
+    <message>
+        <source>Received %1 · UUID %2 · revision %3 · deleted %4</source>
+        <translation>S&apos;ha rebut %1 · UUID %2 · revisió %3 · s&apos;ha suprimit %4</translation>
+    </message>
+    <message>
+        <source>yes</source>
+        <translation>sí</translation>
+    </message>
+    <message>
+        <source>no</source>
+        <translation>no</translation>
+    </message>
+    <message>
+        <source>The receiver automatically requests the first or missing fragments every two seconds. Transfer state expires after five minutes of inactivity. If integrity verification fails, arm the receiver again. Closing this window clears the transfer.</source>
+        <translation>El receptor demana automàticament els primers fragments o els que falten cada dos segons. L&apos;estat de transferència caduca després de cinc minuts d&apos;inactivitat. Si la verificació d&apos;integritat falla, torneu a armar el receptor. Tancar aquesta finestra s&apos;esborra la transferència.</translation>
+    </message>
+    <message>
+        <source>Choose another DecoDXLog log</source>
+        <translation>Trieu un altre registre DecoDXLog</translation>
+    </message>
+    <message>
+        <source>DecoDXLog logs (*.sqlite *.db)</source>
+        <translation>Registres de DecoDXLog (*.sqlite *.db)</translation>
+    </message>
+    <message>
+        <source>All files (*)</source>
+        <translation>Tots els fitxers (*)</translation>
+    </message>
+    <message>
+        <source>Cannot start comparison; choose an existing log and reopen the current log if necessary.</source>
+        <translation>No es pot iniciar la comparació; trieu un registre existent i torneu a obrir el registre actual si cal.</translation>
+    </message>
+    <message>
+        <source>Compare station logs</source>
+        <translation>Compareu els registres de l&apos;estació</translation>
+    </message>
+    <message>
+        <source>Snapshot comparison · imports require confirmation</source>
+        <translation>Comparació d&apos;instantànies · les importacions requereixen confirmació</translation>
+    </message>
+    <message>
+        <source>Only current log</source>
+        <translation>Només el registre actual</translation>
+    </message>
+    <message>
+        <source>Only selected log</source>
+        <translation>Només el registre seleccionat</translation>
+    </message>
+    <message>
+        <source>Revision differs</source>
+        <translation>La revisió és diferent</translation>
+    </message>
+    <message>
+        <source>Content differs</source>
+        <translation>El contingut és diferent</translation>
+    </message>
+    <message>
+        <source>Deletion differs</source>
+        <translation>L&apos;eliminació és diferent</translation>
+    </message>
+    <message>
+        <source>Compare the open log with a local copy from another station. The comparison does not contact the station. Missing QSO can be imported after inspection and confirmation. Matching covers ADIF fields only; attachments and local metadata are excluded.</source>
+        <translation>Compareu el registre obert amb una còpia local d&apos;una altra estació. La comparació no es posa en contacte amb l&apos;estació. El QSO que falten es pot importar després de la inspecció i la confirmació. La concordança només cobreix els camps ADIF; s&apos;exclouen els fitxers adjunts i les metadades locals.</translation>
+    </message>
+    <message>
+        <source>Choose log…</source>
+        <translation>Tria el registre...</translation>
+    </message>
+    <message>
+        <source>Cancel comparison</source>
+        <translation>Cancel·la la comparació</translation>
+    </message>
+    <message>
+        <source>Comparing snapshots…</source>
+        <translation>S&apos;estan comparant instantànies...</translation>
+    </message>
+    <message>
+        <source>A log changed or was replaced; compare again.</source>
+        <translation>Un registre ha canviat o s&apos;ha substituït; compara de nou.</translation>
+    </message>
+    <message>
+        <source>Matching %1 · only current %2 · only selected %3 · revision %4 · content %5 · deletion %6</source>
+        <translation>Coincideix amb %1 · només %2 actual · només seleccionat %3 · revisió %4 · contingut %5 · supressió %6</translation>
+    </message>
+    <message>
+        <source>Showing the first 200 differences; counts include all records.</source>
+        <translation>Mostrant les primeres 200 diferències; els recomptes inclouen tots els registres.</translation>
+    </message>
+    <message>
+        <source>Current: %1 %2 %3 %4 · rev %5</source>
+        <translation>Actual: %1 %2 %3 %4 · rev %5</translation>
+    </message>
+    <message>
+        <source>Selected: %1 %2 %3 %4 · rev %5</source>
+        <translation>Seleccionat: %1 %2 %3 %4 · rev %5</translation>
+    </message>
+    <message>
+        <source>Inspect all fields…</source>
+        <translation>Inspeccioneu tots els camps...</translation>
+    </message>
+    <message>
+        <source>A log changed; compare again.</source>
+        <translation>Un registre ha canviat; compara de nou.</translation>
+    </message>
+    <message>
+        <source>%1: current %2 · selected %3</source>
+        <translation>%1: %2 actual · seleccionat %3</translation>
+    </message>
+    <message>
+        <source>not present</source>
+        <translation>no present</translation>
+    </message>
+    <message>
+        <source>%1 additional fields omitted</source>
+        <translation>%1 camps addicionals omesos</translation>
+    </message>
+    <message>
+        <source>Inspect QSO fields</source>
+        <translation>Inspeccioneu els camps de QSO</translation>
+    </message>
+    <message>
+        <source>Read-only snapshot · no changes applied</source>
+        <translation>Instantània de només lectura · no s&apos;han aplicat canvis</translation>
+    </message>
+    <message>
+        <source>Fields are shown up to 2048 characters. Long values are marked; attachments and local metadata are not shown.</source>
+        <translation>Els camps es mostren fins a 2048 caràcters. Els valors llargs estan marcats; els fitxers adjunts i les metadades locals no es mostren.</translation>
+    </message>
+    <message>
+        <source>Sender %1 · source log %2</source>
+        <translation>Remitent %1 · registre d&apos;origen %2</translation>
+    </message>
+    <message>
+        <source>Received over the network with a shared key. Any key holder can impersonate a station; verify the source before applying.</source>
+        <translation>Rebut a través de la xarxa amb una clau compartida. Qualsevol titular de claus pot suplantar una emissora; verificar la font abans de sol·licitar-la.</translation>
+    </message>
+    <message>
+        <source>Received over the network without authentication. The sender can be impersonated; verify the source before applying.</source>
+        <translation>Rebut a través de la xarxa sense autenticació. El remitent es pot suplantar; verificar la font abans de sol·licitar-la.</translation>
+    </message>
+    <message>
+        <source>The received snapshot may no longer match the sender&apos;s current log.</source>
+        <translation>És possible que la instantània rebuda ja no coincideixi amb el registre actual del remitent.</translation>
+    </message>
+    <message>
+        <source>Open and read every page of each long field before importing or applying. Remaining: %1</source>
+        <translation>Obriu i llegiu totes les pàgines de cada camp llarg abans d&apos;importar o aplicar. Restant: %1</translation>
+    </message>
+    <message>
+        <source>Reading QSO snapshots…</source>
+        <translation>Llegint instantànies de QSO...</translation>
+    </message>
+    <message>
+        <source>Read field name…</source>
+        <translation>Llegeix el nom del camp...</translation>
+    </message>
+    <message>
+        <source>Read current value…</source>
+        <translation>Llegeix el valor actual...</translation>
+    </message>
+    <message>
+        <source>Read selected value…</source>
+        <translation>Llegeix el valor seleccionat...</translation>
+    </message>
+    <message>
+        <source>Import this missing QSO…</source>
+        <translation>Importa aquest QSO que falta...</translation>
+    </message>
+    <message>
+        <source>Review deletion…</source>
+        <translation>Supressió de ressenyes...</translation>
+    </message>
+    <message>
+        <source>Review selected changes…</source>
+        <translation>Revisa els canvis seleccionats...</translation>
+    </message>
+    <message>
+        <source>Read long field</source>
+        <translation>Llegir camp llarg</translation>
+    </message>
+    <message>
+        <source>Read through position %1 of %2</source>
+        <translation>Llegiu la posició %1 de %2</translation>
+    </message>
+    <message>
+        <source>Restart</source>
+        <translation>Reinicieu</translation>
+    </message>
+    <message>
+        <source>Next page</source>
+        <translation>Pàgina següent</translation>
+    </message>
+    <message>
+        <source>Import reviewed QSO?</source>
+        <translation>Importar QSO revisat?</translation>
+    </message>
+    <message>
+        <source>Received QSO imported.</source>
+        <translation>QSO rebut importat.</translation>
+    </message>
+    <message>
+        <source>QSO imported. Compare the logs again.</source>
+        <translation>QSO importat. Torneu a comparar els registres.</translation>
+    </message>
+    <message>
+        <source>Import this QSO into the current log? Its ADIF fields and QSL states will be copied. Attachments, local service metadata and station profile are not copied. The QSO may be included in the normal Cloud sync.</source>
+        <translation>Importeu aquest QSO al registre actual? Es copiaran els seus camps ADIF i estats QSL. Els fitxers adjunts, les metadades del servei local i el perfil de l&apos;estació no es copien. El QSO es pot incloure a la sincronització normal del núvol.</translation>
+    </message>
+    <message>
+        <source>The current log will be checked again. Existing or duplicate QSO are not overwritten.</source>
+        <translation>Es tornarà a comprovar el registre actual. Els QSO existents o duplicats no es sobreescriuen.</translation>
+    </message>
+    <message>
+        <source>The current log and selected log will be checked again. Existing or duplicate QSO are not overwritten.</source>
+        <translation>El registre actual i el registre seleccionat es tornaran a comprovar. Els QSO existents o duplicats no es sobreescriuen.</translation>
+    </message>
+    <message>
+        <source>Import QSO</source>
+        <translation>Importa QSO</translation>
+    </message>
+    <message>
+        <source>Delete current QSO?</source>
+        <translation>Vols suprimir el QSO actual?</translation>
+    </message>
+    <message>
+        <source>Apply selected QSO fields?</source>
+        <translation>Voleu aplicar els camps QSO seleccionats?</translation>
+    </message>
+    <message>
+        <source>Received change applied.</source>
+        <translation>S&apos;ha aplicat el canvi rebut.</translation>
+    </message>
+    <message>
+        <source>Change applied. Compare the logs again.</source>
+        <translation>S&apos;ha aplicat el canvi. Torneu a comparar els registres.</translation>
+    </message>
+    <message>
+        <source>Delete the current QSO? It remains in history, and configured services may receive a deletion.</source>
+        <translation>Vols suprimir el QSO actual? Es manté a l&apos;historial i els serveis configurats poden rebre una supressió.</translation>
+    </message>
+    <message>
+        <source>Replace the current QSO&apos;s ADIF fields and QSL states with the received values? Existing station profile and attachments remain. Configured services may receive the change.</source>
+        <translation>Substituir els camps ADIF actuals del QSO i els estats QSL amb els valors rebuts? El perfil de l&apos;estació i els fitxers adjunts existents es mantenen. Els serveis configurats poden rebre el canvi.</translation>
+    </message>
+    <message>
+        <source>Replace the current QSO&apos;s ADIF fields and QSL states with the selected log&apos;s values? Existing station profile and attachments remain. Configured services may receive the change.</source>
+        <translation>Substituïu els camps ADIF actuals del QSO i els estats QSL amb els valors del registre seleccionat? El perfil de l&apos;estació i els fitxers adjunts existents es mantenen. Els serveis configurats poden rebre el canvi.</translation>
+    </message>
+    <message>
+        <source>The QSO will be checked again. This is an explicit choice, not an automatic merge.</source>
+        <translation>Es tornarà a comprovar el QSO. Aquesta és una elecció explícita, no una fusió automàtica.</translation>
+    </message>
+    <message>
+        <source>Delete QSO</source>
+        <translation>Suprimeix QSO</translation>
+    </message>
+    <message>
+        <source>Apply changes</source>
+        <translation>Aplica els canvis</translation>
     </message>
 </context>
 <context>
@@ -2426,8 +4712,520 @@ L&apos;indicatiu que Decodium treballa hi surt tot sol.</translation>
         <translation>Les regles de %1 no són al programa: els QSO van al registre i al Cabrillo, però la puntuació s&apos;ha de comptar en un altre lloc.</translation>
     </message>
     <message>
+        <source>The contest score changed. Reopen this list to refresh it.</source>
+        <translation>La puntuació del concurs ha canviat. Torneu a obrir aquesta llista per actualitzar-la.</translation>
+    </message>
+    <message>
+        <source>The QSO or session changed. Refresh the contest score.</source>
+        <translation>El QSO o sessió ha canviat. Actualitza la puntuació del concurs.</translation>
+    </message>
+    <message>
+        <source>The QSO or log changed. Run the review again.</source>
+        <translation>El QSO o el registre ha canviat. Torna a executar la revisió.</translation>
+    </message>
+    <message>
+        <source>callsign missing</source>
+        <translation>falta indicatiu</translation>
+    </message>
+    <message>
+        <source>band missing</source>
+        <translation>falta la banda</translation>
+    </message>
+    <message>
+        <source>not on 10 metres</source>
+        <translation>no a 10 metres</translation>
+    </message>
+    <message>
+        <source>mode missing</source>
+        <translation>falta el mode</translation>
+    </message>
+    <message>
+        <source>mode not eligible</source>
+        <translation>mode no apte</translation>
+    </message>
+    <message>
+        <source>received report missing</source>
+        <translation>falta l&apos;informe rebut</translation>
+    </message>
+    <message>
+        <source>received report needs review</source>
+        <translation>cal revisar l&apos;informe rebut</translation>
+    </message>
+    <message>
+        <source>frequency invalid</source>
+        <translation>freqüència no vàlida</translation>
+    </message>
+    <message>
+        <source>frequency missing</source>
+        <translation>falta de freqüència</translation>
+    </message>
+    <message>
+        <source>frequency outside 10 metres</source>
+        <translation>freqüència fora de 10 metres</translation>
+    </message>
+    <message>
+        <source>CW frequency outside contest limit</source>
+        <translation>Freqüència CW fora del límit del concurs</translation>
+    </message>
+    <message>
+        <source>cross-band contact</source>
+        <translation>contacte de banda creuada</translation>
+    </message>
+    <message>
+        <source>receive frequency invalid; review the contact</source>
+        <translation>freqüència de recepció no vàlida; revisa el contacte</translation>
+    </message>
+    <message>
+        <source>contact through a repeater or gateway</source>
+        <translation>contacte mitjançant un repetidor o passarel·la</translation>
+    </message>
+    <message>
+        <source>internet-assisted path requires review; remote control alone may be permitted</source>
+        <translation>el camí assistit per Internet requereix una revisió; només es pot permetre el control remot</translation>
+    </message>
+    <message>
+        <source>unrecognised propagation requires review</source>
+        <translation>la propagació no reconeguda requereix una revisió</translation>
+    </message>
+    <message>
+        <source>satellite contact requires rule review</source>
+        <translation>El contacte per satèl·lit requereix una revisió de la regla</translation>
+    </message>
+    <message>
+        <source>station origin not reviewed</source>
+        <translation>origen de l&apos;estació no revisat</translation>
+    </message>
+    <message>
+        <source>received serial invalid</source>
+        <translation>sèrie rebut no vàlida</translation>
+    </message>
+    <message>
+        <source>DXCC not verified or conflicts with origin</source>
+        <translation>DXCC no verificat o entra en conflicte amb l&apos;origen</translation>
+    </message>
+    <message>
+        <source>received exchange invalid</source>
+        <translation>L&apos;intercanvi rebut no és vàlid</translation>
+    </message>
+    <message>
+        <source>contest period not reviewed</source>
+        <translation>període del concurs no revisat</translation>
+    </message>
+    <message>
+        <source>QSO time unavailable</source>
+        <translation>L&apos;hora de QSO no està disponible</translation>
+    </message>
+    <message>
+        <source>outside contest period</source>
+        <translation>fora del període del concurs</translation>
+    </message>
+    <message>
+        <source>QSO crosses contest start; review timing</source>
+        <translation>Inici del concurs de creus QSO; temps de revisió</translation>
+    </message>
+    <message>
+        <source>recorded QSO end time is invalid</source>
+        <translation>l&apos;hora de finalització de QSO registrada no és vàlida</translation>
+    </message>
+    <message>
+        <source>QSO end is at or beyond contest end; review timing</source>
+        <translation>El final del QSO és al final del concurs o més enllà; temps de revisió</translation>
+    </message>
+    <message>
+        <source>contest-call identity not reviewed</source>
+        <translation>identitat de la convocatòria de concurs no revisada</translation>
+    </message>
+    <message>
+        <source>duplicate contacts have different multipliers; review both</source>
+        <translation>els contactes duplicats tenen multiplicadors diferents; revisa tots dos</translation>
+    </message>
+    <message>
+        <source>excluded by operator from this preview</source>
+        <translation>exclòs per l&apos;operador d&apos;aquesta vista prèvia</translation>
+    </message>
+    <message>
+        <source>outside the selected mode category</source>
+        <translation>fora de la categoria de mode seleccionada</translation>
+    </message>
+    <message>
+        <source>needs review</source>
+        <translation>necessita revisió</translation>
+    </message>
+    <message>
+        <source>candidate: %1 points, %2</source>
+        <translation>candidat: %1 punts, %2</translation>
+    </message>
+    <message>
+        <source>duplicate candidate</source>
+        <translation>candidat duplicat</translation>
+    </message>
+    <message>
+        <source>excluded: %1</source>
+        <translation>Excloent: %1</translation>
+    </message>
+    <message>
+        <source>check: %1</source>
+        <translation>check: %1</translation>
+    </message>
+    <message>
+        <source>The log or session changed. Run the review again.</source>
+        <translation>S&apos; ha canviat el registre o la sessió. Torneu a executar la revisió.</translation>
+    </message>
+    <message>
+        <source>Declared operating time</source>
+        <translation>Temps d&apos; operació Declaat</translation>
+    </message>
+    <message>
+        <source>Enter every operating interval within the contest period, one UTC start/end pair per line. Silence between logged QSO does not establish an off period. Times and completeness are your declaration.</source>
+        <translation>Introduïu cada interval operatiu en el període de concurs, un UTC inicia/ end parell per línia. Silenci entre el registre QSO No estableix un període fora de servei. El temps i la completa són la declaració.</translation>
+    </message>
+    <message>
+        <source>I included all operating intervals for this period</source>
+        <translation>Vaig incloure tots els intervals d&apos;operacions per aquest període</translation>
+    </message>
+    <message>
+        <source>Check declared time</source>
+        <translation>Comprova el temps declarat</translation>
+    </message>
+    <message>
+        <source>Declared: %1 h · Counted including short breaks: %2 h · Over 36 h: %3 · Breaks under 30 min: %4 · QSO outside declared intervals: %5 · Uncertain QSO: %6 · Duration needs review: %7. Verify the declaration and rules.</source>
+        <translation>Declad: %1 h · Compteut incloent-hi descansos curts: %2 h · més de 36 h: %3 · Divideix sota 30 min: %4 · QSO intervals declarats fora: %5 · Incert QSO: %6 · La durada necessita revisió: %7Verifica la declaració i les regles.</translation>
+    </message>
+    <message>
+        <source>yes</source>
+        <translation>sí</translation>
+    </message>
+    <message>
+        <source>no</source>
+        <translation>no</translation>
+    </message>
+    <message>
+        <source>No declaration checked yet.</source>
+        <translation>Encara no s&apos; ha comprovat cap declaració.</translation>
+    </message>
+    <message>
+        <source>Begins before contest; ends after start</source>
+        <translation>Comença abans del concurs, s&apos; acaba després de començar</translation>
+    </message>
+    <message>
+        <source>Ends outside operation</source>
+        <translation>Finalitza l&apos; operació exterior</translation>
+    </message>
+    <message>
+        <source>Starts outside operation</source>
+        <translation>Inicia l&apos; operació exterior</translation>
+    </message>
+    <message>
+        <source>Invalid end time</source>
+        <translation>Hora final no vàlida</translation>
+    </message>
+    <message>
+        <source>Start and end are identical</source>
+        <translation>Inicia i final són idèntiques</translation>
+    </message>
+    <message>
+        <source>Uncertain session assignment</source>
+        <translation>Incerta l&apos; assignació de sessió</translation>
+    </message>
+    <message>
+        <source>Start time unavailable</source>
+        <translation>Hora d&apos; inici no disponible</translation>
+    </message>
+    <message>
+        <source>End time unavailable</source>
+        <translation>Hora final no disponible</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Tancar</translation>
+    </message>
+    <message>
+        <source>Review QSO: %1</source>
+        <translation>Revisió QSO: %1</translation>
+    </message>
+    <message>
+        <source>Recorded: %1 · %2 · %3 MHz · report %4 · exchange %5 · DXCC %6</source>
+        <translation>Gravat: %1 · %2 · %3 MHz (informe) %4 · intercanvi %5 · DXCC %6</translation>
+    </message>
+    <message>
+        <source>Propagation: %1 · satellite: %2 · receive band: %3 · receive frequency: %4 MHz</source>
+        <translation>Proporció: %1 · satèl· lit: %2 · Rebre una banda: %3 · S&apos; ha rebut la freqüència: %4 MHz</translation>
+    </message>
+    <message>
+        <source>Review the station&apos;s actual operating location and its contest-call identity. These are your assertions, not automatic verification. Edit the QSO separately if recorded data is wrong.</source>
+        <translation>Reviseu la localització operativa de l&apos; estació i la seva identitat en concurs. Aquestes són les vostres declaracions, no la verificació automàtica. Editeu la localització QSO per separat si les dades gravades estan equivocades.</translation>
+    </message>
+    <message>
+        <source>Select station origin…</source>
+        <translation>Seleccioneu l&apos; origen de l&apos; estació...</translation>
+    </message>
+    <message>
+        <source>United States (including Alaska and Hawaii)</source>
+        <translation>Estats Units (inclosos Alaska i Hawaii)</translation>
+    </message>
+    <message>
+        <source>Canada</source>
+        <translation>Canadà</translation>
+    </message>
+    <message>
+        <source>Mexico</source>
+        <translation>Mèxic</translation>
+    </message>
+    <message>
+        <source>Other DX entity</source>
+        <translation>Una altra entitat DX</translation>
+    </message>
+    <message>
+        <source>Maritime mobile</source>
+        <translation>Mòbil marítim</translation>
+    </message>
+    <message>
+        <source>Reviewed contest-call identity without portable suffix</source>
+        <translation>Identitat de trucada de concurs revisada sense sufix portàtil</translation>
+    </message>
+    <message>
+        <source>I reviewed the station origin and contest-call identity</source>
+        <translation>Vaig revisar l&apos;origen de l&apos;estació i la identitat de la trucada del concurs</translation>
+    </message>
+    <message>
+        <source>I verified this DXCC entity is eligible</source>
+        <translation>He verificat que aquesta entitat DXCC és apta</translation>
+    </message>
+    <message>
+        <source>Exclude this QSO from this preview only</source>
+        <translation>Exclou aquest QSO només d&apos;aquesta previsualització</translation>
+    </message>
+    <message>
+        <source>Remove review</source>
+        <translation>Elimina la ressenya</translation>
+    </message>
+    <message>
+        <source>Exclude</source>
+        <translation>Exclou</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancel·la</translation>
+    </message>
+    <message>
+        <source>Use review</source>
+        <translation>Utilitzeu la revisió</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter · period review</source>
+        <translation>ARRL 10 metres · revisió del període</translation>
+    </message>
+    <message>
+        <source>Enter the official edition start in UTC. Reviews up to 1,000 tracked session QSO; uncertain assignments require separate review. Period counts are a snapshot; the provisional score is not official or an eligibility check.</source>
+        <translation>Introduïu l&apos;inici de l&apos;edició oficial a UTC. Revisa fins a 1.000 QSO de sessions de seguiment; les tasques incertes requereixen una revisió per separat. Els recomptes de períodes són una instantània; la puntuació provisional no és oficial ni un control d&apos;elegibilitat.</translation>
+    </message>
+    <message>
+        <source>Year</source>
+        <translation>Any</translation>
+    </message>
+    <message>
+        <source>Suggest start</source>
+        <translation>Suggereix començar</translation>
+    </message>
+    <message>
+        <source>Enter a year between 1900 and 9998.</source>
+        <translation>Introduïu un any entre 1900 i 9998.</translation>
+    </message>
+    <message>
+        <source>Suggestion follows the recurring ARRL 10-Meter rule v1.3b. Verify the official calendar for the edition; you can edit the start.</source>
+        <translation>El suggeriment segueix la regla recurrent de 10 metres ARRL v1.3b. Verificar el calendari oficial de l&apos;edició; podeu editar l&apos;inici.</translation>
+    </message>
+    <message>
+        <source>The start changed. Run the review again.</source>
+        <translation>L&apos;inici va canviar. Torna a executar la revisió.</translation>
+    </message>
+    <message>
+        <source>Review</source>
+        <translation>Revisió</translation>
+    </message>
+    <message>
+        <source>Inside: %1 · Outside: %2 · Check time: %3 · Uncertain assignment: %4</source>
+        <translation>Interior: %1 · Exterior: %2 · Hora de comprovació: %3 · Assignació incerta: %4</translation>
+    </message>
+    <message>
+        <source>No review run yet.</source>
+        <translation>Encara no s&apos;ha fet cap revisió.</translation>
+    </message>
+    <message>
+        <source>time unavailable</source>
+        <translation>temps no disponible</translation>
+    </message>
+    <message>
+        <source>inside</source>
+        <translation>dins</translation>
+    </message>
+    <message>
+        <source>outside</source>
+        <translation>fora</translation>
+    </message>
+    <message>
+        <source>crosses contest start</source>
+        <translation>Inici de concurs de creus</translation>
+    </message>
+    <message>
+        <source>uncertain assignment</source>
+        <translation>Assignació incerta</translation>
+    </message>
+    <message>
+        <source>check time</source>
+        <translation>hora de comprovació</translation>
+    </message>
+    <message>
+        <source>excluded by you</source>
+        <translation>Excloent per vós</translation>
+    </message>
+    <message>
+        <source>reviewed</source>
+        <translation>Repassat</translation>
+    </message>
+    <message>
+        <source>Provisional %1 score: %2 points × %3 multipliers = %4 · usable %5 · review %6 · excluded %7 · duplicates %8. Not an official score.</source>
+        <translation>Provisional %1 Puntuació: %2 punts × %3 multiplicadors = %4 Es pot usar %5 · revisió %6 · exclòs %7 · duplicats %8No és una puntuació oficial.</translation>
+    </message>
+    <message>
+        <source>Reviews are temporary. Only explicitly reviewed QSO can contribute; category, operating time and official eligibility are not checked.</source>
+        <translation>Les revisions són temporals. Tan sols es revisen explícitament QSO poden contribuir, la categoria, el temps operatiu i l&apos; aigibilitat oficial no estan marcades.</translation>
+    </message>
+    <message>
+        <source>Declared-time review: %1 conflicts, %2 uncertain QSO, %3 durations to review, %4 short breaks; over 36 h: %5. It does not change the candidate score; category and eligibility remain unchecked.</source>
+        <translation>La revisió de l&apos; hora Declaada: %1 - Els conflictes. %2 incerta QSO, %3 Temps a revisar. %4 Descansos curts; més de 36 h: %5. No canvia la puntuació candidata; la categoria i l&apos;eligència segueixen sense marcar.</translation>
+    </message>
+    <message>
+        <source>Declared operating time not reviewed. Category and eligibility remain unchecked.</source>
+        <translation>El temps d&apos; operació no ha estat revisada. categoria i igibilitat continuen sense marcar.</translation>
+    </message>
+    <message>
+        <source>Mixed</source>
+        <translation>Mixt</translation>
+    </message>
+    <message>
+        <source>CW only</source>
+        <translation>Només CW</translation>
+    </message>
+    <message>
+        <source>Phone only</source>
+        <translation>Només telèfon</translation>
+    </message>
+    <message>
+        <source>Calculate provisional score</source>
+        <translation>Calcula la puntuació provisional</translation>
+    </message>
+    <message>
+        <source>Operating time…</source>
+        <translation>Temps operatiu...</translation>
+    </message>
+    <message>
+        <source>Repeated QSO with conflicting details</source>
+        <translation>Repetit QSO amb detalls en conflicte</translation>
+    </message>
+    <message>
+        <source>Showing %1 of %2 conflicts. Open either QSO to review its exchange.</source>
+        <translation>Mostrant %1 de %2 conflictes. Obre tampoc QSO Per revisar el seu intercanvi.</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>Anterior</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>Pròxim</translation>
+    </message>
+    <message>
+        <source>QSO outside contest rules</source>
+        <translation>QSO fora de les regles de concurs</translation>
+    </message>
+    <message>
+        <source>Showing %1 of %2 QSO. Review the mode, band and date/time in each QSO.</source>
+        <translation>Mostrant %1 de %2 QSO. Revisió del mode, banda i data/ hora en cada QSO.</translation>
+    </message>
+    <message>
+        <source>invalid date/time</source>
+        <translation>data/ hora no vàlida</translation>
+    </message>
+    <message>
+        <source>Open QSO</source>
+        <translation>Obre QSO</translation>
+    </message>
+    <message>
+        <source>QSO needing exchange review</source>
+        <translation>QSO necessita revisar l&apos; intercanvi</translation>
+    </message>
+    <message>
+        <source>Showing %1 of %2 QSO. Review the received exchange in each QSO.</source>
+        <translation>Mostrant %1 de %2 QSO. Revieweu l&apos;intercanvi rebut en cada QSO.</translation>
+    </message>
+    <message>
+        <source>QSO needing geography review</source>
+        <translation>QSO necessita revisió geografia</translation>
+    </message>
+    <message>
+        <source>Showing %1 of %2 QSO. Review the saved data and lookup; neither is automatically assumed correct.</source>
+        <translation>Mostrant %1 de %2 QSO. Reviseu les dades desades i cerqueu; cap dels dos s&apos;assumeix automàticament correcte.</translation>
+    </message>
+    <message>
+        <source>saved continent: %1; lookup: %2</source>
+        <translation>continent salvat: %1; cerca: %2</translation>
+    </message>
+    <message>
+        <source>country, continent or zone needs review</source>
+        <translation>país, continent o zona necessita una revisió</translation>
+    </message>
+    <message>
+        <source>Use saved…</source>
+        <translation>Utilitza desat...</translation>
+    </message>
+    <message>
+        <source>Confirm saved continent</source>
+        <translation>Confirma el continent desat</translation>
+    </message>
+    <message>
+        <source>Use the saved continent %1 for %2 in this contest, despite lookup suggesting %3? Confirm only after checking the contact. This affects the provisional score.</source>
+        <translation>Utilitzeu el continent desat %1 per a %2 en aquest concurs, tot i que la cerca suggereix %3? Confirmeu només després de comprovar el contacte. Això afecta la puntuació provisional.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter scoring is provisional. The Cabrillo header offers a provisional export for operator review.</source>
+        <translation>La puntuació ARRL 10 metres és provisional. La capçalera de Cabrillo ofereix una exportació provisional per a la revisió de l&apos;operador.</translation>
+    </message>
+    <message>
+        <source>The rules of %1 are not in the program: QSO remain in the log, but scoring and Cabrillo export require a verified rule sheet.</source>
+        <translation>Les regles de %1 no estan al programa: els QSO romanen al registre, però la puntuació i l&apos;exportació de Cabrillo requereixen un full de regles verificat.</translation>
+    </message>
+    <message>
         <source>No contest session open.</source>
         <translation>Cap sessió de concurs oberta.</translation>
+    </message>
+    <message>
+        <source>Review contest period…</source>
+        <translation>Revisa el període del concurs...</translation>
+    </message>
+    <message>
+        <source>%1 QSO excluded from the score need mode, band or date/time review: %2</source>
+        <translation>%1 QSO exclòs de la revisió del mode de partitura, banda o data/hora: %2</translation>
+    </message>
+    <message>
+        <source>Review QSO…</source>
+        <translation>Revisa el QSO...</translation>
+    </message>
+    <message>
+        <source>%1 QSO have a missing or invalid received exchange; review them in the log: %2</source>
+        <translation>%1 QSO té un intercanvi rebut o no és vàlid; reviseu-los al registre: %2</translation>
+    </message>
+    <message>
+        <source>%1 QSO need country, continent or zone review; their points are not included.</source>
+        <translation>%1 QSO necessita una revisió de país, continent o zona; els seus punts no estan inclosos.</translation>
+    </message>
+    <message>
+        <source>%1 repeated QSO have conflicting details; review them in the log: %2</source>
+        <translation>Els QSO repetits de %1 tenen detalls conflictius; reviseu-los al registre: %2</translation>
+    </message>
+    <message>
+        <source>Review conflicting QSO…</source>
+        <translation>Revisa el QSO conflictiu...</translation>
     </message>
     <message>
         <source>Points</source>
@@ -2493,6 +5291,46 @@ L&apos;indicatiu que Decodium treballa hi surt tot sol.</translation>
     <message>
         <source>Contest</source>
         <translation>Contest</translation>
+    </message>
+    <message>
+        <source>Station location (DX or state/province)</source>
+        <translation>Ubicació de l&apos;estació (DX o estat/província)</translation>
+    </message>
+    <message>
+        <source>Sent zone and location</source>
+        <translation>Zona enviada i ubicació</translation>
+    </message>
+    <message>
+        <source>%1 QSO need band, mode or time review. The log can be exported, but its incomplete score will not be added automatically.</source>
+        <translation>%1 QSO necessita una revisió de banda, mode o temps. El registre es pot exportar, però la seva puntuació incompleta no s&apos;afegirà automàticament.</translation>
+    </message>
+    <message>
+        <source>%1 QSO have a missing or invalid received exchange. Review the log; the score will not be added automatically.</source>
+        <translation>%1 QSO té un intercanvi rebut o no és vàlid. Reviseu el registre; la puntuació no s&apos;afegirà automàticament.</translation>
+    </message>
+    <message>
+        <source>%1 repeated QSO have conflicting provinces. Check the log; the score will not be added automatically.</source>
+        <translation>Els QSO repetits de %1 tenen províncies conflictives. Comproveu el registre; la puntuació no s&apos;afegirà automàticament.</translation>
+    </message>
+    <message>
+        <source>Provisional score: verify each station&apos;s operating location and licence, the contest period and all other eligibility rules before submitting.</source>
+        <translation>Puntuació provisional: comproveu la ubicació i la llicència d&apos;operació de cada estació, el període del concurs i totes les altres regles d&apos;elegibilitat abans d&apos;enviar-les.</translation>
+    </message>
+    <message>
+        <source>%1 QSO need geography review. The log can be exported, but its incomplete score will not be added automatically.</source>
+        <translation>%1 QSO necessita una revisió de geografia. El registre es pot exportar, però la seva puntuació incompleta no s&apos;afegirà automàticament.</translation>
+    </message>
+    <message>
+        <source>Quick export is unavailable. Use the Cabrillo header in the contest window for a provisional log requiring review.</source>
+        <translation>L&apos;exportació ràpida no està disponible. Utilitzeu la capçalera de Cabrillo a la finestra del concurs per obtenir un registre provisional que requereixi una revisió.</translation>
+    </message>
+    <message>
+        <source>Cabrillo export is unavailable because this contest has no verified rule sheet.</source>
+        <translation>L&apos;exportació de Cabrillo no està disponible perquè aquest concurs no té un full de regles verificat.</translation>
+    </message>
+    <message>
+        <source>The contest score is unavailable and will not be added automatically.</source>
+        <translation>La puntuació del concurs no està disponible i no s&apos;afegirà automàticament.</translation>
     </message>
     <message>
         <source>QSO</source>
@@ -2644,6 +5482,42 @@ L&apos;indicatiu que Decodium treballa hi surt tot sol.</translation>
         <translation>Nr r</translation>
     </message>
     <message>
+        <source>Cannot start report review.</source>
+        <translation>No es pot iniciar la revisió de l&apos;informe.</translation>
+    </message>
+    <message>
+        <source>Selection changed; load goals again. A save may have completed for the previous selection.</source>
+        <translation>La selecció ha canviat; carregar gols de nou. És possible que s&apos;hagi completat un desat per a la selecció anterior.</translation>
+    </message>
+    <message>
+        <source>Saved goals removed from this log.</source>
+        <translation>Els objectius desats s&apos;han eliminat d&apos;aquest registre.</translation>
+    </message>
+    <message>
+        <source>Goals saved in this log.</source>
+        <translation>Gols guardats en aquest registre.</translation>
+    </message>
+    <message>
+        <source>Goals loaded; edit and save explicitly.</source>
+        <translation>Gols carregats; editar i guardar de manera explícita.</translation>
+    </message>
+    <message>
+        <source>The selection changed; compare again.</source>
+        <translation>La selecció va canviar; compara de nou.</translation>
+    </message>
+    <message>
+        <source>Band-scoped serial macros are unavailable while radio 2 has focus; select radio 1.</source>
+        <translation>Les macros sèrie amb abast de banda no estan disponibles mentre Radio 2 té el focus; seleccioneu la ràdio 1.</translation>
+    </message>
+    <message>
+        <source>The selected serial grant changed; review it before transmitting.</source>
+        <translation>La subvenció en sèrie seleccionada ha canviat; revisa-ho abans de transmetre.</translation>
+    </message>
+    <message>
+        <source>Log changed; load goals again before saving.</source>
+        <translation>Registre canviat; Torneu a carregar els objectius abans de desar-los.</translation>
+    </message>
+    <message>
         <source>%1 · log</source>
         <translation>%1 · log</translation>
     </message>
@@ -2656,8 +5530,28 @@ L&apos;indicatiu que Decodium treballa hi surt tot sol.</translation>
         <translation>%1 · país</translation>
     </message>
     <message>
+        <source>Unavailable</source>
+        <translation>No disponible</translation>
+    </message>
+    <message>
         <source>Log</source>
         <translation>Registre</translation>
+    </message>
+    <message>
+        <source>Use experimental serial %1 · band %2 · event %3 · authority %4</source>
+        <translation>Utilitzeu la sèrie experimental %1 · banda %2 · esdeveniment %3 · autoritat %4</translation>
+    </message>
+    <message>
+        <source>Use experimental serial %1 · scope %2 · authority %3</source>
+        <translation>Utilitzeu la sèrie experimental %1 · abast %2 · autoritat %3</translation>
+    </message>
+    <message>
+        <source>Use experimental serial: no grant available</source>
+        <translation>Utilitzeu una sèrie experimental: no hi ha subvenció disponible</translation>
+    </message>
+    <message>
+        <source>UDP IDs are unauthenticated; multiple authorities can issue the same number. Verify before transmitting.</source>
+        <translation>Els ID UDP no estan autenticats; diverses autoritats poden emetre el mateix número. Comproveu abans de transmetre.</translation>
     </message>
     <message>
         <source>CW macros</source>
@@ -2712,6 +5606,10 @@ L&apos;indicatiu que Decodium treballa hi surt tot sol.</translation>
         <translation>Últims QSO de la sessió</translation>
     </message>
     <message>
+        <source>Audio…</source>
+        <translation>Àudio…</translation>
+    </message>
+    <message>
         <source>No QSO in this session yet.</source>
         <translation>Encara no hi ha cap QSO en aquesta sessió.</translation>
     </message>
@@ -2724,8 +5622,498 @@ L&apos;indicatiu que Decodium treballa hi surt tot sol.</translation>
         <translation>ADIF de la sessió…</translation>
     </message>
     <message>
+        <source>Review CQ WW report…</source>
+        <translation>Revisa l&apos;informe CQ WW...</translation>
+    </message>
+    <message>
+        <source>Compare periods…</source>
+        <translation>Compara els períodes...</translation>
+    </message>
+    <message>
+        <source>Report history…</source>
+        <translation>Informe de l&apos;historial...</translation>
+    </message>
+    <message>
+        <source>Audio recording…</source>
+        <translation>Gravació d&apos;àudio...</translation>
+    </message>
+    <message>
+        <source>Session audio…</source>
+        <translation>Àudio de la sessió...</translation>
+    </message>
+    <message>
         <source>Enter logs · Esc clears · space moves to the report</source>
         <translation>Enter registra · Esc buida · l&apos;espai passa a l&apos;informe</translation>
+    </message>
+    <message>
+        <source>Export original report</source>
+        <translation>Exporta l&apos;informe original</translation>
+    </message>
+    <message>
+        <source>Text reports (*.rpt *.txt)</source>
+        <translation>Informes de text (*.rpt *.txt)</translation>
+    </message>
+    <message>
+        <source>Choose a CQ WW log checking report</source>
+        <translation>Trieu un informe de comprovació del registre CQ WW</translation>
+    </message>
+    <message>
+        <source>Cannot export: reload history and choose a destination other than the log database.</source>
+        <translation>No es pot exportar: torneu a carregar l&apos;historial i trieu una destinació diferent de la base de dades de registre.</translation>
+    </message>
+    <message>
+        <source>Archived CQ WW reports</source>
+        <translation>Informes CQ WW arxivats</translation>
+    </message>
+    <message>
+        <source>Cannot load report history.</source>
+        <translation>No es pot carregar l&apos;historial d&apos;informes.</translation>
+    </message>
+    <message>
+        <source>The log or report changed; reload the history.</source>
+        <translation>El registre o informe ha canviat; tornar a carregar la història.</translation>
+    </message>
+    <message>
+        <source>Original report copies in the current log. Opening a copy does not change QSO.</source>
+        <translation>Còpies de l&apos;informe original al registre actual. Obrir una còpia no canvia el QSO.</translation>
+    </message>
+    <message>
+        <source>Loading…</source>
+        <translation>S&apos;està carregant…</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Exporta</translation>
+    </message>
+    <message>
+        <source>Review</source>
+        <translation>Revisió</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>Anterior</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>Pròxim</translation>
+    </message>
+    <message>
+        <source>The log changed or the reviewed copy is unavailable; review the report again.</source>
+        <translation>El registre ha canviat o la còpia revisada no està disponible; revisa l&apos;informe de nou.</translation>
+    </message>
+    <message>
+        <source>CQ WW report review</source>
+        <translation>Revisió de l&apos;informe CQ WW</translation>
+    </message>
+    <message>
+        <source>Read-only review. Only three own-log error sections are interpreted; line previews are limited to 1024 characters. The original file and QSO are unchanged.</source>
+        <translation>Revisió de només lectura. Només s&apos;interpreten tres seccions d&apos;error de registre propi; les previsualitzacions de línies estan limitades a 1024 caràcters. El fitxer original i el QSO no es modifiquen.</translation>
+    </message>
+    <message>
+        <source>Reading report…</source>
+        <translation>Llegint informe...</translation>
+    </message>
+    <message>
+        <source>%1 · %2 · NIL %3 · calls %4 · exchanges %5 · unrecognised %6</source>
+        <translation>%1 · %2 · NIL %3 · trucades %4 · intercanvis %5 · %6 no reconegut</translation>
+    </message>
+    <message>
+        <source>Showing up to 500 findings and 200 unrecognised lines; review the original file for the complete text.</source>
+        <translation>Mostra fins a 500 troballes i 200 línies no reconegudes; reviseu el fitxer original per obtenir el text complet.</translation>
+    </message>
+    <message>
+        <source>Line %1 · %2 · %3</source>
+        <translation>Línia %1 · %2 · %3</translation>
+    </message>
+    <message>
+        <source>Find QSO</source>
+        <translation>Cerca QSO</translation>
+    </message>
+    <message>
+        <source>Save reviewed copy to log</source>
+        <translation>Desa la còpia revisada al registre</translation>
+    </message>
+    <message>
+        <source>Compare contest periods</source>
+        <translation>Compara els períodes de concurs</translation>
+    </message>
+    <message>
+        <source>Enter the contest ID and both dates for each period.</source>
+        <translation>Introduïu l&apos;identificador del concurs i les dues dates per a cada període.</translation>
+    </message>
+    <message>
+        <source>Cannot save or load these goals; reload them for the current log.</source>
+        <translation>No es poden desar ni carregar aquests objectius; torneu a carregar-los per al registre actual.</translation>
+    </message>
+    <message>
+        <source>Day %1 · A %2 · B %3</source>
+        <translation>Dia %1 · A %2 · B %3</translation>
+    </message>
+    <message>
+        <source>Counts QSO with the recorded contest ID in each inclusive UTC date range. Days align by position in the selected ranges; only days with activity are listed. Counts do not measure operating time. Missing operator or own radio stays unknown. Overlapping dates count in both periods. QSO goals are optional; load and save them explicitly in this log. These are logged activity counts, not scores, credit or eligibility.</source>
+        <translation>Compta el QSO amb l&apos;identificador del concurs registrat a cada interval de dates UTC inclòs. Els dies s&apos;alineen per posició als intervals seleccionats; només s&apos;enumeren els dies amb activitat. Els recomptes no mesuren el temps de funcionament. L&apos;operador desaparegut o la ràdio pròpia es desconeixen. Les dates superposades compten en ambdós períodes. Els objectius de QSO són ​​opcionals; carregueu-los i deseu-los explícitament en aquest registre. Aquests són recomptes d&apos;activitats registrades, no puntuacions, crèdit o elegibilitat.</translation>
+    </message>
+    <message>
+        <source>Contest ID</source>
+        <translation>ID del concurs</translation>
+    </message>
+    <message>
+        <source>Recorded CONTEST_ID</source>
+        <translation>S&apos;ha enregistrat CONTEST_ID</translation>
+    </message>
+    <message>
+        <source>Period A from</source>
+        <translation>Període A de</translation>
+    </message>
+    <message>
+        <source>Period B from</source>
+        <translation>Període B a partir de</translation>
+    </message>
+    <message>
+        <source>QSO goals (0 = unset)</source>
+        <translation>Objectius de QSO (0 = sense establir)</translation>
+    </message>
+    <message>
+        <source>A</source>
+        <translation>A</translation>
+    </message>
+    <message>
+        <source>Period A QSO goal</source>
+        <translation>Període A Objectiu QSO</translation>
+    </message>
+    <message>
+        <source>B</source>
+        <translation>B</translation>
+    </message>
+    <message>
+        <source>Period B QSO goal</source>
+        <translation>Objectiu QSO del període B</translation>
+    </message>
+    <message>
+        <source>Load goals</source>
+        <translation>Carrega objectius</translation>
+    </message>
+    <message>
+        <source>Save goals</source>
+        <translation>Guardar gols</translation>
+    </message>
+    <message>
+        <source>Remove saved A and B</source>
+        <translation>Elimina A i B desats</translation>
+    </message>
+    <message>
+        <source>Compare</source>
+        <translation>Compara</translation>
+    </message>
+    <message>
+        <source>Enter both dates for each period.</source>
+        <translation>Introduïu les dues dates per a cada període.</translation>
+    </message>
+    <message>
+        <source>Cannot compare this log now.</source>
+        <translation>No es pot comparar aquest registre ara.</translation>
+    </message>
+    <message>
+        <source>Compare CQ WW reports</source>
+        <translation>Compareu els informes de CQ WW</translation>
+    </message>
+    <message>
+        <source>Comparing…</source>
+        <translation>Comparant…</translation>
+    </message>
+    <message>
+        <source>A: %1 QSO · B: %2 QSO</source>
+        <translation>A: %1 QSO · B: %2 QSO</translation>
+    </message>
+    <message>
+        <source>Goal A: %1 / %2 · %3% · %4 remaining</source>
+        <translation>Objectiu A: %1 / %2 · %3% · %4 restant</translation>
+    </message>
+    <message>
+        <source>Goal B: %1 / %2 · %3% · %4 remaining</source>
+        <translation>Objectiu B: %1 / %2 · %3% · %4 restant</translation>
+    </message>
+    <message>
+        <source>%1 records have an invalid UTC timestamp and were excluded.</source>
+        <translation>Els registres %1 tenen una marca d&apos;hora UTC no vàlida i s&apos;han exclòs.</translation>
+    </message>
+    <message>
+        <source>Own radio</source>
+        <translation>Ràdio pròpia</translation>
+    </message>
+    <message>
+        <source>Operator</source>
+        <translation>Operador</translation>
+    </message>
+    <message>
+        <source>UTC hour</source>
+        <translation>Hora UTC</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>desconegut</translation>
+    </message>
+    <message>
+        <source>A %1 · B %2 · Δ —</source>
+        <translation>A %1 · B %2 · Δ —</translation>
+    </message>
+    <message>
+        <source>A %1 · B %2 · Δ %3</source>
+        <translation>A %1 · B %2 · Δ %3</translation>
+    </message>
+    <message>
+        <source>Choose CQ WW report for period A</source>
+        <translation>Trieu l&apos;informe CQ WW per al període A</translation>
+    </message>
+    <message>
+        <source>Choose CQ WW report for period B</source>
+        <translation>Trieu l&apos;informe CQ WW per al període B</translation>
+    </message>
+    <message>
+        <source>Compare CQ WW report findings</source>
+        <translation>Compareu els resultats de l&apos;informe CQ WW</translation>
+    </message>
+    <message>
+        <source>Uses the contest ID and UTC periods in the comparison window. Only NIL, incorrect call and incorrect exchange sections are counted. Unrecognised lines and unsupported sections are not evidence of no errors. Findings are not matched to QSO, scores or eligibility; verify station and edition.</source>
+        <translation>Usa l&apos; ID del concurs i UTC Els períodes a la finestra de comparació. Només es compten les seccions de crida i intercanvi incorrectes. Les línies no es mostren i les seccions no implementades no són proves de cap error. No es poden trobar les seccions que no coincideixin amb QSOLes puntuacions o l&apos;eligibilitat, l&apos;estació de verificar i l&apos;edició.</translation>
+    </message>
+    <message>
+        <source>Select report A</source>
+        <translation>Selecciona l&apos; informe A</translation>
+    </message>
+    <message>
+        <source>Select report B</source>
+        <translation>Selecciona l&apos; informe B</translation>
+    </message>
+    <message>
+        <source>Compare findings</source>
+        <translation>Compara les troballes</translation>
+    </message>
+    <message>
+        <source>Select two local report files.</source>
+        <translation>Seleccioneu dos fitxers d&apos; informe local.</translation>
+    </message>
+    <message>
+        <source>A: %1 · %2 · %3
+NIL %4 · incorrect call %5 · incorrect exchange %6
+Unrecognised lines %7 · findings outside period %8</source>
+        <translation>A: %1 · %2 · %3
+NIL %4 · crida incorrecta %5 · intercanvi incorrecte %6
+Línies no verificades %7 · les troballes fora del període %8</translation>
+    </message>
+    <message>
+        <source>B: %1 · %2 · %3
+NIL %4 · incorrect call %5 · incorrect exchange %6
+Unrecognised lines %7 · findings outside period %8</source>
+        <translation>B: %1 · %2 · %3
+NIL %4 · crida incorrecta %5 · intercanvi incorrecte %6
+Línies no verificades %7 · les troballes fora del període %8</translation>
+    </message>
+    <message>
+        <source>Contest session audio</source>
+        <translation>àudio de sessió Contest</translation>
+    </message>
+    <message>
+        <source>%1 interrupted recordings%2</source>
+        <translation>%1 interrompuda gravació%2</translation>
+    </message>
+    <message>
+        <source> · scan limited</source>
+        <translation> · L&apos; escàner és limitat</translation>
+    </message>
+    <message>
+        <source>%1 possible recordings · %2 files checked%3</source>
+        <translation>%1 possibles enregistraments Objective %2 files comprovats%3</translation>
+    </message>
+    <message>
+        <source> · search limited</source>
+        <translation> · la de cerca limitada</translation>
+    </message>
+    <message>
+        <source>Optional local audio recording. The folder limit counts contest WAV and partial files and never deletes them. Select the receiving input and a folder; this does not control the radio or PTT. Recording continues if this window is closed.</source>
+        <translation>Gravació d&apos; àudio local opcional. La carpeta limita el joc de fitxers WAV i parcial i mai els esborra. Seleccioneu l&apos; entrada receptora i una carpeta. Això no controla la ràdio o PTT. continua la gravació si aquesta finestra està tancada.</translation>
+    </message>
+    <message>
+        <source>Input</source>
+        <translation>Entrada</translation>
+    </message>
+    <message>
+        <source>The saved audio input is unavailable. Choose an input before recording.</source>
+        <translation>L&apos; entrada d&apos; àudio desada no és disponible. Seleccioneu una entrada abans de gravar.</translation>
+    </message>
+    <message>
+        <source>Choose folder…</source>
+        <translation>Selecció de carpeta...</translation>
+    </message>
+    <message>
+        <source>No folder selected</source>
+        <translation>No s&apos; ha seleccionat cap carpeta</translation>
+    </message>
+    <message>
+        <source>Total contest audio folder limit (MiB)</source>
+        <translation>Límit total de carpeta d&apos; àudio de concurs (MiB)</translation>
+    </message>
+    <message>
+        <source>Start recording</source>
+        <translation>Comença a gravar</translation>
+    </message>
+    <message>
+        <source> · %1 bytes</source>
+        <translation> · %1 bytes</translation>
+    </message>
+    <message>
+        <source>Interrupted recordings…</source>
+        <translation>S&apos; han interromput les gravacions...</translation>
+    </message>
+    <message>
+        <source>Choose partial…</source>
+        <translation>Tria parcial...</translation>
+    </message>
+    <message>
+        <source>Review QSO %1 at %2. Choose the recording covering its UTC time; playback starts up to 10 seconds earlier. Timing is approximate and does not prove an association.</source>
+        <translation>Reviseu QSO %1 a %2. Trieu la gravació que cobreixi la seva hora UTC; la reproducció comença fins a 10 segons abans. El temps és aproximat i no demostra una associació.</translation>
+    </message>
+    <message>
+        <source>Find recordings in folder</source>
+        <translation>Cerca les gravacions a la carpeta</translation>
+    </message>
+    <message>
+        <source>Searching…</source>
+        <translation>Cercant…</translation>
+    </message>
+    <message>
+        <source>Choose a folder and a valid UTC QSO time.</source>
+        <translation>Trieu una carpeta i una hora UTC QSO vàlida.</translation>
+    </message>
+    <message>
+        <source>Start %1 · duration %2 s · QSO offset %3 s</source>
+        <translation>Inici %1 · durada %2 s · QSO offset %3 s</translation>
+    </message>
+    <message>
+        <source>Select</source>
+        <translation>Seleccioneu</translation>
+    </message>
+    <message>
+        <source>Choose recording…</source>
+        <translation>Tria la gravació...</translation>
+    </message>
+    <message>
+        <source>No recording selected</source>
+        <translation>No s&apos;ha seleccionat cap gravació</translation>
+    </message>
+    <message>
+        <source>Playback output</source>
+        <translation>Sortida de reproducció</translation>
+    </message>
+    <message>
+        <source>Play for QSO</source>
+        <translation>Juga a QSO</translation>
+    </message>
+    <message>
+        <source>Stop playback</source>
+        <translation>Atura la reproducció</translation>
+    </message>
+    <message>
+        <source>The saved audio output is unavailable. Choose an output before playback.</source>
+        <translation>La sortida d&apos;àudio desada no està disponible. Trieu una sortida abans de la reproducció.</translation>
+    </message>
+    <message>
+        <source>−10 s</source>
+        <translation>−10 s</translation>
+    </message>
+    <message>
+        <source>+10 s</source>
+        <translation>+10 s</translation>
+    </message>
+    <message>
+        <source>Approx. %1 s / %2 s</source>
+        <translation>Aprox. %1 s / %2 s</translation>
+    </message>
+    <message>
+        <source>Interrupted contest recordings</source>
+        <translation>Enregistraments del concurs interromputs</translation>
+    </message>
+    <message>
+        <source>Review partial files before recovery. A file being recorded by another instance cannot be recovered. No file is recovered automatically.</source>
+        <translation>Reviseu els fitxers parcials abans de la recuperació. No es pot recuperar un fitxer que està gravant una altra instància. No es recupera cap fitxer automàticament.</translation>
+    </message>
+    <message>
+        <source>Recover</source>
+        <translation>Recuperar-se</translation>
+    </message>
+    <message>
+        <source>Choose interrupted contest recording</source>
+        <translation>Trieu la gravació del concurs interrompuda</translation>
+    </message>
+    <message>
+        <source>Partial contest audio (*.wav.part)</source>
+        <translation>Àudio parcial del concurs (*.wav.part)</translation>
+    </message>
+    <message>
+        <source>Choose contest recording</source>
+        <translation>Trieu la gravació del concurs</translation>
+    </message>
+    <message>
+        <source>WAV audio (*.wav)</source>
+        <translation>Àudio WAV (*.wav)</translation>
+    </message>
+    <message>
+        <source>Choose audio recording folder</source>
+        <translation>Trieu la carpeta de gravació d&apos;àudio</translation>
+    </message>
+    <message>
+        <source>Cannot search this log now.</source>
+        <translation>No es pot cercar en aquest registre ara.</translation>
+    </message>
+    <message>
+        <source>This QSO or log changed; search again before opening.</source>
+        <translation>Aquest QSO o log ha canviat de nou la cerca abans d&apos; obrir.</translation>
+    </message>
+    <message>
+        <source>Possible local QSO</source>
+        <translation>Possible QSO</translation>
+    </message>
+    <message>
+        <source>Suggestions share the reported or suggested corrected call, band and mode family within the selected UTC minute window. Ordered by time proximity, then call basis. Check time, station, frequency, exchange and context; current profile data may have changed. No QSO is changed.</source>
+        <translation>Els suggeriments comparteixen l&apos; informe o suggereixen una crida corregida, banda i forma familiar dins de la selecció UTC finestra d&apos; minut. Les dades del perfil actual poden haver canviat. No QSO Està canviat.</translation>
+    </message>
+    <message>
+        <source>Additional minutes before and after</source>
+        <translation>minuts addicionals abans i després</translation>
+    </message>
+    <message>
+        <source>Search again</source>
+        <translation>Repeteix la cerca</translation>
+    </message>
+    <message>
+        <source>Line %1 · %2 · ±%3 min · %4 shown%5</source>
+        <translation>Línia %1 · %2 · ±%3 min · %4 mostrat%5</translation>
+    </message>
+    <message>
+        <source> · more matches exist</source>
+        <translation> · hi ha més coincidències</translation>
+    </message>
+    <message>
+        <source>QSO #%1 · %2 · station %3 (%4)
+Frequency: QSO %5 kHz / report %6 kHz · received: QSO %7 / report %8 · contest %9</source>
+        <translation>QSO #%1 · %2 · estació %3 (%4)
+Freqüència: QSO %5 kHz / report %6 kHz (# 1) S&apos; ha rebut: QSO %7 / report %8 · concurs %9</translation>
+    </message>
+    <message>
+        <source>Call: %1 (%2)</source>
+        <translation>Crida: %1 (%2)</translation>
+    </message>
+    <message>
+        <source>report correction</source>
+        <translation>Correcció de l&apos; informe</translation>
+    </message>
+    <message>
+        <source>as reported</source>
+        <translation>tal com s&apos; ha informat</translation>
+    </message>
+    <message>
+        <source>Open QSO</source>
+        <translation>Obre QSO</translation>
     </message>
     <message>
         <source>ADIF of the session</source>
@@ -2748,6 +6136,26 @@ L&apos;indicatiu que Decodium treballa hi surt tot sol.</translation>
         <translation>Tots els fitxers (*)</translation>
     </message>
     <message>
+        <source>Repeated sent serials (band / serial / count): %1</source>
+        <translation>Repetit per sèries (Dra / sèrie / count): %1</translation>
+    </message>
+    <message>
+        <source>No repeated valid sent serials found on the same band. Check missing values, sequence and source log before submission.</source>
+        <translation>No s&apos; han trobat resultats vàlids en sèries a la mateixa banda. Comproveu els valors perduts, la seqüència i el registre del codi font abans d&apos; sotmetre&apos; s.</translation>
+    </message>
+    <message>
+        <source>%1 additional findings are not shown.</source>
+        <translation>%1 No es mostren les troballes addicionals.</translation>
+    </message>
+    <message>
+        <source>Sent serials decreasing over time (band / earlier maximum / later / call): %1</source>
+        <translation>Simul· lament de sèries enviats en el temps (la banda / anterior màxima / posterior / crida: %1</translation>
+    </message>
+    <message>
+        <source>Review is advisory: check missing or invalid values, equal timestamps and the source log.</source>
+        <translation>La revisió és el consell: comprovar els valors falta o no vàlids, igual que els segells de temps i el registre del codi font.</translation>
+    </message>
+    <message>
         <source>Cabrillo header</source>
         <translation>Capçalera Cabrillo</translation>
     </message>
@@ -2764,6 +6172,10 @@ L&apos;indicatiu que Decodium treballa hi surt tot sol.</translation>
         <translation>Ubicació (secció, zona)</translation>
     </message>
     <message>
+        <source>Sent zone and location</source>
+        <translation>Zona enviada i ubicació</translation>
+    </message>
+    <message>
         <source>Operators</source>
         <translation>Operadors</translation>
     </message>
@@ -2774,6 +6186,14 @@ L&apos;indicatiu que Decodium treballa hi surt tot sol.</translation>
     <message>
         <source>Category</source>
         <translation>Categoria</translation>
+    </message>
+    <message>
+        <source>Transmitters</source>
+        <translation>Transmitresunit synonyms for matching user input</translation>
+    </message>
+    <message>
+        <source>Review sent serial numbers separately for each band before export. Automatic serial allocation does not manage unlimited-transmitter sequences.</source>
+        <translation>Revisió de números de sèrie enviats separadament per a cada banda abans d&apos; exportar. L&apos; assignació automàtica de sèrie no gestiona seqüències sense fils.</translation>
     </message>
     <message>
         <source>Power</source>
@@ -2792,12 +6212,52 @@ L&apos;indicatiu que Decodium treballa hi surt tot sol.</translation>
         <translation>Soapbox</translation>
     </message>
     <message>
+        <source>Provisional ARRL 10-Meter export: review all QSO, category, dates and exchanges before submission. No score is claimed. SSB is the phone category and may include FM contacts.</source>
+        <translation>Provisional ARRL Exportació de 10 meter: restint- ho tot QSOLa categoria, les dates i els intercanvis abans de sotmetre&apos; s. No hi ha puntuació. SSB és la categoria telefònica i pot incloure contactes FM.</translation>
+    </message>
+    <message>
+        <source>Year</source>
+        <translation>Any</translation>
+    </message>
+    <message>
+        <source>Suggest start</source>
+        <translation>Suggereix començar</translation>
+    </message>
+    <message>
+        <source>Enter a year between 1900 and 9998.</source>
+        <translation>Introduïu un any entre 1900 i 9998.</translation>
+    </message>
+    <message>
+        <source>Verified contest start UTC, e.g. 2026-12-12T00:00:00Z</source>
+        <translation>concurs verificat iniciat UTC, p. ex. 2026- 12- 0Z</translation>
+    </message>
+    <message>
+        <source>I will review the provisional log before submission</source>
+        <translation>Comprovaré el registre provisional abans de sotmetre&apos;l</translation>
+    </message>
+    <message>
         <source>The exchange sent is the serial number of the session; the received one is what was typed in “Nr r”. Frequencies go out in kHz, VHF and up as the band number.</source>
         <translation>L&apos;intercanvi enviat és el número de sèrie de la sessió; el rebut és el que s&apos;ha escrit a «Nr r». Les freqüències surten en kHz, i de VHF cap amunt com a número de banda.</translation>
     </message>
     <message>
         <source>Close</source>
         <translation>Tanca</translation>
+    </message>
+    <message>
+        <source>Open QSO to review</source>
+        <translation>Open QSO per revisar</translation>
+    </message>
+    <message>
+        <source>Reviewing sent serials…</source>
+        <translation>S&apos; estan revisant els sèries enviats...</translation>
+    </message>
+    <message>
+        <source>Review sent serials</source>
+        <translation>Revisió de sèries enviats</translation>
+    </message>
+    <message>
+        <source>Cannot start serial review; reopen the log and retry.</source>
+        <translation>No es pot iniciar la revisió en sèrie; reobrir el registre i tornar a intentar- ho.</translation>
     </message>
     <message>
         <source>Write the file…</source>
@@ -2865,6 +6325,10 @@ L&apos;indicatiu que Decodium treballa hi surt tot sol.</translation>
     <message>
         <source>REST token: email is not required. The log callsign comes from the active station profile: %1.</source>
         <translation>Token REST: no cal el correu electrònic. L&apos;indicatiu del registre prové del perfil de l&apos;estació activa: %1.</translation>
+    </message>
+    <message>
+        <source>Credential change incomplete — save the secret again</source>
+        <translation>Canvi incomplet de canvi gutdental desa el secret una altra vegada</translation>
     </message>
     <message>
         <source>Check confirms the secret is in the system keystore; it does not test the Club Log connection.</source>
@@ -3003,6 +6467,10 @@ Clic dret: modificar-la</translation>
     <message>
         <source>Click to go back to ggmorse</source>
         <translation>Fes clic per tornar a ggmorse</translation>
+    </message>
+    <message>
+        <source>Review and choose the imported model: %1</source>
+        <translation>Revisió i escolliu el model importat: %1</translation>
     </message>
     <message>
         <source>Choose the neural CW model (.onnx) for the decoder</source>
@@ -3207,6 +6675,17 @@ Clic dret: modificar-la</translation>
     </message>
 </context>
 <context>
+    <name>DecodiumLog</name>
+    <message>
+        <source>Conflicting repeated field %1 in the recovered ADIF segment; review the source log.</source>
+        <translation>S&apos; està repetint el camp de repetida conflictes %1 En el recuperat ADIF segment; revisió del registre del codi font.</translation>
+    </message>
+    <message>
+        <source>Malformed ADIF in the recovered segment; review the source log.</source>
+        <translation>ADIF en el segment recuperat; reviseu el registre del codi font.</translation>
+    </message>
+</context>
+<context>
     <name>DecodiumPanel</name>
     <message>
         <source>Decodium</source>
@@ -3389,6 +6868,10 @@ A Decodium: Settings → Reporting → UDP Server 127.0.0.1, port %1, i &quot;Ac
         <translation>%1 grups trobats, %2 marcats</translation>
     </message>
     <message>
+        <source>Duplicate review: %1</source>
+        <translation>Duplica la revisió: %1</translation>
+    </message>
+    <message>
         <source>%1 QSO</source>
         <translation>%1 QSO</translation>
     </message>
@@ -3450,6 +6933,14 @@ A Decodium: Settings → Reporting → UDP Server 127.0.0.1, port %1, i &quot;Ac
     <message>
         <source>WAV audio (*.wav)</source>
         <translation>Àudio WAV (*.wav)</translation>
+    </message>
+    <message>
+        <source>Settings import was interrupted. Check voice recordings and labels before transmitting.</source>
+        <translation>Arranjament S&apos; ha interromput la importació. Comproveu les gravacions de veu i etiquetes abans de transmetre.</translation>
+    </message>
+    <message>
+        <source>Review confirmed</source>
+        <translation>Revisió confirmada</translation>
     </message>
     <message>
         <source>stop</source>
@@ -3538,6 +7029,306 @@ A Decodium: Settings → Reporting → UDP Server 127.0.0.1, port %1, i &quot;Ac
         <translation>L&apos;actualització ha fallat. Es mostra l&apos;últim calendari desat.</translation>
     </message>
     <message>
+        <source>Use previous campaign revision</source>
+        <translation>Usa la revisió de la campanya anterior</translation>
+    </message>
+    <message>
+        <source>Replace the current editor contents with this revision? Unsaved edits in the editor will be lost. The campaign is not changed until you save.</source>
+        <translation>Substitueix el contingut de l&apos; editor actual amb aquesta revisió? No es perdran les edicions sense desar a l&apos; editor. La campanya no es canviarà fins que deseu.</translation>
+    </message>
+    <message>
+        <source>Campaign history</source>
+        <translation>Historial de la campanya</translation>
+    </message>
+    <message>
+        <source>Previous saved revisions</source>
+        <translation>S&apos; han desat les revisions anteriors</translation>
+    </message>
+    <message>
+        <source>The log changed; reopen the campaign history.</source>
+        <translation>El registre ha canviat; es reobrirà la història de la campanya.</translation>
+    </message>
+    <message>
+        <source>The campaign changed; reopen its history.</source>
+        <translation>La campanya va canviar; reobrir la seva història.</translation>
+    </message>
+    <message>
+        <source>The previous station profile is unavailable; restore it before using this revision.</source>
+        <translation>El perfil anterior de l&apos; estació no està disponible; restaurar- lo abans d&apos; usar aquesta revisió.</translation>
+    </message>
+    <message>
+        <source>Previous revision %1 loaded as a draft. Review all fields and save to create a new revision.</source>
+        <translation>Revisió anterior %1 carregat com a esborrany. Reviseu tots els camps i deseu- ne una nova revisió.</translation>
+    </message>
+    <message>
+        <source>Only changes saved after history was introduced are available. Older revisions cannot be recovered here.</source>
+        <translation>Només es poden recuperar els canvis desats després de la història. Les revisions antigues no es poden recuperar aquí.</translation>
+    </message>
+    <message>
+        <source>Revision %1 · %2
+Calls: %3 · %4 → %5
+Source: %6 · observed: %7
+Bands: %8 · modes: %9
+Profile: %10 · archived: %11 · watched: %12
+Goals: %13</source>
+        <translation>Revisió %1 · %2
+Cridades: %3 · %4 ekastar name %5
+Origen: %6 · observat: %7
+Bandes: %8 els modes &amp; fonamentals: %9
+Perfil: %10 · S&apos; ha arxivat: %11 · mirar: %12
+Objectius: %13</translation>
+    </message>
+    <message>
+        <source>Replaced at (UTC): %1</source>
+        <translation>Substitueixt a (UTC): %1</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>desconegut</translation>
+    </message>
+    <message>
+        <source>Edited from revision %1</source>
+        <translation>Editat de la revisió %1</translation>
+    </message>
+    <message>
+        <source>Use as draft</source>
+        <translation>Usa com a esborrany</translation>
+    </message>
+    <message>
+        <source>Use revision %1 as draft</source>
+        <translation>Usa la revisió %1 com a esborrany</translation>
+    </message>
+    <message>
+        <source>Newer revisions</source>
+        <translation>S&apos; han modificat el nous</translation>
+    </message>
+    <message>
+        <source>Older revisions</source>
+        <translation>S&apos; han modificat més antics</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Tancar</translation>
+    </message>
+    <message>
+        <source>Review announced dates</source>
+        <translation>Revisió de les dates anunciades</translation>
+    </message>
+    <message>
+        <source>Choose the campaign explicitly</source>
+        <translation>Escolliu la campanya explícitament</translation>
+    </message>
+    <message>
+        <source>Choose a campaign first.</source>
+        <translation>Escolliu una campanya primer.</translation>
+    </message>
+    <message>
+        <source>The open log changed; review again.</source>
+        <translation>El registre obert ha canviat; torna a revisar.</translation>
+    </message>
+    <message>
+        <source>The calendar observation time is unavailable. Update the calendar and review again.</source>
+        <translation>L&apos; hora d&apos; observació del calendari no és disponible. Actualitza el calendari i torna a revisar.</translation>
+    </message>
+    <message>
+        <source>The station profile is unavailable or changed; select a profile again.</source>
+        <translation>El perfil d&apos; estació no està disponible o canviat; seleccioneu un perfil un altre cop.</translation>
+    </message>
+    <message>
+        <source>The feed has no stable event identity. Select the intended campaign and compare the announcement yourself; calls alone do not establish a match.</source>
+        <translation>La font no té identitat d&apos; esdeveniment estable. Seleccioneu la campanya proposada i compareu l&apos; anunci; les trucades només no estableixen cap coincidència.</translation>
+    </message>
+    <message>
+        <source>Announcement: %1 · %2 · %3 → %4
+Source: %5 · observed: %6</source>
+        <translation>Anunci: %1 · %2 · %3 ekastar name %4
+Origen: %5 · observat: %6</translation>
+    </message>
+    <message>
+        <source>archived</source>
+        <translation>S&apos; ha arxivat</translation>
+    </message>
+    <message>
+        <source>No campaign selected</source>
+        <translation>No s&apos; ha seleccionat cap campanya</translation>
+    </message>
+    <message>
+        <source>Selected: %1 · %2
+Current: %3 → %4 · source: %5
+Proposed: %6 → %7 · source: %8</source>
+        <translation>Seleccionat: %1 · %2
+Actual: %3 ekastar name %4 · Font: %5
+Proposat: %6 ekastar name %7 · Font: %8</translation>
+    </message>
+    <message>
+        <source>Apply dates to selected campaign</source>
+        <translation>Aplica les dates a la campanya seleccionada</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancel·la</translation>
+    </message>
+    <message>
+        <source>DX campaigns</source>
+        <translation>campanyes DX</translation>
+    </message>
+    <message>
+        <source>Local log · source data requires review</source>
+        <translation>Les dades del registre local multinacionals requereix revisió</translation>
+    </message>
+    <message>
+        <source>This revision was edited from revision %1.</source>
+        <translation>Aquesta revisió s&apos; ha editat de la revisió %1.</translation>
+    </message>
+    <message>
+        <source>The open log changed; reopen the campaign.</source>
+        <translation>El registre obert ha canviat; es reobrirà la campanya.</translation>
+    </message>
+    <message>
+        <source>Saved campaigns</source>
+        <translation>campanyes desades</translation>
+    </message>
+    <message>
+        <source>New campaign</source>
+        <translation>Nova campanya</translation>
+    </message>
+    <message>
+        <source>Review the announcement and operating period before saving.</source>
+        <translation>Reviseu l&apos;anunci i el període de funcionament abans de desar-lo.</translation>
+    </message>
+    <message>
+        <source>Campaign name</source>
+        <translation>Nom de la campanya</translation>
+    </message>
+    <message>
+        <source>Callsigns, comma separated</source>
+        <translation>Indicatius, separats per comes</translation>
+    </message>
+    <message>
+        <source>Start YYYY-MM-DD UTC</source>
+        <translation>Inicia YYYY-MM-DD UTC</translation>
+    </message>
+    <message>
+        <source>End YYYY-MM-DD UTC, inclusive</source>
+        <translation>Final YYYY-MM-DD UTC, inclusiu</translation>
+    </message>
+    <message>
+        <source>Source</source>
+        <translation>Font</translation>
+    </message>
+    <message>
+        <source>Source observed at YYYY-MM-DDTHH:MM:SSZ</source>
+        <translation>Font observada a YYYY-MM-DDTHH:MM:SSZ</translation>
+    </message>
+    <message>
+        <source>Bands, comma separated</source>
+        <translation>Bandes, separades per comes</translation>
+    </message>
+    <message>
+        <source>Modes, comma separated</source>
+        <translation>Modes, separats per comes</translation>
+    </message>
+    <message>
+        <source>All station profiles</source>
+        <translation>Tots els perfils de les estacions</translation>
+    </message>
+    <message>
+        <source>Archived</source>
+        <translation>Arxivat</translation>
+    </message>
+    <message>
+        <source>Watch spots</source>
+        <translation>Mirar punts</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Desa</translation>
+    </message>
+    <message>
+        <source>History</source>
+        <translation>Historial</translation>
+    </message>
+    <message>
+        <source>Refresh matrix</source>
+        <translation>Actualitzar la matriu</translation>
+    </message>
+    <message>
+        <source>Watched active campaigns add matching fresh spots to the activity log, respecting the cluster filter and active station profile. Repeated alerts are limited.</source>
+        <translation>Les campanyes actives observades afegeixen punts nous coincidents al registre d&apos;activitats, respectant el filtre de clúster i el perfil de l&apos;estació activa. Les alertes repetides són limitades.</translation>
+    </message>
+    <message>
+        <source>Alert only for open campaign goals</source>
+        <translation>Alerta només per als objectius de la campanya oberta</translation>
+    </message>
+    <message>
+        <source>Matrix uses saved bands, modes and dates; goals are saved with the campaign. LoTW/card confirmations are local observations, not award credit. With goal-only alerts, cells without a selected goal are excluded.</source>
+        <translation>Matrix utilitza bandes, modes i dates desats; els objectius es guarden amb la campanya. Les confirmacions de LoTW/targeta són observacions locals, no crèdit de premi. Amb les alertes només d&apos;objectius, s&apos;exclouen les cel·les sense un objectiu seleccionat.</translation>
+    </message>
+    <message>
+        <source>Goals: %1%2</source>
+        <translation>Objectius: %1%2</translation>
+    </message>
+    <message>
+        <source> · unsaved</source>
+        <translation> · no desat</translation>
+    </message>
+    <message>
+        <source>Clear goals</source>
+        <translation>Objectius clars</translation>
+    </message>
+    <message>
+        <source>%1 goal(s) are outside the entered matrix and remain saved until cleared.</source>
+        <translation>Els objectius %1 es troben fora de la matriu introduïda i romanen desats fins que s&apos;esborren.</translation>
+    </message>
+    <message>
+        <source>confirmed</source>
+        <translation>confirmat</translation>
+    </message>
+    <message>
+        <source>worked</source>
+        <translation>treballat</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>desaparegut</translation>
+    </message>
+    <message>
+        <source>goal open</source>
+        <translation>gol obert</translation>
+    </message>
+    <message>
+        <source>No goal</source>
+        <translation>Cap gol</translation>
+    </message>
+    <message>
+        <source>Work</source>
+        <translation>Feina</translation>
+    </message>
+    <message>
+        <source>Confirm</source>
+        <translation>Confirmeu</translation>
+    </message>
+    <message>
+        <source>Fresh spots for the saved campaign (30 min, current cluster filters). Open campaign goals rank first when the matrix is ready; DX Assistant ranks within each group using the cluster&apos;s global log context. This is not verified award credit.</source>
+        <translation>Llocs fresques per a la campanya desada (30 min, filtres de clúster actual). Els objectius de campanya oberts primer rang quan la matriu està a punt; rangs de l&apos; assistent DX usant el context global del registre del grup. Això no es verifica el premi de crèdit.</translation>
+    </message>
+    <message>
+        <source>score %1</source>
+        <translation>Puntuació %1</translation>
+    </message>
+    <message>
+        <source>source unknown</source>
+        <translation>font desconeguda</translation>
+    </message>
+    <message>
+        <source>goal met</source>
+        <translation>s&apos; ha trobat l&apos; objectiu</translation>
+    </message>
+    <message>
+        <source>Campaigns</source>
+        <translation>Campes</translation>
+    </message>
+    <message>
         <source>Updating…</source>
         <translation>Actualitzant…</translation>
     </message>
@@ -3563,11 +7354,19 @@ A Decodium: Settings → Reporting → UDP Server 127.0.0.1, port %1, i &quot;Ac
     </message>
     <message>
         <source>All</source>
-        <translation type="unfinished">Tot</translation>
+        <translation>Tot</translation>
     </message>
     <message>
         <source>No details provided</source>
         <translation>No s&apos;han indicat detalls</translation>
+    </message>
+    <message>
+        <source>Plan campaign</source>
+        <translation>Campanya Plan</translation>
+    </message>
+    <message>
+        <source>Review date update</source>
+        <translation>Actualització de la data de revisió</translation>
     </message>
     <message>
         <source>No matching operations</source>
@@ -3584,6 +7383,49 @@ A Decodium: Settings → Reporting → UDP Server 127.0.0.1, port %1, i &quot;Ac
     <message>
         <source>Open DXCAL feed</source>
         <translation>Obre la font DXCAL</translation>
+    </message>
+</context>
+<context>
+    <name>DxccPicker</name>
+    <message>
+        <source>exact callsign exception</source>
+        <translation>Excepció exacta del signe de crida</translation>
+    </message>
+    <message>
+        <source>prefix exception</source>
+        <translation>s&apos; ha detectat l&apos; excepció del prefix</translation>
+    </message>
+    <message>
+        <source>entity default</source>
+        <translation>entitat per defecte</translation>
+    </message>
+    <message>
+        <source>Force DXCC entity for this QSO</source>
+        <translation>Força l&apos; entitat DXCC per a aquesta entitat QSO</translation>
+    </message>
+    <message>
+        <source>Select the entity explicitly. CQ and ITU zones can vary within an entity: verify the state and zones for this station before saving. Leave unknown zones empty.</source>
+        <translation>Seleccioneu l&apos; entitat explícitament. CQ i ITU zones es poden variar en una entitat: Verifiqueu l&apos; estat i zones per a desar aquesta estació. Deixeu les zones desconegudes buides.</translation>
+    </message>
+    <message>
+        <source>%1 %2: %3 (DXCC %4), CQ %5 (%6), ITU %7 (%8)</source>
+        <translation>%1 %2: %3 (DXCC %4), CQ %5 (%6), ITU %7 (%8)</translation>
+    </message>
+    <message>
+        <source>Select a source to use its zones…</source>
+        <translation>Seleccioneu una font per usar les seves zones...</translation>
+    </message>
+    <message>
+        <source>Replace CQ and ITU with suggestions when DXCC matches</source>
+        <translation>Substitueix CQ i ITU amb suggeriments quan DXCC llumins</translation>
+    </message>
+    <message>
+        <source>Search by name, prefix or DXCC number</source>
+        <translation>Cerca per nom, prefix o DXCC</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancel·la</translation>
     </message>
 </context>
 <context>
@@ -3717,6 +7559,81 @@ A Decodium: Settings → Reporting → UDP Server 127.0.0.1, port %1, i &quot;Ac
     <message>
         <source>flrig at %1</source>
         <translation>flrig a %1</translation>
+    </message>
+</context>
+<context>
+    <name>FreeDvReporterPanel</name>
+    <message>
+        <source>Disconnect</source>
+        <translation>Desconnecta</translation>
+    </message>
+    <message>
+        <source>Connect</source>
+        <translation>Connecta</translation>
+    </message>
+    <message>
+        <source>Connected to the public feed</source>
+        <translation>Connectat a la font pública</translation>
+    </message>
+    <message>
+        <source>Connecting to FreeDV Reporter…</source>
+        <translation>S&apos; està connectant a FreeDV Reporter...</translation>
+    </message>
+    <message>
+        <source>Disconnected</source>
+        <translation>Desconnectat</translation>
+    </message>
+    <message>
+        <source>%1 stations</source>
+        <translation>%1 Estacions</translation>
+    </message>
+    <message>
+        <source>Public station reports from FreeDV Reporter. This panel is read-only and sends no station, frequency, or transmission reports.</source>
+        <translation>Informes d&apos;estacions públiques de FreeDV Reporter. Aquest panell és només de lectura i no envia cap informe d&apos;emissora, freqüència o transmissió.</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Indicatiu</translation>
+    </message>
+    <message>
+        <source>Grid</source>
+        <translation>Locator</translation>
+    </message>
+    <message>
+        <source>Frequency</source>
+        <translation>Freqüència</translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <translation>Mode</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Estat</translation>
+    </message>
+    <message>
+        <source>Message / heard station</source>
+        <translation>Missatge/estació escoltada</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Desconegut</translation>
+    </message>
+    <message>
+        <source>Hears %1%2</source>
+        <translation>Sent %1%2</translation>
+    </message>
+    <message>
+        <source>Heard by %1%2</source>
+        <translation>Escoltat per %1%2</translation>
+    </message>
+    <message>
+        <source>No station reports are currently available.</source>
+        <translation>Actualment no hi ha cap informe disponible.</translation>
+    </message>
+    <message>
+        <source>Connect to load the current public station reports.</source>
+        <translation>Connecteu-vos per carregar els informes de l&apos;estació pública actual.</translation>
     </message>
 </context>
 <context>
@@ -3994,6 +7911,256 @@ A Decodium: Settings → Reporting → UDP Server 127.0.0.1, port %1, i &quot;Ac
     </message>
 </context>
 <context>
+    <name>LogDatabase</name>
+    <message>
+        <source>ADIF contains an invalid field length or incomplete tag; review the source before importing.</source>
+        <translation>ADIF conté una longitud de camp no vàlida o una etiqueta incompleta; reviseu la font abans d&apos;importar.</translation>
+    </message>
+    <message>
+        <source>ADIF record %1 has conflicting values for repeated field %2; review the source before importing.</source>
+        <translation>El registre ADIF %1 té valors conflictius per al camp repetit %2; reviseu la font abans d&apos;importar.</translation>
+    </message>
+    <message>
+        <source>Incomplete log database: essential QSO or QSL tables are missing.</source>
+        <translation>Base de dades de registre incompleta: falten taules QSO o QSL essencials.</translation>
+    </message>
+    <message>
+        <source>Incomplete log database: essential QSO or QSL columns are missing.</source>
+        <translation>Base de dades de registre incompleta: falten columnes QSO o QSL essencials.</translation>
+    </message>
+    <message>
+        <source>Invalid or unreadable database schema version.</source>
+        <translation>Versió de l&apos;esquema de la base de dades no vàlida o il·legible.</translation>
+    </message>
+    <message>
+        <source>This log uses a newer database schema. Open it with a newer version of DecoDXLog.</source>
+        <translation>Aquest registre utilitza un esquema de base de dades més recent. Obriu-lo amb una versió més recent de DecoDXLog.</translation>
+    </message>
+    <message>
+        <source>Existing database has no DecoDXLog schema; it was not initialized.</source>
+        <translation>La base de dades existent no té cap esquema DecoDXLog; no s&apos;ha inicialitzat.</translation>
+    </message>
+    <message>
+        <source>Rover session or position changed; review the locator before saving.</source>
+        <translation>Sessió o posició del rover canviada; reviseu el localitzador abans de desar-lo.</translation>
+    </message>
+    <message>
+        <source>Contest event changed; refresh the review</source>
+        <translation>L&apos;esdeveniment del concurs ha canviat; actualitzar la ressenya</translation>
+    </message>
+    <message>
+        <source>A contest serial request is missing; the review is incomplete.</source>
+        <translation>Falta una sol·licitud en sèrie del concurs; la revisió és incompleta.</translation>
+    </message>
+    <message>
+        <source>This QSO has a consumed band serial; reconcile it before changing its session, band or sent serial.</source>
+        <translation>Aquest QSO té una sèrie de banda consumida; conciliar-lo abans de canviar la seva sessió, banda o sèrie enviada.</translation>
+    </message>
+    <message>
+        <source>Contest serial history is incomplete; review this QSO before editing.</source>
+        <translation>L&apos;historial de sèries del concurs és incomplet; reviseu aquest QSO abans d&apos;editar-lo.</translation>
+    </message>
+    <message>
+        <source>Confirmation has an invalid frequency; review it before matching</source>
+        <translation>La confirmació té una freqüència no vàlida; revisa-ho abans de coincidir</translation>
+    </message>
+    <message>
+        <source>Confirmation has an unrecognized frequency; review it before matching</source>
+        <translation>La confirmació té una freqüència no reconeguda; revisa-ho abans de coincidir</translation>
+    </message>
+    <message>
+        <source>Confirmation frequency and band disagree; review it before matching</source>
+        <translation>La freqüència de confirmació i la banda no estan d&apos;acord; revisa-ho abans de coincidir</translation>
+    </message>
+    <message>
+        <source>Confirmation has an invalid receive frequency; review it before matching</source>
+        <translation>La confirmació té una freqüència de recepció no vàlida; revisa-ho abans de coincidir</translation>
+    </message>
+    <message>
+        <source>Confirmation has an unrecognized receive frequency; review it before matching</source>
+        <translation>La confirmació té una freqüència de recepció no reconeguda; revisa-ho abans de coincidir</translation>
+    </message>
+    <message>
+        <source>Confirmation receive frequency and band disagree; review it before matching</source>
+        <translation>La freqüència de recepció de la confirmació i la banda no estan d&apos;acord; revisa-ho abans de coincidir</translation>
+    </message>
+    <message>
+        <source>Confirmation has no mode; review it before matching</source>
+        <translation>La confirmació no té cap mode; revisa-ho abans de coincidir</translation>
+    </message>
+    <message>
+        <source>Satellite confirmation has no satellite name; review it before matching</source>
+        <translation>La confirmació del satèl·lit no té nom de satèl·lit; revisa-ho abans de coincidir</translation>
+    </message>
+    <message>
+        <source>Confirmation names a satellite without satellite propagation; review it before matching</source>
+        <translation>La confirmació anomena un satèl·lit sense propagació per satèl·lit; revisa-ho abans de coincidir</translation>
+    </message>
+    <message>
+        <source>Confirmation has no receive band and matching satellite QSOs have different receive bands</source>
+        <translation>La confirmació no té banda de recepció i els QSO de satèl·lit coincidents tenen bandes de recepció diferents</translation>
+    </message>
+    <message>
+        <source>Confirmation and a possible satellite QSO lack a reliable receive band</source>
+        <translation>La confirmació i un possible QSO per satèl·lit no tenen una banda de recepció fiable</translation>
+    </message>
+    <message>
+        <source>A possible matching QSO has invalid or inconsistent receive frequency and band</source>
+        <translation>Un possible QSO coincident té una freqüència i una banda de recepció no vàlides o inconsistents</translation>
+    </message>
+    <message>
+        <source>A possible matching QSO has no receive band; review it before matching</source>
+        <translation>Un possible QSO coincident no té banda de recepció; revisa-ho abans de coincidir</translation>
+    </message>
+    <message>
+        <source>A possible matching QSO has contradictory satellite information</source>
+        <translation>Un possible QSO coincident té informació de satèl·lit contradictòria</translation>
+    </message>
+    <message>
+        <source>A possible matching QSO has incomplete satellite information</source>
+        <translation>Un possible QSO coincident té informació de satèl·lit incompleta</translation>
+    </message>
+    <message>
+        <source>Confirmation lacks propagation information for a possible satellite QSO</source>
+        <translation>La confirmació no té informació de propagació per a un possible QSO de satèl·lit</translation>
+    </message>
+    <message>
+        <source>No matching QSO for satellite %1</source>
+        <translation>No hi ha QSO coincident per al satèl·lit %1</translation>
+    </message>
+    <message>
+        <source>The log file changed during import; remaining QSO were not imported.</source>
+        <translation>El fitxer de registre ha canviat durant la importació; els QSO restants no s&apos;han importat.</translation>
+    </message>
+</context>
+<context>
+    <name>LogMigration</name>
+    <message>
+        <source>UTF-32 CSV is not supported</source>
+        <translation>UTF-32 CSV no és compatible</translation>
+    </message>
+    <message>
+        <source>CSV declares UTF-16 but contains invalid or incomplete data</source>
+        <translation>CSV declara UTF-16 però conté dades no vàlides o incompletes</translation>
+    </message>
+    <message>
+        <source>CSV declares UTF-8 but contains invalid byte sequences</source>
+        <translation>CSV declara UTF-8 però conté seqüències de bytes no vàlides</translation>
+    </message>
+    <message>
+        <source>row %1: unclosed quoted field</source>
+        <translation>fila %1: camp entre cometes no tancat</translation>
+    </message>
+    <message>
+        <source>row %1: invalid CSV quoting</source>
+        <translation>fila %1: citació CSV no vàlida</translation>
+    </message>
+    <message>
+        <source>row %1: conflicting values for mapped field %2</source>
+        <translation>fila %1: valors conflictius per al camp assignat %2</translation>
+    </message>
+    <message>
+        <source>row %1: extra CSV values have no column header</source>
+        <translation>fila %1: els valors CSV addicionals no tenen cap capçalera de columna</translation>
+    </message>
+    <message>
+        <source>row %1: offset end time requires a separate date and explicit offset</source>
+        <translation>fila %1: l&apos;hora de finalització de la compensació requereix una data separada i una compensació explícita</translation>
+    </message>
+    <message>
+        <source>row %1: invalid end timestamp or offset</source>
+        <translation>fila %1: marca de temps o compensació de finalització no vàlida</translation>
+    </message>
+    <message>
+        <source>row %1: combined start date conflicts with separate start date</source>
+        <translation>fila %1: la data d&apos;inici combinada entra en conflicte amb una data d&apos;inici independent</translation>
+    </message>
+    <message>
+        <source>row %1: unsupported or ambiguous separate timestamp and offset</source>
+        <translation>fila %1: marca de temps i desplaçament separats no admesos o ambigus</translation>
+    </message>
+    <message>
+        <source>row %1: separate offset time requires one valid date</source>
+        <translation>fila %1: l&apos;hora de compensació independent requereix una data vàlida</translation>
+    </message>
+    <message>
+        <source>row %1: offset timestamp conflicts with separate date or time, or an end time requiring conversion</source>
+        <translation>fila %1: la marca de temps de compensació entra en conflicte amb una data o hora separades, o una hora de finalització que requereix una conversió</translation>
+    </message>
+    <message>
+        <source>row %1: invalid timestamp or UTC offset</source>
+        <translation>fila %1: marca de temps o desplaçament UTC no vàlid</translation>
+    </message>
+    <message>
+        <source>row %1: offset end timestamp requires explicit offset on start</source>
+        <translation>fila %1: la marca de temps de finalització del desplaçament requereix un desplaçament explícit a l&apos;inici</translation>
+    </message>
+    <message>
+        <source>row %1: end timestamp precedes start</source>
+        <translation>fila %1: la marca de temps final precedeix l&apos;inici</translation>
+    </message>
+    <message>
+        <source>row %1: invalid start time</source>
+        <translation>fila %1: hora d&apos;inici no vàlida</translation>
+    </message>
+    <message>
+        <source>row %1: invalid start date</source>
+        <translation>fila %1: data d&apos;inici no vàlida</translation>
+    </message>
+    <message>
+        <source>row %1: invalid end date</source>
+        <translation>fila %1: data de finalització no vàlida</translation>
+    </message>
+    <message>
+        <source>row %1: combined end date conflicts with separate end date</source>
+        <translation>fila %1: la data de finalització combinada entra en conflicte amb la data de finalització independent</translation>
+    </message>
+    <message>
+        <source>row %1: invalid end time</source>
+        <translation>fila %1: hora de finalització no vàlida</translation>
+    </message>
+    <message>
+        <source>row %1: invalid frequency</source>
+        <translation>fila %1: freqüència no vàlida</translation>
+    </message>
+    <message>
+        <source>row %1: frequency does not match the stated band</source>
+        <translation>fila %1: la freqüència no coincideix amb la banda indicada</translation>
+    </message>
+    <message>
+        <source>row %1: frequency unit is ambiguous; specify a matching band</source>
+        <translation>fila %1: la unitat de freqüència és ambigua; especificar una banda coincident</translation>
+    </message>
+    <message>
+        <source>row %1: unmapped CSV data conflicts with a supplied preservation field</source>
+        <translation>fila %1: les dades CSV no assignades entren en conflicte amb un camp de preservació subministrat</translation>
+    </message>
+    <message>
+        <source>row %1: original timestamp field conflicts with CSV input</source>
+        <translation>fila %1: el camp de marca de temps original entra en conflicte amb l&apos;entrada CSV</translation>
+    </message>
+    <message>
+        <source>row %1: original end timestamp field conflicts with CSV input</source>
+        <translation>fila %1: el camp de marca de temps de finalització original entra en conflicte amb l&apos;entrada CSV</translation>
+    </message>
+    <message>
+        <source>row %1: callsign is missing; review the source before importing</source>
+        <translation>fila %1: falta l&apos;indicatiu; reviseu la font abans d&apos;importar</translation>
+    </message>
+    <message>
+        <source>N1MM DXLOG is missing the TS timestamp column; review the source before importing</source>
+        <translation>A N1MM DXLOG falta la columna de marca de temps TS; reviseu la font abans d&apos;importar</translation>
+    </message>
+    <message>
+        <source>N1MM record %1 has no callsign; review the source before importing</source>
+        <translation>El registre N1MM %1 no té indicatiu; reviseu la font abans d&apos;importar</translation>
+    </message>
+    <message>
+        <source>N1MM record %1 has an invalid frequency</source>
+        <translation>El registre N1MM %1 té una freqüència no vàlida</translation>
+    </message>
+</context>
+<context>
     <name>LogbookPanel</name>
     <message>
         <source>confirmed</source>
@@ -4016,6 +8183,10 @@ A Decodium: Settings → Reporting → UDP Server 127.0.0.1, port %1, i &quot;Ac
         <translation>no confirmat</translation>
     </message>
     <message>
+        <source>HRDLog upload pending</source>
+        <translation>Penja de càrrega de HRDLog</translation>
+    </message>
+    <message>
         <source>Logbook</source>
         <translation>Registre</translation>
     </message>
@@ -4025,11 +8196,11 @@ A Decodium: Settings → Reporting → UDP Server 127.0.0.1, port %1, i &quot;Ac
     </message>
     <message>
         <source>Undoing import %1%</source>
-        <translation type="unfinished"></translation>
+        <translation>S&apos;està desfent la importació %1%</translation>
     </message>
     <message>
         <source>Checking import %1%</source>
-        <translation type="unfinished"></translation>
+        <translation>S&apos;està comprovant la importació %1%</translation>
     </message>
     <message>
         <source>Importing %1%</source>
@@ -4212,6 +8383,10 @@ Obre&apos;l una vegada a DecoDXLog per actualitzar-lo.</translation>
     <message>
         <source>Counting the log…</source>
         <translation>Comptant el log…</translation>
+    </message>
+    <message>
+        <source>The log changed or values could not be loaded. Reopen this filter.</source>
+        <translation>El registre ha canviat o no s&apos;han pogut carregar els valors. Torneu a obrir aquest filtre.</translation>
     </message>
     <message>
         <source>No QSO in the log has this field filled in.</source>
@@ -4547,6 +8722,10 @@ Obre&apos;l una vegada a DecoDXLog per actualitzar-lo.</translation>
         <translation>obert ara</translation>
     </message>
     <message>
+        <source>default</source>
+        <translation>per defecte</translation>
+    </message>
+    <message>
         <source>%1 — the file is not there any more</source>
         <translation>%1 — el fitxer ja no hi és</translation>
     </message>
@@ -4556,6 +8735,14 @@ Obre&apos;l una vegada a DecoDXLog per actualitzar-lo.</translation>
             <numerusform>%1 · %n QSO</numerusform>
             <numerusform>%1 · %n QSO</numerusform>
         </translation>
+    </message>
+    <message>
+        <source>Set as default</source>
+        <translation>Estableix com a predeterminat</translation>
+    </message>
+    <message>
+        <source>Default log saved. It will open at startup.</source>
+        <translation>S&apos;ha desat el registre per defecte. S&apos;obrirà a l&apos;inici.</translation>
     </message>
     <message>
         <source>Open</source>
@@ -4603,7 +8790,7 @@ Obre&apos;l una vegada a DecoDXLog per actualitzar-lo.</translation>
     </message>
     <message>
         <source>Contest</source>
-        <translation type="unfinished">Contest</translation>
+        <translation>Contest</translation>
     </message>
     <message>
         <source>Award</source>
@@ -4631,11 +8818,11 @@ Obre&apos;l una vegada a DecoDXLog per actualitzar-lo.</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Cancel·la</translation>
+        <translation>Cancel·la</translation>
     </message>
     <message>
         <source>Delete</source>
-        <translation type="unfinished"></translation>
+        <translation>Suprimeix</translation>
     </message>
     <message>
         <source>Log deleted: it is in the Recycle Bin.</source>
@@ -4663,6 +8850,22 @@ Obre&apos;l una vegada a DecoDXLog per actualitzar-lo.</translation>
     <message>
         <source>LoTW: unexpected answer</source>
         <translation>LoTW: resposta inesperada</translation>
+    </message>
+    <message>
+        <source>LoTW: incomplete report (unterminated record or tag)</source>
+        <translation>LoTW: informe incomplet (registre o etiqueta sense acabar)</translation>
+    </message>
+    <message>
+        <source>LoTW: invalid ADIF field length in report</source>
+        <translation>LoTW: longitud de camp ADIF no vàlida a l&apos;informe</translation>
+    </message>
+    <message>
+        <source>LoTW: conflicting repeated field %1 in record %2; review the report</source>
+        <translation>LoTW: camp repetit conflictiu %1 al registre %2; revisar l&apos;informe</translation>
+    </message>
+    <message>
+        <source>LoTW: incomplete report (expected %1 records, received %2)</source>
+        <translation>LoTW: informe incomplet (enregistraments %1 esperats, %2 rebuts)</translation>
     </message>
 </context>
 <context>
@@ -4787,8 +8990,56 @@ Obre&apos;l una vegada a DecoDXLog per actualitzar-lo.</translation>
         <translation>Portàtil</translation>
     </message>
     <message>
+        <source>Radio net reminders unavailable — open Net Manager</source>
+        <translation>Els recordatoris de la xarxa de ràdio no estan disponibles: obriu Net Manager</translation>
+    </message>
+    <message>
+        <source>Radio net reminder due: %1 — open Net Manager</source>
+        <translation>Recordatori de la xarxa de ràdio: %1 — obre Net Manager</translation>
+    </message>
+    <message>
         <source>Import a log</source>
         <translation>Importa un log</translation>
+    </message>
+    <message>
+        <source>Choose the source, then review the file before importing</source>
+        <translation>Trieu la font i reviseu el fitxer abans d&apos;importar-lo</translation>
+    </message>
+    <message>
+        <source>Other or generic</source>
+        <translation>Altres o genèrics</translation>
+    </message>
+    <message>
+        <source>Choose an ADIF, CSV/TSV or supported N1MM database file.</source>
+        <translation>Trieu un fitxer de base de dades ADIF, CSV/TSV o N1MM compatible.</translation>
+    </message>
+    <message>
+        <source>In Log4OM 2, use File → Export ADIF and select the fields you want to keep.</source>
+        <translation>A Log4OM 2, utilitzeu Fitxer → Exporta ADIF i seleccioneu els camps que voleu conservar.</translation>
+    </message>
+    <message>
+        <source>In DXKeeper, export the desired Log Page Display as ADIF; check its filters and selected records.</source>
+        <translation>A DXKeeper, exporteu la visualització de la pàgina de registre desitjada com a ADIF; comproveu els seus filtres i registres seleccionats.</translation>
+    </message>
+    <message>
+        <source>Export the desired Logger32 log to ADIF and check the exported record range.</source>
+        <translation>Exporteu el registre Logger32 desitjat a ADIF i comproveu l&apos;interval de registres exportats.</translation>
+    </message>
+    <message>
+        <source>In Ham Radio Deluxe Logbook, use File → Export and select ADIF and the fields to include.</source>
+        <translation>A Ham Radio Deluxe Logbook, utilitzeu Fitxer → Exporta i seleccioneu ADIF i els camps que voleu incloure.</translation>
+    </message>
+    <message>
+        <source>In MacLoggerDX, use File → Export ADIF; a selection can limit the records exported.</source>
+        <translation>A MacLoggerDX, utilitzeu Fitxer → Exporta ADIF; una selecció pot limitar els registres exportats.</translation>
+    </message>
+    <message>
+        <source>Choose an N1MM Logger+ .s3db database or an ADIF export of the desired contest log.</source>
+        <translation>Trieu una base de dades N1MM Logger+ .s3db o una exportació ADIF del registre del concurs desitjat.</translation>
+    </message>
+    <message>
+        <source>An ADIF export is not a complete backup. Keep the original log and review profiles, confirmations, attachments and extra fields.</source>
+        <translation>Una exportació ADIF no és una còpia de seguretat completa. Conserveu el registre original i reviseu els perfils, les confirmacions, els fitxers adjunts i els camps addicionals.</translation>
     </message>
     <message>
         <source>ADIF files (*.adi *.adif)</source>
@@ -4811,48 +9062,76 @@ Obre&apos;l una vegada a DecoDXLog per actualitzar-lo.</translation>
         <translation>Tots els fitxers (*)</translation>
     </message>
     <message>
+        <source>Source program</source>
+        <translation>Programa font</translation>
+    </message>
+    <message>
+        <source>The source choice suggests file types; it does not verify the exporter or change the import parser.</source>
+        <translation>L&apos;elecció de la font suggereix tipus de fitxer; no verifica l&apos;exportador ni canvia l&apos;analitzador d&apos;importació.</translation>
+    </message>
+    <message>
+        <source>Choose file…</source>
+        <translation>Tria un fitxer...</translation>
+    </message>
+    <message>
+        <source>Preparing import preview</source>
+        <translation>S&apos;està preparant la vista prèvia d&apos;importació</translation>
+    </message>
+    <message>
+        <source>Checking the log and source file. Cancelling may wait for the current file or database operation to finish.</source>
+        <translation>Comprovació del fitxer de registre i font. La cancel·lació pot esperar que finalitzi l&apos;operació actual del fitxer o de la base de dades.</translation>
+    </message>
+    <message>
+        <source>Cancel preview</source>
+        <translation>Cancel·la la vista prèvia</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Tancar</translation>
+    </message>
+    <message>
         <source>Undo last import</source>
-        <translation type="unfinished"></translation>
+        <translation>Desfer la darrera importació</translation>
     </message>
     <message>
         <source>Move unchanged QSO from the latest recorded import to the recycle history? Changed, unavailable and older unverified entries remain in the log for review.</source>
-        <translation type="unfinished"></translation>
+        <translation>Voleu moure el QSO sense canvis de l&apos;última importació registrada a l&apos;historial de reciclatge? Les entrades modificades, no disponibles i antigues no verificades romanen al registre per revisar-les.</translation>
     </message>
     <message>
         <source>Import undo result</source>
-        <translation type="unfinished"></translation>
+        <translation>Importa el resultat de desfer</translation>
     </message>
     <message>
         <source>Moved to recycle: %1 · already there: %2 · changed: %3 · unavailable: %4 · failed: %5</source>
-        <translation type="unfinished"></translation>
+        <translation>S&apos;ha mogut per reciclar: %1 · ja hi ha: %2 · canviat: %3 · no disponible: %4 · ha fallat: %5</translation>
     </message>
     <message>
         <source>Stopped before all QSO were processed. You can retry.</source>
-        <translation type="unfinished"></translation>
+        <translation>S&apos;ha aturat abans que es processessin tots els QSO. Podeu tornar-ho a provar.</translation>
     </message>
     <message>
         <source>Showing the first 200 issues; %1 more are not shown.</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostrant els primers 200 números; %1 no es mostren més.</translation>
     </message>
     <message>
         <source>QSO %1 · %2 · %3</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO %1 · %2 · %3</translation>
     </message>
     <message>
         <source>Candidates: %1 · already in recycle: %2 · changed: %3 · unavailable: %4 · failed: %5</source>
-        <translation type="unfinished"></translation>
+        <translation>Candidats: %1 · ja en reciclatge: %2 · canviat: %3 · no disponible: %4 · fallat: %5</translation>
     </message>
     <message>
         <source>Preview stopped; run it again before undoing.</source>
-        <translation type="unfinished"></translation>
+        <translation>Vista prèvia aturada; torna a executar-lo abans de desfer-lo.</translation>
     </message>
     <message>
         <source>No recorded import is available to undo.</source>
-        <translation type="unfinished"></translation>
+        <translation>No hi ha cap importació registrada disponible per desfer.</translation>
     </message>
     <message>
         <source>The preview can change while the log is active; each QSO is checked again before it is moved.</source>
-        <translation type="unfinished"></translation>
+        <translation>La vista prèvia pot canviar mentre el registre està actiu; cada QSO es revisa de nou abans de moure&apos;s.</translation>
     </message>
     <message>
         <source>Import preview</source>
@@ -4887,6 +9166,54 @@ Camps extra conservats: %8</translation>
     <message>
         <source>Cancel</source>
         <translation>Cancel·la</translation>
+    </message>
+    <message>
+        <source>Default log unavailable</source>
+        <translation>El registre per defecte no està disponible</translation>
+    </message>
+    <message>
+        <source>The default log could not be found: %1. A log at the original location was opened instead. Reconnect the drive or choose a log in the Log window.</source>
+        <translation>No s&apos;ha pogut trobar el registre predeterminat: %1. En canvi, es va obrir un registre a la ubicació original. Torneu a connectar la unitat o trieu un registre a la finestra Registre.</translation>
+    </message>
+    <message>
+        <source>%1 records read from %2. The reviewed snapshot will be imported.
+Estimated result: %3 new · %4 duplicates · %5 rejected.
+QSL status: %6 · incomplete UTC: %7.
+Additional fields found (review mapping after import): %8</source>
+        <translation>%1 registres llegits de %2. S&apos;importarà la instantània revisada.
+Resultat estimat: %3 nou · %4 duplicats · %5 rebutjat.
+QSL Estat: %6: · incomplet %7.
+S&apos;han trobat camps addicionals (reviseu el mapa després de la importació): %8</translation>
+    </message>
+    <message>
+        <source>The last ADIF record has no end marker. Check the source file for truncation before importing.</source>
+        <translation>L&apos;últim registre ADIF no té cap marcador final. Comproveu si el fitxer font està truncat abans d&apos;importar-lo.</translation>
+    </message>
+    <message>
+        <source>Unrecognized CSV columns in %1 record(s) are preserved as additional data and are not mapped to log fields. Column numbers and headings (up to 100): %2</source>
+        <translation>Les columnes CSV no reconegudes dels registres %1 es conserven com a dades addicionals i no s&apos;assignen als camps de registre. Números de columnes i encapçalaments (fins a 100): %2</translation>
+    </message>
+    <message>
+        <source>Unrecognized N1MM columns in %1 record(s) are preserved as additional data and are not mapped to log fields. Column numbers and names (up to 100): %2</source>
+        <translation>Les columnes N1MM no reconegudes dels registres %1 es conserven com a dades addicionals i no s&apos;assignen als camps de registre. Nombres i noms de columnes (fins a 100): %2</translation>
+    </message>
+    <message>
+        <source>Program-field mappings detected in the source (including records that may be rejected or duplicates):
+%1</source>
+        <translation>Mapes de camps de programa detectats a la font (inclosos els registres que es poden rebutjar o duplicar):
+%1</translation>
+    </message>
+    <message>
+        <source>Keep all possible duplicates</source>
+        <translation>Conserveu tots els duplicats possibles</translation>
+    </message>
+    <message>
+        <source>This imports all valid records, including possible duplicates. Estimated: %1 new · %2 rejected. Review duplicates afterward.</source>
+        <translation>Això importa tots els registres vàlids, inclosos els possibles duplicats. Estimació: %1 nou · %2 rebutjat. Reviseu els duplicats després.</translation>
+    </message>
+    <message>
+        <source>Possible duplicates are skipped and may contain different information. Select the option above to keep all valid records for review.</source>
+        <translation>Els possibles duplicats es salten i poden contenir informació diferent. Seleccioneu l&apos;opció anterior per mantenir tots els registres vàlids per a la seva revisió.</translation>
     </message>
     <message>
         <source>Import</source>
@@ -5031,6 +9358,54 @@ Camps extra conservats: %8</translation>
         <translation>Cap perfil d&apos;estació</translation>
     </message>
     <message>
+        <source>Cannot refresh while %1 contains a value and is removed or calculated. Copy or clear that value first.</source>
+        <translation>No es pot actualitzar mentre %1 conté un valor i s&apos;elimina o es calcula. Copieu o esborreu primer aquest valor.</translation>
+    </message>
+    <message>
+        <source>Tracker frequencies are a fixed snapshot; review them before saving. The band follows TX frequency; changing mode or band does not tune the radio or replace the frequencies.</source>
+        <translation>Les freqüències de seguiment són una instantània fixa; reviseu-los abans de desar-los. La banda segueix la freqüència TX; canviar de mode o banda no sintonitza la ràdio ni substitueix les freqüències.</translation>
+    </message>
+    <message>
+        <source>At the tracker snapshot, %1 was below the tracker station&apos;s horizon (%2°). Verify the pass and station location before operating.</source>
+        <translation>A la instantània del seguiment, %1 estava per sota de l&apos;horitzó de l&apos;estació de seguiment (%2°). Comproveu el pas i la ubicació de l&apos;estació abans d&apos;operar.</translation>
+    </message>
+    <message>
+        <source>The satellite, propagation mode or frequencies differ from the tracker snapshot; its timestamp will not be saved with this QSO.</source>
+        <translation>El satèl·lit, el mode de propagació o les freqüències difereixen de la instantània del rastrejador; la seva marca de temps no es desarà amb aquest QSO.</translation>
+    </message>
+    <message>
+        <source>Tracker snapshot received at %1. This is not confirmation of the radio frequency.</source>
+        <translation>S&apos;ha rebut una instantània del seguiment a %1. Això no és una confirmació de la freqüència de ràdio.</translation>
+    </message>
+    <message>
+        <source>The tracker snapshot has expired. Frequencies in this draft do not update automatically; verify them before saving.</source>
+        <translation>La instantània del seguiment ha caducat. Les freqüències d&apos;aquest esborrany no s&apos;actualitzen automàticament; verificar-los abans de desar-los.</translation>
+    </message>
+    <message>
+        <source>Custom field settings changed. Refresh the fields and review their values before saving.</source>
+        <translation>La configuració del camp personalitzat ha canviat. Actualitzeu els camps i reviseu-ne els valors abans de desar-los.</translation>
+    </message>
+    <message>
+        <source>Refresh fields</source>
+        <translation>Actualitza els camps</translation>
+    </message>
+    <message>
+        <source>Received zone and location</source>
+        <translation>Zona rebuda i ubicació</translation>
+    </message>
+    <message>
+        <source>Received serial</source>
+        <translation>Serial rebut</translation>
+    </message>
+    <message>
+        <source>Contest transmitter</source>
+        <translation>Transmissor del concurs</translation>
+    </message>
+    <message>
+        <source>Not assigned</source>
+        <translation>No assignat</translation>
+    </message>
+    <message>
         <source>Callsign</source>
         <translation>Indicatiu</translation>
     </message>
@@ -5079,16 +9454,20 @@ Camps extra conservats: %8</translation>
         <translation>estació nova</translation>
     </message>
     <message>
+        <source>Force DXCC…</source>
+        <translation>Força DXCC...</translation>
+    </message>
+    <message>
         <source>Band</source>
         <translation>Banda</translation>
     </message>
     <message>
         <source>Freq / TX MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>Freq. / TX MHz</translation>
     </message>
     <message>
         <source>RX frequency MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>Freqüència RX MHz</translation>
     </message>
     <message>
         <source>Freq MHz</source>
@@ -5187,6 +9566,30 @@ Camps extra conservats: %8</translation>
         <translation>pota, portable</translation>
     </message>
     <message>
+        <source>required if %1 = %2</source>
+        <translation>necessari si %1 = %2</translation>
+    </message>
+    <message>
+        <source>calculated: %1</source>
+        <translation>calculat: %1</translation>
+    </message>
+    <message>
+        <source>Calculated when logging</source>
+        <translation>Calculat en registrar-se</translation>
+    </message>
+    <message>
+        <source>YYYY-MM-DD</source>
+        <translation>YYYY-MM-DD</translation>
+    </message>
+    <message>
+        <source>Y or N</source>
+        <translation>Y o N</translation>
+    </message>
+    <message>
+        <source>%1 (%2) value</source>
+        <translation>Valor de %1 (%2)</translation>
+    </message>
+    <message>
         <source>CLEAR</source>
         <translation>NETEJA</translation>
     </message>
@@ -5199,56 +9602,56 @@ Camps extra conservats: %8</translation>
         <translation>REGISTRA EL QSO</translation>
     </message>
     <message>
-        <source>Tracker frequencies are a fixed snapshot; review them before saving.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>My grid (optional)</source>
-        <translation type="unfinished"></translation>
+        <translation>La meva graella (opcional)</translation>
     </message>
     <message>
         <source>Historical QSO entry</source>
-        <translation type="unfinished"></translation>
+        <translation>Entrada QSO històrica</translation>
     </message>
     <message>
         <source>Enter a valid UTC date first.</source>
-        <translation type="unfinished"></translation>
+        <translation>Introduïu primer una data UTC vàlida.</translation>
     </message>
     <message>
         <source>Cannot advance this UTC date.</source>
-        <translation type="unfinished"></translation>
+        <translation>No es pot avançar aquesta data UTC.</translation>
     </message>
     <message>
         <source>Enter an explicit valid UTC date and time.</source>
-        <translation type="unfinished"></translation>
+        <translation>Introduïu una data i hora UTC vàlides explícites.</translation>
     </message>
     <message>
         <source>The time is earlier on the same date. Confirm it or advance the UTC date.</source>
-        <translation type="unfinished"></translation>
+        <translation>L&apos;hora és anterior a la mateixa data. Confirmeu-ho o avança la data UTC.</translation>
     </message>
     <message>
         <source>Use the selected station profile for historical QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>Utilitzeu el perfil de l&apos;estació seleccionada per al QSO històric</translation>
     </message>
     <message>
         <source>Use selected station profile details</source>
-        <translation type="unfinished"></translation>
+        <translation>Utilitzeu els detalls del perfil de l&apos;estació seleccionada</translation>
     </message>
     <message>
         <source>Next UTC day</source>
-        <translation type="unfinished"></translation>
+        <translation>El proper dia UTC</translation>
     </message>
     <message>
         <source>Confirm earlier time on the same UTC date</source>
-        <translation type="unfinished"></translation>
+        <translation>Confirmeu l&apos;hora anterior a la mateixa data UTC</translation>
     </message>
     <message>
         <source>Confirm the earlier time on this same UTC date, or use Next UTC day.</source>
-        <translation type="unfinished"></translation>
+        <translation>Confirmeu l&apos;hora anterior en aquesta mateixa data UTC o utilitzeu el proper dia UTC.</translation>
     </message>
     <message>
         <source>Historical data: review before saving</source>
-        <translation type="unfinished"></translation>
+        <translation>Dades històriques: revisar abans de desar</translation>
+    </message>
+    <message>
+        <source>Tracker frequencies are a fixed snapshot; review them before saving.</source>
+        <translation>Les freqüències dels seguidors són una instantània fixa; les revisen abans de desar.</translation>
     </message>
 </context>
 <context>
@@ -5262,8 +9665,60 @@ Camps extra conservats: %8</translation>
         <translation>Camps de QSO nou</translation>
     </message>
     <message>
+        <source>Custom field recovery archive</source>
+        <translation>Arxiu de recuperació de camps personalitzat</translation>
+    </message>
+    <message>
+        <source>Read-only originals saved during repair. Showing %1 of %2, starting at %3.</source>
+        <translation>Originals de només lectura desats durant la reparació. Es mostra %1 de %2, a partir de %3.</translation>
+    </message>
+    <message>
+        <source>This entry is truncated in the viewer.</source>
+        <translation>Aquesta entrada està truncada al visor.</translation>
+    </message>
+    <message>
+        <source>Previous part</source>
+        <translation>Part anterior</translation>
+    </message>
+    <message>
+        <source>Next part</source>
+        <translation>Següent part</translation>
+    </message>
+    <message>
+        <source>Characters %1–%2 of %3</source>
+        <translation>Caràcters %1–%2 de %3</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>Anterior</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>Pròxim</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Tancar</translation>
+    </message>
+    <message>
+        <source>Repair custom fields</source>
+        <translation>Repara camps personalitzats</translation>
+    </message>
+    <message>
+        <source>Correct the JSON array below. The original invalid text will be kept in the settings recovery archive.</source>
+        <translation>Corregiu la matriu JSON a continuació. El text original no vàlid es conservarà a l&apos;arxiu de recuperació de la configuració.</translation>
+    </message>
+    <message>
+        <source>Save correction</source>
+        <translation>Guarda la correcció</translation>
+    </message>
+    <message>
         <source>Choose the optional fields shown in the compact New QSO panel. Callsign, UTC, band, frequency, mode and reports always remain available.</source>
         <translation>Tria els camps opcionals que es mostren al tauler compacte de QSO nou. Indicatiu, UTC, banda, freqüència, mode i informes sempre continuen disponibles.</translation>
+    </message>
+    <message>
+        <source>Show local callsign queue</source>
+        <translation>Mostra la cua d&apos;indicatius locals</translation>
     </message>
     <message>
         <source>STANDARD FIELDS</source>
@@ -5272,6 +9727,10 @@ Camps extra conservats: %8</translation>
     <message>
         <source>Show %1 in New QSO</source>
         <translation>Mostra %1 a QSO nou</translation>
+    </message>
+    <message>
+        <source>Recovery archive…</source>
+        <translation>Arxiu de recuperació...</translation>
     </message>
     <message>
         <source>CUSTOM ADIF FIELDS</source>
@@ -5284,6 +9743,10 @@ Camps extra conservats: %8</translation>
     <message>
         <source>Add fields such as RDA or an APP_ field. Use the exact ADIF name; the optional label is what appears in the panel. STATE and TX_PWR are already available above.</source>
         <translation>Afegeix camps com RDA o un camp APP_. Fes servir el nom ADIF exacte; l&apos;etiqueta opcional és el que apareix al tauler. STATE i TX_PWR ja estan disponibles a dalt.</translation>
+    </message>
+    <message>
+        <source>Numeric formulas use {FIELD}, decimal constants with a dot, +, -, *, / and parentheses. Refer only to configured numeric custom fields. Missing inputs leave the result empty; the formula and input locale are recorded with the QSO.</source>
+        <translation>Les fórmules numèriques utilitzen {FIELD}, constants decimals amb un punt, +, -, *, / i parèntesis. Consulteu només els camps personalitzats numèrics configurats. Les entrades que falten deixen el resultat buit; la fórmula i la configuració regional d&apos;entrada es registren amb el QSO.</translation>
     </message>
     <message>
         <source>No custom fields configured.</source>
@@ -5318,16 +9781,84 @@ Camps extra conservats: %8</translation>
         <translation>Treu el camp personalitzat %1</translation>
     </message>
     <message>
+        <source>Text</source>
+        <translation>Text</translation>
+    </message>
+    <message>
+        <source>Number</source>
+        <translation>Número</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Data</translation>
+    </message>
+    <message>
+        <source>Boolean</source>
+        <translation>booleà</translation>
+    </message>
+    <message>
+        <source>List</source>
+        <translation>Llista</translation>
+    </message>
+    <message>
+        <source>Custom field type</source>
+        <translation>Tipus de camp personalitzat</translation>
+    </message>
+    <message>
+        <source>Unit</source>
+        <translation>Unitat</translation>
+    </message>
+    <message>
+        <source>Custom field unit</source>
+        <translation>Unitat de camp personalitzada</translation>
+    </message>
+    <message>
+        <source>Allowed values, comma separated</source>
+        <translation>Valors permesos, separats per comes</translation>
+    </message>
+    <message>
+        <source>Custom field allowed values</source>
+        <translation>Valors permesos dels camps personalitzats</translation>
+    </message>
+    <message>
+        <source>Required if custom field…</source>
+        <translation>Obligatori si el camp personalitzat...</translation>
+    </message>
+    <message>
+        <source>Required if custom field</source>
+        <translation>Obligatori si camp personalitzat</translation>
+    </message>
+    <message>
+        <source>…equals this value</source>
+        <translation>… és igual a aquest valor</translation>
+    </message>
+    <message>
+        <source>Required if field equals</source>
+        <translation>Obligatori si el camp és igual</translation>
+    </message>
+    <message>
+        <source>Optional formula, e.g. {APP_POWER} * 2</source>
+        <translation>Fórmula opcional, p. {APP_POWER} * 2</translation>
+    </message>
+    <message>
+        <source>Numeric derived field formula</source>
+        <translation>Fórmula de camp derivada numèrica</translation>
+    </message>
+    <message>
+        <source>Repair invalid definitions…</source>
+        <translation>Repareu definicions no vàlides...</translation>
+    </message>
+    <message>
         <source>Restore defaults</source>
         <translation>Restableix els valors per defecte</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Cancel·la</translation>
+        <translation>Cancel·la</translation>
     </message>
     <message>
         <source>Save</source>
-        <translation type="unfinished">Desa</translation>
+        <translation>Desa</translation>
     </message>
 </context>
 <context>
@@ -5347,6 +9878,14 @@ Camps extra conservats: %8</translation>
     <message>
         <source>Choose fields</source>
         <translation>Tria els camps</translation>
+    </message>
+    <message>
+        <source>Cannot refresh while %1 contains a value and is removed or calculated. Copy or clear that value first.</source>
+        <translation>No es pot actualitzar mentre %1 conté un valor i s&apos;elimina o es calcula. Copieu o esborreu primer aquest valor.</translation>
+    </message>
+    <message>
+        <source>Clear the current callsign before loading the queue.</source>
+        <translation>Esborra l&apos;indicatiu actual abans de carregar la cua.</translation>
     </message>
     <message>
         <source>Full form (Ctrl+N)</source>
@@ -5371,6 +9910,46 @@ Camps extra conservats: %8</translation>
     <message>
         <source>Callsign</source>
         <translation>Indicatiu</translation>
+    </message>
+    <message>
+        <source>Force DXCC…</source>
+        <translation>Força DXCC...</translation>
+    </message>
+    <message>
+        <source>Selected: %1 (%2)</source>
+        <translation>Seleccionat: %1 (%2)</translation>
+    </message>
+    <message>
+        <source>CQ zone (verify)</source>
+        <translation>Zona CQ (verificar)</translation>
+    </message>
+    <message>
+        <source>ITU zone (verify)</source>
+        <translation>Zona ITU (verificar)</translation>
+    </message>
+    <message>
+        <source>Call for local queue (not saved)</source>
+        <translation>Truca per a la cua local (no desada)</translation>
+    </message>
+    <message>
+        <source>Queue</source>
+        <translation>Cua</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Treu</translation>
+    </message>
+    <message>
+        <source>Move queued call up</source>
+        <translation>Mou la trucada a la cua</translation>
+    </message>
+    <message>
+        <source>Move queued call down</source>
+        <translation>Mou la trucada a la cua cap avall</translation>
+    </message>
+    <message>
+        <source>Load next</source>
+        <translation>Carregueu a continuació</translation>
     </message>
     <message>
         <source>Date UTC</source>
@@ -5418,11 +9997,11 @@ Camps extra conservats: %8</translation>
     </message>
     <message>
         <source>State</source>
-        <translation type="unfinished">Estat</translation>
+        <translation>Estat</translation>
     </message>
     <message>
         <source>TX pwr W</source>
-        <translation type="unfinished">Potència TX W</translation>
+        <translation>Potència TX W</translation>
     </message>
     <message>
         <source>Prop</source>
@@ -5437,6 +10016,26 @@ Camps extra conservats: %8</translation>
         <translation>Mode sat</translation>
     </message>
     <message>
+        <source>Shared serial is assigned on save. Without a received grant, a local number may be used and may duplicate another station&apos;s number. Check the saved QSO before transmitting.</source>
+        <translation>La sèrie compartida s&apos;assigna en desar. Sense una subvenció rebuda, es pot utilitzar un número local i es pot duplicar el número d&apos;una altra estació. Comproveu el QSO desat abans de transmetre.</translation>
+    </message>
+    <message>
+        <source>Use experimental serial %1 · band %2 · event %3 · authority %4</source>
+        <translation>Utilitzeu la sèrie experimental %1 · banda %2 · esdeveniment %3 · autoritat %4</translation>
+    </message>
+    <message>
+        <source>Use experimental serial %1 (scope %2, authority %3) for this QSO</source>
+        <translation>Utilitzeu la sèrie experimental %1 (abast %2, autoritat %3) per a aquest QSO</translation>
+    </message>
+    <message>
+        <source>Use experimental serial: no grant available</source>
+        <translation>Utilitzeu una sèrie experimental: no hi ha subvenció disponible</translation>
+    </message>
+    <message>
+        <source>UDP IDs are unauthenticated; multiple authorities can issue the same number. Verify before transmitting.</source>
+        <translation>Els ID UDP no estan autenticats; diverses autoritats poden emetre el mateix número. Comproveu abans de transmetre.</translation>
+    </message>
+    <message>
         <source>Nr rcvd</source>
         <translation>Nr rebut</translation>
     </message>
@@ -5445,12 +10044,60 @@ Camps extra conservats: %8</translation>
         <translation>Nr enviat</translation>
     </message>
     <message>
+        <source>Unavailable</source>
+        <translation>No disponible</translation>
+    </message>
+    <message>
+        <source>On save</source>
+        <translation>En desar</translation>
+    </message>
+    <message>
         <source>Comment</source>
         <translation>Comentari</translation>
     </message>
     <message>
+        <source>Received zone and location</source>
+        <translation>Zona rebuda i ubicació</translation>
+    </message>
+    <message>
+        <source>Contest transmitter</source>
+        <translation>Transmissor del concurs</translation>
+    </message>
+    <message>
+        <source>Not assigned</source>
+        <translation>No assignat</translation>
+    </message>
+    <message>
+        <source>required if %1 = %2</source>
+        <translation>necessari si %1 = %2</translation>
+    </message>
+    <message>
+        <source>calculated: %1</source>
+        <translation>calculat: %1</translation>
+    </message>
+    <message>
+        <source>Calculated when logging</source>
+        <translation>Calculat en registrar-se</translation>
+    </message>
+    <message>
+        <source>YYYY-MM-DD</source>
+        <translation>YYYY-MM-DD</translation>
+    </message>
+    <message>
+        <source>Y or N</source>
+        <translation>Y o N</translation>
+    </message>
+    <message>
         <source>%1 (%2) value</source>
         <translation>Valor de %1 (%2)</translation>
+    </message>
+    <message>
+        <source>Custom field settings changed. Refresh the fields and review their values before saving.</source>
+        <translation>La configuració del camp personalitzat ha canviat. Actualitzeu els camps i reviseu-ne els valors abans de desar-los.</translation>
+    </message>
+    <message>
+        <source>Refresh fields</source>
+        <translation>Actualitza els camps</translation>
     </message>
     <message>
         <source>LOG QSO</source>
@@ -5634,6 +10281,520 @@ Camps extra conservats: %8</translation>
     </message>
 </context>
 <context>
+    <name>PotaCatalogue</name>
+    <message>
+        <source>Cannot commit the catalogue file.</source>
+        <translation>No es pot confirmar el fitxer de catàleg.</translation>
+    </message>
+    <message>
+        <source>Cannot commit the catalogue.</source>
+        <translation>No es pot comprometre el catàleg.</translation>
+    </message>
+    <message>
+        <source>Cannot copy the CSV snapshot.</source>
+        <translation>No es pot copiar la instantània CSV.</translation>
+    </message>
+    <message>
+        <source>Cannot create a CSV snapshot.</source>
+        <translation>No es pot crear una instantània CSV.</translation>
+    </message>
+    <message>
+        <source>Cannot create a temporary catalogue.</source>
+        <translation>No es pot crear un catàleg temporal.</translation>
+    </message>
+    <message>
+        <source>Cannot create the catalogue directory.</source>
+        <translation>No es pot crear el directori del catàleg.</translation>
+    </message>
+    <message>
+        <source>Cannot create the temporary catalogue.</source>
+        <translation>No es pot crear el catàleg temporal.</translation>
+    </message>
+    <message>
+        <source>Cannot initialise the catalogue.</source>
+        <translation>No es pot inicialitzar el catàleg.</translation>
+    </message>
+    <message>
+        <source>Cannot save the catalogue.</source>
+        <translation>No es pot desar el catàleg.</translation>
+    </message>
+    <message>
+        <source>Cannot store catalogue metadata.</source>
+        <translation>No es poden emmagatzemar les metadades del catàleg.</translation>
+    </message>
+    <message>
+        <source>Catalogue import cancelled or cannot read the CSV.</source>
+        <translation>La importació del catàleg s&apos;ha cancel·lat o no es pot llegir el CSV.</translation>
+    </message>
+    <message>
+        <source>Catalogue import cancelled or cannot read the catalogue.</source>
+        <translation>La importació del catàleg s&apos;ha cancel·lat o no es pot llegir el catàleg.</translation>
+    </message>
+    <message>
+        <source>Catalogue import cancelled.</source>
+        <translation>S&apos;ha cancel·lat la importació del catàleg.</translation>
+    </message>
+    <message>
+        <source>Invalid POTA CSV header.</source>
+        <translation>Capçalera CSV POTA no vàlida.</translation>
+    </message>
+    <message>
+        <source>The CSV contains a malformed record.</source>
+        <translation>El CSV conté un registre mal format.</translation>
+    </message>
+    <message>
+        <source>The CSV contains an invalid reference or status.</source>
+        <translation>El CSV conté una referència o un estat no vàlids.</translation>
+    </message>
+    <message>
+        <source>The CSV contains duplicate references or cannot be stored.</source>
+        <translation>El CSV conté referències duplicades o no es pot emmagatzemar.</translation>
+    </message>
+    <message>
+        <source>The CSV is empty or cannot be read.</source>
+        <translation>El CSV està buit o no es pot llegir.</translation>
+    </message>
+    <message>
+        <source>The CSV is unavailable or exceeds the size limit.</source>
+        <translation>El CSV no està disponible o supera el límit de mida.</translation>
+    </message>
+    <message>
+        <source>The POTA CSV is missing required columns.</source>
+        <translation>El CSV POTA no té columnes obligatòries.</translation>
+    </message>
+    <message>
+        <source>The destination changed and is not a POTA catalogue.</source>
+        <translation>La destinació ha canviat i no és un catàleg POTA.</translation>
+    </message>
+    <message>
+        <source>The destination exists and is not a POTA catalogue.</source>
+        <translation>La destinació existeix i no és un catàleg POTA.</translation>
+    </message>
+</context>
+<context>
+    <name>PredictDialog</name>
+    <message>
+        <source>PREDICT satellite tracker</source>
+        <translation>Seguidor de satèl·lit PREDICT</translation>
+    </message>
+    <message>
+        <source>PREDICT UDP server</source>
+        <translation>Servidor UDP PREDICT</translation>
+    </message>
+    <message>
+        <source>IP address</source>
+        <translation>adreça IP</translation>
+    </message>
+    <message>
+        <source>Tracker IP address</source>
+        <translation>Adreça IP del rastrejador</translation>
+    </message>
+    <message>
+        <source>Tracker port</source>
+        <translation>Port de seguiment</translation>
+    </message>
+    <message>
+        <source>Exact satellite name</source>
+        <translation>Nom exacte del satèl·lit</translation>
+    </message>
+    <message>
+        <source>Read snapshot</source>
+        <translation>Llegeix la instantània</translation>
+    </message>
+    <message>
+        <source>Snapshot received</source>
+        <translation>S&apos;ha rebut una instantània</translation>
+    </message>
+    <message>
+        <source>Tracker error: %1</source>
+        <translation>Error de seguiment: %1</translation>
+    </message>
+    <message>
+        <source>Enter a numeric IP, port and satellite name (up to 25 characters).</source>
+        <translation>Introduïu una IP numèrica, un port i un nom de satèl·lit (fins a 25 caràcters).</translation>
+    </message>
+    <message>
+        <source>Tracker is read-only. Rotor 1 moves only when you request or enable pointing.</source>
+        <translation>El rastrejador és només de lectura. El rotor 1 només es mou quan sol·liciteu o activeu l&apos;apunt.</translation>
+    </message>
+    <message>
+        <source>Enter a valid UTC start in YYYY-MM-DDTHH:MM:SSZ format, or leave it empty for now.</source>
+        <translation>Introduïu un inici UTC vàlid en format AAAA-MM-DDTHH:MM:SSZ o deixeu-lo buit de moment.</translation>
+    </message>
+    <message>
+        <source>Read the selected satellite before pointing the rotor.</source>
+        <translation>Llegeix el satèl·lit seleccionat abans d&apos;apuntar el rotor.</translation>
+    </message>
+    <message>
+        <source>Rotor 1 must be connected and support azimuth and elevation.</source>
+        <translation>El rotor 1 ha d&apos;estar connectat i suportar azimut i elevació.</translation>
+    </message>
+    <message>
+        <source>Turn off Follow DX on rotor 1 before satellite pointing.</source>
+        <translation>Desactiveu Follow DX al rotor 1 abans d&apos;apuntar amb satèl·lit.</translation>
+    </message>
+    <message>
+        <source>Rotor 1 is no longer ready for satellite pointing.</source>
+        <translation>El rotor 1 ja no està preparat per apuntar amb satèl·lit.</translation>
+    </message>
+    <message>
+        <source>Pointing requested for rotor 1; verify the rotor position.</source>
+        <translation>Apuntació sol·licitada per al rotor 1; verificar la posició del rotor.</translation>
+    </message>
+    <message>
+        <source>Stop requested. Verify that rotor 1 has stopped.</source>
+        <translation>Atura sol·licitada. Comproveu que el rotor 1 s&apos;ha aturat.</translation>
+    </message>
+    <message>
+        <source>No stop command was sent. Rotor 1 may still be moving.</source>
+        <translation>No s&apos;ha enviat cap ordre d&apos;aturada. És possible que el rotor 1 encara estigui en moviment.</translation>
+    </message>
+    <message>
+        <source>Automatic rotor tracking stopped: the rotor reported an error.</source>
+        <translation>El seguiment automàtic del rotor s&apos;ha aturat: el rotor ha informat d&apos;un error.</translation>
+    </message>
+    <message>
+        <source>Automatic rotor tracking stopped: rotor unavailable or Follow DX enabled.</source>
+        <translation>Seguiment automàtic del rotor aturat: rotor no disponible o Follow DX activat.</translation>
+    </message>
+    <message>
+        <source>Automatic rotor tracking stopped for another rotor command.</source>
+        <translation>El seguiment automàtic del rotor s&apos;ha aturat per una altra ordre del rotor.</translation>
+    </message>
+    <message>
+        <source>Automatic rotor tracking stopped because rotor limits are changing.</source>
+        <translation>El seguiment automàtic del rotor s&apos;ha aturat perquè els límits del rotor estan canviant.</translation>
+    </message>
+    <message>
+        <source>Select a transponder model.</source>
+        <translation>Seleccioneu un model de transponder.</translation>
+    </message>
+    <message>
+        <source>Pass selected for review; no radio command sent.</source>
+        <translation>Passat seleccionat per a la revisió; no s&apos;ha enviat cap comanda de ràdio.</translation>
+    </message>
+    <message>
+        <source>Reading…</source>
+        <translation>Llegint…</translation>
+    </message>
+    <message>
+        <source>Passes received; orbital data changed, so the previous tracker reading was cleared.</source>
+        <translation>Passos rebuts; Les dades orbitals van canviar, de manera que es va esborrar la lectura anterior del rastrejador.</translation>
+    </message>
+    <message>
+        <source>Requested passes received</source>
+        <translation>S&apos;han rebut els abonaments sol·licitats</translation>
+    </message>
+    <message>
+        <source>Incomplete schedule: %1</source>
+        <translation>Horari incomplet: %1</translation>
+    </message>
+    <message>
+        <source>Pass received; orbital data changed, so the previous tracker reading was cleared.</source>
+        <translation>Passat rebut; Les dades orbitals van canviar, de manera que es va esborrar la lectura anterior del rastrejador.</translation>
+    </message>
+    <message>
+        <source>Pass received; orbital data changed, so the previous schedule was cleared.</source>
+        <translation>Passat rebut; Les dades orbitals van canviar, de manera que es va esborrar l&apos;horari anterior.</translation>
+    </message>
+    <message>
+        <source>Snapshot received; orbital data changed, so previous predictions were cleared.</source>
+        <translation>S&apos;ha rebut una instantània; Les dades orbitals van canviar, de manera que es van esborrar les prediccions anteriors.</translation>
+    </message>
+    <message>
+        <source>Automatic rotor tracking stopped; review the tracker and rotor.</source>
+        <translation>Seguiment automàtic del rotor aturat; revisa el seguidor i el rotor.</translation>
+    </message>
+    <message>
+        <source>Automatic rotor tracking stopped.</source>
+        <translation>El seguiment automàtic del rotor s&apos;ha aturat.</translation>
+    </message>
+    <message>
+        <source>Point rotor 1 to satellite</source>
+        <translation>Apunteu el rotor 1 al satèl·lit</translation>
+    </message>
+    <message>
+        <source>Point rotor 1 to the current satellite position</source>
+        <translation>Apunteu el rotor 1 a la posició actual del satèl·lit</translation>
+    </message>
+    <message>
+        <source>Other clients of an external rotor server may issue commands that this tracker cannot detect.</source>
+        <translation>Altres clients d&apos;un servidor de rotor extern poden emetre ordres que aquest rastrejador no pot detectar.</translation>
+    </message>
+    <message>
+        <source>Track satellite with rotor 1 automatically</source>
+        <translation>Seguiment automàtic del satèl·lit amb el rotor 1</translation>
+    </message>
+    <message>
+        <source>Automatic rotor tracking stopped; verify the rotor has stopped.</source>
+        <translation>Seguiment automàtic del rotor aturat; comproveu que el rotor s&apos;ha aturat.</translation>
+    </message>
+    <message>
+        <source>Transponder model</source>
+        <translation>Model de transpondedor</translation>
+    </message>
+    <message>
+        <source>Independent frequencies / FM</source>
+        <translation>Freqüències independents / FM</translation>
+    </message>
+    <message>
+        <source>Linear: inverting</source>
+        <translation>Lineal: invertint</translation>
+    </message>
+    <message>
+        <source>Linear: non-inverting</source>
+        <translation>Lineal: no inversor</translation>
+    </message>
+    <message>
+        <source>Uplink centre offset (kHz)</source>
+        <translation>Desplaçament del centre de l&apos;enllaç ascendent (kHz)</translation>
+    </message>
+    <message>
+        <source>Uplink centre offset in kHz</source>
+        <translation>Desplaçament central de l&apos;enllaç ascendent en kHz</translation>
+    </message>
+    <message>
+        <source>Half bandwidth (kHz)</source>
+        <translation>Ample de banda mitjà (kHz)</translation>
+    </message>
+    <message>
+        <source>Linear half bandwidth in kHz</source>
+        <translation>Mitja amplada de banda lineal en kHz</translation>
+    </message>
+    <message>
+        <source>Enter nominal uplink/downlink centre frequencies and half bandwidth for this transponder. This ideal 1:1 mapping is not a satellite catalogue; verify current limits and operating mode.</source>
+        <translation>Introduïu les freqüències centrals de l&apos;enllaç ascendent/descens nominal i la meitat de l&apos;amplada de banda per a aquest transpondedor. Aquest mapa ideal 1:1 no és un catàleg de satèl·lit; verificar els límits actuals i el mode de funcionament.</translation>
+    </message>
+    <message>
+        <source>Uplink centre TX MHz</source>
+        <translation>Centre d&apos;enllaç ascendent TX MHz</translation>
+    </message>
+    <message>
+        <source>Downlink centre RX MHz</source>
+        <translation>Centre d&apos;enllaç descendent RX MHz</translation>
+    </message>
+    <message>
+        <source>Planning start UTC: YYYY-MM-DDTHH:MM:SSZ (empty = now)</source>
+        <translation>Inici de la planificació UTC: AAAA-MM-DDTHH:MM:SSZ (buit = ara)</translation>
+    </message>
+    <message>
+        <source>Optional UTC planning start</source>
+        <translation>Inici de la planificació UTC opcional</translation>
+    </message>
+    <message>
+        <source>Minimum sampled elevation (°)</source>
+        <translation>Elevació mostrada mínima (°)</translation>
+    </message>
+    <message>
+        <source>Minimum sampled elevation in degrees</source>
+        <translation>Elevació mostrada mínima en graus</translation>
+    </message>
+    <message>
+        <source>Number of passes</source>
+        <translation>Nombre de passades</translation>
+    </message>
+    <message>
+        <source>Number of predicted passes</source>
+        <translation>Nombre de passades previstes</translation>
+    </message>
+    <message>
+        <source>Plan passes</source>
+        <translation>Passades del pla</translation>
+    </message>
+    <message>
+        <source>Predicting passes…</source>
+        <translation>Predicció de passades...</translation>
+    </message>
+    <message>
+        <source>Enter a valid server and satellite name.</source>
+        <translation>Introduïu un servidor i un nom de satèl·lit vàlids.</translation>
+    </message>
+    <message>
+        <source>Cancel plan</source>
+        <translation>Cancel·la el pla</translation>
+    </message>
+    <message>
+        <source>Predicting pass %1 of %2…</source>
+        <translation>S&apos;està predint la passada %1 de %2...</translation>
+    </message>
+    <message>
+        <source>Showing %1 of %2 predicted passes at or above the minimum sampled elevation.</source>
+        <translation>Es mostren els passos previstos %1 de %2 a l&apos;elevació mostrada mínima o per sobre.</translation>
+    </message>
+    <message>
+        <source>Predictions use sampled elevations and the same TLE. Check the TLE epoch and current operating conditions before use.</source>
+        <translation>Les prediccions utilitzen elevacions mostrades i el mateix TLE. Comproveu l&apos;època del TLE i les condicions de funcionament actuals abans d&apos;utilitzar-lo.</translation>
+    </message>
+    <message>
+        <source>UTC %1 – %2 · maximum sampled elevation %3° · TLE epoch %4</source>
+        <translation>UTC %1 – %2 · elevació mostrada màxima %3° · Època TLE %4</translation>
+    </message>
+    <message>
+        <source>Selected</source>
+        <translation>Seleccionat</translation>
+    </message>
+    <message>
+        <source>Select</source>
+        <translation>Seleccioneu</translation>
+    </message>
+    <message>
+        <source>Select pass %1</source>
+        <translation>Seleccioneu la passada %1</translation>
+    </message>
+    <message>
+        <source>Selected pass UTC: %1 – %2 · maximum sampled elevation %3°</source>
+        <translation>Passat seleccionat UTC: %1 – %2 · elevació mostrada màxima %3°</translation>
+    </message>
+    <message>
+        <source>Satellite: %1</source>
+        <translation>Satèl·lit: %1</translation>
+    </message>
+    <message>
+        <source>Azimuth: %1° · Elevation: %2°</source>
+        <translation>Azimut: %1° · Elevació: %2°</translation>
+    </message>
+    <message>
+        <source>Below the tracker station&apos;s horizon at this snapshot. Verify the pass and station location before operating.</source>
+        <translation>A sota de l&apos;horitzó de l&apos;estació de seguiment en aquesta instantània. Comproveu el pas i la ubicació de l&apos;estació abans d&apos;operar.</translation>
+    </message>
+    <message>
+        <source>Next AOS/LOS (Unix UTC): %1</source>
+        <translation>Següent AOS/LOS (Unix UTC): %1</translation>
+    </message>
+    <message>
+        <source>Doppler at 100 MHz: %1 Hz</source>
+        <translation>Doppler a 100 MHz: %1 Hz</translation>
+    </message>
+    <message>
+        <source>Received (UTC): %1</source>
+        <translation>Rebut (UTC): %1</translation>
+    </message>
+    <message>
+        <source>TLE epoch (UTC): %1</source>
+        <translation>Època TLE (UTC): %1</translation>
+    </message>
+    <message>
+        <source>TLE age unavailable</source>
+        <translation>L&apos;edat de TLE no està disponible</translation>
+    </message>
+    <message>
+        <source>TLE epoch is in the future; check clocks.</source>
+        <translation>L&apos;època TLE és en el futur; comprovar els rellotges.</translation>
+    </message>
+    <message>
+        <source>TLE is %1 days old; update orbital data before use.</source>
+        <translation>TLE té %1 dies; actualitzar les dades orbitals abans d&apos;utilitzar-los.</translation>
+    </message>
+    <message>
+        <source>TLE age: %1 days (check suitability for this satellite).</source>
+        <translation>Edat TLE: %1 dies (comproveu la idoneïtat per a aquest satèl·lit).</translation>
+    </message>
+    <message>
+        <source>A received snapshot does not guarantee current tracking. PREDICT must be running and its orbital data must be maintained.</source>
+        <translation>Una instantània rebuda no garanteix el seguiment actual. PREDICT s&apos;ha d&apos;executar i les seves dades orbitals s&apos;han de mantenir.</translation>
+    </message>
+    <message>
+        <source>Port</source>
+        <translation>Port</translation>
+    </message>
+    <message>
+        <source>Load satellites</source>
+        <translation>Carregar satèl·lits</translation>
+    </message>
+    <message>
+        <source>Available tracked satellites</source>
+        <translation>Satèl·lits rastrejats disponibles</translation>
+    </message>
+    <message>
+        <source>Satellite list received</source>
+        <translation>S&apos;ha rebut la llista de satèl·lits</translation>
+    </message>
+    <message>
+        <source>Enter a numeric IP and a valid port.</source>
+        <translation>Introduïu una IP numèrica i un port vàlid.</translation>
+    </message>
+    <message>
+        <source>Refresh automatically (2.5 s after each reading)</source>
+        <translation>Actualitza automàticament (2,5 s després de cada lectura)</translation>
+    </message>
+    <message>
+        <source>Predict next pass</source>
+        <translation>Prediu la propera passada</translation>
+    </message>
+    <message>
+        <source>Following pass</source>
+        <translation>Passada següent</translation>
+    </message>
+    <message>
+        <source>Cancel prediction</source>
+        <translation>Cancel·la la predicció</translation>
+    </message>
+    <message>
+        <source>Predicting pass…</source>
+        <translation>S&apos;està pronosticant la passada...</translation>
+    </message>
+    <message>
+        <source>Pass received</source>
+        <translation>Passat rebut</translation>
+    </message>
+    <message>
+        <source>Enter a valid server and satellite name for pass prediction.</source>
+        <translation>Introduïu un servidor i un nom de satèl·lit vàlids per a la predicció de passades.</translation>
+    </message>
+    <message>
+        <source>Prediction TLE epoch: %1</source>
+        <translation>Època de predicció TLE: %1</translation>
+    </message>
+    <message>
+        <source>Orbital data may be stale; verify before use.</source>
+        <translation>Les dades orbitals poden estar obsoletes; verificar abans d&apos;utilitzar.</translation>
+    </message>
+    <message>
+        <source>Read the selected satellite first.</source>
+        <translation>Llegiu primer el satèl·lit seleccionat.</translation>
+    </message>
+    <message>
+        <source>Finish or close the existing satellite QSO draft first.</source>
+        <translation>Acabeu o tanqueu primer l&apos;esborrany de QSO del satèl·lit existent.</translation>
+    </message>
+    <message>
+        <source>Review the draft before saving; no radio command was sent.</source>
+        <translation>Reviseu l&apos;esborrany abans de desar; no s&apos;ha enviat cap comanda de ràdio.</translation>
+    </message>
+    <message>
+        <source>Nominal uplink TX MHz</source>
+        <translation>Enllaç ascendent nominal TX MHz</translation>
+    </message>
+    <message>
+        <source>Nominal downlink RX MHz</source>
+        <translation>Enllaç descendent nominal RX MHz</translation>
+    </message>
+    <message>
+        <source>Preview Doppler</source>
+        <translation>Vista prèvia del Doppler</translation>
+    </message>
+    <message>
+        <source>Corrected TX %1 MHz · RX %2 MHz</source>
+        <translation>TX corregit %1 MHz · RX %2 MHz</translation>
+    </message>
+    <message>
+        <source>Prepare QSO…</source>
+        <translation>Prepara QSO...</translation>
+    </message>
+    <message>
+        <source>Tracker reading expired; read it again.</source>
+        <translation>La lectura del rastrejador ha caducat; tornar-lo a llegir.</translation>
+    </message>
+    <message>
+        <source>Read-only: the tracker controls neither radio nor rotor</source>
+        <translation>Només lectura: el seguidor controla ni la ràdio ni el disc</translation>
+    </message>
+    <message>
+        <source>Pass UTC: %1 – %2 · maximum sampled elevation %3°</source>
+        <translation>Passa UTC: %1 1] %2 · l&apos; alçada màxima de mostreig %3°</translation>
+    </message>
+</context>
+<context>
     <name>PropagationPanel</name>
     <message>
         <source>good</source>
@@ -5747,6 +10908,10 @@ Camps extra conservats: %8</translation>
         <translation>La descàrrega de Club Log conté un indicatiu d&apos;estació diferent; no s&apos;ha importat res</translation>
     </message>
     <message>
+        <source>Cannot estimate this import: %1</source>
+        <translation>No es pot estimar aquesta importació: %1</translation>
+    </message>
+    <message>
         <source>Club Log download contains an invalid remote QSO identifier; nothing was imported</source>
         <translation>La descàrrega de Club Log conté un identificador remot de QSO no vàlid; no s&apos;ha importat res</translation>
     </message>
@@ -5759,12 +10924,36 @@ Camps extra conservats: %8</translation>
         <translation>No es pot preparar la descàrrega temporal de Club Log per a la vista prèvia</translation>
     </message>
     <message>
+        <source>Log file changed before the paper QSL operation</source>
+        <translation>El fitxer de registre ha canviat abans de l&apos;operació QSL en paper</translation>
+    </message>
+    <message>
+        <source>Log identity changed before the paper QSL operation</source>
+        <translation>La identitat del registre ha canviat abans de l&apos;operació QSL en paper</translation>
+    </message>
+    <message>
+        <source>Log file changed during the paper QSL operation</source>
+        <translation>El fitxer de registre ha canviat durant l&apos;operació QSL en paper</translation>
+    </message>
+    <message>
         <source>The original QSO no longer matches the log.</source>
         <translation>El QSO original ja no coincideix amb el registre.</translation>
     </message>
     <message>
+        <source>Cannot read current QSL status: %1</source>
+        <translation>No es pot llegir l&apos;estat actual de QSL: %1</translation>
+    </message>
+    <message>
         <source>The original log is unavailable.</source>
         <translation>El registre original no està disponible.</translation>
+    </message>
+    <message>
+        <source>The original log file changed.</source>
+        <translation>El fitxer de registre original ha canviat.</translation>
+    </message>
+    <message>
+        <source>Log identity changed during email preparation</source>
+        <translation>La identitat del registre ha canviat durant la preparació del correu electrònic</translation>
     </message>
 </context>
 <context>
@@ -5822,8 +11011,44 @@ Camps extra conservats: %8</translation>
         <translation>la clau API no s&apos;ha acceptat%1: revisa-la a crx.cloud (usuari → My account → my-api) i enganxa-la de nou a Configuració → Serveis QSL</translation>
     </message>
     <message>
+        <source>TQSL cancelled after launch; check LoTW before retrying</source>
+        <translation>TQSL cancel·lat després del llançament; comproveu LoTW abans de tornar-ho a provar</translation>
+    </message>
+    <message>
+        <source>TQSL received an unexpected LoTW response; check LoTW before retrying (%1)</source>
+        <translation>TQSL va rebre una resposta de LoTW inesperada; comproveu LoTW abans de tornar-ho a provar (%1)</translation>
+    </message>
+    <message>
+        <source>TQSL network failure; check LoTW before retrying (%1)</source>
+        <translation>fallada de la xarxa TQSL; comproveu LoTW abans de tornar-ho a provar (%1)</translation>
+    </message>
+    <message>
+        <source>TQSL: error %1 %2; check LoTW before retrying</source>
+        <translation>TQSL: error %1 %2; comproveu LoTW abans de tornar-ho a provar</translation>
+    </message>
+    <message>
+        <source>CRX Logbook: unrecognised response; check the remote log before retrying</source>
+        <translation>Llibre de registre CRX: resposta no reconeguda; comproveu el registre remot abans de tornar-ho a provar</translation>
+    </message>
+    <message>
+        <source>CRX Logbook: conflicting success and error; check the remote log before retrying</source>
+        <translation>Llibre de registre CRX: conflicte d&apos;èxit i error; comproveu el registre remot abans de tornar-ho a provar</translation>
+    </message>
+    <message>
+        <source>CRX Logbook: contradictory HTTP status %1; check the remote log before retrying</source>
+        <translation>Llibre de registre CRX: estat HTTP contradictori %1; comproveu el registre remot abans de tornar-ho a provar</translation>
+    </message>
+    <message>
+        <source>CRX Logbook: duplicate response is ambiguous; check the remote log before retrying</source>
+        <translation>Llibre de registre CRX: la resposta duplicada és ambigua; comproveu el registre remot abans de tornar-ho a provar</translation>
+    </message>
+    <message>
         <source>unexpected answer</source>
         <translation>resposta inesperada</translation>
+    </message>
+    <message>
+        <source>Wavelog: response uncertain; check the remote log before retrying</source>
+        <translation>Onda: resposta incerta; comproveu el registre remot abans de tornar-ho a provar</translation>
     </message>
     <message>
         <source>Wavelog: already there</source>
@@ -5929,7 +11154,7 @@ Camps extra conservats: %8</translation>
     <name>QslCardController</name>
     <message>
         <source>No QSO to make a card for.</source>
-        <translation type="unfinished">Cap QSO del qual fer una targeta.</translation>
+        <translation>Cap QSO del qual fer una targeta.</translation>
     </message>
 </context>
 <context>
@@ -6339,6 +11564,18 @@ Camps extra conservats: %8</translation>
 <context>
     <name>QslDownload</name>
     <message>
+        <source>eQSL: conflicting repeated field %1 in record %2; review the response</source>
+        <translation>eQSL: camp repetit conflictiu %1 al registre %2; revisa la resposta</translation>
+    </message>
+    <message>
+        <source>eQSL: invalid or incomplete ADIF response</source>
+        <translation>eQSL: no vàlida o incompleta ADIF Resposta</translation>
+    </message>
+    <message>
+        <source>QRZ: invalid or incomplete ADIF response</source>
+        <translation>QRZ: no vàlida o incompleta ADIF Resposta</translation>
+    </message>
+    <message>
         <source>QRZ: unexpected answer</source>
         <translation>QRZ: resposta inesperada</translation>
     </message>
@@ -6349,6 +11586,14 @@ Camps extra conservats: %8</translation>
     <message>
         <source>QRZ: %1</source>
         <translation>QRZ: %1</translation>
+    </message>
+    <message>
+        <source>QRZ: conflicting repeated field %1 in record %2; review the response</source>
+        <translation>QRZ: S&apos; ha repetit conflictes en el camp %1 en el registre %2; reviseu la resposta</translation>
+    </message>
+    <message>
+        <source>eQSL: username and password are required</source>
+        <translation>eQSL: Es requereix nom d&apos; usuari i contrasenya</translation>
     </message>
     <message>
         <source>eQSL: download stopped</source>
@@ -6367,8 +11612,20 @@ Camps extra conservats: %8</translation>
         <translation>eQSL: no s&apos;ha preparat el fitxer (%1)</translation>
     </message>
     <message>
+        <source>QRZ: logbook API key is required</source>
+        <translation>QRZ: es requereix la clau de l&apos; API del registre</translation>
+    </message>
+    <message>
+        <source>QRZ Logbook refused the confirmation request (HTTP %1). Check the Logbook API key and subscription.</source>
+        <translation>QRZ Logbook ha refusat la petició de confirmació (HTTP %1). Comproveu la clau de registre de l&apos; API i la subscripció.</translation>
+    </message>
+    <message>
         <source>QRZ: download stopped</source>
         <translation>QRZ: baixada aturada</translation>
+    </message>
+    <message>
+        <source>QRZ: pagination could not continue safely; no confirmations were imported</source>
+        <translation>QRZ: la traginació no ha pogut continuar segura; no s&apos; han importat cap confirmació</translation>
     </message>
 </context>
 <context>
@@ -6446,6 +11703,62 @@ Camps extra conservats: %8</translation>
         <translation>errors</translation>
     </message>
     <message>
+        <source>Save LoTW report</source>
+        <translation>Desa l&apos; informe LoTW</translation>
+    </message>
+    <message>
+        <source>Text files (*.txt)</source>
+        <translation>Fitxers de text (*.txt)</translation>
+    </message>
+    <message>
+        <source>LoTW report saved.</source>
+        <translation>LoTW S&apos; ha desat l&apos; informe. @ info</translation>
+    </message>
+    <message>
+        <source>This candidate has changed or is no longer available. Run the download again.</source>
+        <translation>Aquest candidat ha canviat o ja no està disponible. Executa la descàrrega un altre cop.</translation>
+    </message>
+    <message>
+        <source>own location updated</source>
+        <translation>s&apos; ha actualitzat la seva ubicació</translation>
+    </message>
+    <message>
+        <source>details updated</source>
+        <translation>S&apos; han actualitzat els detalls</translation>
+    </message>
+    <message>
+        <source>other profile</source>
+        <translation>Un altre perfil</translation>
+    </message>
+    <message>
+        <source>ambiguous</source>
+        <translation>aigües</translation>
+    </message>
+    <message>
+        <source>location differs</source>
+        <translation>L&apos; emplaçament difereix</translation>
+    </message>
+    <message>
+        <source>database error</source>
+        <translation>Error de la base de dades</translation>
+    </message>
+    <message>
+        <source>invalid</source>
+        <translation>no vàlida</translation>
+    </message>
+    <message>
+        <source>QSO IDs: %1</source>
+        <translation>QSO IDs: %1</translation>
+    </message>
+    <message>
+        <source>%1 (%2): %3 new, %4 already marked, %5 not matched, %6 invalid, %7 ambiguous, %8 database errors</source>
+        <translation>%1 (%2): %3 nous. %4 Ja està marcat, %5 No s&apos; ha trobat la coincidència. %6 invàlid, %7 Ambigua, %8 Errors de base de dades</translation>
+    </message>
+    <message>
+        <source>database errors</source>
+        <translation>Errors de base de dades</translation>
+    </message>
+    <message>
         <source>No confirmations downloaded yet: use LoTW, eQSL or QRZ in the QSL tab.</source>
         <translation>Encara no s&apos;ha baixat cap confirmació: fes servir LoTW, eQSL o QRZ a la pestanya QSL.</translation>
     </message>
@@ -6470,6 +11783,22 @@ Camps extra conservats: %8</translation>
         <translation>Tot</translation>
     </message>
     <message>
+        <source>Details updated</source>
+        <translation>Detalls actualitzats</translation>
+    </message>
+    <message>
+        <source>Own location updated</source>
+        <translation>S&apos; ha actualitzat la ubicació pròpia</translation>
+    </message>
+    <message>
+        <source>Ambiguous</source>
+        <translation>Ambigu</translation>
+    </message>
+    <message>
+        <source>Location differences</source>
+        <translation>Diferències d&apos;ubicació</translation>
+    </message>
+    <message>
         <source>only new DXCC</source>
         <translation>només nous DXCC</translation>
     </message>
@@ -6480,6 +11809,14 @@ Camps extra conservats: %8</translation>
     <message>
         <source>Pick a row</source>
         <translation>Tria una fila</translation>
+    </message>
+    <message>
+        <source>Candidates are from the saved download summary; recheck the current log before acting.</source>
+        <translation>Els candidats són del resum de descàrrega desat; Torneu a comprovar el registre actual abans d&apos;actuar.</translation>
+    </message>
+    <message>
+        <source>Open QSO</source>
+        <translation>Obre QSO</translation>
     </message>
     <message>
         <source>The eQSL card of a row shows up here.</source>
@@ -6498,6 +11835,10 @@ Camps extra conservats: %8</translation>
         <translation>Obre el QSO</translation>
     </message>
     <message>
+        <source>Save LoTW report…</source>
+        <translation>Desa l&apos;informe LoTW...</translation>
+    </message>
+    <message>
         <source>Copy as text</source>
         <translation>Copia com a text</translation>
     </message>
@@ -6512,6 +11853,462 @@ Camps extra conservats: %8</translation>
     <message>
         <source>Close</source>
         <translation>Tancar</translation>
+    </message>
+</context>
+<context>
+    <name>QslOcrDialog</name>
+    <message>
+        <source>Read QSL image locally</source>
+        <translation>Llegiu la imatge QSL localment</translation>
+    </message>
+    <message>
+        <source>Review every result</source>
+        <translation>Revisa cada resultat</translation>
+    </message>
+    <message>
+        <source>Select a local QSL image</source>
+        <translation>Seleccioneu una imatge QSL local</translation>
+    </message>
+    <message>
+        <source>Images (*.png *.jpg *.jpeg *.tif *.tiff *.bmp *.webp)</source>
+        <translation>Imatges (*.png *.jpg *.jpeg *.tif *.tiff *.bmp *.webp)</translation>
+    </message>
+    <message>
+        <source>All files (*)</source>
+        <translation>Tots els fitxers (*)</translation>
+    </message>
+    <message>
+        <source>Local OCR is a suggestion only. Verify calls, dates, times and every other field against the image. It does not change the QSO or confirmation status.</source>
+        <translation>L&apos;OCR local només és un suggeriment. Verifiqueu les trucades, les dates, les hores i tots els altres camps amb la imatge. No canvia el QSO ni l&apos;estat de confirmació.</translation>
+    </message>
+    <message>
+        <source>Choose image…</source>
+        <translation>Tria la imatge...</translation>
+    </message>
+    <message>
+        <source>No image selected</source>
+        <translation>No s&apos;ha seleccionat cap imatge</translation>
+    </message>
+    <message>
+        <source>Read image</source>
+        <translation>Llegir imatge</translation>
+    </message>
+    <message>
+        <source>Engine: %1 · English model</source>
+        <translation>Motor: %1 · Model anglès</translation>
+    </message>
+    <message>
+        <source>Tesseract OCR is not installed or not on the search path.</source>
+        <translation>Tesseract OCR no està instal·lat o no està al camí de cerca.</translation>
+    </message>
+    <message>
+        <source>Reading locally…</source>
+        <translation>Llegint localment...</translation>
+    </message>
+    <message>
+        <source>Recognized text</source>
+        <translation>Text reconegut</translation>
+    </message>
+    <message>
+        <source>Unverified suggestions — choose a callsign or enter one manually. Optional date and time filters use UTC and apply only when selected.</source>
+        <translation>Suggeriments no verificats: trieu un indicatiu o introduïu-ne un manualment. Els filtres opcionals de data i hora utilitzen UTC i només s&apos;apliquen quan se seleccionen.</translation>
+    </message>
+    <message>
+        <source>Choose a callsign…</source>
+        <translation>Tria un indicatiu...</translation>
+    </message>
+    <message>
+        <source>Manual callsign</source>
+        <translation>Indicatiu manual</translation>
+    </message>
+    <message>
+        <source>similar calls</source>
+        <translation>trucades semblants</translation>
+    </message>
+    <message>
+        <source>Include similar calls (one character added, removed, substituted or adjacent swap)</source>
+        <translation>Inclou trucades similars (un caràcter afegit, eliminat, substituït o intercanvi adjacent)</translation>
+    </message>
+    <message>
+        <source>Similar matches are suggestions only; verify each callsign on the image, including any slash.</source>
+        <translation>Les coincidències similars només són suggeriments; verifiqueu cada indicatiu de la imatge, inclosa qualsevol barra inclinada.</translation>
+    </message>
+    <message>
+        <source>A suggested time may be local. Confirm the UTC time and date before searching; no time-zone conversion is applied.</source>
+        <translation>L&apos;hora suggerida pot ser local. Confirmeu l&apos;hora i la data UTC abans de cercar; no s&apos;aplica cap conversió de zona horària.</translation>
+    </message>
+    <message>
+        <source>Manual UTC date YYYY-MM-DD</source>
+        <translation>Manual UTC date YYYY-MM-DD</translation>
+    </message>
+    <message>
+        <source>Manual UTC date</source>
+        <translation>Data UTC manual</translation>
+    </message>
+    <message>
+        <source>Manual UTC time HH:MM</source>
+        <translation>Hora UTC manual HH:MM</translation>
+    </message>
+    <message>
+        <source>Manual UTC time</source>
+        <translation>Hora UTC manual</translation>
+    </message>
+    <message>
+        <source>Manual date or time overrides its selected suggestion. Date and time filter the search; band and mode remain suggestions for review. Ambiguous dates require an explicit choice.</source>
+        <translation>La data o l&apos;hora manual anul·la el suggeriment seleccionat. La data i l&apos;hora filtren la cerca; La banda i el mode segueixen sent suggeriments per revisar-los. Les dates ambigües requereixen una elecció explícita.</translation>
+    </message>
+    <message>
+        <source>Results for: %1</source>
+        <translation>Resultats per a: %1</translation>
+    </message>
+    <message>
+        <source>No matches for the selected search criteria in the current log.</source>
+        <translation>No hi ha coincidències per als criteris de cerca seleccionats al registre actual.</translation>
+    </message>
+    <message>
+        <source>similar — verify</source>
+        <translation>similar - verificar</translation>
+    </message>
+    <message>
+        <source>invalid recorded timestamp: %1</source>
+        <translation>Marca de temps enregistrada no vàlida: %1</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Treu</translation>
+    </message>
+    <message>
+        <source>Remove QSO %1 from selection</source>
+        <translation>Elimina QSO %1 de la selecció</translation>
+    </message>
+    <message>
+        <source>Low-confidence words (below 75/100; not a probability)</source>
+        <translation>Paraules de poca confiança (per sota de 75/100; no és una probabilitat)</translation>
+    </message>
+    <message>
+        <source>Suggested callsigns</source>
+        <translation>Indicatius suggerits</translation>
+    </message>
+    <message>
+        <source>Find exact callsign</source>
+        <translation>Trobeu l&apos;indicatiu exacte</translation>
+    </message>
+    <message>
+        <source>Cancel search</source>
+        <translation>Cancel·la la cerca</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Data</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Temps</translation>
+    </message>
+    <message>
+        <source>Band</source>
+        <translation>Banda</translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <translation>Mode</translation>
+    </message>
+    <message>
+        <source>Showing the first 100 matches; refine the search separately.</source>
+        <translation>Mostrant les 100 primeres coincidències; afinar la cerca per separat.</translation>
+    </message>
+    <message>
+        <source>Some suggestions are omitted; review the complete OCR text.</source>
+        <translation>S&apos;ometen alguns suggeriments; reviseu el text OCR complet.</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancel·la</translation>
+    </message>
+    <message>
+        <source>Temporary image copy · SHA-256 %1…</source>
+        <translation>Còpia d&apos;imatge temporal · SHA-256 %1…</translation>
+    </message>
+    <message>
+        <source>Selected for attachment: %1</source>
+        <translation>Seleccionat per adjuntar-lo: %1</translation>
+    </message>
+    <message>
+        <source>Approval stores the OCR image copy and recognized text with the selected QSO; it does not mark them confirmed.</source>
+        <translation>L&apos;aprovació emmagatzema la còpia de la imatge OCR i el text reconegut amb el QSO seleccionat; no els marca confirmats.</translation>
+    </message>
+    <message>
+        <source>Approve and attach copy</source>
+        <translation>Aprovar i adjuntar una còpia</translation>
+    </message>
+    <message>
+        <source>Cancel save</source>
+        <translation>Cancel·la el desat</translation>
+    </message>
+    <message>
+        <source>Saved: %1 QSO, %2 new links</source>
+        <translation>Desat: %1 QSO, %2 nous enllaços</translation>
+    </message>
+    <message>
+        <source>Use Import scan or image in the QSO detail to attach a different file separately.</source>
+        <translation>Utilitzeu l&apos;escaneig d&apos;importació o la imatge al detall QSO per adjuntar un fitxer diferent per separat.</translation>
+    </message>
+    <message>
+        <source>Select QSO %1 for attachment</source>
+        <translation>Seleccioneu QSO %1 per adjuntar-lo</translation>
+    </message>
+    <message>
+        <source>Use Import scan or image in the QSO detail to attach the original separately.</source>
+        <translation>Usa la importació d&apos; imatges o imatges en el QSO per adjuntar l&apos; original per separat.</translation>
+    </message>
+    <message>
+        <source>Unverified suggestions — select a callsign to search the current log.</source>
+        <translation>No s&apos; han modificat els suggeriments KDE seleccioneu un signe de crida per a cercar el registre actual.</translation>
+    </message>
+    <message>
+        <source>No exact callsign matches in the current log.</source>
+        <translation>No hi ha coincidències exactes de crida signades al registre actual.</translation>
+    </message>
+</context>
+<context>
+    <name>QslOcrHistoryDialog</name>
+    <message>
+        <source>OCR acquisition history</source>
+        <translation>Historial d&apos;adquisicions OCR</translation>
+    </message>
+    <message>
+        <source>Review every affected QSO</source>
+        <translation>Reviseu tots els QSO afectats</translation>
+    </message>
+    <message>
+        <source>Undo links created by this acquisition for up to %1 QSO? Existing or later-used links are protected. The image and audit record remain.</source>
+        <translation>Desfer els enllaços creats per aquesta adquisició fins a %1 QSO? Els enllaços existents o utilitzats posteriorment estan protegits. La imatge i el registre d&apos;auditoria es mantenen.</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancel·la</translation>
+    </message>
+    <message>
+        <source>Undo acquisition links</source>
+        <translation>Desfés els enllaços d&apos;adquisició</translation>
+    </message>
+    <message>
+        <source>An acquisition can involve several QSO. Review every target before undoing it.</source>
+        <translation>Una adquisició pot implicar diversos QSO. Revisa cada objectiu abans de desfer-lo.</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>Actualitza</translation>
+    </message>
+    <message>
+        <source>Newer</source>
+        <translation>Més nou</translation>
+    </message>
+    <message>
+        <source>Saved transcription revisions</source>
+        <translation>Revisions de transcripcions desades</translation>
+    </message>
+    <message>
+        <source>Older</source>
+        <translation>Més vell</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Tancar</translation>
+    </message>
+    <message>
+        <source>Revision %1 · %2</source>
+        <translation>Revisió %1 · %2</translation>
+    </message>
+    <message>
+        <source>No saved revisions.</source>
+        <translation>No hi ha cap revisió desada.</translation>
+    </message>
+    <message>
+        <source>This revision is truncated in the viewer.</source>
+        <translation>Aquesta revisió queda truncada en el visor.</translation>
+    </message>
+    <message>
+        <source>Working…</source>
+        <translation>Treballant…</translation>
+    </message>
+    <message>
+        <source>Undone</source>
+        <translation>Desfet</translation>
+    </message>
+    <message>
+        <source>No OCR acquisitions for this QSO.</source>
+        <translation>No hi ha adquisicions d&apos;OCR per a aquest QSO.</translation>
+    </message>
+    <message>
+        <source>Image SHA-256: %1</source>
+        <translation>Imatge SHA-256: %1</translation>
+    </message>
+    <message>
+        <source>Affected QSO (new links are marked +):</source>
+        <translation>QSO afectat (els nous enllaços estan marcats amb +):</translation>
+    </message>
+    <message>
+        <source>changed or unavailable</source>
+        <translation>canviat o no disponible</translation>
+    </message>
+    <message>
+        <source>Recognized text (first 4096 characters)</source>
+        <translation>Text reconegut (primers 4096 caràcters)</translation>
+    </message>
+    <message>
+        <source>Operator-reviewed transcription (optional; previous revisions are retained)</source>
+        <translation>Transcripció revisada per l&apos;operador (opcional; es conserven les revisions anteriors)</translation>
+    </message>
+    <message>
+        <source>The OCR preview is truncated; enter the reviewed text explicitly.</source>
+        <translation>La vista prèvia de l&apos;OCR està truncada; introduïu el text revisat de manera explícita.</translation>
+    </message>
+    <message>
+        <source>Save reviewed text</source>
+        <translation>Desa el text revisat</translation>
+    </message>
+    <message>
+        <source>Review history…</source>
+        <translation>Revisa l&apos;historial...</translation>
+    </message>
+    <message>
+        <source>Latest review: %1</source>
+        <translation>Última revisió: %1</translation>
+    </message>
+    <message>
+        <source>No reviewed transcription saved</source>
+        <translation>No s&apos;ha desat cap transcripció revisada</translation>
+    </message>
+    <message>
+        <source>Undo is unavailable because a link is legacy, changed or missing. Review manually.</source>
+        <translation>Desfer no està disponible perquè un enllaç és heretat, ha canviat o falta. Revisar manualment.</translation>
+    </message>
+    <message>
+        <source>Undo acquisition…</source>
+        <translation>Desfés l&apos;adquisició...</translation>
+    </message>
+    <message>
+        <source>Undone at %1</source>
+        <translation>Desfet a %1</translation>
+    </message>
+</context>
+<context>
+    <name>QslPlanner</name>
+    <message>
+        <source>Log unavailable or route invalid</source>
+        <translation>El registre no està disponible o la ruta no és vàlida</translation>
+    </message>
+    <message>
+        <source>Invalid saved QSL route cost</source>
+        <translation>Cost de ruta QSL desat no vàlid</translation>
+    </message>
+    <message>
+        <source>Saved QSL route cost does not match the route</source>
+        <translation>El cost de la ruta QSL desada no coincideix amb la ruta</translation>
+    </message>
+    <message>
+        <source>Cannot read award data while planning: %1</source>
+        <translation>No es poden llegir les dades del premi durant la planificació: %1</translation>
+    </message>
+    <message>
+        <source>Invalid ADIF extra fields</source>
+        <translation>Camps addicionals ADIF no vàlids</translation>
+    </message>
+    <message>
+        <source>Invalid ADIF extra field value</source>
+        <translation>El valor del camp addicional ADIF no és vàlid</translation>
+    </message>
+    <message>
+        <source>Ambiguous ADIF extra fields</source>
+        <translation>Camps addicionals ADIF ambigus</translation>
+    </message>
+    <message>
+        <source>Cannot read QSO %1 while planning: %2</source>
+        <translation>No es pot llegir QSO %1 durant la planificació: %2</translation>
+    </message>
+</context>
+<context>
+    <name>QslServiceHints</name>
+    <message>
+        <source>LoTW · ARRL</source>
+        <translation>LoTW · ARRL</translation>
+    </message>
+    <message>
+        <source>LoTW · callbook</source>
+        <translation>LoTW · llibreta de trucades</translation>
+    </message>
+    <message>
+        <source>LoTW</source>
+        <translation>LoTW</translation>
+    </message>
+    <message>
+        <source>eQSL · member</source>
+        <translation>eQSL · membre</translation>
+    </message>
+    <message>
+        <source>eQSL · callbook</source>
+        <translation>eQSL · llibreta de trucades</translation>
+    </message>
+    <message>
+        <source>eQSL</source>
+        <translation>eQSL</translation>
+    </message>
+    <message>
+        <source>ARRL list: uploaded to LoTW within the last 365 days; not a QSO confirmation.</source>
+        <translation>Llista ARRL: carregada a LoTW durant els darrers 365 dies; no és una confirmació de QSO.</translation>
+    </message>
+    <message>
+        <source>Callbook indication if available; dim means unknown, not a negative result.</source>
+        <translation>indicació del llibre de crides si està disponible; la fosca significa desconeguda, no un resultat negatiu.</translation>
+    </message>
+    <message>
+        <source>Listed in the official eQSL membership directory.</source>
+        <translation>Llistat en el directori oficial de l&apos;adhesió de eQSL.</translation>
+    </message>
+    <message>
+        <source>The callbook reports that this station accepts eQSL.</source>
+        <translation>L&apos;informe del llibre de trucades que aquesta estació accepta eQSL.</translation>
+    </message>
+    <message>
+        <source>eQSL membership is unknown for this callsign.</source>
+        <translation>L&apos;adhesió eQSL no és desconeguda per a aquest senyal de crida.</translation>
+    </message>
+    <message>
+        <source>QRZ profile</source>
+        <translation>Perfil QRZ</translation>
+    </message>
+    <message>
+        <source>QRZ</source>
+        <translation>QRZ</translation>
+    </message>
+    <message>
+        <source>Callbook profile lookup; it does not verify QRZ Logbook use.</source>
+        <translation>Cerca del perfil de cridabook; no verifica l&apos; ús del registre QRZbook.</translation>
+    </message>
+    <message>
+        <source>HamQTH profile</source>
+        <translation>Perfil de HamQTH</translation>
+    </message>
+    <message>
+        <source>HamQTH</source>
+        <translation>HamQTH</translation>
+    </message>
+    <message>
+        <source>Callbook profile lookup; it does not verify logbook use.</source>
+        <translation>Cerca al perfil de cridabook; no verifica el registre de registre.</translation>
+    </message>
+    <message>
+        <source>CRX</source>
+        <translation>CRX</translation>
+    </message>
+    <message>
+        <source>The other station&apos;s service status is unavailable.</source>
+        <translation>L&apos; estat del servei d&apos; una altra estació no està disponible.</translation>
+    </message>
+    <message>
+        <source>HRDLog</source>
+        <translation>HRDLog</translation>
     </message>
 </context>
 <context>
@@ -6709,12 +12506,240 @@ Camps extra conservats: %8</translation>
         <translation>El meu locator</translation>
     </message>
     <message>
+        <source>Review contest serial association</source>
+        <translation>Reviseu l&apos;associació en sèrie</translation>
+    </message>
+    <message>
+        <source>Verify this association against your contest records. The request will be linked to this QSO; the QSO and serial will not be changed. Other conflicts can still prevent the repair.</source>
+        <translation>Verifiqueu aquesta associació contra els vostres registres concursos. La petició estarà lligada a això QSO; la QSO i en sèrie no es canviarà. Els altres conflictes encara poden prevenir la reparació.</translation>
+    </message>
+    <message>
+        <source>QSO %1 · serial %2 · band %3 · event %4
+Session %5
+Authority %6 · station %7
+Request %8</source>
+        <translation>QSO %1 · sèrie %2 · la %3 · esdeveniment %4
+Sessió %5
+Autoritatusa. kgm %6 · estació %7
+Sol· licita %8</translation>
+    </message>
+    <message>
+        <source>Restore association</source>
+        <translation>Restaura l&apos; associació</translation>
+    </message>
+    <message>
+        <source>ADIF repair history</source>
+        <translation>Història de reparació ADIF</translation>
+    </message>
+    <message>
+        <source>Most recent 20 repairs. Original values are kept for review; this view does not restore them.</source>
+        <translation>La majoria de 20 reparacions recents. Els valors originals es mantenen per revisar; aquesta vista no els restaura.</translation>
+    </message>
+    <message>
+        <source>Revision %1 · %2</source>
+        <translation>Revisió %1 · %2</translation>
+    </message>
+    <message>
+        <source>Original:</source>
+        <translation>Original:</translation>
+    </message>
+    <message>
+        <source>(truncated)</source>
+        <translation>(tuncat)</translation>
+    </message>
+    <message>
+        <source>Kept keys:</source>
+        <translation>Tecles assegudes:</translation>
+    </message>
+    <message>
+        <source>After repair:</source>
+        <translation>Després de reparar:</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Tancar</translation>
+    </message>
+    <message>
+        <source>Cloud conflict history · read only</source>
+        <translation>L&apos; historial de conflictes del Cloud només es pot llegir</translation>
+    </message>
+    <message>
+        <source>These are versions retained by the cloud server. They do not change the local QSO.</source>
+        <translation>Aquestes són versions retenint pel servidor núvol. No canvien el QSO.</translation>
+    </message>
+    <message>
+        <source>Loading cloud history…</source>
+        <translation>S&apos; està carregant la història del núvol...</translation>
+    </message>
+    <message>
+        <source>No cloud conflict history for this QSO.</source>
+        <translation>No hi ha història de conflicte en núvol per a aquest QSO.</translation>
+    </message>
+    <message>
+        <source>Revision %1 · %2 · deleted: %3</source>
+        <translation>Revisió %1 · %2 Cancel· la esborrada: %3</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>desconegut</translation>
+    </message>
+    <message>
+        <source>yes</source>
+        <translation>sí</translation>
+    </message>
+    <message>
+        <source>no</source>
+        <translation>no</translation>
+    </message>
+    <message>
+        <source>Older history: metadata unavailable</source>
+        <translation>Història antiga: les metadades no estan disponibles</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>Anterior</translation>
+    </message>
+    <message>
+        <source>Page %1</source>
+        <translation>Pàgina %1</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>Pròxim</translation>
+    </message>
+    <message>
+        <source>Recorded activation changes</source>
+        <translation>Canvis d&apos; activació gravades</translation>
+    </message>
+    <message>
+        <source>These are application-recorded changes, not proof of the physical site or operator. Profile IDs refer to the recorded selection, not historical profile contents. Long values may be shortened.</source>
+        <translation>Aquests són canvis gravats de l&apos; aplicació, no són la prova del lloc físic o operador. Els ID dels perfils es refereixen a la selecció gravada, no al contingut del perfil històric. Els valors llargs poden ser curts.</translation>
+    </message>
+    <message>
+        <source>%1 · %2 · programme %3 · reference %4 · grid %5 · profile ID %6
+Additional references: %7</source>
+        <translation>%1 · %2 · programa %3 · referència %4 cel· la graella %5 · ID del perfil %6
+Referències addicionals: %7</translation>
+    </message>
+    <message>
+        <source>%1 · %2 · recorded state is invalid or too large to display</source>
+        <translation>%1 · %2 · L&apos; estat de gravació no és vàlid o massa gran per a mostrar</translation>
+    </message>
+    <message>
+        <source>Keep the existing association</source>
+        <translation>Mantén l&apos; associació existent</translation>
+    </message>
+    <message>
+        <source>Active session: %1</source>
+        <translation>Sessió activa: %1</translation>
+    </message>
+    <message>
+        <source>The session could not be checked; reload and review it before saving.</source>
+        <translation>No s&apos; ha pogut comprovar la sessió; es torna a carregar i revisar abans de desar- la.</translation>
+    </message>
+    <message>
+        <source>Review recovered activation</source>
+        <translation>Revisió d&apos; activació recuperada</translation>
+    </message>
+    <message>
+        <source>The QSO overlaps an uncertain activation period. Check the original records and enter only known values. Review any existing session association below. Applying changes the draft; save the QSO separately.</source>
+        <translation>La QSO Supervin un període d&apos; activació incert. Comproveu els registres originals i introduïu només valors coneguts. Reviseu qualsevol associació de sessió existent a sota. Aplicant canvis al esborrany; deseu- lo QSO Per separat.</translation>
+    </message>
+    <message>
+        <source>Existing session identifier: %1</source>
+        <translation>Identificador de sessió existent: %1</translation>
+    </message>
+    <message>
+        <source>Remove this session association</source>
+        <translation>Elimina aquesta associació de sessió</translation>
+    </message>
+    <message>
+        <source>Optional: choose a recorded session only after checking its dates and your records. Selection does not prove the QSO belongs to it.</source>
+        <translation>Opcional: escolliu una sessió de gravació només després de comprovar les dates i els vostres registres. La selecció no demostra que el QSO hi pertany.</translation>
+    </message>
+    <message>
+        <source>Review recorded changes…</source>
+        <translation>Revisió de canvis gravats...</translation>
+    </message>
+    <message>
+        <source>Previous sessions</source>
+        <translation>Sessions anteriors</translation>
+    </message>
+    <message>
+        <source>Next sessions</source>
+        <translation>Sessions següents</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>Seleccionat: %1</translation>
+    </message>
+    <message>
         <source>Station call</source>
         <translation>Indicatiu de l&apos;estació</translation>
     </message>
     <message>
         <source>Operator</source>
         <translation>Operador</translation>
+    </message>
+    <message>
+        <source>My POTA reference</source>
+        <translation>La meva referència POTA</translation>
+    </message>
+    <message>
+        <source>My SOTA reference</source>
+        <translation>La meva referència SOTA</translation>
+    </message>
+    <message>
+        <source>My WWFF reference</source>
+        <translation>La meva referència WWFF</translation>
+    </message>
+    <message>
+        <source>My IOTA reference</source>
+        <translation>La meva referència IOTA</translation>
+    </message>
+    <message>
+        <source>Apply reviewed values</source>
+        <translation>Aplicar els valors revisats</translation>
+    </message>
+    <message>
+        <source>Review derived values</source>
+        <translation>Revisar els valors derivats</translation>
+    </message>
+    <message>
+        <source>Uses the formulas and numeric locale recorded with this QSO (%1). Review the proposed values; applying changes the draft only. Save the QSO separately.</source>
+        <translation>Utilitza les fórmules i la configuració regional numèrica registrades amb aquest QSO (%1). Revisar els valors proposats; aplicar canvis només l&apos;esborrany. Deseu el QSO per separat.</translation>
+    </message>
+    <message>
+        <source>Apply to draft</source>
+        <translation>Aplicar a l&apos;esborrany</translation>
+    </message>
+    <message>
+        <source>The QSO or draft changed; review the calculation again.</source>
+        <translation>El QSO o esborrany ha canviat; revisa el càlcul de nou.</translation>
+    </message>
+    <message>
+        <source>Recovered activation period is uncertain. Review the site, references and operator against your records.</source>
+        <translation>El període d&apos;activació recuperat és incert. Reviseu el lloc, les referències i l&apos;operador amb els vostres registres.</translation>
+    </message>
+    <message>
+        <source>Review activation…</source>
+        <translation>Revisa l&apos;activació...</translation>
+    </message>
+    <message>
+        <source>Derived values may be stale: %1. Recorded inputs or results may have changed, or the calculation may be inconsistent; values are not recalculated automatically.</source>
+        <translation>Els valors derivats poden estar obsolets: %1. Les entrades o els resultats registrats poden haver canviat, o el càlcul pot ser inconsistent; els valors no es tornen a calcular automàticament.</translation>
+    </message>
+    <message>
+        <source>Derived-field provenance cannot be checked for this QSO. Review the stored values and formula manually.</source>
+        <translation>La procedència del camp derivat no es pot comprovar per a aquest QSO. Reviseu els valors i la fórmula emmagatzemats manualment.</translation>
+    </message>
+    <message>
+        <source>Review calculation…</source>
+        <translation>Revisa el càlcul...</translation>
+    </message>
+    <message>
+        <source>Force DXCC…</source>
+        <translation>Força DXCC...</translation>
     </message>
     <message>
         <source>Band RX</source>
@@ -6753,8 +12778,44 @@ Camps extra conservats: %8</translation>
         <translation>Y sí · N no · R demanada · Q a la cua · I ignora · M modificada · V verificada</translation>
     </message>
     <message>
+        <source>Contest transmitter</source>
+        <translation>Transmissor del concurs</translation>
+    </message>
+    <message>
+        <source>Not assigned</source>
+        <translation>No assignat</translation>
+    </message>
+    <message>
+        <source>Invalid saved value: %1</source>
+        <translation>Valor desat no vàlid: %1</translation>
+    </message>
+    <message>
+        <source>Received zone and location</source>
+        <translation>Zona rebuda i ubicació</translation>
+    </message>
+    <message>
+        <source>Clearing the received exchange also clears its saved numeric SRX value.</source>
+        <translation>Esborrar l&apos;intercanvi rebut també esborra el seu valor SRX numèric desat.</translation>
+    </message>
+    <message>
         <source>Fields without a column of their own, kept exactly as they arrived (adif_extra). They go back out on export.</source>
         <translation>Camps que no tenen columna pròpia, guardats tal com van arribar (adif_extra). Tornen a sortir en exportar.</translation>
+    </message>
+    <message>
+        <source>(empty)</source>
+        <translation>(buit)</translation>
+    </message>
+    <message>
+        <source>This QSO contains repeated identical ADIF field names. The guided repair cannot safely choose between them. Keep a backup and ask for assistance before changing this QSO.</source>
+        <translation>Aquest QSO conté noms de camp ADIF idèntics repetits. La reparació guiada no pot triar amb seguretat entre ells. Mantingueu una còpia de seguretat i demaneu ajuda abans de canviar aquest QSO.</translation>
+    </message>
+    <message>
+        <source>I reviewed the selected original values</source>
+        <translation>Vaig revisar els valors originals seleccionats</translation>
+    </message>
+    <message>
+        <source>Resolve conflicting fields</source>
+        <translation>Resoldre camps conflictius</translation>
     </message>
     <message>
         <source>FIELD_NAME</source>
@@ -6767,6 +12828,14 @@ Camps extra conservats: %8</translation>
     <message>
         <source>+ Add</source>
         <translation>+ Afegeix</translation>
+    </message>
+    <message>
+        <source>Cloud conflict history…</source>
+        <translation>Historial de conflictes al núvol...</translation>
+    </message>
+    <message>
+        <source>ADIF repair history…</source>
+        <translation>Historial de reparacions ADIF...</translation>
     </message>
     <message>
         <source>No earlier revisions: this QSO has never been edited.</source>
@@ -6813,6 +12882,10 @@ Camps extra conservats: %8</translation>
         <translation>buit</translation>
     </message>
     <message>
+        <source>Confirm state</source>
+        <translation>Confirmeu l&apos;estat</translation>
+    </message>
+    <message>
         <source>Undo</source>
         <translation>Desfés</translation>
     </message>
@@ -6853,6 +12926,30 @@ Camps extra conservats: %8</translation>
         <translation>sense confirmar</translation>
     </message>
     <message>
+        <source>This QSO contains conflicting ADIF fields. Some displayed values may be incomplete. Saving and exporting this QSO are disabled until the conflict is resolved.</source>
+        <translation>Aquest QSO conté camps ADIF conflictius. Alguns valors mostrats poden estar incomplets. Desar i exportar aquest QSO es desactiva fins que es resol el conflicte.</translation>
+    </message>
+    <message>
+        <source>This QSO could not be read safely. Some displayed values may be incomplete. Saving and exporting are disabled; keep a backup and ask for assistance.</source>
+        <translation>Aquest QSO no s&apos;ha pogut llegir amb seguretat. Alguns valors mostrats poden estar incomplets. Desar i exportar estan desactivats; mantenir una còpia de seguretat i demanar ajuda.</translation>
+    </message>
+    <message>
+        <source>Could not read the contest serial association; review before changing this QSO.</source>
+        <translation>No s&apos;ha pogut llegir l&apos;associació serial del concurs; revisa abans de canviar aquest QSO.</translation>
+    </message>
+    <message>
+        <source>Contest serial: %1 · %2 · event %3 · authority %4. Band, session and sent serial are locked; a correction workflow is not yet available.</source>
+        <translation>Serial del concurs: %1 · %2 · esdeveniment %3 · autoritat %4. La banda, la sessió i la sèrie enviada estan bloquejades; un flux de treball de correcció encara no està disponible.</translation>
+    </message>
+    <message>
+        <source>Review serial association…</source>
+        <translation>Revisa l&apos;associació en sèrie...</translation>
+    </message>
+    <message>
+        <source>No unambiguous missing association was found.</source>
+        <translation>No s&apos;ha trobat cap associació inequívoca.</translation>
+    </message>
+    <message>
         <source>soft delete · kept in history</source>
         <translation>esborrat suau · es queda a l&apos;historial</translation>
     </message>
@@ -6870,11 +12967,11 @@ Camps extra conservats: %8</translation>
     </message>
     <message>
         <source>Read image with local OCR…</source>
-        <translation type="unfinished"></translation>
+        <translation>Llegeix la imatge amb OCR local...</translation>
     </message>
     <message>
         <source>OCR acquisition history…</source>
-        <translation type="unfinished"></translation>
+        <translation>Historial d&apos;adquisicions OCR...</translation>
     </message>
 </context>
 <context>
@@ -6884,16 +12981,24 @@ Camps extra conservats: %8</translation>
         <translation>Mapa de QSO</translation>
     </message>
     <message>
+        <source>Path preview</source>
+        <translation>Vista prèvia del camí</translation>
+    </message>
+    <message>
         <source>Station or contact coordinates missing</source>
         <translation>Falten les coordenades de l&apos;estació o del contacte</translation>
     </message>
     <message>
+        <source>Approximate destination (DXCC centre)</source>
+        <translation>Destinació aproximada (centre DXCC)</translation>
+    </message>
+    <message>
         <source>Satellite</source>
-        <translation type="unfinished">Satèl·lit</translation>
+        <translation>Satèl·lit</translation>
     </message>
     <message>
         <source>Replay</source>
-        <translation type="unfinished">Repeteix les descodificacions</translation>
+        <translation>Repeteix les descodificacions</translation>
     </message>
 </context>
 <context>
@@ -7141,6 +13246,297 @@ Camps extra conservats: %8</translation>
     <message>
         <source>LoTW confirmation (month)</source>
         <translation>Confirmació LoTW (mes)</translation>
+    </message>
+</context>
+<context>
+    <name>RadioNetDialog</name>
+    <message>
+        <source>Radio net manager</source>
+        <translation>Gestor de xarxes de ràdio</translation>
+    </message>
+    <message>
+        <source>Roster entries do not create QSO</source>
+        <translation>Les entrades de la llista no creen QSO</translation>
+    </message>
+    <message>
+        <source>Edit participant</source>
+        <translation>Edita el participant</translation>
+    </message>
+    <message>
+        <source>Save participant</source>
+        <translation>Desa el participant</translation>
+    </message>
+    <message>
+        <source>The log changed; reopen the editor.</source>
+        <translation>El registre ha canviat; tornar a obrir l&apos;editor.</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancel·la</translation>
+    </message>
+    <message>
+        <source>Details updated · %1 · %2</source>
+        <translation>Detalls actualitzats · %1 · %2</translation>
+    </message>
+    <message>
+        <source>Details updated</source>
+        <translation>Detalls actualitzats</translation>
+    </message>
+    <message>
+        <source>Radio net session</source>
+        <translation>Sessió de ràdio a la xarxa</translation>
+    </message>
+    <message>
+        <source>New session name</source>
+        <translation>Nou nom de sessió</translation>
+    </message>
+    <message>
+        <source>New radio net session name</source>
+        <translation>Nou nom de sessió de la xarxa de ràdio</translation>
+    </message>
+    <message>
+        <source>Start session</source>
+        <translation>Comença la sessió</translation>
+    </message>
+    <message>
+        <source>Close session</source>
+        <translation>Tanca sessió</translation>
+    </message>
+    <message>
+        <source>Reopen</source>
+        <translation>Torna a obrir</translation>
+    </message>
+    <message>
+        <source>Radio net reminders unavailable: %1</source>
+        <translation>Els recordatoris de la xarxa de ràdio no estan disponibles: %1</translation>
+    </message>
+    <message>
+        <source>Reminder due for %1 — select session</source>
+        <translation>Recordatori per %1: seleccioneu la sessió</translation>
+    </message>
+    <message>
+        <source>Started: %1 UTC</source>
+        <translation>Inici: %1 UTC</translation>
+    </message>
+    <message>
+        <source>Start or select a session.</source>
+        <translation>Inicieu o seleccioneu una sessió.</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Indicatiu</translation>
+    </message>
+    <message>
+        <source>Participant callsign</source>
+        <translation>Indicatiu del participant</translation>
+    </message>
+    <message>
+        <source>Participant differs from QSO call</source>
+        <translation>El participant és diferent de la trucada QSO</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Nom</translation>
+    </message>
+    <message>
+        <source>Participant name</source>
+        <translation>Nom del participant</translation>
+    </message>
+    <message>
+        <source>Notes</source>
+        <translation>Notes</translation>
+    </message>
+    <message>
+        <source>Participant notes</source>
+        <translation>Notes dels participants</translation>
+    </message>
+    <message>
+        <source>Check in</source>
+        <translation>Registra&apos;t</translation>
+    </message>
+    <message>
+        <source>Next turn</source>
+        <translation>Següent torn</translation>
+    </message>
+    <message>
+        <source>Participants</source>
+        <translation>Participants</translation>
+    </message>
+    <message>
+        <source>Participant status for %1</source>
+        <translation>Estat de participant per a %1</translation>
+    </message>
+    <message>
+        <source>Present</source>
+        <translation>Present</translation>
+    </message>
+    <message>
+        <source>Waiting</source>
+        <translation>Esperant</translation>
+    </message>
+    <message>
+        <source>Absent</source>
+        <translation>Absent</translation>
+    </message>
+    <message>
+        <source>Departed</source>
+        <translation>Ha marxat</translation>
+    </message>
+    <message>
+        <source>Move %1 up</source>
+        <translation>Mou %1 cap amunt</translation>
+    </message>
+    <message>
+        <source>Move %1 down</source>
+        <translation>Mou %1 cap avall</translation>
+    </message>
+    <message>
+        <source>Participants: %1 · Present: %2 · Waiting: %3 · Absent: %4 · Departed: %5 · Check-ins: %6</source>
+        <translation>Participants: %1 · Presents: %2 · En espera: %3 · Absents: %4 · Sortida: %5 · Enregistraments: %6</translation>
+    </message>
+    <message>
+        <source>Session history</source>
+        <translation>Història de la sessió</translation>
+    </message>
+    <message>
+        <source>Newer</source>
+        <translation>Més nou</translation>
+    </message>
+    <message>
+        <source>Older</source>
+        <translation>Més vell</translation>
+    </message>
+    <message>
+        <source>Reminder set for %1 UTC</source>
+        <translation>S&apos;ha establert un recordatori per a %1 UTC</translation>
+    </message>
+    <message>
+        <source>Reminder cleared</source>
+        <translation>S&apos;ha esborrat el recordatori</translation>
+    </message>
+    <message>
+        <source>Reminder (seconds)</source>
+        <translation>Recordatori (segons)</translation>
+    </message>
+    <message>
+        <source>Reminder duration in seconds</source>
+        <translation>Durada del recordatori en segons</translation>
+    </message>
+    <message>
+        <source>Set reminder</source>
+        <translation>Estableix un recordatori</translation>
+    </message>
+    <message>
+        <source>Clear reminder</source>
+        <translation>Recordatori clar</translation>
+    </message>
+    <message>
+        <source>Reminder in %1 s</source>
+        <translation>Recordatori a %1 s</translation>
+    </message>
+    <message>
+        <source>Reminder due</source>
+        <translation>Recordatori pendent</translation>
+    </message>
+    <message>
+        <source>Session started</source>
+        <translation>La sessió ha començat</translation>
+    </message>
+    <message>
+        <source>Session closed</source>
+        <translation>Sessió tancada</translation>
+    </message>
+    <message>
+        <source>Session reopened</source>
+        <translation>S&apos;ha reobert la sessió</translation>
+    </message>
+    <message>
+        <source>Checked in · %1 · %2</source>
+        <translation>Registrat · %1 · %2</translation>
+    </message>
+    <message>
+        <source>Checked in</source>
+        <translation>Registrat</translation>
+    </message>
+    <message>
+        <source>Turn</source>
+        <translation>Gira</translation>
+    </message>
+    <message>
+        <source>Order changed</source>
+        <translation>L&apos;ordre ha canviat</translation>
+    </message>
+    <message>
+        <source>Status: %1</source>
+        <translation>Estat: %1</translation>
+    </message>
+    <message>
+        <source>Export radio net session</source>
+        <translation>Exporta la sessió de xarxa de ràdio</translation>
+    </message>
+    <message>
+        <source>JSON files (*.json)</source>
+        <translation>Fitxers JSON (*.json)</translation>
+    </message>
+    <message>
+        <source>Session exported.</source>
+        <translation>Sessió exportada.</translation>
+    </message>
+    <message>
+        <source>Export failed: %1</source>
+        <translation>Ha fallat l&apos;exportació: %1</translation>
+    </message>
+    <message>
+        <source>Export JSON…</source>
+        <translation>Exporta JSON...</translation>
+    </message>
+    <message>
+        <source>Cancel export</source>
+        <translation>Cancel·la l&apos;exportació</translation>
+    </message>
+    <message>
+        <source>Finish or close the existing radio-net QSO draft first.</source>
+        <translation>Acabeu o tanqueu primer l&apos;esborrany de QSO de radio-net existent.</translation>
+    </message>
+    <message>
+        <source>Edit…</source>
+        <translation>Edita...</translation>
+    </message>
+    <message>
+        <source>Edit participant %1</source>
+        <translation>Edita el participant %1</translation>
+    </message>
+    <message>
+        <source>New QSO…</source>
+        <translation>Nou QSO...</translation>
+    </message>
+    <message>
+        <source>Prepare QSO for %1</source>
+        <translation>Prepareu QSO per a %1</translation>
+    </message>
+    <message>
+        <source>Reported session QSO</source>
+        <translation>QSO de la sessió informada</translation>
+    </message>
+    <message>
+        <source>Show history</source>
+        <translation>Mostra la història</translation>
+    </message>
+    <message>
+        <source>Show reported QSO</source>
+        <translation>Mostra el QSO informat</translation>
+    </message>
+    <message>
+        <source>Reported metadata may come from an imported log and does not prove local participation.</source>
+        <translation>Les metadades informades poden provenir d&apos;un registre importat i no demostren la participació local.</translation>
+    </message>
+    <message>
+        <source>Reported participant: %1</source>
+        <translation>Participant denunciat: %1</translation>
+    </message>
+    <message>
+        <source>Recent session history (latest 200)</source>
+        <translation>Historial de sessió recent (latant 200)</translation>
     </message>
 </context>
 <context>
@@ -7734,6 +14130,88 @@ Camps extra conservats: %8</translation>
     </message>
 </context>
 <context>
+    <name>RoverDialog</name>
+    <message>
+        <source>Rover location history</source>
+        <translation>Historial d&apos;ubicacions del Rover</translation>
+    </message>
+    <message>
+        <source>Manual QSO locations; no radio control</source>
+        <translation>Ubicacions de QSO manuals; sense control de ràdio</translation>
+    </message>
+    <message>
+        <source>A session records locator changes. New manual QSO use the position for their UTC minute. Other incoming QSO are not changed.</source>
+        <translation>Una sessió registra els canvis del localitzador. Els nous QSO manuals utilitzen la posició per al seu minut UTC. Altres QSO entrants no es modifiquen.</translation>
+    </message>
+    <message>
+        <source>If positions change in the same minute, or an activation is active, enter My grid explicitly in the full QSO dialog.</source>
+        <translation>Si les posicions canvien en el mateix minut o hi ha una activació activa, introduïu La meva graella de manera explícita al diàleg QSO complet.</translation>
+    </message>
+    <message>
+        <source>New rover session name</source>
+        <translation>Nou nom de sessió del mòbil</translation>
+    </message>
+    <message>
+        <source>Station locator</source>
+        <translation>Localitzador d&apos;estacions</translation>
+    </message>
+    <message>
+        <source>Rover station locator</source>
+        <translation>Localitzador d&apos;estacions de Rover</translation>
+    </message>
+    <message>
+        <source>Start rover</source>
+        <translation>Inicieu el rover</translation>
+    </message>
+    <message>
+        <source>Record position</source>
+        <translation>Posició de registre</translation>
+    </message>
+    <message>
+        <source>Close rover</source>
+        <translation>Tanca el rover</translation>
+    </message>
+    <message>
+        <source>Active: %1 · current locator: %2</source>
+        <translation>Actiu: %1 · localitzador actual: %2</translation>
+    </message>
+    <message>
+        <source>No active rover session</source>
+        <translation>No hi ha sessió de rover activa</translation>
+    </message>
+    <message>
+        <source>Rover session history</source>
+        <translation>Historial de sessions de Rover</translation>
+    </message>
+</context>
+<context>
+    <name>SettingsTransfer</name>
+    <message>
+        <source>Unsupported station profile field: %1</source>
+        <translation>Camp de perfil de l&apos;estació no compatible: %1</translation>
+    </message>
+    <message>
+        <source>Unsupported settings section: %1</source>
+        <translation>Secció de configuració no compatible: %1</translation>
+    </message>
+    <message>
+        <source>Invalid or unsupported cluster sources</source>
+        <translation>Fonts de clúster no vàlides o no admeses</translation>
+    </message>
+    <message>
+        <source>Invalid or unsupported radio profile field</source>
+        <translation>Camp de perfil de ràdio no vàlid o no compatible</translation>
+    </message>
+    <message>
+        <source>Invalid or unsupported rotor gateway configuration</source>
+        <translation>Configuració de la passarel·la del rotor no vàlida o no admesa</translation>
+    </message>
+    <message>
+        <source>Invalid or unsupported watched files</source>
+        <translation>Fitxers mirats no vàlids o no compatibles</translation>
+    </message>
+</context>
+<context>
     <name>SetupDialog</name>
     <message>
         <source>Setup</source>
@@ -7824,6 +14302,174 @@ Camps extra conservats: %8</translation>
         <translation>Quaderns ADIF (*.adi *.adif)</translation>
     </message>
     <message>
+        <source>Yes</source>
+        <translation>Sí</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>No</translation>
+    </message>
+    <message>
+        <source>Title: %1</source>
+        <translation>Títol: %1</translation>
+    </message>
+    <message>
+        <source>Revision: %1</source>
+        <translation>Revisió: %1</translation>
+    </message>
+    <message>
+        <source>Callsigns: %1</source>
+        <translation>Indicatius: %1</translation>
+    </message>
+    <message>
+        <source>Dates: %1 – %2</source>
+        <translation>Dates: %1 – %2</translation>
+    </message>
+    <message>
+        <source>Source: %1</source>
+        <translation>Font: %1</translation>
+    </message>
+    <message>
+        <source>Verified: %1</source>
+        <translation>Verificat: %1</translation>
+    </message>
+    <message>
+        <source>Bands: %1</source>
+        <translation>Bandes: %1</translation>
+    </message>
+    <message>
+        <source>Modes: %1</source>
+        <translation>Modes: %1</translation>
+    </message>
+    <message>
+        <source>Objectives: %1</source>
+        <translation>Objectius: %1</translation>
+    </message>
+    <message>
+        <source>Station profile UUID: %1</source>
+        <translation>UUID del perfil de l&apos;estació: %1</translation>
+    </message>
+    <message>
+        <source>All profiles</source>
+        <translation>Tots els perfils</translation>
+    </message>
+    <message>
+        <source>Archived: %1</source>
+        <translation>Arxivat: %1</translation>
+    </message>
+    <message>
+        <source>Watch: %1</source>
+        <translation>Rellotge: %1</translation>
+    </message>
+    <message>
+        <source>Watch objectives only: %1</source>
+        <translation>Només objectius del rellotge: %1</translation>
+    </message>
+    <message>
+        <source>unchanged</source>
+        <translation>sense canvis</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>actiu</translation>
+    </message>
+    <message>
+        <source>Imported settings: state %1 · port %2. Applying changes the link immediately.</source>
+        <translation>Configuració importada: estat %1 · port %2. L&apos;aplicació canvia l&apos;enllaç immediatament.</translation>
+    </message>
+    <message>
+        <source>Settings file saved, but its summary could not be read: %1</source>
+        <translation>S&apos;ha desat el fitxer de configuració, però no s&apos;ha pogut llegir el seu resum: %1</translation>
+    </message>
+    <message>
+        <source>Settings file saved. Excluded: %1 credential-related entries and %2 unclassified entries.</source>
+        <translation>S&apos;ha desat el fitxer de configuració. Exclosos: entrades relacionades amb credencials %1 i entrades no classificades %2.</translation>
+    </message>
+    <message>
+        <source>Mark API request reviewed</source>
+        <translation>Marca la sol·licitud d&apos;API revisada</translation>
+    </message>
+    <message>
+        <source>Have you checked the original request, the log and any external effects? This records that you reviewed an unknown outcome; it does not modify or resend any QSO. The reviewed key remains blocked without automatic expiry. Do not retry blindly with another key.</source>
+        <translation>Heu comprovat la sol·licitud original, el registre i algun efecte extern? Això registra que heu revisat un resultat desconegut; no modifica ni torna a enviar cap QSO. La clau revisada roman bloquejada sense caducitat automàtica. No ho torneu a intentar a cegues amb una altra clau.</translation>
+    </message>
+    <message>
+        <source>Review recorded; the original outcome remains unknown.</source>
+        <translation>Revisió gravada; el resultat original segueix sent desconegut.</translation>
+    </message>
+    <message>
+        <source>Review uncertain API notifications</source>
+        <translation>Reviseu les notificacions de l&apos;API incertes</translation>
+    </message>
+    <message>
+        <source>Have you checked these contacts and the affected services? The delivery outcome can remain unknown. This clears the warning without sending anything and retains the recorded API response for another 30 days.</source>
+        <translation>Heu revisat aquests contactes i els serveis afectats? El resultat del lliurament pot romandre desconegut. Això esborra l&apos;avís sense enviar res i conserva la resposta de l&apos;API registrada durant 30 dies més.</translation>
+    </message>
+    <message>
+        <source>Warning cleared; delivery may still be unknown.</source>
+        <translation>Avís esborrat; El lliurament encara es desconeix.</translation>
+    </message>
+    <message>
+        <source>Review LoTW batch</source>
+        <translation>Reviseu el lot de LoTW</translation>
+    </message>
+    <message>
+        <source>After an application crash, TQSL may still be running; wait until it stops. Clear this checkpoint only after checking the original batch in LoTW and correcting local QSO statuses. Clearing does not mark any QSO as sent and can allow another upload.</source>
+        <translation>Després d&apos;una fallada de l&apos;aplicació, és possible que TQSL encara estigui en execució; esperar fins que s&apos;aturi. Esborra aquest punt de control només després de comprovar el lot original a LoTW i corregir els estats de QSO locals. L&apos;esborrar no marca cap QSO com a enviat i pot permetre una altra càrrega.</translation>
+    </message>
+    <message>
+        <source>Review HRDLog request</source>
+        <translation>Reviseu la sol·licitud de HRDLog</translation>
+    </message>
+    <message>
+        <source>Check the original QSO in HRDLog and correct its local status before clearing this warning. Clearing it does not mark the QSO as sent and can permit another request.</source>
+        <translation>Comproveu el QSO original a HRDLog i corregiu-ne l&apos;estat local abans d&apos;esborrar aquest avís. Esborrar-lo no marca el QSO com a enviat i pot permetre una altra sol·licitud.</translation>
+    </message>
+    <message>
+        <source>Review Wavelog request</source>
+        <translation>Reviseu la sol·licitud de Wavelog</translation>
+    </message>
+    <message>
+        <source>Check the original QSO in the Wavelog station identified below and correct its local status before clearing this warning. Clearing it does not mark the QSO as sent and can permit another request.</source>
+        <translation>Comproveu el QSO original a l&apos;estació de Wavelog identificada a continuació i corregiu-ne l&apos;estat local abans d&apos;esborrar aquest avís. Esborrar-lo no marca el QSO com a enviat i pot permetre una altra sol·licitud.</translation>
+    </message>
+    <message>
+        <source>Review CRX request</source>
+        <translation>Reviseu la sol·licitud de CRX</translation>
+    </message>
+    <message>
+        <source>Check the original QSO in the remote CRX log and correct its local status before clearing this warning. Clearing it does not mark the QSO as sent and permits another request.</source>
+        <translation>Comproveu el QSO original al registre CRX remot i corregiu-ne l&apos;estat local abans d&apos;esborrar aquest avís. Esborrar-lo no marca el QSO com a enviat i permet una altra sol·licitud.</translation>
+    </message>
+    <message>
+        <source>Recover CRX request without original log</source>
+        <translation>Recupereu la sol·licitud de CRX sense el registre original</translation>
+    </message>
+    <message>
+        <source>Use this only if the original log file is unavailable or was replaced. Have you checked the remote CRX log? This records your review, clears the warning and permits another request. It does not update any local QSO; a retry may create a duplicate.</source>
+        <translation>Utilitzeu-ho només si el fitxer de registre original no està disponible o s&apos;ha substituït. Heu comprovat el registre CRX remot? Això registra la vostra revisió, esborra l&apos;avís i permet una altra sol·licitud. No actualitza cap QSO local; un nou intent pot crear un duplicat.</translation>
+    </message>
+    <message>
+        <source>Export settings</source>
+        <translation>Exporta la configuració</translation>
+    </message>
+    <message>
+        <source>JSON files (*.json)</source>
+        <translation>Fitxers JSON (*.json)</translation>
+    </message>
+    <message>
+        <source>Review settings file</source>
+        <translation>Reviseu el fitxer de configuració</translation>
+    </message>
+    <message>
+        <source>Export protected credentials</source>
+        <translation>Exporta credencials protegides</translation>
+    </message>
+    <message>
+        <source>Import protected credentials</source>
+        <translation>Importa credencials protegides</translation>
+    </message>
+    <message>
         <source>Backup folder</source>
         <translation>Carpeta de les còpies</translation>
     </message>
@@ -7834,6 +14480,218 @@ Camps extra conservats: %8</translation>
     <message>
         <source>DecoDXLog %1 · Qt %2 · %3</source>
         <translation>DecoDXLog %1 · Qt %2 · %3</translation>
+    </message>
+    <message>
+        <source>Transfer settings</source>
+        <translation>Configuració de transferència</translation>
+    </message>
+    <message>
+        <source>Export portable settings and station profiles to JSON. Passwords are excluded. Some settings and external resources are not yet included; keep a full backup of your log.</source>
+        <translation>Exporta la configuració portàtil i els perfils d&apos;estació a JSON. Les contrasenyes estan excloses. Alguns paràmetres i recursos externs encara no estan inclosos; mantenir una còpia de seguretat completa del vostre registre.</translation>
+    </message>
+    <message>
+        <source>Contest and activation sessions, their serial numbers, and local API access keys stay with the original log or computer. Keep a log backup and create new API keys on the destination.</source>
+        <translation>Les sessions de concurs i activació, els seus números de sèrie i les claus d&apos;accés a l&apos;API local es mantenen amb el registre o l&apos;ordinador original. Manteniu una còpia de seguretat del registre i creeu noves claus API a la destinació.</translation>
+    </message>
+    <message>
+        <source>The settings file can contain identifying details of QSOs referenced by award claims.</source>
+        <translation>El fitxer de configuració pot contenir detalls d&apos;identificació dels QSO a què fan referència les reclamacions d&apos;adjudicació.</translation>
+    </message>
+    <message>
+        <source>Export settings…</source>
+        <translation>Exporta la configuració...</translation>
+    </message>
+    <message>
+        <source>Review settings file…</source>
+        <translation>Revisa el fitxer de configuració...</translation>
+    </message>
+    <message>
+        <source>A settings import is pending for: %1</source>
+        <translation>Hi ha una importació d&apos; arranjaments pendent per a: %1Name</translation>
+    </message>
+    <message>
+        <source>Cancel pending settings import</source>
+        <translation>Cancel· la la importació d&apos; arranjaments pendents</translation>
+    </message>
+    <message>
+        <source>Pending settings import cancelled.</source>
+        <translation>S&apos; ha cancel· lat la importació d&apos; arranjaments pendents.</translation>
+    </message>
+    <message>
+        <source>Portable settings: %1 · Device settings: %2 · Station profiles: %3 (%4 new) · Resources: %5. Existing profiles and conflicting resources are kept.</source>
+        <translation>Paràmetres portàtils: %1 Arranjament del dispositiu: %2 · Perfils de l&apos; estació: %3 (%4 nous) · recursos: %5Els perfils existents i els recursos conflictius es mantenen.</translation>
+    </message>
+    <message>
+        <source>Saved reports: %1 · Contest goals: %2 · DX campaigns: %3 · QSL costs: %4 · QSL selections: %5 · Current activity report: %6. Existing items with the same identity are kept.</source>
+        <translation>Informes desats: %1 · objectius Contest: %2 · campanyes DX: %3 · Cost QSL: %4 · Selecció QSL: %5 · Informe d&apos; activitat actual: %6Els elements existents amb la mateixa identitat es mantenen.</translation>
+    </message>
+    <message>
+        <source>yes</source>
+        <translation>sí</translation>
+    </message>
+    <message>
+        <source>no</source>
+        <translation>no</translation>
+    </message>
+    <message>
+        <source>Award claims: %1 · ready: %2 · already present: %3 · with missing QSOs: %4. These counts are checked again at import; see the activity log for skipped claims.</source>
+        <translation>Premi afirma: %1 · A punt: %2 · ja està present: %3 · amb falta QSOs: %4Aquests comptadors es comproven de nou en importar, veure el registre d&apos;activitats per a les afirmacions omeses.</translation>
+    </message>
+    <message>
+        <source>Claims with missing QSOs (first five): %1</source>
+        <translation>Recepció de les declaracions QSOs (primera cinc): %1</translation>
+    </message>
+    <message>
+        <source>Possible matching QSOs (candidate count in parentheses): %1. Suggestions are not linked automatically.</source>
+        <translation>Possibles coincidències amb QSOs (potdidata count en parèntesis): %1. Els suggeriments no estan enllaçats automàticament.</translation>
+    </message>
+    <message>
+        <source>Review each suggested QSO before choosing it. Only selected matches are imported; changed or deleted QSOs stop the import.</source>
+        <translation>Revisió de cada suggereix QSO Abans d&apos; escollir- lo. Només s&apos; importen les coincidències seleccionades; s&apos; han canviat o esborrat QSOs Atura la importació.</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>Anterior</translation>
+    </message>
+    <message>
+        <source>Page %1 of %2</source>
+        <translation>Pàgina %1 de %2</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>Pròxim</translation>
+    </message>
+    <message>
+        <source>Do not associate</source>
+        <translation>No sociis</translation>
+    </message>
+    <message>
+        <source>The imported activity report replaces the current report filter in this log.</source>
+        <translation>L&apos; informe d&apos; activitat importat substitueix el filtre d&apos; informe actual en aquest registre.</translation>
+    </message>
+    <message>
+        <source>Excluded from export: %1 credential-related entries and %2 unclassified entries.</source>
+        <translation>Exclòs des de l&apos; exportació: %1 Entrades relacionades amb el credential i %2 Entrades sense classificar.</translation>
+    </message>
+    <message>
+        <source>Imported portable settings replace the corresponding settings on this computer when you restart.</source>
+        <translation>S&apos; ha importat l&apos; arranjament portàtil substitueixen els valors corresponents en aquest ordinador quan torneu a iniciar.</translation>
+    </message>
+    <message>
+        <source>This file includes the number of backups to keep. A lower number can remove older backup copies during future cleanup. Check the backup settings after import.</source>
+        <translation>Aquest fitxer inclou el nombre de còpies de seguretat a mantenir. Un número inferior pot eliminar còpies de seguretat antigues durant la neteja futura. Comproveu els arranjaments de còpia de seguretat després d&apos; importar.</translation>
+    </message>
+    <message>
+        <source>Saved log filters are merged by name. Existing conflicting filters are kept; filters from older files with an unidentifiable station are skipped.</source>
+        <translation>Els filtres de registre desats s&apos; han fusionat per nom. Els filtres de conflicte existents es mantenen; els filtres dels fitxers antics amb una estació no identificable s&apos; ometen.</translation>
+    </message>
+    <message>
+        <source>Existing CRX logbook and Wavelog station selections are kept when these services are already configured here.</source>
+        <translation>Els registres de registre existents i les seleccions de l&apos; estació d&apos; ona es mantenen quan aquests serveis ja estan configurades aquí.</translation>
+    </message>
+    <message>
+        <source>An existing cloud account keeps its server and synchronization preferences.</source>
+        <translation>Un compte de núvol existent manté el seu servidor i les preferències de sincronització.</translation>
+    </message>
+    <message>
+        <source>Cluster sources are merged by identity. Login commands are included only in the protected credentials file; restart after importing settings and disable the matching source before restoring commands.</source>
+        <translation>Les fonts d&apos; agrupament són fusionades per identitat. Les ordres d&apos; accés només s&apos; inclouen en el fitxer de credencials protegides; reengegant després d&apos; importar els paràmetres i deshabilitar el codi font coincident abans de restaurar les ordres.</translation>
+    </message>
+    <message>
+        <source>Include device settings (review ports and paths after import)</source>
+        <translation>Inclou els paràmetres del dispositiu (review i camins després d&apos; importar)</translation>
+    </message>
+    <message>
+        <source>Imported watched files and Decodium recovery are disabled until you review their paths. CAT sharing, automatic rotor following and band routing also stay off.</source>
+        <translation>S&apos; han importat els fitxers i la recuperació de l&apos; el Dcodium es desactiven fins que reviseu els seus camins. CAT, compartint automàticament discor després i també es desconnecten.</translation>
+    </message>
+    <message>
+        <source>The imported N1MM port waits for review in the connection settings; the local port is kept.</source>
+        <translation>El port importat N1MM espera revisar en els paràmetres de connexió; el port local es manté.</translation>
+    </message>
+    <message>
+        <source>The imported local API port waits for review in the connection settings; the local port is kept.</source>
+        <translation>El port de l&apos;API local importat espera la revisió a la configuració de connexió; es manté el port local.</translation>
+    </message>
+    <message>
+        <source>Imported UDP addresses and port wait for review in the connection settings; local values are kept.</source>
+        <translation>Les adreces UDP importades i el port esperen la revisió a la configuració de connexió; es mantenen els valors locals.</translation>
+    </message>
+    <message>
+        <source>Imported DecoLink and HamHub settings wait for review in the connection settings; local values are kept.</source>
+        <translation>Les configuracions de DecoLink i HamHub importades esperen la revisió a la configuració de connexió; es mantenen els valors locals.</translation>
+    </message>
+    <message>
+        <source>Radio profiles are merged by identity. Existing profiles and the active local selection are kept.</source>
+        <translation>Els perfils de ràdio es fusionen per identitat. Es conserven els perfils existents i la selecció local activa.</translation>
+    </message>
+    <message>
+        <source>Existing window mirrors are kept. Imported mirrors start with mouse forwarding disabled; review their target before enabling it.</source>
+        <translation>Es conserven els miralls de les finestres existents. Els miralls importats comencen amb el reenviament del ratolí desactivat; revisa el seu objectiu abans d&apos;activar-lo.</translation>
+    </message>
+    <message>
+        <source>Prepare import for next start</source>
+        <translation>Prepareu la importació per al proper inici</translation>
+    </message>
+    <message>
+        <source>Import prepared. Close and reopen DecoDXLog with this log to apply it.</source>
+        <translation>Importació preparada. Tanqueu i torneu a obrir DecoDXLog amb aquest registre per aplicar-lo.</translation>
+    </message>
+    <message>
+        <source>Protected service credentials</source>
+        <translation>Credencials de servei protegits</translation>
+    </message>
+    <message>
+        <source>Optional separate encrypted file for service accounts, including station-specific accounts. Import station profiles first. Existing credentials stay unchanged. Automatic QSL uploads are paused during import and can be re-enabled afterwards.</source>
+        <translation>Fitxer xifrat independent opcional per als comptes de servei, inclosos els comptes específics de l&apos;estació. Importeu primer els perfils de les estacions. Les credencials existents es mantenen sense canvis. Les càrregues QSL automàtiques es posen en pausa durant la importació i es poden tornar a habilitar després.</translation>
+    </message>
+    <message>
+        <source>The DecoDXLog Cloud sign-in is not included. Sign in again on the destination computer after importing.</source>
+        <translation>L&apos;inici de sessió de DecoDXLog Cloud no està inclòs. Torneu a iniciar la sessió a l&apos;ordinador de destinació després de la importació.</translation>
+    </message>
+    <message>
+        <source>If a HamHub credential is imported, the HamHub link stays off until you enable it again.</source>
+        <translation>Si s&apos;importa una credencial de HamHub, l&apos;enllaç HamHub roman desactivat fins que el torneu a habilitar.</translation>
+    </message>
+    <message>
+        <source>New cluster sources are imported disabled. Restore their credentials and commands, then enable them when ready. Existing sources are unchanged.</source>
+        <translation>Les fonts de clúster noves s&apos;importen desactivades. Restaura les seves credencials i ordres i, a continuació, activeu-les quan estigui llest. Les fonts existents no canvien.</translation>
+    </message>
+    <message>
+        <source>The protected file also contains cluster login commands. Import settings and restart first, then disable each matching cluster source before restoring commands. Restored commands are stored in the normal settings file.</source>
+        <translation>El fitxer protegit també conté ordres d&apos;inici de sessió en clúster. Importeu la configuració i reinicieu-lo primer, després desactiveu cada font de clúster coincident abans de restaurar les ordres. Les ordres restaurades s&apos;emmagatzemen al fitxer de configuració normal.</translation>
+    </message>
+    <message>
+        <source>A restored legacy Club Log application API key is saved in the system keystore. Older existing keys may still be in the normal settings file.</source>
+        <translation>Una clau d&apos;API de l&apos;aplicació Club Log heretada restaurada es desa al magatzem de claus del sistema. És possible que les claus existents més antigues encara estiguin al fitxer de configuració normal.</translation>
+    </message>
+    <message>
+        <source>Export available credentials even if some need review</source>
+        <translation>Exporteu les credencials disponibles fins i tot si algunes necessiten una revisió</translation>
+    </message>
+    <message>
+        <source>The file will be incomplete if credentials are unavailable. They remain unchanged on this computer; the result reports how many were omitted.</source>
+        <translation>El fitxer estarà incomplet si les credencials no estan disponibles. Es mantenen sense canvis en aquest ordinador; el resultat informa quants s&apos;han omès.</translation>
+    </message>
+    <message>
+        <source>Protected credential transfer needs the system keychain and OpenSSL.</source>
+        <translation>La transferència de credencials protegida necessita el clauer del sistema i OpenSSL.</translation>
+    </message>
+    <message>
+        <source>File password (at least 12 characters for export)</source>
+        <translation>Contrasenya del fitxer (almenys 12 caràcters per exportar)</translation>
+    </message>
+    <message>
+        <source>Repeat password for export</source>
+        <translation>Repetiu la contrasenya per exportar</translation>
+    </message>
+    <message>
+        <source>Export protected credentials…</source>
+        <translation>Exporta credencials protegides...</translation>
+    </message>
+    <message>
+        <source>Import protected credentials…</source>
+        <translation>Importa credencials protegides...</translation>
     </message>
     <message>
         <source>Log file</source>
@@ -7870,6 +14728,10 @@ Camps extra conservats: %8</translation>
     <message>
         <source>Load newer cty.csv…</source>
         <translation>Carrega una cty.csv més nova…</translation>
+    </message>
+    <message>
+        <source>CTY.DAT: %1. Updated automatically; CTY.CSV supplies DXCC numbers and remains the fallback.</source>
+        <translation>CTY.DAT: %1. Actualitzat automàticament; CTY.CSV proporciona números DXCC i segueix sent la alternativa.</translation>
     </message>
     <message>
         <source>Source: %1. Updated files: country-files.com (AD1C). New QSOs from Decodium and manual entries get DXCC, country, zones and continent automatically; imported ADIF is kept as it is.</source>
@@ -7936,6 +14798,38 @@ Camps extra conservats: %8</translation>
         <translation>El mateix indicatiu, banda i mode/submode dins d&apos;aquesta finestra compta com el mateix QSO.</translation>
     </message>
     <message>
+        <source>Accessibility</source>
+        <translation>Accessibilitat</translation>
+    </message>
+    <message>
+        <source>Interface size</source>
+        <translation>Mida de la interfície</translation>
+    </message>
+    <message>
+        <source>Normal (100%)</source>
+        <translation>Normal (100%)</translation>
+    </message>
+    <message>
+        <source>Large (125%)</source>
+        <translation>Gran (125%)</translation>
+    </message>
+    <message>
+        <source>Very large (150%)</source>
+        <translation>Molt gran (150%)</translation>
+    </message>
+    <message>
+        <source>Restart DecoDXLog to apply the interface size.</source>
+        <translation>Reinicieu DecoDXLog per aplicar la mida de la interfície.</translation>
+    </message>
+    <message>
+        <source>High contrast</source>
+        <translation>Alt contrast</translation>
+    </message>
+    <message>
+        <source>Increased spacing</source>
+        <translation>Augment de l&apos;espaiat</translation>
+    </message>
+    <message>
         <source>Theme</source>
         <translation>Tema</translation>
     </message>
@@ -8000,6 +14894,18 @@ Camps extra conservats: %8</translation>
         <translation>Decodium / WSJT-X UDP</translation>
     </message>
     <message>
+        <source>Imported UDP settings are waiting for review. Loading them below does not change the connection until you press Apply.</source>
+        <translation>La configuració UDP importada està pendent de revisió. Carregar-los a continuació no canvia la connexió fins que premeu Aplica.</translation>
+    </message>
+    <message>
+        <source>Use imported UDP settings</source>
+        <translation>Utilitzeu la configuració UDP importada</translation>
+    </message>
+    <message>
+        <source>Discard imported UDP settings</source>
+        <translation>Descarta la configuració UDP importada</translation>
+    </message>
+    <message>
         <source>Port</source>
         <translation>Port</translation>
     </message>
@@ -8052,8 +14958,196 @@ Camps extra conservats: %8</translation>
         <translation>no trobat: tria&apos;l</translation>
     </message>
     <message>
+        <source>Imported N1MM port %1 is waiting for review. Loading it below does not start the listener until you press Apply.</source>
+        <translation>El port N1MM importat %1 està pendent de revisió. En carregar-lo a continuació no s&apos;inicia l&apos;oient fins que premeu Aplica.</translation>
+    </message>
+    <message>
+        <source>Use imported port</source>
+        <translation>Utilitza el port importat</translation>
+    </message>
+    <message>
+        <source>Discard imported port</source>
+        <translation>Descarta el port importat</translation>
+    </message>
+    <message>
+        <source>Imported API port %1 is waiting for review. Loading it below does not start the interface until you press Apply.</source>
+        <translation>El port de l&apos;API importat %1 està pendent de revisió. En carregar-lo a continuació no s&apos;inicia la interfície fins que premeu Aplica.</translation>
+    </message>
+    <message>
+        <source>Full access key (can log QSO)</source>
+        <translation>Clau d&apos;accés complet (pot registrar QSO)</translation>
+    </message>
+    <message>
+        <source>Read-only key (cannot log QSO)</source>
+        <translation>Clau només de lectura (no es pot registrar QSO)</translation>
+    </message>
+    <message>
+        <source>Replace read-only key</source>
+        <translation>Substitueix la clau de només lectura</translation>
+    </message>
+    <message>
+        <source>Create read-only key</source>
+        <translation>Crea una clau de només lectura</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Revocar</translation>
+    </message>
+    <message>
+        <source>Extension read-only keys</source>
+        <translation>Tecles de només lectura de l&apos;extensió</translation>
+    </message>
+    <message>
+        <source>Keys are stored in local settings. Give each trusted extension only the reads it needs; removing an extension does not revoke its key automatically.</source>
+        <translation>Les claus s&apos;emmagatzemen a la configuració local. Doneu a cada extensió de confiança només les lectures que necessita; eliminar una extensió no revoca la seva clau automàticament.</translation>
+    </message>
+    <message>
+        <source>Extension ID</source>
+        <translation>ID de l&apos;extensió</translation>
+    </message>
+    <message>
+        <source>Create extension key</source>
+        <translation>Crea una clau d&apos;extensió</translation>
+    </message>
+    <message>
+        <source>QSO</source>
+        <translation>QSO</translation>
+    </message>
+    <message>
+        <source>Tracker</source>
+        <translation>Seguidor</translation>
+    </message>
+    <message>
+        <source>Worked status</source>
+        <translation>Estat de treball</translation>
+    </message>
+    <message>
+        <source>App status</source>
+        <translation>Estat de l&apos;aplicació</translation>
+    </message>
+    <message>
+        <source>QSO events</source>
+        <translation>Esdeveniments QSO</translation>
+    </message>
+    <message>
+        <source>Review unresolved API requests</source>
+        <translation>Reviseu les sol·licituds d&apos;API no resoltes</translation>
+    </message>
+    <message>
+        <source>A request may still be running or may have stopped before or after saving QSO. Check the log before any retry; this view does not clear requests. Showing at most 50 requests per page and 10 contacts each.</source>
+        <translation>És possible que una sol·licitud encara s&apos;està executant o que s&apos;hagi aturat abans o després de desar el QSO. Comproveu el registre abans de tornar a intentar-ho; aquesta vista no aclareix les peticions. Mostrant com a màxim 50 sol·licituds per pàgina i 10 contactes cadascuna.</translation>
+    </message>
+    <message>
+        <source>No unresolved API requests found in this log.</source>
+        <translation>No s&apos;han trobat sol·licituds d&apos;API no resoltes en aquest registre.</translation>
+    </message>
+    <message>
+        <source>No unresolved requests on this page; refresh the list.</source>
+        <translation>No hi ha sol·licituds no resoltes en aquesta pàgina; actualitzar la llista.</translation>
+    </message>
+    <message>
+        <source>Request %1 · %2 · source %3</source>
+        <translation>Sol·licitud %1 · %2 · font %3</translation>
+    </message>
+    <message>
+        <source>Requested serial: %1 · exchange: %2</source>
+        <translation>Sèrie sol·licitada: %1 · intercanvi: %2</translation>
+    </message>
+    <message>
+        <source>not supplied</source>
+        <translation>no subministrat</translation>
+    </message>
+    <message>
+        <source>Possible match in log</source>
+        <translation>Possible coincidència al registre</translation>
+    </message>
+    <message>
+        <source>No duplicate found</source>
+        <translation>No s&apos;ha trobat cap duplicat</translation>
+    </message>
+    <message>
+        <source>Match not checked</source>
+        <translation>Coincidència no marcada</translation>
+    </message>
+    <message>
+        <source>Repeated field %1 has conflicting values; inspect the original request.</source>
+        <translation>El camp repetit %1 té valors conflictius; inspeccionar la sol·licitud original.</translation>
+    </message>
+    <message>
+        <source>Contact details are incomplete; inspect the original request.</source>
+        <translation>Les dades de contacte són incompletes; inspeccionar la sol·licitud original.</translation>
+    </message>
+    <message>
+        <source>Mark reviewed…</source>
+        <translation>Mark ha revisat...</translation>
+    </message>
+    <message>
+        <source>Matches use the duplicate check at review time; verify each contact in the log before acting.</source>
+        <translation>Les coincidències utilitzen la comprovació duplicada en el moment de la revisió; verifiqueu cada contacte del registre abans d&apos;actuar.</translation>
+    </message>
+    <message>
+        <source>Page %1</source>
+        <translation>Pàgina %1</translation>
+    </message>
+    <message>
+        <source>Notifications may still be in progress or may have stopped. Check the QSO and each service before taking action. Remote delivery is not guaranteed.</source>
+        <translation>És possible que les notificacions encara estiguin en curs o que s&apos;hagin aturat. Comproveu el QSO i cada servei abans de prendre mesures. El lliurament a distància no està garantit.</translation>
+    </message>
+    <message>
+        <source>No uncertain API notifications on this page.</source>
+        <translation>No hi ha notificacions d&apos;API incertes en aquesta pàgina.</translation>
+    </message>
+    <message>
+        <source>The log changed; reload the notification.</source>
+        <translation>El registre ha canviat; tornar a carregar la notificació.</translation>
+    </message>
+    <message>
+        <source>Request %1 · %2 · %3 QSO</source>
+        <translation>Sol·licitud %1 · %2 · %3 QSO</translation>
+    </message>
+    <message>
+        <source>QSO ID %1 · original contact no longer found · UUID %2</source>
+        <translation>QSO ID %1 · ja no es troba el contacte original · UUID %2</translation>
+    </message>
+    <message>
+        <source>%1 · %2 UTC · %3 · %4 · ID %5 · %6</source>
+        <translation>%1 · %2 UTC · %3 · %4 · ID %5 · %6</translation>
+    </message>
+    <message>
+        <source>deleted; current log data</source>
+        <translation>esborrat; dades de registre actuals</translation>
+    </message>
+    <message>
+        <source>changed since save; current log data</source>
+        <translation>canviat des de desar; dades de registre actuals</translation>
+    </message>
+    <message>
+        <source>unchanged since save</source>
+        <translation>sense canvis des del desat</translation>
+    </message>
+    <message>
+        <source>Could not load this page; reload the notification.</source>
+        <translation>No s&apos;ha pogut carregar aquesta pàgina; tornar a carregar la notificació.</translation>
+    </message>
+    <message>
+        <source>QSO page %1</source>
+        <translation>Pàgina QSO %1</translation>
+    </message>
+    <message>
+        <source>View every QSO page before marking this notification reviewed.</source>
+        <translation>Consulteu totes les pàgines de QSO abans de marcar aquesta notificació com a revisada.</translation>
+    </message>
+    <message>
         <source>DecoLink · log towards Decodium</source>
         <translation>DecoLink · el quadern cap a Decodium</translation>
+    </message>
+    <message>
+        <source>Apply imported link settings</source>
+        <translation>Aplica la configuració dels enllaços importats</translation>
+    </message>
+    <message>
+        <source>Discard imported link settings</source>
+        <translation>Descarta la configuració dels enllaços importats</translation>
     </message>
     <message>
         <source>Share the log with Decodium</source>
@@ -8243,6 +15337,46 @@ Camps extra conservats: %8</translation>
         <translation>Cancel·la</translation>
     </message>
     <message>
+        <source>Campaign conflict. Local: %1, revision %2, %3, %4 to %5. Cloud: %6, revision %7, %8, %9 to %10.</source>
+        <translation>Conflicte de campanya. Local: %1, revisió %2, %3, %4 a %5. Núvol: %6, revisió %7, %8, %9 a %10.</translation>
+    </message>
+    <message>
+        <source>Local campaign details</source>
+        <translation>Detalls de la campanya local</translation>
+    </message>
+    <message>
+        <source>Cloud campaign details</source>
+        <translation>Detalls de la campanya al núvol</translation>
+    </message>
+    <message>
+        <source>Keep local campaign</source>
+        <translation>Mantingueu la campanya local</translation>
+    </message>
+    <message>
+        <source>Use Cloud campaign</source>
+        <translation>Utilitzeu la campanya al núvol</translation>
+    </message>
+    <message>
+        <source>%1 was deleted remotely but has local edits. Keep local to send it again, or accept the remote deletion; the local version remains in history.</source>
+        <translation>%1 s&apos;ha suprimit de forma remota, però té edicions locals. Mantenir local per enviar-lo de nou o acceptar l&apos;eliminació remota; la versió local roman a la història.</translation>
+    </message>
+    <message>
+        <source>Keep local QSO</source>
+        <translation>Mantingueu el QSO local</translation>
+    </message>
+    <message>
+        <source>Accept remote deletion</source>
+        <translation>Accepteu la supressió remota</translation>
+    </message>
+    <message>
+        <source>Cloud passwords may replace passwords already on this device, or a previous import was interrupted. Allowing a retry can replace local service passwords with the cloud versions. You can turn password sync off to keep the local values.</source>
+        <translation>Les contrasenyes al núvol poden substituir les contrasenyes que ja hi ha en aquest dispositiu o s&apos;ha interromput una importació anterior. Permetre un nou intent pot substituir les contrasenyes del servei local per les versions al núvol. Podeu desactivar la sincronització de contrasenyes per mantenir els valors locals.</translation>
+    </message>
+    <message>
+        <source>Allow cloud retry</source>
+        <translation>Permet un nou intent al núvol</translation>
+    </message>
+    <message>
         <source>Danger zone</source>
         <translation>Zona de perill</translation>
     </message>
@@ -8279,6 +15413,18 @@ Camps extra conservats: %8</translation>
         <translation>Un cop al dia</translation>
     </message>
     <message>
+        <source>Confirmations are matched by call, band, mode group (data, CW, phone) and time within 30 minutes, as LoTW does. A confirmed QSO becomes a new revision; grid, zones, state and county from LoTW update the matched contact. Earlier values remain in its history. Uploading to LoTW still goes through TQSL.</source>
+        <translation>Les confirmacions coincideixen amb la trucada, la banda, el grup de modes (data, CW, telèfon) i hora en 30 minuts, com LoTW Ho fa. A confirmat QSO Es converteix en una nova revisió; graella, zones, estat i comtat de LoTW Actualitza el contacte coincident. Els valors anteriors segueixen en la seva història. S&apos; està pujant a LoTW Encara passa per TQSL.</translation>
+    </message>
+    <message>
+        <source>Include QRZ Logbook</source>
+        <translation>Inclou el llibre de registre QRZ</translation>
+    </message>
+    <message>
+        <source>eQSL: the eQSLs received in the Inbox, without the SWL reports. QRZ Logbook: the QSOs of your logbook on QRZ that the other station confirmed. Only what arrived after the last download. Auto sync uses credentials from QSL services or a station profile. Enable QRZ Logbook here to include it in automatic confirmation checks. Confirmations are matched as for LoTW.</source>
+        <translation>eQSL: els EQSL rebuts a la caixa d&apos;entrada, sense els informes SWL. QRZ Logbook: la QSOs al registre QRZ que l&apos; altra estació confirmada. Només el que va arribar després de l&apos; última baixada. La sincronització automàtica usa credencials dels serveis QSL o un perfil d&apos; estació. Habilita. QRZ Logbook aquí per incloure- lo en comprovacions de confirmació automàtiques. Les confirmació coincideixen com a LoTW.</translation>
+    </message>
+    <message>
         <source>Sending to LoTW (TQSL)</source>
         <translation>Enviament a LoTW (TQSL)</translation>
     </message>
@@ -8295,8 +15441,36 @@ Camps extra conservats: %8</translation>
         <translation>El certificat es queda al TQSL: DecoDXLog escriu un ADIF temporal, el TQSL el signa i l&apos;envia. Els duplicats no són cap error: LoTW es queda el que ja té. L&apos;enviament, l&apos;enviament automàtic i els comptadors són a la pestanya QSL de baix.</translation>
     </message>
     <message>
+        <source>LoTW batch awaiting review: %1 contacts, location %2, log %3. No new LoTW upload can start until reviewed.</source>
+        <translation>LoTW El lot espera la revisió: %1 Contactes, ubicació %2, log %3No hi ha cap nou LoTW La pujada pot començar fins que es revisi.</translation>
+    </message>
+    <message>
+        <source>Acknowledge reviewed LoTW batch…</source>
+        <translation>Reconeix el lot LoTW...</translation>
+    </message>
+    <message>
         <source>the key Club Log gave you</source>
         <translation>la clau que t&apos;ha donat Club Log</translation>
+    </message>
+    <message>
+        <source>CRX request awaiting review: %1 · %2 · %3 %4 UTC · %5 · log %6. Check the remote log before retrying.</source>
+        <translation>Petició CRX que espera la revisió: %1 · %2 · %3 %4 UTC · %5 · log %6Comproveu el registre remot abans de reintentar- ho.</translation>
+    </message>
+    <message>
+        <source>CRX log ID: %1 · CRX QSO ID: %2 · Local QSO ID: %3</source>
+        <translation>ID del registre CRX: %1 · CRX QSO ID: %2 · Local QSO ID: %3</translation>
+    </message>
+    <message>
+        <source>Acknowledge reviewed CRX request…</source>
+        <translation>Reconeix la petició del CRX revisat...</translation>
+    </message>
+    <message>
+        <source>Original log unavailable: review CRX request…</source>
+        <translation>Registre original no disponible: Petició de revisió CRX...</translation>
+    </message>
+    <message>
+        <source>CRX recovery reviews (latest first; retained locally, up to 100)</source>
+        <translation>Revisió de recuperació CRX (primer de l&apos; atelat; es va retenir localment, fins a 100)</translation>
     </message>
     <message>
         <source>Logbook on CRX</source>
@@ -8313,6 +15487,14 @@ Camps extra conservats: %8</translation>
     <message>
         <source>Send QSOs from</source>
         <translation>Envia els QSO des del</translation>
+    </message>
+    <message>
+        <source>HRDLog request awaiting review: %1 · %2 %3 UTC · %4 · local QSO %5 · log %6. Check HRDLog before retrying.</source>
+        <translation>Petició HRDLog espera la revisió: %1 · %2 %3 UTC · %4 · local QSO %5 · log %6Comproveu HRDLog abans de reintentar-ho.</translation>
+    </message>
+    <message>
+        <source>Acknowledge reviewed HRDLog request…</source>
+        <translation>Reconeix la petició de HHDLog...</translation>
     </message>
     <message>
         <source>QSL by email</source>
@@ -8891,6 +16073,34 @@ Camps extra conservats: %8</translation>
         <translation>Wavelog (i Cloudlog) és el quadern web al teu propi lloc. A sota vol l&apos;adreça del lloc (per exemple log.elmeulloc.cat) i una clau API amb drets de lectura i escriptura, feta a Wavelog a Account → API keys; després l&apos;estació on escriure. L&apos;enviament, l&apos;enviament automàtic i els comptadors són a la pestanya QSL de baix.</translation>
     </message>
     <message>
+        <source>Wavelog request awaiting review: %1 · %2 %3 UTC · %4 · local QSO %5 · log %6 · server %7 · station %8. Check the original Wavelog server before retrying.</source>
+        <translation>Petició de registre d&apos; ona que espera la revisió: %1 · %2 %3 UTC · %4 · local QSO %5 · log %6 · servidor %7 · estació %8Comproveu el servidor d&apos; ona original abans de tornar a provar- lo.</translation>
+    </message>
+    <message>
+        <source>Acknowledge reviewed Wavelog request…</source>
+        <translation>Reconeix la petició del registre d&apos; ona revisada...</translation>
+    </message>
+    <message>
+        <source>Radio profiles could not be read. The original settings were kept; restore a settings backup before changing radio profiles.</source>
+        <translation>No s&apos; han pogut llegir els perfils de ràdio. Els arranjaments originals es van mantenir; restaurar una còpia de seguretat abans de canviar els perfils de ràdio.</translation>
+    </message>
+    <message>
+        <source>Imported radio profiles: %1. You can use them while keeping the unreadable original locally. Restart DecoDXLog to apply them; the radio remains disconnected.</source>
+        <translation>Perfils de ràdio importats: %1. Podeu usar- los mentre es manté localment l&apos; original illegible. Reinicieu DecoDXLog per aplicar- los; la ràdio continua desconnectada.</translation>
+    </message>
+    <message>
+        <source>Use imported radio profiles</source>
+        <translation>Usa els perfils de ràdio importats</translation>
+    </message>
+    <message>
+        <source>Imported profiles are ready. Restart DecoDXLog to use them.</source>
+        <translation>Els perfils importats estan preparats. Reinicieu DecoDXLog per usar- los.</translation>
+    </message>
+    <message>
+        <source>Could not prepare radio profile recovery. The original settings are still kept.</source>
+        <translation>No s&apos; ha pogut preparar la recuperació del perfil de ràdio. Encara es mantenen les opcions originals.</translation>
+    </message>
+    <message>
         <source>flrig (XML-RPC)</source>
         <translation>flrig (XML-RPC)</translation>
     </message>
@@ -8915,12 +16125,20 @@ Camps extra conservats: %8</translation>
         <translation>per exemple COM5, COM9</translation>
     </message>
     <message>
+        <source>TS-590S: CAT DATA SEND selects the radio&apos;s USB/ACC2 data input for generic CAT PTT commands, independently of mode. Explicit microphone or data requests from a CAT client are respected. Select the input in the radio&apos;s menu 63. For generic front-microphone PTT, select The CAT itself (RIG).</source>
+        <translation>TS-590S: CAT L&apos;ATD SEND selecciona l&apos; entrada de dades USB/ACC2 per genèric CAT PTT Ordres independentment del mode. El micròfon o les peticions de dades d&apos; un CAT El client es respecta. Seleccioneu l&apos; entrada del menú 63 de la ràdio. Per a un frontal genèric PTT, selecciona La CAT (RIG).</translation>
+    </message>
+    <message>
         <source>Reserved ports are not offered in the lists, are skipped when looking for the radio and are never opened for the CAT, the PTT, the CW key, the rotor or the SO2R box. To share the radio with Decodium, use its shared virtual port (DecoPort, a COM pair created by com0com): pick that port here, the same radio model as Decodium and its speed, or press Find the radio.</source>
         <translation>Els ports reservats no apareixen a les llistes, se salten quan es busca la ràdio i no s&apos;obren mai per al CAT, el PTT, la tecla CW, el rotor ni la caixa SO2R. Per compartir la ràdio amb Decodium, fes servir el seu port virtual compartit (DecoPort, una parella de COM creada per com0com): tria aquí aquest port, el mateix model de ràdio que Decodium i la seva velocitat, o prem Troba la ràdio.</translation>
     </message>
     <message>
         <source>The port chosen above is reserved: DecoDXLog will not open it. Pick another one.</source>
         <translation>El port triat a dalt està reservat: DecoDXLog no l&apos;obrirà. Tria&apos;n un altre.</translation>
+    </message>
+    <message>
+        <source>CAT DATA SEND (USB/ACC2)</source>
+        <translation>CAT DATA SEND (USB/ACC2)</translation>
     </message>
     <message>
         <source>Advanced serial parameters</source>
@@ -8999,8 +16217,20 @@ Camps extra conservats: %8</translation>
         <translation>Permet transmetre</translation>
     </message>
     <message>
+        <source>Allow connections from the local network</source>
+        <translation>Permet connexions des de la xarxa local</translation>
+    </message>
+    <message>
+        <source>Local network clients can connect without a password. Control and transmit permissions apply to all connected clients. Protect this port with your firewall and never forward it to the Internet.</source>
+        <translation>Els clients de la xarxa local es poden connectar sense contrasenya. Els permisos de control i transmissió s&apos;apliquen a tots els clients connectats. Protegiu aquest port amb el vostre tallafoc i mai el reenvieu a Internet.</translation>
+    </message>
+    <message>
         <source>Listening on 127.0.0.1:%1 · connected programs: %2 · in the other programs choose &quot;Hamlib NET rigctl&quot; with 127.0.0.1:%1</source>
         <translation>Escoltant a 127.0.0.1:%1 · programes connectats: %2 · als altres programes tria &quot;Hamlib NET rigctl&quot; amb 127.0.0.1:%1</translation>
+    </message>
+    <message>
+        <source>Listening on the local network, port %1 · connected programs: %2</source>
+        <translation>Escolta a la xarxa local, port %1 · programes connectats: %2</translation>
     </message>
     <message>
         <source>Sharing not started: %1</source>
@@ -9043,6 +16273,14 @@ Camps extra conservats: %8</translation>
         <translation>K1EL WinKeyer</translation>
     </message>
     <message>
+        <source>Enable reviewed keyer</source>
+        <translation>Activa el teclat revisat</translation>
+    </message>
+    <message>
+        <source>review port before opening</source>
+        <translation>Revisió del port abans d&apos;obrir</translation>
+    </message>
+    <message>
         <source>WinKeyer v%1 ready</source>
         <translation>WinKeyer v%1 a punt</translation>
     </message>
@@ -9057,6 +16295,66 @@ Camps extra conservats: %8</translation>
     <message>
         <source>SO2R · two radios</source>
         <translation>SO2R · dues ràdios</translation>
+    </message>
+    <message>
+        <source>Spot routing by band. Routed spots tune only the selected radio and do not change the active entry, transmit focus or Decodium. Unavailable radios are not substituted.</source>
+        <translation>Encaminament puntual per banda. Els punts encaminats sintonitzan només la ràdio seleccionada i no canvien l&apos;entrada activa, transmeten el focus o Decodium. Les ràdios no disponibles no es substitueixen.</translation>
+    </message>
+    <message>
+        <source>Apply radio rules to band changes too</source>
+        <translation>Apliqueu regles de ràdio als canvis de banda també</translation>
+    </message>
+    <message>
+        <source>Routed tuning requires the selected radio to report RX. A transmission reported by Decodium also blocks tuning.</source>
+        <translation>La sintonització encaminada requereix que la ràdio seleccionada informi RX. Una transmissió informada per Decodium també bloqueja la sintonització.</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Per defecte</translation>
+    </message>
+    <message>
+        <source>Radio 1</source>
+        <translation>Ràdio 1</translation>
+    </message>
+    <message>
+        <source>Radio 2</source>
+        <translation>Ràdio 2</translation>
+    </message>
+    <message>
+        <source>Second rotor</source>
+        <translation>Segon rotor</translation>
+    </message>
+    <message>
+        <source>Protocol</source>
+        <translation>Protocol</translation>
+    </message>
+    <message>
+        <source>rotor 2 connected</source>
+        <translation>rotor 2 connectat</translation>
+    </message>
+    <message>
+        <source>rotor 2 not connected</source>
+        <translation>rotor 2 no connectat</translation>
+    </message>
+    <message>
+        <source>Stop rotor 2</source>
+        <translation>Atura el rotor 2</translation>
+    </message>
+    <message>
+        <source>Automatically point the assigned rotor when tuning a routed spot</source>
+        <translation>Apunteu automàticament el rotor assignat quan ajusteu un punt encaminat</translation>
+    </message>
+    <message>
+        <source>Rotor 2 antenna offsets are in degrees; zero means the antenna follows the rotor heading.</source>
+        <translation>Els desplaçaments de l&apos;antena del rotor 2 són en graus; zero significa que l&apos;antena segueix el rumb del rotor.</translation>
+    </message>
+    <message>
+        <source>Rotor 1</source>
+        <translation>Rotor 1</translation>
+    </message>
+    <message>
+        <source>Rotor 2</source>
+        <translation>Rotor 2</translation>
     </message>
     <message>
         <source>Second radio</source>
@@ -9284,7 +16582,7 @@ Camps extra conservats: %8</translation>
     </message>
     <message>
         <source>Profile name</source>
-        <translation type="unfinished">Nom del perfil</translation>
+        <translation>Nom del perfil</translation>
     </message>
     <message>
         <source>New</source>
@@ -9296,7 +16594,7 @@ Camps extra conservats: %8</translation>
     </message>
     <message>
         <source>Delete</source>
-        <translation type="unfinished"></translation>
+        <translation>Suprimeix</translation>
     </message>
     <message>
         <source>Each profile stores the CAT link, radio model, serial parameters, PTT/keyer ports and decoder audio device. Changes are saved automatically. The selected profile is restored when DecoDXLog starts again.</source>
@@ -9357,6 +16655,97 @@ Camps extra conservats: %8</translation>
     <message>
         <source>Updating DXCC in the background…</source>
         <translation>Actualitzant el DXCC en segon pla…</translation>
+    </message>
+</context>
+<context>
+    <name>SotaCatalogue</name>
+    <message>
+        <source>Cannot commit the catalogue file.</source>
+        <translation>No es pot confirmar el fitxer de catàleg.</translation>
+    </message>
+    <message>
+        <source>Cannot commit the catalogue.</source>
+        <translation>No es pot comprometre el catàleg.</translation>
+    </message>
+    <message>
+        <source>Cannot copy the CSV snapshot.</source>
+        <translation>No es pot copiar la instantània CSV.</translation>
+    </message>
+    <message>
+        <source>Cannot create a CSV snapshot.</source>
+        <translation>No es pot crear una instantània CSV.</translation>
+    </message>
+    <message>
+        <source>Cannot create a temporary catalogue.</source>
+        <translation>No es pot crear un catàleg temporal.</translation>
+    </message>
+    <message>
+        <source>Cannot create the catalogue directory.</source>
+        <translation>No es pot crear el directori del catàleg.</translation>
+    </message>
+    <message>
+        <source>Cannot create the temporary catalogue.</source>
+        <translation>No es pot crear el catàleg temporal.</translation>
+    </message>
+    <message>
+        <source>Cannot initialise the catalogue.</source>
+        <translation>No es pot inicialitzar el catàleg.</translation>
+    </message>
+    <message>
+        <source>Cannot save the catalogue.</source>
+        <translation>No es pot desar el catàleg.</translation>
+    </message>
+    <message>
+        <source>Cannot store catalogue metadata.</source>
+        <translation>No es poden emmagatzemar les metadades del catàleg.</translation>
+    </message>
+    <message>
+        <source>Catalogue import cancelled or cannot read the CSV.</source>
+        <translation>La importació del catàleg s&apos;ha cancel·lat o no es pot llegir el CSV.</translation>
+    </message>
+    <message>
+        <source>Catalogue import cancelled or cannot read the catalogue.</source>
+        <translation>La importació del catàleg s&apos;ha cancel·lat o no es pot llegir el catàleg.</translation>
+    </message>
+    <message>
+        <source>Catalogue import cancelled.</source>
+        <translation>S&apos;ha cancel·lat la importació del catàleg.</translation>
+    </message>
+    <message>
+        <source>The CSV contains a malformed record.</source>
+        <translation>El CSV conté un registre mal format.</translation>
+    </message>
+    <message>
+        <source>The CSV contains an invalid reference or validity period.</source>
+        <translation>El CSV conté una referència o període de validesa no vàlid.</translation>
+    </message>
+    <message>
+        <source>The CSV contains duplicate references or cannot be stored.</source>
+        <translation>El CSV conté referències duplicades o no es pot emmagatzemar.</translation>
+    </message>
+    <message>
+        <source>The CSV is empty or cannot be read.</source>
+        <translation>El CSV està buit o no es pot llegir.</translation>
+    </message>
+    <message>
+        <source>The CSV is unavailable or exceeds the size limit.</source>
+        <translation>El CSV no està disponible o supera el límit de mida.</translation>
+    </message>
+    <message>
+        <source>The SOTA CSV header or version is invalid.</source>
+        <translation>La capçalera o la versió del CSV SOTA no és vàlida.</translation>
+    </message>
+    <message>
+        <source>The SOTA CSV is missing required columns.</source>
+        <translation>El CSV SOTA no té columnes obligatòries.</translation>
+    </message>
+    <message>
+        <source>The destination changed and is not a SOTA catalogue.</source>
+        <translation>La destinació ha canviat i no és un catàleg SOTA.</translation>
+    </message>
+    <message>
+        <source>The destination exists and is not a SOTA catalogue.</source>
+        <translation>La destinació existeix i no és un catàleg SOTA.</translation>
     </message>
 </context>
 <context>
@@ -9733,8 +17122,88 @@ Camps extra conservats: %8</translation>
 <context>
     <name>StatsWindow</name>
     <message>
+        <source>Loaded report: %1</source>
+        <translation>Informe carregat: %1</translation>
+    </message>
+    <message>
+        <source>Enter a four-digit year or leave it empty.</source>
+        <translation>Introduïu un any de quatre dígits o deixeu-lo buit.</translation>
+    </message>
+    <message>
+        <source>Load a saved report before updating it.</source>
+        <translation>Carregueu un informe desat abans d&apos;actualitzar-lo.</translation>
+    </message>
+    <message>
+        <source>Saved report: %1</source>
+        <translation>Informe desat: %1</translation>
+    </message>
+    <message>
+        <source>UTC day</source>
+        <translation>dia UTC</translation>
+    </message>
+    <message>
+        <source>UTC hour</source>
+        <translation>Hora UTC</translation>
+    </message>
+    <message>
+        <source>No grouping</source>
+        <translation>Sense agrupació</translation>
+    </message>
+    <message>
         <source>DecoDXLog — Statistics</source>
         <translation>DecoDXLog — Estadístiques</translation>
+    </message>
+    <message>
+        <source>PDF exported.</source>
+        <translation>PDF exportat.</translation>
+    </message>
+    <message>
+        <source>Export activity report</source>
+        <translation>Exportar informe d&apos;activitat</translation>
+    </message>
+    <message>
+        <source>CSV files (*.csv)</source>
+        <translation>Fitxers CSV (*.csv)</translation>
+    </message>
+    <message>
+        <source>CSV exported.</source>
+        <translation>CSV exportat.</translation>
+    </message>
+    <message>
+        <source>Export report context</source>
+        <translation>Exporta el context de l&apos;informe</translation>
+    </message>
+    <message>
+        <source>JSON files (*.json)</source>
+        <translation>Fitxers JSON (*.json)</translation>
+    </message>
+    <message>
+        <source>Report context exported.</source>
+        <translation>S&apos;ha exportat el context de l&apos;informe.</translation>
+    </message>
+    <message>
+        <source>Export report PDF</source>
+        <translation>Exporta l&apos;informe PDF</translation>
+    </message>
+    <message>
+        <source>PDF files (*.pdf)</source>
+        <translation>Fitxers PDF (*.pdf)</translation>
+    </message>
+    <message>
+        <source>Remove saved report &apos;%1&apos; from this log?</source>
+        <translation>Vols suprimir l&apos;informe desat &quot;%1&quot; d&apos;aquest registre?</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancel·la</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Treu</translation>
+    </message>
+    <message>
+        <source>Saved report removed.</source>
+        <translation>S&apos;ha eliminat l&apos;informe desat.</translation>
     </message>
     <message>
         <source>no QSO</source>
@@ -9767,6 +17236,10 @@ Camps extra conservats: %8</translation>
     <message>
         <source>Awards and rankings</source>
         <translation>Diplomes i classificacions</translation>
+    </message>
+    <message>
+        <source>Activity report</source>
+        <translation>Memòria d&apos;activitats</translation>
     </message>
     <message>
         <source>Refresh</source>
@@ -9839,6 +17312,242 @@ Camps extra conservats: %8</translation>
     <message>
         <source>no continent on these QSOs (fill in the DXCC)</source>
         <translation>aquests QSO no tenen continent (omple el DXCC)</translation>
+    </message>
+    <message>
+        <source>Group recorded values by one to three dimensions and choose an aggregation. Custom fields use their stored ADIF text; missing values remain blank. Results do not establish award credit and are a read snapshot.</source>
+        <translation>Agrupeu els valors registrats d&apos;una a tres dimensions i trieu una agregació. Els camps personalitzats utilitzen el text ADIF emmagatzemat; els valors que falten romanen en blanc. Els resultats no estableixen crèdit de premi i són una instantània de lectura.</translation>
+    </message>
+    <message>
+        <source>Annual activity by station callsign and operator recorded in each QSO. Enter the club station callsign to restrict the report; blank station or operator values are not inferred. The log does not establish club membership. Results are a read snapshot.</source>
+        <translation>Activitat anual per indicatiu d&apos;estació i operador registrada a cada QSO. Introduïu l&apos;indicatiu de l&apos;estació del club per restringir l&apos;informe; no es dedueixen els valors d&apos;estació o d&apos;operador en blanc. El registre no estableix la pertinença al club. Els resultats són una instantània de lectura.</translation>
+    </message>
+    <message>
+        <source>Confirmed records by service and elapsed UTC calendar days from QSO to recorded receipt date. Missing, invalid or earlier dates are excluded from the average. A QSO can appear under multiple services; this is not official award credit. Results are a read snapshot and may not include later changes.</source>
+        <translation>Registres confirmats per servei i dies naturals UTC transcorreguts des del QSO fins a la data de recepció registrada. Les dates que falten, no vàlides o anteriors s&apos;exclouen de la mitjana. Un QSO pot aparèixer sota diversos serveis; aquest no és un crèdit de premi oficial. Els resultats són una instantània de lectura i és possible que no incloguin canvis posteriors.</translation>
+    </message>
+    <message>
+        <source>Activity by reported antenna, band and own grid. Blank values were not recorded in the QSO; current station profiles are not used to fill gaps. Results are a read snapshot and may not include later changes.</source>
+        <translation>Activitat per antena informada, banda i graella pròpia. Els valors en blanc no es van registrar al QSO; Els perfils actuals de les estacions no s&apos;utilitzen per omplir els buits. Els resultats són una instantània de lectura i és possible que no incloguin canvis posteriors.</translation>
+    </message>
+    <message>
+        <source>Station activity</source>
+        <translation>Activitat de l&apos;estació</translation>
+    </message>
+    <message>
+        <source>Confirmation times</source>
+        <translation>Horaris de confirmació</translation>
+    </message>
+    <message>
+        <source>Annual club activity</source>
+        <translation>Activitat anual del club</translation>
+    </message>
+    <message>
+        <source>Custom report</source>
+        <translation>Informe personalitzat</translation>
+    </message>
+    <message>
+        <source>Report type</source>
+        <translation>Tipus d&apos;informe</translation>
+    </message>
+    <message>
+        <source>UTC year (all)</source>
+        <translation>Any UTC (tots)</translation>
+    </message>
+    <message>
+        <source>Report UTC year</source>
+        <translation>Informe de l&apos;any UTC</translation>
+    </message>
+    <message>
+        <source>Band (all)</source>
+        <translation>Banda (totes)</translation>
+    </message>
+    <message>
+        <source>Report band</source>
+        <translation>Banda d&apos;informes</translation>
+    </message>
+    <message>
+        <source>Run report</source>
+        <translation>Executa l&apos;informe</translation>
+    </message>
+    <message>
+        <source>Export context separately to preserve filters even for an empty CSV. Its SHA-256 identifies the CSV from this report snapshot.</source>
+        <translation>Exporta el context per separat per conservar els filtres fins i tot per a un CSV buit. El seu SHA-256 identifica el CSV a partir d&apos;aquesta instantània d&apos;informe.</translation>
+    </message>
+    <message>
+        <source>Save filters</source>
+        <translation>Desa els filtres</translation>
+    </message>
+    <message>
+        <source>Filters saved in this log.</source>
+        <translation>Filtres desats en aquest registre.</translation>
+    </message>
+    <message>
+        <source>Load filters</source>
+        <translation>Carregar filtres</translation>
+    </message>
+    <message>
+        <source>Filters loaded from this log.</source>
+        <translation>S&apos;han carregat els filtres d&apos;aquest registre.</translation>
+    </message>
+    <message>
+        <source>Export CSV…</source>
+        <translation>Exporta CSV...</translation>
+    </message>
+    <message>
+        <source>Export PDF…</source>
+        <translation>Exporta PDF...</translation>
+    </message>
+    <message>
+        <source>Export context…</source>
+        <translation>Exporta el context...</translation>
+    </message>
+    <message>
+        <source>Saved reports</source>
+        <translation>Informes guardats</translation>
+    </message>
+    <message>
+        <source>Reload list</source>
+        <translation>Torna a carregar la llista</translation>
+    </message>
+    <message>
+        <source>Load report</source>
+        <translation>Carrega l&apos;informe</translation>
+    </message>
+    <message>
+        <source>Remove…</source>
+        <translation>Elimina...</translation>
+    </message>
+    <message>
+        <source>Saved report name</source>
+        <translation>Nom de l&apos;informe desat</translation>
+    </message>
+    <message>
+        <source>Save as new</source>
+        <translation>Desa com a nou</translation>
+    </message>
+    <message>
+        <source>Update loaded report</source>
+        <translation>Actualitza l&apos;informe carregat</translation>
+    </message>
+    <message>
+        <source>Recorded club station callsign (all if blank)</source>
+        <translation>Indicatiu de trucada de l&apos;estació del club gravat (tot si està en blanc)</translation>
+    </message>
+    <message>
+        <source>Recorded club station callsign</source>
+        <translation>Indicatiu de l&apos;estació del club gravat</translation>
+    </message>
+    <message>
+        <source>Recorded mode or submode (all if blank)</source>
+        <translation>Mode d&apos;enregistrament o submode (tot si està en blanc)</translation>
+    </message>
+    <message>
+        <source>Report recorded mode or submode</source>
+        <translation>Informa del mode o submode d&apos;enregistrament</translation>
+    </message>
+    <message>
+        <source>Mode filter matches the recorded submode when present, otherwise the recorded mode; it does not expand mode families.</source>
+        <translation>El filtre de mode coincideix amb el submode gravat quan està present, en cas contrari el mode gravat; no amplia les famílies de modes.</translation>
+    </message>
+    <message>
+        <source>First grouping dimension</source>
+        <translation>Primera dimensió d&apos;agrupació</translation>
+    </message>
+    <message>
+        <source>Second grouping dimension</source>
+        <translation>Segona dimensió d&apos;agrupació</translation>
+    </message>
+    <message>
+        <source>Third grouping dimension</source>
+        <translation>Tercera dimensió d&apos;agrupació</translation>
+    </message>
+    <message>
+        <source>Count QSO</source>
+        <translation>Compta QSO</translation>
+    </message>
+    <message>
+        <source>Distinct calls</source>
+        <translation>Trucades diferents</translation>
+    </message>
+    <message>
+        <source>Distinct UTC days</source>
+        <translation>Dies UTC diferents</translation>
+    </message>
+    <message>
+        <source>Mean TX power (W)</source>
+        <translation>Potència TX mitjana (W)</translation>
+    </message>
+    <message>
+        <source>Distinct recorded DXCC</source>
+        <translation>DXCC gravat diferent</translation>
+    </message>
+    <message>
+        <source>Aggregation</source>
+        <translation>Agregació</translation>
+    </message>
+    <message>
+        <source>Preparing report…</source>
+        <translation>S&apos;està preparant l&apos;informe...</translation>
+    </message>
+    <message>
+        <source>Snapshot %1 · year %2 · band %3 · %4 groups%5</source>
+        <translation>Instantània %1 · any %2 · banda %3 · %4 grups%5</translation>
+    </message>
+    <message>
+        <source>all</source>
+        <translation>totes</translation>
+    </message>
+    <message>
+        <source> · truncated; refine filters before export</source>
+        <translation> · truncat; refinar els filtres abans de l&apos;exportació</translation>
+    </message>
+    <message>
+        <source>Recorded mode or submode: %1</source>
+        <translation>Mode d&apos;enregistrament o submode: %1</translation>
+    </message>
+    <message>
+        <source>Recorded station filter: %1</source>
+        <translation>Filtre d&apos;estació gravada: %1</translation>
+    </message>
+    <message>
+        <source>Mean TX power (W) · samples · excluded</source>
+        <translation>Potència TX mitjana (W) · mostres · excloses</translation>
+    </message>
+    <message>
+        <source>UTC year · recorded station · recorded operator · QSO</source>
+        <translation>Any UTC · estació gravada · operador gravat · QSO</translation>
+    </message>
+    <message>
+        <source>Service · confirmed · dated · missing · invalid · earlier · average days</source>
+        <translation>Servei · confirmat · datat · desaparegut · no vàlid · anterior · dies mitjans</translation>
+    </message>
+    <message>
+        <source>Antenna · band · own grid · QSO</source>
+        <translation>Antena · banda · graella pròpia · QSO</translation>
+    </message>
+    <message>
+        <source>Counts distinct UTC calendar dates with at least one recorded QSO; unparseable dates are excluded. This does not measure operating duration or award eligibility.</source>
+        <translation>Compta diferents dates del calendari UTC amb almenys un QSO registrat; s&apos;exclouen les dates no analitzables. Això no mesura la durada de l&apos;operació ni l&apos;elegibilitat dels premis.</translation>
+    </message>
+    <message>
+        <source>Uses recorded TX power, not measured output. Missing, invalid and negative values are excluded; zero is included.</source>
+        <translation>Utilitza potència TX registrada, no sortida mesurada. S&apos;exclouen els valors que falten, no vàlids i negatius; zero està inclòs.</translation>
+    </message>
+    <message>
+        <source>Day and hour use recorded timestamps in UTC; invalid timestamps are grouped as not recorded.</source>
+        <translation>El dia i l&apos;hora utilitzen marques de temps enregistrades a UTC; les marques de temps no vàlides s&apos;agrupen com a no registrades.</translation>
+    </message>
+    <message>
+        <source>DXCC groups use the numeric entity recorded in each QSO. Missing or zero values are grouped as not recorded; entity and award eligibility are not verified.</source>
+        <translation>Els grups DXCC utilitzen l&apos;entitat numèrica registrada a cada QSO. Els valors que falten o zero s&apos;agrupen com a no registrats; no es verifica l&apos;elegibilitat de l&apos;entitat i el premi.</translation>
+    </message>
+    <message>
+        <source>Counts distinct positive DXCC numbers recorded in matching QSO; missing values are excluded. This does not validate entities, identify new ones, or establish award credit.</source>
+        <translation>Compta diferents números DXCC positius registrats en QSO coincident; s&apos;exclouen els valors que falten. Això no valida les entitats, n&apos;identifica de noves ni estableix un crèdit de premi.</translation>
+    </message>
+    <message>
+        <source>(not recorded)</source>
+        <translation>(no gravat)</translation>
     </message>
 </context>
 <context>
@@ -9916,11 +17625,11 @@ Camps extra conservats: %8</translation>
     </message>
     <message>
         <source>PREDICT satellite tracker…</source>
-        <translation type="unfinished"></translation>
+        <translation>PREDICT tracker per satèl·lit...</translation>
     </message>
     <message>
         <source>Radio net manager…</source>
-        <translation type="unfinished"></translation>
+        <translation>Gestor de xarxes de ràdio...</translation>
     </message>
     <message>
         <source>Decodium traffic monitor…</source>
@@ -9928,15 +17637,23 @@ Camps extra conservats: %8</translation>
     </message>
     <message>
         <source>Undo last import…</source>
-        <translation type="unfinished"></translation>
+        <translation>Desfés la darrera importació...</translation>
     </message>
     <message>
         <source>Import a log (ADIF, CSV, N1MM)…</source>
         <translation>Importa un log (ADIF, CSV, N1MM)…</translation>
     </message>
     <message>
+        <source>Main menu</source>
+        <translation>Menú principal</translation>
+    </message>
+    <message>
         <source>Export a period (from… to…)…</source>
         <translation>Exporta un període (des de… fins a…)…</translation>
+    </message>
+    <message>
+        <source>Rover</source>
+        <translation>Rover</translation>
     </message>
     <message>
         <source>Split off</source>
@@ -9961,6 +17678,14 @@ Camps extra conservats: %8</translation>
     <message>
         <source>Setup ▾</source>
         <translation>Configuració ▾</translation>
+    </message>
+    <message>
+        <source>VUCC</source>
+        <translation>VUCC</translation>
+    </message>
+    <message>
+        <source>Marathon</source>
+        <translation>Marató</translation>
     </message>
     <message>
         <source>Contest Mode · %1 · %2/%3 ▾</source>
@@ -10037,6 +17762,10 @@ Camps extra conservats: %8</translation>
     <message>
         <source>Panels</source>
         <translation>Plafons</translation>
+    </message>
+    <message>
+        <source>A complete callsign matches exactly. Use call: for partial calls, or all: to search calls, locators, names, QTH and comments.</source>
+        <translation>Un indicatiu complet coincideix exactament. Utilitzeu trucada: per a trucades parcials, o totes: per cercar trucades, localitzadors, noms, QTH i comentaris.</translation>
     </message>
     <message>
         <source>Search: %1</source>
@@ -10128,15 +17857,15 @@ Camps extra conservats: %8</translation>
     </message>
     <message>
         <source>Rover location history…</source>
-        <translation type="unfinished"></translation>
+        <translation>Historial d&apos;ubicacions del Rover...</translation>
     </message>
     <message>
         <source>Rover: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Rover: %1</translation>
     </message>
     <message>
         <source>Historical QSO entry…</source>
-        <translation type="unfinished"></translation>
+        <translation>Entrada QSO històrica...</translation>
     </message>
 </context>
 <context>
@@ -10445,6 +18174,25 @@ Camps extra conservats: %8</translation>
     </message>
 </context>
 <context>
+    <name>Vucc</name>
+    <message>
+        <source>QSO %1: invalid receive frequency needs review</source>
+        <translation>QSO %1: la freqüència de recepció no vàlida necessita una revisió</translation>
+    </message>
+    <message>
+        <source>QSO %1: unrecognized receive frequency needs review</source>
+        <translation>QSO %1: la freqüència de recepció no reconeguda necessita una revisió</translation>
+    </message>
+    <message>
+        <source>QSO %1: recorded crossband or inconsistent receive frequency needs review</source>
+        <translation>QSO %1: la banda creuada gravada o la freqüència de recepció inconsistent necessita una revisió</translation>
+    </message>
+    <message>
+        <source>QSO %1: ambiguous ADIF extra fields</source>
+        <translation>QSO %1: camps addicionals ADIF ambigus</translation>
+    </message>
+</context>
+<context>
     <name>WebClusterButton</name>
     <message>
         <source>Open the web cluster</source>
@@ -10747,6 +18495,33 @@ Camps extra conservats: %8</translation>
     </message>
 </context>
 <context>
+    <name>decolog::app</name>
+    <message>
+        <source>Cannot open a consistent preview of the log.</source>
+        <translation>No es pot obrir una vista prèvia coherent del registre.</translation>
+    </message>
+    <message>
+        <source>The session journal is unavailable or inconsistent.</source>
+        <translation>El diari de sessió no està disponible o no és coherent.</translation>
+    </message>
+    <message>
+        <source>Cannot read the session QSO.</source>
+        <translation>No es pot llegir el QSO de la sessió.</translation>
+    </message>
+    <message>
+        <source>Preview cancelled.</source>
+        <translation>S&apos;ha cancel·lat la vista prèvia.</translation>
+    </message>
+    <message>
+        <source>Cannot fingerprint the session QSO.</source>
+        <translation>No es pot fer empremta digital de la sessió QSO.</translation>
+    </message>
+    <message>
+        <source>Cannot complete the log preview.</source>
+        <translation>No es pot completar la previsualització del registre.</translation>
+    </message>
+</context>
+<context>
     <name>decolog::app::ActivationController</name>
     <message>
         <source>Choose what kind of session it is</source>
@@ -10761,8 +18536,16 @@ Camps extra conservats: %8</translation>
         <translation>Un concurs necessita el seu nom (CONTEST_ID)</translation>
     </message>
     <message>
+        <source>Cannot save activation session</source>
+        <translation>No es pot desar la sessió d&apos;activació</translation>
+    </message>
+    <message>
         <source>Session open: %1 · grid %2</source>
         <translation>Sessió oberta: %1 · locator %2</translation>
+    </message>
+    <message>
+        <source>Cannot change the contest. Check for a pending or granted serial and database errors.</source>
+        <translation>No es pot canviar el concurs. Comproveu si hi ha errors de sèrie i de base de dades pendents o concedits.</translation>
     </message>
     <message numerus="yes">
         <source>Session closed: %1 · %n QSO</source>
@@ -10787,12 +18570,312 @@ Camps extra conservats: %8</translation>
         </translation>
     </message>
     <message>
+        <source>Open a tracked ARRL-10 contest session first.</source>
+        <translation>Obriu primer una sessió de concurs ARRL-10 amb seguiment.</translation>
+    </message>
+    <message>
+        <source>Enter the reviewed contest start with an explicit UTC offset.</source>
+        <translation>Introduïu l&apos;inici del concurs revisat amb un desplaçament UTC explícit.</translation>
+    </message>
+    <message>
+        <source>The open log file cannot be verified; reopen it before reviewing.</source>
+        <translation>El fitxer de registre obert no es pot verificar; tornar-lo a obrir abans de revisar-lo.</translation>
+    </message>
+    <message>
+        <source>Cannot verify the log revision.</source>
+        <translation>No es pot verificar la revisió del registre.</translation>
+    </message>
+    <message>
+        <source>Cannot open a consistent session review.</source>
+        <translation>No es pot obrir una revisió de sessió coherent.</translation>
+    </message>
+    <message>
+        <source>Cannot read the session QSO.</source>
+        <translation>No es pot llegir el QSO de la sessió.</translation>
+    </message>
+    <message>
+        <source>Session exceeds the 1,000-QSO review limit.</source>
+        <translation>La sessió supera el límit de revisió de 1.000 QSO.</translation>
+    </message>
+    <message>
+        <source>Cannot read a session QSO: %1</source>
+        <translation>No es pot llegir un QSO de sessió: %1</translation>
+    </message>
+    <message>
+        <source>Cannot finish reading the session QSO.</source>
+        <translation>No es pot acabar de llegir el QSO de la sessió.</translation>
+    </message>
+    <message>
+        <source>Cannot finish the consistent session review.</source>
+        <translation>No es pot acabar la revisió coherent de la sessió.</translation>
+    </message>
+    <message>
+        <source>The log file changed; run the review again.</source>
+        <translation>El fitxer de registre ha canviat; torna a executar la revisió.</translation>
+    </message>
+    <message>
+        <source>The log changed; run the review again.</source>
+        <translation>El registre ha canviat; torna a executar la revisió.</translation>
+    </message>
+    <message>
+        <source>Select a valid contest mode category.</source>
+        <translation>Seleccioneu una categoria de mode de concurs vàlida.</translation>
+    </message>
+    <message>
+        <source>The session review changed; run it again before scoring.</source>
+        <translation>La revisió de la sessió va canviar; torna a executar-lo abans de marcar.</translation>
+    </message>
+    <message>
+        <source>Too many review entries.</source>
+        <translation>Massa entrades de ressenyes.</translation>
+    </message>
+    <message>
+        <source>A review entry is invalid or duplicated.</source>
+        <translation>Una entrada de revisió no és vàlida o està duplicada.</translation>
+    </message>
+    <message>
+        <source>Review the DXCC eligibility before using a DX entry.</source>
+        <translation>Reviseu l&apos;elegibilitat de DXCC abans d&apos;utilitzar una entrada DX.</translation>
+    </message>
+    <message>
+        <source>Cannot open a consistent score preview.</source>
+        <translation>No es pot obrir una vista prèvia de la puntuació coherent.</translation>
+    </message>
+    <message>
+        <source>Resolve the uncertain session assignment before reviewing this QSO.</source>
+        <translation>Resoldre la tasca de sessió incerta abans de revisar aquest QSO.</translation>
+    </message>
+    <message>
+        <source>Cannot finish the consistent score preview.</source>
+        <translation>No es pot acabar la previsualització de la puntuació coherent.</translation>
+    </message>
+    <message>
+        <source>Confirm that all operating intervals for this period are included.</source>
+        <translation>Confirmeu que s&apos;inclouen tots els intervals de funcionament d&apos;aquest període.</translation>
+    </message>
+    <message>
+        <source>The interval list is too long.</source>
+        <translation>La llista d&apos;intervals és massa llarga.</translation>
+    </message>
+    <message>
+        <source>The session review changed; run it again.</source>
+        <translation>La revisió de la sessió va canviar; torna a executar-lo.</translation>
+    </message>
+    <message>
+        <source>Use one UTC start/end interval per line.</source>
+        <translation>Utilitzeu un interval d&apos;inici/final UTC per línia.</translation>
+    </message>
+    <message>
+        <source>Each interval endpoint must have an explicit UTC offset.</source>
+        <translation>Cada punt final d&apos;interval ha de tenir un desplaçament UTC explícit.</translation>
+    </message>
+    <message>
+        <source>Use at most 100 operating intervals.</source>
+        <translation>Utilitzeu com a màxim 100 intervals de funcionament.</translation>
+    </message>
+    <message>
+        <source>Operating intervals overlap.</source>
+        <translation>Els intervals de funcionament es superposen.</translation>
+    </message>
+    <message>
+        <source>Check that each UTC interval is valid and inside the 48-hour contest period.</source>
+        <translation>Comproveu que cada interval UTC sigui vàlid i estigui dins del període de concurs de 48 hores.</translation>
+    </message>
+    <message>
+        <source>Invalid review page.</source>
+        <translation>Pàgina de ressenya no vàlida.</translation>
+    </message>
+    <message>
+        <source>This session has no tracked identity; its QSO cannot be attributed automatically.</source>
+        <translation>Aquesta sessió no té cap identitat de seguiment; el seu QSO no es pot atribuir automàticament.</translation>
+    </message>
+    <message>
+        <source>The log is not open.</source>
+        <translation>El registre no està obert.</translation>
+    </message>
+    <message>
+        <source>The log or session changed; recalculate the preview.</source>
+        <translation>El registre o sessió ha canviat; tornar a calcular la vista prèvia.</translation>
+    </message>
+    <message>
+        <source>The activation history cannot be checked.</source>
+        <translation>L&apos;historial d&apos;activació no es pot comprovar.</translation>
+    </message>
+    <message>
+        <source>The activation session changed; select it again.</source>
+        <translation>La sessió d&apos;activació va canviar; torna a seleccionar-lo.</translation>
+    </message>
+    <message>
+        <source>The log identity changed.</source>
+        <translation>La identitat del registre ha canviat.</translation>
+    </message>
+    <message>
+        <source>The log changed; the change may have completed in the previous log.</source>
+        <translation>El registre ha canviat; el canvi pot haver-se completat al registre anterior.</translation>
+    </message>
+    <message>
+        <source>The log changed; load goals again.</source>
+        <translation>El registre ha canviat; carregar gols de nou.</translation>
+    </message>
+    <message>
+        <source>Cannot open the selected report file.</source>
+        <translation>No es pot obrir el fitxer d&apos;informe seleccionat.</translation>
+    </message>
+    <message>
+        <source>Could not read the complete report file.</source>
+        <translation>No s&apos;ha pogut llegir el fitxer d&apos;informe complet.</translation>
+    </message>
+    <message>
+        <source>The log changed; compare again.</source>
+        <translation>El registre ha canviat; compara de nou.</translation>
+    </message>
+    <message>
+        <source>The reviewed log identity changed.</source>
+        <translation>La identitat de registre revisada ha canviat.</translation>
+    </message>
+    <message>
+        <source>The log changed; search again.</source>
+        <translation>El registre ha canviat; cerca de nou.</translation>
+    </message>
+    <message>
+        <source>The log changed; reload report history.</source>
+        <translation>El registre ha canviat; recarregueu l&apos;historial de l&apos;informe.</translation>
+    </message>
+    <message>
+        <source>The archived report is no longer available.</source>
+        <translation>L&apos;informe arxivat ja no està disponible.</translation>
+    </message>
+    <message>
+        <source>The archived report changed or is damaged.</source>
+        <translation>L&apos;informe arxivat ha canviat o està malmès.</translation>
+    </message>
+    <message>
+        <source>Choose a file other than the log database and its SQLite files.</source>
+        <translation>Trieu un fitxer que no sigui la base de dades de registre i els seus fitxers SQLite.</translation>
+    </message>
+    <message>
+        <source>Exported to %1.</source>
+        <translation>Exportat a %1.</translation>
+    </message>
+    <message>
+        <source>Saved in %1 (report %2).</source>
+        <translation>Desat a %1 (informe %2).</translation>
+    </message>
+    <message>
+        <source>Could not archive the report.</source>
+        <translation>No s&apos;ha pogut arxivar l&apos;informe.</translation>
+    </message>
+    <message>
+        <source>A tracked session and an open file-backed log are required.</source>
+        <translation>Es requereix una sessió de seguiment i un registre obert amb una còpia de seguretat de fitxers.</translation>
+    </message>
+    <message>
+        <source>Cannot open the log for preview.</source>
+        <translation>No es pot obrir el registre per a la previsualització.</translation>
+    </message>
+    <message>
+        <source>Preview cancelled.</source>
+        <translation>S&apos;ha cancel·lat la vista prèvia.</translation>
+    </message>
+    <message>
+        <source>Cannot open the log for export.</source>
+        <translation>No es pot obrir el registre per exportar.</translation>
+    </message>
+    <message>
+        <source>Cannot open a consistent export snapshot.</source>
+        <translation>No es pot obrir una instantània d&apos;exportació coherent.</translation>
+    </message>
+    <message>
+        <source>The selected group changed; calculate the preview again.</source>
+        <translation>El grup seleccionat ha canviat; torneu a calcular la vista prèvia.</translation>
+    </message>
+    <message>
+        <source>Cannot read QSO %1: %2</source>
+        <translation>No es pot llegir QSO %1: %2</translation>
+    </message>
+    <message>
+        <source>QSO %1 is missing the required POTA field %2.</source>
+        <translation>QSO %1 no té el camp POTA obligatori %2.</translation>
+    </message>
+    <message>
+        <source>QSO %1 has an unrecognized ADIF band for POTA.</source>
+        <translation>QSO %1 té una banda ADIF no reconeguda per a POTA.</translation>
+    </message>
+    <message>
+        <source>QSO %1 has invalid characters in POTA field %2.</source>
+        <translation>QSO %1 té caràcters no vàlids al camp POTA %2.</translation>
+    </message>
+    <message>
+        <source>QSO %1 has the same CALL and %2; POTA does not accept contacts with yourself.</source>
+        <translation>QSO %1 té la mateixa CALL i %2; POTA no accepta contactes amb tu mateix.</translation>
+    </message>
+    <message>
+        <source>QSO %1 has a future UTC date, which POTA does not accept.</source>
+        <translation>QSO %1 té una data UTC futura, que POTA no accepta.</translation>
+    </message>
+    <message>
+        <source>Cannot complete the export snapshot.</source>
+        <translation>No es pot completar l&apos;exportació de la instantània.</translation>
+    </message>
+    <message>
+        <source>Export cancelled.</source>
+        <translation>Exportació cancel·lada.</translation>
+    </message>
+    <message>
+        <source>Cannot write the export or export cancelled.</source>
+        <translation>No es pot escriure l&apos;exportació o l&apos;exportació s&apos;ha cancel·lat.</translation>
+    </message>
+    <message>
+        <source>The log is unavailable; reopen it and retry.</source>
+        <translation>El registre no està disponible; torna a obrir i torna-ho a provar.</translation>
+    </message>
+    <message>
+        <source>The log changed during export; retry with the current score.</source>
+        <translation>El registre ha canviat durant l&apos;exportació; torna-ho a provar amb la puntuació actual.</translation>
+    </message>
+    <message>
+        <source>The log is unavailable; reopen it and retry the export.</source>
+        <translation>El registre no està disponible; torneu-lo a obrir i torneu a intentar l&apos;exportació.</translation>
+    </message>
+    <message>
+        <source>Cannot open a consistent export snapshot; retry the export.</source>
+        <translation>No es pot obrir una instantània d&apos;exportació coherent; torna a provar l&apos;exportació.</translation>
+    </message>
+    <message>
+        <source>The contest differs from the active session; select the correct contest before exporting.</source>
+        <translation>El concurs és diferent de la sessió activa; seleccioneu el concurs correcte abans d&apos;exportar.</translation>
+    </message>
+    <message>
+        <source>The log or contest session changed; review the provisional export again.</source>
+        <translation>El registre o la sessió del concurs ha canviat; revisar de nou l&apos;exportació provisional.</translation>
+    </message>
+    <message>
+        <source>Cannot check session assignments; retry the export.</source>
+        <translation>No es poden comprovar les tasques de la sessió; torna a provar l&apos;exportació.</translation>
+    </message>
+    <message>
+        <source>QSO %1 (%2) has an uncertain session assignment; review it before exporting.</source>
+        <translation>QSO %1 (%2) té una assignació de sessió incerta; revisa-ho abans d&apos;exportar.</translation>
+    </message>
+    <message>
         <source>No QSO in this session yet</source>
         <translation>Encara no hi ha cap QSO en aquesta sessió</translation>
     </message>
     <message>
         <source>Cabrillo export is unavailable: this contest has no verified rule sheet</source>
         <translation>L&apos;exportació Cabrillo no està disponible: aquest contest no té unes bases verificades</translation>
+    </message>
+    <message>
+        <source>The Cabrillo band category differs from the active session; select the same band before using the automatic score.</source>
+        <translation>La categoria de banda Cabrillo es diferencia de la sessió activa; seleccioneu la mateixa banda abans d&apos;utilitzar la partitura automàtica.</translation>
+    </message>
+    <message>
+        <source>QSO %1 (%2) has a time outside or uncertain for the reviewed contest period; review it before exporting.</source>
+        <translation>QSO %1 (%2) té un temps fora o incert per al període del concurs revisat; revisa-ho abans d&apos;exportar.</translation>
+    </message>
+    <message>
+        <source>Cannot finish the export snapshot; retry the export.</source>
+        <translation>No es pot acabar l&apos;exportació de la instantània; torna a provar l&apos;exportació.</translation>
     </message>
     <message>
         <source>Nothing to write</source>
@@ -10809,6 +18892,10 @@ Camps extra conservats: %8</translation>
             <numerusform>Cabrillo escrit: %1 (%n QSO)</numerusform>
         </translation>
     </message>
+    <message>
+        <source>Cannot export ADIF: %1</source>
+        <translation>No es pot exportar ADIF: %1</translation>
+    </message>
     <message numerus="yes">
         <source>%n QSO of the session → %1</source>
         <translation>
@@ -10821,16 +18908,16 @@ Camps extra conservats: %8</translation>
         <translation>Intercanvi</translation>
     </message>
     <message>
-        <source>The additional %1 reference conflicts with the primary reference.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Additional programs must be a map of references.</source>
-        <translation type="unfinished"></translation>
+        <translation>Els programes addicionals han de ser un mapa de referències.</translation>
     </message>
     <message>
         <source>Open a session first</source>
-        <translation type="unfinished"></translation>
+        <translation>Obriu una sessió primer</translation>
+    </message>
+    <message>
+        <source>The additional %1 reference conflicts with the primary reference.</source>
+        <translation>La referència addicional %1 entra en conflicte amb la referència principal.</translation>
     </message>
 </context>
 <context>
@@ -10975,6 +19062,18 @@ Camps extra conservats: %8</translation>
         <translation>Cloud: %1</translation>
     </message>
     <message>
+        <source>Cloud: the log or account changed; sync again</source>
+        <translation>Núvol: el registre o el compte ha canviat; sincronitzar de nou</translation>
+    </message>
+    <message>
+        <source>Cloud: this server cannot safely sync campaigns yet</source>
+        <translation>Núvol: aquest servidor encara no pot sincronitzar campanyes de manera segura</translation>
+    </message>
+    <message>
+        <source>Cloud: history is unavailable or the log changed</source>
+        <translation>Núvol: l&apos;historial no està disponible o el registre ha canviat</translation>
+    </message>
+    <message>
         <source>Invite created: give the code to the operator. It is shown only now.</source>
         <translation>Invitació creada: dona el codi a l&apos;operador. Només es mostra ara.</translation>
     </message>
@@ -10985,6 +19084,66 @@ Camps extra conservats: %8</translation>
     <message>
         <source>Cloud: you joined the shared log of %1</source>
         <translation>Cloud: has entrat al log compartit de %1</translation>
+    </message>
+    <message>
+        <source>Cloud: the log or account changed during download; sync again</source>
+        <translation>Núvol: el registre o el compte ha canviat durant la descàrrega; sincronitzar de nou</translation>
+    </message>
+    <message>
+        <source>Cloud: campaign changed or could not be saved; sync and review again</source>
+        <translation>Núvol: la campanya ha canviat o no s&apos;ha pogut desar; sincronitzar i revisar de nou</translation>
+    </message>
+    <message>
+        <source>Cloud: campaign decision saved; sync again</source>
+        <translation>Núvol: decisió de campanya desada; sincronitzar de nou</translation>
+    </message>
+    <message>
+        <source>Cloud: the remote QSO changed; sync again before resolving the deletion</source>
+        <translation>Núvol: el QSO remot ha canviat; sincronitzar de nou abans de resoldre l&apos;eliminació</translation>
+    </message>
+    <message>
+        <source>Cloud: the QSO changed; sync again before resolving the deletion</source>
+        <translation>Núvol: el QSO ha canviat; sincronitzar de nou abans de resoldre l&apos;eliminació</translation>
+    </message>
+    <message>
+        <source>Cloud: deletion decision saved; sync again</source>
+        <translation>Núvol: la decisió d&apos;eliminació s&apos;ha desat; sincronitzar de nou</translation>
+    </message>
+    <message>
+        <source>Cloud: download could not be fully saved; sync again</source>
+        <translation>Núvol: la descàrrega no s&apos;ha pogut desar completament; sincronitzar de nou</translation>
+    </message>
+    <message>
+        <source>Cloud: a remote deletion conflicts with a local edit; review the QSO</source>
+        <translation>Núvol: una supressió remota entra en conflicte amb una edició local; revisa el QSO</translation>
+    </message>
+    <message>
+        <source>Cloud: review the downloaded settings before continuing sync</source>
+        <translation>Núvol: reviseu la configuració baixada abans de continuar la sincronització</translation>
+    </message>
+    <message>
+        <source>Cloud: campaign %1 needs review before sync can continue</source>
+        <translation>Núvol: la campanya %1 necessita una revisió abans que la sincronització pugui continuar</translation>
+    </message>
+    <message>
+        <source>Cloud: the log changed during upload; sync again</source>
+        <translation>Núvol: el registre ha canviat durant la càrrega; sincronitzar de nou</translation>
+    </message>
+    <message>
+        <source>Cloud: a newer remote QSO exists; the local edit is retained. Sync again to review it in history</source>
+        <translation>Núvol: existeix un QSO remot més recent; es conserva l&apos;edició local. Sincronitza de nou per revisar-lo a la història</translation>
+    </message>
+    <message>
+        <source>Cloud: upload response incomplete or could not be applied; sync again</source>
+        <translation>Núvol: la resposta de càrrega és incompleta o no s&apos;ha pogut aplicar; sincronitzar de nou</translation>
+    </message>
+    <message>
+        <source>Cloud: campaign queue requires review</source>
+        <translation>Núvol: la cua de campanya requereix una revisió</translation>
+    </message>
+    <message>
+        <source>Cloud: status could not be refreshed: %1</source>
+        <translation>Núvol: no s&apos;ha pogut actualitzar l&apos;estat: %1</translation>
     </message>
     <message>
         <source>Cloud: linked — sync will unlock it when needed</source>
@@ -11047,12 +19206,28 @@ Camps extra conservats: %8</translation>
         <translation>Cloud: encara sense vincular</translation>
     </message>
     <message>
+        <source>Cloud: open the log before syncing</source>
+        <translation>Núvol: obriu el registre abans de sincronitzar</translation>
+    </message>
+    <message>
         <source>Cloud: syncing…</source>
         <translation>Cloud: sincronitzant…</translation>
     </message>
     <message>
+        <source>Cloud: remote passwords may replace local passwords; review before retrying</source>
+        <translation>Núvol: les contrasenyes remotes poden substituir les contrasenyes locals; revisa abans de tornar-ho a provar</translation>
+    </message>
+    <message>
         <source>Cloud: sign in first</source>
         <translation>Cloud: entra primer</translation>
+    </message>
+    <message>
+        <source>Cloud: the log changed; reopen it and sync again</source>
+        <translation>Núvol: el registre ha canviat; Torneu-lo a obrir i tornar-lo a sincronitzar</translation>
+    </message>
+    <message>
+        <source>Cloud: the log changed during upload preparation; sync again</source>
+        <translation>Núvol: el registre ha canviat durant la preparació de la càrrega; sincronitzar de nou</translation>
     </message>
     <message numerus="yes">
         <source>Cloud: settings waiting for confirmation (%n change(s))</source>
@@ -11069,8 +19244,44 @@ Camps extra conservats: %8</translation>
         </translation>
     </message>
     <message>
+        <source>Cloud: the log or account changed; download settings again</source>
+        <translation>Núvol: el registre o el compte ha canviat; tornar a baixar la configuració</translation>
+    </message>
+    <message>
+        <source>Cloud: could not save the settings decision; try again</source>
+        <translation>Núvol: no s&apos;ha pogut desar la decisió de configuració; torna-ho a provar</translation>
+    </message>
+    <message>
         <source>Cloud: remote settings discarded on this device</source>
         <translation>Núvol: configuració remota descartada en aquest dispositiu</translation>
+    </message>
+    <message>
+        <source>Cloud: sign in and select a QSO to view its history</source>
+        <translation>Núvol: inicieu la sessió i seleccioneu un QSO per veure&apos;n l&apos;historial</translation>
+    </message>
+    <message>
+        <source>Cloud: checking the remote campaign…</source>
+        <translation>Núvol: comprovant la campanya remota...</translation>
+    </message>
+    <message>
+        <source>Cloud: checking the remote deletion…</source>
+        <translation>Núvol: comprovant l&apos;eliminació remota...</translation>
+    </message>
+    <message>
+        <source>Cloud: cannot reset the password import; try again</source>
+        <translation>Núvol: no es pot restablir la importació de la contrasenya; torna-ho a provar</translation>
+    </message>
+    <message>
+        <source>Cloud: password import ready to retry; sync again</source>
+        <translation>Núvol: importació de contrasenyes a punt per tornar-la a intentar; sincronitzar de nou</translation>
+    </message>
+    <message>
+        <source>Cloud: wait for the current sync before enabling password sync</source>
+        <translation>Núvol: espereu la sincronització actual abans d&apos;activar la sincronització de contrasenyes</translation>
+    </message>
+    <message>
+        <source>Cloud: cannot enable password sync; cursor could not be reset</source>
+        <translation>Núvol: no es pot activar la sincronització de contrasenyes; no s&apos;ha pogut restablir el cursor</translation>
     </message>
     <message>
         <source>Cloud: the vault did not open</source>
@@ -11079,6 +19290,10 @@ Camps extra conservats: %8</translation>
     <message>
         <source>Cloud: vault open on this device</source>
         <translation>Cloud: caixa oberta en aquest dispositiu</translation>
+    </message>
+    <message>
+        <source>Cloud: review the interrupted password import before retrying</source>
+        <translation>Núvol: reviseu la importació de la contrasenya interrompuda abans de tornar-ho a provar</translation>
     </message>
     <message>
         <source>Cloud: the service passwords are waiting for you to sign in on this device</source>
@@ -11117,6 +19332,22 @@ Camps extra conservats: %8</translation>
             <numerusform>Cloud: %n duplicats reconeguts</numerusform>
         </translation>
     </message>
+    <message>
+        <source>Cloud: password import checkpoint could not be cleared</source>
+        <translation>Cloud: No s&apos; ha pogut netejar el punt de control d&apos; importació de contrasenyes</translation>
+    </message>
+    <message>
+        <source>Cloud: password sync state could not be saved; sync again</source>
+        <translation>Cloud: no s&apos; ha pogut desar l&apos; estat de sincronització de la contrasenya; torna a sincronitzar</translation>
+    </message>
+    <message>
+        <source>Cloud: service passwords saved; sync again</source>
+        <translation>Cloud: Les contrasenyes del servei es desen; sincronitzar una altra vegada</translation>
+    </message>
+    <message>
+        <source>Cloud: service passwords were not fully saved; sync again</source>
+        <translation>Cloud: les contrasenyes de servei no s&apos; han desat completament; torna a sincronitzar</translation>
+    </message>
 </context>
 <context>
     <name>decolog::app::ClusterController</name>
@@ -11131,6 +19362,18 @@ Camps extra conservats: %8</translation>
     <message>
         <source>no keystore</source>
         <translation>cap magatzem de claus</translation>
+    </message>
+    <message>
+        <source>the saved node password belongs to a different source endpoint; review and save it again</source>
+        <translation>la contrasenya del node desada pertany a un punt final d&apos;origen diferent; revisa i torna a guardar-lo</translation>
+    </message>
+    <message>
+        <source>The saved node password belongs to a different source endpoint; review and save it again.</source>
+        <translation>La contrasenya del node desada pertany a un punt final d&apos;origen diferent; revisa i torna a guardar-lo.</translation>
+    </message>
+    <message>
+        <source>Cannot save the node password endpoint; the password was not changed.</source>
+        <translation>No es pot desar el punt final de la contrasenya del node; la contrasenya no s&apos;ha canviat.</translation>
     </message>
     <message>
         <source>Saving the node password in the system keystore…</source>
@@ -11185,6 +19428,10 @@ Camps extra conservats: %8</translation>
         <translation>refent la llista de treballats: %1 s</translation>
     </message>
     <message>
+        <source>Default radio / Decodium</source>
+        <translation>Ràdio/Decodium per defecte</translation>
+    </message>
+    <message>
         <source>Tune radio and Decodium: %1</source>
         <translation>Sintonitzo ràdio i Decodium: %1</translation>
     </message>
@@ -11199,6 +19446,30 @@ Camps extra conservats: %8</translation>
     <message>
         <source>Nowhere to send %1: the radio is not connected and Decodium is not there either.</source>
         <translation>%1 no es pot enviar enlloc: la ràdio no està connectada i Decodium tampoc.</translation>
+    </message>
+    <message>
+        <source>Radio %1 · checking TX state</source>
+        <translation>Ràdio %1 · comprovació de l&apos;estat de TX</translation>
+    </message>
+    <message>
+        <source>Radio %1 · command sent</source>
+        <translation>Ràdio %1 · ordre enviada</translation>
+    </message>
+    <message>
+        <source>Radio %1 · command not sent</source>
+        <translation>Ràdio %1 · ordre no enviada</translation>
+    </message>
+    <message>
+        <source>Radio unavailable</source>
+        <translation>Ràdio no disponible</translation>
+    </message>
+    <message>
+        <source>Rotor %1 · command sent</source>
+        <translation>Rotor %1 · ordre enviada</translation>
+    </message>
+    <message>
+        <source>Rotor %1 unavailable or bearing unknown</source>
+        <translation>El rotor %1 no està disponible o porta desconeguts</translation>
     </message>
     <message>
         <source>Alert</source>
@@ -11223,6 +19494,125 @@ Camps extra conservats: %8</translation>
     <message>
         <source>%1 LoTW users · updated today</source>
         <translation>%1 usuaris de LoTW · actualitzada avui</translation>
+    </message>
+</context>
+<context>
+    <name>decolog::app::ContestAudioController</name>
+    <message>
+        <source>Audio input disconnected; recording left partial for recovery.</source>
+        <translation>Entrada d&apos;àudio desconnectada; Enregistrament deixat parcial per a la recuperació.</translation>
+    </message>
+    <message>
+        <source>Audio output disconnected; playback stopped.</source>
+        <translation>Sortida d&apos;àudio desconnectada; la reproducció s&apos;ha aturat.</translation>
+    </message>
+    <message>
+        <source>System default</source>
+        <translation>Predeterminat del sistema</translation>
+    </message>
+    <message>
+        <source>Select a completed local WAV and a valid UTC QSO time; stop recording first.</source>
+        <translation>Seleccioneu un WAV local completat i una hora UTC QSO vàlida; primer atura la gravació.</translation>
+    </message>
+    <message>
+        <source>Playback is disabled during tests.</source>
+        <translation>La reproducció està desactivada durant les proves.</translation>
+    </message>
+    <message>
+        <source>Selected playback output is unavailable or does not support this recording format.</source>
+        <translation>La sortida de reproducció seleccionada no està disponible o no és compatible amb aquest format d&apos;enregistrament.</translation>
+    </message>
+    <message>
+        <source>Cannot open or seek the recording.</source>
+        <translation>No es pot obrir ni cercar la gravació.</translation>
+    </message>
+    <message>
+        <source>Audio playback stopped unexpectedly.</source>
+        <translation>La reproducció d&apos;àudio es va aturar de manera inesperada.</translation>
+    </message>
+    <message>
+        <source>Playback finished.</source>
+        <translation>S&apos;ha acabat la reproducció.</translation>
+    </message>
+    <message>
+        <source>Playing from up to ten seconds before the QSO timestamp; timing is approximate.</source>
+        <translation>Jugant fins a deu segons abans de la marca de temps del QSO; el temps és aproximat.</translation>
+    </message>
+    <message>
+        <source>Cannot seek the recording.</source>
+        <translation>No es pot cercar la gravació.</translation>
+    </message>
+    <message>
+        <source>Playback position changed; timing is approximate.</source>
+        <translation>La posició de reproducció ha canviat; el temps és aproximat.</translation>
+    </message>
+    <message>
+        <source>Stop recording and playback, then select a local partial file.</source>
+        <translation>Atureu la gravació i la reproducció i, a continuació, seleccioneu un fitxer parcial local.</translation>
+    </message>
+    <message>
+        <source>Audio folder is in use by another recording or recovery.</source>
+        <translation>La carpeta d&apos;àudio està utilitzada per una altra gravació o recuperació.</translation>
+    </message>
+    <message>
+        <source>Recovery failed: %1</source>
+        <translation>La recuperació ha fallat: %1</translation>
+    </message>
+    <message>
+        <source>Recording recovered. Review its timing and audio before use.</source>
+        <translation>Enregistrament recuperat. Reviseu el seu temps i àudio abans d&apos;utilitzar-lo.</translation>
+    </message>
+    <message>
+        <source>Choose a local folder and a limit between 1 and 1024 MiB.</source>
+        <translation>Trieu una carpeta local i un límit entre 1 i 1024 MiB.</translation>
+    </message>
+    <message>
+        <source>Selected audio input is unavailable.</source>
+        <translation>L&apos;entrada d&apos;àudio seleccionada no està disponible.</translation>
+    </message>
+    <message>
+        <source>Selected input has an unsupported audio format.</source>
+        <translation>L&apos;entrada seleccionada té un format d&apos;àudio no compatible.</translation>
+    </message>
+    <message>
+        <source>Audio folder is in use or unavailable.</source>
+        <translation>La carpeta d&apos;àudio està en ús o no està disponible.</translation>
+    </message>
+    <message>
+        <source>Contest audio folder limit reached; choose a larger limit or another folder.</source>
+        <translation>S&apos;ha arribat al límit de carpetes d&apos;àudio del concurs; tria un límit més gran o una altra carpeta.</translation>
+    </message>
+    <message>
+        <source>Audio input stopped unexpectedly.</source>
+        <translation>L&apos;entrada d&apos;àudio es va aturar inesperadament.</translation>
+    </message>
+    <message>
+        <source>Cannot start audio input.</source>
+        <translation>No es pot iniciar l&apos;entrada d&apos;àudio.</translation>
+    </message>
+    <message>
+        <source>Unsupported audio format.</source>
+        <translation>Format d&apos;àudio no compatible.</translation>
+    </message>
+    <message>
+        <source>Recording session audio.</source>
+        <translation>Gravació d&apos;àudio de la sessió.</translation>
+    </message>
+    <message>
+        <source>Audio stream ended unexpectedly.</source>
+        <translation>La reproducció d&apos;àudio s&apos;ha acabat de manera inesperada.</translation>
+    </message>
+    <message>
+        <source>Recording stopped at the size limit.</source>
+        <translation>La gravació s&apos;ha aturat al límit de mida.</translation>
+    </message>
+    <message>
+        <source>Recording stopped.</source>
+        <translation>S&apos;ha aturat la gravació.</translation>
+    </message>
+    <message>
+        <source>Incomplete audio frame; recover the partial recording.</source>
+        <translation>Marc d&apos;àudio incomplet; recuperar l&apos;enregistrament parcial.</translation>
     </message>
 </context>
 <context>
@@ -11496,7 +19886,7 @@ Camps extra conservats: %8</translation>
     </message>
     <message>
         <source>QTH</source>
-        <translation type="unfinished">QTH</translation>
+        <translation>QTH</translation>
     </message>
     <message>
         <source>State / province</source>
@@ -11540,11 +19930,451 @@ Camps extra conservats: %8</translation>
     </message>
     <message>
         <source>Enter a valid receive frequency in MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>Introduïu una freqüència de recepció vàlida en MHz</translation>
     </message>
     <message>
         <source>Enter a valid UTC date</source>
         <translation>Escriu una data UTC vàlida</translation>
+    </message>
+    <message>
+        <source>%1: ADIF rejected because repeated fields have different values; checking for a structured QSO.</source>
+        <translation>%1: ADIF rebutjat perquè els camps repetits tenen valors diferents; comprovació d&apos;un QSO estructurat.</translation>
+    </message>
+    <message>
+        <source>%1: malformed ADIF rejected; checking for a structured QSO.</source>
+        <translation>%1: ADIF amb format incorrecte rebutjat; comprovació d&apos;un QSO estructurat.</translation>
+    </message>
+    <message>
+        <source>no credentials configured</source>
+        <translation>no s&apos;ha configurat cap credencial</translation>
+    </message>
+    <message>
+        <source>Cannot open the log for award calculation; check the file and reopen it.</source>
+        <translation>No es pot obrir el registre per al càlcul de l&apos;adjudicació; comproveu el fitxer i torneu-lo a obrir.</translation>
+    </message>
+    <message>
+        <source>Radio unavailable or duplicate connection</source>
+        <translation>Ràdio no disponible o connexió duplicada</translation>
+    </message>
+    <message>
+        <source>The digital client is transmitting</source>
+        <translation>El client digital està transmetent</translation>
+    </message>
+    <message>
+        <source>CAT cannot confirm that the radio is receiving</source>
+        <translation>El CAT no pot confirmar que la ràdio estigui rebent</translation>
+    </message>
+    <message>
+        <source>Radio selection or connection changed</source>
+        <translation>La selecció de la ràdio o la connexió ha canviat</translation>
+    </message>
+    <message>
+        <source>Transmission in progress</source>
+        <translation>Transmissió en curs</translation>
+    </message>
+    <message>
+        <source>updating QSL upload status in the log table</source>
+        <translation>actualitzant l&apos;estat de càrrega de QSL a la taula de registre</translation>
+    </message>
+    <message>
+        <source>Invalid link</source>
+        <translation>Enllaç no vàlid</translation>
+    </message>
+    <message>
+        <source>Could not save link settings; the proposal is kept for review.</source>
+        <translation>No s&apos;ha pogut desar la configuració de l&apos;enllaç; la proposta es conserva per a la seva revisió.</translation>
+    </message>
+    <message>
+        <source>No imported link settings to apply.</source>
+        <translation>No s&apos;ha d&apos;aplicar cap configuració d&apos;enllaç importat.</translation>
+    </message>
+    <message>
+        <source>Invalid imported link port.</source>
+        <translation>El port d&apos;enllaç importat no és vàlid.</translation>
+    </message>
+    <message>
+        <source>Could not save network settings; the proposal is kept for review.</source>
+        <translation>No s&apos;ha pogut desar la configuració de la xarxa; la proposta es conserva per a la seva revisió.</translation>
+    </message>
+    <message>
+        <source>Invalid network port.</source>
+        <translation>Port de xarxa no vàlid.</translation>
+    </message>
+    <message>
+        <source>%1 (CSV %2)</source>
+        <translation>%1 (CSV %2)</translation>
+    </message>
+    <message>
+        <source>Not loaded: %1</source>
+        <translation>No carregat: %1</translation>
+    </message>
+    <message>
+        <source>Not installed</source>
+        <translation>No instal·lat</translation>
+    </message>
+    <message>
+        <source>CTY.DAT %1 (DXCC mapping: CTY.CSV)</source>
+        <translation>CTY.DAT %1 (mapeig DXCC: CTY.CSV)</translation>
+    </message>
+    <message>
+        <source>Updating CTY.DAT in the background…</source>
+        <translation>S&apos;està actualitzant CTY.DAT en segon pla...</translation>
+    </message>
+    <message>
+        <source>Update failed; using the saved country data</source>
+        <translation>L&apos;actualització ha fallat; utilitzant les dades del país desades</translation>
+    </message>
+    <message>
+        <source>Could not save CTY.DAT; using saved country data</source>
+        <translation>No s&apos;ha pogut desar CTY.DAT; utilitzant les dades del país desades</translation>
+    </message>
+    <message>
+        <source>Cannot load campaigns: %1</source>
+        <translation>No es poden carregar les campanyes: %1</translation>
+    </message>
+    <message>
+        <source>%1 campaign(s) could not be read and are not shown or watched.</source>
+        <translation>Les campanyes %1 no s&apos;han pogut llegir i no es mostren ni es miren.</translation>
+    </message>
+    <message>
+        <source>Cannot load campaign watchlist: %1</source>
+        <translation>No es pot carregar la llista de seguiment de la campanya: %1</translation>
+    </message>
+    <message>
+        <source>Watched %1: %2 · %3 · %4 (%5 kHz)</source>
+        <translation>Mirat %1: %2 · %3 · %4 (%5 kHz)</translation>
+    </message>
+    <message>
+        <source>The log changed; reopen the campaign review.</source>
+        <translation>El registre ha canviat; tornar a obrir la revisió de la campanya.</translation>
+    </message>
+    <message>
+        <source>The station profile changed; review the campaign again.</source>
+        <translation>El perfil de l&apos;estació va canviar; tornar a revisar la campanya.</translation>
+    </message>
+    <message>
+        <source>Log changed</source>
+        <translation>El registre ha canviat</translation>
+    </message>
+    <message>
+        <source>Cannot check campaign log changes</source>
+        <translation>No es poden comprovar els canvis del registre de la campanya</translation>
+    </message>
+    <message>
+        <source>The saved QSL goals changed. Reload them before saving.</source>
+        <translation>Els objectius QSL guardats han canviat. Torneu-los a carregar abans de desar-los.</translation>
+    </message>
+    <message>
+        <source>Cannot save QSL goals</source>
+        <translation>No es poden desar els objectius QSL</translation>
+    </message>
+    <message>
+        <source>Choose at least one award and open a log</source>
+        <translation>Trieu almenys un premi i obre un registre</translation>
+    </message>
+    <message>
+        <source>Log file changed; reopen it before planning</source>
+        <translation>S&apos;ha canviat el fitxer de registre; tornar a obrir abans de planificar</translation>
+    </message>
+    <message>
+        <source>Cannot verify the log snapshot</source>
+        <translation>No es pot verificar la instantània del registre</translation>
+    </message>
+    <message>
+        <source>Plan is no longer current</source>
+        <translation>El pla ja no és actual</translation>
+    </message>
+    <message>
+        <source>QSO is not in the plan</source>
+        <translation>QSO no està al pla</translation>
+    </message>
+    <message>
+        <source>Benefit is not in the plan</source>
+        <translation>El benefici no està al pla</translation>
+    </message>
+    <message>
+        <source>The reviewed log or plan changed; reopen the cost editor.</source>
+        <translation>El registre o pla revisat ha canviat; tornar a obrir l&apos;editor de costos.</translation>
+    </message>
+    <message>
+        <source>Reading the Club Log credential from the system keystore…</source>
+        <translation>S&apos;està llegint la credencial del Club Log des del magatzem de claus del sistema...</translation>
+    </message>
+    <message>
+        <source>Club Log: cty.xml download timed out; try again.</source>
+        <translation>Registre del club: la descàrrega de cty.xml s&apos;ha esgotat; torna-ho a provar.</translation>
+    </message>
+    <message>
+        <source>Club Log: the system keystore did not respond. Check for a permission request and try again.</source>
+        <translation>Registre del club: el magatzem de claus del sistema no ha respost. Comproveu si hi ha una sol·licitud de permís i torneu-ho a provar.</translation>
+    </message>
+    <message>
+        <source>Choose a local JSON file</source>
+        <translation>Trieu un fitxer JSON local</translation>
+    </message>
+    <message>
+        <source>The log or station profile is unavailable</source>
+        <translation>El registre o el perfil de l&apos;estació no està disponible</translation>
+    </message>
+    <message>
+        <source>Choose a file other than the log database</source>
+        <translation>Trieu un fitxer diferent de la base de dades de registre</translation>
+    </message>
+    <message>
+        <source>The preview changed; refresh it before exporting</source>
+        <translation>La vista prèvia va canviar; Actualitzeu-lo abans d&apos;exportar-lo</translation>
+    </message>
+    <message>
+        <source>Invalid reviewed choices</source>
+        <translation>Opcions revisades no vàlides</translation>
+    </message>
+    <message>
+        <source>Review file exceeds 128 MiB</source>
+        <translation>El fitxer de revisió supera els 128 MiB</translation>
+    </message>
+    <message>
+        <source>Invalid review JSON</source>
+        <translation>La revisió JSON no és vàlida</translation>
+    </message>
+    <message>
+        <source>The preview changed; refresh it before importing</source>
+        <translation>La vista prèvia va canviar; actualitzeu-lo abans d&apos;importar-lo</translation>
+    </message>
+    <message>
+        <source>Restored an older review; recheck current location, propagation and frequency evidence</source>
+        <translation>S&apos;ha restaurat una revisió antiga; Torneu a comprovar la ubicació actual, la propagació i les proves de freqüència</translation>
+    </message>
+    <message>
+        <source>A Marathon export is already running</source>
+        <translation>Ja s&apos;està executant una exportació de la Marató</translation>
+    </message>
+    <message>
+        <source>Choose a file-backed log, valid year and station profile</source>
+        <translation>Trieu un registre recolzat per fitxers, un any vàlid i un perfil d&apos;estació</translation>
+    </message>
+    <message>
+        <source>The log file changed or cannot be identified; reopen it before exporting.</source>
+        <translation>El fitxer de registre ha canviat o no es pot identificar; torna a obrir abans d&apos;exportar.</translation>
+    </message>
+    <message>
+        <source>Choose a local ADIF file</source>
+        <translation>Trieu un fitxer ADIF local</translation>
+    </message>
+    <message>
+        <source>Too many VUCC choices.</source>
+        <translation>Massa opcions de VUCC.</translation>
+    </message>
+    <message>
+        <source>A selected QSO changed; refresh the VUCC review.</source>
+        <translation>Un QSO seleccionat ha canviat; actualitzeu la revisió VUCC.</translation>
+    </message>
+    <message>
+        <source>Too many VUCC pages.</source>
+        <translation>Massa pàgines VUCC.</translation>
+    </message>
+    <message>
+        <source>Invalid VUCC alternative page.</source>
+        <translation>Pàgina alternativa de VUCC no vàlida.</translation>
+    </message>
+    <message>
+        <source>A selected QSO no longer qualifies for this preview.</source>
+        <translation>Un QSO seleccionat ja no compleix els requisits per a aquesta previsualització.</translation>
+    </message>
+    <message>
+        <source>Choose a local JSON file.</source>
+        <translation>Trieu un fitxer JSON local.</translation>
+    </message>
+    <message>
+        <source>The log changed; reopen it.</source>
+        <translation>El registre ha canviat; tornar-lo a obrir.</translation>
+    </message>
+    <message>
+        <source>Choose a file other than the log database.</source>
+        <translation>Trieu un fitxer diferent de la base de dades de registre.</translation>
+    </message>
+    <message>
+        <source>The VUCC preview changed; refresh it before saving.</source>
+        <translation>La vista prèvia de VUCC va canviar; actualitzeu-lo abans de desar-lo.</translation>
+    </message>
+    <message>
+        <source>The review is too large to save.</source>
+        <translation>La ressenya és massa gran per desar-la.</translation>
+    </message>
+    <message>
+        <source>Could not save the VUCC review.</source>
+        <translation>No s&apos;ha pogut desar la revisió de VUCC.</translation>
+    </message>
+    <message>
+        <source>Cannot open the VUCC review.</source>
+        <translation>No es pot obrir la revisió VUCC.</translation>
+    </message>
+    <message>
+        <source>The VUCC review is too large.</source>
+        <translation>La revisió VUCC és massa gran.</translation>
+    </message>
+    <message>
+        <source>Invalid VUCC review file.</source>
+        <translation>Fitxer de revisió VUCC no vàlid.</translation>
+    </message>
+    <message>
+        <source>This VUCC review is invalid or belongs to another log file.</source>
+        <translation>Aquesta revisió VUCC no és vàlida o pertany a un altre fitxer de registre.</translation>
+    </message>
+    <message>
+        <source>The log or VUCC preview changed; this review cannot be restored.</source>
+        <translation>El registre o la vista prèvia de VUCC ha canviat; aquesta revisió no es pot restaurar.</translation>
+    </message>
+    <message>
+        <source>Choose a local CSV file.</source>
+        <translation>Trieu un fitxer CSV local.</translation>
+    </message>
+    <message>
+        <source>The VUCC preview changed; refresh it before exporting.</source>
+        <translation>La vista prèvia de VUCC va canviar; actualitzeu-lo abans d&apos;exportar-lo.</translation>
+    </message>
+    <message>
+        <source>A candidate has no callsign; review it before exporting.</source>
+        <translation>Un candidat no té indicatiu; revisa-ho abans d&apos;exportar.</translation>
+    </message>
+    <message>
+        <source>Could not write the VUCC review file.</source>
+        <translation>No s&apos;ha pogut escriure el fitxer de revisió VUCC.</translation>
+    </message>
+    <message>
+        <source>The log changed; refresh the preview.</source>
+        <translation>El registre ha canviat; actualitzeu la vista prèvia.</translation>
+    </message>
+    <message>
+        <source>A band-scoped serial grant is required for this contest; QSO not saved.</source>
+        <translation>Es requereix una subvenció en sèrie per a banda per a aquest concurs; QSO no desat.</translation>
+    </message>
+    <message>
+        <source>Invalid supplied contest serial; QSO not saved.</source>
+        <translation>Serial del concurs subministrat no vàlid; QSO no desat.</translation>
+    </message>
+    <message>
+        <source>Sent serial and numeric exchange do not match; QSO not saved.</source>
+        <translation>L&apos;intercanvi de sèrie i numèric enviat no coincideixen; QSO no desat.</translation>
+    </message>
+    <message>
+        <source>Cannot check contest serials; QSO not saved.</source>
+        <translation>No es poden comprovar les sèries del concurs; QSO no desat.</translation>
+    </message>
+    <message>
+        <source>Contest serial %1 is already used in this session; QSO not saved.</source>
+        <translation>La sèrie del concurs %1 ja s&apos;utilitza en aquesta sessió; QSO no desat.</translation>
+    </message>
+    <message>
+        <source>Contest serial unavailable or exhausted; QSO not saved.</source>
+        <translation>La sèrie del concurs no està disponible o s&apos;ha esgotat; QSO no desat.</translation>
+    </message>
+    <message>
+        <source>Incoming QSO %1 has an identity conflicting with the activation profile; profile fields were not filled and the profile is unassigned.</source>
+        <translation>El QSO entrant %1 té una identitat en conflicte amb el perfil d&apos;activació; els camps del perfil no s&apos;han omplert i el perfil no està assignat.</translation>
+    </message>
+    <message>
+        <source>Extension credential configuration is invalid.</source>
+        <translation>La configuració de la credencial de l&apos;extensió no és vàlida.</translation>
+    </message>
+    <message>
+        <source>An extension with this ID already has a key.</source>
+        <translation>Una extensió amb aquest identificador ja té una clau.</translation>
+    </message>
+    <message>
+        <source>Invalid extension ID or permissions.</source>
+        <translation>ID d&apos;extensió o permisos no vàlids.</translation>
+    </message>
+    <message>
+        <source>Could not save extension credentials.</source>
+        <translation>No s&apos;han pogut desar les credencials de l&apos;extensió.</translation>
+    </message>
+    <message>
+        <source>Extension key was not found.</source>
+        <translation>No s&apos;ha trobat la clau d&apos;extensió.</translation>
+    </message>
+    <message>
+        <source>The log changed; reload the notification.</source>
+        <translation>El registre ha canviat; tornar a carregar la notificació.</translation>
+    </message>
+    <message>
+        <source>The request is in use, changed, or could not be reviewed; reload and try again.</source>
+        <translation>La sol·licitud està en ús, ha canviat o no s&apos;ha pogut revisar; torna a carregar i torna-ho a provar.</translation>
+    </message>
+    <message>
+        <source>The log changed; reload the request before review.</source>
+        <translation>El registre ha canviat; Torneu a carregar la sol·licitud abans de revisar-la.</translation>
+    </message>
+    <message>
+        <source>Invalid extension credentials; extension access is disabled</source>
+        <translation>Credencials d&apos;extensió no vàlides; l&apos;accés a l&apos;extensió està desactivat</translation>
+    </message>
+    <message>
+        <source>Enter valid custom field definitions as a JSON array.</source>
+        <translation>Introduïu definicions de camps personalitzats vàlides com a matriu JSON.</translation>
+    </message>
+    <message>
+        <source>Custom field settings changed; reopen and review before saving.</source>
+        <translation>La configuració del camp personalitzada ha canviat; tornar a obrir i revisar abans de desar.</translation>
+    </message>
+    <message>
+        <source>Invalid type for custom field %1.</source>
+        <translation>Tipus no vàlid per al camp personalitzat %1.</translation>
+    </message>
+    <message>
+        <source>Provide unique, non-empty allowed values for %1.</source>
+        <translation>Proporcioneu valors permesos únics i no buits per a %1.</translation>
+    </message>
+    <message>
+        <source>The unit for %1 is too long.</source>
+        <translation>La unitat per a %1 és massa llarga.</translation>
+    </message>
+    <message>
+        <source>The condition for %1 must refer to a different configured custom field and have a value.</source>
+        <translation>La condició per a %1 ha de fer referència a un camp personalitzat configurat diferent i tenir un valor.</translation>
+    </message>
+    <message>
+        <source>The formula for %1 is invalid, has an invalid dependency or forms a cycle.</source>
+        <translation>La fórmula per a %1 no és vàlida, té una dependència no vàlida o forma un cicle.</translation>
+    </message>
+    <message>
+        <source>Saved custom field settings are invalid; repair them before saving.</source>
+        <translation>La configuració dels camps personalitzats desats no és vàlida; reparar-los abans de desar-los.</translation>
+    </message>
+    <message>
+        <source>Open a serial-enabled contest session to use an experimental grant.</source>
+        <translation>Obriu una sessió de concurs habilitada per a sèries per utilitzar una subvenció experimental.</translation>
+    </message>
+    <message>
+        <source>No matching experimental serial grant is available; request one first.</source>
+        <translation>No hi ha disponible cap subvenció de sèrie experimental coincident; demanar-ne un primer.</translation>
+    </message>
+    <message>
+        <source>The selected serial grant changed; review it before logging.</source>
+        <translation>La subvenció en sèrie seleccionada ha canviat; revisa-ho abans de registrar-te.</translation>
+    </message>
+    <message>
+        <source>Enter a valid satellite transmit frequency in MHz.</source>
+        <translation>Introduïu una freqüència de transmissió per satèl·lit vàlida en MHz.</translation>
+    </message>
+    <message>
+        <source>Enter a valid satellite receive frequency in MHz.</source>
+        <translation>Introduïu una freqüència de recepció de satèl·lit vàlida en MHz.</translation>
+    </message>
+    <message>
+        <source>The satellite transmit frequency does not match the selected band.</source>
+        <translation>La freqüència de transmissió del satèl·lit no coincideix amb la banda seleccionada.</translation>
+    </message>
+    <message>
+        <source>Cannot read custom field settings; the QSO was not saved.</source>
+        <translation>No es pot llegir la configuració del camp personalitzat; el QSO no s&apos;ha desat.</translation>
+    </message>
+    <message>
+        <source>Custom field settings are being edited. Retry saving the QSO shortly.</source>
+        <translation>S&apos;està editant la configuració del camp personalitzat. Torna a provar de desar el QSO en breu.</translation>
+    </message>
+    <message>
+        <source>Custom field settings changed while this draft was open. Refresh the fields and review their values before saving.</source>
+        <translation>La configuració del camp personalitzat ha canviat mentre aquest esborrany estava obert. Actualitzeu els camps i reviseu-ne els valors abans de desar-los.</translation>
     </message>
     <message>
         <source>Invalid custom ADIF field: %1</source>
@@ -11559,6 +20389,30 @@ Camps extra conservats: %8</translation>
         <translation>Fes servir el camp estàndard %1 en lloc d&apos;un camp personalitzat.</translation>
     </message>
     <message>
+        <source>%1 conflicts with derived-field provenance; remove that custom value before logging.</source>
+        <translation>%1 entra en conflicte amb la procedència del camp derivat; elimineu aquest valor personalitzat abans d&apos;iniciar sessió.</translation>
+    </message>
+    <message>
+        <source>Cannot record derived-field provenance</source>
+        <translation>No es pot registrar la procedència del camp derivat</translation>
+    </message>
+    <message>
+        <source>Contest transmitter must be 0 or 1.</source>
+        <translation>L&apos;emissor del concurs ha de ser 0 o 1.</translation>
+    </message>
+    <message>
+        <source>The radio net draft&apos;s log or session changed; reopen the draft.</source>
+        <translation>El registre o sessió de l&apos;esborrany de la xarxa de ràdio ha canviat; tornar a obrir l&apos;esborrany.</translation>
+    </message>
+    <message>
+        <source>Cannot read rover session: %1</source>
+        <translation>No es pot llegir la sessió del mòbil: %1</translation>
+    </message>
+    <message>
+        <source>Enter a valid %1 zone (1–%2), or leave it empty.</source>
+        <translation>Introduïu una zona %1 vàlida (1–%2) o deixeu-la buida.</translation>
+    </message>
+    <message>
         <source>Logged %1 %2 %3 (manual)</source>
         <translation>Registrat %1 %2 %3 (a mà)</translation>
     </message>
@@ -11570,12 +20424,64 @@ Camps extra conservats: %8</translation>
         </translation>
     </message>
     <message>
+        <source>The log changed; reopen and review the QSO.</source>
+        <translation>El registre ha canviat; reobrir i revisar el QSO.</translation>
+    </message>
+    <message>
+        <source>Choose one value for each conflicting field.</source>
+        <translation>Trieu un valor per a cada camp conflictiu.</translation>
+    </message>
+    <message>
+        <source>Could not resolve the fields; reopen and review the QSO. %1</source>
+        <translation>No s&apos;han pogut resoldre els camps; reobrir i revisar el QSO. %1</translation>
+    </message>
+    <message>
+        <source>The QSO or log changed; review the serial association again.</source>
+        <translation>El QSO o el registre ha canviat; reviseu de nou l&apos;associació en sèrie.</translation>
+    </message>
+    <message>
+        <source>The QSO band, frequency or serial does not match the contest event.</source>
+        <translation>La banda, freqüència o sèrie QSO no coincideix amb l&apos;esdeveniment del concurs.</translation>
+    </message>
+    <message>
+        <source>This serial is already used by another QSO in the same band.</source>
+        <translation>Aquesta sèrie ja la fa servir un altre QSO de la mateixa banda.</translation>
+    </message>
+    <message>
+        <source>More than one request uses this serial in the log.</source>
+        <translation>Més d&apos;una sol·licitud utilitza aquesta sèrie al registre.</translation>
+    </message>
+    <message>
+        <source>This serial has also been retired.</source>
+        <translation>Aquesta sèrie també ha estat retirada.</translation>
+    </message>
+    <message>
+        <source>The consumed request or contest session is no longer available.</source>
+        <translation>La sol·licitud consumida o la sessió del concurs ja no està disponible.</translation>
+    </message>
+    <message>
+        <source>Could not restore the serial association: %1</source>
+        <translation>No s&apos;ha pogut restaurar l&apos;associació de sèrie: %1</translation>
+    </message>
+    <message>
+        <source>Cannot read ADIF repair history.</source>
+        <translation>No es pot llegir l&apos;historial de reparacions d&apos;ADIF.</translation>
+    </message>
+    <message>
         <source>Cannot read attachment: %1</source>
         <translation>No es pot llegir l&apos;adjunt: %1</translation>
     </message>
     <message>
+        <source>A selected QSO is unavailable; select the contacts again</source>
+        <translation>Un QSO seleccionat no està disponible; tornar a seleccionar els contactes</translation>
+    </message>
+    <message>
         <source>Choose at least one QSO and a non-empty file</source>
         <translation>Tria almenys un QSO i un fitxer no buit</translation>
+    </message>
+    <message>
+        <source>The existing attachment does not match this file; review the QSL archive</source>
+        <translation>El fitxer adjunt existent no coincideix amb aquest fitxer; revisar l&apos;arxiu QSL</translation>
     </message>
     <message>
         <source>Cannot store QSL attachment</source>
@@ -11584,6 +20490,10 @@ Camps extra conservats: %8</translation>
     <message>
         <source>Attached %1 to %n QSO(s)</source>
         <translation>%1 adjuntat a %n QSO</translation>
+    </message>
+    <message>
+        <source>The archived attachment is damaged; review the QSL archive before exporting</source>
+        <translation>El fitxer adjunt arxivat està danyat; reviseu l&apos;arxiu QSL abans d&apos;exportar</translation>
     </message>
     <message>
         <source>Attachment not found</source>
@@ -11692,6 +20602,18 @@ Camps extra conservats: %8</translation>
     <message>
         <source>A callsign has no spaces</source>
         <translation>Un indicatiu no porta espais</translation>
+    </message>
+    <message>
+        <source>The QSO changed; reload and review before saving.</source>
+        <translation>El QSO va canviar; torna a carregar i revisa abans de desar.</translation>
+    </message>
+    <message>
+        <source>The QSO or activation session changed; reload and review before saving.</source>
+        <translation>El QSO o sessió d&apos;activació ha canviat; torna a carregar i revisa abans de desar.</translation>
+    </message>
+    <message>
+        <source>The QSL status changed; reload and review before saving.</source>
+        <translation>L&apos;estat de QSL ha canviat; torna a carregar i revisa abans de desar.</translation>
     </message>
     <message>
         <source>Cannot save the QSO</source>
@@ -11984,52 +20906,88 @@ Camps extra conservats: %8</translation>
         <translation>Camps ADIF sense assignar conservats: %1</translation>
     </message>
     <message>
-        <source>An import finished on a log that is no longer open</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Import undo: %1 changed, %2 unavailable, %3 failed. Review these QSO before proceeding.</source>
-        <translation type="unfinished"></translation>
+        <translation>Desfer la importació: %1 ha canviat, %2 no disponible, %3 ha fallat. Reviseu aquests QSO abans de continuar.</translation>
     </message>
     <message>
         <source>Import undo finished on a log that is no longer open</source>
-        <translation type="unfinished"></translation>
+        <translation>S&apos;ha acabat la importació desfer en un registre que ja no està obert</translation>
     </message>
     <message>
         <source>Import undo cancelled; unprocessed QSO remain available for retry.</source>
-        <translation type="unfinished"></translation>
+        <translation>S&apos;ha cancel·lat la importació desfer; els QSO no processats romanen disponibles per tornar-los a provar.</translation>
     </message>
     <message>
         <source>No recorded import is available to undo.</source>
-        <translation type="unfinished"></translation>
+        <translation>No hi ha cap importació registrada disponible per desfer.</translation>
     </message>
     <message>
         <source>No verified import baseline</source>
-        <translation type="unfinished"></translation>
+        <translation>No s&apos;ha verificat cap línia de base d&apos;importació</translation>
     </message>
     <message>
         <source>QSO edited after import</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO editat després de la importació</translation>
     </message>
     <message>
         <source>QSO, QSL or attachment changed</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO, QSL o fitxer adjunt canviat</translation>
     </message>
     <message>
         <source>QSO unavailable or identity changed</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO no disponible o la identitat ha canviat</translation>
     </message>
     <message>
         <source>Could not move QSO to recycle history</source>
-        <translation type="unfinished"></translation>
+        <translation>No s&apos;ha pogut moure QSO per reciclar l&apos;historial</translation>
     </message>
     <message>
         <source>The log or import changed; preview the undo again</source>
-        <translation type="unfinished"></translation>
+        <translation>El registre o la importació ha canviat; previsualitza de nou el desfer</translation>
+    </message>
+    <message>
+        <source>Select QSO and a field first.</source>
+        <translation>Seleccioneu primer QSO i un camp.</translation>
+    </message>
+    <message>
+        <source>Cannot verify the open log; reopen it and search again</source>
+        <translation>No es pot verificar el registre obert; torna a obrir i cerca de nou</translation>
+    </message>
+    <message>
+        <source>The log changed during the search; search again</source>
+        <translation>El registre ha canviat durant la cerca; cerca de nou</translation>
+    </message>
+    <message>
+        <source>Some duplicate groups could not be merged; search and review again</source>
+        <translation>Alguns grups duplicats no s&apos;han pogut combinar; cerca i revisa de nou</translation>
+    </message>
+    <message>
+        <source>The log changed after review; search again</source>
+        <translation>El registre va canviar després de la revisió; cerca de nou</translation>
+    </message>
+    <message>
+        <source>Preview the import again before keeping possible duplicates.</source>
+        <translation>Previsualitza de nou la importació abans de mantenir possibles duplicats.</translation>
+    </message>
+    <message>
+        <source>Log identity changed; import cancelled.</source>
+        <translation>La identitat del registre ha canviat; importació cancel·lada.</translation>
+    </message>
+    <message>
+        <source>Import finished on a different or replaced log: %1. %2 QSO saved, %3 duplicates, %4 rejected. Review the original log before retrying.</source>
+        <translation>Importació acabada en un registre diferent o substituït: %1. %2 QSO desat, %3 duplicats, %4 rebutjat. Reviseu el registre original abans de tornar-ho a provar.</translation>
+    </message>
+    <message>
+        <source>Import undo moved %1 QSO in the original log before its context changed; inspect that log before retrying.</source>
+        <translation>La importació desfer moguda %1 QSO al registre original abans que el seu context canviés; inspeccioneu aquest registre abans de tornar-ho a provar.</translation>
     </message>
     <message>
         <source>Undid the last import: %1 QSO(s) moved to the recycle history.</source>
         <translation>Última importació desfeta: %1 QSO moguts a l&apos;historial de la paperera.</translation>
+    </message>
+    <message>
+        <source>LoTW grid observation added or linked after import</source>
+        <translation>L&apos;observació de la graella de LoTW s&apos;ha afegit o s&apos;ha enllaçat després de la importació</translation>
     </message>
     <message>
         <source>Cannot write %1: %2</source>
@@ -12047,6 +21005,10 @@ Camps extra conservats: %8</translation>
         <translation>Exportant a %1…</translation>
     </message>
     <message>
+        <source>ADIF export failed</source>
+        <translation>L&apos;exportació ADIF ha fallat</translation>
+    </message>
+    <message>
         <source>Choose the first or the last day of the period</source>
         <translation>Tria el primer o l&apos;últim dia del període</translation>
     </message>
@@ -12057,6 +21019,90 @@ Camps extra conservats: %8</translation>
     <message>
         <source>%1 · %2 MB</source>
         <translation>%1 · %2 MB</translation>
+    </message>
+    <message>
+        <source>Choose a local settings file.</source>
+        <translation>Trieu un fitxer de configuració local.</translation>
+    </message>
+    <message>
+        <source>Open a log before exporting settings.</source>
+        <translation>Obriu un registre abans d&apos;exportar la configuració.</translation>
+    </message>
+    <message>
+        <source>Choose a file other than the active application settings.</source>
+        <translation>Trieu un fitxer diferent de la configuració activa de l&apos;aplicació.</translation>
+    </message>
+    <message>
+        <source>Could not export settings resources: %1</source>
+        <translation>No s&apos;han pogut exportar els recursos de configuració: %1</translation>
+    </message>
+    <message>
+        <source>Could not export settings: %1</source>
+        <translation>No s&apos;ha pogut exportar la configuració: %1</translation>
+    </message>
+    <message>
+        <source>Open a saved log and choose a local settings file.</source>
+        <translation>Obriu un registre desat i trieu un fitxer de configuració local.</translation>
+    </message>
+    <message>
+        <source>Could not read settings: %1</source>
+        <translation>No s&apos;ha pogut llegir la configuració: %1</translation>
+    </message>
+    <message>
+        <source>The file changed after the preview. Please review it again.</source>
+        <translation>El fitxer ha canviat després de la vista prèvia. Si us plau, revisa-ho de nou.</translation>
+    </message>
+    <message>
+        <source>Could not review QSO matches: %1</source>
+        <translation>No s&apos;han pogut revisar les coincidències de QSO: %1</translation>
+    </message>
+    <message>
+        <source>A QSO match changed. Please review the settings file again.</source>
+        <translation>S&apos;ha canviat una coincidència QSO. Si us plau, torneu a revisar el fitxer de configuració.</translation>
+    </message>
+    <message>
+        <source>Could not prepare settings import: %1</source>
+        <translation>No s&apos;ha pogut preparar la importació de la configuració: %1</translation>
+    </message>
+    <message>
+        <source>Could not cancel settings import: %1</source>
+        <translation>No s&apos;ha pogut cancel·lar la importació de la configuració: %1</translation>
+    </message>
+    <message>
+        <source>Operating location %1 has a different grid or DXCC in this log. Review the station profiles, then restart to retry.</source>
+        <translation>La ubicació d&apos;operació %1 té una quadrícula o DXCC diferent en aquest registre. Reviseu els perfils de l&apos;estació i, a continuació, reinicieu per tornar-ho a provar.</translation>
+    </message>
+    <message>
+        <source>Imported station profiles disagree about the grid or DXCC for operating location %1. Correct the source profiles and export again.</source>
+        <translation>Els perfils d&apos;estació importats no estan d&apos;acord sobre la graella o DXCC per a la ubicació d&apos;operació %1. Corregiu els perfils d&apos;origen i torneu a exportar.</translation>
+    </message>
+    <message>
+        <source>CTY.DAT and CTY.CSV would not work together on this computer. Update the country files so they match, then restart to retry, or cancel the import.</source>
+        <translation>CTY.DAT i CTY.CSV no funcionaran junts en aquest ordinador. Actualitzeu els fitxers de països perquè coincideixin i, a continuació, reinicieu-los per tornar-ho a provar o cancel·leu la importació.</translation>
+    </message>
+    <message>
+        <source>Settings import is pending: %1. Some items may already have been imported. Fix the problem and restart to retry, or cancel the pending import in Settings.</source>
+        <translation>La importació de la configuració està pendent: %1. És possible que alguns elements ja s&apos;hagin importat. Solucioneu el problema i reinicieu-lo per tornar-ho a provar o cancel·leu la importació pendent a Configuració.</translation>
+    </message>
+    <message>
+        <source>Settings import finished with items kept or not imported. Check the details below, device connections and service credentials.</source>
+        <translation>S&apos;ha acabat la importació de la configuració amb elements conservats o no importats. Comproveu els detalls següents, les connexions del dispositiu i les credencials del servei.</translation>
+    </message>
+    <message>
+        <source>Settings import completed. Check device connections and service credentials.</source>
+        <translation>S&apos;ha completat la importació de la configuració. Comproveu les connexions del dispositiu i les credencials del servei.</translation>
+    </message>
+    <message>
+        <source>Existing items kept: %1</source>
+        <translation>Elements existents conservats: %1</translation>
+    </message>
+    <message>
+        <source>Existing award claims kept: %1</source>
+        <translation>Reclamacions d&apos;adjudicació existents conservades: %1</translation>
+    </message>
+    <message>
+        <source>Award claims not imported: referenced QSOs were not found or were deleted: %1</source>
+        <translation>No s&apos;han importat les reclamacions d&apos;adjudicació: no s&apos;han trobat QSO de referència o s&apos;han suprimit: %1</translation>
     </message>
     <message>
         <source>Backup failed: %1</source>
@@ -12103,6 +21149,10 @@ Camps extra conservats: %8</translation>
         <translation>LoTW: posa el nom d&apos;usuari i la contrasenya a Configuració → Serveis QSL</translation>
     </message>
     <message>
+        <source>LoTW: cannot verify the open log; reopen it before syncing</source>
+        <translation>LoTW: no es pot verificar el registre obert; Torneu-lo a obrir abans de sincronitzar-lo</translation>
+    </message>
+    <message>
         <source>LoTW: downloading the confirmations of the QSOs from %1 to %2…</source>
         <translation>LoTW: descarregant les confirmacions dels QSO del %1 al %2…</translation>
     </message>
@@ -12115,12 +21165,36 @@ Camps extra conservats: %8</translation>
         <translation>LoTW: baixant les confirmacions des de %1…</translation>
     </message>
     <message>
+        <source>LoTW: the log changed during download; no confirmations were applied</source>
+        <translation>LoTW: el registre ha canviat durant la descàrrega; no s&apos;ha aplicat cap confirmació</translation>
+    </message>
+    <message>
         <source>LoTW: password not available (%1)</source>
         <translation>LoTW: la contrasenya no està disponible (%1)</translation>
     </message>
     <message>
         <source>LoTW: %1 new confirmations, %2 already marked, %3 not in the log</source>
         <translation>LoTW: %1 confirmacions noves, %2 ja marcades, %3 que no són al quadern</translation>
+    </message>
+    <message>
+        <source>; %1 previously confirmed QSO(s) updated with LoTW location details</source>
+        <translation>; %1 QSO confirmat anteriorment actualitzat amb detalls d&apos;ubicació de LoTW</translation>
+    </message>
+    <message>
+        <source>; %1 QSO(s) have location differences to review (first 10 in activity)</source>
+        <translation>; %1 QSO(s) tenen diferències d&apos;ubicació per revisar (els 10 primers en l&apos;activitat)</translation>
+    </message>
+    <message>
+        <source>; %1 database error(s), download cursor not advanced</source>
+        <translation>; Error(s) de base de dades %1, cursor de baixada no avançat</translation>
+    </message>
+    <message>
+        <source>; %1 ambiguous and %2 invalid records, download cursor not advanced</source>
+        <translation>; %1 registres ambigus i %2 no vàlids, cursor de descàrrega no avançat</translation>
+    </message>
+    <message>
+        <source>; the next sync will recheck the full history</source>
+        <translation>; la propera sincronització tornarà a comprovar l&apos;historial complet</translation>
     </message>
     <message>
         <source>  not in the log: %1</source>
@@ -12143,6 +21217,18 @@ Camps extra conservats: %8</translation>
         <translation>falta indicatiu, banda o data</translation>
     </message>
     <message>
+        <source>Choose a local file.</source>
+        <translation>Trieu un fitxer local.</translation>
+    </message>
+    <message>
+        <source>No LoTW download report is available.</source>
+        <translation>No hi ha cap informe de descàrrega de LoTW disponible.</translation>
+    </message>
+    <message>
+        <source>Could not save LoTW report: %1</source>
+        <translation>No s&apos;ha pogut desar l&apos;informe LoTW: %1</translation>
+    </message>
+    <message>
         <source>eQSL: no account in Setup → QSL services</source>
         <translation>eQSL: cap compte a Configuració → Serveis QSL</translation>
     </message>
@@ -12163,12 +21249,28 @@ Camps extra conservats: %8</translation>
         <translation>%1: el període comença després d&apos;acabar</translation>
     </message>
     <message>
+        <source>Confirmations: cannot verify the open log; reopen it before syncing</source>
+        <translation>Confirmes: no es pot verificar el registre obert; Torneu-lo a obrir abans de sincronitzar-lo</translation>
+    </message>
+    <message>
         <source>QRZ: add the logbook API key in Setup → QSL services</source>
         <translation>QRZ: posa la clau API del logbook a Configuració → Serveis QSL</translation>
     </message>
     <message>
         <source>eQSL: add username and password in Setup → QSL services</source>
         <translation>eQSL: posa el nom d&apos;usuari i la contrasenya a Configuració → Serveis QSL</translation>
+    </message>
+    <message>
+        <source>Confirmations: the log changed during download; no further confirmations were applied</source>
+        <translation>Confirmes: el registre ha canviat durant la descàrrega; no es van aplicar més confirmacions</translation>
+    </message>
+    <message>
+        <source>Confirmation download cancelled</source>
+        <translation>Descàrrega de confirmació cancel·lada</translation>
+    </message>
+    <message>
+        <source>Cannot save confirmation retry state; download not started</source>
+        <translation>No es pot desar l&apos;estat de reintent de confirmació; la descàrrega no s&apos;ha iniciat</translation>
     </message>
     <message>
         <source>%1: downloading the confirmations of the QSOs from %2 to %3…</source>
@@ -12234,6 +21336,13 @@ Camps extra conservats: %8</translation>
             <numerusform> · %n omesos com a duplicats de l&apos;activació oberta «%1»</numerusform>
         </translation>
     </message>
+    <message numerus="yes">
+        <source> · %n QSO(s) need activation-period review</source>
+        <translation>
+            <numerusform> · %n QSO necessita una revisió d&apos;activació del període</numerusform>
+            <numerusform> · %n QSOs necessiten una revisió d&apos;activació del període</numerusform>
+        </translation>
+    </message>
     <message>
         <source>Not recovered: %1 (%2)</source>
         <translation>No recuperat: %1 (%2)</translation>
@@ -12247,12 +21356,76 @@ Camps extra conservats: %8</translation>
         <translation>Recuperat de %1 → %2 %3 %4 %5</translation>
     </message>
     <message>
+        <source>General QSL settings</source>
+        <translation>Configuració general de QSL</translation>
+    </message>
+    <message>
+        <source>Station profile: %1</source>
+        <translation>Perfil de l&apos;estació: %1</translation>
+    </message>
+    <message>
         <source>%1: %2 new confirmations in the period, %3 already marked, %4 not in the log</source>
         <translation>%1: %2 confirmacions noves al període, %3 ja marcades, %4 que no són al quadern</translation>
     </message>
     <message>
         <source>%1: %2 new confirmations, %3 already marked, %4 not in the log</source>
         <translation>%1: %2 confirmacions noves, %3 ja marcades, %4 que no són al quadern</translation>
+    </message>
+    <message>
+        <source>; %1 ambiguous and %2 invalid records require review</source>
+        <translation>; Els registres %1 ambigus i %2 no vàlids requereixen una revisió</translation>
+    </message>
+    <message>
+        <source>Choose a file-backed log and valid report filters</source>
+        <translation>Trieu un registre amb una còpia de seguretat de fitxers i filtres d&apos;informes vàlids</translation>
+    </message>
+    <message>
+        <source>Invalid report definition</source>
+        <translation>Definició d&apos;informe no vàlida</translation>
+    </message>
+    <message>
+        <source>Cannot save report filters</source>
+        <translation>No es poden desar els filtres d&apos;informes</translation>
+    </message>
+    <message>
+        <source>Invalid report filters</source>
+        <translation>Filtres d&apos;informes no vàlids</translation>
+    </message>
+    <message>
+        <source>Run a complete report for the current log first</source>
+        <translation>Primer executeu un informe complet per al registre actual</translation>
+    </message>
+    <message>
+        <source>Choose a local CSV file</source>
+        <translation>Trieu un fitxer CSV local</translation>
+    </message>
+    <message>
+        <source>Cannot write the CSV file</source>
+        <translation>No es pot escriure el fitxer CSV</translation>
+    </message>
+    <message>
+        <source>Cannot prepare the CSV report</source>
+        <translation>No es pot preparar l&apos;informe CSV</translation>
+    </message>
+    <message>
+        <source>Cannot write the report context</source>
+        <translation>No es pot escriure el context de l&apos;informe</translation>
+    </message>
+    <message>
+        <source>A report PDF is already being exported</source>
+        <translation>Ja s&apos;està exportant un informe PDF</translation>
+    </message>
+    <message>
+        <source>Choose a local PDF file</source>
+        <translation>Trieu un fitxer PDF local</translation>
+    </message>
+    <message>
+        <source>The open log changed; reload the report list</source>
+        <translation>El registre obert ha canviat; tornar a carregar la llista d&apos;informes</translation>
+    </message>
+    <message>
+        <source>Invalid report year</source>
+        <translation>Any de l&apos;informe no vàlid</translation>
     </message>
     <message numerus="yes">
         <source>Completing %n QSO from the callbook…</source>
@@ -12413,40 +21586,76 @@ Camps extra conservats: %8</translation>
         <translation>Units %1 grup(s) de duplicats: %2 QSO esborrats (conservats a l&apos;historial); %3 amb error</translation>
     </message>
     <message>
+        <source>  %1 records need review because required data is missing or inconsistent</source>
+        <translation>  Els registres %1 necessiten una revisió perquè les dades necessàries falten o no són coherents</translation>
+    </message>
+    <message>
+        <source>%1 %2 %3: location differs from LoTW (%4); review the QSO</source>
+        <translation>%1 %2 %3: la ubicació és diferent de LoTW (%4); revisa el QSO</translation>
+    </message>
+    <message>
+        <source>QSO belongs to another station profile; check its account download</source>
+        <translation>QSO pertany a un altre perfil d&apos;estació; comproveu la descàrrega del seu compte</translation>
+    </message>
+    <message>
+        <source>no QSO with this call within 30 minutes on this band and mode for satellite %1</source>
+        <translation>no hi ha QSO amb aquesta trucada en 30 minuts en aquesta banda i mode per al satèl·lit %1</translation>
+    </message>
+    <message>
         <source>Repaired %1 QSO from an old import; %2 failed (previous text stays in history)</source>
         <translation>Reparats %1 QSO d&apos;una importació antiga; %2 amb error (el text anterior queda a l&apos;historial)</translation>
     </message>
     <message>
         <source>Enter a valid station locator</source>
-        <translation type="unfinished"></translation>
+        <translation>Introduïu un localitzador d&apos;estació vàlid</translation>
     </message>
     <message>
         <source>Enter the station locator explicitly when rover and activation are both active.</source>
-        <translation type="unfinished"></translation>
+        <translation>Introduïu el localitzador de l&apos;estació de manera explícita quan el mòbil i l&apos;activació estiguin actius.</translation>
     </message>
     <message>
         <source>The rover session uses a different station profile; enter the locator explicitly.</source>
-        <translation type="unfinished"></translation>
+        <translation>La sessió del mòbil utilitza un perfil d&apos;estació diferent; introduïu el localitzador de manera explícita.</translation>
     </message>
     <message>
         <source>The rover locator is unavailable</source>
-        <translation type="unfinished"></translation>
+        <translation>El localitzador del mòbil no està disponible</translation>
     </message>
     <message>
         <source>The radio net session or participant no longer matches this QSO.</source>
-        <translation type="unfinished"></translation>
+        <translation>La sessió de la xarxa de ràdio o el participant ja no coincideix amb aquest QSO.</translation>
     </message>
     <message>
         <source>The radio net session uses a different station profile.</source>
-        <translation type="unfinished"></translation>
+        <translation>La sessió de la xarxa de ràdio utilitza un perfil d&apos;estació diferent.</translation>
     </message>
     <message>
         <source>Enter an explicit valid historical UTC time</source>
-        <translation type="unfinished"></translation>
+        <translation>Introduïu una hora UTC històrica explícita i vàlida</translation>
     </message>
     <message>
         <source>Historical entry cannot be assigned to a current radio net session.</source>
-        <translation type="unfinished"></translation>
+        <translation>L&apos;entrada històrica no es pot assignar a una sessió de xarxa de ràdio actual.</translation>
+    </message>
+    <message>
+        <source>; accounts requiring review: %1</source>
+        <translation>; comptes que requereixen revisió: %1</translation>
+    </message>
+    <message>
+        <source>Campaign data changed; updating</source>
+        <translation>S&apos; han canviat les dades de campanya; s&apos; actualitza</translation>
+    </message>
+    <message>
+        <source>The open log changed</source>
+        <translation>El registre obert ha canviat</translation>
+    </message>
+    <message>
+        <source>The open log changed. Check the original log for the result.</source>
+        <translation>El registre obert ha canviat. Comproveu el registre original pel resultat.</translation>
+    </message>
+    <message>
+        <source>An import finished on a log that is no longer open</source>
+        <translation>Una importació finalitzada en un registre que ja no està oberta</translation>
     </message>
 </context>
 <context>
@@ -12484,6 +21693,14 @@ Camps extra conservats: %8</translation>
         <translation>El log en ús no es pot suprimir: obre abans un altre log.</translation>
     </message>
     <message>
+        <source>The log file is not available.</source>
+        <translation>El fitxer de registre no està disponible.</translation>
+    </message>
+    <message>
+        <source>The default log could not be saved.</source>
+        <translation>El registre predeterminat no s&apos;ha pogut desar.</translation>
+    </message>
+    <message>
         <source>This log is not in the list.</source>
         <translation>Aquest log no és a la llista.</translation>
     </message>
@@ -12495,8 +21712,196 @@ Camps extra conservats: %8</translation>
 <context>
     <name>decolog::app::NetController</name>
     <message>
+        <source>Fragments sent; missing fragments can be requested.</source>
+        <translation>Fragments enviats; es poden demanar els fragments que falten.</translation>
+    </message>
+    <message>
+        <source>Retry stopped: the network or log changed. Reconfigure and retry.</source>
+        <translation>Tornar a intentar aturat: la xarxa o el registre han canviat. Torneu a configurar i tornar-ho a provar.</translation>
+    </message>
+    <message>
         <source>off</source>
         <translation>apagat</translation>
+    </message>
+    <message>
+        <source>Review the current comparison again before importing.</source>
+        <translation>Reviseu de nou la comparació actual abans d&apos;importar.</translation>
+    </message>
+    <message>
+        <source>Review the current comparison again before applying changes.</source>
+        <translation>Reviseu de nou la comparació actual abans d&apos;aplicar els canvis.</translation>
+    </message>
+    <message>
+        <source>Use a random 64-character hexadecimal key, or leave it empty for unencrypted transfer.</source>
+        <translation>Utilitzeu una clau hexadecimal aleatòria de 64 caràcters o deixeu-la buida per a la transferència sense xifrar.</translation>
+    </message>
+    <message>
+        <source>Unencrypted transfer selected.</source>
+        <translation>S&apos;ha seleccionat la transferència sense xifrar.</translation>
+    </message>
+    <message>
+        <source>Shared-key protection selected for this session.</source>
+        <translation>S&apos;ha seleccionat la protecció de clau compartida per a aquesta sessió.</translation>
+    </message>
+    <message>
+        <source>Protected datagram too large; shorten station or network identifiers.</source>
+        <translation>Datagrama protegit massa gran; escurçar els identificadors d&apos;estació o xarxa.</translation>
+    </message>
+    <message>
+        <source>Enter a running network, a different sender ID and a valid transfer ID.</source>
+        <translation>Introduïu una xarxa en funcionament, un ID de remitent diferent i un ID de transferència vàlid.</translation>
+    </message>
+    <message>
+        <source>Waiting for the selected sender and transfer.</source>
+        <translation>Esperant el remitent seleccionat i transferència.</translation>
+    </message>
+    <message>
+        <source>Enter a valid QSO UUID, recipient and transfer ID on a running network.</source>
+        <translation>Introduïu un UUID QSO vàlid, un identificador de destinatari i de transferència en una xarxa en funcionament.</translation>
+    </message>
+    <message>
+        <source>A QSO transfer is already being prepared or sent.</source>
+        <translation>Ja s&apos;està preparant o enviant una transferència de QSO.</translation>
+    </message>
+    <message>
+        <source>Cannot identify the source log.</source>
+        <translation>No es pot identificar el registre d&apos;origen.</translation>
+    </message>
+    <message>
+        <source>Preparing the selected QSO…</source>
+        <translation>S&apos;està preparant el QSO seleccionat...</translation>
+    </message>
+    <message>
+        <source>No incomplete QSO transfer is ready.</source>
+        <translation>No hi ha cap transferència de QSO incompleta a punt.</translation>
+    </message>
+    <message>
+        <source>Enter both a contest scope and an authority ID, or leave both empty to disable.</source>
+        <translation>Introduïu l&apos;àmbit del concurs i l&apos;identificador d&apos;autoritat, o bé deixeu tots dos buits per desactivar-los.</translation>
+    </message>
+    <message>
+        <source>Experimental serials disabled.</source>
+        <translation>S&apos;han desactivat les sèries experimentals.</translation>
+    </message>
+    <message>
+        <source>Configured; no request checked yet.</source>
+        <translation>Configurat; encara no s&apos;ha comprovat cap sol·licitud.</translation>
+    </message>
+    <message>
+        <source>Enter a valid contest event, band and authority ID.</source>
+        <translation>Introduïu un esdeveniment de concurs, una banda i un identificador d&apos;autoritat vàlids.</translation>
+    </message>
+    <message>
+        <source>Open the original log before configuring band serials.</source>
+        <translation>Obriu el registre original abans de configurar les sèries de banda.</translation>
+    </message>
+    <message>
+        <source>Cannot check the contest event in the log.</source>
+        <translation>No es pot comprovar l&apos;esdeveniment del concurs al registre.</translation>
+    </message>
+    <message>
+        <source>Could not set the contest event: %1</source>
+        <translation>No s&apos;ha pogut configurar l&apos;esdeveniment del concurs: %1</translation>
+    </message>
+    <message>
+        <source>Enter a positive minimum serial.</source>
+        <translation>Introduïu una sèrie mínima positiva.</translation>
+    </message>
+    <message>
+        <source>Enable the network and configure the contest scope and authority first.</source>
+        <translation>Habiliteu la xarxa i configureu primer l&apos;abast i l&apos;autoritat del concurs.</translation>
+    </message>
+    <message>
+        <source>Serial operation in progress; retry shortly.</source>
+        <translation>Operació en sèrie en curs; torna-ho a provar en breu.</translation>
+    </message>
+    <message>
+        <source>Open the original file-backed log before requesting a serial.</source>
+        <translation>Obriu el registre original amb una còpia de seguretat del fitxer abans de sol·licitar una sèrie.</translation>
+    </message>
+    <message>
+        <source>Open a tracked serial-enabled contest session first.</source>
+        <translation>Obriu primer una sessió de concurs amb seguiment activat per sèrie.</translation>
+    </message>
+    <message>
+        <source>A file-backed log is required.</source>
+        <translation>Cal un registre amb una còpia de seguretat de fitxers.</translation>
+    </message>
+    <message>
+        <source>Authority returned a serial already assigned for this band. Request paused; review the authorities and request.</source>
+        <translation>Authority va retornar una sèrie ja assignada per a aquesta banda. La sol·licitud s&apos;ha posat en pausa; revisar les autoritats i demanar.</translation>
+    </message>
+    <message>
+        <source>Authority returned a serial already retired for this band. Request paused; review the authority and request.</source>
+        <translation>Authority va retornar una sèrie ja retirada per a aquesta banda. La sol·licitud s&apos;ha posat en pausa; revisar l&apos;autoritat i sol·licitar.</translation>
+    </message>
+    <message>
+        <source>Request failed: %1</source>
+        <translation>La sol·licitud ha fallat: %1</translation>
+    </message>
+    <message>
+        <source>The serial grant changed; review the current request.</source>
+        <translation>La subvenció en sèrie va canviar; revisar la sol·licitud actual.</translation>
+    </message>
+    <message>
+        <source>Experimental grant: %1; select it explicitly for a manual QSO.</source>
+        <translation>Subvenció experimental: %1; seleccioneu-lo explícitament per a un QSO manual.</translation>
+    </message>
+    <message>
+        <source>The serial request or contest changed; review it again.</source>
+        <translation>La sol·licitud en sèrie o el concurs ha canviat; revisa-ho de nou.</translation>
+    </message>
+    <message>
+        <source>Pending; no serial granted. Retrying while the authority is unavailable.</source>
+        <translation>Pendent; cap sèrie concedida. S&apos;està tornant a provar mentre l&apos;autoritat no estigui disponible.</translation>
+    </message>
+    <message>
+        <source>Saved serial request belongs to another activation or needs review.</source>
+        <translation>La sol·licitud de sèrie desada pertany a una altra activació o necessita una revisió.</translation>
+    </message>
+    <message>
+        <source>No saved serial request for this scope.</source>
+        <translation>No s&apos;ha desat cap sol·licitud de sèrie per a aquest àmbit.</translation>
+    </message>
+    <message>
+        <source>Cannot recover serial request: %1</source>
+        <translation>No es pot recuperar la sol·licitud de sèrie: %1</translation>
+    </message>
+    <message>
+        <source>The saved serial request names a different authority; review the configuration.</source>
+        <translation>La sol·licitud de sèrie desada anomena una autoritat diferent; revisar la configuració.</translation>
+    </message>
+    <message>
+        <source>Open the original log before reviewing contest serials.</source>
+        <translation>Obriu el registre original abans de revisar les sèries del concurs.</translation>
+    </message>
+    <message>
+        <source>The contest session changed; refresh the review.</source>
+        <translation>La sessió del concurs va canviar; actualitzar la ressenya.</translation>
+    </message>
+    <message>
+        <source>Could not retire the serial request: %1</source>
+        <translation>No s&apos;ha pogut retirar la sol·licitud de sèrie: %1</translation>
+    </message>
+    <message>
+        <source>Serial request retired. The authority may have reserved a serial; do not reuse it.</source>
+        <translation>S&apos;ha retirat la sol·licitud en sèrie. L&apos;autoritat pot haver reservat una sèrie; no el reutilitzeu.</translation>
+    </message>
+    <message>
+        <source>Could not bind the reviewed serial request: %1</source>
+        <translation>No s&apos;ha pogut vincular la sol·licitud de sèrie revisada: %1</translation>
+    </message>
+    <message>
+        <source>Serial request associated with the current contest; verify the authority before use.</source>
+        <translation>Sol·licitud en sèrie associada al concurs actual; verificar l&apos;autoritat abans d&apos;utilitzar.</translation>
+    </message>
+    <message>
+        <source>Experimental grant used; request the next serial.</source>
+        <translation>Subvenció experimental utilitzada; sol·licita la següent sèrie.</translation>
+    </message>
+    <message>
+        <source>Unable to save serial grant. Request paused; check the log before retrying.</source>
+        <translation>No es pot desar la subvenció en sèrie. La sol·licitud s&apos;ha posat en pausa; comproveu el registre abans de tornar-ho a provar.</translation>
     </message>
     <message>
         <source>on the network %1 (UDP %2) as %3</source>
@@ -12511,8 +21916,88 @@ Camps extra conservats: %8</translation>
         <translation>%1 ha deixat la xarxa</translation>
     </message>
     <message>
+        <source>Enter up to 32 letters, digits, / or ? without spaces.</source>
+        <translation>Introduïu fins a 32 lletres, dígits, / o ? sense espais.</translation>
+    </message>
+    <message>
+        <source>This callsign is already queued.</source>
+        <translation>Aquest indicatiu ja està a la cua.</translation>
+    </message>
+    <message>
+        <source>The callsign queue is full (100 entries).</source>
+        <translation>La cua d&apos;indicatius és plena (100 entrades).</translation>
+    </message>
+    <message>
+        <source>Contest serial unavailable or exhausted; no grant sent.</source>
+        <translation>La sèrie del concurs no està disponible o s&apos;ha esgotat; no s&apos;ha enviat cap subvenció.</translation>
+    </message>
+    <message>
         <source>spot %1 %2 %3</source>
         <translation>spot %1 %2 %3</translation>
+    </message>
+    <message>
+        <source>Enter a valid contest scope with an open file-backed log.</source>
+        <translation>Introduïu un àmbit de concurs vàlid amb un registre de fitxers obert.</translation>
+    </message>
+    <message>
+        <source>Handoff offers are unauthenticated; delivery is not confirmed.</source>
+        <translation>Les ofertes d&apos;entrega no estan autenticades; el lliurament no està confirmat.</translation>
+    </message>
+    <message>
+        <source>Log or network changed; configure the handoff scope again.</source>
+        <translation>Registre o xarxa canviats; torneu a configurar l&apos;abast del traspàs.</translation>
+    </message>
+    <message>
+        <source>Cannot read handoff history: %1</source>
+        <translation>No es pot llegir l&apos;historial d&apos;entrega: %1</translation>
+    </message>
+    <message>
+        <source>Cannot read handoff offers: %1</source>
+        <translation>No es poden llegir les ofertes de lliurament: %1</translation>
+    </message>
+    <message>
+        <source>Enter the sked time in UTC.</source>
+        <translation>Introduïu l&apos;hora sked a UTC.</translation>
+    </message>
+    <message>
+        <source>Configure a running network and the current log&apos;s handoff scope first.</source>
+        <translation>Configureu primer una xarxa en execució i l&apos;àmbit de transmissió del registre actual.</translation>
+    </message>
+    <message>
+        <source>Enter a valid recipient, callsign, frequency and UTC sked time.</source>
+        <translation>Introduïu un destinatari vàlid, indicatiu de trucada, freqüència i hora UTC sked.</translation>
+    </message>
+    <message>
+        <source>Handoff datagram is too large; shorten station or network identifiers.</source>
+        <translation>El datagrama d&apos;handoff és massa gran; escurçar els identificadors d&apos;estació o xarxa.</translation>
+    </message>
+    <message>
+        <source>Cannot save handoff offer: %1</source>
+        <translation>No es pot desar l&apos;oferta de lliurament: %1</translation>
+    </message>
+    <message>
+        <source>Offer transmission attempted; delivery is not confirmed.</source>
+        <translation>S&apos;ha intentat transmissió de l&apos;oferta; el lliurament no està confirmat.</translation>
+    </message>
+    <message>
+        <source>Handoff offer not found in this log and scope.</source>
+        <translation>L&apos;oferta d&apos;entrega no s&apos;ha trobat en aquest registre i abast.</translation>
+    </message>
+    <message>
+        <source>Cannot change handoff state: %1</source>
+        <translation>No es pot canviar l&apos;estat d&apos;entrega: %1</translation>
+    </message>
+    <message>
+        <source>Handoff state saved locally, but the datagram is too large.</source>
+        <translation>L&apos;estat de transferència s&apos;ha desat localment, però el datagrama és massa gran.</translation>
+    </message>
+    <message>
+        <source>Status transmission attempted; delivery and station identity are not confirmed.</source>
+        <translation>S&apos;ha intentat transmissió d&apos;estat; El lliurament i la identitat de l&apos;estació no estan confirmats.</translation>
+    </message>
+    <message>
+        <source>Sked %1 at %2 UTC on %3 Hz from %4</source>
+        <translation>Sked %1 a %2 UTC a %3 Hz des de %4</translation>
     </message>
     <message>
         <source>%1 joined the network</source>
@@ -12521,6 +22006,50 @@ Camps extra conservats: %8</translation>
     <message>
         <source>Serial collision detected: %1 was already assigned locally; verify the contest log</source>
         <translation>Col·lisió de número de sèrie detectada: %1 ja estava assignat en local; revisa el registre del contest</translation>
+    </message>
+    <message>
+        <source>Replay limit reached; start a new transfer with a new key.</source>
+        <translation>S&apos;ha arribat al límit de reproducció; iniciar una nova transferència amb una nova clau.</translation>
+    </message>
+    <message>
+        <source>Handoff offer received; sender identity is not authenticated.</source>
+        <translation>Oferta d&apos;entrega rebuda; la identitat del remitent no està autenticada.</translation>
+    </message>
+    <message>
+        <source>Remote handoff status received; station identity is not authenticated.</source>
+        <translation>Estat d&apos;entrega remota rebut; La identitat de l&apos;estació no està autenticada.</translation>
+    </message>
+    <message>
+        <source>QSO received for inspection; nothing was added to the log.</source>
+        <translation>QSO rebut per a la inspecció; no s&apos;ha afegit res al registre.</translation>
+    </message>
+    <message>
+        <source>Receiving QSO fragments…</source>
+        <translation>S&apos;estan rebent fragments de QSO...</translation>
+    </message>
+    <message>
+        <source>A log changed; compare again.</source>
+        <translation>Un registre ha canviat; compara de nou.</translation>
+    </message>
+    <message>
+        <source>Cannot recover shared serials; allocation is paused.</source>
+        <translation>No es poden recuperar serials compartits; l&apos;assignació està pausada.</translation>
+    </message>
+    <message>
+        <source>Comparison cancelled</source>
+        <translation>Comparació cancel· lada</translation>
+    </message>
+    <message>
+        <source>Sending QSO fragments…</source>
+        <translation>S&apos; està enviant els fragments QSO...</translation>
+    </message>
+    <message>
+        <source>The log or received transfer changed; review again.</source>
+        <translation>El registre o la transferència rebut ha canviat; torneu a revisar.</translation>
+    </message>
+    <message>
+        <source>The network or source log changed.</source>
+        <translation>S&apos; ha canviat el registre de la xarxa o del codi font.</translation>
     </message>
 </context>
 <context>
@@ -12559,6 +22088,10 @@ Camps extra conservats: %8</translation>
         </translation>
     </message>
     <message>
+        <source>Cannot verify log or file identity</source>
+        <translation>No es pot verificar la identitat del registre o del fitxer</translation>
+    </message>
+    <message>
         <source>no QSL waiting for an answer</source>
         <translation>cap QSL esperant resposta</translation>
     </message>
@@ -12575,6 +22108,10 @@ Camps extra conservats: %8</translation>
             <numerusform>%n QSO tret de la cua</numerusform>
             <numerusform>%n QSO trets de la cua</numerusform>
         </translation>
+    </message>
+    <message>
+        <source>; unchanged: already queued, sent, confirmed or route changed</source>
+        <translation>; sense canvis: ja a la cua, enviat, confirmat o canviat de ruta</translation>
     </message>
     <message numerus="yes">
         <source>%n label(s) written</source>
@@ -12703,6 +22240,10 @@ Camps extra conservats: %8</translation>
         <translation>Targetes QSL: %1 (%2)</translation>
     </message>
     <message>
+        <source>The original log or QSO identity is missing.</source>
+        <translation>Falta el registre original o la identitat QSO.</translation>
+    </message>
+    <message>
         <source>%1: the Cloud is not linked, so there is nowhere to send from</source>
         <translation>%1: el Núvol no està enllaçat, no hi ha des d&apos;on enviar</translation>
     </message>
@@ -12725,6 +22266,10 @@ Camps extra conservats: %8</translation>
     <message>
         <source>Sending by email is not available.</source>
         <translation>L&apos;enviament per correu no està disponible.</translation>
+    </message>
+    <message>
+        <source>Cannot verify log identity</source>
+        <translation>No es pot verificar la identitat del registre</translation>
     </message>
     <message numerus="yes">
         <source>Looking up %n address(es)…</source>
@@ -13024,6 +22569,66 @@ Camps extra conservats: %8</translation>
         <translation>El token personal de Club Log s&apos;ha eliminat del camp de clau antic; revisa la credencial segura</translation>
     </message>
     <message>
+        <source>Wavelog: settings changed; request the stations again</source>
+        <translation>Wavelog: la configuració ha canviat; tornar a demanar les estacions</translation>
+    </message>
+    <message>
+        <source>LoTW automatic upload paused: review the previous batch before retrying</source>
+        <translation>La càrrega automàtica de LoTW s&apos;ha posat en pausa: revisa el lot anterior abans de tornar-ho a provar</translation>
+    </message>
+    <message>
+        <source>CRX: a previous request needs review before another upload</source>
+        <translation>CRX: cal revisar una sol·licitud anterior abans d&apos;una altra càrrega</translation>
+    </message>
+    <message>
+        <source>HRDLog: a previous request needs review before another upload</source>
+        <translation>HRDLog: cal revisar una sol·licitud anterior abans d&apos;una altra càrrega</translation>
+    </message>
+    <message>
+        <source>CRX: cannot clear the recovery checkpoint; review the request</source>
+        <translation>CRX: no es pot esborrar el punt de control de recuperació; revisar la sol·licitud</translation>
+    </message>
+    <message>
+        <source>CRX: could not confirm deletion of QSO %1. The remote link was kept; check the remote log before retrying. %2</source>
+        <translation>CRX: no s&apos;ha pogut confirmar la supressió de QSO %1. L&apos;enllaç remot es va mantenir; comproveu el registre remot abans de tornar-ho a provar. %2</translation>
+    </message>
+    <message>
+        <source>CRX: deletion of QSO %1 was confirmed, but the local status could not be saved. Check the remote log before retrying.</source>
+        <translation>CRX: es va confirmar la supressió de QSO %1, però no s&apos;ha pogut desar l&apos;estat local. Comproveu el registre remot abans de tornar-ho a provar.</translation>
+    </message>
+    <message>
+        <source>CRX: upload stopped after the current request</source>
+        <translation>CRX: la càrrega es va aturar després de la sol·licitud actual</translation>
+    </message>
+    <message>
+        <source>Club Log: cannot read local QSL status; the batch remains awaiting review</source>
+        <translation>Club Log: no pot llegir l&apos;estat local de QSL; el lot continua pendent de revisió</translation>
+    </message>
+    <message>
+        <source>%1: could not save the status of QSO %2 locally. Check the remote log before retrying; automatic upload was stopped.</source>
+        <translation>%1: no s&apos;ha pogut desar l&apos;estat de QSO %2 localment. Comproveu el registre remot abans de tornar-ho a provar; la càrrega automàtica s&apos;ha aturat.</translation>
+    </message>
+    <message>
+        <source>Wavelog: cannot clear the recovery checkpoint; review the request</source>
+        <translation>Wavelog: no es pot esborrar el punt de control de recuperació; revisar la sol·licitud</translation>
+    </message>
+    <message>
+        <source>HRDLog: cannot clear the recovery checkpoint; review the request</source>
+        <translation>HRDLog: no es pot esborrar el punt de control de recuperació; revisar la sol·licitud</translation>
+    </message>
+    <message>
+        <source>QSO %1: %2</source>
+        <translation>QSO %1: %2</translation>
+    </message>
+    <message>
+        <source>Wavelog: upload stopped after the current request</source>
+        <translation>Wavelog: la càrrega s&apos;ha aturat després de la sol·licitud actual</translation>
+    </message>
+    <message>
+        <source>HRDLog: upload stopped after the current request</source>
+        <translation>HRDLog: la càrrega s&apos;ha aturat després de la sol·licitud actual</translation>
+    </message>
+    <message>
         <source>Station changed; refresh the OQRS requests</source>
         <translation>Estació canviada; actualitza les sol·licituds OQRS</translation>
     </message>
@@ -13068,6 +22673,10 @@ Camps extra conservats: %8</translation>
         <translation>Club Log: llista de QSO desada no vàlida; cal conciliar</translation>
     </message>
     <message>
+        <source>Club Log: cannot review pending QSO data: %1</source>
+        <translation>Club Log: no es poden revisar les dades QSO pendents: %1</translation>
+    </message>
+    <message>
         <source>Club Log: local QSO data changed; review the pending upload before resuming</source>
         <translation>Club Log: les dades locals de QSO han canviat; revisa la pujada pendent abans de reprendre</translation>
     </message>
@@ -13084,8 +22693,112 @@ Camps extra conservats: %8</translation>
         <translation>Els tokens personals de Club Log s&apos;han de desar al camp segur de credencials de Club Log, no al camp antic de clau API</translation>
     </message>
     <message>
+        <source>Club Log: wait for the keychain operation to finish</source>
+        <translation>Registre del club: espereu que finalitzi l&apos;operació del clauer</translation>
+    </message>
+    <message>
+        <source>Wavelog: server changed; choose the station again</source>
+        <translation>Wavelog: servidor canviat; tornar a triar l&apos;estació</translation>
+    </message>
+    <message>
+        <source>Wavelog: a previous request needs review before another upload</source>
+        <translation>Wavelog: una sol·licitud anterior necessita una revisió abans d&apos;una altra càrrega</translation>
+    </message>
+    <message>
+        <source>LoTW: an earlier batch needs review before another upload</source>
+        <translation>LoTW: cal revisar un lot anterior abans d&apos;una altra càrrega</translation>
+    </message>
+    <message>
+        <source>no credentials configured</source>
+        <translation>no s&apos;ha configurat cap credencial</translation>
+    </message>
+    <message>
+        <source>Wavelog: cannot clear the checkpoint; open its original log and review the remote QSO</source>
+        <translation>Wavelog: no es pot netejar el punt de control; obre el seu registre original i revisa el QSO remot</translation>
+    </message>
+    <message>
+        <source>Wavelog: checkpoint cleared after operator review; QSO statuses were not changed</source>
+        <translation>Registre d&apos;ona: punt de control eliminat després de la revisió de l&apos;operador; Els estats de QSO no s&apos;han modificat</translation>
+    </message>
+    <message>
+        <source>HRDLog: cannot clear the checkpoint; open its original log and review the remote QSO</source>
+        <translation>HRDLog: no es pot esborrar el punt de control; obre el seu registre original i revisa el QSO remot</translation>
+    </message>
+    <message>
+        <source>HRDLog: checkpoint cleared after operator review; QSO statuses were not changed</source>
+        <translation>HRDLog: punt de control eliminat després de la revisió de l&apos;operador; Els estats de QSO no s&apos;han modificat</translation>
+    </message>
+    <message>
+        <source>CRX: cannot clear the checkpoint; open its original log and review the remote QSO</source>
+        <translation>CRX: no es pot esborrar el punt de control; obriu el seu registre original i reviseu el QSO remot</translation>
+    </message>
+    <message>
+        <source>CRX: checkpoint cleared after operator review; QSO statuses were not changed</source>
+        <translation>CRX: punt de control eliminat després de la revisió de l&apos;operador; Els estats de QSO no s&apos;han modificat</translation>
+    </message>
+    <message>
+        <source>CRX: cannot complete recovery; the request may have changed or still be running</source>
+        <translation>CRX: no es pot completar la recuperació; la sol·licitud pot haver canviat o encara s&apos;està executant</translation>
+    </message>
+    <message>
+        <source>CRX: operator review recorded; local QSO statuses were not changed</source>
+        <translation>CRX: revisió de l&apos;operador registrada; Els estats de QSO locals no es van canviar</translation>
+    </message>
+    <message>
+        <source>LoTW: an upload is still running; review it after it stops</source>
+        <translation>LoTW: una càrrega encara s&apos;està executant; revisa-ho després que s&apos;aturi</translation>
+    </message>
+    <message>
+        <source>LoTW: cannot clear the checkpoint; open its original log and review the batch</source>
+        <translation>LoTW: no es pot esborrar el punt de control; obre el seu registre original i revisa el lot</translation>
+    </message>
+    <message>
+        <source>LoTW: checkpoint cleared after operator review; QSO statuses were not changed</source>
+        <translation>LoTW: punt de control eliminat després de la revisió de l&apos;operador; Els estats de QSO no s&apos;han modificat</translation>
+    </message>
+    <message>
+        <source>%1: an upload is still in progress; try again shortly</source>
+        <translation>%1: encara hi ha una càrrega en curs; torna-ho a provar en breu</translation>
+    </message>
+    <message>
+        <source>%1: the previous operation needs attention before retrying</source>
+        <translation>%1: l&apos;operació anterior necessita atenció abans de tornar-ho a provar</translation>
+    </message>
+    <message>
+        <source>%1: retrying the previous upload; the earlier result was not confirmed</source>
+        <translation>%1: torna a provar la càrrega anterior; el resultat anterior no es va confirmar</translation>
+    </message>
+    <message>
         <source>Club Log: this contact is already awaiting verification</source>
         <translation>Club Log: aquest contacte ja espera verificació</translation>
+    </message>
+    <message>
+        <source>LoTW: cannot lock the upload checkpoint; no upload started</source>
+        <translation>LoTW: no es pot bloquejar el punt de control de càrrega; no s&apos;ha iniciat cap càrrega</translation>
+    </message>
+    <message>
+        <source>LoTW: another upload or review is in progress</source>
+        <translation>LoTW: hi ha una altra càrrega o revisió en curs</translation>
+    </message>
+    <message>
+        <source>LoTW: cannot verify the open log</source>
+        <translation>LoTW: no es pot verificar el registre obert</translation>
+    </message>
+    <message>
+        <source>LoTW: cannot prepare the batch</source>
+        <translation>LoTW: no es pot preparar el lot</translation>
+    </message>
+    <message>
+        <source>LoTW: cannot prepare the batch: %1</source>
+        <translation>LoTW: no es pot preparar el lot: %1</translation>
+    </message>
+    <message>
+        <source>LoTW: cannot save the batch checkpoint; no upload started</source>
+        <translation>LoTW: no es pot desar el punt de control del lot; no s&apos;ha iniciat cap càrrega</translation>
+    </message>
+    <message>
+        <source>LoTW: cannot write the temporary ADIF</source>
+        <translation>LoTW: no es pot escriure l&apos;ADIF temporal</translation>
     </message>
     <message numerus="yes">
         <source>Club Log: %n QSO belong to another station and remain pending</source>
@@ -13099,12 +22812,72 @@ Camps extra conservats: %8</translation>
         <translation>Club Log: cap contacte pendent pertany a l&apos;estació activa</translation>
     </message>
     <message>
+        <source>Club Log: finish reviewing the legacy API key in the system keystore</source>
+        <translation>Club Log: acaba de revisar la clau de l&apos;API heretada al magatzem de claus del sistema</translation>
+    </message>
+    <message>
+        <source>Club Log: the legacy API key could not be read (%1)</source>
+        <translation>Club Log: la clau de l&apos;API heretada no s&apos;ha pogut llegir (%1)</translation>
+    </message>
+    <message>
+        <source>Club Log: cannot prepare batch: %1</source>
+        <translation>Club Log: no es pot preparar el lot: %1</translation>
+    </message>
+    <message>
+        <source>Club Log: invalid or conflicting ADIF; review the QSO before sending.</source>
+        <translation>Club Log: ADIF no vàlid o conflictiu; reviseu el QSO abans d&apos;enviar-lo.</translation>
+    </message>
+    <message>
         <source>Club Log: an upload is unresolved or its checkpoint could not be saved; review it before sending</source>
         <translation>Club Log: una pujada no està resolta o no s&apos;ha pogut desar el seu punt de control; revisa-la abans d&apos;enviar</translation>
     </message>
     <message>
+        <source>Wavelog: credentials are being changed; try again</source>
+        <translation>Wavelog: s&apos;estan canviant les credencials; torna-ho a provar</translation>
+    </message>
+    <message>
+        <source>CRX: cannot create the recovery checkpoint; no request was sent</source>
+        <translation>CRX: no es pot crear el punt de control de recuperació; no s&apos;ha enviat cap petició</translation>
+    </message>
+    <message>
+        <source>%1: cannot prepare QSO %2: %3</source>
+        <translation>%1: no es pot preparar QSO %2: %3</translation>
+    </message>
+    <message>
+        <source>CRX: QSO changed while preparing the request; try again</source>
+        <translation>CRX: QSO canviat mentre es preparava la sol·licitud; torna-ho a provar</translation>
+    </message>
+    <message>
+        <source>%1: could not save the upload status locally. Check the remote log before retrying.</source>
+        <translation>%1: no s&apos;ha pogut desar l&apos;estat de càrrega localment. Comproveu el registre remot abans de tornar-ho a provar.</translation>
+    </message>
+    <message>
+        <source>Wavelog: server or station changed; choose the station again. No request was sent.</source>
+        <translation>Wavelog: servidor o estació canviat; tornar a triar l&apos;estació. No s&apos;ha enviat cap sol·licitud.</translation>
+    </message>
+    <message>
+        <source>Wavelog: cannot create the recovery checkpoint; no request was sent</source>
+        <translation>Wavelog: no es pot crear el punt de control de recuperació; no s&apos;ha enviat cap petició</translation>
+    </message>
+    <message>
+        <source>HRDLog: cannot create the recovery checkpoint; no request was sent</source>
+        <translation>HRDLog: no es pot crear el punt de control de recuperació; no s&apos;ha enviat cap petició</translation>
+    </message>
+    <message>
+        <source>Wavelog: QSO changed while preparing the request; try again</source>
+        <translation>Wavelog: QSO canviat mentre es preparava la sol·licitud; torna-ho a provar</translation>
+    </message>
+    <message>
+        <source>HRDLog: QSO changed while preparing the request; try again</source>
+        <translation>HRDLog: QSO canviat mentre es preparava la sol·licitud; torna-ho a provar</translation>
+    </message>
+    <message>
         <source>Club Log: every contact was found in the log; upload processing details are unavailable</source>
         <translation>Club Log: tots els contactes són al registre; no hi ha detalls del processament de la pujada</translation>
+    </message>
+    <message>
+        <source>Club Log: cannot review remaining QSO data: %1</source>
+        <translation>Club Log: no es pot revisar les dades QSO restants: %1</translation>
     </message>
     <message>
         <source>Club Log: %1 contacts found; %2 still awaiting verification</source>
@@ -13123,6 +22896,10 @@ Camps extra conservats: %8</translation>
         <translation>Pujada automàtica a Club Log en pausa: corregeix els contactes rebutjats abans de tornar-ho a provar</translation>
     </message>
     <message>
+        <source>LoTW: checkpoint could not be cleared; review the batch before retrying</source>
+        <translation>LoTW: no s&apos;ha pogut esborrar el punt de control; reviseu el lot abans de tornar-ho a provar</translation>
+    </message>
+    <message>
         <source>Club Log: could not clear upload checkpoint; check before sending again</source>
         <translation>Club Log: no s&apos;ha pogut esborrar el punt de control de la pujada; revisa abans de tornar a enviar</translation>
     </message>
@@ -13131,8 +22908,32 @@ Camps extra conservats: %8</translation>
         <translation>Club Log: resultat remot rebut però el desat local ha fallat; punt de control conservat per a la conciliació</translation>
     </message>
     <message>
+        <source>Wavelog request is still in progress; wait for its result before reviewing the checkpoint</source>
+        <translation>La sol·licitud de Wavelog encara està en curs; espereu el seu resultat abans de revisar el punt de control</translation>
+    </message>
+    <message>
+        <source>HRDLog request is still in progress; wait for its result before reviewing the checkpoint</source>
+        <translation>La sol·licitud de HRDLog encara està en curs; espereu el seu resultat abans de revisar el punt de control</translation>
+    </message>
+    <message>
+        <source>CRX request is still in progress; wait for its result before reviewing the checkpoint</source>
+        <translation>La sol·licitud de CRX encara està en curs; espereu el seu resultat abans de revisar el punt de control</translation>
+    </message>
+    <message>
+        <source>LoTW upload cancelled after launch; check the original batch in LoTW before retrying</source>
+        <translation>La càrrega de LoTW s&apos;ha cancel·lat després del llançament; comproveu el lot original a LoTW abans de tornar-ho a provar</translation>
+    </message>
+    <message>
         <source>Download received; see the import preview</source>
         <translation>Descàrrega rebuda; consulta la vista prèvia de la importació</translation>
+    </message>
+    <message>
+        <source>Club Log: could not remove the legacy API key (%1)</source>
+        <translation>Registre del club: no s&apos; ha pogut eliminar la clau de l&apos; API heretat (%1)</translation>
+    </message>
+    <message>
+        <source>Club Log: could not save the legacy API key in the system keystore</source>
+        <translation>Registre del club: no s&apos; ha pogut desar la clau API antiga en el magatzem de claus del sistema</translation>
     </message>
 </context>
 <context>
@@ -13296,12 +23097,20 @@ Camps extra conservats: %8</translation>
         <translation>Hamlib arrencat a %1 (model %2, %3 baud)</translation>
     </message>
     <message>
+        <source>Radio profiles could not be read. The original settings were kept; restore a settings backup before changing radio profiles.</source>
+        <translation>No s&apos; han pogut llegir els perfils de ràdio. Els arranjaments originals es van mantenir; restaurar una còpia de seguretat abans de canviar els perfils de ràdio.</translation>
+    </message>
+    <message>
         <source>%1 is reserved for another program (Decodium): DecoDXLog does not open it. Pick another port in Setup → Radio, for instance the shared virtual port of Decodium, or change the reservation there</source>
         <translation>%1 està reservat per a un altre programa (Decodium): DecoDXLog no l&apos;obre. Tria un altre port a Configuració → Ràdio, per exemple el port virtual compartit de Decodium, o canvia-hi la reserva</translation>
     </message>
     <message>
         <source>Shared CAT off</source>
         <translation>CAT compartida apagada</translation>
+    </message>
+    <message>
+        <source>Shared CAT available on local network port %1</source>
+        <translation>CAT compartit disponible al port de xarxa local %1</translation>
     </message>
     <message>
         <source>Shared CAT on 127.0.0.1:%1: other programs connect as &quot;Hamlib NET rigctl&quot;</source>
@@ -13457,6 +23266,18 @@ Camps extra conservats: %8</translation>
     <message>
         <source>Rotor: memory &quot;%1&quot; at %2°</source>
         <translation>Rotor: memòria &quot;%1&quot; a %2°</translation>
+    </message>
+    <message>
+        <source>Elevation control is unavailable with the ARCO connection.</source>
+        <translation>El control d&apos;elevació no està disponible amb la connexió ARCO.</translation>
+    </message>
+    <message>
+        <source>Connect the rotor before sending elevation.</source>
+        <translation>Connecteu el rotor abans d&apos;enviar l&apos;elevació.</translation>
+    </message>
+    <message>
+        <source>Enter a valid azimuth.</source>
+        <translation>Introduïu un azimut vàlid.</translation>
     </message>
     <message>
         <source>Simulated control box, starting…</source>
@@ -13793,6 +23614,18 @@ Camps extra conservats: %8</translation>
 <context>
     <name>decolog::app::VoiceKeyerController</name>
     <message>
+        <source>Finish or cancel the pending settings import first.</source>
+        <translation>Primer acabeu o cancel·leu la importació de la configuració pendent.</translation>
+    </message>
+    <message>
+        <source>Could not save the voice message review.</source>
+        <translation>No s&apos;ha pogut desar la revisió del missatge de veu.</translation>
+    </message>
+    <message>
+        <source>Review voice messages and labels after the interrupted settings import.</source>
+        <translation>Reviseu els missatges de veu i les etiquetes després de la importació de la configuració interrompuda.</translation>
+    </message>
+    <message>
         <source>F%1 has no recorded message</source>
         <translation>F%1 no té cap missatge enregistrat</translation>
     </message>
@@ -13845,6 +23678,117 @@ Camps extra conservats: %8</translation>
     </message>
 </context>
 <context>
+    <name>decolog::core</name>
+    <message>
+        <source>The destination exists and is not a POTA catalogue.</source>
+        <translation>La destinació existeix i no és un catàleg POTA.</translation>
+    </message>
+    <message>
+        <source>The CSV is unavailable or exceeds the size limit.</source>
+        <translation>El CSV no està disponible o supera el límit de mida.</translation>
+    </message>
+    <message>
+        <source>Cannot create a CSV snapshot.</source>
+        <translation>No es pot crear una instantània CSV.</translation>
+    </message>
+    <message>
+        <source>Cannot copy the CSV snapshot.</source>
+        <translation>No es pot copiar la instantània CSV.</translation>
+    </message>
+    <message>
+        <source>Catalogue import cancelled or cannot read the CSV.</source>
+        <translation>La importació del catàleg s&apos;ha cancel·lat o no es pot llegir el CSV.</translation>
+    </message>
+    <message>
+        <source>Invalid POTA CSV header.</source>
+        <translation>Capçalera CSV POTA no vàlida.</translation>
+    </message>
+    <message>
+        <source>The POTA CSV is missing required columns.</source>
+        <translation>El CSV POTA no té columnes obligatòries.</translation>
+    </message>
+    <message>
+        <source>Cannot create the catalogue directory.</source>
+        <translation>No es pot crear el directori del catàleg.</translation>
+    </message>
+    <message>
+        <source>Cannot create a temporary catalogue.</source>
+        <translation>No es pot crear un catàleg temporal.</translation>
+    </message>
+    <message>
+        <source>Cannot create the temporary catalogue.</source>
+        <translation>No es pot crear el catàleg temporal.</translation>
+    </message>
+    <message>
+        <source>Cannot initialise the catalogue.</source>
+        <translation>No es pot inicialitzar el catàleg.</translation>
+    </message>
+    <message>
+        <source>The CSV contains a malformed record.</source>
+        <translation>El CSV conté un registre mal format.</translation>
+    </message>
+    <message>
+        <source>The CSV contains an invalid reference or status.</source>
+        <translation>El CSV conté una referència o un estat no vàlids.</translation>
+    </message>
+    <message>
+        <source>The CSV contains duplicate references or cannot be stored.</source>
+        <translation>El CSV conté referències duplicades o no es pot emmagatzemar.</translation>
+    </message>
+    <message>
+        <source>Catalogue import cancelled.</source>
+        <translation>S&apos;ha cancel·lat la importació del catàleg.</translation>
+    </message>
+    <message>
+        <source>The CSV is empty or cannot be read.</source>
+        <translation>El CSV està buit o no es pot llegir.</translation>
+    </message>
+    <message>
+        <source>Cannot store catalogue metadata.</source>
+        <translation>No es poden emmagatzemar les metadades del catàleg.</translation>
+    </message>
+    <message>
+        <source>Cannot commit the catalogue.</source>
+        <translation>No es pot comprometre el catàleg.</translation>
+    </message>
+    <message>
+        <source>The destination changed and is not a POTA catalogue.</source>
+        <translation>La destinació ha canviat i no és un catàleg POTA.</translation>
+    </message>
+    <message>
+        <source>Cannot save the catalogue.</source>
+        <translation>No es pot desar el catàleg.</translation>
+    </message>
+    <message>
+        <source>Catalogue import cancelled or cannot read the catalogue.</source>
+        <translation>La importació del catàleg s&apos;ha cancel·lat o no es pot llegir el catàleg.</translation>
+    </message>
+    <message>
+        <source>Cannot commit the catalogue file.</source>
+        <translation>No es pot confirmar el fitxer de catàleg.</translation>
+    </message>
+    <message>
+        <source>The destination exists and is not a SOTA catalogue.</source>
+        <translation>La destinació existeix i no és un catàleg SOTA.</translation>
+    </message>
+    <message>
+        <source>The SOTA CSV header or version is invalid.</source>
+        <translation>La capçalera o la versió del CSV SOTA no és vàlida.</translation>
+    </message>
+    <message>
+        <source>The SOTA CSV is missing required columns.</source>
+        <translation>El CSV SOTA no té columnes obligatòries.</translation>
+    </message>
+    <message>
+        <source>The CSV contains an invalid reference or validity period.</source>
+        <translation>El CSV conté una referència o període de validesa no vàlid.</translation>
+    </message>
+    <message>
+        <source>The destination changed and is not a SOTA catalogue.</source>
+        <translation>La destinació ha canviat i no és un catàleg SOTA.</translation>
+    </message>
+</context>
+<context>
     <name>decolog::core::CallbookClient</name>
     <message>
         <source>%1 not found on %2</source>
@@ -13868,6 +23812,21 @@ Camps extra conservats: %8</translation>
     </message>
 </context>
 <context>
+    <name>decolog::core::CatShare</name>
+    <message>
+        <source>Shared CAT client disconnected before releasing PTT. Release requested.</source>
+        <translation>El client CAT compartit s&apos;ha desconnectat abans d&apos;alliberar PTT. S&apos;ha sol·licitat l&apos;alliberament.</translation>
+    </message>
+    <message>
+        <source>The radio reported RX before the shared CAT client released PTT.</source>
+        <translation>La ràdio va informar RX abans que el client CAT compartit alliberés PTT.</translation>
+    </message>
+    <message>
+        <source>PTT status unavailable during shared CAT transmission.</source>
+        <translation>L&apos;estat PTT no està disponible durant la transmissió CAT compartida.</translation>
+    </message>
+</context>
+<context>
     <name>decolog::core::CloudSync</name>
     <message>
         <source>This Cloud server does not know shared logs yet: it has to be updated.</source>
@@ -13876,6 +23835,10 @@ Camps extra conservats: %8</translation>
     <message>
         <source>This Cloud server does not know this request (%1): it is older than your DecoDXLog and has to be updated.</source>
         <translation>Aquest servidor Cloud no coneix aquesta petició (%1): és més vell que el teu DecoDXLog i s&apos;ha d&apos;actualitzar.</translation>
+    </message>
+    <message>
+        <source>Invalid Cloud download response</source>
+        <translation>Resposta de baixada del núvol no vàlida</translation>
     </message>
 </context>
 <context>
@@ -14142,6 +24105,18 @@ Camps extra conservats: %8</translation>
         <translation>Només per als QSO d&apos;aquest perfil; buit = el compte general</translation>
     </message>
     <message>
+        <source>A credential operation is already in progress for this service</source>
+        <translation>Ja hi ha una operació de credencials en curs per a aquest servei</translation>
+    </message>
+    <message>
+        <source>Wavelog credentials are being changed by another process</source>
+        <translation>Les credencials de Wavelog s&apos;estan canviant mitjançant un altre procés</translation>
+    </message>
+    <message>
+        <source>Cannot record the credential change</source>
+        <translation>No es pot registrar el canvi de credencial</translation>
+    </message>
+    <message>
         <source>Account saved</source>
         <translation>Compte desat</translation>
     </message>
@@ -14156,6 +24131,10 @@ Camps extra conservats: %8</translation>
     <message>
         <source>Removed</source>
         <translation>Tret</translation>
+    </message>
+    <message>
+        <source>System keystore did not respond; check for a permission request</source>
+        <translation>El magatzem de claus del sistema no ha respost; comproveu si hi ha una sol·licitud de permís</translation>
     </message>
     <message>
         <source>No system keystore in this build</source>
@@ -14209,6 +24188,157 @@ Camps extra conservats: %8</translation>
         <source>Cannot read the system keystore</source>
         <translation>No es pot llegir el clauer del sistema</translation>
     </message>
+    <message>
+        <source>Could not remove the credential</source>
+        <translation>No s&apos; ha pogut eliminar el &quot; credential &quot;</translation>
+    </message>
+</context>
+<context>
+    <name>decolog::core::CredentialTransferJob</name>
+    <message>
+        <source>Open a saved log, choose a safe local file and use a password of at least 12 characters.</source>
+        <translation>Obriu un registre desat, trieu un fitxer local segur i utilitzeu una contrasenya d&apos;almenys 12 caràcters.</translation>
+    </message>
+    <message>
+        <source>Cannot read credential settings; no file was written.</source>
+        <translation>No es pot llegir la configuració de credencials; no s&apos;ha escrit cap fitxer.</translation>
+    </message>
+    <message>
+        <source>Some credentials need review: %1. You can export the available credentials separately.</source>
+        <translation>Algunes credencials necessiten una revisió: %1. Podeu exportar les credencials disponibles per separat.</translation>
+    </message>
+    <message>
+        <source>A saved cluster password has no matching source or needs review; no file was written.</source>
+        <translation>Una contrasenya de clúster desada no té cap font coincident o necessita una revisió; no s&apos;ha escrit cap fitxer.</translation>
+    </message>
+    <message>
+        <source>Cannot read the cluster sources; no file was written.</source>
+        <translation>No es poden llegir les fonts del clúster; no s&apos;ha escrit cap fitxer.</translation>
+    </message>
+    <message>
+        <source>A cluster source changed; no file was written.</source>
+        <translation>Una font del clúster ha canviat; no s&apos;ha escrit cap fitxer.</translation>
+    </message>
+    <message>
+        <source>There are no stored service credentials to export.</source>
+        <translation>No hi ha credencials de servei emmagatzemades per exportar.</translation>
+    </message>
+    <message>
+        <source>A credential or station changed during export; no file was written.</source>
+        <translation>Una credencial o estació canviada durant l&apos;exportació; no s&apos;ha escrit cap fitxer.</translation>
+    </message>
+    <message>
+        <source>Reading credentials from the system keychain…</source>
+        <translation>Llegint les credencials del clauer del sistema...</translation>
+    </message>
+    <message>
+        <source>The log changed; no credential file was written.</source>
+        <translation>El registre ha canviat; no s&apos;ha escrit cap fitxer de credencials.</translation>
+    </message>
+    <message>
+        <source>Could not protect the credentials; no file was written.</source>
+        <translation>No s&apos;han pogut protegir les credencials; no s&apos;ha escrit cap fitxer.</translation>
+    </message>
+    <message>
+        <source>Choose a safe file outside the log database.</source>
+        <translation>Trieu un fitxer segur fora de la base de dades de registre.</translation>
+    </message>
+    <message>
+        <source>Could not write the protected credential file.</source>
+        <translation>No s&apos;ha pogut escriure el fitxer de credencials protegit.</translation>
+    </message>
+    <message>
+        <source>Protected credentials exported; %1 unavailable credentials were omitted.</source>
+        <translation>S&apos;han exportat credencials protegides; S&apos;han omès les credencials no disponibles de %1.</translation>
+    </message>
+    <message>
+        <source>Protected credentials exported.</source>
+        <translation>S&apos;han exportat credencials protegides.</translation>
+    </message>
+    <message>
+        <source>Open a saved log and choose a protected credential file.</source>
+        <translation>Obriu un registre desat i trieu un fitxer de credencials protegit.</translation>
+    </message>
+    <message>
+        <source>Could not read the protected credential file.</source>
+        <translation>No s&apos;ha pogut llegir el fitxer de credencials protegit.</translation>
+    </message>
+    <message>
+        <source>Password incorrect or protected credential file invalid.</source>
+        <translation>La contrasenya és incorrecta o el fitxer de credencial protegit no és vàlid.</translation>
+    </message>
+    <message>
+        <source>A cluster source is missing or differs in host, port or login. Import and review the sources first.</source>
+        <translation>Falta una font de clúster o és diferent en l&apos;amfitrió, el port o l&apos;inici de sessió. Importeu i reviseu les fonts primer.</translation>
+    </message>
+    <message>
+        <source>A station profile is missing. Import the settings and profiles first.</source>
+        <translation>Falta un perfil d&apos;estació. Importeu primer la configuració i els perfils.</translation>
+    </message>
+    <message>
+        <source>No credentials imported; %1 already exist. The file omitted %2 unavailable credentials.</source>
+        <translation>No s&apos;han importat credencials; %1 ja existeix. El fitxer ha omès les credencials %2 no disponibles.</translation>
+    </message>
+    <message>
+        <source>No credentials imported; %1 already exist.</source>
+        <translation>No s&apos;han importat credencials; %1 ja existeix.</translation>
+    </message>
+    <message>
+        <source>Wait for the current QSL upload to finish before importing credentials.</source>
+        <translation>Espereu que finalitzi la càrrega de QSL actual abans d&apos;importar les credencials.</translation>
+    </message>
+    <message>
+        <source>Saving credentials in the system keychain…</source>
+        <translation>S&apos;estan desant les credencials al clauer del sistema...</translation>
+    </message>
+    <message>
+        <source>The log changed; %1 credentials were imported.</source>
+        <translation>El registre ha canviat; S&apos;han importat les credencials %1.</translation>
+    </message>
+    <message>
+        <source>Imported %1 credentials; %2 existing credentials were kept. The file omitted %3 unavailable credentials.</source>
+        <translation>Credencials %1 importades; %2 es van mantenir les credencials existents. El fitxer ha omès les credencials %3 no disponibles.</translation>
+    </message>
+    <message>
+        <source>Imported %1 credentials; %2 existing credentials were kept.</source>
+        <translation>Credencials %1 importades; %2 es van mantenir les credencials existents.</translation>
+    </message>
+    <message>
+        <source>A station profile changed; %1 credentials were imported.</source>
+        <translation>El perfil d&apos;una estació ha canviat; S&apos;han importat les credencials %1.</translation>
+    </message>
+    <message>
+        <source>Could not restore cluster commands; disconnect the source and retry. %1 entries were imported.</source>
+        <translation>No s&apos;han pogut restaurar les ordres del clúster; desconnecteu la font i torneu-ho a provar. S&apos;han importat les entrades %1.</translation>
+    </message>
+    <message>
+        <source>A credential could not be read or changed during export; no file was written.</source>
+        <translation>No s&apos; ha pogut llegir o canviar durant l&apos; exportació, no s&apos; ha escrit cap fitxer.</translation>
+    </message>
+    <message>
+        <source>Could not bind the node password to its source; %1 credentials were imported.</source>
+        <translation>No s&apos; ha pogut vincular la contrasenya del node a la seva font; %1 S&apos; han importat les credencials.</translation>
+    </message>
+    <message>
+        <source>Could not check the system keychain; %1 credentials were imported. You can retry.</source>
+        <translation>No s&apos; ha pogut comprovar la clau del sistema; %1 S&apos; han importat les credencials. Podeu reintentar- ho.</translation>
+    </message>
+    <message>
+        <source>Could not prepare the services for credential import.</source>
+        <translation>No s&apos; han pogut preparar els serveis per importar la confiança.</translation>
+    </message>
+    <message>
+        <source>Could not save a credential; %1 were imported. You can retry.</source>
+        <translation>No s&apos; ha pogut desar un credential; s&apos; ha importat %1. Podeu tornar- ho a intentar.</translation>
+    </message>
+    <message>
+        <source>The legacy Club Log key was stored securely, but another key is active. Review the setting.</source>
+        <translation>La clau de registre del club antic s&apos; ha desat de forma segura, però hi ha una altra clau activa. Reviseu l&apos; arranjament.</translation>
+    </message>
+    <message>
+        <source>Waiting for the system keychain. Check for an authorization request.</source>
+        <translation>S&apos; està esperant que la clau de clau del sistema es desencadenai. Comproveu una petició d&apos; autorització.</translation>
+    </message>
 </context>
 <context>
     <name>decolog::core::CwKeyer</name>
@@ -14229,7 +24359,26 @@ Camps extra conservats: %8</translation>
     </message>
 </context>
 <context>
+    <name>decolog::core::DecoPortLogServer</name>
+    <message>
+        <source>no password: DecoPort does not run unsigned</source>
+        <translation>sense contrasenya: DecoPort no funciona sense signatura</translation>
+    </message>
+    <message>
+        <source>DecoPort: %1 ignored for %2 minutes, wrong or missing signature</source>
+        <translation>DecoPort: %1 ignorat durant %2 minuts, signatura incorrecta o absent</translation>
+    </message>
+    <message>
+        <source>DecoPort: QSO %1 not sent, the record is empty or too long</source>
+        <translation>DecoPort: QSO %1 no enviat, el registre és buit o massa llarg</translation>
+    </message>
+</context>
+<context>
     <name>decolog::core::LotwClient</name>
+    <message>
+        <source>LoTW: username and password are required</source>
+        <translation>LoTW: el nom d&apos;usuari i la contrasenya són necessaris</translation>
+    </message>
     <message>
         <source>LoTW: download cancelled</source>
         <translation>LoTW: baixada cancel·lada</translation>
@@ -14267,6 +24416,357 @@ Camps extra conservats: %8</translation>
     </message>
 </context>
 <context>
+    <name>decolog::core::PredictPassPlanner</name>
+    <message>
+        <source>Invalid pass response size</source>
+        <translation>Mida de resposta de passada no vàlida</translation>
+    </message>
+</context>
+<context>
+    <name>decolog::core::PredictTracker</name>
+    <message>
+        <source>A current tracker reading and current orbital data are required.</source>
+        <translation>Es requereix una lectura actual del rastrejador i les dades orbitals actuals.</translation>
+    </message>
+    <message>
+        <source>Read the selected satellite before pointing the rotor.</source>
+        <translation>Llegeix el satèl·lit seleccionat abans d&apos;apuntar el rotor.</translation>
+    </message>
+    <message>
+        <source>The satellite is below the horizon or its position is invalid.</source>
+        <translation>El satèl·lit està per sota de l&apos;horitzó o la seva posició no és vàlida.</translation>
+    </message>
+    <message>
+        <source>Enter finite positive nominal frequencies.</source>
+        <translation>Introduïu freqüències nominals positives finites.</translation>
+    </message>
+    <message>
+        <source>Independent frequencies do not use a transponder offset.</source>
+        <translation>Les freqüències independents no utilitzen un desplaçament del transponder.</translation>
+    </message>
+    <message>
+        <source>Enter a positive half bandwidth and an offset inside it.</source>
+        <translation>Introduïu una mitja amplada de banda positiva i un desplaçament dins d&apos;ella.</translation>
+    </message>
+    <message>
+        <source>Unsupported transponder mapping.</source>
+        <translation>Mapatge de transpondedor no compatible.</translation>
+    </message>
+    <message>
+        <source>The resulting nominal frequencies are invalid.</source>
+        <translation>Les freqüències nominals resultants no són vàlides.</translation>
+    </message>
+    <message>
+        <source>A current PREDICT reading is required</source>
+        <translation>Cal una lectura actual de PREDICT</translation>
+    </message>
+    <message>
+        <source>Enter valid positive TX and RX frequencies in MHz</source>
+        <translation>Introduïu freqüències positives TX i RX vàlides en MHz</translation>
+    </message>
+    <message>
+        <source>The tracker reading has expired; read it again</source>
+        <translation>La lectura del rastrejador ha caducat; tornar-lo a llegir</translation>
+    </message>
+    <message>
+        <source>Orbital data is old or dated in the future</source>
+        <translation>Les dades orbitals són antigues o estan datades en el futur</translation>
+    </message>
+    <message>
+        <source>Doppler correction produced an invalid frequency</source>
+        <translation>La correcció Doppler va produir una freqüència no vàlida</translation>
+    </message>
+</context>
+<context>
+    <name>decolog::core::QslOcrAcquisition</name>
+    <message>
+        <source>Choose a completed OCR image and one to 100 QSO</source>
+        <translation>Trieu una imatge OCR completada i d&apos;un a 100 QSO</translation>
+    </message>
+    <message>
+        <source>Cannot open review history</source>
+        <translation>No es pot obrir l&apos;historial de ressenyes</translation>
+    </message>
+    <message>
+        <source>Acquisition is unavailable</source>
+        <translation>L&apos;adquisició no està disponible</translation>
+    </message>
+    <message>
+        <source>Cannot read review history</source>
+        <translation>No es pot llegir l&apos;historial de ressenyes</translation>
+    </message>
+    <message>
+        <source>Review history cancelled</source>
+        <translation>S&apos;ha cancel·lat l&apos;historial de ressenyes</translation>
+    </message>
+    <message>
+        <source>Choose an open file-backed log</source>
+        <translation>Trieu un registre obert amb una còpia de seguretat de fitxers</translation>
+    </message>
+    <message>
+        <source>Choose an acquisition and a reviewed text of at most 65536 characters</source>
+        <translation>Trieu una adquisició i un text revisat d&apos;un màxim de 65536 caràcters</translation>
+    </message>
+    <message>
+        <source>Acquisition is unavailable or undone</source>
+        <translation>L&apos;adquisició no està disponible o es desfer</translation>
+    </message>
+    <message>
+        <source>Review changed; refresh before saving</source>
+        <translation>La revisió ha canviat; actualitzeu abans de desar</translation>
+    </message>
+    <message>
+        <source>Cannot save the reviewed text</source>
+        <translation>No es pot desar el text revisat</translation>
+    </message>
+    <message>
+        <source>Invalid OCR acquisition</source>
+        <translation>Adquisició OCR no vàlida</translation>
+    </message>
+    <message>
+        <source>The selected log is unavailable</source>
+        <translation>El registre seleccionat no està disponible</translation>
+    </message>
+    <message>
+        <source>Invalid or duplicate QSO selection</source>
+        <translation>Selecció de QSO no vàlida o duplicada</translation>
+    </message>
+    <message>
+        <source>The OCR image copy is unavailable</source>
+        <translation>La còpia de la imatge OCR no està disponible</translation>
+    </message>
+    <message>
+        <source>Acquisition cancelled</source>
+        <translation>Adquisició cancel·lada</translation>
+    </message>
+    <message>
+        <source>The OCR image copy changed; read the image again</source>
+        <translation>La còpia de la imatge OCR ha canviat; tornar a llegir la imatge</translation>
+    </message>
+    <message>
+        <source>A selected QSO changed or is no longer available; search again</source>
+        <translation>Un QSO seleccionat ha canviat o ja no està disponible; cerca de nou</translation>
+    </message>
+    <message>
+        <source>The existing attachment does not match the image copy; review the QSL archive</source>
+        <translation>El fitxer adjunt existent no coincideix amb la còpia de la imatge; revisar l&apos;arxiu QSL</translation>
+    </message>
+    <message>
+        <source>Cannot save the OCR acquisition</source>
+        <translation>No es pot desar l&apos;adquisició d&apos;OCR</translation>
+    </message>
+    <message>
+        <source>Choose a QSO in an open file-backed log</source>
+        <translation>Trieu un QSO en un registre obert amb una còpia de seguretat de fitxers</translation>
+    </message>
+    <message>
+        <source>Cannot open the log for reviewing acquisitions</source>
+        <translation>No es pot obrir el registre per revisar les adquisicions</translation>
+    </message>
+    <message>
+        <source>Cannot review OCR acquisitions</source>
+        <translation>No es poden revisar les adquisicions d&apos;OCR</translation>
+    </message>
+    <message>
+        <source>Review cancelled</source>
+        <translation>S&apos;ha cancel·lat la revisió</translation>
+    </message>
+    <message>
+        <source>The open log changed</source>
+        <translation>El registre obert ha canviat</translation>
+    </message>
+    <message>
+        <source>The operation was saved in the original log; the open log has changed. Review the original log before repeating it.</source>
+        <translation>L&apos;operació es va desar al registre original; el registre obert ha canviat. Reviseu el registre original abans de repetir-lo.</translation>
+    </message>
+    <message>
+        <source>The operation failed in the original log; the open log has changed. %1</source>
+        <translation>L&apos;operació ha fallat al registre original; el registre obert ha canviat. %1</translation>
+    </message>
+    <message>
+        <source>Choose a saved OCR acquisition</source>
+        <translation>Trieu una adquisició OCR desada</translation>
+    </message>
+    <message>
+        <source>Undo cancelled</source>
+        <translation>Desfer cancel·lat</translation>
+    </message>
+    <message>
+        <source>Acquisition is unavailable or already undone</source>
+        <translation>L&apos;adquisició no està disponible o ja està desfet</translation>
+    </message>
+    <message>
+        <source>A QSO or attachment link changed; undo requires manual review</source>
+        <translation>S&apos;ha canviat un QSO o un enllaç adjunt; desfer requereix una revisió manual</translation>
+    </message>
+    <message>
+        <source>Acquisition has no recorded QSO</source>
+        <translation>L&apos;adquisició no té QSO registrat</translation>
+    </message>
+    <message>
+        <source>Cannot undo the OCR acquisition</source>
+        <translation>No es pot desfer l&apos;adquisició d&apos;OCR</translation>
+    </message>
+</context>
+<context>
+    <name>decolog::core::QslOcrSearch</name>
+    <message>
+        <source>Choose a valid UTC date and time</source>
+        <translation>Trieu una data i hora UTC vàlides</translation>
+    </message>
+    <message>
+        <source>Choose a callsign and an open file-backed log</source>
+        <translation>Trieu un indicatiu i un registre obert amb una còpia de seguretat de fitxers</translation>
+    </message>
+    <message>
+        <source>Cannot open the log for searching</source>
+        <translation>No es pot obrir el registre per a la cerca</translation>
+    </message>
+    <message>
+        <source>Cannot search the log</source>
+        <translation>No es pot cercar el registre</translation>
+    </message>
+    <message>
+        <source>Search cancelled</source>
+        <translation>La cerca s&apos;ha cancel·lat</translation>
+    </message>
+    <message>
+        <source>The open log changed</source>
+        <translation>El registre obert ha canviat</translation>
+    </message>
+</context>
+<context>
+    <name>decolog::core::RadioNet</name>
+    <message>
+        <source>Log is not open</source>
+        <translation>El registre no està obert</translation>
+    </message>
+    <message>
+        <source>Radio net session not found</source>
+        <translation>No s&apos;ha trobat la sessió de la xarxa de ràdio</translation>
+    </message>
+    <message>
+        <source>Enter a session name (up to 160 characters)</source>
+        <translation>Introduïu un nom de sessió (fins a 160 caràcters)</translation>
+    </message>
+    <message>
+        <source>Enter a reminder duration from 1 to 86400 seconds</source>
+        <translation>Introduïu una durada de recordatori d&apos;1 a 86400 segons</translation>
+    </message>
+    <message>
+        <source>Cannot save session</source>
+        <translation>No es pot desar la sessió</translation>
+    </message>
+    <message>
+        <source>Open an active radio net first</source>
+        <translation>Obriu primer una xarxa de ràdio activa</translation>
+    </message>
+    <message>
+        <source>The log file changed; reopen it</source>
+        <translation>El fitxer de registre ha canviat; tornar-lo a obrir</translation>
+    </message>
+    <message>
+        <source>Invalid radio net reminder deadline</source>
+        <translation>La data límit del recordatori de la xarxa de ràdio no és vàlida</translation>
+    </message>
+    <message>
+        <source>Radio net session changed; select it again</source>
+        <translation>La sessió de la xarxa de ràdio ha canviat; torna a seleccionar-lo</translation>
+    </message>
+    <message>
+        <source>Use 2–32 letters, digits or slashes for the callsign</source>
+        <translation>Utilitzeu de 2 a 32 lletres, dígits o barres obliques per a l&apos;indicatiu</translation>
+    </message>
+    <message>
+        <source>Name or notes are too long</source>
+        <translation>El nom o les notes són massa llargs</translation>
+    </message>
+    <message>
+        <source>Cannot save check-in</source>
+        <translation>No es pot desar el registre d&apos;entrada</translation>
+    </message>
+    <message>
+        <source>Participant changed; reopen the editor</source>
+        <translation>Participant canviat; tornar a obrir l&apos;editor</translation>
+    </message>
+    <message>
+        <source>Cannot save participant</source>
+        <translation>No es pot desar el participant</translation>
+    </message>
+    <message>
+        <source>Invalid participant status</source>
+        <translation>Estat de participant no vàlid</translation>
+    </message>
+    <message>
+        <source>Participant not found</source>
+        <translation>No s&apos;ha trobat el participant</translation>
+    </message>
+    <message>
+        <source>Cannot save status</source>
+        <translation>No es pot desar l&apos;estat</translation>
+    </message>
+    <message>
+        <source>No available participants</source>
+        <translation>No hi ha participants disponibles</translation>
+    </message>
+    <message>
+        <source>Cannot save turn</source>
+        <translation>No es pot guardar el torn</translation>
+    </message>
+    <message>
+        <source>Invalid movement</source>
+        <translation>Moviment no vàlid</translation>
+    </message>
+    <message>
+        <source>Participant is already at the edge</source>
+        <translation>El participant ja està a la vora</translation>
+    </message>
+    <message>
+        <source>Cannot reorder participant</source>
+        <translation>No es pot reordenar el participant</translation>
+    </message>
+    <message>
+        <source>Cannot close session</source>
+        <translation>No es pot tancar la sessió</translation>
+    </message>
+    <message>
+        <source>Select a closed session</source>
+        <translation>Seleccioneu una sessió tancada</translation>
+    </message>
+    <message>
+        <source>Cannot reopen session</source>
+        <translation>No es pot reobrir la sessió</translation>
+    </message>
+    <message>
+        <source>Select a session and a local export file</source>
+        <translation>Seleccioneu una sessió i un fitxer d&apos;exportació local</translation>
+    </message>
+    <message>
+        <source>A file-backed log is required for export</source>
+        <translation>Es requereix un registre amb una còpia de seguretat de fitxers per exportar</translation>
+    </message>
+    <message>
+        <source>The log file changed; reopen it before exporting</source>
+        <translation>El fitxer de registre ha canviat; torna a obrir abans d&apos;exportar</translation>
+    </message>
+    <message>
+        <source>Choose a file outside the open log database</source>
+        <translation>Trieu un fitxer fora de la base de dades de registre oberta</translation>
+    </message>
+    <message>
+        <source>Export cancelled</source>
+        <translation>Exportació cancel·lada</translation>
+    </message>
+    <message>
+        <source>Export saved from the original log %1; the current log or session changed.</source>
+        <translation>Exportació desada del registre original %1; el registre o sessió actual ha canviat.</translation>
+    </message>
+    <message>
+        <source>Export from the original log %1 failed: %2</source>
+        <translation>L&apos;exportació del registre original %1 ha fallat: %2</translation>
+    </message>
+</context>
+<context>
     <name>decolog::core::RigControl</name>
     <message>
         <source>Radio connected (rigctld %1:%2)</source>
@@ -14283,6 +24783,30 @@ Camps extra conservats: %8</translation>
     <message>
         <source>Radio off</source>
         <translation>Ràdio apagada</translation>
+    </message>
+    <message>
+        <source>Shared CAT: the radio has not confirmed RX yet. PTT release is still in progress.</source>
+        <translation>CAT compartit: la ràdio encara no ha confirmat RX. El llançament de PTT encara està en curs.</translation>
+    </message>
+    <message>
+        <source>PTT release was not acknowledged. Check the radio&apos;s TX state.</source>
+        <translation>No es va reconèixer l&apos;alliberament de PTT. Comproveu l&apos;estat de TX de la ràdio.</translation>
+    </message>
+    <message>
+        <source>Shared CAT: frequency check timed out before transmission.</source>
+        <translation>CAT compartit: es va esgotar el temps de comprovació de la freqüència abans de la transmissió.</translation>
+    </message>
+    <message>
+        <source>Shared CAT: TX could not be confirmed; releasing PTT. Check the radio connection and PTT readback.</source>
+        <translation>CAT compartit: no s&apos;ha pogut confirmar TX; alliberant PTT. Comproveu la connexió de ràdio i la lectura de PTT.</translation>
+    </message>
+    <message>
+        <source>Shared CAT: requested %1 Hz, radio reports %2 Hz. Transmission cancelled.</source>
+        <translation>CAT compartit: sol·licitat %1 Hz, informes de ràdio %2 Hz. Transmissió cancel·lada.</translation>
+    </message>
+    <message>
+        <source>Shared CAT: could not verify the frequency before transmission.</source>
+        <translation>CAT compartit: no s&apos;ha pogut verificar la freqüència abans de la transmissió.</translation>
     </message>
     <message>
         <source>The radio is not connected: nothing sent in CW</source>
@@ -14387,6 +24911,10 @@ Camps extra conservats: %8</translation>
 <context>
     <name>decolog::core::RotorLink</name>
     <message>
+        <source>rotctld position has expired</source>
+        <translation>La posició rotctld ha caducat</translation>
+    </message>
+    <message>
         <source>Rotor: connected to DecoRotor on %1:%2</source>
         <translation>Rotor: connectat a DecoRotor a %1:%2</translation>
     </message>
@@ -14422,12 +24950,110 @@ Camps extra conservats: %8</translation>
         <source>Rotor: connected to MicroHAM ARCO on %1</source>
         <translation>Rotor: connectat a MicroHAM ARCO a %1</translation>
     </message>
+    <message>
+        <source>Rotor gateway reported an unspecified error</source>
+        <translation>La passarel·la del rotor ha informat d&apos;un error no especificat</translation>
+    </message>
+    <message>
+        <source>rotctld command rejected: %1</source>
+        <translation>S&apos;ha rebutjat l&apos;ordre rotctld: %1</translation>
+    </message>
+    <message>
+        <source>Invalid rotctld position response</source>
+        <translation>Resposta de posició rotctld no vàlida</translation>
+    </message>
+</context>
+<context>
+    <name>decolog::core::RoverSession</name>
+    <message>
+        <source>Log is not open</source>
+        <translation>El registre no està obert</translation>
+    </message>
+    <message>
+        <source>Enter a session name and a valid locator</source>
+        <translation>Introduïu un nom de sessió i un localitzador vàlid</translation>
+    </message>
+    <message>
+        <source>The selected station profile is not available</source>
+        <translation>El perfil de l&apos;estació seleccionada no està disponible</translation>
+    </message>
+    <message>
+        <source>Cannot save rover session</source>
+        <translation>No es pot desar la sessió del mòbil</translation>
+    </message>
+    <message>
+        <source>Enter a valid locator</source>
+        <translation>Introduïu un localitzador vàlid</translation>
+    </message>
+    <message>
+        <source>Start a rover session first</source>
+        <translation>Inicieu primer una sessió de rover</translation>
+    </message>
+    <message>
+        <source>Cannot save rover position</source>
+        <translation>No es pot desar la posició del mòbil</translation>
+    </message>
+    <message>
+        <source>No active rover session</source>
+        <translation>No hi ha sessió de rover activa</translation>
+    </message>
+    <message>
+        <source>Rover session not found</source>
+        <translation>No s&apos;ha trobat la sessió del rover</translation>
+    </message>
+    <message>
+        <source>Cannot read rover session</source>
+        <translation>No es pot llegir la sessió del rover</translation>
+    </message>
+    <message>
+        <source>The QSO time is outside the rover position history</source>
+        <translation>El temps QSO està fora de l&apos;historial de posicions del mòbil</translation>
+    </message>
+    <message>
+        <source>Several rover positions were recorded in this minute; resolve the QSO locator manually</source>
+        <translation>En aquest minut es van registrar diverses posicions de rover; resoldre el localitzador de QSO manualment</translation>
+    </message>
+    <message>
+        <source>Cannot read rover position history</source>
+        <translation>No es pot llegir l&apos;historial de posicions del mòbil</translation>
+    </message>
+    <message>
+        <source>System clock moved backwards; cannot record rover position</source>
+        <translation>El rellotge del sistema es va moure cap enrere; no pot registrar la posició del mòbil</translation>
+    </message>
 </context>
 <context>
     <name>decolog::core::SolarFetcher</name>
     <message>
         <source>The solar data cannot be read</source>
         <translation>Les dades solars no es poden llegir</translation>
+    </message>
+</context>
+<context>
+    <name>decolog::core::SotaCatalogue</name>
+    <message>
+        <source>The download exceeds the size limit.</source>
+        <translation>La descàrrega supera el límit de mida.</translation>
+    </message>
+    <message>
+        <source>The download is too large or cannot be saved.</source>
+        <translation>La baixada és massa gran o no es pot desar.</translation>
+    </message>
+    <message>
+        <source>Catalogue update cancelled.</source>
+        <translation>Actualització del catàleg cancel·lada.</translation>
+    </message>
+    <message>
+        <source>The catalogue redirect is not permitted.</source>
+        <translation>No es permet la redirecció del catàleg.</translation>
+    </message>
+    <message>
+        <source>Cannot reset the download file.</source>
+        <translation>No es pot restablir el fitxer de baixada.</translation>
+    </message>
+    <message>
+        <source>The catalogue download failed or was incomplete.</source>
+        <translation>La descàrrega del catàleg ha fallat o estava incompleta.</translation>
     </message>
 </context>
 <context>
@@ -14462,6 +25088,49 @@ Camps extra conservats: %8</translation>
     </message>
 </context>
 <context>
+    <name>decolog::core::TesseractOcr</name>
+    <message>
+        <source>OCR timed out</source>
+        <translation>S&apos;ha esgotat el temps d&apos;OCR</translation>
+    </message>
+    <message>
+        <source>Cannot start the OCR engine</source>
+        <translation>No es pot iniciar el motor OCR</translation>
+    </message>
+    <message>
+        <source>OCR cancelled</source>
+        <translation>OCR cancel·lat</translation>
+    </message>
+    <message>
+        <source>OCR output is too large</source>
+        <translation>La sortida OCR és massa gran</translation>
+    </message>
+    <message>
+        <source>OCR engine failed</source>
+        <translation>El motor OCR ha fallat</translation>
+    </message>
+    <message>
+        <source>Choose a readable local image up to 32 MB</source>
+        <translation>Trieu una imatge local llegible de fins a 32 MB</translation>
+    </message>
+    <message>
+        <source>Unsupported image or image dimensions too large</source>
+        <translation>Imatge no compatible o dimensions de la imatge massa grans</translation>
+    </message>
+    <message>
+        <source>Tesseract OCR was not found</source>
+        <translation>No s&apos;ha trobat Tesseract OCR</translation>
+    </message>
+    <message>
+        <source>Cannot create a temporary image copy</source>
+        <translation>No es pot crear una còpia d&apos;imatge temporal</translation>
+    </message>
+    <message>
+        <source>Cannot read the image</source>
+        <translation>No es pot llegir la imatge</translation>
+    </message>
+</context>
+<context>
     <name>decolog::core::TqslUploader</name>
     <message>
         <source>TQSL not found: install Trusted QSL, or set its path in Setup → QSL services</source>
@@ -14470,6 +25139,10 @@ Camps extra conservats: %8</translation>
     <message>
         <source>TQSL has no certificate: import your LoTW certificate in TQSL first</source>
         <translation>El TQSL no té cap certificat: importa primer el teu certificat de LoTW al TQSL</translation>
+    </message>
+    <message>
+        <source>TQSL stopped after launch; check LoTW before retrying</source>
+        <translation>TQSL es va aturar després del llançament; comproveu LoTW abans de tornar-ho a provar</translation>
     </message>
     <message>
         <source>TQSL stopped unexpectedly</source>
@@ -14520,6 +25193,30 @@ Camps extra conservats: %8</translation>
     <message>
         <source>Club Log: invalid real-time batch</source>
         <translation>Club Log: lot en temps real no vàlid</translation>
+    </message>
+    <message>
+        <source>QRZ: API key is required</source>
+        <translation>QRZ: la clau API és necessària</translation>
+    </message>
+    <message>
+        <source>eQSL: username and password are required</source>
+        <translation>eQSL: Es requereix nom d&apos; usuari i contrasenya</translation>
+    </message>
+    <message>
+        <source>HRDLog: callsign and upload code are required</source>
+        <translation>HRDLog: cal indicatiu de trucada i codi de càrrega</translation>
+    </message>
+    <message>
+        <source>Wavelog: API key and station are required</source>
+        <translation>Wavelog: la clau de l&apos;API i l&apos;estació són necessàries</translation>
+    </message>
+    <message>
+        <source>API key is required</source>
+        <translation>La clau API és necessària</translation>
+    </message>
+    <message>
+        <source>Club Log: invalid or conflicting ADIF; review the QSO before sending.</source>
+        <translation>Club Log: ADIF no vàlid o conflictiu; reviseu el QSO abans d&apos;enviar-lo.</translation>
     </message>
     <message>
         <source>Club Log: real-time batch HTTP %1; verify contacts before retrying</source>
@@ -14634,6 +25331,34 @@ Camps extra conservats: %8</translation>
         <translation>Club Log REST: calen exactament un QSO i un indicatiu d&apos;estació</translation>
     </message>
     <message>
+        <source>CRX: API key is required</source>
+        <translation>CRX: la clau API és necessària</translation>
+    </message>
+    <message>
+        <source>CRX: QSO date or UTC time is missing or invalid</source>
+        <translation>CRX: falta la data QSO o l&apos;hora UTC o no és vàlida</translation>
+    </message>
+    <message>
+        <source>HRDLog: response uncertain; check the remote log before retrying (%1)</source>
+        <translation>HRDLog: resposta incerta; comproveu el registre remot abans de tornar-ho a provar (%1)</translation>
+    </message>
+    <message>
+        <source>CRX: response lost; check the remote log before retrying (%1)</source>
+        <translation>CRX: resposta perduda; comproveu el registre remot abans de tornar-ho a provar (%1)</translation>
+    </message>
+    <message>
+        <source>CRX: response has a missing, invalid or unexpected QSO ID; check the remote log before retrying</source>
+        <translation>CRX: la resposta té un ID QSO que falta, no és vàlid o inesperat; comproveu el registre remot abans de tornar-ho a provar</translation>
+    </message>
+    <message>
+        <source>CRX: response uncertain; check the remote log before retrying (%1)</source>
+        <translation>CRX: resposta incerta; comproveu el registre remot abans de tornar-ho a provar (%1)</translation>
+    </message>
+    <message>
+        <source>Club Log REST: ambiguous response; check the remote log before retrying</source>
+        <translation>Club Log REST: resposta ambigua; comproveu el registre remot abans de tornar-ho a provar</translation>
+    </message>
+    <message>
         <source>Club Log REST: HTTP %1 (%2)</source>
         <translation>Club Log REST: HTTP %1 (%2)</translation>
     </message>
@@ -14641,1059 +25366,13 @@ Camps extra conservats: %8</translation>
         <source>Club Log REST: HTTP %1: %2</source>
         <translation>Club Log REST: HTTP %1: %2</translation>
     </message>
-</context>
-
-<context>
-    <name>RadioNetDialog</name>
     <message>
-        <source>Radio net manager</source>
-        <translation type="unfinished"></translation>
+        <source>Wavelog: response uncertain; check the remote log before retrying (%1)</source>
+        <translation>Onda: resposta incerta; comproveu el registre remot abans de tornar-ho a provar (%1)</translation>
     </message>
     <message>
-        <source>Roster entries do not create QSO</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Radio net session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>New session name</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>New radio net session name</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Start session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Close session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reopen</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Started: %1 UTC</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Start or select a session.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Callsign</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Participant callsign</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Name</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Participant name</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Notes</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Participant notes</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Check in</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Next turn</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Participants</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Participant status for %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Present</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Waiting</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Absent</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Departed</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Move %1 up</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Move %1 down</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Participants: %1 · Present: %2 · Waiting: %3 · Absent: %4 · Departed: %5 · Check-ins: %6</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Session history</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Newer</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Older</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reminder set for %1 UTC</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reminder cleared</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reminder (seconds)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reminder duration in seconds</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Set reminder</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Clear reminder</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reminder in %1 s</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reminder due</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Recent session history (latest 200)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Session started</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Session closed</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Session reopened</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Checked in · %1 · %2</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Checked in</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Turn</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Order changed</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Status: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Export radio net session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>JSON files (*.json)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Session exported.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Export failed: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Export JSON…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cancel export</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Finish or close the existing radio-net QSO draft first.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>New QSO…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Prepare QSO for %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reported session QSO</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Show history</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Show reported QSO</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reported metadata may come from an imported log and does not prove local participation.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reported participant: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-
-<context>
-    <name>decolog::core::RadioNet</name>
-    <message>
-        <source>Log is not open</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Radio net session not found</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Enter a session name (up to 160 characters)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Enter a reminder duration from 1 to 86400 seconds</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot save session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Open an active radio net first</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Use 2–32 letters, digits or slashes for the callsign</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Name or notes are too long</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot save check-in</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Invalid participant status</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Participant not found</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot save status</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>No available participants</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot save turn</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Invalid movement</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Participant is already at the edge</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot reorder participant</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot close session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Select a closed session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot reopen session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Select a session and a local export file</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>A file-backed log is required for export</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Choose a file outside the open log database</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Export cancelled</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>PredictDialog</name>
-    <message>
-        <source>PREDICT satellite tracker</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Read-only: the tracker controls neither radio nor rotor</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>PREDICT UDP server</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>IP address</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Tracker IP address</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Tracker port</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Exact satellite name</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Read snapshot</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Snapshot received</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Tracker error: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Enter a numeric IP, port and satellite name (up to 25 characters).</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reading…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Satellite: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Azimuth: %1° · Elevation: %2°</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Next AOS/LOS (Unix UTC): %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Doppler at 100 MHz: %1 Hz</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Received (UTC): %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>TLE epoch (UTC): %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>TLE age unavailable</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>TLE epoch is in the future; check clocks.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>TLE is %1 days old; update orbital data before use.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>TLE age: %1 days (check suitability for this satellite).</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>A received snapshot does not guarantee current tracking. PREDICT must be running and its orbital data must be maintained.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Port</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Load satellites</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Available tracked satellites</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Satellite list received</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Enter a numeric IP and a valid port.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Refresh automatically (2.5 s after each reading)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Predict next pass</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Following pass</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cancel prediction</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Predicting pass…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Pass received</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Enter a valid server and satellite name for pass prediction.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Pass UTC: %1 – %2 · maximum sampled elevation %3°</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Prediction TLE epoch: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Orbital data may be stale; verify before use.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Read the selected satellite first.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Finish or close the existing satellite QSO draft first.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Review the draft before saving; no radio command was sent.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Nominal uplink TX MHz</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Nominal downlink RX MHz</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Preview Doppler</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Corrected TX %1 MHz · RX %2 MHz</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Prepare QSO…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Tracker reading expired; read it again.</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>decolog::core::PredictTracker</name>
-    <message>
-        <source>A current PREDICT reading is required</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Enter valid positive TX and RX frequencies in MHz</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The tracker reading has expired; read it again</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Orbital data is old or dated in the future</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Doppler correction produced an invalid frequency</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>RoverDialog</name>
-    <message>
-        <source>Rover location history</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Manual QSO locations; no radio control</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>A session records locator changes. New manual QSO use the position for their UTC minute. Other incoming QSO are not changed.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>If positions change in the same minute, or an activation is active, enter My grid explicitly in the full QSO dialog.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>New rover session name</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Station locator</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Rover station locator</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Start rover</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Record position</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Close rover</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Active: %1 · current locator: %2</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>No active rover session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Rover session history</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>decolog::core::RoverSession</name>
-    <message>
-        <source>Log is not open</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Enter a session name and a valid locator</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The selected station profile is not available</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot save rover session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Enter a valid locator</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Start a rover session first</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot save rover position</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>No active rover session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Rover session not found</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The QSO time is outside the rover position history</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Several rover positions were recorded in this minute; resolve the QSO locator manually</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot read rover position history</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>System clock moved backwards; cannot record rover position</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>QslOcrDialog</name>
-    <message>
-        <source>Read QSL image locally</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Review every result</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Select a local QSL image</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Images (*.png *.jpg *.jpeg *.tif *.tiff *.bmp *.webp)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Local OCR is a suggestion only. Verify calls, dates, times and every other field against the image. It does not change the QSO or confirmation status.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Choose image…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>No image selected</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Read image</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Engine: %1 · English model</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Tesseract OCR is not installed or not on the search path.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reading locally…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Recognized text</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Low-confidence words (below 75/100; not a probability)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Use Import scan or image in the QSO detail to attach the original separately.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Unverified suggestions — select a callsign to search the current log.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Suggested callsigns</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Find exact callsign</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cancel search</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Date</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Time</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Band</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Mode</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Showing the first 100 matches; refine the search separately.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>No exact callsign matches in the current log.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Some suggestions are omitted; review the complete OCR text.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cancel</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Temporary image copy · SHA-256 %1…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Selected for attachment: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Approval stores the OCR image copy and recognized text with the selected QSO; it does not mark them confirmed.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Approve and attach copy</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cancel save</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Saved: %1 QSO, %2 new links</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Use Import scan or image in the QSO detail to attach a different file separately.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Select QSO %1 for attachment</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>decolog::core::TesseractOcr</name>
-    <message>
-        <source>OCR timed out</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot start the OCR engine</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>OCR cancelled</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>OCR output is too large</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>OCR engine failed</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Choose a readable local image up to 32 MB</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Unsupported image or image dimensions too large</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Tesseract OCR was not found</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot create a temporary image copy</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot read the image</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>decolog::core::QslOcrSearch</name>
-    <message>
-        <source>Choose a callsign and an open file-backed log</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot open the log for searching</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot search the log</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Search cancelled</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The open log changed</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>decolog::core::QslOcrAcquisition</name>
-    <message>
-        <source>Choose a completed OCR image and one to 100 QSO</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Invalid OCR acquisition</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The selected log is unavailable</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Invalid or duplicate QSO selection</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The OCR image copy is unavailable</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Acquisition cancelled</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The OCR image copy changed; read the image again</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>A selected QSO changed or is no longer available; search again</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot save the OCR acquisition</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Choose a QSO in an open file-backed log</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot open the log for reviewing acquisitions</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot review OCR acquisitions</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Review cancelled</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The open log changed</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Choose a saved OCR acquisition</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Undo cancelled</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Acquisition is unavailable or already undone</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>A QSO or attachment link changed; undo requires manual review</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Acquisition has no recorded QSO</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot undo the OCR acquisition</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>QslOcrHistoryDialog</name>
-    <message>
-        <source>OCR acquisition history</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Review every affected QSO</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Undo links created by this acquisition for up to %1 QSO? Existing or later-used links are protected. The image and audit record remain.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cancel</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Undo acquisition links</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>An acquisition can involve several QSO. Review every target before undoing it.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Refresh</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Newer</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Older</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Working…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Undone</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>No OCR acquisitions for this QSO.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Image SHA-256: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Affected QSO (new links are marked +):</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>changed or unavailable</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Recognized text (first 4096 characters)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Undo is unavailable because a link is legacy, changed or missing. Review manually.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Undo acquisition…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Undone at %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>Activation</name>
-    <message>
-        <source>Unsupported or invalid additional program: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Too many references for %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Invalid or duplicate %1 reference: %2</source>
-        <translation type="unfinished"></translation>
+        <source>unexpected QSO count</source>
+        <translation>recompte de QSO inesperat</translation>
     </message>
 </context>
 </TS>

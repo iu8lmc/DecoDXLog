@@ -97,6 +97,21 @@
     </message>
 </context>
 <context>
+    <name>Activation</name>
+    <message>
+        <source>Unsupported or invalid additional program: %1</source>
+        <translation>Programme supplémentaire non pris en charge ou non valide&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>Too many references for %1</source>
+        <translation>Trop de références pour %1</translation>
+    </message>
+    <message>
+        <source>Invalid or duplicate %1 reference: %2</source>
+        <translation>Référence %1 invalide ou en double&#xa0;: %2</translation>
+    </message>
+</context>
+<context>
     <name>ActivationController</name>
     <message>
         <source>Activation references cannot contain empty items</source>
@@ -105,6 +120,10 @@
     <message>
         <source>Activation references cannot contain duplicates: %1</source>
         <translation>Les références d&apos;activation ne peuvent pas contenir de doublons : %1</translation>
+    </message>
+    <message>
+        <source>The additional %1 reference conflicts with the primary reference.</source>
+        <translation>La référence %1 supplémentaire est en conflit avec la référence principale.</translation>
     </message>
     <message>
         <source>Zones</source>
@@ -133,6 +152,30 @@
     <message>
         <source>W/VE QTH</source>
         <translation>QTH W/VE</translation>
+    </message>
+    <message>
+        <source>Cannot complete the log preview.</source>
+        <translation>Impossible de terminer l&apos;aperçu du journal.</translation>
+    </message>
+    <message>
+        <source>Cannot fingerprint the session QSO.</source>
+        <translation>Impossible d&apos;empreinte digitale du QSO de session.</translation>
+    </message>
+    <message>
+        <source>Cannot open a consistent preview of the log.</source>
+        <translation>Impossible d&apos;ouvrir un aperçu cohérent du journal.</translation>
+    </message>
+    <message>
+        <source>Cannot read the session QSO.</source>
+        <translation>Impossible de lire le QSO de la session.</translation>
+    </message>
+    <message>
+        <source>Preview cancelled.</source>
+        <translation>Aperçu annulé.</translation>
+    </message>
+    <message>
+        <source>The session journal is unavailable or inconsistent.</source>
+        <translation>Le journal de session est indisponible ou incohérent.</translation>
     </message>
 </context>
 <context>
@@ -210,6 +253,14 @@
         <translation>Contests et activations</translation>
     </message>
     <message>
+        <source>The log or QSO changed; recalculate the preview before opening it.</source>
+        <translation>Le journal ou le QSO a changé&#xa0;; recalculez l&apos;aperçu avant de l&apos;ouvrir.</translation>
+    </message>
+    <message>
+        <source>Partition file saved. Review it before submission.</source>
+        <translation>Fichier de partition enregistré. Examinez-le avant de le soumettre.</translation>
+    </message>
+    <message>
         <source>Call history file (N1MM format)</source>
         <translation>Fichier call history (format N1MM)</translation>
     </message>
@@ -220,6 +271,50 @@
     <message>
         <source>All files (*)</source>
         <translation>Tous les fichiers (*)</translation>
+    </message>
+    <message>
+        <source>Save programme partition</source>
+        <translation>Enregistrer la partition du programme</translation>
+    </message>
+    <message>
+        <source>Cannot start the export. Recalculate the preview and choose a different file.</source>
+        <translation>Impossible de démarrer l&apos;exportation. Recalculez l&apos;aperçu et choisissez un autre fichier.</translation>
+    </message>
+    <message>
+        <source>Import SOTA summit list CSV</source>
+        <translation>Importer la liste des sommets SOTA au format CSV</translation>
+    </message>
+    <message>
+        <source>CSV files (*.csv)</source>
+        <translation>Fichiers CSV (*.csv)</translation>
+    </message>
+    <message>
+        <source>Cannot start the catalogue import.</source>
+        <translation>Impossible de démarrer l&apos;importation du catalogue.</translation>
+    </message>
+    <message>
+        <source>SOTA catalogue downloaded over HTTPS and installed. The list is not signed.</source>
+        <translation>Catalogue SOTA téléchargé via HTTPS et installé. La liste n&apos;est pas signée.</translation>
+    </message>
+    <message>
+        <source>SOTA catalogue imported. File origin was not independently verified.</source>
+        <translation>Catalogue SOTA importé. L’origine du fichier n’a pas été vérifiée de manière indépendante.</translation>
+    </message>
+    <message>
+        <source>Import POTA park list CSV</source>
+        <translation>Importer la liste des parcs POTA CSV</translation>
+    </message>
+    <message>
+        <source>POTA snapshot imported. File origin was not independently verified.</source>
+        <translation>Instantané POTA importé. L’origine du fichier n’a pas été vérifiée de manière indépendante.</translation>
+    </message>
+    <message>
+        <source>Could not count QSO awaiting activation-period review.</source>
+        <translation>Impossible de compter les QSO en attente de révision de la période d&apos;activation.</translation>
+    </message>
+    <message>
+        <source>%1 QSO awaiting activation-period review are excluded from session totals and exports. Identify them in the programme preview, then open each QSO for review.</source>
+        <translation>%1 Les QSO en attente de révision de la période d&apos;activation sont exclus des totaux de session et des exportations. Identifiez-les dans l&apos;aperçu du programme, puis ouvrez chaque QSO pour examen.</translation>
     </message>
     <message>
         <source>pick it from the list</source>
@@ -264,6 +359,10 @@
     <message>
         <source>Shared on the network</source>
         <translation>Partagé sur le réseau</translation>
+    </message>
+    <message>
+        <source>Shared serials are assigned on save. Without a received grant, a local number may be used; a network split or lost reply can cause duplicates. Uniqueness is not guaranteed.</source>
+        <translation>Les séries partagées sont attribuées lors de la sauvegarde. Sans subvention reçue, un numéro local peut être utilisé&#xa0;; une division du réseau ou une réponse perdue peut provoquer des doublons. L&apos;unicité n&apos;est pas garantie.</translation>
     </message>
     <message>
         <source>Bands of this edition</source>
@@ -314,6 +413,334 @@
         <translation>Les QSO reçoivent les champs de l&apos;activateur (MY_SIG, MY_SIG_INFO, MY_SOTA_REF…), le locator du lieu et l&apos;étiquette. Un indicatif déjà travaillé dans cette session sur la même bande et le même mode compte comme doublon, quelle que soit l&apos;heure.</translation>
     </message>
     <message>
+        <source>Offline SOTA catalogue · list date %1 · %2 summits · installed %3 · file %4 · SHA-256 %5. %6</source>
+        <translation>Catalogue SOTA hors ligne · date de liste %1 · sommets %2 · %3 installé · fichier %4 · SHA-256 %5. %6</translation>
+    </message>
+    <message>
+        <source>HTTPS source: %1; list is not signed.</source>
+        <translation>Source HTTPS&#xa0;: %1&#xa0;; la liste n&apos;est pas signée.</translation>
+    </message>
+    <message>
+        <source>File origin is unverified.</source>
+        <translation>L&apos;origine du fichier n&apos;est pas vérifiée.</translation>
+    </message>
+    <message>
+        <source>No offline SOTA catalogue installed. Download the official list, then import the CSV.</source>
+        <translation>Aucun catalogue SOTA hors ligne installé. Téléchargez la liste officielle, puis importez le CSV.</translation>
+    </message>
+    <message>
+        <source>Update SOTA list online</source>
+        <translation>Mettre à jour la liste SOTA en ligne</translation>
+    </message>
+    <message>
+        <source>Cannot start SOTA update.</source>
+        <translation>Impossible de démarrer la mise à jour SOTA.</translation>
+    </message>
+    <message>
+        <source>Cancel SOTA import</source>
+        <translation>Annuler l&apos;importation SOTA</translation>
+    </message>
+    <message>
+        <source>Import SOTA CSV…</source>
+        <translation>Importer SOTA CSV…</translation>
+    </message>
+    <message>
+        <source>Summit reference, e.g. I/LM-001</source>
+        <translation>Référence du sommet, par ex. I/LM-001</translation>
+    </message>
+    <message>
+        <source>Check offline</source>
+        <translation>Vérifier hors ligne</translation>
+    </message>
+    <message>
+        <source>SOTA lookup: %1 · %2 · %3–%4. Catalogue presence and dates do not prove activation eligibility.</source>
+        <translation>Recherche SOTA&#xa0;: %1 · %2 · %3–%4. La présence et les dates du catalogue ne prouvent pas l’éligibilité à l’activation.</translation>
+    </message>
+    <message>
+        <source>in list for this date</source>
+        <translation>dans la liste pour cette date</translation>
+    </message>
+    <message>
+        <source>outside listed dates</source>
+        <translation>en dehors des dates indiquées</translation>
+    </message>
+    <message>
+        <source>not found in imported list</source>
+        <translation>introuvable dans la liste importée</translation>
+    </message>
+    <message>
+        <source>catalogue unavailable</source>
+        <translation>catalogue indisponible</translation>
+    </message>
+    <message>
+        <source>invalid date</source>
+        <translation>date invalide</translation>
+    </message>
+    <message>
+        <source>Offline POTA snapshot · %1 parks · imported %2 · file %3 · SHA-256 %4. Local file origin is unverified.</source>
+        <translation>Instantané POTA hors ligne · Parcs %1 · %2 importé · fichier %3 · SHA-256 %4. L&apos;origine du fichier local n&apos;est pas vérifiée.</translation>
+    </message>
+    <message>
+        <source>No offline POTA snapshot installed. Download the park list, then import the CSV.</source>
+        <translation>Aucun instantané POTA hors ligne installé. Téléchargez la liste des parcs, puis importez le CSV.</translation>
+    </message>
+    <message>
+        <source>Open POTA list source</source>
+        <translation>Ouvrir la source de la liste POTA</translation>
+    </message>
+    <message>
+        <source>Cancel POTA import</source>
+        <translation>Annuler l&apos;importation POTA</translation>
+    </message>
+    <message>
+        <source>Import POTA CSV…</source>
+        <translation>Importer POTA CSV…</translation>
+    </message>
+    <message>
+        <source>Park reference, e.g. US-0015@US-MD</source>
+        <translation>Référence du parc, par ex. US-0015@US-MD</translation>
+    </message>
+    <message>
+        <source>Check snapshot</source>
+        <translation>Vérifier l&apos;instantané</translation>
+    </message>
+    <message>
+        <source>POTA snapshot: %1 · %2 · listed locations %3 · requested location %4. This snapshot does not establish historical status or eligibility.</source>
+        <translation>Instantané POTA&#xa0;: %1 · %2 · emplacements répertoriés %3 · emplacement demandé %4. Cet instantané n’établit pas le statut historique ou l’éligibilité.</translation>
+    </message>
+    <message>
+        <source>active in snapshot</source>
+        <translation>actif dans l&apos;instantané</translation>
+    </message>
+    <message>
+        <source>inactive in snapshot</source>
+        <translation>inactif dans l&apos;instantané</translation>
+    </message>
+    <message>
+        <source>invalid reference</source>
+        <translation>référence invalide</translation>
+    </message>
+    <message>
+        <source>listed in snapshot</source>
+        <translation>répertorié dans l&apos;instantané</translation>
+    </message>
+    <message>
+        <source>not listed in snapshot</source>
+        <translation>non répertorié dans l&apos;instantané</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>inconnu</translation>
+    </message>
+    <message>
+        <source>Closed tracked sessions: select one to review its reported QSO. Older untracked sessions are not inferred.</source>
+        <translation>Sessions suivies fermées&#xa0;: sélectionnez-en une pour examiner son QSO signalé. Les sessions plus anciennes non suivies ne sont pas déduites.</translation>
+    </message>
+    <message>
+        <source>%1 · %2 – %3 UTC</source>
+        <translation>%1 · %2 – %3 UTC</translation>
+    </message>
+    <message>
+        <source>Session</source>
+        <translation>Session</translation>
+    </message>
+    <message>
+        <source>Preview</source>
+        <translation>Aperçu</translation>
+    </message>
+    <message>
+        <source>Newer sessions</source>
+        <translation>Séances plus récentes</translation>
+    </message>
+    <message>
+        <source>Older sessions</source>
+        <translation>Séances plus anciennes</translation>
+    </message>
+    <message>
+        <source>Cancel programme preview</source>
+        <translation>Annuler l&apos;aperçu du programme</translation>
+    </message>
+    <message>
+        <source>Preview reported programme groups</source>
+        <translation>Aperçu des groupes de programmes signalés</translation>
+    </message>
+    <message>
+        <source>Cancel partition export</source>
+        <translation>Annuler l&apos;exportation de la partition</translation>
+    </message>
+    <message>
+        <source>%1 QSO report this session. Groups are not eligibility checks or submission files; imported or edited identifiers can be inaccurate. Network QSO may be missing. Missing station call, operator or grid is shown as —. Recalculate after changes.</source>
+        <translation>%1 QSO rapporte cette session. Les groupes ne sont pas des contrôles d&apos;éligibilité ou des dossiers de soumission&#xa0;; les identifiants importés ou modifiés peuvent être inexacts. Le QSO réseau peut être manquant. L&apos;appel de station, d&apos;opérateur ou de réseau manquant est indiqué par —. Recalculer après les modifications.</translation>
+    </message>
+    <message>
+        <source>Excluded from grouping: %1 missing/invalid UTC date; %2 without operator programme references; %3 awaiting activation-period review. %4 groups.</source>
+        <translation>Exclus du regroupement&#xa0;: %1 date UTC manquante/invalide&#xa0;; %2 sans références au programme opérateur&#xa0;; %3 en attente de révision de la période d&apos;activation. Groupes %4.</translation>
+    </message>
+    <message>
+        <source>Excluded QSO #%1 · %2 · %3: %4</source>
+        <translation>QSO exclus #%1 · %2 · %3&#xa0;: %4</translation>
+    </message>
+    <message>
+        <source>missing or invalid UTC date</source>
+        <translation>date UTC manquante ou invalide</translation>
+    </message>
+    <message>
+        <source>activation period needs review</source>
+        <translation>la période d&apos;activation doit être revue</translation>
+    </message>
+    <message>
+        <source>no operator programme reference</source>
+        <translation>pas de référence au programme opérateur</translation>
+    </message>
+    <message>
+        <source>Open QSO…</source>
+        <translation>Ouvrir le QSO…</translation>
+    </message>
+    <message>
+        <source>Previous exclusions</source>
+        <translation>Exclusions précédentes</translation>
+    </message>
+    <message>
+        <source>Page %1</source>
+        <translation>Page %1</translation>
+    </message>
+    <message>
+        <source>Next exclusions</source>
+        <translation>Prochaines exclusions</translation>
+    </message>
+    <message>
+        <source>Possible POTA duplicates: %1 QSO. Account and location are not verified and other duplicates may be missed.</source>
+        <translation>Doublons POTA possibles&#xa0;: %1 QSO. Le compte et l&apos;emplacement ne sont pas vérifiés et d&apos;autres doublons peuvent être manqués.</translation>
+    </message>
+    <message>
+        <source>Possible duplicate QSO #%1 · %2 · %3 · %4</source>
+        <translation>QSO en double possible #%1 · %2 · %3 · %4</translation>
+    </message>
+    <message>
+        <source>Previous duplicates</source>
+        <translation>Doublons précédents</translation>
+    </message>
+    <message>
+        <source>Next duplicates</source>
+        <translation>Doublons suivants</translation>
+    </message>
+    <message>
+        <source>POTA correspondent references to review: %1 QSO. Open a QSO to inspect its fields.</source>
+        <translation>Références des correspondants POTA à consulter : %1 QSO. Ouvrez un QSO pour inspecter ses champs.</translation>
+    </message>
+    <message>
+        <source>POTA review QSO #%1 · %2 · %3: %4</source>
+        <translation>Examen POTA QSO #%1 · %2 · %3&#xa0;: %4</translation>
+    </message>
+    <message>
+        <source>multiple correspondent parks</source>
+        <translation>plusieurs parcs correspondants</translation>
+    </message>
+    <message>
+        <source>unrecognized correspondent reference</source>
+        <translation>référence de correspondant non reconnue</translation>
+    </message>
+    <message>
+        <source>SIG fields differ or are incomplete</source>
+        <translation>Les champs SIG diffèrent ou sont incomplets</translation>
+    </message>
+    <message>
+        <source>Previous review QSO</source>
+        <translation>Avis précédent QSO</translation>
+    </message>
+    <message>
+        <source>Next review QSO</source>
+        <translation>Revue suivante QSO</translation>
+    </message>
+    <message>
+        <source>POTA group checks use the imported snapshot from %1 (SHA-256 %2). File origin is unverified; status is not historical and does not establish eligibility.</source>
+        <translation>Les vérifications de groupe POTA utilisent l&apos;instantané importé de %1 (SHA-256 %2). L&apos;origine du fichier n&apos;est pas vérifiée&#xa0;; le statut n’est pas historique et n’établit pas l’éligibilité.</translation>
+    </message>
+    <message>
+        <source>POTA snapshot unavailable; references could not be checked against a list.</source>
+        <translation>Instantané POTA indisponible&#xa0;; les références n’ont pas pu être vérifiées par rapport à une liste.</translation>
+    </message>
+    <message>
+        <source>SOTA group checks use list %1 (SHA-256 %2). %3 A listed date is not activation eligibility.</source>
+        <translation>Les contrôles de groupe SOTA utilisent la liste %1 (SHA-256 %2). %3 Une date indiquée ne constitue pas une éligibilité à l’activation.</translation>
+    </message>
+    <message>
+        <source>Downloaded over HTTPS; the list is not signed.</source>
+        <translation>Téléchargé via HTTPS&#xa0;; la liste n&apos;est pas signée.</translation>
+    </message>
+    <message>
+        <source>SOTA catalogue unavailable; references could not be checked against a list.</source>
+        <translation>Catalogue SOTA indisponible&#xa0;; les références n’ont pas pu être vérifiées par rapport à une liste.</translation>
+    </message>
+    <message>
+        <source>Review missing station and operator calls. POTA requires at least one; WWFF identifies the station and the individual operator separately. Counts do not validate callsigns or eligibility.</source>
+        <translation>Passez en revue les appels manquants de la station et de l&apos;opérateur. POTA en nécessite au moins un&#xa0;; WWFF identifie séparément la station et l&apos;opérateur individuel. Les décomptes ne valident pas les indicatifs d’appel ou l’éligibilité.</translation>
+    </message>
+    <message>
+        <source>%1 · %2 · %3 UTC · station %4 · operator %5 · grid %6: %7 QSO</source>
+        <translation>%1 · %2 · %3 UTC · station %4 · opérateur %5 · grille %6&#xa0;: %7 QSO</translation>
+    </message>
+    <message>
+        <source> · missing station call: %1; missing operator: %2; missing both: %3</source>
+        <translation> · appel de station manquant&#xa0;: %1&#xa0;; opérateur manquant&#xa0;: %2&#xa0;; il manque les deux&#xa0;: %3</translation>
+    </message>
+    <message>
+        <source> · reference does not match local syntax; verify it</source>
+        <translation> · la référence ne correspond pas à la syntaxe locale&#xa0;; vérifie-le</translation>
+    </message>
+    <message>
+        <source> · correspondent park needs review: %1 QSO</source>
+        <translation> · Le parc correspondant doit être révisé&#xa0;: %1 QSO</translation>
+    </message>
+    <message>
+        <source> · POTA snapshot: %1%2%3</source>
+        <translation> · Instantané POTA&#xa0;: %1%2%3</translation>
+    </message>
+    <message>
+        <source>not in imported snapshot</source>
+        <translation>pas dans l&apos;instantané importé</translation>
+    </message>
+    <message>
+        <source>unavailable</source>
+        <translation>indisponible</translation>
+    </message>
+    <message>
+        <source>location listed in snapshot</source>
+        <translation>emplacement répertorié dans l&apos;instantané</translation>
+    </message>
+    <message>
+        <source>location not listed in snapshot</source>
+        <translation>emplacement non répertorié dans l&apos;instantané</translation>
+    </message>
+    <message>
+        <source>location unknown</source>
+        <translation>lieu inconnu</translation>
+    </message>
+    <message>
+        <source> · SOTA list: %1%2</source>
+        <translation> · Liste SOTA&#xa0;: %1%2</translation>
+    </message>
+    <message>
+        <source>listed for this day</source>
+        <translation>inscrit pour ce jour</translation>
+    </message>
+    <message>
+        <source>not in imported list</source>
+        <translation>pas dans la liste importée</translation>
+    </message>
+    <message>
+        <source>Export…</source>
+        <translation>Exporter…</translation>
+    </message>
+    <message>
+        <source>Previous groups</source>
+        <translation>Groupes précédents</translation>
+    </message>
+    <message>
+        <source>Next groups</source>
+        <translation>Groupes suivants</translation>
+    </message>
+    <message>
         <source>Export ADIF (%1)</source>
         <translation>Exporter ADIF (%1)</translation>
     </message>
@@ -358,19 +785,19 @@
     </message>
     <message>
         <source>Additional operator references (format checked; catalogue and eligibility not verified). Changes apply to future QSO only.</source>
-        <translation type="unfinished"></translation>
+        <translation>Références complémentaires opérateur (format vérifié ; catalogue et éligibilité non vérifiés). Les modifications s&apos;appliquent uniquement aux futurs QSO.</translation>
     </message>
     <message>
         <source>If an additional program is also the primary kind, its references must match the primary reference.</source>
-        <translation type="unfinished"></translation>
+        <translation>Si un programme supplémentaire est également du type principal, ses références doivent correspondre à la référence principale.</translation>
     </message>
     <message>
         <source>Local QSO total; programme eligibility not verified</source>
-        <translation type="unfinished"></translation>
+        <translation>Total des QSO locaux&#xa0;; éligibilité au programme non vérifiée</translation>
     </message>
     <message>
         <source>The existing ADIF export is not split by programme, reference or UTC day. Review and prepare separate submission files as required.</source>
-        <translation type="unfinished"></translation>
+        <translation>L&apos;export ADIF existant n&apos;est pas découpé par programme, référence ou jour UTC. Examiner et préparer des dossiers de soumission distincts, selon les besoins.</translation>
     </message>
 </context>
 <context>
@@ -382,6 +809,14 @@
     <message>
         <source>Grid statistics</source>
         <translation>Statistiques des locators</translation>
+    </message>
+    <message>
+        <source>QSO %1: invalid ADIF extra fields</source>
+        <translation>QSO %1&#xa0;: champs supplémentaires ADIF non valides</translation>
+    </message>
+    <message>
+        <source>QSO %1: ambiguous or invalid CREDIT_GRANTED field</source>
+        <translation>QSO %1&#xa0;: champ CREDIT_GRANTED ambigu ou invalide</translation>
     </message>
     <message>
         <source>Diploma: 30 castles in 5 different regions (20 for stations outside Italy), at least one in the province of Cuneo. So far: %1 in %2 regions, Cuneo %3.</source>
@@ -414,6 +849,10 @@
     <message>
         <source>Official WAC counts six continents; Antarctica is shown but not counted.</source>
         <translation>Le WAC officiel compte six continents ; l&apos;Antarctique est affichée mais non comptée.</translation>
+    </message>
+    <message>
+        <source>Satellite DXCC preview: satellite contacts since 1 March 1965; LoTW or paper confirmations. Confirmation must identify a satellite QSO. Verify eligibility and credit with ARRL/LoTW; this is not official credit.</source>
+        <translation>Aperçu du satellite DXCC&#xa0;: contacts satellite depuis le 1er&#xa0;mars&#xa0;1965&#xa0;; LoTW ou confirmations papier. La confirmation doit identifier un QSO satellite. Vérifier l&apos;éligibilité et le crédit auprès de l&apos;ARRL/LoTW&#xa0;; ce n&apos;est pas un crédit officiel.</translation>
     </message>
     <message>
         <source>QSOs on 60 m are counted here, but the ARRL does not accept them: for the official count switch off &quot;60 m&quot;.</source>
@@ -534,8 +973,855 @@
         <translation>Numérique</translation>
     </message>
     <message>
+        <source>Loading QSOs…</source>
+        <translation>Chargement des QSO…</translation>
+    </message>
+    <message>
+        <source>Could not load QSOs; the log may have changed. Try again.</source>
+        <translation>Impossible de charger les QSO&#xa0;; le journal a peut-être changé. Essayer à nouveau.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n QSO(s) with the current award filters · click a row to open</source>
+        <translation>
+            <numerusform>%n QSO avec les filtres d&apos;attribution actuels · cliquez sur une ligne pour ouvrir</numerusform>
+            <numerusform>%n QSOs avec les filtres d&apos;attribution actuels · cliquez sur une ligne pour ouvrir</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>No received QSL</source>
+        <translation>Aucun QSL reçu</translation>
+    </message>
+    <message>
+        <source>Recorded ADIF credits: %1</source>
+        <translation>Crédits ADIF enregistrés&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>Open a log before saving goals</source>
+        <translation>Ouvrir un journal avant d&apos;enregistrer des objectifs</translation>
+    </message>
+    <message>
+        <source>The saved QSL goals changed. Reload them before saving.</source>
+        <translation>Les objectifs QSL enregistrés ont changé. Rechargez-les avant de sauvegarder.</translation>
+    </message>
+    <message>
+        <source>recorded sent %1 · %2 days ago (UTC)</source>
+        <translation>enregistré envoyé %1 · %2 il y a jours (UTC)</translation>
+    </message>
+    <message>
+        <source>recorded sent date %1 is in the future; verify</source>
+        <translation>la date d&apos;envoi enregistrée %1 est dans le futur&#xa0;; vérifier</translation>
+    </message>
+    <message>
+        <source>sent date not recorded</source>
+        <translation>date d&apos;envoi non enregistrée</translation>
+    </message>
+    <message>
+        <source>invalid sent date: %1</source>
+        <translation>date d&apos;envoi invalide&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>Potential QSL plan</source>
+        <translation>Plan QSL potentiel</translation>
+    </message>
+    <message>
+        <source>Review before requesting; no messages are sent</source>
+        <translation>Examinez avant de demander&#xa0;; aucun message n&apos;est envoyé</translation>
+    </message>
+    <message>
+        <source>Potential benefits use current award filters and rules. Candidates are shown by QSO ID; priority greedily covers new benefits, with ties favouring sent/unconfirmed accepted services, then QSO ID. Costs and success probabilities are not ranked. Review before action.</source>
+        <translation>Les avantages potentiels utilisent les filtres et règles de récompense actuels. Les candidats sont affichés par QSO ID&#xa0;; la priorité couvre avidement les nouveaux avantages, avec des liens privilégiant les services envoyés/non confirmés acceptés, puis l&apos;ID QSO. Les coûts et les probabilités de réussite ne sont pas classés. Examinez avant d’agir.</translation>
+    </message>
+    <message>
+        <source>Station: %1 · award account (exact local match): %2</source>
+        <translation>Station&#xa0;: %1 · compte de récompense (correspondance locale exacte)&#xa0;: %2</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>inconnu</translation>
+    </message>
+    <message>
+        <source>all stations</source>
+        <translation>toutes les gares</translation>
+    </message>
+    <message>
+        <source>all accounts</source>
+        <translation>tous les comptes</translation>
+    </message>
+    <message>
+        <source>Calculating…</source>
+        <translation>Calcul…</translation>
+    </message>
+    <message>
+        <source>Build plan</source>
+        <translation>Plan de construction</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>Effacer</translation>
+    </message>
+    <message>
+        <source>Reload saved goals</source>
+        <translation>Recharger les objectifs enregistrés</translation>
+    </message>
+    <message>
+        <source>Select at least one award.</source>
+        <translation>Sélectionnez au moins une récompense.</translation>
+    </message>
+    <message>
+        <source>Calculating from a log snapshot…</source>
+        <translation>Calcul à partir d&apos;un instantané de journal…</translation>
+    </message>
+    <message>
+        <source>The log or award settings changed. Updating the plan…</source>
+        <translation>Les paramètres du journal ou de la récompense ont été modifiés. Mise à jour du plan…</translation>
+    </message>
+    <message>
+        <source>%1 potential benefits · %2 candidate QSO</source>
+        <translation>Avantages potentiels du %1 · QSO candidat du %2</translation>
+    </message>
+    <message>
+        <source>Select awards and build a plan.</source>
+        <translation>Sélectionnez les récompenses et élaborez un plan.</translation>
+    </message>
+    <message>
+        <source>Paper routes by recorded QSL via text and channel; group benefits can overlap · %1 candidate(s) missing one or both</source>
+        <translation>Itinéraires papier par QSL enregistré via texte et canal&#xa0;; les avantages sociaux peuvent se chevaucher · %1 il manque un ou les deux candidats</translation>
+    </message>
+    <message>
+        <source>Recorded electronic requests awaiting confirmation; potential benefits may overlap between services.</source>
+        <translation>Demandes électroniques enregistrées en attente de confirmation&#xa0;; les avantages potentiels peuvent se chevaucher entre les services.</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · %3 potential benefits</source>
+        <translation>%1&#xa0;: %2 QSO · Avantages potentiels de %3</translation>
+    </message>
+    <message>
+        <source>Show QSO</source>
+        <translation>Afficher les QSO</translation>
+    </message>
+    <message>
+        <source>Show QSO awaiting %1</source>
+        <translation>Afficher les QSO en attente %1</translation>
+    </message>
+    <message>
+        <source>Potential benefits without a recorded sent or received confirmation; some may be queued. Station use of these services is unknown: verify independently. Benefits can overlap across services.</source>
+        <translation>Avantages potentiels sans confirmation enregistrée envoyée ou reçue&#xa0;; certains peuvent être en file d&apos;attente. L&apos;utilisation par la station de ces services est inconnue&#xa0;: vérifiez de manière indépendante. Les avantages peuvent se chevaucher entre les services.</translation>
+    </message>
+    <message>
+        <source> · queued %1 · requested by you %2</source>
+        <translation> · %1 en file d&apos;attente · demandé par vous %2</translation>
+    </message>
+    <message>
+        <source>Show unverified QSO for %1</source>
+        <translation>Afficher les QSO non vérifiés pour %1</translation>
+    </message>
+    <message>
+        <source>Queued</source>
+        <translation>En file d&apos;attente</translation>
+    </message>
+    <message>
+        <source>Show queued QSO for %1</source>
+        <translation>Afficher les QSO en file d&apos;attente pour %1</translation>
+    </message>
+    <message>
+        <source>Requested</source>
+        <translation>Demandé</translation>
+    </message>
+    <message>
+        <source>Show requested QSO for %1</source>
+        <translation>Afficher le QSO demandé pour %1</translation>
+    </message>
+    <message>
+        <source>Showing queued QSO for %1</source>
+        <translation>Affichage des QSO en file d&apos;attente pour %1</translation>
+    </message>
+    <message>
+        <source>Showing requested QSO for %1</source>
+        <translation>Affichage du QSO demandé pour %1</translation>
+    </message>
+    <message>
+        <source>Showing unverified QSO for %1</source>
+        <translation>Affichage des QSO non vérifiés pour %1</translation>
+    </message>
+    <message>
+        <source>Showing QSO awaiting %1</source>
+        <translation>Affichage du QSO en attente %1</translation>
+    </message>
+    <message>
+        <source>Show all candidates</source>
+        <translation>Afficher tous les candidats</translation>
+    </message>
+    <message>
+        <source>bureau</source>
+        <translation>bureau</translation>
+    </message>
+    <message>
+        <source>direct</source>
+        <translation>direct</translation>
+    </message>
+    <message>
+        <source>QSO: %1 · potential benefits: %2</source>
+        <translation>QSO&#xa0;: %1 · avantages potentiels&#xa0;: %2</translation>
+    </message>
+    <message>
+        <source>Cost error: %1 — edit or clear it</source>
+        <translation>Erreur de coût&#xa0;: %1 — modifiez-la ou effacez-la</translation>
+    </message>
+    <message>
+        <source>cost unknown</source>
+        <translation>coût inconnu</translation>
+    </message>
+    <message>
+        <source>%1 %2 · %3</source>
+        <translation>%1 %2 · %3</translation>
+    </message>
+    <message>
+        <source>operator estimate</source>
+        <translation>estimation de l&apos;opérateur</translation>
+    </message>
+    <message>
+        <source>operator-supplied source: %1 (%2)</source>
+        <translation>source fournie par l&apos;opérateur&#xa0;: %1 (%2)</translation>
+    </message>
+    <message>
+        <source>Edit cost</source>
+        <translation>Modifier le coût</translation>
+    </message>
+    <message>
+        <source>manager unknown</source>
+        <translation>gérant inconnu</translation>
+    </message>
+    <message>
+        <source>Priority %1 · adds %2 · %3 already sent/unconfirmed</source>
+        <translation>Priorité %1 · ajoute %2 · %3 déjà envoyé/non confirmé</translation>
+    </message>
+    <message>
+        <source>Review required: no accepted confirmation route is available</source>
+        <translation>Révision requise&#xa0;: aucun itinéraire de confirmation accepté n&apos;est disponible</translation>
+    </message>
+    <message>
+        <source>Alternative: its benefits are covered by higher-priority candidates</source>
+        <translation>Alternative : ses avantages sont couverts par les candidats prioritaires</translation>
+    </message>
+    <message>
+        <source>alternatives: %1</source>
+        <translation>alternatives&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source> (first %1 of %2)</source>
+        <translation> (premier %1 de %2)</translation>
+    </message>
+    <message>
+        <source>sent/unconfirmed alternatives: %1</source>
+        <translation>alternatives envoyées/non confirmées&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>Sent/unconfirmed services: %1 · route source: %2 · observed: %3 · %4</source>
+        <translation>Services envoyés/non confirmés&#xa0;: %1 · source de l&apos;itinéraire&#xa0;: %2 · observé&#xa0;: %3 · %4</translation>
+    </message>
+    <message>
+        <source>none recorded</source>
+        <translation>aucun enregistré</translation>
+    </message>
+    <message>
+        <source>route age unknown</source>
+        <translation>âge de l&apos;itinéraire inconnu</translation>
+    </message>
+    <message>
+        <source>route evidence older than 180 days; verify</source>
+        <translation>acheminer les preuves datant de plus de 180 jours&#xa0;; vérifier</translation>
+    </message>
+    <message>
+        <source>verify route</source>
+        <translation>vérifier l&apos;itinéraire</translation>
+    </message>
+    <message>
+        <source>Queued to send: %1 · Requested by you: %2 · Requested by the contacted station: %3</source>
+        <translation>En attente d&apos;envoi : %1 · Demandé par vous : %2 · Demandé par la station contactée : %3</translation>
+    </message>
+    <message>
+        <source>Confirmation marked ignored or invalid: %1. Review its QSL status before using this route.</source>
+        <translation>Confirmation marquée ignorée ou invalide&#xa0;: %1. Vérifiez son statut QSL avant d’utiliser cette route.</translation>
+    </message>
+    <message>
+        <source>Sending marked ignored or invalid: %1. Review its QSL status before queueing.</source>
+        <translation>Envoi marqué ignoré ou invalide : %1. Vérifiez son statut QSL avant de le mettre en file d&apos;attente.</translation>
+    </message>
+    <message>
+        <source>Open QSO</source>
+        <translation>Ouvrir un QSO</translation>
+    </message>
+    <message>
+        <source>View all alternatives</source>
+        <translation>Voir toutes les alternatives</translation>
+    </message>
+    <message>
+        <source>Review paper queue</source>
+        <translation>Vérifier la file d&apos;attente papier</translation>
+    </message>
+    <message>
+        <source>Open paper QSL queue</source>
+        <translation>Ouvrir la file d&apos;attente QSL papier</translation>
+    </message>
+    <message>
+        <source>Review paper QSL queue</source>
+        <translation>Examiner la file d&apos;attente QSL papier</translation>
+    </message>
+    <message>
+        <source>No QSL will be sent</source>
+        <translation>Aucun QSL ne sera envoyé</translation>
+    </message>
+    <message>
+        <source>Add %1 · QSO #%2 to the paper queue?</source>
+        <translation>Ajouter %1 · QSO #%2 à la file d&apos;attente papier&#xa0;?</translation>
+    </message>
+    <message>
+        <source>Review the QSO and route first. Already queued, sent, confirmed, ignored, edited or changed-route records are left unchanged. A request from the contacted station can be queued. This does not send a request.</source>
+        <translation>Vérifiez d&apos;abord le QSO et l&apos;itinéraire. Les enregistrements déjà mis en file d&apos;attente, envoyés, confirmés, ignorés, modifiés ou modifiés restent inchangés. Une demande de la station contactée peut être mise en file d&apos;attente. Cela n’envoie pas de demande.</translation>
+    </message>
+    <message>
+        <source>Bureau</source>
+        <translation>Bureau</translation>
+    </message>
+    <message>
+        <source>Direct</source>
+        <translation>Direct</translation>
+    </message>
+    <message>
+        <source>Confirm queue</source>
+        <translation>Confirmer la file d&apos;attente</translation>
+    </message>
+    <message>
+        <source>The plan changed. Rebuild and review the QSO.</source>
+        <translation>Le plan a changé. Reconstruisez et révisez le QSO.</translation>
+    </message>
+    <message>
+        <source>The operation could not be started. Check the log and queue status.</source>
+        <translation>L&apos;opération n&apos;a pas pu démarrer. Vérifiez l&apos;état du journal et de la file d&apos;attente.</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Annuler</translation>
+    </message>
+    <message>
+        <source>QSO alternatives</source>
+        <translation>Alternatives aux QSO</translation>
+    </message>
+    <message>
+        <source>Potential alternatives for one benefit</source>
+        <translation>Alternatives potentielles pour un seul avantage</translation>
+    </message>
+    <message>
+        <source>Alternatives for %1</source>
+        <translation>Alternatives à %1</translation>
+    </message>
+    <message>
+        <source>No alternatives</source>
+        <translation>Aucune alternative</translation>
+    </message>
+    <message>
+        <source>%1 alternatives · page starts at %2</source>
+        <translation>Alternatives à %1 · La page commence à %2</translation>
+    </message>
+    <message>
+        <source>QSO #%1</source>
+        <translation>QSO #%1</translation>
+    </message>
+    <message>
+        <source>sent/unconfirmed on an accepted service</source>
+        <translation>envoyé/non confirmé sur un service accepté</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>Précédent</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>Suivant</translation>
+    </message>
+    <message>
+        <source>Paper route cost</source>
+        <translation>Coût du trajet papier</translation>
+    </message>
+    <message>
+        <source>User supplied; not independently verified</source>
+        <translation>Fourni par l&apos;utilisateur&#xa0;; non vérifié de manière indépendante</translation>
+    </message>
+    <message>
+        <source>The reviewed log or plan changed; reopen the cost editor.</source>
+        <translation>Le journal ou le plan examiné a changé&#xa0;; rouvrez l&apos;éditeur de coûts.</translation>
+    </message>
+    <message>
+        <source>%1 · %2. Amount is per route as entered; no currency conversion or source verification is performed.</source>
+        <translation>%1 · %2. Le montant est par itinéraire tel que saisi&#xa0;; aucune conversion de devise ni vérification de la source n&apos;est effectuée.</translation>
+    </message>
+    <message>
+        <source>Amount, e.g. 12.50</source>
+        <translation>Montant, par ex. 12h50</translation>
+    </message>
+    <message>
+        <source>Route cost amount</source>
+        <translation>Montant du coût de l&apos;itinéraire</translation>
+    </message>
+    <message>
+        <source>Currency</source>
+        <translation>Devise</translation>
+    </message>
+    <message>
+        <source>Route cost currency</source>
+        <translation>Devise du coût de l&apos;itinéraire</translation>
+    </message>
+    <message>
+        <source>Estimate</source>
+        <translation>Estimation</translation>
+    </message>
+    <message>
+        <source>Source supplied</source>
+        <translation>Source fournie</translation>
+    </message>
+    <message>
+        <source>Source or note (required for source supplied)</source>
+        <translation>Source ou note (obligatoire pour la source fournie)</translation>
+    </message>
+    <message>
+        <source>Cost source</source>
+        <translation>Source de coût</translation>
+    </message>
+    <message>
+        <source>Observation date YYYY-MM-DD (required for source supplied)</source>
+        <translation>Date d&apos;observation YYYY-MM-DD (obligatoire pour la source fournie)</translation>
+    </message>
+    <message>
+        <source>Cost observation date</source>
+        <translation>Date d&apos;observation des coûts</translation>
+    </message>
+    <message>
+        <source>Save cost</source>
+        <translation>Économisez des coûts</translation>
+    </message>
+    <message>
+        <source>The open log changed. Reopen this editor.</source>
+        <translation>Le journal ouvert a changé. Rouvrez cet éditeur.</translation>
+    </message>
+    <message>
+        <source>Clear cost</source>
+        <translation>Coût clair</translation>
+    </message>
+    <message>
+        <source>QSO %1: unrecognised propagation %2; review recorded path</source>
+        <translation>QSO %1&#xa0;: propagation non reconnue %2&#xa0;; revoir le chemin enregistré</translation>
+    </message>
+    <message>
+        <source>The preview changed; refresh it before exporting</source>
+        <translation>L&apos;aperçu a changé&#xa0;; actualisez-le avant d&apos;exporter</translation>
+    </message>
+    <message>
+        <source>The preview changed; refresh it before importing</source>
+        <translation>L&apos;aperçu a changé&#xa0;; actualisez-le avant de l&apos;importer</translation>
+    </message>
+    <message>
+        <source>Exported %1 QSO; %2 invalid UTC timestamps skipped. Review before uploading.</source>
+        <translation>QSO %1 exporté&#xa0;; %2 Horodatages UTC non valides ignorés. Vérifiez avant de télécharger.</translation>
+    </message>
+    <message>
+        <source>Export failed: %1</source>
+        <translation>Échec de l&apos;exportation&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>Save VUCC review</source>
+        <translation>Enregistrer l’avis du VUCC</translation>
+    </message>
+    <message>
+        <source>Save failed: %1</source>
+        <translation>Échec de l&apos;enregistrement&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>Review saved locally; it is not an ARRL application.</source>
+        <translation>Avis enregistré localement&#xa0;; ce n&apos;est pas une application ARRL.</translation>
+    </message>
+    <message>
+        <source>Open VUCC review</source>
+        <translation>Ouvrir l&apos;examen VUCC</translation>
+    </message>
+    <message>
+        <source>Open failed: %1</source>
+        <translation>Échec de l&apos;ouverture&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>Review restored; verify current evidence before applying.</source>
+        <translation>Revue restaurée&#xa0;; vérifier les preuves actuelles avant de postuler.</translation>
+    </message>
+    <message>
+        <source>The review changed; refresh and check it.</source>
+        <translation>La critique a changé; actualisez-le et vérifiez-le.</translation>
+    </message>
+    <message>
+        <source>Export VUCC working list</source>
+        <translation>Exporter la liste de travail VUCC</translation>
+    </message>
+    <message>
+        <source>CSV files (*.csv)</source>
+        <translation>Fichiers CSV (*.csv)</translation>
+    </message>
+    <message>
+        <source>Working list exported. It is not an ARRL application.</source>
+        <translation>Liste de travail exportée. Ce n&apos;est pas une application ARRL.</translation>
+    </message>
+    <message>
+        <source>VUCC candidate review</source>
+        <translation>Examen des candidats VUCC</translation>
+    </message>
+    <message>
+        <source>Local LoTW or paper confirmation status only. Non-satellite contacts without propagation data are assumed non-satellite and require review. Verify confirmation, propagation, grids, location, band and account with ARRL; these candidates are not award credit.</source>
+        <translation>Statut LoTW local ou confirmation papier uniquement. Les contacts non satellites sans données de propagation sont considérés comme non satellites et nécessitent un examen. Vérifier la confirmation, la propagation, les grilles, l&apos;emplacement, la bande et le compte avec ARRL&#xa0;; ces candidats ne reçoivent pas de crédits.</translation>
+    </message>
+    <message>
+        <source>Cannot preview: %1</source>
+        <translation>Impossible de prévisualiser&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>invalid request</source>
+        <translation>demande invalide</translation>
+    </message>
+    <message>
+        <source>Reset selections and refresh</source>
+        <translation>Réinitialiser les sélections et actualiser</translation>
+    </message>
+    <message>
+        <source>Aeronautical calls need review. Confirm only if the other station was on the ground; contacts with aircraft in flight do not count.</source>
+        <translation>Les appels aéronautiques doivent être revus. Confirmez seulement si l&apos;autre station était au sol ; les contacts avec les avions en vol ne comptent pas.</translation>
+    </message>
+    <message>
+        <source>%1 · QSO %2 · %3</source>
+        <translation>%1 · QSO %2 · %3</translation>
+    </message>
+    <message>
+        <source>Undo ground confirmation</source>
+        <translation>Annuler la confirmation au sol</translation>
+    </message>
+    <message>
+        <source>Confirm on ground</source>
+        <translation>Confirmer au sol</translation>
+    </message>
+    <message>
+        <source>Operating-site screen: %1 QSO without usable location; %2 with incomplete, invalid or conflicting coordinates; %3 location pairs exceed %4 km under the assumptions below. Compared %5 of %6 unique locations; showing up to ten warnings. Coordinates are assumed WGS84 and accurate within 10 m; locator cells are broad. All positions and eligibility require review.%7</source>
+        <translation>Écran du site d&apos;exploitation&#xa0;: %1 QSO sans emplacement utilisable&#xa0;; %2 avec des coordonnées incomplètes, invalides ou contradictoires&#xa0;; Les paires d&apos;emplacements %3 dépassent les km %4 selon les hypothèses ci-dessous. Comparaison des emplacements uniques %5 des %6&#xa0;; affichant jusqu&apos;à dix avertissements. Les coordonnées sont supposées WGS84 et précises à 10 m près&#xa0;; les cellules de localisation sont larges. Tous les postes et éligibilité doivent être examinés.%7</translation>
+    </message>
+    <message>
+        <source> The screen is incomplete because there are too many locations.</source>
+        <translation> L&apos;écran est incomplet car il y a trop d&apos;emplacements.</translation>
+    </message>
+    <message>
+        <source>Grids shown come from the local QSO; their presence on the confirmation has not been verified.</source>
+        <translation>Les grilles affichées proviennent du QSO local&#xa0;; leur présence sur la confirmation n&apos;a pas été vérifiée.</translation>
+    </message>
+    <message>
+        <source>Candidate grids and recorded evidence</source>
+        <translation>Grilles des candidats et preuves enregistrées</translation>
+    </message>
+    <message>
+        <source>%1 · %7 · QSO %2 · local confirmation: %3%4 · %5 · %6</source>
+        <translation>%1 · %7 · QSO %2 · confirmation locale&#xa0;: %3%4 · %5 · %6</translation>
+    </message>
+    <message>
+        <source> · other recorded: %1</source>
+        <translation> · autre enregistré&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>propagation unreported; verify</source>
+        <translation>propagation non signalée&#xa0;; vérifier</translation>
+    </message>
+    <message>
+        <source>satellite name missing; verify</source>
+        <translation>nom du satellite manquant&#xa0;; vérifier</translation>
+    </message>
+    <message>
+        <source>satellite %1 · TX %2 / RX %3</source>
+        <translation>satellite %1 · TX %2 / RX %3</translation>
+    </message>
+    <message>
+        <source>propagation %1</source>
+        <translation>propagation %1</translation>
+    </message>
+    <message>
+        <source>callsign missing</source>
+        <translation>indicatif manquant</translation>
+    </message>
+    <message>
+        <source> · on ground: operator confirmed</source>
+        <translation> · au sol : opérateur confirmé</translation>
+    </message>
+    <message>
+        <source> · Alternatives (showing %1 of %2): %3</source>
+        <translation> · Alternatives (affichant %1 ou %2) : %3</translation>
+    </message>
+    <message>
+        <source> · LoTW observations (match unverified; showing %1 of %2): %3</source>
+        <translation> · Observations LoTW (correspondance non vérifiée&#xa0;; montrant %1 de %2) : %3</translation>
+    </message>
+    <message>
+        <source>local grid listed</source>
+        <translation>réseau local répertorié</translation>
+    </message>
+    <message>
+        <source>different grid</source>
+        <translation>grille différente</translation>
+    </message>
+    <message>
+        <source>grid data unusable</source>
+        <translation>données de grille inutilisables</translation>
+    </message>
+    <message>
+        <source> · from previously merged QSO %1</source>
+        <translation> · à partir de QSO %1 précédemment fusionnés</translation>
+    </message>
+    <message>
+        <source>‹</source>
+        <translation>‹</translation>
+    </message>
+    <message>
+        <source>Previous alternatives for %1</source>
+        <translation>Alternatives précédentes pour %1</translation>
+    </message>
+    <message>
+        <source>%1/%2</source>
+        <translation>%1/%2</translation>
+    </message>
+    <message>
+        <source>›</source>
+        <translation>›</translation>
+    </message>
+    <message>
+        <source>Next alternatives for %1</source>
+        <translation>Alternatives suivantes pour %1</translation>
+    </message>
+    <message>
+        <source>Choose QSO…</source>
+        <translation>Choisissez QSO…</translation>
+    </message>
+    <message>
+        <source>History…</source>
+        <translation>Histoire…</translation>
+    </message>
+    <message>
+        <source>Excluded or duplicate candidates</source>
+        <translation>Candidats exclus ou en double</translation>
+    </message>
+    <message>
+        <source>Use this working list to review grid/callsign pairs against the ARRL record sheet or LoTW. It is not an application or proof of award credit.</source>
+        <translation>Utilisez cette liste de travail pour examiner les paires grille/indicatif par rapport à la feuille d&apos;enregistrement ARRL ou LoTW. Il ne s’agit pas d’une demande ou d’une preuve de crédit.</translation>
+    </message>
+    <message>
+        <source>Save review…</source>
+        <translation>Enregistrer l&apos;avis…</translation>
+    </message>
+    <message>
+        <source>Export working CSV…</source>
+        <translation>Exporter le fichier CSV de travail…</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Fermer</translation>
+    </message>
+    <message>
+        <source>VUCC</source>
+        <translation>VUCC</translation>
+    </message>
+    <message>
+        <source>VUCC is an ARRL award for confirmed grids on eligible VHF and higher bands. This local preview is not official award credit.</source>
+        <translation>VUCC est une récompense ARRL pour les grilles confirmées sur les bandes VHF et supérieures éligibles. Cet aperçu local ne constitue pas un crédit de récompense officiel.</translation>
+    </message>
+    <message>
+        <source>VUCC category</source>
+        <translation>Catégorie VUCC</translation>
+    </message>
+    <message>
+        <source>Non-satellite</source>
+        <translation>Non-satellite</translation>
+    </message>
+    <message>
+        <source>Satellite</source>
+        <translation>Satellite</translation>
+    </message>
+    <message>
+        <source>Open review…</source>
+        <translation>Examen ouvert…</translation>
+    </message>
+    <message>
+        <source>Review VUCC candidates</source>
+        <translation>Examiner les candidats VUCC</translation>
+    </message>
+    <message>
+        <source>Review</source>
+        <translation>Examen</translation>
+    </message>
+    <message>
+        <source>Use initial threshold</source>
+        <translation>Utiliser le seuil initial</translation>
+    </message>
+    <message>
+        <source>ARRL initial threshold: %1 grids (January 2026); your target remains editable.</source>
+        <translation>Seuil initial ARRL : grilles %1 (janvier 2026) ; votre cible reste modifiable.</translation>
+    </message>
+    <message>
+        <source>No supported initial threshold for this selection.</source>
+        <translation>Aucun seuil initial pris en charge pour cette sélection.</translation>
+    </message>
+    <message>
+        <source>LoTW grid observation history</source>
+        <translation>Historique d&apos;observation de la grille LoTW</translation>
+    </message>
+    <message>
+        <source>Stored observations are based on a local heuristic match and are not proof of award credit.</source>
+        <translation>Les observations stockées sont basées sur une correspondance heuristique locale et ne constituent pas une preuve de crédit.</translation>
+    </message>
+    <message>
+        <source>%1 · grid %2 · boundary grids %3</source>
+        <translation>%1 · grille %2 · grilles de délimitation %3</translation>
+    </message>
+    <message>
+        <source> · latest match: %1 seconds apart, station %2, LoTW update %3 (%4 contexts)</source>
+        <translation> · dernière correspondance&#xa0;:&#xa0;%1 à quelques secondes d&apos;intervalle, station %2, mise à jour LoTW %3 (contextes %4)</translation>
+    </message>
+    <message>
+        <source>Page %1</source>
+        <translation>Page %1</translation>
+    </message>
+    <message>
+        <source>CQ DX Marathon</source>
+        <translation>Marathon CQDX</translation>
+    </message>
+    <message>
+        <source>Annual UTC programme: 1 January to 31 December. This local preview is not an official result.</source>
+        <translation>Programme annuel UTC : du 1er janvier au 31 décembre. Cet aperçu local n&apos;est pas un résultat officiel.</translation>
+    </message>
+    <message>
+        <source>CQ DX Marathon station profile</source>
+        <translation>Profil de la station CQ DX Marathon</translation>
+    </message>
+    <message>
+        <source>Choose station profile</source>
+        <translation>Choisir le profil de la station</translation>
+    </message>
+    <message>
         <source>Phone</source>
         <translation>Phonie</translation>
+    </message>
+    <message>
+        <source>CQ DX Marathon band filter</source>
+        <translation>Filtre à bande CQ DX Marathon</translation>
+    </message>
+    <message>
+        <source>Review candidates</source>
+        <translation>Examiner les candidats</translation>
+    </message>
+    <message>
+        <source>Open reviewed JSON</source>
+        <translation>Ouvrir le JSON révisé</translation>
+    </message>
+    <message>
+        <source>Export review ADIF</source>
+        <translation>Revue export ADIF</translation>
+    </message>
+    <message>
+        <source>2026: one candidate per entity; zones are selected separately.</source>
+        <translation>2026 : un candidat par entité ; les zones sont sélectionnées séparément.</translation>
+    </message>
+    <message>
+        <source>Confirm that this station profile&apos;s QSOs are from one operating location; the profile alone does not verify this.</source>
+        <translation>Confirmez que les QSO de ce profil de station proviennent d&apos;un seul emplacement d&apos;exploitation&#xa0;; le profil seul ne le vérifie pas.</translation>
+    </message>
+    <message>
+        <source>A specific mode is a local analysis filter, not an official entry category.</source>
+        <translation>Un mode spécifique est un filtre d&apos;analyse local, et non une catégorie d&apos;entrée officielle.</translation>
+    </message>
+    <message>
+        <source>Review ADIF contains all QSO for the selected profile and year, including alternatives and stored fields. Inspect it and review eligibility in the official submission tool; exporting does not submit an entry.</source>
+        <translation>La revue ADIF contient tous les QSO pour le profil et l&apos;année sélectionnés, y compris les alternatives et les champs stockés. Inspectez-le et vérifiez l’éligibilité dans l’outil de soumission officiel&#xa0;; l&apos;exportation ne soumet pas d&apos;entrée.</translation>
+    </message>
+    <message>
+        <source>DXCC / Marathon entities: %1 · WAZ zones: %2 · total: %3 · excluded: %4</source>
+        <translation>Entités DXCC / Marathon : %1 · Zones WAZ : %2 · total : %3 · exclues : %4</translation>
+    </message>
+    <message>
+        <source>Reviewed JSON exported</source>
+        <translation>JSON révisé exporté</translation>
+    </message>
+    <message>
+        <source>Open CQ DX Marathon reviewed JSON</source>
+        <translation>Open CQ DX Marathon révisé JSON</translation>
+    </message>
+    <message>
+        <source>Import failed: %1</source>
+        <translation>Échec de l&apos;importation&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>Reviewed choices restored</source>
+        <translation>Choix révisés restaurés</translation>
+    </message>
+    <message>
+        <source>CQ DX Marathon candidate review</source>
+        <translation>Examen des candidats au CQ DX Marathon</translation>
+    </message>
+    <message>
+        <source>Preliminary data, not official credit. The 2026 list v1.1 is described as of 2023. Missing propagation does not prove a direct contact. JSON includes reviewed choices; review ADIF includes all alternatives. Review the entry in the official tool.</source>
+        <translation>Données préliminaires, pas de crédit officiel. La liste 2026 v1.1 est décrite à partir de 2023. Une propagation manquante ne prouve pas un contact direct. JSON inclut des choix révisés&#xa0;; La revue ADIF inclut toutes les alternatives. Vérifiez l&apos;entrée dans l&apos;outil officiel.</translation>
+    </message>
+    <message>
+        <source>Recorded own grid squares: %1 · missing: %2 · invalid: %3. Different squares require review; matching squares do not prove a single location.</source>
+        <translation>Carrés de grille propres enregistrés&#xa0;: %1 · manquant&#xa0;: %2 · invalide&#xa0;: %3. Différents carrés nécessitent un examen&#xa0;; les carrés correspondants ne prouvent pas un seul emplacement.</translation>
+    </message>
+    <message>
+        <source>Entity candidates</source>
+        <translation>Candidats d&apos;entité</translation>
+    </message>
+    <message>
+        <source>QSO %1 · %2 · Marathon entity %3 · DXCC %4 · REGION %5 · %6 · CQ zone %7 · %8 %9 · %10</source>
+        <translation>QSO %1 · %2 · Entité Marathon %3 · DXCC %4 · RÉGION %5 · %6 · Zone CQ %7 · %8 %9 · %10</translation>
+    </message>
+    <message>
+        <source>not recorded</source>
+        <translation>non enregistré</translation>
+    </message>
+    <message>
+        <source> · %1 MHz</source>
+        <translation> · %1 MHz</translation>
+    </message>
+    <message>
+        <source>Next alternative</source>
+        <translation>Alternative suivante</translation>
+    </message>
+    <message>
+        <source>Independent zone candidates</source>
+        <translation>Candidats de zone indépendante</translation>
+    </message>
+    <message>
+        <source>QSO %1 · %2 · CQ zone %3 · DXCC %4 · %5 %6 · %7</source>
+        <translation>QSO %1 · %2 · Zone CQ %3 · DXCC %4 · %5 %6 · %7</translation>
+    </message>
+    <message>
+        <source>Automatic selection exclusions and review warnings</source>
+        <translation>Exclusions de sélection automatiques et avertissements de révision</translation>
+    </message>
+    <message>
+        <source>Export CQ DX Marathon review ADIF</source>
+        <translation>Revue Export CQ DX Marathon ADIF</translation>
+    </message>
+    <message>
+        <source>ADIF files (*.adi *.adif)</source>
+        <translation>Fichiers ADIF (*.adi *.adif)</translation>
+    </message>
+    <message>
+        <source>Year or profile changed; select the file again.</source>
+        <translation>Année ou profil modifié&#xa0;; sélectionnez à nouveau le fichier.</translation>
+    </message>
+    <message>
+        <source>Could not calculate awards: %1</source>
+        <translation>Impossible de calculer les récompenses&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>QSL plan</source>
+        <translation>Forfait QSL</translation>
     </message>
     <message>
         <source>Confirmed by</source>
@@ -550,8 +1836,40 @@
         <translation>Toutes les stations</translation>
     </message>
     <message>
+        <source>Select recorded award account</source>
+        <translation>Sélectionnez le compte de récompense enregistré</translation>
+    </message>
+    <message>
+        <source>All accounts</source>
+        <translation>Tous les comptes</translation>
+    </message>
+    <message>
+        <source>Choose account</source>
+        <translation>Choisir un compte</translation>
+    </message>
+    <message>
+        <source>Award account (exact)</source>
+        <translation>Compte récompense (exact)</translation>
+    </message>
+    <message>
+        <source>Account (exact match)</source>
+        <translation>Compte (correspondance exacte)</translation>
+    </message>
+    <message>
         <source>All tags</source>
         <translation>Toutes les étiquettes</translation>
+    </message>
+    <message>
+        <source>Sort by</source>
+        <translation>Trier par</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Nom</translation>
+    </message>
+    <message>
+        <source>Prefix</source>
+        <translation>Préfixe</translation>
     </message>
     <message>
         <source>Claims</source>
@@ -642,6 +1960,14 @@
         <translation>jamais travaillé</translation>
     </message>
     <message>
+        <source>Confirmed</source>
+        <translation>Confirmés</translation>
+    </message>
+    <message>
+        <source>Worked</source>
+        <translation>A travaillé</translation>
+    </message>
+    <message>
         <source>Everything worked. Well done.</source>
         <translation>Tout est travaillé. Bravo.</translation>
     </message>
@@ -670,6 +1996,10 @@
         <translation>travaillés / confirmés</translation>
     </message>
     <message>
+        <source>Green: confirmed · amber: worked. Click a callsign to see the QSOs for that band; click the row for all bands.</source>
+        <translation>Vert : confirmé · orange : travaillé. Cliquez sur un indicatif pour voir les QSO pour cette bande&#xa0;; cliquez sur la ligne de toutes les bandes.</translation>
+    </message>
+    <message>
         <source>● confirmed  ○ worked  ·  double-click opens the first QSO. DXCC counts entities with a DXCC number; use Setup → General → Fill missing DXCC for older QSOs.</source>
         <translation>● confirmé  ○ travaillé  ·  un double-clic ouvre le premier QSO. DXCC compte les entités avec un numéro DXCC ; pour les vieux QSO, Réglages → Général → Compléter les DXCC manquants.</translation>
     </message>
@@ -687,7 +2017,7 @@
     </message>
     <message>
         <source>All files (*)</source>
-        <translation type="unfinished">Tous les fichiers (*)</translation>
+        <translation>Tous les fichiers (*)</translation>
     </message>
     <message>
         <source>Paste verified external result JSON</source>
@@ -742,14 +2072,6 @@
         <translation>Sélectionnés : %1 · exclus : %2</translation>
     </message>
     <message>
-        <source>Entity candidates: %1 · zone candidates: %2 · excluded: %3</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Select a station profile above. Confirm that its QSOs are from one operating location; the profile alone does not verify this.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>VUCC preview</source>
         <translation>Aperçu VUCC</translation>
     </message>
@@ -791,7 +2113,7 @@
     </message>
     <message>
         <source>Candidate GRID4: %1 / %2 · excluded: %3 · external rules verified: %4</source>
-        <translation type="unfinished"></translation>
+        <translation>Candidat GRID4 : %1 / %2 · exclus : %3 · règles externes vérifiées : %4</translation>
     </message>
     <message>
         <source>yes</source>
@@ -800,6 +2122,14 @@
     <message>
         <source>no</source>
         <translation>non</translation>
+    </message>
+    <message>
+        <source>Entity candidates: %1 · zone candidates: %2 · excluded: %3</source>
+        <translation>Candidats à l&apos;entité: %1 · candidats à la zone: %2 · exclus: %3</translation>
+    </message>
+    <message>
+        <source>Select a station profile above. Confirm that its QSOs are from one operating location; the profile alone does not verify this.</source>
+        <translation>Sélectionnez un profil de station ci-dessus. Confirmez que son QSOs provient d&apos;un seul emplacement d&apos;exploitation; le profil ne le vérifie pas à lui seul.</translation>
     </message>
 </context>
 <context>
@@ -887,6 +2217,10 @@
     <message>
         <source>Propagation</source>
         <translation>Propagation</translation>
+    </message>
+    <message>
+        <source>FreeDV Reporter</source>
+        <translation>FreeDV Reporter</translation>
     </message>
     <message>
         <source>Open statistics</source>
@@ -1056,6 +2390,10 @@
 <context>
     <name>BulkEditDialog</name>
     <message>
+        <source>Changed: %1 · unchanged: %2 · failed: %3</source>
+        <translation>Modifié&#xa0;: %1 · inchangé&#xa0;: %2 · échoué&#xa0;: %3</translation>
+    </message>
+    <message>
         <source>CHANGE A FIELD ON %1 QSO</source>
         <translation>MODIFIER UN CHAMP SUR %1 QSO</translation>
     </message>
@@ -1076,6 +2414,10 @@
         <translation>Seulement là où le champ est vide</translation>
     </message>
     <message>
+        <source>For QSL statuses, N is treated as empty. Other existing values are left unchanged when this option is enabled.</source>
+        <translation>Pour les statuts QSL, N est traité comme vide. Les autres valeurs existantes restent inchangées lorsque cette option est activée.</translation>
+    </message>
+    <message>
         <source>With this many QSO the change runs in the background: the log stays usable and the progress shows in its header.</source>
         <translation>Avec autant de QSO la modification tourne en arrière-plan : le log reste utilisable et la progression s&apos;affiche dans son en-tête.</translation>
     </message>
@@ -1084,19 +2426,199 @@
         <translation>Annuler</translation>
     </message>
     <message>
+        <source>Hide</source>
+        <translation>Masquer</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Fermer</translation>
+    </message>
+    <message>
         <source>Change %1 QSO</source>
         <translation>Modifier %1 QSO</translation>
+    </message>
+    <message>
+        <source>Applying changes… Hiding this window does not cancel the operation.</source>
+        <translation>Appliquer les modifications… Masquer cette fenêtre n&apos;annule pas l&apos;opération.</translation>
     </message>
 </context>
 <context>
     <name>Cabrillo</name>
     <message>
+        <source>A header field contains a control character; correct it before export.</source>
+        <translation>Un champ d&apos;en-tête contient un caractère de contrôle&#xa0;; corrigez-le avant l’exportation.</translation>
+    </message>
+    <message>
         <source>The station callsign is missing</source>
         <translation>L&apos;indicatif de la station manque</translation>
     </message>
     <message>
+        <source>The station callsign contains invalid characters.</source>
+        <translation>L&apos;indicatif de la station contient des caractères invalides.</translation>
+    </message>
+    <message>
         <source>The contest name is missing</source>
         <translation>Le nom du concours manque</translation>
+    </message>
+    <message>
+        <source>CQ WPX RTTY requires RTTY category mode.</source>
+        <translation>CQ WPX RTTY nécessite le mode catégorie RTTY.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter requires MIXED, CW or SSB as the mode category; phone contacts may include FM.</source>
+        <translation>ARRL 10-Meter nécessite MIXED, CW ou SSB comme catégorie de mode&#xa0;; les contacts téléphoniques peuvent inclure la FM.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter multi-operator entries require the mixed mode category.</source>
+        <translation>Les entrées multi-opérateurs ARRL 10-Meter nécessitent la catégorie mode mixte.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter multi-operator entries require the operator callsigns.</source>
+        <translation>Les entrées multi-opérateurs ARRL 10-Meter nécessitent les indicatifs d’appel de l’opérateur.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter requires the 10-meter band category.</source>
+        <translation>ARRL 10-Meter nécessite la catégorie de bande de 10 mètres.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter has no multi-operator QRP category.</source>
+        <translation>ARRL 10-Meter n’a pas de catégorie QRP multi-opérateurs.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter multi-operator entries use one transmitter.</source>
+        <translation>Les entrées multi-opérateurs ARRL 10-Meter utilisent un seul émetteur.</translation>
+    </message>
+    <message>
+        <source>CQ WPX multi-operator entries require the operator callsigns.</source>
+        <translation>Les entrées multi-opérateurs CQ WPX nécessitent les indicatifs d’appel de l’opérateur.</translation>
+    </message>
+    <message>
+        <source>CQ WPX multi-operator entries require the all band category.</source>
+        <translation>Les entrées multi-opérateurs CQ WPX nécessitent la catégorie toutes bandes.</translation>
+    </message>
+    <message>
+        <source>CQ WPX category band is not available for the selected contest.</source>
+        <translation>Le groupe de catégorie CQ WPX n&apos;est pas disponible pour le concours sélectionné.</translation>
+    </message>
+    <message>
+        <source>CQ WPX category mode must match the selected contest.</source>
+        <translation>Le mode catégorie CQ WPX doit correspondre au concours sélectionné.</translation>
+    </message>
+    <message>
+        <source>CQ WW RTTY: QSO %1 has a missing or invalid callsign, UTC date or time.</source>
+        <translation>CQ WW RTTY&#xa0;: le QSO %1 a un indicatif, une date ou une heure UTC manquant ou invalide.</translation>
+    </message>
+    <message>
+        <source>CQ WW RTTY: QSO %1 has a missing or invalid sent or received signal report.</source>
+        <translation>CQ WW RTTY&#xa0;: Le QSO %1 a un rapport de signal envoyé ou reçu manquant ou invalide.</translation>
+    </message>
+    <message>
+        <source>CQ WW RTTY: QSO %1 needs a contest band or a frequency consistent with its band.</source>
+        <translation>CQ WW RTTY&#xa0;: QSO %1 a besoin d&apos;une bande de concours ou d&apos;une fréquence cohérente avec sa bande.</translation>
+    </message>
+    <message>
+        <source>CQ WW RTTY: QSO %1 requires transmitter ID 0 or 1 in APP_DECOLOG_CONTEST_TX_ID.</source>
+        <translation>CQ WW RTTY&#xa0;: QSO %1 nécessite l&apos;ID d&apos;émetteur 0 ou 1 dans APP_DECOLOG_CONTEST_TX_ID.</translation>
+    </message>
+    <message>
+        <source>CQ WW RTTY: QSO %1 is not in RTTY mode.</source>
+        <translation>CQ WW RTTY&#xa0;: QSO %1 n&apos;est pas en mode RTTY.</translation>
+    </message>
+    <message>
+        <source>CQ WW RTTY: QSO %1 requires sent and received exchanges with zone and location.</source>
+        <translation>CQ WW RTTY : QSO %1 nécessite des échanges envoyés et reçus avec zone et emplacement.</translation>
+    </message>
+    <message>
+        <source>CQ WW RTTY: QSO %1 has a sent location inconsistent with the DX station header.</source>
+        <translation>CQ WW RTTY&#xa0;: le QSO %1 a un emplacement d&apos;envoi incompatible avec l&apos;en-tête de la station DX.</translation>
+    </message>
+    <message>
+        <source>CQ WW RTTY: QSO %1 has a received location inconsistent with its recorded DXCC; review the log.</source>
+        <translation>CQ WW RTTY&#xa0;: le QSO %1 a un emplacement reçu incompatible avec son DXCC enregistré&#xa0;; examiner le journal.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter: QSO %1 has cross-band, relayed or satellite data, or an invalid receive frequency; review it before export.</source>
+        <translation>ARRL 10-Meter&#xa0;: QSO %1 contient des données multibandes, relayées ou satellite, ou une fréquence de réception invalide&#xa0;; examinez-le avant l’exportation.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter: QSO %1 has a station callsign different from the header; review it before export.</source>
+        <translation>ARRL 10-Meter&#xa0;: QSO %1 a un indicatif de station différent de l&apos;en-tête&#xa0;; examinez-le avant l’exportation.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter: QSO %1 has a missing or invalid contest frequency, band or mode; correct it before export.</source>
+        <translation>ARRL 10-Meter&#xa0;: QSO %1 a une fréquence, une bande ou un mode de concours manquant ou invalide&#xa0;; corrigez-le avant l’exportation.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter: QSO %1 is missing a sent or received signal report; correct it before export.</source>
+        <translation>ARRL 10-Meter&#xa0;: il manque un rapport de signal envoyé ou reçu au QSO %1&#xa0;; corrigez-le avant l’exportation.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter: QSO %1 has a signal report that does not fit the Cabrillo field; correct it before export.</source>
+        <translation>ARRL 10-Meter&#xa0;: QSO %1 a un rapport de signal qui ne correspond pas au champ Cabrillo&#xa0;; corrigez-le avant l’exportation.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter: QSO %1 is missing a recorded sent or received exchange; correct it before export.</source>
+        <translation>ARRL 10-Meter&#xa0;: il manque un échange enregistré envoyé ou reçu dans le QSO %1&#xa0;; corrigez-le avant l’exportation.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter: QSO %1 has an exchange that does not fit the Cabrillo field; correct it before export.</source>
+        <translation>ARRL 10-Meter&#xa0;: QSO %1 a un échange qui ne correspond pas au champ Cabrillo&#xa0;; corrigez-le avant l’exportation.</translation>
+    </message>
+    <message>
+        <source>CQ WPX RTTY: QSO %1 has a mode or band outside the contest; review it before export.</source>
+        <translation>CQ WPX RTTY : QSO %1 a un mode ou une bande hors concours ; examinez-le avant l’exportation.</translation>
+    </message>
+    <message>
+        <source>CQ WPX: QSO %1 has a mode or band outside the contest; review it before export.</source>
+        <translation>CQ WPX&#xa0;: QSO %1 a un mode ou une bande en dehors du concours&#xa0;; examinez-le avant l’exportation.</translation>
+    </message>
+    <message>
+        <source>CQ WPX: QSO %1 is missing a sent or received signal report; correct it before export.</source>
+        <translation>CQ WPX&#xa0;: il manque un rapport de signal envoyé ou reçu au QSO %1&#xa0;; corrigez-le avant l’exportation.</translation>
+    </message>
+    <message>
+        <source>CQ WPX: QSO %1 has a signal report that does not fit the Cabrillo field; correct it before export.</source>
+        <translation>CQ WPX&#xa0;:&#xa0;QSO %1 a un rapport de signal qui ne correspond pas au champ Cabrillo&#xa0;; corrigez-le avant l’exportation.</translation>
+    </message>
+    <message>
+        <source>CQ WPX: QSO %1 requires transmitter ID 0 or 1 for MULTI-TWO.</source>
+        <translation>CQ WPX&#xa0;:&#xa0;QSO %1 nécessite l&apos;ID d&apos;émetteur 0 ou 1 pour MULTI-TWO.</translation>
+    </message>
+    <message>
+        <source>CQ WPX: QSO %1 has no valid recorded sent serial; correct it before export.</source>
+        <translation>CQ WPX&#xa0;: le QSO %1 n&apos;a pas de série envoyée enregistrée valide&#xa0;; corrigez-le avant l’exportation.</translation>
+    </message>
+    <message>
+        <source>CQ WPX: QSO %1 has no valid recorded received serial; correct it before export.</source>
+        <translation>CQ WPX&#xa0;: le QSO %1 n&apos;a pas de série reçue enregistrée valide&#xa0;; corrigez-le avant l’exportation.</translation>
+    </message>
+    <message>
+        <source>QSO %1 has no mode; correct it before export.</source>
+        <translation>Le QSO %1 n&apos;a pas de mode&#xa0;; corrigez-le avant l’exportation.</translation>
+    </message>
+    <message>
+        <source>QSO %1 has a missing or invalid frequency or band; correct it before export.</source>
+        <translation>Le QSO %1 a une fréquence ou une bande manquante ou invalide&#xa0;; corrigez-le avant l’exportation.</translation>
+    </message>
+    <message>
+        <source>QSO %1 has whitespace or control characters in a signal report; correct it before export.</source>
+        <translation>QSO %1 comporte des espaces ou des caractères de contrôle dans un rapport de signal&#xa0;; corrigez-le avant l’exportation.</translation>
+    </message>
+    <message>
+        <source>QSO %1 has a line break in its contest exchange; correct it before export.</source>
+        <translation>QSO %1 a un saut de ligne dans son échange de concours&#xa0;; corrigez-le avant l’exportation.</translation>
+    </message>
+    <message>
+        <source>QSO %1 has a missing or invalid callsign; correct it before export.</source>
+        <translation>Le QSO %1 a un indicatif manquant ou invalide&#xa0;; corrigez-le avant l’exportation.</translation>
+    </message>
+    <message>
+        <source>CQ WPX: QSO %1 is too long to place the transmitter ID in column 81; review its fields.</source>
+        <translation>CQ WPX&#xa0;:&#xa0;QSO %1 est trop long pour placer l&apos;ID de l&apos;émetteur dans la colonne 81&#xa0;; revoir ses champs.</translation>
+    </message>
+    <message>
+        <source>QSO %1 has a missing callsign or a missing or invalid date or time; correct it before export.</source>
+        <translation>Le QSO %1 a un indicatif manquant ou une date ou une heure manquante ou invalide&#xa0;; corrigez-le avant l’exportation.</translation>
     </message>
     <message>
         <source>No usable QSO</source>
@@ -1142,6 +2664,18 @@ L&apos;indicatif que Decodium travaille apparaît ici tout seul.</translation>
     <message>
         <source>NEW DXCC on %1</source>
         <translation>NOUVEAU DXCC sur %1</translation>
+    </message>
+    <message>
+        <source>Show map</source>
+        <translation>Afficher la carte</translation>
+    </message>
+    <message>
+        <source>Preview the flight from your station to this callsign</source>
+        <translation>Prévisualisez le vol depuis votre station vers cet indicatif</translation>
+    </message>
+    <message>
+        <source>The station and destination positions are needed to show the map</source>
+        <translation>Les positions de la station et de la destination sont nécessaires pour afficher la carte</translation>
     </message>
     <message>
         <source>Distance</source>
@@ -1201,7 +2735,7 @@ L&apos;indicatif que Decodium travaille apparaît ici tout seul.</translation>
     </message>
     <message>
         <source>Entity</source>
-        <translation type="unfinished">Entité</translation>
+        <translation>Entité</translation>
     </message>
     <message>
         <source>Loading QSOs…</source>
@@ -1225,6 +2759,10 @@ L&apos;indicatif que Decodium travaille apparaît ici tout seul.</translation>
     <message>
         <source>Unconfirmed</source>
         <translation>Non confirmé</translation>
+    </message>
+    <message>
+        <source>DXCC differs: CTY %1 (%2); callbook %3 (%4). Verify before logging.</source>
+        <translation>DXCC diffère&#xa0;: CTY %1 (%2)&#xa0;; répertoire %3 (%4). Vérifiez avant de vous connecter.</translation>
     </message>
     <message>
         <source>View on QRZ.com</source>
@@ -1297,16 +2835,28 @@ L&apos;indicatif que Decodium travaille apparaît ici tout seul.</translation>
         <translation>Les modifications sont enregistrées immédiatement. Une copie hors ligne est conservée ; « Recharger » relit le fichier d’origine.</translation>
     </message>
     <message>
+        <source>Choosing a new source keeps this list&apos;s existing column settings.</source>
+        <translation>Le choix d&apos;une nouvelle source conserve les paramètres de colonne existants de cette liste.</translation>
+    </message>
+    <message>
         <source>%1 entries · imported %2</source>
         <translation>%1 entrées · importée le %2</translation>
+    </message>
+    <message>
+        <source>Offline copy only; choose a source file to enable reload.</source>
+        <translation>Copie hors ligne uniquement&#xa0;; choisissez un fichier source pour activer le rechargement.</translation>
     </message>
     <message>
         <source>Reload</source>
         <translation>Recharger</translation>
     </message>
     <message>
+        <source>Choose source…</source>
+        <translation>Choisissez la source…</translation>
+    </message>
+    <message>
         <source>Remove</source>
-        <translation type="unfinished"></translation>
+        <translation>Supprimer</translation>
     </message>
     <message>
         <source>Add a list…</source>
@@ -1326,7 +2876,7 @@ L&apos;indicatif que Decodium travaille apparaît ici tout seul.</translation>
     </message>
     <message>
         <source>Auto</source>
-        <translation type="unfinished">Auto</translation>
+        <translation>Auto</translation>
     </message>
     <message>
         <source>Comma</source>
@@ -1398,7 +2948,11 @@ L&apos;indicatif que Decodium travaille apparaît ici tout seul.</translation>
     </message>
     <message>
         <source>All files (*)</source>
-        <translation type="unfinished">Tous les fichiers (*)</translation>
+        <translation>Tous les fichiers (*)</translation>
+    </message>
+    <message>
+        <source>Choose a local source for this list</source>
+        <translation>Choisissez une source locale pour cette liste</translation>
     </message>
     <message>
         <source>Remove list</source>
@@ -1481,6 +3035,18 @@ L&apos;indicatif que Decodium travaille apparaît ici tout seul.</translation>
         <translation>Groupe DX</translation>
     </message>
     <message>
+        <source>%1 · radio %2 · rotor %3</source>
+        <translation>%1 · radio %2 · rotor %3</translation>
+    </message>
+    <message>
+        <source>No spot selected</source>
+        <translation>Aucun spot sélectionné</translation>
+    </message>
+    <message>
+        <source>Last: %1</source>
+        <translation>Dernier&#xa0;: %1</translation>
+    </message>
+    <message>
         <source>%1/%2 online</source>
         <translation>%1/%2 en ligne</translation>
     </message>
@@ -1530,11 +3096,11 @@ L&apos;indicatif que Decodium travaille apparaît ici tout seul.</translation>
     </message>
     <message>
         <source>DXCC</source>
-        <translation type="unfinished">DXCC</translation>
+        <translation>DXCC</translation>
     </message>
     <message>
         <source>Propagation</source>
-        <translation type="unfinished">Propagation</translation>
+        <translation>Propagation</translation>
     </message>
     <message>
         <source>Freshness min</source>
@@ -1551,6 +3117,22 @@ L&apos;indicatif que Decodium travaille apparaît ici tout seul.</translation>
     <message>
         <source>Show in Call info</source>
         <translation>Afficher dans la fiche indicatif</translation>
+    </message>
+    <message>
+        <source>Tune on radio 1</source>
+        <translation>Réglez la radio 1</translation>
+    </message>
+    <message>
+        <source>Tune on radio 2</source>
+        <translation>Réglez la radio 2</translation>
+    </message>
+    <message>
+        <source>Point rotor 1</source>
+        <translation>Pointer le rotor 1</translation>
+    </message>
+    <message>
+        <source>Point rotor 2</source>
+        <translation>Pointer le rotor 2</translation>
     </message>
     <message>
         <source>Point the rotor at %1 (%2°)</source>
@@ -1677,6 +3259,18 @@ L&apos;indicatif que Decodium travaille apparaît ici tout seul.</translation>
         <translation>mult</translation>
     </message>
     <message>
+        <source>Outside contest</source>
+        <translation>Concours extérieur</translation>
+    </message>
+    <message>
+        <source>Outside band</source>
+        <translation>Bande extérieure</translation>
+    </message>
+    <message>
+        <source>Points ?</source>
+        <translation>Des points ?</translation>
+    </message>
+    <message>
         <source>unconf.</source>
         <translation>non conf.</translation>
     </message>
@@ -1726,7 +3320,7 @@ L&apos;indicatif que Decodium travaille apparaît ici tout seul.</translation>
     </message>
     <message>
         <source>Modes</source>
-        <translation type="unfinished">Modes</translation>
+        <translation>Modes</translation>
     </message>
     <message>
         <source>DX Assistant available modes</source>
@@ -2149,6 +3743,10 @@ L&apos;indicatif que Decodium travaille apparaît ici tout seul.</translation>
         <translation>Contest</translation>
     </message>
     <message>
+        <source>Unavailable</source>
+        <translation>Indisponible</translation>
+    </message>
+    <message>
         <source>Contest entry · no session</source>
         <translation>Saisie contest · aucune session</translation>
     </message>
@@ -2193,6 +3791,14 @@ L&apos;indicatif que Decodium travaille apparaît ici tout seul.</translation>
         <translation>N° r</translation>
     </message>
     <message>
+        <source>Band-scoped serial macros are unavailable while radio 2 has focus; select radio 1.</source>
+        <translation>Les macros série à portée de bande ne sont pas disponibles lorsque la radio 2 a le focus&#xa0;; sélectionnez la radio 1.</translation>
+    </message>
+    <message>
+        <source>The selected serial grant changed; review it before transmitting.</source>
+        <translation>La subvention en série sélectionnée a changé&#xa0;; examinez-le avant de le transmettre.</translation>
+    </message>
+    <message>
         <source>%1 · log</source>
         <translation>%1 · log</translation>
     </message>
@@ -2207,6 +3813,22 @@ L&apos;indicatif que Decodium travaille apparaît ici tout seul.</translation>
     <message>
         <source>Log</source>
         <translation>Journal</translation>
+    </message>
+    <message>
+        <source>Use experimental serial %1 · band %2 · event %3 · authority %4</source>
+        <translation>Utiliser la série expérimentale %1 · bande %2 · événement %3 · autorité %4</translation>
+    </message>
+    <message>
+        <source>Use experimental serial %1 · scope %2 · authority %3</source>
+        <translation>Utiliser la série expérimentale %1 · portée %2 · autorité %3</translation>
+    </message>
+    <message>
+        <source>Use experimental serial: no grant available</source>
+        <translation>Utiliser une série expérimentale&#xa0;: aucune subvention disponible</translation>
+    </message>
+    <message>
+        <source>UDP IDs are unauthenticated; multiple authorities can issue the same number. Verify before transmitting.</source>
+        <translation>Les identifiants UDP ne sont pas authentifiés&#xa0;; plusieurs autorités peuvent délivrer le même numéro. Vérifiez avant de transmettre.</translation>
     </message>
     <message>
         <source>no known call</source>
@@ -2262,6 +3884,30 @@ L&apos;indicatif que Decodium travaille apparaît ici tout seul.</translation>
 <context>
     <name>ContestNetPanel</name>
     <message>
+        <source>None</source>
+        <translation>Aucun</translation>
+    </message>
+    <message>
+        <source>Offered</source>
+        <translation>Offert</translation>
+    </message>
+    <message>
+        <source>Pending</source>
+        <translation>En attente</translation>
+    </message>
+    <message>
+        <source>Accepted</source>
+        <translation>Accepté</translation>
+    </message>
+    <message>
+        <source>Declined</source>
+        <translation>Refusé</translation>
+    </message>
+    <message>
+        <source>Completed</source>
+        <translation>Terminé</translation>
+    </message>
+    <message>
         <source>Station network</source>
         <translation>Réseau de station</translation>
     </message>
@@ -2289,6 +3935,22 @@ L&apos;indicatif que Decodium travaille apparaît ici tout seul.</translation>
         <source> · sent %1 · received %2</source>
         <translation> · envoyés %1 · reçus %2</translation>
     </message>
+    <message>
+        <source>Serial experiment…</source>
+        <translation>Expérience en série…</translation>
+    </message>
+    <message>
+        <source>Multiplier handoff…</source>
+        <translation>Transfert du multiplicateur…</translation>
+    </message>
+    <message>
+        <source>Compare logs…</source>
+        <translation>Comparez les journaux…</translation>
+    </message>
+    <message>
+        <source>QSO transfer experiment…</source>
+        <translation>Expérience de transfert de QSO…</translation>
+    </message>
     <message numerus="yes">
         <source>%n QSO</source>
         <translation>
@@ -2311,6 +3973,630 @@ L&apos;indicatif que Decodium travaille apparaît ici tout seul.</translation>
     <message>
         <source>Spot %1</source>
         <translation>Spot %1</translation>
+    </message>
+    <message>
+        <source>Multiplier handoff</source>
+        <translation>Transfert du multiplicateur</translation>
+    </message>
+    <message>
+        <source>Experimental station network</source>
+        <translation>Réseau de stations expérimentales</translation>
+    </message>
+    <message>
+        <source>Enter a frequency in whole hertz.</source>
+        <translation>Entrez une fréquence en hertz entier.</translation>
+    </message>
+    <message>
+        <source>Station identities are not authenticated and delivery is not confirmed. Agree the same contest scope with the other station. This station ID: %1</source>
+        <translation>Les identités des stations ne sont pas authentifiées et la livraison n&apos;est pas confirmée. Convenez de la même portée du concours avec l’autre station. ID de cette station&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>Status messages can be lost and station identities can be impersonated. Retry or verify status with the other operator.</source>
+        <translation>Les messages d&apos;état peuvent être perdus et les identités des stations peuvent être usurpées. Réessayez ou vérifiez l&apos;état avec l&apos;autre opérateur.</translation>
+    </message>
+    <message>
+        <source>Accepted incoming skeds appear in Activity once per app session, from five minutes before to ten minutes after the scheduled time while this scope is configured.</source>
+        <translation>Les skids entrants acceptés apparaissent dans Activité une fois par session d&apos;application, de cinq minutes avant à dix minutes après l&apos;heure planifiée pendant que cette étendue est configurée.</translation>
+    </message>
+    <message>
+        <source>Contest scope</source>
+        <translation>Portée du concours</translation>
+    </message>
+    <message>
+        <source>Same scope on every station</source>
+        <translation>Même portée sur chaque station</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>Appliquer</translation>
+    </message>
+    <message>
+        <source>Active scope: %1</source>
+        <translation>Portée active&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>none</source>
+        <translation>aucun</translation>
+    </message>
+    <message>
+        <source>Recipient station ID</source>
+        <translation>ID de la station destinataire</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Indicatif</translation>
+    </message>
+    <message>
+        <source>Frequency (Hz)</source>
+        <translation>Fréquence (Hz)</translation>
+    </message>
+    <message>
+        <source>Send offer</source>
+        <translation>Envoyer l&apos;offre</translation>
+    </message>
+    <message>
+        <source>Sked time UTC (optional)</source>
+        <translation>Heure programmée UTC (facultatif)</translation>
+    </message>
+    <message>
+        <source>Skeds require a station version that supports them.</source>
+        <translation>Les Skeds nécessitent une version de station qui les prend en charge.</translation>
+    </message>
+    <message>
+        <source>Received offers</source>
+        <translation>Offres reçues</translation>
+    </message>
+    <message>
+        <source>%1 · %2 Hz · from %3 · %4 UTC</source>
+        <translation>%1 · %2 Hz · de %3 · %4 UTC</translation>
+    </message>
+    <message>
+        <source>Sked: %1</source>
+        <translation>Sked&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>Accept</source>
+        <translation>Accepter</translation>
+    </message>
+    <message>
+        <source>Decline</source>
+        <translation>Refuser</translation>
+    </message>
+    <message>
+        <source>Complete</source>
+        <translation>Terminé</translation>
+    </message>
+    <message>
+        <source>Resend status</source>
+        <translation>Statut de renvoi</translation>
+    </message>
+    <message>
+        <source>History</source>
+        <translation>Historique</translation>
+    </message>
+    <message>
+        <source>Sent offers — reported status is unauthenticated</source>
+        <translation>Offres envoyées&#xa0;–&#xa0;le statut signalé n&apos;est pas authentifié</translation>
+    </message>
+    <message>
+        <source>%1 · %2 Hz · to %3 · %4 UTC</source>
+        <translation>%1 · %2 Hz · à %3 · %4 UTC</translation>
+    </message>
+    <message>
+        <source>No status received</source>
+        <translation>Aucun statut reçu</translation>
+    </message>
+    <message>
+        <source>Retry</source>
+        <translation>Réessayer</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Fermer</translation>
+    </message>
+    <message>
+        <source>Handoff history</source>
+        <translation>Historique des transferts</translation>
+    </message>
+    <message>
+        <source>History begins when this feature is installed; older changes may be missing. Remote states are unauthenticated.</source>
+        <translation>L&apos;historique commence lorsque cette fonctionnalité est installée&#xa0;; des modifications plus anciennes peuvent être manquantes. Les États distants ne sont pas authentifiés.</translation>
+    </message>
+    <message>
+        <source>%1 UTC · %2 → %3</source>
+        <translation>%1 UTC · %2 → %3</translation>
+    </message>
+    <message>
+        <source>Contest serial event review</source>
+        <translation>Examen des événements en série du concours</translation>
+    </message>
+    <message>
+        <source>Event: %1 · session: %2</source>
+        <translation>Événement&#xa0;: %1 · séance&#xa0;: %2</translation>
+    </message>
+    <message>
+        <source>No band serial event is bound to this session.</source>
+        <translation>Aucun événement en série du groupe n&apos;est lié à cette session.</translation>
+    </message>
+    <message>
+        <source>Pending or unused granted requests from this station can be retired. Check whether a granted number was already sent on air; never reuse a retired number.</source>
+        <translation>Les demandes accordées en attente ou inutilisées de cette station peuvent être retirées. Vérifiez si un numéro accordé a déjà été envoyé à l&apos;antenne&#xa0;; ne réutilisez jamais un numéro retiré.</translation>
+    </message>
+    <message>
+        <source>%1 · %2 · serial %3 · authority %4 · requester %5 · request %6</source>
+        <translation>%1 · %2 · série %3 · autorité %4 · demandeur %5 · demande %6</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>retraité</translation>
+    </message>
+    <message>
+        <source>paused: serial %1 already assigned</source>
+        <translation>en pause&#xa0;: série %1 déjà attribuée</translation>
+    </message>
+    <message>
+        <source>paused: retired serial %1 returned</source>
+        <translation>en pause&#xa0;: la série retirée %1 est revenue</translation>
+    </message>
+    <message>
+        <source>Retire…</source>
+        <translation>Prendre sa retraite…</translation>
+    </message>
+    <message>
+        <source>Requests may change while you browse. Refresh before making decisions.</source>
+        <translation>Les demandes peuvent changer pendant votre navigation. Rafraîchissez-vous avant de prendre des décisions.</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>Précédent</translation>
+    </message>
+    <message>
+        <source>Page %1</source>
+        <translation>Page %1</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>Suivant</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>Actualiser</translation>
+    </message>
+    <message>
+        <source>Retire serial request?</source>
+        <translation>Demande de retrait de série&#xa0;?</translation>
+    </message>
+    <message>
+        <source>Serial request retired. The authority may have reserved a serial; do not reuse it.</source>
+        <translation>Requête en série retirée. L&apos;autorité peut avoir réservé une série ; ne le réutilisez pas.</translation>
+    </message>
+    <message>
+        <source>Retire granted serial %1 for %2? Check whether it was sent on air. It will be permanently unavailable for this request; never reuse it. A QSO already logged cannot be retired this way.</source>
+        <translation>Retrait du numéro de série %1 accordé pour %2&#xa0;? Vérifiez s&apos;il a été envoyé à l&apos;antenne. Il sera définitivement indisponible pour cette demande ; ne le réutilisez jamais. Un QSO déjà enregistré ne peut pas être retiré de cette façon.</translation>
+    </message>
+    <message>
+        <source>Retire request %1 for %2? The authority may already have reserved a serial. Never reuse that number.</source>
+        <translation>Demande de retrait de %1 pour %2&#xa0;? L&apos;autorité a peut-être déjà réservé une série. Ne réutilisez jamais ce numéro.</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Annuler</translation>
+    </message>
+    <message>
+        <source>Retire request</source>
+        <translation>Demande de retraite</translation>
+    </message>
+    <message>
+        <source>Experimental serial authority</source>
+        <translation>Autorité série expérimentale</translation>
+    </message>
+    <message>
+        <source>Test only · configured for this session</source>
+        <translation>Test uniquement · configuré pour cette session</translation>
+    </message>
+    <message>
+        <source>Experimental UDP serials. Sender IDs are not authenticated; multiple authorities can issue the same number. A grant must be selected explicitly for each manual QSO.</source>
+        <translation>Séries UDP expérimentales. Les identifiants de l&apos;expéditeur ne sont pas authentifiés&#xa0;; plusieurs autorités peuvent délivrer le même numéro. Une subvention doit être sélectionnée explicitement pour chaque QSO manuel.</translation>
+    </message>
+    <message>
+        <source>This station ID: %1. Select one authority for the contest. Configuration is cleared on restart; after reconfiguration a saved request resumes when the network is on. Leave both fields empty to disable.</source>
+        <translation>ID de cette station&#xa0;: %1. Sélectionnez une autorité pour le concours. La configuration est effacée au redémarrage&#xa0;; après reconfiguration, une requête enregistrée reprend lorsque le réseau est activé. Laissez les deux champs vides pour désactiver.</translation>
+    </message>
+    <message>
+        <source>CQ WPX serials by band (experimental)</source>
+        <translation>Séries CQ WPX par bande (expérimental)</translation>
+    </message>
+    <message>
+        <source>Event ID</source>
+        <translation>ID d&apos;événement</translation>
+    </message>
+    <message>
+        <source>Band for this station</source>
+        <translation>Groupe pour cette station</translation>
+    </message>
+    <message>
+        <source>For example: 20m</source>
+        <translation>Par exemple&#xa0;: 20&#xa0;m</translation>
+    </message>
+    <message>
+        <source>Use the same event ID and one authority on every station. Apply the new band before requesting a serial. Check the QSO band before transmitting.</source>
+        <translation>Utilisez le même ID d’événement et une autorité sur chaque station. Appliquez le nouveau bracelet avant de demander une série. Vérifiez la bande QSO avant de transmettre.</translation>
+    </message>
+    <message>
+        <source>Authority station ID</source>
+        <translation>ID de la station d&apos;autorité</translation>
+    </message>
+    <message>
+        <source>Explicit authority ID</source>
+        <translation>ID d&apos;autorité explicite</translation>
+    </message>
+    <message>
+        <source>Minimum serial</source>
+        <translation>Série minimale</translation>
+    </message>
+    <message>
+        <source>Review the old request before associating it with the current contest. Verify scope and authority with the other stations. Scope: %1 · authority: %2 · state: %3 · serial: %4 · request: %5 · contest session: %6 · contest: %7</source>
+        <translation>Révisez l’ancienne demande avant de l’associer au concours en cours. Vérifiez la portée et l’autorité auprès des autres stations. Portée : %1 · autorité : %2 · état : %3 · numéro de série : %4 · demande : %5 · session de concours : %6 · concours : %7</translation>
+    </message>
+    <message>
+        <source>Review band event</source>
+        <translation>Événement de groupe de révision</translation>
+    </message>
+    <message>
+        <source>Review old request</source>
+        <translation>Vérifier l&apos;ancienne demande</translation>
+    </message>
+    <message>
+        <source>No unbound request is available for review.</source>
+        <translation>Aucune demande non liée n&apos;est disponible pour examen.</translation>
+    </message>
+    <message>
+        <source>Associate with this contest</source>
+        <translation>Associer à ce concours</translation>
+    </message>
+    <message>
+        <source>Request associated with this contest.</source>
+        <translation>Demande associée à ce concours.</translation>
+    </message>
+    <message>
+        <source>Applied for this session.</source>
+        <translation>Candidature pour cette session.</translation>
+    </message>
+    <message>
+        <source>Request / retry</source>
+        <translation>Demander/réessayer</translation>
+    </message>
+    <message>
+        <source>Checking the saved request…</source>
+        <translation>Vérification de la demande enregistrée…</translation>
+    </message>
+    <message>
+        <source>Experimental QSO transfer</source>
+        <translation>Transfert de QSO expérimental</translation>
+    </message>
+    <message>
+        <source>Shared-key mode encrypts only this experimental transfer. Group and station IDs remain visible; anyone with the key can impersonate a station. Legacy QSO and other network messages remain unencrypted. Use a new random key and transfer ID, and share the key separately.</source>
+        <translation>Le mode clé partagée chiffre uniquement ce transfert expérimental. Les identifiants de groupe et de station restent visibles&#xa0;; toute personne possédant la clé peut se faire passer pour une station. Les anciens QSO et autres messages réseau restent non cryptés. Utilisez une nouvelle clé aléatoire et un nouvel identifiant de transfert, et partagez la clé séparément.</translation>
+    </message>
+    <message>
+        <source>Experimental UDP broadcast: QSO data is not encrypted and any listener on the network may read it. Station IDs are not authenticated. Only share data with trusted stations and networks.</source>
+        <translation>Diffusion UDP expérimentale&#xa0;: les données QSO ne sont pas cryptées et tout auditeur sur le réseau peut les lire. Les identifiants de station ne sont pas authentifiés. Partagez uniquement des données avec des stations et des réseaux de confiance.</translation>
+    </message>
+    <message>
+        <source>Your station ID: %1. Both stations must enter the same transfer ID. The receiver arms first; the sender then sends one QSO. Received data is added only after review and confirmation.</source>
+        <translation>ID de votre station&#xa0;: %1. Les deux stations doivent saisir le même identifiant de transfert. Le récepteur s&apos;arme en premier&#xa0;; l&apos;expéditeur envoie ensuite un QSO. Les données reçues ne sont ajoutées qu&apos;après examen et confirmation.</translation>
+    </message>
+    <message>
+        <source>Shared key (64 hexadecimal characters; optional)</source>
+        <translation>Clé partagée (64 caractères hexadécimaux&#xa0;; facultatif)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Afficher</translation>
+    </message>
+    <message>
+        <source>Generate</source>
+        <translation>Générer</translation>
+    </message>
+    <message>
+        <source>Use key</source>
+        <translation>Utiliser la clé</translation>
+    </message>
+    <message>
+        <source>Set the same random key on both stations before arming or sending. Leave it empty and choose Use key for unencrypted mode. Keys are not saved and are removed from this session when this window closes.</source>
+        <translation>Définissez la même clé aléatoire sur les deux stations avant d&apos;armer ou d&apos;envoyer. Laissez-le vide et choisissez Utiliser la clé pour le mode non chiffré. Les clés ne sont pas enregistrées et sont supprimées de cette session à la fermeture de cette fenêtre.</translation>
+    </message>
+    <message>
+        <source>Other station ID</source>
+        <translation>Autre identifiant de station</translation>
+    </message>
+    <message>
+        <source>Transfer ID</source>
+        <translation>ID de transfert</translation>
+    </message>
+    <message>
+        <source>QSO UUID to send</source>
+        <translation>QSO UUID à envoyer</translation>
+    </message>
+    <message>
+        <source>Arm receiver</source>
+        <translation>Récepteur de bras</translation>
+    </message>
+    <message>
+        <source>Send QSO</source>
+        <translation>Envoyer un QSO</translation>
+    </message>
+    <message>
+        <source>Request missing</source>
+        <translation>Demande manquante</translation>
+    </message>
+    <message>
+        <source>Review received QSO…</source>
+        <translation>Avis reçu QSO…</translation>
+    </message>
+    <message>
+        <source>Cannot review the received QSO; check the current log.</source>
+        <translation>Impossible de consulter le QSO reçu&#xa0;; vérifiez le journal actuel.</translation>
+    </message>
+    <message>
+        <source>Received %1 · UUID %2 · revision %3 · deleted %4</source>
+        <translation>Reçu %1 · UUID %2 · révision %3 · supprimé %4</translation>
+    </message>
+    <message>
+        <source>yes</source>
+        <translation>oui</translation>
+    </message>
+    <message>
+        <source>no</source>
+        <translation>non</translation>
+    </message>
+    <message>
+        <source>The receiver automatically requests the first or missing fragments every two seconds. Transfer state expires after five minutes of inactivity. If integrity verification fails, arm the receiver again. Closing this window clears the transfer.</source>
+        <translation>Le récepteur demande automatiquement les premiers fragments ou les fragments manquants toutes les deux secondes. L&apos;état de transfert expire après cinq minutes d&apos;inactivité. Si la vérification de l’intégrité échoue, armez à nouveau le récepteur. La fermeture de cette fenêtre efface le transfert.</translation>
+    </message>
+    <message>
+        <source>Choose another DecoDXLog log</source>
+        <translation>Choisissez un autre journal DecoDXLog</translation>
+    </message>
+    <message>
+        <source>DecoDXLog logs (*.sqlite *.db)</source>
+        <translation>Journaux DecoDXLog (*.sqlite *.db)</translation>
+    </message>
+    <message>
+        <source>All files (*)</source>
+        <translation>Tous les fichiers (*)</translation>
+    </message>
+    <message>
+        <source>Cannot start comparison; choose an existing log and reopen the current log if necessary.</source>
+        <translation>Impossible de démarrer la comparaison&#xa0;; choisissez un journal existant et rouvrez le journal actuel si nécessaire.</translation>
+    </message>
+    <message>
+        <source>Compare station logs</source>
+        <translation>Comparer les journaux de stations</translation>
+    </message>
+    <message>
+        <source>Snapshot comparison · imports require confirmation</source>
+        <translation>Comparaison d&apos;instantanés · les importations nécessitent une confirmation</translation>
+    </message>
+    <message>
+        <source>Only current log</source>
+        <translation>Uniquement le journal actuel</translation>
+    </message>
+    <message>
+        <source>Only selected log</source>
+        <translation>Uniquement le journal sélectionné</translation>
+    </message>
+    <message>
+        <source>Revision differs</source>
+        <translation>La révision diffère</translation>
+    </message>
+    <message>
+        <source>Content differs</source>
+        <translation>Le contenu diffère</translation>
+    </message>
+    <message>
+        <source>Deletion differs</source>
+        <translation>La suppression diffère</translation>
+    </message>
+    <message>
+        <source>Compare the open log with a local copy from another station. The comparison does not contact the station. Missing QSO can be imported after inspection and confirmation. Matching covers ADIF fields only; attachments and local metadata are excluded.</source>
+        <translation>Comparez le journal ouvert avec une copie locale d&apos;une autre station. La comparaison ne contacte pas la station. Les QSO manquants peuvent être importés après inspection et confirmation. La correspondance couvre uniquement les champs ADIF&#xa0;; les pièces jointes et les métadonnées locales sont exclues.</translation>
+    </message>
+    <message>
+        <source>Choose log…</source>
+        <translation>Choisissez le journal…</translation>
+    </message>
+    <message>
+        <source>Cancel comparison</source>
+        <translation>Annuler la comparaison</translation>
+    </message>
+    <message>
+        <source>Comparing snapshots…</source>
+        <translation>Comparaison des instantanés…</translation>
+    </message>
+    <message>
+        <source>A log changed or was replaced; compare again.</source>
+        <translation>Un journal a changé ou a été remplacé&#xa0;; comparer à nouveau.</translation>
+    </message>
+    <message>
+        <source>Matching %1 · only current %2 · only selected %3 · revision %4 · content %5 · deletion %6</source>
+        <translation>Correspondance %1 · uniquement le %2 actuel · uniquement le %3 sélectionné · révision %4 · contenu %5 · suppression %6</translation>
+    </message>
+    <message>
+        <source>Showing the first 200 differences; counts include all records.</source>
+        <translation>Affichage des 200 premières différences&#xa0;; les décomptes incluent tous les enregistrements.</translation>
+    </message>
+    <message>
+        <source>Current: %1 %2 %3 %4 · rev %5</source>
+        <translation>Actuel&#xa0;: %1 %2 %3 %4 · rév %5</translation>
+    </message>
+    <message>
+        <source>Selected: %1 %2 %3 %4 · rev %5</source>
+        <translation>Sélectionné : %1 %2 %3 %4 · rév %5</translation>
+    </message>
+    <message>
+        <source>Inspect all fields…</source>
+        <translation>Inspectez tous les champs…</translation>
+    </message>
+    <message>
+        <source>A log changed; compare again.</source>
+        <translation>Un journal a changé&#xa0;; comparer à nouveau.</translation>
+    </message>
+    <message>
+        <source>%1: current %2 · selected %3</source>
+        <translation>%1&#xa0;: %2 actuel · %3 sélectionné</translation>
+    </message>
+    <message>
+        <source>not present</source>
+        <translation>pas présent</translation>
+    </message>
+    <message>
+        <source>%1 additional fields omitted</source>
+        <translation>Champs supplémentaires %1 omis</translation>
+    </message>
+    <message>
+        <source>Inspect QSO fields</source>
+        <translation>Inspecter les champs QSO</translation>
+    </message>
+    <message>
+        <source>Read-only snapshot · no changes applied</source>
+        <translation>Instantané en lecture seule · aucune modification appliquée</translation>
+    </message>
+    <message>
+        <source>Fields are shown up to 2048 characters. Long values are marked; attachments and local metadata are not shown.</source>
+        <translation>Les champs contiennent jusqu&apos;à 2 048 caractères. Les valeurs longues sont marquées&#xa0;; les pièces jointes et les métadonnées locales ne sont pas affichées.</translation>
+    </message>
+    <message>
+        <source>Sender %1 · source log %2</source>
+        <translation>Expéditeur %1 · journal source %2</translation>
+    </message>
+    <message>
+        <source>Received over the network with a shared key. Any key holder can impersonate a station; verify the source before applying.</source>
+        <translation>Reçu sur le réseau avec une clé partagée. N&apos;importe quel détenteur de clé peut se faire passer pour une station&#xa0;; vérifiez la source avant de postuler.</translation>
+    </message>
+    <message>
+        <source>Received over the network without authentication. The sender can be impersonated; verify the source before applying.</source>
+        <translation>Reçu sur le réseau sans authentification. L&apos;expéditeur peut être usurpé ; vérifiez la source avant de postuler.</translation>
+    </message>
+    <message>
+        <source>The received snapshot may no longer match the sender&apos;s current log.</source>
+        <translation>L&apos;instantané reçu peut ne plus correspondre au journal actuel de l&apos;expéditeur.</translation>
+    </message>
+    <message>
+        <source>Open and read every page of each long field before importing or applying. Remaining: %1</source>
+        <translation>Ouvrez et lisez chaque page de chaque champ long avant de l&apos;importer ou de l&apos;appliquer. Restant&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>Reading QSO snapshots…</source>
+        <translation>Lecture des instantanés QSO…</translation>
+    </message>
+    <message>
+        <source>Read field name…</source>
+        <translation>Lire le nom du champ…</translation>
+    </message>
+    <message>
+        <source>Read current value…</source>
+        <translation>Lire la valeur actuelle…</translation>
+    </message>
+    <message>
+        <source>Read selected value…</source>
+        <translation>Lire la valeur sélectionnée…</translation>
+    </message>
+    <message>
+        <source>Import this missing QSO…</source>
+        <translation>Importez ce QSO manquant…</translation>
+    </message>
+    <message>
+        <source>Review deletion…</source>
+        <translation>Suppression de l&apos;avis…</translation>
+    </message>
+    <message>
+        <source>Review selected changes…</source>
+        <translation>Examiner les modifications sélectionnées…</translation>
+    </message>
+    <message>
+        <source>Read long field</source>
+        <translation>Lire un champ long</translation>
+    </message>
+    <message>
+        <source>Read through position %1 of %2</source>
+        <translation>Lire la position %1 de %2</translation>
+    </message>
+    <message>
+        <source>Restart</source>
+        <translation>Redémarrer</translation>
+    </message>
+    <message>
+        <source>Next page</source>
+        <translation>Page suivante</translation>
+    </message>
+    <message>
+        <source>Import reviewed QSO?</source>
+        <translation>Importer des QSO révisés&#xa0;?</translation>
+    </message>
+    <message>
+        <source>Received QSO imported.</source>
+        <translation>QSO reçu importé.</translation>
+    </message>
+    <message>
+        <source>QSO imported. Compare the logs again.</source>
+        <translation>QSO importé. Comparez à nouveau les journaux.</translation>
+    </message>
+    <message>
+        <source>Import this QSO into the current log? Its ADIF fields and QSL states will be copied. Attachments, local service metadata and station profile are not copied. The QSO may be included in the normal Cloud sync.</source>
+        <translation>Importer ce QSO dans le log actuel ? Ses champs ADIF et ses états QSL seront copiés. Les pièces jointes, les métadonnées du service local et le profil de la station ne sont pas copiés. Le QSO peut être inclus dans la synchronisation Cloud normale.</translation>
+    </message>
+    <message>
+        <source>The current log will be checked again. Existing or duplicate QSO are not overwritten.</source>
+        <translation>Le journal actuel sera à nouveau vérifié. Les QSO existants ou en double ne sont pas écrasés.</translation>
+    </message>
+    <message>
+        <source>The current log and selected log will be checked again. Existing or duplicate QSO are not overwritten.</source>
+        <translation>Le journal actuel et le journal sélectionné seront à nouveau vérifiés. Les QSO existants ou en double ne sont pas écrasés.</translation>
+    </message>
+    <message>
+        <source>Import QSO</source>
+        <translation>Importer des QSO</translation>
+    </message>
+    <message>
+        <source>Delete current QSO?</source>
+        <translation>Supprimer le QSO actuel&#xa0;?</translation>
+    </message>
+    <message>
+        <source>Apply selected QSO fields?</source>
+        <translation>Appliquer les champs QSO sélectionnés&#xa0;?</translation>
+    </message>
+    <message>
+        <source>Received change applied.</source>
+        <translation>Modification reçue appliquée.</translation>
+    </message>
+    <message>
+        <source>Change applied. Compare the logs again.</source>
+        <translation>Modification appliquée. Comparez à nouveau les journaux.</translation>
+    </message>
+    <message>
+        <source>Delete the current QSO? It remains in history, and configured services may receive a deletion.</source>
+        <translation>Supprimer le QSO actuel&#xa0;? Il reste dans l&apos;historique et les services configurés peuvent être supprimés.</translation>
+    </message>
+    <message>
+        <source>Replace the current QSO&apos;s ADIF fields and QSL states with the received values? Existing station profile and attachments remain. Configured services may receive the change.</source>
+        <translation>Remplacer les champs ADIF et les états QSL du QSO actuel par les valeurs reçues&#xa0;? Le profil de station existant et les pièces jointes restent. Les services configurés peuvent recevoir la modification.</translation>
+    </message>
+    <message>
+        <source>Replace the current QSO&apos;s ADIF fields and QSL states with the selected log&apos;s values? Existing station profile and attachments remain. Configured services may receive the change.</source>
+        <translation>Remplacer les champs ADIF et les états QSL du QSO actuel par les valeurs du journal sélectionné&#xa0;? Le profil de station existant et les pièces jointes restent. Les services configurés peuvent recevoir la modification.</translation>
+    </message>
+    <message>
+        <source>The QSO will be checked again. This is an explicit choice, not an automatic merge.</source>
+        <translation>Le QSO sera à nouveau vérifié. Il s&apos;agit d&apos;un choix explicite et non d&apos;une fusion automatique.</translation>
+    </message>
+    <message>
+        <source>Delete QSO</source>
+        <translation>Supprimer le QSO</translation>
+    </message>
+    <message>
+        <source>Apply changes</source>
+        <translation>Appliquer les changements</translation>
     </message>
 </context>
 <context>
@@ -2426,8 +4712,520 @@ L&apos;indicatif que Decodium travaille apparaît ici tout seul.</translation>
         <translation>Les règles de %1 ne sont pas dans le programme : les QSO vont au journal et au Cabrillo, mais le score doit être compté ailleurs.</translation>
     </message>
     <message>
+        <source>The contest score changed. Reopen this list to refresh it.</source>
+        <translation>Le score du concours a changé. Rouvrez cette liste pour l&apos;actualiser.</translation>
+    </message>
+    <message>
+        <source>The QSO or session changed. Refresh the contest score.</source>
+        <translation>Le QSO ou la session a changé. Actualisez le score du concours.</translation>
+    </message>
+    <message>
+        <source>The QSO or log changed. Run the review again.</source>
+        <translation>Le QSO ou le journal a changé. Exécutez à nouveau l&apos;examen.</translation>
+    </message>
+    <message>
+        <source>callsign missing</source>
+        <translation>indicatif manquant</translation>
+    </message>
+    <message>
+        <source>band missing</source>
+        <translation>groupe manquant</translation>
+    </message>
+    <message>
+        <source>not on 10 metres</source>
+        <translation>pas sur 10 mètres</translation>
+    </message>
+    <message>
+        <source>mode missing</source>
+        <translation>mode manquant</translation>
+    </message>
+    <message>
+        <source>mode not eligible</source>
+        <translation>mode non éligible</translation>
+    </message>
+    <message>
+        <source>received report missing</source>
+        <translation>rapport reçu manquant</translation>
+    </message>
+    <message>
+        <source>received report needs review</source>
+        <translation>le rapport reçu doit être examiné</translation>
+    </message>
+    <message>
+        <source>frequency invalid</source>
+        <translation>fréquence invalide</translation>
+    </message>
+    <message>
+        <source>frequency missing</source>
+        <translation>fréquence manquante</translation>
+    </message>
+    <message>
+        <source>frequency outside 10 metres</source>
+        <translation>fréquence en dehors de 10 mètres</translation>
+    </message>
+    <message>
+        <source>CW frequency outside contest limit</source>
+        <translation>Fréquence CW en dehors des limites du concours</translation>
+    </message>
+    <message>
+        <source>cross-band contact</source>
+        <translation>contact croisé</translation>
+    </message>
+    <message>
+        <source>receive frequency invalid; review the contact</source>
+        <translation>fréquence de réception invalide&#xa0;; revoir le contact</translation>
+    </message>
+    <message>
+        <source>contact through a repeater or gateway</source>
+        <translation>contact via un répéteur ou une passerelle</translation>
+    </message>
+    <message>
+        <source>internet-assisted path requires review; remote control alone may be permitted</source>
+        <translation>le parcours assisté par Internet doit être révisé&#xa0;; la télécommande seule peut être autorisée</translation>
+    </message>
+    <message>
+        <source>unrecognised propagation requires review</source>
+        <translation>la propagation non reconnue nécessite un examen</translation>
+    </message>
+    <message>
+        <source>satellite contact requires rule review</source>
+        <translation>le contact par satellite nécessite une révision des règles</translation>
+    </message>
+    <message>
+        <source>station origin not reviewed</source>
+        <translation>l&apos;origine de la station n&apos;a pas été vérifiée</translation>
+    </message>
+    <message>
+        <source>received serial invalid</source>
+        <translation>numéro de série reçu invalide</translation>
+    </message>
+    <message>
+        <source>DXCC not verified or conflicts with origin</source>
+        <translation>DXCC non vérifié ou en conflit avec l&apos;origine</translation>
+    </message>
+    <message>
+        <source>received exchange invalid</source>
+        <translation>échange reçu invalide</translation>
+    </message>
+    <message>
+        <source>contest period not reviewed</source>
+        <translation>période de concours non revue</translation>
+    </message>
+    <message>
+        <source>QSO time unavailable</source>
+        <translation>Temps QSO indisponible</translation>
+    </message>
+    <message>
+        <source>outside contest period</source>
+        <translation>hors période de concours</translation>
+    </message>
+    <message>
+        <source>QSO crosses contest start; review timing</source>
+        <translation>Début du concours de cross QSO&#xa0;; calendrier d&apos;examen</translation>
+    </message>
+    <message>
+        <source>recorded QSO end time is invalid</source>
+        <translation>L’heure de fin du QSO enregistrée n’est pas valide</translation>
+    </message>
+    <message>
+        <source>QSO end is at or beyond contest end; review timing</source>
+        <translation>La fin du QSO est égale ou ultérieure à la fin du concours&#xa0;; calendrier d&apos;examen</translation>
+    </message>
+    <message>
+        <source>contest-call identity not reviewed</source>
+        <translation>l&apos;identité de l&apos;appel au concours n&apos;a pas été examinée</translation>
+    </message>
+    <message>
+        <source>duplicate contacts have different multipliers; review both</source>
+        <translation>les contacts en double ont des multiplicateurs différents&#xa0;; revoir les deux</translation>
+    </message>
+    <message>
+        <source>excluded by operator from this preview</source>
+        <translation>exclu par l&apos;opérateur de cet aperçu</translation>
+    </message>
+    <message>
+        <source>outside the selected mode category</source>
+        <translation>en dehors de la catégorie du mode sélectionné</translation>
+    </message>
+    <message>
+        <source>needs review</source>
+        <translation>a besoin d&apos;être révisé</translation>
+    </message>
+    <message>
+        <source>candidate: %1 points, %2</source>
+        <translation>candidat&#xa0;: points %1, %2</translation>
+    </message>
+    <message>
+        <source>duplicate candidate</source>
+        <translation>candidat en double</translation>
+    </message>
+    <message>
+        <source>excluded: %1</source>
+        <translation>exclus&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>check: %1</source>
+        <translation>vérifier&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>The log or session changed. Run the review again.</source>
+        <translation>Le journal ou la session a changé. Exécutez à nouveau l&apos;examen.</translation>
+    </message>
+    <message>
+        <source>Declared operating time</source>
+        <translation>Durée de fonctionnement déclarée</translation>
+    </message>
+    <message>
+        <source>Enter every operating interval within the contest period, one UTC start/end pair per line. Silence between logged QSO does not establish an off period. Times and completeness are your declaration.</source>
+        <translation>Entrez chaque intervalle de fonctionnement au cours de la période du concours, une paire début/fin UTC par ligne. Le silence entre les QSO enregistrés n&apos;établit pas de période d&apos;arrêt. Les délais et l&apos;exhaustivité sont votre déclaration.</translation>
+    </message>
+    <message>
+        <source>I included all operating intervals for this period</source>
+        <translation>J&apos;ai inclus tous les intervalles de fonctionnement pour cette période</translation>
+    </message>
+    <message>
+        <source>Check declared time</source>
+        <translation>Vérifier l&apos;heure déclarée</translation>
+    </message>
+    <message>
+        <source>Declared: %1 h · Counted including short breaks: %2 h · Over 36 h: %3 · Breaks under 30 min: %4 · QSO outside declared intervals: %5 · Uncertain QSO: %6 · Duration needs review: %7. Verify the declaration and rules.</source>
+        <translation>Déclaré : %1 h · Compté y compris les courtes pauses : %2 h · Plus de 36 h : %3 · Pauses inférieures à 30 min : %4 · QSO en dehors des intervalles déclarés : %5 · QSO incertain : %6 · La durée doit être revue : %7. Vérifiez la déclaration et les règles.</translation>
+    </message>
+    <message>
+        <source>yes</source>
+        <translation>oui</translation>
+    </message>
+    <message>
+        <source>no</source>
+        <translation>non</translation>
+    </message>
+    <message>
+        <source>No declaration checked yet.</source>
+        <translation>Aucune déclaration vérifiée pour l&apos;instant.</translation>
+    </message>
+    <message>
+        <source>Begins before contest; ends after start</source>
+        <translation>Commence avant le concours&#xa0;; se termine après le début</translation>
+    </message>
+    <message>
+        <source>Ends outside operation</source>
+        <translation>Termine les opérations extérieures</translation>
+    </message>
+    <message>
+        <source>Starts outside operation</source>
+        <translation>Démarre l&apos;exploitation en extérieur</translation>
+    </message>
+    <message>
+        <source>Invalid end time</source>
+        <translation>Heure de fin invalide</translation>
+    </message>
+    <message>
+        <source>Start and end are identical</source>
+        <translation>Le début et la fin sont identiques</translation>
+    </message>
+    <message>
+        <source>Uncertain session assignment</source>
+        <translation>Attribution de session incertaine</translation>
+    </message>
+    <message>
+        <source>Start time unavailable</source>
+        <translation>Heure de début indisponible</translation>
+    </message>
+    <message>
+        <source>End time unavailable</source>
+        <translation>Heure de fin indisponible</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Fermer</translation>
+    </message>
+    <message>
+        <source>Review QSO: %1</source>
+        <translation>Révision du QSO&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>Recorded: %1 · %2 · %3 MHz · report %4 · exchange %5 · DXCC %6</source>
+        <translation>Enregistré&#xa0;: %1 · %2 · %3 MHz · rapport %4 · échange %5 · DXCC %6</translation>
+    </message>
+    <message>
+        <source>Propagation: %1 · satellite: %2 · receive band: %3 · receive frequency: %4 MHz</source>
+        <translation>Propagation : %1 · satellite : %2 · bande de réception : %3 · fréquence de réception : %4 MHz</translation>
+    </message>
+    <message>
+        <source>Review the station&apos;s actual operating location and its contest-call identity. These are your assertions, not automatic verification. Edit the QSO separately if recorded data is wrong.</source>
+        <translation>Examinez l&apos;emplacement d&apos;exploitation réel de la station et son identité d&apos;appel concours. Ce sont vos affirmations, pas une vérification automatique. Modifiez le QSO séparément si les données enregistrées sont erronées.</translation>
+    </message>
+    <message>
+        <source>Select station origin…</source>
+        <translation>Sélectionnez l’origine de la station…</translation>
+    </message>
+    <message>
+        <source>United States (including Alaska and Hawaii)</source>
+        <translation>États-Unis (y compris l&apos;Alaska et Hawaï)</translation>
+    </message>
+    <message>
+        <source>Canada</source>
+        <translation>Canada</translation>
+    </message>
+    <message>
+        <source>Mexico</source>
+        <translation>Mexique</translation>
+    </message>
+    <message>
+        <source>Other DX entity</source>
+        <translation>Autre entité DX</translation>
+    </message>
+    <message>
+        <source>Maritime mobile</source>
+        <translation>Mobile maritime</translation>
+    </message>
+    <message>
+        <source>Reviewed contest-call identity without portable suffix</source>
+        <translation>Identité d&apos;appel de concours révisée sans suffixe portable</translation>
+    </message>
+    <message>
+        <source>I reviewed the station origin and contest-call identity</source>
+        <translation>J&apos;ai examiné l&apos;origine de la station et l&apos;identité de l&apos;appel concours</translation>
+    </message>
+    <message>
+        <source>I verified this DXCC entity is eligible</source>
+        <translation>J&apos;ai vérifié que cette entité DXCC est éligible</translation>
+    </message>
+    <message>
+        <source>Exclude this QSO from this preview only</source>
+        <translation>Exclure ce QSO de cet aperçu uniquement</translation>
+    </message>
+    <message>
+        <source>Remove review</source>
+        <translation>Supprimer l&apos;avis</translation>
+    </message>
+    <message>
+        <source>Exclude</source>
+        <translation>Exclure</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Annuler</translation>
+    </message>
+    <message>
+        <source>Use review</source>
+        <translation>Utiliser l&apos;avis</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter · period review</source>
+        <translation>ARRL 10 mètres · révision de la période</translation>
+    </message>
+    <message>
+        <source>Enter the official edition start in UTC. Reviews up to 1,000 tracked session QSO; uncertain assignments require separate review. Period counts are a snapshot; the provisional score is not official or an eligibility check.</source>
+        <translation>Entrez le début de l&apos;édition officielle en UTC. Examine jusqu&apos;à 1 000 QSO de session suivie&#xa0;; les affectations incertaines nécessitent un examen séparé. Le décompte des périodes est un instantané&#xa0;; le score provisoire n’est pas officiel ni un contrôle d’éligibilité.</translation>
+    </message>
+    <message>
+        <source>Year</source>
+        <translation>Année</translation>
+    </message>
+    <message>
+        <source>Suggest start</source>
+        <translation>Suggérer un démarrage</translation>
+    </message>
+    <message>
+        <source>Enter a year between 1900 and 9998.</source>
+        <translation>Entrez une année entre 1900 et 9998.</translation>
+    </message>
+    <message>
+        <source>Suggestion follows the recurring ARRL 10-Meter rule v1.3b. Verify the official calendar for the edition; you can edit the start.</source>
+        <translation>La suggestion suit la règle récurrente ARRL 10-Meter v1.3b. Vérifier le calendrier officiel de l&apos;édition&#xa0;; vous pouvez modifier le début.</translation>
+    </message>
+    <message>
+        <source>The start changed. Run the review again.</source>
+        <translation>Le départ a changé. Exécutez à nouveau l&apos;examen.</translation>
+    </message>
+    <message>
+        <source>Review</source>
+        <translation>Examen</translation>
+    </message>
+    <message>
+        <source>Inside: %1 · Outside: %2 · Check time: %3 · Uncertain assignment: %4</source>
+        <translation>Intérieur : %1 · Extérieur : %2 · Heure de contrôle : %3 · Affectation incertaine : %4</translation>
+    </message>
+    <message>
+        <source>No review run yet.</source>
+        <translation>Aucune évaluation n&apos;a encore été effectuée.</translation>
+    </message>
+    <message>
+        <source>time unavailable</source>
+        <translation>temps indisponible</translation>
+    </message>
+    <message>
+        <source>inside</source>
+        <translation>à l&apos;intérieur</translation>
+    </message>
+    <message>
+        <source>outside</source>
+        <translation>à l&apos;extérieur</translation>
+    </message>
+    <message>
+        <source>crosses contest start</source>
+        <translation>début du concours de croix</translation>
+    </message>
+    <message>
+        <source>uncertain assignment</source>
+        <translation>affectation incertaine</translation>
+    </message>
+    <message>
+        <source>check time</source>
+        <translation>vérifier l&apos;heure</translation>
+    </message>
+    <message>
+        <source>excluded by you</source>
+        <translation>exclu par vous</translation>
+    </message>
+    <message>
+        <source>reviewed</source>
+        <translation>révisé</translation>
+    </message>
+    <message>
+        <source>Provisional %1 score: %2 points × %3 multipliers = %4 · usable %5 · review %6 · excluded %7 · duplicates %8. Not an official score.</source>
+        <translation>Score %1 provisoire&#xa0;: points %2 × multiplicateurs %3 = %4 · %5 utilisable · révision %6 · %7 exclu · doublons %8. Ce n&apos;est pas un score officiel.</translation>
+    </message>
+    <message>
+        <source>Reviews are temporary. Only explicitly reviewed QSO can contribute; category, operating time and official eligibility are not checked.</source>
+        <translation>Les avis sont temporaires. Seuls les QSO explicitement examinés peuvent contribuer&#xa0;; la catégorie, la durée de fonctionnement et l’éligibilité officielle ne sont pas vérifiées.</translation>
+    </message>
+    <message>
+        <source>Declared-time review: %1 conflicts, %2 uncertain QSO, %3 durations to review, %4 short breaks; over 36 h: %5. It does not change the candidate score; category and eligibility remain unchecked.</source>
+        <translation>Révision à temps déclaré : conflits %1, QSO incertain %2, durées %3 à réviser, courtes pauses %4 ; sur 36 h : %5. Cela ne change pas le score du candidat&#xa0;; la catégorie et l’éligibilité restent décochées.</translation>
+    </message>
+    <message>
+        <source>Declared operating time not reviewed. Category and eligibility remain unchecked.</source>
+        <translation>Durée de fonctionnement déclarée non revue. La catégorie et l’éligibilité restent décochées.</translation>
+    </message>
+    <message>
+        <source>Mixed</source>
+        <translation>Mixte</translation>
+    </message>
+    <message>
+        <source>CW only</source>
+        <translation>CW uniquement</translation>
+    </message>
+    <message>
+        <source>Phone only</source>
+        <translation>Téléphone uniquement</translation>
+    </message>
+    <message>
+        <source>Calculate provisional score</source>
+        <translation>Calculer le score provisoire</translation>
+    </message>
+    <message>
+        <source>Operating time…</source>
+        <translation>Temps de fonctionnement…</translation>
+    </message>
+    <message>
+        <source>Repeated QSO with conflicting details</source>
+        <translation>QSO répété avec des détails contradictoires</translation>
+    </message>
+    <message>
+        <source>Showing %1 of %2 conflicts. Open either QSO to review its exchange.</source>
+        <translation>Affichage des conflits %1 sur %2. Ouvrez l&apos;un ou l&apos;autre QSO pour revoir son échange.</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>Précédent</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>Suivant</translation>
+    </message>
+    <message>
+        <source>QSO outside contest rules</source>
+        <translation>QSO en dehors des règles du concours</translation>
+    </message>
+    <message>
+        <source>Showing %1 of %2 QSO. Review the mode, band and date/time in each QSO.</source>
+        <translation>Montrant le QSO %1 du %2. Vérifiez le mode, la bande et la date/heure dans chaque QSO.</translation>
+    </message>
+    <message>
+        <source>invalid date/time</source>
+        <translation>date/heure invalide</translation>
+    </message>
+    <message>
+        <source>Open QSO</source>
+        <translation>Ouvrir un QSO</translation>
+    </message>
+    <message>
+        <source>QSO needing exchange review</source>
+        <translation>QSO nécessitant un examen d&apos;échange</translation>
+    </message>
+    <message>
+        <source>Showing %1 of %2 QSO. Review the received exchange in each QSO.</source>
+        <translation>Montrant le QSO %1 du %2. Passez en revue l’échange reçu dans chaque QSO.</translation>
+    </message>
+    <message>
+        <source>QSO needing geography review</source>
+        <translation>QSO nécessitant une révision géographique</translation>
+    </message>
+    <message>
+        <source>Showing %1 of %2 QSO. Review the saved data and lookup; neither is automatically assumed correct.</source>
+        <translation>Montrant le QSO %1 du %2. Examinez les données enregistrées et recherchez&#xa0;; ni l’un ni l’autre n’est automatiquement considéré comme correct.</translation>
+    </message>
+    <message>
+        <source>saved continent: %1; lookup: %2</source>
+        <translation>continent enregistré&#xa0;: %1&#xa0;; recherche&#xa0;: %2</translation>
+    </message>
+    <message>
+        <source>country, continent or zone needs review</source>
+        <translation>le pays, le continent ou la zone doit être examiné</translation>
+    </message>
+    <message>
+        <source>Use saved…</source>
+        <translation>Utilisation enregistrée…</translation>
+    </message>
+    <message>
+        <source>Confirm saved continent</source>
+        <translation>Confirmer le continent enregistré</translation>
+    </message>
+    <message>
+        <source>Use the saved continent %1 for %2 in this contest, despite lookup suggesting %3? Confirm only after checking the contact. This affects the provisional score.</source>
+        <translation>Utiliser le continent enregistré %1 pour %2 dans ce concours, malgré la recherche suggérant %3&#xa0;? Confirmez seulement après avoir vérifié le contact. Cela affecte le score provisoire.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter scoring is provisional. The Cabrillo header offers a provisional export for operator review.</source>
+        <translation>Le score ARRL 10 mètres est provisoire. L&apos;en-tête Cabrillo propose une exportation provisoire pour examen par l&apos;opérateur.</translation>
+    </message>
+    <message>
+        <source>The rules of %1 are not in the program: QSO remain in the log, but scoring and Cabrillo export require a verified rule sheet.</source>
+        <translation>Les règles de %1 ne sont pas au programme : les QSO restent dans le log, mais le scoring et l&apos;export Cabrillo nécessitent une feuille de règles vérifiée.</translation>
+    </message>
+    <message>
         <source>No contest session open.</source>
         <translation>Aucune session de contest ouverte.</translation>
+    </message>
+    <message>
+        <source>Review contest period…</source>
+        <translation>Revoir la période du concours…</translation>
+    </message>
+    <message>
+        <source>%1 QSO excluded from the score need mode, band or date/time review: %2</source>
+        <translation>%1 QSO exclu du mode de besoin de score, de bande ou de révision date/heure&#xa0;: %2</translation>
+    </message>
+    <message>
+        <source>Review QSO…</source>
+        <translation>Revoir le QSO…</translation>
+    </message>
+    <message>
+        <source>%1 QSO have a missing or invalid received exchange; review them in the log: %2</source>
+        <translation>Les QSO %1 ont un échange reçu manquant ou invalide&#xa0;; examinez-les dans le journal&#xa0;: %2</translation>
+    </message>
+    <message>
+        <source>%1 QSO need country, continent or zone review; their points are not included.</source>
+        <translation>%1 Les QSO nécessitent un examen du pays, du continent ou de la zone&#xa0;; leurs points ne sont pas inclus.</translation>
+    </message>
+    <message>
+        <source>%1 repeated QSO have conflicting details; review them in the log: %2</source>
+        <translation>Les QSO répétés %1 ont des détails contradictoires&#xa0;; examinez-les dans le journal&#xa0;: %2</translation>
+    </message>
+    <message>
+        <source>Review conflicting QSO…</source>
+        <translation>Examinez les QSO conflictuels…</translation>
     </message>
     <message>
         <source>Points</source>
@@ -2493,6 +5291,46 @@ L&apos;indicatif que Decodium travaille apparaît ici tout seul.</translation>
     <message>
         <source>Contest</source>
         <translation>Contest</translation>
+    </message>
+    <message>
+        <source>Station location (DX or state/province)</source>
+        <translation>Emplacement de la station (DX ou état/province)</translation>
+    </message>
+    <message>
+        <source>Sent zone and location</source>
+        <translation>Zone et emplacement envoyés</translation>
+    </message>
+    <message>
+        <source>%1 QSO need band, mode or time review. The log can be exported, but its incomplete score will not be added automatically.</source>
+        <translation>%1 QSO nécessite une révision de bande, de mode ou de temps. Le journal peut être exporté, mais son score incomplet ne sera pas ajouté automatiquement.</translation>
+    </message>
+    <message>
+        <source>%1 QSO have a missing or invalid received exchange. Review the log; the score will not be added automatically.</source>
+        <translation>Les QSO %1 ont un échange reçu manquant ou invalide. Consultez le journal&#xa0;; le score ne sera pas ajouté automatiquement.</translation>
+    </message>
+    <message>
+        <source>%1 repeated QSO have conflicting provinces. Check the log; the score will not be added automatically.</source>
+        <translation>Les QSO répétés %1 ont des provinces conflictuelles. Vérifiez le journal&#xa0;; le score ne sera pas ajouté automatiquement.</translation>
+    </message>
+    <message>
+        <source>Provisional score: verify each station&apos;s operating location and licence, the contest period and all other eligibility rules before submitting.</source>
+        <translation>Score provisoire&#xa0;: vérifiez le lieu d&apos;exploitation et la licence de chaque station, la période du concours et toutes les autres règles d&apos;éligibilité avant de soumettre votre candidature.</translation>
+    </message>
+    <message>
+        <source>%1 QSO need geography review. The log can be exported, but its incomplete score will not be added automatically.</source>
+        <translation>%1 QSO nécessite une révision géographique. Le journal peut être exporté, mais son score incomplet ne sera pas ajouté automatiquement.</translation>
+    </message>
+    <message>
+        <source>Quick export is unavailable. Use the Cabrillo header in the contest window for a provisional log requiring review.</source>
+        <translation>L&apos;exportation rapide n&apos;est pas disponible. Utilisez l&apos;en-tête Cabrillo dans la fenêtre du concours pour un journal provisoire nécessitant une révision.</translation>
+    </message>
+    <message>
+        <source>Cabrillo export is unavailable because this contest has no verified rule sheet.</source>
+        <translation>L&apos;exportation Cabrillo n&apos;est pas disponible car ce concours n&apos;a pas de règlement vérifié.</translation>
+    </message>
+    <message>
+        <source>The contest score is unavailable and will not be added automatically.</source>
+        <translation>Le score du concours n&apos;est pas disponible et ne sera pas ajouté automatiquement.</translation>
     </message>
     <message>
         <source>QSO</source>
@@ -2644,6 +5482,42 @@ L&apos;indicatif que Decodium travaille apparaît ici tout seul.</translation>
         <translation>N° r</translation>
     </message>
     <message>
+        <source>Cannot start report review.</source>
+        <translation>Impossible de démarrer la révision du rapport.</translation>
+    </message>
+    <message>
+        <source>Selection changed; load goals again. A save may have completed for the previous selection.</source>
+        <translation>La sélection a changé&#xa0;; charger à nouveau les objectifs. Une sauvegarde est peut-être terminée pour la sélection précédente.</translation>
+    </message>
+    <message>
+        <source>Saved goals removed from this log.</source>
+        <translation>Objectifs enregistrés supprimés de ce journal.</translation>
+    </message>
+    <message>
+        <source>Goals saved in this log.</source>
+        <translation>Objectifs enregistrés dans ce journal.</translation>
+    </message>
+    <message>
+        <source>Goals loaded; edit and save explicitly.</source>
+        <translation>Objectifs chargés&#xa0;; modifier et enregistrer explicitement.</translation>
+    </message>
+    <message>
+        <source>The selection changed; compare again.</source>
+        <translation>La sélection a changé ; comparer à nouveau.</translation>
+    </message>
+    <message>
+        <source>Band-scoped serial macros are unavailable while radio 2 has focus; select radio 1.</source>
+        <translation>Les macros série à portée de bande ne sont pas disponibles lorsque la radio 2 a le focus&#xa0;; sélectionnez la radio 1.</translation>
+    </message>
+    <message>
+        <source>The selected serial grant changed; review it before transmitting.</source>
+        <translation>La subvention en série sélectionnée a changé&#xa0;; examinez-le avant de le transmettre.</translation>
+    </message>
+    <message>
+        <source>Log changed; load goals again before saving.</source>
+        <translation>Journal modifié&#xa0;; chargez à nouveau les objectifs avant de les enregistrer.</translation>
+    </message>
+    <message>
         <source>%1 · log</source>
         <translation>%1 · log</translation>
     </message>
@@ -2656,8 +5530,28 @@ L&apos;indicatif que Decodium travaille apparaît ici tout seul.</translation>
         <translation>%1 · pays</translation>
     </message>
     <message>
+        <source>Unavailable</source>
+        <translation>Indisponible</translation>
+    </message>
+    <message>
         <source>Log</source>
         <translation>Journal</translation>
+    </message>
+    <message>
+        <source>Use experimental serial %1 · band %2 · event %3 · authority %4</source>
+        <translation>Utiliser la série expérimentale %1 · bande %2 · événement %3 · autorité %4</translation>
+    </message>
+    <message>
+        <source>Use experimental serial %1 · scope %2 · authority %3</source>
+        <translation>Utiliser la série expérimentale %1 · portée %2 · autorité %3</translation>
+    </message>
+    <message>
+        <source>Use experimental serial: no grant available</source>
+        <translation>Utiliser une série expérimentale&#xa0;: aucune subvention disponible</translation>
+    </message>
+    <message>
+        <source>UDP IDs are unauthenticated; multiple authorities can issue the same number. Verify before transmitting.</source>
+        <translation>Les identifiants UDP ne sont pas authentifiés&#xa0;; plusieurs autorités peuvent délivrer le même numéro. Vérifiez avant de transmettre.</translation>
     </message>
     <message>
         <source>CW macros</source>
@@ -2712,6 +5606,10 @@ L&apos;indicatif que Decodium travaille apparaît ici tout seul.</translation>
         <translation>Derniers QSO de la session</translation>
     </message>
     <message>
+        <source>Audio…</source>
+        <translation>Audio…</translation>
+    </message>
+    <message>
         <source>No QSO in this session yet.</source>
         <translation>Aucun QSO dans cette session pour l&apos;instant.</translation>
     </message>
@@ -2724,8 +5622,498 @@ L&apos;indicatif que Decodium travaille apparaît ici tout seul.</translation>
         <translation>ADIF de la session…</translation>
     </message>
     <message>
+        <source>Review CQ WW report…</source>
+        <translation>Consultez le rapport CQ WW…</translation>
+    </message>
+    <message>
+        <source>Compare periods…</source>
+        <translation>Comparez les périodes…</translation>
+    </message>
+    <message>
+        <source>Report history…</source>
+        <translation>Historique du rapport…</translation>
+    </message>
+    <message>
+        <source>Audio recording…</source>
+        <translation>Enregistrement audio…</translation>
+    </message>
+    <message>
+        <source>Session audio…</source>
+        <translation>Audio de la séance…</translation>
+    </message>
+    <message>
         <source>Enter logs · Esc clears · space moves to the report</source>
         <translation>Entrée enregistre · Échap efface · espace va au report</translation>
+    </message>
+    <message>
+        <source>Export original report</source>
+        <translation>Exporter le rapport original</translation>
+    </message>
+    <message>
+        <source>Text reports (*.rpt *.txt)</source>
+        <translation>Rapports texte (*.rpt *.txt)</translation>
+    </message>
+    <message>
+        <source>Choose a CQ WW log checking report</source>
+        <translation>Choisissez un rapport de vérification des journaux CQ WW</translation>
+    </message>
+    <message>
+        <source>Cannot export: reload history and choose a destination other than the log database.</source>
+        <translation>Impossible d&apos;exporter&#xa0;: rechargez l&apos;historique et choisissez une destination autre que la base de données des journaux.</translation>
+    </message>
+    <message>
+        <source>Archived CQ WW reports</source>
+        <translation>Rapports CQ WW archivés</translation>
+    </message>
+    <message>
+        <source>Cannot load report history.</source>
+        <translation>Impossible de charger l&apos;historique du rapport.</translation>
+    </message>
+    <message>
+        <source>The log or report changed; reload the history.</source>
+        <translation>Le journal ou le rapport a changé&#xa0;; recharger l&apos;historique.</translation>
+    </message>
+    <message>
+        <source>Original report copies in the current log. Opening a copy does not change QSO.</source>
+        <translation>Copies du rapport original dans le journal actuel. L&apos;ouverture d&apos;une copie ne change pas le QSO.</translation>
+    </message>
+    <message>
+        <source>Loading…</source>
+        <translation>Chargement…</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Exporter</translation>
+    </message>
+    <message>
+        <source>Review</source>
+        <translation>Examen</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>Précédent</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>Suivant</translation>
+    </message>
+    <message>
+        <source>The log changed or the reviewed copy is unavailable; review the report again.</source>
+        <translation>Le journal a changé ou la copie révisée n&apos;est pas disponible&#xa0;; réexaminez le rapport.</translation>
+    </message>
+    <message>
+        <source>CQ WW report review</source>
+        <translation>Examen du rapport CQ WW</translation>
+    </message>
+    <message>
+        <source>Read-only review. Only three own-log error sections are interpreted; line previews are limited to 1024 characters. The original file and QSO are unchanged.</source>
+        <translation>Revue en lecture seule. Seules trois sections d&apos;erreurs du propre journal sont interprétées&#xa0;; les aperçus de ligne sont limités à 1 024 caractères. Le fichier original et le QSO sont inchangés.</translation>
+    </message>
+    <message>
+        <source>Reading report…</source>
+        <translation>Rapport de lecture…</translation>
+    </message>
+    <message>
+        <source>%1 · %2 · NIL %3 · calls %4 · exchanges %5 · unrecognised %6</source>
+        <translation>%1 · %2 · NIL %3 · appels %4 · échanges %5 · %6 non reconnu</translation>
+    </message>
+    <message>
+        <source>Showing up to 500 findings and 200 unrecognised lines; review the original file for the complete text.</source>
+        <translation>Affichage jusqu&apos;à 500 résultats et 200 lignes non reconnues&#xa0;; examinez le fichier original pour le texte complet.</translation>
+    </message>
+    <message>
+        <source>Line %1 · %2 · %3</source>
+        <translation>Ligne %1 · %2 · %3</translation>
+    </message>
+    <message>
+        <source>Find QSO</source>
+        <translation>Trouver des QSO</translation>
+    </message>
+    <message>
+        <source>Save reviewed copy to log</source>
+        <translation>Enregistrer la copie révisée dans le journal</translation>
+    </message>
+    <message>
+        <source>Compare contest periods</source>
+        <translation>Comparez les périodes de concours</translation>
+    </message>
+    <message>
+        <source>Enter the contest ID and both dates for each period.</source>
+        <translation>Entrez l&apos;identifiant du concours et les deux dates pour chaque période.</translation>
+    </message>
+    <message>
+        <source>Cannot save or load these goals; reload them for the current log.</source>
+        <translation>Impossible de sauvegarder ou de charger ces objectifs&#xa0;; rechargez-les pour le journal actuel.</translation>
+    </message>
+    <message>
+        <source>Day %1 · A %2 · B %3</source>
+        <translation>Jour %1 · A %2 · B %3</translation>
+    </message>
+    <message>
+        <source>Counts QSO with the recorded contest ID in each inclusive UTC date range. Days align by position in the selected ranges; only days with activity are listed. Counts do not measure operating time. Missing operator or own radio stays unknown. Overlapping dates count in both periods. QSO goals are optional; load and save them explicitly in this log. These are logged activity counts, not scores, credit or eligibility.</source>
+        <translation>Compte les QSO avec l&apos;ID de concours enregistré dans chaque plage de dates UTC incluse. Les jours s&apos;alignent par position dans les plages sélectionnées&#xa0;; seuls les jours d&apos;activité sont répertoriés. Les comptes ne mesurent pas le temps de fonctionnement. L&apos;opérateur manquant ou sa propre radio reste inconnu. Les dates qui se chevauchent comptent dans les deux périodes. Les objectifs QSO sont facultatifs&#xa0;; chargez-les et enregistrez-les explicitement dans ce journal. Il s’agit du nombre d’activités enregistrées, et non des scores, des crédits ou de l’éligibilité.</translation>
+    </message>
+    <message>
+        <source>Contest ID</source>
+        <translation>Identifiant du concours</translation>
+    </message>
+    <message>
+        <source>Recorded CONTEST_ID</source>
+        <translation>CONTEST_ID enregistré</translation>
+    </message>
+    <message>
+        <source>Period A from</source>
+        <translation>Période A de</translation>
+    </message>
+    <message>
+        <source>Period B from</source>
+        <translation>Période B de</translation>
+    </message>
+    <message>
+        <source>QSO goals (0 = unset)</source>
+        <translation>Objectifs QSO (0 = non défini)</translation>
+    </message>
+    <message>
+        <source>A</source>
+        <translation>A</translation>
+    </message>
+    <message>
+        <source>Period A QSO goal</source>
+        <translation>Période A Objectif QSO</translation>
+    </message>
+    <message>
+        <source>B</source>
+        <translation>B</translation>
+    </message>
+    <message>
+        <source>Period B QSO goal</source>
+        <translation>Objectif QSO de la période B</translation>
+    </message>
+    <message>
+        <source>Load goals</source>
+        <translation>Charger les objectifs</translation>
+    </message>
+    <message>
+        <source>Save goals</source>
+        <translation>Enregistrer des objectifs</translation>
+    </message>
+    <message>
+        <source>Remove saved A and B</source>
+        <translation>Supprimer les fichiers A et B enregistrés</translation>
+    </message>
+    <message>
+        <source>Compare</source>
+        <translation>Comparez</translation>
+    </message>
+    <message>
+        <source>Enter both dates for each period.</source>
+        <translation>Saisissez les deux dates pour chaque période.</translation>
+    </message>
+    <message>
+        <source>Cannot compare this log now.</source>
+        <translation>Je ne peux pas comparer ce journal maintenant.</translation>
+    </message>
+    <message>
+        <source>Compare CQ WW reports</source>
+        <translation>Comparez les rapports CQ WW</translation>
+    </message>
+    <message>
+        <source>Comparing…</source>
+        <translation>En comparant…</translation>
+    </message>
+    <message>
+        <source>A: %1 QSO · B: %2 QSO</source>
+        <translation>A : QSO %1 · B : QSO %2</translation>
+    </message>
+    <message>
+        <source>Goal A: %1 / %2 · %3% · %4 remaining</source>
+        <translation>Objectif A&#xa0;: %1 / %2 · %3% · %4 restant</translation>
+    </message>
+    <message>
+        <source>Goal B: %1 / %2 · %3% · %4 remaining</source>
+        <translation>Objectif B&#xa0;: %1 / %2 · %3% · %4 restant</translation>
+    </message>
+    <message>
+        <source>%1 records have an invalid UTC timestamp and were excluded.</source>
+        <translation>Les enregistrements %1 ont un horodatage UTC non valide et ont été exclus.</translation>
+    </message>
+    <message>
+        <source>Own radio</source>
+        <translation>Propre radio</translation>
+    </message>
+    <message>
+        <source>Operator</source>
+        <translation>Opérateur</translation>
+    </message>
+    <message>
+        <source>UTC hour</source>
+        <translation>Heure UTC</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>inconnu</translation>
+    </message>
+    <message>
+        <source>A %1 · B %2 · Δ —</source>
+        <translation>A %1 · B %2 · Δ —</translation>
+    </message>
+    <message>
+        <source>A %1 · B %2 · Δ %3</source>
+        <translation>A %1 · B %2 · Δ %3</translation>
+    </message>
+    <message>
+        <source>Choose CQ WW report for period A</source>
+        <translation>Choisissez le rapport CQ WW pour la période A</translation>
+    </message>
+    <message>
+        <source>Choose CQ WW report for period B</source>
+        <translation>Choisissez le rapport CQ WW pour la période B</translation>
+    </message>
+    <message>
+        <source>Compare CQ WW report findings</source>
+        <translation>Comparez les résultats du rapport CQ WW</translation>
+    </message>
+    <message>
+        <source>Uses the contest ID and UTC periods in the comparison window. Only NIL, incorrect call and incorrect exchange sections are counted. Unrecognised lines and unsupported sections are not evidence of no errors. Findings are not matched to QSO, scores or eligibility; verify station and edition.</source>
+        <translation>Utilise l&apos;ID du concours et les périodes UTC dans la fenêtre de comparaison. Seules les sections NIL, appel incorrect et échange incorrect sont comptées. Les lignes non reconnues et les sections non prises en charge ne constituent pas une preuve d&apos;absence d&apos;erreurs. Les résultats ne correspondent pas au QSO, aux scores ou à l&apos;éligibilité&#xa0;; vérifier la station et l&apos;édition.</translation>
+    </message>
+    <message>
+        <source>Select report A</source>
+        <translation>Sélectionnez le rapport A</translation>
+    </message>
+    <message>
+        <source>Select report B</source>
+        <translation>Sélectionnez le rapport B</translation>
+    </message>
+    <message>
+        <source>Compare findings</source>
+        <translation>Comparez les résultats</translation>
+    </message>
+    <message>
+        <source>Select two local report files.</source>
+        <translation>Sélectionnez deux fichiers de rapport locaux.</translation>
+    </message>
+    <message>
+        <source>A: %1 · %2 · %3
+NIL %4 · incorrect call %5 · incorrect exchange %6
+Unrecognised lines %7 · findings outside period %8</source>
+        <translation>A: %1 · %2 · %3
+NIL %4 · appel incorrect %5 · échange incorrect %6
+Ulignes non reconnues %7 · constatations hors période %8</translation>
+    </message>
+    <message>
+        <source>B: %1 · %2 · %3
+NIL %4 · incorrect call %5 · incorrect exchange %6
+Unrecognised lines %7 · findings outside period %8</source>
+        <translation>B : %1 · %2 · %3
+NIL %4 · appel incorrect %5 · échange incorrect %6
+Ulignes non reconnues %7 · constatations hors période %8</translation>
+    </message>
+    <message>
+        <source>Contest session audio</source>
+        <translation>Audio de la session du concours</translation>
+    </message>
+    <message>
+        <source>%1 interrupted recordings%2</source>
+        <translation>%1 enregistrements interrompus%2</translation>
+    </message>
+    <message>
+        <source> · scan limited</source>
+        <translation> · analyse limitée</translation>
+    </message>
+    <message>
+        <source>%1 possible recordings · %2 files checked%3</source>
+        <translation>%1 enregistrements possibles · Fichiers %2 vérifiés%3</translation>
+    </message>
+    <message>
+        <source> · search limited</source>
+        <translation> · recherche limitée</translation>
+    </message>
+    <message>
+        <source>Optional local audio recording. The folder limit counts contest WAV and partial files and never deletes them. Select the receiving input and a folder; this does not control the radio or PTT. Recording continues if this window is closed.</source>
+        <translation>Enregistrement audio local en option. La limite de dossiers compte les fichiers WAV et partiels contestés et ne les supprime jamais. Sélectionnez l&apos;entrée de réception et un dossier&#xa0;; cela ne contrôle pas la radio ou le PTT. L&apos;enregistrement continue si cette fenêtre est fermée.</translation>
+    </message>
+    <message>
+        <source>Input</source>
+        <translation>Entrée</translation>
+    </message>
+    <message>
+        <source>The saved audio input is unavailable. Choose an input before recording.</source>
+        <translation>L&apos;entrée audio enregistrée n&apos;est pas disponible. Choisissez une entrée avant d’enregistrer.</translation>
+    </message>
+    <message>
+        <source>Choose folder…</source>
+        <translation>Choisissez un dossier…</translation>
+    </message>
+    <message>
+        <source>No folder selected</source>
+        <translation>Aucun dossier sélectionné</translation>
+    </message>
+    <message>
+        <source>Total contest audio folder limit (MiB)</source>
+        <translation>Limite totale du dossier audio du concours (MiB)</translation>
+    </message>
+    <message>
+        <source>Start recording</source>
+        <translation>Commencer l&apos;enregistrement</translation>
+    </message>
+    <message>
+        <source> · %1 bytes</source>
+        <translation> · %1 octets</translation>
+    </message>
+    <message>
+        <source>Interrupted recordings…</source>
+        <translation>Enregistrements interrompus…</translation>
+    </message>
+    <message>
+        <source>Choose partial…</source>
+        <translation>Choisissez partiel…</translation>
+    </message>
+    <message>
+        <source>Review QSO %1 at %2. Choose the recording covering its UTC time; playback starts up to 10 seconds earlier. Timing is approximate and does not prove an association.</source>
+        <translation>Passez en revue le QSO %1 sur %2. Choisissez l&apos;enregistrement couvrant son heure UTC&#xa0;; la lecture démarre jusqu’à 10 secondes plus tôt. Le timing est approximatif et ne prouve pas une association.</translation>
+    </message>
+    <message>
+        <source>Find recordings in folder</source>
+        <translation>Rechercher des enregistrements dans le dossier</translation>
+    </message>
+    <message>
+        <source>Searching…</source>
+        <translation>Recherche…</translation>
+    </message>
+    <message>
+        <source>Choose a folder and a valid UTC QSO time.</source>
+        <translation>Choisissez un dossier et une heure UTC QSO valide.</translation>
+    </message>
+    <message>
+        <source>Start %1 · duration %2 s · QSO offset %3 s</source>
+        <translation>Début %1 · durée %2 s · Décalage QSO %3 s</translation>
+    </message>
+    <message>
+        <source>Select</source>
+        <translation>Sélectionnez</translation>
+    </message>
+    <message>
+        <source>Choose recording…</source>
+        <translation>Choisissez l’enregistrement…</translation>
+    </message>
+    <message>
+        <source>No recording selected</source>
+        <translation>Aucun enregistrement sélectionné</translation>
+    </message>
+    <message>
+        <source>Playback output</source>
+        <translation>Sortie de lecture</translation>
+    </message>
+    <message>
+        <source>Play for QSO</source>
+        <translation>Jouer pour QSO</translation>
+    </message>
+    <message>
+        <source>Stop playback</source>
+        <translation>Arrêter la lecture</translation>
+    </message>
+    <message>
+        <source>The saved audio output is unavailable. Choose an output before playback.</source>
+        <translation>La sortie audio enregistrée n&apos;est pas disponible. Choisissez une sortie avant la lecture.</translation>
+    </message>
+    <message>
+        <source>−10 s</source>
+        <translation>−10 s</translation>
+    </message>
+    <message>
+        <source>+10 s</source>
+        <translation>+10 s</translation>
+    </message>
+    <message>
+        <source>Approx. %1 s / %2 s</source>
+        <translation>Env. %1 / %2</translation>
+    </message>
+    <message>
+        <source>Interrupted contest recordings</source>
+        <translation>Enregistrements du concours interrompus</translation>
+    </message>
+    <message>
+        <source>Review partial files before recovery. A file being recorded by another instance cannot be recovered. No file is recovered automatically.</source>
+        <translation>Examinez les fichiers partiels avant la récupération. Un fichier enregistré par une autre instance ne peut pas être récupéré. Aucun fichier n&apos;est récupéré automatiquement.</translation>
+    </message>
+    <message>
+        <source>Recover</source>
+        <translation>Récupérer</translation>
+    </message>
+    <message>
+        <source>Choose interrupted contest recording</source>
+        <translation>Choisissez l&apos;enregistrement du concours interrompu</translation>
+    </message>
+    <message>
+        <source>Partial contest audio (*.wav.part)</source>
+        <translation>Audio du concours partiel (*.wav.part)</translation>
+    </message>
+    <message>
+        <source>Choose contest recording</source>
+        <translation>Choisissez l&apos;enregistrement du concours</translation>
+    </message>
+    <message>
+        <source>WAV audio (*.wav)</source>
+        <translation>Audio WAV (*.wav)</translation>
+    </message>
+    <message>
+        <source>Choose audio recording folder</source>
+        <translation>Choisissez le dossier d&apos;enregistrement audio</translation>
+    </message>
+    <message>
+        <source>Cannot search this log now.</source>
+        <translation>Impossible de rechercher ce journal maintenant.</translation>
+    </message>
+    <message>
+        <source>This QSO or log changed; search again before opening.</source>
+        <translation>Ce QSO ou ce journal a changé&#xa0;; recherchez à nouveau avant d’ouvrir.</translation>
+    </message>
+    <message>
+        <source>Possible local QSO</source>
+        <translation>QSO local possible</translation>
+    </message>
+    <message>
+        <source>Suggestions share the reported or suggested corrected call, band and mode family within the selected UTC minute window. Ordered by time proximity, then call basis. Check time, station, frequency, exchange and context; current profile data may have changed. No QSO is changed.</source>
+        <translation>Les suggestions partagent l&apos;appel corrigé, la bande et la famille de modes signalés ou suggérés dans la fenêtre de minutes UTC sélectionnée. Classé par proximité temporelle, puis par appel. Vérifiez l&apos;heure, la station, la fréquence, l&apos;échange et le contexte&#xa0;; les données de profil actuelles peuvent avoir changé. Aucun QSO n&apos;est modifié.</translation>
+    </message>
+    <message>
+        <source>Additional minutes before and after</source>
+        <translation>Minutes supplémentaires avant et après</translation>
+    </message>
+    <message>
+        <source>Search again</source>
+        <translation>Rechercher à nouveau</translation>
+    </message>
+    <message>
+        <source>Line %1 · %2 · ±%3 min · %4 shown%5</source>
+        <translation>Ligne %1 · %2 · ±%3 min · %4 illustré%5</translation>
+    </message>
+    <message>
+        <source> · more matches exist</source>
+        <translation> · plus de correspondances existent</translation>
+    </message>
+    <message>
+        <source>QSO #%1 · %2 · station %3 (%4)
+Frequency: QSO %5 kHz / report %6 kHz · received: QSO %7 / report %8 · contest %9</source>
+        <translation>QSO #%1 · %2 · station %3 (%4)
+Fréquence : QSO %5 kHz / rapport %6 kHz · reçu : QSO %7 / rapport %8 · concours %9</translation>
+    </message>
+    <message>
+        <source>Call: %1 (%2)</source>
+        <translation>Appel&#xa0;: %1 (%2)</translation>
+    </message>
+    <message>
+        <source>report correction</source>
+        <translation>correction du rapport</translation>
+    </message>
+    <message>
+        <source>as reported</source>
+        <translation>comme indiqué</translation>
+    </message>
+    <message>
+        <source>Open QSO</source>
+        <translation>Ouvrir un QSO</translation>
     </message>
     <message>
         <source>ADIF of the session</source>
@@ -2748,6 +6136,26 @@ L&apos;indicatif que Decodium travaille apparaît ici tout seul.</translation>
         <translation>Tous les fichiers (*)</translation>
     </message>
     <message>
+        <source>Repeated sent serials (band / serial / count): %1</source>
+        <translation>Séries envoyées de manière répétée (bande / série / nombre)&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>No repeated valid sent serials found on the same band. Check missing values, sequence and source log before submission.</source>
+        <translation>Aucune série envoyée en série valide et répétée n&apos;a été trouvée sur la même bande. Vérifiez les valeurs manquantes, la séquence et le journal source avant la soumission.</translation>
+    </message>
+    <message>
+        <source>%1 additional findings are not shown.</source>
+        <translation>Les résultats supplémentaires %1 ne sont pas présentés.</translation>
+    </message>
+    <message>
+        <source>Sent serials decreasing over time (band / earlier maximum / later / call): %1</source>
+        <translation>Séries envoyées décroissantes au fil du temps (bande / maximum antérieur / plus tard / appel)&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>Review is advisory: check missing or invalid values, equal timestamps and the source log.</source>
+        <translation>L&apos;examen est consultatif&#xa0;: vérifiez les valeurs manquantes ou invalides, les horodatages égaux et le journal source.</translation>
+    </message>
+    <message>
         <source>Cabrillo header</source>
         <translation>En-tête Cabrillo</translation>
     </message>
@@ -2764,6 +6172,10 @@ L&apos;indicatif que Decodium travaille apparaît ici tout seul.</translation>
         <translation>Emplacement (section, zone)</translation>
     </message>
     <message>
+        <source>Sent zone and location</source>
+        <translation>Zone et emplacement envoyés</translation>
+    </message>
+    <message>
         <source>Operators</source>
         <translation>Opérateurs</translation>
     </message>
@@ -2774,6 +6186,14 @@ L&apos;indicatif que Decodium travaille apparaît ici tout seul.</translation>
     <message>
         <source>Category</source>
         <translation>Catégorie</translation>
+    </message>
+    <message>
+        <source>Transmitters</source>
+        <translation>Émetteurs</translation>
+    </message>
+    <message>
+        <source>Review sent serial numbers separately for each band before export. Automatic serial allocation does not manage unlimited-transmitter sequences.</source>
+        <translation>Examinez les numéros de série envoyés séparément pour chaque bande avant l’exportation. L&apos;allocation série automatique ne gère pas les séquences d&apos;émetteurs illimitées.</translation>
     </message>
     <message>
         <source>Power</source>
@@ -2792,12 +6212,52 @@ L&apos;indicatif que Decodium travaille apparaît ici tout seul.</translation>
         <translation>Commentaires</translation>
     </message>
     <message>
+        <source>Provisional ARRL 10-Meter export: review all QSO, category, dates and exchanges before submission. No score is claimed. SSB is the phone category and may include FM contacts.</source>
+        <translation>Exportation provisoire ARRL 10-Meter&#xa0;: examinez tous les QSO, catégories, dates et échanges avant de les soumettre. Aucun score n&apos;est réclamé. SSB est la catégorie téléphonique et peut inclure des contacts FM.</translation>
+    </message>
+    <message>
+        <source>Year</source>
+        <translation>Année</translation>
+    </message>
+    <message>
+        <source>Suggest start</source>
+        <translation>Suggérer un démarrage</translation>
+    </message>
+    <message>
+        <source>Enter a year between 1900 and 9998.</source>
+        <translation>Entrez une année entre 1900 et 9998.</translation>
+    </message>
+    <message>
+        <source>Verified contest start UTC, e.g. 2026-12-12T00:00:00Z</source>
+        <translation>Le concours vérifié commence UTC, par ex. 2026-12-12T00:00:00Z</translation>
+    </message>
+    <message>
+        <source>I will review the provisional log before submission</source>
+        <translation>J&apos;examinerai le journal provisoire avant de le soumettre</translation>
+    </message>
+    <message>
         <source>The exchange sent is the serial number of the session; the received one is what was typed in “Nr r”. Frequencies go out in kHz, VHF and up as the band number.</source>
         <translation>L&apos;échange envoyé est le numéro de série de la session ; celui reçu est ce qui a été tapé dans « N° r ». Les fréquences sortent en kHz, VHF et au-dessus en numéro de bande.</translation>
     </message>
     <message>
         <source>Close</source>
         <translation>Fermer</translation>
+    </message>
+    <message>
+        <source>Open QSO to review</source>
+        <translation>Ouvrir le QSO pour vérifier</translation>
+    </message>
+    <message>
+        <source>Reviewing sent serials…</source>
+        <translation>Examen des séries envoyées…</translation>
+    </message>
+    <message>
+        <source>Review sent serials</source>
+        <translation>Examiner les séries envoyées</translation>
+    </message>
+    <message>
+        <source>Cannot start serial review; reopen the log and retry.</source>
+        <translation>Impossible de démarrer la révision en série&#xa0;; rouvrez le journal et réessayez.</translation>
     </message>
     <message>
         <source>Write the file…</source>
@@ -2865,6 +6325,10 @@ L&apos;indicatif que Decodium travaille apparaît ici tout seul.</translation>
     <message>
         <source>REST token: email is not required. The log callsign comes from the active station profile: %1.</source>
         <translation>Jeton REST : l&apos;e-mail n&apos;est pas nécessaire. L&apos;indicatif du journal provient du profil de station actif : %1.</translation>
+    </message>
+    <message>
+        <source>Credential change incomplete — save the secret again</source>
+        <translation>Changement d&apos;identifiant incomplet&#xa0;: enregistrez à nouveau le secret</translation>
     </message>
     <message>
         <source>Check confirms the secret is in the system keystore; it does not test the Club Log connection.</source>
@@ -3003,6 +6467,10 @@ Clic droit : la modifier</translation>
     <message>
         <source>Click to go back to ggmorse</source>
         <translation>Cliquer pour revenir à ggmorse</translation>
+    </message>
+    <message>
+        <source>Review and choose the imported model: %1</source>
+        <translation>Vérifiez et choisissez le modèle importé&#xa0;: %1</translation>
     </message>
     <message>
         <source>Choose the neural CW model (.onnx) for the decoder</source>
@@ -3207,6 +6675,17 @@ Clic droit : la modifier</translation>
     </message>
 </context>
 <context>
+    <name>DecodiumLog</name>
+    <message>
+        <source>Conflicting repeated field %1 in the recovered ADIF segment; review the source log.</source>
+        <translation>Champ répété en conflit %1 dans le segment ADIF récupéré&#xa0;; examinez le journal source.</translation>
+    </message>
+    <message>
+        <source>Malformed ADIF in the recovered segment; review the source log.</source>
+        <translation>ADIF mal formé dans le segment récupéré&#xa0;; examinez le journal source.</translation>
+    </message>
+</context>
+<context>
     <name>DecodiumPanel</name>
     <message>
         <source>Decodium</source>
@@ -3389,6 +6868,10 @@ Dans Decodium : Settings → Reporting → UDP Server 127.0.0.1, port %1, et &qu
         <translation>%1 groupes trouvés, %2 cochés</translation>
     </message>
     <message>
+        <source>Duplicate review: %1</source>
+        <translation>Examen en double&#xa0;: %1</translation>
+    </message>
+    <message>
         <source>%1 QSO</source>
         <translation>%1 QSO</translation>
     </message>
@@ -3450,6 +6933,14 @@ Dans Decodium : Settings → Reporting → UDP Server 127.0.0.1, port %1, et &qu
     <message>
         <source>WAV audio (*.wav)</source>
         <translation>Audio WAV (*.wav)</translation>
+    </message>
+    <message>
+        <source>Settings import was interrupted. Check voice recordings and labels before transmitting.</source>
+        <translation>L&apos;importation des paramètres a été interrompue. Vérifiez les enregistrements vocaux et les étiquettes avant de transmettre.</translation>
+    </message>
+    <message>
+        <source>Review confirmed</source>
+        <translation>Avis confirmé</translation>
     </message>
     <message>
         <source>stop</source>
@@ -3538,6 +7029,306 @@ Dans Decodium : Settings → Reporting → UDP Server 127.0.0.1, port %1, et &qu
         <translation>Échec de la mise à jour. Affichage du dernier calendrier enregistré.</translation>
     </message>
     <message>
+        <source>Use previous campaign revision</source>
+        <translation>Utiliser la révision précédente de la campagne</translation>
+    </message>
+    <message>
+        <source>Replace the current editor contents with this revision? Unsaved edits in the editor will be lost. The campaign is not changed until you save.</source>
+        <translation>Remplacer le contenu actuel de l&apos;éditeur par cette révision&#xa0;? Les modifications non enregistrées dans l&apos;éditeur seront perdues. La campagne n&apos;est pas modifiée tant que vous n&apos;avez pas enregistré.</translation>
+    </message>
+    <message>
+        <source>Campaign history</source>
+        <translation>Historique de la campagne</translation>
+    </message>
+    <message>
+        <source>Previous saved revisions</source>
+        <translation>Révisions enregistrées précédentes</translation>
+    </message>
+    <message>
+        <source>The log changed; reopen the campaign history.</source>
+        <translation>Le journal a changé&#xa0;; rouvrir l&apos;historique de la campagne.</translation>
+    </message>
+    <message>
+        <source>The campaign changed; reopen its history.</source>
+        <translation>La campagne a changé ; rouvrir son histoire.</translation>
+    </message>
+    <message>
+        <source>The previous station profile is unavailable; restore it before using this revision.</source>
+        <translation>Le profil de station précédent n&apos;est pas disponible&#xa0;; restaurez-le avant d&apos;utiliser cette révision.</translation>
+    </message>
+    <message>
+        <source>Previous revision %1 loaded as a draft. Review all fields and save to create a new revision.</source>
+        <translation>Révision précédente %1 chargée en tant que brouillon. Vérifiez tous les champs et enregistrez pour créer une nouvelle révision.</translation>
+    </message>
+    <message>
+        <source>Only changes saved after history was introduced are available. Older revisions cannot be recovered here.</source>
+        <translation>Seules les modifications enregistrées après l&apos;introduction de l&apos;historique sont disponibles. Les révisions plus anciennes ne peuvent pas être récupérées ici.</translation>
+    </message>
+    <message>
+        <source>Revision %1 · %2
+Calls: %3 · %4 → %5
+Source: %6 · observed: %7
+Bands: %8 · modes: %9
+Profile: %10 · archived: %11 · watched: %12
+Goals: %13</source>
+        <translation>Révision %1 · %2
+Appels&#xa0;: %3 · %4 → %5
+Source&#xa0;: %6 · observé&#xa0;: %7
+Bandes&#xa0;: %8 · modes&#xa0;: %9
+Profil&#xa0;: %10 · archivé&#xa0;: %11 · regardé&#xa0;: %12
+Objectifs&#xa0;: %13</translation>
+    </message>
+    <message>
+        <source>Replaced at (UTC): %1</source>
+        <translation>Remplacé à (UTC) : %1</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>inconnu</translation>
+    </message>
+    <message>
+        <source>Edited from revision %1</source>
+        <translation>Modifié à partir de la révision %1</translation>
+    </message>
+    <message>
+        <source>Use as draft</source>
+        <translation>Utiliser comme brouillon</translation>
+    </message>
+    <message>
+        <source>Use revision %1 as draft</source>
+        <translation>Utiliser la révision %1 comme brouillon</translation>
+    </message>
+    <message>
+        <source>Newer revisions</source>
+        <translation>Révisions plus récentes</translation>
+    </message>
+    <message>
+        <source>Older revisions</source>
+        <translation>Anciennes révisions</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Fermer</translation>
+    </message>
+    <message>
+        <source>Review announced dates</source>
+        <translation>Revoir les dates annoncées</translation>
+    </message>
+    <message>
+        <source>Choose the campaign explicitly</source>
+        <translation>Choisissez explicitement la campagne</translation>
+    </message>
+    <message>
+        <source>Choose a campaign first.</source>
+        <translation>Choisissez d&apos;abord une campagne.</translation>
+    </message>
+    <message>
+        <source>The open log changed; review again.</source>
+        <translation>Le journal ouvert a changé&#xa0;; revoir à nouveau.</translation>
+    </message>
+    <message>
+        <source>The calendar observation time is unavailable. Update the calendar and review again.</source>
+        <translation>L’heure d’observation du calendrier n’est pas disponible. Mettez à jour le calendrier et révisez-le à nouveau.</translation>
+    </message>
+    <message>
+        <source>The station profile is unavailable or changed; select a profile again.</source>
+        <translation>Le profil de la station est indisponible ou modifié&#xa0;; sélectionnez à nouveau un profil.</translation>
+    </message>
+    <message>
+        <source>The feed has no stable event identity. Select the intended campaign and compare the announcement yourself; calls alone do not establish a match.</source>
+        <translation>Le flux n&apos;a pas d&apos;identité d&apos;événement stable. Sélectionnez la campagne souhaitée et comparez vous-même l&apos;annonce&#xa0;; les appels seuls n’établissent pas de correspondance.</translation>
+    </message>
+    <message>
+        <source>Announcement: %1 · %2 · %3 → %4
+Source: %5 · observed: %6</source>
+        <translation>Annonce&#xa0;: %1 · %2 · %3 → %4
+Source&#xa0;: %5 · observé&#xa0;: %6</translation>
+    </message>
+    <message>
+        <source>archived</source>
+        <translation>archivé</translation>
+    </message>
+    <message>
+        <source>No campaign selected</source>
+        <translation>Aucune campagne sélectionnée</translation>
+    </message>
+    <message>
+        <source>Selected: %1 · %2
+Current: %3 → %4 · source: %5
+Proposed: %6 → %7 · source: %8</source>
+        <translation>Sélectionné : %1 · %2
+Actuel : %3 → %4 · source : %5
+Proposé : %6 → %7 · source&#xa0;: %8</translation>
+    </message>
+    <message>
+        <source>Apply dates to selected campaign</source>
+        <translation>Appliquer les dates à la campagne sélectionnée</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Annuler</translation>
+    </message>
+    <message>
+        <source>DX campaigns</source>
+        <translation>Campagnes DX</translation>
+    </message>
+    <message>
+        <source>Local log · source data requires review</source>
+        <translation>Journal local · les données sources nécessitent un examen</translation>
+    </message>
+    <message>
+        <source>This revision was edited from revision %1.</source>
+        <translation>Cette révision a été modifiée à partir de la révision %1.</translation>
+    </message>
+    <message>
+        <source>The open log changed; reopen the campaign.</source>
+        <translation>Le journal ouvert a changé&#xa0;; rouvrir la campagne.</translation>
+    </message>
+    <message>
+        <source>Saved campaigns</source>
+        <translation>Campagnes enregistrées</translation>
+    </message>
+    <message>
+        <source>New campaign</source>
+        <translation>Nouvelle campagne</translation>
+    </message>
+    <message>
+        <source>Review the announcement and operating period before saving.</source>
+        <translation>Consultez l&apos;annonce et la période de fonctionnement avant de sauvegarder.</translation>
+    </message>
+    <message>
+        <source>Campaign name</source>
+        <translation>Nom de la campagne</translation>
+    </message>
+    <message>
+        <source>Callsigns, comma separated</source>
+        <translation>Indicatifs d&apos;appel, séparés par des virgules</translation>
+    </message>
+    <message>
+        <source>Start YYYY-MM-DD UTC</source>
+        <translation>Démarrer YYYY-MM-DD UTC</translation>
+    </message>
+    <message>
+        <source>End YYYY-MM-DD UTC, inclusive</source>
+        <translation>Fin YYYY-MM-DD UTC, inclusivement</translation>
+    </message>
+    <message>
+        <source>Source</source>
+        <translation>Source</translation>
+    </message>
+    <message>
+        <source>Source observed at YYYY-MM-DDTHH:MM:SSZ</source>
+        <translation>Source observée à AAAA-MM-JJTHH&#xa0;:&#xa0;MM&#xa0;:&#xa0;SSZ</translation>
+    </message>
+    <message>
+        <source>Bands, comma separated</source>
+        <translation>Bandes séparées par des virgules</translation>
+    </message>
+    <message>
+        <source>Modes, comma separated</source>
+        <translation>Modes, séparés par des virgules</translation>
+    </message>
+    <message>
+        <source>All station profiles</source>
+        <translation>Tous les profils de stations</translation>
+    </message>
+    <message>
+        <source>Archived</source>
+        <translation>Archivé</translation>
+    </message>
+    <message>
+        <source>Watch spots</source>
+        <translation>Regarder les spots</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Enregistrer</translation>
+    </message>
+    <message>
+        <source>History</source>
+        <translation>Historique</translation>
+    </message>
+    <message>
+        <source>Refresh matrix</source>
+        <translation>Actualiser la matrice</translation>
+    </message>
+    <message>
+        <source>Watched active campaigns add matching fresh spots to the activity log, respecting the cluster filter and active station profile. Repeated alerts are limited.</source>
+        <translation>Les campagnes actives surveillées ajoutent de nouveaux spots correspondants au journal d&apos;activité, en respectant le filtre de cluster et le profil de la station active. Les alertes répétées sont limitées.</translation>
+    </message>
+    <message>
+        <source>Alert only for open campaign goals</source>
+        <translation>Alerte uniquement pour les objectifs de campagne ouverts</translation>
+    </message>
+    <message>
+        <source>Matrix uses saved bands, modes and dates; goals are saved with the campaign. LoTW/card confirmations are local observations, not award credit. With goal-only alerts, cells without a selected goal are excluded.</source>
+        <translation>Matrix utilise des bandes, des modes et des dates enregistrés&#xa0;; les objectifs sont enregistrés avec la campagne. Les confirmations LoTW/carte sont des observations locales et non des crédits attribués. Avec les alertes d&apos;objectif uniquement, les cellules sans objectif sélectionné sont exclues.</translation>
+    </message>
+    <message>
+        <source>Goals: %1%2</source>
+        <translation>Objectifs&#xa0;: %1%2</translation>
+    </message>
+    <message>
+        <source> · unsaved</source>
+        <translation> · non enregistré</translation>
+    </message>
+    <message>
+        <source>Clear goals</source>
+        <translation>Des objectifs clairs</translation>
+    </message>
+    <message>
+        <source>%1 goal(s) are outside the entered matrix and remain saved until cleared.</source>
+        <translation>Les objectifs %1 se trouvent en dehors de la matrice saisie et restent enregistrés jusqu&apos;à ce qu&apos;ils soient effacés.</translation>
+    </message>
+    <message>
+        <source>confirmed</source>
+        <translation>confirmé</translation>
+    </message>
+    <message>
+        <source>worked</source>
+        <translation>travaillé</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>manquant</translation>
+    </message>
+    <message>
+        <source>goal open</source>
+        <translation>but ouvert</translation>
+    </message>
+    <message>
+        <source>No goal</source>
+        <translation>Aucun but</translation>
+    </message>
+    <message>
+        <source>Work</source>
+        <translation>Travail</translation>
+    </message>
+    <message>
+        <source>Confirm</source>
+        <translation>Confirmer</translation>
+    </message>
+    <message>
+        <source>Fresh spots for the saved campaign (30 min, current cluster filters). Open campaign goals rank first when the matrix is ready; DX Assistant ranks within each group using the cluster&apos;s global log context. This is not verified award credit.</source>
+        <translation>Nouveaux spots pour la campagne enregistrée (30 min, filtres de cluster actuels). Les objectifs de la campagne ouverte arrivent en premier lorsque la matrice est prête&#xa0;; DX Assistant se classe au sein de chaque groupe en utilisant le contexte de journal global du cluster. Il ne s’agit pas d’un crédit de récompense vérifié.</translation>
+    </message>
+    <message>
+        <source>score %1</source>
+        <translation>score %1</translation>
+    </message>
+    <message>
+        <source>source unknown</source>
+        <translation>source inconnue</translation>
+    </message>
+    <message>
+        <source>goal met</source>
+        <translation>objectif atteint</translation>
+    </message>
+    <message>
+        <source>Campaigns</source>
+        <translation>Campagnes</translation>
+    </message>
+    <message>
         <source>Updating…</source>
         <translation>Mise à jour…</translation>
     </message>
@@ -3563,11 +7354,19 @@ Dans Decodium : Settings → Reporting → UDP Server 127.0.0.1, port %1, et &qu
     </message>
     <message>
         <source>All</source>
-        <translation type="unfinished">Tout</translation>
+        <translation>Tout</translation>
     </message>
     <message>
         <source>No details provided</source>
         <translation>Aucun détail fourni</translation>
+    </message>
+    <message>
+        <source>Plan campaign</source>
+        <translation>Planifier la campagne</translation>
+    </message>
+    <message>
+        <source>Review date update</source>
+        <translation>Mise à jour de la date de révision</translation>
     </message>
     <message>
         <source>No matching operations</source>
@@ -3584,6 +7383,49 @@ Dans Decodium : Settings → Reporting → UDP Server 127.0.0.1, port %1, et &qu
     <message>
         <source>Open DXCAL feed</source>
         <translation>Ouvrir le flux DXCAL</translation>
+    </message>
+</context>
+<context>
+    <name>DxccPicker</name>
+    <message>
+        <source>exact callsign exception</source>
+        <translation>exception exacte à l&apos;indicatif d&apos;appel</translation>
+    </message>
+    <message>
+        <source>prefix exception</source>
+        <translation>exception de préfixe</translation>
+    </message>
+    <message>
+        <source>entity default</source>
+        <translation>entité par défaut</translation>
+    </message>
+    <message>
+        <source>Force DXCC entity for this QSO</source>
+        <translation>Forcer l&apos;entité DXCC pour ce QSO</translation>
+    </message>
+    <message>
+        <source>Select the entity explicitly. CQ and ITU zones can vary within an entity: verify the state and zones for this station before saving. Leave unknown zones empty.</source>
+        <translation>Sélectionnez explicitement l&apos;entité. Les zones CQ et ITU peuvent varier au sein d&apos;une entité : vérifiez l&apos;état et les zones de cette station avant de sauvegarder. Laissez les zones inconnues vides.</translation>
+    </message>
+    <message>
+        <source>%1 %2: %3 (DXCC %4), CQ %5 (%6), ITU %7 (%8)</source>
+        <translation>%1 %2&#xa0;: %3 (DXCC %4), CQ %5 (%6), ITU %7 (%8)</translation>
+    </message>
+    <message>
+        <source>Select a source to use its zones…</source>
+        <translation>Sélectionnez une source pour utiliser ses zones…</translation>
+    </message>
+    <message>
+        <source>Replace CQ and ITU with suggestions when DXCC matches</source>
+        <translation>Remplacez CQ et ITU par des suggestions lorsque DXCC correspond</translation>
+    </message>
+    <message>
+        <source>Search by name, prefix or DXCC number</source>
+        <translation>Rechercher par nom, préfixe ou numéro DXCC</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Annuler</translation>
     </message>
 </context>
 <context>
@@ -3717,6 +7559,81 @@ Dans Decodium : Settings → Reporting → UDP Server 127.0.0.1, port %1, et &qu
     <message>
         <source>flrig at %1</source>
         <translation>flrig sur %1</translation>
+    </message>
+</context>
+<context>
+    <name>FreeDvReporterPanel</name>
+    <message>
+        <source>Disconnect</source>
+        <translation>Se déconnecter</translation>
+    </message>
+    <message>
+        <source>Connect</source>
+        <translation>Se connecter</translation>
+    </message>
+    <message>
+        <source>Connected to the public feed</source>
+        <translation>Connecté au flux public</translation>
+    </message>
+    <message>
+        <source>Connecting to FreeDV Reporter…</source>
+        <translation>Connexion à FreeDV Reporter…</translation>
+    </message>
+    <message>
+        <source>Disconnected</source>
+        <translation>Déconnecté</translation>
+    </message>
+    <message>
+        <source>%1 stations</source>
+        <translation>Stations %1</translation>
+    </message>
+    <message>
+        <source>Public station reports from FreeDV Reporter. This panel is read-only and sends no station, frequency, or transmission reports.</source>
+        <translation>Rapports de stations publiques de FreeDV Reporter. Ce panneau est en lecture seule et n&apos;envoie aucun rapport de station, de fréquence ou de transmission.</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Indicatif</translation>
+    </message>
+    <message>
+        <source>Grid</source>
+        <translation>Grille</translation>
+    </message>
+    <message>
+        <source>Frequency</source>
+        <translation>Fréquence</translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <translation>Mode</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>État</translation>
+    </message>
+    <message>
+        <source>Message / heard station</source>
+        <translation>Message / station entendue</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Inconnu</translation>
+    </message>
+    <message>
+        <source>Hears %1%2</source>
+        <translation>Entend %1%2</translation>
+    </message>
+    <message>
+        <source>Heard by %1%2</source>
+        <translation>Entendu par %1%2</translation>
+    </message>
+    <message>
+        <source>No station reports are currently available.</source>
+        <translation>Aucun rapport de station n&apos;est actuellement disponible.</translation>
+    </message>
+    <message>
+        <source>Connect to load the current public station reports.</source>
+        <translation>Connectez-vous pour charger les rapports actuels des stations publiques.</translation>
     </message>
 </context>
 <context>
@@ -3994,6 +7911,256 @@ Dans Decodium : Settings → Reporting → UDP Server 127.0.0.1, port %1, et &qu
     </message>
 </context>
 <context>
+    <name>LogDatabase</name>
+    <message>
+        <source>ADIF contains an invalid field length or incomplete tag; review the source before importing.</source>
+        <translation>ADIF contient une longueur de champ non valide ou une balise incomplète&#xa0;; vérifiez la source avant d’importer.</translation>
+    </message>
+    <message>
+        <source>ADIF record %1 has conflicting values for repeated field %2; review the source before importing.</source>
+        <translation>L&apos;enregistrement ADIF %1 comporte des valeurs contradictoires pour le champ répété %2&#xa0;; vérifiez la source avant d’importer.</translation>
+    </message>
+    <message>
+        <source>Incomplete log database: essential QSO or QSL tables are missing.</source>
+        <translation>Base de données de log incomplète&#xa0;: les tables QSO ou QSL essentielles sont manquantes.</translation>
+    </message>
+    <message>
+        <source>Incomplete log database: essential QSO or QSL columns are missing.</source>
+        <translation>Base de données de log incomplète&#xa0;: des colonnes QSO ou QSL essentielles sont manquantes.</translation>
+    </message>
+    <message>
+        <source>Invalid or unreadable database schema version.</source>
+        <translation>Version du schéma de base de données invalide ou illisible.</translation>
+    </message>
+    <message>
+        <source>This log uses a newer database schema. Open it with a newer version of DecoDXLog.</source>
+        <translation>Ce journal utilise un schéma de base de données plus récent. Ouvrez-le avec une version plus récente de DecoDXLog.</translation>
+    </message>
+    <message>
+        <source>Existing database has no DecoDXLog schema; it was not initialized.</source>
+        <translation>La base de données existante n&apos;a pas de schéma DecoDXLog&#xa0;; il n&apos;a pas été initialisé.</translation>
+    </message>
+    <message>
+        <source>Rover session or position changed; review the locator before saving.</source>
+        <translation>Session ou position du mobile modifiée&#xa0;; examinez le localisateur avant de sauvegarder.</translation>
+    </message>
+    <message>
+        <source>Contest event changed; refresh the review</source>
+        <translation>L&apos;événement du concours a changé&#xa0;; rafraîchir l&apos;avis</translation>
+    </message>
+    <message>
+        <source>A contest serial request is missing; the review is incomplete.</source>
+        <translation>Il manque une demande de série de concours&#xa0;; l&apos;examen est incomplet.</translation>
+    </message>
+    <message>
+        <source>This QSO has a consumed band serial; reconcile it before changing its session, band or sent serial.</source>
+        <translation>Ce QSO a une série de bandes consommées&#xa0;; réconciliez-le avant de changer de session, de bande ou de série envoyée.</translation>
+    </message>
+    <message>
+        <source>Contest serial history is incomplete; review this QSO before editing.</source>
+        <translation>L&apos;historique des séries du concours est incomplet&#xa0;; examinez ce QSO avant de le modifier.</translation>
+    </message>
+    <message>
+        <source>Confirmation has an invalid frequency; review it before matching</source>
+        <translation>La confirmation a une fréquence invalide&#xa0;; examinez-le avant de faire correspondre</translation>
+    </message>
+    <message>
+        <source>Confirmation has an unrecognized frequency; review it before matching</source>
+        <translation>La confirmation a une fréquence non reconnue&#xa0;; examinez-le avant de faire correspondre</translation>
+    </message>
+    <message>
+        <source>Confirmation frequency and band disagree; review it before matching</source>
+        <translation>La fréquence et la bande de confirmation ne sont pas d&apos;accord&#xa0;; examinez-le avant de faire correspondre</translation>
+    </message>
+    <message>
+        <source>Confirmation has an invalid receive frequency; review it before matching</source>
+        <translation>La confirmation a une fréquence de réception invalide&#xa0;; examinez-le avant de faire correspondre</translation>
+    </message>
+    <message>
+        <source>Confirmation has an unrecognized receive frequency; review it before matching</source>
+        <translation>La confirmation a une fréquence de réception non reconnue&#xa0;; examinez-le avant de faire correspondre</translation>
+    </message>
+    <message>
+        <source>Confirmation receive frequency and band disagree; review it before matching</source>
+        <translation>Confirmation de réception de la fréquence et de la bande en désaccord&#xa0;; examinez-le avant de faire correspondre</translation>
+    </message>
+    <message>
+        <source>Confirmation has no mode; review it before matching</source>
+        <translation>La confirmation n&apos;a pas de mode&#xa0;; examinez-le avant de faire correspondre</translation>
+    </message>
+    <message>
+        <source>Satellite confirmation has no satellite name; review it before matching</source>
+        <translation>La confirmation du satellite n&apos;a pas de nom de satellite&#xa0;; examinez-le avant de faire correspondre</translation>
+    </message>
+    <message>
+        <source>Confirmation names a satellite without satellite propagation; review it before matching</source>
+        <translation>La confirmation nomme un satellite sans propagation satellite&#xa0;; examinez-le avant de faire correspondre</translation>
+    </message>
+    <message>
+        <source>Confirmation has no receive band and matching satellite QSOs have different receive bands</source>
+        <translation>La confirmation n&apos;a pas de bande de réception et les QSO satellites correspondants ont des bandes de réception différentes</translation>
+    </message>
+    <message>
+        <source>Confirmation and a possible satellite QSO lack a reliable receive band</source>
+        <translation>La confirmation et un éventuel QSO satellite manquent d&apos;une bande de réception fiable</translation>
+    </message>
+    <message>
+        <source>A possible matching QSO has invalid or inconsistent receive frequency and band</source>
+        <translation>Un QSO correspondant possible a une fréquence et une bande de réception invalides ou incohérentes</translation>
+    </message>
+    <message>
+        <source>A possible matching QSO has no receive band; review it before matching</source>
+        <translation>Un éventuel QSO correspondant n&apos;a pas de bande de réception&#xa0;; examinez-le avant de faire correspondre</translation>
+    </message>
+    <message>
+        <source>A possible matching QSO has contradictory satellite information</source>
+        <translation>Un possible QSO correspondant a des informations satellite contradictoires</translation>
+    </message>
+    <message>
+        <source>A possible matching QSO has incomplete satellite information</source>
+        <translation>Un QSO correspondant possible a des informations satellite incomplètes</translation>
+    </message>
+    <message>
+        <source>Confirmation lacks propagation information for a possible satellite QSO</source>
+        <translation>La confirmation manque d&apos;informations de propagation pour un éventuel QSO par satellite</translation>
+    </message>
+    <message>
+        <source>No matching QSO for satellite %1</source>
+        <translation>Aucun QSO correspondant pour le satellite %1</translation>
+    </message>
+    <message>
+        <source>The log file changed during import; remaining QSO were not imported.</source>
+        <translation>Le fichier journal a changé lors de l&apos;importation&#xa0;; Les QSO restants n’ont pas été importés.</translation>
+    </message>
+</context>
+<context>
+    <name>LogMigration</name>
+    <message>
+        <source>UTF-32 CSV is not supported</source>
+        <translation>Le CSV UTF-32 n&apos;est pas pris en charge</translation>
+    </message>
+    <message>
+        <source>CSV declares UTF-16 but contains invalid or incomplete data</source>
+        <translation>CSV déclare UTF-16 mais contient des données invalides ou incomplètes</translation>
+    </message>
+    <message>
+        <source>CSV declares UTF-8 but contains invalid byte sequences</source>
+        <translation>CSV déclare UTF-8 mais contient des séquences d&apos;octets non valides</translation>
+    </message>
+    <message>
+        <source>row %1: unclosed quoted field</source>
+        <translation>ligne %1&#xa0;: champ cité non fermé</translation>
+    </message>
+    <message>
+        <source>row %1: invalid CSV quoting</source>
+        <translation>ligne %1&#xa0;: citation CSV non valide</translation>
+    </message>
+    <message>
+        <source>row %1: conflicting values for mapped field %2</source>
+        <translation>ligne %1&#xa0;: valeurs contradictoires pour le champ mappé %2</translation>
+    </message>
+    <message>
+        <source>row %1: extra CSV values have no column header</source>
+        <translation>ligne %1&#xa0;: les valeurs CSV supplémentaires n&apos;ont pas d&apos;en-tête de colonne</translation>
+    </message>
+    <message>
+        <source>row %1: offset end time requires a separate date and explicit offset</source>
+        <translation>ligne %1&#xa0;: l&apos;heure de fin du décalage nécessite une date distincte et un décalage explicite</translation>
+    </message>
+    <message>
+        <source>row %1: invalid end timestamp or offset</source>
+        <translation>ligne %1&#xa0;: horodatage ou décalage de fin non valide</translation>
+    </message>
+    <message>
+        <source>row %1: combined start date conflicts with separate start date</source>
+        <translation>ligne %1&#xa0;: la date de début combinée est en conflit avec une date de début distincte</translation>
+    </message>
+    <message>
+        <source>row %1: unsupported or ambiguous separate timestamp and offset</source>
+        <translation>ligne %1&#xa0;: horodatage et décalage séparés non pris en charge ou ambigus</translation>
+    </message>
+    <message>
+        <source>row %1: separate offset time requires one valid date</source>
+        <translation>ligne %1&#xa0;: une heure de décalage distincte nécessite une date valide</translation>
+    </message>
+    <message>
+        <source>row %1: offset timestamp conflicts with separate date or time, or an end time requiring conversion</source>
+        <translation>ligne %1&#xa0;: l&apos;horodatage de décalage est en conflit avec une date ou une heure distincte, ou une heure de fin nécessitant une conversion</translation>
+    </message>
+    <message>
+        <source>row %1: invalid timestamp or UTC offset</source>
+        <translation>ligne %1&#xa0;: horodatage ou décalage UTC non valide</translation>
+    </message>
+    <message>
+        <source>row %1: offset end timestamp requires explicit offset on start</source>
+        <translation>ligne %1&#xa0;: l&apos;horodatage de fin du décalage nécessite un décalage explicite au début</translation>
+    </message>
+    <message>
+        <source>row %1: end timestamp precedes start</source>
+        <translation>ligne %1&#xa0;: l&apos;horodatage de fin précède le début</translation>
+    </message>
+    <message>
+        <source>row %1: invalid start time</source>
+        <translation>ligne %1&#xa0;: heure de début non valide</translation>
+    </message>
+    <message>
+        <source>row %1: invalid start date</source>
+        <translation>ligne %1&#xa0;: date de début non valide</translation>
+    </message>
+    <message>
+        <source>row %1: invalid end date</source>
+        <translation>ligne %1&#xa0;: date de fin non valide</translation>
+    </message>
+    <message>
+        <source>row %1: combined end date conflicts with separate end date</source>
+        <translation>ligne %1&#xa0;: la date de fin combinée est en conflit avec une date de fin distincte</translation>
+    </message>
+    <message>
+        <source>row %1: invalid end time</source>
+        <translation>ligne %1&#xa0;: heure de fin non valide</translation>
+    </message>
+    <message>
+        <source>row %1: invalid frequency</source>
+        <translation>ligne %1&#xa0;: fréquence non valide</translation>
+    </message>
+    <message>
+        <source>row %1: frequency does not match the stated band</source>
+        <translation>ligne %1&#xa0;: la fréquence ne correspond pas à la bande indiquée</translation>
+    </message>
+    <message>
+        <source>row %1: frequency unit is ambiguous; specify a matching band</source>
+        <translation>ligne %1&#xa0;: l&apos;unité de fréquence est ambiguë&#xa0;; spécifier une bande correspondante</translation>
+    </message>
+    <message>
+        <source>row %1: unmapped CSV data conflicts with a supplied preservation field</source>
+        <translation>ligne %1&#xa0;: les données CSV non mappées sont en conflit avec un champ de préservation fourni</translation>
+    </message>
+    <message>
+        <source>row %1: original timestamp field conflicts with CSV input</source>
+        <translation>ligne %1&#xa0;: le champ d&apos;horodatage d&apos;origine est en conflit avec l&apos;entrée CSV</translation>
+    </message>
+    <message>
+        <source>row %1: original end timestamp field conflicts with CSV input</source>
+        <translation>ligne %1&#xa0;: le champ d&apos;horodatage de fin d&apos;origine est en conflit avec l&apos;entrée CSV</translation>
+    </message>
+    <message>
+        <source>row %1: callsign is missing; review the source before importing</source>
+        <translation>ligne %1&#xa0;: l&apos;indicatif est manquant&#xa0;; vérifier la source avant d&apos;importer</translation>
+    </message>
+    <message>
+        <source>N1MM DXLOG is missing the TS timestamp column; review the source before importing</source>
+        <translation>N1MM DXLOG ne contient pas la colonne d&apos;horodatage TS&#xa0;; vérifier la source avant d&apos;importer</translation>
+    </message>
+    <message>
+        <source>N1MM record %1 has no callsign; review the source before importing</source>
+        <translation>L&apos;enregistrement N1MM %1 n&apos;a pas d&apos;indicatif&#xa0;; vérifier la source avant d&apos;importer</translation>
+    </message>
+    <message>
+        <source>N1MM record %1 has an invalid frequency</source>
+        <translation>L&apos;enregistrement N1MM %1 a une fréquence non valide</translation>
+    </message>
+</context>
+<context>
     <name>LogbookPanel</name>
     <message>
         <source>confirmed</source>
@@ -4016,6 +8183,10 @@ Dans Decodium : Settings → Reporting → UDP Server 127.0.0.1, port %1, et &qu
         <translation>non confirmé</translation>
     </message>
     <message>
+        <source>HRDLog upload pending</source>
+        <translation>Téléchargement du HRDLog en attente</translation>
+    </message>
+    <message>
         <source>Logbook</source>
         <translation>Journal</translation>
     </message>
@@ -4025,11 +8196,11 @@ Dans Decodium : Settings → Reporting → UDP Server 127.0.0.1, port %1, et &qu
     </message>
     <message>
         <source>Undoing import %1%</source>
-        <translation type="unfinished"></translation>
+        <translation>Annulation de l&apos;importation %1%</translation>
     </message>
     <message>
         <source>Checking import %1%</source>
-        <translation type="unfinished"></translation>
+        <translation>Vérification de l&apos;importation %1%</translation>
     </message>
     <message>
         <source>Importing %1%</source>
@@ -4212,6 +8383,10 @@ Ouvrez-le une fois dans DecoDXLog pour le mettre à jour.</translation>
     <message>
         <source>Counting the log…</source>
         <translation>Comptage du log…</translation>
+    </message>
+    <message>
+        <source>The log changed or values could not be loaded. Reopen this filter.</source>
+        <translation>Le journal a changé ou les valeurs n&apos;ont pas pu être chargées. Rouvrez ce filtre.</translation>
     </message>
     <message>
         <source>No QSO in the log has this field filled in.</source>
@@ -4547,6 +8722,10 @@ Ouvrez-le une fois dans DecoDXLog pour le mettre à jour.</translation>
         <translation>ouvert maintenant</translation>
     </message>
     <message>
+        <source>default</source>
+        <translation>par défaut</translation>
+    </message>
+    <message>
         <source>%1 — the file is not there any more</source>
         <translation>%1 — le fichier n&apos;est plus là</translation>
     </message>
@@ -4556,6 +8735,14 @@ Ouvrez-le une fois dans DecoDXLog pour le mettre à jour.</translation>
             <numerusform>%1 · %n QSO</numerusform>
             <numerusform>%1 · %n QSO</numerusform>
         </translation>
+    </message>
+    <message>
+        <source>Set as default</source>
+        <translation>Définir par défaut</translation>
+    </message>
+    <message>
+        <source>Default log saved. It will open at startup.</source>
+        <translation>Journal par défaut enregistré. Il s&apos;ouvrira au démarrage.</translation>
     </message>
     <message>
         <source>Open</source>
@@ -4603,7 +8790,7 @@ Ouvrez-le une fois dans DecoDXLog pour le mettre à jour.</translation>
     </message>
     <message>
         <source>Contest</source>
-        <translation type="unfinished">Contest</translation>
+        <translation>Contest</translation>
     </message>
     <message>
         <source>Award</source>
@@ -4631,11 +8818,11 @@ Ouvrez-le une fois dans DecoDXLog pour le mettre à jour.</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Annuler</translation>
+        <translation>Annuler</translation>
     </message>
     <message>
         <source>Delete</source>
-        <translation type="unfinished">Supprimer</translation>
+        <translation>Supprimer</translation>
     </message>
     <message>
         <source>Log deleted: it is in the Recycle Bin.</source>
@@ -4663,6 +8850,22 @@ Ouvrez-le une fois dans DecoDXLog pour le mettre à jour.</translation>
     <message>
         <source>LoTW: unexpected answer</source>
         <translation>LoTW : réponse inattendue</translation>
+    </message>
+    <message>
+        <source>LoTW: incomplete report (unterminated record or tag)</source>
+        <translation>LoTW&#xa0;: rapport incomplet (enregistrement ou balise non terminé)</translation>
+    </message>
+    <message>
+        <source>LoTW: invalid ADIF field length in report</source>
+        <translation>LoTW&#xa0;: longueur du champ ADIF non valide dans le rapport</translation>
+    </message>
+    <message>
+        <source>LoTW: conflicting repeated field %1 in record %2; review the report</source>
+        <translation>LoTW&#xa0;: champ répété en conflit %1 dans l&apos;enregistrement %2&#xa0;; examiner le rapport</translation>
+    </message>
+    <message>
+        <source>LoTW: incomplete report (expected %1 records, received %2)</source>
+        <translation>LoTW&#xa0;: rapport incomplet (enregistrements %1 attendus, %2 reçu)</translation>
     </message>
 </context>
 <context>
@@ -4787,8 +8990,56 @@ Ouvrez-le une fois dans DecoDXLog pour le mettre à jour.</translation>
         <translation>Portable</translation>
     </message>
     <message>
+        <source>Radio net reminders unavailable — open Net Manager</source>
+        <translation>Rappels Radio Net indisponibles - ouvrez Net Manager</translation>
+    </message>
+    <message>
+        <source>Radio net reminder due: %1 — open Net Manager</source>
+        <translation>Rappel radio net dû&#xa0;: %1 — ouvrez Net Manager</translation>
+    </message>
+    <message>
         <source>Import a log</source>
         <translation>Importer un log</translation>
+    </message>
+    <message>
+        <source>Choose the source, then review the file before importing</source>
+        <translation>Choisissez la source, puis examinez le fichier avant de l&apos;importer</translation>
+    </message>
+    <message>
+        <source>Other or generic</source>
+        <translation>Autre ou générique</translation>
+    </message>
+    <message>
+        <source>Choose an ADIF, CSV/TSV or supported N1MM database file.</source>
+        <translation>Choisissez un fichier de base de données ADIF, CSV/TSV ou N1MM pris en charge.</translation>
+    </message>
+    <message>
+        <source>In Log4OM 2, use File → Export ADIF and select the fields you want to keep.</source>
+        <translation>Dans Log4OM 2, utilisez Fichier → Exporter ADIF et sélectionnez les champs que vous souhaitez conserver.</translation>
+    </message>
+    <message>
+        <source>In DXKeeper, export the desired Log Page Display as ADIF; check its filters and selected records.</source>
+        <translation>Dans DXKeeper, exportez l&apos;affichage de la page de journal souhaité au format ADIF&#xa0;; vérifiez ses filtres et les enregistrements sélectionnés.</translation>
+    </message>
+    <message>
+        <source>Export the desired Logger32 log to ADIF and check the exported record range.</source>
+        <translation>Exportez le journal Logger32 souhaité vers ADIF et vérifiez la plage d&apos;enregistrements exportée.</translation>
+    </message>
+    <message>
+        <source>In Ham Radio Deluxe Logbook, use File → Export and select ADIF and the fields to include.</source>
+        <translation>Dans Ham Radio Deluxe Logbook, utilisez Fichier → Exporter et sélectionnez ADIF et les champs à inclure.</translation>
+    </message>
+    <message>
+        <source>In MacLoggerDX, use File → Export ADIF; a selection can limit the records exported.</source>
+        <translation>Dans MacLoggerDX, utilisez Fichier → Exporter ADIF&#xa0;; une sélection peut limiter les enregistrements exportés.</translation>
+    </message>
+    <message>
+        <source>Choose an N1MM Logger+ .s3db database or an ADIF export of the desired contest log.</source>
+        <translation>Choisissez une base de données N1MM Logger+ .s3db ou un export ADIF du log du concours souhaité.</translation>
+    </message>
+    <message>
+        <source>An ADIF export is not a complete backup. Keep the original log and review profiles, confirmations, attachments and extra fields.</source>
+        <translation>Une exportation ADIF n&apos;est pas une sauvegarde complète. Conservez le journal original et examinez les profils, les confirmations, les pièces jointes et les champs supplémentaires.</translation>
     </message>
     <message>
         <source>ADIF files (*.adi *.adif)</source>
@@ -4811,48 +9062,76 @@ Ouvrez-le une fois dans DecoDXLog pour le mettre à jour.</translation>
         <translation>Tous les fichiers (*)</translation>
     </message>
     <message>
+        <source>Source program</source>
+        <translation>Programme source</translation>
+    </message>
+    <message>
+        <source>The source choice suggests file types; it does not verify the exporter or change the import parser.</source>
+        <translation>Le choix de la source suggère des types de fichiers&#xa0;; il ne vérifie pas l&apos;exportateur et ne modifie pas l&apos;analyseur d&apos;importation.</translation>
+    </message>
+    <message>
+        <source>Choose file…</source>
+        <translation>Choisissez un fichier…</translation>
+    </message>
+    <message>
+        <source>Preparing import preview</source>
+        <translation>Préparation de l&apos;aperçu d&apos;importation</translation>
+    </message>
+    <message>
+        <source>Checking the log and source file. Cancelling may wait for the current file or database operation to finish.</source>
+        <translation>Vérification du journal et du fichier source. L&apos;annulation peut attendre la fin de l&apos;opération en cours sur le fichier ou la base de données.</translation>
+    </message>
+    <message>
+        <source>Cancel preview</source>
+        <translation>Annuler l&apos;aperçu</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Fermer</translation>
+    </message>
+    <message>
         <source>Undo last import</source>
-        <translation type="unfinished"></translation>
+        <translation>Annuler la dernière importation</translation>
     </message>
     <message>
         <source>Move unchanged QSO from the latest recorded import to the recycle history? Changed, unavailable and older unverified entries remain in the log for review.</source>
-        <translation type="unfinished"></translation>
+        <translation>Déplacer le QSO inchangé de la dernière importation enregistrée vers l&apos;historique de recyclage&#xa0;? Les entrées modifiées, indisponibles et plus anciennes non vérifiées restent dans le journal pour examen.</translation>
     </message>
     <message>
         <source>Import undo result</source>
-        <translation type="unfinished"></translation>
+        <translation>Résultat d&apos;annulation de l&apos;importation</translation>
     </message>
     <message>
         <source>Moved to recycle: %1 · already there: %2 · changed: %3 · unavailable: %4 · failed: %5</source>
-        <translation type="unfinished"></translation>
+        <translation>Déplacé pour recycler&#xa0;: %1 · déjà présent&#xa0;: %2 · modifié&#xa0;: %3 · indisponible&#xa0;: %4 · échoué&#xa0;: %5</translation>
     </message>
     <message>
         <source>Stopped before all QSO were processed. You can retry.</source>
-        <translation type="unfinished"></translation>
+        <translation>Arrêté avant que tous les QSO soient traités. Vous pouvez réessayer.</translation>
     </message>
     <message>
         <source>Showing the first 200 issues; %1 more are not shown.</source>
-        <translation type="unfinished"></translation>
+        <translation>Afficher les 200 premiers numéros&#xa0;; Les autres %1 ne sont pas affichés.</translation>
     </message>
     <message>
         <source>QSO %1 · %2 · %3</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO %1 · %2 · %3</translation>
     </message>
     <message>
         <source>Candidates: %1 · already in recycle: %2 · changed: %3 · unavailable: %4 · failed: %5</source>
-        <translation type="unfinished"></translation>
+        <translation>Candidats&#xa0;: %1 · déjà en cours de recyclage&#xa0;: %2 · modifié&#xa0;: %3 · indisponible&#xa0;: %4 · échoué&#xa0;: %5</translation>
     </message>
     <message>
         <source>Preview stopped; run it again before undoing.</source>
-        <translation type="unfinished"></translation>
+        <translation>L&apos;aperçu s&apos;est arrêté&#xa0;; réexécutez-le avant de l&apos;annuler.</translation>
     </message>
     <message>
         <source>No recorded import is available to undo.</source>
-        <translation type="unfinished"></translation>
+        <translation>Aucune importation enregistrée ne peut être annulée.</translation>
     </message>
     <message>
         <source>The preview can change while the log is active; each QSO is checked again before it is moved.</source>
-        <translation type="unfinished"></translation>
+        <translation>L&apos;aperçu peut changer pendant que le journal est actif&#xa0;; chaque QSO est vérifié à nouveau avant d&apos;être déplacé.</translation>
     </message>
     <message>
         <source>Import preview</source>
@@ -4887,6 +9166,54 @@ Champs supplémentaires conservés : %8</translation>
     <message>
         <source>Cancel</source>
         <translation>Annuler</translation>
+    </message>
+    <message>
+        <source>Default log unavailable</source>
+        <translation>Journal par défaut indisponible</translation>
+    </message>
+    <message>
+        <source>The default log could not be found: %1. A log at the original location was opened instead. Reconnect the drive or choose a log in the Log window.</source>
+        <translation>Le journal par défaut est introuvable&#xa0;: %1. Un journal à l&apos;emplacement d&apos;origine a été ouvert à la place. Reconnectez le lecteur ou choisissez un journal dans la fenêtre Journal.</translation>
+    </message>
+    <message>
+        <source>%1 records read from %2. The reviewed snapshot will be imported.
+Estimated result: %3 new · %4 duplicates · %5 rejected.
+QSL status: %6 · incomplete UTC: %7.
+Additional fields found (review mapping after import): %8</source>
+        <translation>Enregistrements %1 lus à partir de %2. L&apos;instantané révisé sera importé.
+Résultat estimé&#xa0;: %3 nouveau · %4 doublons · %5 rejeté.
+QSL statut&#xa0;: %6 · UTC incomplet&#xa0;: %7.
+Champs supplémentaires trouvés (vérifier le mappage après l&apos;importation) : %8</translation>
+    </message>
+    <message>
+        <source>The last ADIF record has no end marker. Check the source file for truncation before importing.</source>
+        <translation>Le dernier enregistrement ADIF n&apos;a pas de marqueur de fin. Vérifiez le fichier source pour la troncature avant de l&apos;importer.</translation>
+    </message>
+    <message>
+        <source>Unrecognized CSV columns in %1 record(s) are preserved as additional data and are not mapped to log fields. Column numbers and headings (up to 100): %2</source>
+        <translation>Les colonnes CSV non reconnues dans les enregistrements %1 sont conservées en tant que données supplémentaires et ne sont pas mappées aux champs de journal. Numéros de colonnes et titres (jusqu&apos;à 100)&#xa0;: %2</translation>
+    </message>
+    <message>
+        <source>Unrecognized N1MM columns in %1 record(s) are preserved as additional data and are not mapped to log fields. Column numbers and names (up to 100): %2</source>
+        <translation>Les colonnes N1MM non reconnues dans les enregistrements %1 sont conservées en tant que données supplémentaires et ne sont pas mappées aux champs de journal. Numéros et noms de colonnes (jusqu&apos;à 100)&#xa0;: %2</translation>
+    </message>
+    <message>
+        <source>Program-field mappings detected in the source (including records that may be rejected or duplicates):
+%1</source>
+        <translation>Mappages de champs de programme détectés dans la source (y compris les enregistrements susceptibles d&apos;être rejetés ou en double)&#xa0;:
+%1</translation>
+    </message>
+    <message>
+        <source>Keep all possible duplicates</source>
+        <translation>Conservez tous les doublons possibles</translation>
+    </message>
+    <message>
+        <source>This imports all valid records, including possible duplicates. Estimated: %1 new · %2 rejected. Review duplicates afterward.</source>
+        <translation>Cela importe tous les enregistrements valides, y compris les doublons possibles. Estimation : %1 nouveau · %2 rejeté. Examinez ensuite les doublons.</translation>
+    </message>
+    <message>
+        <source>Possible duplicates are skipped and may contain different information. Select the option above to keep all valid records for review.</source>
+        <translation>Les doublons possibles sont ignorés et peuvent contenir des informations différentes. Sélectionnez l&apos;option ci-dessus pour conserver tous les enregistrements valides pour examen.</translation>
     </message>
     <message>
         <source>Import</source>
@@ -5031,6 +9358,54 @@ Champs supplémentaires conservés : %8</translation>
         <translation>Aucun profil de station</translation>
     </message>
     <message>
+        <source>Cannot refresh while %1 contains a value and is removed or calculated. Copy or clear that value first.</source>
+        <translation>Impossible d&apos;actualiser alors que %1 contient une valeur et est supprimé ou calculé. Copiez ou effacez d&apos;abord cette valeur.</translation>
+    </message>
+    <message>
+        <source>Tracker frequencies are a fixed snapshot; review them before saving. The band follows TX frequency; changing mode or band does not tune the radio or replace the frequencies.</source>
+        <translation>Les fréquences des trackers sont un instantané fixe&#xa0;; examinez-les avant de les enregistrer. La bande suit la fréquence TX&#xa0;; le changement de mode ou de bande ne règle pas la radio et ne remplace pas les fréquences.</translation>
+    </message>
+    <message>
+        <source>At the tracker snapshot, %1 was below the tracker station&apos;s horizon (%2°). Verify the pass and station location before operating.</source>
+        <translation>Lors de l&apos;instantané du tracker, %1 se trouvait sous l&apos;horizon de la station de suivi (%2°). Vérifiez le pass et l’emplacement de la station avant d’opérer.</translation>
+    </message>
+    <message>
+        <source>The satellite, propagation mode or frequencies differ from the tracker snapshot; its timestamp will not be saved with this QSO.</source>
+        <translation>Le satellite, le mode de propagation ou les fréquences diffèrent de l&apos;instantané du tracker&#xa0;; son horodatage ne sera pas enregistré avec ce QSO.</translation>
+    </message>
+    <message>
+        <source>Tracker snapshot received at %1. This is not confirmation of the radio frequency.</source>
+        <translation>Instantané du tracker reçu à %1. Ceci ne constitue pas une confirmation de la fréquence radio.</translation>
+    </message>
+    <message>
+        <source>The tracker snapshot has expired. Frequencies in this draft do not update automatically; verify them before saving.</source>
+        <translation>L&apos;instantané du tracker a expiré. Les fréquences de cette version préliminaire ne sont pas mises à jour automatiquement&#xa0;; vérifiez-les avant de sauvegarder.</translation>
+    </message>
+    <message>
+        <source>Custom field settings changed. Refresh the fields and review their values before saving.</source>
+        <translation>Les paramètres des champs personnalisés ont été modifiés. Actualisez les champs et vérifiez leurs valeurs avant de les enregistrer.</translation>
+    </message>
+    <message>
+        <source>Refresh fields</source>
+        <translation>Actualiser les champs</translation>
+    </message>
+    <message>
+        <source>Received zone and location</source>
+        <translation>Zone et emplacement de réception</translation>
+    </message>
+    <message>
+        <source>Received serial</source>
+        <translation>Numéro de série reçu</translation>
+    </message>
+    <message>
+        <source>Contest transmitter</source>
+        <translation>Émetteur de concours</translation>
+    </message>
+    <message>
+        <source>Not assigned</source>
+        <translation>Non attribué</translation>
+    </message>
+    <message>
         <source>Callsign</source>
         <translation>Indicatif</translation>
     </message>
@@ -5079,16 +9454,20 @@ Champs supplémentaires conservés : %8</translation>
         <translation>nouvelle station</translation>
     </message>
     <message>
+        <source>Force DXCC…</source>
+        <translation>Forcer DXCC…</translation>
+    </message>
+    <message>
         <source>Band</source>
         <translation>Bande</translation>
     </message>
     <message>
         <source>Freq / TX MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>Fréquence/TX MHz</translation>
     </message>
     <message>
         <source>RX frequency MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>Fréquence de réception MHz</translation>
     </message>
     <message>
         <source>Freq MHz</source>
@@ -5187,6 +9566,30 @@ Champs supplémentaires conservés : %8</translation>
         <translation>pota, portable</translation>
     </message>
     <message>
+        <source>required if %1 = %2</source>
+        <translation>requis si %1 = %2</translation>
+    </message>
+    <message>
+        <source>calculated: %1</source>
+        <translation>calculé&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>Calculated when logging</source>
+        <translation>Calculé lors de la journalisation</translation>
+    </message>
+    <message>
+        <source>YYYY-MM-DD</source>
+        <translation>YYYY-MM-DD</translation>
+    </message>
+    <message>
+        <source>Y or N</source>
+        <translation>O ou N</translation>
+    </message>
+    <message>
+        <source>%1 (%2) value</source>
+        <translation>Valeur %1 (%2)</translation>
+    </message>
+    <message>
         <source>CLEAR</source>
         <translation>EFFACER</translation>
     </message>
@@ -5199,56 +9602,56 @@ Champs supplémentaires conservés : %8</translation>
         <translation>ENREGISTRER</translation>
     </message>
     <message>
-        <source>Tracker frequencies are a fixed snapshot; review them before saving.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>My grid (optional)</source>
-        <translation type="unfinished"></translation>
+        <translation>Ma grille (facultatif)</translation>
     </message>
     <message>
         <source>Historical QSO entry</source>
-        <translation type="unfinished"></translation>
+        <translation>Entrée QSO historique</translation>
     </message>
     <message>
         <source>Enter a valid UTC date first.</source>
-        <translation type="unfinished"></translation>
+        <translation>Entrez d&apos;abord une date UTC valide.</translation>
     </message>
     <message>
         <source>Cannot advance this UTC date.</source>
-        <translation type="unfinished"></translation>
+        <translation>Impossible d&apos;avancer cette date UTC.</translation>
     </message>
     <message>
         <source>Enter an explicit valid UTC date and time.</source>
-        <translation type="unfinished"></translation>
+        <translation>Entrez une date et une heure UTC valides et explicites.</translation>
     </message>
     <message>
         <source>The time is earlier on the same date. Confirm it or advance the UTC date.</source>
-        <translation type="unfinished"></translation>
+        <translation>L&apos;heure est plus tôt à la même date. Confirmez-le ou avancez la date UTC.</translation>
     </message>
     <message>
         <source>Use the selected station profile for historical QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>Utiliser le profil de station sélectionné pour le QSO historique</translation>
     </message>
     <message>
         <source>Use selected station profile details</source>
-        <translation type="unfinished"></translation>
+        <translation>Utiliser les détails du profil de la station sélectionnée</translation>
     </message>
     <message>
         <source>Next UTC day</source>
-        <translation type="unfinished"></translation>
+        <translation>Jour UTC suivant</translation>
     </message>
     <message>
         <source>Confirm earlier time on the same UTC date</source>
-        <translation type="unfinished"></translation>
+        <translation>Confirmer l&apos;heure antérieure à la même date UTC</translation>
     </message>
     <message>
         <source>Confirm the earlier time on this same UTC date, or use Next UTC day.</source>
-        <translation type="unfinished"></translation>
+        <translation>Confirmez l&apos;heure antérieure à cette même date UTC ou utilisez le jour UTC suivant.</translation>
     </message>
     <message>
         <source>Historical data: review before saving</source>
-        <translation type="unfinished"></translation>
+        <translation>Données historiques&#xa0;: examiner avant de sauvegarder</translation>
+    </message>
+    <message>
+        <source>Tracker frequencies are a fixed snapshot; review them before saving.</source>
+        <translation>Les fréquences des trackers sont un instantané fixe; examinez-les avant d&apos;enregistrer.</translation>
     </message>
 </context>
 <context>
@@ -5262,8 +9665,60 @@ Champs supplémentaires conservés : %8</translation>
         <translation>Champs du Nouveau QSO</translation>
     </message>
     <message>
+        <source>Custom field recovery archive</source>
+        <translation>Archive de récupération de champ personnalisé</translation>
+    </message>
+    <message>
+        <source>Read-only originals saved during repair. Showing %1 of %2, starting at %3.</source>
+        <translation>Originaux en lecture seule enregistrés lors de la réparation. Affichage de %1 sur %2, à partir de %3.</translation>
+    </message>
+    <message>
+        <source>This entry is truncated in the viewer.</source>
+        <translation>Cette entrée est tronquée dans le visualiseur.</translation>
+    </message>
+    <message>
+        <source>Previous part</source>
+        <translation>Partie précédente</translation>
+    </message>
+    <message>
+        <source>Next part</source>
+        <translation>Partie suivante</translation>
+    </message>
+    <message>
+        <source>Characters %1–%2 of %3</source>
+        <translation>Caractères %1–%2 ou %3</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>Précédent</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>Suivant</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Fermer</translation>
+    </message>
+    <message>
+        <source>Repair custom fields</source>
+        <translation>Réparer les champs personnalisés</translation>
+    </message>
+    <message>
+        <source>Correct the JSON array below. The original invalid text will be kept in the settings recovery archive.</source>
+        <translation>Corrigez le tableau JSON ci-dessous. Le texte original invalide sera conservé dans l&apos;archive de récupération des paramètres.</translation>
+    </message>
+    <message>
+        <source>Save correction</source>
+        <translation>Enregistrer la correction</translation>
+    </message>
+    <message>
         <source>Choose the optional fields shown in the compact New QSO panel. Callsign, UTC, band, frequency, mode and reports always remain available.</source>
         <translation>Choisissez les champs facultatifs affichés dans le panneau compact Nouveau QSO. Indicatif, UTC, bande, fréquence, mode et rapports restent toujours disponibles.</translation>
+    </message>
+    <message>
+        <source>Show local callsign queue</source>
+        <translation>Afficher la file d&apos;attente des indicatifs locaux</translation>
     </message>
     <message>
         <source>STANDARD FIELDS</source>
@@ -5272,6 +9727,10 @@ Champs supplémentaires conservés : %8</translation>
     <message>
         <source>Show %1 in New QSO</source>
         <translation>Afficher %1 dans Nouveau QSO</translation>
+    </message>
+    <message>
+        <source>Recovery archive…</source>
+        <translation>Archives de récupération…</translation>
     </message>
     <message>
         <source>CUSTOM ADIF FIELDS</source>
@@ -5284,6 +9743,10 @@ Champs supplémentaires conservés : %8</translation>
     <message>
         <source>Add fields such as RDA or an APP_ field. Use the exact ADIF name; the optional label is what appears in the panel. STATE and TX_PWR are already available above.</source>
         <translation>Ajoutez des champs comme RDA ou un champ APP_. Utilisez le nom ADIF exact ; l&apos;étiquette facultative est ce qui apparaît dans le panneau. STATE et TX_PWR sont déjà disponibles ci-dessus.</translation>
+    </message>
+    <message>
+        <source>Numeric formulas use {FIELD}, decimal constants with a dot, +, -, *, / and parentheses. Refer only to configured numeric custom fields. Missing inputs leave the result empty; the formula and input locale are recorded with the QSO.</source>
+        <translation>Les formules numériques utilisent {FIELD}, des constantes décimales avec un point, +, -, * et / et des parenthèses. Reportez-vous uniquement aux champs personnalisés numériques configurés. Les entrées manquantes laissent le résultat vide&#xa0;; la formule et les paramètres régionaux d&apos;entrée sont enregistrés avec le QSO.</translation>
     </message>
     <message>
         <source>No custom fields configured.</source>
@@ -5318,16 +9781,84 @@ Champs supplémentaires conservés : %8</translation>
         <translation>Retirer le champ personnalisé %1</translation>
     </message>
     <message>
+        <source>Text</source>
+        <translation>Texte</translation>
+    </message>
+    <message>
+        <source>Number</source>
+        <translation>Numéro</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Date</translation>
+    </message>
+    <message>
+        <source>Boolean</source>
+        <translation>Booléen</translation>
+    </message>
+    <message>
+        <source>List</source>
+        <translation>Liste</translation>
+    </message>
+    <message>
+        <source>Custom field type</source>
+        <translation>Type de champ personnalisé</translation>
+    </message>
+    <message>
+        <source>Unit</source>
+        <translation>Unité</translation>
+    </message>
+    <message>
+        <source>Custom field unit</source>
+        <translation>Unité de terrain personnalisée</translation>
+    </message>
+    <message>
+        <source>Allowed values, comma separated</source>
+        <translation>Valeurs autorisées, séparées par des virgules</translation>
+    </message>
+    <message>
+        <source>Custom field allowed values</source>
+        <translation>Valeurs autorisées des champs personnalisés</translation>
+    </message>
+    <message>
+        <source>Required if custom field…</source>
+        <translation>Obligatoire si champ personnalisé…</translation>
+    </message>
+    <message>
+        <source>Required if custom field</source>
+        <translation>Obligatoire si champ personnalisé</translation>
+    </message>
+    <message>
+        <source>…equals this value</source>
+        <translation>…est égal à cette valeur</translation>
+    </message>
+    <message>
+        <source>Required if field equals</source>
+        <translation>Obligatoire si le champ est égal à</translation>
+    </message>
+    <message>
+        <source>Optional formula, e.g. {APP_POWER} * 2</source>
+        <translation>Formule facultative, par ex. {APP_POWER} * 2</translation>
+    </message>
+    <message>
+        <source>Numeric derived field formula</source>
+        <translation>Formule de champ dérivée numérique</translation>
+    </message>
+    <message>
+        <source>Repair invalid definitions…</source>
+        <translation>Réparer les définitions invalides…</translation>
+    </message>
+    <message>
         <source>Restore defaults</source>
         <translation>Rétablir les valeurs par défaut</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Annuler</translation>
+        <translation>Annuler</translation>
     </message>
     <message>
         <source>Save</source>
-        <translation type="unfinished">Enregistrer</translation>
+        <translation>Enregistrer</translation>
     </message>
 </context>
 <context>
@@ -5347,6 +9878,14 @@ Champs supplémentaires conservés : %8</translation>
     <message>
         <source>Choose fields</source>
         <translation>Choisir les champs</translation>
+    </message>
+    <message>
+        <source>Cannot refresh while %1 contains a value and is removed or calculated. Copy or clear that value first.</source>
+        <translation>Impossible d&apos;actualiser alors que %1 contient une valeur et est supprimé ou calculé. Copiez ou effacez d&apos;abord cette valeur.</translation>
+    </message>
+    <message>
+        <source>Clear the current callsign before loading the queue.</source>
+        <translation>Effacez l’indicatif actuel avant de charger la file d’attente.</translation>
     </message>
     <message>
         <source>Full form (Ctrl+N)</source>
@@ -5371,6 +9910,46 @@ Champs supplémentaires conservés : %8</translation>
     <message>
         <source>Callsign</source>
         <translation>Indicatif</translation>
+    </message>
+    <message>
+        <source>Force DXCC…</source>
+        <translation>Forcer DXCC…</translation>
+    </message>
+    <message>
+        <source>Selected: %1 (%2)</source>
+        <translation>Sélectionné&#xa0;: %1 (%2)</translation>
+    </message>
+    <message>
+        <source>CQ zone (verify)</source>
+        <translation>Zone CQ (vérifier)</translation>
+    </message>
+    <message>
+        <source>ITU zone (verify)</source>
+        <translation>Zone ITU (vérifier)</translation>
+    </message>
+    <message>
+        <source>Call for local queue (not saved)</source>
+        <translation>Appel pour la file d&apos;attente locale (non enregistré)</translation>
+    </message>
+    <message>
+        <source>Queue</source>
+        <translation>File d&apos;attente</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Supprimer</translation>
+    </message>
+    <message>
+        <source>Move queued call up</source>
+        <translation>Déplacer l&apos;appel en file d&apos;attente</translation>
+    </message>
+    <message>
+        <source>Move queued call down</source>
+        <translation>Déplacer l&apos;appel en file d&apos;attente vers le bas</translation>
+    </message>
+    <message>
+        <source>Load next</source>
+        <translation>Charger ensuite</translation>
     </message>
     <message>
         <source>Date UTC</source>
@@ -5418,11 +9997,11 @@ Champs supplémentaires conservés : %8</translation>
     </message>
     <message>
         <source>State</source>
-        <translation type="unfinished">État</translation>
+        <translation>État</translation>
     </message>
     <message>
         <source>TX pwr W</source>
-        <translation type="unfinished">Puissance TX W</translation>
+        <translation>Puissance TX W</translation>
     </message>
     <message>
         <source>Prop</source>
@@ -5437,6 +10016,26 @@ Champs supplémentaires conservés : %8</translation>
         <translation>Mode sat</translation>
     </message>
     <message>
+        <source>Shared serial is assigned on save. Without a received grant, a local number may be used and may duplicate another station&apos;s number. Check the saved QSO before transmitting.</source>
+        <translation>Le numéro de série partagé est attribué lors de l&apos;enregistrement. Sans subvention reçue, un numéro local peut être utilisé et peut faire double emploi avec le numéro d&apos;une autre station. Vérifiez le QSO enregistré avant de le transmettre.</translation>
+    </message>
+    <message>
+        <source>Use experimental serial %1 · band %2 · event %3 · authority %4</source>
+        <translation>Utiliser la série expérimentale %1 · bande %2 · événement %3 · autorité %4</translation>
+    </message>
+    <message>
+        <source>Use experimental serial %1 (scope %2, authority %3) for this QSO</source>
+        <translation>Utilisez la série expérimentale %1 (portée %2, autorité %3) pour ce QSO</translation>
+    </message>
+    <message>
+        <source>Use experimental serial: no grant available</source>
+        <translation>Utiliser une série expérimentale&#xa0;: aucune subvention disponible</translation>
+    </message>
+    <message>
+        <source>UDP IDs are unauthenticated; multiple authorities can issue the same number. Verify before transmitting.</source>
+        <translation>Les identifiants UDP ne sont pas authentifiés&#xa0;; plusieurs autorités peuvent délivrer le même numéro. Vérifiez avant de transmettre.</translation>
+    </message>
+    <message>
         <source>Nr rcvd</source>
         <translation>N° reçu</translation>
     </message>
@@ -5445,12 +10044,60 @@ Champs supplémentaires conservés : %8</translation>
         <translation>N° envoyé</translation>
     </message>
     <message>
+        <source>Unavailable</source>
+        <translation>Indisponible</translation>
+    </message>
+    <message>
+        <source>On save</source>
+        <translation>Lors de la sauvegarde</translation>
+    </message>
+    <message>
         <source>Comment</source>
         <translation>Commentaire</translation>
     </message>
     <message>
+        <source>Received zone and location</source>
+        <translation>Zone et emplacement de réception</translation>
+    </message>
+    <message>
+        <source>Contest transmitter</source>
+        <translation>Émetteur de concours</translation>
+    </message>
+    <message>
+        <source>Not assigned</source>
+        <translation>Non attribué</translation>
+    </message>
+    <message>
+        <source>required if %1 = %2</source>
+        <translation>requis si %1 = %2</translation>
+    </message>
+    <message>
+        <source>calculated: %1</source>
+        <translation>calculé&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>Calculated when logging</source>
+        <translation>Calculé lors de la journalisation</translation>
+    </message>
+    <message>
+        <source>YYYY-MM-DD</source>
+        <translation>YYYY-MM-DD</translation>
+    </message>
+    <message>
+        <source>Y or N</source>
+        <translation>O ou N</translation>
+    </message>
+    <message>
         <source>%1 (%2) value</source>
         <translation>Valeur %1 (%2)</translation>
+    </message>
+    <message>
+        <source>Custom field settings changed. Refresh the fields and review their values before saving.</source>
+        <translation>Les paramètres des champs personnalisés ont été modifiés. Actualisez les champs et vérifiez leurs valeurs avant de les enregistrer.</translation>
+    </message>
+    <message>
+        <source>Refresh fields</source>
+        <translation>Actualiser les champs</translation>
     </message>
     <message>
         <source>LOG QSO</source>
@@ -5634,6 +10281,520 @@ Champs supplémentaires conservés : %8</translation>
     </message>
 </context>
 <context>
+    <name>PotaCatalogue</name>
+    <message>
+        <source>Cannot commit the catalogue file.</source>
+        <translation>Impossible de valider le fichier catalogue.</translation>
+    </message>
+    <message>
+        <source>Cannot commit the catalogue.</source>
+        <translation>Impossible de valider le catalogue.</translation>
+    </message>
+    <message>
+        <source>Cannot copy the CSV snapshot.</source>
+        <translation>Impossible de copier l&apos;instantané CSV.</translation>
+    </message>
+    <message>
+        <source>Cannot create a CSV snapshot.</source>
+        <translation>Impossible de créer un instantané CSV.</translation>
+    </message>
+    <message>
+        <source>Cannot create a temporary catalogue.</source>
+        <translation>Impossible de créer un catalogue temporaire.</translation>
+    </message>
+    <message>
+        <source>Cannot create the catalogue directory.</source>
+        <translation>Impossible de créer le répertoire du catalogue.</translation>
+    </message>
+    <message>
+        <source>Cannot create the temporary catalogue.</source>
+        <translation>Impossible de créer le catalogue temporaire.</translation>
+    </message>
+    <message>
+        <source>Cannot initialise the catalogue.</source>
+        <translation>Impossible d&apos;initialiser le catalogue.</translation>
+    </message>
+    <message>
+        <source>Cannot save the catalogue.</source>
+        <translation>Impossible de sauvegarder le catalogue.</translation>
+    </message>
+    <message>
+        <source>Cannot store catalogue metadata.</source>
+        <translation>Impossible de stocker les métadonnées du catalogue.</translation>
+    </message>
+    <message>
+        <source>Catalogue import cancelled or cannot read the CSV.</source>
+        <translation>L&apos;importation du catalogue a été annulée ou impossible de lire le CSV.</translation>
+    </message>
+    <message>
+        <source>Catalogue import cancelled or cannot read the catalogue.</source>
+        <translation>Importation du catalogue annulée ou impossible de lire le catalogue.</translation>
+    </message>
+    <message>
+        <source>Catalogue import cancelled.</source>
+        <translation>Importation du catalogue annulée.</translation>
+    </message>
+    <message>
+        <source>Invalid POTA CSV header.</source>
+        <translation>En-tête CSV POTA non valide.</translation>
+    </message>
+    <message>
+        <source>The CSV contains a malformed record.</source>
+        <translation>Le CSV contient un enregistrement mal formé.</translation>
+    </message>
+    <message>
+        <source>The CSV contains an invalid reference or status.</source>
+        <translation>Le CSV contient une référence ou un statut non valide.</translation>
+    </message>
+    <message>
+        <source>The CSV contains duplicate references or cannot be stored.</source>
+        <translation>Le CSV contient des références en double ou ne peut pas être stocké.</translation>
+    </message>
+    <message>
+        <source>The CSV is empty or cannot be read.</source>
+        <translation>Le CSV est vide ou ne peut pas être lu.</translation>
+    </message>
+    <message>
+        <source>The CSV is unavailable or exceeds the size limit.</source>
+        <translation>Le CSV n&apos;est pas disponible ou dépasse la taille limite.</translation>
+    </message>
+    <message>
+        <source>The POTA CSV is missing required columns.</source>
+        <translation>Le CSV POTA ne contient pas de colonnes obligatoires.</translation>
+    </message>
+    <message>
+        <source>The destination changed and is not a POTA catalogue.</source>
+        <translation>La destination a changé et n&apos;est pas un catalogue POTA.</translation>
+    </message>
+    <message>
+        <source>The destination exists and is not a POTA catalogue.</source>
+        <translation>La destination existe et n&apos;est pas un catalogue POTA.</translation>
+    </message>
+</context>
+<context>
+    <name>PredictDialog</name>
+    <message>
+        <source>PREDICT satellite tracker</source>
+        <translation>Traqueur satellite PREDICT</translation>
+    </message>
+    <message>
+        <source>PREDICT UDP server</source>
+        <translation>Serveur UDP PREDICT</translation>
+    </message>
+    <message>
+        <source>IP address</source>
+        <translation>Adresse IP</translation>
+    </message>
+    <message>
+        <source>Tracker IP address</source>
+        <translation>Adresse IP du traqueur</translation>
+    </message>
+    <message>
+        <source>Tracker port</source>
+        <translation>Port de suivi</translation>
+    </message>
+    <message>
+        <source>Exact satellite name</source>
+        <translation>Nom exact du satellite</translation>
+    </message>
+    <message>
+        <source>Read snapshot</source>
+        <translation>Lire l&apos;instantané</translation>
+    </message>
+    <message>
+        <source>Snapshot received</source>
+        <translation>Instantané reçu</translation>
+    </message>
+    <message>
+        <source>Tracker error: %1</source>
+        <translation>Erreur de suivi&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>Enter a numeric IP, port and satellite name (up to 25 characters).</source>
+        <translation>Entrez une adresse IP numérique, un nom de port et un nom de satellite (jusqu&apos;à 25 caractères).</translation>
+    </message>
+    <message>
+        <source>Tracker is read-only. Rotor 1 moves only when you request or enable pointing.</source>
+        <translation>Le tracker est en lecture seule. Le rotor 1 se déplace uniquement lorsque vous demandez ou activez le pointage.</translation>
+    </message>
+    <message>
+        <source>Enter a valid UTC start in YYYY-MM-DDTHH:MM:SSZ format, or leave it empty for now.</source>
+        <translation>Entrez un début UTC valide au format AAAA-MM-JJTHH:MM:SSZ, ou laissez-le vide pour l&apos;instant.</translation>
+    </message>
+    <message>
+        <source>Read the selected satellite before pointing the rotor.</source>
+        <translation>Lisez le satellite sélectionné avant de pointer le rotor.</translation>
+    </message>
+    <message>
+        <source>Rotor 1 must be connected and support azimuth and elevation.</source>
+        <translation>Le rotor 1 doit être connecté et prendre en charge l&apos;azimut et l&apos;élévation.</translation>
+    </message>
+    <message>
+        <source>Turn off Follow DX on rotor 1 before satellite pointing.</source>
+        <translation>Désactivez Follow DX sur le rotor 1 avant le pointage du satellite.</translation>
+    </message>
+    <message>
+        <source>Rotor 1 is no longer ready for satellite pointing.</source>
+        <translation>Le rotor 1 n&apos;est plus prêt pour le pointage satellite.</translation>
+    </message>
+    <message>
+        <source>Pointing requested for rotor 1; verify the rotor position.</source>
+        <translation>Pointage demandé pour le rotor 1&#xa0;; vérifier la position du rotor.</translation>
+    </message>
+    <message>
+        <source>Stop requested. Verify that rotor 1 has stopped.</source>
+        <translation>Arrêt demandé. Vérifiez que le rotor 1 est arrêté.</translation>
+    </message>
+    <message>
+        <source>No stop command was sent. Rotor 1 may still be moving.</source>
+        <translation>Aucune commande d&apos;arrêt n&apos;a été envoyée. Le rotor 1 est peut-être encore en mouvement.</translation>
+    </message>
+    <message>
+        <source>Automatic rotor tracking stopped: the rotor reported an error.</source>
+        <translation>Le suivi automatique du rotor s&apos;est arrêté&#xa0;: le rotor a signalé une erreur.</translation>
+    </message>
+    <message>
+        <source>Automatic rotor tracking stopped: rotor unavailable or Follow DX enabled.</source>
+        <translation>Suivi automatique du rotor arrêté&#xa0;: rotor indisponible ou Follow DX activé.</translation>
+    </message>
+    <message>
+        <source>Automatic rotor tracking stopped for another rotor command.</source>
+        <translation>Le suivi automatique du rotor s&apos;est arrêté pour une autre commande du rotor.</translation>
+    </message>
+    <message>
+        <source>Automatic rotor tracking stopped because rotor limits are changing.</source>
+        <translation>Le suivi automatique du rotor s&apos;est arrêté car les limites du rotor changent.</translation>
+    </message>
+    <message>
+        <source>Select a transponder model.</source>
+        <translation>Sélectionnez un modèle de transpondeur.</translation>
+    </message>
+    <message>
+        <source>Pass selected for review; no radio command sent.</source>
+        <translation>Pass sélectionné pour examen&#xa0;; aucune commande radio envoyée.</translation>
+    </message>
+    <message>
+        <source>Reading…</source>
+        <translation>Lecture…</translation>
+    </message>
+    <message>
+        <source>Passes received; orbital data changed, so the previous tracker reading was cleared.</source>
+        <translation>Laissez-passer reçus&#xa0;; les données orbitales ont changé, donc la lecture précédente du tracker a été effacée.</translation>
+    </message>
+    <message>
+        <source>Requested passes received</source>
+        <translation>Pass demandés reçus</translation>
+    </message>
+    <message>
+        <source>Incomplete schedule: %1</source>
+        <translation>Calendrier incomplet&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>Pass received; orbital data changed, so the previous tracker reading was cleared.</source>
+        <translation>Pass reçu&#xa0;; les données orbitales ont changé, donc la lecture précédente du tracker a été effacée.</translation>
+    </message>
+    <message>
+        <source>Pass received; orbital data changed, so the previous schedule was cleared.</source>
+        <translation>Pass reçu&#xa0;; les données orbitales ont changé, le calendrier précédent a donc été effacé.</translation>
+    </message>
+    <message>
+        <source>Snapshot received; orbital data changed, so previous predictions were cleared.</source>
+        <translation>Instantané reçu&#xa0;; les données orbitales ont changé, les prédictions précédentes ont donc été effacées.</translation>
+    </message>
+    <message>
+        <source>Automatic rotor tracking stopped; review the tracker and rotor.</source>
+        <translation>Le suivi automatique du rotor s&apos;est arrêté&#xa0;; examinez le tracker et le rotor.</translation>
+    </message>
+    <message>
+        <source>Automatic rotor tracking stopped.</source>
+        <translation>Le suivi automatique du rotor s&apos;est arrêté.</translation>
+    </message>
+    <message>
+        <source>Point rotor 1 to satellite</source>
+        <translation>Pointer le rotor 1 vers le satellite</translation>
+    </message>
+    <message>
+        <source>Point rotor 1 to the current satellite position</source>
+        <translation>Pointez le rotor 1 vers la position actuelle du satellite</translation>
+    </message>
+    <message>
+        <source>Other clients of an external rotor server may issue commands that this tracker cannot detect.</source>
+        <translation>D&apos;autres clients d&apos;un serveur rotor externe peuvent émettre des commandes que ce tracker ne peut pas détecter.</translation>
+    </message>
+    <message>
+        <source>Track satellite with rotor 1 automatically</source>
+        <translation>Suivre automatiquement le satellite avec le rotor 1</translation>
+    </message>
+    <message>
+        <source>Automatic rotor tracking stopped; verify the rotor has stopped.</source>
+        <translation>Le suivi automatique du rotor s&apos;est arrêté&#xa0;; vérifiez que le rotor est arrêté.</translation>
+    </message>
+    <message>
+        <source>Transponder model</source>
+        <translation>Modèle de transpondeur</translation>
+    </message>
+    <message>
+        <source>Independent frequencies / FM</source>
+        <translation>Fréquences indépendantes / FM</translation>
+    </message>
+    <message>
+        <source>Linear: inverting</source>
+        <translation>Linéaire&#xa0;:&#xa0;inversion</translation>
+    </message>
+    <message>
+        <source>Linear: non-inverting</source>
+        <translation>Linéaire&#xa0;: non inverseur</translation>
+    </message>
+    <message>
+        <source>Uplink centre offset (kHz)</source>
+        <translation>Décalage central de la liaison montante (kHz)</translation>
+    </message>
+    <message>
+        <source>Uplink centre offset in kHz</source>
+        <translation>Décalage central de la liaison montante en kHz</translation>
+    </message>
+    <message>
+        <source>Half bandwidth (kHz)</source>
+        <translation>Demi-bande passante (kHz)</translation>
+    </message>
+    <message>
+        <source>Linear half bandwidth in kHz</source>
+        <translation>Demi-bande passante linéaire en kHz</translation>
+    </message>
+    <message>
+        <source>Enter nominal uplink/downlink centre frequencies and half bandwidth for this transponder. This ideal 1:1 mapping is not a satellite catalogue; verify current limits and operating mode.</source>
+        <translation>Entrez les fréquences centrales nominales de liaison montante/descendante et la moitié de la bande passante pour ce transpondeur. Cette cartographie 1:1 idéale n’est pas un catalogue satellite ; vérifier les limites de courant et le mode de fonctionnement.</translation>
+    </message>
+    <message>
+        <source>Uplink centre TX MHz</source>
+        <translation>Centre de liaison montante TX MHz</translation>
+    </message>
+    <message>
+        <source>Downlink centre RX MHz</source>
+        <translation>Centre de liaison descendante RX MHz</translation>
+    </message>
+    <message>
+        <source>Planning start UTC: YYYY-MM-DDTHH:MM:SSZ (empty = now)</source>
+        <translation>Début de la planification UTC&#xa0;: AAAA-MM-JJTHH:MM:SSZ (vide = maintenant)</translation>
+    </message>
+    <message>
+        <source>Optional UTC planning start</source>
+        <translation>Début de la planification UTC en option</translation>
+    </message>
+    <message>
+        <source>Minimum sampled elevation (°)</source>
+        <translation>Altitude minimale échantillonnée (°)</translation>
+    </message>
+    <message>
+        <source>Minimum sampled elevation in degrees</source>
+        <translation>Altitude minimale échantillonnée en degrés</translation>
+    </message>
+    <message>
+        <source>Number of passes</source>
+        <translation>Nombre de passes</translation>
+    </message>
+    <message>
+        <source>Number of predicted passes</source>
+        <translation>Nombre de passes prévues</translation>
+    </message>
+    <message>
+        <source>Plan passes</source>
+        <translation>Le plan passe</translation>
+    </message>
+    <message>
+        <source>Predicting passes…</source>
+        <translation>Prédire les passes…</translation>
+    </message>
+    <message>
+        <source>Enter a valid server and satellite name.</source>
+        <translation>Entrez un nom de serveur et de satellite valide.</translation>
+    </message>
+    <message>
+        <source>Cancel plan</source>
+        <translation>Annuler le forfait</translation>
+    </message>
+    <message>
+        <source>Predicting pass %1 of %2…</source>
+        <translation>Prédiction de réussite %1 de %2…</translation>
+    </message>
+    <message>
+        <source>Showing %1 of %2 predicted passes at or above the minimum sampled elevation.</source>
+        <translation>Affichage des passages prédits %1 de %2 à ou au-dessus de l&apos;élévation minimale échantillonnée.</translation>
+    </message>
+    <message>
+        <source>Predictions use sampled elevations and the same TLE. Check the TLE epoch and current operating conditions before use.</source>
+        <translation>Les prévisions utilisent des altitudes échantillonnées et le même TLE. Vérifiez l’époque TLE et les conditions de fonctionnement actuelles avant utilisation.</translation>
+    </message>
+    <message>
+        <source>UTC %1 – %2 · maximum sampled elevation %3° · TLE epoch %4</source>
+        <translation>UTC %1 – %2 · élévation maximale échantillonnée %3° · époque TLE %4</translation>
+    </message>
+    <message>
+        <source>Selected</source>
+        <translation>Sélectionné</translation>
+    </message>
+    <message>
+        <source>Select</source>
+        <translation>Sélectionnez</translation>
+    </message>
+    <message>
+        <source>Select pass %1</source>
+        <translation>Sélectionnez le pass %1</translation>
+    </message>
+    <message>
+        <source>Selected pass UTC: %1 – %2 · maximum sampled elevation %3°</source>
+        <translation>Passage sélectionné UTC&#xa0;: %1 – %2 · altitude maximale échantillonnée %3°</translation>
+    </message>
+    <message>
+        <source>Satellite: %1</source>
+        <translation>Satellite&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>Azimuth: %1° · Elevation: %2°</source>
+        <translation>Azimut&#xa0;: %1° · Élévation&#xa0;: %2°</translation>
+    </message>
+    <message>
+        <source>Below the tracker station&apos;s horizon at this snapshot. Verify the pass and station location before operating.</source>
+        <translation>Sous l&apos;horizon de la station de suivi sur cet instantané. Vérifiez le pass et l’emplacement de la station avant d’opérer.</translation>
+    </message>
+    <message>
+        <source>Next AOS/LOS (Unix UTC): %1</source>
+        <translation>AOS/LOS suivant (Unix UTC) : %1</translation>
+    </message>
+    <message>
+        <source>Doppler at 100 MHz: %1 Hz</source>
+        <translation>Doppler à 100 MHz&#xa0;: %1 Hz</translation>
+    </message>
+    <message>
+        <source>Received (UTC): %1</source>
+        <translation>Reçu (UTC)&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>TLE epoch (UTC): %1</source>
+        <translation>Époque TLE (UTC)&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>TLE age unavailable</source>
+        <translation>Âge TLE indisponible</translation>
+    </message>
+    <message>
+        <source>TLE epoch is in the future; check clocks.</source>
+        <translation>L’époque TLE est dans le futur&#xa0;; vérifier les horloges.</translation>
+    </message>
+    <message>
+        <source>TLE is %1 days old; update orbital data before use.</source>
+        <translation>TLE a %1 jours&#xa0;; mettre à jour les données orbitales avant utilisation.</translation>
+    </message>
+    <message>
+        <source>TLE age: %1 days (check suitability for this satellite).</source>
+        <translation>Âge TLE : %1 jours (vérifier l&apos;adéquation à ce satellite).</translation>
+    </message>
+    <message>
+        <source>A received snapshot does not guarantee current tracking. PREDICT must be running and its orbital data must be maintained.</source>
+        <translation>Un instantané reçu ne garantit pas le suivi actuel. PREDICT doit être en cours d&apos;exécution et ses données orbitales doivent être conservées.</translation>
+    </message>
+    <message>
+        <source>Port</source>
+        <translation>Port</translation>
+    </message>
+    <message>
+        <source>Load satellites</source>
+        <translation>Charger des satellites</translation>
+    </message>
+    <message>
+        <source>Available tracked satellites</source>
+        <translation>Satellites suivis disponibles</translation>
+    </message>
+    <message>
+        <source>Satellite list received</source>
+        <translation>Liste des satellites reçue</translation>
+    </message>
+    <message>
+        <source>Enter a numeric IP and a valid port.</source>
+        <translation>Entrez une adresse IP numérique et un port valide.</translation>
+    </message>
+    <message>
+        <source>Refresh automatically (2.5 s after each reading)</source>
+        <translation>Actualiser automatiquement (2,5 s après chaque lecture)</translation>
+    </message>
+    <message>
+        <source>Predict next pass</source>
+        <translation>Prédire le prochain passage</translation>
+    </message>
+    <message>
+        <source>Following pass</source>
+        <translation>Passe suivante</translation>
+    </message>
+    <message>
+        <source>Cancel prediction</source>
+        <translation>Annuler la prédiction</translation>
+    </message>
+    <message>
+        <source>Predicting pass…</source>
+        <translation>Prédire la passe…</translation>
+    </message>
+    <message>
+        <source>Pass received</source>
+        <translation>Pass reçu</translation>
+    </message>
+    <message>
+        <source>Enter a valid server and satellite name for pass prediction.</source>
+        <translation>Entrez un nom de serveur et de satellite valide pour la prédiction de réussite.</translation>
+    </message>
+    <message>
+        <source>Prediction TLE epoch: %1</source>
+        <translation>Prédiction époque TLE: %1</translation>
+    </message>
+    <message>
+        <source>Orbital data may be stale; verify before use.</source>
+        <translation>Les données orbitales peuvent être obsolètes&#xa0;; vérifier avant utilisation.</translation>
+    </message>
+    <message>
+        <source>Read the selected satellite first.</source>
+        <translation>Lisez d&apos;abord le satellite sélectionné.</translation>
+    </message>
+    <message>
+        <source>Finish or close the existing satellite QSO draft first.</source>
+        <translation>Terminez ou fermez d&apos;abord le brouillon de QSO satellite existant.</translation>
+    </message>
+    <message>
+        <source>Review the draft before saving; no radio command was sent.</source>
+        <translation>Examinez le brouillon avant de l&apos;enregistrer&#xa0;; aucune commande radio n&apos;a été envoyée.</translation>
+    </message>
+    <message>
+        <source>Nominal uplink TX MHz</source>
+        <translation>Liaison montante nominale TX MHz</translation>
+    </message>
+    <message>
+        <source>Nominal downlink RX MHz</source>
+        <translation>Liaison descendante nominale RX MHz</translation>
+    </message>
+    <message>
+        <source>Preview Doppler</source>
+        <translation>Aperçu Doppler</translation>
+    </message>
+    <message>
+        <source>Corrected TX %1 MHz · RX %2 MHz</source>
+        <translation>TX corrigée %1 MHz · RX %2 MHz</translation>
+    </message>
+    <message>
+        <source>Prepare QSO…</source>
+        <translation>Préparez le QSO…</translation>
+    </message>
+    <message>
+        <source>Tracker reading expired; read it again.</source>
+        <translation>La lecture du tracker a expiré&#xa0;; relisez-le.</translation>
+    </message>
+    <message>
+        <source>Read-only: the tracker controls neither radio nor rotor</source>
+        <translation>En lecture seule: le traqueur ne contrôle ni radio, ni rotor</translation>
+    </message>
+    <message>
+        <source>Pass UTC: %1 – %2 · maximum sampled elevation %3°</source>
+        <translation>Pass UTC: %1 – %2 · élévation maximale échantillonnée %3°</translation>
+    </message>
+</context>
+<context>
     <name>PropagationPanel</name>
     <message>
         <source>good</source>
@@ -5747,6 +10908,10 @@ Champs supplémentaires conservés : %8</translation>
         <translation>Le téléchargement Club Log contient un indicatif de station différent ; rien n&apos;a été importé</translation>
     </message>
     <message>
+        <source>Cannot estimate this import: %1</source>
+        <translation>Impossible d&apos;estimer cette importation&#xa0;: %1</translation>
+    </message>
+    <message>
         <source>Club Log download contains an invalid remote QSO identifier; nothing was imported</source>
         <translation>Le téléchargement Club Log contient un identifiant de QSO distant invalide ; rien n&apos;a été importé</translation>
     </message>
@@ -5759,12 +10924,36 @@ Champs supplémentaires conservés : %8</translation>
         <translation>Impossible de préparer le téléchargement Club Log temporaire pour l&apos;aperçu</translation>
     </message>
     <message>
+        <source>Log file changed before the paper QSL operation</source>
+        <translation>Fichier journal modifié avant l&apos;opération QSL papier</translation>
+    </message>
+    <message>
+        <source>Log identity changed before the paper QSL operation</source>
+        <translation>L&apos;identité du journal a été modifiée avant l&apos;opération QSL papier</translation>
+    </message>
+    <message>
+        <source>Log file changed during the paper QSL operation</source>
+        <translation>Fichier journal modifié lors de l&apos;opération QSL papier</translation>
+    </message>
+    <message>
         <source>The original QSO no longer matches the log.</source>
         <translation>Le QSO d&apos;origine ne correspond plus au journal.</translation>
     </message>
     <message>
+        <source>Cannot read current QSL status: %1</source>
+        <translation>Impossible de lire l&apos;état QSL actuel&#xa0;: %1</translation>
+    </message>
+    <message>
         <source>The original log is unavailable.</source>
         <translation>Le journal d&apos;origine n&apos;est pas disponible.</translation>
+    </message>
+    <message>
+        <source>The original log file changed.</source>
+        <translation>Le fichier journal d&apos;origine a changé.</translation>
+    </message>
+    <message>
+        <source>Log identity changed during email preparation</source>
+        <translation>Identité du journal modifiée lors de la préparation de l&apos;e-mail</translation>
     </message>
 </context>
 <context>
@@ -5822,8 +11011,44 @@ Champs supplémentaires conservés : %8</translation>
         <translation>la clé API n&apos;a pas été acceptée%1 : vérifiez-la sur crx.cloud (utilisateur → My account → my-api) et collez-la de nouveau dans Réglages → Services QSL</translation>
     </message>
     <message>
+        <source>TQSL cancelled after launch; check LoTW before retrying</source>
+        <translation>TQSL annulé après le lancement&#xa0;; vérifiez LoTW avant de réessayer</translation>
+    </message>
+    <message>
+        <source>TQSL received an unexpected LoTW response; check LoTW before retrying (%1)</source>
+        <translation>TQSL a reçu une réponse LoTW inattendue&#xa0;; vérifiez LoTW avant de réessayer (%1)</translation>
+    </message>
+    <message>
+        <source>TQSL network failure; check LoTW before retrying (%1)</source>
+        <translation>Panne du réseau TQSL&#xa0;; vérifiez LoTW avant de réessayer (%1)</translation>
+    </message>
+    <message>
+        <source>TQSL: error %1 %2; check LoTW before retrying</source>
+        <translation>TQSL&#xa0;: erreur %1 %2&#xa0;; vérifiez LoTW avant de réessayer</translation>
+    </message>
+    <message>
+        <source>CRX Logbook: unrecognised response; check the remote log before retrying</source>
+        <translation>Carnet CRX&#xa0;: réponse non reconnue&#xa0;; vérifiez le journal distant avant de réessayer</translation>
+    </message>
+    <message>
+        <source>CRX Logbook: conflicting success and error; check the remote log before retrying</source>
+        <translation>Carnet CRX&#xa0;: succès et erreurs contradictoires&#xa0;; vérifiez le journal distant avant de réessayer</translation>
+    </message>
+    <message>
+        <source>CRX Logbook: contradictory HTTP status %1; check the remote log before retrying</source>
+        <translation>Journal CRX&#xa0;: statut HTTP contradictoire %1&#xa0;; vérifiez le journal distant avant de réessayer</translation>
+    </message>
+    <message>
+        <source>CRX Logbook: duplicate response is ambiguous; check the remote log before retrying</source>
+        <translation>Carnet CRX&#xa0;: la réponse en double est ambiguë&#xa0;; vérifiez le journal distant avant de réessayer</translation>
+    </message>
+    <message>
         <source>unexpected answer</source>
         <translation>réponse inattendue</translation>
+    </message>
+    <message>
+        <source>Wavelog: response uncertain; check the remote log before retrying</source>
+        <translation>Wavelog&#xa0;: réponse incertaine&#xa0;; vérifiez le journal distant avant de réessayer</translation>
     </message>
     <message>
         <source>Wavelog: already there</source>
@@ -5929,7 +11154,7 @@ Champs supplémentaires conservés : %8</translation>
     <name>QslCardController</name>
     <message>
         <source>No QSO to make a card for.</source>
-        <translation type="unfinished">Aucun QSO dont faire une carte.</translation>
+        <translation>Aucun QSO dont faire une carte.</translation>
     </message>
 </context>
 <context>
@@ -6339,6 +11564,18 @@ Champs supplémentaires conservés : %8</translation>
 <context>
     <name>QslDownload</name>
     <message>
+        <source>eQSL: conflicting repeated field %1 in record %2; review the response</source>
+        <translation>eQSL&#xa0;: champ répété en conflit %1 dans l&apos;enregistrement %2&#xa0;; revoir la réponse</translation>
+    </message>
+    <message>
+        <source>eQSL: invalid or incomplete ADIF response</source>
+        <translation>eQSL&#xa0;: réponse ADIF invalide ou incomplète</translation>
+    </message>
+    <message>
+        <source>QRZ: invalid or incomplete ADIF response</source>
+        <translation>QRZ&#xa0;: réponse ADIF invalide ou incomplète</translation>
+    </message>
+    <message>
         <source>QRZ: unexpected answer</source>
         <translation>QRZ : réponse inattendue</translation>
     </message>
@@ -6349,6 +11586,14 @@ Champs supplémentaires conservés : %8</translation>
     <message>
         <source>QRZ: %1</source>
         <translation>QRZ : %1</translation>
+    </message>
+    <message>
+        <source>QRZ: conflicting repeated field %1 in record %2; review the response</source>
+        <translation>QRZ&#xa0;: champ répété en conflit %1 dans l&apos;enregistrement %2&#xa0;; revoir la réponse</translation>
+    </message>
+    <message>
+        <source>eQSL: username and password are required</source>
+        <translation>eQSL&#xa0;: le nom d&apos;utilisateur et le mot de passe sont requis</translation>
     </message>
     <message>
         <source>eQSL: download stopped</source>
@@ -6367,8 +11612,20 @@ Champs supplémentaires conservés : %8</translation>
         <translation>eQSL : le fichier n&apos;a pas été préparé (%1)</translation>
     </message>
     <message>
+        <source>QRZ: logbook API key is required</source>
+        <translation>QRZ&#xa0;: la clé API du journal de bord est requise</translation>
+    </message>
+    <message>
+        <source>QRZ Logbook refused the confirmation request (HTTP %1). Check the Logbook API key and subscription.</source>
+        <translation>QRZ Logbook a refusé la demande de confirmation (HTTP %1). Vérifiez la clé API Logbook et l&apos;abonnement.</translation>
+    </message>
+    <message>
         <source>QRZ: download stopped</source>
         <translation>QRZ : téléchargement arrêté</translation>
+    </message>
+    <message>
+        <source>QRZ: pagination could not continue safely; no confirmations were imported</source>
+        <translation>QRZ&#xa0;: la pagination n&apos;a pas pu continuer en toute sécurité&#xa0;; aucune confirmation n&apos;a été importée</translation>
     </message>
 </context>
 <context>
@@ -6446,6 +11703,62 @@ Champs supplémentaires conservés : %8</translation>
         <translation>erreurs</translation>
     </message>
     <message>
+        <source>Save LoTW report</source>
+        <translation>Enregistrer le rapport LoTW</translation>
+    </message>
+    <message>
+        <source>Text files (*.txt)</source>
+        <translation>Fichiers texte (*.txt)</translation>
+    </message>
+    <message>
+        <source>LoTW report saved.</source>
+        <translation>Rapport LoTW enregistré.</translation>
+    </message>
+    <message>
+        <source>This candidate has changed or is no longer available. Run the download again.</source>
+        <translation>Ce candidat a changé ou n&apos;est plus disponible. Exécutez à nouveau le téléchargement.</translation>
+    </message>
+    <message>
+        <source>own location updated</source>
+        <translation>propre emplacement mis à jour</translation>
+    </message>
+    <message>
+        <source>details updated</source>
+        <translation>détails mis à jour</translation>
+    </message>
+    <message>
+        <source>other profile</source>
+        <translation>autre profil</translation>
+    </message>
+    <message>
+        <source>ambiguous</source>
+        <translation>ambigu</translation>
+    </message>
+    <message>
+        <source>location differs</source>
+        <translation>l&apos;emplacement diffère</translation>
+    </message>
+    <message>
+        <source>database error</source>
+        <translation>erreur de base de données</translation>
+    </message>
+    <message>
+        <source>invalid</source>
+        <translation>invalide</translation>
+    </message>
+    <message>
+        <source>QSO IDs: %1</source>
+        <translation>ID QSO&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>%1 (%2): %3 new, %4 already marked, %5 not matched, %6 invalid, %7 ambiguous, %8 database errors</source>
+        <translation>%1 (%2) : %3 nouveau, %4 déjà marqué, %5 sans correspondance, %6 invalide, %7 ambigu, erreurs de base de données %8</translation>
+    </message>
+    <message>
+        <source>database errors</source>
+        <translation>erreurs de base de données</translation>
+    </message>
+    <message>
         <source>No confirmations downloaded yet: use LoTW, eQSL or QRZ in the QSL tab.</source>
         <translation>Aucune confirmation téléchargée pour l&apos;instant : utilisez LoTW, eQSL ou QRZ dans l&apos;onglet QSL.</translation>
     </message>
@@ -6470,6 +11783,22 @@ Champs supplémentaires conservés : %8</translation>
         <translation>Tout</translation>
     </message>
     <message>
+        <source>Details updated</source>
+        <translation>Détails mis à jour</translation>
+    </message>
+    <message>
+        <source>Own location updated</source>
+        <translation>Propre emplacement mis à jour</translation>
+    </message>
+    <message>
+        <source>Ambiguous</source>
+        <translation>Ambigu</translation>
+    </message>
+    <message>
+        <source>Location differences</source>
+        <translation>Différences de localisation</translation>
+    </message>
+    <message>
         <source>only new DXCC</source>
         <translation>nouveaux DXCC seulement</translation>
     </message>
@@ -6480,6 +11809,14 @@ Champs supplémentaires conservés : %8</translation>
     <message>
         <source>Pick a row</source>
         <translation>Choisissez une ligne</translation>
+    </message>
+    <message>
+        <source>Candidates are from the saved download summary; recheck the current log before acting.</source>
+        <translation>Les candidats proviennent du résumé de téléchargement enregistré&#xa0;; revérifiez le journal actuel avant d’agir.</translation>
+    </message>
+    <message>
+        <source>Open QSO</source>
+        <translation>Ouvrir un QSO</translation>
     </message>
     <message>
         <source>The eQSL card of a row shows up here.</source>
@@ -6498,6 +11835,10 @@ Champs supplémentaires conservés : %8</translation>
         <translation>Ouvrir le QSO</translation>
     </message>
     <message>
+        <source>Save LoTW report…</source>
+        <translation>Enregistrer le rapport LoTW…</translation>
+    </message>
+    <message>
         <source>Copy as text</source>
         <translation>Copier en texte</translation>
     </message>
@@ -6512,6 +11853,462 @@ Champs supplémentaires conservés : %8</translation>
     <message>
         <source>Close</source>
         <translation>Fermer</translation>
+    </message>
+</context>
+<context>
+    <name>QslOcrDialog</name>
+    <message>
+        <source>Read QSL image locally</source>
+        <translation>Lire l&apos;image QSL localement</translation>
+    </message>
+    <message>
+        <source>Review every result</source>
+        <translation>Examinez chaque résultat</translation>
+    </message>
+    <message>
+        <source>Select a local QSL image</source>
+        <translation>Sélectionnez une image QSL locale</translation>
+    </message>
+    <message>
+        <source>Images (*.png *.jpg *.jpeg *.tif *.tiff *.bmp *.webp)</source>
+        <translation>Images (*.png *.jpg *.jpeg *.tif *.tiff *.bmp *.webp)</translation>
+    </message>
+    <message>
+        <source>All files (*)</source>
+        <translation>Tous les fichiers (*)</translation>
+    </message>
+    <message>
+        <source>Local OCR is a suggestion only. Verify calls, dates, times and every other field against the image. It does not change the QSO or confirmation status.</source>
+        <translation>L&apos;OCR local n&apos;est qu&apos;une suggestion. Vérifiez les appels, les dates, les heures et tous les autres champs par rapport à l&apos;image. Cela ne change pas le QSO ou le statut de confirmation.</translation>
+    </message>
+    <message>
+        <source>Choose image…</source>
+        <translation>Choisissez une image…</translation>
+    </message>
+    <message>
+        <source>No image selected</source>
+        <translation>Aucune image sélectionnée</translation>
+    </message>
+    <message>
+        <source>Read image</source>
+        <translation>Lire l&apos;image</translation>
+    </message>
+    <message>
+        <source>Engine: %1 · English model</source>
+        <translation>Moteur : %1 · Modèle anglais</translation>
+    </message>
+    <message>
+        <source>Tesseract OCR is not installed or not on the search path.</source>
+        <translation>Tesseract OCR n’est pas installé ou n’est pas sur le chemin de recherche.</translation>
+    </message>
+    <message>
+        <source>Reading locally…</source>
+        <translation>Lire localement…</translation>
+    </message>
+    <message>
+        <source>Recognized text</source>
+        <translation>Texte reconnu</translation>
+    </message>
+    <message>
+        <source>Unverified suggestions — choose a callsign or enter one manually. Optional date and time filters use UTC and apply only when selected.</source>
+        <translation>Suggestions non vérifiées&#xa0;: choisissez un indicatif ou saisissez-en un manuellement. Les filtres de date et d&apos;heure facultatifs utilisent UTC et s&apos;appliquent uniquement lorsqu&apos;ils sont sélectionnés.</translation>
+    </message>
+    <message>
+        <source>Choose a callsign…</source>
+        <translation>Choisissez un indicatif…</translation>
+    </message>
+    <message>
+        <source>Manual callsign</source>
+        <translation>Indicatif manuel</translation>
+    </message>
+    <message>
+        <source>similar calls</source>
+        <translation>appels similaires</translation>
+    </message>
+    <message>
+        <source>Include similar calls (one character added, removed, substituted or adjacent swap)</source>
+        <translation>Inclure les appels similaires (un caractère ajouté, supprimé, remplacé ou échange adjacent)</translation>
+    </message>
+    <message>
+        <source>Similar matches are suggestions only; verify each callsign on the image, including any slash.</source>
+        <translation>Les correspondances similaires ne sont que des suggestions&#xa0;; vérifiez chaque indicatif sur l&apos;image, y compris toute barre oblique.</translation>
+    </message>
+    <message>
+        <source>A suggested time may be local. Confirm the UTC time and date before searching; no time-zone conversion is applied.</source>
+        <translation>Une heure suggérée peut être locale. Confirmez l&apos;heure et la date UTC avant de rechercher&#xa0;; aucune conversion de fuseau horaire n’est appliquée.</translation>
+    </message>
+    <message>
+        <source>Manual UTC date YYYY-MM-DD</source>
+        <translation>Manuel UTC date YYYY-MM-DD</translation>
+    </message>
+    <message>
+        <source>Manual UTC date</source>
+        <translation>Date UTC manuelle</translation>
+    </message>
+    <message>
+        <source>Manual UTC time HH:MM</source>
+        <translation>Heure UTC manuelle HH:MM</translation>
+    </message>
+    <message>
+        <source>Manual UTC time</source>
+        <translation>Heure UTC manuelle</translation>
+    </message>
+    <message>
+        <source>Manual date or time overrides its selected suggestion. Date and time filter the search; band and mode remain suggestions for review. Ambiguous dates require an explicit choice.</source>
+        <translation>La date ou l&apos;heure manuelle remplace la suggestion sélectionnée. La date et l&apos;heure filtrent la recherche&#xa0;; la bande et le mode restent des suggestions à revoir. Les dates ambiguës nécessitent un choix explicite.</translation>
+    </message>
+    <message>
+        <source>Results for: %1</source>
+        <translation>Résultats pour : %1</translation>
+    </message>
+    <message>
+        <source>No matches for the selected search criteria in the current log.</source>
+        <translation>Aucune correspondance pour les critères de recherche sélectionnés dans le journal actuel.</translation>
+    </message>
+    <message>
+        <source>similar — verify</source>
+        <translation>similaire - vérifier</translation>
+    </message>
+    <message>
+        <source>invalid recorded timestamp: %1</source>
+        <translation>Horodatage enregistré non valide&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Supprimer</translation>
+    </message>
+    <message>
+        <source>Remove QSO %1 from selection</source>
+        <translation>Supprimer le QSO %1 de la sélection</translation>
+    </message>
+    <message>
+        <source>Low-confidence words (below 75/100; not a probability)</source>
+        <translation>Mots à faible confiance (inférieur à 75/100&#xa0;; pas une probabilité)</translation>
+    </message>
+    <message>
+        <source>Suggested callsigns</source>
+        <translation>Indicatifs suggérés</translation>
+    </message>
+    <message>
+        <source>Find exact callsign</source>
+        <translation>Trouver l&apos;indicatif exact</translation>
+    </message>
+    <message>
+        <source>Cancel search</source>
+        <translation>Annuler la recherche</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Date</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Temps</translation>
+    </message>
+    <message>
+        <source>Band</source>
+        <translation>Bande</translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <translation>Mode</translation>
+    </message>
+    <message>
+        <source>Showing the first 100 matches; refine the search separately.</source>
+        <translation>Affichage des 100 premiers matchs&#xa0;; affiner la recherche séparément.</translation>
+    </message>
+    <message>
+        <source>Some suggestions are omitted; review the complete OCR text.</source>
+        <translation>Certaines suggestions sont omises&#xa0;; révisez le texte OCR complet.</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Annuler</translation>
+    </message>
+    <message>
+        <source>Temporary image copy · SHA-256 %1…</source>
+        <translation>Copie d&apos;image temporaire · SHA-256 %1…</translation>
+    </message>
+    <message>
+        <source>Selected for attachment: %1</source>
+        <translation>Sélectionné pour la pièce jointe&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>Approval stores the OCR image copy and recognized text with the selected QSO; it does not mark them confirmed.</source>
+        <translation>L&apos;approbation stocke la copie de l&apos;image OCR et le texte reconnu avec le QSO sélectionné&#xa0;; cela ne les marque pas confirmés.</translation>
+    </message>
+    <message>
+        <source>Approve and attach copy</source>
+        <translation>Approuver et joindre une copie</translation>
+    </message>
+    <message>
+        <source>Cancel save</source>
+        <translation>Annuler la sauvegarde</translation>
+    </message>
+    <message>
+        <source>Saved: %1 QSO, %2 new links</source>
+        <translation>Enregistré&#xa0;: %1 QSO, nouveaux liens %2</translation>
+    </message>
+    <message>
+        <source>Use Import scan or image in the QSO detail to attach a different file separately.</source>
+        <translation>Utilisez Importer un scan ou une image dans les détails du QSO pour joindre un fichier différent séparément.</translation>
+    </message>
+    <message>
+        <source>Select QSO %1 for attachment</source>
+        <translation>Sélectionnez QSO %1 pour la pièce jointe</translation>
+    </message>
+    <message>
+        <source>Use Import scan or image in the QSO detail to attach the original separately.</source>
+        <translation>Utilisez Importer la numérisation ou l&apos;image dans le détail QSO pour joindre l&apos;original séparément.</translation>
+    </message>
+    <message>
+        <source>Unverified suggestions — select a callsign to search the current log.</source>
+        <translation>Suggestions non vérifiées — sélectionnez un callsign pour rechercher le journal courant.</translation>
+    </message>
+    <message>
+        <source>No exact callsign matches in the current log.</source>
+        <translation>Aucun signe d&apos;appel exact ne correspond dans le journal actuel.</translation>
+    </message>
+</context>
+<context>
+    <name>QslOcrHistoryDialog</name>
+    <message>
+        <source>OCR acquisition history</source>
+        <translation>Historique des acquisitions OCR</translation>
+    </message>
+    <message>
+        <source>Review every affected QSO</source>
+        <translation>Examinez chaque QSO concerné</translation>
+    </message>
+    <message>
+        <source>Undo links created by this acquisition for up to %1 QSO? Existing or later-used links are protected. The image and audit record remain.</source>
+        <translation>Annuler les liens créés par cette acquisition jusqu&apos;à %1 QSO&#xa0;? Les liens existants ou utilisés ultérieurement sont protégés. L’image et le dossier d’audit restent.</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Annuler</translation>
+    </message>
+    <message>
+        <source>Undo acquisition links</source>
+        <translation>Annuler les liens d&apos;acquisition</translation>
+    </message>
+    <message>
+        <source>An acquisition can involve several QSO. Review every target before undoing it.</source>
+        <translation>Une acquisition peut impliquer plusieurs QSO. Passez en revue chaque cible avant de l’annuler.</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>Actualiser</translation>
+    </message>
+    <message>
+        <source>Newer</source>
+        <translation>Plus récent</translation>
+    </message>
+    <message>
+        <source>Saved transcription revisions</source>
+        <translation>Révisions de transcription enregistrées</translation>
+    </message>
+    <message>
+        <source>Older</source>
+        <translation>Plus âgé</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Fermer</translation>
+    </message>
+    <message>
+        <source>Revision %1 · %2</source>
+        <translation>Révision %1 · %2</translation>
+    </message>
+    <message>
+        <source>No saved revisions.</source>
+        <translation>Aucune révision enregistrée.</translation>
+    </message>
+    <message>
+        <source>This revision is truncated in the viewer.</source>
+        <translation>Cette révision est tronquée dans le visualiseur.</translation>
+    </message>
+    <message>
+        <source>Working…</source>
+        <translation>Travail…</translation>
+    </message>
+    <message>
+        <source>Undone</source>
+        <translation>Annulé</translation>
+    </message>
+    <message>
+        <source>No OCR acquisitions for this QSO.</source>
+        <translation>Aucune acquisition OCR pour ce QSO.</translation>
+    </message>
+    <message>
+        <source>Image SHA-256: %1</source>
+        <translation>Image SHA-256&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>Affected QSO (new links are marked +):</source>
+        <translation>QSO concernés (les nouveaux liens sont marqués +)&#xa0;:</translation>
+    </message>
+    <message>
+        <source>changed or unavailable</source>
+        <translation>modifié ou indisponible</translation>
+    </message>
+    <message>
+        <source>Recognized text (first 4096 characters)</source>
+        <translation>Texte reconnu (4096 premiers caractères)</translation>
+    </message>
+    <message>
+        <source>Operator-reviewed transcription (optional; previous revisions are retained)</source>
+        <translation>Transcription révisée par l&apos;opérateur (facultatif&#xa0;; les révisions précédentes sont conservées)</translation>
+    </message>
+    <message>
+        <source>The OCR preview is truncated; enter the reviewed text explicitly.</source>
+        <translation>L&apos;aperçu OCR est tronqué ; saisissez explicitement le texte révisé.</translation>
+    </message>
+    <message>
+        <source>Save reviewed text</source>
+        <translation>Enregistrer le texte révisé</translation>
+    </message>
+    <message>
+        <source>Review history…</source>
+        <translation>Consulter l’historique…</translation>
+    </message>
+    <message>
+        <source>Latest review: %1</source>
+        <translation>Dernier examen&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>No reviewed transcription saved</source>
+        <translation>Aucune transcription révisée enregistrée</translation>
+    </message>
+    <message>
+        <source>Undo is unavailable because a link is legacy, changed or missing. Review manually.</source>
+        <translation>L&apos;annulation n&apos;est pas disponible car un lien est hérité, modifié ou manquant. Révisez manuellement.</translation>
+    </message>
+    <message>
+        <source>Undo acquisition…</source>
+        <translation>Annuler l&apos;acquisition…</translation>
+    </message>
+    <message>
+        <source>Undone at %1</source>
+        <translation>Annulé à %1</translation>
+    </message>
+</context>
+<context>
+    <name>QslPlanner</name>
+    <message>
+        <source>Log unavailable or route invalid</source>
+        <translation>Journal indisponible ou itinéraire invalide</translation>
+    </message>
+    <message>
+        <source>Invalid saved QSL route cost</source>
+        <translation>Coût de l&apos;itinéraire QSL enregistré non valide</translation>
+    </message>
+    <message>
+        <source>Saved QSL route cost does not match the route</source>
+        <translation>Le coût de l&apos;itinéraire QSL enregistré ne correspond pas à l&apos;itinéraire</translation>
+    </message>
+    <message>
+        <source>Cannot read award data while planning: %1</source>
+        <translation>Impossible de lire les données d&apos;attribution lors de la planification&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>Invalid ADIF extra fields</source>
+        <translation>Champs supplémentaires ADIF non valides</translation>
+    </message>
+    <message>
+        <source>Invalid ADIF extra field value</source>
+        <translation>Valeur de champ supplémentaire ADIF non valide</translation>
+    </message>
+    <message>
+        <source>Ambiguous ADIF extra fields</source>
+        <translation>Champs supplémentaires ADIF ambigus</translation>
+    </message>
+    <message>
+        <source>Cannot read QSO %1 while planning: %2</source>
+        <translation>Impossible de lire le QSO %1 lors de la planification&#xa0;: %2</translation>
+    </message>
+</context>
+<context>
+    <name>QslServiceHints</name>
+    <message>
+        <source>LoTW · ARRL</source>
+        <translation>LoTW · ARRL</translation>
+    </message>
+    <message>
+        <source>LoTW · callbook</source>
+        <translation>LoTW · carnet d&apos;appels</translation>
+    </message>
+    <message>
+        <source>LoTW</source>
+        <translation>LoTW</translation>
+    </message>
+    <message>
+        <source>eQSL · member</source>
+        <translation>eQSL · membre</translation>
+    </message>
+    <message>
+        <source>eQSL · callbook</source>
+        <translation>eQSL · carnet d&apos;appels</translation>
+    </message>
+    <message>
+        <source>eQSL</source>
+        <translation>eQSL</translation>
+    </message>
+    <message>
+        <source>ARRL list: uploaded to LoTW within the last 365 days; not a QSO confirmation.</source>
+        <translation>Liste ARRL&#xa0;: téléchargée sur LoTW au cours des 365&#xa0;derniers jours&#xa0;; pas une confirmation de QSO.</translation>
+    </message>
+    <message>
+        <source>Callbook indication if available; dim means unknown, not a negative result.</source>
+        <translation>Indication du répertoire d&apos;appels si disponible&#xa0;; faible signifie inconnu, pas un résultat négatif.</translation>
+    </message>
+    <message>
+        <source>Listed in the official eQSL membership directory.</source>
+        <translation>Répertorié dans l&apos;annuaire officiel des membres eQSL.</translation>
+    </message>
+    <message>
+        <source>The callbook reports that this station accepts eQSL.</source>
+        <translation>Le callbook indique que cette station accepte eQSL.</translation>
+    </message>
+    <message>
+        <source>eQSL membership is unknown for this callsign.</source>
+        <translation>L&apos;adhésion à eQSL est inconnue pour cet indicatif.</translation>
+    </message>
+    <message>
+        <source>QRZ profile</source>
+        <translation>Profil QRZ</translation>
+    </message>
+    <message>
+        <source>QRZ</source>
+        <translation>QRZ</translation>
+    </message>
+    <message>
+        <source>Callbook profile lookup; it does not verify QRZ Logbook use.</source>
+        <translation>Recherche de profil dans le carnet d&apos;appels&#xa0;; il ne vérifie pas l&apos;utilisation du journal QRZ.</translation>
+    </message>
+    <message>
+        <source>HamQTH profile</source>
+        <translation>Profil HamQTH</translation>
+    </message>
+    <message>
+        <source>HamQTH</source>
+        <translation>HamQTH</translation>
+    </message>
+    <message>
+        <source>Callbook profile lookup; it does not verify logbook use.</source>
+        <translation>Recherche de profil dans le carnet d&apos;appels&#xa0;; il ne vérifie pas l&apos;utilisation du journal de bord.</translation>
+    </message>
+    <message>
+        <source>CRX</source>
+        <translation>CRX</translation>
+    </message>
+    <message>
+        <source>The other station&apos;s service status is unavailable.</source>
+        <translation>L&apos;état de service de l&apos;autre station n&apos;est pas disponible.</translation>
+    </message>
+    <message>
+        <source>HRDLog</source>
+        <translation>HRDLog</translation>
     </message>
 </context>
 <context>
@@ -6709,12 +12506,240 @@ Champs supplémentaires conservés : %8</translation>
         <translation>Mon locator</translation>
     </message>
     <message>
+        <source>Review contest serial association</source>
+        <translation>Association de série de concours de révision</translation>
+    </message>
+    <message>
+        <source>Verify this association against your contest records. The request will be linked to this QSO; the QSO and serial will not be changed. Other conflicts can still prevent the repair.</source>
+        <translation>Vérifiez cette association par rapport à vos enregistrements de concours. La demande sera liée à ce QSO&#xa0;; le QSO et le numéro de série ne seront pas modifiés. D&apos;autres conflits peuvent encore empêcher la réparation.</translation>
+    </message>
+    <message>
+        <source>QSO %1 · serial %2 · band %3 · event %4
+Session %5
+Authority %6 · station %7
+Request %8</source>
+        <translation>QSO %1 · série %2 · bande %3 · événement %4
+Session %5
+Autorité %6 · station %7
+Demande %8</translation>
+    </message>
+    <message>
+        <source>Restore association</source>
+        <translation>Restaurer l&apos;association</translation>
+    </message>
+    <message>
+        <source>ADIF repair history</source>
+        <translation>Historique des réparations ADIF</translation>
+    </message>
+    <message>
+        <source>Most recent 20 repairs. Original values are kept for review; this view does not restore them.</source>
+        <translation>20 réparations les plus récentes. Les valeurs originales sont conservées pour révision&#xa0;; cette vue ne les restitue pas.</translation>
+    </message>
+    <message>
+        <source>Revision %1 · %2</source>
+        <translation>Révision %1 · %2</translation>
+    </message>
+    <message>
+        <source>Original:</source>
+        <translation>Originale&#xa0;:</translation>
+    </message>
+    <message>
+        <source>(truncated)</source>
+        <translation>(tronqué)</translation>
+    </message>
+    <message>
+        <source>Kept keys:</source>
+        <translation>Clés conservées :</translation>
+    </message>
+    <message>
+        <source>After repair:</source>
+        <translation>Après réparation :</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Fermer</translation>
+    </message>
+    <message>
+        <source>Cloud conflict history · read only</source>
+        <translation>Historique des conflits cloud · lecture seule</translation>
+    </message>
+    <message>
+        <source>These are versions retained by the cloud server. They do not change the local QSO.</source>
+        <translation>Ce sont des versions conservées par le serveur cloud. Ils ne changent pas le QSO local.</translation>
+    </message>
+    <message>
+        <source>Loading cloud history…</source>
+        <translation>Chargement de l&apos;historique du cloud…</translation>
+    </message>
+    <message>
+        <source>No cloud conflict history for this QSO.</source>
+        <translation>Aucun historique de conflit cloud pour ce QSO.</translation>
+    </message>
+    <message>
+        <source>Revision %1 · %2 · deleted: %3</source>
+        <translation>Révision %1 · %2 · supprimé&#xa0;: %3</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>inconnu</translation>
+    </message>
+    <message>
+        <source>yes</source>
+        <translation>oui</translation>
+    </message>
+    <message>
+        <source>no</source>
+        <translation>non</translation>
+    </message>
+    <message>
+        <source>Older history: metadata unavailable</source>
+        <translation>Historique plus ancien&#xa0;: métadonnées indisponibles</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>Précédent</translation>
+    </message>
+    <message>
+        <source>Page %1</source>
+        <translation>Page %1</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>Suivant</translation>
+    </message>
+    <message>
+        <source>Recorded activation changes</source>
+        <translation>Modifications d&apos;activation enregistrées</translation>
+    </message>
+    <message>
+        <source>These are application-recorded changes, not proof of the physical site or operator. Profile IDs refer to the recorded selection, not historical profile contents. Long values may be shortened.</source>
+        <translation>Il s’agit de modifications enregistrées dans l’application et non d’une preuve du site physique ou de l’opérateur. Les ID de profil font référence à la sélection enregistrée et non au contenu historique du profil. Les valeurs longues peuvent être raccourcies.</translation>
+    </message>
+    <message>
+        <source>%1 · %2 · programme %3 · reference %4 · grid %5 · profile ID %6
+Additional references: %7</source>
+        <translation>%1 · %2 · programme %3 · référence %4 · grille %5 · ID profil %6
+Références supplémentaires : %7</translation>
+    </message>
+    <message>
+        <source>%1 · %2 · recorded state is invalid or too large to display</source>
+        <translation>%1 · %2 · l&apos;état enregistré n&apos;est pas valide ou est trop grand pour être affiché</translation>
+    </message>
+    <message>
+        <source>Keep the existing association</source>
+        <translation>Conserver l&apos;association existante</translation>
+    </message>
+    <message>
+        <source>Active session: %1</source>
+        <translation>Session active&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>The session could not be checked; reload and review it before saving.</source>
+        <translation>La session n&apos;a pas pu être vérifiée&#xa0;; rechargez-le et examinez-le avant de l’enregistrer.</translation>
+    </message>
+    <message>
+        <source>Review recovered activation</source>
+        <translation>Vérifier l&apos;activation récupérée</translation>
+    </message>
+    <message>
+        <source>The QSO overlaps an uncertain activation period. Check the original records and enter only known values. Review any existing session association below. Applying changes the draft; save the QSO separately.</source>
+        <translation>Le QSO chevauche une période d&apos;activation incertaine. Vérifiez les enregistrements originaux et entrez uniquement les valeurs connues. Passez en revue toute association de session existante ci-dessous. L&apos;application des modifications au brouillon&#xa0;; enregistrez le QSO séparément.</translation>
+    </message>
+    <message>
+        <source>Existing session identifier: %1</source>
+        <translation>Identifiant de session existant&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>Remove this session association</source>
+        <translation>Supprimer cette association de session</translation>
+    </message>
+    <message>
+        <source>Optional: choose a recorded session only after checking its dates and your records. Selection does not prove the QSO belongs to it.</source>
+        <translation>Facultatif : choisissez une séance enregistrée uniquement après avoir vérifié ses dates et vos enregistrements. La sélection ne prouve pas que le QSO lui appartient.</translation>
+    </message>
+    <message>
+        <source>Review recorded changes…</source>
+        <translation>Examiner les modifications enregistrées…</translation>
+    </message>
+    <message>
+        <source>Previous sessions</source>
+        <translation>Séances précédentes</translation>
+    </message>
+    <message>
+        <source>Next sessions</source>
+        <translation>Prochaines séances</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>Sélectionné&#xa0;: %1</translation>
+    </message>
+    <message>
         <source>Station call</source>
         <translation>Indicatif de la station</translation>
     </message>
     <message>
         <source>Operator</source>
         <translation>Opérateur</translation>
+    </message>
+    <message>
+        <source>My POTA reference</source>
+        <translation>Ma référence POTA</translation>
+    </message>
+    <message>
+        <source>My SOTA reference</source>
+        <translation>Ma référence SOTA</translation>
+    </message>
+    <message>
+        <source>My WWFF reference</source>
+        <translation>Ma référence WWFF</translation>
+    </message>
+    <message>
+        <source>My IOTA reference</source>
+        <translation>Ma référence IOTA</translation>
+    </message>
+    <message>
+        <source>Apply reviewed values</source>
+        <translation>Appliquer les valeurs révisées</translation>
+    </message>
+    <message>
+        <source>Review derived values</source>
+        <translation>Examiner les valeurs dérivées</translation>
+    </message>
+    <message>
+        <source>Uses the formulas and numeric locale recorded with this QSO (%1). Review the proposed values; applying changes the draft only. Save the QSO separately.</source>
+        <translation>Utilise les formules et les paramètres régionaux numériques enregistrés avec ce QSO (%1). Examinez les valeurs proposées&#xa0;; l&apos;application modifie uniquement le brouillon. Enregistrez le QSO séparément.</translation>
+    </message>
+    <message>
+        <source>Apply to draft</source>
+        <translation>Postuler au brouillon</translation>
+    </message>
+    <message>
+        <source>The QSO or draft changed; review the calculation again.</source>
+        <translation>Le QSO ou le brouillon a changé&#xa0;; revoyez à nouveau le calcul.</translation>
+    </message>
+    <message>
+        <source>Recovered activation period is uncertain. Review the site, references and operator against your records.</source>
+        <translation>La période d’activation récupérée est incertaine. Examinez le site, les références et l’opérateur par rapport à vos dossiers.</translation>
+    </message>
+    <message>
+        <source>Review activation…</source>
+        <translation>Vérifier l&apos;activation…</translation>
+    </message>
+    <message>
+        <source>Derived values may be stale: %1. Recorded inputs or results may have changed, or the calculation may be inconsistent; values are not recalculated automatically.</source>
+        <translation>Les valeurs dérivées peuvent être obsolètes&#xa0;: %1. Les entrées ou les résultats enregistrés peuvent avoir changé, ou le calcul peut être incohérent&#xa0;; les valeurs ne sont pas recalculées automatiquement.</translation>
+    </message>
+    <message>
+        <source>Derived-field provenance cannot be checked for this QSO. Review the stored values and formula manually.</source>
+        <translation>La provenance du champ dérivé ne peut pas être vérifiée pour ce QSO. Vérifiez manuellement les valeurs stockées et la formule.</translation>
+    </message>
+    <message>
+        <source>Review calculation…</source>
+        <translation>Revoir le calcul…</translation>
+    </message>
+    <message>
+        <source>Force DXCC…</source>
+        <translation>Forcer DXCC…</translation>
     </message>
     <message>
         <source>Band RX</source>
@@ -6753,8 +12778,44 @@ Champs supplémentaires conservés : %8</translation>
         <translation>Y oui · N non · R demandée · Q en file · I ignorer · M modifiée · V vérifiée</translation>
     </message>
     <message>
+        <source>Contest transmitter</source>
+        <translation>Émetteur de concours</translation>
+    </message>
+    <message>
+        <source>Not assigned</source>
+        <translation>Non attribué</translation>
+    </message>
+    <message>
+        <source>Invalid saved value: %1</source>
+        <translation>Valeur enregistrée non valide&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>Received zone and location</source>
+        <translation>Zone et emplacement de réception</translation>
+    </message>
+    <message>
+        <source>Clearing the received exchange also clears its saved numeric SRX value.</source>
+        <translation>L&apos;effacement de l&apos;échange reçu efface également sa valeur numérique SRX enregistrée.</translation>
+    </message>
+    <message>
         <source>Fields without a column of their own, kept exactly as they arrived (adif_extra). They go back out on export.</source>
         <translation>Champs sans colonne à eux, gardés exactement comme ils sont arrivés (adif_extra). Ils ressortent à l&apos;export.</translation>
+    </message>
+    <message>
+        <source>(empty)</source>
+        <translation>(vide)</translation>
+    </message>
+    <message>
+        <source>This QSO contains repeated identical ADIF field names. The guided repair cannot safely choose between them. Keep a backup and ask for assistance before changing this QSO.</source>
+        <translation>Ce QSO contient des noms de champs ADIF identiques et répétés. La réparation guidée ne peut pas choisir en toute sécurité entre eux. Gardez une sauvegarde et demandez de l&apos;aide avant de modifier ce QSO.</translation>
+    </message>
+    <message>
+        <source>I reviewed the selected original values</source>
+        <translation>J&apos;ai examiné les valeurs d&apos;origine sélectionnées</translation>
+    </message>
+    <message>
+        <source>Resolve conflicting fields</source>
+        <translation>Résoudre les champs en conflit</translation>
     </message>
     <message>
         <source>FIELD_NAME</source>
@@ -6767,6 +12828,14 @@ Champs supplémentaires conservés : %8</translation>
     <message>
         <source>+ Add</source>
         <translation>+ Ajouter</translation>
+    </message>
+    <message>
+        <source>Cloud conflict history…</source>
+        <translation>Historique des conflits dans le cloud…</translation>
+    </message>
+    <message>
+        <source>ADIF repair history…</source>
+        <translation>Historique des réparations ADIF…</translation>
     </message>
     <message>
         <source>No earlier revisions: this QSO has never been edited.</source>
@@ -6813,6 +12882,10 @@ Champs supplémentaires conservés : %8</translation>
         <translation>vide</translation>
     </message>
     <message>
+        <source>Confirm state</source>
+        <translation>Confirmer l&apos;état</translation>
+    </message>
+    <message>
         <source>Undo</source>
         <translation>Annuler</translation>
     </message>
@@ -6853,6 +12926,30 @@ Champs supplémentaires conservés : %8</translation>
         <translation>non confirmé</translation>
     </message>
     <message>
+        <source>This QSO contains conflicting ADIF fields. Some displayed values may be incomplete. Saving and exporting this QSO are disabled until the conflict is resolved.</source>
+        <translation>Ce QSO contient des champs ADIF en conflit. Certaines valeurs affichées peuvent être incomplètes. La sauvegarde et l&apos;exportation de ce QSO sont désactivées jusqu&apos;à ce que le conflit soit résolu.</translation>
+    </message>
+    <message>
+        <source>This QSO could not be read safely. Some displayed values may be incomplete. Saving and exporting are disabled; keep a backup and ask for assistance.</source>
+        <translation>Ce QSO n&apos;a pas pu être lu en toute sécurité. Certaines valeurs affichées peuvent être incomplètes. L&apos;enregistrement et l&apos;exportation sont désactivés&#xa0;; gardez une sauvegarde et demandez de l’aide.</translation>
+    </message>
+    <message>
+        <source>Could not read the contest serial association; review before changing this QSO.</source>
+        <translation>Impossible de lire l&apos;association de série du concours&#xa0;; révisez avant de changer ce QSO.</translation>
+    </message>
+    <message>
+        <source>Contest serial: %1 · %2 · event %3 · authority %4. Band, session and sent serial are locked; a correction workflow is not yet available.</source>
+        <translation>Série du concours&#xa0;: %1 · %2 · événement %3 · autorité %4. La bande, la session et la série envoyée sont verrouillées&#xa0;; un workflow de correction n&apos;est pas encore disponible.</translation>
+    </message>
+    <message>
+        <source>Review serial association…</source>
+        <translation>Vérifier l&apos;association en série…</translation>
+    </message>
+    <message>
+        <source>No unambiguous missing association was found.</source>
+        <translation>Aucune association manquante sans ambiguïté n&apos;a été trouvée.</translation>
+    </message>
+    <message>
         <source>soft delete · kept in history</source>
         <translation>suppression douce · gardé dans l&apos;historique</translation>
     </message>
@@ -6870,11 +12967,11 @@ Champs supplémentaires conservés : %8</translation>
     </message>
     <message>
         <source>Read image with local OCR…</source>
-        <translation type="unfinished"></translation>
+        <translation>Lire l’image avec l’OCR local…</translation>
     </message>
     <message>
         <source>OCR acquisition history…</source>
-        <translation type="unfinished"></translation>
+        <translation>Historique des acquisitions OCR…</translation>
     </message>
 </context>
 <context>
@@ -6884,16 +12981,24 @@ Champs supplémentaires conservés : %8</translation>
         <translation>Carte des QSO</translation>
     </message>
     <message>
+        <source>Path preview</source>
+        <translation>Aperçu du chemin</translation>
+    </message>
+    <message>
         <source>Station or contact coordinates missing</source>
         <translation>Coordonnées de la station ou du contact manquantes</translation>
     </message>
     <message>
+        <source>Approximate destination (DXCC centre)</source>
+        <translation>Destination approximative (centre DXCC)</translation>
+    </message>
+    <message>
         <source>Satellite</source>
-        <translation type="unfinished">Satellite</translation>
+        <translation>Satellite</translation>
     </message>
     <message>
         <source>Replay</source>
-        <translation type="unfinished">Renvoyer les décodages</translation>
+        <translation>Renvoyer les décodages</translation>
     </message>
 </context>
 <context>
@@ -7141,6 +13246,297 @@ Champs supplémentaires conservés : %8</translation>
     <message>
         <source>LoTW confirmation (month)</source>
         <translation>Confirmation LoTW (mois)</translation>
+    </message>
+</context>
+<context>
+    <name>RadioNetDialog</name>
+    <message>
+        <source>Radio net manager</source>
+        <translation>Responsable du réseau radio</translation>
+    </message>
+    <message>
+        <source>Roster entries do not create QSO</source>
+        <translation>Les entrées de liste ne créent pas de QSO</translation>
+    </message>
+    <message>
+        <source>Edit participant</source>
+        <translation>Modifier un participant</translation>
+    </message>
+    <message>
+        <source>Save participant</source>
+        <translation>Enregistrer le participant</translation>
+    </message>
+    <message>
+        <source>The log changed; reopen the editor.</source>
+        <translation>Le journal a changé&#xa0;; rouvrez l&apos;éditeur.</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Annuler</translation>
+    </message>
+    <message>
+        <source>Details updated · %1 · %2</source>
+        <translation>Détails mis à jour · %1 · %2</translation>
+    </message>
+    <message>
+        <source>Details updated</source>
+        <translation>Détails mis à jour</translation>
+    </message>
+    <message>
+        <source>Radio net session</source>
+        <translation>Séance radio-net</translation>
+    </message>
+    <message>
+        <source>New session name</source>
+        <translation>Nouveau nom de session</translation>
+    </message>
+    <message>
+        <source>New radio net session name</source>
+        <translation>Nouveau nom de session radio net</translation>
+    </message>
+    <message>
+        <source>Start session</source>
+        <translation>Démarrer la session</translation>
+    </message>
+    <message>
+        <source>Close session</source>
+        <translation>Fermer la session</translation>
+    </message>
+    <message>
+        <source>Reopen</source>
+        <translation>Réouvrir</translation>
+    </message>
+    <message>
+        <source>Radio net reminders unavailable: %1</source>
+        <translation>Rappels radio net indisponibles&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>Reminder due for %1 — select session</source>
+        <translation>Rappel dû pour %1&#xa0;–&#xa0;sélectionner une session</translation>
+    </message>
+    <message>
+        <source>Started: %1 UTC</source>
+        <translation>Démarré&#xa0;: %1 UTC</translation>
+    </message>
+    <message>
+        <source>Start or select a session.</source>
+        <translation>Démarrez ou sélectionnez une session.</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Indicatif</translation>
+    </message>
+    <message>
+        <source>Participant callsign</source>
+        <translation>Indicatif du participant</translation>
+    </message>
+    <message>
+        <source>Participant differs from QSO call</source>
+        <translation>Le participant diffère de l&apos;appel QSO</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Nom</translation>
+    </message>
+    <message>
+        <source>Participant name</source>
+        <translation>Nom du participant</translation>
+    </message>
+    <message>
+        <source>Notes</source>
+        <translation>Notes</translation>
+    </message>
+    <message>
+        <source>Participant notes</source>
+        <translation>Notes des participants</translation>
+    </message>
+    <message>
+        <source>Check in</source>
+        <translation>Enregistrez-vous</translation>
+    </message>
+    <message>
+        <source>Next turn</source>
+        <translation>prochain tour</translation>
+    </message>
+    <message>
+        <source>Participants</source>
+        <translation>Participants</translation>
+    </message>
+    <message>
+        <source>Participant status for %1</source>
+        <translation>Statut de participant pour %1</translation>
+    </message>
+    <message>
+        <source>Present</source>
+        <translation>Présent</translation>
+    </message>
+    <message>
+        <source>Waiting</source>
+        <translation>En attente</translation>
+    </message>
+    <message>
+        <source>Absent</source>
+        <translation>Absent</translation>
+    </message>
+    <message>
+        <source>Departed</source>
+        <translation>Parti</translation>
+    </message>
+    <message>
+        <source>Move %1 up</source>
+        <translation>Déplacer %1 vers le haut</translation>
+    </message>
+    <message>
+        <source>Move %1 down</source>
+        <translation>Déplacer %1 vers le bas</translation>
+    </message>
+    <message>
+        <source>Participants: %1 · Present: %2 · Waiting: %3 · Absent: %4 · Departed: %5 · Check-ins: %6</source>
+        <translation>Participants : %1 · Présents : %2 · En attente : %3 · Absents : %4 · Départs : %5 · Enregistrements : %6</translation>
+    </message>
+    <message>
+        <source>Session history</source>
+        <translation>Historique des sessions</translation>
+    </message>
+    <message>
+        <source>Newer</source>
+        <translation>Plus récent</translation>
+    </message>
+    <message>
+        <source>Older</source>
+        <translation>Plus âgé</translation>
+    </message>
+    <message>
+        <source>Reminder set for %1 UTC</source>
+        <translation>Rappel défini pour %1 UTC</translation>
+    </message>
+    <message>
+        <source>Reminder cleared</source>
+        <translation>Rappel effacé</translation>
+    </message>
+    <message>
+        <source>Reminder (seconds)</source>
+        <translation>Rappel (secondes)</translation>
+    </message>
+    <message>
+        <source>Reminder duration in seconds</source>
+        <translation>Durée du rappel en secondes</translation>
+    </message>
+    <message>
+        <source>Set reminder</source>
+        <translation>Définir un rappel</translation>
+    </message>
+    <message>
+        <source>Clear reminder</source>
+        <translation>Effacer le rappel</translation>
+    </message>
+    <message>
+        <source>Reminder in %1 s</source>
+        <translation>Rappel dans %1 s</translation>
+    </message>
+    <message>
+        <source>Reminder due</source>
+        <translation>Rappel dû</translation>
+    </message>
+    <message>
+        <source>Session started</source>
+        <translation>Séance démarrée</translation>
+    </message>
+    <message>
+        <source>Session closed</source>
+        <translation>Séance close</translation>
+    </message>
+    <message>
+        <source>Session reopened</source>
+        <translation>Séance rouverte</translation>
+    </message>
+    <message>
+        <source>Checked in · %1 · %2</source>
+        <translation>Enregistré · %1 · %2</translation>
+    </message>
+    <message>
+        <source>Checked in</source>
+        <translation>Enregistré</translation>
+    </message>
+    <message>
+        <source>Turn</source>
+        <translation>Tourner</translation>
+    </message>
+    <message>
+        <source>Order changed</source>
+        <translation>Commande modifiée</translation>
+    </message>
+    <message>
+        <source>Status: %1</source>
+        <translation>Statut&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>Export radio net session</source>
+        <translation>Exporter une session radio</translation>
+    </message>
+    <message>
+        <source>JSON files (*.json)</source>
+        <translation>Fichiers JSON (*.json)</translation>
+    </message>
+    <message>
+        <source>Session exported.</source>
+        <translation>Séance exportée.</translation>
+    </message>
+    <message>
+        <source>Export failed: %1</source>
+        <translation>Échec de l&apos;exportation&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>Export JSON…</source>
+        <translation>Exporter JSON…</translation>
+    </message>
+    <message>
+        <source>Cancel export</source>
+        <translation>Annuler l&apos;exportation</translation>
+    </message>
+    <message>
+        <source>Finish or close the existing radio-net QSO draft first.</source>
+        <translation>Terminez ou fermez d&apos;abord le brouillon de QSO radio-net existant.</translation>
+    </message>
+    <message>
+        <source>Edit…</source>
+        <translation>Modifier…</translation>
+    </message>
+    <message>
+        <source>Edit participant %1</source>
+        <translation>Modifier le participant %1</translation>
+    </message>
+    <message>
+        <source>New QSO…</source>
+        <translation>Nouveau QSO…</translation>
+    </message>
+    <message>
+        <source>Prepare QSO for %1</source>
+        <translation>Préparer le QSO pour %1</translation>
+    </message>
+    <message>
+        <source>Reported session QSO</source>
+        <translation>QSO de session signalé</translation>
+    </message>
+    <message>
+        <source>Show history</source>
+        <translation>Afficher l&apos;historique</translation>
+    </message>
+    <message>
+        <source>Show reported QSO</source>
+        <translation>Afficher les QSO signalés</translation>
+    </message>
+    <message>
+        <source>Reported metadata may come from an imported log and does not prove local participation.</source>
+        <translation>Les métadonnées rapportées peuvent provenir d&apos;un journal importé et ne prouvent pas la participation locale.</translation>
+    </message>
+    <message>
+        <source>Reported participant: %1</source>
+        <translation>Participant signalé&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>Recent session history (latest 200)</source>
+        <translation>Historique récent de la session (dernière session 200)</translation>
     </message>
 </context>
 <context>
@@ -7734,6 +14130,88 @@ Champs supplémentaires conservés : %8</translation>
     </message>
 </context>
 <context>
+    <name>RoverDialog</name>
+    <message>
+        <source>Rover location history</source>
+        <translation>Historique de localisation du Rover</translation>
+    </message>
+    <message>
+        <source>Manual QSO locations; no radio control</source>
+        <translation>Emplacements manuels des QSO&#xa0;; pas de radiocommande</translation>
+    </message>
+    <message>
+        <source>A session records locator changes. New manual QSO use the position for their UTC minute. Other incoming QSO are not changed.</source>
+        <translation>Une session enregistre les modifications du localisateur. Les nouveaux QSO manuels utilisent la position pour leur minute UTC. Les autres QSO entrants ne sont pas modifiés.</translation>
+    </message>
+    <message>
+        <source>If positions change in the same minute, or an activation is active, enter My grid explicitly in the full QSO dialog.</source>
+        <translation>Si les positions changent dans la même minute, ou si une activation est active, entrez explicitement Ma grille dans la boîte de dialogue complète du QSO.</translation>
+    </message>
+    <message>
+        <source>New rover session name</source>
+        <translation>Nom de la nouvelle session mobile</translation>
+    </message>
+    <message>
+        <source>Station locator</source>
+        <translation>Localisateur de gare</translation>
+    </message>
+    <message>
+        <source>Rover station locator</source>
+        <translation>Localisateur de station Rover</translation>
+    </message>
+    <message>
+        <source>Start rover</source>
+        <translation>Démarrer le mobile</translation>
+    </message>
+    <message>
+        <source>Record position</source>
+        <translation>Enregistrer la position</translation>
+    </message>
+    <message>
+        <source>Close rover</source>
+        <translation>Fermer le mobile</translation>
+    </message>
+    <message>
+        <source>Active: %1 · current locator: %2</source>
+        <translation>Actif&#xa0;: %1 · Localisateur actuel&#xa0;: %2</translation>
+    </message>
+    <message>
+        <source>No active rover session</source>
+        <translation>Aucune session mobile active</translation>
+    </message>
+    <message>
+        <source>Rover session history</source>
+        <translation>Historique des sessions du mobile</translation>
+    </message>
+</context>
+<context>
+    <name>SettingsTransfer</name>
+    <message>
+        <source>Unsupported station profile field: %1</source>
+        <translation>Champ de profil de station non pris en charge&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>Unsupported settings section: %1</source>
+        <translation>Section des paramètres non pris en charge&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>Invalid or unsupported cluster sources</source>
+        <translation>Sources de cluster invalides ou non prises en charge</translation>
+    </message>
+    <message>
+        <source>Invalid or unsupported radio profile field</source>
+        <translation>Champ de profil radio invalide ou non pris en charge</translation>
+    </message>
+    <message>
+        <source>Invalid or unsupported rotor gateway configuration</source>
+        <translation>Configuration de la passerelle de rotor invalide ou non prise en charge</translation>
+    </message>
+    <message>
+        <source>Invalid or unsupported watched files</source>
+        <translation>Fichiers surveillés invalides ou non pris en charge</translation>
+    </message>
+</context>
+<context>
     <name>SetupDialog</name>
     <message>
         <source>Setup</source>
@@ -7824,6 +14302,174 @@ Champs supplémentaires conservés : %8</translation>
         <translation>Journaux ADIF (*.adi *.adif)</translation>
     </message>
     <message>
+        <source>Yes</source>
+        <translation>Oui</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Non</translation>
+    </message>
+    <message>
+        <source>Title: %1</source>
+        <translation>Titre : %1</translation>
+    </message>
+    <message>
+        <source>Revision: %1</source>
+        <translation>Révision&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>Callsigns: %1</source>
+        <translation>Indicatifs&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>Dates: %1 – %2</source>
+        <translation>Dates&#xa0;: %1 – %2</translation>
+    </message>
+    <message>
+        <source>Source: %1</source>
+        <translation>Source : %1</translation>
+    </message>
+    <message>
+        <source>Verified: %1</source>
+        <translation>Vérifié&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>Bands: %1</source>
+        <translation>Bandes&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>Modes: %1</source>
+        <translation>Modes&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>Objectives: %1</source>
+        <translation>Objectifs&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>Station profile UUID: %1</source>
+        <translation>Profil de station UUID&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>All profiles</source>
+        <translation>Tous les profils</translation>
+    </message>
+    <message>
+        <source>Archived: %1</source>
+        <translation>Archivé : %1</translation>
+    </message>
+    <message>
+        <source>Watch: %1</source>
+        <translation>Montre&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>Watch objectives only: %1</source>
+        <translation>Objectifs de montre uniquement&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>unchanged</source>
+        <translation>inchangé</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>actif</translation>
+    </message>
+    <message>
+        <source>Imported settings: state %1 · port %2. Applying changes the link immediately.</source>
+        <translation>Paramètres importés&#xa0;: état %1 · port %2. L&apos;application modifie le lien immédiatement.</translation>
+    </message>
+    <message>
+        <source>Settings file saved, but its summary could not be read: %1</source>
+        <translation>Fichier de paramètres enregistré, mais son résumé n&apos;a pas pu être lu&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>Settings file saved. Excluded: %1 credential-related entries and %2 unclassified entries.</source>
+        <translation>Fichier de paramètres enregistré. Exclus&#xa0;:&#xa0;entrées liées aux informations d&apos;identification %1 et entrées non classifiées %2.</translation>
+    </message>
+    <message>
+        <source>Mark API request reviewed</source>
+        <translation>Marquer la demande d&apos;API comme examinée</translation>
+    </message>
+    <message>
+        <source>Have you checked the original request, the log and any external effects? This records that you reviewed an unknown outcome; it does not modify or resend any QSO. The reviewed key remains blocked without automatic expiry. Do not retry blindly with another key.</source>
+        <translation>Avez-vous vérifié la demande initiale, le journal et les éventuels effets externes&#xa0;? Ceci enregistre que vous avez examiné un résultat inconnu&#xa0;; il ne modifie ni ne renvoie aucun QSO. La clé examinée reste bloquée sans expiration automatique. Ne réessayez pas aveuglément avec une autre clé.</translation>
+    </message>
+    <message>
+        <source>Review recorded; the original outcome remains unknown.</source>
+        <translation>Examen enregistré&#xa0;; le résultat initial reste inconnu.</translation>
+    </message>
+    <message>
+        <source>Review uncertain API notifications</source>
+        <translation>Examiner les notifications d&apos;API incertaines</translation>
+    </message>
+    <message>
+        <source>Have you checked these contacts and the affected services? The delivery outcome can remain unknown. This clears the warning without sending anything and retains the recorded API response for another 30 days.</source>
+        <translation>Avez-vous vérifié ces contacts et les services concernés ? Le résultat de la livraison peut rester inconnu. Cela efface l&apos;avertissement sans rien envoyer et conserve la réponse API enregistrée pendant 30 jours supplémentaires.</translation>
+    </message>
+    <message>
+        <source>Warning cleared; delivery may still be unknown.</source>
+        <translation>Avertissement effacé&#xa0;; la livraison peut encore être inconnue.</translation>
+    </message>
+    <message>
+        <source>Review LoTW batch</source>
+        <translation>Examiner le lot LoTW</translation>
+    </message>
+    <message>
+        <source>After an application crash, TQSL may still be running; wait until it stops. Clear this checkpoint only after checking the original batch in LoTW and correcting local QSO statuses. Clearing does not mark any QSO as sent and can allow another upload.</source>
+        <translation>Après un crash d&apos;application, TQSL peut toujours être en cours d&apos;exécution&#xa0;; attendez que ça s&apos;arrête. Effacez ce point de contrôle uniquement après avoir vérifié le lot d&apos;origine dans LoTW et corrigé les statuts des QSO locaux. La suppression ne marque aucun QSO comme envoyé et peut permettre un autre téléchargement.</translation>
+    </message>
+    <message>
+        <source>Review HRDLog request</source>
+        <translation>Examiner la demande HRDLog</translation>
+    </message>
+    <message>
+        <source>Check the original QSO in HRDLog and correct its local status before clearing this warning. Clearing it does not mark the QSO as sent and can permit another request.</source>
+        <translation>Vérifiez le QSO d&apos;origine dans HRDLog et corrigez son statut local avant d&apos;effacer cet avertissement. L&apos;effacer ne marque pas le QSO comme envoyé et peut permettre une autre demande.</translation>
+    </message>
+    <message>
+        <source>Review Wavelog request</source>
+        <translation>Examiner la demande de Wavelog</translation>
+    </message>
+    <message>
+        <source>Check the original QSO in the Wavelog station identified below and correct its local status before clearing this warning. Clearing it does not mark the QSO as sent and can permit another request.</source>
+        <translation>Vérifiez le QSO d&apos;origine dans la station Wavelog identifiée ci-dessous et corrigez son statut local avant d&apos;effacer cet avertissement. L&apos;effacer ne marque pas le QSO comme envoyé et peut permettre une autre demande.</translation>
+    </message>
+    <message>
+        <source>Review CRX request</source>
+        <translation>Examiner la demande CRX</translation>
+    </message>
+    <message>
+        <source>Check the original QSO in the remote CRX log and correct its local status before clearing this warning. Clearing it does not mark the QSO as sent and permits another request.</source>
+        <translation>Vérifiez le QSO d&apos;origine dans le journal CRX distant et corrigez son état local avant d&apos;effacer cet avertissement. L&apos;effacer ne marque pas le QSO comme envoyé et permet une autre demande.</translation>
+    </message>
+    <message>
+        <source>Recover CRX request without original log</source>
+        <translation>Récupérer la demande CRX sans le journal d&apos;origine</translation>
+    </message>
+    <message>
+        <source>Use this only if the original log file is unavailable or was replaced. Have you checked the remote CRX log? This records your review, clears the warning and permits another request. It does not update any local QSO; a retry may create a duplicate.</source>
+        <translation>Utilisez-le uniquement si le fichier journal d&apos;origine n&apos;est pas disponible ou a été remplacé. Avez-vous vérifié le journal CRX distant&#xa0;? Cela enregistre votre avis, efface l&apos;avertissement et permet une autre demande. Il ne met à jour aucun QSO local&#xa0;; une nouvelle tentative peut créer un doublon.</translation>
+    </message>
+    <message>
+        <source>Export settings</source>
+        <translation>Paramètres d&apos;exportation</translation>
+    </message>
+    <message>
+        <source>JSON files (*.json)</source>
+        <translation>Fichiers JSON (*.json)</translation>
+    </message>
+    <message>
+        <source>Review settings file</source>
+        <translation>Vérifier le fichier de paramètres</translation>
+    </message>
+    <message>
+        <source>Export protected credentials</source>
+        <translation>Exporter les identifiants protégés</translation>
+    </message>
+    <message>
+        <source>Import protected credentials</source>
+        <translation>Importer des informations d&apos;identification protégées</translation>
+    </message>
+    <message>
         <source>Backup folder</source>
         <translation>Dossier des sauvegardes</translation>
     </message>
@@ -7834,6 +14480,218 @@ Champs supplémentaires conservés : %8</translation>
     <message>
         <source>DecoDXLog %1 · Qt %2 · %3</source>
         <translation>DecoDXLog %1 · Qt %2 · %3</translation>
+    </message>
+    <message>
+        <source>Transfer settings</source>
+        <translation>Paramètres de transfert</translation>
+    </message>
+    <message>
+        <source>Export portable settings and station profiles to JSON. Passwords are excluded. Some settings and external resources are not yet included; keep a full backup of your log.</source>
+        <translation>Exportez les paramètres portables et les profils de station vers JSON. Les mots de passe sont exclus. Certains paramètres et ressources externes ne sont pas encore inclus&#xa0;; conservez une sauvegarde complète de votre journal.</translation>
+    </message>
+    <message>
+        <source>Contest and activation sessions, their serial numbers, and local API access keys stay with the original log or computer. Keep a log backup and create new API keys on the destination.</source>
+        <translation>Les sessions de concours et d&apos;activation, leurs numéros de série et les clés d&apos;accès à l&apos;API locale restent avec le journal ou l&apos;ordinateur d&apos;origine. Conservez une sauvegarde du journal et créez de nouvelles clés API sur la destination.</translation>
+    </message>
+    <message>
+        <source>The settings file can contain identifying details of QSOs referenced by award claims.</source>
+        <translation>Le fichier de paramètres peut contenir des détails d&apos;identification des QSO référencés par les demandes de récompense.</translation>
+    </message>
+    <message>
+        <source>Export settings…</source>
+        <translation>Exporter les paramètres…</translation>
+    </message>
+    <message>
+        <source>Review settings file…</source>
+        <translation>Vérifier le fichier de paramètres…</translation>
+    </message>
+    <message>
+        <source>A settings import is pending for: %1</source>
+        <translation>Une importation de paramètres est en attente pour&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>Cancel pending settings import</source>
+        <translation>Annuler l&apos;importation des paramètres en attente</translation>
+    </message>
+    <message>
+        <source>Pending settings import cancelled.</source>
+        <translation>Importation des paramètres en attente annulée.</translation>
+    </message>
+    <message>
+        <source>Portable settings: %1 · Device settings: %2 · Station profiles: %3 (%4 new) · Resources: %5. Existing profiles and conflicting resources are kept.</source>
+        <translation>Paramètres portables : %1 · Paramètres de l&apos;appareil : %2 · Profils de station : %3 (%4 nouveau) · Ressources : %5. Les profils existants et les ressources en conflit sont conservés.</translation>
+    </message>
+    <message>
+        <source>Saved reports: %1 · Contest goals: %2 · DX campaigns: %3 · QSL costs: %4 · QSL selections: %5 · Current activity report: %6. Existing items with the same identity are kept.</source>
+        <translation>Rapports enregistrés : %1 · Objectifs du concours : %2 · Campagnes DX : %3 · Coûts QSL : %4 · Sélections QSL : %5 · Rapport d&apos;activité en cours : %6. Les éléments existants ayant la même identité sont conservés.</translation>
+    </message>
+    <message>
+        <source>yes</source>
+        <translation>oui</translation>
+    </message>
+    <message>
+        <source>no</source>
+        <translation>non</translation>
+    </message>
+    <message>
+        <source>Award claims: %1 · ready: %2 · already present: %3 · with missing QSOs: %4. These counts are checked again at import; see the activity log for skipped claims.</source>
+        <translation>Réclamations d&apos;attribution&#xa0;: %1 · prêt&#xa0;: %2 · déjà présent&#xa0;: %3 · avec QSO manquants&#xa0;: %4. Ces décomptes sont à nouveau vérifiés lors de l&apos;importation&#xa0;; consultez le journal d&apos;activité pour les réclamations ignorées.</translation>
+    </message>
+    <message>
+        <source>Claims with missing QSOs (first five): %1</source>
+        <translation>Réclamations avec QSO manquants (cinq premiers)&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>Possible matching QSOs (candidate count in parentheses): %1. Suggestions are not linked automatically.</source>
+        <translation>QSO correspondants possibles (nombre de candidats entre parenthèses) : %1. Les suggestions ne sont pas liées automatiquement.</translation>
+    </message>
+    <message>
+        <source>Review each suggested QSO before choosing it. Only selected matches are imported; changed or deleted QSOs stop the import.</source>
+        <translation>Passez en revue chaque QSO suggéré avant de le choisir. Seules les correspondances sélectionnées sont importées&#xa0;; les QSO modifiés ou supprimés arrêtent l’importation.</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>Précédent</translation>
+    </message>
+    <message>
+        <source>Page %1 of %2</source>
+        <translation>Page %1 de %2</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>Suivant</translation>
+    </message>
+    <message>
+        <source>Do not associate</source>
+        <translation>Ne pas associer</translation>
+    </message>
+    <message>
+        <source>The imported activity report replaces the current report filter in this log.</source>
+        <translation>Le rapport d&apos;activité importé remplace le filtre de rapport actuel dans ce journal.</translation>
+    </message>
+    <message>
+        <source>Excluded from export: %1 credential-related entries and %2 unclassified entries.</source>
+        <translation>Exclus de l&apos;exportation&#xa0;:&#xa0;entrées liées aux informations d&apos;identification %1 et entrées non classifiées %2.</translation>
+    </message>
+    <message>
+        <source>Imported portable settings replace the corresponding settings on this computer when you restart.</source>
+        <translation>Les paramètres portables importés remplacent les paramètres correspondants sur cet ordinateur lorsque vous redémarrez.</translation>
+    </message>
+    <message>
+        <source>This file includes the number of backups to keep. A lower number can remove older backup copies during future cleanup. Check the backup settings after import.</source>
+        <translation>Ce fichier inclut le nombre de sauvegardes à conserver. Un nombre inférieur peut supprimer les anciennes copies de sauvegarde lors d&apos;un nettoyage ultérieur. Vérifiez les paramètres de sauvegarde après l&apos;importation.</translation>
+    </message>
+    <message>
+        <source>Saved log filters are merged by name. Existing conflicting filters are kept; filters from older files with an unidentifiable station are skipped.</source>
+        <translation>Les filtres de journaux enregistrés sont fusionnés par nom. Les filtres conflictuels existants sont conservés&#xa0;; les filtres des fichiers plus anciens avec une station non identifiable sont ignorés.</translation>
+    </message>
+    <message>
+        <source>Existing CRX logbook and Wavelog station selections are kept when these services are already configured here.</source>
+        <translation>Les sélections existantes du journal CRX et de la station Wavelog sont conservées lorsque ces services sont déjà configurés ici.</translation>
+    </message>
+    <message>
+        <source>An existing cloud account keeps its server and synchronization preferences.</source>
+        <translation>Un compte cloud existant conserve ses préférences de serveur et de synchronisation.</translation>
+    </message>
+    <message>
+        <source>Cluster sources are merged by identity. Login commands are included only in the protected credentials file; restart after importing settings and disable the matching source before restoring commands.</source>
+        <translation>Les sources de cluster sont fusionnées par identité. Les commandes de connexion sont incluses uniquement dans le fichier d&apos;informations d&apos;identification protégé ; redémarrez après avoir importé les paramètres et désactivez la source correspondante avant de restaurer les commandes.</translation>
+    </message>
+    <message>
+        <source>Include device settings (review ports and paths after import)</source>
+        <translation>Inclure les paramètres de l&apos;appareil (examiner les ports et les chemins après l&apos;importation)</translation>
+    </message>
+    <message>
+        <source>Imported watched files and Decodium recovery are disabled until you review their paths. CAT sharing, automatic rotor following and band routing also stay off.</source>
+        <translation>Les fichiers surveillés importés et la récupération Decodium sont désactivés jusqu&apos;à ce que vous examiniez leurs chemins. Le partage CAT, le suivi automatique du rotor et le routage de bande restent également désactivés.</translation>
+    </message>
+    <message>
+        <source>The imported N1MM port waits for review in the connection settings; the local port is kept.</source>
+        <translation>Le port N1MM importé attend d&apos;être examiné dans les paramètres de connexion&#xa0;; le port local est conservé.</translation>
+    </message>
+    <message>
+        <source>The imported local API port waits for review in the connection settings; the local port is kept.</source>
+        <translation>Le port API local importé attend d&apos;être examiné dans les paramètres de connexion&#xa0;; le port local est conservé.</translation>
+    </message>
+    <message>
+        <source>Imported UDP addresses and port wait for review in the connection settings; local values are kept.</source>
+        <translation>Les adresses UDP importées et le port attendent d&apos;être examinés dans les paramètres de connexion&#xa0;; les valeurs locales sont conservées.</translation>
+    </message>
+    <message>
+        <source>Imported DecoLink and HamHub settings wait for review in the connection settings; local values are kept.</source>
+        <translation>Les paramètres DecoLink et HamHub importés attendent d&apos;être examinés dans les paramètres de connexion&#xa0;; les valeurs locales sont conservées.</translation>
+    </message>
+    <message>
+        <source>Radio profiles are merged by identity. Existing profiles and the active local selection are kept.</source>
+        <translation>Les profils radio sont fusionnés par identité. Les profils existants et la sélection locale active sont conservés.</translation>
+    </message>
+    <message>
+        <source>Existing window mirrors are kept. Imported mirrors start with mouse forwarding disabled; review their target before enabling it.</source>
+        <translation>Les miroirs des fenêtres existants sont conservés. Les miroirs importés démarrent avec le transfert de la souris désactivé&#xa0;; revoir leur cible avant de l’activer.</translation>
+    </message>
+    <message>
+        <source>Prepare import for next start</source>
+        <translation>Préparer l&apos;importation pour le prochain démarrage</translation>
+    </message>
+    <message>
+        <source>Import prepared. Close and reopen DecoDXLog with this log to apply it.</source>
+        <translation>Importation préparée. Fermez et rouvrez DecoDXLog avec ce journal pour l&apos;appliquer.</translation>
+    </message>
+    <message>
+        <source>Protected service credentials</source>
+        <translation>Identifiants de service protégés</translation>
+    </message>
+    <message>
+        <source>Optional separate encrypted file for service accounts, including station-specific accounts. Import station profiles first. Existing credentials stay unchanged. Automatic QSL uploads are paused during import and can be re-enabled afterwards.</source>
+        <translation>Fichier crypté séparé facultatif pour les comptes de service, y compris les comptes spécifiques à la station. Importez d’abord les profils de station. Les informations d&apos;identification existantes restent inchangées. Les téléchargements QSL automatiques sont suspendus pendant l&apos;importation et peuvent être réactivés par la suite.</translation>
+    </message>
+    <message>
+        <source>The DecoDXLog Cloud sign-in is not included. Sign in again on the destination computer after importing.</source>
+        <translation>La connexion DecoDXLog Cloud n’est pas incluse. Connectez-vous à nouveau sur l&apos;ordinateur de destination après l&apos;importation.</translation>
+    </message>
+    <message>
+        <source>If a HamHub credential is imported, the HamHub link stays off until you enable it again.</source>
+        <translation>Si un identifiant HamHub est importé, le lien HamHub reste désactivé jusqu&apos;à ce que vous le réactiviez.</translation>
+    </message>
+    <message>
+        <source>New cluster sources are imported disabled. Restore their credentials and commands, then enable them when ready. Existing sources are unchanged.</source>
+        <translation>Les nouvelles sources de cluster sont importées désactivées. Restaurez leurs informations d&apos;identification et leurs commandes, puis activez-les lorsque vous êtes prêt. Les sources existantes restent inchangées.</translation>
+    </message>
+    <message>
+        <source>The protected file also contains cluster login commands. Import settings and restart first, then disable each matching cluster source before restoring commands. Restored commands are stored in the normal settings file.</source>
+        <translation>Le fichier protégé contient également des commandes de connexion au cluster. Importez les paramètres et redémarrez d&apos;abord, puis désactivez chaque source de cluster correspondante avant de restaurer les commandes. Les commandes restaurées sont stockées dans le fichier de paramètres normaux.</translation>
+    </message>
+    <message>
+        <source>A restored legacy Club Log application API key is saved in the system keystore. Older existing keys may still be in the normal settings file.</source>
+        <translation>Une clé API de l&apos;application Club Log héritée restaurée est enregistrée dans le magasin de clés du système. Les clés existantes plus anciennes peuvent toujours se trouver dans le fichier de paramètres normal.</translation>
+    </message>
+    <message>
+        <source>Export available credentials even if some need review</source>
+        <translation>Exportez les informations d’identification disponibles même si certaines doivent être révisées</translation>
+    </message>
+    <message>
+        <source>The file will be incomplete if credentials are unavailable. They remain unchanged on this computer; the result reports how many were omitted.</source>
+        <translation>Le dossier sera incomplet si les informations d&apos;identification ne sont pas disponibles. Ils restent inchangés sur cet ordinateur ; le résultat indique combien ont été omis.</translation>
+    </message>
+    <message>
+        <source>Protected credential transfer needs the system keychain and OpenSSL.</source>
+        <translation>Le transfert d’informations d’identification protégé nécessite le trousseau système et OpenSSL.</translation>
+    </message>
+    <message>
+        <source>File password (at least 12 characters for export)</source>
+        <translation>Mot de passe du fichier (au moins 12 caractères pour l&apos;exportation)</translation>
+    </message>
+    <message>
+        <source>Repeat password for export</source>
+        <translation>Répéter le mot de passe pour l&apos;exportation</translation>
+    </message>
+    <message>
+        <source>Export protected credentials…</source>
+        <translation>Exporter les identifiants protégés…</translation>
+    </message>
+    <message>
+        <source>Import protected credentials…</source>
+        <translation>Importer les identifiants protégés…</translation>
     </message>
     <message>
         <source>Log file</source>
@@ -7870,6 +14728,10 @@ Champs supplémentaires conservés : %8</translation>
     <message>
         <source>Load newer cty.csv…</source>
         <translation>Charger un cty.csv plus récent…</translation>
+    </message>
+    <message>
+        <source>CTY.DAT: %1. Updated automatically; CTY.CSV supplies DXCC numbers and remains the fallback.</source>
+        <translation>CTY.DAT&#xa0;: %1. Mis à jour automatiquement&#xa0;; CTY.CSV fournit les numéros DXCC et reste la solution de secours.</translation>
     </message>
     <message>
         <source>Source: %1. Updated files: country-files.com (AD1C). New QSOs from Decodium and manual entries get DXCC, country, zones and continent automatically; imported ADIF is kept as it is.</source>
@@ -7936,6 +14798,38 @@ Champs supplémentaires conservés : %8</translation>
         <translation>Même indicatif, même bande et même mode/sous-mode dans cette fenêtre comptent comme le même QSO.</translation>
     </message>
     <message>
+        <source>Accessibility</source>
+        <translation>Accessibilité</translation>
+    </message>
+    <message>
+        <source>Interface size</source>
+        <translation>Taille de l&apos;interface</translation>
+    </message>
+    <message>
+        <source>Normal (100%)</source>
+        <translation>Normale (100%)</translation>
+    </message>
+    <message>
+        <source>Large (125%)</source>
+        <translation>Grand (125%)</translation>
+    </message>
+    <message>
+        <source>Very large (150%)</source>
+        <translation>Très grand (150%)</translation>
+    </message>
+    <message>
+        <source>Restart DecoDXLog to apply the interface size.</source>
+        <translation>Redémarrez DecoDXLog pour appliquer la taille de l&apos;interface.</translation>
+    </message>
+    <message>
+        <source>High contrast</source>
+        <translation>Contraste élevé</translation>
+    </message>
+    <message>
+        <source>Increased spacing</source>
+        <translation>Espacement accru</translation>
+    </message>
+    <message>
         <source>Theme</source>
         <translation>Thème</translation>
     </message>
@@ -8000,6 +14894,18 @@ Champs supplémentaires conservés : %8</translation>
         <translation>Decodium / WSJT-X UDP</translation>
     </message>
     <message>
+        <source>Imported UDP settings are waiting for review. Loading them below does not change the connection until you press Apply.</source>
+        <translation>Les paramètres UDP importés sont en attente de révision. Les charger ci-dessous ne modifie pas la connexion tant que vous n&apos;appuyez pas sur Appliquer.</translation>
+    </message>
+    <message>
+        <source>Use imported UDP settings</source>
+        <translation>Utiliser les paramètres UDP importés</translation>
+    </message>
+    <message>
+        <source>Discard imported UDP settings</source>
+        <translation>Supprimer les paramètres UDP importés</translation>
+    </message>
+    <message>
         <source>Port</source>
         <translation>Port</translation>
     </message>
@@ -8052,8 +14958,196 @@ Champs supplémentaires conservés : %8</translation>
         <translation>introuvable : choisissez-le</translation>
     </message>
     <message>
+        <source>Imported N1MM port %1 is waiting for review. Loading it below does not start the listener until you press Apply.</source>
+        <translation>Le port N1MM importé %1 est en attente d&apos;examen. Le charger ci-dessous ne démarre pas l&apos;écouteur tant que vous n&apos;appuyez pas sur Appliquer.</translation>
+    </message>
+    <message>
+        <source>Use imported port</source>
+        <translation>Utiliser le port importé</translation>
+    </message>
+    <message>
+        <source>Discard imported port</source>
+        <translation>Supprimer le port importé</translation>
+    </message>
+    <message>
+        <source>Imported API port %1 is waiting for review. Loading it below does not start the interface until you press Apply.</source>
+        <translation>Le port API importé %1 est en attente de révision. Le charger ci-dessous ne démarre pas l’interface tant que vous n’appuyez pas sur Appliquer.</translation>
+    </message>
+    <message>
+        <source>Full access key (can log QSO)</source>
+        <translation>Clé d&apos;accès complet (peut enregistrer les QSO)</translation>
+    </message>
+    <message>
+        <source>Read-only key (cannot log QSO)</source>
+        <translation>Clé en lecture seule (impossible d&apos;enregistrer le QSO)</translation>
+    </message>
+    <message>
+        <source>Replace read-only key</source>
+        <translation>Remplacer la clé en lecture seule</translation>
+    </message>
+    <message>
+        <source>Create read-only key</source>
+        <translation>Créer une clé en lecture seule</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Révoquer</translation>
+    </message>
+    <message>
+        <source>Extension read-only keys</source>
+        <translation>Clés d&apos;extension en lecture seule</translation>
+    </message>
+    <message>
+        <source>Keys are stored in local settings. Give each trusted extension only the reads it needs; removing an extension does not revoke its key automatically.</source>
+        <translation>Les clés sont stockées dans les paramètres locaux. Donnez à chaque extension approuvée uniquement les lectures dont elle a besoin&#xa0;; la suppression d&apos;une extension ne révoque pas automatiquement sa clé.</translation>
+    </message>
+    <message>
+        <source>Extension ID</source>
+        <translation>ID de poste</translation>
+    </message>
+    <message>
+        <source>Create extension key</source>
+        <translation>Créer une clé d&apos;extension</translation>
+    </message>
+    <message>
+        <source>QSO</source>
+        <translation>QSO</translation>
+    </message>
+    <message>
+        <source>Tracker</source>
+        <translation>Traqueur</translation>
+    </message>
+    <message>
+        <source>Worked status</source>
+        <translation>Statut travaillé</translation>
+    </message>
+    <message>
+        <source>App status</source>
+        <translation>Statut de l&apos;application</translation>
+    </message>
+    <message>
+        <source>QSO events</source>
+        <translation>Événements QSO</translation>
+    </message>
+    <message>
+        <source>Review unresolved API requests</source>
+        <translation>Examiner les demandes d&apos;API non résolues</translation>
+    </message>
+    <message>
+        <source>A request may still be running or may have stopped before or after saving QSO. Check the log before any retry; this view does not clear requests. Showing at most 50 requests per page and 10 contacts each.</source>
+        <translation>Une requête peut être toujours en cours d&apos;exécution ou peut s&apos;être arrêtée avant ou après la sauvegarde du QSO. Vérifiez le journal avant toute nouvelle tentative&#xa0;; cette vue n&apos;efface pas les demandes. Affichage d&apos;un maximum de 50&#xa0;demandes par page et de 10&#xa0;contacts chacune.</translation>
+    </message>
+    <message>
+        <source>No unresolved API requests found in this log.</source>
+        <translation>Aucune demande d&apos;API non résolue trouvée dans ce journal.</translation>
+    </message>
+    <message>
+        <source>No unresolved requests on this page; refresh the list.</source>
+        <translation>Aucune demande non résolue sur cette page&#xa0;; actualiser la liste.</translation>
+    </message>
+    <message>
+        <source>Request %1 · %2 · source %3</source>
+        <translation>Demande %1 · %2 · source %3</translation>
+    </message>
+    <message>
+        <source>Requested serial: %1 · exchange: %2</source>
+        <translation>Numéro de série demandé : %1 · échange : %2</translation>
+    </message>
+    <message>
+        <source>not supplied</source>
+        <translation>non fourni</translation>
+    </message>
+    <message>
+        <source>Possible match in log</source>
+        <translation>Correspondance possible dans le journal</translation>
+    </message>
+    <message>
+        <source>No duplicate found</source>
+        <translation>Aucun doublon trouvé</translation>
+    </message>
+    <message>
+        <source>Match not checked</source>
+        <translation>Correspondance non vérifiée</translation>
+    </message>
+    <message>
+        <source>Repeated field %1 has conflicting values; inspect the original request.</source>
+        <translation>Le champ répété %1 contient des valeurs contradictoires&#xa0;; inspecter la demande initiale.</translation>
+    </message>
+    <message>
+        <source>Contact details are incomplete; inspect the original request.</source>
+        <translation>Les coordonnées sont incomplètes&#xa0;; inspecter la demande initiale.</translation>
+    </message>
+    <message>
+        <source>Mark reviewed…</source>
+        <translation>Marc a évalué…</translation>
+    </message>
+    <message>
+        <source>Matches use the duplicate check at review time; verify each contact in the log before acting.</source>
+        <translation>Les correspondances utilisent la vérification des doublons au moment de l&apos;examen&#xa0;; vérifiez chaque contact dans le journal avant d’agir.</translation>
+    </message>
+    <message>
+        <source>Page %1</source>
+        <translation>Page %1</translation>
+    </message>
+    <message>
+        <source>Notifications may still be in progress or may have stopped. Check the QSO and each service before taking action. Remote delivery is not guaranteed.</source>
+        <translation>Les notifications peuvent être toujours en cours ou arrêtées. Vérifiez le QSO et chaque service avant d&apos;agir. La livraison à distance n&apos;est pas garantie.</translation>
+    </message>
+    <message>
+        <source>No uncertain API notifications on this page.</source>
+        <translation>Aucune notification API incertaine sur cette page.</translation>
+    </message>
+    <message>
+        <source>The log changed; reload the notification.</source>
+        <translation>Le journal a changé&#xa0;; rechargez la notification.</translation>
+    </message>
+    <message>
+        <source>Request %1 · %2 · %3 QSO</source>
+        <translation>Demande %1 · %2 · %3 QSO</translation>
+    </message>
+    <message>
+        <source>QSO ID %1 · original contact no longer found · UUID %2</source>
+        <translation>ID QSO %1 · Le contact d&apos;origine n&apos;est plus trouvé · UUID %2</translation>
+    </message>
+    <message>
+        <source>%1 · %2 UTC · %3 · %4 · ID %5 · %6</source>
+        <translation>%1 · %2 UTC · %3 · %4 · ID %5 · %6</translation>
+    </message>
+    <message>
+        <source>deleted; current log data</source>
+        <translation>supprimé; données du journal actuel</translation>
+    </message>
+    <message>
+        <source>changed since save; current log data</source>
+        <translation>modifié depuis la sauvegarde&#xa0;; données du journal actuel</translation>
+    </message>
+    <message>
+        <source>unchanged since save</source>
+        <translation>inchangé depuis la sauvegarde</translation>
+    </message>
+    <message>
+        <source>Could not load this page; reload the notification.</source>
+        <translation>Impossible de charger cette page&#xa0;; rechargez la notification.</translation>
+    </message>
+    <message>
+        <source>QSO page %1</source>
+        <translation>Page QSO %1</translation>
+    </message>
+    <message>
+        <source>View every QSO page before marking this notification reviewed.</source>
+        <translation>Consultez chaque page QSO avant de marquer cette notification comme révisée.</translation>
+    </message>
+    <message>
         <source>DecoLink · log towards Decodium</source>
         <translation>DecoLink · le journal vers Decodium</translation>
+    </message>
+    <message>
+        <source>Apply imported link settings</source>
+        <translation>Appliquer les paramètres de lien importés</translation>
+    </message>
+    <message>
+        <source>Discard imported link settings</source>
+        <translation>Supprimer les paramètres de lien importés</translation>
     </message>
     <message>
         <source>Share the log with Decodium</source>
@@ -8243,6 +15337,46 @@ Champs supplémentaires conservés : %8</translation>
         <translation>Annuler</translation>
     </message>
     <message>
+        <source>Campaign conflict. Local: %1, revision %2, %3, %4 to %5. Cloud: %6, revision %7, %8, %9 to %10.</source>
+        <translation>Conflit de campagne. Local&#xa0;: %1, révision %2, %3, %4 à %5. Nuage&#xa0;: %6, révision %7, %8, %9 à %10.</translation>
+    </message>
+    <message>
+        <source>Local campaign details</source>
+        <translation>Détails de la campagne locale</translation>
+    </message>
+    <message>
+        <source>Cloud campaign details</source>
+        <translation>Détails de la campagne cloud</translation>
+    </message>
+    <message>
+        <source>Keep local campaign</source>
+        <translation>Gardez la campagne locale</translation>
+    </message>
+    <message>
+        <source>Use Cloud campaign</source>
+        <translation>Utiliser la campagne Cloud</translation>
+    </message>
+    <message>
+        <source>%1 was deleted remotely but has local edits. Keep local to send it again, or accept the remote deletion; the local version remains in history.</source>
+        <translation>%1 a été supprimé à distance mais comporte des modifications locales. Conservez local pour le renvoyer, ou acceptez la suppression à distance&#xa0;; la version locale reste dans l&apos;histoire.</translation>
+    </message>
+    <message>
+        <source>Keep local QSO</source>
+        <translation>Conserver le QSO local</translation>
+    </message>
+    <message>
+        <source>Accept remote deletion</source>
+        <translation>Accepter la suppression à distance</translation>
+    </message>
+    <message>
+        <source>Cloud passwords may replace passwords already on this device, or a previous import was interrupted. Allowing a retry can replace local service passwords with the cloud versions. You can turn password sync off to keep the local values.</source>
+        <translation>Les mots de passe cloud peuvent remplacer les mots de passe déjà présents sur cet appareil, ou une importation précédente a été interrompue. Autoriser une nouvelle tentative peut remplacer les mots de passe du service local par les versions cloud. Vous pouvez désactiver la synchronisation des mots de passe pour conserver les valeurs locales.</translation>
+    </message>
+    <message>
+        <source>Allow cloud retry</source>
+        <translation>Autoriser la nouvelle tentative cloud</translation>
+    </message>
+    <message>
         <source>Danger zone</source>
         <translation>Zone dangereuse</translation>
     </message>
@@ -8279,6 +15413,18 @@ Champs supplémentaires conservés : %8</translation>
         <translation>Une fois par jour</translation>
     </message>
     <message>
+        <source>Confirmations are matched by call, band, mode group (data, CW, phone) and time within 30 minutes, as LoTW does. A confirmed QSO becomes a new revision; grid, zones, state and county from LoTW update the matched contact. Earlier values remain in its history. Uploading to LoTW still goes through TQSL.</source>
+        <translation>Les confirmations sont comparées par appel, bande, groupe de modes (données, CW, téléphone) et heure dans les 30 minutes, comme le fait LoTW. Un QSO confirmé devient une nouvelle révision&#xa0;; la grille, les zones, l&apos;état et le comté de LoTW mettent à jour le contact correspondant. Les valeurs antérieures restent dans son histoire. Le téléchargement vers LoTW passe toujours par TQSL.</translation>
+    </message>
+    <message>
+        <source>Include QRZ Logbook</source>
+        <translation>Inclure le journal QRZ</translation>
+    </message>
+    <message>
+        <source>eQSL: the eQSLs received in the Inbox, without the SWL reports. QRZ Logbook: the QSOs of your logbook on QRZ that the other station confirmed. Only what arrived after the last download. Auto sync uses credentials from QSL services or a station profile. Enable QRZ Logbook here to include it in automatic confirmation checks. Confirmations are matched as for LoTW.</source>
+        <translation>eQSL&#xa0;: les eQSL reçus dans la boîte de réception, sans les rapports SWL. QRZ Logbook : les QSO de votre logbook sur QRZ que l&apos;autre station a confirmés. Uniquement ce qui est arrivé après le dernier téléchargement. La synchronisation automatique utilise les informations d&apos;identification des services QSL ou un profil de station. Activez le journal QRZ ici pour l&apos;inclure dans les contrôles de confirmation automatiques. Les confirmations correspondent comme pour LoTW.</translation>
+    </message>
+    <message>
         <source>Sending to LoTW (TQSL)</source>
         <translation>Envoi vers LoTW (TQSL)</translation>
     </message>
@@ -8295,8 +15441,36 @@ Champs supplémentaires conservés : %8</translation>
         <translation>Le certificat reste dans TQSL : DecoDXLog écrit un ADIF temporaire, TQSL le signe et l&apos;envoie. Les doublons ne sont pas une erreur, LoTW garde simplement celui qu&apos;il a déjà. L&apos;envoi, l&apos;envoi automatique et les compteurs sont dans l&apos;onglet QSL en bas.</translation>
     </message>
     <message>
+        <source>LoTW batch awaiting review: %1 contacts, location %2, log %3. No new LoTW upload can start until reviewed.</source>
+        <translation>Lot LoTW en attente d&apos;examen&#xa0;: contacts %1, emplacement %2, journal %3. Aucun nouveau téléchargement LoTW ne peut démarrer tant qu&apos;il n&apos;a pas été examiné.</translation>
+    </message>
+    <message>
+        <source>Acknowledge reviewed LoTW batch…</source>
+        <translation>Accuser réception du lot LoTW examiné…</translation>
+    </message>
+    <message>
         <source>the key Club Log gave you</source>
         <translation>la clé que Club Log vous a donnée</translation>
+    </message>
+    <message>
+        <source>CRX request awaiting review: %1 · %2 · %3 %4 UTC · %5 · log %6. Check the remote log before retrying.</source>
+        <translation>Demande CRX en attente d&apos;examen&#xa0;: %1 · %2 · %3 %4 UTC · %5 · journal %6. Vérifiez le journal distant avant de réessayer.</translation>
+    </message>
+    <message>
+        <source>CRX log ID: %1 · CRX QSO ID: %2 · Local QSO ID: %3</source>
+        <translation>ID du journal CRX&#xa0;: %1 · ID QSO CRX&#xa0;: %2 · ID QSO local&#xa0;: %3</translation>
+    </message>
+    <message>
+        <source>Acknowledge reviewed CRX request…</source>
+        <translation>Accuser réception de la demande CRX examinée…</translation>
+    </message>
+    <message>
+        <source>Original log unavailable: review CRX request…</source>
+        <translation>Journal d&apos;origine indisponible&#xa0;: examiner la demande CRX…</translation>
+    </message>
+    <message>
+        <source>CRX recovery reviews (latest first; retained locally, up to 100)</source>
+        <translation>Examens de récupération CRX (le dernier en premier&#xa0;; conservé localement, jusqu&apos;à 100)</translation>
     </message>
     <message>
         <source>Logbook on CRX</source>
@@ -8313,6 +15487,14 @@ Champs supplémentaires conservés : %8</translation>
     <message>
         <source>Send QSOs from</source>
         <translation>Envoyer les QSO depuis le</translation>
+    </message>
+    <message>
+        <source>HRDLog request awaiting review: %1 · %2 %3 UTC · %4 · local QSO %5 · log %6. Check HRDLog before retrying.</source>
+        <translation>Demande HRDLog en attente de révision&#xa0;: %1 · %2 %3 UTC · %4 · QSO local %5 · journal %6. Vérifiez HRDLog avant de réessayer.</translation>
+    </message>
+    <message>
+        <source>Acknowledge reviewed HRDLog request…</source>
+        <translation>Accuser réception de la demande HRDLog examinée…</translation>
     </message>
     <message>
         <source>QSL by email</source>
@@ -8891,6 +16073,34 @@ Champs supplémentaires conservés : %8</translation>
         <translation>Wavelog (et Cloudlog) est le journal web sur votre propre site. Ci-dessous il faut l&apos;adresse du site (par exemple log.monsite.fr) et une clé API avec droits de lecture et d&apos;écriture, créée dans Wavelog sous Account → API keys ; puis la station où écrire. L&apos;envoi, l&apos;envoi automatique et les compteurs sont dans l&apos;onglet QSL en bas.</translation>
     </message>
     <message>
+        <source>Wavelog request awaiting review: %1 · %2 %3 UTC · %4 · local QSO %5 · log %6 · server %7 · station %8. Check the original Wavelog server before retrying.</source>
+        <translation>Demande de journal d&apos;ondes en attente de révision&#xa0;: %1 · %2 %3 UTC · %4 · QSO local %5 · journal %6 · serveur %7 · station %8. Vérifiez le serveur Wavelog d&apos;origine avant de réessayer.</translation>
+    </message>
+    <message>
+        <source>Acknowledge reviewed Wavelog request…</source>
+        <translation>Accuser réception de la demande Wavelog examinée…</translation>
+    </message>
+    <message>
+        <source>Radio profiles could not be read. The original settings were kept; restore a settings backup before changing radio profiles.</source>
+        <translation>Les profils radio n&apos;ont pas pu être lus. Les paramètres d&apos;origine ont été conservés&#xa0;; restaurer une sauvegarde des paramètres avant de modifier les profils radio.</translation>
+    </message>
+    <message>
+        <source>Imported radio profiles: %1. You can use them while keeping the unreadable original locally. Restart DecoDXLog to apply them; the radio remains disconnected.</source>
+        <translation>Profils radio importés&#xa0;: %1. Vous pouvez les utiliser tout en conservant localement l’original illisible. Redémarrez DecoDXLog pour les appliquer&#xa0;; la radio reste déconnectée.</translation>
+    </message>
+    <message>
+        <source>Use imported radio profiles</source>
+        <translation>Utiliser des profils radio importés</translation>
+    </message>
+    <message>
+        <source>Imported profiles are ready. Restart DecoDXLog to use them.</source>
+        <translation>Les profils importés sont prêts. Redémarrez DecoDXLog pour les utiliser.</translation>
+    </message>
+    <message>
+        <source>Could not prepare radio profile recovery. The original settings are still kept.</source>
+        <translation>Impossible de préparer la récupération du profil radio. Les paramètres d&apos;origine sont toujours conservés.</translation>
+    </message>
+    <message>
         <source>flrig (XML-RPC)</source>
         <translation>flrig (XML-RPC)</translation>
     </message>
@@ -8915,12 +16125,20 @@ Champs supplémentaires conservés : %8</translation>
         <translation>par exemple COM5, COM9</translation>
     </message>
     <message>
+        <source>TS-590S: CAT DATA SEND selects the radio&apos;s USB/ACC2 data input for generic CAT PTT commands, independently of mode. Explicit microphone or data requests from a CAT client are respected. Select the input in the radio&apos;s menu 63. For generic front-microphone PTT, select The CAT itself (RIG).</source>
+        <translation>TS-590S&#xa0;:&#xa0;CAT DATA SEND sélectionne l&apos;entrée de données USB/ACC2 de la radio pour les commandes CAT PTT génériques, indépendamment du mode. Les demandes explicites de microphone ou de données d’un client CAT sont respectées. Sélectionnez l&apos;entrée dans le menu 63 de la radio. Pour le PTT générique du microphone frontal, sélectionnez Le CAT lui-même (RIG).</translation>
+    </message>
+    <message>
         <source>Reserved ports are not offered in the lists, are skipped when looking for the radio and are never opened for the CAT, the PTT, the CW key, the rotor or the SO2R box. To share the radio with Decodium, use its shared virtual port (DecoPort, a COM pair created by com0com): pick that port here, the same radio model as Decodium and its speed, or press Find the radio.</source>
         <translation>Les ports réservés n&apos;apparaissent pas dans les listes, sont ignorés lors de la recherche de la radio et ne sont jamais ouverts pour le CAT, le PTT, la clé CW, le rotor ou le boîtier SO2R. Pour partager la radio avec Decodium, utilisez son port virtuel partagé (DecoPort, une paire COM créée par com0com) : choisissez ce port ici, le même modèle de radio que Decodium et sa vitesse, ou appuyez sur Trouver la radio.</translation>
     </message>
     <message>
         <source>The port chosen above is reserved: DecoDXLog will not open it. Pick another one.</source>
         <translation>Le port choisi ci-dessus est réservé : DecoDXLog ne l&apos;ouvrira pas. Choisissez-en un autre.</translation>
+    </message>
+    <message>
+        <source>CAT DATA SEND (USB/ACC2)</source>
+        <translation>ENVOI DE DONNÉES CHAT (USB/ACC2)</translation>
     </message>
     <message>
         <source>Advanced serial parameters</source>
@@ -8999,8 +16217,20 @@ Champs supplémentaires conservés : %8</translation>
         <translation>Autoriser l&apos;émission</translation>
     </message>
     <message>
+        <source>Allow connections from the local network</source>
+        <translation>Autoriser les connexions depuis le réseau local</translation>
+    </message>
+    <message>
+        <source>Local network clients can connect without a password. Control and transmit permissions apply to all connected clients. Protect this port with your firewall and never forward it to the Internet.</source>
+        <translation>Les clients du réseau local peuvent se connecter sans mot de passe. Les autorisations de contrôle et de transmission s&apos;appliquent à tous les clients connectés. Protégez ce port avec votre pare-feu et ne le transférez jamais vers Internet.</translation>
+    </message>
+    <message>
         <source>Listening on 127.0.0.1:%1 · connected programs: %2 · in the other programs choose &quot;Hamlib NET rigctl&quot; with 127.0.0.1:%1</source>
         <translation>À l&apos;écoute sur 127.0.0.1:%1 · programmes connectés : %2 · dans les autres programmes choisissez « Hamlib NET rigctl » avec 127.0.0.1:%1</translation>
+    </message>
+    <message>
+        <source>Listening on the local network, port %1 · connected programs: %2</source>
+        <translation>Ecoute sur le réseau local, port %1 · programmes connectés : %2</translation>
     </message>
     <message>
         <source>Sharing not started: %1</source>
@@ -9043,6 +16273,14 @@ Champs supplémentaires conservés : %8</translation>
         <translation>K1EL WinKeyer</translation>
     </message>
     <message>
+        <source>Enable reviewed keyer</source>
+        <translation>Activer le keyer révisé</translation>
+    </message>
+    <message>
+        <source>review port before opening</source>
+        <translation>examiner le port avant l&apos;ouverture</translation>
+    </message>
+    <message>
         <source>WinKeyer v%1 ready</source>
         <translation>WinKeyer v%1 prêt</translation>
     </message>
@@ -9057,6 +16295,66 @@ Champs supplémentaires conservés : %8</translation>
     <message>
         <source>SO2R · two radios</source>
         <translation>SO2R · deux radios</translation>
+    </message>
+    <message>
+        <source>Spot routing by band. Routed spots tune only the selected radio and do not change the active entry, transmit focus or Decodium. Unavailable radios are not substituted.</source>
+        <translation>Routage ponctuel par bande. Les spots acheminés syntonisent uniquement la radio sélectionnée et ne modifient pas l&apos;entrée active, le focus de transmission ou le Decodium. Les radios indisponibles ne sont pas remplacées.</translation>
+    </message>
+    <message>
+        <source>Apply radio rules to band changes too</source>
+        <translation>Appliquez également les règles radio aux changements de bande</translation>
+    </message>
+    <message>
+        <source>Routed tuning requires the selected radio to report RX. A transmission reported by Decodium also blocks tuning.</source>
+        <translation>Le réglage routé nécessite que la radio sélectionnée signale RX. Une transmission rapportée par Decodium bloque également le réglage.</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Par défaut</translation>
+    </message>
+    <message>
+        <source>Radio 1</source>
+        <translation>Radio1</translation>
+    </message>
+    <message>
+        <source>Radio 2</source>
+        <translation>Radio2</translation>
+    </message>
+    <message>
+        <source>Second rotor</source>
+        <translation>Deuxième rotor</translation>
+    </message>
+    <message>
+        <source>Protocol</source>
+        <translation>Protocole</translation>
+    </message>
+    <message>
+        <source>rotor 2 connected</source>
+        <translation>rotor 2 connecté</translation>
+    </message>
+    <message>
+        <source>rotor 2 not connected</source>
+        <translation>rotor 2 non connecté</translation>
+    </message>
+    <message>
+        <source>Stop rotor 2</source>
+        <translation>Arrêter le rotor 2</translation>
+    </message>
+    <message>
+        <source>Automatically point the assigned rotor when tuning a routed spot</source>
+        <translation>Pointez automatiquement le rotor attribué lors du réglage d&apos;un spot routé</translation>
+    </message>
+    <message>
+        <source>Rotor 2 antenna offsets are in degrees; zero means the antenna follows the rotor heading.</source>
+        <translation>Les décalages de l&apos;antenne du rotor 2 sont en degrés&#xa0;; zéro signifie que l&apos;antenne suit le cap du rotor.</translation>
+    </message>
+    <message>
+        <source>Rotor 1</source>
+        <translation>Rotor 1</translation>
+    </message>
+    <message>
+        <source>Rotor 2</source>
+        <translation>Rotor 2</translation>
     </message>
     <message>
         <source>Second radio</source>
@@ -9284,7 +16582,7 @@ Champs supplémentaires conservés : %8</translation>
     </message>
     <message>
         <source>Profile name</source>
-        <translation type="unfinished">Nom du profil</translation>
+        <translation>Nom du profil</translation>
     </message>
     <message>
         <source>New</source>
@@ -9296,7 +16594,7 @@ Champs supplémentaires conservés : %8</translation>
     </message>
     <message>
         <source>Delete</source>
-        <translation type="unfinished">Supprimer</translation>
+        <translation>Supprimer</translation>
     </message>
     <message>
         <source>Each profile stores the CAT link, radio model, serial parameters, PTT/keyer ports and decoder audio device. Changes are saved automatically. The selected profile is restored when DecoDXLog starts again.</source>
@@ -9357,6 +16655,97 @@ Champs supplémentaires conservés : %8</translation>
     <message>
         <source>Updating DXCC in the background…</source>
         <translation>Mise à jour du DXCC en arrière-plan…</translation>
+    </message>
+</context>
+<context>
+    <name>SotaCatalogue</name>
+    <message>
+        <source>Cannot commit the catalogue file.</source>
+        <translation>Impossible de valider le fichier catalogue.</translation>
+    </message>
+    <message>
+        <source>Cannot commit the catalogue.</source>
+        <translation>Impossible de valider le catalogue.</translation>
+    </message>
+    <message>
+        <source>Cannot copy the CSV snapshot.</source>
+        <translation>Impossible de copier l&apos;instantané CSV.</translation>
+    </message>
+    <message>
+        <source>Cannot create a CSV snapshot.</source>
+        <translation>Impossible de créer un instantané CSV.</translation>
+    </message>
+    <message>
+        <source>Cannot create a temporary catalogue.</source>
+        <translation>Impossible de créer un catalogue temporaire.</translation>
+    </message>
+    <message>
+        <source>Cannot create the catalogue directory.</source>
+        <translation>Impossible de créer le répertoire du catalogue.</translation>
+    </message>
+    <message>
+        <source>Cannot create the temporary catalogue.</source>
+        <translation>Impossible de créer le catalogue temporaire.</translation>
+    </message>
+    <message>
+        <source>Cannot initialise the catalogue.</source>
+        <translation>Impossible d&apos;initialiser le catalogue.</translation>
+    </message>
+    <message>
+        <source>Cannot save the catalogue.</source>
+        <translation>Impossible de sauvegarder le catalogue.</translation>
+    </message>
+    <message>
+        <source>Cannot store catalogue metadata.</source>
+        <translation>Impossible de stocker les métadonnées du catalogue.</translation>
+    </message>
+    <message>
+        <source>Catalogue import cancelled or cannot read the CSV.</source>
+        <translation>L&apos;importation du catalogue a été annulée ou impossible de lire le CSV.</translation>
+    </message>
+    <message>
+        <source>Catalogue import cancelled or cannot read the catalogue.</source>
+        <translation>Importation du catalogue annulée ou impossible de lire le catalogue.</translation>
+    </message>
+    <message>
+        <source>Catalogue import cancelled.</source>
+        <translation>Importation du catalogue annulée.</translation>
+    </message>
+    <message>
+        <source>The CSV contains a malformed record.</source>
+        <translation>Le CSV contient un enregistrement mal formé.</translation>
+    </message>
+    <message>
+        <source>The CSV contains an invalid reference or validity period.</source>
+        <translation>Le CSV contient une référence ou une période de validité invalide.</translation>
+    </message>
+    <message>
+        <source>The CSV contains duplicate references or cannot be stored.</source>
+        <translation>Le CSV contient des références en double ou ne peut pas être stocké.</translation>
+    </message>
+    <message>
+        <source>The CSV is empty or cannot be read.</source>
+        <translation>Le CSV est vide ou ne peut pas être lu.</translation>
+    </message>
+    <message>
+        <source>The CSV is unavailable or exceeds the size limit.</source>
+        <translation>Le CSV n&apos;est pas disponible ou dépasse la taille limite.</translation>
+    </message>
+    <message>
+        <source>The SOTA CSV header or version is invalid.</source>
+        <translation>L&apos;en-tête ou la version SOTA CSV n&apos;est pas valide.</translation>
+    </message>
+    <message>
+        <source>The SOTA CSV is missing required columns.</source>
+        <translation>Le CSV SOTA ne contient pas de colonnes obligatoires.</translation>
+    </message>
+    <message>
+        <source>The destination changed and is not a SOTA catalogue.</source>
+        <translation>La destination a changé et n&apos;est pas un catalogue SOTA.</translation>
+    </message>
+    <message>
+        <source>The destination exists and is not a SOTA catalogue.</source>
+        <translation>La destination existe et n&apos;est pas un catalogue SOTA.</translation>
     </message>
 </context>
 <context>
@@ -9733,8 +17122,88 @@ Champs supplémentaires conservés : %8</translation>
 <context>
     <name>StatsWindow</name>
     <message>
+        <source>Loaded report: %1</source>
+        <translation>Rapport chargé&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>Enter a four-digit year or leave it empty.</source>
+        <translation>Entrez une année à quatre chiffres ou laissez-la vide.</translation>
+    </message>
+    <message>
+        <source>Load a saved report before updating it.</source>
+        <translation>Chargez un rapport enregistré avant de le mettre à jour.</translation>
+    </message>
+    <message>
+        <source>Saved report: %1</source>
+        <translation>Rapport enregistré&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>UTC day</source>
+        <translation>Jour UTC</translation>
+    </message>
+    <message>
+        <source>UTC hour</source>
+        <translation>Heure UTC</translation>
+    </message>
+    <message>
+        <source>No grouping</source>
+        <translation>Aucun regroupement</translation>
+    </message>
+    <message>
         <source>DecoDXLog — Statistics</source>
         <translation>DecoDXLog — Statistiques</translation>
+    </message>
+    <message>
+        <source>PDF exported.</source>
+        <translation>PDF exporté.</translation>
+    </message>
+    <message>
+        <source>Export activity report</source>
+        <translation>Rapport d&apos;activité à l&apos;exportation</translation>
+    </message>
+    <message>
+        <source>CSV files (*.csv)</source>
+        <translation>Fichiers CSV (*.csv)</translation>
+    </message>
+    <message>
+        <source>CSV exported.</source>
+        <translation>CSV exporté.</translation>
+    </message>
+    <message>
+        <source>Export report context</source>
+        <translation>Exporter le contexte du rapport</translation>
+    </message>
+    <message>
+        <source>JSON files (*.json)</source>
+        <translation>Fichiers JSON (*.json)</translation>
+    </message>
+    <message>
+        <source>Report context exported.</source>
+        <translation>Contexte du rapport exporté.</translation>
+    </message>
+    <message>
+        <source>Export report PDF</source>
+        <translation>Exporter le rapport PDF</translation>
+    </message>
+    <message>
+        <source>PDF files (*.pdf)</source>
+        <translation>Fichiers PDF (*.pdf)</translation>
+    </message>
+    <message>
+        <source>Remove saved report &apos;%1&apos; from this log?</source>
+        <translation>Supprimer le rapport enregistré «&#xa0;%1&#xa0;» de ce journal&#xa0;?</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Annuler</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Supprimer</translation>
+    </message>
+    <message>
+        <source>Saved report removed.</source>
+        <translation>Rapport enregistré supprimé.</translation>
     </message>
     <message>
         <source>no QSO</source>
@@ -9767,6 +17236,10 @@ Champs supplémentaires conservés : %8</translation>
     <message>
         <source>Awards and rankings</source>
         <translation>Diplômes et classements</translation>
+    </message>
+    <message>
+        <source>Activity report</source>
+        <translation>Rapport d&apos;activité</translation>
     </message>
     <message>
         <source>Refresh</source>
@@ -9839,6 +17312,242 @@ Champs supplémentaires conservés : %8</translation>
     <message>
         <source>no continent on these QSOs (fill in the DXCC)</source>
         <translation>aucun continent sur ces QSO (complétez le DXCC)</translation>
+    </message>
+    <message>
+        <source>Group recorded values by one to three dimensions and choose an aggregation. Custom fields use their stored ADIF text; missing values remain blank. Results do not establish award credit and are a read snapshot.</source>
+        <translation>Regroupez les valeurs enregistrées par une à trois dimensions et choisissez une agrégation. Les champs personnalisés utilisent leur texte ADIF stocké&#xa0;; les valeurs manquantes restent vides. Les résultats n’établissent pas de crédit d’attribution et constituent un instantané de lecture.</translation>
+    </message>
+    <message>
+        <source>Annual activity by station callsign and operator recorded in each QSO. Enter the club station callsign to restrict the report; blank station or operator values are not inferred. The log does not establish club membership. Results are a read snapshot.</source>
+        <translation>Activité annuelle par indicatif de station et opérateur enregistrée dans chaque QSO. Entrez l&apos;indicatif de la station du club pour restreindre le rapport&#xa0;; Les valeurs vides de la station ou de l&apos;opérateur ne sont pas déduites. Le journal n&apos;établit pas l&apos;adhésion au club. Les résultats sont un instantané de lecture.</translation>
+    </message>
+    <message>
+        <source>Confirmed records by service and elapsed UTC calendar days from QSO to recorded receipt date. Missing, invalid or earlier dates are excluded from the average. A QSO can appear under multiple services; this is not official award credit. Results are a read snapshot and may not include later changes.</source>
+        <translation>Enregistrements confirmés par service et jours calendaires UTC écoulés entre le QSO et la date de réception enregistrée. Les dates manquantes, invalides ou antérieures sont exclues de la moyenne. Un QSO peut apparaître sous plusieurs services&#xa0;; ce n&apos;est pas un crédit de récompense officiel. Les résultats sont un instantané de lecture et peuvent ne pas inclure de modifications ultérieures.</translation>
+    </message>
+    <message>
+        <source>Activity by reported antenna, band and own grid. Blank values were not recorded in the QSO; current station profiles are not used to fill gaps. Results are a read snapshot and may not include later changes.</source>
+        <translation>Activité par antenne signalée, bande et propre réseau. Les valeurs vides n&apos;ont pas été enregistrées dans le QSO&#xa0;; les profils de stations actuels ne sont pas utilisés pour combler les lacunes. Les résultats sont un instantané de lecture et peuvent ne pas inclure de modifications ultérieures.</translation>
+    </message>
+    <message>
+        <source>Station activity</source>
+        <translation>Activité de la gare</translation>
+    </message>
+    <message>
+        <source>Confirmation times</source>
+        <translation>Délais de confirmation</translation>
+    </message>
+    <message>
+        <source>Annual club activity</source>
+        <translation>Activité annuelle du club</translation>
+    </message>
+    <message>
+        <source>Custom report</source>
+        <translation>Rapport personnalisé</translation>
+    </message>
+    <message>
+        <source>Report type</source>
+        <translation>Type de rapport</translation>
+    </message>
+    <message>
+        <source>UTC year (all)</source>
+        <translation>Année UTC (toutes)</translation>
+    </message>
+    <message>
+        <source>Report UTC year</source>
+        <translation>Année UTC du rapport</translation>
+    </message>
+    <message>
+        <source>Band (all)</source>
+        <translation>Groupe (tous)</translation>
+    </message>
+    <message>
+        <source>Report band</source>
+        <translation>Bande de rapport</translation>
+    </message>
+    <message>
+        <source>Run report</source>
+        <translation>Exécuter le rapport</translation>
+    </message>
+    <message>
+        <source>Export context separately to preserve filters even for an empty CSV. Its SHA-256 identifies the CSV from this report snapshot.</source>
+        <translation>Exportez le contexte séparément pour conserver les filtres même pour un CSV vide. Son SHA-256 identifie le CSV à partir de cet instantané de rapport.</translation>
+    </message>
+    <message>
+        <source>Save filters</source>
+        <translation>Enregistrer les filtres</translation>
+    </message>
+    <message>
+        <source>Filters saved in this log.</source>
+        <translation>Filtres enregistrés dans ce journal.</translation>
+    </message>
+    <message>
+        <source>Load filters</source>
+        <translation>Charger les filtres</translation>
+    </message>
+    <message>
+        <source>Filters loaded from this log.</source>
+        <translation>Filtres chargés à partir de ce journal.</translation>
+    </message>
+    <message>
+        <source>Export CSV…</source>
+        <translation>Exporter au format CSV…</translation>
+    </message>
+    <message>
+        <source>Export PDF…</source>
+        <translation>Exporter le PDF…</translation>
+    </message>
+    <message>
+        <source>Export context…</source>
+        <translation>Contexte d’exportation…</translation>
+    </message>
+    <message>
+        <source>Saved reports</source>
+        <translation>Rapports enregistrés</translation>
+    </message>
+    <message>
+        <source>Reload list</source>
+        <translation>Recharger la liste</translation>
+    </message>
+    <message>
+        <source>Load report</source>
+        <translation>Charger le rapport</translation>
+    </message>
+    <message>
+        <source>Remove…</source>
+        <translation>Supprimer…</translation>
+    </message>
+    <message>
+        <source>Saved report name</source>
+        <translation>Nom du rapport enregistré</translation>
+    </message>
+    <message>
+        <source>Save as new</source>
+        <translation>Enregistrer comme neuf</translation>
+    </message>
+    <message>
+        <source>Update loaded report</source>
+        <translation>Mettre à jour le rapport chargé</translation>
+    </message>
+    <message>
+        <source>Recorded club station callsign (all if blank)</source>
+        <translation>Indicatif d&apos;appel de la station de club enregistré (tous s&apos;il est vide)</translation>
+    </message>
+    <message>
+        <source>Recorded club station callsign</source>
+        <translation>Indicatif d&apos;appel de la station de club enregistré</translation>
+    </message>
+    <message>
+        <source>Recorded mode or submode (all if blank)</source>
+        <translation>Mode ou sous-mode enregistré (tous s&apos;il est vide)</translation>
+    </message>
+    <message>
+        <source>Report recorded mode or submode</source>
+        <translation>Mode ou sous-mode enregistré du rapport</translation>
+    </message>
+    <message>
+        <source>Mode filter matches the recorded submode when present, otherwise the recorded mode; it does not expand mode families.</source>
+        <translation>Le filtre de mode correspond au sous-mode enregistré lorsqu&apos;il est présent, sinon au mode enregistré&#xa0;; il n&apos;étend pas les familles de modes.</translation>
+    </message>
+    <message>
+        <source>First grouping dimension</source>
+        <translation>Première dimension de regroupement</translation>
+    </message>
+    <message>
+        <source>Second grouping dimension</source>
+        <translation>Deuxième dimension de regroupement</translation>
+    </message>
+    <message>
+        <source>Third grouping dimension</source>
+        <translation>Troisième dimension de regroupement</translation>
+    </message>
+    <message>
+        <source>Count QSO</source>
+        <translation>Compter les QSO</translation>
+    </message>
+    <message>
+        <source>Distinct calls</source>
+        <translation>Appels distincts</translation>
+    </message>
+    <message>
+        <source>Distinct UTC days</source>
+        <translation>Jours UTC distincts</translation>
+    </message>
+    <message>
+        <source>Mean TX power (W)</source>
+        <translation>Puissance TX moyenne (W)</translation>
+    </message>
+    <message>
+        <source>Distinct recorded DXCC</source>
+        <translation>DXCC enregistré distinct</translation>
+    </message>
+    <message>
+        <source>Aggregation</source>
+        <translation>Agrégation</translation>
+    </message>
+    <message>
+        <source>Preparing report…</source>
+        <translation>Préparation du rapport…</translation>
+    </message>
+    <message>
+        <source>Snapshot %1 · year %2 · band %3 · %4 groups%5</source>
+        <translation>Instantané %1 · année %2 · bande %3 · groupes %4%5</translation>
+    </message>
+    <message>
+        <source>all</source>
+        <translation>toutes</translation>
+    </message>
+    <message>
+        <source> · truncated; refine filters before export</source>
+        <translation> · tronqué; affiner les filtres avant l&apos;exportation</translation>
+    </message>
+    <message>
+        <source>Recorded mode or submode: %1</source>
+        <translation>Mode ou sous-mode enregistré&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>Recorded station filter: %1</source>
+        <translation>Filtre de station enregistrée&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>Mean TX power (W) · samples · excluded</source>
+        <translation>Puissance TX moyenne (W) · échantillons · exclus</translation>
+    </message>
+    <message>
+        <source>UTC year · recorded station · recorded operator · QSO</source>
+        <translation>Année UTC · station enregistrée · opérateur enregistré · QSO</translation>
+    </message>
+    <message>
+        <source>Service · confirmed · dated · missing · invalid · earlier · average days</source>
+        <translation>Service · confirmé · daté · manquant · invalide · plus tôt · jours moyens</translation>
+    </message>
+    <message>
+        <source>Antenna · band · own grid · QSO</source>
+        <translation>Antenne · bande · propre grille · QSO</translation>
+    </message>
+    <message>
+        <source>Counts distinct UTC calendar dates with at least one recorded QSO; unparseable dates are excluded. This does not measure operating duration or award eligibility.</source>
+        <translation>Compte les dates distinctes du calendrier UTC avec au moins un QSO enregistré&#xa0;; les dates impossibles à analyser sont exclues. Cela ne mesure pas la durée de fonctionnement ni l’éligibilité aux récompenses.</translation>
+    </message>
+    <message>
+        <source>Uses recorded TX power, not measured output. Missing, invalid and negative values are excluded; zero is included.</source>
+        <translation>Utilise la puissance TX enregistrée, pas la sortie mesurée. Les valeurs manquantes, invalides et négatives sont exclues&#xa0;; zéro est inclus.</translation>
+    </message>
+    <message>
+        <source>Day and hour use recorded timestamps in UTC; invalid timestamps are grouped as not recorded.</source>
+        <translation>Le jour et l&apos;heure utilisent les horodatages enregistrés en UTC&#xa0;; les horodatages non valides sont regroupés comme non enregistrés.</translation>
+    </message>
+    <message>
+        <source>DXCC groups use the numeric entity recorded in each QSO. Missing or zero values are grouped as not recorded; entity and award eligibility are not verified.</source>
+        <translation>Les groupes DXCC utilisent l&apos;entité numérique enregistrée dans chaque QSO. Les valeurs manquantes ou nulles sont regroupées comme non enregistrées&#xa0;; l’entité et l’éligibilité aux récompenses ne sont pas vérifiées.</translation>
+    </message>
+    <message>
+        <source>Counts distinct positive DXCC numbers recorded in matching QSO; missing values are excluded. This does not validate entities, identify new ones, or establish award credit.</source>
+        <translation>Compte les nombres DXCC positifs distincts enregistrés dans les QSO correspondants&#xa0;; les valeurs manquantes sont exclues. Cela ne valide pas les entités, n’en identifie pas de nouvelles et n’établit pas de crédits d’attribution.</translation>
+    </message>
+    <message>
+        <source>(not recorded)</source>
+        <translation>(non enregistré)</translation>
     </message>
 </context>
 <context>
@@ -9916,11 +17625,11 @@ Champs supplémentaires conservés : %8</translation>
     </message>
     <message>
         <source>PREDICT satellite tracker…</source>
-        <translation type="unfinished"></translation>
+        <translation>PREDICT traqueur satellite…</translation>
     </message>
     <message>
         <source>Radio net manager…</source>
-        <translation type="unfinished"></translation>
+        <translation>Responsable du réseau radio…</translation>
     </message>
     <message>
         <source>Decodium traffic monitor…</source>
@@ -9928,15 +17637,23 @@ Champs supplémentaires conservés : %8</translation>
     </message>
     <message>
         <source>Undo last import…</source>
-        <translation type="unfinished"></translation>
+        <translation>Annuler la dernière importation…</translation>
     </message>
     <message>
         <source>Import a log (ADIF, CSV, N1MM)…</source>
         <translation>Importer un log (ADIF, CSV, N1MM)…</translation>
     </message>
     <message>
+        <source>Main menu</source>
+        <translation>Menu principal</translation>
+    </message>
+    <message>
         <source>Export a period (from… to…)…</source>
         <translation>Exporter une période (du… au…)…</translation>
+    </message>
+    <message>
+        <source>Rover</source>
+        <translation>Rover</translation>
     </message>
     <message>
         <source>Split off</source>
@@ -9961,6 +17678,14 @@ Champs supplémentaires conservés : %8</translation>
     <message>
         <source>Setup ▾</source>
         <translation>Réglages ▾</translation>
+    </message>
+    <message>
+        <source>VUCC</source>
+        <translation>VUCC</translation>
+    </message>
+    <message>
+        <source>Marathon</source>
+        <translation>Marathon</translation>
     </message>
     <message>
         <source>Contest Mode · %1 · %2/%3 ▾</source>
@@ -10037,6 +17762,10 @@ Champs supplémentaires conservés : %8</translation>
     <message>
         <source>Panels</source>
         <translation>Panneaux</translation>
+    </message>
+    <message>
+        <source>A complete callsign matches exactly. Use call: for partial calls, or all: to search calls, locators, names, QTH and comments.</source>
+        <translation>Un indicatif complet correspond exactement. Utilisez call&#xa0;: pour les appels partiels, ou tous&#xa0;: pour rechercher des appels, des localisateurs, des noms, des QTH et des commentaires.</translation>
     </message>
     <message>
         <source>Search: %1</source>
@@ -10128,15 +17857,15 @@ Champs supplémentaires conservés : %8</translation>
     </message>
     <message>
         <source>Rover location history…</source>
-        <translation type="unfinished"></translation>
+        <translation>Historique de localisation du Rover…</translation>
     </message>
     <message>
         <source>Rover: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Rover&#xa0;: %1</translation>
     </message>
     <message>
         <source>Historical QSO entry…</source>
-        <translation type="unfinished"></translation>
+        <translation>Entrée QSO historique…</translation>
     </message>
 </context>
 <context>
@@ -10445,6 +18174,25 @@ Champs supplémentaires conservés : %8</translation>
     </message>
 </context>
 <context>
+    <name>Vucc</name>
+    <message>
+        <source>QSO %1: invalid receive frequency needs review</source>
+        <translation>QSO %1&#xa0;: la fréquence de réception invalide doit être révisée</translation>
+    </message>
+    <message>
+        <source>QSO %1: unrecognized receive frequency needs review</source>
+        <translation>QSO %1&#xa0;: la fréquence de réception non reconnue doit être révisée</translation>
+    </message>
+    <message>
+        <source>QSO %1: recorded crossband or inconsistent receive frequency needs review</source>
+        <translation>QSO %1&#xa0;: bande croisée enregistrée ou fréquence de réception incohérente à examiner</translation>
+    </message>
+    <message>
+        <source>QSO %1: ambiguous ADIF extra fields</source>
+        <translation>QSO %1&#xa0;: champs supplémentaires ADIF ambigus</translation>
+    </message>
+</context>
+<context>
     <name>WebClusterButton</name>
     <message>
         <source>Open the web cluster</source>
@@ -10747,6 +18495,33 @@ Champs supplémentaires conservés : %8</translation>
     </message>
 </context>
 <context>
+    <name>decolog::app</name>
+    <message>
+        <source>Cannot open a consistent preview of the log.</source>
+        <translation>Impossible d&apos;ouvrir un aperçu cohérent du journal.</translation>
+    </message>
+    <message>
+        <source>The session journal is unavailable or inconsistent.</source>
+        <translation>Le journal de session est indisponible ou incohérent.</translation>
+    </message>
+    <message>
+        <source>Cannot read the session QSO.</source>
+        <translation>Impossible de lire le QSO de la session.</translation>
+    </message>
+    <message>
+        <source>Preview cancelled.</source>
+        <translation>Aperçu annulé.</translation>
+    </message>
+    <message>
+        <source>Cannot fingerprint the session QSO.</source>
+        <translation>Impossible d&apos;empreinte digitale du QSO de session.</translation>
+    </message>
+    <message>
+        <source>Cannot complete the log preview.</source>
+        <translation>Impossible de terminer l&apos;aperçu du journal.</translation>
+    </message>
+</context>
+<context>
     <name>decolog::app::ActivationController</name>
     <message>
         <source>Choose what kind of session it is</source>
@@ -10761,8 +18536,16 @@ Champs supplémentaires conservés : %8</translation>
         <translation>Un concours a besoin de son nom (CONTEST_ID)</translation>
     </message>
     <message>
+        <source>Cannot save activation session</source>
+        <translation>Impossible d&apos;enregistrer la session d&apos;activation</translation>
+    </message>
+    <message>
         <source>Session open: %1 · grid %2</source>
         <translation>Session ouverte : %1 · locator %2</translation>
+    </message>
+    <message>
+        <source>Cannot change the contest. Check for a pending or granted serial and database errors.</source>
+        <translation>Impossible de modifier le concours. Recherchez les erreurs de série et de base de données en attente ou accordées.</translation>
     </message>
     <message numerus="yes">
         <source>Session closed: %1 · %n QSO</source>
@@ -10787,12 +18570,312 @@ Champs supplémentaires conservés : %8</translation>
         </translation>
     </message>
     <message>
+        <source>Open a tracked ARRL-10 contest session first.</source>
+        <translation>Ouvrez d’abord une session de concours ARRL-10 suivie.</translation>
+    </message>
+    <message>
+        <source>Enter the reviewed contest start with an explicit UTC offset.</source>
+        <translation>Entrez le début du concours révisé avec un décalage UTC explicite.</translation>
+    </message>
+    <message>
+        <source>The open log file cannot be verified; reopen it before reviewing.</source>
+        <translation>Le fichier journal ouvert ne peut pas être vérifié&#xa0;; rouvrez-le avant de le réviser.</translation>
+    </message>
+    <message>
+        <source>Cannot verify the log revision.</source>
+        <translation>Impossible de vérifier la révision du journal.</translation>
+    </message>
+    <message>
+        <source>Cannot open a consistent session review.</source>
+        <translation>Impossible d&apos;ouvrir une révision de session cohérente.</translation>
+    </message>
+    <message>
+        <source>Cannot read the session QSO.</source>
+        <translation>Impossible de lire le QSO de la session.</translation>
+    </message>
+    <message>
+        <source>Session exceeds the 1,000-QSO review limit.</source>
+        <translation>La session dépasse la limite de révision de 1 000 QSO.</translation>
+    </message>
+    <message>
+        <source>Cannot read a session QSO: %1</source>
+        <translation>Impossible de lire un QSO de session&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>Cannot finish reading the session QSO.</source>
+        <translation>Impossible de terminer la lecture du QSO de la session.</translation>
+    </message>
+    <message>
+        <source>Cannot finish the consistent session review.</source>
+        <translation>Impossible de terminer la révision cohérente de la session.</translation>
+    </message>
+    <message>
+        <source>The log file changed; run the review again.</source>
+        <translation>Le fichier journal a changé&#xa0;; relancez l&apos;examen.</translation>
+    </message>
+    <message>
+        <source>The log changed; run the review again.</source>
+        <translation>Le journal a changé&#xa0;; relancez l&apos;examen.</translation>
+    </message>
+    <message>
+        <source>Select a valid contest mode category.</source>
+        <translation>Sélectionnez une catégorie de mode concours valide.</translation>
+    </message>
+    <message>
+        <source>The session review changed; run it again before scoring.</source>
+        <translation>La revue de la séance a changé&#xa0;; exécutez-le à nouveau avant de marquer.</translation>
+    </message>
+    <message>
+        <source>Too many review entries.</source>
+        <translation>Trop d&apos;entrées de révision.</translation>
+    </message>
+    <message>
+        <source>A review entry is invalid or duplicated.</source>
+        <translation>Une entrée d&apos;avis est invalide ou dupliquée.</translation>
+    </message>
+    <message>
+        <source>Review the DXCC eligibility before using a DX entry.</source>
+        <translation>Vérifiez l’éligibilité DXCC avant d’utiliser une entrée DX.</translation>
+    </message>
+    <message>
+        <source>Cannot open a consistent score preview.</source>
+        <translation>Impossible d&apos;ouvrir un aperçu de partition cohérent.</translation>
+    </message>
+    <message>
+        <source>Resolve the uncertain session assignment before reviewing this QSO.</source>
+        <translation>Résolvez l’affectation de session incertaine avant de revoir ce QSO.</translation>
+    </message>
+    <message>
+        <source>Cannot finish the consistent score preview.</source>
+        <translation>Impossible de terminer l&apos;aperçu cohérent de la partition.</translation>
+    </message>
+    <message>
+        <source>Confirm that all operating intervals for this period are included.</source>
+        <translation>Confirmez que tous les intervalles de fonctionnement pour cette période sont inclus.</translation>
+    </message>
+    <message>
+        <source>The interval list is too long.</source>
+        <translation>La liste d&apos;intervalles est trop longue.</translation>
+    </message>
+    <message>
+        <source>The session review changed; run it again.</source>
+        <translation>La revue de la séance a changé&#xa0;; exécutez-le à nouveau.</translation>
+    </message>
+    <message>
+        <source>Use one UTC start/end interval per line.</source>
+        <translation>Utilisez un intervalle de début/fin UTC par ligne.</translation>
+    </message>
+    <message>
+        <source>Each interval endpoint must have an explicit UTC offset.</source>
+        <translation>Chaque point de terminaison d’intervalle doit avoir un décalage UTC explicite.</translation>
+    </message>
+    <message>
+        <source>Use at most 100 operating intervals.</source>
+        <translation>Utilisez au maximum 100 intervalles de fonctionnement.</translation>
+    </message>
+    <message>
+        <source>Operating intervals overlap.</source>
+        <translation>Les intervalles de fonctionnement se chevauchent.</translation>
+    </message>
+    <message>
+        <source>Check that each UTC interval is valid and inside the 48-hour contest period.</source>
+        <translation>Vérifiez que chaque intervalle UTC est valide et dans la période de concours de 48 heures.</translation>
+    </message>
+    <message>
+        <source>Invalid review page.</source>
+        <translation>Page d&apos;avis invalide.</translation>
+    </message>
+    <message>
+        <source>This session has no tracked identity; its QSO cannot be attributed automatically.</source>
+        <translation>Cette session n&apos;a pas d&apos;identité suivie&#xa0;; son QSO ne peut pas être attribué automatiquement.</translation>
+    </message>
+    <message>
+        <source>The log is not open.</source>
+        <translation>Le journal n&apos;est pas ouvert.</translation>
+    </message>
+    <message>
+        <source>The log or session changed; recalculate the preview.</source>
+        <translation>Le journal ou la session a changé&#xa0;; recalculer l&apos;aperçu.</translation>
+    </message>
+    <message>
+        <source>The activation history cannot be checked.</source>
+        <translation>L&apos;historique d&apos;activation ne peut pas être vérifié.</translation>
+    </message>
+    <message>
+        <source>The activation session changed; select it again.</source>
+        <translation>La session d&apos;activation a changé&#xa0;; sélectionnez-le à nouveau.</translation>
+    </message>
+    <message>
+        <source>The log identity changed.</source>
+        <translation>L&apos;identité du journal a changé.</translation>
+    </message>
+    <message>
+        <source>The log changed; the change may have completed in the previous log.</source>
+        <translation>Le journal a changé&#xa0;; la modification a peut-être été effectuée dans le journal précédent.</translation>
+    </message>
+    <message>
+        <source>The log changed; load goals again.</source>
+        <translation>Le journal a changé&#xa0;; charger à nouveau les objectifs.</translation>
+    </message>
+    <message>
+        <source>Cannot open the selected report file.</source>
+        <translation>Impossible d&apos;ouvrir le fichier de rapport sélectionné.</translation>
+    </message>
+    <message>
+        <source>Could not read the complete report file.</source>
+        <translation>Impossible de lire le fichier de rapport complet.</translation>
+    </message>
+    <message>
+        <source>The log changed; compare again.</source>
+        <translation>Le journal a changé&#xa0;; comparer à nouveau.</translation>
+    </message>
+    <message>
+        <source>The reviewed log identity changed.</source>
+        <translation>L&apos;identité du journal examiné a changé.</translation>
+    </message>
+    <message>
+        <source>The log changed; search again.</source>
+        <translation>Le journal a changé&#xa0;; chercher à nouveau.</translation>
+    </message>
+    <message>
+        <source>The log changed; reload report history.</source>
+        <translation>Le journal a changé&#xa0;; recharger l&apos;historique des rapports.</translation>
+    </message>
+    <message>
+        <source>The archived report is no longer available.</source>
+        <translation>Le rapport archivé n&apos;est plus disponible.</translation>
+    </message>
+    <message>
+        <source>The archived report changed or is damaged.</source>
+        <translation>Le rapport archivé a changé ou est endommagé.</translation>
+    </message>
+    <message>
+        <source>Choose a file other than the log database and its SQLite files.</source>
+        <translation>Choisissez un fichier autre que la base de données de journaux et ses fichiers SQLite.</translation>
+    </message>
+    <message>
+        <source>Exported to %1.</source>
+        <translation>Exporté vers %1.</translation>
+    </message>
+    <message>
+        <source>Saved in %1 (report %2).</source>
+        <translation>Enregistré dans %1 (rapport %2).</translation>
+    </message>
+    <message>
+        <source>Could not archive the report.</source>
+        <translation>Impossible d&apos;archiver le rapport.</translation>
+    </message>
+    <message>
+        <source>A tracked session and an open file-backed log are required.</source>
+        <translation>Une session suivie et un journal ouvert sauvegardé sur fichier sont requis.</translation>
+    </message>
+    <message>
+        <source>Cannot open the log for preview.</source>
+        <translation>Impossible d&apos;ouvrir le journal pour un aperçu.</translation>
+    </message>
+    <message>
+        <source>Preview cancelled.</source>
+        <translation>Aperçu annulé.</translation>
+    </message>
+    <message>
+        <source>Cannot open the log for export.</source>
+        <translation>Impossible d&apos;ouvrir le journal pour l&apos;exporter.</translation>
+    </message>
+    <message>
+        <source>Cannot open a consistent export snapshot.</source>
+        <translation>Impossible d&apos;ouvrir un instantané d&apos;exportation cohérent.</translation>
+    </message>
+    <message>
+        <source>The selected group changed; calculate the preview again.</source>
+        <translation>Le groupe sélectionné a changé ; calculez à nouveau l&apos;aperçu.</translation>
+    </message>
+    <message>
+        <source>Cannot read QSO %1: %2</source>
+        <translation>Impossible de lire le QSO %1&#xa0;: %2</translation>
+    </message>
+    <message>
+        <source>QSO %1 is missing the required POTA field %2.</source>
+        <translation>Le QSO %1 ne contient pas le champ POTA requis %2.</translation>
+    </message>
+    <message>
+        <source>QSO %1 has an unrecognized ADIF band for POTA.</source>
+        <translation>QSO %1 a une bande ADIF non reconnue pour POTA.</translation>
+    </message>
+    <message>
+        <source>QSO %1 has invalid characters in POTA field %2.</source>
+        <translation>Le QSO %1 contient des caractères non valides dans le champ POTA %2.</translation>
+    </message>
+    <message>
+        <source>QSO %1 has the same CALL and %2; POTA does not accept contacts with yourself.</source>
+        <translation>QSO %1 a le même CALL et %2&#xa0;; POTA n&apos;accepte pas de contacts avec vous-même.</translation>
+    </message>
+    <message>
+        <source>QSO %1 has a future UTC date, which POTA does not accept.</source>
+        <translation>Le QSO %1 a une date UTC future, que POTA n&apos;accepte pas.</translation>
+    </message>
+    <message>
+        <source>Cannot complete the export snapshot.</source>
+        <translation>Impossible de terminer l&apos;instantané d&apos;exportation.</translation>
+    </message>
+    <message>
+        <source>Export cancelled.</source>
+        <translation>Exportation annulée.</translation>
+    </message>
+    <message>
+        <source>Cannot write the export or export cancelled.</source>
+        <translation>Impossible d&apos;écrire l&apos;export ou export annulé.</translation>
+    </message>
+    <message>
+        <source>The log is unavailable; reopen it and retry.</source>
+        <translation>Le journal n&apos;est pas disponible&#xa0;; rouvrez-le et réessayez.</translation>
+    </message>
+    <message>
+        <source>The log changed during export; retry with the current score.</source>
+        <translation>Le journal a changé lors de l&apos;exportation&#xa0;; réessayez avec le score actuel.</translation>
+    </message>
+    <message>
+        <source>The log is unavailable; reopen it and retry the export.</source>
+        <translation>Le journal n&apos;est pas disponible&#xa0;; rouvrez-le et réessayez l&apos;exportation.</translation>
+    </message>
+    <message>
+        <source>Cannot open a consistent export snapshot; retry the export.</source>
+        <translation>Impossible d&apos;ouvrir un instantané d&apos;exportation cohérent&#xa0;; réessayez l&apos;exportation.</translation>
+    </message>
+    <message>
+        <source>The contest differs from the active session; select the correct contest before exporting.</source>
+        <translation>Le concours diffère de la session active ; sélectionnez le bon concours avant d’exporter.</translation>
+    </message>
+    <message>
+        <source>The log or contest session changed; review the provisional export again.</source>
+        <translation>Le journal ou la session du concours a changé&#xa0;; réexaminer l&apos;exportation provisoire.</translation>
+    </message>
+    <message>
+        <source>Cannot check session assignments; retry the export.</source>
+        <translation>Impossible de vérifier les affectations de session&#xa0;; réessayez l&apos;exportation.</translation>
+    </message>
+    <message>
+        <source>QSO %1 (%2) has an uncertain session assignment; review it before exporting.</source>
+        <translation>QSO %1 (%2) a une affectation de session incertaine&#xa0;; examinez-le avant de l’exporter.</translation>
+    </message>
+    <message>
         <source>No QSO in this session yet</source>
         <translation>Aucun QSO dans cette session</translation>
     </message>
     <message>
         <source>Cabrillo export is unavailable: this contest has no verified rule sheet</source>
         <translation>L&apos;export Cabrillo n&apos;est pas disponible : ce contest n&apos;a pas de règlement vérifié</translation>
+    </message>
+    <message>
+        <source>The Cabrillo band category differs from the active session; select the same band before using the automatic score.</source>
+        <translation>La catégorie du groupe Cabrillo diffère de la session active ; sélectionnez la même bande avant d&apos;utiliser la partition automatique.</translation>
+    </message>
+    <message>
+        <source>QSO %1 (%2) has a time outside or uncertain for the reviewed contest period; review it before exporting.</source>
+        <translation>Le QSO %1 (%2) a une heure en dehors ou incertaine pour la période du concours examiné&#xa0;; examinez-le avant de l’exporter.</translation>
+    </message>
+    <message>
+        <source>Cannot finish the export snapshot; retry the export.</source>
+        <translation>Impossible de terminer l&apos;instantané d&apos;exportation&#xa0;; réessayez l&apos;exportation.</translation>
     </message>
     <message>
         <source>Nothing to write</source>
@@ -10809,6 +18892,10 @@ Champs supplémentaires conservés : %8</translation>
             <numerusform>Cabrillo écrit : %1 (%n QSO)</numerusform>
         </translation>
     </message>
+    <message>
+        <source>Cannot export ADIF: %1</source>
+        <translation>Impossible d&apos;exporter ADIF&#xa0;: %1</translation>
+    </message>
     <message numerus="yes">
         <source>%n QSO of the session → %1</source>
         <translation>
@@ -10821,16 +18908,16 @@ Champs supplémentaires conservés : %8</translation>
         <translation>Échange</translation>
     </message>
     <message>
-        <source>The additional %1 reference conflicts with the primary reference.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Additional programs must be a map of references.</source>
-        <translation type="unfinished"></translation>
+        <translation>Les programmes supplémentaires doivent constituer une carte de références.</translation>
     </message>
     <message>
         <source>Open a session first</source>
-        <translation type="unfinished"></translation>
+        <translation>Ouvrir d&apos;abord une session</translation>
+    </message>
+    <message>
+        <source>The additional %1 reference conflicts with the primary reference.</source>
+        <translation>La référence %1 supplémentaire est en conflit avec la référence principale.</translation>
     </message>
 </context>
 <context>
@@ -10975,6 +19062,18 @@ Champs supplémentaires conservés : %8</translation>
         <translation>Cloud : %1</translation>
     </message>
     <message>
+        <source>Cloud: the log or account changed; sync again</source>
+        <translation>Cloud : le log ou le compte a changé ; synchroniser à nouveau</translation>
+    </message>
+    <message>
+        <source>Cloud: this server cannot safely sync campaigns yet</source>
+        <translation>Cloud&#xa0;: ce serveur ne peut pas encore synchroniser les campagnes en toute sécurité</translation>
+    </message>
+    <message>
+        <source>Cloud: history is unavailable or the log changed</source>
+        <translation>Cloud&#xa0;: l&apos;historique n&apos;est pas disponible ou le journal a été modifié</translation>
+    </message>
+    <message>
         <source>Invite created: give the code to the operator. It is shown only now.</source>
         <translation>Invitation créée : donnez le code à l&apos;opérateur. Il ne s&apos;affiche que maintenant.</translation>
     </message>
@@ -10985,6 +19084,66 @@ Champs supplémentaires conservés : %8</translation>
     <message>
         <source>Cloud: you joined the shared log of %1</source>
         <translation>Cloud : vous avez rejoint le log partagé de %1</translation>
+    </message>
+    <message>
+        <source>Cloud: the log or account changed during download; sync again</source>
+        <translation>Cloud&#xa0;: le journal ou le compte a changé lors du téléchargement&#xa0;; synchroniser à nouveau</translation>
+    </message>
+    <message>
+        <source>Cloud: campaign changed or could not be saved; sync and review again</source>
+        <translation>Cloud&#xa0;: la campagne a été modifiée ou n&apos;a pas pu être enregistrée&#xa0;; synchroniser et réviser à nouveau</translation>
+    </message>
+    <message>
+        <source>Cloud: campaign decision saved; sync again</source>
+        <translation>Cloud&#xa0;: décision de campagne enregistrée&#xa0;; synchroniser à nouveau</translation>
+    </message>
+    <message>
+        <source>Cloud: the remote QSO changed; sync again before resolving the deletion</source>
+        <translation>Cloud : le QSO distant a changé ; synchroniser à nouveau avant de résoudre la suppression</translation>
+    </message>
+    <message>
+        <source>Cloud: the QSO changed; sync again before resolving the deletion</source>
+        <translation>Cloud : le QSO a changé ; synchroniser à nouveau avant de résoudre la suppression</translation>
+    </message>
+    <message>
+        <source>Cloud: deletion decision saved; sync again</source>
+        <translation>Cloud : décision de suppression enregistrée ; synchroniser à nouveau</translation>
+    </message>
+    <message>
+        <source>Cloud: download could not be fully saved; sync again</source>
+        <translation>Cloud&#xa0;: le téléchargement n&apos;a pas pu être entièrement enregistré&#xa0;; synchroniser à nouveau</translation>
+    </message>
+    <message>
+        <source>Cloud: a remote deletion conflicts with a local edit; review the QSO</source>
+        <translation>Cloud&#xa0;: une suppression à distance entre en conflit avec une modification locale&#xa0;; revoir le QSO</translation>
+    </message>
+    <message>
+        <source>Cloud: review the downloaded settings before continuing sync</source>
+        <translation>Cloud&#xa0;: vérifiez les paramètres téléchargés avant de poursuivre la synchronisation</translation>
+    </message>
+    <message>
+        <source>Cloud: campaign %1 needs review before sync can continue</source>
+        <translation>Cloud&#xa0;: la campagne %1 doit être examinée avant que la synchronisation puisse continuer</translation>
+    </message>
+    <message>
+        <source>Cloud: the log changed during upload; sync again</source>
+        <translation>Cloud&#xa0;: le journal a changé lors du téléchargement&#xa0;; synchroniser à nouveau</translation>
+    </message>
+    <message>
+        <source>Cloud: a newer remote QSO exists; the local edit is retained. Sync again to review it in history</source>
+        <translation>Cloud&#xa0;: un QSO distant plus récent existe&#xa0;; la modification locale est conservée. Synchronisez à nouveau pour le consulter dans l&apos;historique</translation>
+    </message>
+    <message>
+        <source>Cloud: upload response incomplete or could not be applied; sync again</source>
+        <translation>Cloud&#xa0;: réponse de téléchargement incomplète ou n&apos;a pas pu être appliquée&#xa0;; synchroniser à nouveau</translation>
+    </message>
+    <message>
+        <source>Cloud: campaign queue requires review</source>
+        <translation>Cloud&#xa0;: la file d&apos;attente de la campagne doit être révisée</translation>
+    </message>
+    <message>
+        <source>Cloud: status could not be refreshed: %1</source>
+        <translation>Cloud&#xa0;:&#xa0;l&apos;état n&apos;a pas pu être actualisé&#xa0;: %1</translation>
     </message>
     <message>
         <source>Cloud: linked — sync will unlock it when needed</source>
@@ -11047,12 +19206,28 @@ Champs supplémentaires conservés : %8</translation>
         <translation>Cloud : pas encore relié</translation>
     </message>
     <message>
+        <source>Cloud: open the log before syncing</source>
+        <translation>Cloud&#xa0;: ouvrez le journal avant de synchroniser</translation>
+    </message>
+    <message>
         <source>Cloud: syncing…</source>
         <translation>Cloud : synchronisation…</translation>
     </message>
     <message>
+        <source>Cloud: remote passwords may replace local passwords; review before retrying</source>
+        <translation>Cloud&#xa0;: les mots de passe distants peuvent remplacer les mots de passe locaux&#xa0;; revoir avant de réessayer</translation>
+    </message>
+    <message>
         <source>Cloud: sign in first</source>
         <translation>Cloud : connectez-vous d&apos;abord</translation>
+    </message>
+    <message>
+        <source>Cloud: the log changed; reopen it and sync again</source>
+        <translation>Cloud&#xa0;: le journal a changé&#xa0;; rouvrez-le et synchronisez à nouveau</translation>
+    </message>
+    <message>
+        <source>Cloud: the log changed during upload preparation; sync again</source>
+        <translation>Cloud&#xa0;: le journal a changé lors de la préparation du téléchargement&#xa0;; synchroniser à nouveau</translation>
     </message>
     <message numerus="yes">
         <source>Cloud: settings waiting for confirmation (%n change(s))</source>
@@ -11069,8 +19244,44 @@ Champs supplémentaires conservés : %8</translation>
         </translation>
     </message>
     <message>
+        <source>Cloud: the log or account changed; download settings again</source>
+        <translation>Cloud : le log ou le compte a changé ; télécharger à nouveau les paramètres</translation>
+    </message>
+    <message>
+        <source>Cloud: could not save the settings decision; try again</source>
+        <translation>Cloud&#xa0;: impossible d&apos;enregistrer la décision relative aux paramètres&#xa0;; réessaye</translation>
+    </message>
+    <message>
         <source>Cloud: remote settings discarded on this device</source>
         <translation>Cloud : réglages distants abandonnés sur cet appareil</translation>
+    </message>
+    <message>
+        <source>Cloud: sign in and select a QSO to view its history</source>
+        <translation>Cloud&#xa0;: connectez-vous et sélectionnez un QSO pour afficher son historique</translation>
+    </message>
+    <message>
+        <source>Cloud: checking the remote campaign…</source>
+        <translation>Cloud : vérification de la campagne à distance…</translation>
+    </message>
+    <message>
+        <source>Cloud: checking the remote deletion…</source>
+        <translation>Cloud : vérification de la suppression à distance…</translation>
+    </message>
+    <message>
+        <source>Cloud: cannot reset the password import; try again</source>
+        <translation>Cloud&#xa0;: impossible de réinitialiser l&apos;importation du mot de passe&#xa0;; réessaye</translation>
+    </message>
+    <message>
+        <source>Cloud: password import ready to retry; sync again</source>
+        <translation>Cloud : importation de mot de passe prête à réessayer&#xa0;; synchroniser à nouveau</translation>
+    </message>
+    <message>
+        <source>Cloud: wait for the current sync before enabling password sync</source>
+        <translation>Cloud&#xa0;: attendez la synchronisation en cours avant d&apos;activer la synchronisation des mots de passe</translation>
+    </message>
+    <message>
+        <source>Cloud: cannot enable password sync; cursor could not be reset</source>
+        <translation>Cloud&#xa0;: impossible d&apos;activer la synchronisation des mots de passe&#xa0;; le curseur n&apos;a pas pu être réinitialisé</translation>
     </message>
     <message>
         <source>Cloud: the vault did not open</source>
@@ -11079,6 +19290,10 @@ Champs supplémentaires conservés : %8</translation>
     <message>
         <source>Cloud: vault open on this device</source>
         <translation>Cloud : coffre ouvert sur cet appareil</translation>
+    </message>
+    <message>
+        <source>Cloud: review the interrupted password import before retrying</source>
+        <translation>Cloud&#xa0;: vérifiez l&apos;importation du mot de passe interrompue avant de réessayer</translation>
     </message>
     <message>
         <source>Cloud: the service passwords are waiting for you to sign in on this device</source>
@@ -11117,6 +19332,22 @@ Champs supplémentaires conservés : %8</translation>
             <numerusform>Cloud : %n doublons reconnus</numerusform>
         </translation>
     </message>
+    <message>
+        <source>Cloud: password import checkpoint could not be cleared</source>
+        <translation>Cloud: le point de contrôle d&apos;importation de mot de passe n&apos;a pas pu être nettoyé</translation>
+    </message>
+    <message>
+        <source>Cloud: password sync state could not be saved; sync again</source>
+        <translation>Cloud: l&apos;état de synchronisation du mot de passe n&apos;a pas pu être sauvegardé; synchronisation à nouveau</translation>
+    </message>
+    <message>
+        <source>Cloud: service passwords saved; sync again</source>
+        <translation>Cloud: mots de passe de service sauvegardés; synchronisez à nouveau</translation>
+    </message>
+    <message>
+        <source>Cloud: service passwords were not fully saved; sync again</source>
+        <translation>Cloud: les mots de passe de service n&apos;ont pas été complètement sauvegardés; synchronisez à nouveau</translation>
+    </message>
 </context>
 <context>
     <name>decolog::app::ClusterController</name>
@@ -11131,6 +19362,18 @@ Champs supplémentaires conservés : %8</translation>
     <message>
         <source>no keystore</source>
         <translation>pas de trousseau</translation>
+    </message>
+    <message>
+        <source>the saved node password belongs to a different source endpoint; review and save it again</source>
+        <translation>le mot de passe du nœud enregistré appartient à un autre point de terminaison source&#xa0;; révisez-le et enregistrez-le à nouveau</translation>
+    </message>
+    <message>
+        <source>The saved node password belongs to a different source endpoint; review and save it again.</source>
+        <translation>Le mot de passe du nœud enregistré appartient à un autre point de terminaison source&#xa0;; révisez-le et enregistrez-le à nouveau.</translation>
+    </message>
+    <message>
+        <source>Cannot save the node password endpoint; the password was not changed.</source>
+        <translation>Impossible d&apos;enregistrer le point de terminaison du mot de passe du nœud&#xa0;; le mot de passe n&apos;a pas été modifié.</translation>
     </message>
     <message>
         <source>Saving the node password in the system keystore…</source>
@@ -11185,6 +19428,10 @@ Champs supplémentaires conservés : %8</translation>
         <translation>reconstruction de la liste des travaillés : %1 s</translation>
     </message>
     <message>
+        <source>Default radio / Decodium</source>
+        <translation>Radio par défaut / Decodium</translation>
+    </message>
+    <message>
         <source>Tune radio and Decodium: %1</source>
         <translation>Radio et Decodium accordés : %1</translation>
     </message>
@@ -11199,6 +19446,30 @@ Champs supplémentaires conservés : %8</translation>
     <message>
         <source>Nowhere to send %1: the radio is not connected and Decodium is not there either.</source>
         <translation>%1 ne peut aller nulle part : la radio n&apos;est pas reliée et Decodium non plus.</translation>
+    </message>
+    <message>
+        <source>Radio %1 · checking TX state</source>
+        <translation>Radio %1 · vérification de l&apos;état TX</translation>
+    </message>
+    <message>
+        <source>Radio %1 · command sent</source>
+        <translation>Radio %1 · commande envoyée</translation>
+    </message>
+    <message>
+        <source>Radio %1 · command not sent</source>
+        <translation>Radio %1 · commande non envoyée</translation>
+    </message>
+    <message>
+        <source>Radio unavailable</source>
+        <translation>Radio indisponible</translation>
+    </message>
+    <message>
+        <source>Rotor %1 · command sent</source>
+        <translation>Rotor %1 · commande envoyée</translation>
+    </message>
+    <message>
+        <source>Rotor %1 unavailable or bearing unknown</source>
+        <translation>Rotor %1 indisponible ou roulement inconnu</translation>
     </message>
     <message>
         <source>Alert</source>
@@ -11223,6 +19494,125 @@ Champs supplémentaires conservés : %8</translation>
     <message>
         <source>%1 LoTW users · updated today</source>
         <translation>%1 utilisateurs LoTW · mise à jour aujourd&apos;hui</translation>
+    </message>
+</context>
+<context>
+    <name>decolog::app::ContestAudioController</name>
+    <message>
+        <source>Audio input disconnected; recording left partial for recovery.</source>
+        <translation>Entrée audio déconnectée&#xa0;; enregistrement laissé partiel pour récupération.</translation>
+    </message>
+    <message>
+        <source>Audio output disconnected; playback stopped.</source>
+        <translation>Sortie audio déconnectée&#xa0;; la lecture s’est arrêtée.</translation>
+    </message>
+    <message>
+        <source>System default</source>
+        <translation>Par défaut du système</translation>
+    </message>
+    <message>
+        <source>Select a completed local WAV and a valid UTC QSO time; stop recording first.</source>
+        <translation>Sélectionnez un WAV local terminé et une heure UTC QSO valide&#xa0;; arrêtez d&apos;abord l&apos;enregistrement.</translation>
+    </message>
+    <message>
+        <source>Playback is disabled during tests.</source>
+        <translation>La lecture est désactivée pendant les tests.</translation>
+    </message>
+    <message>
+        <source>Selected playback output is unavailable or does not support this recording format.</source>
+        <translation>La sortie de lecture sélectionnée n&apos;est pas disponible ou ne prend pas en charge ce format d&apos;enregistrement.</translation>
+    </message>
+    <message>
+        <source>Cannot open or seek the recording.</source>
+        <translation>Impossible d&apos;ouvrir ou de rechercher l&apos;enregistrement.</translation>
+    </message>
+    <message>
+        <source>Audio playback stopped unexpectedly.</source>
+        <translation>La lecture audio s&apos;est arrêtée de manière inattendue.</translation>
+    </message>
+    <message>
+        <source>Playback finished.</source>
+        <translation>Lecture terminée.</translation>
+    </message>
+    <message>
+        <source>Playing from up to ten seconds before the QSO timestamp; timing is approximate.</source>
+        <translation>Lecture jusqu&apos;à dix secondes avant l&apos;horodatage du QSO&#xa0;; le timing est approximatif.</translation>
+    </message>
+    <message>
+        <source>Cannot seek the recording.</source>
+        <translation>Impossible de rechercher l&apos;enregistrement.</translation>
+    </message>
+    <message>
+        <source>Playback position changed; timing is approximate.</source>
+        <translation>La position de lecture a changé&#xa0;; le timing est approximatif.</translation>
+    </message>
+    <message>
+        <source>Stop recording and playback, then select a local partial file.</source>
+        <translation>Arrêtez l&apos;enregistrement et la lecture, puis sélectionnez un fichier partiel local.</translation>
+    </message>
+    <message>
+        <source>Audio folder is in use by another recording or recovery.</source>
+        <translation>Le dossier audio est utilisé par un autre enregistrement ou récupération.</translation>
+    </message>
+    <message>
+        <source>Recovery failed: %1</source>
+        <translation>Échec de la récupération&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>Recording recovered. Review its timing and audio before use.</source>
+        <translation>Enregistrement récupéré. Vérifiez son timing et son audio avant utilisation.</translation>
+    </message>
+    <message>
+        <source>Choose a local folder and a limit between 1 and 1024 MiB.</source>
+        <translation>Choisissez un dossier local et une limite comprise entre 1 et 1&#xa0;024&#xa0;Mo.</translation>
+    </message>
+    <message>
+        <source>Selected audio input is unavailable.</source>
+        <translation>L’entrée audio sélectionnée n’est pas disponible.</translation>
+    </message>
+    <message>
+        <source>Selected input has an unsupported audio format.</source>
+        <translation>L&apos;entrée sélectionnée a un format audio non pris en charge.</translation>
+    </message>
+    <message>
+        <source>Audio folder is in use or unavailable.</source>
+        <translation>Le dossier audio est en cours d&apos;utilisation ou indisponible.</translation>
+    </message>
+    <message>
+        <source>Contest audio folder limit reached; choose a larger limit or another folder.</source>
+        <translation>Limite de dossiers audio du concours atteinte&#xa0;; choisissez une limite plus grande ou un autre dossier.</translation>
+    </message>
+    <message>
+        <source>Audio input stopped unexpectedly.</source>
+        <translation>L&apos;entrée audio s&apos;est arrêtée de manière inattendue.</translation>
+    </message>
+    <message>
+        <source>Cannot start audio input.</source>
+        <translation>Impossible de démarrer l&apos;entrée audio.</translation>
+    </message>
+    <message>
+        <source>Unsupported audio format.</source>
+        <translation>Format audio non pris en charge.</translation>
+    </message>
+    <message>
+        <source>Recording session audio.</source>
+        <translation>Enregistrement audio de la session.</translation>
+    </message>
+    <message>
+        <source>Audio stream ended unexpectedly.</source>
+        <translation>Le flux audio s&apos;est terminé de manière inattendue.</translation>
+    </message>
+    <message>
+        <source>Recording stopped at the size limit.</source>
+        <translation>L&apos;enregistrement s&apos;est arrêté à la limite de taille.</translation>
+    </message>
+    <message>
+        <source>Recording stopped.</source>
+        <translation>L&apos;enregistrement s&apos;est arrêté.</translation>
+    </message>
+    <message>
+        <source>Incomplete audio frame; recover the partial recording.</source>
+        <translation>Trame audio incomplète&#xa0;; récupérer l’enregistrement partiel.</translation>
     </message>
 </context>
 <context>
@@ -11496,7 +19886,7 @@ Champs supplémentaires conservés : %8</translation>
     </message>
     <message>
         <source>QTH</source>
-        <translation type="unfinished">QTH</translation>
+        <translation>QTH</translation>
     </message>
     <message>
         <source>State / province</source>
@@ -11540,11 +19930,451 @@ Champs supplémentaires conservés : %8</translation>
     </message>
     <message>
         <source>Enter a valid receive frequency in MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>Entrez une fréquence de réception valide en MHz</translation>
     </message>
     <message>
         <source>Enter a valid UTC date</source>
         <translation>Saisissez une date UTC valide</translation>
+    </message>
+    <message>
+        <source>%1: ADIF rejected because repeated fields have different values; checking for a structured QSO.</source>
+        <translation>%1&#xa0;: ADIF rejeté car les champs répétés ont des valeurs différentes&#xa0;; vérifier un QSO structuré.</translation>
+    </message>
+    <message>
+        <source>%1: malformed ADIF rejected; checking for a structured QSO.</source>
+        <translation>%1&#xa0;: ADIF mal formé rejeté&#xa0;; vérifier un QSO structuré.</translation>
+    </message>
+    <message>
+        <source>no credentials configured</source>
+        <translation>aucune information d&apos;identification configurée</translation>
+    </message>
+    <message>
+        <source>Cannot open the log for award calculation; check the file and reopen it.</source>
+        <translation>Impossible d&apos;ouvrir le journal pour le calcul des récompenses&#xa0;; vérifiez le fichier et rouvrez-le.</translation>
+    </message>
+    <message>
+        <source>Radio unavailable or duplicate connection</source>
+        <translation>Radio indisponible ou connexion en double</translation>
+    </message>
+    <message>
+        <source>The digital client is transmitting</source>
+        <translation>Le client numérique transmet</translation>
+    </message>
+    <message>
+        <source>CAT cannot confirm that the radio is receiving</source>
+        <translation>CAT ne peut pas confirmer que la radio reçoit</translation>
+    </message>
+    <message>
+        <source>Radio selection or connection changed</source>
+        <translation>Sélection radio ou connexion modifiée</translation>
+    </message>
+    <message>
+        <source>Transmission in progress</source>
+        <translation>Transmission en cours</translation>
+    </message>
+    <message>
+        <source>updating QSL upload status in the log table</source>
+        <translation>mise à jour de l&apos;état de téléchargement QSL dans la table du journal</translation>
+    </message>
+    <message>
+        <source>Invalid link</source>
+        <translation>Lien invalide</translation>
+    </message>
+    <message>
+        <source>Could not save link settings; the proposal is kept for review.</source>
+        <translation>Impossible d&apos;enregistrer les paramètres du lien&#xa0;; la proposition est conservée pour examen.</translation>
+    </message>
+    <message>
+        <source>No imported link settings to apply.</source>
+        <translation>Aucun paramètre de lien importé à appliquer.</translation>
+    </message>
+    <message>
+        <source>Invalid imported link port.</source>
+        <translation>Port de liaison importé non valide.</translation>
+    </message>
+    <message>
+        <source>Could not save network settings; the proposal is kept for review.</source>
+        <translation>Impossible d&apos;enregistrer les paramètres réseau&#xa0;; la proposition est conservée pour examen.</translation>
+    </message>
+    <message>
+        <source>Invalid network port.</source>
+        <translation>Port réseau invalide.</translation>
+    </message>
+    <message>
+        <source>%1 (CSV %2)</source>
+        <translation>%1 (CSV %2)</translation>
+    </message>
+    <message>
+        <source>Not loaded: %1</source>
+        <translation>Non chargé&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>Not installed</source>
+        <translation>Non installé</translation>
+    </message>
+    <message>
+        <source>CTY.DAT %1 (DXCC mapping: CTY.CSV)</source>
+        <translation>CTY.DAT %1 (mappage DXCC&#xa0;: CTY.CSV)</translation>
+    </message>
+    <message>
+        <source>Updating CTY.DAT in the background…</source>
+        <translation>Mise à jour de CTY.DAT en arrière-plan…</translation>
+    </message>
+    <message>
+        <source>Update failed; using the saved country data</source>
+        <translation>La mise à jour a échoué&#xa0;; en utilisant les données de pays enregistrées</translation>
+    </message>
+    <message>
+        <source>Could not save CTY.DAT; using saved country data</source>
+        <translation>Impossible d&apos;enregistrer CTY.DAT&#xa0;; en utilisant les données de pays enregistrées</translation>
+    </message>
+    <message>
+        <source>Cannot load campaigns: %1</source>
+        <translation>Impossible de charger les campagnes&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>%1 campaign(s) could not be read and are not shown or watched.</source>
+        <translation>Les campagnes %1 n&apos;ont pas pu être lues et ne sont ni affichées ni regardées.</translation>
+    </message>
+    <message>
+        <source>Cannot load campaign watchlist: %1</source>
+        <translation>Impossible de charger la liste de surveillance de la campagne&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>Watched %1: %2 · %3 · %4 (%5 kHz)</source>
+        <translation>%1 surveillé&#xa0;: %2 · %3 · %4 (%5 kHz)</translation>
+    </message>
+    <message>
+        <source>The log changed; reopen the campaign review.</source>
+        <translation>Le journal a changé&#xa0;; rouvrir la revue de campagne.</translation>
+    </message>
+    <message>
+        <source>The station profile changed; review the campaign again.</source>
+        <translation>Le profil de la station a changé ; revoir la campagne.</translation>
+    </message>
+    <message>
+        <source>Log changed</source>
+        <translation>Journal modifié</translation>
+    </message>
+    <message>
+        <source>Cannot check campaign log changes</source>
+        <translation>Impossible de vérifier les modifications du journal de campagne</translation>
+    </message>
+    <message>
+        <source>The saved QSL goals changed. Reload them before saving.</source>
+        <translation>Les objectifs QSL enregistrés ont changé. Rechargez-les avant de sauvegarder.</translation>
+    </message>
+    <message>
+        <source>Cannot save QSL goals</source>
+        <translation>Impossible d&apos;enregistrer les objectifs QSL</translation>
+    </message>
+    <message>
+        <source>Choose at least one award and open a log</source>
+        <translation>Choisissez au moins une récompense et ouvrez un journal</translation>
+    </message>
+    <message>
+        <source>Log file changed; reopen it before planning</source>
+        <translation>Le fichier journal a été modifié&#xa0;; rouvrez-le avant de planifier</translation>
+    </message>
+    <message>
+        <source>Cannot verify the log snapshot</source>
+        <translation>Impossible de vérifier l&apos;instantané du journal</translation>
+    </message>
+    <message>
+        <source>Plan is no longer current</source>
+        <translation>Le forfait n&apos;est plus à jour</translation>
+    </message>
+    <message>
+        <source>QSO is not in the plan</source>
+        <translation>Le QSO n&apos;est pas dans le plan</translation>
+    </message>
+    <message>
+        <source>Benefit is not in the plan</source>
+        <translation>L&apos;avantage n&apos;est pas dans le plan</translation>
+    </message>
+    <message>
+        <source>The reviewed log or plan changed; reopen the cost editor.</source>
+        <translation>Le journal ou le plan examiné a changé&#xa0;; rouvrez l&apos;éditeur de coûts.</translation>
+    </message>
+    <message>
+        <source>Reading the Club Log credential from the system keystore…</source>
+        <translation>Lecture des identifiants Club Log à partir du magasin de clés du système…</translation>
+    </message>
+    <message>
+        <source>Club Log: cty.xml download timed out; try again.</source>
+        <translation>Journal du club&#xa0;: le téléchargement du fichier cty.xml a expiré&#xa0;; essayer à nouveau.</translation>
+    </message>
+    <message>
+        <source>Club Log: the system keystore did not respond. Check for a permission request and try again.</source>
+        <translation>Club Log&#xa0;: le magasin de clés du système n&apos;a pas répondu. Recherchez une demande d&apos;autorisation et réessayez.</translation>
+    </message>
+    <message>
+        <source>Choose a local JSON file</source>
+        <translation>Choisissez un fichier JSON local</translation>
+    </message>
+    <message>
+        <source>The log or station profile is unavailable</source>
+        <translation>Le profil du journal ou de la station n&apos;est pas disponible</translation>
+    </message>
+    <message>
+        <source>Choose a file other than the log database</source>
+        <translation>Choisissez un fichier autre que la base de données des journaux</translation>
+    </message>
+    <message>
+        <source>The preview changed; refresh it before exporting</source>
+        <translation>L&apos;aperçu a changé&#xa0;; actualisez-le avant d&apos;exporter</translation>
+    </message>
+    <message>
+        <source>Invalid reviewed choices</source>
+        <translation>Choix examinés non valides</translation>
+    </message>
+    <message>
+        <source>Review file exceeds 128 MiB</source>
+        <translation>Le fichier de révision dépasse 128&#xa0;Mio</translation>
+    </message>
+    <message>
+        <source>Invalid review JSON</source>
+        <translation>Avis JSON invalide</translation>
+    </message>
+    <message>
+        <source>The preview changed; refresh it before importing</source>
+        <translation>L&apos;aperçu a changé&#xa0;; actualisez-le avant de l&apos;importer</translation>
+    </message>
+    <message>
+        <source>Restored an older review; recheck current location, propagation and frequency evidence</source>
+        <translation>Restauration d&apos;une ancienne critique&#xa0;; revérifier l&apos;emplacement actuel, la propagation et les preuves de fréquence</translation>
+    </message>
+    <message>
+        <source>A Marathon export is already running</source>
+        <translation>Un export Marathon est déjà en cours</translation>
+    </message>
+    <message>
+        <source>Choose a file-backed log, valid year and station profile</source>
+        <translation>Choisissez un journal sauvegardé sur fichier, une année valide et un profil de station</translation>
+    </message>
+    <message>
+        <source>The log file changed or cannot be identified; reopen it before exporting.</source>
+        <translation>Le fichier journal a changé ou ne peut pas être identifié&#xa0;; rouvrez-le avant d&apos;exporter.</translation>
+    </message>
+    <message>
+        <source>Choose a local ADIF file</source>
+        <translation>Choisissez un fichier ADIF local</translation>
+    </message>
+    <message>
+        <source>Too many VUCC choices.</source>
+        <translation>Trop de choix VUCC.</translation>
+    </message>
+    <message>
+        <source>A selected QSO changed; refresh the VUCC review.</source>
+        <translation>Un QSO sélectionné a changé&#xa0;; actualisez la revue VUCC.</translation>
+    </message>
+    <message>
+        <source>Too many VUCC pages.</source>
+        <translation>Trop de pages VUCC.</translation>
+    </message>
+    <message>
+        <source>Invalid VUCC alternative page.</source>
+        <translation>Page alternative VUCC non valide.</translation>
+    </message>
+    <message>
+        <source>A selected QSO no longer qualifies for this preview.</source>
+        <translation>Un QSO sélectionné ne se qualifie plus pour cet aperçu.</translation>
+    </message>
+    <message>
+        <source>Choose a local JSON file.</source>
+        <translation>Choisissez un fichier JSON local.</translation>
+    </message>
+    <message>
+        <source>The log changed; reopen it.</source>
+        <translation>Le journal a changé&#xa0;; rouvrez-le.</translation>
+    </message>
+    <message>
+        <source>Choose a file other than the log database.</source>
+        <translation>Choisissez un fichier autre que la base de données du journal.</translation>
+    </message>
+    <message>
+        <source>The VUCC preview changed; refresh it before saving.</source>
+        <translation>L&apos;aperçu VUCC a changé&#xa0;; actualisez-le avant de l’enregistrer.</translation>
+    </message>
+    <message>
+        <source>The review is too large to save.</source>
+        <translation>L&apos;avis est trop volumineux pour être enregistré.</translation>
+    </message>
+    <message>
+        <source>Could not save the VUCC review.</source>
+        <translation>Impossible d&apos;enregistrer l&apos;examen VUCC.</translation>
+    </message>
+    <message>
+        <source>Cannot open the VUCC review.</source>
+        <translation>Impossible d&apos;ouvrir la revue VUCC.</translation>
+    </message>
+    <message>
+        <source>The VUCC review is too large.</source>
+        <translation>L&apos;examen VUCC est trop volumineux.</translation>
+    </message>
+    <message>
+        <source>Invalid VUCC review file.</source>
+        <translation>Fichier de révision VUCC invalide.</translation>
+    </message>
+    <message>
+        <source>This VUCC review is invalid or belongs to another log file.</source>
+        <translation>Cet avis VUCC n&apos;est pas valide ou appartient à un autre fichier journal.</translation>
+    </message>
+    <message>
+        <source>The log or VUCC preview changed; this review cannot be restored.</source>
+        <translation>Le journal ou l&apos;aperçu VUCC a changé&#xa0;; cet avis ne peut pas être restauré.</translation>
+    </message>
+    <message>
+        <source>Choose a local CSV file.</source>
+        <translation>Choisissez un fichier CSV local.</translation>
+    </message>
+    <message>
+        <source>The VUCC preview changed; refresh it before exporting.</source>
+        <translation>L&apos;aperçu VUCC a changé&#xa0;; actualisez-le avant de l’exporter.</translation>
+    </message>
+    <message>
+        <source>A candidate has no callsign; review it before exporting.</source>
+        <translation>Un candidat n&apos;a pas d&apos;indicatif ; examinez-le avant de l’exporter.</translation>
+    </message>
+    <message>
+        <source>Could not write the VUCC review file.</source>
+        <translation>Impossible d&apos;écrire le fichier de révision VUCC.</translation>
+    </message>
+    <message>
+        <source>The log changed; refresh the preview.</source>
+        <translation>Le journal a changé&#xa0;; actualisez l&apos;aperçu.</translation>
+    </message>
+    <message>
+        <source>A band-scoped serial grant is required for this contest; QSO not saved.</source>
+        <translation>Une subvention en série à l&apos;échelle du groupe est requise pour ce concours&#xa0;; QSO non enregistré.</translation>
+    </message>
+    <message>
+        <source>Invalid supplied contest serial; QSO not saved.</source>
+        <translation>Série de concours fournie non valide&#xa0;; QSO non enregistré.</translation>
+    </message>
+    <message>
+        <source>Sent serial and numeric exchange do not match; QSO not saved.</source>
+        <translation>L&apos;échange sériel et numérique envoyé ne correspond pas&#xa0;; QSO non enregistré.</translation>
+    </message>
+    <message>
+        <source>Cannot check contest serials; QSO not saved.</source>
+        <translation>Impossible de vérifier les séries du concours&#xa0;; QSO non enregistré.</translation>
+    </message>
+    <message>
+        <source>Contest serial %1 is already used in this session; QSO not saved.</source>
+        <translation>La série du concours %1 est déjà utilisée dans cette session&#xa0;; QSO non enregistré.</translation>
+    </message>
+    <message>
+        <source>Contest serial unavailable or exhausted; QSO not saved.</source>
+        <translation>Série du concours indisponible ou épuisée&#xa0;; QSO non enregistré.</translation>
+    </message>
+    <message>
+        <source>Incoming QSO %1 has an identity conflicting with the activation profile; profile fields were not filled and the profile is unassigned.</source>
+        <translation>Le QSO entrant %1 a une identité en conflit avec le profil d&apos;activation&#xa0;; les champs du profil n&apos;ont pas été remplis et le profil n&apos;est pas attribué.</translation>
+    </message>
+    <message>
+        <source>Extension credential configuration is invalid.</source>
+        <translation>La configuration des informations d&apos;identification de l&apos;extension n&apos;est pas valide.</translation>
+    </message>
+    <message>
+        <source>An extension with this ID already has a key.</source>
+        <translation>Une extension avec cet identifiant possède déjà une clé.</translation>
+    </message>
+    <message>
+        <source>Invalid extension ID or permissions.</source>
+        <translation>ID d&apos;extension ou autorisations non valides.</translation>
+    </message>
+    <message>
+        <source>Could not save extension credentials.</source>
+        <translation>Impossible d&apos;enregistrer les informations d&apos;identification de l&apos;extension.</translation>
+    </message>
+    <message>
+        <source>Extension key was not found.</source>
+        <translation>La clé d&apos;extension n&apos;a pas été trouvée.</translation>
+    </message>
+    <message>
+        <source>The log changed; reload the notification.</source>
+        <translation>Le journal a changé&#xa0;; rechargez la notification.</translation>
+    </message>
+    <message>
+        <source>The request is in use, changed, or could not be reviewed; reload and try again.</source>
+        <translation>La demande est en cours d&apos;utilisation, modifiée ou n&apos;a pas pu être examinée&#xa0;; rechargez et réessayez.</translation>
+    </message>
+    <message>
+        <source>The log changed; reload the request before review.</source>
+        <translation>Le journal a changé&#xa0;; rechargez la demande avant de l&apos;examiner.</translation>
+    </message>
+    <message>
+        <source>Invalid extension credentials; extension access is disabled</source>
+        <translation>Informations d&apos;identification d&apos;extension invalides&#xa0;; l&apos;accès aux extensions est désactivé</translation>
+    </message>
+    <message>
+        <source>Enter valid custom field definitions as a JSON array.</source>
+        <translation>Saisissez des définitions de champs personnalisés valides sous forme de tableau JSON.</translation>
+    </message>
+    <message>
+        <source>Custom field settings changed; reopen and review before saving.</source>
+        <translation>Les paramètres des champs personnalisés ont été modifiés&#xa0;; rouvrir et réviser avant de sauvegarder.</translation>
+    </message>
+    <message>
+        <source>Invalid type for custom field %1.</source>
+        <translation>Type non valide pour le champ personnalisé %1.</translation>
+    </message>
+    <message>
+        <source>Provide unique, non-empty allowed values for %1.</source>
+        <translation>Fournissez des valeurs autorisées uniques et non vides pour %1.</translation>
+    </message>
+    <message>
+        <source>The unit for %1 is too long.</source>
+        <translation>L&apos;unité pour %1 est trop longue.</translation>
+    </message>
+    <message>
+        <source>The condition for %1 must refer to a different configured custom field and have a value.</source>
+        <translation>La condition pour %1 doit faire référence à un autre champ personnalisé configuré et avoir une valeur.</translation>
+    </message>
+    <message>
+        <source>The formula for %1 is invalid, has an invalid dependency or forms a cycle.</source>
+        <translation>La formule pour %1 n&apos;est pas valide, a une dépendance non valide ou forme un cycle.</translation>
+    </message>
+    <message>
+        <source>Saved custom field settings are invalid; repair them before saving.</source>
+        <translation>Les paramètres de champ personnalisé enregistrés ne sont pas valides&#xa0;; réparez-les avant de les enregistrer.</translation>
+    </message>
+    <message>
+        <source>Open a serial-enabled contest session to use an experimental grant.</source>
+        <translation>Ouvrez une session de concours en série pour utiliser une subvention expérimentale.</translation>
+    </message>
+    <message>
+        <source>No matching experimental serial grant is available; request one first.</source>
+        <translation>Aucune subvention en série expérimentale correspondante n’est disponible&#xa0;; demandez-en un d’abord.</translation>
+    </message>
+    <message>
+        <source>The selected serial grant changed; review it before logging.</source>
+        <translation>La subvention en série sélectionnée a changé&#xa0;; examinez-le avant de vous connecter.</translation>
+    </message>
+    <message>
+        <source>Enter a valid satellite transmit frequency in MHz.</source>
+        <translation>Entrez une fréquence de transmission satellite valide en MHz.</translation>
+    </message>
+    <message>
+        <source>Enter a valid satellite receive frequency in MHz.</source>
+        <translation>Entrez une fréquence de réception satellite valide en MHz.</translation>
+    </message>
+    <message>
+        <source>The satellite transmit frequency does not match the selected band.</source>
+        <translation>La fréquence de transmission du satellite ne correspond pas à la bande sélectionnée.</translation>
+    </message>
+    <message>
+        <source>Cannot read custom field settings; the QSO was not saved.</source>
+        <translation>Impossible de lire les paramètres des champs personnalisés&#xa0;; le QSO n&apos;a pas été enregistré.</translation>
+    </message>
+    <message>
+        <source>Custom field settings are being edited. Retry saving the QSO shortly.</source>
+        <translation>Les paramètres des champs personnalisés sont en cours de modification. Réessayez de sauvegarder le QSO sous peu.</translation>
+    </message>
+    <message>
+        <source>Custom field settings changed while this draft was open. Refresh the fields and review their values before saving.</source>
+        <translation>Les paramètres des champs personnalisés ont été modifiés pendant l&apos;ouverture de ce brouillon. Actualisez les champs et vérifiez leurs valeurs avant de les enregistrer.</translation>
     </message>
     <message>
         <source>Invalid custom ADIF field: %1</source>
@@ -11559,6 +20389,30 @@ Champs supplémentaires conservés : %8</translation>
         <translation>Utilisez le champ standard %1 au lieu d&apos;un champ personnalisé.</translation>
     </message>
     <message>
+        <source>%1 conflicts with derived-field provenance; remove that custom value before logging.</source>
+        <translation>%1 est en conflit avec la provenance du champ dérivé&#xa0;; supprimez cette valeur personnalisée avant de vous connecter.</translation>
+    </message>
+    <message>
+        <source>Cannot record derived-field provenance</source>
+        <translation>Impossible d&apos;enregistrer la provenance du champ dérivé</translation>
+    </message>
+    <message>
+        <source>Contest transmitter must be 0 or 1.</source>
+        <translation>L&apos;émetteur du concours doit être 0 ou 1.</translation>
+    </message>
+    <message>
+        <source>The radio net draft&apos;s log or session changed; reopen the draft.</source>
+        <translation>Le journal ou la session du brouillon du réseau radio a changé&#xa0;; rouvrir le brouillon.</translation>
+    </message>
+    <message>
+        <source>Cannot read rover session: %1</source>
+        <translation>Impossible de lire la session mobile&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>Enter a valid %1 zone (1–%2), or leave it empty.</source>
+        <translation>Entrez une zone %1 valide (1–%2) ou laissez-la vide.</translation>
+    </message>
+    <message>
         <source>Logged %1 %2 %3 (manual)</source>
         <translation>%1 %2 %3 enregistré (à la main)</translation>
     </message>
@@ -11570,12 +20424,64 @@ Champs supplémentaires conservés : %8</translation>
         </translation>
     </message>
     <message>
+        <source>The log changed; reopen and review the QSO.</source>
+        <translation>Le journal a changé&#xa0;; rouvrez et examinez le QSO.</translation>
+    </message>
+    <message>
+        <source>Choose one value for each conflicting field.</source>
+        <translation>Choisissez une valeur pour chaque champ en conflit.</translation>
+    </message>
+    <message>
+        <source>Could not resolve the fields; reopen and review the QSO. %1</source>
+        <translation>Impossible de résoudre les champs&#xa0;; rouvrez et examinez le QSO. %1</translation>
+    </message>
+    <message>
+        <source>The QSO or log changed; review the serial association again.</source>
+        <translation>Le QSO ou le journal a changé&#xa0;; examinez à nouveau l&apos;association en série.</translation>
+    </message>
+    <message>
+        <source>The QSO band, frequency or serial does not match the contest event.</source>
+        <translation>La bande, la fréquence ou la série du QSO ne correspond pas à l&apos;événement du concours.</translation>
+    </message>
+    <message>
+        <source>This serial is already used by another QSO in the same band.</source>
+        <translation>Cette série est déjà utilisée par un autre QSO dans la même bande.</translation>
+    </message>
+    <message>
+        <source>More than one request uses this serial in the log.</source>
+        <translation>Plusieurs requêtes utilisent cette série dans le journal.</translation>
+    </message>
+    <message>
+        <source>This serial has also been retired.</source>
+        <translation>Cette série a également été retirée.</translation>
+    </message>
+    <message>
+        <source>The consumed request or contest session is no longer available.</source>
+        <translation>La demande ou la session de concours consommée n&apos;est plus disponible.</translation>
+    </message>
+    <message>
+        <source>Could not restore the serial association: %1</source>
+        <translation>Impossible de restaurer l&apos;association série&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>Cannot read ADIF repair history.</source>
+        <translation>Impossible de lire l&apos;historique des réparations ADIF.</translation>
+    </message>
+    <message>
         <source>Cannot read attachment: %1</source>
         <translation>Impossible de lire la pièce jointe : %1</translation>
     </message>
     <message>
+        <source>A selected QSO is unavailable; select the contacts again</source>
+        <translation>Un QSO sélectionné n&apos;est pas disponible&#xa0;; sélectionnez à nouveau les contacts</translation>
+    </message>
+    <message>
         <source>Choose at least one QSO and a non-empty file</source>
         <translation>Choisissez au moins un QSO et un fichier non vide</translation>
+    </message>
+    <message>
+        <source>The existing attachment does not match this file; review the QSL archive</source>
+        <translation>La pièce jointe existante ne correspond pas à ce fichier&#xa0;; consulter les archives QSL</translation>
     </message>
     <message>
         <source>Cannot store QSL attachment</source>
@@ -11584,6 +20490,10 @@ Champs supplémentaires conservés : %8</translation>
     <message>
         <source>Attached %1 to %n QSO(s)</source>
         <translation>%1 joint à %n QSO</translation>
+    </message>
+    <message>
+        <source>The archived attachment is damaged; review the QSL archive before exporting</source>
+        <translation>La pièce jointe archivée est endommagée&#xa0;; examiner l&apos;archive QSL avant d&apos;exporter</translation>
     </message>
     <message>
         <source>Attachment not found</source>
@@ -11692,6 +20602,18 @@ Champs supplémentaires conservés : %8</translation>
     <message>
         <source>A callsign has no spaces</source>
         <translation>Un indicatif ne contient pas d&apos;espaces</translation>
+    </message>
+    <message>
+        <source>The QSO changed; reload and review before saving.</source>
+        <translation>Le QSO a changé&#xa0;; rechargez et révisez avant de sauvegarder.</translation>
+    </message>
+    <message>
+        <source>The QSO or activation session changed; reload and review before saving.</source>
+        <translation>Le QSO ou la session d&apos;activation a changé&#xa0;; rechargez et révisez avant de sauvegarder.</translation>
+    </message>
+    <message>
+        <source>The QSL status changed; reload and review before saving.</source>
+        <translation>Le statut QSL a changé&#xa0;; rechargez et révisez avant de sauvegarder.</translation>
     </message>
     <message>
         <source>Cannot save the QSO</source>
@@ -11984,52 +20906,88 @@ Champs supplémentaires conservés : %8</translation>
         <translation>Champs ADIF non associés conservés : %1</translation>
     </message>
     <message>
-        <source>An import finished on a log that is no longer open</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Import undo: %1 changed, %2 unavailable, %3 failed. Review these QSO before proceeding.</source>
-        <translation type="unfinished"></translation>
+        <translation>Annulation de l&apos;importation&#xa0;:&#xa0;%1 modifié, %2 indisponible, %3 a échoué. Passez en revue ces QSO avant de continuer.</translation>
     </message>
     <message>
         <source>Import undo finished on a log that is no longer open</source>
-        <translation type="unfinished"></translation>
+        <translation>Annulation de l&apos;importation terminée sur un journal qui n&apos;est plus ouvert</translation>
     </message>
     <message>
         <source>Import undo cancelled; unprocessed QSO remain available for retry.</source>
-        <translation type="unfinished"></translation>
+        <translation>Annulation de l&apos;importation annulée&#xa0;; Les QSO non traités restent disponibles pour une nouvelle tentative.</translation>
     </message>
     <message>
         <source>No recorded import is available to undo.</source>
-        <translation type="unfinished"></translation>
+        <translation>Aucune importation enregistrée ne peut être annulée.</translation>
     </message>
     <message>
         <source>No verified import baseline</source>
-        <translation type="unfinished"></translation>
+        <translation>Aucune référence d&apos;importation vérifiée</translation>
     </message>
     <message>
         <source>QSO edited after import</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO modifié après l&apos;importation</translation>
     </message>
     <message>
         <source>QSO, QSL or attachment changed</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO, QSL ou pièce jointe modifiée</translation>
     </message>
     <message>
         <source>QSO unavailable or identity changed</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO indisponible ou identité modifiée</translation>
     </message>
     <message>
         <source>Could not move QSO to recycle history</source>
-        <translation type="unfinished"></translation>
+        <translation>Impossible de déplacer le QSO pour recycler l&apos;historique</translation>
     </message>
     <message>
         <source>The log or import changed; preview the undo again</source>
-        <translation type="unfinished"></translation>
+        <translation>Le journal ou l&apos;importation a changé&#xa0;; prévisualiser à nouveau l&apos;annulation</translation>
+    </message>
+    <message>
+        <source>Select QSO and a field first.</source>
+        <translation>Sélectionnez d&apos;abord QSO et un champ.</translation>
+    </message>
+    <message>
+        <source>Cannot verify the open log; reopen it and search again</source>
+        <translation>Impossible de vérifier le journal ouvert&#xa0;; rouvrez-le et recherchez à nouveau</translation>
+    </message>
+    <message>
+        <source>The log changed during the search; search again</source>
+        <translation>Le journal a changé pendant la recherche&#xa0;; chercher à nouveau</translation>
+    </message>
+    <message>
+        <source>Some duplicate groups could not be merged; search and review again</source>
+        <translation>Certains groupes en double n&apos;ont pas pu être fusionnés&#xa0;; rechercher et réviser à nouveau</translation>
+    </message>
+    <message>
+        <source>The log changed after review; search again</source>
+        <translation>Le journal a changé après examen&#xa0;; chercher à nouveau</translation>
+    </message>
+    <message>
+        <source>Preview the import again before keeping possible duplicates.</source>
+        <translation>Prévisualisez à nouveau l’importation avant de conserver les éventuels doublons.</translation>
+    </message>
+    <message>
+        <source>Log identity changed; import cancelled.</source>
+        <translation>L&apos;identité du journal a été modifiée&#xa0;; importation annulée.</translation>
+    </message>
+    <message>
+        <source>Import finished on a different or replaced log: %1. %2 QSO saved, %3 duplicates, %4 rejected. Review the original log before retrying.</source>
+        <translation>Import terminé sur un journal différent ou remplacé&#xa0;: %1. %2 QSO enregistré, %3 doublons, %4 rejeté. Consultez le journal d&apos;origine avant de réessayer.</translation>
+    </message>
+    <message>
+        <source>Import undo moved %1 QSO in the original log before its context changed; inspect that log before retrying.</source>
+        <translation>L&apos;annulation de l&apos;importation a déplacé le QSO %1 dans le journal d&apos;origine avant que son contexte ne change&#xa0;; inspectez ce journal avant de réessayer.</translation>
     </message>
     <message>
         <source>Undid the last import: %1 QSO(s) moved to the recycle history.</source>
         <translation>Dernière importation annulée : %1 QSO déplacé(s) dans l&apos;historique de la corbeille.</translation>
+    </message>
+    <message>
+        <source>LoTW grid observation added or linked after import</source>
+        <translation>Observation de grille LoTW ajoutée ou liée après l&apos;importation</translation>
     </message>
     <message>
         <source>Cannot write %1: %2</source>
@@ -12047,6 +21005,10 @@ Champs supplémentaires conservés : %8</translation>
         <translation>Exportation vers %1…</translation>
     </message>
     <message>
+        <source>ADIF export failed</source>
+        <translation>Échec de l&apos;exportation ADIF</translation>
+    </message>
+    <message>
         <source>Choose the first or the last day of the period</source>
         <translation>Choisissez le premier ou le dernier jour de la période</translation>
     </message>
@@ -12057,6 +21019,90 @@ Champs supplémentaires conservés : %8</translation>
     <message>
         <source>%1 · %2 MB</source>
         <translation>%1 · %2 Mo</translation>
+    </message>
+    <message>
+        <source>Choose a local settings file.</source>
+        <translation>Choisissez un fichier de paramètres locaux.</translation>
+    </message>
+    <message>
+        <source>Open a log before exporting settings.</source>
+        <translation>Ouvrez un journal avant d&apos;exporter les paramètres.</translation>
+    </message>
+    <message>
+        <source>Choose a file other than the active application settings.</source>
+        <translation>Choisissez un fichier autre que les paramètres de l&apos;application active.</translation>
+    </message>
+    <message>
+        <source>Could not export settings resources: %1</source>
+        <translation>Impossible d&apos;exporter les ressources de paramètres&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>Could not export settings: %1</source>
+        <translation>Impossible d&apos;exporter les paramètres&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>Open a saved log and choose a local settings file.</source>
+        <translation>Ouvrez un journal enregistré et choisissez un fichier de paramètres locaux.</translation>
+    </message>
+    <message>
+        <source>Could not read settings: %1</source>
+        <translation>Impossible de lire les paramètres&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>The file changed after the preview. Please review it again.</source>
+        <translation>Le fichier a changé après l&apos;aperçu. Veuillez le revoir à nouveau.</translation>
+    </message>
+    <message>
+        <source>Could not review QSO matches: %1</source>
+        <translation>Impossible d&apos;examiner les correspondances QSO&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>A QSO match changed. Please review the settings file again.</source>
+        <translation>Un match QSO a changé. Veuillez revoir le fichier de paramètres à nouveau.</translation>
+    </message>
+    <message>
+        <source>Could not prepare settings import: %1</source>
+        <translation>Impossible de préparer l&apos;importation des paramètres&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>Could not cancel settings import: %1</source>
+        <translation>Impossible d&apos;annuler l&apos;importation des paramètres&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>Operating location %1 has a different grid or DXCC in this log. Review the station profiles, then restart to retry.</source>
+        <translation>L&apos;emplacement d&apos;exploitation %1 a une grille ou un DXCC différent dans ce journal. Vérifiez les profils des stations, puis redémarrez pour réessayer.</translation>
+    </message>
+    <message>
+        <source>Imported station profiles disagree about the grid or DXCC for operating location %1. Correct the source profiles and export again.</source>
+        <translation>Les profils de station importés ne sont pas d&apos;accord sur la grille ou le DXCC pour l&apos;emplacement d&apos;exploitation %1. Corrigez les profils source et exportez à nouveau.</translation>
+    </message>
+    <message>
+        <source>CTY.DAT and CTY.CSV would not work together on this computer. Update the country files so they match, then restart to retry, or cancel the import.</source>
+        <translation>CTY.DAT et CTY.CSV ne fonctionneraient pas ensemble sur cet ordinateur. Mettez à jour les fichiers de pays afin qu&apos;ils correspondent, puis redémarrez pour réessayer ou annulez l&apos;importation.</translation>
+    </message>
+    <message>
+        <source>Settings import is pending: %1. Some items may already have been imported. Fix the problem and restart to retry, or cancel the pending import in Settings.</source>
+        <translation>L&apos;importation des paramètres est en attente&#xa0;: %1. Certains éléments peuvent déjà avoir été importés. Résolvez le problème et redémarrez pour réessayer, ou annulez l&apos;importation en attente dans Paramètres.</translation>
+    </message>
+    <message>
+        <source>Settings import finished with items kept or not imported. Check the details below, device connections and service credentials.</source>
+        <translation>Import des paramètres terminé avec les éléments conservés ou non importés. Vérifiez les détails ci-dessous, les connexions des appareils et les informations d&apos;identification du service.</translation>
+    </message>
+    <message>
+        <source>Settings import completed. Check device connections and service credentials.</source>
+        <translation>Importation des paramètres terminée. Vérifiez les connexions des appareils et les informations d&apos;identification du service.</translation>
+    </message>
+    <message>
+        <source>Existing items kept: %1</source>
+        <translation>Eléments existants conservés : %1</translation>
+    </message>
+    <message>
+        <source>Existing award claims kept: %1</source>
+        <translation>Réclamations d&apos;attribution existantes conservées&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>Award claims not imported: referenced QSOs were not found or were deleted: %1</source>
+        <translation>Les réclamations de récompense non importées&#xa0;: les QSO référencés n&apos;ont pas été trouvés ou ont été supprimés&#xa0;: %1</translation>
     </message>
     <message>
         <source>Backup failed: %1</source>
@@ -12103,6 +21149,10 @@ Champs supplémentaires conservés : %8</translation>
         <translation>LoTW : ajoutez identifiant et mot de passe dans Réglages → Services QSL</translation>
     </message>
     <message>
+        <source>LoTW: cannot verify the open log; reopen it before syncing</source>
+        <translation>LoTW&#xa0;: impossible de vérifier le journal ouvert&#xa0;; rouvrez-le avant de synchroniser</translation>
+    </message>
+    <message>
         <source>LoTW: downloading the confirmations of the QSOs from %1 to %2…</source>
         <translation>LoTW : téléchargement des confirmations des QSO du %1 au %2…</translation>
     </message>
@@ -12115,12 +21165,36 @@ Champs supplémentaires conservés : %8</translation>
         <translation>LoTW : téléchargement des confirmations depuis %1…</translation>
     </message>
     <message>
+        <source>LoTW: the log changed during download; no confirmations were applied</source>
+        <translation>LoTW&#xa0;: le journal a changé pendant le téléchargement&#xa0;; aucune confirmation n&apos;a été appliquée</translation>
+    </message>
+    <message>
         <source>LoTW: password not available (%1)</source>
         <translation>LoTW : mot de passe indisponible (%1)</translation>
     </message>
     <message>
         <source>LoTW: %1 new confirmations, %2 already marked, %3 not in the log</source>
         <translation>LoTW : %1 nouvelles confirmations, %2 déjà marquées, %3 absentes du journal</translation>
+    </message>
+    <message>
+        <source>; %1 previously confirmed QSO(s) updated with LoTW location details</source>
+        <translation>; %1 QSO(s) précédemment confirmé(s) mis à jour avec les détails de l&apos;emplacement LoTW</translation>
+    </message>
+    <message>
+        <source>; %1 QSO(s) have location differences to review (first 10 in activity)</source>
+        <translation>; Les QSO %1 ont des différences d&apos;emplacement à examiner (les 10 premiers en activité)</translation>
+    </message>
+    <message>
+        <source>; %1 database error(s), download cursor not advanced</source>
+        <translation>; Erreur(s) de base de données %1, curseur de téléchargement non avancé</translation>
+    </message>
+    <message>
+        <source>; %1 ambiguous and %2 invalid records, download cursor not advanced</source>
+        <translation>; %1 enregistrements ambigus et %2 invalides, curseur de téléchargement non avancé</translation>
+    </message>
+    <message>
+        <source>; the next sync will recheck the full history</source>
+        <translation>; la prochaine synchronisation revérifiera l&apos;historique complet</translation>
     </message>
     <message>
         <source>  not in the log: %1</source>
@@ -12143,6 +21217,18 @@ Champs supplémentaires conservés : %8</translation>
         <translation>indicatif, bande ou date manquant</translation>
     </message>
     <message>
+        <source>Choose a local file.</source>
+        <translation>Choisissez un fichier local.</translation>
+    </message>
+    <message>
+        <source>No LoTW download report is available.</source>
+        <translation>Aucun rapport de téléchargement LoTW n&apos;est disponible.</translation>
+    </message>
+    <message>
+        <source>Could not save LoTW report: %1</source>
+        <translation>Impossible d&apos;enregistrer le rapport LoTW&#xa0;: %1</translation>
+    </message>
+    <message>
         <source>eQSL: no account in Setup → QSL services</source>
         <translation>eQSL : aucun compte dans Réglages → Services QSL</translation>
     </message>
@@ -12163,12 +21249,28 @@ Champs supplémentaires conservés : %8</translation>
         <translation>%1 : la période commence après sa fin</translation>
     </message>
     <message>
+        <source>Confirmations: cannot verify the open log; reopen it before syncing</source>
+        <translation>Confirmations&#xa0;: impossible de vérifier le journal ouvert&#xa0;; rouvrez-le avant de synchroniser</translation>
+    </message>
+    <message>
         <source>QRZ: add the logbook API key in Setup → QSL services</source>
         <translation>QRZ : ajoutez la clé API du logbook dans Réglages → Services QSL</translation>
     </message>
     <message>
         <source>eQSL: add username and password in Setup → QSL services</source>
         <translation>eQSL : ajoutez identifiant et mot de passe dans Réglages → Services QSL</translation>
+    </message>
+    <message>
+        <source>Confirmations: the log changed during download; no further confirmations were applied</source>
+        <translation>Confirmations&#xa0;: le journal a changé lors du téléchargement&#xa0;; aucune autre confirmation n&apos;a été appliquée</translation>
+    </message>
+    <message>
+        <source>Confirmation download cancelled</source>
+        <translation>Téléchargement de confirmation annulé</translation>
+    </message>
+    <message>
+        <source>Cannot save confirmation retry state; download not started</source>
+        <translation>Impossible d&apos;enregistrer l&apos;état de la nouvelle tentative de confirmation&#xa0;; le téléchargement n&apos;a pas démarré</translation>
     </message>
     <message>
         <source>%1: downloading the confirmations of the QSOs from %2 to %3…</source>
@@ -12234,6 +21336,13 @@ Champs supplémentaires conservés : %8</translation>
             <numerusform> · %n ignorés comme doublons de l&apos;activation ouverte « %1 »</numerusform>
         </translation>
     </message>
+    <message numerus="yes">
+        <source> · %n QSO(s) need activation-period review</source>
+        <translation>
+            <numerusform> · %n QSO besoin d&apos;activation-examen de la période</numerusform>
+            <numerusform> · %n QSOs besoin d&apos;activation examen de la période</numerusform>
+        </translation>
+    </message>
     <message>
         <source>Not recovered: %1 (%2)</source>
         <translation>Non récupéré : %1 (%2)</translation>
@@ -12247,12 +21356,76 @@ Champs supplémentaires conservés : %8</translation>
         <translation>Récupéré de %1 → %2 %3 %4 %5</translation>
     </message>
     <message>
+        <source>General QSL settings</source>
+        <translation>Paramètres QSL généraux</translation>
+    </message>
+    <message>
+        <source>Station profile: %1</source>
+        <translation>Profil de station&#xa0;: %1</translation>
+    </message>
+    <message>
         <source>%1: %2 new confirmations in the period, %3 already marked, %4 not in the log</source>
         <translation>%1 : %2 nouvelles confirmations dans la période, %3 déjà marquées, %4 absentes du journal</translation>
     </message>
     <message>
         <source>%1: %2 new confirmations, %3 already marked, %4 not in the log</source>
         <translation>%1 : %2 nouvelles confirmations, %3 déjà marquées, %4 absentes du journal</translation>
+    </message>
+    <message>
+        <source>; %1 ambiguous and %2 invalid records require review</source>
+        <translation>; Les enregistrements %1 ambigus et %2 non valides nécessitent un examen</translation>
+    </message>
+    <message>
+        <source>Choose a file-backed log and valid report filters</source>
+        <translation>Choisissez un journal sauvegardé sur un fichier et des filtres de rapport valides</translation>
+    </message>
+    <message>
+        <source>Invalid report definition</source>
+        <translation>Définition de rapport non valide</translation>
+    </message>
+    <message>
+        <source>Cannot save report filters</source>
+        <translation>Impossible d&apos;enregistrer les filtres de rapport</translation>
+    </message>
+    <message>
+        <source>Invalid report filters</source>
+        <translation>Filtres de rapport non valides</translation>
+    </message>
+    <message>
+        <source>Run a complete report for the current log first</source>
+        <translation>Exécutez d&apos;abord un rapport complet pour le journal actuel</translation>
+    </message>
+    <message>
+        <source>Choose a local CSV file</source>
+        <translation>Choisissez un fichier CSV local</translation>
+    </message>
+    <message>
+        <source>Cannot write the CSV file</source>
+        <translation>Impossible d&apos;écrire le fichier CSV</translation>
+    </message>
+    <message>
+        <source>Cannot prepare the CSV report</source>
+        <translation>Impossible de préparer le rapport CSV</translation>
+    </message>
+    <message>
+        <source>Cannot write the report context</source>
+        <translation>Impossible d&apos;écrire le contexte du rapport</translation>
+    </message>
+    <message>
+        <source>A report PDF is already being exported</source>
+        <translation>Un rapport PDF est déjà en cours d&apos;exportation</translation>
+    </message>
+    <message>
+        <source>Choose a local PDF file</source>
+        <translation>Choisissez un fichier PDF local</translation>
+    </message>
+    <message>
+        <source>The open log changed; reload the report list</source>
+        <translation>Le journal ouvert a changé&#xa0;; recharger la liste des rapports</translation>
+    </message>
+    <message>
+        <source>Invalid report year</source>
+        <translation>Année de rapport invalide</translation>
     </message>
     <message numerus="yes">
         <source>Completing %n QSO from the callbook…</source>
@@ -12413,40 +21586,76 @@ Champs supplémentaires conservés : %8</translation>
         <translation>%1 groupe(s) de doublons fusionnés : %2 QSO supprimés (conservés dans l&apos;historique) ; %3 en échec</translation>
     </message>
     <message>
+        <source>  %1 records need review because required data is missing or inconsistent</source>
+        <translation>  Les enregistrements %1 doivent être révisés car les données requises sont manquantes ou incohérentes.</translation>
+    </message>
+    <message>
+        <source>%1 %2 %3: location differs from LoTW (%4); review the QSO</source>
+        <translation>%1 %2 %3&#xa0;: l&apos;emplacement diffère de LoTW (%4)&#xa0;; revoir le QSO</translation>
+    </message>
+    <message>
+        <source>QSO belongs to another station profile; check its account download</source>
+        <translation>QSO appartient à un autre profil de station&#xa0;; vérifier son compte télécharger</translation>
+    </message>
+    <message>
+        <source>no QSO with this call within 30 minutes on this band and mode for satellite %1</source>
+        <translation>pas de QSO avec cet appel dans les 30 minutes sur cette bande et ce mode pour le satellite %1</translation>
+    </message>
+    <message>
         <source>Repaired %1 QSO from an old import; %2 failed (previous text stays in history)</source>
         <translation>%1 QSO réparés depuis un ancien import ; %2 en échec (l&apos;ancien texte reste dans l&apos;historique)</translation>
     </message>
     <message>
         <source>Enter a valid station locator</source>
-        <translation type="unfinished"></translation>
+        <translation>Entrez un localisateur de station valide</translation>
     </message>
     <message>
         <source>Enter the station locator explicitly when rover and activation are both active.</source>
-        <translation type="unfinished"></translation>
+        <translation>Entrez explicitement le localisateur de station lorsque le mobile et l&apos;activation sont tous deux actifs.</translation>
     </message>
     <message>
         <source>The rover session uses a different station profile; enter the locator explicitly.</source>
-        <translation type="unfinished"></translation>
+        <translation>La session mobile utilise un profil de station différent&#xa0;; entrez explicitement le localisateur.</translation>
     </message>
     <message>
         <source>The rover locator is unavailable</source>
-        <translation type="unfinished"></translation>
+        <translation>Le localisateur de mobile n&apos;est pas disponible</translation>
     </message>
     <message>
         <source>The radio net session or participant no longer matches this QSO.</source>
-        <translation type="unfinished"></translation>
+        <translation>La session radio net ou le participant ne correspond plus à ce QSO.</translation>
     </message>
     <message>
         <source>The radio net session uses a different station profile.</source>
-        <translation type="unfinished"></translation>
+        <translation>La session radio net utilise un profil de station différent.</translation>
     </message>
     <message>
         <source>Enter an explicit valid historical UTC time</source>
-        <translation type="unfinished"></translation>
+        <translation>Entrez une heure UTC historique explicite et valide</translation>
     </message>
     <message>
         <source>Historical entry cannot be assigned to a current radio net session.</source>
-        <translation type="unfinished"></translation>
+        <translation>L&apos;entrée historique ne peut pas être attribuée à une session radio Internet en cours.</translation>
+    </message>
+    <message>
+        <source>; accounts requiring review: %1</source>
+        <translation>; comptes nécessitant un examen&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>Campaign data changed; updating</source>
+        <translation>Données de campagne modifiées; mise à jour</translation>
+    </message>
+    <message>
+        <source>The open log changed</source>
+        <translation>Le journal ouvert a changé</translation>
+    </message>
+    <message>
+        <source>The open log changed. Check the original log for the result.</source>
+        <translation>Le journal ouvert a changé. Vérifiez le journal d&apos;origine pour le résultat.</translation>
+    </message>
+    <message>
+        <source>An import finished on a log that is no longer open</source>
+        <translation>Une importation terminée sur un log qui n&apos;est plus ouvert</translation>
     </message>
 </context>
 <context>
@@ -12484,6 +21693,14 @@ Champs supplémentaires conservés : %8</translation>
         <translation>Le log en cours d&apos;utilisation ne peut pas être supprimé : ouvrez d&apos;abord un autre log.</translation>
     </message>
     <message>
+        <source>The log file is not available.</source>
+        <translation>Le fichier journal n&apos;est pas disponible.</translation>
+    </message>
+    <message>
+        <source>The default log could not be saved.</source>
+        <translation>Le journal par défaut n&apos;a pas pu être enregistré.</translation>
+    </message>
+    <message>
         <source>This log is not in the list.</source>
         <translation>Ce log n&apos;est pas dans la liste.</translation>
     </message>
@@ -12495,8 +21712,196 @@ Champs supplémentaires conservés : %8</translation>
 <context>
     <name>decolog::app::NetController</name>
     <message>
+        <source>Fragments sent; missing fragments can be requested.</source>
+        <translation>Fragments envoyés&#xa0;; des fragments manquants peuvent être demandés.</translation>
+    </message>
+    <message>
+        <source>Retry stopped: the network or log changed. Reconfigure and retry.</source>
+        <translation>Nouvelle tentative arrêtée&#xa0;: le réseau ou le journal a changé. Reconfigurez et réessayez.</translation>
+    </message>
+    <message>
         <source>off</source>
         <translation>arrêt</translation>
+    </message>
+    <message>
+        <source>Review the current comparison again before importing.</source>
+        <translation>Vérifiez à nouveau la comparaison actuelle avant de l&apos;importer.</translation>
+    </message>
+    <message>
+        <source>Review the current comparison again before applying changes.</source>
+        <translation>Vérifiez à nouveau la comparaison actuelle avant d&apos;appliquer les modifications.</translation>
+    </message>
+    <message>
+        <source>Use a random 64-character hexadecimal key, or leave it empty for unencrypted transfer.</source>
+        <translation>Utilisez une clé hexadécimale aléatoire de 64 caractères ou laissez-la vide pour un transfert non crypté.</translation>
+    </message>
+    <message>
+        <source>Unencrypted transfer selected.</source>
+        <translation>Transfert non crypté sélectionné.</translation>
+    </message>
+    <message>
+        <source>Shared-key protection selected for this session.</source>
+        <translation>Protection par clé partagée sélectionnée pour cette session.</translation>
+    </message>
+    <message>
+        <source>Protected datagram too large; shorten station or network identifiers.</source>
+        <translation>Datagramme protégé trop volumineux&#xa0;; raccourcir les identifiants de station ou de réseau.</translation>
+    </message>
+    <message>
+        <source>Enter a running network, a different sender ID and a valid transfer ID.</source>
+        <translation>Entrez un réseau actif, un identifiant d&apos;expéditeur différent et un identifiant de transfert valide.</translation>
+    </message>
+    <message>
+        <source>Waiting for the selected sender and transfer.</source>
+        <translation>En attente de l&apos;expéditeur sélectionné et du transfert.</translation>
+    </message>
+    <message>
+        <source>Enter a valid QSO UUID, recipient and transfer ID on a running network.</source>
+        <translation>Entrez un UUID QSO valide, un destinataire et un ID de transfert sur un réseau en cours d&apos;exécution.</translation>
+    </message>
+    <message>
+        <source>A QSO transfer is already being prepared or sent.</source>
+        <translation>Un transfert QSO est déjà en cours de préparation ou d&apos;envoi.</translation>
+    </message>
+    <message>
+        <source>Cannot identify the source log.</source>
+        <translation>Impossible d&apos;identifier le journal source.</translation>
+    </message>
+    <message>
+        <source>Preparing the selected QSO…</source>
+        <translation>Préparation du QSO sélectionné…</translation>
+    </message>
+    <message>
+        <source>No incomplete QSO transfer is ready.</source>
+        <translation>Aucun transfert de QSO incomplet n&apos;est prêt.</translation>
+    </message>
+    <message>
+        <source>Enter both a contest scope and an authority ID, or leave both empty to disable.</source>
+        <translation>Entrez à la fois une portée de concours et un identifiant d&apos;autorité, ou laissez les deux vides pour les désactiver.</translation>
+    </message>
+    <message>
+        <source>Experimental serials disabled.</source>
+        <translation>Séries expérimentales désactivées.</translation>
+    </message>
+    <message>
+        <source>Configured; no request checked yet.</source>
+        <translation>Configuré&#xa0;; aucune demande n&apos;a encore été vérifiée.</translation>
+    </message>
+    <message>
+        <source>Enter a valid contest event, band and authority ID.</source>
+        <translation>Entrez un événement de concours, un groupe et un identifiant d&apos;autorité valides.</translation>
+    </message>
+    <message>
+        <source>Open the original log before configuring band serials.</source>
+        <translation>Ouvrez le journal d&apos;origine avant de configurer les séries de bandes.</translation>
+    </message>
+    <message>
+        <source>Cannot check the contest event in the log.</source>
+        <translation>Impossible de vérifier l&apos;événement du concours dans le journal.</translation>
+    </message>
+    <message>
+        <source>Could not set the contest event: %1</source>
+        <translation>Impossible de définir l&apos;événement du concours&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>Enter a positive minimum serial.</source>
+        <translation>Entrez une série minimale positive.</translation>
+    </message>
+    <message>
+        <source>Enable the network and configure the contest scope and authority first.</source>
+        <translation>Activez le réseau et configurez d’abord la portée et l’autorité du concours.</translation>
+    </message>
+    <message>
+        <source>Serial operation in progress; retry shortly.</source>
+        <translation>Opération en série en cours&#xa0;; réessayez sous peu.</translation>
+    </message>
+    <message>
+        <source>Open the original file-backed log before requesting a serial.</source>
+        <translation>Ouvrez le journal original sauvegardé sur fichier avant de demander une série.</translation>
+    </message>
+    <message>
+        <source>Open a tracked serial-enabled contest session first.</source>
+        <translation>Ouvrez d’abord une session de concours compatible série.</translation>
+    </message>
+    <message>
+        <source>A file-backed log is required.</source>
+        <translation>Un journal sauvegardé sur fichier est requis.</translation>
+    </message>
+    <message>
+        <source>Authority returned a serial already assigned for this band. Request paused; review the authorities and request.</source>
+        <translation>Authority a renvoyé une série déjà attribuée à ce groupe. Demande suspendue&#xa0;; examiner les autorités et demander.</translation>
+    </message>
+    <message>
+        <source>Authority returned a serial already retired for this band. Request paused; review the authority and request.</source>
+        <translation>Authority a rendu une série déjà retirée pour ce groupe. Demande suspendue&#xa0;; examiner l’autorisation et la demande.</translation>
+    </message>
+    <message>
+        <source>Request failed: %1</source>
+        <translation>Échec de la requête&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>The serial grant changed; review the current request.</source>
+        <translation>La subvention en série a changé; examiner la demande actuelle.</translation>
+    </message>
+    <message>
+        <source>Experimental grant: %1; select it explicitly for a manual QSO.</source>
+        <translation>Subvention expérimentale&#xa0;: %1&#xa0;; sélectionnez-le explicitement pour un QSO manuel.</translation>
+    </message>
+    <message>
+        <source>The serial request or contest changed; review it again.</source>
+        <translation>La demande en série ou le concours a changé&#xa0;; révisez-le à nouveau.</translation>
+    </message>
+    <message>
+        <source>Pending; no serial granted. Retrying while the authority is unavailable.</source>
+        <translation>En attente&#xa0;; aucune série accordée. Réessayer alors que l&apos;autorité n&apos;est pas disponible.</translation>
+    </message>
+    <message>
+        <source>Saved serial request belongs to another activation or needs review.</source>
+        <translation>La demande de série enregistrée appartient à une autre activation ou nécessite un examen.</translation>
+    </message>
+    <message>
+        <source>No saved serial request for this scope.</source>
+        <translation>Aucune demande de série enregistrée pour cette étendue.</translation>
+    </message>
+    <message>
+        <source>Cannot recover serial request: %1</source>
+        <translation>Impossible de récupérer la demande série&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>The saved serial request names a different authority; review the configuration.</source>
+        <translation>La demande série enregistrée nomme une autorité différente&#xa0;; revoir la configuration.</translation>
+    </message>
+    <message>
+        <source>Open the original log before reviewing contest serials.</source>
+        <translation>Ouvrez le journal original avant de consulter les séries du concours.</translation>
+    </message>
+    <message>
+        <source>The contest session changed; refresh the review.</source>
+        <translation>La séance du concours a changé ; actualiser l&apos;avis.</translation>
+    </message>
+    <message>
+        <source>Could not retire the serial request: %1</source>
+        <translation>Impossible de retirer la demande série&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>Serial request retired. The authority may have reserved a serial; do not reuse it.</source>
+        <translation>Requête en série retirée. L&apos;autorité peut avoir réservé une série ; ne le réutilisez pas.</translation>
+    </message>
+    <message>
+        <source>Could not bind the reviewed serial request: %1</source>
+        <translation>Impossible de lier la demande de série examinée&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>Serial request associated with the current contest; verify the authority before use.</source>
+        <translation>Demande en série associée au concours en cours&#xa0;; Vérifiez l&apos;autorité avant utilisation.</translation>
+    </message>
+    <message>
+        <source>Experimental grant used; request the next serial.</source>
+        <translation>Subvention expérimentale utilisée&#xa0;; demander la prochaine série.</translation>
+    </message>
+    <message>
+        <source>Unable to save serial grant. Request paused; check the log before retrying.</source>
+        <translation>Impossible d&apos;enregistrer l&apos;attribution de série. Demande suspendue&#xa0;; vérifiez le journal avant de réessayer.</translation>
     </message>
     <message>
         <source>on the network %1 (UDP %2) as %3</source>
@@ -12511,8 +21916,88 @@ Champs supplémentaires conservés : %8</translation>
         <translation>%1 a quitté le réseau</translation>
     </message>
     <message>
+        <source>Enter up to 32 letters, digits, / or ? without spaces.</source>
+        <translation>Saisissez jusqu&apos;à 32 lettres, chiffres ou ? sans espaces.</translation>
+    </message>
+    <message>
+        <source>This callsign is already queued.</source>
+        <translation>Cet indicatif est déjà en file d&apos;attente.</translation>
+    </message>
+    <message>
+        <source>The callsign queue is full (100 entries).</source>
+        <translation>La file d&apos;attente des indicatifs est pleine (100 entrées).</translation>
+    </message>
+    <message>
+        <source>Contest serial unavailable or exhausted; no grant sent.</source>
+        <translation>Série du concours indisponible ou épuisée&#xa0;; aucune subvention envoyée.</translation>
+    </message>
+    <message>
         <source>spot %1 %2 %3</source>
         <translation>spot %1 %2 %3</translation>
+    </message>
+    <message>
+        <source>Enter a valid contest scope with an open file-backed log.</source>
+        <translation>Entrez une portée de concours valide avec un journal ouvert sauvegardé sur un fichier.</translation>
+    </message>
+    <message>
+        <source>Handoff offers are unauthenticated; delivery is not confirmed.</source>
+        <translation>Les offres de transfert ne sont pas authentifiées&#xa0;; la livraison n&apos;est pas confirmée.</translation>
+    </message>
+    <message>
+        <source>Log or network changed; configure the handoff scope again.</source>
+        <translation>Journal ou réseau modifié&#xa0;; configurez à nouveau la portée du transfert.</translation>
+    </message>
+    <message>
+        <source>Cannot read handoff history: %1</source>
+        <translation>Impossible de lire l&apos;historique des transferts&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>Cannot read handoff offers: %1</source>
+        <translation>Impossible de lire les offres de transfert&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>Enter the sked time in UTC.</source>
+        <translation>Entrez l&apos;heure programmée en UTC.</translation>
+    </message>
+    <message>
+        <source>Configure a running network and the current log&apos;s handoff scope first.</source>
+        <translation>Configurez d&apos;abord un réseau en cours d&apos;exécution et la portée de transfert du journal actuel.</translation>
+    </message>
+    <message>
+        <source>Enter a valid recipient, callsign, frequency and UTC sked time.</source>
+        <translation>Entrez un destinataire, un indicatif, une fréquence et une heure UTC valides.</translation>
+    </message>
+    <message>
+        <source>Handoff datagram is too large; shorten station or network identifiers.</source>
+        <translation>Le datagramme de transfert est trop volumineux&#xa0;; raccourcir les identifiants de station ou de réseau.</translation>
+    </message>
+    <message>
+        <source>Cannot save handoff offer: %1</source>
+        <translation>Impossible d&apos;enregistrer l&apos;offre de transfert&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>Offer transmission attempted; delivery is not confirmed.</source>
+        <translation>Tentative de transmission de l&apos;offre&#xa0;; la livraison n&apos;est pas confirmée.</translation>
+    </message>
+    <message>
+        <source>Handoff offer not found in this log and scope.</source>
+        <translation>Offre de transfert introuvable dans ce journal et dans cette portée.</translation>
+    </message>
+    <message>
+        <source>Cannot change handoff state: %1</source>
+        <translation>Impossible de modifier l&apos;état du transfert&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>Handoff state saved locally, but the datagram is too large.</source>
+        <translation>État de transfert enregistré localement, mais le datagramme est trop volumineux.</translation>
+    </message>
+    <message>
+        <source>Status transmission attempted; delivery and station identity are not confirmed.</source>
+        <translation>Tentative de transmission du statut&#xa0;; la livraison et l&apos;identité de la station ne sont pas confirmées.</translation>
+    </message>
+    <message>
+        <source>Sked %1 at %2 UTC on %3 Hz from %4</source>
+        <translation>Sked %1 à %2 UTC sur %3 Hz à partir de %4</translation>
     </message>
     <message>
         <source>%1 joined the network</source>
@@ -12521,6 +22006,50 @@ Champs supplémentaires conservés : %8</translation>
     <message>
         <source>Serial collision detected: %1 was already assigned locally; verify the contest log</source>
         <translation>Collision de numéro de série détectée : %1 était déjà attribué en local ; vérifiez le journal du contest</translation>
+    </message>
+    <message>
+        <source>Replay limit reached; start a new transfer with a new key.</source>
+        <translation>Limite de relecture atteinte&#xa0;; démarrez un nouveau transfert avec une nouvelle clé.</translation>
+    </message>
+    <message>
+        <source>Handoff offer received; sender identity is not authenticated.</source>
+        <translation>Offre de transfert reçue&#xa0;; l&apos;identité de l&apos;expéditeur n&apos;est pas authentifiée.</translation>
+    </message>
+    <message>
+        <source>Remote handoff status received; station identity is not authenticated.</source>
+        <translation>Statut de transfert à distance reçu&#xa0;; l&apos;identité de la station n&apos;est pas authentifiée.</translation>
+    </message>
+    <message>
+        <source>QSO received for inspection; nothing was added to the log.</source>
+        <translation>QSO reçu pour inspection&#xa0;; rien n&apos;a été ajouté au journal.</translation>
+    </message>
+    <message>
+        <source>Receiving QSO fragments…</source>
+        <translation>Réception de fragments de QSO…</translation>
+    </message>
+    <message>
+        <source>A log changed; compare again.</source>
+        <translation>Un journal a changé&#xa0;; comparer à nouveau.</translation>
+    </message>
+    <message>
+        <source>Cannot recover shared serials; allocation is paused.</source>
+        <translation>Impossible de récupérer les séries partagées; l&apos;allocation est interrompue.</translation>
+    </message>
+    <message>
+        <source>Comparison cancelled</source>
+        <translation>Comparaison annulée</translation>
+    </message>
+    <message>
+        <source>Sending QSO fragments…</source>
+        <translation>Envoi de fragments QSO...</translation>
+    </message>
+    <message>
+        <source>The log or received transfer changed; review again.</source>
+        <translation>Le journal ou le transfert reçu a changé; relire.</translation>
+    </message>
+    <message>
+        <source>The network or source log changed.</source>
+        <translation>Le journal des sources ou du réseau a changé.</translation>
     </message>
 </context>
 <context>
@@ -12559,6 +22088,10 @@ Champs supplémentaires conservés : %8</translation>
         </translation>
     </message>
     <message>
+        <source>Cannot verify log or file identity</source>
+        <translation>Impossible de vérifier l&apos;identité du journal ou du fichier</translation>
+    </message>
+    <message>
         <source>no QSL waiting for an answer</source>
         <translation>aucune QSL en attente de réponse</translation>
     </message>
@@ -12575,6 +22108,10 @@ Champs supplémentaires conservés : %8</translation>
             <numerusform>%n QSO retiré de la file</numerusform>
             <numerusform>%n QSO retirés de la file</numerusform>
         </translation>
+    </message>
+    <message>
+        <source>; unchanged: already queued, sent, confirmed or route changed</source>
+        <translation>; inchangé&#xa0;: déjà en file d&apos;attente, envoyé, confirmé ou itinéraire modifié</translation>
     </message>
     <message numerus="yes">
         <source>%n label(s) written</source>
@@ -12703,6 +22240,10 @@ Champs supplémentaires conservés : %8</translation>
         <translation>Cartes QSL : %1 (%2)</translation>
     </message>
     <message>
+        <source>The original log or QSO identity is missing.</source>
+        <translation>Le journal d&apos;origine ou l&apos;identité du QSO est manquant.</translation>
+    </message>
+    <message>
         <source>%1: the Cloud is not linked, so there is nowhere to send from</source>
         <translation>%1 : le Cloud n&apos;est pas relié, il n&apos;y a pas d&apos;expéditeur</translation>
     </message>
@@ -12725,6 +22266,10 @@ Champs supplémentaires conservés : %8</translation>
     <message>
         <source>Sending by email is not available.</source>
         <translation>L&apos;envoi par courriel n&apos;est pas disponible.</translation>
+    </message>
+    <message>
+        <source>Cannot verify log identity</source>
+        <translation>Impossible de vérifier l&apos;identité du journal</translation>
     </message>
     <message numerus="yes">
         <source>Looking up %n address(es)…</source>
@@ -13024,6 +22569,66 @@ Champs supplémentaires conservés : %8</translation>
         <translation>Le jeton personnel Club Log a été retiré de l&apos;ancien champ de clé ; vérifiez l&apos;identifiant sécurisé</translation>
     </message>
     <message>
+        <source>Wavelog: settings changed; request the stations again</source>
+        <translation>Wavelog&#xa0;: paramètres modifiés&#xa0;; demander à nouveau les stations</translation>
+    </message>
+    <message>
+        <source>LoTW automatic upload paused: review the previous batch before retrying</source>
+        <translation>Téléchargement automatique LoTW suspendu&#xa0;: examinez le lot précédent avant de réessayer</translation>
+    </message>
+    <message>
+        <source>CRX: a previous request needs review before another upload</source>
+        <translation>CRX&#xa0;: une demande précédente doit être examinée avant un autre téléchargement</translation>
+    </message>
+    <message>
+        <source>HRDLog: a previous request needs review before another upload</source>
+        <translation>HRDLog&#xa0;: une demande précédente doit être examinée avant un autre téléchargement</translation>
+    </message>
+    <message>
+        <source>CRX: cannot clear the recovery checkpoint; review the request</source>
+        <translation>CRX&#xa0;: impossible d&apos;effacer le point de contrôle de récupération&#xa0;; examiner la demande</translation>
+    </message>
+    <message>
+        <source>CRX: could not confirm deletion of QSO %1. The remote link was kept; check the remote log before retrying. %2</source>
+        <translation>CRX&#xa0;: impossible de confirmer la suppression du QSO %1. Le lien distant a été conservé ; vérifiez le journal distant avant de réessayer. %2</translation>
+    </message>
+    <message>
+        <source>CRX: deletion of QSO %1 was confirmed, but the local status could not be saved. Check the remote log before retrying.</source>
+        <translation>CRX&#xa0;: la suppression du QSO %1 a été confirmée, mais le statut local n&apos;a pas pu être sauvegardé. Vérifiez le journal distant avant de réessayer.</translation>
+    </message>
+    <message>
+        <source>CRX: upload stopped after the current request</source>
+        <translation>CRX&#xa0;: téléchargement arrêté après la requête en cours</translation>
+    </message>
+    <message>
+        <source>Club Log: cannot read local QSL status; the batch remains awaiting review</source>
+        <translation>Club Log&#xa0;: impossible de lire le statut QSL local&#xa0;; le lot reste en attente d&apos;examen</translation>
+    </message>
+    <message>
+        <source>%1: could not save the status of QSO %2 locally. Check the remote log before retrying; automatic upload was stopped.</source>
+        <translation>%1&#xa0;: impossible de sauvegarder le statut du QSO %2 localement. Vérifiez le journal distant avant de réessayer&#xa0;; le téléchargement automatique a été arrêté.</translation>
+    </message>
+    <message>
+        <source>Wavelog: cannot clear the recovery checkpoint; review the request</source>
+        <translation>Wavelog&#xa0;: impossible d&apos;effacer le point de contrôle de récupération&#xa0;; examiner la demande</translation>
+    </message>
+    <message>
+        <source>HRDLog: cannot clear the recovery checkpoint; review the request</source>
+        <translation>HRDLog&#xa0;: impossible d&apos;effacer le point de contrôle de récupération&#xa0;; examiner la demande</translation>
+    </message>
+    <message>
+        <source>QSO %1: %2</source>
+        <translation>QSO %1&#xa0;: %2</translation>
+    </message>
+    <message>
+        <source>Wavelog: upload stopped after the current request</source>
+        <translation>Wavelog&#xa0;: téléchargement arrêté après la requête en cours</translation>
+    </message>
+    <message>
+        <source>HRDLog: upload stopped after the current request</source>
+        <translation>HRDLog&#xa0;: téléchargement arrêté après la requête en cours</translation>
+    </message>
+    <message>
         <source>Station changed; refresh the OQRS requests</source>
         <translation>Station modifiée ; actualiser les demandes OQRS</translation>
     </message>
@@ -13068,6 +22673,10 @@ Champs supplémentaires conservés : %8</translation>
         <translation>Club Log : liste de QSO enregistrée invalide ; réconciliation nécessaire</translation>
     </message>
     <message>
+        <source>Club Log: cannot review pending QSO data: %1</source>
+        <translation>Club Log&#xa0;: impossible de consulter les données QSO en attente&#xa0;: %1</translation>
+    </message>
+    <message>
         <source>Club Log: local QSO data changed; review the pending upload before resuming</source>
         <translation>Club Log : données QSO locales modifiées ; vérifiez l&apos;envoi en attente avant de reprendre</translation>
     </message>
@@ -13084,8 +22693,112 @@ Champs supplémentaires conservés : %8</translation>
         <translation>Les jetons personnels Club Log doivent être enregistrés dans le champ sécurisé des identifiants Club Log, pas dans l&apos;ancien champ de clé API</translation>
     </message>
     <message>
+        <source>Club Log: wait for the keychain operation to finish</source>
+        <translation>Club Log&#xa0;: attendez la fin de l&apos;opération du trousseau</translation>
+    </message>
+    <message>
+        <source>Wavelog: server changed; choose the station again</source>
+        <translation>Wavelog&#xa0;: serveur modifié&#xa0;; choisissez à nouveau la station</translation>
+    </message>
+    <message>
+        <source>Wavelog: a previous request needs review before another upload</source>
+        <translation>Wavelog&#xa0;: une demande précédente doit être examinée avant un autre téléchargement</translation>
+    </message>
+    <message>
+        <source>LoTW: an earlier batch needs review before another upload</source>
+        <translation>LoTW&#xa0;: un lot antérieur doit être examiné avant un autre téléchargement</translation>
+    </message>
+    <message>
+        <source>no credentials configured</source>
+        <translation>aucune information d&apos;identification configurée</translation>
+    </message>
+    <message>
+        <source>Wavelog: cannot clear the checkpoint; open its original log and review the remote QSO</source>
+        <translation>Wavelog&#xa0;: impossible d&apos;effacer le point de contrôle&#xa0;; ouvrez son journal d&apos;origine et examinez le QSO distant</translation>
+    </message>
+    <message>
+        <source>Wavelog: checkpoint cleared after operator review; QSO statuses were not changed</source>
+        <translation>Wavelog&#xa0;:&#xa0;point de contrôle effacé après examen par l&apos;opérateur&#xa0;; Les statuts des QSO n&apos;ont pas été modifiés</translation>
+    </message>
+    <message>
+        <source>HRDLog: cannot clear the checkpoint; open its original log and review the remote QSO</source>
+        <translation>HRDLog&#xa0;: impossible d&apos;effacer le point de contrôle&#xa0;; ouvrez son journal d&apos;origine et examinez le QSO distant</translation>
+    </message>
+    <message>
+        <source>HRDLog: checkpoint cleared after operator review; QSO statuses were not changed</source>
+        <translation>HRDLog&#xa0;:&#xa0;point de contrôle effacé après examen par l&apos;opérateur&#xa0;; Les statuts des QSO n&apos;ont pas été modifiés</translation>
+    </message>
+    <message>
+        <source>CRX: cannot clear the checkpoint; open its original log and review the remote QSO</source>
+        <translation>CRX&#xa0;: impossible d&apos;effacer le point de contrôle&#xa0;; ouvrez son journal d&apos;origine et examinez le QSO distant</translation>
+    </message>
+    <message>
+        <source>CRX: checkpoint cleared after operator review; QSO statuses were not changed</source>
+        <translation>CRX&#xa0;:&#xa0;point de contrôle effacé après examen par l&apos;opérateur&#xa0;; Les statuts des QSO n&apos;ont pas été modifiés</translation>
+    </message>
+    <message>
+        <source>CRX: cannot complete recovery; the request may have changed or still be running</source>
+        <translation>CRX&#xa0;: impossible de terminer la récupération&#xa0;; la demande peut avoir changé ou être toujours en cours d&apos;exécution</translation>
+    </message>
+    <message>
+        <source>CRX: operator review recorded; local QSO statuses were not changed</source>
+        <translation>CRX&#xa0;: avis de l&apos;opérateur enregistré&#xa0;; les statuts des QSO locaux n&apos;ont pas été modifiés</translation>
+    </message>
+    <message>
+        <source>LoTW: an upload is still running; review it after it stops</source>
+        <translation>LoTW&#xa0;: un téléchargement est toujours en cours&#xa0;; examinez-le après son arrêt</translation>
+    </message>
+    <message>
+        <source>LoTW: cannot clear the checkpoint; open its original log and review the batch</source>
+        <translation>LoTW&#xa0;: impossible d&apos;effacer le point de contrôle&#xa0;; ouvrez son journal d&apos;origine et examinez le lot</translation>
+    </message>
+    <message>
+        <source>LoTW: checkpoint cleared after operator review; QSO statuses were not changed</source>
+        <translation>LoTW&#xa0;:&#xa0;point de contrôle effacé après examen par l&apos;opérateur&#xa0;; Les statuts des QSO n&apos;ont pas été modifiés</translation>
+    </message>
+    <message>
+        <source>%1: an upload is still in progress; try again shortly</source>
+        <translation>%1&#xa0;: un téléchargement est toujours en cours&#xa0;; réessayez sous peu</translation>
+    </message>
+    <message>
+        <source>%1: the previous operation needs attention before retrying</source>
+        <translation>%1&#xa0;: l&apos;opération précédente nécessite une attention particulière avant de réessayer</translation>
+    </message>
+    <message>
+        <source>%1: retrying the previous upload; the earlier result was not confirmed</source>
+        <translation>%1&#xa0;: nouvelle tentative du téléchargement précédent&#xa0;; le résultat précédent n&apos;a pas été confirmé</translation>
+    </message>
+    <message>
         <source>Club Log: this contact is already awaiting verification</source>
         <translation>Club Log : ce contact attend déjà une vérification</translation>
+    </message>
+    <message>
+        <source>LoTW: cannot lock the upload checkpoint; no upload started</source>
+        <translation>LoTW&#xa0;: impossible de verrouiller le point de contrôle de téléchargement&#xa0;; aucun téléchargement n&apos;a commencé</translation>
+    </message>
+    <message>
+        <source>LoTW: another upload or review is in progress</source>
+        <translation>LoTW&#xa0;: un autre téléchargement ou révision est en cours</translation>
+    </message>
+    <message>
+        <source>LoTW: cannot verify the open log</source>
+        <translation>LoTW&#xa0;: impossible de vérifier le journal ouvert</translation>
+    </message>
+    <message>
+        <source>LoTW: cannot prepare the batch</source>
+        <translation>LoTW&#xa0;: impossible de préparer le lot</translation>
+    </message>
+    <message>
+        <source>LoTW: cannot prepare the batch: %1</source>
+        <translation>LoTW&#xa0;: impossible de préparer le lot&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>LoTW: cannot save the batch checkpoint; no upload started</source>
+        <translation>LoTW&#xa0;: impossible de sauvegarder le point de contrôle du lot&#xa0;; aucun téléchargement n&apos;a commencé</translation>
+    </message>
+    <message>
+        <source>LoTW: cannot write the temporary ADIF</source>
+        <translation>LoTW&#xa0;: impossible d&apos;écrire l&apos;ADIF temporaire</translation>
     </message>
     <message numerus="yes">
         <source>Club Log: %n QSO belong to another station and remain pending</source>
@@ -13099,12 +22812,72 @@ Champs supplémentaires conservés : %8</translation>
         <translation>Club Log : aucun contact en attente n&apos;appartient à la station active</translation>
     </message>
     <message>
+        <source>Club Log: finish reviewing the legacy API key in the system keystore</source>
+        <translation>Club Log&#xa0;: terminez l&apos;examen de l&apos;ancienne clé API dans le magasin de clés du système</translation>
+    </message>
+    <message>
+        <source>Club Log: the legacy API key could not be read (%1)</source>
+        <translation>Journal du club&#xa0;: l&apos;ancienne clé API n&apos;a pas pu être lue (%1)</translation>
+    </message>
+    <message>
+        <source>Club Log: cannot prepare batch: %1</source>
+        <translation>Journal du club&#xa0;: impossible de préparer le lot&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>Club Log: invalid or conflicting ADIF; review the QSO before sending.</source>
+        <translation>Journal du club&#xa0;: ADIF invalide ou conflictuel&#xa0;; examinez le QSO avant de l’envoyer.</translation>
+    </message>
+    <message>
         <source>Club Log: an upload is unresolved or its checkpoint could not be saved; review it before sending</source>
         <translation>Club Log : un envoi n&apos;est pas résolu ou son point de contrôle n&apos;a pas pu être enregistré ; vérifiez-le avant d&apos;envoyer</translation>
     </message>
     <message>
+        <source>Wavelog: credentials are being changed; try again</source>
+        <translation>Wavelog&#xa0;: les informations d&apos;identification sont en cours de modification&#xa0;; réessaye</translation>
+    </message>
+    <message>
+        <source>CRX: cannot create the recovery checkpoint; no request was sent</source>
+        <translation>CRX&#xa0;: impossible de créer le point de contrôle de récupération&#xa0;; aucune demande n&apos;a été envoyée</translation>
+    </message>
+    <message>
+        <source>%1: cannot prepare QSO %2: %3</source>
+        <translation>%1&#xa0;: impossible de préparer le QSO %2&#xa0;: %3</translation>
+    </message>
+    <message>
+        <source>CRX: QSO changed while preparing the request; try again</source>
+        <translation>CRX&#xa0;:&#xa0;QSO modifié lors de la préparation de la demande&#xa0;; réessaye</translation>
+    </message>
+    <message>
+        <source>%1: could not save the upload status locally. Check the remote log before retrying.</source>
+        <translation>%1&#xa0;: impossible d&apos;enregistrer l&apos;état de téléchargement localement. Vérifiez le journal distant avant de réessayer.</translation>
+    </message>
+    <message>
+        <source>Wavelog: server or station changed; choose the station again. No request was sent.</source>
+        <translation>Wavelog : serveur ou station modifié ; choisissez à nouveau la station. Aucune demande n&apos;a été envoyée.</translation>
+    </message>
+    <message>
+        <source>Wavelog: cannot create the recovery checkpoint; no request was sent</source>
+        <translation>Wavelog&#xa0;: impossible de créer le point de contrôle de récupération&#xa0;; aucune demande n&apos;a été envoyée</translation>
+    </message>
+    <message>
+        <source>HRDLog: cannot create the recovery checkpoint; no request was sent</source>
+        <translation>HRDLog&#xa0;: impossible de créer le point de contrôle de récupération&#xa0;; aucune demande n&apos;a été envoyée</translation>
+    </message>
+    <message>
+        <source>Wavelog: QSO changed while preparing the request; try again</source>
+        <translation>Wavelog&#xa0;: QSO modifié lors de la préparation de la demande&#xa0;; réessaye</translation>
+    </message>
+    <message>
+        <source>HRDLog: QSO changed while preparing the request; try again</source>
+        <translation>HRDLog&#xa0;: QSO modifié lors de la préparation de la demande&#xa0;; réessaye</translation>
+    </message>
+    <message>
         <source>Club Log: every contact was found in the log; upload processing details are unavailable</source>
         <translation>Club Log : tous les contacts figurent dans le journal ; les détails du traitement de l&apos;envoi ne sont pas disponibles</translation>
+    </message>
+    <message>
+        <source>Club Log: cannot review remaining QSO data: %1</source>
+        <translation>Journal du club&#xa0;: impossible de consulter les données QSO restantes&#xa0;: %1</translation>
     </message>
     <message>
         <source>Club Log: %1 contacts found; %2 still awaiting verification</source>
@@ -13123,6 +22896,10 @@ Champs supplémentaires conservés : %8</translation>
         <translation>Envoi automatique vers Club Log suspendu : corrigez les contacts rejetés avant de réessayer</translation>
     </message>
     <message>
+        <source>LoTW: checkpoint could not be cleared; review the batch before retrying</source>
+        <translation>LoTW&#xa0;: le point de contrôle n&apos;a pas pu être effacé&#xa0;; examiner le lot avant de réessayer</translation>
+    </message>
+    <message>
         <source>Club Log: could not clear upload checkpoint; check before sending again</source>
         <translation>Club Log : impossible d&apos;effacer le point de contrôle de l&apos;envoi ; vérifiez avant de renvoyer</translation>
     </message>
@@ -13131,8 +22908,32 @@ Champs supplémentaires conservés : %8</translation>
         <translation>Club Log : résultat distant reçu mais enregistrement local échoué ; point de contrôle conservé pour la réconciliation</translation>
     </message>
     <message>
+        <source>Wavelog request is still in progress; wait for its result before reviewing the checkpoint</source>
+        <translation>La requête Wavelog est toujours en cours&#xa0;; attendre son résultat avant de revoir le point de contrôle</translation>
+    </message>
+    <message>
+        <source>HRDLog request is still in progress; wait for its result before reviewing the checkpoint</source>
+        <translation>La demande HRDLog est toujours en cours&#xa0;; attendre son résultat avant de revoir le point de contrôle</translation>
+    </message>
+    <message>
+        <source>CRX request is still in progress; wait for its result before reviewing the checkpoint</source>
+        <translation>La demande CRX est toujours en cours&#xa0;; attendre son résultat avant de revoir le point de contrôle</translation>
+    </message>
+    <message>
+        <source>LoTW upload cancelled after launch; check the original batch in LoTW before retrying</source>
+        <translation>Téléchargement LoTW annulé après le lancement&#xa0;; vérifiez le lot d&apos;origine dans LoTW avant de réessayer</translation>
+    </message>
+    <message>
         <source>Download received; see the import preview</source>
         <translation>Téléchargement reçu ; voir l&apos;aperçu de l&apos;importation</translation>
+    </message>
+    <message>
+        <source>Club Log: could not remove the legacy API key (%1)</source>
+        <translation>Club Log: ne pouvait pas supprimer la clé API (%1)</translation>
+    </message>
+    <message>
+        <source>Club Log: could not save the legacy API key in the system keystore</source>
+        <translation>Club Log: ne pouvait pas enregistrer la clé API dans le keystore système</translation>
     </message>
 </context>
 <context>
@@ -13296,12 +23097,20 @@ Champs supplémentaires conservés : %8</translation>
         <translation>Hamlib démarré sur %1 (modèle %2, %3 bauds)</translation>
     </message>
     <message>
+        <source>Radio profiles could not be read. The original settings were kept; restore a settings backup before changing radio profiles.</source>
+        <translation>Les profils radio n&apos;ont pas pu être lus. Les paramètres d&apos;origine ont été conservés&#xa0;; restaurer une sauvegarde des paramètres avant de modifier les profils radio.</translation>
+    </message>
+    <message>
         <source>%1 is reserved for another program (Decodium): DecoDXLog does not open it. Pick another port in Setup → Radio, for instance the shared virtual port of Decodium, or change the reservation there</source>
         <translation>%1 est réservé à un autre programme (Decodium) : DecoDXLog ne l&apos;ouvre pas. Choisissez un autre port dans Réglages → Radio, par exemple le port virtuel partagé de Decodium, ou changez la réservation là-bas</translation>
     </message>
     <message>
         <source>Shared CAT off</source>
         <translation>CAT partagée désactivée</translation>
+    </message>
+    <message>
+        <source>Shared CAT available on local network port %1</source>
+        <translation>CAT partagé disponible sur le port du réseau local %1</translation>
     </message>
     <message>
         <source>Shared CAT on 127.0.0.1:%1: other programs connect as &quot;Hamlib NET rigctl&quot;</source>
@@ -13457,6 +23266,18 @@ Champs supplémentaires conservés : %8</translation>
     <message>
         <source>Rotor: memory &quot;%1&quot; at %2°</source>
         <translation>Rotor : mémoire « %1 » à %2°</translation>
+    </message>
+    <message>
+        <source>Elevation control is unavailable with the ARCO connection.</source>
+        <translation>Le contrôle de l&apos;élévation n&apos;est pas disponible avec la connexion ARCO.</translation>
+    </message>
+    <message>
+        <source>Connect the rotor before sending elevation.</source>
+        <translation>Connectez le rotor avant d&apos;envoyer l&apos;élévation.</translation>
+    </message>
+    <message>
+        <source>Enter a valid azimuth.</source>
+        <translation>Entrez un azimut valide.</translation>
     </message>
     <message>
         <source>Simulated control box, starting…</source>
@@ -13793,6 +23614,18 @@ Champs supplémentaires conservés : %8</translation>
 <context>
     <name>decolog::app::VoiceKeyerController</name>
     <message>
+        <source>Finish or cancel the pending settings import first.</source>
+        <translation>Terminez ou annulez d’abord l’importation des paramètres en attente.</translation>
+    </message>
+    <message>
+        <source>Could not save the voice message review.</source>
+        <translation>Impossible d&apos;enregistrer la révision du message vocal.</translation>
+    </message>
+    <message>
+        <source>Review voice messages and labels after the interrupted settings import.</source>
+        <translation>Consultez les messages vocaux et les étiquettes après l&apos;importation interrompue des paramètres.</translation>
+    </message>
+    <message>
         <source>F%1 has no recorded message</source>
         <translation>F%1 n&apos;a pas de message enregistré</translation>
     </message>
@@ -13845,6 +23678,117 @@ Champs supplémentaires conservés : %8</translation>
     </message>
 </context>
 <context>
+    <name>decolog::core</name>
+    <message>
+        <source>The destination exists and is not a POTA catalogue.</source>
+        <translation>La destination existe et n&apos;est pas un catalogue POTA.</translation>
+    </message>
+    <message>
+        <source>The CSV is unavailable or exceeds the size limit.</source>
+        <translation>Le CSV n&apos;est pas disponible ou dépasse la taille limite.</translation>
+    </message>
+    <message>
+        <source>Cannot create a CSV snapshot.</source>
+        <translation>Impossible de créer un instantané CSV.</translation>
+    </message>
+    <message>
+        <source>Cannot copy the CSV snapshot.</source>
+        <translation>Impossible de copier l&apos;instantané CSV.</translation>
+    </message>
+    <message>
+        <source>Catalogue import cancelled or cannot read the CSV.</source>
+        <translation>L&apos;importation du catalogue a été annulée ou impossible de lire le CSV.</translation>
+    </message>
+    <message>
+        <source>Invalid POTA CSV header.</source>
+        <translation>En-tête CSV POTA non valide.</translation>
+    </message>
+    <message>
+        <source>The POTA CSV is missing required columns.</source>
+        <translation>Le CSV POTA ne contient pas de colonnes obligatoires.</translation>
+    </message>
+    <message>
+        <source>Cannot create the catalogue directory.</source>
+        <translation>Impossible de créer le répertoire du catalogue.</translation>
+    </message>
+    <message>
+        <source>Cannot create a temporary catalogue.</source>
+        <translation>Impossible de créer un catalogue temporaire.</translation>
+    </message>
+    <message>
+        <source>Cannot create the temporary catalogue.</source>
+        <translation>Impossible de créer le catalogue temporaire.</translation>
+    </message>
+    <message>
+        <source>Cannot initialise the catalogue.</source>
+        <translation>Impossible d&apos;initialiser le catalogue.</translation>
+    </message>
+    <message>
+        <source>The CSV contains a malformed record.</source>
+        <translation>Le CSV contient un enregistrement mal formé.</translation>
+    </message>
+    <message>
+        <source>The CSV contains an invalid reference or status.</source>
+        <translation>Le CSV contient une référence ou un statut non valide.</translation>
+    </message>
+    <message>
+        <source>The CSV contains duplicate references or cannot be stored.</source>
+        <translation>Le CSV contient des références en double ou ne peut pas être stocké.</translation>
+    </message>
+    <message>
+        <source>Catalogue import cancelled.</source>
+        <translation>Importation du catalogue annulée.</translation>
+    </message>
+    <message>
+        <source>The CSV is empty or cannot be read.</source>
+        <translation>Le CSV est vide ou ne peut pas être lu.</translation>
+    </message>
+    <message>
+        <source>Cannot store catalogue metadata.</source>
+        <translation>Impossible de stocker les métadonnées du catalogue.</translation>
+    </message>
+    <message>
+        <source>Cannot commit the catalogue.</source>
+        <translation>Impossible de valider le catalogue.</translation>
+    </message>
+    <message>
+        <source>The destination changed and is not a POTA catalogue.</source>
+        <translation>La destination a changé et n&apos;est pas un catalogue POTA.</translation>
+    </message>
+    <message>
+        <source>Cannot save the catalogue.</source>
+        <translation>Impossible de sauvegarder le catalogue.</translation>
+    </message>
+    <message>
+        <source>Catalogue import cancelled or cannot read the catalogue.</source>
+        <translation>Importation du catalogue annulée ou impossible de lire le catalogue.</translation>
+    </message>
+    <message>
+        <source>Cannot commit the catalogue file.</source>
+        <translation>Impossible de valider le fichier catalogue.</translation>
+    </message>
+    <message>
+        <source>The destination exists and is not a SOTA catalogue.</source>
+        <translation>La destination existe et n&apos;est pas un catalogue SOTA.</translation>
+    </message>
+    <message>
+        <source>The SOTA CSV header or version is invalid.</source>
+        <translation>L&apos;en-tête ou la version SOTA CSV n&apos;est pas valide.</translation>
+    </message>
+    <message>
+        <source>The SOTA CSV is missing required columns.</source>
+        <translation>Le CSV SOTA ne contient pas de colonnes obligatoires.</translation>
+    </message>
+    <message>
+        <source>The CSV contains an invalid reference or validity period.</source>
+        <translation>Le CSV contient une référence ou une période de validité invalide.</translation>
+    </message>
+    <message>
+        <source>The destination changed and is not a SOTA catalogue.</source>
+        <translation>La destination a changé et n&apos;est pas un catalogue SOTA.</translation>
+    </message>
+</context>
+<context>
     <name>decolog::core::CallbookClient</name>
     <message>
         <source>%1 not found on %2</source>
@@ -13868,6 +23812,21 @@ Champs supplémentaires conservés : %8</translation>
     </message>
 </context>
 <context>
+    <name>decolog::core::CatShare</name>
+    <message>
+        <source>Shared CAT client disconnected before releasing PTT. Release requested.</source>
+        <translation>Client CAT partagé déconnecté avant de libérer PTT. Libération demandée.</translation>
+    </message>
+    <message>
+        <source>The radio reported RX before the shared CAT client released PTT.</source>
+        <translation>La radio a signalé RX avant que le client CAT partagé ne libère PTT.</translation>
+    </message>
+    <message>
+        <source>PTT status unavailable during shared CAT transmission.</source>
+        <translation>Statut PTT indisponible pendant la transmission CAT partagée.</translation>
+    </message>
+</context>
+<context>
     <name>decolog::core::CloudSync</name>
     <message>
         <source>This Cloud server does not know shared logs yet: it has to be updated.</source>
@@ -13876,6 +23835,10 @@ Champs supplémentaires conservés : %8</translation>
     <message>
         <source>This Cloud server does not know this request (%1): it is older than your DecoDXLog and has to be updated.</source>
         <translation>Ce serveur Cloud ne connaît pas cette requête (%1) : il est plus ancien que votre DecoDXLog et doit être mis à jour.</translation>
+    </message>
+    <message>
+        <source>Invalid Cloud download response</source>
+        <translation>Réponse de téléchargement Cloud non valide</translation>
     </message>
 </context>
 <context>
@@ -14142,6 +24105,18 @@ Champs supplémentaires conservés : %8</translation>
         <translation>Seulement pour les QSO de ce profil ; vide = le compte général</translation>
     </message>
     <message>
+        <source>A credential operation is already in progress for this service</source>
+        <translation>Une opération d&apos;accréditation est déjà en cours pour ce service</translation>
+    </message>
+    <message>
+        <source>Wavelog credentials are being changed by another process</source>
+        <translation>Les informations d&apos;identification Wavelog sont modifiées par un autre processus</translation>
+    </message>
+    <message>
+        <source>Cannot record the credential change</source>
+        <translation>Impossible d&apos;enregistrer le changement d&apos;identifiant</translation>
+    </message>
+    <message>
         <source>Account saved</source>
         <translation>Compte enregistré</translation>
     </message>
@@ -14156,6 +24131,10 @@ Champs supplémentaires conservés : %8</translation>
     <message>
         <source>Removed</source>
         <translation>Retiré</translation>
+    </message>
+    <message>
+        <source>System keystore did not respond; check for a permission request</source>
+        <translation>Le magasin de clés système n&apos;a pas répondu&#xa0;; vérifier une demande d&apos;autorisation</translation>
     </message>
     <message>
         <source>No system keystore in this build</source>
@@ -14209,6 +24188,157 @@ Champs supplémentaires conservés : %8</translation>
         <source>Cannot read the system keystore</source>
         <translation>Impossible de lire le trousseau système</translation>
     </message>
+    <message>
+        <source>Could not remove the credential</source>
+        <translation>Impossible de supprimer le justificatif</translation>
+    </message>
+</context>
+<context>
+    <name>decolog::core::CredentialTransferJob</name>
+    <message>
+        <source>Open a saved log, choose a safe local file and use a password of at least 12 characters.</source>
+        <translation>Ouvrez un journal enregistré, choisissez un fichier local sûr et utilisez un mot de passe d&apos;au moins 12 caractères.</translation>
+    </message>
+    <message>
+        <source>Cannot read credential settings; no file was written.</source>
+        <translation>Impossible de lire les paramètres des informations d&apos;identification&#xa0;; aucun fichier n&apos;a été écrit.</translation>
+    </message>
+    <message>
+        <source>Some credentials need review: %1. You can export the available credentials separately.</source>
+        <translation>Certaines informations d&apos;identification doivent être révisées&#xa0;: %1. Vous pouvez exporter les informations d&apos;identification disponibles séparément.</translation>
+    </message>
+    <message>
+        <source>A saved cluster password has no matching source or needs review; no file was written.</source>
+        <translation>Un mot de passe de cluster enregistré n&apos;a pas de source correspondante ou doit être examiné&#xa0;; aucun fichier n&apos;a été écrit.</translation>
+    </message>
+    <message>
+        <source>Cannot read the cluster sources; no file was written.</source>
+        <translation>Impossible de lire les sources du cluster&#xa0;; aucun fichier n&apos;a été écrit.</translation>
+    </message>
+    <message>
+        <source>A cluster source changed; no file was written.</source>
+        <translation>Une source de cluster a changé&#xa0;; aucun fichier n&apos;a été écrit.</translation>
+    </message>
+    <message>
+        <source>There are no stored service credentials to export.</source>
+        <translation>Il n’y a aucune information d’identification de service stockée à exporter.</translation>
+    </message>
+    <message>
+        <source>A credential or station changed during export; no file was written.</source>
+        <translation>Un identifiant ou une station modifié lors de l&apos;exportation&#xa0;; aucun fichier n&apos;a été écrit.</translation>
+    </message>
+    <message>
+        <source>Reading credentials from the system keychain…</source>
+        <translation>Lecture des informations d&apos;identification à partir du trousseau du système…</translation>
+    </message>
+    <message>
+        <source>The log changed; no credential file was written.</source>
+        <translation>Le journal a changé&#xa0;; aucun fichier d&apos;informations d&apos;identification n&apos;a été écrit.</translation>
+    </message>
+    <message>
+        <source>Could not protect the credentials; no file was written.</source>
+        <translation>Impossible de protéger les informations d&apos;identification&#xa0;; aucun fichier n&apos;a été écrit.</translation>
+    </message>
+    <message>
+        <source>Choose a safe file outside the log database.</source>
+        <translation>Choisissez un fichier sûr en dehors de la base de données des journaux.</translation>
+    </message>
+    <message>
+        <source>Could not write the protected credential file.</source>
+        <translation>Impossible d&apos;écrire le fichier d&apos;informations d&apos;identification protégé.</translation>
+    </message>
+    <message>
+        <source>Protected credentials exported; %1 unavailable credentials were omitted.</source>
+        <translation>Informations d&apos;identification protégées exportées&#xa0;; Les informations d’identification indisponibles %1 ont été omises.</translation>
+    </message>
+    <message>
+        <source>Protected credentials exported.</source>
+        <translation>Informations d’identification protégées exportées.</translation>
+    </message>
+    <message>
+        <source>Open a saved log and choose a protected credential file.</source>
+        <translation>Ouvrez un journal enregistré et choisissez un fichier d&apos;informations d&apos;identification protégé.</translation>
+    </message>
+    <message>
+        <source>Could not read the protected credential file.</source>
+        <translation>Impossible de lire le fichier d&apos;informations d&apos;identification protégé.</translation>
+    </message>
+    <message>
+        <source>Password incorrect or protected credential file invalid.</source>
+        <translation>Mot de passe incorrect ou fichier d&apos;informations d&apos;identification protégé invalide.</translation>
+    </message>
+    <message>
+        <source>A cluster source is missing or differs in host, port or login. Import and review the sources first.</source>
+        <translation>Une source de cluster est manquante ou diffère en termes d&apos;hôte, de port ou de connexion. Importez et examinez d’abord les sources.</translation>
+    </message>
+    <message>
+        <source>A station profile is missing. Import the settings and profiles first.</source>
+        <translation>Il manque un profil de station. Importez d’abord les paramètres et les profils.</translation>
+    </message>
+    <message>
+        <source>No credentials imported; %1 already exist. The file omitted %2 unavailable credentials.</source>
+        <translation>Aucune information d&apos;identification importée&#xa0;; %1 existe déjà. Le fichier a omis les informations d&apos;identification indisponibles %2.</translation>
+    </message>
+    <message>
+        <source>No credentials imported; %1 already exist.</source>
+        <translation>Aucune information d&apos;identification importée&#xa0;; %1 existe déjà.</translation>
+    </message>
+    <message>
+        <source>Wait for the current QSL upload to finish before importing credentials.</source>
+        <translation>Attendez la fin du téléchargement QSL en cours avant d&apos;importer les informations d&apos;identification.</translation>
+    </message>
+    <message>
+        <source>Saving credentials in the system keychain…</source>
+        <translation>Enregistrement des informations d&apos;identification dans le trousseau du système…</translation>
+    </message>
+    <message>
+        <source>The log changed; %1 credentials were imported.</source>
+        <translation>Le journal a changé&#xa0;; Les informations d&apos;identification %1 ont été importées.</translation>
+    </message>
+    <message>
+        <source>Imported %1 credentials; %2 existing credentials were kept. The file omitted %3 unavailable credentials.</source>
+        <translation>Informations d&apos;identification %1 importées&#xa0;; Les informations d’identification existantes %2 ont été conservées. Le fichier a omis les informations d&apos;identification indisponibles %3.</translation>
+    </message>
+    <message>
+        <source>Imported %1 credentials; %2 existing credentials were kept.</source>
+        <translation>Informations d&apos;identification %1 importées&#xa0;; Les informations d’identification existantes %2 ont été conservées.</translation>
+    </message>
+    <message>
+        <source>A station profile changed; %1 credentials were imported.</source>
+        <translation>Un profil de station a changé&#xa0;; Les informations d&apos;identification %1 ont été importées.</translation>
+    </message>
+    <message>
+        <source>Could not restore cluster commands; disconnect the source and retry. %1 entries were imported.</source>
+        <translation>Impossible de restaurer les commandes du cluster&#xa0;; débranchez la source et réessayez. Les entrées %1 ont été importées.</translation>
+    </message>
+    <message>
+        <source>A credential could not be read or changed during export; no file was written.</source>
+        <translation>Un titre de compétence ne pouvait être lu ou modifié pendant l&apos;exportation; aucun fichier n&apos;a été écrit.</translation>
+    </message>
+    <message>
+        <source>Could not bind the node password to its source; %1 credentials were imported.</source>
+        <translation>Impossible de lier le mot de passe du noeud à sa source; les identifiants %1 ont été importés.</translation>
+    </message>
+    <message>
+        <source>Could not check the system keychain; %1 credentials were imported. You can retry.</source>
+        <translation>Impossible de vérifier le porte-clés système; les identifiants %1 ont été importés. Vous pouvez réessayer.</translation>
+    </message>
+    <message>
+        <source>Could not prepare the services for credential import.</source>
+        <translation>Impossible de préparer les services à l&apos;importation de titres de compétence.</translation>
+    </message>
+    <message>
+        <source>Could not save a credential; %1 were imported. You can retry.</source>
+        <translation>Impossible d&apos;enregistrer un titre de compétence; %1 ont été importés. Vous pouvez réessayer.</translation>
+    </message>
+    <message>
+        <source>The legacy Club Log key was stored securely, but another key is active. Review the setting.</source>
+        <translation>La clé Club Log a été stockée en toute sécurité, mais une autre clé est active.</translation>
+    </message>
+    <message>
+        <source>Waiting for the system keychain. Check for an authorization request.</source>
+        <translation>En attendant le porte-clés système. Vérifiez pour une demande d&apos;autorisation.</translation>
+    </message>
 </context>
 <context>
     <name>decolog::core::CwKeyer</name>
@@ -14229,7 +24359,26 @@ Champs supplémentaires conservés : %8</translation>
     </message>
 </context>
 <context>
+    <name>decolog::core::DecoPortLogServer</name>
+    <message>
+        <source>no password: DecoPort does not run unsigned</source>
+        <translation>pas de mot de passe : DecoPort ne fonctionne pas sans signature</translation>
+    </message>
+    <message>
+        <source>DecoPort: %1 ignored for %2 minutes, wrong or missing signature</source>
+        <translation>DecoPort : %1 ignoré pendant %2 minutes, signature fausse ou absente</translation>
+    </message>
+    <message>
+        <source>DecoPort: QSO %1 not sent, the record is empty or too long</source>
+        <translation>DecoPort : QSO %1 non envoyé, l&apos;enregistrement est vide ou trop long</translation>
+    </message>
+</context>
+<context>
     <name>decolog::core::LotwClient</name>
+    <message>
+        <source>LoTW: username and password are required</source>
+        <translation>LoTW&#xa0;: le nom d&apos;utilisateur et le mot de passe sont requis</translation>
+    </message>
     <message>
         <source>LoTW: download cancelled</source>
         <translation>LoTW : téléchargement annulé</translation>
@@ -14267,6 +24416,357 @@ Champs supplémentaires conservés : %8</translation>
     </message>
 </context>
 <context>
+    <name>decolog::core::PredictPassPlanner</name>
+    <message>
+        <source>Invalid pass response size</source>
+        <translation>Taille de réponse de réussite non valide</translation>
+    </message>
+</context>
+<context>
+    <name>decolog::core::PredictTracker</name>
+    <message>
+        <source>A current tracker reading and current orbital data are required.</source>
+        <translation>Une lecture actuelle du tracker et des données orbitales actuelles sont requises.</translation>
+    </message>
+    <message>
+        <source>Read the selected satellite before pointing the rotor.</source>
+        <translation>Lisez le satellite sélectionné avant de pointer le rotor.</translation>
+    </message>
+    <message>
+        <source>The satellite is below the horizon or its position is invalid.</source>
+        <translation>Le satellite est sous l&apos;horizon ou sa position n&apos;est pas valide.</translation>
+    </message>
+    <message>
+        <source>Enter finite positive nominal frequencies.</source>
+        <translation>Entrez les fréquences nominales positives finies.</translation>
+    </message>
+    <message>
+        <source>Independent frequencies do not use a transponder offset.</source>
+        <translation>Les fréquences indépendantes n&apos;utilisent pas de décalage de transpondeur.</translation>
+    </message>
+    <message>
+        <source>Enter a positive half bandwidth and an offset inside it.</source>
+        <translation>Entrez une demi-bande passante positive et un décalage à l&apos;intérieur.</translation>
+    </message>
+    <message>
+        <source>Unsupported transponder mapping.</source>
+        <translation>Mappage de transpondeur non pris en charge.</translation>
+    </message>
+    <message>
+        <source>The resulting nominal frequencies are invalid.</source>
+        <translation>Les fréquences nominales résultantes ne sont pas valides.</translation>
+    </message>
+    <message>
+        <source>A current PREDICT reading is required</source>
+        <translation>Une lecture PREDICT actuelle est requise</translation>
+    </message>
+    <message>
+        <source>Enter valid positive TX and RX frequencies in MHz</source>
+        <translation>Entrez les fréquences TX et RX positives valides en MHz</translation>
+    </message>
+    <message>
+        <source>The tracker reading has expired; read it again</source>
+        <translation>La lecture du tracker a expiré&#xa0;; relisez-le</translation>
+    </message>
+    <message>
+        <source>Orbital data is old or dated in the future</source>
+        <translation>Les données orbitales sont anciennes ou datées dans le futur</translation>
+    </message>
+    <message>
+        <source>Doppler correction produced an invalid frequency</source>
+        <translation>La correction Doppler a produit une fréquence invalide</translation>
+    </message>
+</context>
+<context>
+    <name>decolog::core::QslOcrAcquisition</name>
+    <message>
+        <source>Choose a completed OCR image and one to 100 QSO</source>
+        <translation>Choisissez une image OCR complétée et un à 100 QSO</translation>
+    </message>
+    <message>
+        <source>Cannot open review history</source>
+        <translation>Impossible d&apos;ouvrir l&apos;historique des avis</translation>
+    </message>
+    <message>
+        <source>Acquisition is unavailable</source>
+        <translation>L&apos;acquisition n&apos;est pas disponible</translation>
+    </message>
+    <message>
+        <source>Cannot read review history</source>
+        <translation>Impossible de lire l&apos;historique des avis</translation>
+    </message>
+    <message>
+        <source>Review history cancelled</source>
+        <translation>Historique des avis annulé</translation>
+    </message>
+    <message>
+        <source>Choose an open file-backed log</source>
+        <translation>Choisissez un journal ouvert sauvegardé sur un fichier</translation>
+    </message>
+    <message>
+        <source>Choose an acquisition and a reviewed text of at most 65536 characters</source>
+        <translation>Choisissez une acquisition et un texte révisé de 65536 caractères maximum</translation>
+    </message>
+    <message>
+        <source>Acquisition is unavailable or undone</source>
+        <translation>L&apos;acquisition est indisponible ou annulée</translation>
+    </message>
+    <message>
+        <source>Review changed; refresh before saving</source>
+        <translation>L&apos;avis a changé&#xa0;; actualiser avant d&apos;enregistrer</translation>
+    </message>
+    <message>
+        <source>Cannot save the reviewed text</source>
+        <translation>Impossible d&apos;enregistrer le texte révisé</translation>
+    </message>
+    <message>
+        <source>Invalid OCR acquisition</source>
+        <translation>Acquisition OCR invalide</translation>
+    </message>
+    <message>
+        <source>The selected log is unavailable</source>
+        <translation>Le journal sélectionné n&apos;est pas disponible</translation>
+    </message>
+    <message>
+        <source>Invalid or duplicate QSO selection</source>
+        <translation>Sélection de QSO invalide ou en double</translation>
+    </message>
+    <message>
+        <source>The OCR image copy is unavailable</source>
+        <translation>La copie de l&apos;image OCR n&apos;est pas disponible</translation>
+    </message>
+    <message>
+        <source>Acquisition cancelled</source>
+        <translation>Acquisition annulée</translation>
+    </message>
+    <message>
+        <source>The OCR image copy changed; read the image again</source>
+        <translation>La copie de l&apos;image OCR a changé&#xa0;; relisez l&apos;image</translation>
+    </message>
+    <message>
+        <source>A selected QSO changed or is no longer available; search again</source>
+        <translation>Un QSO sélectionné a changé ou n&apos;est plus disponible&#xa0;; chercher à nouveau</translation>
+    </message>
+    <message>
+        <source>The existing attachment does not match the image copy; review the QSL archive</source>
+        <translation>La pièce jointe existante ne correspond pas à la copie de l&apos;image&#xa0;; consulter les archives QSL</translation>
+    </message>
+    <message>
+        <source>Cannot save the OCR acquisition</source>
+        <translation>Impossible de sauvegarder l&apos;acquisition OCR</translation>
+    </message>
+    <message>
+        <source>Choose a QSO in an open file-backed log</source>
+        <translation>Choisissez un QSO dans un journal ouvert sauvegardé sur un fichier</translation>
+    </message>
+    <message>
+        <source>Cannot open the log for reviewing acquisitions</source>
+        <translation>Impossible d&apos;ouvrir le journal pour examiner les acquisitions</translation>
+    </message>
+    <message>
+        <source>Cannot review OCR acquisitions</source>
+        <translation>Impossible de consulter les acquisitions OCR</translation>
+    </message>
+    <message>
+        <source>Review cancelled</source>
+        <translation>Avis annulé</translation>
+    </message>
+    <message>
+        <source>The open log changed</source>
+        <translation>Le journal ouvert a changé</translation>
+    </message>
+    <message>
+        <source>The operation was saved in the original log; the open log has changed. Review the original log before repeating it.</source>
+        <translation>L&apos;opération a été enregistrée dans le journal d&apos;origine&#xa0;; le journal ouvert a changé. Consultez le journal d&apos;origine avant de le répéter.</translation>
+    </message>
+    <message>
+        <source>The operation failed in the original log; the open log has changed. %1</source>
+        <translation>L&apos;opération a échoué dans le journal d&apos;origine&#xa0;; le journal ouvert a changé. %1</translation>
+    </message>
+    <message>
+        <source>Choose a saved OCR acquisition</source>
+        <translation>Choisissez une acquisition OCR enregistrée</translation>
+    </message>
+    <message>
+        <source>Undo cancelled</source>
+        <translation>Annuler annulé</translation>
+    </message>
+    <message>
+        <source>Acquisition is unavailable or already undone</source>
+        <translation>L&apos;acquisition est indisponible ou déjà annulée</translation>
+    </message>
+    <message>
+        <source>A QSO or attachment link changed; undo requires manual review</source>
+        <translation>Un QSO ou un lien de pièce jointe modifié&#xa0;; l&apos;annulation nécessite une révision manuelle</translation>
+    </message>
+    <message>
+        <source>Acquisition has no recorded QSO</source>
+        <translation>L&apos;acquisition n&apos;a pas de QSO enregistré</translation>
+    </message>
+    <message>
+        <source>Cannot undo the OCR acquisition</source>
+        <translation>Impossible d&apos;annuler l&apos;acquisition OCR</translation>
+    </message>
+</context>
+<context>
+    <name>decolog::core::QslOcrSearch</name>
+    <message>
+        <source>Choose a valid UTC date and time</source>
+        <translation>Choisissez une date et une heure UTC valides</translation>
+    </message>
+    <message>
+        <source>Choose a callsign and an open file-backed log</source>
+        <translation>Choisissez un indicatif et un journal ouvert sauvegardé sur un fichier</translation>
+    </message>
+    <message>
+        <source>Cannot open the log for searching</source>
+        <translation>Impossible d&apos;ouvrir le journal pour la recherche</translation>
+    </message>
+    <message>
+        <source>Cannot search the log</source>
+        <translation>Impossible de rechercher le journal</translation>
+    </message>
+    <message>
+        <source>Search cancelled</source>
+        <translation>Recherche annulée</translation>
+    </message>
+    <message>
+        <source>The open log changed</source>
+        <translation>Le journal ouvert a changé</translation>
+    </message>
+</context>
+<context>
+    <name>decolog::core::RadioNet</name>
+    <message>
+        <source>Log is not open</source>
+        <translation>Le journal n&apos;est pas ouvert</translation>
+    </message>
+    <message>
+        <source>Radio net session not found</source>
+        <translation>Session radio net introuvable</translation>
+    </message>
+    <message>
+        <source>Enter a session name (up to 160 characters)</source>
+        <translation>Saisissez un nom de session (jusqu&apos;à 160&#xa0;caractères)</translation>
+    </message>
+    <message>
+        <source>Enter a reminder duration from 1 to 86400 seconds</source>
+        <translation>Saisissez une durée de rappel comprise entre 1 et 86 400 secondes</translation>
+    </message>
+    <message>
+        <source>Cannot save session</source>
+        <translation>Impossible de sauvegarder la session</translation>
+    </message>
+    <message>
+        <source>Open an active radio net first</source>
+        <translation>Ouvrez d&apos;abord un réseau radio actif</translation>
+    </message>
+    <message>
+        <source>The log file changed; reopen it</source>
+        <translation>Le fichier journal a changé&#xa0;; rouvrez-le</translation>
+    </message>
+    <message>
+        <source>Invalid radio net reminder deadline</source>
+        <translation>Date limite de rappel radio net invalide</translation>
+    </message>
+    <message>
+        <source>Radio net session changed; select it again</source>
+        <translation>La session du réseau radio a été modifiée&#xa0;; sélectionnez-le à nouveau</translation>
+    </message>
+    <message>
+        <source>Use 2–32 letters, digits or slashes for the callsign</source>
+        <translation>Utilisez 2 à 32 lettres, chiffres ou barres obliques pour l&apos;indicatif d&apos;appel</translation>
+    </message>
+    <message>
+        <source>Name or notes are too long</source>
+        <translation>Le nom ou les notes sont trop longs</translation>
+    </message>
+    <message>
+        <source>Cannot save check-in</source>
+        <translation>Impossible d&apos;enregistrer l&apos;enregistrement</translation>
+    </message>
+    <message>
+        <source>Participant changed; reopen the editor</source>
+        <translation>Le participant a changé&#xa0;; rouvrir l&apos;éditeur</translation>
+    </message>
+    <message>
+        <source>Cannot save participant</source>
+        <translation>Impossible d&apos;enregistrer le participant</translation>
+    </message>
+    <message>
+        <source>Invalid participant status</source>
+        <translation>Statut de participant invalide</translation>
+    </message>
+    <message>
+        <source>Participant not found</source>
+        <translation>Participant introuvable</translation>
+    </message>
+    <message>
+        <source>Cannot save status</source>
+        <translation>Impossible d&apos;enregistrer le statut</translation>
+    </message>
+    <message>
+        <source>No available participants</source>
+        <translation>Aucun participant disponible</translation>
+    </message>
+    <message>
+        <source>Cannot save turn</source>
+        <translation>Impossible de sauvegarder son tour</translation>
+    </message>
+    <message>
+        <source>Invalid movement</source>
+        <translation>Mouvement invalide</translation>
+    </message>
+    <message>
+        <source>Participant is already at the edge</source>
+        <translation>Le participant est déjà à la limite</translation>
+    </message>
+    <message>
+        <source>Cannot reorder participant</source>
+        <translation>Impossible de réorganiser les participants</translation>
+    </message>
+    <message>
+        <source>Cannot close session</source>
+        <translation>Impossible de fermer la session</translation>
+    </message>
+    <message>
+        <source>Select a closed session</source>
+        <translation>Sélectionnez une séance fermée</translation>
+    </message>
+    <message>
+        <source>Cannot reopen session</source>
+        <translation>Impossible de rouvrir la session</translation>
+    </message>
+    <message>
+        <source>Select a session and a local export file</source>
+        <translation>Sélectionnez une session et un fichier d&apos;export local</translation>
+    </message>
+    <message>
+        <source>A file-backed log is required for export</source>
+        <translation>Un journal sauvegardé sur un fichier est requis pour l&apos;exportation</translation>
+    </message>
+    <message>
+        <source>The log file changed; reopen it before exporting</source>
+        <translation>Le fichier journal a changé&#xa0;; rouvrez-le avant d&apos;exporter</translation>
+    </message>
+    <message>
+        <source>Choose a file outside the open log database</source>
+        <translation>Choisissez un fichier en dehors de la base de données de journaux ouverte</translation>
+    </message>
+    <message>
+        <source>Export cancelled</source>
+        <translation>Exportation annulée</translation>
+    </message>
+    <message>
+        <source>Export saved from the original log %1; the current log or session changed.</source>
+        <translation>Exportation enregistrée à partir du journal d&apos;origine %1&#xa0;; le journal ou la session en cours a changé.</translation>
+    </message>
+    <message>
+        <source>Export from the original log %1 failed: %2</source>
+        <translation>Échec de l&apos;exportation à partir du journal d&apos;origine %1&#xa0;: %2</translation>
+    </message>
+</context>
+<context>
     <name>decolog::core::RigControl</name>
     <message>
         <source>Radio connected (rigctld %1:%2)</source>
@@ -14283,6 +24783,30 @@ Champs supplémentaires conservés : %8</translation>
     <message>
         <source>Radio off</source>
         <translation>Radio éteinte</translation>
+    </message>
+    <message>
+        <source>Shared CAT: the radio has not confirmed RX yet. PTT release is still in progress.</source>
+        <translation>CAT partagé&#xa0;: la radio n&apos;a pas encore confirmé RX. La version PTT est toujours en cours.</translation>
+    </message>
+    <message>
+        <source>PTT release was not acknowledged. Check the radio&apos;s TX state.</source>
+        <translation>La libération PTT n’a pas été reconnue. Vérifiez l&apos;état TX de la radio.</translation>
+    </message>
+    <message>
+        <source>Shared CAT: frequency check timed out before transmission.</source>
+        <translation>CAT partagé&#xa0;: la vérification de la fréquence a expiré avant la transmission.</translation>
+    </message>
+    <message>
+        <source>Shared CAT: TX could not be confirmed; releasing PTT. Check the radio connection and PTT readback.</source>
+        <translation>CAT partagé&#xa0;:&#xa0;TX n&apos;a pas pu être confirmé&#xa0;; libérant PTT. Vérifiez la connexion radio et la relecture PTT.</translation>
+    </message>
+    <message>
+        <source>Shared CAT: requested %1 Hz, radio reports %2 Hz. Transmission cancelled.</source>
+        <translation>CAT partagé&#xa0;: demandé %1 Hz, rapports radio %2 Hz. Transmission annulée.</translation>
+    </message>
+    <message>
+        <source>Shared CAT: could not verify the frequency before transmission.</source>
+        <translation>CAT partagé&#xa0;: impossible de vérifier la fréquence avant la transmission.</translation>
     </message>
     <message>
         <source>The radio is not connected: nothing sent in CW</source>
@@ -14387,6 +24911,10 @@ Champs supplémentaires conservés : %8</translation>
 <context>
     <name>decolog::core::RotorLink</name>
     <message>
+        <source>rotctld position has expired</source>
+        <translation>La position rotctld a expiré</translation>
+    </message>
+    <message>
         <source>Rotor: connected to DecoRotor on %1:%2</source>
         <translation>Rotor : connecté à DecoRotor sur %1:%2</translation>
     </message>
@@ -14422,12 +24950,110 @@ Champs supplémentaires conservés : %8</translation>
         <source>Rotor: connected to MicroHAM ARCO on %1</source>
         <translation>Rotor : connecté à MicroHAM ARCO sur %1</translation>
     </message>
+    <message>
+        <source>Rotor gateway reported an unspecified error</source>
+        <translation>La passerelle Rotor a signalé une erreur non spécifiée</translation>
+    </message>
+    <message>
+        <source>rotctld command rejected: %1</source>
+        <translation>Commande rotctld rejetée&#xa0;: %1</translation>
+    </message>
+    <message>
+        <source>Invalid rotctld position response</source>
+        <translation>Réponse de position rotctld non valide</translation>
+    </message>
+</context>
+<context>
+    <name>decolog::core::RoverSession</name>
+    <message>
+        <source>Log is not open</source>
+        <translation>Le journal n&apos;est pas ouvert</translation>
+    </message>
+    <message>
+        <source>Enter a session name and a valid locator</source>
+        <translation>Entrez un nom de session et un localisateur valide</translation>
+    </message>
+    <message>
+        <source>The selected station profile is not available</source>
+        <translation>Le profil de station sélectionné n&apos;est pas disponible</translation>
+    </message>
+    <message>
+        <source>Cannot save rover session</source>
+        <translation>Impossible d&apos;enregistrer la session mobile</translation>
+    </message>
+    <message>
+        <source>Enter a valid locator</source>
+        <translation>Entrez un localisateur valide</translation>
+    </message>
+    <message>
+        <source>Start a rover session first</source>
+        <translation>Commencez par démarrer une session mobile</translation>
+    </message>
+    <message>
+        <source>Cannot save rover position</source>
+        <translation>Impossible d&apos;enregistrer la position du mobile</translation>
+    </message>
+    <message>
+        <source>No active rover session</source>
+        <translation>Aucune session mobile active</translation>
+    </message>
+    <message>
+        <source>Rover session not found</source>
+        <translation>Session mobile introuvable</translation>
+    </message>
+    <message>
+        <source>Cannot read rover session</source>
+        <translation>Impossible de lire la session mobile</translation>
+    </message>
+    <message>
+        <source>The QSO time is outside the rover position history</source>
+        <translation>L&apos;heure du QSO est en dehors de l&apos;historique de position du mobile</translation>
+    </message>
+    <message>
+        <source>Several rover positions were recorded in this minute; resolve the QSO locator manually</source>
+        <translation>Plusieurs positions du mobile ont été enregistrées au cours de cette minute&#xa0;; résoudre le localisateur de QSO manuellement</translation>
+    </message>
+    <message>
+        <source>Cannot read rover position history</source>
+        <translation>Impossible de lire l&apos;historique de position du mobile</translation>
+    </message>
+    <message>
+        <source>System clock moved backwards; cannot record rover position</source>
+        <translation>L&apos;horloge système a reculé&#xa0;; impossible d&apos;enregistrer la position du mobile</translation>
+    </message>
 </context>
 <context>
     <name>decolog::core::SolarFetcher</name>
     <message>
         <source>The solar data cannot be read</source>
         <translation>Les données solaires ne sont pas lisibles</translation>
+    </message>
+</context>
+<context>
+    <name>decolog::core::SotaCatalogue</name>
+    <message>
+        <source>The download exceeds the size limit.</source>
+        <translation>Le téléchargement dépasse la taille limite.</translation>
+    </message>
+    <message>
+        <source>The download is too large or cannot be saved.</source>
+        <translation>Le téléchargement est trop volumineux ou ne peut pas être enregistré.</translation>
+    </message>
+    <message>
+        <source>Catalogue update cancelled.</source>
+        <translation>Mise à jour du catalogue annulée.</translation>
+    </message>
+    <message>
+        <source>The catalogue redirect is not permitted.</source>
+        <translation>La redirection du catalogue n&apos;est pas autorisée.</translation>
+    </message>
+    <message>
+        <source>Cannot reset the download file.</source>
+        <translation>Impossible de réinitialiser le fichier téléchargé.</translation>
+    </message>
+    <message>
+        <source>The catalogue download failed or was incomplete.</source>
+        <translation>Le téléchargement du catalogue a échoué ou était incomplet.</translation>
     </message>
 </context>
 <context>
@@ -14462,6 +25088,49 @@ Champs supplémentaires conservés : %8</translation>
     </message>
 </context>
 <context>
+    <name>decolog::core::TesseractOcr</name>
+    <message>
+        <source>OCR timed out</source>
+        <translation>OCR a expiré</translation>
+    </message>
+    <message>
+        <source>Cannot start the OCR engine</source>
+        <translation>Impossible de démarrer le moteur OCR</translation>
+    </message>
+    <message>
+        <source>OCR cancelled</source>
+        <translation>ROC annulée</translation>
+    </message>
+    <message>
+        <source>OCR output is too large</source>
+        <translation>La sortie OCR est trop grande</translation>
+    </message>
+    <message>
+        <source>OCR engine failed</source>
+        <translation>Le moteur OCR est en panne</translation>
+    </message>
+    <message>
+        <source>Choose a readable local image up to 32 MB</source>
+        <translation>Choisissez une image locale lisible jusqu&apos;à 32 Mo</translation>
+    </message>
+    <message>
+        <source>Unsupported image or image dimensions too large</source>
+        <translation>Image non prise en charge ou dimensions d&apos;image trop grandes</translation>
+    </message>
+    <message>
+        <source>Tesseract OCR was not found</source>
+        <translation>Tesseract OCR n&apos;a pas été trouvé</translation>
+    </message>
+    <message>
+        <source>Cannot create a temporary image copy</source>
+        <translation>Impossible de créer une copie d&apos;image temporaire</translation>
+    </message>
+    <message>
+        <source>Cannot read the image</source>
+        <translation>Impossible de lire l&apos;image</translation>
+    </message>
+</context>
+<context>
     <name>decolog::core::TqslUploader</name>
     <message>
         <source>TQSL not found: install Trusted QSL, or set its path in Setup → QSL services</source>
@@ -14470,6 +25139,10 @@ Champs supplémentaires conservés : %8</translation>
     <message>
         <source>TQSL has no certificate: import your LoTW certificate in TQSL first</source>
         <translation>TQSL n&apos;a pas de certificat : importez d&apos;abord votre certificat LoTW dans TQSL</translation>
+    </message>
+    <message>
+        <source>TQSL stopped after launch; check LoTW before retrying</source>
+        <translation>TQSL s&apos;est arrêté après le lancement&#xa0;; vérifiez LoTW avant de réessayer</translation>
     </message>
     <message>
         <source>TQSL stopped unexpectedly</source>
@@ -14520,6 +25193,30 @@ Champs supplémentaires conservés : %8</translation>
     <message>
         <source>Club Log: invalid real-time batch</source>
         <translation>Club Log : lot temps réel invalide</translation>
+    </message>
+    <message>
+        <source>QRZ: API key is required</source>
+        <translation>QRZ&#xa0;:&#xa0;la clé API est requise</translation>
+    </message>
+    <message>
+        <source>eQSL: username and password are required</source>
+        <translation>eQSL&#xa0;: le nom d&apos;utilisateur et le mot de passe sont requis</translation>
+    </message>
+    <message>
+        <source>HRDLog: callsign and upload code are required</source>
+        <translation>HRDLog&#xa0;: l&apos;indicatif d&apos;appel et le code de téléchargement sont requis</translation>
+    </message>
+    <message>
+        <source>Wavelog: API key and station are required</source>
+        <translation>Wavelog&#xa0;: la clé API et la station sont requises</translation>
+    </message>
+    <message>
+        <source>API key is required</source>
+        <translation>La clé API est requise</translation>
+    </message>
+    <message>
+        <source>Club Log: invalid or conflicting ADIF; review the QSO before sending.</source>
+        <translation>Journal du club&#xa0;: ADIF invalide ou conflictuel&#xa0;; examinez le QSO avant de l’envoyer.</translation>
     </message>
     <message>
         <source>Club Log: real-time batch HTTP %1; verify contacts before retrying</source>
@@ -14634,6 +25331,34 @@ Champs supplémentaires conservés : %8</translation>
         <translation>Club Log REST : un seul QSO et un indicatif de station sont nécessaires</translation>
     </message>
     <message>
+        <source>CRX: API key is required</source>
+        <translation>CRX&#xa0;:&#xa0;la clé API est requise</translation>
+    </message>
+    <message>
+        <source>CRX: QSO date or UTC time is missing or invalid</source>
+        <translation>CRX&#xa0;: la date du QSO ou l&apos;heure UTC est manquante ou invalide</translation>
+    </message>
+    <message>
+        <source>HRDLog: response uncertain; check the remote log before retrying (%1)</source>
+        <translation>HRDLog : réponse incertaine ; vérifiez le journal distant avant de réessayer (%1)</translation>
+    </message>
+    <message>
+        <source>CRX: response lost; check the remote log before retrying (%1)</source>
+        <translation>CRX&#xa0;: réponse perdue&#xa0;; vérifiez le journal distant avant de réessayer (%1)</translation>
+    </message>
+    <message>
+        <source>CRX: response has a missing, invalid or unexpected QSO ID; check the remote log before retrying</source>
+        <translation>CRX&#xa0;: la réponse a un ID QSO manquant, invalide ou inattendu&#xa0;; vérifiez le journal distant avant de réessayer</translation>
+    </message>
+    <message>
+        <source>CRX: response uncertain; check the remote log before retrying (%1)</source>
+        <translation>CRX&#xa0;: réponse incertaine&#xa0;; vérifiez le journal distant avant de réessayer (%1)</translation>
+    </message>
+    <message>
+        <source>Club Log REST: ambiguous response; check the remote log before retrying</source>
+        <translation>Club Log REST : réponse ambiguë ; vérifiez le journal distant avant de réessayer</translation>
+    </message>
+    <message>
         <source>Club Log REST: HTTP %1 (%2)</source>
         <translation>Club Log REST : HTTP %1 (%2)</translation>
     </message>
@@ -14641,1059 +25366,13 @@ Champs supplémentaires conservés : %8</translation>
         <source>Club Log REST: HTTP %1: %2</source>
         <translation>Club Log REST : HTTP %1 : %2</translation>
     </message>
-</context>
-
-<context>
-    <name>RadioNetDialog</name>
     <message>
-        <source>Radio net manager</source>
-        <translation type="unfinished"></translation>
+        <source>Wavelog: response uncertain; check the remote log before retrying (%1)</source>
+        <translation>Wavelog&#xa0;: réponse incertaine&#xa0;; vérifiez le journal distant avant de réessayer (%1)</translation>
     </message>
     <message>
-        <source>Roster entries do not create QSO</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Radio net session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>New session name</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>New radio net session name</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Start session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Close session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reopen</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Started: %1 UTC</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Start or select a session.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Callsign</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Participant callsign</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Name</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Participant name</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Notes</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Participant notes</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Check in</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Next turn</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Participants</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Participant status for %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Present</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Waiting</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Absent</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Departed</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Move %1 up</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Move %1 down</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Participants: %1 · Present: %2 · Waiting: %3 · Absent: %4 · Departed: %5 · Check-ins: %6</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Session history</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Newer</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Older</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reminder set for %1 UTC</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reminder cleared</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reminder (seconds)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reminder duration in seconds</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Set reminder</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Clear reminder</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reminder in %1 s</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reminder due</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Recent session history (latest 200)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Session started</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Session closed</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Session reopened</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Checked in · %1 · %2</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Checked in</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Turn</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Order changed</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Status: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Export radio net session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>JSON files (*.json)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Session exported.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Export failed: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Export JSON…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cancel export</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Finish or close the existing radio-net QSO draft first.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>New QSO…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Prepare QSO for %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reported session QSO</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Show history</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Show reported QSO</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reported metadata may come from an imported log and does not prove local participation.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reported participant: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-
-<context>
-    <name>decolog::core::RadioNet</name>
-    <message>
-        <source>Log is not open</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Radio net session not found</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Enter a session name (up to 160 characters)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Enter a reminder duration from 1 to 86400 seconds</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot save session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Open an active radio net first</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Use 2–32 letters, digits or slashes for the callsign</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Name or notes are too long</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot save check-in</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Invalid participant status</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Participant not found</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot save status</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>No available participants</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot save turn</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Invalid movement</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Participant is already at the edge</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot reorder participant</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot close session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Select a closed session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot reopen session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Select a session and a local export file</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>A file-backed log is required for export</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Choose a file outside the open log database</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Export cancelled</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>PredictDialog</name>
-    <message>
-        <source>PREDICT satellite tracker</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Read-only: the tracker controls neither radio nor rotor</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>PREDICT UDP server</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>IP address</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Tracker IP address</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Tracker port</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Exact satellite name</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Read snapshot</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Snapshot received</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Tracker error: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Enter a numeric IP, port and satellite name (up to 25 characters).</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reading…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Satellite: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Azimuth: %1° · Elevation: %2°</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Next AOS/LOS (Unix UTC): %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Doppler at 100 MHz: %1 Hz</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Received (UTC): %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>TLE epoch (UTC): %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>TLE age unavailable</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>TLE epoch is in the future; check clocks.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>TLE is %1 days old; update orbital data before use.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>TLE age: %1 days (check suitability for this satellite).</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>A received snapshot does not guarantee current tracking. PREDICT must be running and its orbital data must be maintained.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Port</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Load satellites</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Available tracked satellites</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Satellite list received</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Enter a numeric IP and a valid port.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Refresh automatically (2.5 s after each reading)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Predict next pass</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Following pass</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cancel prediction</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Predicting pass…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Pass received</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Enter a valid server and satellite name for pass prediction.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Pass UTC: %1 – %2 · maximum sampled elevation %3°</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Prediction TLE epoch: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Orbital data may be stale; verify before use.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Read the selected satellite first.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Finish or close the existing satellite QSO draft first.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Review the draft before saving; no radio command was sent.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Nominal uplink TX MHz</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Nominal downlink RX MHz</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Preview Doppler</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Corrected TX %1 MHz · RX %2 MHz</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Prepare QSO…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Tracker reading expired; read it again.</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>decolog::core::PredictTracker</name>
-    <message>
-        <source>A current PREDICT reading is required</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Enter valid positive TX and RX frequencies in MHz</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The tracker reading has expired; read it again</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Orbital data is old or dated in the future</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Doppler correction produced an invalid frequency</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>RoverDialog</name>
-    <message>
-        <source>Rover location history</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Manual QSO locations; no radio control</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>A session records locator changes. New manual QSO use the position for their UTC minute. Other incoming QSO are not changed.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>If positions change in the same minute, or an activation is active, enter My grid explicitly in the full QSO dialog.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>New rover session name</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Station locator</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Rover station locator</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Start rover</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Record position</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Close rover</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Active: %1 · current locator: %2</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>No active rover session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Rover session history</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>decolog::core::RoverSession</name>
-    <message>
-        <source>Log is not open</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Enter a session name and a valid locator</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The selected station profile is not available</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot save rover session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Enter a valid locator</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Start a rover session first</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot save rover position</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>No active rover session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Rover session not found</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The QSO time is outside the rover position history</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Several rover positions were recorded in this minute; resolve the QSO locator manually</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot read rover position history</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>System clock moved backwards; cannot record rover position</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>QslOcrDialog</name>
-    <message>
-        <source>Read QSL image locally</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Review every result</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Select a local QSL image</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Images (*.png *.jpg *.jpeg *.tif *.tiff *.bmp *.webp)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Local OCR is a suggestion only. Verify calls, dates, times and every other field against the image. It does not change the QSO or confirmation status.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Choose image…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>No image selected</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Read image</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Engine: %1 · English model</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Tesseract OCR is not installed or not on the search path.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reading locally…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Recognized text</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Low-confidence words (below 75/100; not a probability)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Use Import scan or image in the QSO detail to attach the original separately.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Unverified suggestions — select a callsign to search the current log.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Suggested callsigns</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Find exact callsign</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cancel search</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Date</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Time</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Band</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Mode</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Showing the first 100 matches; refine the search separately.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>No exact callsign matches in the current log.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Some suggestions are omitted; review the complete OCR text.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cancel</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Temporary image copy · SHA-256 %1…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Selected for attachment: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Approval stores the OCR image copy and recognized text with the selected QSO; it does not mark them confirmed.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Approve and attach copy</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cancel save</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Saved: %1 QSO, %2 new links</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Use Import scan or image in the QSO detail to attach a different file separately.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Select QSO %1 for attachment</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>decolog::core::TesseractOcr</name>
-    <message>
-        <source>OCR timed out</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot start the OCR engine</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>OCR cancelled</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>OCR output is too large</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>OCR engine failed</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Choose a readable local image up to 32 MB</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Unsupported image or image dimensions too large</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Tesseract OCR was not found</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot create a temporary image copy</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot read the image</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>decolog::core::QslOcrSearch</name>
-    <message>
-        <source>Choose a callsign and an open file-backed log</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot open the log for searching</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot search the log</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Search cancelled</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The open log changed</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>decolog::core::QslOcrAcquisition</name>
-    <message>
-        <source>Choose a completed OCR image and one to 100 QSO</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Invalid OCR acquisition</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The selected log is unavailable</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Invalid or duplicate QSO selection</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The OCR image copy is unavailable</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Acquisition cancelled</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The OCR image copy changed; read the image again</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>A selected QSO changed or is no longer available; search again</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot save the OCR acquisition</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Choose a QSO in an open file-backed log</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot open the log for reviewing acquisitions</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot review OCR acquisitions</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Review cancelled</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The open log changed</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Choose a saved OCR acquisition</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Undo cancelled</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Acquisition is unavailable or already undone</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>A QSO or attachment link changed; undo requires manual review</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Acquisition has no recorded QSO</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot undo the OCR acquisition</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>QslOcrHistoryDialog</name>
-    <message>
-        <source>OCR acquisition history</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Review every affected QSO</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Undo links created by this acquisition for up to %1 QSO? Existing or later-used links are protected. The image and audit record remain.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cancel</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Undo acquisition links</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>An acquisition can involve several QSO. Review every target before undoing it.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Refresh</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Newer</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Older</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Working…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Undone</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>No OCR acquisitions for this QSO.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Image SHA-256: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Affected QSO (new links are marked +):</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>changed or unavailable</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Recognized text (first 4096 characters)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Undo is unavailable because a link is legacy, changed or missing. Review manually.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Undo acquisition…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Undone at %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>Activation</name>
-    <message>
-        <source>Unsupported or invalid additional program: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Too many references for %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Invalid or duplicate %1 reference: %2</source>
-        <translation type="unfinished"></translation>
+        <source>unexpected QSO count</source>
+        <translation>nombre de QSO inattendu</translation>
     </message>
 </context>
 </TS>

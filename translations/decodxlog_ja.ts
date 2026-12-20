@@ -97,6 +97,21 @@
     </message>
 </context>
 <context>
+    <name>Activation</name>
+    <message>
+        <source>Unsupported or invalid additional program: %1</source>
+        <translation>サポートされていない、または無効な追加プログラム: %1</translation>
+    </message>
+    <message>
+        <source>Too many references for %1</source>
+        <translation>%1 の参照が多すぎます</translation>
+    </message>
+    <message>
+        <source>Invalid or duplicate %1 reference: %2</source>
+        <translation>無効または重複した %1 参照: %2</translation>
+    </message>
+</context>
+<context>
     <name>ActivationController</name>
     <message>
         <source>Activation references cannot contain empty items</source>
@@ -105,6 +120,10 @@
     <message>
         <source>Activation references cannot contain duplicates: %1</source>
         <translation>アクティベーション参照に重複は含められません: %1</translation>
+    </message>
+    <message>
+        <source>The additional %1 reference conflicts with the primary reference.</source>
+        <translation>追加の %1 参照は、プライマリ参照と競合します。</translation>
     </message>
     <message>
         <source>Zones</source>
@@ -133,6 +152,30 @@
     <message>
         <source>W/VE QTH</source>
         <translation>W/VE QTH</translation>
+    </message>
+    <message>
+        <source>Cannot complete the log preview.</source>
+        <translation>ログのプレビューを完了できません。</translation>
+    </message>
+    <message>
+        <source>Cannot fingerprint the session QSO.</source>
+        <translation>セッション QSO のフィンガープリントを取得できません。</translation>
+    </message>
+    <message>
+        <source>Cannot open a consistent preview of the log.</source>
+        <translation>ログの一貫したプレビューを開けません。</translation>
+    </message>
+    <message>
+        <source>Cannot read the session QSO.</source>
+        <translation>セッション QSO を読み取ることができません。</translation>
+    </message>
+    <message>
+        <source>Preview cancelled.</source>
+        <translation>プレビューがキャンセルされました。</translation>
+    </message>
+    <message>
+        <source>The session journal is unavailable or inconsistent.</source>
+        <translation>セッション ジャーナルが利用できないか、矛盾しています。</translation>
     </message>
 </context>
 <context>
@@ -210,6 +253,14 @@
         <translation>コンテストとアクティベーション</translation>
     </message>
     <message>
+        <source>The log or QSO changed; recalculate the preview before opening it.</source>
+        <translation>ログまたは QSO が変更されました。プレビューを開く前にプレビューを再計算してください。</translation>
+    </message>
+    <message>
+        <source>Partition file saved. Review it before submission.</source>
+        <translation>パーティションファイルが保存されました。提出する前に確認してください。</translation>
+    </message>
+    <message>
         <source>Call history file (N1MM format)</source>
         <translation>コールヒストリーファイル（N1MM 形式）</translation>
     </message>
@@ -220,6 +271,50 @@
     <message>
         <source>All files (*)</source>
         <translation>すべてのファイル (*)</translation>
+    </message>
+    <message>
+        <source>Save programme partition</source>
+        <translation>プログラムパーティションの保存</translation>
+    </message>
+    <message>
+        <source>Cannot start the export. Recalculate the preview and choose a different file.</source>
+        <translation>エクスポートを開始できません。プレビューを再計算し、別のファイルを選択します。</translation>
+    </message>
+    <message>
+        <source>Import SOTA summit list CSV</source>
+        <translation>SOTA サミットリスト CSV をインポート</translation>
+    </message>
+    <message>
+        <source>CSV files (*.csv)</source>
+        <translation>CSV ファイル (*.csv)</translation>
+    </message>
+    <message>
+        <source>Cannot start the catalogue import.</source>
+        <translation>カタログのインポートを開始できません。</translation>
+    </message>
+    <message>
+        <source>SOTA catalogue downloaded over HTTPS and installed. The list is not signed.</source>
+        <translation>SOTA カタログは HTTPS 経由でダウンロードされ、インストールされます。リストは署名されていません。</translation>
+    </message>
+    <message>
+        <source>SOTA catalogue imported. File origin was not independently verified.</source>
+        <translation>SOTAカタログをインポートしました。ファイルの出所は独自に検証されていません。</translation>
+    </message>
+    <message>
+        <source>Import POTA park list CSV</source>
+        <translation>POTAパークリストCSVインポート</translation>
+    </message>
+    <message>
+        <source>POTA snapshot imported. File origin was not independently verified.</source>
+        <translation>POTA スナップショットがインポートされました。ファイルの出所は独自に検証されていません。</translation>
+    </message>
+    <message>
+        <source>Could not count QSO awaiting activation-period review.</source>
+        <translation>アクティベーション期間のレビューを待っている QSO をカウントできませんでした。</translation>
+    </message>
+    <message>
+        <source>%1 QSO awaiting activation-period review are excluded from session totals and exports. Identify them in the programme preview, then open each QSO for review.</source>
+        <translation>%1 アクティベーション期間のレビューを待っている QSO は、セッションの合計とエクスポートから除外されます。プログラム プレビューでそれらを特定し、レビューのために各 QSO を開いてください。</translation>
     </message>
     <message>
         <source>pick it from the list</source>
@@ -264,6 +359,10 @@
     <message>
         <source>Shared on the network</source>
         <translation>ネットワークで共有</translation>
+    </message>
+    <message>
+        <source>Shared serials are assigned on save. Without a received grant, a local number may be used; a network split or lost reply can cause duplicates. Uniqueness is not guaranteed.</source>
+        <translation>共有シリアルは保存時に割り当てられます。許可を受け取っていない場合は、ローカル番号が使用される可能性があります。ネットワークの分割や応答の喪失により、重複が発生する可能性があります。一意性は保証されません。</translation>
     </message>
     <message>
         <source>Bands of this edition</source>
@@ -314,6 +413,334 @@
         <translation>QSO にはアクティベーターの項目 (MY_SIG, MY_SIG_INFO, MY_SOTA_REF…)、その場所のグリッド、タグが入ります。このセッションで同じバンド・同じモードですでに交信したコールサインは、いつであっても重複として数えます。</translation>
     </message>
     <message>
+        <source>Offline SOTA catalogue · list date %1 · %2 summits · installed %3 · file %4 · SHA-256 %5. %6</source>
+        <translation>オフライン SOTA カタログ · リスト日付 %1 · %2 サミット · インストールされた %3 · ファイル %4 · SHA-256 %5。 %6</translation>
+    </message>
+    <message>
+        <source>HTTPS source: %1; list is not signed.</source>
+        <translation>HTTPS ソース: %1;リストは署名されていません。</translation>
+    </message>
+    <message>
+        <source>File origin is unverified.</source>
+        <translation>ファイルの発信元が未確認です。</translation>
+    </message>
+    <message>
+        <source>No offline SOTA catalogue installed. Download the official list, then import the CSV.</source>
+        <translation>オフライン SOTA カタログがインストールされていません。公式リストをダウンロードし、CSV をインポートします。</translation>
+    </message>
+    <message>
+        <source>Update SOTA list online</source>
+        <translation>SOTAリストをオンラインで更新する</translation>
+    </message>
+    <message>
+        <source>Cannot start SOTA update.</source>
+        <translation>SOTA アップデートを開始できません。</translation>
+    </message>
+    <message>
+        <source>Cancel SOTA import</source>
+        <translation>SOTAインポートのキャンセル</translation>
+    </message>
+    <message>
+        <source>Import SOTA CSV…</source>
+        <translation>SOTA CSV をインポート…</translation>
+    </message>
+    <message>
+        <source>Summit reference, e.g. I/LM-001</source>
+        <translation>サミットのリファレンス、例: I/LM-001</translation>
+    </message>
+    <message>
+        <source>Check offline</source>
+        <translation>オフラインで確認する</translation>
+    </message>
+    <message>
+        <source>SOTA lookup: %1 · %2 · %3–%4. Catalogue presence and dates do not prove activation eligibility.</source>
+        <translation>SOTA ルックアップ: %1 · %2 · %3 ～ %4。カタログの存在と日付は、アクティベーションの資格を証明するものではありません。</translation>
+    </message>
+    <message>
+        <source>in list for this date</source>
+        <translation>この日付のリストにある</translation>
+    </message>
+    <message>
+        <source>outside listed dates</source>
+        <translation>記載されている日付以外の日付</translation>
+    </message>
+    <message>
+        <source>not found in imported list</source>
+        <translation>インポートされたリストに見つかりません</translation>
+    </message>
+    <message>
+        <source>catalogue unavailable</source>
+        <translation>カタログが利用できません</translation>
+    </message>
+    <message>
+        <source>invalid date</source>
+        <translation>無効な日付</translation>
+    </message>
+    <message>
+        <source>Offline POTA snapshot · %1 parks · imported %2 · file %3 · SHA-256 %4. Local file origin is unverified.</source>
+        <translation>オフライン POTA スナップショット · %1 パーク · インポートされた %2 · ファイル %3 · SHA-256 %4。ローカル ファイルの生成元は未確認です。</translation>
+    </message>
+    <message>
+        <source>No offline POTA snapshot installed. Download the park list, then import the CSV.</source>
+        <translation>オフライン POTA スナップショットがインストールされていません。公園リストをダウンロードし、CSVをインポートします。</translation>
+    </message>
+    <message>
+        <source>Open POTA list source</source>
+        <translation>POTAリストソースを開く</translation>
+    </message>
+    <message>
+        <source>Cancel POTA import</source>
+        <translation>POTAインポートのキャンセル</translation>
+    </message>
+    <message>
+        <source>Import POTA CSV…</source>
+        <translation>POTA CSVをインポート…</translation>
+    </message>
+    <message>
+        <source>Park reference, e.g. US-0015@US-MD</source>
+        <translation>公園に関する参照例: US-0015@US-MD</translation>
+    </message>
+    <message>
+        <source>Check snapshot</source>
+        <translation>スナップショットを確認する</translation>
+    </message>
+    <message>
+        <source>POTA snapshot: %1 · %2 · listed locations %3 · requested location %4. This snapshot does not establish historical status or eligibility.</source>
+        <translation>POTA スナップショット: %1 · %2 · リストされた場所 %3 · 要求された場所 %4。このスナップショットは、過去のステータスや適格性を確立するものではありません。</translation>
+    </message>
+    <message>
+        <source>active in snapshot</source>
+        <translation>スナップショットでアクティブ</translation>
+    </message>
+    <message>
+        <source>inactive in snapshot</source>
+        <translation>スナップショットでは非アクティブです</translation>
+    </message>
+    <message>
+        <source>invalid reference</source>
+        <translation>無効な参照</translation>
+    </message>
+    <message>
+        <source>listed in snapshot</source>
+        <translation>スナップショットにリストされている</translation>
+    </message>
+    <message>
+        <source>not listed in snapshot</source>
+        <translation>スナップショットにリストされていない</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>不明</translation>
+    </message>
+    <message>
+        <source>Closed tracked sessions: select one to review its reported QSO. Older untracked sessions are not inferred.</source>
+        <translation>クローズされた追跡セッション: 報告された QSO を確認するには、1 つを選択します。追跡されていない古いセッションは推論されません。</translation>
+    </message>
+    <message>
+        <source>%1 · %2 – %3 UTC</source>
+        <translation>%1 · %2 – %3 UTC</translation>
+    </message>
+    <message>
+        <source>Session</source>
+        <translation>セッション</translation>
+    </message>
+    <message>
+        <source>Preview</source>
+        <translation>プレビュー</translation>
+    </message>
+    <message>
+        <source>Newer sessions</source>
+        <translation>新しいセッション</translation>
+    </message>
+    <message>
+        <source>Older sessions</source>
+        <translation>古いセッション</translation>
+    </message>
+    <message>
+        <source>Cancel programme preview</source>
+        <translation>番組プレビューをキャンセルする</translation>
+    </message>
+    <message>
+        <source>Preview reported programme groups</source>
+        <translation>報告された番組グループをプレビューする</translation>
+    </message>
+    <message>
+        <source>Cancel partition export</source>
+        <translation>パーティションのエクスポートをキャンセルする</translation>
+    </message>
+    <message>
+        <source>%1 QSO report this session. Groups are not eligibility checks or submission files; imported or edited identifiers can be inaccurate. Network QSO may be missing. Missing station call, operator or grid is shown as —. Recalculate after changes.</source>
+        <translation>%1 このセッションを QSO レポートします。グループは適格性チェックや提出ファイルではありません。インポートまたは編集された識別子は不正確になる可能性があります。ネットワーク QSO が欠落している可能性があります。ステーションコール、オペレーター、またはグリッドが欠落している場合は、- として表示されます。変更後に再計算します。</translation>
+    </message>
+    <message>
+        <source>Excluded from grouping: %1 missing/invalid UTC date; %2 without operator programme references; %3 awaiting activation-period review. %4 groups.</source>
+        <translation>グループ化から除外されました: %1 UTC 日付が欠落しているか無効です。 %2 オペレータープログラム参照なし。 %3 はアクティベーション期間のレビューを待っています。 %4 グループ。</translation>
+    </message>
+    <message>
+        <source>Excluded QSO #%1 · %2 · %3: %4</source>
+        <translation>除外された QSO #%1 · %2 · %3: %4</translation>
+    </message>
+    <message>
+        <source>missing or invalid UTC date</source>
+        <translation>UTC 日付が欠落しているか無効です</translation>
+    </message>
+    <message>
+        <source>activation period needs review</source>
+        <translation>アクティベーション期間の見直しが必要</translation>
+    </message>
+    <message>
+        <source>no operator programme reference</source>
+        <translation>オペレータプログラムリファレンスなし</translation>
+    </message>
+    <message>
+        <source>Open QSO…</source>
+        <translation>QSO を開きます…</translation>
+    </message>
+    <message>
+        <source>Previous exclusions</source>
+        <translation>以前の除外事項</translation>
+    </message>
+    <message>
+        <source>Page %1</source>
+        <translation>ページ %1</translation>
+    </message>
+    <message>
+        <source>Next exclusions</source>
+        <translation>次の除外項目</translation>
+    </message>
+    <message>
+        <source>Possible POTA duplicates: %1 QSO. Account and location are not verified and other duplicates may be missed.</source>
+        <translation>POTA 重複の可能性: %1 QSO。アカウントと場所が検証されていないため、他の重複が見逃される可能性があります。</translation>
+    </message>
+    <message>
+        <source>Possible duplicate QSO #%1 · %2 · %3 · %4</source>
+        <translation>重複する可能性のある QSO #%1 · %2 · %3 · %4</translation>
+    </message>
+    <message>
+        <source>Previous duplicates</source>
+        <translation>以前の重複</translation>
+    </message>
+    <message>
+        <source>Next duplicates</source>
+        <translation>次の重複</translation>
+    </message>
+    <message>
+        <source>POTA correspondent references to review: %1 QSO. Open a QSO to inspect its fields.</source>
+        <translation>レビューする POTA 特派員の参照: %1 QSO。 QSO を開いてフィールドを調べます。</translation>
+    </message>
+    <message>
+        <source>POTA review QSO #%1 · %2 · %3: %4</source>
+        <translation>POTA レビュー QSO #%1 · %2 · %3: %4</translation>
+    </message>
+    <message>
+        <source>multiple correspondent parks</source>
+        <translation>複数の特派員パーク</translation>
+    </message>
+    <message>
+        <source>unrecognized correspondent reference</source>
+        <translation>認識されない特派員リファレンス</translation>
+    </message>
+    <message>
+        <source>SIG fields differ or are incomplete</source>
+        <translation>SIG フィールドが異なるか不完全です</translation>
+    </message>
+    <message>
+        <source>Previous review QSO</source>
+        <translation>前のレビュー QSO</translation>
+    </message>
+    <message>
+        <source>Next review QSO</source>
+        <translation>次のレビュー QSO</translation>
+    </message>
+    <message>
+        <source>POTA group checks use the imported snapshot from %1 (SHA-256 %2). File origin is unverified; status is not historical and does not establish eligibility.</source>
+        <translation>POTA グループ チェックでは、%1 (SHA-256 %2) からインポートされたスナップショットを使用します。ファイルの発信元は未確認です。ステータスは歴史的なものではなく、資格を確立するものではありません。</translation>
+    </message>
+    <message>
+        <source>POTA snapshot unavailable; references could not be checked against a list.</source>
+        <translation>POTA スナップショットは利用できません。参照をリストと照合できませんでした。</translation>
+    </message>
+    <message>
+        <source>SOTA group checks use list %1 (SHA-256 %2). %3 A listed date is not activation eligibility.</source>
+        <translation>SOTA グループ チェックでは、リスト %1 (SHA-256 %2) を使用します。 %3 記載されている日付はアクティベーション資格がありません。</translation>
+    </message>
+    <message>
+        <source>Downloaded over HTTPS; the list is not signed.</source>
+        <translation>HTTPS 経由でダウンロード。リストは署名されていません。</translation>
+    </message>
+    <message>
+        <source>SOTA catalogue unavailable; references could not be checked against a list.</source>
+        <translation>SOTA カタログは利用できません。参照をリストと照合できませんでした。</translation>
+    </message>
+    <message>
+        <source>Review missing station and operator calls. POTA requires at least one; WWFF identifies the station and the individual operator separately. Counts do not validate callsigns or eligibility.</source>
+        <translation>不在のステーションとオペレーターのコールを確認します。 POTA には少なくとも 1 つが必要です。 WWFF はステーションと個々のオペレーターを個別に識別します。カウントはコールサインや適格性を検証するものではありません。</translation>
+    </message>
+    <message>
+        <source>%1 · %2 · %3 UTC · station %4 · operator %5 · grid %6: %7 QSO</source>
+        <translation>%1 · %2 · %3 UTC · ステーション %4 · オペレーター %5 · グリッド %6: %7 QSO</translation>
+    </message>
+    <message>
+        <source> · missing station call: %1; missing operator: %2; missing both: %3</source>
+        <translation> · ステーションコールがありません: %1;演算子がありません: %2;両方が欠落しています: %3</translation>
+    </message>
+    <message>
+        <source> · reference does not match local syntax; verify it</source>
+        <translation> · 参照がローカル構文と一致しません。それを確認してください</translation>
+    </message>
+    <message>
+        <source> · correspondent park needs review: %1 QSO</source>
+        <translation> · 対応するパークのレビューが必要: %1 QSO</translation>
+    </message>
+    <message>
+        <source> · POTA snapshot: %1%2%3</source>
+        <translation> · POTA スナップショット: %1%2%3</translation>
+    </message>
+    <message>
+        <source>not in imported snapshot</source>
+        <translation>インポートされたスナップショットにない</translation>
+    </message>
+    <message>
+        <source>unavailable</source>
+        <translation>利用不可</translation>
+    </message>
+    <message>
+        <source>location listed in snapshot</source>
+        <translation>スナップショットにリストされている場所</translation>
+    </message>
+    <message>
+        <source>location not listed in snapshot</source>
+        <translation>スナップショットにリストされていない場所</translation>
+    </message>
+    <message>
+        <source>location unknown</source>
+        <translation>場所不明</translation>
+    </message>
+    <message>
+        <source> · SOTA list: %1%2</source>
+        <translation> · SOTA リスト: %1%2</translation>
+    </message>
+    <message>
+        <source>listed for this day</source>
+        <translation>この日にリストアップされた</translation>
+    </message>
+    <message>
+        <source>not in imported list</source>
+        <translation>インポートされたリストにない</translation>
+    </message>
+    <message>
+        <source>Export…</source>
+        <translation>書き出し…</translation>
+    </message>
+    <message>
+        <source>Previous groups</source>
+        <translation>以前のグループ</translation>
+    </message>
+    <message>
+        <source>Next groups</source>
+        <translation>次のグループ</translation>
+    </message>
+    <message>
         <source>Export ADIF (%1)</source>
         <translation>ADIF を書き出す (%1)</translation>
     </message>
@@ -357,19 +784,19 @@
     </message>
     <message>
         <source>Additional operator references (format checked; catalogue and eligibility not verified). Changes apply to future QSO only.</source>
-        <translation type="unfinished"></translation>
+        <translation>追加のオペレーター参照 (形式はチェック済み、カタログと適格性は未検証)。変更は今後の QSO にのみ適用されます。</translation>
     </message>
     <message>
         <source>If an additional program is also the primary kind, its references must match the primary reference.</source>
-        <translation type="unfinished"></translation>
+        <translation>追加プログラムが主な種類でもある場合、その参照は主な参照と一致する必要があります。</translation>
     </message>
     <message>
         <source>Local QSO total; programme eligibility not verified</source>
-        <translation type="unfinished"></translation>
+        <translation>ローカル QSO の合計。プログラムの資格が確認されていません</translation>
     </message>
     <message>
         <source>The existing ADIF export is not split by programme, reference or UTC day. Review and prepare separate submission files as required.</source>
-        <translation type="unfinished"></translation>
+        <translation>既存の ADIF エクスポートは、プログラム、基準、または UTC 日ごとに分割されません。必要に応じて、個別の提出ファイルを確認して準備します。</translation>
     </message>
 </context>
 <context>
@@ -381,6 +808,14 @@
     <message>
         <source>Grid statistics</source>
         <translation>グリッドの統計</translation>
+    </message>
+    <message>
+        <source>QSO %1: invalid ADIF extra fields</source>
+        <translation>QSO %1: 無効な ADIF 追加フィールド</translation>
+    </message>
+    <message>
+        <source>QSO %1: ambiguous or invalid CREDIT_GRANTED field</source>
+        <translation>QSO %1: CREDIT_GRANTED フィールドがあいまいまたは無効です</translation>
     </message>
     <message>
         <source>Diploma: 30 castles in 5 different regions (20 for stations outside Italy), at least one in the province of Cuneo. So far: %1 in %2 regions, Cuneo %3.</source>
@@ -413,6 +848,10 @@
     <message>
         <source>Official WAC counts six continents; Antarctica is shown but not counted.</source>
         <translation>公式の WAC は 6 大陸を数えます。南極大陸は表示されますが数えません。</translation>
+    </message>
+    <message>
+        <source>Satellite DXCC preview: satellite contacts since 1 March 1965; LoTW or paper confirmations. Confirmation must identify a satellite QSO. Verify eligibility and credit with ARRL/LoTW; this is not official credit.</source>
+        <translation>衛星 DXCC プレビュー: 1965 年 3 月 1 日以降の衛星通信。 LoTW または紙の確認書。確認では衛星 QSO を特定する必要があります。 ARRL/LoTW で資格と信用を確認します。これは公式のクレジットではありません。</translation>
     </message>
     <message>
         <source>QSOs on 60 m are counted here, but the ARRL does not accept them: for the official count switch off &quot;60 m&quot;.</source>
@@ -532,8 +971,854 @@
         <translation>デジタル</translation>
     </message>
     <message>
+        <source>Loading QSOs…</source>
+        <translation>QSO を読み込み中…</translation>
+    </message>
+    <message>
+        <source>Could not load QSOs; the log may have changed. Try again.</source>
+        <translation>QSO をロードできませんでした。ログが変更されている可能性があります。もう一度やり直してください。</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n QSO(s) with the current award filters · click a row to open</source>
+        <translation>
+            <numerusform>%n QSO 現在のアワードフィルタ付き · 行をクリックして開く</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>No received QSL</source>
+        <translation>QSLを受信していません</translation>
+    </message>
+    <message>
+        <source>Recorded ADIF credits: %1</source>
+        <translation>記録されたADIFクレジット: %1</translation>
+    </message>
+    <message>
+        <source>Open a log before saving goals</source>
+        <translation>目標を保存する前にログを開く</translation>
+    </message>
+    <message>
+        <source>The saved QSL goals changed. Reload them before saving.</source>
+        <translation>保存された QSL 目標が変更されました。保存する前にリロードしてください。</translation>
+    </message>
+    <message>
+        <source>recorded sent %1 · %2 days ago (UTC)</source>
+        <translation>%1 · %2 日前に送信された記録 (UTC)</translation>
+    </message>
+    <message>
+        <source>recorded sent date %1 is in the future; verify</source>
+        <translation>記録された送信日 %1 は将来の日付です。検証する</translation>
+    </message>
+    <message>
+        <source>sent date not recorded</source>
+        <translation>送信日が記録されていない</translation>
+    </message>
+    <message>
+        <source>invalid sent date: %1</source>
+        <translation>無効な送信日: %1</translation>
+    </message>
+    <message>
+        <source>Potential QSL plan</source>
+        <translation>QSL プランの可能性</translation>
+    </message>
+    <message>
+        <source>Review before requesting; no messages are sent</source>
+        <translation>リクエストする前に確認してください。メッセージは送信されません</translation>
+    </message>
+    <message>
+        <source>Potential benefits use current award filters and rules. Candidates are shown by QSO ID; priority greedily covers new benefits, with ties favouring sent/unconfirmed accepted services, then QSO ID. Costs and success probabilities are not ranked. Review before action.</source>
+        <translation>潜在的な特典には、現在の特典フィルターとルールが使用されます。候補は QSO ID ごとに表示されます。優先順位は新しい利点を貪欲にカバーし、送信済み/未確認の受け入れられたサービス、次に QSO ID を優先する関係を持ちます。コストと成功確率はランク付けされません。行動の前にレビューしてください。</translation>
+    </message>
+    <message>
+        <source>Station: %1 · award account (exact local match): %2</source>
+        <translation>ステーション: %1 · 特典アカウント (ローカルで完全一致): %2</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>不明</translation>
+    </message>
+    <message>
+        <source>all stations</source>
+        <translation>全駅</translation>
+    </message>
+    <message>
+        <source>all accounts</source>
+        <translation>すべてのアカウント</translation>
+    </message>
+    <message>
+        <source>Calculating…</source>
+        <translation>計算中…</translation>
+    </message>
+    <message>
+        <source>Build plan</source>
+        <translation>構築計画</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>クリア</translation>
+    </message>
+    <message>
+        <source>Reload saved goals</source>
+        <translation>保存した目標をリロードする</translation>
+    </message>
+    <message>
+        <source>Select at least one award.</source>
+        <translation>少なくとも 1 つの賞を選択してください。</translation>
+    </message>
+    <message>
+        <source>Calculating from a log snapshot…</source>
+        <translation>ログスナップショットから計算中…</translation>
+    </message>
+    <message>
+        <source>The log or award settings changed. Updating the plan…</source>
+        <translation>ログまたは特典の設定が変更されました。プランを更新中…</translation>
+    </message>
+    <message>
+        <source>%1 potential benefits · %2 candidate QSO</source>
+        <translation>%1 潜在的なメリット · %2 候補 QSO</translation>
+    </message>
+    <message>
+        <source>Select awards and build a plan.</source>
+        <translation>賞を選択し、計画を立てます。</translation>
+    </message>
+    <message>
+        <source>Paper routes by recorded QSL via text and channel; group benefits can overlap · %1 candidate(s) missing one or both</source>
+        <translation>テキストとチャネルを介して記録された QSL による書類ルート。グループ特典は重複する可能性があります · %1 候補者に一方または両方が欠けています</translation>
+    </message>
+    <message>
+        <source>Recorded electronic requests awaiting confirmation; potential benefits may overlap between services.</source>
+        <translation>確認を待っている記録された電子リクエスト。潜在的なメリットはサービス間で重複する可能性があります。</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · %3 potential benefits</source>
+        <translation>%1: %2 QSO · %3 の潜在的な利点</translation>
+    </message>
+    <message>
+        <source>Show QSO</source>
+        <translation>QSOを表示</translation>
+    </message>
+    <message>
+        <source>Show QSO awaiting %1</source>
+        <translation>%1 待機中の QSO を表示</translation>
+    </message>
+    <message>
+        <source>Potential benefits without a recorded sent or received confirmation; some may be queued. Station use of these services is unknown: verify independently. Benefits can overlap across services.</source>
+        <translation>送受信確認の記録がない場合の潜在的な利点。いくつかはキューに入れられる可能性があります。これらのサービスのステーションの使用は不明です。個別に確認してください。特典はサービス間で重複する場合があります。</translation>
+    </message>
+    <message>
+        <source> · queued %1 · requested by you %2</source>
+        <translation> · %1 キューに登録されました · あなたからリクエストされました %2</translation>
+    </message>
+    <message>
+        <source>Show unverified QSO for %1</source>
+        <translation>%1 の未検証の QSO を表示</translation>
+    </message>
+    <message>
+        <source>Queued</source>
+        <translation>キューに入れられました</translation>
+    </message>
+    <message>
+        <source>Show queued QSO for %1</source>
+        <translation>%1 のキューにある QSO を表示</translation>
+    </message>
+    <message>
+        <source>Requested</source>
+        <translation>リクエスト済み</translation>
+    </message>
+    <message>
+        <source>Show requested QSO for %1</source>
+        <translation>%1 の要求された QSO を表示</translation>
+    </message>
+    <message>
+        <source>Showing queued QSO for %1</source>
+        <translation>%1 のキューに入れられた QSO を表示しています</translation>
+    </message>
+    <message>
+        <source>Showing requested QSO for %1</source>
+        <translation>%1 の要求された QSO を表示しています</translation>
+    </message>
+    <message>
+        <source>Showing unverified QSO for %1</source>
+        <translation>%1 の未検証の QSO を表示しています</translation>
+    </message>
+    <message>
+        <source>Showing QSO awaiting %1</source>
+        <translation>%1 待機中の QSO を表示しています</translation>
+    </message>
+    <message>
+        <source>Show all candidates</source>
+        <translation>すべての候補者を表示</translation>
+    </message>
+    <message>
+        <source>bureau</source>
+        <translation>ビューロー</translation>
+    </message>
+    <message>
+        <source>direct</source>
+        <translation>ダイレクト</translation>
+    </message>
+    <message>
+        <source>QSO: %1 · potential benefits: %2</source>
+        <translation>QSO: %1 · 潜在的なメリット: %2</translation>
+    </message>
+    <message>
+        <source>Cost error: %1 — edit or clear it</source>
+        <translation>コスト エラー: %1 — 編集またはクリアしてください</translation>
+    </message>
+    <message>
+        <source>cost unknown</source>
+        <translation>コスト不明</translation>
+    </message>
+    <message>
+        <source>%1 %2 · %3</source>
+        <translation>%1 %2 · %3</translation>
+    </message>
+    <message>
+        <source>operator estimate</source>
+        <translation>オペレーターの見積もり</translation>
+    </message>
+    <message>
+        <source>operator-supplied source: %1 (%2)</source>
+        <translation>オペレーター提供のソース: %1 (%2)</translation>
+    </message>
+    <message>
+        <source>Edit cost</source>
+        <translation>コストの編集</translation>
+    </message>
+    <message>
+        <source>manager unknown</source>
+        <translation>マネージャー不明</translation>
+    </message>
+    <message>
+        <source>Priority %1 · adds %2 · %3 already sent/unconfirmed</source>
+        <translation>優先度 %1 ・ %2 を追加 ・ %3 送信済み/未確認</translation>
+    </message>
+    <message>
+        <source>Review required: no accepted confirmation route is available</source>
+        <translation>確認が必要です: 承認された確認ルートがありません</translation>
+    </message>
+    <message>
+        <source>Alternative: its benefits are covered by higher-priority candidates</source>
+        <translation>代替案: そのメリットは優先順位の高い候補者によってカバーされます</translation>
+    </message>
+    <message>
+        <source>alternatives: %1</source>
+        <translation>代替案: %1</translation>
+    </message>
+    <message>
+        <source> (first %1 of %2)</source>
+        <translation> (%2 の最初の %1)</translation>
+    </message>
+    <message>
+        <source>sent/unconfirmed alternatives: %1</source>
+        <translation>送信済み/未確認の代替案: %1</translation>
+    </message>
+    <message>
+        <source>Sent/unconfirmed services: %1 · route source: %2 · observed: %3 · %4</source>
+        <translation>送信済み/未確認のサービス: %1 · ルート ソース: %2 · 観察された: %3 · %4</translation>
+    </message>
+    <message>
+        <source>none recorded</source>
+        <translation>何も記録されていない</translation>
+    </message>
+    <message>
+        <source>route age unknown</source>
+        <translation>路線年齢不明</translation>
+    </message>
+    <message>
+        <source>route evidence older than 180 days; verify</source>
+        <translation>180 日以上経過したルートの証拠。検証する</translation>
+    </message>
+    <message>
+        <source>verify route</source>
+        <translation>ルートを確認する</translation>
+    </message>
+    <message>
+        <source>Queued to send: %1 · Requested by you: %2 · Requested by the contacted station: %3</source>
+        <translation>送信待ち: %1 · あなたによる要求: %2 · 連絡先ステーションによる要求: %3</translation>
+    </message>
+    <message>
+        <source>Confirmation marked ignored or invalid: %1. Review its QSL status before using this route.</source>
+        <translation>無視または無効とマークされた確認: %1。このルートを使用する前に、QSL ステータスを確認してください。</translation>
+    </message>
+    <message>
+        <source>Sending marked ignored or invalid: %1. Review its QSL status before queueing.</source>
+        <translation>無視または無効とマークされた送信: %1。キューに入れる前に QSL ステータスを確認してください。</translation>
+    </message>
+    <message>
+        <source>Open QSO</source>
+        <translation>QSOを開く</translation>
+    </message>
+    <message>
+        <source>View all alternatives</source>
+        <translation>すべての代替案を表示</translation>
+    </message>
+    <message>
+        <source>Review paper queue</source>
+        <translation>書類待ち行列を確認する</translation>
+    </message>
+    <message>
+        <source>Open paper QSL queue</source>
+        <translation>紙の QSL キューを開く</translation>
+    </message>
+    <message>
+        <source>Review paper QSL queue</source>
+        <translation>紙の QSL キューを確認する</translation>
+    </message>
+    <message>
+        <source>No QSL will be sent</source>
+        <translation>QSLは送信されません</translation>
+    </message>
+    <message>
+        <source>Add %1 · QSO #%2 to the paper queue?</source>
+        <translation>%1 · QSO #%2 を紙のキューに追加しますか?</translation>
+    </message>
+    <message>
+        <source>Review the QSO and route first. Already queued, sent, confirmed, ignored, edited or changed-route records are left unchanged. A request from the contacted station can be queued. This does not send a request.</source>
+        <translation>まず QSO とルートを確認してください。すでにキューに入れられ、送信され、確認され、無視され、編集または変更されたルート レコードは変更されずに残ります。交信したステーションからのリクエストをキューイングすることができます。これではリクエストは送信されません。</translation>
+    </message>
+    <message>
+        <source>Bureau</source>
+        <translation>事務局</translation>
+    </message>
+    <message>
+        <source>Direct</source>
+        <translation>直接</translation>
+    </message>
+    <message>
+        <source>Confirm queue</source>
+        <translation>キューを確認する</translation>
+    </message>
+    <message>
+        <source>The plan changed. Rebuild and review the QSO.</source>
+        <translation>計画が変更されました。 QSO を再構築して確認します。</translation>
+    </message>
+    <message>
+        <source>The operation could not be started. Check the log and queue status.</source>
+        <translation>操作を開始できませんでした。ログとキューのステータスを確認します。</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>キャンセル</translation>
+    </message>
+    <message>
+        <source>QSO alternatives</source>
+        <translation>QSO の代替手段</translation>
+    </message>
+    <message>
+        <source>Potential alternatives for one benefit</source>
+        <translation>1 つの利点に対する潜在的な代替案</translation>
+    </message>
+    <message>
+        <source>Alternatives for %1</source>
+        <translation>%1の代替品</translation>
+    </message>
+    <message>
+        <source>No alternatives</source>
+        <translation>代替手段なし</translation>
+    </message>
+    <message>
+        <source>%1 alternatives · page starts at %2</source>
+        <translation>%1 の代替案 · ページは %2 から始まります</translation>
+    </message>
+    <message>
+        <source>QSO #%1</source>
+        <translation>QSO #%1</translation>
+    </message>
+    <message>
+        <source>sent/unconfirmed on an accepted service</source>
+        <translation>受け入れられたサービスで送信済み/未確認</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>前へ</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>次</translation>
+    </message>
+    <message>
+        <source>Paper route cost</source>
+        <translation>紙ルートのコスト</translation>
+    </message>
+    <message>
+        <source>User supplied; not independently verified</source>
+        <translation>ユーザーが提供します。独立して検証されていない</translation>
+    </message>
+    <message>
+        <source>The reviewed log or plan changed; reopen the cost editor.</source>
+        <translation>レビューされたログまたは計画が変更されました。コストエディタを再度開きます。</translation>
+    </message>
+    <message>
+        <source>%1 · %2. Amount is per route as entered; no currency conversion or source verification is performed.</source>
+        <translation>%1・%2。金額は入力されたルートごとです。通貨換算やソースの検証は行われません。</translation>
+    </message>
+    <message>
+        <source>Amount, e.g. 12.50</source>
+        <translation>金額、例: 12.50</translation>
+    </message>
+    <message>
+        <source>Route cost amount</source>
+        <translation>路線コスト額</translation>
+    </message>
+    <message>
+        <source>Currency</source>
+        <translation>通貨</translation>
+    </message>
+    <message>
+        <source>Route cost currency</source>
+        <translation>ルートコストの通貨</translation>
+    </message>
+    <message>
+        <source>Estimate</source>
+        <translation>見積もり</translation>
+    </message>
+    <message>
+        <source>Source supplied</source>
+        <translation>提供されたソース</translation>
+    </message>
+    <message>
+        <source>Source or note (required for source supplied)</source>
+        <translation>ソースまたはメモ (ソースが提供されている場合は必須)</translation>
+    </message>
+    <message>
+        <source>Cost source</source>
+        <translation>コスト源</translation>
+    </message>
+    <message>
+        <source>Observation date YYYY-MM-DD (required for source supplied)</source>
+        <translation>観測日 YYYY-MM-DD (ソースが提供される場合は必須)</translation>
+    </message>
+    <message>
+        <source>Cost observation date</source>
+        <translation>原価観測日</translation>
+    </message>
+    <message>
+        <source>Save cost</source>
+        <translation>コストを節約する</translation>
+    </message>
+    <message>
+        <source>The open log changed. Reopen this editor.</source>
+        <translation>開いているログが変更されました。このエディタを再度開きます。</translation>
+    </message>
+    <message>
+        <source>Clear cost</source>
+        <translation>明確なコスト</translation>
+    </message>
+    <message>
+        <source>QSO %1: unrecognised propagation %2; review recorded path</source>
+        <translation>QSO %1: 認識できない伝播 %2;記録されたパスを確認する</translation>
+    </message>
+    <message>
+        <source>The preview changed; refresh it before exporting</source>
+        <translation>プレビューが変更されました。エクスポートする前に更新してください</translation>
+    </message>
+    <message>
+        <source>The preview changed; refresh it before importing</source>
+        <translation>プレビューが変更されました。インポートする前に更新してください</translation>
+    </message>
+    <message>
+        <source>Exported %1 QSO; %2 invalid UTC timestamps skipped. Review before uploading.</source>
+        <translation>%1 QSO をエクスポートしました。 %2 無効な UTC タイムスタンプはスキップされました。アップロードする前に確認してください。</translation>
+    </message>
+    <message>
+        <source>Export failed: %1</source>
+        <translation>エクスポートに失敗しました: %1</translation>
+    </message>
+    <message>
+        <source>Save VUCC review</source>
+        <translation>VUCC レビューを保存する</translation>
+    </message>
+    <message>
+        <source>Save failed: %1</source>
+        <translation>保存に失敗しました: %1</translation>
+    </message>
+    <message>
+        <source>Review saved locally; it is not an ARRL application.</source>
+        <translation>レビューはローカルに保存されます。 ARRL アプリケーションではありません。</translation>
+    </message>
+    <message>
+        <source>Open VUCC review</source>
+        <translation>VUCC レビューを開く</translation>
+    </message>
+    <message>
+        <source>Open failed: %1</source>
+        <translation>オープンに失敗しました: %1</translation>
+    </message>
+    <message>
+        <source>Review restored; verify current evidence before applying.</source>
+        <translation>レビューが復元されました。申請する前に現在の証拠を確認してください。</translation>
+    </message>
+    <message>
+        <source>The review changed; refresh and check it.</source>
+        <translation>レビューが変わりました。更新して確認してください。</translation>
+    </message>
+    <message>
+        <source>Export VUCC working list</source>
+        <translation>VUCC 作業リストのエクスポート</translation>
+    </message>
+    <message>
+        <source>CSV files (*.csv)</source>
+        <translation>CSV ファイル (*.csv)</translation>
+    </message>
+    <message>
+        <source>Working list exported. It is not an ARRL application.</source>
+        <translation>作業リストがエクスポートされました。これは ARRL アプリケーションではありません。</translation>
+    </message>
+    <message>
+        <source>VUCC candidate review</source>
+        <translation>VUCC候補者のレビュー</translation>
+    </message>
+    <message>
+        <source>Local LoTW or paper confirmation status only. Non-satellite contacts without propagation data are assumed non-satellite and require review. Verify confirmation, propagation, grids, location, band and account with ARRL; these candidates are not award credit.</source>
+        <translation>ローカルLoTWまたは紙の確認ステータスのみ。伝播データのない非衛星コンタクトは非衛星とみなされ、レビューが必要です。 ARRL で確認、伝播、グリッド、場所、バンド、アカウントを検証します。これらの候補者は賞の単位にはなりません。</translation>
+    </message>
+    <message>
+        <source>Cannot preview: %1</source>
+        <translation>プレビューできません: %1</translation>
+    </message>
+    <message>
+        <source>invalid request</source>
+        <translation>無効なリクエスト</translation>
+    </message>
+    <message>
+        <source>Reset selections and refresh</source>
+        <translation>選択をリセットして更新する</translation>
+    </message>
+    <message>
+        <source>Aeronautical calls need review. Confirm only if the other station was on the ground; contacts with aircraft in flight do not count.</source>
+        <translation>航空通話は見直しが必要だ。相手局が地上にあるかどうかのみ確認してください。飛行中の航空機との接触はカウントされません。</translation>
+    </message>
+    <message>
+        <source>%1 · QSO %2 · %3</source>
+        <translation>%1 · QSO %2 · %3</translation>
+    </message>
+    <message>
+        <source>Undo ground confirmation</source>
+        <translation>地面確認を元に戻す</translation>
+    </message>
+    <message>
+        <source>Confirm on ground</source>
+        <translation>地上で確認</translation>
+    </message>
+    <message>
+        <source>Operating-site screen: %1 QSO without usable location; %2 with incomplete, invalid or conflicting coordinates; %3 location pairs exceed %4 km under the assumptions below. Compared %5 of %6 unique locations; showing up to ten warnings. Coordinates are assumed WGS84 and accurate within 10 m; locator cells are broad. All positions and eligibility require review.%7</source>
+        <translation>操作サイト画面: %1 使用可能な場所なしで QSO。 %2 の座標が不完全、無効、または矛盾しています。以下の仮定の下では、%3 位置ペアは %4 km を超えます。 %5 と %6 の一意の場所を比較しました。最大 10 件の警告が表示されます。座標は WGS84 を想定しており、精度は 10 m 以内です。ロケーター セルの範囲は広いです。すべてのポジションと資格には審査が必要です。%7</translation>
+    </message>
+    <message>
+        <source> The screen is incomplete because there are too many locations.</source>
+        <translation> 場所が多すぎるため、画面が不完全です。</translation>
+    </message>
+    <message>
+        <source>Grids shown come from the local QSO; their presence on the confirmation has not been verified.</source>
+        <translation>表示されているグリッドはローカル QSO からのものです。確認書上での存在は確認されていません。</translation>
+    </message>
+    <message>
+        <source>Candidate grids and recorded evidence</source>
+        <translation>候補グリッドと記録された証拠</translation>
+    </message>
+    <message>
+        <source>%1 · %7 · QSO %2 · local confirmation: %3%4 · %5 · %6</source>
+        <translation>%1 · %7 · QSO %2 · ローカル確認: %3%4 · %5 · %6</translation>
+    </message>
+    <message>
+        <source> · other recorded: %1</source>
+        <translation> ・その他収録：%1</translation>
+    </message>
+    <message>
+        <source>propagation unreported; verify</source>
+        <translation>伝播は報告されていない。検証する</translation>
+    </message>
+    <message>
+        <source>satellite name missing; verify</source>
+        <translation>衛星名がありません。検証する</translation>
+    </message>
+    <message>
+        <source>satellite %1 · TX %2 / RX %3</source>
+        <translation>衛星 %1 · TX %2 / RX %3</translation>
+    </message>
+    <message>
+        <source>propagation %1</source>
+        <translation>伝播 %1</translation>
+    </message>
+    <message>
+        <source>callsign missing</source>
+        <translation>コールサインがありません</translation>
+    </message>
+    <message>
+        <source> · on ground: operator confirmed</source>
+        <translation> · 地上: オペレーターが確認済み</translation>
+    </message>
+    <message>
+        <source> · Alternatives (showing %1 of %2): %3</source>
+        <translation> · 代替案 (%2 の %1 を表示): %3</translation>
+    </message>
+    <message>
+        <source> · LoTW observations (match unverified; showing %1 of %2): %3</source>
+        <translation> · LoTW 観測 (一致は未検証、%2 の %1 を表示): %3</translation>
+    </message>
+    <message>
+        <source>local grid listed</source>
+        <translation>ローカルグリッドがリストされています</translation>
+    </message>
+    <message>
+        <source>different grid</source>
+        <translation>異なるグリッド</translation>
+    </message>
+    <message>
+        <source>grid data unusable</source>
+        <translation>グリッドデータが使用できません</translation>
+    </message>
+    <message>
+        <source> · from previously merged QSO %1</source>
+        <translation> · 以前にマージされた QSO %1 から</translation>
+    </message>
+    <message>
+        <source>‹</source>
+        <translation>‹</translation>
+    </message>
+    <message>
+        <source>Previous alternatives for %1</source>
+        <translation>%1 の以前の代替案</translation>
+    </message>
+    <message>
+        <source>%1/%2</source>
+        <translation>%1/%2</translation>
+    </message>
+    <message>
+        <source>›</source>
+        <translation>›</translation>
+    </message>
+    <message>
+        <source>Next alternatives for %1</source>
+        <translation>%1 の次の代替品</translation>
+    </message>
+    <message>
+        <source>Choose QSO…</source>
+        <translation>QSO を選択してください…</translation>
+    </message>
+    <message>
+        <source>History…</source>
+        <translation>歴史…</translation>
+    </message>
+    <message>
+        <source>Excluded or duplicate candidates</source>
+        <translation>除外された候補者または重複した候補者</translation>
+    </message>
+    <message>
+        <source>Use this working list to review grid/callsign pairs against the ARRL record sheet or LoTW. It is not an application or proof of award credit.</source>
+        <translation>この作業リストを使用して、ARRL 記録シートまたは LoTW に対してグリッド/コールサインのペアを確認します。これは特典クレジットの申請書または証明ではありません。</translation>
+    </message>
+    <message>
+        <source>Save review…</source>
+        <translation>レビューを保存…</translation>
+    </message>
+    <message>
+        <source>Export working CSV…</source>
+        <translation>作業中の CSV をエクスポート…</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>閉じる</translation>
+    </message>
+    <message>
+        <source>VUCC</source>
+        <translation>VUCC</translation>
+    </message>
+    <message>
+        <source>VUCC is an ARRL award for confirmed grids on eligible VHF and higher bands. This local preview is not official award credit.</source>
+        <translation>VUCC は、対象となる VHF 以上の帯域で確認されたグリッドに対する ARRL 賞です。このローカル プレビューは公式の特典クレジットではありません。</translation>
+    </message>
+    <message>
+        <source>VUCC category</source>
+        <translation>VUCCカテゴリー</translation>
+    </message>
+    <message>
+        <source>Non-satellite</source>
+        <translation>非衛星</translation>
+    </message>
+    <message>
+        <source>Satellite</source>
+        <translation>衛星</translation>
+    </message>
+    <message>
+        <source>Open review…</source>
+        <translation>レビューを開く…</translation>
+    </message>
+    <message>
+        <source>Review VUCC candidates</source>
+        <translation>VUCC 候補者のレビュー</translation>
+    </message>
+    <message>
+        <source>Review</source>
+        <translation>レビュー</translation>
+    </message>
+    <message>
+        <source>Use initial threshold</source>
+        <translation>初期しきい値を使用する</translation>
+    </message>
+    <message>
+        <source>ARRL initial threshold: %1 grids (January 2026); your target remains editable.</source>
+        <translation>ARRL の初期しきい値: %1 グリッド (2026 年 1 月)。ターゲットは編集可能なままです。</translation>
+    </message>
+    <message>
+        <source>No supported initial threshold for this selection.</source>
+        <translation>この選択に対してサポートされている初期しきい値はありません。</translation>
+    </message>
+    <message>
+        <source>LoTW grid observation history</source>
+        <translation>LoTWグリッド観測履歴</translation>
+    </message>
+    <message>
+        <source>Stored observations are based on a local heuristic match and are not proof of award credit.</source>
+        <translation>保存された観測値はローカルのヒューリスティック一致に基づいており、賞のクレジットを証明するものではありません。</translation>
+    </message>
+    <message>
+        <source>%1 · grid %2 · boundary grids %3</source>
+        <translation>%1 · グリッド %2 · 境界グリッド %3</translation>
+    </message>
+    <message>
+        <source> · latest match: %1 seconds apart, station %2, LoTW update %3 (%4 contexts)</source>
+        <translation> · 最新の一致: %1 秒間隔、ステーション %2、LoTW 更新 %3 (%4 コンテキスト)</translation>
+    </message>
+    <message>
+        <source>Page %1</source>
+        <translation>ページ %1</translation>
+    </message>
+    <message>
+        <source>CQ DX Marathon</source>
+        <translation>CQ DXマラソン</translation>
+    </message>
+    <message>
+        <source>Annual UTC programme: 1 January to 31 December. This local preview is not an official result.</source>
+        <translation>年間 UTC プログラム: 1 月 1 日から 12 月 31 日まで。このローカル プレビューは正式な結果ではありません。</translation>
+    </message>
+    <message>
+        <source>CQ DX Marathon station profile</source>
+        <translation>CQ DXマラソンステーションプロフィール</translation>
+    </message>
+    <message>
+        <source>Choose station profile</source>
+        <translation>ステーションプロファイルを選択してください</translation>
+    </message>
+    <message>
         <source>Phone</source>
         <translation>フォーン</translation>
+    </message>
+    <message>
+        <source>CQ DX Marathon band filter</source>
+        <translation>CQ DXマラソンバンドフィルター</translation>
+    </message>
+    <message>
+        <source>Review candidates</source>
+        <translation>候補者を確認する</translation>
+    </message>
+    <message>
+        <source>Open reviewed JSON</source>
+        <translation>レビュー済みの JSON を開く</translation>
+    </message>
+    <message>
+        <source>Export review ADIF</source>
+        <translation>レビューADIFをエクスポート</translation>
+    </message>
+    <message>
+        <source>2026: one candidate per entity; zones are selected separately.</source>
+        <translation>2026年: エンティティごとに候補者が1人。ゾーンは個別に選択されます。</translation>
+    </message>
+    <message>
+        <source>Confirm that this station profile&apos;s QSOs are from one operating location; the profile alone does not verify this.</source>
+        <translation>このステーション プロファイルの QSO が 1 つの運用場所からのものであることを確認します。プロフィールだけではこれを検証できません。</translation>
+    </message>
+    <message>
+        <source>A specific mode is a local analysis filter, not an official entry category.</source>
+        <translation>特定のモードはローカル分析フィルターであり、公式のエントリー カテゴリではありません。</translation>
+    </message>
+    <message>
+        <source>Review ADIF contains all QSO for the selected profile and year, including alternatives and stored fields. Inspect it and review eligibility in the official submission tool; exporting does not submit an entry.</source>
+        <translation>ADIF には、代替および保存されたフィールドを含む、選択したプロファイルと年のすべての QSO が含まれています。公式提出ツールでそれを検査し、適格性を確認します。エクスポートではエントリは送信されません。</translation>
+    </message>
+    <message>
+        <source>DXCC / Marathon entities: %1 · WAZ zones: %2 · total: %3 · excluded: %4</source>
+        <translation>DXCC / マラソン エンティティ: %1 · WAZ ゾーン: %2 · 合計: %3 · 除外: %4</translation>
+    </message>
+    <message>
+        <source>Reviewed JSON exported</source>
+        <translation>レビュー済みの JSON がエクスポートされました</translation>
+    </message>
+    <message>
+        <source>Open CQ DX Marathon reviewed JSON</source>
+        <translation>Open CQ DX マラソンで JSON をレビューしました</translation>
+    </message>
+    <message>
+        <source>Import failed: %1</source>
+        <translation>インポートに失敗しました: %1</translation>
+    </message>
+    <message>
+        <source>Reviewed choices restored</source>
+        <translation>レビュー済みの選択肢が復元されました</translation>
+    </message>
+    <message>
+        <source>CQ DX Marathon candidate review</source>
+        <translation>CQ DXマラソン候補者レビュー</translation>
+    </message>
+    <message>
+        <source>Preliminary data, not official credit. The 2026 list v1.1 is described as of 2023. Missing propagation does not prove a direct contact. JSON includes reviewed choices; review ADIF includes all alternatives. Review the entry in the official tool.</source>
+        <translation>暫定データであり、公式クレジットではありません。 2026 年のリスト v1.1 は 2023 年の時点で説明されています。伝播の欠落は直接の接触を証明しません。 JSON にはレビュー済みの選択肢が含まれています。 ADIF にはすべての代替案が含まれているので確認してください。公式ツールのエントリを確認してください。</translation>
+    </message>
+    <message>
+        <source>Recorded own grid squares: %1 · missing: %2 · invalid: %3. Different squares require review; matching squares do not prove a single location.</source>
+        <translation>記録された独自のグリッド正方形: %1 · 欠落: %2 · 無効: %3。さまざまな四角形については確認が必要です。一致する正方形は単一の場所を証明するものではありません。</translation>
+    </message>
+    <message>
+        <source>Entity candidates</source>
+        <translation>エンティティ候補</translation>
+    </message>
+    <message>
+        <source>QSO %1 · %2 · Marathon entity %3 · DXCC %4 · REGION %5 · %6 · CQ zone %7 · %8 %9 · %10</source>
+        <translation>QSO %1 · %2 · マラソンエンティティ %3 · DXCC %4 · リージョン %5 · %6 · CQ ゾーン %7 · %8 %9 · %10</translation>
+    </message>
+    <message>
+        <source>not recorded</source>
+        <translation>記録されていない</translation>
+    </message>
+    <message>
+        <source> · %1 MHz</source>
+        <translation> ・%1MHz</translation>
+    </message>
+    <message>
+        <source>Next alternative</source>
+        <translation>次の選択肢</translation>
+    </message>
+    <message>
+        <source>Independent zone candidates</source>
+        <translation>独立したゾーン候補</translation>
+    </message>
+    <message>
+        <source>QSO %1 · %2 · CQ zone %3 · DXCC %4 · %5 %6 · %7</source>
+        <translation>QSO %1 ・ %2 ・ CQ ゾーン %3 ・ DXCC %4 ・ %5 %6 ・ %7</translation>
+    </message>
+    <message>
+        <source>Automatic selection exclusions and review warnings</source>
+        <translation>自動選択除外とレビュー警告</translation>
+    </message>
+    <message>
+        <source>Export CQ DX Marathon review ADIF</source>
+        <translation>CQ DX マラソン レビュー ADIF のエクスポート</translation>
+    </message>
+    <message>
+        <source>ADIF files (*.adi *.adif)</source>
+        <translation>ADIF ファイル (*.adi *.adif)</translation>
+    </message>
+    <message>
+        <source>Year or profile changed; select the file again.</source>
+        <translation>年またはプロフィールが変更されました。ファイルを再度選択してください。</translation>
+    </message>
+    <message>
+        <source>Could not calculate awards: %1</source>
+        <translation>特典を計算できませんでした: %1</translation>
+    </message>
+    <message>
+        <source>QSL plan</source>
+        <translation>QSLプラン</translation>
     </message>
     <message>
         <source>Confirmed by</source>
@@ -548,8 +1833,40 @@
         <translation>すべての局</translation>
     </message>
     <message>
+        <source>Select recorded award account</source>
+        <translation>記録された特典アカウントを選択してください</translation>
+    </message>
+    <message>
+        <source>All accounts</source>
+        <translation>すべてのアカウント</translation>
+    </message>
+    <message>
+        <source>Choose account</source>
+        <translation>アカウントを選択してください</translation>
+    </message>
+    <message>
+        <source>Award account (exact)</source>
+        <translation>特典アカウント（正確）</translation>
+    </message>
+    <message>
+        <source>Account (exact match)</source>
+        <translation>アカウント (完全一致)</translation>
+    </message>
+    <message>
         <source>All tags</source>
         <translation>すべてのタグ</translation>
+    </message>
+    <message>
+        <source>Sort by</source>
+        <translation>並べ替え順</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>名前</translation>
+    </message>
+    <message>
+        <source>Prefix</source>
+        <translation>プリフィックス</translation>
     </message>
     <message>
         <source>Claims</source>
@@ -640,6 +1957,14 @@
         <translation>未交信</translation>
     </message>
     <message>
+        <source>Confirmed</source>
+        <translation>確認済</translation>
+    </message>
+    <message>
+        <source>Worked</source>
+        <translation>働いた</translation>
+    </message>
+    <message>
         <source>Everything worked. Well done.</source>
         <translation>すべて交信済みです。お見事。</translation>
     </message>
@@ -668,6 +1993,10 @@
         <translation>交信 / 確認</translation>
     </message>
     <message>
+        <source>Green: confirmed · amber: worked. Click a callsign to see the QSOs for that band; click the row for all bands.</source>
+        <translation>緑色: 確認済み、オレンジ色: 動作済み。コールサインをクリックすると、そのバンドの QSO が表示されます。すべてのバンドの行をクリックします。</translation>
+    </message>
+    <message>
         <source>● confirmed  ○ worked  ·  double-click opens the first QSO. DXCC counts entities with a DXCC number; use Setup → General → Fill missing DXCC for older QSOs.</source>
         <translation>● 確認済み  ○ 交信済み  ·  ダブルクリックで最初の QSO が開きます。DXCC は DXCC 番号を持つエンティティを数えます。古い QSO には 設定 → 全般 → 足りない DXCC を補う を使ってください。</translation>
     </message>
@@ -685,7 +2014,7 @@
     </message>
     <message>
         <source>All files (*)</source>
-        <translation type="unfinished">すべてのファイル (*)</translation>
+        <translation>すべてのファイル (*)</translation>
     </message>
     <message>
         <source>Paste verified external result JSON</source>
@@ -740,14 +2069,6 @@
         <translation>選択: %1 · 除外: %2</translation>
     </message>
     <message>
-        <source>Entity candidates: %1 · zone candidates: %2 · excluded: %3</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Select a station profile above. Confirm that its QSOs are from one operating location; the profile alone does not verify this.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>VUCC preview</source>
         <translation>VUCC プレビュー</translation>
     </message>
@@ -789,7 +2110,7 @@
     </message>
     <message>
         <source>Candidate GRID4: %1 / %2 · excluded: %3 · external rules verified: %4</source>
-        <translation type="unfinished"></translation>
+        <translation>候補 GRID4: %1 / %2 · 除外: %3 · 検証された外部ルール: %4</translation>
     </message>
     <message>
         <source>yes</source>
@@ -798,6 +2119,14 @@
     <message>
         <source>no</source>
         <translation>いいえ</translation>
+    </message>
+    <message>
+        <source>Entity candidates: %1 · zone candidates: %2 · excluded: %3</source>
+        <translation>応募者:%1・ゾーン候補:%2・除外:%3</translation>
+    </message>
+    <message>
+        <source>Select a station profile above. Confirm that its QSOs are from one operating location; the profile alone does not verify this.</source>
+        <translation>上記の場所プロファイルを選択します。 QSOsは1つの動作場所からあることを確認してください。 プロファイルは単独でこれを検証しません。</translation>
     </message>
 </context>
 <context>
@@ -883,6 +2212,10 @@
     <message>
         <source>Propagation</source>
         <translation>伝播</translation>
+    </message>
+    <message>
+        <source>FreeDV Reporter</source>
+        <translation>FreeDV レポーター</translation>
     </message>
     <message>
         <source>Open statistics</source>
@@ -1052,6 +2385,10 @@
 <context>
     <name>BulkEditDialog</name>
     <message>
+        <source>Changed: %1 · unchanged: %2 · failed: %3</source>
+        <translation>変更済み: %1 · 変更なし: %2 · 失敗: %3</translation>
+    </message>
+    <message>
         <source>CHANGE A FIELD ON %1 QSO</source>
         <translation>%1 件の QSO のフィールドを変更</translation>
     </message>
@@ -1072,6 +2409,10 @@
         <translation>フィールドが空のところだけ</translation>
     </message>
     <message>
+        <source>For QSL statuses, N is treated as empty. Other existing values are left unchanged when this option is enabled.</source>
+        <translation>QSL ステータスの場合、N は空として扱われます。このオプションが有効になっている場合、他の既存の値は変更されません。</translation>
+    </message>
+    <message>
         <source>With this many QSO the change runs in the background: the log stays usable and the progress shows in its header.</source>
         <translation>これだけ多い QSO では変更はバックグラウンドで行われます。ログはそのまま使え、進み具合はヘッダーに表示されます。</translation>
     </message>
@@ -1080,19 +2421,199 @@
         <translation>やめる</translation>
     </message>
     <message>
+        <source>Hide</source>
+        <translation>隠す</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>閉じる</translation>
+    </message>
+    <message>
         <source>Change %1 QSO</source>
         <translation>%1 件の QSO を変更</translation>
+    </message>
+    <message>
+        <source>Applying changes… Hiding this window does not cancel the operation.</source>
+        <translation>変更を適用しています… このウィンドウを非表示にしても、操作はキャンセルされません。</translation>
     </message>
 </context>
 <context>
     <name>Cabrillo</name>
     <message>
+        <source>A header field contains a control character; correct it before export.</source>
+        <translation>ヘッダフィールドには制御文字が含まれます。エクスポートする前に修正してください。</translation>
+    </message>
+    <message>
         <source>The station callsign is missing</source>
         <translation>局のコールサインがありません</translation>
     </message>
     <message>
+        <source>The station callsign contains invalid characters.</source>
+        <translation>局のコールサインに無効な文字が含まれています。</translation>
+    </message>
+    <message>
         <source>The contest name is missing</source>
         <translation>コンテスト名がありません</translation>
+    </message>
+    <message>
+        <source>CQ WPX RTTY requires RTTY category mode.</source>
+        <translation>CQ WPX RTTY には RTTY カテゴリ モードが必要です。</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter requires MIXED, CW or SSB as the mode category; phone contacts may include FM.</source>
+        <translation>ARRL 10-Meter では、モード カテゴリとして MIXED、CW、または SSB が必要です。電話連絡先には FM が含まれる場合があります。</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter multi-operator entries require the mixed mode category.</source>
+        <translation>ARRL 10-Meter マルチオペレーターエントリーには、混合モードカテゴリーが必要です。</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter multi-operator entries require the operator callsigns.</source>
+        <translation>ARRL 10-Meter マルチオペレーターエントリーにはオペレーターのコールサインが必要です。</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter requires the 10-meter band category.</source>
+        <translation>ARRL 10-Meter には 10 メートルのバンド カテゴリが必要です。</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter has no multi-operator QRP category.</source>
+        <translation>ARRL 10-Meter にはマルチオペレーター QRP カテゴリがありません。</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter multi-operator entries use one transmitter.</source>
+        <translation>ARRL 10-Meter マルチオペレーターエントリーは 1 つの送信機を使用します。</translation>
+    </message>
+    <message>
+        <source>CQ WPX multi-operator entries require the operator callsigns.</source>
+        <translation>CQ WPX マルチオペレーターエントリーにはオペレーターのコールサインが必要です。</translation>
+    </message>
+    <message>
+        <source>CQ WPX multi-operator entries require the all band category.</source>
+        <translation>CQ WPX マルチオペレータ エントリには、全帯域カテゴリが必要です。</translation>
+    </message>
+    <message>
+        <source>CQ WPX category band is not available for the selected contest.</source>
+        <translation>CQ WPX カテゴリのバンドは、選択したコンテストでは利用できません。</translation>
+    </message>
+    <message>
+        <source>CQ WPX category mode must match the selected contest.</source>
+        <translation>CQ WPX カテゴリ モードは、選択したコンテストと一致する必要があります。</translation>
+    </message>
+    <message>
+        <source>CQ WW RTTY: QSO %1 has a missing or invalid callsign, UTC date or time.</source>
+        <translation>CQ WW RTTY: QSO %1 のコールサイン、UTC 日付または時刻が欠落しているか無効です。</translation>
+    </message>
+    <message>
+        <source>CQ WW RTTY: QSO %1 has a missing or invalid sent or received signal report.</source>
+        <translation>CQ WW RTTY: QSO %1 に、欠落または無効な送信または受信信号レポートがあります。</translation>
+    </message>
+    <message>
+        <source>CQ WW RTTY: QSO %1 needs a contest band or a frequency consistent with its band.</source>
+        <translation>CQ WW RTTY: QSO %1 にはコンテスト バンドまたはそのバンドと一致する周波数が必要です。</translation>
+    </message>
+    <message>
+        <source>CQ WW RTTY: QSO %1 requires transmitter ID 0 or 1 in APP_DECOLOG_CONTEST_TX_ID.</source>
+        <translation>CQ WW RTTY: QSO %1 には、APP_DECOLOG_CONTEST_TX_ID の送信機 ID 0 または 1 が必要です。</translation>
+    </message>
+    <message>
+        <source>CQ WW RTTY: QSO %1 is not in RTTY mode.</source>
+        <translation>CQ WW RTTY: QSO %1 は RTTY モードではありません。</translation>
+    </message>
+    <message>
+        <source>CQ WW RTTY: QSO %1 requires sent and received exchanges with zone and location.</source>
+        <translation>CQ WW RTTY: QSO %1 には、ゾーンと位置を使用した送受信交換が必要です。</translation>
+    </message>
+    <message>
+        <source>CQ WW RTTY: QSO %1 has a sent location inconsistent with the DX station header.</source>
+        <translation>CQ WW RTTY: QSO %1 の送信位置が DX ステーション ヘッダーと一致しません。</translation>
+    </message>
+    <message>
+        <source>CQ WW RTTY: QSO %1 has a received location inconsistent with its recorded DXCC; review the log.</source>
+        <translation>CQ WW RTTY: QSO %1 の受信位置が、記録された DXCC と一致しません。ログを確認してください。</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter: QSO %1 has cross-band, relayed or satellite data, or an invalid receive frequency; review it before export.</source>
+        <translation>ARRL 10 メートル: QSO %1 にクロスバンド データ、中継データ、衛星データ、または無効な受信周波数があります。エクスポートする前に確認してください。</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter: QSO %1 has a station callsign different from the header; review it before export.</source>
+        <translation>ARRL 10-Meter: QSO %1 にはヘッダーとは異なる局のコールサインがあります。エクスポートする前に確認してください。</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter: QSO %1 has a missing or invalid contest frequency, band or mode; correct it before export.</source>
+        <translation>ARRL 10 メートル: QSO %1 に欠落しているか無効なコンテスト周波数、バンド、またはモードがあります。エクスポートする前に修正してください。</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter: QSO %1 is missing a sent or received signal report; correct it before export.</source>
+        <translation>ARRL 10 メートル: QSO %1 に送受信信号レポートがありません。エクスポートする前に修正してください。</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter: QSO %1 has a signal report that does not fit the Cabrillo field; correct it before export.</source>
+        <translation>ARRL 10 メートル: QSO %1 に Cabrillo フィールドに適合しない信号レポートがあります。エクスポートする前に修正してください。</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter: QSO %1 is missing a recorded sent or received exchange; correct it before export.</source>
+        <translation>ARRL 10 メートル: QSO %1 に記録された送受信交換がありません。エクスポートする前に修正してください。</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter: QSO %1 has an exchange that does not fit the Cabrillo field; correct it before export.</source>
+        <translation>ARRL 10 メートル: QSO %1 には Cabrillo フィールドに適合しない交換があります。エクスポートする前に修正してください。</translation>
+    </message>
+    <message>
+        <source>CQ WPX RTTY: QSO %1 has a mode or band outside the contest; review it before export.</source>
+        <translation>CQ WPX RTTY: QSO %1 にはコンテスト外のモードまたはバンドがあります。エクスポートする前に確認してください。</translation>
+    </message>
+    <message>
+        <source>CQ WPX: QSO %1 has a mode or band outside the contest; review it before export.</source>
+        <translation>CQ WPX: QSO %1 にはコンテスト外のモードまたはバンドがあります。エクスポートする前に確認してください。</translation>
+    </message>
+    <message>
+        <source>CQ WPX: QSO %1 is missing a sent or received signal report; correct it before export.</source>
+        <translation>CQ WPX: QSO %1 に送受信信号レポートがありません。エクスポートする前に修正してください。</translation>
+    </message>
+    <message>
+        <source>CQ WPX: QSO %1 has a signal report that does not fit the Cabrillo field; correct it before export.</source>
+        <translation>CQ WPX: QSO %1 に Cabrillo フィールドに適合しない信号レポートがあります。エクスポートする前に修正してください。</translation>
+    </message>
+    <message>
+        <source>CQ WPX: QSO %1 requires transmitter ID 0 or 1 for MULTI-TWO.</source>
+        <translation>CQ WPX: QSO %1 には、MULTI-TWO の送信機 ID 0 または 1 が必要です。</translation>
+    </message>
+    <message>
+        <source>CQ WPX: QSO %1 has no valid recorded sent serial; correct it before export.</source>
+        <translation>CQ WPX: QSO %1 には有効な記録された送信シリアルがありません。エクスポートする前に修正してください。</translation>
+    </message>
+    <message>
+        <source>CQ WPX: QSO %1 has no valid recorded received serial; correct it before export.</source>
+        <translation>CQ WPX: QSO %1 には有効な受信シリアルが記録されていません。エクスポートする前に修正してください。</translation>
+    </message>
+    <message>
+        <source>QSO %1 has no mode; correct it before export.</source>
+        <translation>QSO %1 にはモードがありません。エクスポートする前に修正してください。</translation>
+    </message>
+    <message>
+        <source>QSO %1 has a missing or invalid frequency or band; correct it before export.</source>
+        <translation>QSO %1 に欠落しているか無効な周波数または帯域があります。エクスポートする前に修正してください。</translation>
+    </message>
+    <message>
+        <source>QSO %1 has whitespace or control characters in a signal report; correct it before export.</source>
+        <translation>QSO %1 の信号レポートに空白文字または制御文字が含まれています。エクスポートする前に修正してください。</translation>
+    </message>
+    <message>
+        <source>QSO %1 has a line break in its contest exchange; correct it before export.</source>
+        <translation>QSO %1 のコンテスト交換で改行があります。エクスポートする前に修正してください。</translation>
+    </message>
+    <message>
+        <source>QSO %1 has a missing or invalid callsign; correct it before export.</source>
+        <translation>QSO %1 のコールサインが欠落しているか無効です。エクスポートする前に修正してください。</translation>
+    </message>
+    <message>
+        <source>CQ WPX: QSO %1 is too long to place the transmitter ID in column 81; review its fields.</source>
+        <translation>CQ WPX: QSO %1 が長すぎるため、送信機 ID を列 81 に配置できません。そのフィールドを確認してください。</translation>
+    </message>
+    <message>
+        <source>QSO %1 has a missing callsign or a missing or invalid date or time; correct it before export.</source>
+        <translation>QSO %1 のコールサインが欠落しているか、日付または時間が欠落しているか無効です。エクスポートする前に修正してください。</translation>
     </message>
     <message>
         <source>No usable QSO</source>
@@ -1138,6 +2659,18 @@ Decodium が交信しているコールサインは、ここにひとりでに�
     <message>
         <source>NEW DXCC on %1</source>
         <translation>%1 で新しい DXCC</translation>
+    </message>
+    <message>
+        <source>Show map</source>
+        <translation>地図を表示</translation>
+    </message>
+    <message>
+        <source>Preview the flight from your station to this callsign</source>
+        <translation>あなたのステーションからこのコールサインまでのフライトをプレビューします</translation>
+    </message>
+    <message>
+        <source>The station and destination positions are needed to show the map</source>
+        <translation>地図を表示するには駅と目的地の位置が必要です</translation>
     </message>
     <message>
         <source>Distance</source>
@@ -1197,7 +2730,7 @@ Decodium が交信しているコールサインは、ここにひとりでに�
     </message>
     <message>
         <source>Entity</source>
-        <translation type="unfinished">エンティティ</translation>
+        <translation>エンティティ</translation>
     </message>
     <message>
         <source>Loading QSOs…</source>
@@ -1220,6 +2753,10 @@ Decodium が交信しているコールサインは、ここにひとりでに�
     <message>
         <source>Unconfirmed</source>
         <translation>未確認</translation>
+    </message>
+    <message>
+        <source>DXCC differs: CTY %1 (%2); callbook %3 (%4). Verify before logging.</source>
+        <translation>DXCC は異なります: CTY %1 (%2)。コールブック %3 (%4)。ログに記録する前に確認してください。</translation>
     </message>
     <message>
         <source>View on QRZ.com</source>
@@ -1292,16 +2829,28 @@ Decodium が交信しているコールサインは、ここにひとりでに�
         <translation>ここでの変更はすぐに保存されます。オフラインコピーが保持され、「再読み込み」で元のファイルを読み直します。</translation>
     </message>
     <message>
+        <source>Choosing a new source keeps this list&apos;s existing column settings.</source>
+        <translation>新しいソースを選択すると、このリストの既存の列設定が保持されます。</translation>
+    </message>
+    <message>
         <source>%1 entries · imported %2</source>
         <translation>%1 件 · インポート日時 %2</translation>
+    </message>
+    <message>
+        <source>Offline copy only; choose a source file to enable reload.</source>
+        <translation>オフラインコピーのみ。リロードを有効にするソース ファイルを選択します。</translation>
     </message>
     <message>
         <source>Reload</source>
         <translation>再読み込み</translation>
     </message>
     <message>
+        <source>Choose source…</source>
+        <translation>ソースを選択してください…</translation>
+    </message>
+    <message>
         <source>Remove</source>
-        <translation type="unfinished">外す</translation>
+        <translation>外す</translation>
     </message>
     <message>
         <source>Add a list…</source>
@@ -1321,7 +2870,7 @@ Decodium が交信しているコールサインは、ここにひとりでに�
     </message>
     <message>
         <source>Auto</source>
-        <translation type="unfinished">自動</translation>
+        <translation>自動</translation>
     </message>
     <message>
         <source>Comma</source>
@@ -1393,7 +2942,11 @@ Decodium が交信しているコールサインは、ここにひとりでに�
     </message>
     <message>
         <source>All files (*)</source>
-        <translation type="unfinished">すべてのファイル (*)</translation>
+        <translation>すべてのファイル (*)</translation>
+    </message>
+    <message>
+        <source>Choose a local source for this list</source>
+        <translation>このリストのローカル ソースを選択してください</translation>
     </message>
     <message>
         <source>Remove list</source>
@@ -1476,6 +3029,18 @@ Decodium が交信しているコールサインは、ここにひとりでに�
         <translation>DX クラスター</translation>
     </message>
     <message>
+        <source>%1 · radio %2 · rotor %3</source>
+        <translation>%1・無線機 %2・ローター %3</translation>
+    </message>
+    <message>
+        <source>No spot selected</source>
+        <translation>スポットが選択されていません</translation>
+    </message>
+    <message>
+        <source>Last: %1</source>
+        <translation>最後: %1</translation>
+    </message>
+    <message>
         <source>%1/%2 online</source>
         <translation>%1/%2 オンライン</translation>
     </message>
@@ -1525,11 +3090,11 @@ Decodium が交信しているコールサインは、ここにひとりでに�
     </message>
     <message>
         <source>DXCC</source>
-        <translation type="unfinished">DXCC</translation>
+        <translation>DXCC</translation>
     </message>
     <message>
         <source>Propagation</source>
-        <translation type="unfinished">伝播</translation>
+        <translation>伝播</translation>
     </message>
     <message>
         <source>Freshness min</source>
@@ -1546,6 +3111,22 @@ Decodium が交信しているコールサインは、ここにひとりでに�
     <message>
         <source>Show in Call info</source>
         <translation>コールサイン情報に表示</translation>
+    </message>
+    <message>
+        <source>Tune on radio 1</source>
+        <translation>ラジオ 1 を聴いてください</translation>
+    </message>
+    <message>
+        <source>Tune on radio 2</source>
+        <translation>ラジオを聴いてください 2</translation>
+    </message>
+    <message>
+        <source>Point rotor 1</source>
+        <translation>ポイントローター1</translation>
+    </message>
+    <message>
+        <source>Point rotor 2</source>
+        <translation>ポイントローター2</translation>
     </message>
     <message>
         <source>Point the rotor at %1 (%2°)</source>
@@ -1672,6 +3253,18 @@ Decodium が交信しているコールサインは、ここにひとりでに�
         <translation>マルチ</translation>
     </message>
     <message>
+        <source>Outside contest</source>
+        <translation>社外コンテスト</translation>
+    </message>
+    <message>
+        <source>Outside band</source>
+        <translation>バンド外</translation>
+    </message>
+    <message>
+        <source>Points ?</source>
+        <translation>ポイント ?</translation>
+    </message>
+    <message>
         <source>unconf.</source>
         <translation>未確認</translation>
     </message>
@@ -1721,7 +3314,7 @@ Decodium が交信しているコールサインは、ここにひとりでに�
     </message>
     <message>
         <source>Modes</source>
-        <translation type="unfinished">モード</translation>
+        <translation>モード</translation>
     </message>
     <message>
         <source>DX Assistant available modes</source>
@@ -2144,6 +3737,10 @@ Decodium が交信しているコールサインは、ここにひとりでに�
         <translation>コンテスト</translation>
     </message>
     <message>
+        <source>Unavailable</source>
+        <translation>利用不可</translation>
+    </message>
+    <message>
         <source>Contest entry · no session</source>
         <translation>コンテスト入力 · セッションなし</translation>
     </message>
@@ -2188,6 +3785,14 @@ Decodium が交信しているコールサインは、ここにひとりでに�
         <translation>Nr 受</translation>
     </message>
     <message>
+        <source>Band-scoped serial macros are unavailable while radio 2 has focus; select radio 1.</source>
+        <translation>無線 2 にフォーカスがある間は、帯域スコープのシリアル マクロは使用できません。ラジオ1を選択します。</translation>
+    </message>
+    <message>
+        <source>The selected serial grant changed; review it before transmitting.</source>
+        <translation>選択されたシリアル許可が変更されました。送信する前に確認してください。</translation>
+    </message>
+    <message>
         <source>%1 · log</source>
         <translation>%1 · ログ</translation>
     </message>
@@ -2202,6 +3807,22 @@ Decodium が交信しているコールサインは、ここにひとりでに�
     <message>
         <source>Log</source>
         <translation>ログ</translation>
+    </message>
+    <message>
+        <source>Use experimental serial %1 · band %2 · event %3 · authority %4</source>
+        <translation>実験用シリアル %1 · バンド %2 · イベント %3 · 権限 %4 を使用します。</translation>
+    </message>
+    <message>
+        <source>Use experimental serial %1 · scope %2 · authority %3</source>
+        <translation>実験用シリアル %1、スコープ %2、権限 %3 を使用します。</translation>
+    </message>
+    <message>
+        <source>Use experimental serial: no grant available</source>
+        <translation>実験用シリアルを使用します: 利用できる助成金はありません</translation>
+    </message>
+    <message>
+        <source>UDP IDs are unauthenticated; multiple authorities can issue the same number. Verify before transmitting.</source>
+        <translation>UDP ID は認証されていません。複数の当局が同じ番号を発行できます。送信する前に確認してください。</translation>
     </message>
     <message>
         <source>no known call</source>
@@ -2257,6 +3878,30 @@ Decodium が交信しているコールサインは、ここにひとりでに�
 <context>
     <name>ContestNetPanel</name>
     <message>
+        <source>None</source>
+        <translation>指定なし</translation>
+    </message>
+    <message>
+        <source>Offered</source>
+        <translation>提供済み</translation>
+    </message>
+    <message>
+        <source>Pending</source>
+        <translation>保留中</translation>
+    </message>
+    <message>
+        <source>Accepted</source>
+        <translation>承認されました</translation>
+    </message>
+    <message>
+        <source>Declined</source>
+        <translation>拒否されました</translation>
+    </message>
+    <message>
+        <source>Completed</source>
+        <translation>完了しました</translation>
+    </message>
+    <message>
         <source>Station network</source>
         <translation>局内ネットワーク</translation>
     </message>
@@ -2284,6 +3929,22 @@ Decodium が交信しているコールサインは、ここにひとりでに�
         <source> · sent %1 · received %2</source>
         <translation> · 送信 %1 · 受信 %2</translation>
     </message>
+    <message>
+        <source>Serial experiment…</source>
+        <translation>連続実験…</translation>
+    </message>
+    <message>
+        <source>Multiplier handoff…</source>
+        <translation>乗算器のハンドオフ…</translation>
+    </message>
+    <message>
+        <source>Compare logs…</source>
+        <translation>ログを比較…</translation>
+    </message>
+    <message>
+        <source>QSO transfer experiment…</source>
+        <translation>QSO転送実験…</translation>
+    </message>
     <message numerus="yes">
         <source>%n QSO</source>
         <translation>
@@ -2305,6 +3966,630 @@ Decodium が交信しているコールサインは、ここにひとりでに�
     <message>
         <source>Spot %1</source>
         <translation>スポット %1</translation>
+    </message>
+    <message>
+        <source>Multiplier handoff</source>
+        <translation>乗算器ハンドオフ</translation>
+    </message>
+    <message>
+        <source>Experimental station network</source>
+        <translation>実験局ネットワーク</translation>
+    </message>
+    <message>
+        <source>Enter a frequency in whole hertz.</source>
+        <translation>周波数を全ヘルツ単位で入力します。</translation>
+    </message>
+    <message>
+        <source>Station identities are not authenticated and delivery is not confirmed. Agree the same contest scope with the other station. This station ID: %1</source>
+        <translation>ステーションの ID は認証されず、配信は確認されません。他の局と同じコンテスト範囲に同意します。このステーションID：%1</translation>
+    </message>
+    <message>
+        <source>Status messages can be lost and station identities can be impersonated. Retry or verify status with the other operator.</source>
+        <translation>ステータス メッセージが失われ、ステーションの ID が偽装される可能性があります。再試行するか、他のオペレーターとステータスを確認してください。</translation>
+    </message>
+    <message>
+        <source>Accepted incoming skeds appear in Activity once per app session, from five minutes before to ten minutes after the scheduled time while this scope is configured.</source>
+        <translation>受け入れられた受信 sked は、このスコープが構成されている間、スケジュールされた時刻の 5 分前から 10 分後まで、アプリ セッションごとに 1 回アクティビティに表示されます。</translation>
+    </message>
+    <message>
+        <source>Contest scope</source>
+        <translation>コンテストの範囲</translation>
+    </message>
+    <message>
+        <source>Same scope on every station</source>
+        <translation>すべてのステーションで同じスコープ</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>適用</translation>
+    </message>
+    <message>
+        <source>Active scope: %1</source>
+        <translation>アクティブなスコープ: %1</translation>
+    </message>
+    <message>
+        <source>none</source>
+        <translation>なし</translation>
+    </message>
+    <message>
+        <source>Recipient station ID</source>
+        <translation>受信局ID</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>コールサイン</translation>
+    </message>
+    <message>
+        <source>Frequency (Hz)</source>
+        <translation>周波数(Hz)</translation>
+    </message>
+    <message>
+        <source>Send offer</source>
+        <translation>オファーを送信する</translation>
+    </message>
+    <message>
+        <source>Sked time UTC (optional)</source>
+        <translation>時差時間 UTC (オプション)</translation>
+    </message>
+    <message>
+        <source>Skeds require a station version that supports them.</source>
+        <translation>Sked には、Sked をサポートするステーションのバージョンが必要です。</translation>
+    </message>
+    <message>
+        <source>Received offers</source>
+        <translation>受け取ったオファー</translation>
+    </message>
+    <message>
+        <source>%1 · %2 Hz · from %3 · %4 UTC</source>
+        <translation>%1 · %2 Hz · %3 · %4 UTC から</translation>
+    </message>
+    <message>
+        <source>Sked: %1</source>
+        <translation>スケード: %1</translation>
+    </message>
+    <message>
+        <source>Accept</source>
+        <translation>受け入れる</translation>
+    </message>
+    <message>
+        <source>Decline</source>
+        <translation>辞退</translation>
+    </message>
+    <message>
+        <source>Complete</source>
+        <translation>完了</translation>
+    </message>
+    <message>
+        <source>Resend status</source>
+        <translation>再送ステータス</translation>
+    </message>
+    <message>
+        <source>History</source>
+        <translation>履歴</translation>
+    </message>
+    <message>
+        <source>Sent offers — reported status is unauthenticated</source>
+        <translation>送信済みオファー - 報告されたステータスは未認証です</translation>
+    </message>
+    <message>
+        <source>%1 · %2 Hz · to %3 · %4 UTC</source>
+        <translation>%1 · %2 Hz · から %3 · %4 UTC</translation>
+    </message>
+    <message>
+        <source>No status received</source>
+        <translation>ステータスを受信していません</translation>
+    </message>
+    <message>
+        <source>Retry</source>
+        <translation>再試行</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>閉じる</translation>
+    </message>
+    <message>
+        <source>Handoff history</source>
+        <translation>ハンドオフ履歴</translation>
+    </message>
+    <message>
+        <source>History begins when this feature is installed; older changes may be missing. Remote states are unauthenticated.</source>
+        <translation>歴史は、この機能がインストールされたときに始まります。古い変更が欠落している可能性があります。リモート状態は認証されていません。</translation>
+    </message>
+    <message>
+        <source>%1 UTC · %2 → %3</source>
+        <translation>%1 UTC · %2 → %3</translation>
+    </message>
+    <message>
+        <source>Contest serial event review</source>
+        <translation>コンテストシリアルイベントレビュー</translation>
+    </message>
+    <message>
+        <source>Event: %1 · session: %2</source>
+        <translation>イベント: %1 · セッション: %2</translation>
+    </message>
+    <message>
+        <source>No band serial event is bound to this session.</source>
+        <translation>このセッションにバインドされているバンドのシリアル イベントはありません。</translation>
+    </message>
+    <message>
+        <source>Pending or unused granted requests from this station can be retired. Check whether a granted number was already sent on air; never reuse a retired number.</source>
+        <translation>このステーションからの保留中または未使用の許可されたリクエストはリタイアできます。付与された番号がすでにオンエアで送信されているかどうかを確認します。廃止された番号を再利用しないでください。</translation>
+    </message>
+    <message>
+        <source>%1 · %2 · serial %3 · authority %4 · requester %5 · request %6</source>
+        <translation>%1 · %2 · シリアル %3 · 権限 %4 · 要求者 %5 · 要求 %6</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>退職した</translation>
+    </message>
+    <message>
+        <source>paused: serial %1 already assigned</source>
+        <translation>一時停止中: シリアル %1 はすでに割り当てられています</translation>
+    </message>
+    <message>
+        <source>paused: retired serial %1 returned</source>
+        <translation>一時停止: 廃止されたシリアル %1 が返されました</translation>
+    </message>
+    <message>
+        <source>Retire…</source>
+        <translation>引退…</translation>
+    </message>
+    <message>
+        <source>Requests may change while you browse. Refresh before making decisions.</source>
+        <translation>閲覧中にリクエストが変更される場合があります。決定を下す前にリフレッシュしてください。</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>前へ</translation>
+    </message>
+    <message>
+        <source>Page %1</source>
+        <translation>ページ %1</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>次</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>更新</translation>
+    </message>
+    <message>
+        <source>Retire serial request?</source>
+        <translation>シリアルリクエストを廃止しますか？</translation>
+    </message>
+    <message>
+        <source>Serial request retired. The authority may have reserved a serial; do not reuse it.</source>
+        <translation>シリアルリクエストは廃止されました。当局がシリアル番号を予約している可能性があります。再利用しないでください。</translation>
+    </message>
+    <message>
+        <source>Retire granted serial %1 for %2? Check whether it was sent on air. It will be permanently unavailable for this request; never reuse it. A QSO already logged cannot be retired this way.</source>
+        <translation>%2 のシリアル %1 が付与されましたか?オンエアされたかどうかを確認してください。このリクエストでは永久に利用できなくなります。決して再利用しないでください。すでに記録されている QSO をこの方法でリタイアすることはできません。</translation>
+    </message>
+    <message>
+        <source>Retire request %1 for %2? The authority may already have reserved a serial. Never reuse that number.</source>
+        <translation>%2 に対する %1 の廃止リクエスト?当局がすでにシリアル番号を予約している可能性があります。その番号を再利用しないでください。</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>キャンセル</translation>
+    </message>
+    <message>
+        <source>Retire request</source>
+        <translation>退職願</translation>
+    </message>
+    <message>
+        <source>Experimental serial authority</source>
+        <translation>実験的シリアル権限</translation>
+    </message>
+    <message>
+        <source>Test only · configured for this session</source>
+        <translation>テストのみ · このセッション用に構成されました</translation>
+    </message>
+    <message>
+        <source>Experimental UDP serials. Sender IDs are not authenticated; multiple authorities can issue the same number. A grant must be selected explicitly for each manual QSO.</source>
+        <translation>実験的な UDP シリアル。送信者 ID は認証されません。複数の当局が同じ番号を発行できます。手動 QSO ごとに許可を明示的に選択する必要があります。</translation>
+    </message>
+    <message>
+        <source>This station ID: %1. Select one authority for the contest. Configuration is cleared on restart; after reconfiguration a saved request resumes when the network is on. Leave both fields empty to disable.</source>
+        <translation>このステーションID:%1。コンテストの権威を 1 つ選択します。構成は再起動時にクリアされます。再構成後、ネットワークがオンになると、保存されたリクエストが再開されます。無効にするには、両方のフィールドを空のままにします。</translation>
+    </message>
+    <message>
+        <source>CQ WPX serials by band (experimental)</source>
+        <translation>バンド別の CQ WPX シリアル (実験的)</translation>
+    </message>
+    <message>
+        <source>Event ID</source>
+        <translation>イベントID</translation>
+    </message>
+    <message>
+        <source>Band for this station</source>
+        <translation>この局のバンド</translation>
+    </message>
+    <message>
+        <source>For example: 20m</source>
+        <translation>例: 20m</translation>
+    </message>
+    <message>
+        <source>Use the same event ID and one authority on every station. Apply the new band before requesting a serial. Check the QSO band before transmitting.</source>
+        <translation>すべてのステーションで同じイベント ID と 1 つの権限を使用します。シリアルをリクエストする前に、新しいバンドを適用してください。送信前にQSO帯域を確認してください。</translation>
+    </message>
+    <message>
+        <source>Authority station ID</source>
+        <translation>権限局ID</translation>
+    </message>
+    <message>
+        <source>Explicit authority ID</source>
+        <translation>明示的な権限ID</translation>
+    </message>
+    <message>
+        <source>Minimum serial</source>
+        <translation>最小シリアル番号</translation>
+    </message>
+    <message>
+        <source>Review the old request before associating it with the current contest. Verify scope and authority with the other stations. Scope: %1 · authority: %2 · state: %3 · serial: %4 · request: %5 · contest session: %6 · contest: %7</source>
+        <translation>現在のコンテストに関連付ける前に、古いリクエストを確認してください。他のステーションとの範囲と権限を確認します。スコープ: %1 · 権限: %2 · 状態: %3 · シリアル: %4 · リクエスト: %5 · コンテスト セッション: %6 · コンテスト: %7</translation>
+    </message>
+    <message>
+        <source>Review band event</source>
+        <translation>バンドイベントを振り返る</translation>
+    </message>
+    <message>
+        <source>Review old request</source>
+        <translation>古いリクエストを確認する</translation>
+    </message>
+    <message>
+        <source>No unbound request is available for review.</source>
+        <translation>レビューできる非バインド リクエストはありません。</translation>
+    </message>
+    <message>
+        <source>Associate with this contest</source>
+        <translation>このコンテストに参加する</translation>
+    </message>
+    <message>
+        <source>Request associated with this contest.</source>
+        <translation>このコンテストに関連するリクエスト。</translation>
+    </message>
+    <message>
+        <source>Applied for this session.</source>
+        <translation>このセッションに申し込みました。</translation>
+    </message>
+    <message>
+        <source>Request / retry</source>
+        <translation>リクエスト/リトライ</translation>
+    </message>
+    <message>
+        <source>Checking the saved request…</source>
+        <translation>保存されたリクエストを確認しています…</translation>
+    </message>
+    <message>
+        <source>Experimental QSO transfer</source>
+        <translation>実験的QSO転送</translation>
+    </message>
+    <message>
+        <source>Shared-key mode encrypts only this experimental transfer. Group and station IDs remain visible; anyone with the key can impersonate a station. Legacy QSO and other network messages remain unencrypted. Use a new random key and transfer ID, and share the key separately.</source>
+        <translation>共有キー モードでは、この実験的な転送のみが暗号化されます。グループ ID とステーション ID は表示されたままになります。キーを持っている人は誰でもステーションになりすますことができます。レガシー QSO およびその他のネットワーク メッセージは暗号化されないままになります。新しいランダム キーと転送 ID を使用し、キーを個別に共有します。</translation>
+    </message>
+    <message>
+        <source>Experimental UDP broadcast: QSO data is not encrypted and any listener on the network may read it. Station IDs are not authenticated. Only share data with trusted stations and networks.</source>
+        <translation>実験的な UDP ブロードキャスト: QSO データは暗号化されていないため、ネットワーク上のすべてのリスナーがそれを読み取ることができます。ステーション ID は認証されません。信頼できるステーションおよびネットワークとのみデータを共有してください。</translation>
+    </message>
+    <message>
+        <source>Your station ID: %1. Both stations must enter the same transfer ID. The receiver arms first; the sender then sends one QSO. Received data is added only after review and confirmation.</source>
+        <translation>あなたのステーションID: %1。両方のステーションは同じ転送 ID を入力する必要があります。受信機が最初にアームします。その後、送信者は 1 つの QSO を送信します。受信したデータはレビューと確認後にのみ追加されます。</translation>
+    </message>
+    <message>
+        <source>Shared key (64 hexadecimal characters; optional)</source>
+        <translation>共有キー (64 の 16 進数文字、オプション)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>表示する</translation>
+    </message>
+    <message>
+        <source>Generate</source>
+        <translation>生成する</translation>
+    </message>
+    <message>
+        <source>Use key</source>
+        <translation>キーを使用する</translation>
+    </message>
+    <message>
+        <source>Set the same random key on both stations before arming or sending. Leave it empty and choose Use key for unencrypted mode. Keys are not saved and are removed from this session when this window closes.</source>
+        <translation>準備または送信する前に、両方のステーションに同じランダム キーを設定します。空のままにして、「非暗号化モードにキーを使用」を選択します。キーは保存されず、このウィンドウが閉じるときにこのセッションから削除されます。</translation>
+    </message>
+    <message>
+        <source>Other station ID</source>
+        <translation>他局ID</translation>
+    </message>
+    <message>
+        <source>Transfer ID</source>
+        <translation>引き継ぎID</translation>
+    </message>
+    <message>
+        <source>QSO UUID to send</source>
+        <translation>送信するQSO UUID</translation>
+    </message>
+    <message>
+        <source>Arm receiver</source>
+        <translation>アームレシーバー</translation>
+    </message>
+    <message>
+        <source>Send QSO</source>
+        <translation>QSOを送信する</translation>
+    </message>
+    <message>
+        <source>Request missing</source>
+        <translation>リクエストがありません</translation>
+    </message>
+    <message>
+        <source>Review received QSO…</source>
+        <translation>受信したQSOをレビュー…</translation>
+    </message>
+    <message>
+        <source>Cannot review the received QSO; check the current log.</source>
+        <translation>受信した QSO を確認できません。現在のログを確認してください。</translation>
+    </message>
+    <message>
+        <source>Received %1 · UUID %2 · revision %3 · deleted %4</source>
+        <translation>%1 を受信しました · UUID %2 · リビジョン %3 · 削除されました %4</translation>
+    </message>
+    <message>
+        <source>yes</source>
+        <translation>あり</translation>
+    </message>
+    <message>
+        <source>no</source>
+        <translation>いいえ</translation>
+    </message>
+    <message>
+        <source>The receiver automatically requests the first or missing fragments every two seconds. Transfer state expires after five minutes of inactivity. If integrity verification fails, arm the receiver again. Closing this window clears the transfer.</source>
+        <translation>受信側は、最初のフラグメントまたは欠落しているフラグメントを 2 秒ごとに自動的に要求します。転送状態は、非アクティブ状態が 5 分間続くと期限切れになります。完全性の検証が失敗した場合は、受信機を再度準備します。このウィンドウを閉じると転送がクリアされます。</translation>
+    </message>
+    <message>
+        <source>Choose another DecoDXLog log</source>
+        <translation>別の DecoDXLog ログを選択してください</translation>
+    </message>
+    <message>
+        <source>DecoDXLog logs (*.sqlite *.db)</source>
+        <translation>DecoDXLog ログ (*.sqlite *.db)</translation>
+    </message>
+    <message>
+        <source>All files (*)</source>
+        <translation>すべてのファイル (*)</translation>
+    </message>
+    <message>
+        <source>Cannot start comparison; choose an existing log and reopen the current log if necessary.</source>
+        <translation>比較を開始できません。既存のログを選択し、必要に応じて現在のログを再度開きます。</translation>
+    </message>
+    <message>
+        <source>Compare station logs</source>
+        <translation>ステーションログを比較する</translation>
+    </message>
+    <message>
+        <source>Snapshot comparison · imports require confirmation</source>
+        <translation>スナップショットの比較 · インポートには確認が必要です</translation>
+    </message>
+    <message>
+        <source>Only current log</source>
+        <translation>現在のログのみ</translation>
+    </message>
+    <message>
+        <source>Only selected log</source>
+        <translation>選択されたログのみ</translation>
+    </message>
+    <message>
+        <source>Revision differs</source>
+        <translation>リビジョンが異なります</translation>
+    </message>
+    <message>
+        <source>Content differs</source>
+        <translation>内容が異なります</translation>
+    </message>
+    <message>
+        <source>Deletion differs</source>
+        <translation>削除は異なります</translation>
+    </message>
+    <message>
+        <source>Compare the open log with a local copy from another station. The comparison does not contact the station. Missing QSO can be imported after inspection and confirmation. Matching covers ADIF fields only; attachments and local metadata are excluded.</source>
+        <translation>開いているログを別のステーションからのローカル コピーと比較します。比較はステーションに連絡しません。不足している QSO は検査および確認後にインポートできます。マッチングでは、ADIF フィールドのみが対象となります。添付ファイルとローカル メタデータは除外されます。</translation>
+    </message>
+    <message>
+        <source>Choose log…</source>
+        <translation>ログを選択してください…</translation>
+    </message>
+    <message>
+        <source>Cancel comparison</source>
+        <translation>比較のキャンセル</translation>
+    </message>
+    <message>
+        <source>Comparing snapshots…</source>
+        <translation>スナップショットを比較しています…</translation>
+    </message>
+    <message>
+        <source>A log changed or was replaced; compare again.</source>
+        <translation>ログが変更されたか、置き換えられました。もう一度比較してください。</translation>
+    </message>
+    <message>
+        <source>Matching %1 · only current %2 · only selected %3 · revision %4 · content %5 · deletion %6</source>
+        <translation>一致する %1 · 現在の %2 のみ · 選択された %3 のみ · リビジョン %4 · コンテンツ %5 · 削除 %6</translation>
+    </message>
+    <message>
+        <source>Showing the first 200 differences; counts include all records.</source>
+        <translation>最初の 200 個の相違点を表示します。カウントにはすべてのレコードが含まれます。</translation>
+    </message>
+    <message>
+        <source>Current: %1 %2 %3 %4 · rev %5</source>
+        <translation>現在: %1 %2 %3 %4 · リビジョン %5</translation>
+    </message>
+    <message>
+        <source>Selected: %1 %2 %3 %4 · rev %5</source>
+        <translation>選択済み: %1 %2 %3 %4 · リビジョン %5</translation>
+    </message>
+    <message>
+        <source>Inspect all fields…</source>
+        <translation>すべてのフィールドを検査してください…</translation>
+    </message>
+    <message>
+        <source>A log changed; compare again.</source>
+        <translation>ログが変更されました。もう一度比較してください。</translation>
+    </message>
+    <message>
+        <source>%1: current %2 · selected %3</source>
+        <translation>%1: 現在の %2 · 選択された %3</translation>
+    </message>
+    <message>
+        <source>not present</source>
+        <translation>存在しません</translation>
+    </message>
+    <message>
+        <source>%1 additional fields omitted</source>
+        <translation>%1 追加フィールドが省略されました</translation>
+    </message>
+    <message>
+        <source>Inspect QSO fields</source>
+        <translation>QSOフィールドを検査する</translation>
+    </message>
+    <message>
+        <source>Read-only snapshot · no changes applied</source>
+        <translation>読み取り専用スナップショット · 変更は適用されません</translation>
+    </message>
+    <message>
+        <source>Fields are shown up to 2048 characters. Long values are marked; attachments and local metadata are not shown.</source>
+        <translation>フィールドは 2048 文字まで表示されます。長い値はマークされます。添付ファイルとローカル メタデータは表示されません。</translation>
+    </message>
+    <message>
+        <source>Sender %1 · source log %2</source>
+        <translation>送信者 %1 · 送信元ログ %2</translation>
+    </message>
+    <message>
+        <source>Received over the network with a shared key. Any key holder can impersonate a station; verify the source before applying.</source>
+        <translation>共有キーを使用してネットワーク経由で受信します。どのキーホルダーでもステーションになりすますことができます。申請する前に出典を確認してください。</translation>
+    </message>
+    <message>
+        <source>Received over the network without authentication. The sender can be impersonated; verify the source before applying.</source>
+        <translation>認証なしでネットワーク経由で受信されます。送信者はなりすますことができます。申請する前に出典を確認してください。</translation>
+    </message>
+    <message>
+        <source>The received snapshot may no longer match the sender&apos;s current log.</source>
+        <translation>受信したスナップショットは送信者の現在のログと一致しなくなる可能性があります。</translation>
+    </message>
+    <message>
+        <source>Open and read every page of each long field before importing or applying. Remaining: %1</source>
+        <translation>インポートまたは適用する前に、各長いフィールドのすべてのページを開いて読みます。残り: %1</translation>
+    </message>
+    <message>
+        <source>Reading QSO snapshots…</source>
+        <translation>QSO スナップショットを読み取り中…</translation>
+    </message>
+    <message>
+        <source>Read field name…</source>
+        <translation>フィールド名を読み取ってください…</translation>
+    </message>
+    <message>
+        <source>Read current value…</source>
+        <translation>現在値を読み取る…</translation>
+    </message>
+    <message>
+        <source>Read selected value…</source>
+        <translation>選択した値を読み取ります…</translation>
+    </message>
+    <message>
+        <source>Import this missing QSO…</source>
+        <translation>この欠落している QSO をインポートします…</translation>
+    </message>
+    <message>
+        <source>Review deletion…</source>
+        <translation>レビューの削除…</translation>
+    </message>
+    <message>
+        <source>Review selected changes…</source>
+        <translation>選択した変更を確認します…</translation>
+    </message>
+    <message>
+        <source>Read long field</source>
+        <translation>長いフィールドを読み取る</translation>
+    </message>
+    <message>
+        <source>Read through position %1 of %2</source>
+        <translation>%2 の位置 %1 を読み取ります</translation>
+    </message>
+    <message>
+        <source>Restart</source>
+        <translation>再起動</translation>
+    </message>
+    <message>
+        <source>Next page</source>
+        <translation>次のページ</translation>
+    </message>
+    <message>
+        <source>Import reviewed QSO?</source>
+        <translation>レビュー済みの QSO をインポートしますか?</translation>
+    </message>
+    <message>
+        <source>Received QSO imported.</source>
+        <translation>受信したQSOをインポートしました。</translation>
+    </message>
+    <message>
+        <source>QSO imported. Compare the logs again.</source>
+        <translation>QSOがインポートされました。ログを再度比較します。</translation>
+    </message>
+    <message>
+        <source>Import this QSO into the current log? Its ADIF fields and QSL states will be copied. Attachments, local service metadata and station profile are not copied. The QSO may be included in the normal Cloud sync.</source>
+        <translation>この QSO を現在のログにインポートしますか?その ADIF フィールドと QSL 状態がコピーされます。添付ファイル、ローカル サービス メタデータ、およびステーション プロファイルはコピーされません。 QSO は通常のクラウド同期に含まれる場合があります。</translation>
+    </message>
+    <message>
+        <source>The current log will be checked again. Existing or duplicate QSO are not overwritten.</source>
+        <translation>現在のログが再度チェックされます。既存または重複した QSO は上書きされません。</translation>
+    </message>
+    <message>
+        <source>The current log and selected log will be checked again. Existing or duplicate QSO are not overwritten.</source>
+        <translation>現在のログと選択したログが再度チェックされます。既存または重複した QSO は上書きされません。</translation>
+    </message>
+    <message>
+        <source>Import QSO</source>
+        <translation>QSO のインポート</translation>
+    </message>
+    <message>
+        <source>Delete current QSO?</source>
+        <translation>現在の QSO を削除しますか?</translation>
+    </message>
+    <message>
+        <source>Apply selected QSO fields?</source>
+        <translation>選択した QSO フィールドを適用しますか?</translation>
+    </message>
+    <message>
+        <source>Received change applied.</source>
+        <translation>受け取った変更が適用されました。</translation>
+    </message>
+    <message>
+        <source>Change applied. Compare the logs again.</source>
+        <translation>変更が適用されました。ログを再度比較します。</translation>
+    </message>
+    <message>
+        <source>Delete the current QSO? It remains in history, and configured services may receive a deletion.</source>
+        <translation>現在の QSO を削除しますか?これは履歴に残り、構成されたサービスが削除される可能性があります。</translation>
+    </message>
+    <message>
+        <source>Replace the current QSO&apos;s ADIF fields and QSL states with the received values? Existing station profile and attachments remain. Configured services may receive the change.</source>
+        <translation>現在の QSO の ADIF フィールドと QSL 状態を受信した値に置き換えますか?既存のステーション プロファイルと添付ファイルは残ります。構成されたサービスは変更を受け取る可能性があります。</translation>
+    </message>
+    <message>
+        <source>Replace the current QSO&apos;s ADIF fields and QSL states with the selected log&apos;s values? Existing station profile and attachments remain. Configured services may receive the change.</source>
+        <translation>現在の QSO の ADIF フィールドと QSL 状態を選択したログの値に置き換えますか?既存のステーション プロファイルと添付ファイルは残ります。構成されたサービスは変更を受け取る可能性があります。</translation>
+    </message>
+    <message>
+        <source>The QSO will be checked again. This is an explicit choice, not an automatic merge.</source>
+        <translation>再度QSO確認を行います。これは明示的な選択であり、自動マージではありません。</translation>
+    </message>
+    <message>
+        <source>Delete QSO</source>
+        <translation>QSOの削除</translation>
+    </message>
+    <message>
+        <source>Apply changes</source>
+        <translation>変更を適用</translation>
     </message>
 </context>
 <context>
@@ -2420,8 +4705,520 @@ Decodium が交信しているコールサインは、ここにひとりでに�
         <translation>%1 の規則はこのプログラムにありません。QSO はログと Cabrillo に入りますが、得点は別で数えてください。</translation>
     </message>
     <message>
+        <source>The contest score changed. Reopen this list to refresh it.</source>
+        <translation>コンテストのスコアが変わりました。このリストを再度開くと更新されます。</translation>
+    </message>
+    <message>
+        <source>The QSO or session changed. Refresh the contest score.</source>
+        <translation>QSO またはセッションが変更されました。コンテストのスコアを更新します。</translation>
+    </message>
+    <message>
+        <source>The QSO or log changed. Run the review again.</source>
+        <translation>QSOまたはログが変更されました。レビューを再度実行します。</translation>
+    </message>
+    <message>
+        <source>callsign missing</source>
+        <translation>コールサインがありません</translation>
+    </message>
+    <message>
+        <source>band missing</source>
+        <translation>バンドがありません</translation>
+    </message>
+    <message>
+        <source>not on 10 metres</source>
+        <translation>10メートルではない</translation>
+    </message>
+    <message>
+        <source>mode missing</source>
+        <translation>モードがありません</translation>
+    </message>
+    <message>
+        <source>mode not eligible</source>
+        <translation>モードは対象外です</translation>
+    </message>
+    <message>
+        <source>received report missing</source>
+        <translation>受け取ったレポートが欠落している</translation>
+    </message>
+    <message>
+        <source>received report needs review</source>
+        <translation>受け取ったレポートにはレビューが必要です</translation>
+    </message>
+    <message>
+        <source>frequency invalid</source>
+        <translation>周波数が無効です</translation>
+    </message>
+    <message>
+        <source>frequency missing</source>
+        <translation>周波数が欠落しています</translation>
+    </message>
+    <message>
+        <source>frequency outside 10 metres</source>
+        <translation>10メートル外の周波数</translation>
+    </message>
+    <message>
+        <source>CW frequency outside contest limit</source>
+        <translation>コンテスト制限外のCW周波数</translation>
+    </message>
+    <message>
+        <source>cross-band contact</source>
+        <translation>クロスバンドコンタクト</translation>
+    </message>
+    <message>
+        <source>receive frequency invalid; review the contact</source>
+        <translation>受信周波数が無効です。連絡先を見直す</translation>
+    </message>
+    <message>
+        <source>contact through a repeater or gateway</source>
+        <translation>リピーターまたはゲートウェイを介して連絡する</translation>
+    </message>
+    <message>
+        <source>internet-assisted path requires review; remote control alone may be permitted</source>
+        <translation>インターネット支援パスは審査が必要です。リモコンのみが許可される場合がある</translation>
+    </message>
+    <message>
+        <source>unrecognised propagation requires review</source>
+        <translation>認識されていない伝播にはレビューが必要です</translation>
+    </message>
+    <message>
+        <source>satellite contact requires rule review</source>
+        <translation>衛星通信にはルールの見直しが必要</translation>
+    </message>
+    <message>
+        <source>station origin not reviewed</source>
+        <translation>ステーションの起点はレビューされていません</translation>
+    </message>
+    <message>
+        <source>received serial invalid</source>
+        <translation>受け取ったシリアルが無効です</translation>
+    </message>
+    <message>
+        <source>DXCC not verified or conflicts with origin</source>
+        <translation>DXCC が検証されていないか、オリジンと競合しています</translation>
+    </message>
+    <message>
+        <source>received exchange invalid</source>
+        <translation>受け取った交換は無効です</translation>
+    </message>
+    <message>
+        <source>contest period not reviewed</source>
+        <translation>コンテスト期間は審査されていません</translation>
+    </message>
+    <message>
+        <source>QSO time unavailable</source>
+        <translation>QSO時間がありません</translation>
+    </message>
+    <message>
+        <source>outside contest period</source>
+        <translation>コンテスト期間外</translation>
+    </message>
+    <message>
+        <source>QSO crosses contest start; review timing</source>
+        <translation>QSOクロスコンテスト開始;レビューのタイミング</translation>
+    </message>
+    <message>
+        <source>recorded QSO end time is invalid</source>
+        <translation>記録されたQSO終了時刻が無効です</translation>
+    </message>
+    <message>
+        <source>QSO end is at or beyond contest end; review timing</source>
+        <translation>QSO 終了はコンテスト終了時またはそれ以降です。レビューのタイミング</translation>
+    </message>
+    <message>
+        <source>contest-call identity not reviewed</source>
+        <translation>コンテストコール ID は審査されていません</translation>
+    </message>
+    <message>
+        <source>duplicate contacts have different multipliers; review both</source>
+        <translation>重複した連絡先の乗数は異なります。両方を確認してください</translation>
+    </message>
+    <message>
+        <source>excluded by operator from this preview</source>
+        <translation>オペレーターによってこのプレビューから除外されました</translation>
+    </message>
+    <message>
+        <source>outside the selected mode category</source>
+        <translation>選択したモード カテゴリ外</translation>
+    </message>
+    <message>
+        <source>needs review</source>
+        <translation>見直しが必要</translation>
+    </message>
+    <message>
+        <source>candidate: %1 points, %2</source>
+        <translation>候補: %1 ポイント、%2</translation>
+    </message>
+    <message>
+        <source>duplicate candidate</source>
+        <translation>重複した候補者</translation>
+    </message>
+    <message>
+        <source>excluded: %1</source>
+        <translation>除外: %1</translation>
+    </message>
+    <message>
+        <source>check: %1</source>
+        <translation>チェック: %1</translation>
+    </message>
+    <message>
+        <source>The log or session changed. Run the review again.</source>
+        <translation>ログまたはセッションが変更されました。レビューを再度実行します。</translation>
+    </message>
+    <message>
+        <source>Declared operating time</source>
+        <translation>宣言された稼働時間</translation>
+    </message>
+    <message>
+        <source>Enter every operating interval within the contest period, one UTC start/end pair per line. Silence between logged QSO does not establish an off period. Times and completeness are your declaration.</source>
+        <translation>コンテスト期間内のすべての操作間隔を、1 行に 1 つの UTC 開始/終了ペアで入力します。記録された QSO 間の沈黙はオフ期間を確立しません。時間と完全性はあなたの宣言です。</translation>
+    </message>
+    <message>
+        <source>I included all operating intervals for this period</source>
+        <translation>この期間のすべての運転間隔を含めました</translation>
+    </message>
+    <message>
+        <source>Check declared time</source>
+        <translation>申告時間を確認する</translation>
+    </message>
+    <message>
+        <source>Declared: %1 h · Counted including short breaks: %2 h · Over 36 h: %3 · Breaks under 30 min: %4 · QSO outside declared intervals: %5 · Uncertain QSO: %6 · Duration needs review: %7. Verify the declaration and rules.</source>
+        <translation>宣言済み: %1 h · 短い休憩も含めてカウント: %2 h · 36 時間を超える: %3 · 30 分未満の休憩: %4 · 宣言された間隔外の QSO: %5 · 不確実な QSO: %6 · 継続時間の確認が必要: %7。宣言とルールを確認します。</translation>
+    </message>
+    <message>
+        <source>yes</source>
+        <translation>あり</translation>
+    </message>
+    <message>
+        <source>no</source>
+        <translation>いいえ</translation>
+    </message>
+    <message>
+        <source>No declaration checked yet.</source>
+        <translation>宣言はまだチェックされていません。</translation>
+    </message>
+    <message>
+        <source>Begins before contest; ends after start</source>
+        <translation>コンテスト前に始まります。開始後に終了する</translation>
+    </message>
+    <message>
+        <source>Ends outside operation</source>
+        <translation>場外操作を終了します</translation>
+    </message>
+    <message>
+        <source>Starts outside operation</source>
+        <translation>屋外での運転を開始します</translation>
+    </message>
+    <message>
+        <source>Invalid end time</source>
+        <translation>無効な終了時刻です</translation>
+    </message>
+    <message>
+        <source>Start and end are identical</source>
+        <translation>開始と終了が同じである</translation>
+    </message>
+    <message>
+        <source>Uncertain session assignment</source>
+        <translation>不確実なセッション割り当て</translation>
+    </message>
+    <message>
+        <source>Start time unavailable</source>
+        <translation>開始時間が利用できません</translation>
+    </message>
+    <message>
+        <source>End time unavailable</source>
+        <translation>終了時刻は利用できません</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>閉じる</translation>
+    </message>
+    <message>
+        <source>Review QSO: %1</source>
+        <translation>QSO を確認: %1</translation>
+    </message>
+    <message>
+        <source>Recorded: %1 · %2 · %3 MHz · report %4 · exchange %5 · DXCC %6</source>
+        <translation>記録: %1 · %2 · %3 MHz · レポート %4 · 交換 %5 · DXCC %6</translation>
+    </message>
+    <message>
+        <source>Propagation: %1 · satellite: %2 · receive band: %3 · receive frequency: %4 MHz</source>
+        <translation>伝播: %1 ・ 衛星: %2 ・ 受信帯域: %3 ・ 受信周波数: %4 MHz</translation>
+    </message>
+    <message>
+        <source>Review the station&apos;s actual operating location and its contest-call identity. These are your assertions, not automatic verification. Edit the QSO separately if recorded data is wrong.</source>
+        <translation>ステーションの実際の運用場所とコンテストコールのアイデンティティを確認します。これらはあなたの主張であり、自動検証ではありません。記録データが間違っている場合は別途QSO編集を行ってください。</translation>
+    </message>
+    <message>
+        <source>Select station origin…</source>
+        <translation>ステーション起点を選択してください…</translation>
+    </message>
+    <message>
+        <source>United States (including Alaska and Hawaii)</source>
+        <translation>米国（アラスカおよびハワイを含む）</translation>
+    </message>
+    <message>
+        <source>Canada</source>
+        <translation>カナダ</translation>
+    </message>
+    <message>
+        <source>Mexico</source>
+        <translation>メキシコ</translation>
+    </message>
+    <message>
+        <source>Other DX entity</source>
+        <translation>その他のDXエンティティ</translation>
+    </message>
+    <message>
+        <source>Maritime mobile</source>
+        <translation>海上移動</translation>
+    </message>
+    <message>
+        <source>Reviewed contest-call identity without portable suffix</source>
+        <translation>ポータブル サフィックスのないコンテスト コール ID を確認しました</translation>
+    </message>
+    <message>
+        <source>I reviewed the station origin and contest-call identity</source>
+        <translation>ステーションの発信元とコンテストコールのアイデンティティを確認しました</translation>
+    </message>
+    <message>
+        <source>I verified this DXCC entity is eligible</source>
+        <translation>この DXCC エンティティが適格であることを確認しました</translation>
+    </message>
+    <message>
+        <source>Exclude this QSO from this preview only</source>
+        <translation>このプレビューのみからこの QSO を除外します</translation>
+    </message>
+    <message>
+        <source>Remove review</source>
+        <translation>レビューを削除する</translation>
+    </message>
+    <message>
+        <source>Exclude</source>
+        <translation>除外する</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>キャンセル</translation>
+    </message>
+    <message>
+        <source>Use review</source>
+        <translation>使用レビュー</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter · period review</source>
+        <translation>ARRL 10メートル・期間レビュー</translation>
+    </message>
+    <message>
+        <source>Enter the official edition start in UTC. Reviews up to 1,000 tracked session QSO; uncertain assignments require separate review. Period counts are a snapshot; the provisional score is not official or an eligibility check.</source>
+        <translation>正式版の開始を UTC で入力します。最大 1,000 件の追跡セッション QSO をレビューします。不確実な割り当てについては、別途レビューが必要です。期間カウントはスナップショットです。暫定スコアは公式なものではなく、適格性を確認するものでもありません。</translation>
+    </message>
+    <message>
+        <source>Year</source>
+        <translation>年</translation>
+    </message>
+    <message>
+        <source>Suggest start</source>
+        <translation>開始を提案する</translation>
+    </message>
+    <message>
+        <source>Enter a year between 1900 and 9998.</source>
+        <translation>1900 から 9998 までの年を入力します。</translation>
+    </message>
+    <message>
+        <source>Suggestion follows the recurring ARRL 10-Meter rule v1.3b. Verify the official calendar for the edition; you can edit the start.</source>
+        <translation>提案は、定期的な ARRL 10 メートル ルール v1.3b に従います。そのエディションの公式カレンダーを確認してください。開始部分を編集できます。</translation>
+    </message>
+    <message>
+        <source>The start changed. Run the review again.</source>
+        <translation>スタートが変わりました。レビューを再度実行します。</translation>
+    </message>
+    <message>
+        <source>Review</source>
+        <translation>レビュー</translation>
+    </message>
+    <message>
+        <source>Inside: %1 · Outside: %2 · Check time: %3 · Uncertain assignment: %4</source>
+        <translation>内側: %1 ・ 外側: %2 ・ チェック時刻: %3 ・ 不確実な割り当て: %4</translation>
+    </message>
+    <message>
+        <source>No review run yet.</source>
+        <translation>まだレビューは実行されていません。</translation>
+    </message>
+    <message>
+        <source>time unavailable</source>
+        <translation>利用できない時間</translation>
+    </message>
+    <message>
+        <source>inside</source>
+        <translation>内側</translation>
+    </message>
+    <message>
+        <source>outside</source>
+        <translation>外</translation>
+    </message>
+    <message>
+        <source>crosses contest start</source>
+        <translation>クロスコンテストスタート</translation>
+    </message>
+    <message>
+        <source>uncertain assignment</source>
+        <translation>不確実な割り当て</translation>
+    </message>
+    <message>
+        <source>check time</source>
+        <translation>時間を確認する</translation>
+    </message>
+    <message>
+        <source>excluded by you</source>
+        <translation>あなたによって除外されました</translation>
+    </message>
+    <message>
+        <source>reviewed</source>
+        <translation>レビューしました</translation>
+    </message>
+    <message>
+        <source>Provisional %1 score: %2 points × %3 multipliers = %4 · usable %5 · review %6 · excluded %7 · duplicates %8. Not an official score.</source>
+        <translation>暫定 %1 スコア: %2 ポイント × %3 マルチプライヤー = %4 · 使用可能な %5 · %6 をレビュー · %7 を除外 · %8 を重複します。公式スコアではありません。</translation>
+    </message>
+    <message>
+        <source>Reviews are temporary. Only explicitly reviewed QSO can contribute; category, operating time and official eligibility are not checked.</source>
+        <translation>レビューは一時的なものです。明示的にレビューされた QSO のみが貢献できます。カテゴリー、稼働時間、正式な適格性はチェックされません。</translation>
+    </message>
+    <message>
+        <source>Declared-time review: %1 conflicts, %2 uncertain QSO, %3 durations to review, %4 short breaks; over 36 h: %5. It does not change the candidate score; category and eligibility remain unchecked.</source>
+        <translation>宣言時間レビュー: %1 競合、%2 不確実な QSO、%3 レビュー期間、%4 短い休憩。 36 時間以上: %5。候補者のスコアは変わりません。カテゴリと資格は未チェックのままです。</translation>
+    </message>
+    <message>
+        <source>Declared operating time not reviewed. Category and eligibility remain unchecked.</source>
+        <translation>宣言された稼働時間は確認されていません。カテゴリと資格は未チェックのままです。</translation>
+    </message>
+    <message>
+        <source>Mixed</source>
+        <translation>ミックス</translation>
+    </message>
+    <message>
+        <source>CW only</source>
+        <translation>CWのみ</translation>
+    </message>
+    <message>
+        <source>Phone only</source>
+        <translation>電話のみ</translation>
+    </message>
+    <message>
+        <source>Calculate provisional score</source>
+        <translation>暫定スコアの計算</translation>
+    </message>
+    <message>
+        <source>Operating time…</source>
+        <translation>稼働時間…</translation>
+    </message>
+    <message>
+        <source>Repeated QSO with conflicting details</source>
+        <translation>矛盾する内容で QSO が繰り返される</translation>
+    </message>
+    <message>
+        <source>Showing %1 of %2 conflicts. Open either QSO to review its exchange.</source>
+        <translation>%1/%2 の競合を表示しています。いずれかの QSO を開いて、その交換を確認します。</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>前へ</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>次</translation>
+    </message>
+    <message>
+        <source>QSO outside contest rules</source>
+        <translation>コンテストルール外のQSO</translation>
+    </message>
+    <message>
+        <source>Showing %1 of %2 QSO. Review the mode, band and date/time in each QSO.</source>
+        <translation>%2 QSO の %1 を表示しています。各 QSO のモード、バンド、日付/時刻を確認します。</translation>
+    </message>
+    <message>
+        <source>invalid date/time</source>
+        <translation>無効な日付/時刻</translation>
+    </message>
+    <message>
+        <source>Open QSO</source>
+        <translation>QSOを開く</translation>
+    </message>
+    <message>
+        <source>QSO needing exchange review</source>
+        <translation>QSO 交換レビューが必要です</translation>
+    </message>
+    <message>
+        <source>Showing %1 of %2 QSO. Review the received exchange in each QSO.</source>
+        <translation>%2 QSO の %1 を表示しています。各 QSO で受信した交換を確認します。</translation>
+    </message>
+    <message>
+        <source>QSO needing geography review</source>
+        <translation>QSO には地理的レビューが必要です</translation>
+    </message>
+    <message>
+        <source>Showing %1 of %2 QSO. Review the saved data and lookup; neither is automatically assumed correct.</source>
+        <translation>%2 QSO の %1 を表示しています。保存されたデータを確認して検索します。どちらも自動的に正しいとはみなされません。</translation>
+    </message>
+    <message>
+        <source>saved continent: %1; lookup: %2</source>
+        <translation>保存された大陸: %1;ルックアップ: %2</translation>
+    </message>
+    <message>
+        <source>country, continent or zone needs review</source>
+        <translation>国、大陸、ゾーンの見直しが必要</translation>
+    </message>
+    <message>
+        <source>Use saved…</source>
+        <translation>保存したものを使用する…</translation>
+    </message>
+    <message>
+        <source>Confirm saved continent</source>
+        <translation>保存された大陸を確認する</translation>
+    </message>
+    <message>
+        <source>Use the saved continent %1 for %2 in this contest, despite lookup suggesting %3? Confirm only after checking the contact. This affects the provisional score.</source>
+        <translation>ルックアップでは %3 が示唆されていますが、このコンテストでは、保存された大陸 %1 を %2 に使用しますか?連絡先を確認してから確定してください。これは暫定スコアに影響します。</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter scoring is provisional. The Cabrillo header offers a provisional export for operator review.</source>
+        <translation>ARRL 10 メートルのスコアは暫定的なものです。 Cabrillo ヘッダーは、オペレーターのレビュー用に暫定的なエクスポートを提供します。</translation>
+    </message>
+    <message>
+        <source>The rules of %1 are not in the program: QSO remain in the log, but scoring and Cabrillo export require a verified rule sheet.</source>
+        <translation>%1 のルールはプログラムに含まれていません。QSO はログに残りますが、スコアリングと Cabrillo エクスポートには検証済みのルール シートが必要です。</translation>
+    </message>
+    <message>
         <source>No contest session open.</source>
         <translation>開いているコンテストセッションはありません。</translation>
+    </message>
+    <message>
+        <source>Review contest period…</source>
+        <translation>レビューコンテスト期間…</translation>
+    </message>
+    <message>
+        <source>%1 QSO excluded from the score need mode, band or date/time review: %2</source>
+        <translation>%1 QSO がスコア必要モード、バンドまたは日時レビューから除外されました: %2</translation>
+    </message>
+    <message>
+        <source>Review QSO…</source>
+        <translation>QSO を確認してください…</translation>
+    </message>
+    <message>
+        <source>%1 QSO have a missing or invalid received exchange; review them in the log: %2</source>
+        <translation>%1 QSO で受信した交換が欠落しているか無効です。ログでそれらを確認してください: %2</translation>
+    </message>
+    <message>
+        <source>%1 QSO need country, continent or zone review; their points are not included.</source>
+        <translation>%1 QSO には国、大陸、またはゾーンのレビューが必要です。彼らのポイントは含まれません。</translation>
+    </message>
+    <message>
+        <source>%1 repeated QSO have conflicting details; review them in the log: %2</source>
+        <translation>%1 繰り返された QSO の詳細が矛盾しています。ログでそれらを確認してください: %2</translation>
+    </message>
+    <message>
+        <source>Review conflicting QSO…</source>
+        <translation>競合する QSO を確認してください…</translation>
     </message>
     <message>
         <source>Points</source>
@@ -2485,6 +5282,46 @@ Decodium が交信しているコールサインは、ここにひとりでに�
     <message>
         <source>Contest</source>
         <translation>コンテスト</translation>
+    </message>
+    <message>
+        <source>Station location (DX or state/province)</source>
+        <translation>駅の場所 (DX または州/県)</translation>
+    </message>
+    <message>
+        <source>Sent zone and location</source>
+        <translation>送信ゾーンと場所</translation>
+    </message>
+    <message>
+        <source>%1 QSO need band, mode or time review. The log can be exported, but its incomplete score will not be added automatically.</source>
+        <translation>%1 QSO にはバンド、モード、または時間の確認が必要です。ログはエクスポートできますが、不完全なスコアは自動的に追加されません。</translation>
+    </message>
+    <message>
+        <source>%1 QSO have a missing or invalid received exchange. Review the log; the score will not be added automatically.</source>
+        <translation>%1 QSO で受信した交換が欠落しているか無効です。ログを確認してください。スコアは自動的に追加されません。</translation>
+    </message>
+    <message>
+        <source>%1 repeated QSO have conflicting provinces. Check the log; the score will not be added automatically.</source>
+        <translation>%1 繰り返した QSO に競合する州があります。ログを確認してください。スコアは自動的に追加されません。</translation>
+    </message>
+    <message>
+        <source>Provisional score: verify each station&apos;s operating location and licence, the contest period and all other eligibility rules before submitting.</source>
+        <translation>暫定スコア: 提出する前に、各ステーションの運営場所とライセンス、コンテスト期間、およびその他すべての資格規定を確認してください。</translation>
+    </message>
+    <message>
+        <source>%1 QSO need geography review. The log can be exported, but its incomplete score will not be added automatically.</source>
+        <translation>%1 QSO には地理的レビューが必要です。ログはエクスポートできますが、不完全なスコアは自動的に追加されません。</translation>
+    </message>
+    <message>
+        <source>Quick export is unavailable. Use the Cabrillo header in the contest window for a provisional log requiring review.</source>
+        <translation>クイックエクスポートは利用できません。レビューが必要な暫定ログには、コンテスト ウィンドウの Cabrillo ヘッダーを使用します。</translation>
+    </message>
+    <message>
+        <source>Cabrillo export is unavailable because this contest has no verified rule sheet.</source>
+        <translation>このコンテストには検証済みのルールシートがないため、Cabrillo のエクスポートは利用できません。</translation>
+    </message>
+    <message>
+        <source>The contest score is unavailable and will not be added automatically.</source>
+        <translation>コンテストのスコアは利用できず、自動的に追加されません。</translation>
     </message>
     <message>
         <source>QSO</source>
@@ -2634,6 +5471,42 @@ Decodium が交信しているコールサインは、ここにひとりでに�
         <translation>Nr 受</translation>
     </message>
     <message>
+        <source>Cannot start report review.</source>
+        <translation>レポートのレビューを開始できません。</translation>
+    </message>
+    <message>
+        <source>Selection changed; load goals again. A save may have completed for the previous selection.</source>
+        <translation>選択が変更されました。目標を再度ロードします。以前の選択内容の保存が完了している可能性があります。</translation>
+    </message>
+    <message>
+        <source>Saved goals removed from this log.</source>
+        <translation>保存された目標がこのログから削除されました。</translation>
+    </message>
+    <message>
+        <source>Goals saved in this log.</source>
+        <translation>目標はこのログに保存されます。</translation>
+    </message>
+    <message>
+        <source>Goals loaded; edit and save explicitly.</source>
+        <translation>ゴールがロードされました。明示的に編集して保存します。</translation>
+    </message>
+    <message>
+        <source>The selection changed; compare again.</source>
+        <translation>選択が変わりました。もう一度比較してください。</translation>
+    </message>
+    <message>
+        <source>Band-scoped serial macros are unavailable while radio 2 has focus; select radio 1.</source>
+        <translation>無線 2 にフォーカスがある間は、帯域スコープのシリアル マクロは使用できません。ラジオ1を選択します。</translation>
+    </message>
+    <message>
+        <source>The selected serial grant changed; review it before transmitting.</source>
+        <translation>選択されたシリアル許可が変更されました。送信する前に確認してください。</translation>
+    </message>
+    <message>
+        <source>Log changed; load goals again before saving.</source>
+        <translation>ログが変更されました。保存する前に目標を再度ロードしてください。</translation>
+    </message>
+    <message>
         <source>%1 · log</source>
         <translation>%1 · ログ</translation>
     </message>
@@ -2646,8 +5519,28 @@ Decodium が交信しているコールサインは、ここにひとりでに�
         <translation>%1 · 国</translation>
     </message>
     <message>
+        <source>Unavailable</source>
+        <translation>利用不可</translation>
+    </message>
+    <message>
         <source>Log</source>
         <translation>ログ</translation>
+    </message>
+    <message>
+        <source>Use experimental serial %1 · band %2 · event %3 · authority %4</source>
+        <translation>実験用シリアル %1 · バンド %2 · イベント %3 · 権限 %4 を使用します。</translation>
+    </message>
+    <message>
+        <source>Use experimental serial %1 · scope %2 · authority %3</source>
+        <translation>実験用シリアル %1、スコープ %2、権限 %3 を使用します。</translation>
+    </message>
+    <message>
+        <source>Use experimental serial: no grant available</source>
+        <translation>実験用シリアルを使用します: 利用できる助成金はありません</translation>
+    </message>
+    <message>
+        <source>UDP IDs are unauthenticated; multiple authorities can issue the same number. Verify before transmitting.</source>
+        <translation>UDP ID は認証されていません。複数の当局が同じ番号を発行できます。送信する前に確認してください。</translation>
     </message>
     <message>
         <source>CW macros</source>
@@ -2702,6 +5595,10 @@ Decodium が交信しているコールサインは、ここにひとりでに�
         <translation>セッションの最後の QSO</translation>
     </message>
     <message>
+        <source>Audio…</source>
+        <translation>オーディオ…</translation>
+    </message>
+    <message>
         <source>No QSO in this session yet.</source>
         <translation>このセッションにはまだ QSO がありません。</translation>
     </message>
@@ -2714,8 +5611,498 @@ Decodium が交信しているコールサインは、ここにひとりでに�
         <translation>セッションの ADIF…</translation>
     </message>
     <message>
+        <source>Review CQ WW report…</source>
+        <translation>CQ WW レポートを確認してください…</translation>
+    </message>
+    <message>
+        <source>Compare periods…</source>
+        <translation>期間を比較…</translation>
+    </message>
+    <message>
+        <source>Report history…</source>
+        <translation>レポート履歴…</translation>
+    </message>
+    <message>
+        <source>Audio recording…</source>
+        <translation>音声録音中…</translation>
+    </message>
+    <message>
+        <source>Session audio…</source>
+        <translation>セッション音声…</translation>
+    </message>
+    <message>
         <source>Enter logs · Esc clears · space moves to the report</source>
         <translation>Enter で記録 · Esc で消去 · スペースでレポートへ</translation>
+    </message>
+    <message>
+        <source>Export original report</source>
+        <translation>元のレポートをエクスポートする</translation>
+    </message>
+    <message>
+        <source>Text reports (*.rpt *.txt)</source>
+        <translation>テキストレポート (*.rpt *.txt)</translation>
+    </message>
+    <message>
+        <source>Choose a CQ WW log checking report</source>
+        <translation>CQ WW ログ チェック レポートを選択します</translation>
+    </message>
+    <message>
+        <source>Cannot export: reload history and choose a destination other than the log database.</source>
+        <translation>エクスポートできません: 履歴をリロードし、ログ データベース以外の宛先を選択してください。</translation>
+    </message>
+    <message>
+        <source>Archived CQ WW reports</source>
+        <translation>アーカイブされた CQ WW レポート</translation>
+    </message>
+    <message>
+        <source>Cannot load report history.</source>
+        <translation>レポート履歴をロードできません。</translation>
+    </message>
+    <message>
+        <source>The log or report changed; reload the history.</source>
+        <translation>ログまたはレポートが変更されました。履歴をリロードします。</translation>
+    </message>
+    <message>
+        <source>Original report copies in the current log. Opening a copy does not change QSO.</source>
+        <translation>元のレポートは現在のログにコピーされます。コピーを開いても QSO は変わりません。</translation>
+    </message>
+    <message>
+        <source>Loading…</source>
+        <translation>読み込み中…</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>書き出し</translation>
+    </message>
+    <message>
+        <source>Review</source>
+        <translation>レビュー</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>前へ</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>次</translation>
+    </message>
+    <message>
+        <source>The log changed or the reviewed copy is unavailable; review the report again.</source>
+        <translation>ログが変更されたか、レビューされたコピーが利用できなくなりました。レポートをもう一度見直します。</translation>
+    </message>
+    <message>
+        <source>CQ WW report review</source>
+        <translation>CQ WW レポートのレビュー</translation>
+    </message>
+    <message>
+        <source>Read-only review. Only three own-log error sections are interpreted; line previews are limited to 1024 characters. The original file and QSO are unchanged.</source>
+        <translation>読み取り専用のレビュー。 3 つの独自ログ エラー セクションのみが解釈されます。行プレビューは 1024 文字に制限されています。元のファイルと QSO は変更されません。</translation>
+    </message>
+    <message>
+        <source>Reading report…</source>
+        <translation>読書レポート…</translation>
+    </message>
+    <message>
+        <source>%1 · %2 · NIL %3 · calls %4 · exchanges %5 · unrecognised %6</source>
+        <translation>%1 · %2 · NIL %3 · %4 を呼び出す · %5 を交換する · 認識されない %6</translation>
+    </message>
+    <message>
+        <source>Showing up to 500 findings and 200 unrecognised lines; review the original file for the complete text.</source>
+        <translation>最大 500 件の検出結果と 200 件の未認識行を表示します。完全なテキストについては元のファイルを確認してください。</translation>
+    </message>
+    <message>
+        <source>Line %1 · %2 · %3</source>
+        <translation>行 %1 · %2 · %3</translation>
+    </message>
+    <message>
+        <source>Find QSO</source>
+        <translation>QSOを探す</translation>
+    </message>
+    <message>
+        <source>Save reviewed copy to log</source>
+        <translation>レビューしたコピーをログに保存する</translation>
+    </message>
+    <message>
+        <source>Compare contest periods</source>
+        <translation>コンテスト期間を比較する</translation>
+    </message>
+    <message>
+        <source>Enter the contest ID and both dates for each period.</source>
+        <translation>各期間のコンテスト ID と両方の日付を入力します。</translation>
+    </message>
+    <message>
+        <source>Cannot save or load these goals; reload them for the current log.</source>
+        <translation>これらの目標を保存またはロードできません。現在のログをリロードします。</translation>
+    </message>
+    <message>
+        <source>Day %1 · A %2 · B %3</source>
+        <translation>日 %1 · A %2 · B %3</translation>
+    </message>
+    <message>
+        <source>Counts QSO with the recorded contest ID in each inclusive UTC date range. Days align by position in the selected ranges; only days with activity are listed. Counts do not measure operating time. Missing operator or own radio stays unknown. Overlapping dates count in both periods. QSO goals are optional; load and save them explicitly in this log. These are logged activity counts, not scores, credit or eligibility.</source>
+        <translation>記録されたコンテスト ID を含む QSO を、UTC の各日付範囲でカウントします。日は、選択した範囲内の位置に基づいて整列されます。活動のある日のみがリストされています。カウントは動作時間を測定するものではありません。行方不明のオペレーターや自身の無線機は不明のままです。重複する日付は両方の期間でカウントされます。 QSO 目標はオプションです。このログに明示的にロードして保存します。これらは記録されたアクティビティ数であり、スコア、クレジット、または資格ではありません。</translation>
+    </message>
+    <message>
+        <source>Contest ID</source>
+        <translation>コンテストID</translation>
+    </message>
+    <message>
+        <source>Recorded CONTEST_ID</source>
+        <translation>記録された CONTEST_ID</translation>
+    </message>
+    <message>
+        <source>Period A from</source>
+        <translation>期間Aから</translation>
+    </message>
+    <message>
+        <source>Period B from</source>
+        <translation>期間Bから</translation>
+    </message>
+    <message>
+        <source>QSO goals (0 = unset)</source>
+        <translation>QSO 目標 (0 = 未設定)</translation>
+    </message>
+    <message>
+        <source>A</source>
+        <translation>A</translation>
+    </message>
+    <message>
+        <source>Period A QSO goal</source>
+        <translation>期間A QSO目標</translation>
+    </message>
+    <message>
+        <source>B</source>
+        <translation>B</translation>
+    </message>
+    <message>
+        <source>Period B QSO goal</source>
+        <translation>BピリオドQSO目標</translation>
+    </message>
+    <message>
+        <source>Load goals</source>
+        <translation>目標をロードする</translation>
+    </message>
+    <message>
+        <source>Save goals</source>
+        <translation>目標を保存する</translation>
+    </message>
+    <message>
+        <source>Remove saved A and B</source>
+        <translation>保存されている A と B を削除します</translation>
+    </message>
+    <message>
+        <source>Compare</source>
+        <translation>比較する</translation>
+    </message>
+    <message>
+        <source>Enter both dates for each period.</source>
+        <translation>各期間に両方の日付を入力します。</translation>
+    </message>
+    <message>
+        <source>Cannot compare this log now.</source>
+        <translation>現在、このログを比較できません。</translation>
+    </message>
+    <message>
+        <source>Compare CQ WW reports</source>
+        <translation>CQ WW レポートを比較する</translation>
+    </message>
+    <message>
+        <source>Comparing…</source>
+        <translation>比較中…</translation>
+    </message>
+    <message>
+        <source>A: %1 QSO · B: %2 QSO</source>
+        <translation>A: %1 QSO · B: %2 QSO</translation>
+    </message>
+    <message>
+        <source>Goal A: %1 / %2 · %3% · %4 remaining</source>
+        <translation>目標 A: %1 / %2 · %3% · %4 残り</translation>
+    </message>
+    <message>
+        <source>Goal B: %1 / %2 · %3% · %4 remaining</source>
+        <translation>ゴール B: %1 / %2 · %3% · %4 残り</translation>
+    </message>
+    <message>
+        <source>%1 records have an invalid UTC timestamp and were excluded.</source>
+        <translation>%1 レコードには無効な UTC タイムスタンプがあるため、除外されました。</translation>
+    </message>
+    <message>
+        <source>Own radio</source>
+        <translation>自分のラジオ</translation>
+    </message>
+    <message>
+        <source>Operator</source>
+        <translation>オペレーター</translation>
+    </message>
+    <message>
+        <source>UTC hour</source>
+        <translation>UTC 時</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>不明</translation>
+    </message>
+    <message>
+        <source>A %1 · B %2 · Δ —</source>
+        <translation>A %1 · B %2 · Δ —</translation>
+    </message>
+    <message>
+        <source>A %1 · B %2 · Δ %3</source>
+        <translation>A %1・B %2・Δ %3</translation>
+    </message>
+    <message>
+        <source>Choose CQ WW report for period A</source>
+        <translation>期間 A の CQ WW レポートを選択します</translation>
+    </message>
+    <message>
+        <source>Choose CQ WW report for period B</source>
+        <translation>期間 B の CQ WW レポートを選択します</translation>
+    </message>
+    <message>
+        <source>Compare CQ WW report findings</source>
+        <translation>CQ WW レポートの結果を比較する</translation>
+    </message>
+    <message>
+        <source>Uses the contest ID and UTC periods in the comparison window. Only NIL, incorrect call and incorrect exchange sections are counted. Unrecognised lines and unsupported sections are not evidence of no errors. Findings are not matched to QSO, scores or eligibility; verify station and edition.</source>
+        <translation>比較ウィンドウでコンテスト ID と UTC 期間を使用します。 NIL、誤通話、誤交換区間のみカウントされます。認識されない行やサポートされていないセクションは、エラーがないことを示すものではありません。調査結果は QSO、スコア、資格と一致しません。ステーションとエディションを確認します。</translation>
+    </message>
+    <message>
+        <source>Select report A</source>
+        <translation>レポート A を選択します</translation>
+    </message>
+    <message>
+        <source>Select report B</source>
+        <translation>レポート B を選択します</translation>
+    </message>
+    <message>
+        <source>Compare findings</source>
+        <translation>結果を比較する</translation>
+    </message>
+    <message>
+        <source>Select two local report files.</source>
+        <translation>2 つのローカル レポート ファイルを選択します。</translation>
+    </message>
+    <message>
+        <source>A: %1 · %2 · %3
+NIL %4 · incorrect call %5 · incorrect exchange %6
+Unrecognised lines %7 · findings outside period %8</source>
+        <translation>A: %1 · %2 · %3
+NIL %4 · 間違った通話 %5 · 間違った交換 %6
+認識できない回線 %7 ·期間外の所見 %8</translation>
+    </message>
+    <message>
+        <source>B: %1 · %2 · %3
+NIL %4 · incorrect call %5 · incorrect exchange %6
+Unrecognised lines %7 · findings outside period %8</source>
+        <translation>B: %1 · %2 · %3
+NIL %4 · 間違った通話 %5 · 間違った交換 %6
+認識できない回線 %7 ·期間外の所見 %8</translation>
+    </message>
+    <message>
+        <source>Contest session audio</source>
+        <translation>コンテストセッションの音声</translation>
+    </message>
+    <message>
+        <source>%1 interrupted recordings%2</source>
+        <translation>%1 録画が中断されました%2</translation>
+    </message>
+    <message>
+        <source> · scan limited</source>
+        <translation> · スキャン制限あり</translation>
+    </message>
+    <message>
+        <source>%1 possible recordings · %2 files checked%3</source>
+        <translation>%1 可能な録音 · %2 ファイルがチェックされています%3</translation>
+    </message>
+    <message>
+        <source> · search limited</source>
+        <translation> · 検索制限あり</translation>
+    </message>
+    <message>
+        <source>Optional local audio recording. The folder limit counts contest WAV and partial files and never deletes them. Select the receiving input and a folder; this does not control the radio or PTT. Recording continues if this window is closed.</source>
+        <translation>オプションのローカル音声録音。フォルダーの制限は、コンテスト WAV および部分ファイルをカウントし、それらを削除することはありません。受信入力とフォルダーを選択します。これは無線や PTT を制御しません。このウィンドウを閉じても記録は続行されます。</translation>
+    </message>
+    <message>
+        <source>Input</source>
+        <translation>入力</translation>
+    </message>
+    <message>
+        <source>The saved audio input is unavailable. Choose an input before recording.</source>
+        <translation>保存されたオーディオ入力は使用できません。録音する前に入力を選択してください。</translation>
+    </message>
+    <message>
+        <source>Choose folder…</source>
+        <translation>フォルダを選択してください…</translation>
+    </message>
+    <message>
+        <source>No folder selected</source>
+        <translation>フォルダが選択されていません</translation>
+    </message>
+    <message>
+        <source>Total contest audio folder limit (MiB)</source>
+        <translation>コンテストのオーディオ フォルダーの合計制限 (MiB)</translation>
+    </message>
+    <message>
+        <source>Start recording</source>
+        <translation>録音を開始する</translation>
+    </message>
+    <message>
+        <source> · %1 bytes</source>
+        <translation> · %1 バイト</translation>
+    </message>
+    <message>
+        <source>Interrupted recordings…</source>
+        <translation>録画が中断されました…</translation>
+    </message>
+    <message>
+        <source>Choose partial…</source>
+        <translation>部分的に選択してください…</translation>
+    </message>
+    <message>
+        <source>Review QSO %1 at %2. Choose the recording covering its UTC time; playback starts up to 10 seconds earlier. Timing is approximate and does not prove an association.</source>
+        <translation>%2 で QSO %1 を確認します。 UTC 時間をカバーする録画を選択します。最大 10 秒早く再生が開始されます。タイミングはおおよそであり、関連性を証明するものではありません。</translation>
+    </message>
+    <message>
+        <source>Find recordings in folder</source>
+        <translation>フォルダー内の録音を検索する</translation>
+    </message>
+    <message>
+        <source>Searching…</source>
+        <translation>検索中…</translation>
+    </message>
+    <message>
+        <source>Choose a folder and a valid UTC QSO time.</source>
+        <translation>フォルダーと有効な UTC QSO 時間を選択します。</translation>
+    </message>
+    <message>
+        <source>Start %1 · duration %2 s · QSO offset %3 s</source>
+        <translation>開始 %1 · 期間 %2 s · QSO オフセット %3 s</translation>
+    </message>
+    <message>
+        <source>Select</source>
+        <translation>選択</translation>
+    </message>
+    <message>
+        <source>Choose recording…</source>
+        <translation>録音を選択してください…</translation>
+    </message>
+    <message>
+        <source>No recording selected</source>
+        <translation>録音が選択されていません</translation>
+    </message>
+    <message>
+        <source>Playback output</source>
+        <translation>再生出力</translation>
+    </message>
+    <message>
+        <source>Play for QSO</source>
+        <translation>QSO のためにプレイする</translation>
+    </message>
+    <message>
+        <source>Stop playback</source>
+        <translation>再生を停止する</translation>
+    </message>
+    <message>
+        <source>The saved audio output is unavailable. Choose an output before playback.</source>
+        <translation>保存されたオーディオ出力は使用できません。再生前に出力を選択します。</translation>
+    </message>
+    <message>
+        <source>−10 s</source>
+        <translation>−10秒</translation>
+    </message>
+    <message>
+        <source>+10 s</source>
+        <translation>+10秒</translation>
+    </message>
+    <message>
+        <source>Approx. %1 s / %2 s</source>
+        <translation>約%1 s / %2 s</translation>
+    </message>
+    <message>
+        <source>Interrupted contest recordings</source>
+        <translation>中断されたコンテストの録画</translation>
+    </message>
+    <message>
+        <source>Review partial files before recovery. A file being recorded by another instance cannot be recovered. No file is recovered automatically.</source>
+        <translation>回復する前に部分ファイルを確認してください。別のインスタンスによって記録されているファイルは復元できません。ファイルは自動的に回復されません。</translation>
+    </message>
+    <message>
+        <source>Recover</source>
+        <translation>回復する</translation>
+    </message>
+    <message>
+        <source>Choose interrupted contest recording</source>
+        <translation>中断されたコンテストの録画を選択する</translation>
+    </message>
+    <message>
+        <source>Partial contest audio (*.wav.part)</source>
+        <translation>コンテスト音声の一部 (*.wav.part)</translation>
+    </message>
+    <message>
+        <source>Choose contest recording</source>
+        <translation>コンテストの録画を選択する</translation>
+    </message>
+    <message>
+        <source>WAV audio (*.wav)</source>
+        <translation>WAV 音声 (*.wav)</translation>
+    </message>
+    <message>
+        <source>Choose audio recording folder</source>
+        <translation>音声録音フォルダーを選択してください</translation>
+    </message>
+    <message>
+        <source>Cannot search this log now.</source>
+        <translation>現在、このログを検索できません。</translation>
+    </message>
+    <message>
+        <source>This QSO or log changed; search again before opening.</source>
+        <translation>この QSO またはログが変更されました。開く前にもう一度検索してください。</translation>
+    </message>
+    <message>
+        <source>Possible local QSO</source>
+        <translation>ローカルQSOの可能性あり</translation>
+    </message>
+    <message>
+        <source>Suggestions share the reported or suggested corrected call, band and mode family within the selected UTC minute window. Ordered by time proximity, then call basis. Check time, station, frequency, exchange and context; current profile data may have changed. No QSO is changed.</source>
+        <translation>提案は、選択された UTC 分ウィンドウ内で報告または提案された修正されたコール、バンド、およびモード ファミリを共有します。時間の近さによって順序付けされ、次にコールベースで順序付けされます。時刻、駅、周波数、交換局、状況を確認します。現在のプロファイルデータは変更されている可能性があります。 QSOは変更されません。</translation>
+    </message>
+    <message>
+        <source>Additional minutes before and after</source>
+        <translation>前後の追加分</translation>
+    </message>
+    <message>
+        <source>Search again</source>
+        <translation>再検索</translation>
+    </message>
+    <message>
+        <source>Line %1 · %2 · ±%3 min · %4 shown%5</source>
+        <translation>行 %1 · %2 · ±%3 最小 · %4 表示%5</translation>
+    </message>
+    <message>
+        <source> · more matches exist</source>
+        <translation> · より多くの一致が存在します</translation>
+    </message>
+    <message>
+        <source>QSO #%1 · %2 · station %3 (%4)
+Frequency: QSO %5 kHz / report %6 kHz · received: QSO %7 / report %8 · contest %9</source>
+        <translation>QSO #%1・%2・局 %3 (%4)
+周波数：QSO %5 kHz / レポート %6 kHz・受信：QSO %7 / レポート%8 · コンテスト %9</translation>
+    </message>
+    <message>
+        <source>Call: %1 (%2)</source>
+        <translation>電話: %1 (%2)</translation>
+    </message>
+    <message>
+        <source>report correction</source>
+        <translation>レポート修正</translation>
+    </message>
+    <message>
+        <source>as reported</source>
+        <translation>報告されているように</translation>
+    </message>
+    <message>
+        <source>Open QSO</source>
+        <translation>QSOを開く</translation>
     </message>
     <message>
         <source>ADIF of the session</source>
@@ -2738,6 +6125,26 @@ Decodium が交信しているコールサインは、ここにひとりでに�
         <translation>すべてのファイル (*)</translation>
     </message>
     <message>
+        <source>Repeated sent serials (band / serial / count): %1</source>
+        <translation>繰り返し送信されたシリアル (バンド/シリアル/カウント): %1</translation>
+    </message>
+    <message>
+        <source>No repeated valid sent serials found on the same band. Check missing values, sequence and source log before submission.</source>
+        <translation>同じバンド上で繰り返し有効な送信シリアルが見つかりません。送信する前に欠損値、シーケンス、ソース ログを確認してください。</translation>
+    </message>
+    <message>
+        <source>%1 additional findings are not shown.</source>
+        <translation>%1 追加の結果は表示されません。</translation>
+    </message>
+    <message>
+        <source>Sent serials decreasing over time (band / earlier maximum / later / call): %1</source>
+        <translation>時間の経過とともに減少する送信シリアル数 (帯域 / 前の最大値 / 後の最大値 / 通話): %1</translation>
+    </message>
+    <message>
+        <source>Review is advisory: check missing or invalid values, equal timestamps and the source log.</source>
+        <translation>レビューは推奨です。欠落値または無効な値、等しいタイムスタンプ、およびソース ログを確認してください。</translation>
+    </message>
+    <message>
         <source>Cabrillo header</source>
         <translation>Cabrillo のヘッダー</translation>
     </message>
@@ -2754,6 +6161,10 @@ Decodium が交信しているコールサインは、ここにひとりでに�
         <translation>場所 (セクション、ゾーン)</translation>
     </message>
     <message>
+        <source>Sent zone and location</source>
+        <translation>送信ゾーンと場所</translation>
+    </message>
+    <message>
         <source>Operators</source>
         <translation>オペレーター</translation>
     </message>
@@ -2764,6 +6175,14 @@ Decodium が交信しているコールサインは、ここにひとりでに�
     <message>
         <source>Category</source>
         <translation>カテゴリー</translation>
+    </message>
+    <message>
+        <source>Transmitters</source>
+        <translation>送信機</translation>
+    </message>
+    <message>
+        <source>Review sent serial numbers separately for each band before export. Automatic serial allocation does not manage unlimited-transmitter sequences.</source>
+        <translation>エクスポートする前に、送信されたシリアル番号をバンドごとに個別に確認してください。自動シリアル割り当てでは、無制限の送信機シーケンスは管理されません。</translation>
     </message>
     <message>
         <source>Power</source>
@@ -2782,12 +6201,52 @@ Decodium が交信しているコールサインは、ここにひとりでに�
         <translation>ひとこと</translation>
     </message>
     <message>
+        <source>Provisional ARRL 10-Meter export: review all QSO, category, dates and exchanges before submission. No score is claimed. SSB is the phone category and may include FM contacts.</source>
+        <translation>暫定 ARRL 10 メートル エクスポート: 送信する前に、すべての QSO、カテゴリ、日付、交換を確認してください。スコアは請求されません。 SSB は電話のカテゴリであり、FM 連絡先が含まれる場合があります。</translation>
+    </message>
+    <message>
+        <source>Year</source>
+        <translation>年</translation>
+    </message>
+    <message>
+        <source>Suggest start</source>
+        <translation>開始を提案する</translation>
+    </message>
+    <message>
+        <source>Enter a year between 1900 and 9998.</source>
+        <translation>1900 から 9998 までの年を入力します。</translation>
+    </message>
+    <message>
+        <source>Verified contest start UTC, e.g. 2026-12-12T00:00:00Z</source>
+        <translation>検証済みのコンテスト開始 UTC、例: 2026-12-12T00:00:00Z</translation>
+    </message>
+    <message>
+        <source>I will review the provisional log before submission</source>
+        <translation>提出する前に暫定ログを確認します</translation>
+    </message>
+    <message>
         <source>The exchange sent is the serial number of the session; the received one is what was typed in “Nr r”. Frequencies go out in kHz, VHF and up as the band number.</source>
         <translation>送るナンバーはセッションのシリアル番号、受け取ったナンバーは「Nr 受」に書いたものです。周波数は kHz で出します。VHF から上はバンド番号で出します。</translation>
     </message>
     <message>
         <source>Close</source>
         <translation>閉じる</translation>
+    </message>
+    <message>
+        <source>Open QSO to review</source>
+        <translation>QSOを開いて確認してください</translation>
+    </message>
+    <message>
+        <source>Reviewing sent serials…</source>
+        <translation>送信されたシリアルを確認しています…</translation>
+    </message>
+    <message>
+        <source>Review sent serials</source>
+        <translation>送信されたシリアルを確認する</translation>
+    </message>
+    <message>
+        <source>Cannot start serial review; reopen the log and retry.</source>
+        <translation>シリアルレビューを開始できません。ログを再度開いて再試行してください。</translation>
     </message>
     <message>
         <source>Write the file…</source>
@@ -2855,6 +6314,10 @@ Decodium が交信しているコールサインは、ここにひとりでに�
     <message>
         <source>REST token: email is not required. The log callsign comes from the active station profile: %1.</source>
         <translation>REST トークン: メールアドレスは不要です。ログのコールサインは有効な局プロファイルから取得されます: %1。</translation>
+    </message>
+    <message>
+        <source>Credential change incomplete — save the secret again</source>
+        <translation>資格情報の変更が不完全です - シークレットを再度保存します</translation>
     </message>
     <message>
         <source>Check confirms the secret is in the system keystore; it does not test the Club Log connection.</source>
@@ -2993,6 +6456,10 @@ Right click: change it</source>
     <message>
         <source>Click to go back to ggmorse</source>
         <translation>クリックして ggmorse に戻す</translation>
+    </message>
+    <message>
+        <source>Review and choose the imported model: %1</source>
+        <translation>インポートされたモデルを確認して選択します: %1</translation>
     </message>
     <message>
         <source>Choose the neural CW model (.onnx) for the decoder</source>
@@ -3197,6 +6664,17 @@ Right click: change it</source>
     </message>
 </context>
 <context>
+    <name>DecodiumLog</name>
+    <message>
+        <source>Conflicting repeated field %1 in the recovered ADIF segment; review the source log.</source>
+        <translation>リカバリされた ADIF セグメント内の重複フィールド %1 が競合しています。ソースログを確認してください。</translation>
+    </message>
+    <message>
+        <source>Malformed ADIF in the recovered segment; review the source log.</source>
+        <translation>回復されたセグメント内の不正な形式のADIF。ソースログを確認してください。</translation>
+    </message>
+</context>
+<context>
     <name>DecodiumPanel</name>
     <message>
         <source>Decodium</source>
@@ -3379,6 +6857,10 @@ Decodium で: Settings → Reporting → UDP Server 127.0.0.1、ポート %1、�
         <translation>%1 グループ発見、%2 件にチェック</translation>
     </message>
     <message>
+        <source>Duplicate review: %1</source>
+        <translation>重複レビュー: %1</translation>
+    </message>
+    <message>
         <source>%1 QSO</source>
         <translation>%1 QSO</translation>
     </message>
@@ -3440,6 +6922,14 @@ Decodium で: Settings → Reporting → UDP Server 127.0.0.1、ポート %1、�
     <message>
         <source>WAV audio (*.wav)</source>
         <translation>WAV 音声 (*.wav)</translation>
+    </message>
+    <message>
+        <source>Settings import was interrupted. Check voice recordings and labels before transmitting.</source>
+        <translation>設定のインポートが中断されました。送信する前に音声録音とラベルを確認してください。</translation>
+    </message>
+    <message>
+        <source>Review confirmed</source>
+        <translation>レビューが確認されました</translation>
     </message>
     <message>
         <source>stop</source>
@@ -3528,6 +7018,306 @@ Decodium で: Settings → Reporting → UDP Server 127.0.0.1、ポート %1、�
         <translation>更新に失敗しました。最後に保存されたカレンダーを表示しています。</translation>
     </message>
     <message>
+        <source>Use previous campaign revision</source>
+        <translation>以前のキャンペーン リビジョンを使用する</translation>
+    </message>
+    <message>
+        <source>Replace the current editor contents with this revision? Unsaved edits in the editor will be lost. The campaign is not changed until you save.</source>
+        <translation>現在のエディターの内容をこのリビジョンに置き換えますか?エディターで保存されていない編集内容は失われます。保存するまでキャンペーンは変更されません。</translation>
+    </message>
+    <message>
+        <source>Campaign history</source>
+        <translation>キャンペーン履歴</translation>
+    </message>
+    <message>
+        <source>Previous saved revisions</source>
+        <translation>以前に保存されたリビジョン</translation>
+    </message>
+    <message>
+        <source>The log changed; reopen the campaign history.</source>
+        <translation>ログが変更されました。キャンペーン履歴を再度開きます。</translation>
+    </message>
+    <message>
+        <source>The campaign changed; reopen its history.</source>
+        <translation>キャンペーンが変更されました。その歴史を再び開きます。</translation>
+    </message>
+    <message>
+        <source>The previous station profile is unavailable; restore it before using this revision.</source>
+        <translation>以前のステーション プロファイルは利用できません。このリビジョンを使用する前に復元してください。</translation>
+    </message>
+    <message>
+        <source>Previous revision %1 loaded as a draft. Review all fields and save to create a new revision.</source>
+        <translation>以前のリビジョン %1 がドラフトとしてロードされました。すべてのフィールドを確認し、保存して新しいリビジョンを作成します。</translation>
+    </message>
+    <message>
+        <source>Only changes saved after history was introduced are available. Older revisions cannot be recovered here.</source>
+        <translation>履歴の導入後に保存された変更のみが利用可能です。古いリビジョンはここでは復元できません。</translation>
+    </message>
+    <message>
+        <source>Revision %1 · %2
+Calls: %3 · %4 → %5
+Source: %6 · observed: %7
+Bands: %8 · modes: %9
+Profile: %10 · archived: %11 · watched: %12
+Goals: %13</source>
+        <translation>リビジョン %1 · %2
+呼び出し: %3 · %4 → %5
+ソース: %6 · 観察: %7
+バンド: %8 · モード: %9
+プロファイル: %10 · アーカイブ: %11 · 視聴: %12
+目標: %13</translation>
+    </message>
+    <message>
+        <source>Replaced at (UTC): %1</source>
+        <translation>(UTC) に置換: %1</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>不明</translation>
+    </message>
+    <message>
+        <source>Edited from revision %1</source>
+        <translation>リビジョン %1 から編集</translation>
+    </message>
+    <message>
+        <source>Use as draft</source>
+        <translation>ドラフトとして使用</translation>
+    </message>
+    <message>
+        <source>Use revision %1 as draft</source>
+        <translation>リビジョン %1 をドラフトとして使用します</translation>
+    </message>
+    <message>
+        <source>Newer revisions</source>
+        <translation>新しいリビジョン</translation>
+    </message>
+    <message>
+        <source>Older revisions</source>
+        <translation>古いリビジョン</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>閉じる</translation>
+    </message>
+    <message>
+        <source>Review announced dates</source>
+        <translation>発表された日付を確認する</translation>
+    </message>
+    <message>
+        <source>Choose the campaign explicitly</source>
+        <translation>キャンペーンを明示的に選択する</translation>
+    </message>
+    <message>
+        <source>Choose a campaign first.</source>
+        <translation>最初にキャンペーンを選択します。</translation>
+    </message>
+    <message>
+        <source>The open log changed; review again.</source>
+        <translation>開いているログが変更されました。もう一度見直してください。</translation>
+    </message>
+    <message>
+        <source>The calendar observation time is unavailable. Update the calendar and review again.</source>
+        <translation>カレンダー観測時刻は利用できません。カレンダーを更新してもう一度確認してください。</translation>
+    </message>
+    <message>
+        <source>The station profile is unavailable or changed; select a profile again.</source>
+        <translation>ステーション プロファイルが利用できないか、変更されています。プロファイルを再度選択してください。</translation>
+    </message>
+    <message>
+        <source>The feed has no stable event identity. Select the intended campaign and compare the announcement yourself; calls alone do not establish a match.</source>
+        <translation>フィードには安定したイベント ID がありません。目的のキャンペーンを選択し、発表を自分で比較してください。呼び出しだけでは一致は確立されません。</translation>
+    </message>
+    <message>
+        <source>Announcement: %1 · %2 · %3 → %4
+Source: %5 · observed: %6</source>
+        <translation>発表: %1 · %2 · %3 → %4
+ソース: %5 · 観測: %6</translation>
+    </message>
+    <message>
+        <source>archived</source>
+        <translation>アーカイブされた</translation>
+    </message>
+    <message>
+        <source>No campaign selected</source>
+        <translation>キャンペーンが選択されていません</translation>
+    </message>
+    <message>
+        <source>Selected: %1 · %2
+Current: %3 → %4 · source: %5
+Proposed: %6 → %7 · source: %8</source>
+        <translation>選択済み: %1 · %2
+現在: %3 → %4 · ソース: %5
+提案: %6 → %7 · ソース: %8</translation>
+    </message>
+    <message>
+        <source>Apply dates to selected campaign</source>
+        <translation>選択したキャンペーンに日付を適用する</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>キャンセル</translation>
+    </message>
+    <message>
+        <source>DX campaigns</source>
+        <translation>DXキャンペーン</translation>
+    </message>
+    <message>
+        <source>Local log · source data requires review</source>
+        <translation>ローカルログ・ソースデータはレビューが必要です</translation>
+    </message>
+    <message>
+        <source>This revision was edited from revision %1.</source>
+        <translation>このリビジョンは、リビジョン %1 から編集されました。</translation>
+    </message>
+    <message>
+        <source>The open log changed; reopen the campaign.</source>
+        <translation>開いているログが変更されました。キャンペーンを再開します。</translation>
+    </message>
+    <message>
+        <source>Saved campaigns</source>
+        <translation>保存されたキャンペーン</translation>
+    </message>
+    <message>
+        <source>New campaign</source>
+        <translation>新しいキャンペーン</translation>
+    </message>
+    <message>
+        <source>Review the announcement and operating period before saving.</source>
+        <translation>保存する前にお知らせと運用期間を確認してください。</translation>
+    </message>
+    <message>
+        <source>Campaign name</source>
+        <translation>キャンペーン名</translation>
+    </message>
+    <message>
+        <source>Callsigns, comma separated</source>
+        <translation>コールサイン、カンマ区切り</translation>
+    </message>
+    <message>
+        <source>Start YYYY-MM-DD UTC</source>
+        <translation>YYYY-MM-DD UTC 開始</translation>
+    </message>
+    <message>
+        <source>End YYYY-MM-DD UTC, inclusive</source>
+        <translation>終了 YYYY-MM-DD UTC (両端の値を含む)</translation>
+    </message>
+    <message>
+        <source>Source</source>
+        <translation>ソース</translation>
+    </message>
+    <message>
+        <source>Source observed at YYYY-MM-DDTHH:MM:SSZ</source>
+        <translation>ソースは YYYY-MM-DDTHH:MM:SSZ で観測されました</translation>
+    </message>
+    <message>
+        <source>Bands, comma separated</source>
+        <translation>バンド、カンマ区切り</translation>
+    </message>
+    <message>
+        <source>Modes, comma separated</source>
+        <translation>モード、カンマ区切り</translation>
+    </message>
+    <message>
+        <source>All station profiles</source>
+        <translation>すべてのステーションのプロファイル</translation>
+    </message>
+    <message>
+        <source>Archived</source>
+        <translation>アーカイブ済み</translation>
+    </message>
+    <message>
+        <source>Watch spots</source>
+        <translation>ウォッチスポット</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>保存</translation>
+    </message>
+    <message>
+        <source>History</source>
+        <translation>履歴</translation>
+    </message>
+    <message>
+        <source>Refresh matrix</source>
+        <translation>リフレッシュマトリックス</translation>
+    </message>
+    <message>
+        <source>Watched active campaigns add matching fresh spots to the activity log, respecting the cluster filter and active station profile. Repeated alerts are limited.</source>
+        <translation>監視されたアクティブなキャンペーンは、クラスター フィルターとアクティブ ステーション プロファイルを考慮して、一致する新しいスポットをアクティビティ ログに追加します。繰り返されるアラートは制限されています。</translation>
+    </message>
+    <message>
+        <source>Alert only for open campaign goals</source>
+        <translation>オープンなキャンペーン目標のみのアラート</translation>
+    </message>
+    <message>
+        <source>Matrix uses saved bands, modes and dates; goals are saved with the campaign. LoTW/card confirmations are local observations, not award credit. With goal-only alerts, cells without a selected goal are excluded.</source>
+        <translation>マトリックスは保存されたバンド、モード、日付を使用します。目標はキャンペーンとともに保存されます。 LoTW/カードの確認は現地での観察であり、特典クレジットではありません。目標のみのアラートでは、選択された目標のないセルは除外されます。</translation>
+    </message>
+    <message>
+        <source>Goals: %1%2</source>
+        <translation>目標: %1%2</translation>
+    </message>
+    <message>
+        <source> · unsaved</source>
+        <translation> · 未保存</translation>
+    </message>
+    <message>
+        <source>Clear goals</source>
+        <translation>明確な目標</translation>
+    </message>
+    <message>
+        <source>%1 goal(s) are outside the entered matrix and remain saved until cleared.</source>
+        <translation>%1 ゴールは入力されたマトリックスの外にあり、クリアされるまで保存されたままになります。</translation>
+    </message>
+    <message>
+        <source>confirmed</source>
+        <translation>確認済み</translation>
+    </message>
+    <message>
+        <source>worked</source>
+        <translation>交信済み</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>行方不明</translation>
+    </message>
+    <message>
+        <source>goal open</source>
+        <translation>ゴールオープン</translation>
+    </message>
+    <message>
+        <source>No goal</source>
+        <translation>ノーゴール</translation>
+    </message>
+    <message>
+        <source>Work</source>
+        <translation>仕事</translation>
+    </message>
+    <message>
+        <source>Confirm</source>
+        <translation>確認する</translation>
+    </message>
+    <message>
+        <source>Fresh spots for the saved campaign (30 min, current cluster filters). Open campaign goals rank first when the matrix is ready; DX Assistant ranks within each group using the cluster&apos;s global log context. This is not verified award credit.</source>
+        <translation>保存されたキャンペーンの新しいスポット (30 分、現在のクラスター フィルター)。マトリックスの準備ができている場合、オープン キャンペーンの目標は最初にランク付けされます。 DX Assistant は、クラスターのグローバル ログ コンテキストを使用して各グループ内でランク付けします。これは検証された特典クレジットではありません。</translation>
+    </message>
+    <message>
+        <source>score %1</source>
+        <translation>スコア%1</translation>
+    </message>
+    <message>
+        <source>source unknown</source>
+        <translation>出典不明</translation>
+    </message>
+    <message>
+        <source>goal met</source>
+        <translation>目標達成</translation>
+    </message>
+    <message>
+        <source>Campaigns</source>
+        <translation>キャンペーン</translation>
+    </message>
+    <message>
         <source>Updating…</source>
         <translation>更新中…</translation>
     </message>
@@ -3553,11 +7343,19 @@ Decodium で: Settings → Reporting → UDP Server 127.0.0.1、ポート %1、�
     </message>
     <message>
         <source>All</source>
-        <translation type="unfinished">すべての地域</translation>
+        <translation>すべての地域</translation>
     </message>
     <message>
         <source>No details provided</source>
         <translation>詳細はありません</translation>
+    </message>
+    <message>
+        <source>Plan campaign</source>
+        <translation>キャンペーンを企画する</translation>
+    </message>
+    <message>
+        <source>Review date update</source>
+        <translation>レビュー日の更新</translation>
     </message>
     <message>
         <source>No matching operations</source>
@@ -3574,6 +7372,49 @@ Decodium で: Settings → Reporting → UDP Server 127.0.0.1、ポート %1、�
     <message>
         <source>Open DXCAL feed</source>
         <translation>DXCAL フィードを開く</translation>
+    </message>
+</context>
+<context>
+    <name>DxccPicker</name>
+    <message>
+        <source>exact callsign exception</source>
+        <translation>正確なコールサイン例外</translation>
+    </message>
+    <message>
+        <source>prefix exception</source>
+        <translation>プレフィックス例外</translation>
+    </message>
+    <message>
+        <source>entity default</source>
+        <translation>エンティティのデフォルト</translation>
+    </message>
+    <message>
+        <source>Force DXCC entity for this QSO</source>
+        <translation>この QSO に対して DXCC エンティティを強制します</translation>
+    </message>
+    <message>
+        <source>Select the entity explicitly. CQ and ITU zones can vary within an entity: verify the state and zones for this station before saving. Leave unknown zones empty.</source>
+        <translation>エンティティを明示的に選択します。 CQ および ITU ゾーンはエンティティ内で異なる場合があります。保存する前に、このステーションの状態とゾーンを確認してください。不明なゾーンは空のままにしておきます。</translation>
+    </message>
+    <message>
+        <source>%1 %2: %3 (DXCC %4), CQ %5 (%6), ITU %7 (%8)</source>
+        <translation>%1 %2: %3 (DXCC %4)、CQ %5 (%6)、ITU %7 (%8)</translation>
+    </message>
+    <message>
+        <source>Select a source to use its zones…</source>
+        <translation>ゾーンを使用するソースを選択してください…</translation>
+    </message>
+    <message>
+        <source>Replace CQ and ITU with suggestions when DXCC matches</source>
+        <translation>DXCC が一致する場合、CQ と ITU を提案で置き換えます</translation>
+    </message>
+    <message>
+        <source>Search by name, prefix or DXCC number</source>
+        <translation>名前、プレフィックス、または DXCC 番号で検索します</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>キャンセル</translation>
     </message>
 </context>
 <context>
@@ -3707,6 +7548,81 @@ Decodium で: Settings → Reporting → UDP Server 127.0.0.1、ポート %1、�
     <message>
         <source>flrig at %1</source>
         <translation>flrig (%1)</translation>
+    </message>
+</context>
+<context>
+    <name>FreeDvReporterPanel</name>
+    <message>
+        <source>Disconnect</source>
+        <translation>切断</translation>
+    </message>
+    <message>
+        <source>Connect</source>
+        <translation>接続</translation>
+    </message>
+    <message>
+        <source>Connected to the public feed</source>
+        <translation>公開フィードに接続されています</translation>
+    </message>
+    <message>
+        <source>Connecting to FreeDV Reporter…</source>
+        <translation>FreeDV レポーターに接続中…</translation>
+    </message>
+    <message>
+        <source>Disconnected</source>
+        <translation>切断されました</translation>
+    </message>
+    <message>
+        <source>%1 stations</source>
+        <translation>%1局</translation>
+    </message>
+    <message>
+        <source>Public station reports from FreeDV Reporter. This panel is read-only and sends no station, frequency, or transmission reports.</source>
+        <translation>FreeDV Reporter からの公共ステーションのレポート。このパネルは読み取り専用であり、局、周波数、送信レポートは送信されません。</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>コールサイン</translation>
+    </message>
+    <message>
+        <source>Grid</source>
+        <translation>グリッド</translation>
+    </message>
+    <message>
+        <source>Frequency</source>
+        <translation>周波数</translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <translation>モード</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>州</translation>
+    </message>
+    <message>
+        <source>Message / heard station</source>
+        <translation>メッセージ/聞いた局</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>不明</translation>
+    </message>
+    <message>
+        <source>Hears %1%2</source>
+        <translation>%1%2 が聞こえます</translation>
+    </message>
+    <message>
+        <source>Heard by %1%2</source>
+        <translation>%1%2 が聞きました</translation>
+    </message>
+    <message>
+        <source>No station reports are currently available.</source>
+        <translation>現在利用可能なステーションレポートはありません。</translation>
+    </message>
+    <message>
+        <source>Connect to load the current public station reports.</source>
+        <translation>接続して現在のパブリック ステーション レポートをロードします。</translation>
     </message>
 </context>
 <context>
@@ -3984,6 +7900,256 @@ Decodium で: Settings → Reporting → UDP Server 127.0.0.1、ポート %1、�
     </message>
 </context>
 <context>
+    <name>LogDatabase</name>
+    <message>
+        <source>ADIF contains an invalid field length or incomplete tag; review the source before importing.</source>
+        <translation>ADIF に無効なフィールド長または不完全なタグが含まれています。インポートする前にソースを確認してください。</translation>
+    </message>
+    <message>
+        <source>ADIF record %1 has conflicting values for repeated field %2; review the source before importing.</source>
+        <translation>ADIF レコード %1 の繰り返しフィールド %2 に矛盾する値があります。インポートする前にソースを確認してください。</translation>
+    </message>
+    <message>
+        <source>Incomplete log database: essential QSO or QSL tables are missing.</source>
+        <translation>不完全なログ データベース: 重要な QSO または QSL テーブルが欠落しています。</translation>
+    </message>
+    <message>
+        <source>Incomplete log database: essential QSO or QSL columns are missing.</source>
+        <translation>不完全なログ データベース: 必須の QSO または QSL 列が欠落しています。</translation>
+    </message>
+    <message>
+        <source>Invalid or unreadable database schema version.</source>
+        <translation>データベース スキーマのバージョンが無効または読み取り不能です。</translation>
+    </message>
+    <message>
+        <source>This log uses a newer database schema. Open it with a newer version of DecoDXLog.</source>
+        <translation>このログでは、新しいデータベース スキーマが使用されています。新しいバージョンの DecoDXLog で開きます。</translation>
+    </message>
+    <message>
+        <source>Existing database has no DecoDXLog schema; it was not initialized.</source>
+        <translation>既存のデータベースには DecoDXLog スキーマがありません。初期化されていませんでした。</translation>
+    </message>
+    <message>
+        <source>Rover session or position changed; review the locator before saving.</source>
+        <translation>探査機のセッションまたは位置が変更されました。保存する前にロケーターを確認してください。</translation>
+    </message>
+    <message>
+        <source>Contest event changed; refresh the review</source>
+        <translation>コンテストイベントが変更されました。レビューを更新する</translation>
+    </message>
+    <message>
+        <source>A contest serial request is missing; the review is incomplete.</source>
+        <translation>コンテストのシリアル リクエストがありません。レビューは不完全です。</translation>
+    </message>
+    <message>
+        <source>This QSO has a consumed band serial; reconcile it before changing its session, band or sent serial.</source>
+        <translation>この QSO には帯域シリアルが消費されています。セッション、バンド、または送信されたシリアルを変更する前に調整してください。</translation>
+    </message>
+    <message>
+        <source>Contest serial history is incomplete; review this QSO before editing.</source>
+        <translation>コンテストのシリアル履歴は不完全です。編集する前にこの QSO を確認してください。</translation>
+    </message>
+    <message>
+        <source>Confirmation has an invalid frequency; review it before matching</source>
+        <translation>確認の頻度が無効です。マッチングする前に確認してください</translation>
+    </message>
+    <message>
+        <source>Confirmation has an unrecognized frequency; review it before matching</source>
+        <translation>確認には認識されていない頻度があります。マッチングする前に確認してください</translation>
+    </message>
+    <message>
+        <source>Confirmation frequency and band disagree; review it before matching</source>
+        <translation>確認周波数と帯域が一致しない。マッチングする前に確認してください</translation>
+    </message>
+    <message>
+        <source>Confirmation has an invalid receive frequency; review it before matching</source>
+        <translation>確認の受信周波数が無効です。マッチングする前に確認してください</translation>
+    </message>
+    <message>
+        <source>Confirmation has an unrecognized receive frequency; review it before matching</source>
+        <translation>確認に認識されない受信周波数があります。マッチングする前に確認してください</translation>
+    </message>
+    <message>
+        <source>Confirmation receive frequency and band disagree; review it before matching</source>
+        <translation>受信周波数と帯域が一致していないことを確認します。マッチングする前に確認してください</translation>
+    </message>
+    <message>
+        <source>Confirmation has no mode; review it before matching</source>
+        <translation>確認にはモードはありません。マッチングする前に確認してください</translation>
+    </message>
+    <message>
+        <source>Satellite confirmation has no satellite name; review it before matching</source>
+        <translation>衛星確認には衛星名はありません。マッチングする前に確認してください</translation>
+    </message>
+    <message>
+        <source>Confirmation names a satellite without satellite propagation; review it before matching</source>
+        <translation>衛星の伝播を行わずに衛星に名前を付ける確認。マッチングする前に確認してください</translation>
+    </message>
+    <message>
+        <source>Confirmation has no receive band and matching satellite QSOs have different receive bands</source>
+        <translation>確認には受信帯域がなく、一致する衛星 QSO には異なる受信帯域があります</translation>
+    </message>
+    <message>
+        <source>Confirmation and a possible satellite QSO lack a reliable receive band</source>
+        <translation>確認および衛星 QSO の可能性には信頼できる受信帯域がありません</translation>
+    </message>
+    <message>
+        <source>A possible matching QSO has invalid or inconsistent receive frequency and band</source>
+        <translation>一致する可能性のある QSO の受信周波数と帯域が無効であるか、一貫性がありません</translation>
+    </message>
+    <message>
+        <source>A possible matching QSO has no receive band; review it before matching</source>
+        <translation>一致する可能性のある QSO には受信帯域がありません。マッチングする前に確認してください</translation>
+    </message>
+    <message>
+        <source>A possible matching QSO has contradictory satellite information</source>
+        <translation>一致する可能性のある QSO に矛盾する衛星情報があります</translation>
+    </message>
+    <message>
+        <source>A possible matching QSO has incomplete satellite information</source>
+        <translation>一致する可能性のある QSO に不完全な衛星情報が含まれています</translation>
+    </message>
+    <message>
+        <source>Confirmation lacks propagation information for a possible satellite QSO</source>
+        <translation>確認には、可能性のある衛星 QSO の伝播情報が欠落しています</translation>
+    </message>
+    <message>
+        <source>No matching QSO for satellite %1</source>
+        <translation>衛星 %1 に一致する QSO がありません</translation>
+    </message>
+    <message>
+        <source>The log file changed during import; remaining QSO were not imported.</source>
+        <translation>インポート中にログ ファイルが変更されました。残りの QSO はインポートされませんでした。</translation>
+    </message>
+</context>
+<context>
+    <name>LogMigration</name>
+    <message>
+        <source>UTF-32 CSV is not supported</source>
+        <translation>UTF-32 CSVはサポートされていません</translation>
+    </message>
+    <message>
+        <source>CSV declares UTF-16 but contains invalid or incomplete data</source>
+        <translation>CSV は UTF-16 を宣言していますが、無効または不完全なデータが含まれています</translation>
+    </message>
+    <message>
+        <source>CSV declares UTF-8 but contains invalid byte sequences</source>
+        <translation>CSV は UTF-8 を宣言していますが、無効なバイト シーケンスが含まれています</translation>
+    </message>
+    <message>
+        <source>row %1: unclosed quoted field</source>
+        <translation>行 %1: 閉じられていない引用符で囲まれたフィールド</translation>
+    </message>
+    <message>
+        <source>row %1: invalid CSV quoting</source>
+        <translation>行 %1: 無効な CSV 引用符</translation>
+    </message>
+    <message>
+        <source>row %1: conflicting values for mapped field %2</source>
+        <translation>行 %1: マップされたフィールド %2 の値が競合しています</translation>
+    </message>
+    <message>
+        <source>row %1: extra CSV values have no column header</source>
+        <translation>行 %1: 追加の CSV 値には列ヘッダーがありません</translation>
+    </message>
+    <message>
+        <source>row %1: offset end time requires a separate date and explicit offset</source>
+        <translation>行 %1: オフセット終了時間には別の日付と明示的なオフセットが必要です</translation>
+    </message>
+    <message>
+        <source>row %1: invalid end timestamp or offset</source>
+        <translation>行 %1: 無効な終了タイムスタンプまたはオフセット</translation>
+    </message>
+    <message>
+        <source>row %1: combined start date conflicts with separate start date</source>
+        <translation>行 %1: 結合された開始日が個別の開始日と競合します</translation>
+    </message>
+    <message>
+        <source>row %1: unsupported or ambiguous separate timestamp and offset</source>
+        <translation>行 %1: サポートされていない、または曖昧な個別のタイムスタンプとオフセット</translation>
+    </message>
+    <message>
+        <source>row %1: separate offset time requires one valid date</source>
+        <translation>行 %1: 個別のオフセット時間には 1 つの有効な日付が必要です</translation>
+    </message>
+    <message>
+        <source>row %1: offset timestamp conflicts with separate date or time, or an end time requiring conversion</source>
+        <translation>行 %1: オフセット タイムスタンプが別の日付または時刻、または変換が必要な終了時刻と競合します。</translation>
+    </message>
+    <message>
+        <source>row %1: invalid timestamp or UTC offset</source>
+        <translation>行 %1: 無効なタイムスタンプまたは UTC オフセット</translation>
+    </message>
+    <message>
+        <source>row %1: offset end timestamp requires explicit offset on start</source>
+        <translation>行 %1: オフセット終了タイムスタンプには開始時の明示的なオフセットが必要です</translation>
+    </message>
+    <message>
+        <source>row %1: end timestamp precedes start</source>
+        <translation>行 %1: 終了タイムスタンプは開始より前です</translation>
+    </message>
+    <message>
+        <source>row %1: invalid start time</source>
+        <translation>%1 行: 無効な開始時刻</translation>
+    </message>
+    <message>
+        <source>row %1: invalid start date</source>
+        <translation>%1 行: 無効な開始日</translation>
+    </message>
+    <message>
+        <source>row %1: invalid end date</source>
+        <translation>%1 行: 無効な終了日</translation>
+    </message>
+    <message>
+        <source>row %1: combined end date conflicts with separate end date</source>
+        <translation>行 %1: 結合された終了日が個別の終了日と競合します</translation>
+    </message>
+    <message>
+        <source>row %1: invalid end time</source>
+        <translation>%1 行: 無効な終了時刻</translation>
+    </message>
+    <message>
+        <source>row %1: invalid frequency</source>
+        <translation>%1 行: 無効な周波数</translation>
+    </message>
+    <message>
+        <source>row %1: frequency does not match the stated band</source>
+        <translation>%1 行: 周波数が指定された帯域と一致しません</translation>
+    </message>
+    <message>
+        <source>row %1: frequency unit is ambiguous; specify a matching band</source>
+        <translation>%1 行: 周波数単位があいまいです。一致するバンドを指定する</translation>
+    </message>
+    <message>
+        <source>row %1: unmapped CSV data conflicts with a supplied preservation field</source>
+        <translation>行 %1: マップされていない CSV データが、指定された保存フィールドと競合します。</translation>
+    </message>
+    <message>
+        <source>row %1: original timestamp field conflicts with CSV input</source>
+        <translation>行 %1: 元のタイムスタンプ フィールドが CSV 入力と競合します</translation>
+    </message>
+    <message>
+        <source>row %1: original end timestamp field conflicts with CSV input</source>
+        <translation>行 %1: 元の終了タイムスタンプ フィールドが CSV 入力と競合します</translation>
+    </message>
+    <message>
+        <source>row %1: callsign is missing; review the source before importing</source>
+        <translation>%1 行: コールサインがありません。インポートする前にソースを確認してください</translation>
+    </message>
+    <message>
+        <source>N1MM DXLOG is missing the TS timestamp column; review the source before importing</source>
+        <translation>N1MM DXLOG には TS タイムスタンプ列がありません。インポートする前にソースを確認してください</translation>
+    </message>
+    <message>
+        <source>N1MM record %1 has no callsign; review the source before importing</source>
+        <translation>N1MM レコード %1 にはコールサインがありません。インポートする前にソースを確認してください</translation>
+    </message>
+    <message>
+        <source>N1MM record %1 has an invalid frequency</source>
+        <translation>N1MM レコード %1 に無効な周波数があります</translation>
+    </message>
+</context>
+<context>
     <name>LogbookPanel</name>
     <message>
         <source>confirmed</source>
@@ -4006,6 +8172,10 @@ Decodium で: Settings → Reporting → UDP Server 127.0.0.1、ポート %1、�
         <translation>未確認</translation>
     </message>
     <message>
+        <source>HRDLog upload pending</source>
+        <translation>HRDLog のアップロードが保留中</translation>
+    </message>
+    <message>
         <source>Logbook</source>
         <translation>ログ</translation>
     </message>
@@ -4015,11 +8185,11 @@ Decodium で: Settings → Reporting → UDP Server 127.0.0.1、ポート %1、�
     </message>
     <message>
         <source>Undoing import %1%</source>
-        <translation type="unfinished"></translation>
+        <translation>インポートを取り消しています %1%</translation>
     </message>
     <message>
         <source>Checking import %1%</source>
-        <translation type="unfinished"></translation>
+        <translation>インポート %1% を確認しています</translation>
     </message>
     <message>
         <source>Importing %1%</source>
@@ -4202,6 +8372,10 @@ DecoDXLog で一度開いて更新してください。</translation>
     <message>
         <source>Counting the log…</source>
         <translation>ログを数えています…</translation>
+    </message>
+    <message>
+        <source>The log changed or values could not be loaded. Reopen this filter.</source>
+        <translation>ログが変更されたか、値をロードできませんでした。このフィルターを再度開きます。</translation>
     </message>
     <message>
         <source>No QSO in the log has this field filled in.</source>
@@ -4536,6 +8710,10 @@ DecoDXLog で一度開いて更新してください。</translation>
         <translation>今開いています</translation>
     </message>
     <message>
+        <source>default</source>
+        <translation>デフォルト</translation>
+    </message>
+    <message>
         <source>%1 — the file is not there any more</source>
         <translation>%1 — ファイルがもうありません</translation>
     </message>
@@ -4544,6 +8722,14 @@ DecoDXLog で一度開いて更新してください。</translation>
         <translation>
             <numerusform>%1 · %n QSO</numerusform>
         </translation>
+    </message>
+    <message>
+        <source>Set as default</source>
+        <translation>デフォルトとして設定</translation>
+    </message>
+    <message>
+        <source>Default log saved. It will open at startup.</source>
+        <translation>デフォルトのログが保存されました。起動時に開きます。</translation>
     </message>
     <message>
         <source>Open</source>
@@ -4591,7 +8777,7 @@ DecoDXLog で一度開いて更新してください。</translation>
     </message>
     <message>
         <source>Contest</source>
-        <translation type="unfinished">コンテスト</translation>
+        <translation>コンテスト</translation>
     </message>
     <message>
         <source>Award</source>
@@ -4619,11 +8805,11 @@ DecoDXLog で一度開いて更新してください。</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished"></translation>
+        <translation>キャンセル</translation>
     </message>
     <message>
         <source>Delete</source>
-        <translation type="unfinished">削除</translation>
+        <translation>削除</translation>
     </message>
     <message>
         <source>Log deleted: it is in the Recycle Bin.</source>
@@ -4651,6 +8837,22 @@ DecoDXLog で一度開いて更新してください。</translation>
     <message>
         <source>LoTW: unexpected answer</source>
         <translation>LoTW: 思いがけない返事</translation>
+    </message>
+    <message>
+        <source>LoTW: incomplete report (unterminated record or tag)</source>
+        <translation>LoTW: 不完全なレポート (終了していないレコードまたはタグ)</translation>
+    </message>
+    <message>
+        <source>LoTW: invalid ADIF field length in report</source>
+        <translation>LoTW: レポート内の無効な ADIF フィールド長</translation>
+    </message>
+    <message>
+        <source>LoTW: conflicting repeated field %1 in record %2; review the report</source>
+        <translation>LoTW: レコード %2 の繰り返しフィールド %1 が競合しています。レポートを確認する</translation>
+    </message>
+    <message>
+        <source>LoTW: incomplete report (expected %1 records, received %2)</source>
+        <translation>LoTW: 不完全なレポート (予期された %1 レコード、受信された %2)</translation>
     </message>
 </context>
 <context>
@@ -4775,8 +8977,56 @@ DecoDXLog で一度開いて更新してください。</translation>
         <translation>ポータブル</translation>
     </message>
     <message>
+        <source>Radio net reminders unavailable — open Net Manager</source>
+        <translation>無線ネット リマインダーは利用できません - ネット マネージャーを開きます</translation>
+    </message>
+    <message>
+        <source>Radio net reminder due: %1 — open Net Manager</source>
+        <translation>無線ネット リマインダー期限: %1 — ネット マネージャーを開く</translation>
+    </message>
+    <message>
         <source>Import a log</source>
         <translation>ログをインポート</translation>
+    </message>
+    <message>
+        <source>Choose the source, then review the file before importing</source>
+        <translation>ソースを選択し、インポートする前にファイルを確認します</translation>
+    </message>
+    <message>
+        <source>Other or generic</source>
+        <translation>その他またはジェネリック</translation>
+    </message>
+    <message>
+        <source>Choose an ADIF, CSV/TSV or supported N1MM database file.</source>
+        <translation>ADIF、CSV/TSV、またはサポートされている N1MM データベース ファイルを選択します。</translation>
+    </message>
+    <message>
+        <source>In Log4OM 2, use File → Export ADIF and select the fields you want to keep.</source>
+        <translation>Log4OM 2 で、[ファイル] → [ADIF のエクスポート] を使用し、保持したいフィールドを選択します。</translation>
+    </message>
+    <message>
+        <source>In DXKeeper, export the desired Log Page Display as ADIF; check its filters and selected records.</source>
+        <translation>DXKeeper で、目的のログ ページ表示を ADIF としてエクスポートします。フィルターと選択したレコードを確認してください。</translation>
+    </message>
+    <message>
+        <source>Export the desired Logger32 log to ADIF and check the exported record range.</source>
+        <translation>目的の Logger32 ログを ADIF にエクスポートし、エクスポートされたレコード範囲を確認します。</translation>
+    </message>
+    <message>
+        <source>In Ham Radio Deluxe Logbook, use File → Export and select ADIF and the fields to include.</source>
+        <translation>Ham Radio Deluxe Logbook で、[ファイル] → [エクスポート] を使用し、ADIF と含めるフィールドを選択します。</translation>
+    </message>
+    <message>
+        <source>In MacLoggerDX, use File → Export ADIF; a selection can limit the records exported.</source>
+        <translation>MacLoggerDX では、「ファイル」→「ADIF のエクスポート」を使用します。選択により、エクスポートされるレコードを制限できます。</translation>
+    </message>
+    <message>
+        <source>Choose an N1MM Logger+ .s3db database or an ADIF export of the desired contest log.</source>
+        <translation>N1MM Logger+ .s3db データベース、または目的のコンテスト ログの ADIF エクスポートを選択します。</translation>
+    </message>
+    <message>
+        <source>An ADIF export is not a complete backup. Keep the original log and review profiles, confirmations, attachments and extra fields.</source>
+        <translation>ADIF エクスポートは完全なバックアップではありません。元のログを保存し、プロファイル、確認、添付ファイル、追加フィールドを確認します。</translation>
     </message>
     <message>
         <source>ADIF files (*.adi *.adif)</source>
@@ -4799,48 +9049,76 @@ DecoDXLog で一度開いて更新してください。</translation>
         <translation>すべてのファイル (*)</translation>
     </message>
     <message>
+        <source>Source program</source>
+        <translation>ソースプログラム</translation>
+    </message>
+    <message>
+        <source>The source choice suggests file types; it does not verify the exporter or change the import parser.</source>
+        <translation>ソースの選択により、ファイルの種類が提案されます。エクスポーターの検証やインポート パーサーの変更は行いません。</translation>
+    </message>
+    <message>
+        <source>Choose file…</source>
+        <translation>ファイルを選択してください…</translation>
+    </message>
+    <message>
+        <source>Preparing import preview</source>
+        <translation>インポートプレビューの準備中</translation>
+    </message>
+    <message>
+        <source>Checking the log and source file. Cancelling may wait for the current file or database operation to finish.</source>
+        <translation>ログとソースファイルを確認します。キャンセルすると、現在のファイルまたはデータベースの操作が完了するまで待機する場合があります。</translation>
+    </message>
+    <message>
+        <source>Cancel preview</source>
+        <translation>プレビューをキャンセルする</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>閉じる</translation>
+    </message>
+    <message>
         <source>Undo last import</source>
-        <translation type="unfinished"></translation>
+        <translation>最後のインポートを元に戻す</translation>
     </message>
     <message>
         <source>Move unchanged QSO from the latest recorded import to the recycle history? Changed, unavailable and older unverified entries remain in the log for review.</source>
-        <translation type="unfinished"></translation>
+        <translation>変更されていない QSO を、最後に記録されたインポートからリサイクル履歴に移動しますか?変更されたエントリ、使用できないエントリ、および古い未検証のエントリは、確認のためにログに残ります。</translation>
     </message>
     <message>
         <source>Import undo result</source>
-        <translation type="unfinished"></translation>
+        <translation>インポートの取り消し結果</translation>
     </message>
     <message>
         <source>Moved to recycle: %1 · already there: %2 · changed: %3 · unavailable: %4 · failed: %5</source>
-        <translation type="unfinished"></translation>
+        <translation>リサイクルに移動しました: %1 · すでにそこにあります: %2 · 変更されました: %3 · 利用できません: %4 · 失敗しました: %5</translation>
     </message>
     <message>
         <source>Stopped before all QSO were processed. You can retry.</source>
-        <translation type="unfinished"></translation>
+        <translation>すべての QSO が処理される前に停止しました。再試行できます。</translation>
     </message>
     <message>
         <source>Showing the first 200 issues; %1 more are not shown.</source>
-        <translation type="unfinished"></translation>
+        <translation>最初の 200 号を表示しています。 %1 以上は表示されません。</translation>
     </message>
     <message>
         <source>QSO %1 · %2 · %3</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO %1 · %2 · %3</translation>
     </message>
     <message>
         <source>Candidates: %1 · already in recycle: %2 · changed: %3 · unavailable: %4 · failed: %5</source>
-        <translation type="unfinished"></translation>
+        <translation>候補: %1 · すでにリサイクル中: %2 · 変更されました: %3 · 利用不可: %4 · 失敗: %5</translation>
     </message>
     <message>
         <source>Preview stopped; run it again before undoing.</source>
-        <translation type="unfinished"></translation>
+        <translation>プレビューが停止しました。元に戻す前にもう一度実行してください。</translation>
     </message>
     <message>
         <source>No recorded import is available to undo.</source>
-        <translation type="unfinished"></translation>
+        <translation>記録されたインポートを元に戻すことはできません。</translation>
     </message>
     <message>
         <source>The preview can change while the log is active; each QSO is checked again before it is moved.</source>
-        <translation type="unfinished"></translation>
+        <translation>プレビューは、ログがアクティブな間に変更される可能性があります。各 QSO は移動前に再度チェックされます。</translation>
     </message>
     <message>
         <source>Import preview</source>
@@ -4875,6 +9153,54 @@ QSL の状態: %6 · UTC が不完全: %7。
     <message>
         <source>Cancel</source>
         <translation>キャンセル</translation>
+    </message>
+    <message>
+        <source>Default log unavailable</source>
+        <translation>デフォルトのログは使用できません</translation>
+    </message>
+    <message>
+        <source>The default log could not be found: %1. A log at the original location was opened instead. Reconnect the drive or choose a log in the Log window.</source>
+        <translation>デフォルトのログが見つかりませんでした: %1。代わりに、元の場所のログが開かれました。ドライブを再接続するか、「ログ」ウィンドウでログを選択します。</translation>
+    </message>
+    <message>
+        <source>%1 records read from %2. The reviewed snapshot will be imported.
+Estimated result: %3 new · %4 duplicates · %5 rejected.
+QSL status: %6 · incomplete UTC: %7.
+Additional fields found (review mapping after import): %8</source>
+        <translation>%1 レコードは %2 から読み取られます。レビューされたスナップショットがインポートされます。
+推定結果: %3 新規 · %4 重複 · %5 拒否されました。
+QSL ステータス: %6 · 不完全な UTC: %7.
+追加フィールドが見つかりました(インポート後のマッピングの確認): %8</translation>
+    </message>
+    <message>
+        <source>The last ADIF record has no end marker. Check the source file for truncation before importing.</source>
+        <translation>最後のADIFレコードには終了マーカーがありません。インポートする前に、ソース ファイルの切り詰めを確認してください。</translation>
+    </message>
+    <message>
+        <source>Unrecognized CSV columns in %1 record(s) are preserved as additional data and are not mapped to log fields. Column numbers and headings (up to 100): %2</source>
+        <translation>%1 レコード内の認識されない CSV 列は追加データとして保存され、ログ フィールドにマップされません。列番号と見出し (最大 100): %2</translation>
+    </message>
+    <message>
+        <source>Unrecognized N1MM columns in %1 record(s) are preserved as additional data and are not mapped to log fields. Column numbers and names (up to 100): %2</source>
+        <translation>%1 レコード内の認識されない N1MM 列は追加データとして保存され、ログ フィールドにマップされません。列番号と名前 (最大 100): %2</translation>
+    </message>
+    <message>
+        <source>Program-field mappings detected in the source (including records that may be rejected or duplicates):
+%1</source>
+        <translation>ソース内で検出されたプログラム フィールド マッピング (拒否または重複の可能性のあるレコードを含む):
+%1</translation>
+    </message>
+    <message>
+        <source>Keep all possible duplicates</source>
+        <translation>重複する可能性のあるものをすべて保持する</translation>
+    </message>
+    <message>
+        <source>This imports all valid records, including possible duplicates. Estimated: %1 new · %2 rejected. Review duplicates afterward.</source>
+        <translation>これにより、重複する可能性のあるレコードを含むすべての有効なレコードがインポートされます。推定: %1 新規 · %2 拒否されました。後で重複を確認します。</translation>
+    </message>
+    <message>
+        <source>Possible duplicates are skipped and may contain different information. Select the option above to keep all valid records for review.</source>
+        <translation>重複する可能性のあるものはスキップされ、異なる情報が含まれる可能性があります。レビューのためにすべての有効な記録を保存するには、上のオプションを選択します。</translation>
     </message>
     <message>
         <source>Import</source>
@@ -5019,6 +9345,54 @@ QSL の状態: %6 · UTC が不完全: %7。
         <translation>局プロファイルがありません</translation>
     </message>
     <message>
+        <source>Cannot refresh while %1 contains a value and is removed or calculated. Copy or clear that value first.</source>
+        <translation>%1 に値が含まれており、削除または計算されている間は更新できません。まずその値をコピーまたはクリアします。</translation>
+    </message>
+    <message>
+        <source>Tracker frequencies are a fixed snapshot; review them before saving. The band follows TX frequency; changing mode or band does not tune the radio or replace the frequencies.</source>
+        <translation>トラッカーの頻度は固定スナップショットです。保存する前に確認してください。帯域は TX 周波数に従います。モードや帯域を変更しても、ラジオの調整や周波数の置き換えは行われません。</translation>
+    </message>
+    <message>
+        <source>At the tracker snapshot, %1 was below the tracker station&apos;s horizon (%2°). Verify the pass and station location before operating.</source>
+        <translation>トラッカーのスナップショットでは、%1 はトラッカー ステーションの地平線 (%2°) の下にありました。運行前にパスと駅の位置を確認してください。</translation>
+    </message>
+    <message>
+        <source>The satellite, propagation mode or frequencies differ from the tracker snapshot; its timestamp will not be saved with this QSO.</source>
+        <translation>衛星、伝播モード、または周波数がトラッカーのスナップショットとは異なります。そのタイムスタンプはこの QSO では保存されません。</translation>
+    </message>
+    <message>
+        <source>Tracker snapshot received at %1. This is not confirmation of the radio frequency.</source>
+        <translation>トラッカーのスナップショットが %1 で受信されました。無線周波数の確認ではありません。</translation>
+    </message>
+    <message>
+        <source>The tracker snapshot has expired. Frequencies in this draft do not update automatically; verify them before saving.</source>
+        <translation>トラッカーのスナップショットの有効期限が切れています。このドラフトの頻度は自動的には更新されません。保存する前に確認してください。</translation>
+    </message>
+    <message>
+        <source>Custom field settings changed. Refresh the fields and review their values before saving.</source>
+        <translation>カスタムフィールドの設定が変更されました。保存する前にフィールドを更新し、値を確認します。</translation>
+    </message>
+    <message>
+        <source>Refresh fields</source>
+        <translation>フィールドを更新する</translation>
+    </message>
+    <message>
+        <source>Received zone and location</source>
+        <translation>受信ゾーンと位置</translation>
+    </message>
+    <message>
+        <source>Received serial</source>
+        <translation>シリアルを受け取りました</translation>
+    </message>
+    <message>
+        <source>Contest transmitter</source>
+        <translation>コンテスト送信機</translation>
+    </message>
+    <message>
+        <source>Not assigned</source>
+        <translation>割り当てられていません</translation>
+    </message>
+    <message>
         <source>Callsign</source>
         <translation>コールサイン</translation>
     </message>
@@ -5067,16 +9441,20 @@ QSL の状態: %6 · UTC が不完全: %7。
         <translation>初めての局</translation>
     </message>
     <message>
+        <source>Force DXCC…</source>
+        <translation>DXCCを強制…</translation>
+    </message>
+    <message>
         <source>Band</source>
         <translation>バンド</translation>
     </message>
     <message>
         <source>Freq / TX MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>周波数 / 送信 MHz</translation>
     </message>
     <message>
         <source>RX frequency MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>受信周波数 MHz</translation>
     </message>
     <message>
         <source>Freq MHz</source>
@@ -5175,6 +9553,30 @@ QSL の状態: %6 · UTC が不完全: %7。
         <translation>pota, portable</translation>
     </message>
     <message>
+        <source>required if %1 = %2</source>
+        <translation>%1 = %2 の場合は必須</translation>
+    </message>
+    <message>
+        <source>calculated: %1</source>
+        <translation>計算値: %1</translation>
+    </message>
+    <message>
+        <source>Calculated when logging</source>
+        <translation>ログ記録時に計算されます</translation>
+    </message>
+    <message>
+        <source>YYYY-MM-DD</source>
+        <translation>YYYY-MM-DD</translation>
+    </message>
+    <message>
+        <source>Y or N</source>
+        <translation>Y または N</translation>
+    </message>
+    <message>
+        <source>%1 (%2) value</source>
+        <translation>%1 (%2) の値</translation>
+    </message>
+    <message>
         <source>CLEAR</source>
         <translation>消去</translation>
     </message>
@@ -5187,56 +9589,56 @@ QSL の状態: %6 · UTC が不完全: %7。
         <translation>QSO を記録</translation>
     </message>
     <message>
-        <source>Tracker frequencies are a fixed snapshot; review them before saving.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>My grid (optional)</source>
-        <translation type="unfinished"></translation>
+        <translation>私のグリッド (オプション)</translation>
     </message>
     <message>
         <source>Historical QSO entry</source>
-        <translation type="unfinished"></translation>
+        <translation>過去の QSO エントリ</translation>
     </message>
     <message>
         <source>Enter a valid UTC date first.</source>
-        <translation type="unfinished"></translation>
+        <translation>最初に有効な UTC 日付を入力してください。</translation>
     </message>
     <message>
         <source>Cannot advance this UTC date.</source>
-        <translation type="unfinished"></translation>
+        <translation>この UTC 日付を進めることはできません。</translation>
     </message>
     <message>
         <source>Enter an explicit valid UTC date and time.</source>
-        <translation type="unfinished"></translation>
+        <translation>明示的な有効な UTC 日付と時刻を入力します。</translation>
     </message>
     <message>
         <source>The time is earlier on the same date. Confirm it or advance the UTC date.</source>
-        <translation type="unfinished"></translation>
+        <translation>時刻は同日の早いものです。それを確認するか、UTC の日付を進めてください。</translation>
     </message>
     <message>
         <source>Use the selected station profile for historical QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>選択したステーション プロファイルを履歴 QSO に使用する</translation>
     </message>
     <message>
         <source>Use selected station profile details</source>
-        <translation type="unfinished"></translation>
+        <translation>選択したステーション プロファイルの詳細を使用する</translation>
     </message>
     <message>
         <source>Next UTC day</source>
-        <translation type="unfinished"></translation>
+        <translation>次の UTC 日</translation>
     </message>
     <message>
         <source>Confirm earlier time on the same UTC date</source>
-        <translation type="unfinished"></translation>
+        <translation>同じ UTC 日付の早い時刻を確認する</translation>
     </message>
     <message>
         <source>Confirm the earlier time on this same UTC date, or use Next UTC day.</source>
-        <translation type="unfinished"></translation>
+        <translation>同じ UTC 日付の早い時刻を確認するか、次の UTC 日を使用します。</translation>
     </message>
     <message>
         <source>Historical data: review before saving</source>
-        <translation type="unfinished"></translation>
+        <translation>履歴データ: 保存する前に確認する</translation>
+    </message>
+    <message>
+        <source>Tracker frequencies are a fixed snapshot; review them before saving.</source>
+        <translation>トラッカーの頻度は固定スナップショットです。保存する前にそれらを確認します。</translation>
     </message>
 </context>
 <context>
@@ -5250,8 +9652,60 @@ QSL の状態: %6 · UTC が不完全: %7。
         <translation>新しい QSO の項目</translation>
     </message>
     <message>
+        <source>Custom field recovery archive</source>
+        <translation>カスタムフィールドリカバリアーカイブ</translation>
+    </message>
+    <message>
+        <source>Read-only originals saved during repair. Showing %1 of %2, starting at %3.</source>
+        <translation>修復中に保存された読み取り専用のオリジナル。 %3 から始まる %2 の %1 を表示しています。</translation>
+    </message>
+    <message>
+        <source>This entry is truncated in the viewer.</source>
+        <translation>このエントリはビューアでは切り詰められます。</translation>
+    </message>
+    <message>
+        <source>Previous part</source>
+        <translation>前編</translation>
+    </message>
+    <message>
+        <source>Next part</source>
+        <translation>次のパート</translation>
+    </message>
+    <message>
+        <source>Characters %1–%2 of %3</source>
+        <translation>文字 %1 ～ %2 の %3</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>前へ</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>次</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>閉じる</translation>
+    </message>
+    <message>
+        <source>Repair custom fields</source>
+        <translation>カスタムフィールドを修復する</translation>
+    </message>
+    <message>
+        <source>Correct the JSON array below. The original invalid text will be kept in the settings recovery archive.</source>
+        <translation>以下の JSON 配列を修正します。元の無効なテキストは設定リカバリ アーカイブに保存されます。</translation>
+    </message>
+    <message>
+        <source>Save correction</source>
+        <translation>修正の保存</translation>
+    </message>
+    <message>
         <source>Choose the optional fields shown in the compact New QSO panel. Callsign, UTC, band, frequency, mode and reports always remain available.</source>
         <translation>コンパクトな新しい QSO パネルに表示する任意の項目を選びます。コールサイン、UTC、バンド、周波数、モード、レポートは常に使えます。</translation>
+    </message>
+    <message>
+        <source>Show local callsign queue</source>
+        <translation>ローカルコールサインキューを表示</translation>
     </message>
     <message>
         <source>STANDARD FIELDS</source>
@@ -5260,6 +9714,10 @@ QSL の状態: %6 · UTC が不完全: %7。
     <message>
         <source>Show %1 in New QSO</source>
         <translation>新しい QSO に %1 を表示</translation>
+    </message>
+    <message>
+        <source>Recovery archive…</source>
+        <translation>リカバリアーカイブ…</translation>
     </message>
     <message>
         <source>CUSTOM ADIF FIELDS</source>
@@ -5272,6 +9730,10 @@ QSL の状態: %6 · UTC が不完全: %7。
     <message>
         <source>Add fields such as RDA or an APP_ field. Use the exact ADIF name; the optional label is what appears in the panel. STATE and TX_PWR are already available above.</source>
         <translation>RDA や APP_ 項目などを追加します。ADIF 名は正確に入力してください。任意のラベルがパネルに表示されます。STATE と TX_PWR は上にすでにあります。</translation>
+    </message>
+    <message>
+        <source>Numeric formulas use {FIELD}, decimal constants with a dot, +, -, *, / and parentheses. Refer only to configured numeric custom fields. Missing inputs leave the result empty; the formula and input locale are recorded with the QSO.</source>
+        <translation>数値式では、{FIELD}、ドット、+、-、*、/、および括弧を含む 10 進定数を使用します。設定された数値カスタムフィールドのみを参照してください。入力が欠落している場合、結果は空のままになります。式と入力ロケールは QSO とともに記録されます。</translation>
     </message>
     <message>
         <source>No custom fields configured.</source>
@@ -5306,16 +9768,84 @@ QSL の状態: %6 · UTC が不完全: %7。
         <translation>カスタム項目 %1 を外す</translation>
     </message>
     <message>
+        <source>Text</source>
+        <translation>文字</translation>
+    </message>
+    <message>
+        <source>Number</source>
+        <translation>番号</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>日付</translation>
+    </message>
+    <message>
+        <source>Boolean</source>
+        <translation>ブール値</translation>
+    </message>
+    <message>
+        <source>List</source>
+        <translation>リスト</translation>
+    </message>
+    <message>
+        <source>Custom field type</source>
+        <translation>カスタムフィールドタイプ</translation>
+    </message>
+    <message>
+        <source>Unit</source>
+        <translation>ユニット</translation>
+    </message>
+    <message>
+        <source>Custom field unit</source>
+        <translation>カスタムフィールドユニット</translation>
+    </message>
+    <message>
+        <source>Allowed values, comma separated</source>
+        <translation>許可される値、カンマ区切り</translation>
+    </message>
+    <message>
+        <source>Custom field allowed values</source>
+        <translation>カスタムフィールドで許可される値</translation>
+    </message>
+    <message>
+        <source>Required if custom field…</source>
+        <translation>カスタムフィールドの場合は必須です…</translation>
+    </message>
+    <message>
+        <source>Required if custom field</source>
+        <translation>カスタムフィールドの場合は必須</translation>
+    </message>
+    <message>
+        <source>…equals this value</source>
+        <translation>…この値と等しい</translation>
+    </message>
+    <message>
+        <source>Required if field equals</source>
+        <translation>フィールドが等しい場合は必須</translation>
+    </message>
+    <message>
+        <source>Optional formula, e.g. {APP_POWER} * 2</source>
+        <translation>オプションの式。例: {APP_POWER} * 2</translation>
+    </message>
+    <message>
+        <source>Numeric derived field formula</source>
+        <translation>数値派生フィールドの式</translation>
+    </message>
+    <message>
+        <source>Repair invalid definitions…</source>
+        <translation>無効な定義を修復します…</translation>
+    </message>
+    <message>
         <source>Restore defaults</source>
         <translation>初期設定に戻す</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished"></translation>
+        <translation>キャンセル</translation>
     </message>
     <message>
         <source>Save</source>
-        <translation type="unfinished">保存</translation>
+        <translation>保存</translation>
     </message>
 </context>
 <context>
@@ -5335,6 +9865,14 @@ QSL の状態: %6 · UTC が不完全: %7。
     <message>
         <source>Choose fields</source>
         <translation>項目を選ぶ</translation>
+    </message>
+    <message>
+        <source>Cannot refresh while %1 contains a value and is removed or calculated. Copy or clear that value first.</source>
+        <translation>%1 に値が含まれており、削除または計算されている間は更新できません。まずその値をコピーまたはクリアします。</translation>
+    </message>
+    <message>
+        <source>Clear the current callsign before loading the queue.</source>
+        <translation>キューをロードする前に現在のコールサインをクリアします。</translation>
     </message>
     <message>
         <source>Full form (Ctrl+N)</source>
@@ -5359,6 +9897,46 @@ QSL の状態: %6 · UTC が不完全: %7。
     <message>
         <source>Callsign</source>
         <translation>コールサイン</translation>
+    </message>
+    <message>
+        <source>Force DXCC…</source>
+        <translation>DXCCを強制…</translation>
+    </message>
+    <message>
+        <source>Selected: %1 (%2)</source>
+        <translation>選択済み: %1 (%2)</translation>
+    </message>
+    <message>
+        <source>CQ zone (verify)</source>
+        <translation>CQゾーン（確認）</translation>
+    </message>
+    <message>
+        <source>ITU zone (verify)</source>
+        <translation>ITU ゾーン (確認)</translation>
+    </message>
+    <message>
+        <source>Call for local queue (not saved)</source>
+        <translation>ローカルキューの呼び出し（保存されません）</translation>
+    </message>
+    <message>
+        <source>Queue</source>
+        <translation>キュー</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>外す</translation>
+    </message>
+    <message>
+        <source>Move queued call up</source>
+        <translation>キューに入れられたコールアップを移動する</translation>
+    </message>
+    <message>
+        <source>Move queued call down</source>
+        <translation>キューに入れられたコールを下に移動する</translation>
+    </message>
+    <message>
+        <source>Load next</source>
+        <translation>次をロード</translation>
     </message>
     <message>
         <source>Date UTC</source>
@@ -5406,11 +9984,11 @@ QSL の状態: %6 · UTC が不完全: %7。
     </message>
     <message>
         <source>State</source>
-        <translation type="unfinished">州</translation>
+        <translation>州</translation>
     </message>
     <message>
         <source>TX pwr W</source>
-        <translation type="unfinished">送信出力 W</translation>
+        <translation>送信出力 W</translation>
     </message>
     <message>
         <source>Prop</source>
@@ -5425,6 +10003,26 @@ QSL の状態: %6 · UTC が不完全: %7。
         <translation>サテライトのモード</translation>
     </message>
     <message>
+        <source>Shared serial is assigned on save. Without a received grant, a local number may be used and may duplicate another station&apos;s number. Check the saved QSO before transmitting.</source>
+        <translation>保存時に共有シリアルが割り当てられます。許可を受信しないと、ローカル番号が使用され、別の局の番号と重複する可能性があります。保存したQSOを送信前に確認してください。</translation>
+    </message>
+    <message>
+        <source>Use experimental serial %1 · band %2 · event %3 · authority %4</source>
+        <translation>実験用シリアル %1 · バンド %2 · イベント %3 · 権限 %4 を使用します。</translation>
+    </message>
+    <message>
+        <source>Use experimental serial %1 (scope %2, authority %3) for this QSO</source>
+        <translation>この QSO には実験用シリアル %1 (スコープ %2、権限 %3) を使用してください</translation>
+    </message>
+    <message>
+        <source>Use experimental serial: no grant available</source>
+        <translation>実験用シリアルを使用します: 利用できる助成金はありません</translation>
+    </message>
+    <message>
+        <source>UDP IDs are unauthenticated; multiple authorities can issue the same number. Verify before transmitting.</source>
+        <translation>UDP ID は認証されていません。複数の当局が同じ番号を発行できます。送信する前に確認してください。</translation>
+    </message>
+    <message>
         <source>Nr rcvd</source>
         <translation>受けた Nr</translation>
     </message>
@@ -5433,12 +10031,60 @@ QSL の状態: %6 · UTC が不完全: %7。
         <translation>送った Nr</translation>
     </message>
     <message>
+        <source>Unavailable</source>
+        <translation>利用不可</translation>
+    </message>
+    <message>
+        <source>On save</source>
+        <translation>保存時</translation>
+    </message>
+    <message>
         <source>Comment</source>
         <translation>コメント</translation>
     </message>
     <message>
+        <source>Received zone and location</source>
+        <translation>受信ゾーンと位置</translation>
+    </message>
+    <message>
+        <source>Contest transmitter</source>
+        <translation>コンテスト送信機</translation>
+    </message>
+    <message>
+        <source>Not assigned</source>
+        <translation>割り当てられていません</translation>
+    </message>
+    <message>
+        <source>required if %1 = %2</source>
+        <translation>%1 = %2 の場合は必須</translation>
+    </message>
+    <message>
+        <source>calculated: %1</source>
+        <translation>計算値: %1</translation>
+    </message>
+    <message>
+        <source>Calculated when logging</source>
+        <translation>ログ記録時に計算されます</translation>
+    </message>
+    <message>
+        <source>YYYY-MM-DD</source>
+        <translation>YYYY-MM-DD</translation>
+    </message>
+    <message>
+        <source>Y or N</source>
+        <translation>Y または N</translation>
+    </message>
+    <message>
         <source>%1 (%2) value</source>
         <translation>%1 (%2) の値</translation>
+    </message>
+    <message>
+        <source>Custom field settings changed. Refresh the fields and review their values before saving.</source>
+        <translation>カスタムフィールドの設定が変更されました。保存する前にフィールドを更新し、値を確認します。</translation>
+    </message>
+    <message>
+        <source>Refresh fields</source>
+        <translation>フィールドを更新する</translation>
     </message>
     <message>
         <source>LOG QSO</source>
@@ -5621,6 +10267,520 @@ QSL の状態: %6 · UTC が不完全: %7。
     </message>
 </context>
 <context>
+    <name>PotaCatalogue</name>
+    <message>
+        <source>Cannot commit the catalogue file.</source>
+        <translation>カタログ ファイルをコミットできません。</translation>
+    </message>
+    <message>
+        <source>Cannot commit the catalogue.</source>
+        <translation>カタログをコミットできません。</translation>
+    </message>
+    <message>
+        <source>Cannot copy the CSV snapshot.</source>
+        <translation>CSV スナップショットをコピーできません。</translation>
+    </message>
+    <message>
+        <source>Cannot create a CSV snapshot.</source>
+        <translation>CSV スナップショットを作成できません。</translation>
+    </message>
+    <message>
+        <source>Cannot create a temporary catalogue.</source>
+        <translation>一時カタログを作成できません。</translation>
+    </message>
+    <message>
+        <source>Cannot create the catalogue directory.</source>
+        <translation>カタログ ディレクトリを作成できません。</translation>
+    </message>
+    <message>
+        <source>Cannot create the temporary catalogue.</source>
+        <translation>一時カタログを作成できません。</translation>
+    </message>
+    <message>
+        <source>Cannot initialise the catalogue.</source>
+        <translation>カタログを初期化できません。</translation>
+    </message>
+    <message>
+        <source>Cannot save the catalogue.</source>
+        <translation>カタログを保存できません。</translation>
+    </message>
+    <message>
+        <source>Cannot store catalogue metadata.</source>
+        <translation>カタログのメタデータを保存できません。</translation>
+    </message>
+    <message>
+        <source>Catalogue import cancelled or cannot read the CSV.</source>
+        <translation>カタログのインポートがキャンセルされたか、CSV を読み取れません。</translation>
+    </message>
+    <message>
+        <source>Catalogue import cancelled or cannot read the catalogue.</source>
+        <translation>カタログのインポートがキャンセルされたか、カタログを読み取れません。</translation>
+    </message>
+    <message>
+        <source>Catalogue import cancelled.</source>
+        <translation>カタログのインポートがキャンセルされました。</translation>
+    </message>
+    <message>
+        <source>Invalid POTA CSV header.</source>
+        <translation>POTA CSV ヘッダーが無効です。</translation>
+    </message>
+    <message>
+        <source>The CSV contains a malformed record.</source>
+        <translation>CSV に不正な形式のレコードが含まれています。</translation>
+    </message>
+    <message>
+        <source>The CSV contains an invalid reference or status.</source>
+        <translation>CSV に無効な参照またはステータスが含まれています。</translation>
+    </message>
+    <message>
+        <source>The CSV contains duplicate references or cannot be stored.</source>
+        <translation>CSV に重複した参照が含まれているか、保存できません。</translation>
+    </message>
+    <message>
+        <source>The CSV is empty or cannot be read.</source>
+        <translation>CSV が空であるか、読み取ることができません。</translation>
+    </message>
+    <message>
+        <source>The CSV is unavailable or exceeds the size limit.</source>
+        <translation>CSV は使用できないか、サイズ制限を超えています。</translation>
+    </message>
+    <message>
+        <source>The POTA CSV is missing required columns.</source>
+        <translation>POTA CSV に必須の列がありません。</translation>
+    </message>
+    <message>
+        <source>The destination changed and is not a POTA catalogue.</source>
+        <translation>送付先が変更になりPOTAカタログではなくなりました。</translation>
+    </message>
+    <message>
+        <source>The destination exists and is not a POTA catalogue.</source>
+        <translation>宛先は存在しますが、POTA カタログではありません。</translation>
+    </message>
+</context>
+<context>
+    <name>PredictDialog</name>
+    <message>
+        <source>PREDICT satellite tracker</source>
+        <translation>PREDICT衛星トラッカー</translation>
+    </message>
+    <message>
+        <source>PREDICT UDP server</source>
+        <translation>PREDICT UDP サーバー</translation>
+    </message>
+    <message>
+        <source>IP address</source>
+        <translation>IPアドレス</translation>
+    </message>
+    <message>
+        <source>Tracker IP address</source>
+        <translation>トラッカーのIPアドレス</translation>
+    </message>
+    <message>
+        <source>Tracker port</source>
+        <translation>トラッカーポート</translation>
+    </message>
+    <message>
+        <source>Exact satellite name</source>
+        <translation>正確な衛星名</translation>
+    </message>
+    <message>
+        <source>Read snapshot</source>
+        <translation>スナップショットの読み取り</translation>
+    </message>
+    <message>
+        <source>Snapshot received</source>
+        <translation>スナップショットを受信しました</translation>
+    </message>
+    <message>
+        <source>Tracker error: %1</source>
+        <translation>トラッカー エラー: %1</translation>
+    </message>
+    <message>
+        <source>Enter a numeric IP, port and satellite name (up to 25 characters).</source>
+        <translation>数値 IP、ポート、サテライト名を入力します (最大 25 文字)。</translation>
+    </message>
+    <message>
+        <source>Tracker is read-only. Rotor 1 moves only when you request or enable pointing.</source>
+        <translation>トラッカーは読み取り専用です。ローター 1 は、ポインティングを要求または有効にした場合にのみ動きます。</translation>
+    </message>
+    <message>
+        <source>Enter a valid UTC start in YYYY-MM-DDTHH:MM:SSZ format, or leave it empty for now.</source>
+        <translation>有効な UTC 開始を YYYY-MM-DDTHH:MM:SSZ 形式で入力するか、ここでは空のままにしておきます。</translation>
+    </message>
+    <message>
+        <source>Read the selected satellite before pointing the rotor.</source>
+        <translation>ローターを向ける前に、選択した衛星を読み取ります。</translation>
+    </message>
+    <message>
+        <source>Rotor 1 must be connected and support azimuth and elevation.</source>
+        <translation>ローター 1 を接続し、方位角と仰角をサポートする必要があります。</translation>
+    </message>
+    <message>
+        <source>Turn off Follow DX on rotor 1 before satellite pointing.</source>
+        <translation>衛星を指す前に、ローター 1 の Follow DX をオフにします。</translation>
+    </message>
+    <message>
+        <source>Rotor 1 is no longer ready for satellite pointing.</source>
+        <translation>ローター 1 は衛星指向の準備ができていません。</translation>
+    </message>
+    <message>
+        <source>Pointing requested for rotor 1; verify the rotor position.</source>
+        <translation>ローター 1 のポインティングが要求されました。ローターの位置を確認します。</translation>
+    </message>
+    <message>
+        <source>Stop requested. Verify that rotor 1 has stopped.</source>
+        <translation>停止が要求されました。ローター 1 が停止していることを確認します。</translation>
+    </message>
+    <message>
+        <source>No stop command was sent. Rotor 1 may still be moving.</source>
+        <translation>停止コマンドは送信されませんでした。ローター 1 はまだ動いている可能性があります。</translation>
+    </message>
+    <message>
+        <source>Automatic rotor tracking stopped: the rotor reported an error.</source>
+        <translation>自動ローター追跡が停止しました: ローターがエラーを報告しました。</translation>
+    </message>
+    <message>
+        <source>Automatic rotor tracking stopped: rotor unavailable or Follow DX enabled.</source>
+        <translation>自動ローター追跡が停止しました: ローターが使用できないか、Follow DX が有効になっています。</translation>
+    </message>
+    <message>
+        <source>Automatic rotor tracking stopped for another rotor command.</source>
+        <translation>自動ローター追跡は別のローターコマンドのために停止されました。</translation>
+    </message>
+    <message>
+        <source>Automatic rotor tracking stopped because rotor limits are changing.</source>
+        <translation>ローターの制限が変化しているため、ローターの自動追跡が停止しました。</translation>
+    </message>
+    <message>
+        <source>Select a transponder model.</source>
+        <translation>トランスポンダーのモデルを選択します。</translation>
+    </message>
+    <message>
+        <source>Pass selected for review; no radio command sent.</source>
+        <translation>レビューのためにパスが選択されました。無線コマンドは送信されませんでした。</translation>
+    </message>
+    <message>
+        <source>Reading…</source>
+        <translation>読んでいます…</translation>
+    </message>
+    <message>
+        <source>Passes received; orbital data changed, so the previous tracker reading was cleared.</source>
+        <translation>受け取ったパス。軌道データが変更されたため、以前のトラッカー読み取り値はクリアされました。</translation>
+    </message>
+    <message>
+        <source>Requested passes received</source>
+        <translation>リクエストされたパスを受信しました</translation>
+    </message>
+    <message>
+        <source>Incomplete schedule: %1</source>
+        <translation>不完全なスケジュール: %1</translation>
+    </message>
+    <message>
+        <source>Pass received; orbital data changed, so the previous tracker reading was cleared.</source>
+        <translation>パスを受け取りました。軌道データが変更されたため、以前のトラッカー読み取り値はクリアされました。</translation>
+    </message>
+    <message>
+        <source>Pass received; orbital data changed, so the previous schedule was cleared.</source>
+        <translation>パスを受け取りました。軌道データが変更されたため、以前のスケジュールはクリアされました。</translation>
+    </message>
+    <message>
+        <source>Snapshot received; orbital data changed, so previous predictions were cleared.</source>
+        <translation>スナップショットを受信しました。軌道データが変化したため、以前の予測はクリアされました。</translation>
+    </message>
+    <message>
+        <source>Automatic rotor tracking stopped; review the tracker and rotor.</source>
+        <translation>ローターの自動追跡が停止しました。トラッカーとローターを見直してください。</translation>
+    </message>
+    <message>
+        <source>Automatic rotor tracking stopped.</source>
+        <translation>ローターの自動追跡が停止しました。</translation>
+    </message>
+    <message>
+        <source>Point rotor 1 to satellite</source>
+        <translation>ローター 1 を衛星に向けます</translation>
+    </message>
+    <message>
+        <source>Point rotor 1 to the current satellite position</source>
+        <translation>ローター 1 を現在の衛星位置に向けます</translation>
+    </message>
+    <message>
+        <source>Other clients of an external rotor server may issue commands that this tracker cannot detect.</source>
+        <translation>外部ローター サーバーの他のクライアントは、このトラッカーが検出できないコマンドを発行する可能性があります。</translation>
+    </message>
+    <message>
+        <source>Track satellite with rotor 1 automatically</source>
+        <translation>ローター1で衛星を自動追尾</translation>
+    </message>
+    <message>
+        <source>Automatic rotor tracking stopped; verify the rotor has stopped.</source>
+        <translation>ローターの自動追跡が停止しました。ローターが停止していることを確認します。</translation>
+    </message>
+    <message>
+        <source>Transponder model</source>
+        <translation>トランスポンダーのモデル</translation>
+    </message>
+    <message>
+        <source>Independent frequencies / FM</source>
+        <translation>独立した周波数/FM</translation>
+    </message>
+    <message>
+        <source>Linear: inverting</source>
+        <translation>リニア: 反転</translation>
+    </message>
+    <message>
+        <source>Linear: non-inverting</source>
+        <translation>リニア: 非反転</translation>
+    </message>
+    <message>
+        <source>Uplink centre offset (kHz)</source>
+        <translation>アップリンク中心オフセット (kHz)</translation>
+    </message>
+    <message>
+        <source>Uplink centre offset in kHz</source>
+        <translation>アップリンク中心オフセット (kHz)</translation>
+    </message>
+    <message>
+        <source>Half bandwidth (kHz)</source>
+        <translation>半値帯域幅 (kHz)</translation>
+    </message>
+    <message>
+        <source>Linear half bandwidth in kHz</source>
+        <translation>線形半帯域幅 (kHz)</translation>
+    </message>
+    <message>
+        <source>Enter nominal uplink/downlink centre frequencies and half bandwidth for this transponder. This ideal 1:1 mapping is not a satellite catalogue; verify current limits and operating mode.</source>
+        <translation>このトランスポンダの公称アップリンク/ダウンリンク中心周波数と半帯域幅を入力します。この理想的な 1:1 マッピングは衛星カタログではありません。電流制限と動作モードを確認してください。</translation>
+    </message>
+    <message>
+        <source>Uplink centre TX MHz</source>
+        <translation>アップリンクセンターTX MHz</translation>
+    </message>
+    <message>
+        <source>Downlink centre RX MHz</source>
+        <translation>ダウンリンクセンター RX MHz</translation>
+    </message>
+    <message>
+        <source>Planning start UTC: YYYY-MM-DDTHH:MM:SSZ (empty = now)</source>
+        <translation>計画開始 UTC: YYYY-MM-DDTHH:MM:SSZ (空 = 現在)</translation>
+    </message>
+    <message>
+        <source>Optional UTC planning start</source>
+        <translation>オプションの UTC 計画の開始</translation>
+    </message>
+    <message>
+        <source>Minimum sampled elevation (°)</source>
+        <translation>最小サンプリング標高 (°)</translation>
+    </message>
+    <message>
+        <source>Minimum sampled elevation in degrees</source>
+        <translation>サンプリングされた最小標高 (度単位)</translation>
+    </message>
+    <message>
+        <source>Number of passes</source>
+        <translation>パス数</translation>
+    </message>
+    <message>
+        <source>Number of predicted passes</source>
+        <translation>予測パス数</translation>
+    </message>
+    <message>
+        <source>Plan passes</source>
+        <translation>プランパス</translation>
+    </message>
+    <message>
+        <source>Predicting passes…</source>
+        <translation>パスを予測中…</translation>
+    </message>
+    <message>
+        <source>Enter a valid server and satellite name.</source>
+        <translation>有効なサーバーとサテライト名を入力します。</translation>
+    </message>
+    <message>
+        <source>Cancel plan</source>
+        <translation>プランをキャンセルする</translation>
+    </message>
+    <message>
+        <source>Predicting pass %1 of %2…</source>
+        <translation>%2 のパス %1 を予測しています…</translation>
+    </message>
+    <message>
+        <source>Showing %1 of %2 predicted passes at or above the minimum sampled elevation.</source>
+        <translation>%1 または %2 の予測通過が最小サンプル標高以上であることを示しています。</translation>
+    </message>
+    <message>
+        <source>Predictions use sampled elevations and the same TLE. Check the TLE epoch and current operating conditions before use.</source>
+        <translation>予測では、サンプリングされた標高と同じ TLE が使用されます。使用前に TLE エポックと現在の動作条件を確認してください。</translation>
+    </message>
+    <message>
+        <source>UTC %1 – %2 · maximum sampled elevation %3° · TLE epoch %4</source>
+        <translation>UTC %1 – %2 · 最大サンプリング標高 %3° · TLE エポック %4</translation>
+    </message>
+    <message>
+        <source>Selected</source>
+        <translation>選択済み</translation>
+    </message>
+    <message>
+        <source>Select</source>
+        <translation>選択</translation>
+    </message>
+    <message>
+        <source>Select pass %1</source>
+        <translation>パス %1 を選択します</translation>
+    </message>
+    <message>
+        <source>Selected pass UTC: %1 – %2 · maximum sampled elevation %3°</source>
+        <translation>選択されたパス UTC: %1 – %2 · サンプリングされた最大標高 %3°</translation>
+    </message>
+    <message>
+        <source>Satellite: %1</source>
+        <translation>衛星: %1</translation>
+    </message>
+    <message>
+        <source>Azimuth: %1° · Elevation: %2°</source>
+        <translation>方位角：%1°・仰角：%2°</translation>
+    </message>
+    <message>
+        <source>Below the tracker station&apos;s horizon at this snapshot. Verify the pass and station location before operating.</source>
+        <translation>このスナップショットではトラッカー ステーションの地平線の下にあります。運行前にパスと駅の位置を確認してください。</translation>
+    </message>
+    <message>
+        <source>Next AOS/LOS (Unix UTC): %1</source>
+        <translation>次の AOS/LOS (Unix UTC): %1</translation>
+    </message>
+    <message>
+        <source>Doppler at 100 MHz: %1 Hz</source>
+        <translation>100 MHz のドップラー: %1 Hz</translation>
+    </message>
+    <message>
+        <source>Received (UTC): %1</source>
+        <translation>受信済み (UTC): %1</translation>
+    </message>
+    <message>
+        <source>TLE epoch (UTC): %1</source>
+        <translation>TLE エポック (UTC): %1</translation>
+    </message>
+    <message>
+        <source>TLE age unavailable</source>
+        <translation>TLE の年齢は利用できません</translation>
+    </message>
+    <message>
+        <source>TLE epoch is in the future; check clocks.</source>
+        <translation>TLE の時代は未来です。時計をチェックします。</translation>
+    </message>
+    <message>
+        <source>TLE is %1 days old; update orbital data before use.</source>
+        <translation>TLE は %1 日前です。使用前に軌道データを更新してください。</translation>
+    </message>
+    <message>
+        <source>TLE age: %1 days (check suitability for this satellite).</source>
+        <translation>TLE 経過期間: %1 日 (この衛星への適合性を確認してください)。</translation>
+    </message>
+    <message>
+        <source>A received snapshot does not guarantee current tracking. PREDICT must be running and its orbital data must be maintained.</source>
+        <translation>受信したスナップショットは現在の追跡を保証しません。 PREDICT が実行されており、その軌道データが維持されている必要があります。</translation>
+    </message>
+    <message>
+        <source>Port</source>
+        <translation>ポート</translation>
+    </message>
+    <message>
+        <source>Load satellites</source>
+        <translation>サテライトをロードする</translation>
+    </message>
+    <message>
+        <source>Available tracked satellites</source>
+        <translation>利用可能な追跡衛星</translation>
+    </message>
+    <message>
+        <source>Satellite list received</source>
+        <translation>衛星リストを受信しました</translation>
+    </message>
+    <message>
+        <source>Enter a numeric IP and a valid port.</source>
+        <translation>数値 IP と有効なポートを入力します。</translation>
+    </message>
+    <message>
+        <source>Refresh automatically (2.5 s after each reading)</source>
+        <translation>自動的に更新 (各読み取り後 2.5 秒)</translation>
+    </message>
+    <message>
+        <source>Predict next pass</source>
+        <translation>次のパスを予測する</translation>
+    </message>
+    <message>
+        <source>Following pass</source>
+        <translation>次のパス</translation>
+    </message>
+    <message>
+        <source>Cancel prediction</source>
+        <translation>予測をキャンセルする</translation>
+    </message>
+    <message>
+        <source>Predicting pass…</source>
+        <translation>パスを予測中…</translation>
+    </message>
+    <message>
+        <source>Pass received</source>
+        <translation>パスを受け取りました</translation>
+    </message>
+    <message>
+        <source>Enter a valid server and satellite name for pass prediction.</source>
+        <translation>通過予測に使用する有効なサーバーと衛星名を入力します。</translation>
+    </message>
+    <message>
+        <source>Prediction TLE epoch: %1</source>
+        <translation>予測 TLE エポック: %1</translation>
+    </message>
+    <message>
+        <source>Orbital data may be stale; verify before use.</source>
+        <translation>軌道データが古い可能性があります。使用前に確認してください。</translation>
+    </message>
+    <message>
+        <source>Read the selected satellite first.</source>
+        <translation>最初に選択した衛星を読み取ります。</translation>
+    </message>
+    <message>
+        <source>Finish or close the existing satellite QSO draft first.</source>
+        <translation>まず既存の衛星 QSO ドラフトを終了または閉じます。</translation>
+    </message>
+    <message>
+        <source>Review the draft before saving; no radio command was sent.</source>
+        <translation>保存する前に下書きを確認します。無線コマンドは送信されませんでした。</translation>
+    </message>
+    <message>
+        <source>Nominal uplink TX MHz</source>
+        <translation>公称アップリンク TX MHz</translation>
+    </message>
+    <message>
+        <source>Nominal downlink RX MHz</source>
+        <translation>公称ダウンリンク RX MHz</translation>
+    </message>
+    <message>
+        <source>Preview Doppler</source>
+        <translation>ドップラーのプレビュー</translation>
+    </message>
+    <message>
+        <source>Corrected TX %1 MHz · RX %2 MHz</source>
+        <translation>TX %1 MHz・RX %2 MHzを修正</translation>
+    </message>
+    <message>
+        <source>Prepare QSO…</source>
+        <translation>QSO を準備します…</translation>
+    </message>
+    <message>
+        <source>Tracker reading expired; read it again.</source>
+        <translation>トラッカーの読み取り期限が切れました。もう一度読んでください。</translation>
+    </message>
+    <message>
+        <source>Read-only: the tracker controls neither radio nor rotor</source>
+        <translation>読み取り専用: トラッカーは、ラジオやロータを制御しません</translation>
+    </message>
+    <message>
+        <source>Pass UTC: %1 – %2 · maximum sampled elevation %3°</source>
+        <translation>UTCを渡して下さい:%1 – %2 ·最高のサンプル高度%3°</translation>
+    </message>
+</context>
+<context>
     <name>PropagationPanel</name>
     <message>
         <source>good</source>
@@ -5734,6 +10894,10 @@ QSL の状態: %6 · UTC が不完全: %7。
         <translation>Club Log のダウンロードに別の局のコールサインが含まれています。何もインポートされていません</translation>
     </message>
     <message>
+        <source>Cannot estimate this import: %1</source>
+        <translation>このインポートを推定できません: %1</translation>
+    </message>
+    <message>
         <source>Club Log download contains an invalid remote QSO identifier; nothing was imported</source>
         <translation>Club Log のダウンロードに無効なリモート QSO 識別子が含まれています。何もインポートされていません</translation>
     </message>
@@ -5746,12 +10910,36 @@ QSL の状態: %6 · UTC が不完全: %7。
         <translation>プレビュー用の一時的な Club Log ダウンロードを準備できません</translation>
     </message>
     <message>
+        <source>Log file changed before the paper QSL operation</source>
+        <translation>ペーパー QSL 操作の前にログ ファイルが変更されました</translation>
+    </message>
+    <message>
+        <source>Log identity changed before the paper QSL operation</source>
+        <translation>ペーパー QSL 操作の前にログ ID が変更されました</translation>
+    </message>
+    <message>
+        <source>Log file changed during the paper QSL operation</source>
+        <translation>ペーパーQSL操作中にログファイルが変更されました</translation>
+    </message>
+    <message>
         <source>The original QSO no longer matches the log.</source>
         <translation>元の QSO がログと一致しなくなりました。</translation>
     </message>
     <message>
+        <source>Cannot read current QSL status: %1</source>
+        <translation>現在の QSL ステータスを読み取れません: %1</translation>
+    </message>
+    <message>
         <source>The original log is unavailable.</source>
         <translation>元のログは利用できません。</translation>
+    </message>
+    <message>
+        <source>The original log file changed.</source>
+        <translation>元のログ ファイルが変更されました。</translation>
+    </message>
+    <message>
+        <source>Log identity changed during email preparation</source>
+        <translation>電子メールの準備中にログ ID が変更されました</translation>
     </message>
 </context>
 <context>
@@ -5809,8 +10997,44 @@ QSL の状態: %6 · UTC が不完全: %7。
         <translation>API キーが受け付けられませんでした%1。crx.cloud（ユーザー → My account → my-api）で確認し、設定 → QSL のサービス にもう一度貼り付けてください</translation>
     </message>
     <message>
+        <source>TQSL cancelled after launch; check LoTW before retrying</source>
+        <translation>TQSL は開始後にキャンセルされました。再試行する前に LoTW を確認してください</translation>
+    </message>
+    <message>
+        <source>TQSL received an unexpected LoTW response; check LoTW before retrying (%1)</source>
+        <translation>TQSL は予期しない LoTW 応答を受信しました。再試行する前に LoTW を確認してください (%1)</translation>
+    </message>
+    <message>
+        <source>TQSL network failure; check LoTW before retrying (%1)</source>
+        <translation>TQSL ネットワーク障害。再試行する前に LoTW を確認してください (%1)</translation>
+    </message>
+    <message>
+        <source>TQSL: error %1 %2; check LoTW before retrying</source>
+        <translation>TQSL: エラー %1 %2;再試行する前に LoTW を確認してください</translation>
+    </message>
+    <message>
+        <source>CRX Logbook: unrecognised response; check the remote log before retrying</source>
+        <translation>CRX ログブック: 認識できない応答。再試行する前にリモートログを確認してください</translation>
+    </message>
+    <message>
+        <source>CRX Logbook: conflicting success and error; check the remote log before retrying</source>
+        <translation>CRX ログブック: 成功とエラーが競合しています。再試行する前にリモートログを確認してください</translation>
+    </message>
+    <message>
+        <source>CRX Logbook: contradictory HTTP status %1; check the remote log before retrying</source>
+        <translation>CRX ログブック: 矛盾した HTTP ステータス %1;再試行する前にリモートログを確認してください</translation>
+    </message>
+    <message>
+        <source>CRX Logbook: duplicate response is ambiguous; check the remote log before retrying</source>
+        <translation>CRX ログブック: 重複した応答があいまいです。再試行する前にリモートログを確認してください</translation>
+    </message>
+    <message>
         <source>unexpected answer</source>
         <translation>予期しない応答</translation>
+    </message>
+    <message>
+        <source>Wavelog: response uncertain; check the remote log before retrying</source>
+        <translation>Wavelog: 反応は不確実。再試行する前にリモートログを確認してください</translation>
     </message>
     <message>
         <source>Wavelog: already there</source>
@@ -5915,7 +11139,7 @@ QSL の状態: %6 · UTC が不完全: %7。
     <name>QslCardController</name>
     <message>
         <source>No QSO to make a card for.</source>
-        <translation type="unfinished">カードにする QSO がありません。</translation>
+        <translation>カードにする QSO がありません。</translation>
     </message>
 </context>
 <context>
@@ -6324,6 +11548,18 @@ QSL の状態: %6 · UTC が不完全: %7。
 <context>
     <name>QslDownload</name>
     <message>
+        <source>eQSL: conflicting repeated field %1 in record %2; review the response</source>
+        <translation>eQSL: レコード %2 の繰り返しフィールド %1 が競合しています。応答を確認する</translation>
+    </message>
+    <message>
+        <source>eQSL: invalid or incomplete ADIF response</source>
+        <translation>eQSL: 無効または不完全な ADIF 応答</translation>
+    </message>
+    <message>
+        <source>QRZ: invalid or incomplete ADIF response</source>
+        <translation>QRZ: 無効または不完全な ADIF 応答</translation>
+    </message>
+    <message>
         <source>QRZ: unexpected answer</source>
         <translation>QRZ: 思いがけない応答です</translation>
     </message>
@@ -6334,6 +11570,14 @@ QSL の状態: %6 · UTC が不完全: %7。
     <message>
         <source>QRZ: %1</source>
         <translation>QRZ: %1</translation>
+    </message>
+    <message>
+        <source>QRZ: conflicting repeated field %1 in record %2; review the response</source>
+        <translation>QRZ: レコード %2 内の繰り返しフィールド %1 が競合しています。応答を確認する</translation>
+    </message>
+    <message>
+        <source>eQSL: username and password are required</source>
+        <translation>eQSL: ユーザー名とパスワードが必要です</translation>
     </message>
     <message>
         <source>eQSL: download stopped</source>
@@ -6352,8 +11596,20 @@ QSL の状態: %6 · UTC が不完全: %7。
         <translation>eQSL: ファイルが用意されませんでした (%1)</translation>
     </message>
     <message>
+        <source>QRZ: logbook API key is required</source>
+        <translation>QRZ: ログブック API キーが必要です</translation>
+    </message>
+    <message>
+        <source>QRZ Logbook refused the confirmation request (HTTP %1). Check the Logbook API key and subscription.</source>
+        <translation>QRZ ログブックは確認リクエスト (HTTP %1) を拒否しました。 Logbook API キーとサブスクリプションを確認します。</translation>
+    </message>
+    <message>
         <source>QRZ: download stopped</source>
         <translation>QRZ: 取り込みを止めました</translation>
+    </message>
+    <message>
+        <source>QRZ: pagination could not continue safely; no confirmations were imported</source>
+        <translation>QRZ: ページネーションを安全に続行できませんでした。確認はインポートされませんでした</translation>
     </message>
 </context>
 <context>
@@ -6431,6 +11687,62 @@ QSL の状態: %6 · UTC が不完全: %7。
         <translation>エラー</translation>
     </message>
     <message>
+        <source>Save LoTW report</source>
+        <translation>LoTWレポートを保存する</translation>
+    </message>
+    <message>
+        <source>Text files (*.txt)</source>
+        <translation>テキストファイル (*.txt)</translation>
+    </message>
+    <message>
+        <source>LoTW report saved.</source>
+        <translation>LoTWレポートが保存されました。</translation>
+    </message>
+    <message>
+        <source>This candidate has changed or is no longer available. Run the download again.</source>
+        <translation>この候補者は変更されたか、利用できなくなりました。ダウンロードを再度実行します。</translation>
+    </message>
+    <message>
+        <source>own location updated</source>
+        <translation>自分の位置情報が更新されました</translation>
+    </message>
+    <message>
+        <source>details updated</source>
+        <translation>詳細が更新されました</translation>
+    </message>
+    <message>
+        <source>other profile</source>
+        <translation>他のプロフィール</translation>
+    </message>
+    <message>
+        <source>ambiguous</source>
+        <translation>曖昧な</translation>
+    </message>
+    <message>
+        <source>location differs</source>
+        <translation>場所が異なります</translation>
+    </message>
+    <message>
+        <source>database error</source>
+        <translation>データベースエラー</translation>
+    </message>
+    <message>
+        <source>invalid</source>
+        <translation>無効な</translation>
+    </message>
+    <message>
+        <source>QSO IDs: %1</source>
+        <translation>QSO ID: %1</translation>
+    </message>
+    <message>
+        <source>%1 (%2): %3 new, %4 already marked, %5 not matched, %6 invalid, %7 ambiguous, %8 database errors</source>
+        <translation>%1 (%2): %3 は新規、%4 はすでにマークされています、%5 は一致しません、%6 は無効です、%7 は曖昧です、%8 データベース エラー</translation>
+    </message>
+    <message>
+        <source>database errors</source>
+        <translation>データベースエラー</translation>
+    </message>
+    <message>
         <source>No confirmations downloaded yet: use LoTW, eQSL or QRZ in the QSL tab.</source>
         <translation>まだ確認をダウンロードしていません。QSL タブで LoTW、eQSL、QRZ を使ってください。</translation>
     </message>
@@ -6455,6 +11767,22 @@ QSL の状態: %6 · UTC が不完全: %7。
         <translation>すべて</translation>
     </message>
     <message>
+        <source>Details updated</source>
+        <translation>詳細を更新しました</translation>
+    </message>
+    <message>
+        <source>Own location updated</source>
+        <translation>自分の位置情報が更新されました</translation>
+    </message>
+    <message>
+        <source>Ambiguous</source>
+        <translation>あいまいな</translation>
+    </message>
+    <message>
+        <source>Location differences</source>
+        <translation>場所の違い</translation>
+    </message>
+    <message>
         <source>only new DXCC</source>
         <translation>新しい DXCC のみ</translation>
     </message>
@@ -6465,6 +11793,14 @@ QSL の状態: %6 · UTC が不完全: %7。
     <message>
         <source>Pick a row</source>
         <translation>行を選んでください</translation>
+    </message>
+    <message>
+        <source>Candidates are from the saved download summary; recheck the current log before acting.</source>
+        <translation>候補は保存されたダウンロード概要からのものです。行動する前に現在のログを再確認してください。</translation>
+    </message>
+    <message>
+        <source>Open QSO</source>
+        <translation>QSOを開く</translation>
     </message>
     <message>
         <source>The eQSL card of a row shows up here.</source>
@@ -6483,6 +11819,10 @@ QSL の状態: %6 · UTC が不完全: %7。
         <translation>QSO を開く</translation>
     </message>
     <message>
+        <source>Save LoTW report…</source>
+        <translation>LoTW レポートを保存します…</translation>
+    </message>
+    <message>
         <source>Copy as text</source>
         <translation>テキストとしてコピー</translation>
     </message>
@@ -6497,6 +11837,462 @@ QSL の状態: %6 · UTC が不完全: %7。
     <message>
         <source>Close</source>
         <translation>閉じる</translation>
+    </message>
+</context>
+<context>
+    <name>QslOcrDialog</name>
+    <message>
+        <source>Read QSL image locally</source>
+        <translation>QSL イメージをローカルで読み取る</translation>
+    </message>
+    <message>
+        <source>Review every result</source>
+        <translation>すべての結果を確認する</translation>
+    </message>
+    <message>
+        <source>Select a local QSL image</source>
+        <translation>ローカル QSL 画像を選択してください</translation>
+    </message>
+    <message>
+        <source>Images (*.png *.jpg *.jpeg *.tif *.tiff *.bmp *.webp)</source>
+        <translation>画像 (*.png *.jpg *.jpeg *.tif *.tiff *.bmp *.webp)</translation>
+    </message>
+    <message>
+        <source>All files (*)</source>
+        <translation>すべてのファイル (*)</translation>
+    </message>
+    <message>
+        <source>Local OCR is a suggestion only. Verify calls, dates, times and every other field against the image. It does not change the QSO or confirmation status.</source>
+        <translation>ローカル OCR は単なる提案です。通話、日付、時刻、その他すべてのフィールドを画像と照合して確認します。 QSOや確認ステータスは変わりません。</translation>
+    </message>
+    <message>
+        <source>Choose image…</source>
+        <translation>画像を選択してください…</translation>
+    </message>
+    <message>
+        <source>No image selected</source>
+        <translation>画像が選択されていません</translation>
+    </message>
+    <message>
+        <source>Read image</source>
+        <translation>画像を読む</translation>
+    </message>
+    <message>
+        <source>Engine: %1 · English model</source>
+        <translation>エンジン：%1・英語モデル</translation>
+    </message>
+    <message>
+        <source>Tesseract OCR is not installed or not on the search path.</source>
+        <translation>Tesseract OCR がインストールされていないか、検索パス上にありません。</translation>
+    </message>
+    <message>
+        <source>Reading locally…</source>
+        <translation>ローカルで読んでいます…</translation>
+    </message>
+    <message>
+        <source>Recognized text</source>
+        <translation>認識されたテキスト</translation>
+    </message>
+    <message>
+        <source>Unverified suggestions — choose a callsign or enter one manually. Optional date and time filters use UTC and apply only when selected.</source>
+        <translation>未検証の提案 — コールサインを選択するか、手動で入力します。オプションの日付と時刻のフィルターは UTC を使用し、選択された場合にのみ適用されます。</translation>
+    </message>
+    <message>
+        <source>Choose a callsign…</source>
+        <translation>コールサインを選択してください…</translation>
+    </message>
+    <message>
+        <source>Manual callsign</source>
+        <translation>手動コールサイン</translation>
+    </message>
+    <message>
+        <source>similar calls</source>
+        <translation>同様の通話</translation>
+    </message>
+    <message>
+        <source>Include similar calls (one character added, removed, substituted or adjacent swap)</source>
+        <translation>同様の呼び出しを含めます (1 文字の追加、削除、置換、または隣接した入れ替え)</translation>
+    </message>
+    <message>
+        <source>Similar matches are suggestions only; verify each callsign on the image, including any slash.</source>
+        <translation>類似の一致は単なる提案です。スラッシュも含めて、画像上の各コールサインを確認します。</translation>
+    </message>
+    <message>
+        <source>A suggested time may be local. Confirm the UTC time and date before searching; no time-zone conversion is applied.</source>
+        <translation>推奨時間は現地のものである可能性があります。検索する前に UTC 時刻と日付を確認してください。タイムゾーン変換は適用されません。</translation>
+    </message>
+    <message>
+        <source>Manual UTC date YYYY-MM-DD</source>
+        <translation>手動 UTC 日付 YYYY-MM-DD</translation>
+    </message>
+    <message>
+        <source>Manual UTC date</source>
+        <translation>手動 UTC 日付</translation>
+    </message>
+    <message>
+        <source>Manual UTC time HH:MM</source>
+        <translation>手動 UTC 時間 HH:MM</translation>
+    </message>
+    <message>
+        <source>Manual UTC time</source>
+        <translation>手動 UTC 時間</translation>
+    </message>
+    <message>
+        <source>Manual date or time overrides its selected suggestion. Date and time filter the search; band and mode remain suggestions for review. Ambiguous dates require an explicit choice.</source>
+        <translation>手動の日付または時刻は、選択された提案を上書きします。日付と時刻で検索をフィルターします。バンドとモードは検討の余地があります。日付があいまいな場合は、明示的に選択する必要があります。</translation>
+    </message>
+    <message>
+        <source>Results for: %1</source>
+        <translation>結果: %1</translation>
+    </message>
+    <message>
+        <source>No matches for the selected search criteria in the current log.</source>
+        <translation>現在のログには、選択した検索条件に一致するものはありません。</translation>
+    </message>
+    <message>
+        <source>similar — verify</source>
+        <translation>同様 — 確認してください</translation>
+    </message>
+    <message>
+        <source>invalid recorded timestamp: %1</source>
+        <translation>記録されたタイムスタンプが無効です: %1</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>外す</translation>
+    </message>
+    <message>
+        <source>Remove QSO %1 from selection</source>
+        <translation>QSO %1 を選択から削除します</translation>
+    </message>
+    <message>
+        <source>Low-confidence words (below 75/100; not a probability)</source>
+        <translation>信頼性の低い単語 (75/100 未満、確率ではありません)</translation>
+    </message>
+    <message>
+        <source>Suggested callsigns</source>
+        <translation>推奨されるコールサイン</translation>
+    </message>
+    <message>
+        <source>Find exact callsign</source>
+        <translation>正確なコールサインを見つける</translation>
+    </message>
+    <message>
+        <source>Cancel search</source>
+        <translation>検索をキャンセルする</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>日付</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>時間</translation>
+    </message>
+    <message>
+        <source>Band</source>
+        <translation>バンド</translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <translation>モード</translation>
+    </message>
+    <message>
+        <source>Showing the first 100 matches; refine the search separately.</source>
+        <translation>最初の 100 件の一致を表示します。検索を個別に絞り込みます。</translation>
+    </message>
+    <message>
+        <source>Some suggestions are omitted; review the complete OCR text.</source>
+        <translation>いくつかの提案は省略されています。 OCR テキスト全体を確認します。</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>キャンセル</translation>
+    </message>
+    <message>
+        <source>Temporary image copy · SHA-256 %1…</source>
+        <translation>一時イメージコピー・SHA-256 %1…</translation>
+    </message>
+    <message>
+        <source>Selected for attachment: %1</source>
+        <translation>アタッチメントとして選択: %1</translation>
+    </message>
+    <message>
+        <source>Approval stores the OCR image copy and recognized text with the selected QSO; it does not mark them confirmed.</source>
+        <translation>承認では、選択した QSO とともに OCR イメージのコピーと認識されたテキストが保存されます。確認済みとしてマークされるわけではありません。</translation>
+    </message>
+    <message>
+        <source>Approve and attach copy</source>
+        <translation>承認してコピーを添付</translation>
+    </message>
+    <message>
+        <source>Cancel save</source>
+        <translation>保存をキャンセル</translation>
+    </message>
+    <message>
+        <source>Saved: %1 QSO, %2 new links</source>
+        <translation>保存済み: %1 QSO、%2 新しいリンク</translation>
+    </message>
+    <message>
+        <source>Use Import scan or image in the QSO detail to attach a different file separately.</source>
+        <translation>QSO 詳細でスキャンまたは画像をインポートを使用して、別のファイルを個別に添付します。</translation>
+    </message>
+    <message>
+        <source>Select QSO %1 for attachment</source>
+        <translation>添付ファイルとして QSO %1 を選択してください</translation>
+    </message>
+    <message>
+        <source>Use Import scan or image in the QSO detail to attach the original separately.</source>
+        <translation>QSOの細部の輸入のスキャンかイメージを使用して、原物の別々に付けて下さい。</translation>
+    </message>
+    <message>
+        <source>Unverified suggestions — select a callsign to search the current log.</source>
+        <translation>未検証の提案 — 現在のログを検索するコールサインを選択します。</translation>
+    </message>
+    <message>
+        <source>No exact callsign matches in the current log.</source>
+        <translation>現在のログに正確なコールサインマッチはありません。</translation>
+    </message>
+</context>
+<context>
+    <name>QslOcrHistoryDialog</name>
+    <message>
+        <source>OCR acquisition history</source>
+        <translation>OCR取得履歴</translation>
+    </message>
+    <message>
+        <source>Review every affected QSO</source>
+        <translation>影響を受けるすべての QSO を確認する</translation>
+    </message>
+    <message>
+        <source>Undo links created by this acquisition for up to %1 QSO? Existing or later-used links are protected. The image and audit record remain.</source>
+        <translation>この取得によって作成された最大 %1 QSO のリンクを元に戻しますか?既存のリンクまたは後で使用されるリンクは保護されます。画像と監査記録は残ります。</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>キャンセル</translation>
+    </message>
+    <message>
+        <source>Undo acquisition links</source>
+        <translation>取得リンクを元に戻す</translation>
+    </message>
+    <message>
+        <source>An acquisition can involve several QSO. Review every target before undoing it.</source>
+        <translation>取得には複数の QSO が含まれる場合があります。元に戻す前に、すべてのターゲットを確認してください。</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>更新</translation>
+    </message>
+    <message>
+        <source>Newer</source>
+        <translation>新しい</translation>
+    </message>
+    <message>
+        <source>Saved transcription revisions</source>
+        <translation>保存された転写リビジョン</translation>
+    </message>
+    <message>
+        <source>Older</source>
+        <translation>古い</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>閉じる</translation>
+    </message>
+    <message>
+        <source>Revision %1 · %2</source>
+        <translation>リビジョン %1 · %2</translation>
+    </message>
+    <message>
+        <source>No saved revisions.</source>
+        <translation>保存されたリビジョンはありません。</translation>
+    </message>
+    <message>
+        <source>This revision is truncated in the viewer.</source>
+        <translation>このリビジョンはビューアでは切り詰められます。</translation>
+    </message>
+    <message>
+        <source>Working…</source>
+        <translation>処理中…</translation>
+    </message>
+    <message>
+        <source>Undone</source>
+        <translation>元に戻す</translation>
+    </message>
+    <message>
+        <source>No OCR acquisitions for this QSO.</source>
+        <translation>この QSO では OCR 取得はありません。</translation>
+    </message>
+    <message>
+        <source>Image SHA-256: %1</source>
+        <translation>画像 SHA-256: %1</translation>
+    </message>
+    <message>
+        <source>Affected QSO (new links are marked +):</source>
+        <translation>影響を受ける QSO (新しいリンクには + のマークが付いています):</translation>
+    </message>
+    <message>
+        <source>changed or unavailable</source>
+        <translation>変更されたか利用不可</translation>
+    </message>
+    <message>
+        <source>Recognized text (first 4096 characters)</source>
+        <translation>認識されたテキスト (最初の 4096 文字)</translation>
+    </message>
+    <message>
+        <source>Operator-reviewed transcription (optional; previous revisions are retained)</source>
+        <translation>オペレーターが確認した転写 (オプション、以前のリビジョンは保持されます)</translation>
+    </message>
+    <message>
+        <source>The OCR preview is truncated; enter the reviewed text explicitly.</source>
+        <translation>OCR プレビューは切り詰められています。レビューしたテキストを明示的に入力します。</translation>
+    </message>
+    <message>
+        <source>Save reviewed text</source>
+        <translation>レビューしたテキストを保存する</translation>
+    </message>
+    <message>
+        <source>Review history…</source>
+        <translation>レビュー履歴…</translation>
+    </message>
+    <message>
+        <source>Latest review: %1</source>
+        <translation>最新のレビュー: %1</translation>
+    </message>
+    <message>
+        <source>No reviewed transcription saved</source>
+        <translation>レビュー済みの文字起こしは保存されていません</translation>
+    </message>
+    <message>
+        <source>Undo is unavailable because a link is legacy, changed or missing. Review manually.</source>
+        <translation>リンクがレガシーであるか、変更されているか、見つからないため、元に戻すことはできません。手動で確認します。</translation>
+    </message>
+    <message>
+        <source>Undo acquisition…</source>
+        <translation>取得を元に戻します…</translation>
+    </message>
+    <message>
+        <source>Undone at %1</source>
+        <translation>%1 で元に戻す</translation>
+    </message>
+</context>
+<context>
+    <name>QslPlanner</name>
+    <message>
+        <source>Log unavailable or route invalid</source>
+        <translation>ログが利用できないか、ルートが無効です</translation>
+    </message>
+    <message>
+        <source>Invalid saved QSL route cost</source>
+        <translation>保存された QSL ルート コストが無効です</translation>
+    </message>
+    <message>
+        <source>Saved QSL route cost does not match the route</source>
+        <translation>保存された QSL ルート コストがルートと一致しません</translation>
+    </message>
+    <message>
+        <source>Cannot read award data while planning: %1</source>
+        <translation>計画中に特典データを読み取れません: %1</translation>
+    </message>
+    <message>
+        <source>Invalid ADIF extra fields</source>
+        <translation>無効なADIF追加フィールド</translation>
+    </message>
+    <message>
+        <source>Invalid ADIF extra field value</source>
+        <translation>無効なADIF追加フィールド値</translation>
+    </message>
+    <message>
+        <source>Ambiguous ADIF extra fields</source>
+        <translation>あいまいなADIF追加フィールド</translation>
+    </message>
+    <message>
+        <source>Cannot read QSO %1 while planning: %2</source>
+        <translation>計画中に QSO %1 を読み取れません: %2</translation>
+    </message>
+</context>
+<context>
+    <name>QslServiceHints</name>
+    <message>
+        <source>LoTW · ARRL</source>
+        <translation>LoTW・ARRL</translation>
+    </message>
+    <message>
+        <source>LoTW · callbook</source>
+        <translation>LoTW・コールブック</translation>
+    </message>
+    <message>
+        <source>LoTW</source>
+        <translation>LoTW</translation>
+    </message>
+    <message>
+        <source>eQSL · member</source>
+        <translation>eQSL・メンバー</translation>
+    </message>
+    <message>
+        <source>eQSL · callbook</source>
+        <translation>eQSL・コールブック</translation>
+    </message>
+    <message>
+        <source>eQSL</source>
+        <translation>eQSL</translation>
+    </message>
+    <message>
+        <source>ARRL list: uploaded to LoTW within the last 365 days; not a QSO confirmation.</source>
+        <translation>ARRL リスト: 過去 365 日以内に LoTW にアップロードされました。 QSO確認ではありません。</translation>
+    </message>
+    <message>
+        <source>Callbook indication if available; dim means unknown, not a negative result.</source>
+        <translation>利用可能な場合はコールブックの表示。 dim は不明を意味し、否定的な結果ではありません。</translation>
+    </message>
+    <message>
+        <source>Listed in the official eQSL membership directory.</source>
+        <translation>公式 eQSL メンバーシップ ディレクトリに記載されています。</translation>
+    </message>
+    <message>
+        <source>The callbook reports that this station accepts eQSL.</source>
+        <translation>コールブックは、このステーションが eQSL を受け入れることを報告します。</translation>
+    </message>
+    <message>
+        <source>eQSL membership is unknown for this callsign.</source>
+        <translation>このコールサインの eQSL メンバーシップは不明です。</translation>
+    </message>
+    <message>
+        <source>QRZ profile</source>
+        <translation>QRZプロファイル</translation>
+    </message>
+    <message>
+        <source>QRZ</source>
+        <translation>QRZ</translation>
+    </message>
+    <message>
+        <source>Callbook profile lookup; it does not verify QRZ Logbook use.</source>
+        <translation>コールブック プロファイルの検索。 QRZ ログブックの使用を検証するものではありません。</translation>
+    </message>
+    <message>
+        <source>HamQTH profile</source>
+        <translation>HamQTH プロフィール</translation>
+    </message>
+    <message>
+        <source>HamQTH</source>
+        <translation>ハムQTH</translation>
+    </message>
+    <message>
+        <source>Callbook profile lookup; it does not verify logbook use.</source>
+        <translation>コールブック プロファイルの検索。ログブックの使用は検証されません。</translation>
+    </message>
+    <message>
+        <source>CRX</source>
+        <translation>CRX</translation>
+    </message>
+    <message>
+        <source>The other station&apos;s service status is unavailable.</source>
+        <translation>他局のサービス状態が不明です。</translation>
+    </message>
+    <message>
+        <source>HRDLog</source>
+        <translation>HRDログ</translation>
     </message>
 </context>
 <context>
@@ -6694,12 +12490,240 @@ QSL の状態: %6 · UTC が不完全: %7。
         <translation>自分のグリッド</translation>
     </message>
     <message>
+        <source>Review contest serial association</source>
+        <translation>レビューコンテスト連載協会</translation>
+    </message>
+    <message>
+        <source>Verify this association against your contest records. The request will be linked to this QSO; the QSO and serial will not be changed. Other conflicts can still prevent the repair.</source>
+        <translation>この関連付けをコンテストの記録と照合して検証してください。リクエストはこの QSO にリンクされます。 QSOとシリアルは変更されません。他の競合により修復が妨げられる可能性があります。</translation>
+    </message>
+    <message>
+        <source>QSO %1 · serial %2 · band %3 · event %4
+Session %5
+Authority %6 · station %7
+Request %8</source>
+        <translation>QSO %1 · シリアル %2 · バンド %3 · イベント %4
+セッション %5
+権限 %6 · ステーション%7
+リクエスト %8</translation>
+    </message>
+    <message>
+        <source>Restore association</source>
+        <translation>関連付けを復元する</translation>
+    </message>
+    <message>
+        <source>ADIF repair history</source>
+        <translation>ADIFの修理履歴</translation>
+    </message>
+    <message>
+        <source>Most recent 20 repairs. Original values are kept for review; this view does not restore them.</source>
+        <translation>最近の修理件数は20件。元の値はレビューのために保存されます。このビューではそれらは復元されません。</translation>
+    </message>
+    <message>
+        <source>Revision %1 · %2</source>
+        <translation>リビジョン %1 · %2</translation>
+    </message>
+    <message>
+        <source>Original:</source>
+        <translation>オリジナル:</translation>
+    </message>
+    <message>
+        <source>(truncated)</source>
+        <translation>(切り捨てられました)</translation>
+    </message>
+    <message>
+        <source>Kept keys:</source>
+        <translation>保持されているキー:</translation>
+    </message>
+    <message>
+        <source>After repair:</source>
+        <translation>修理後:</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>閉じる</translation>
+    </message>
+    <message>
+        <source>Cloud conflict history · read only</source>
+        <translation>クラウド競合履歴 · 読み取り専用</translation>
+    </message>
+    <message>
+        <source>These are versions retained by the cloud server. They do not change the local QSO.</source>
+        <translation>これらはクラウド サーバーによって保持されるバージョンです。ローカル QSO は変更されません。</translation>
+    </message>
+    <message>
+        <source>Loading cloud history…</source>
+        <translation>クラウド履歴を読み込み中…</translation>
+    </message>
+    <message>
+        <source>No cloud conflict history for this QSO.</source>
+        <translation>この QSO にはクラウド競合履歴がありません。</translation>
+    </message>
+    <message>
+        <source>Revision %1 · %2 · deleted: %3</source>
+        <translation>リビジョン %1 · %2 · 削除: %3</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>不明</translation>
+    </message>
+    <message>
+        <source>yes</source>
+        <translation>あり</translation>
+    </message>
+    <message>
+        <source>no</source>
+        <translation>いいえ</translation>
+    </message>
+    <message>
+        <source>Older history: metadata unavailable</source>
+        <translation>古い履歴: メタデータは利用できません</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>前へ</translation>
+    </message>
+    <message>
+        <source>Page %1</source>
+        <translation>ページ %1</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>次</translation>
+    </message>
+    <message>
+        <source>Recorded activation changes</source>
+        <translation>記録されたアクティベーションの変更</translation>
+    </message>
+    <message>
+        <source>These are application-recorded changes, not proof of the physical site or operator. Profile IDs refer to the recorded selection, not historical profile contents. Long values may be shortened.</source>
+        <translation>これらはアプリケーションによって記録された変更であり、物理的なサイトやオペレーターの証拠ではありません。プロファイル ID は、履歴プロファイルの内容ではなく、記録された選択を参照します。長い値は短縮される場合があります。</translation>
+    </message>
+    <message>
+        <source>%1 · %2 · programme %3 · reference %4 · grid %5 · profile ID %6
+Additional references: %7</source>
+        <translation>%1 · %2 · プログラム %3 · 参照 %4 · グリッド %5 · プロファイル ID %6
+追加の参照: %7</translation>
+    </message>
+    <message>
+        <source>%1 · %2 · recorded state is invalid or too large to display</source>
+        <translation>%1 · %2 · 記録された状態が無効であるか、大きすぎて表示できません</translation>
+    </message>
+    <message>
+        <source>Keep the existing association</source>
+        <translation>既存の関連付けを維持する</translation>
+    </message>
+    <message>
+        <source>Active session: %1</source>
+        <translation>アクティブなセッション: %1</translation>
+    </message>
+    <message>
+        <source>The session could not be checked; reload and review it before saving.</source>
+        <translation>セッションを確認できませんでした。保存する前にリロードして確認してください。</translation>
+    </message>
+    <message>
+        <source>Review recovered activation</source>
+        <translation>回復したアクティベーションを確認する</translation>
+    </message>
+    <message>
+        <source>The QSO overlaps an uncertain activation period. Check the original records and enter only known values. Review any existing session association below. Applying changes the draft; save the QSO separately.</source>
+        <translation>QSO は不確実なアクティベーション期間と重なっています。元のレコードを確認し、既知の値のみを入力してください。以下の既存のセッションの関連付けを確認してください。適用するとドラフトが変更されます。 QSOは別途保存してください。</translation>
+    </message>
+    <message>
+        <source>Existing session identifier: %1</source>
+        <translation>既存のセッション識別子: %1</translation>
+    </message>
+    <message>
+        <source>Remove this session association</source>
+        <translation>このセッションの関連付けを削除します</translation>
+    </message>
+    <message>
+        <source>Optional: choose a recorded session only after checking its dates and your records. Selection does not prove the QSO belongs to it.</source>
+        <translation>オプション: 日付と記録を確認した後でのみ、録画されたセッションを選択してください。選択は、QSO がそれに属することを証明するものではありません。</translation>
+    </message>
+    <message>
+        <source>Review recorded changes…</source>
+        <translation>記録された変更を確認します…</translation>
+    </message>
+    <message>
+        <source>Previous sessions</source>
+        <translation>以前のセッション</translation>
+    </message>
+    <message>
+        <source>Next sessions</source>
+        <translation>次のセッション</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>選択済み: %1</translation>
+    </message>
+    <message>
         <source>Station call</source>
         <translation>局のコールサイン</translation>
     </message>
     <message>
         <source>Operator</source>
         <translation>オペレータ</translation>
+    </message>
+    <message>
+        <source>My POTA reference</source>
+        <translation>自局の POTA リファレンス</translation>
+    </message>
+    <message>
+        <source>My SOTA reference</source>
+        <translation>自局の SOTA リファレンス</translation>
+    </message>
+    <message>
+        <source>My WWFF reference</source>
+        <translation>自局の WWFF リファレンス</translation>
+    </message>
+    <message>
+        <source>My IOTA reference</source>
+        <translation>私のIOTAリファレンス</translation>
+    </message>
+    <message>
+        <source>Apply reviewed values</source>
+        <translation>検討した値を適用する</translation>
+    </message>
+    <message>
+        <source>Review derived values</source>
+        <translation>導出された値を確認する</translation>
+    </message>
+    <message>
+        <source>Uses the formulas and numeric locale recorded with this QSO (%1). Review the proposed values; applying changes the draft only. Save the QSO separately.</source>
+        <translation>この QSO (%1) で記録された式と数値ロケールを使用します。提案された値を確認します。適用すると、ドラフトのみが変更されます。 QSO を個別に保存します。</translation>
+    </message>
+    <message>
+        <source>Apply to draft</source>
+        <translation>ドラフトに応募する</translation>
+    </message>
+    <message>
+        <source>The QSO or draft changed; review the calculation again.</source>
+        <translation>QSO またはドラフトが変更されました。もう一度計算を見直してください。</translation>
+    </message>
+    <message>
+        <source>Recovered activation period is uncertain. Review the site, references and operator against your records.</source>
+        <translation>回復したアクティベーション期間は不明です。サイト、参考資料、オペレーターを記録と照らし合わせて確認してください。</translation>
+    </message>
+    <message>
+        <source>Review activation…</source>
+        <translation>アクティベーションを確認してください…</translation>
+    </message>
+    <message>
+        <source>Derived values may be stale: %1. Recorded inputs or results may have changed, or the calculation may be inconsistent; values are not recalculated automatically.</source>
+        <translation>派生値が古い可能性があります: %1。記録された入力または結果が変更されているか、計算に一貫性がない可能性があります。値は自動的に再計算されません。</translation>
+    </message>
+    <message>
+        <source>Derived-field provenance cannot be checked for this QSO. Review the stored values and formula manually.</source>
+        <translation>この QSO では派生フィールドの来歴を確認できません。保存された値と式を手動で確認します。</translation>
+    </message>
+    <message>
+        <source>Review calculation…</source>
+        <translation>計算を確認してください…</translation>
+    </message>
+    <message>
+        <source>Force DXCC…</source>
+        <translation>DXCCを強制…</translation>
     </message>
     <message>
         <source>Band RX</source>
@@ -6738,8 +12762,44 @@ QSL の状態: %6 · UTC が不完全: %7。
         <translation>Y はい · N いいえ · R 依頼した · Q 列にある · I 無視 · M 直した · V 確かめた</translation>
     </message>
     <message>
+        <source>Contest transmitter</source>
+        <translation>コンテスト送信機</translation>
+    </message>
+    <message>
+        <source>Not assigned</source>
+        <translation>割り当てられていません</translation>
+    </message>
+    <message>
+        <source>Invalid saved value: %1</source>
+        <translation>無効な保存値: %1</translation>
+    </message>
+    <message>
+        <source>Received zone and location</source>
+        <translation>受信ゾーンと位置</translation>
+    </message>
+    <message>
+        <source>Clearing the received exchange also clears its saved numeric SRX value.</source>
+        <translation>受信した交換をクリアすると、保存されている SRX 数値もクリアされます。</translation>
+    </message>
+    <message>
         <source>Fields without a column of their own, kept exactly as they arrived (adif_extra). They go back out on export.</source>
         <translation>自分の列を持たない項目です。来たままの形で残します (adif_extra)。書き出すときにはそのまま出ていきます。</translation>
+    </message>
+    <message>
+        <source>(empty)</source>
+        <translation>（空）</translation>
+    </message>
+    <message>
+        <source>This QSO contains repeated identical ADIF field names. The guided repair cannot safely choose between them. Keep a backup and ask for assistance before changing this QSO.</source>
+        <translation>この QSO には、同一の ADIF フィールド名が繰り返し含まれています。ガイド付き修復では、これらの中から安全に選択することはできません。この QSO を変更する前にバックアップを保管し、支援を求めてください。</translation>
+    </message>
+    <message>
+        <source>I reviewed the selected original values</source>
+        <translation>選択した元の値を確認しました</translation>
+    </message>
+    <message>
+        <source>Resolve conflicting fields</source>
+        <translation>競合するフィールドを解決する</translation>
     </message>
     <message>
         <source>FIELD_NAME</source>
@@ -6752,6 +12812,14 @@ QSL の状態: %6 · UTC が不完全: %7。
     <message>
         <source>+ Add</source>
         <translation>+ 追加</translation>
+    </message>
+    <message>
+        <source>Cloud conflict history…</source>
+        <translation>クラウド競合履歴…</translation>
+    </message>
+    <message>
+        <source>ADIF repair history…</source>
+        <translation>ADIFの修理履歴…</translation>
     </message>
     <message>
         <source>No earlier revisions: this QSO has never been edited.</source>
@@ -6798,6 +12866,10 @@ QSL の状態: %6 · UTC が不完全: %7。
         <translation>空</translation>
     </message>
     <message>
+        <source>Confirm state</source>
+        <translation>状態の確認</translation>
+    </message>
+    <message>
         <source>Undo</source>
         <translation>元に戻す</translation>
     </message>
@@ -6838,6 +12910,30 @@ QSL の状態: %6 · UTC が不完全: %7。
         <translation>未確認</translation>
     </message>
     <message>
+        <source>This QSO contains conflicting ADIF fields. Some displayed values may be incomplete. Saving and exporting this QSO are disabled until the conflict is resolved.</source>
+        <translation>この QSO には競合する ADIF フィールドが含まれています。表示される値の一部が不完全である可能性があります。競合が解決されるまで、この QSO の保存とエクスポートは無効になります。</translation>
+    </message>
+    <message>
+        <source>This QSO could not be read safely. Some displayed values may be incomplete. Saving and exporting are disabled; keep a backup and ask for assistance.</source>
+        <translation>この QSO を安全に読み取ることができませんでした。表示される値の一部が不完全である可能性があります。保存とエクスポートは無効になっています。バックアップを取っておき、助けを求めてください。</translation>
+    </message>
+    <message>
+        <source>Could not read the contest serial association; review before changing this QSO.</source>
+        <translation>コンテストのシリアル関連付けを読み取ることができませんでした。この QSO を変更する前に確認してください。</translation>
+    </message>
+    <message>
+        <source>Contest serial: %1 · %2 · event %3 · authority %4. Band, session and sent serial are locked; a correction workflow is not yet available.</source>
+        <translation>コンテストシリアル: %1 · %2 · イベント %3 · 権限 %4。バンド、セッション、送信されたシリアルはロックされています。修正ワークフローはまだ利用できません。</translation>
+    </message>
+    <message>
+        <source>Review serial association…</source>
+        <translation>シリアルの関連付けを確認してください…</translation>
+    </message>
+    <message>
+        <source>No unambiguous missing association was found.</source>
+        <translation>明確な欠落関連は見つかりませんでした。</translation>
+    </message>
+    <message>
         <source>soft delete · kept in history</source>
         <translation>やわらかい削除 · 履歴に残ります</translation>
     </message>
@@ -6855,11 +12951,11 @@ QSL の状態: %6 · UTC が不完全: %7。
     </message>
     <message>
         <source>Read image with local OCR…</source>
-        <translation type="unfinished"></translation>
+        <translation>ローカル OCR で画像を読み取り…</translation>
     </message>
     <message>
         <source>OCR acquisition history…</source>
-        <translation type="unfinished"></translation>
+        <translation>OCR取得履歴…</translation>
     </message>
 </context>
 <context>
@@ -6869,16 +12965,24 @@ QSL の状態: %6 · UTC が不完全: %7。
         <translation>QSO マップ</translation>
     </message>
     <message>
+        <source>Path preview</source>
+        <translation>パスのプレビュー</translation>
+    </message>
+    <message>
         <source>Station or contact coordinates missing</source>
         <translation>局または交信の座標がありません</translation>
     </message>
     <message>
+        <source>Approximate destination (DXCC centre)</source>
+        <translation>おおよその目的地（DXCCセンター）</translation>
+    </message>
+    <message>
         <source>Satellite</source>
-        <translation type="unfinished">衛星</translation>
+        <translation>衛星</translation>
     </message>
     <message>
         <source>Replay</source>
-        <translation type="unfinished">デコードを再送</translation>
+        <translation>デコードを再送</translation>
     </message>
 </context>
 <context>
@@ -7126,6 +13230,297 @@ QSL の状態: %6 · UTC が不完全: %7。
     <message>
         <source>LoTW confirmation (month)</source>
         <translation>LoTW 確認（月）</translation>
+    </message>
+</context>
+<context>
+    <name>RadioNetDialog</name>
+    <message>
+        <source>Radio net manager</source>
+        <translation>ラジオネットマネージャー</translation>
+    </message>
+    <message>
+        <source>Roster entries do not create QSO</source>
+        <translation>名簿エントリは QSO を作成しません</translation>
+    </message>
+    <message>
+        <source>Edit participant</source>
+        <translation>参加者の編集</translation>
+    </message>
+    <message>
+        <source>Save participant</source>
+        <translation>参加者の保存</translation>
+    </message>
+    <message>
+        <source>The log changed; reopen the editor.</source>
+        <translation>ログが変更されました。エディタを再度開きます。</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>キャンセル</translation>
+    </message>
+    <message>
+        <source>Details updated · %1 · %2</source>
+        <translation>詳細が更新されました · %1 · %2</translation>
+    </message>
+    <message>
+        <source>Details updated</source>
+        <translation>詳細を更新しました</translation>
+    </message>
+    <message>
+        <source>Radio net session</source>
+        <translation>ラジオネットセッション</translation>
+    </message>
+    <message>
+        <source>New session name</source>
+        <translation>新しいセッション名</translation>
+    </message>
+    <message>
+        <source>New radio net session name</source>
+        <translation>新しい無線ネット セッション名</translation>
+    </message>
+    <message>
+        <source>Start session</source>
+        <translation>セッションを始める</translation>
+    </message>
+    <message>
+        <source>Close session</source>
+        <translation>セッションを閉じる</translation>
+    </message>
+    <message>
+        <source>Reopen</source>
+        <translation>再開</translation>
+    </message>
+    <message>
+        <source>Radio net reminders unavailable: %1</source>
+        <translation>ラジオ ネット リマインダーは利用できません: %1</translation>
+    </message>
+    <message>
+        <source>Reminder due for %1 — select session</source>
+        <translation>%1 のリマインダー — セッションを選択してください</translation>
+    </message>
+    <message>
+        <source>Started: %1 UTC</source>
+        <translation>開始日: %1 UTC</translation>
+    </message>
+    <message>
+        <source>Start or select a session.</source>
+        <translation>セッションを開始または選択します。</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>コールサイン</translation>
+    </message>
+    <message>
+        <source>Participant callsign</source>
+        <translation>参加者のコールサイン</translation>
+    </message>
+    <message>
+        <source>Participant differs from QSO call</source>
+        <translation>参加者がQSOコールとは異なります</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>名前</translation>
+    </message>
+    <message>
+        <source>Participant name</source>
+        <translation>参加者名</translation>
+    </message>
+    <message>
+        <source>Notes</source>
+        <translation>メモ</translation>
+    </message>
+    <message>
+        <source>Participant notes</source>
+        <translation>参加者のメモ</translation>
+    </message>
+    <message>
+        <source>Check in</source>
+        <translation>チェックイン</translation>
+    </message>
+    <message>
+        <source>Next turn</source>
+        <translation>次のターン</translation>
+    </message>
+    <message>
+        <source>Participants</source>
+        <translation>参加者</translation>
+    </message>
+    <message>
+        <source>Participant status for %1</source>
+        <translation>%1 の参加者ステータス</translation>
+    </message>
+    <message>
+        <source>Present</source>
+        <translation>プレゼント</translation>
+    </message>
+    <message>
+        <source>Waiting</source>
+        <translation>待っています</translation>
+    </message>
+    <message>
+        <source>Absent</source>
+        <translation>欠席</translation>
+    </message>
+    <message>
+        <source>Departed</source>
+        <translation>出発しました</translation>
+    </message>
+    <message>
+        <source>Move %1 up</source>
+        <translation>%1 を上に移動</translation>
+    </message>
+    <message>
+        <source>Move %1 down</source>
+        <translation>%1 を下に移動</translation>
+    </message>
+    <message>
+        <source>Participants: %1 · Present: %2 · Waiting: %3 · Absent: %4 · Departed: %5 · Check-ins: %6</source>
+        <translation>参加者: %1 · 現在: %2 · 待機中: %3 · 欠席: %4 · 出発: %5 · チェックイン: %6</translation>
+    </message>
+    <message>
+        <source>Session history</source>
+        <translation>セッション履歴</translation>
+    </message>
+    <message>
+        <source>Newer</source>
+        <translation>新しい</translation>
+    </message>
+    <message>
+        <source>Older</source>
+        <translation>古い</translation>
+    </message>
+    <message>
+        <source>Reminder set for %1 UTC</source>
+        <translation>%1 UTC に設定されたリマインダー</translation>
+    </message>
+    <message>
+        <source>Reminder cleared</source>
+        <translation>リマインダーがクリアされました</translation>
+    </message>
+    <message>
+        <source>Reminder (seconds)</source>
+        <translation>リマインダー (秒)</translation>
+    </message>
+    <message>
+        <source>Reminder duration in seconds</source>
+        <translation>リマインダーの持続時間（秒）</translation>
+    </message>
+    <message>
+        <source>Set reminder</source>
+        <translation>リマインダーを設定する</translation>
+    </message>
+    <message>
+        <source>Clear reminder</source>
+        <translation>明確なリマインダー</translation>
+    </message>
+    <message>
+        <source>Reminder in %1 s</source>
+        <translation>%1 秒後のリマインダー</translation>
+    </message>
+    <message>
+        <source>Reminder due</source>
+        <translation>リマインダーの期限</translation>
+    </message>
+    <message>
+        <source>Session started</source>
+        <translation>セッションが開始されました</translation>
+    </message>
+    <message>
+        <source>Session closed</source>
+        <translation>セッションは終了しました</translation>
+    </message>
+    <message>
+        <source>Session reopened</source>
+        <translation>セッションが再開されました</translation>
+    </message>
+    <message>
+        <source>Checked in · %1 · %2</source>
+        <translation>チェックインしました · %1 · %2</translation>
+    </message>
+    <message>
+        <source>Checked in</source>
+        <translation>チェックインしました</translation>
+    </message>
+    <message>
+        <source>Turn</source>
+        <translation>ターン</translation>
+    </message>
+    <message>
+        <source>Order changed</source>
+        <translation>順序が変更されました</translation>
+    </message>
+    <message>
+        <source>Status: %1</source>
+        <translation>ステータス: %1</translation>
+    </message>
+    <message>
+        <source>Export radio net session</source>
+        <translation>無線ネットセッションのエクスポート</translation>
+    </message>
+    <message>
+        <source>JSON files (*.json)</source>
+        <translation>JSON ファイル (*.json)</translation>
+    </message>
+    <message>
+        <source>Session exported.</source>
+        <translation>セッションがエクスポートされました。</translation>
+    </message>
+    <message>
+        <source>Export failed: %1</source>
+        <translation>エクスポートに失敗しました: %1</translation>
+    </message>
+    <message>
+        <source>Export JSON…</source>
+        <translation>JSON をエクスポート…</translation>
+    </message>
+    <message>
+        <source>Cancel export</source>
+        <translation>エクスポートをキャンセルする</translation>
+    </message>
+    <message>
+        <source>Finish or close the existing radio-net QSO draft first.</source>
+        <translation>まず、既存のラジオネット QSO ドラフトを終了するか閉じます。</translation>
+    </message>
+    <message>
+        <source>Edit…</source>
+        <translation>編集…</translation>
+    </message>
+    <message>
+        <source>Edit participant %1</source>
+        <translation>参加者を編集 %1</translation>
+    </message>
+    <message>
+        <source>New QSO…</source>
+        <translation>新しいQSO…</translation>
+    </message>
+    <message>
+        <source>Prepare QSO for %1</source>
+        <translation>%1 の QSO を準備する</translation>
+    </message>
+    <message>
+        <source>Reported session QSO</source>
+        <translation>報告されたセッション QSO</translation>
+    </message>
+    <message>
+        <source>Show history</source>
+        <translation>番組履歴</translation>
+    </message>
+    <message>
+        <source>Show reported QSO</source>
+        <translation>報告された QSO を表示</translation>
+    </message>
+    <message>
+        <source>Reported metadata may come from an imported log and does not prove local participation.</source>
+        <translation>報告されたメタデータはインポートされたログから取得されている可能性があり、ローカルの参加を証明するものではありません。</translation>
+    </message>
+    <message>
+        <source>Reported participant: %1</source>
+        <translation>報告された参加者: %1</translation>
+    </message>
+    <message>
+        <source>Recent session history (latest 200)</source>
+        <translation>最近のセッション履歴(200件)</translation>
     </message>
 </context>
 <context>
@@ -7712,6 +14107,88 @@ QSL の状態: %6 · UTC が不完全: %7。
     </message>
 </context>
 <context>
+    <name>RoverDialog</name>
+    <message>
+        <source>Rover location history</source>
+        <translation>ローバーの位置履歴</translation>
+    </message>
+    <message>
+        <source>Manual QSO locations; no radio control</source>
+        <translation>手動 QSO の場所。ラジコンはありません</translation>
+    </message>
+    <message>
+        <source>A session records locator changes. New manual QSO use the position for their UTC minute. Other incoming QSO are not changed.</source>
+        <translation>セッションはロケーターの変更を記録します。新しい手動 QSO は、UTC 分の位置を使用します。他の受信 QSO は変更されません。</translation>
+    </message>
+    <message>
+        <source>If positions change in the same minute, or an activation is active, enter My grid explicitly in the full QSO dialog.</source>
+        <translation>同じ分内に位置が変更された場合、またはアクティベーションがアクティブな場合は、完全な QSO ダイアログに明示的に My グリッドを入力します。</translation>
+    </message>
+    <message>
+        <source>New rover session name</source>
+        <translation>新しいローバーセッション名</translation>
+    </message>
+    <message>
+        <source>Station locator</source>
+        <translation>駅探</translation>
+    </message>
+    <message>
+        <source>Rover station locator</source>
+        <translation>ローバーステーションロケーター</translation>
+    </message>
+    <message>
+        <source>Start rover</source>
+        <translation>ローバーを起動する</translation>
+    </message>
+    <message>
+        <source>Record position</source>
+        <translation>レコード位置</translation>
+    </message>
+    <message>
+        <source>Close rover</source>
+        <translation>ローバーを閉じる</translation>
+    </message>
+    <message>
+        <source>Active: %1 · current locator: %2</source>
+        <translation>アクティブ: %1 · 現在のロケーター: %2</translation>
+    </message>
+    <message>
+        <source>No active rover session</source>
+        <translation>アクティブなローバー セッションがありません</translation>
+    </message>
+    <message>
+        <source>Rover session history</source>
+        <translation>ローバーセッション履歴</translation>
+    </message>
+</context>
+<context>
+    <name>SettingsTransfer</name>
+    <message>
+        <source>Unsupported station profile field: %1</source>
+        <translation>サポートされていないステーション プロファイル フィールド: %1</translation>
+    </message>
+    <message>
+        <source>Unsupported settings section: %1</source>
+        <translation>サポートされていない設定セクション: %1</translation>
+    </message>
+    <message>
+        <source>Invalid or unsupported cluster sources</source>
+        <translation>無効またはサポートされていないクラスター ソース</translation>
+    </message>
+    <message>
+        <source>Invalid or unsupported radio profile field</source>
+        <translation>無効またはサポートされていない無線プロファイル フィールド</translation>
+    </message>
+    <message>
+        <source>Invalid or unsupported rotor gateway configuration</source>
+        <translation>無効またはサポートされていないローター ゲートウェイ構成</translation>
+    </message>
+    <message>
+        <source>Invalid or unsupported watched files</source>
+        <translation>無効またはサポートされていない監視ファイル</translation>
+    </message>
+</context>
+<context>
     <name>SetupDialog</name>
     <message>
         <source>Setup</source>
@@ -7802,6 +14279,174 @@ QSL の状態: %6 · UTC が不完全: %7。
         <translation>ADIF ログ (*.adi *.adif)</translation>
     </message>
     <message>
+        <source>Yes</source>
+        <translation>はい</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>いいえ</translation>
+    </message>
+    <message>
+        <source>Title: %1</source>
+        <translation>タイトル: %1</translation>
+    </message>
+    <message>
+        <source>Revision: %1</source>
+        <translation>リビジョン: %1</translation>
+    </message>
+    <message>
+        <source>Callsigns: %1</source>
+        <translation>コールサイン: %1</translation>
+    </message>
+    <message>
+        <source>Dates: %1 – %2</source>
+        <translation>日付: %1 – %2</translation>
+    </message>
+    <message>
+        <source>Source: %1</source>
+        <translation>ソース: %1</translation>
+    </message>
+    <message>
+        <source>Verified: %1</source>
+        <translation>確認済み: %1</translation>
+    </message>
+    <message>
+        <source>Bands: %1</source>
+        <translation>バンド: %1</translation>
+    </message>
+    <message>
+        <source>Modes: %1</source>
+        <translation>モード: %1</translation>
+    </message>
+    <message>
+        <source>Objectives: %1</source>
+        <translation>目標: %1</translation>
+    </message>
+    <message>
+        <source>Station profile UUID: %1</source>
+        <translation>ステーションプロファイル UUID: %1</translation>
+    </message>
+    <message>
+        <source>All profiles</source>
+        <translation>すべてのプロフィール</translation>
+    </message>
+    <message>
+        <source>Archived: %1</source>
+        <translation>アーカイブ済み: %1</translation>
+    </message>
+    <message>
+        <source>Watch: %1</source>
+        <translation>ウォッチ: %1</translation>
+    </message>
+    <message>
+        <source>Watch objectives only: %1</source>
+        <translation>監視目標のみ: %1</translation>
+    </message>
+    <message>
+        <source>unchanged</source>
+        <translation>変わらない</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>入</translation>
+    </message>
+    <message>
+        <source>Imported settings: state %1 · port %2. Applying changes the link immediately.</source>
+        <translation>インポートされた設定: 状態 %1 · ポート %2。適用すると、リンクがすぐに変更されます。</translation>
+    </message>
+    <message>
+        <source>Settings file saved, but its summary could not be read: %1</source>
+        <translation>設定ファイルは保存されましたが、その概要を読み取れませんでした: %1</translation>
+    </message>
+    <message>
+        <source>Settings file saved. Excluded: %1 credential-related entries and %2 unclassified entries.</source>
+        <translation>設定ファイルが保存されました。除外: %1 資格情報関連エントリおよび %2 未分類エントリ。</translation>
+    </message>
+    <message>
+        <source>Mark API request reviewed</source>
+        <translation>API リクエストをレビュー済みとしてマークする</translation>
+    </message>
+    <message>
+        <source>Have you checked the original request, the log and any external effects? This records that you reviewed an unknown outcome; it does not modify or resend any QSO. The reviewed key remains blocked without automatic expiry. Do not retry blindly with another key.</source>
+        <translation>元のリクエスト、ログ、外部効果を確認しましたか?これは、不明な結果をレビューしたことを記録します。 QSO を変更したり再送信したりすることはありません。レビューされたキーは、自動有効期限切れにならずにブロックされたままになります。別のキーを使用してやみくもに再試行しないでください。</translation>
+    </message>
+    <message>
+        <source>Review recorded; the original outcome remains unknown.</source>
+        <translation>レビューが記録されました。元の結果は不明のままです。</translation>
+    </message>
+    <message>
+        <source>Review uncertain API notifications</source>
+        <translation>不確実な API 通知を確認する</translation>
+    </message>
+    <message>
+        <source>Have you checked these contacts and the affected services? The delivery outcome can remain unknown. This clears the warning without sending anything and retains the recorded API response for another 30 days.</source>
+        <translation>これらの連絡先と影響を受けるサービスを確認しましたか?配信結果は不明のままになる可能性があります。これにより、何も送信せずに警告がクリアされ、記録された API 応答がさらに 30 日間保持されます。</translation>
+    </message>
+    <message>
+        <source>Warning cleared; delivery may still be unknown.</source>
+        <translation>警告はクリアされました。入荷はまだ未定かもしれません。</translation>
+    </message>
+    <message>
+        <source>Review LoTW batch</source>
+        <translation>LoTW バッチのレビュー</translation>
+    </message>
+    <message>
+        <source>After an application crash, TQSL may still be running; wait until it stops. Clear this checkpoint only after checking the original batch in LoTW and correcting local QSO statuses. Clearing does not mark any QSO as sent and can allow another upload.</source>
+        <translation>アプリケーションがクラッシュした後も、TQSL がまだ実行されている可能性があります。止まるまで待ちます。このチェックポイントは、LoTW で元のバッチを確認し、ローカル QSO ステータスを修正した後にのみクリアしてください。クリアしても QSO は送信済みとしてマークされず、別のアップロードが可能になります。</translation>
+    </message>
+    <message>
+        <source>Review HRDLog request</source>
+        <translation>HRDLog リクエストの確認</translation>
+    </message>
+    <message>
+        <source>Check the original QSO in HRDLog and correct its local status before clearing this warning. Clearing it does not mark the QSO as sent and can permit another request.</source>
+        <translation>この警告をクリアする前に、HRDLog で元の QSO を確認し、そのローカル ステータスを修正してください。これをクリアしても QSO は送信済みとしてマークされず、別のリクエストが許可される可能性があります。</translation>
+    </message>
+    <message>
+        <source>Review Wavelog request</source>
+        <translation>Wavelog リクエストのレビュー</translation>
+    </message>
+    <message>
+        <source>Check the original QSO in the Wavelog station identified below and correct its local status before clearing this warning. Clearing it does not mark the QSO as sent and can permit another request.</source>
+        <translation>この警告をクリアする前に、以下で特定される Wavelog ステーションの元の QSO を確認し、そのローカル ステータスを修正してください。これをクリアしても QSO は送信済みとしてマークされず、別のリクエストが許可される可能性があります。</translation>
+    </message>
+    <message>
+        <source>Review CRX request</source>
+        <translation>CRX リクエストの確認</translation>
+    </message>
+    <message>
+        <source>Check the original QSO in the remote CRX log and correct its local status before clearing this warning. Clearing it does not mark the QSO as sent and permits another request.</source>
+        <translation>この警告をクリアする前に、リモート CRX ログで元の QSO を確認し、そのローカル ステータスを修正してください。これをクリアすると、QSO は送信済みとしてマークされず、別のリクエストが許可されます。</translation>
+    </message>
+    <message>
+        <source>Recover CRX request without original log</source>
+        <translation>元のログなしで CRX リクエストを回復する</translation>
+    </message>
+    <message>
+        <source>Use this only if the original log file is unavailable or was replaced. Have you checked the remote CRX log? This records your review, clears the warning and permits another request. It does not update any local QSO; a retry may create a duplicate.</source>
+        <translation>これは、元のログ ファイルが利用できない場合、または置き換えられた場合にのみ使用してください。リモート CRX ログを確認しましたか?これにより、レビューが記録され、警告がクリアされ、別のリクエストが許可されます。ローカル QSO は更新されません。再試行すると重複が作成される可能性があります。</translation>
+    </message>
+    <message>
+        <source>Export settings</source>
+        <translation>設定のエクスポート</translation>
+    </message>
+    <message>
+        <source>JSON files (*.json)</source>
+        <translation>JSON ファイル (*.json)</translation>
+    </message>
+    <message>
+        <source>Review settings file</source>
+        <translation>設定ファイルの確認</translation>
+    </message>
+    <message>
+        <source>Export protected credentials</source>
+        <translation>保護された認証情報をエクスポートする</translation>
+    </message>
+    <message>
+        <source>Import protected credentials</source>
+        <translation>保護された認証情報をインポートする</translation>
+    </message>
+    <message>
         <source>Backup folder</source>
         <translation>バックアップの置き場</translation>
     </message>
@@ -7812,6 +14457,218 @@ QSL の状態: %6 · UTC が不完全: %7。
     <message>
         <source>DecoDXLog %1 · Qt %2 · %3</source>
         <translation>DecoDXLog %1 · Qt %2 · %3</translation>
+    </message>
+    <message>
+        <source>Transfer settings</source>
+        <translation>転送設定</translation>
+    </message>
+    <message>
+        <source>Export portable settings and station profiles to JSON. Passwords are excluded. Some settings and external resources are not yet included; keep a full backup of your log.</source>
+        <translation>ポータブル設定とステーション プロファイルを JSON にエクスポートします。パスワードは除外されます。一部の設定と外部リソースはまだ含まれていません。ログの完全なバックアップを保持してください。</translation>
+    </message>
+    <message>
+        <source>Contest and activation sessions, their serial numbers, and local API access keys stay with the original log or computer. Keep a log backup and create new API keys on the destination.</source>
+        <translation>コンテストおよびアクティベーション セッション、そのシリアル番号、およびローカル API アクセス キーは、元のログまたはコンピュータに残ります。ログのバックアップを保持し、宛先に新しい API キーを作成します。</translation>
+    </message>
+    <message>
+        <source>The settings file can contain identifying details of QSOs referenced by award claims.</source>
+        <translation>設定ファイルには、特典要求によって参照される QSO の識別詳細を含めることができます。</translation>
+    </message>
+    <message>
+        <source>Export settings…</source>
+        <translation>設定をエクスポート…</translation>
+    </message>
+    <message>
+        <source>Review settings file…</source>
+        <translation>設定ファイルを確認してください…</translation>
+    </message>
+    <message>
+        <source>A settings import is pending for: %1</source>
+        <translation>設定のインポートが保留中です: %1</translation>
+    </message>
+    <message>
+        <source>Cancel pending settings import</source>
+        <translation>保留中の設定のインポートをキャンセルします</translation>
+    </message>
+    <message>
+        <source>Pending settings import cancelled.</source>
+        <translation>保留中の設定のインポートがキャンセルされました。</translation>
+    </message>
+    <message>
+        <source>Portable settings: %1 · Device settings: %2 · Station profiles: %3 (%4 new) · Resources: %5. Existing profiles and conflicting resources are kept.</source>
+        <translation>ポータブル設定: %1 · デバイス設定: %2 · ステーション プロファイル: %3 (%4 新しい) · リソース: %5。既存のプロファイルと競合するリソースは保持されます。</translation>
+    </message>
+    <message>
+        <source>Saved reports: %1 · Contest goals: %2 · DX campaigns: %3 · QSL costs: %4 · QSL selections: %5 · Current activity report: %6. Existing items with the same identity are kept.</source>
+        <translation>保存されたレポート: %1 · コンテストの目標: %2 · DX キャンペーン: %3 · QSL コスト: %4 · QSL の選択: %5 · 現在のアクティビティ レポート: %6。同じ ID を持つ既存のアイテムは保持されます。</translation>
+    </message>
+    <message>
+        <source>yes</source>
+        <translation>あり</translation>
+    </message>
+    <message>
+        <source>no</source>
+        <translation>いいえ</translation>
+    </message>
+    <message>
+        <source>Award claims: %1 · ready: %2 · already present: %3 · with missing QSOs: %4. These counts are checked again at import; see the activity log for skipped claims.</source>
+        <translation>獲得要求: %1 · 準備完了: %2 · すでに存在: %3 · QSO がありません: %4。これらの数はインポート時に再度チェックされます。スキップされたクレームについては、アクティビティ ログを参照してください。</translation>
+    </message>
+    <message>
+        <source>Claims with missing QSOs (first five): %1</source>
+        <translation>QSO が欠落しているクレーム (最初の 5 件): %1</translation>
+    </message>
+    <message>
+        <source>Possible matching QSOs (candidate count in parentheses): %1. Suggestions are not linked automatically.</source>
+        <translation>一致する可能性のある QSO (括弧内の候補数): %1。提案は自動的にリンクされません。</translation>
+    </message>
+    <message>
+        <source>Review each suggested QSO before choosing it. Only selected matches are imported; changed or deleted QSOs stop the import.</source>
+        <translation>選択する前に、提案された各 QSO を確認してください。選択された一致のみがインポートされます。 QSO が変更または削除されるとインポートが停止します。</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>前へ</translation>
+    </message>
+    <message>
+        <source>Page %1 of %2</source>
+        <translation>ページ %1/%2</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>次</translation>
+    </message>
+    <message>
+        <source>Do not associate</source>
+        <translation>関連付けないでください</translation>
+    </message>
+    <message>
+        <source>The imported activity report replaces the current report filter in this log.</source>
+        <translation>インポートされたアクティビティ レポートは、このログ内の現在のレポート フィルターを置き換えます。</translation>
+    </message>
+    <message>
+        <source>Excluded from export: %1 credential-related entries and %2 unclassified entries.</source>
+        <translation>エクスポートから除外: %1 資格情報関連エントリおよび %2 未分類エントリ。</translation>
+    </message>
+    <message>
+        <source>Imported portable settings replace the corresponding settings on this computer when you restart.</source>
+        <translation>インポートされたポータブル設定は、再起動時にこのコンピュータ上の対応する設定を置き換えます。</translation>
+    </message>
+    <message>
+        <source>This file includes the number of backups to keep. A lower number can remove older backup copies during future cleanup. Check the backup settings after import.</source>
+        <translation>このファイルには、保持するバックアップの数が含まれています。数値を小さくすると、将来のクリーンアップ中に古いバックアップ コピーが削除される可能性があります。インポート後にバックアップ設定を確認してください。</translation>
+    </message>
+    <message>
+        <source>Saved log filters are merged by name. Existing conflicting filters are kept; filters from older files with an unidentifiable station are skipped.</source>
+        <translation>保存されたログ フィルターは名前ごとにマージされます。既存の競合するフィルターは保持されます。識別できない局を含む古いファイルのフィルターはスキップされます。</translation>
+    </message>
+    <message>
+        <source>Existing CRX logbook and Wavelog station selections are kept when these services are already configured here.</source>
+        <translation>これらのサービスがここですでに設定されている場合、既存の CRX ログブックおよび Wavelog ステーションの選択が保持されます。</translation>
+    </message>
+    <message>
+        <source>An existing cloud account keeps its server and synchronization preferences.</source>
+        <translation>既存のクラウド アカウントには、サーバーと同期の設定が保持されます。</translation>
+    </message>
+    <message>
+        <source>Cluster sources are merged by identity. Login commands are included only in the protected credentials file; restart after importing settings and disable the matching source before restoring commands.</source>
+        <translation>クラスター ソースは ID によってマージされます。ログイン コマンドは、保護された資格情報ファイルにのみ含まれます。設定をインポートした後に再起動し、コマンドを復元する前に一致するソースを無効にします。</translation>
+    </message>
+    <message>
+        <source>Include device settings (review ports and paths after import)</source>
+        <translation>デバイス設定を含める (インポート後にポートとパスを確認する)</translation>
+    </message>
+    <message>
+        <source>Imported watched files and Decodium recovery are disabled until you review their paths. CAT sharing, automatic rotor following and band routing also stay off.</source>
+        <translation>インポートされた監視ファイルと Decodium リカバリは、パスを確認するまで無効になります。 CAT 共有、自動ローター追従、バンド ルーティングもオフのままです。</translation>
+    </message>
+    <message>
+        <source>The imported N1MM port waits for review in the connection settings; the local port is kept.</source>
+        <translation>インポートされた N1MM ポートは、接続設定でのレビューを待機します。ローカルポートは保持されます。</translation>
+    </message>
+    <message>
+        <source>The imported local API port waits for review in the connection settings; the local port is kept.</source>
+        <translation>インポートされたローカル API ポートは、接続設定でのレビューを待ちます。ローカルポートは保持されます。</translation>
+    </message>
+    <message>
+        <source>Imported UDP addresses and port wait for review in the connection settings; local values are kept.</source>
+        <translation>インポートされた UDP アドレスとポートは、接続設定でのレビューを待ちます。ローカル値は保持されます。</translation>
+    </message>
+    <message>
+        <source>Imported DecoLink and HamHub settings wait for review in the connection settings; local values are kept.</source>
+        <translation>インポートされた DecoLink および HamHub 設定は、接続設定でのレビューを待ちます。ローカル値は保持されます。</translation>
+    </message>
+    <message>
+        <source>Radio profiles are merged by identity. Existing profiles and the active local selection are kept.</source>
+        <translation>無線プロファイルは ID ごとにマージされます。既存のプロファイルとアクティブなローカル選択は保持されます。</translation>
+    </message>
+    <message>
+        <source>Existing window mirrors are kept. Imported mirrors start with mouse forwarding disabled; review their target before enabling it.</source>
+        <translation>窓鏡は既存のものを残しています。インポートされたミラーは、マウス転送が無効な状態で開始されます。有効にする前にターゲットを確認してください。</translation>
+    </message>
+    <message>
+        <source>Prepare import for next start</source>
+        <translation>次回の開始に備えてインポートを準備する</translation>
+    </message>
+    <message>
+        <source>Import prepared. Close and reopen DecoDXLog with this log to apply it.</source>
+        <translation>インポートの準備が完了しました。このログを含む DecoDXLog を閉じて再度開き、適用します。</translation>
+    </message>
+    <message>
+        <source>Protected service credentials</source>
+        <translation>保護されたサービス資格情報</translation>
+    </message>
+    <message>
+        <source>Optional separate encrypted file for service accounts, including station-specific accounts. Import station profiles first. Existing credentials stay unchanged. Automatic QSL uploads are paused during import and can be re-enabled afterwards.</source>
+        <translation>ステーション固有のアカウントを含む、サービス アカウント用のオプションの個別の暗号化ファイル。最初にステーション プロファイルをインポートします。既存の認証情報は変更されません。自動 QSL アップロードはインポート中に一時停止されますが、後で再度有効にすることができます。</translation>
+    </message>
+    <message>
+        <source>The DecoDXLog Cloud sign-in is not included. Sign in again on the destination computer after importing.</source>
+        <translation>DecoDXLog Cloud サインインは含まれていません。インポート後、宛先のコンピューターに再度サインインします。</translation>
+    </message>
+    <message>
+        <source>If a HamHub credential is imported, the HamHub link stays off until you enable it again.</source>
+        <translation>HamHub 資格情報がインポートされると、HamHub リンクは再度有効にするまでオフのままになります。</translation>
+    </message>
+    <message>
+        <source>New cluster sources are imported disabled. Restore their credentials and commands, then enable them when ready. Existing sources are unchanged.</source>
+        <translation>新しいクラスター ソースのインポートは無効になっています。認証情報とコマンドを復元し、準備ができたら有効にします。既存のソースは変更されません。</translation>
+    </message>
+    <message>
+        <source>The protected file also contains cluster login commands. Import settings and restart first, then disable each matching cluster source before restoring commands. Restored commands are stored in the normal settings file.</source>
+        <translation>保護されたファイルには、クラスターのログイン コマンドも含まれています。まず設定をインポートして再起動し、一致する各クラスター ソースを無効にしてからコマンドを復元します。復元されたコマンドは通常の設定ファイルに保存されます。</translation>
+    </message>
+    <message>
+        <source>A restored legacy Club Log application API key is saved in the system keystore. Older existing keys may still be in the normal settings file.</source>
+        <translation>復元された従来の Club Log アプリケーション API キーは、システム キーストアに保存されます。古い既存のキーが通常の設定ファイルに残っている可能性があります。</translation>
+    </message>
+    <message>
+        <source>Export available credentials even if some need review</source>
+        <translation>確認が必要な認証情報がある場合でも、利用可能な認証情報をエクスポートする</translation>
+    </message>
+    <message>
+        <source>The file will be incomplete if credentials are unavailable. They remain unchanged on this computer; the result reports how many were omitted.</source>
+        <translation>認証情報が利用できない場合、ファイルは不完全になります。これらはこのコンピュータ上では変更されません。結果は、省略された数を報告します。</translation>
+    </message>
+    <message>
+        <source>Protected credential transfer needs the system keychain and OpenSSL.</source>
+        <translation>保護された資格情報の転送には、システム キーチェーンと OpenSSL が必要です。</translation>
+    </message>
+    <message>
+        <source>File password (at least 12 characters for export)</source>
+        <translation>ファイルパスワード (エクスポートの場合は少なくとも 12 文字)</translation>
+    </message>
+    <message>
+        <source>Repeat password for export</source>
+        <translation>エクスポート用にパスワードを繰り返します</translation>
+    </message>
+    <message>
+        <source>Export protected credentials…</source>
+        <translation>保護された認証情報をエクスポートします…</translation>
+    </message>
+    <message>
+        <source>Import protected credentials…</source>
+        <translation>保護された認証情報をインポートします…</translation>
     </message>
     <message>
         <source>Log file</source>
@@ -7848,6 +14705,10 @@ QSL の状態: %6 · UTC が不完全: %7。
     <message>
         <source>Load newer cty.csv…</source>
         <translation>新しい cty.csv を読み込む…</translation>
+    </message>
+    <message>
+        <source>CTY.DAT: %1. Updated automatically; CTY.CSV supplies DXCC numbers and remains the fallback.</source>
+        <translation>CTY.DAT: %1。自動的に更新されます。 CTY.CSV は DXCC 番号を提供し、フォールバックのままです。</translation>
     </message>
     <message>
         <source>Source: %1. Updated files: country-files.com (AD1C). New QSOs from Decodium and manual entries get DXCC, country, zones and continent automatically; imported ADIF is kept as it is.</source>
@@ -7914,6 +14775,38 @@ QSL の状態: %6 · UTC が不完全: %7。
         <translation>同じコールサイン・バンド・モード/サブモードが、この時間の幅のうちなら同じ QSO と数えます。</translation>
     </message>
     <message>
+        <source>Accessibility</source>
+        <translation>アクセシビリティ</translation>
+    </message>
+    <message>
+        <source>Interface size</source>
+        <translation>インターフェースサイズ</translation>
+    </message>
+    <message>
+        <source>Normal (100%)</source>
+        <translation>通常(100%)</translation>
+    </message>
+    <message>
+        <source>Large (125%)</source>
+        <translation>大(125%)</translation>
+    </message>
+    <message>
+        <source>Very large (150%)</source>
+        <translation>非常に大きい (150%)</translation>
+    </message>
+    <message>
+        <source>Restart DecoDXLog to apply the interface size.</source>
+        <translation>DecoDXLog を再起動して、インターフェイス サイズを適用します。</translation>
+    </message>
+    <message>
+        <source>High contrast</source>
+        <translation>ハイコントラスト</translation>
+    </message>
+    <message>
+        <source>Increased spacing</source>
+        <translation>間隔を広くした</translation>
+    </message>
+    <message>
         <source>Theme</source>
         <translation>テーマ</translation>
     </message>
@@ -7978,6 +14871,18 @@ QSL の状態: %6 · UTC が不完全: %7。
         <translation>Decodium / WSJT-X UDP</translation>
     </message>
     <message>
+        <source>Imported UDP settings are waiting for review. Loading them below does not change the connection until you press Apply.</source>
+        <translation>インポートされた UDP 設定はレビューを待っています。以下にロードしても、適用を押すまで接続は変更されません。</translation>
+    </message>
+    <message>
+        <source>Use imported UDP settings</source>
+        <translation>インポートされた UDP 設定を使用する</translation>
+    </message>
+    <message>
+        <source>Discard imported UDP settings</source>
+        <translation>インポートされた UDP 設定を破棄する</translation>
+    </message>
+    <message>
         <source>Port</source>
         <translation>ポート</translation>
     </message>
@@ -8030,8 +14935,196 @@ QSL の状態: %6 · UTC が不完全: %7。
         <translation>見つかりません: 選んでください</translation>
     </message>
     <message>
+        <source>Imported N1MM port %1 is waiting for review. Loading it below does not start the listener until you press Apply.</source>
+        <translation>インポートされた N1MM ポート %1 はレビュー待ちです。以下にロードしても、Apply を押すまでリスナーは開始されません。</translation>
+    </message>
+    <message>
+        <source>Use imported port</source>
+        <translation>インポートされたポートを使用する</translation>
+    </message>
+    <message>
+        <source>Discard imported port</source>
+        <translation>インポートされたポートを破棄する</translation>
+    </message>
+    <message>
+        <source>Imported API port %1 is waiting for review. Loading it below does not start the interface until you press Apply.</source>
+        <translation>インポートされた API ポート %1 はレビューを待っています。以下にロードしても、「適用」を押すまでインターフェースは開始されません。</translation>
+    </message>
+    <message>
+        <source>Full access key (can log QSO)</source>
+        <translation>フルアクセスキー（QSOログ記録可能）</translation>
+    </message>
+    <message>
+        <source>Read-only key (cannot log QSO)</source>
+        <translation>読み取り専用キー (QSO を記録できません)</translation>
+    </message>
+    <message>
+        <source>Replace read-only key</source>
+        <translation>読み取り専用キーを置き換えます</translation>
+    </message>
+    <message>
+        <source>Create read-only key</source>
+        <translation>読み取り専用キーを作成する</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>取り消し</translation>
+    </message>
+    <message>
+        <source>Extension read-only keys</source>
+        <translation>拡張読み取り専用キー</translation>
+    </message>
+    <message>
+        <source>Keys are stored in local settings. Give each trusted extension only the reads it needs; removing an extension does not revoke its key automatically.</source>
+        <translation>キーはローカル設定に保存されます。各信頼できる拡張機能には、必要な読み取りのみを提供します。拡張機能を削除しても、そのキーは自動的に取り消されません。</translation>
+    </message>
+    <message>
+        <source>Extension ID</source>
+        <translation>内線ID</translation>
+    </message>
+    <message>
+        <source>Create extension key</source>
+        <translation>拡張キーを作成する</translation>
+    </message>
+    <message>
+        <source>QSO</source>
+        <translation>QSO</translation>
+    </message>
+    <message>
+        <source>Tracker</source>
+        <translation>トラッカー</translation>
+    </message>
+    <message>
+        <source>Worked status</source>
+        <translation>勤務状況</translation>
+    </message>
+    <message>
+        <source>App status</source>
+        <translation>アプリのステータス</translation>
+    </message>
+    <message>
+        <source>QSO events</source>
+        <translation>QSOイベント</translation>
+    </message>
+    <message>
+        <source>Review unresolved API requests</source>
+        <translation>未解決の API リクエストを確認する</translation>
+    </message>
+    <message>
+        <source>A request may still be running or may have stopped before or after saving QSO. Check the log before any retry; this view does not clear requests. Showing at most 50 requests per page and 10 contacts each.</source>
+        <translation>リクエストはまだ実行中であるか、QSO を保存する前または後に停止している可能性があります。再試行する前にログを確認してください。このビューではリクエストはクリアされません。 1 ページあたり最大 50 件のリクエストとそれぞれ 10 件の連絡先を表示します。</translation>
+    </message>
+    <message>
+        <source>No unresolved API requests found in this log.</source>
+        <translation>このログには未解決の API リクエストは見つかりませんでした。</translation>
+    </message>
+    <message>
+        <source>No unresolved requests on this page; refresh the list.</source>
+        <translation>このページには未解決のリクエストはありません。リストを更新します。</translation>
+    </message>
+    <message>
+        <source>Request %1 · %2 · source %3</source>
+        <translation>リクエスト %1 · %2 · ソース %3</translation>
+    </message>
+    <message>
+        <source>Requested serial: %1 · exchange: %2</source>
+        <translation>要求されたシリアル: %1 · 交換: %2</translation>
+    </message>
+    <message>
+        <source>not supplied</source>
+        <translation>供給されていない</translation>
+    </message>
+    <message>
+        <source>Possible match in log</source>
+        <translation>ログ内の一致の可能性</translation>
+    </message>
+    <message>
+        <source>No duplicate found</source>
+        <translation>重複は見つかりませんでした</translation>
+    </message>
+    <message>
+        <source>Match not checked</source>
+        <translation>一致はチェックされていません</translation>
+    </message>
+    <message>
+        <source>Repeated field %1 has conflicting values; inspect the original request.</source>
+        <translation>繰り返しフィールド %1 に矛盾する値があります。元のリクエストを調べます。</translation>
+    </message>
+    <message>
+        <source>Contact details are incomplete; inspect the original request.</source>
+        <translation>連絡先の詳細が不完全です。元のリクエストを調べます。</translation>
+    </message>
+    <message>
+        <source>Mark reviewed…</source>
+        <translation>マークがレビューしました…</translation>
+    </message>
+    <message>
+        <source>Matches use the duplicate check at review time; verify each contact in the log before acting.</source>
+        <translation>一致ではレビュー時に重複チェックが使用されます。行動する前に、ログ内の各連絡先を確認してください。</translation>
+    </message>
+    <message>
+        <source>Page %1</source>
+        <translation>ページ %1</translation>
+    </message>
+    <message>
+        <source>Notifications may still be in progress or may have stopped. Check the QSO and each service before taking action. Remote delivery is not guaranteed.</source>
+        <translation>通知はまだ進行中であるか、停止している可能性があります。 QSOや各サービスを確認してから対処してください。遠隔地への配送は保証されません。</translation>
+    </message>
+    <message>
+        <source>No uncertain API notifications on this page.</source>
+        <translation>このページには不確実な API 通知はありません。</translation>
+    </message>
+    <message>
+        <source>The log changed; reload the notification.</source>
+        <translation>ログが変更されました。通知をリロードします。</translation>
+    </message>
+    <message>
+        <source>Request %1 · %2 · %3 QSO</source>
+        <translation>%1 · %2 · %3 QSO をリクエスト</translation>
+    </message>
+    <message>
+        <source>QSO ID %1 · original contact no longer found · UUID %2</source>
+        <translation>QSO ID %1 · 元の連絡先が見つかりません · UUID %2</translation>
+    </message>
+    <message>
+        <source>%1 · %2 UTC · %3 · %4 · ID %5 · %6</source>
+        <translation>%1 · %2 UTC · %3 · %4 · ID %5 · %6</translation>
+    </message>
+    <message>
+        <source>deleted; current log data</source>
+        <translation>削除されました。現在のログデータ</translation>
+    </message>
+    <message>
+        <source>changed since save; current log data</source>
+        <translation>保存後に変更されました。現在のログデータ</translation>
+    </message>
+    <message>
+        <source>unchanged since save</source>
+        <translation>保存以来変更されていない</translation>
+    </message>
+    <message>
+        <source>Could not load this page; reload the notification.</source>
+        <translation>このページを読み込めませんでした。通知をリロードします。</translation>
+    </message>
+    <message>
+        <source>QSO page %1</source>
+        <translation>QSOページ %1</translation>
+    </message>
+    <message>
+        <source>View every QSO page before marking this notification reviewed.</source>
+        <translation>この通知にレビュー済みのマークを付ける前に、すべての QSO ページを参照してください。</translation>
+    </message>
+    <message>
         <source>DecoLink · log towards Decodium</source>
         <translation>DecoLink · Decodium へ向けたログ</translation>
+    </message>
+    <message>
+        <source>Apply imported link settings</source>
+        <translation>インポートしたリンク設定を適用する</translation>
+    </message>
+    <message>
+        <source>Discard imported link settings</source>
+        <translation>インポートされたリンク設定を破棄する</translation>
     </message>
     <message>
         <source>Share the log with Decodium</source>
@@ -8220,6 +15313,46 @@ QSL の状態: %6 · UTC が不完全: %7。
         <translation>やめる</translation>
     </message>
     <message>
+        <source>Campaign conflict. Local: %1, revision %2, %3, %4 to %5. Cloud: %6, revision %7, %8, %9 to %10.</source>
+        <translation>キャンペーンの競合。ローカル: %1、リビジョン %2、%3、%4 ～ %5。クラウド: %6、リビジョン %7、%8、%9 ～ %10。</translation>
+    </message>
+    <message>
+        <source>Local campaign details</source>
+        <translation>ローカルキャンペーンの詳細</translation>
+    </message>
+    <message>
+        <source>Cloud campaign details</source>
+        <translation>クラウドキャンペーン詳細</translation>
+    </message>
+    <message>
+        <source>Keep local campaign</source>
+        <translation>ローカルキャンペーンを継続する</translation>
+    </message>
+    <message>
+        <source>Use Cloud campaign</source>
+        <translation>クラウドキャンペーンを利用する</translation>
+    </message>
+    <message>
+        <source>%1 was deleted remotely but has local edits. Keep local to send it again, or accept the remote deletion; the local version remains in history.</source>
+        <translation>%1 はリモートで削除されましたが、ローカルで編集されています。ローカルのままにして再送信するか、リモート削除を受け入れます。ローカルバージョンは歴史に残ります。</translation>
+    </message>
+    <message>
+        <source>Keep local QSO</source>
+        <translation>ローカル QSO を維持する</translation>
+    </message>
+    <message>
+        <source>Accept remote deletion</source>
+        <translation>リモート削除を受け入れる</translation>
+    </message>
+    <message>
+        <source>Cloud passwords may replace passwords already on this device, or a previous import was interrupted. Allowing a retry can replace local service passwords with the cloud versions. You can turn password sync off to keep the local values.</source>
+        <translation>クラウド パスワードは、このデバイス上の既存のパスワードを置き換えるか、以前のインポートが中断された可能性があります。再試行を許可すると、ローカル サービスのパスワードをクラウド バージョンに置き換えることができます。パスワード同期をオフにしてローカル値を維持できます。</translation>
+    </message>
+    <message>
+        <source>Allow cloud retry</source>
+        <translation>クラウドの再試行を許可する</translation>
+    </message>
+    <message>
         <source>Danger zone</source>
         <translation>危ないところ</translation>
     </message>
@@ -8256,6 +15389,18 @@ QSL の状態: %6 · UTC が不完全: %7。
         <translation>1 日に 1 回</translation>
     </message>
     <message>
+        <source>Confirmations are matched by call, band, mode group (data, CW, phone) and time within 30 minutes, as LoTW does. A confirmed QSO becomes a new revision; grid, zones, state and county from LoTW update the matched contact. Earlier values remain in its history. Uploading to LoTW still goes through TQSL.</source>
+        <translation>LoTW と同様に、確認はコール、バンド、モード グループ (データ、CW、電話)、および 30 分以内の時間によって照合されます。確認された QSO は新しいリビジョンになります。 LoTW のグリッド、ゾーン、州、郡により、一致した連絡先が更新されます。以前の値はその歴史に残ります。 LoTW へのアップロードは引き続き TQSL を経由します。</translation>
+    </message>
+    <message>
+        <source>Include QRZ Logbook</source>
+        <translation>QRZログブックを含める</translation>
+    </message>
+    <message>
+        <source>eQSL: the eQSLs received in the Inbox, without the SWL reports. QRZ Logbook: the QSOs of your logbook on QRZ that the other station confirmed. Only what arrived after the last download. Auto sync uses credentials from QSL services or a station profile. Enable QRZ Logbook here to include it in automatic confirmation checks. Confirmations are matched as for LoTW.</source>
+        <translation>eQSL: SWL レポートなしで受信箱に受信された eQSL。 QRZ ログブック: 相手局が確認した QRZ 上のログブックの QSO です。最後のダウンロード後に到着したもののみ。自動同期では、QSL サービスまたはステーション プロファイルからの資格情報が使用されます。ここで QRZ ログブックを有効にして、自動確認チェックに含めます。 LoTWの場合と同様に確認が一致します。</translation>
+    </message>
+    <message>
         <source>Sending to LoTW (TQSL)</source>
         <translation>LoTW への送信 (TQSL)</translation>
     </message>
@@ -8272,8 +15417,36 @@ QSL の状態: %6 · UTC が不完全: %7。
         <translation>証明書は TQSL の中に置いたままです。DecoDXLog が一時の ADIF を書き、TQSL が署名して送ります。重複はエラーではありません。LoTW はすでに持っているほうを残すだけです。送信、ひとりでの送信、数の表示は、下の QSL タブにあります。</translation>
     </message>
     <message>
+        <source>LoTW batch awaiting review: %1 contacts, location %2, log %3. No new LoTW upload can start until reviewed.</source>
+        <translation>レビュー待ちの LoTW バッチ: %1 連絡先、場所 %2、ログ %3。審査されるまで、新しい LoTW アップロードを開始することはできません。</translation>
+    </message>
+    <message>
+        <source>Acknowledge reviewed LoTW batch…</source>
+        <translation>レビュー済みの LoTW バッチを承認します…</translation>
+    </message>
+    <message>
         <source>the key Club Log gave you</source>
         <translation>Club Log がくれたキー</translation>
+    </message>
+    <message>
+        <source>CRX request awaiting review: %1 · %2 · %3 %4 UTC · %5 · log %6. Check the remote log before retrying.</source>
+        <translation>レビュー待ちの CRX リクエスト: %1 · %2 · %3 %4 UTC · %5 · ログ %6。再試行する前にリモート ログを確認してください。</translation>
+    </message>
+    <message>
+        <source>CRX log ID: %1 · CRX QSO ID: %2 · Local QSO ID: %3</source>
+        <translation>CRX ログ ID: %1 ・ CRX QSO ID: %2 ・ ローカル QSO ID: %3</translation>
+    </message>
+    <message>
+        <source>Acknowledge reviewed CRX request…</source>
+        <translation>レビュー済みの CRX リクエストを承認します…</translation>
+    </message>
+    <message>
+        <source>Original log unavailable: review CRX request…</source>
+        <translation>元のログが利用できません: CRX リクエストを確認してください…</translation>
+    </message>
+    <message>
+        <source>CRX recovery reviews (latest first; retained locally, up to 100)</source>
+        <translation>CRX リカバリ レビュー (最新のものから順、ローカルに保持、最大 100)</translation>
     </message>
     <message>
         <source>Logbook on CRX</source>
@@ -8290,6 +15463,14 @@ QSL の状態: %6 · UTC が不完全: %7。
     <message>
         <source>Send QSOs from</source>
         <translation>送信開始日</translation>
+    </message>
+    <message>
+        <source>HRDLog request awaiting review: %1 · %2 %3 UTC · %4 · local QSO %5 · log %6. Check HRDLog before retrying.</source>
+        <translation>レビュー待ちの HRDLog リクエスト: %1 · %2 %3 UTC · %4 · ローカル QSO %5 · ログ %6。再試行する前に HRDLog を確認してください。</translation>
+    </message>
+    <message>
+        <source>Acknowledge reviewed HRDLog request…</source>
+        <translation>レビューされた HRDLog リクエストを承認します…</translation>
     </message>
     <message>
         <source>QSL by email</source>
@@ -8868,6 +16049,34 @@ QSL の状態: %6 · UTC が不完全: %7。
         <translation>Wavelog (と Cloudlog) は自分のサイトで動くウェブのログです。下にサイトのアドレス (例: log.mysite.jp) と、Wavelog の Account → API keys で作った読み書きできる API キーを入れ、次に書き込むステーションを選びます。送信、自動送信、件数は下の QSL タブにあります。</translation>
     </message>
     <message>
+        <source>Wavelog request awaiting review: %1 · %2 %3 UTC · %4 · local QSO %5 · log %6 · server %7 · station %8. Check the original Wavelog server before retrying.</source>
+        <translation>レビュー待ちの Wavelog リクエスト: %1 · %2 %3 UTC · %4 · ローカル QSO %5 · ログ %6 · サーバー %7 · ステーション %8。再試行する前に、元の Wavelog サーバーを確認してください。</translation>
+    </message>
+    <message>
+        <source>Acknowledge reviewed Wavelog request…</source>
+        <translation>レビューされた Wavelog リクエストを承認します…</translation>
+    </message>
+    <message>
+        <source>Radio profiles could not be read. The original settings were kept; restore a settings backup before changing radio profiles.</source>
+        <translation>無線プロファイルを読み取れませんでした。元の設定は保持されました。無線プロファイルを変更する前に、設定のバックアップを復元してください。</translation>
+    </message>
+    <message>
+        <source>Imported radio profiles: %1. You can use them while keeping the unreadable original locally. Restart DecoDXLog to apply them; the radio remains disconnected.</source>
+        <translation>インポートされた無線プロファイル: %1。読めなくなった原稿をローカルに置いたまま利用できます。これらを適用するには、DecoDXLog を再起動します。無線は切断されたままです。</translation>
+    </message>
+    <message>
+        <source>Use imported radio profiles</source>
+        <translation>インポートされた無線プロファイルを使用する</translation>
+    </message>
+    <message>
+        <source>Imported profiles are ready. Restart DecoDXLog to use them.</source>
+        <translation>インポートされたプロファイルの準備が完了しました。これらを使用するには、DecoDXLog を再起動してください。</translation>
+    </message>
+    <message>
+        <source>Could not prepare radio profile recovery. The original settings are still kept.</source>
+        <translation>無線プロファイルの回復を準備できませんでした。元の設定はまだ保持されています。</translation>
+    </message>
+    <message>
         <source>flrig (XML-RPC)</source>
         <translation>flrig (XML-RPC)</translation>
     </message>
@@ -8892,12 +16101,20 @@ QSL の状態: %6 · UTC が不完全: %7。
         <translation>例: COM5, COM9</translation>
     </message>
     <message>
+        <source>TS-590S: CAT DATA SEND selects the radio&apos;s USB/ACC2 data input for generic CAT PTT commands, independently of mode. Explicit microphone or data requests from a CAT client are respected. Select the input in the radio&apos;s menu 63. For generic front-microphone PTT, select The CAT itself (RIG).</source>
+        <translation>TS-590S: CAT DATA SEND は、モードに関係なく、汎用 CAT PTT コマンド用の無線機の USB/ACC2 データ入力を選択します。 CAT クライアントからの明示的なマイクまたはデータ要求は尊重されます。ラジオのメニュー 63 で入力を選択します。一般的なフロントマイク PTT の場合は、CAT 自体 (RIG) を選択します。</translation>
+    </message>
+    <message>
         <source>Reserved ports are not offered in the lists, are skipped when looking for the radio and are never opened for the CAT, the PTT, the CW key, the rotor or the SO2R box. To share the radio with Decodium, use its shared virtual port (DecoPort, a COM pair created by com0com): pick that port here, the same radio model as Decodium and its speed, or press Find the radio.</source>
         <translation>予約済みのポートは一覧に表示されず、無線機の検索ではスキップされ、CAT、PTT、CW キー、ローテーター、SO2R ボックスのために開かれることもありません。Decodium と無線機を共有するには、Decodium の共有仮想ポート (DecoPort、com0com が作る COM のペア) を使います。ここでそのポートと、Decodium と同じ無線機モデルおよびその速度を選ぶか、「無線機を検索」を押してください。</translation>
     </message>
     <message>
         <source>The port chosen above is reserved: DecoDXLog will not open it. Pick another one.</source>
         <translation>上で選んだポートは予約済みです。DecoDXLog はこのポートを開きません。別のポートを選んでください。</translation>
+    </message>
+    <message>
+        <source>CAT DATA SEND (USB/ACC2)</source>
+        <translation>CATデータ送信(USB/ACC2)</translation>
     </message>
     <message>
         <source>Advanced serial parameters</source>
@@ -8976,8 +16193,20 @@ QSL の状態: %6 · UTC が不完全: %7。
         <translation>送信を許可</translation>
     </message>
     <message>
+        <source>Allow connections from the local network</source>
+        <translation>ローカルネットワークからの接続を許可する</translation>
+    </message>
+    <message>
+        <source>Local network clients can connect without a password. Control and transmit permissions apply to all connected clients. Protect this port with your firewall and never forward it to the Internet.</source>
+        <translation>ローカル ネットワーク クライアントはパスワードなしで接続できます。制御および送信のアクセス許可は、接続されているすべてのクライアントに適用されます。このポートをファイアウォールで保護し、決してインターネットに転送しないでください。</translation>
+    </message>
+    <message>
         <source>Listening on 127.0.0.1:%1 · connected programs: %2 · in the other programs choose &quot;Hamlib NET rigctl&quot; with 127.0.0.1:%1</source>
         <translation>127.0.0.1:%1 で待機中 · 接続中のプログラム: %2 · 他のプログラムでは &quot;Hamlib NET rigctl&quot; と 127.0.0.1:%1 を選択</translation>
+    </message>
+    <message>
+        <source>Listening on the local network, port %1 · connected programs: %2</source>
+        <translation>ローカル ネットワーク、ポート %1 でリッスンしている · 接続されているプログラム: %2</translation>
     </message>
     <message>
         <source>Sharing not started: %1</source>
@@ -9020,6 +16249,14 @@ QSL の状態: %6 · UTC が不完全: %7。
         <translation>K1EL WinKeyer</translation>
     </message>
     <message>
+        <source>Enable reviewed keyer</source>
+        <translation>レビュー済みのキーヤーを有効にする</translation>
+    </message>
+    <message>
+        <source>review port before opening</source>
+        <translation>開く前にポートを確認する</translation>
+    </message>
+    <message>
         <source>WinKeyer v%1 ready</source>
         <translation>WinKeyer v%1 準備完了</translation>
     </message>
@@ -9034,6 +16271,66 @@ QSL の状態: %6 · UTC が不完全: %7。
     <message>
         <source>SO2R · two radios</source>
         <translation>SO2R · 無線機2台</translation>
+    </message>
+    <message>
+        <source>Spot routing by band. Routed spots tune only the selected radio and do not change the active entry, transmit focus or Decodium. Unavailable radios are not substituted.</source>
+        <translation>バンドごとのスポットルーティング。ルーティングされたスポットは、選択された無線のみを調整し、アクティブなエントリ、送信フォーカス、または Decodium を変更しません。利用できない無線は代替されません。</translation>
+    </message>
+    <message>
+        <source>Apply radio rules to band changes too</source>
+        <translation>バンドの変更にも無線ルールを適用する</translation>
+    </message>
+    <message>
+        <source>Routed tuning requires the selected radio to report RX. A transmission reported by Decodium also blocks tuning.</source>
+        <translation>ルーティング チューニングでは、選択した無線が RX を報告する必要があります。 Decodium によって報告された送信もチューニングをブロックします。</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>デフォルト</translation>
+    </message>
+    <message>
+        <source>Radio 1</source>
+        <translation>ラジオ 1</translation>
+    </message>
+    <message>
+        <source>Radio 2</source>
+        <translation>ラジオ 2</translation>
+    </message>
+    <message>
+        <source>Second rotor</source>
+        <translation>セカンドローター</translation>
+    </message>
+    <message>
+        <source>Protocol</source>
+        <translation>プロトコル</translation>
+    </message>
+    <message>
+        <source>rotor 2 connected</source>
+        <translation>ローター2が接続されています</translation>
+    </message>
+    <message>
+        <source>rotor 2 not connected</source>
+        <translation>ローター2が接続されていません</translation>
+    </message>
+    <message>
+        <source>Stop rotor 2</source>
+        <translation>ストップローター2</translation>
+    </message>
+    <message>
+        <source>Automatically point the assigned rotor when tuning a routed spot</source>
+        <translation>配線されたスポットを調整するときに、割り当てられたローターを自動的にポイントします</translation>
+    </message>
+    <message>
+        <source>Rotor 2 antenna offsets are in degrees; zero means the antenna follows the rotor heading.</source>
+        <translation>ローター 2 アンテナのオフセットは度単位です。ゼロは、アンテナがローターの進行方向に従うことを意味します。</translation>
+    </message>
+    <message>
+        <source>Rotor 1</source>
+        <translation>ローター1</translation>
+    </message>
+    <message>
+        <source>Rotor 2</source>
+        <translation>ローター2</translation>
     </message>
     <message>
         <source>Second radio</source>
@@ -9261,7 +16558,7 @@ QSL の状態: %6 · UTC が不完全: %7。
     </message>
     <message>
         <source>Profile name</source>
-        <translation type="unfinished">プロファイル名</translation>
+        <translation>プロファイル名</translation>
     </message>
     <message>
         <source>New</source>
@@ -9273,7 +16570,7 @@ QSL の状態: %6 · UTC が不完全: %7。
     </message>
     <message>
         <source>Delete</source>
-        <translation type="unfinished">削除</translation>
+        <translation>削除</translation>
     </message>
     <message>
         <source>Each profile stores the CAT link, radio model, serial parameters, PTT/keyer ports and decoder audio device. Changes are saved automatically. The selected profile is restored when DecoDXLog starts again.</source>
@@ -9334,6 +16631,97 @@ QSL の状態: %6 · UTC が不完全: %7。
     <message>
         <source>Updating DXCC in the background…</source>
         <translation>バックグラウンドで DXCC を更新中…</translation>
+    </message>
+</context>
+<context>
+    <name>SotaCatalogue</name>
+    <message>
+        <source>Cannot commit the catalogue file.</source>
+        <translation>カタログ ファイルをコミットできません。</translation>
+    </message>
+    <message>
+        <source>Cannot commit the catalogue.</source>
+        <translation>カタログをコミットできません。</translation>
+    </message>
+    <message>
+        <source>Cannot copy the CSV snapshot.</source>
+        <translation>CSV スナップショットをコピーできません。</translation>
+    </message>
+    <message>
+        <source>Cannot create a CSV snapshot.</source>
+        <translation>CSV スナップショットを作成できません。</translation>
+    </message>
+    <message>
+        <source>Cannot create a temporary catalogue.</source>
+        <translation>一時カタログを作成できません。</translation>
+    </message>
+    <message>
+        <source>Cannot create the catalogue directory.</source>
+        <translation>カタログ ディレクトリを作成できません。</translation>
+    </message>
+    <message>
+        <source>Cannot create the temporary catalogue.</source>
+        <translation>一時カタログを作成できません。</translation>
+    </message>
+    <message>
+        <source>Cannot initialise the catalogue.</source>
+        <translation>カタログを初期化できません。</translation>
+    </message>
+    <message>
+        <source>Cannot save the catalogue.</source>
+        <translation>カタログを保存できません。</translation>
+    </message>
+    <message>
+        <source>Cannot store catalogue metadata.</source>
+        <translation>カタログのメタデータを保存できません。</translation>
+    </message>
+    <message>
+        <source>Catalogue import cancelled or cannot read the CSV.</source>
+        <translation>カタログのインポートがキャンセルされたか、CSV を読み取れません。</translation>
+    </message>
+    <message>
+        <source>Catalogue import cancelled or cannot read the catalogue.</source>
+        <translation>カタログのインポートがキャンセルされたか、カタログを読み取れません。</translation>
+    </message>
+    <message>
+        <source>Catalogue import cancelled.</source>
+        <translation>カタログのインポートがキャンセルされました。</translation>
+    </message>
+    <message>
+        <source>The CSV contains a malformed record.</source>
+        <translation>CSV に不正な形式のレコードが含まれています。</translation>
+    </message>
+    <message>
+        <source>The CSV contains an invalid reference or validity period.</source>
+        <translation>CSV に無効な参照または有効期間が含まれています。</translation>
+    </message>
+    <message>
+        <source>The CSV contains duplicate references or cannot be stored.</source>
+        <translation>CSV に重複した参照が含まれているか、保存できません。</translation>
+    </message>
+    <message>
+        <source>The CSV is empty or cannot be read.</source>
+        <translation>CSV が空であるか、読み取ることができません。</translation>
+    </message>
+    <message>
+        <source>The CSV is unavailable or exceeds the size limit.</source>
+        <translation>CSV は使用できないか、サイズ制限を超えています。</translation>
+    </message>
+    <message>
+        <source>The SOTA CSV header or version is invalid.</source>
+        <translation>SOTA CSV ヘッダーまたはバージョンが無効です。</translation>
+    </message>
+    <message>
+        <source>The SOTA CSV is missing required columns.</source>
+        <translation>SOTA CSV に必須の列がありません。</translation>
+    </message>
+    <message>
+        <source>The destination changed and is not a SOTA catalogue.</source>
+        <translation>宛先が変更されましたが、SOTA カタログではありません。</translation>
+    </message>
+    <message>
+        <source>The destination exists and is not a SOTA catalogue.</source>
+        <translation>宛先は存在しますが、SOTA カタログではありません。</translation>
     </message>
 </context>
 <context>
@@ -9710,8 +17098,88 @@ QSL の状態: %6 · UTC が不完全: %7。
 <context>
     <name>StatsWindow</name>
     <message>
+        <source>Loaded report: %1</source>
+        <translation>ロードされたレポート: %1</translation>
+    </message>
+    <message>
+        <source>Enter a four-digit year or leave it empty.</source>
+        <translation>4 桁の年を入力するか、空のままにします。</translation>
+    </message>
+    <message>
+        <source>Load a saved report before updating it.</source>
+        <translation>保存したレポートを更新する前にロードします。</translation>
+    </message>
+    <message>
+        <source>Saved report: %1</source>
+        <translation>保存されたレポート: %1</translation>
+    </message>
+    <message>
+        <source>UTC day</source>
+        <translation>UTC 日</translation>
+    </message>
+    <message>
+        <source>UTC hour</source>
+        <translation>UTC 時</translation>
+    </message>
+    <message>
+        <source>No grouping</source>
+        <translation>グループ化なし</translation>
+    </message>
+    <message>
         <source>DecoDXLog — Statistics</source>
         <translation>DecoDXLog — 統計</translation>
+    </message>
+    <message>
+        <source>PDF exported.</source>
+        <translation>PDF がエクスポートされました。</translation>
+    </message>
+    <message>
+        <source>Export activity report</source>
+        <translation>アクティビティレポートのエクスポート</translation>
+    </message>
+    <message>
+        <source>CSV files (*.csv)</source>
+        <translation>CSV ファイル (*.csv)</translation>
+    </message>
+    <message>
+        <source>CSV exported.</source>
+        <translation>CSV がエクスポートされました。</translation>
+    </message>
+    <message>
+        <source>Export report context</source>
+        <translation>レポートコンテキストのエクスポート</translation>
+    </message>
+    <message>
+        <source>JSON files (*.json)</source>
+        <translation>JSON ファイル (*.json)</translation>
+    </message>
+    <message>
+        <source>Report context exported.</source>
+        <translation>レポートコンテキストがエクスポートされました。</translation>
+    </message>
+    <message>
+        <source>Export report PDF</source>
+        <translation>レポート PDF のエクスポート</translation>
+    </message>
+    <message>
+        <source>PDF files (*.pdf)</source>
+        <translation>PDF ファイル (*.pdf)</translation>
+    </message>
+    <message>
+        <source>Remove saved report &apos;%1&apos; from this log?</source>
+        <translation>保存されたレポート「%1」をこのログから削除しますか?</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>キャンセル</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>外す</translation>
+    </message>
+    <message>
+        <source>Saved report removed.</source>
+        <translation>保存されたレポートが削除されました。</translation>
     </message>
     <message>
         <source>no QSO</source>
@@ -9744,6 +17212,10 @@ QSL の状態: %6 · UTC が不完全: %7。
     <message>
         <source>Awards and rankings</source>
         <translation>アワードとランキング</translation>
+    </message>
+    <message>
+        <source>Activity report</source>
+        <translation>活動報告</translation>
     </message>
     <message>
         <source>Refresh</source>
@@ -9816,6 +17288,242 @@ QSL の状態: %6 · UTC が不完全: %7。
     <message>
         <source>no continent on these QSOs (fill in the DXCC)</source>
         <translation>この QSO には大陸が入っていません (DXCC を補ってください)</translation>
+    </message>
+    <message>
+        <source>Group recorded values by one to three dimensions and choose an aggregation. Custom fields use their stored ADIF text; missing values remain blank. Results do not establish award credit and are a read snapshot.</source>
+        <translation>記録された値を 1 ～ 3 つの次元でグループ化し、集計を選択します。カスタムフィールドは、保存されているADIFテキストを使用します。欠損値は空白のままになります。結果は賞のクレジットを確立するものではなく、読み取りのスナップショットです。</translation>
+    </message>
+    <message>
+        <source>Annual activity by station callsign and operator recorded in each QSO. Enter the club station callsign to restrict the report; blank station or operator values are not inferred. The log does not establish club membership. Results are a read snapshot.</source>
+        <translation>各 QSO に記録される局のコールサインとオペレーター別の年間活動。クラブ局のコールサインを入力してレポートを制限します。空白のステーションまたはオペレータの値は推測されません。ログはクラブのメンバーシップを確立するものではありません。結果は読み取りスナップショットです。</translation>
+    </message>
+    <message>
+        <source>Confirmed records by service and elapsed UTC calendar days from QSO to recorded receipt date. Missing, invalid or earlier dates are excluded from the average. A QSO can appear under multiple services; this is not official award credit. Results are a read snapshot and may not include later changes.</source>
+        <translation>サービスごとの確認済みレコードと、QSO から記録された受信日までの経過 UTC 暦日。欠落している日付、無効な日付、またはそれ以前の日付は平均から除外されます。 QSO は複数のサービスの下に表示される場合があります。これは公式の賞クレジットではありません。結果は読み取りスナップショットであり、その後の変更が含まれていない可能性があります。</translation>
+    </message>
+    <message>
+        <source>Activity by reported antenna, band and own grid. Blank values were not recorded in the QSO; current station profiles are not used to fill gaps. Results are a read snapshot and may not include later changes.</source>
+        <translation>報告されたアンテナ、バンド、および独自のグリッドによるアクティビティ。空白の値は QSO に記録されませんでした。現在のステーション プロファイルはギャップを埋めるために使用されません。結果は読み取りスナップショットであり、その後の変更が含まれない場合があります。</translation>
+    </message>
+    <message>
+        <source>Station activity</source>
+        <translation>ステーションのアクティビティ</translation>
+    </message>
+    <message>
+        <source>Confirmation times</source>
+        <translation>確認時間</translation>
+    </message>
+    <message>
+        <source>Annual club activity</source>
+        <translation>年間クラブ活動</translation>
+    </message>
+    <message>
+        <source>Custom report</source>
+        <translation>カスタムレポート</translation>
+    </message>
+    <message>
+        <source>Report type</source>
+        <translation>レポートの種類</translation>
+    </message>
+    <message>
+        <source>UTC year (all)</source>
+        <translation>UTC 年 (すべて)</translation>
+    </message>
+    <message>
+        <source>Report UTC year</source>
+        <translation>UTC 年をレポートする</translation>
+    </message>
+    <message>
+        <source>Band (all)</source>
+        <translation>バンド(全員)</translation>
+    </message>
+    <message>
+        <source>Report band</source>
+        <translation>レポートバンド</translation>
+    </message>
+    <message>
+        <source>Run report</source>
+        <translation>レポートの実行</translation>
+    </message>
+    <message>
+        <source>Export context separately to preserve filters even for an empty CSV. Its SHA-256 identifies the CSV from this report snapshot.</source>
+        <translation>コンテキストを個別にエクスポートして、空の CSV の場合でもフィルターを保持します。その SHA-256 は、このレポート スナップショットからの CSV を識別します。</translation>
+    </message>
+    <message>
+        <source>Save filters</source>
+        <translation>フィルターを保存する</translation>
+    </message>
+    <message>
+        <source>Filters saved in this log.</source>
+        <translation>このログに保存されたフィルター。</translation>
+    </message>
+    <message>
+        <source>Load filters</source>
+        <translation>フィルターをロードする</translation>
+    </message>
+    <message>
+        <source>Filters loaded from this log.</source>
+        <translation>このログからロードされたフィルター。</translation>
+    </message>
+    <message>
+        <source>Export CSV…</source>
+        <translation>CSV をエクスポート…</translation>
+    </message>
+    <message>
+        <source>Export PDF…</source>
+        <translation>PDF をエクスポート…</translation>
+    </message>
+    <message>
+        <source>Export context…</source>
+        <translation>コンテキストをエクスポート…</translation>
+    </message>
+    <message>
+        <source>Saved reports</source>
+        <translation>保存されたレポート</translation>
+    </message>
+    <message>
+        <source>Reload list</source>
+        <translation>リストをリロードする</translation>
+    </message>
+    <message>
+        <source>Load report</source>
+        <translation>レポートをロードする</translation>
+    </message>
+    <message>
+        <source>Remove…</source>
+        <translation>削除…</translation>
+    </message>
+    <message>
+        <source>Saved report name</source>
+        <translation>保存されたレポート名</translation>
+    </message>
+    <message>
+        <source>Save as new</source>
+        <translation>新規として保存</translation>
+    </message>
+    <message>
+        <source>Update loaded report</source>
+        <translation>ロードされたレポートを更新する</translation>
+    </message>
+    <message>
+        <source>Recorded club station callsign (all if blank)</source>
+        <translation>録音されたクラブ局のコールサイン (空白の場合はすべて)</translation>
+    </message>
+    <message>
+        <source>Recorded club station callsign</source>
+        <translation>録音されたクラブ局のコールサイン</translation>
+    </message>
+    <message>
+        <source>Recorded mode or submode (all if blank)</source>
+        <translation>録画モードまたはサブモード (空白の場合はすべて)</translation>
+    </message>
+    <message>
+        <source>Report recorded mode or submode</source>
+        <translation>記録モードまたはサブモードをレポートします</translation>
+    </message>
+    <message>
+        <source>Mode filter matches the recorded submode when present, otherwise the recorded mode; it does not expand mode families.</source>
+        <translation>モード フィルターは、存在する場合は記録されたサブモードと一致し、存在しない場合は記録されたモードと一致します。モード ファミリは拡張されません。</translation>
+    </message>
+    <message>
+        <source>First grouping dimension</source>
+        <translation>最初のグループ化ディメンション</translation>
+    </message>
+    <message>
+        <source>Second grouping dimension</source>
+        <translation>2 番目のグループ化次元</translation>
+    </message>
+    <message>
+        <source>Third grouping dimension</source>
+        <translation>3 番目のグループ化次元</translation>
+    </message>
+    <message>
+        <source>Count QSO</source>
+        <translation>QSO数</translation>
+    </message>
+    <message>
+        <source>Distinct calls</source>
+        <translation>個別の呼び出し</translation>
+    </message>
+    <message>
+        <source>Distinct UTC days</source>
+        <translation>異なる UTC 日</translation>
+    </message>
+    <message>
+        <source>Mean TX power (W)</source>
+        <translation>平均送信電力 (W)</translation>
+    </message>
+    <message>
+        <source>Distinct recorded DXCC</source>
+        <translation>明確に記録されたDXCC</translation>
+    </message>
+    <message>
+        <source>Aggregation</source>
+        <translation>集計</translation>
+    </message>
+    <message>
+        <source>Preparing report…</source>
+        <translation>レポートを準備しています…</translation>
+    </message>
+    <message>
+        <source>Snapshot %1 · year %2 · band %3 · %4 groups%5</source>
+        <translation>スナップショット %1 · 年 %2 · バンド %3 · %4 グループ %5</translation>
+    </message>
+    <message>
+        <source>all</source>
+        <translation>すべて</translation>
+    </message>
+    <message>
+        <source> · truncated; refine filters before export</source>
+        <translation> · 切り捨てられます。エクスポート前にフィルターを調整する</translation>
+    </message>
+    <message>
+        <source>Recorded mode or submode: %1</source>
+        <translation>記録モードまたはサブモード: %1</translation>
+    </message>
+    <message>
+        <source>Recorded station filter: %1</source>
+        <translation>録音局フィルター: %1</translation>
+    </message>
+    <message>
+        <source>Mean TX power (W) · samples · excluded</source>
+        <translation>平均送信電力 (W) · サンプル · 除外</translation>
+    </message>
+    <message>
+        <source>UTC year · recorded station · recorded operator · QSO</source>
+        <translation>UTC年・記録された局・記録されたオペレータ・QSO</translation>
+    </message>
+    <message>
+        <source>Service · confirmed · dated · missing · invalid · earlier · average days</source>
+        <translation>サービス · 確認済み · 日付あり · 欠落しています · 無効です · 以前の · 平均日数</translation>
+    </message>
+    <message>
+        <source>Antenna · band · own grid · QSO</source>
+        <translation>アンテナ・バンド・独自グリッド・QSO</translation>
+    </message>
+    <message>
+        <source>Counts distinct UTC calendar dates with at least one recorded QSO; unparseable dates are excluded. This does not measure operating duration or award eligibility.</source>
+        <translation>少なくとも 1 つの QSO が記録された個別の UTC 暦日をカウントします。解析不可能な日付は除外されます。これは、稼働期間や特典の資格を測定するものではありません。</translation>
+    </message>
+    <message>
+        <source>Uses recorded TX power, not measured output. Missing, invalid and negative values are excluded; zero is included.</source>
+        <translation>測定された出力ではなく、記録された TX 電力を使用します。欠落値、無効な値、負の値は除外されます。ゼロが含まれています。</translation>
+    </message>
+    <message>
+        <source>Day and hour use recorded timestamps in UTC; invalid timestamps are grouped as not recorded.</source>
+        <translation>曜日と時間には UTC で記録されたタイムスタンプが使用されます。無効なタイムスタンプは記録されないものとしてグループ化されます。</translation>
+    </message>
+    <message>
+        <source>DXCC groups use the numeric entity recorded in each QSO. Missing or zero values are grouped as not recorded; entity and award eligibility are not verified.</source>
+        <translation>DXCC グループは、各 QSO に記録された数値エンティティを使用します。欠損値またはゼロ値は記録されないものとしてグループ化されます。エンティティと特典の資格は確認されていません。</translation>
+    </message>
+    <message>
+        <source>Counts distinct positive DXCC numbers recorded in matching QSO; missing values are excluded. This does not validate entities, identify new ones, or establish award credit.</source>
+        <translation>一致する QSO で記録された個別の正の DXCC 数をカウントします。欠損値は除外されます。これは、エンティティを検証したり、新しいエンティティを特定したり、特典のクレジットを確立したりするものではありません。</translation>
+    </message>
+    <message>
+        <source>(not recorded)</source>
+        <translation>(記録されていません)</translation>
     </message>
 </context>
 <context>
@@ -9893,11 +17601,11 @@ QSL の状態: %6 · UTC が不完全: %7。
     </message>
     <message>
         <source>PREDICT satellite tracker…</source>
-        <translation type="unfinished"></translation>
+        <translation>PREDICT衛星トラッカー…</translation>
     </message>
     <message>
         <source>Radio net manager…</source>
-        <translation type="unfinished"></translation>
+        <translation>ラジオネットマネージャー…</translation>
     </message>
     <message>
         <source>Decodium traffic monitor…</source>
@@ -9905,15 +17613,23 @@ QSL の状態: %6 · UTC が不完全: %7。
     </message>
     <message>
         <source>Undo last import…</source>
-        <translation type="unfinished"></translation>
+        <translation>最後のインポートを元に戻します…</translation>
     </message>
     <message>
         <source>Import a log (ADIF, CSV, N1MM)…</source>
         <translation>ログをインポート（ADIF、CSV、N1MM）…</translation>
     </message>
     <message>
+        <source>Main menu</source>
+        <translation>メインメニュー</translation>
+    </message>
+    <message>
         <source>Export a period (from… to…)…</source>
         <translation>期間 (から… まで…) をエクスポート…</translation>
+    </message>
+    <message>
+        <source>Rover</source>
+        <translation>ローバー</translation>
     </message>
     <message>
         <source>Split off</source>
@@ -9938,6 +17654,14 @@ QSL の状態: %6 · UTC が不完全: %7。
     <message>
         <source>Setup ▾</source>
         <translation>設定 ▾</translation>
+    </message>
+    <message>
+        <source>VUCC</source>
+        <translation>VUCC</translation>
+    </message>
+    <message>
+        <source>Marathon</source>
+        <translation>マラソン</translation>
     </message>
     <message>
         <source>Contest Mode · %1 · %2/%3 ▾</source>
@@ -10014,6 +17738,10 @@ QSL の状態: %6 · UTC が不完全: %7。
     <message>
         <source>Panels</source>
         <translation>パネル</translation>
+    </message>
+    <message>
+        <source>A complete callsign matches exactly. Use call: for partial calls, or all: to search calls, locators, names, QTH and comments.</source>
+        <translation>完全なコールサインは正確に一致します。部分的なコールには call: を使用し、コール、ロケータ、名前、QTH、コメントを検索するには all: を使用します。</translation>
     </message>
     <message>
         <source>Search: %1</source>
@@ -10105,15 +17833,15 @@ QSL の状態: %6 · UTC が不完全: %7。
     </message>
     <message>
         <source>Rover location history…</source>
-        <translation type="unfinished"></translation>
+        <translation>ローバーの位置履歴…</translation>
     </message>
     <message>
         <source>Rover: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>ローバー: %1</translation>
     </message>
     <message>
         <source>Historical QSO entry…</source>
-        <translation type="unfinished"></translation>
+        <translation>過去の QSO エントリ…</translation>
     </message>
 </context>
 <context>
@@ -10422,6 +18150,25 @@ QSL の状態: %6 · UTC が不完全: %7。
     </message>
 </context>
 <context>
+    <name>Vucc</name>
+    <message>
+        <source>QSO %1: invalid receive frequency needs review</source>
+        <translation>QSO %1: 無効な受信周波数は確認が必要です</translation>
+    </message>
+    <message>
+        <source>QSO %1: unrecognized receive frequency needs review</source>
+        <translation>QSO %1: 認識されない受信周波数は確認が必要です</translation>
+    </message>
+    <message>
+        <source>QSO %1: recorded crossband or inconsistent receive frequency needs review</source>
+        <translation>QSO %1: 記録されたクロスバンドまたは一貫性のない受信周波数は確認が必要です</translation>
+    </message>
+    <message>
+        <source>QSO %1: ambiguous ADIF extra fields</source>
+        <translation>QSO %1: あいまいな ADIF 追加フィールド</translation>
+    </message>
+</context>
+<context>
     <name>WebClusterButton</name>
     <message>
         <source>Open the web cluster</source>
@@ -10724,6 +18471,33 @@ QSL の状態: %6 · UTC が不完全: %7。
     </message>
 </context>
 <context>
+    <name>decolog::app</name>
+    <message>
+        <source>Cannot open a consistent preview of the log.</source>
+        <translation>ログの一貫したプレビューを開けません。</translation>
+    </message>
+    <message>
+        <source>The session journal is unavailable or inconsistent.</source>
+        <translation>セッション ジャーナルが利用できないか、矛盾しています。</translation>
+    </message>
+    <message>
+        <source>Cannot read the session QSO.</source>
+        <translation>セッション QSO を読み取ることができません。</translation>
+    </message>
+    <message>
+        <source>Preview cancelled.</source>
+        <translation>プレビューがキャンセルされました。</translation>
+    </message>
+    <message>
+        <source>Cannot fingerprint the session QSO.</source>
+        <translation>セッション QSO のフィンガープリントを取得できません。</translation>
+    </message>
+    <message>
+        <source>Cannot complete the log preview.</source>
+        <translation>ログのプレビューを完了できません。</translation>
+    </message>
+</context>
+<context>
     <name>decolog::app::ActivationController</name>
     <message>
         <source>Choose what kind of session it is</source>
@@ -10738,8 +18512,16 @@ QSL の状態: %6 · UTC が不完全: %7。
         <translation>コンテストには名前 (CONTEST_ID) が要ります</translation>
     </message>
     <message>
+        <source>Cannot save activation session</source>
+        <translation>アクティベーションセッションを保存できません</translation>
+    </message>
+    <message>
         <source>Session open: %1 · grid %2</source>
         <translation>セッションを開きました: %1 · グリッド %2</translation>
+    </message>
+    <message>
+        <source>Cannot change the contest. Check for a pending or granted serial and database errors.</source>
+        <translation>コンテストを変更することはできません。保留中または許可されたシリアル エラーとデータベース エラーを確認します。</translation>
     </message>
     <message numerus="yes">
         <source>Session closed: %1 · %n QSO</source>
@@ -10762,12 +18544,312 @@ QSL の状態: %6 · UTC が不完全: %7。
         </translation>
     </message>
     <message>
+        <source>Open a tracked ARRL-10 contest session first.</source>
+        <translation>まず、追跡された ARRL-10 コンテスト セッションを開きます。</translation>
+    </message>
+    <message>
+        <source>Enter the reviewed contest start with an explicit UTC offset.</source>
+        <translation>明示的な UTC オフセットを使用してレビュー済みコンテストに参加してください。</translation>
+    </message>
+    <message>
+        <source>The open log file cannot be verified; reopen it before reviewing.</source>
+        <translation>開いているログ ファイルを確認できません。確認する前に再度開いてください。</translation>
+    </message>
+    <message>
+        <source>Cannot verify the log revision.</source>
+        <translation>ログのリビジョンを確認できません。</translation>
+    </message>
+    <message>
+        <source>Cannot open a consistent session review.</source>
+        <translation>一貫したセッションレビューを開けません。</translation>
+    </message>
+    <message>
+        <source>Cannot read the session QSO.</source>
+        <translation>セッション QSO を読み取ることができません。</translation>
+    </message>
+    <message>
+        <source>Session exceeds the 1,000-QSO review limit.</source>
+        <translation>セッションが 1,000 QSO のレビュー制限を超えています。</translation>
+    </message>
+    <message>
+        <source>Cannot read a session QSO: %1</source>
+        <translation>セッション QSO を読み取れません: %1</translation>
+    </message>
+    <message>
+        <source>Cannot finish reading the session QSO.</source>
+        <translation>セッション QSO の読み取りを完了できません。</translation>
+    </message>
+    <message>
+        <source>Cannot finish the consistent session review.</source>
+        <translation>一貫したセッションのレビューを完了できません。</translation>
+    </message>
+    <message>
+        <source>The log file changed; run the review again.</source>
+        <translation>ログ ファイルが変更されました。レビューを再度実行します。</translation>
+    </message>
+    <message>
+        <source>The log changed; run the review again.</source>
+        <translation>ログが変更されました。レビューを再度実行します。</translation>
+    </message>
+    <message>
+        <source>Select a valid contest mode category.</source>
+        <translation>有効なコンテスト モード カテゴリを選択してください。</translation>
+    </message>
+    <message>
+        <source>The session review changed; run it again before scoring.</source>
+        <translation>セッションのレビューが変更されました。得点する前にもう一度実行してください。</translation>
+    </message>
+    <message>
+        <source>Too many review entries.</source>
+        <translation>レビューエントリが多すぎます。</translation>
+    </message>
+    <message>
+        <source>A review entry is invalid or duplicated.</source>
+        <translation>レビューエントリが無効か重複しています。</translation>
+    </message>
+    <message>
+        <source>Review the DXCC eligibility before using a DX entry.</source>
+        <translation>DX エントリーを使用する前に、DXCC の資格を確認してください。</translation>
+    </message>
+    <message>
+        <source>Cannot open a consistent score preview.</source>
+        <translation>一貫したスコアのプレビューを開けません。</translation>
+    </message>
+    <message>
+        <source>Resolve the uncertain session assignment before reviewing this QSO.</source>
+        <translation>この QSO を確認する前に、不確実なセッション割り当てを解決してください。</translation>
+    </message>
+    <message>
+        <source>Cannot finish the consistent score preview.</source>
+        <translation>一貫したスコアのプレビューを終了できません。</translation>
+    </message>
+    <message>
+        <source>Confirm that all operating intervals for this period are included.</source>
+        <translation>この期間のすべての動作間隔が含まれていることを確認します。</translation>
+    </message>
+    <message>
+        <source>The interval list is too long.</source>
+        <translation>間隔リストが長すぎます。</translation>
+    </message>
+    <message>
+        <source>The session review changed; run it again.</source>
+        <translation>セッションのレビューが変更されました。もう一度実行してください。</translation>
+    </message>
+    <message>
+        <source>Use one UTC start/end interval per line.</source>
+        <translation>1 行につき 1 つの UTC 開始/終了間隔を使用します。</translation>
+    </message>
+    <message>
+        <source>Each interval endpoint must have an explicit UTC offset.</source>
+        <translation>各間隔エンドポイントには明示的な UTC オフセットが必要です。</translation>
+    </message>
+    <message>
+        <source>Use at most 100 operating intervals.</source>
+        <translation>最大 100 の動作間隔を使用してください。</translation>
+    </message>
+    <message>
+        <source>Operating intervals overlap.</source>
+        <translation>運転間隔が重なっています。</translation>
+    </message>
+    <message>
+        <source>Check that each UTC interval is valid and inside the 48-hour contest period.</source>
+        <translation>各 UTC 間隔が有効であり、48 時間のコンテスト期間内であることを確認してください。</translation>
+    </message>
+    <message>
+        <source>Invalid review page.</source>
+        <translation>無効なレビューページです。</translation>
+    </message>
+    <message>
+        <source>This session has no tracked identity; its QSO cannot be attributed automatically.</source>
+        <translation>このセッションには追跡される ID がありません。その QSO を自動的に帰属させることはできません。</translation>
+    </message>
+    <message>
+        <source>The log is not open.</source>
+        <translation>ログは開いていません。</translation>
+    </message>
+    <message>
+        <source>The log or session changed; recalculate the preview.</source>
+        <translation>ログまたはセッションが変更されました。プレビューを再計算します。</translation>
+    </message>
+    <message>
+        <source>The activation history cannot be checked.</source>
+        <translation>アクティベーション履歴は確認できません。</translation>
+    </message>
+    <message>
+        <source>The activation session changed; select it again.</source>
+        <translation>アクティベーションセッションが変更されました。もう一度選択してください。</translation>
+    </message>
+    <message>
+        <source>The log identity changed.</source>
+        <translation>ログ ID が変更されました。</translation>
+    </message>
+    <message>
+        <source>The log changed; the change may have completed in the previous log.</source>
+        <translation>ログが変更されました。変更は前のログで完了している可能性があります。</translation>
+    </message>
+    <message>
+        <source>The log changed; load goals again.</source>
+        <translation>ログが変更されました。目標を再度ロードします。</translation>
+    </message>
+    <message>
+        <source>Cannot open the selected report file.</source>
+        <translation>選択したレポート ファイルを開けません。</translation>
+    </message>
+    <message>
+        <source>Could not read the complete report file.</source>
+        <translation>完全なレポート ファイルを読み取ることができませんでした。</translation>
+    </message>
+    <message>
+        <source>The log changed; compare again.</source>
+        <translation>ログが変更されました。もう一度比較してください。</translation>
+    </message>
+    <message>
+        <source>The reviewed log identity changed.</source>
+        <translation>レビューされたログ ID が変更されました。</translation>
+    </message>
+    <message>
+        <source>The log changed; search again.</source>
+        <translation>ログが変更されました。もう一度検索してください。</translation>
+    </message>
+    <message>
+        <source>The log changed; reload report history.</source>
+        <translation>ログが変更されました。レポート履歴をリロードします。</translation>
+    </message>
+    <message>
+        <source>The archived report is no longer available.</source>
+        <translation>アーカイブされたレポートは利用できなくなりました。</translation>
+    </message>
+    <message>
+        <source>The archived report changed or is damaged.</source>
+        <translation>アーカイブされたレポートが変更されているか、破損しています。</translation>
+    </message>
+    <message>
+        <source>Choose a file other than the log database and its SQLite files.</source>
+        <translation>ログ データベースとその SQLite ファイル以外のファイルを選択します。</translation>
+    </message>
+    <message>
+        <source>Exported to %1.</source>
+        <translation>%1 にエクスポートされました。</translation>
+    </message>
+    <message>
+        <source>Saved in %1 (report %2).</source>
+        <translation>%1 (レポート %2) に保存されました。</translation>
+    </message>
+    <message>
+        <source>Could not archive the report.</source>
+        <translation>レポートをアーカイブできませんでした。</translation>
+    </message>
+    <message>
+        <source>A tracked session and an open file-backed log are required.</source>
+        <translation>追跡されたセッションと、ファイルにバックアップされたオープン ログが必要です。</translation>
+    </message>
+    <message>
+        <source>Cannot open the log for preview.</source>
+        <translation>ログをプレビュー用に開くことができません。</translation>
+    </message>
+    <message>
+        <source>Preview cancelled.</source>
+        <translation>プレビューがキャンセルされました。</translation>
+    </message>
+    <message>
+        <source>Cannot open the log for export.</source>
+        <translation>エクスポートするためにログを開けません。</translation>
+    </message>
+    <message>
+        <source>Cannot open a consistent export snapshot.</source>
+        <translation>一貫性のあるエクスポート スナップショットを開けません。</translation>
+    </message>
+    <message>
+        <source>The selected group changed; calculate the preview again.</source>
+        <translation>選択したグループが変更されました。プレビューを再度計算します。</translation>
+    </message>
+    <message>
+        <source>Cannot read QSO %1: %2</source>
+        <translation>QSO %1 を読み取れません: %2</translation>
+    </message>
+    <message>
+        <source>QSO %1 is missing the required POTA field %2.</source>
+        <translation>QSO %1 に必要な POTA フィールド %2 がありません。</translation>
+    </message>
+    <message>
+        <source>QSO %1 has an unrecognized ADIF band for POTA.</source>
+        <translation>QSO %1 には、POTA 用の認識されない ADIF バンドがあります。</translation>
+    </message>
+    <message>
+        <source>QSO %1 has invalid characters in POTA field %2.</source>
+        <translation>QSO %1 の POTA フィールド %2 に無効な文字が含まれています。</translation>
+    </message>
+    <message>
+        <source>QSO %1 has the same CALL and %2; POTA does not accept contacts with yourself.</source>
+        <translation>QSO %1 は同じ CALL と %2 を持ちます。 POTAはあなた自身との連絡を受け付けません。</translation>
+    </message>
+    <message>
+        <source>QSO %1 has a future UTC date, which POTA does not accept.</source>
+        <translation>QSO %1 には将来の UTC 日付が含まれていますが、POTA はこれを受け入れません。</translation>
+    </message>
+    <message>
+        <source>Cannot complete the export snapshot.</source>
+        <translation>エクスポート スナップショットを完了できません。</translation>
+    </message>
+    <message>
+        <source>Export cancelled.</source>
+        <translation>エクスポートがキャンセルされました。</translation>
+    </message>
+    <message>
+        <source>Cannot write the export or export cancelled.</source>
+        <translation>エクスポートを書き込めないか、エクスポートがキャンセルされました。</translation>
+    </message>
+    <message>
+        <source>The log is unavailable; reopen it and retry.</source>
+        <translation>ログは利用できません。再度開いて再試行してください。</translation>
+    </message>
+    <message>
+        <source>The log changed during export; retry with the current score.</source>
+        <translation>エクスポート中にログが変更されました。現在のスコアで再試行してください。</translation>
+    </message>
+    <message>
+        <source>The log is unavailable; reopen it and retry the export.</source>
+        <translation>ログは利用できません。再度開き、エクスポートを再試行します。</translation>
+    </message>
+    <message>
+        <source>Cannot open a consistent export snapshot; retry the export.</source>
+        <translation>一貫性のあるエクスポート スナップショットを開けません。エクスポートを再試行してください。</translation>
+    </message>
+    <message>
+        <source>The contest differs from the active session; select the correct contest before exporting.</source>
+        <translation>コンテストはアクティブなセッションとは異なります。エクスポートする前に正しいコンテストを選択してください。</translation>
+    </message>
+    <message>
+        <source>The log or contest session changed; review the provisional export again.</source>
+        <translation>ログまたはコンテスト セッションが変更されました。暫定エクスポートを再度検討してください。</translation>
+    </message>
+    <message>
+        <source>Cannot check session assignments; retry the export.</source>
+        <translation>セッションの割り当てを確認できません。エクスポートを再試行してください。</translation>
+    </message>
+    <message>
+        <source>QSO %1 (%2) has an uncertain session assignment; review it before exporting.</source>
+        <translation>QSO %1 (%2) のセッション割り当ては不確実です。エクスポートする前に確認してください。</translation>
+    </message>
+    <message>
         <source>No QSO in this session yet</source>
         <translation>このセッションにはまだ QSO がありません</translation>
     </message>
     <message>
         <source>Cabrillo export is unavailable: this contest has no verified rule sheet</source>
         <translation>Cabrillo のエクスポートは利用できません: このコンテストには検証済みのルールシートがありません</translation>
+    </message>
+    <message>
+        <source>The Cabrillo band category differs from the active session; select the same band before using the automatic score.</source>
+        <translation>Cabrillo バンド カテゴリはアクティブなセッションとは異なります。自動スコアを使用する前に同じバンドを選択してください。</translation>
+    </message>
+    <message>
+        <source>QSO %1 (%2) has a time outside or uncertain for the reviewed contest period; review it before exporting.</source>
+        <translation>QSO %1 (%2) の時間が審査対象のコンテスト期間外であるか、不確実です。エクスポートする前に確認してください。</translation>
+    </message>
+    <message>
+        <source>Cannot finish the export snapshot; retry the export.</source>
+        <translation>エクスポート スナップショットを完了できません。エクスポートを再試行してください。</translation>
     </message>
     <message>
         <source>Nothing to write</source>
@@ -10783,6 +18865,10 @@ QSL の状態: %6 · UTC が不完全: %7。
             <numerusform>Cabrillo を書きました: %1 (%n QSO)</numerusform>
         </translation>
     </message>
+    <message>
+        <source>Cannot export ADIF: %1</source>
+        <translation>ADIF をエクスポートできません: %1</translation>
+    </message>
     <message numerus="yes">
         <source>%n QSO of the session → %1</source>
         <translation>
@@ -10794,16 +18880,16 @@ QSL の状態: %6 · UTC が不完全: %7。
         <translation>交換</translation>
     </message>
     <message>
-        <source>The additional %1 reference conflicts with the primary reference.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Additional programs must be a map of references.</source>
-        <translation type="unfinished"></translation>
+        <translation>追加のプログラムは参照のマップである必要があります。</translation>
     </message>
     <message>
         <source>Open a session first</source>
-        <translation type="unfinished"></translation>
+        <translation>まずセッションを開きます</translation>
+    </message>
+    <message>
+        <source>The additional %1 reference conflicts with the primary reference.</source>
+        <translation>追加の %1 参照は、プライマリ参照と競合します。</translation>
     </message>
 </context>
 <context>
@@ -10945,6 +19031,18 @@ QSL の状態: %6 · UTC が不完全: %7。
         <translation>Cloud: %1</translation>
     </message>
     <message>
+        <source>Cloud: the log or account changed; sync again</source>
+        <translation>クラウド: ログまたはアカウントが変更されました。再度同期する</translation>
+    </message>
+    <message>
+        <source>Cloud: this server cannot safely sync campaigns yet</source>
+        <translation>クラウド: このサーバーはまだキャンペーンを安全に同期できません</translation>
+    </message>
+    <message>
+        <source>Cloud: history is unavailable or the log changed</source>
+        <translation>クラウド: 履歴が利用できないか、ログが変更されました</translation>
+    </message>
+    <message>
         <source>Invite created: give the code to the operator. It is shown only now.</source>
         <translation>招待を作成しました: コードをオペレーターに渡してください。表示されるのは今だけです。</translation>
     </message>
@@ -10955,6 +19053,66 @@ QSL の状態: %6 · UTC が不完全: %7。
     <message>
         <source>Cloud: you joined the shared log of %1</source>
         <translation>Cloud: %1 の共有ログに参加しました</translation>
+    </message>
+    <message>
+        <source>Cloud: the log or account changed during download; sync again</source>
+        <translation>クラウド: ダウンロード中に変更されたログまたはアカウント。再度同期する</translation>
+    </message>
+    <message>
+        <source>Cloud: campaign changed or could not be saved; sync and review again</source>
+        <translation>クラウド: キャンペーンが変更されたか、保存できませんでした。同期してもう一度確認してください</translation>
+    </message>
+    <message>
+        <source>Cloud: campaign decision saved; sync again</source>
+        <translation>クラウド: キャンペーンの決定が保存されました。再度同期する</translation>
+    </message>
+    <message>
+        <source>Cloud: the remote QSO changed; sync again before resolving the deletion</source>
+        <translation>クラウド: リモート QSO が変更されました。削除を解決する前に再度同期してください</translation>
+    </message>
+    <message>
+        <source>Cloud: the QSO changed; sync again before resolving the deletion</source>
+        <translation>クラウド: QSO が変更されました。削除を解決する前に再度同期してください</translation>
+    </message>
+    <message>
+        <source>Cloud: deletion decision saved; sync again</source>
+        <translation>クラウド: 削除の決定が保存されました。再度同期する</translation>
+    </message>
+    <message>
+        <source>Cloud: download could not be fully saved; sync again</source>
+        <translation>クラウド: ダウンロードを完全に保存できませんでした。再度同期する</translation>
+    </message>
+    <message>
+        <source>Cloud: a remote deletion conflicts with a local edit; review the QSO</source>
+        <translation>クラウド: リモート削除はローカル編集と競合します。 QSOを確認する</translation>
+    </message>
+    <message>
+        <source>Cloud: review the downloaded settings before continuing sync</source>
+        <translation>クラウド: 同期を続行する前に、ダウンロードした設定を確認してください</translation>
+    </message>
+    <message>
+        <source>Cloud: campaign %1 needs review before sync can continue</source>
+        <translation>クラウド: 同期を続行するにはキャンペーン %1 を確認する必要があります</translation>
+    </message>
+    <message>
+        <source>Cloud: the log changed during upload; sync again</source>
+        <translation>クラウド: アップロード中にログが変更されました。再度同期する</translation>
+    </message>
+    <message>
+        <source>Cloud: a newer remote QSO exists; the local edit is retained. Sync again to review it in history</source>
+        <translation>クラウド: 新しいリモート QSO が存在します。ローカル編集は保持されます。もう一度同期して履歴を確認します</translation>
+    </message>
+    <message>
+        <source>Cloud: upload response incomplete or could not be applied; sync again</source>
+        <translation>クラウド: アップロード応答が不完全か、適用できませんでした。再度同期する</translation>
+    </message>
+    <message>
+        <source>Cloud: campaign queue requires review</source>
+        <translation>クラウド: キャンペーンキューにはレビューが必要です</translation>
+    </message>
+    <message>
+        <source>Cloud: status could not be refreshed: %1</source>
+        <translation>クラウド: ステータスを更新できませんでした: %1</translation>
     </message>
     <message>
         <source>Cloud: linked — sync will unlock it when needed</source>
@@ -11017,12 +19175,28 @@ QSL の状態: %6 · UTC が不完全: %7。
         <translation>Cloud: まだつないでいません</translation>
     </message>
     <message>
+        <source>Cloud: open the log before syncing</source>
+        <translation>クラウド: 同期する前にログを開きます</translation>
+    </message>
+    <message>
         <source>Cloud: syncing…</source>
         <translation>Cloud: 同期しています…</translation>
     </message>
     <message>
+        <source>Cloud: remote passwords may replace local passwords; review before retrying</source>
+        <translation>クラウド: リモート パスワードがローカル パスワードを置き換える可能性があります。再試行する前に確認してください</translation>
+    </message>
+    <message>
         <source>Cloud: sign in first</source>
         <translation>Cloud: 先にログインしてください</translation>
+    </message>
+    <message>
+        <source>Cloud: the log changed; reopen it and sync again</source>
+        <translation>クラウド: ログが変更されました。再度開いて再度同期します</translation>
+    </message>
+    <message>
+        <source>Cloud: the log changed during upload preparation; sync again</source>
+        <translation>クラウド: アップロードの準備中に変更されたログ。再度同期する</translation>
     </message>
     <message numerus="yes">
         <source>Cloud: settings waiting for confirmation (%n change(s))</source>
@@ -11037,8 +19211,44 @@ QSL の状態: %6 · UTC が不完全: %7。
         </translation>
     </message>
     <message>
+        <source>Cloud: the log or account changed; download settings again</source>
+        <translation>クラウド: ログまたはアカウントが変更されました。設定を再度ダウンロードする</translation>
+    </message>
+    <message>
+        <source>Cloud: could not save the settings decision; try again</source>
+        <translation>クラウド: 設定の決定を保存できませんでした。もう一度試してください</translation>
+    </message>
+    <message>
         <source>Cloud: remote settings discarded on this device</source>
         <translation>クラウド: この端末で遠隔の設定を破棄しました</translation>
+    </message>
+    <message>
+        <source>Cloud: sign in and select a QSO to view its history</source>
+        <translation>クラウド: サインインして QSO を選択し、その履歴を表示します</translation>
+    </message>
+    <message>
+        <source>Cloud: checking the remote campaign…</source>
+        <translation>クラウド: リモート キャンペーンを確認しています…</translation>
+    </message>
+    <message>
+        <source>Cloud: checking the remote deletion…</source>
+        <translation>クラウド: リモート削除を確認しています…</translation>
+    </message>
+    <message>
+        <source>Cloud: cannot reset the password import; try again</source>
+        <translation>クラウド: パスワードのインポートをリセットできません。もう一度試してください</translation>
+    </message>
+    <message>
+        <source>Cloud: password import ready to retry; sync again</source>
+        <translation>クラウド: パスワードのインポートを再試行する準備ができています。再度同期する</translation>
+    </message>
+    <message>
+        <source>Cloud: wait for the current sync before enabling password sync</source>
+        <translation>クラウド: パスワード同期を有効にする前に、現在の同期を待ちます</translation>
+    </message>
+    <message>
+        <source>Cloud: cannot enable password sync; cursor could not be reset</source>
+        <translation>クラウド: パスワード同期を有効にできません。カーソルをリセットできませんでした</translation>
     </message>
     <message>
         <source>Cloud: the vault did not open</source>
@@ -11047,6 +19257,10 @@ QSL の状態: %6 · UTC が不完全: %7。
     <message>
         <source>Cloud: vault open on this device</source>
         <translation>Cloud: この機械で金庫が開いています</translation>
+    </message>
+    <message>
+        <source>Cloud: review the interrupted password import before retrying</source>
+        <translation>クラウド: 再試行する前に、中断されたパスワードのインポートを確認してください</translation>
     </message>
     <message>
         <source>Cloud: the service passwords are waiting for you to sign in on this device</source>
@@ -11082,6 +19296,22 @@ QSL の状態: %6 · UTC が不完全: %7。
             <numerusform>Cloud: 重複を %n 件見つけました</numerusform>
         </translation>
     </message>
+    <message>
+        <source>Cloud: password import checkpoint could not be cleared</source>
+        <translation>クラウド:パスワードインポートチェックポイントはクリアできません</translation>
+    </message>
+    <message>
+        <source>Cloud: password sync state could not be saved; sync again</source>
+        <translation>クラウド: パスワード同期状態は保存できません。再度同期します。</translation>
+    </message>
+    <message>
+        <source>Cloud: service passwords saved; sync again</source>
+        <translation>クラウド: サービスパスワード保存; 再び同期</translation>
+    </message>
+    <message>
+        <source>Cloud: service passwords were not fully saved; sync again</source>
+        <translation>クラウド: サービスパスワードは完全に保存されなかった。 再び同期する</translation>
+    </message>
 </context>
 <context>
     <name>decolog::app::ClusterController</name>
@@ -11096,6 +19326,18 @@ QSL の状態: %6 · UTC が不完全: %7。
     <message>
         <source>no keystore</source>
         <translation>鍵束がありません</translation>
+    </message>
+    <message>
+        <source>the saved node password belongs to a different source endpoint; review and save it again</source>
+        <translation>保存されたノードのパスワードは、別のソース エンドポイントに属します。確認して再度保存します</translation>
+    </message>
+    <message>
+        <source>The saved node password belongs to a different source endpoint; review and save it again.</source>
+        <translation>保存されたノードのパスワードは、別のソース エンドポイントに属します。確認して再度保存します。</translation>
+    </message>
+    <message>
+        <source>Cannot save the node password endpoint; the password was not changed.</source>
+        <translation>ノードのパスワードエンドポイントを保存できません。パスワードは変更されていませんでした。</translation>
     </message>
     <message>
         <source>Saving the node password in the system keystore…</source>
@@ -11150,6 +19392,10 @@ QSL の状態: %6 · UTC が不完全: %7。
         <translation>交信済みの一覧を作り直しています: %1 秒</translation>
     </message>
     <message>
+        <source>Default radio / Decodium</source>
+        <translation>デフォルトのラジオ / Decodium</translation>
+    </message>
+    <message>
         <source>Tune radio and Decodium: %1</source>
         <translation>無線機と Decodium を合わせました: %1</translation>
     </message>
@@ -11164,6 +19410,30 @@ QSL の状態: %6 · UTC が不完全: %7。
     <message>
         <source>Nowhere to send %1: the radio is not connected and Decodium is not there either.</source>
         <translation>%1 の送り先がありません。無線機もつながっていませんし、Decodium もいません。</translation>
+    </message>
+    <message>
+        <source>Radio %1 · checking TX state</source>
+        <translation>無線 %1 · TX 状態の確認</translation>
+    </message>
+    <message>
+        <source>Radio %1 · command sent</source>
+        <translation>無線 %1 · コマンドが送信されました</translation>
+    </message>
+    <message>
+        <source>Radio %1 · command not sent</source>
+        <translation>無線 %1 · コマンドが送信されませんでした</translation>
+    </message>
+    <message>
+        <source>Radio unavailable</source>
+        <translation>ラジオが利用できません</translation>
+    </message>
+    <message>
+        <source>Rotor %1 · command sent</source>
+        <translation>ローター %1 · コマンドが送信されました</translation>
+    </message>
+    <message>
+        <source>Rotor %1 unavailable or bearing unknown</source>
+        <translation>ローター %1 が利用できないか、ベアリングが不明です</translation>
     </message>
     <message>
         <source>Alert</source>
@@ -11188,6 +19458,125 @@ QSL の状態: %6 · UTC が不完全: %7。
     <message>
         <source>%1 LoTW users · updated today</source>
         <translation>LoTW の利用者 %1 · 今日新しくしました</translation>
+    </message>
+</context>
+<context>
+    <name>decolog::app::ContestAudioController</name>
+    <message>
+        <source>Audio input disconnected; recording left partial for recovery.</source>
+        <translation>オーディオ入力が切断されました。リカバリのために部分的に録音が残っています。</translation>
+    </message>
+    <message>
+        <source>Audio output disconnected; playback stopped.</source>
+        <translation>オーディオ出力が切断されました。再生が停止されました。</translation>
+    </message>
+    <message>
+        <source>System default</source>
+        <translation>システムのデフォルト</translation>
+    </message>
+    <message>
+        <source>Select a completed local WAV and a valid UTC QSO time; stop recording first.</source>
+        <translation>完成したローカル WAV と有効な UTC QSO 時間を選択します。まず録音を停止してください。</translation>
+    </message>
+    <message>
+        <source>Playback is disabled during tests.</source>
+        <translation>テスト中は再生が無効になります。</translation>
+    </message>
+    <message>
+        <source>Selected playback output is unavailable or does not support this recording format.</source>
+        <translation>選択した再生出力は利用できないか、この録音形式をサポートしていません。</translation>
+    </message>
+    <message>
+        <source>Cannot open or seek the recording.</source>
+        <translation>録画を開いたりシークしたりできません。</translation>
+    </message>
+    <message>
+        <source>Audio playback stopped unexpectedly.</source>
+        <translation>オーディオの再生が予期せず停止しました。</translation>
+    </message>
+    <message>
+        <source>Playback finished.</source>
+        <translation>再生が終了しました。</translation>
+    </message>
+    <message>
+        <source>Playing from up to ten seconds before the QSO timestamp; timing is approximate.</source>
+        <translation>QSO タイムスタンプの最大 10 秒前から再生します。タイミングはおおよそです。</translation>
+    </message>
+    <message>
+        <source>Cannot seek the recording.</source>
+        <translation>録音をシークできません。</translation>
+    </message>
+    <message>
+        <source>Playback position changed; timing is approximate.</source>
+        <translation>再生位置が変更されました。タイミングはおおよそです。</translation>
+    </message>
+    <message>
+        <source>Stop recording and playback, then select a local partial file.</source>
+        <translation>記録と再生を停止し、ローカルの部分ファイルを選択します。</translation>
+    </message>
+    <message>
+        <source>Audio folder is in use by another recording or recovery.</source>
+        <translation>オーディオ フォルダーは別の録音または復元によって使用されています。</translation>
+    </message>
+    <message>
+        <source>Recovery failed: %1</source>
+        <translation>リカバリに失敗しました: %1</translation>
+    </message>
+    <message>
+        <source>Recording recovered. Review its timing and audio before use.</source>
+        <translation>録音が回復しました。使用する前にタイミングと音声を確認してください。</translation>
+    </message>
+    <message>
+        <source>Choose a local folder and a limit between 1 and 1024 MiB.</source>
+        <translation>ローカル フォルダーと 1 ～ 1024 MiB の制限を選択します。</translation>
+    </message>
+    <message>
+        <source>Selected audio input is unavailable.</source>
+        <translation>選択した音声入力は使用できません。</translation>
+    </message>
+    <message>
+        <source>Selected input has an unsupported audio format.</source>
+        <translation>選択した入力にはサポートされていないオーディオ形式があります。</translation>
+    </message>
+    <message>
+        <source>Audio folder is in use or unavailable.</source>
+        <translation>オーディオ フォルダーが使用中か使用できません。</translation>
+    </message>
+    <message>
+        <source>Contest audio folder limit reached; choose a larger limit or another folder.</source>
+        <translation>コンテストの音声フォルダーの制限に達しました。より大きな制限を選択するか、別のフォルダーを選択してください。</translation>
+    </message>
+    <message>
+        <source>Audio input stopped unexpectedly.</source>
+        <translation>音声入力が予期せず停止しました。</translation>
+    </message>
+    <message>
+        <source>Cannot start audio input.</source>
+        <translation>音声入力を開始できません。</translation>
+    </message>
+    <message>
+        <source>Unsupported audio format.</source>
+        <translation>サポートされていないオーディオ形式です。</translation>
+    </message>
+    <message>
+        <source>Recording session audio.</source>
+        <translation>セッションの音声を録音します。</translation>
+    </message>
+    <message>
+        <source>Audio stream ended unexpectedly.</source>
+        <translation>オーディオ ストリームが予期せず終了しました。</translation>
+    </message>
+    <message>
+        <source>Recording stopped at the size limit.</source>
+        <translation>サイズ制限に達したため記録が停止しました。</translation>
+    </message>
+    <message>
+        <source>Recording stopped.</source>
+        <translation>録音が停止されました。</translation>
+    </message>
+    <message>
+        <source>Incomplete audio frame; recover the partial recording.</source>
+        <translation>不完全なオーディオ フレーム。部分的な録音を復元します。</translation>
     </message>
 </context>
 <context>
@@ -11459,7 +19848,7 @@ QSL の状態: %6 · UTC が不完全: %7。
     </message>
     <message>
         <source>QTH</source>
-        <translation type="unfinished">QTH</translation>
+        <translation>QTH</translation>
     </message>
     <message>
         <source>State / province</source>
@@ -11503,11 +19892,451 @@ QSL の状態: %6 · UTC が不完全: %7。
     </message>
     <message>
         <source>Enter a valid receive frequency in MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>有効な受信周波数をMHz単位で入力してください</translation>
     </message>
     <message>
         <source>Enter a valid UTC date</source>
         <translation>正しい UTC 日付を入力してください</translation>
+    </message>
+    <message>
+        <source>%1: ADIF rejected because repeated fields have different values; checking for a structured QSO.</source>
+        <translation>%1: 繰り返されるフィールドに異なる値があるため、ADIF が拒否されました。構造化された QSO をチェックします。</translation>
+    </message>
+    <message>
+        <source>%1: malformed ADIF rejected; checking for a structured QSO.</source>
+        <translation>%1: 不正な形式の ADIF が拒否されました。構造化された QSO をチェックします。</translation>
+    </message>
+    <message>
+        <source>no credentials configured</source>
+        <translation>資格情報が構成されていません</translation>
+    </message>
+    <message>
+        <source>Cannot open the log for award calculation; check the file and reopen it.</source>
+        <translation>報酬計算のためにログを開くことができません。ファイルを確認して再度開きます。</translation>
+    </message>
+    <message>
+        <source>Radio unavailable or duplicate connection</source>
+        <translation>無線が利用できないか、接続が重複しています</translation>
+    </message>
+    <message>
+        <source>The digital client is transmitting</source>
+        <translation>デジタルクライアントが送信中です</translation>
+    </message>
+    <message>
+        <source>CAT cannot confirm that the radio is receiving</source>
+        <translation>CAT は無線が受信していることを確認できません</translation>
+    </message>
+    <message>
+        <source>Radio selection or connection changed</source>
+        <translation>無線の選択または接続が変更されました</translation>
+    </message>
+    <message>
+        <source>Transmission in progress</source>
+        <translation>送信中です</translation>
+    </message>
+    <message>
+        <source>updating QSL upload status in the log table</source>
+        <translation>ログテーブルのQSLアップロードステータスを更新しています</translation>
+    </message>
+    <message>
+        <source>Invalid link</source>
+        <translation>無効なリンク</translation>
+    </message>
+    <message>
+        <source>Could not save link settings; the proposal is kept for review.</source>
+        <translation>リンク設定を保存できませんでした。提案は検討のために保存されます。</translation>
+    </message>
+    <message>
+        <source>No imported link settings to apply.</source>
+        <translation>適用するインポートされたリンク設定はありません。</translation>
+    </message>
+    <message>
+        <source>Invalid imported link port.</source>
+        <translation>インポートされたリンク ポートが無効です。</translation>
+    </message>
+    <message>
+        <source>Could not save network settings; the proposal is kept for review.</source>
+        <translation>ネットワーク設定を保存できませんでした。提案は検討のために保存されます。</translation>
+    </message>
+    <message>
+        <source>Invalid network port.</source>
+        <translation>無効なネットワークポートです。</translation>
+    </message>
+    <message>
+        <source>%1 (CSV %2)</source>
+        <translation>%1 (CSV %2)</translation>
+    </message>
+    <message>
+        <source>Not loaded: %1</source>
+        <translation>未ロード: %1</translation>
+    </message>
+    <message>
+        <source>Not installed</source>
+        <translation>インストールされていません</translation>
+    </message>
+    <message>
+        <source>CTY.DAT %1 (DXCC mapping: CTY.CSV)</source>
+        <translation>CTY.DAT %1 (DXCC マッピング: CTY.CSV)</translation>
+    </message>
+    <message>
+        <source>Updating CTY.DAT in the background…</source>
+        <translation>バックグラウンドで CTY.DAT を更新しています…</translation>
+    </message>
+    <message>
+        <source>Update failed; using the saved country data</source>
+        <translation>更新に失敗しました。保存された国データを使用する</translation>
+    </message>
+    <message>
+        <source>Could not save CTY.DAT; using saved country data</source>
+        <translation>CTY.DATを保存できませんでした。保存された国データを使用する</translation>
+    </message>
+    <message>
+        <source>Cannot load campaigns: %1</source>
+        <translation>キャンペーンを読み込めません: %1</translation>
+    </message>
+    <message>
+        <source>%1 campaign(s) could not be read and are not shown or watched.</source>
+        <translation>%1 キャンペーンを読み取れなかったため、表示または視聴できません。</translation>
+    </message>
+    <message>
+        <source>Cannot load campaign watchlist: %1</source>
+        <translation>キャンペーンウォッチリストを読み込めません: %1</translation>
+    </message>
+    <message>
+        <source>Watched %1: %2 · %3 · %4 (%5 kHz)</source>
+        <translation>%1 を視聴しました: %2 · %3 · %4 (%5 kHz)</translation>
+    </message>
+    <message>
+        <source>The log changed; reopen the campaign review.</source>
+        <translation>ログが変更されました。キャンペーンのレビューを再開します。</translation>
+    </message>
+    <message>
+        <source>The station profile changed; review the campaign again.</source>
+        <translation>ステーションのプロファイルが変更されました。もう一度キャンペーンを見直してみましょう。</translation>
+    </message>
+    <message>
+        <source>Log changed</source>
+        <translation>ログが変更されました</translation>
+    </message>
+    <message>
+        <source>Cannot check campaign log changes</source>
+        <translation>キャンペーンログの変更を確認できない</translation>
+    </message>
+    <message>
+        <source>The saved QSL goals changed. Reload them before saving.</source>
+        <translation>保存された QSL 目標が変更されました。保存する前にリロードしてください。</translation>
+    </message>
+    <message>
+        <source>Cannot save QSL goals</source>
+        <translation>QSL 目標を保存できません</translation>
+    </message>
+    <message>
+        <source>Choose at least one award and open a log</source>
+        <translation>少なくとも 1 つの賞を選択し、ログを開きます</translation>
+    </message>
+    <message>
+        <source>Log file changed; reopen it before planning</source>
+        <translation>ログファイルが変更されました。計画する前に再度開く</translation>
+    </message>
+    <message>
+        <source>Cannot verify the log snapshot</source>
+        <translation>ログのスナップショットを検証できません</translation>
+    </message>
+    <message>
+        <source>Plan is no longer current</source>
+        <translation>プランはもう最新ではありません</translation>
+    </message>
+    <message>
+        <source>QSO is not in the plan</source>
+        <translation>QSOは予定にありません</translation>
+    </message>
+    <message>
+        <source>Benefit is not in the plan</source>
+        <translation>特典はプランに含まれていません</translation>
+    </message>
+    <message>
+        <source>The reviewed log or plan changed; reopen the cost editor.</source>
+        <translation>レビューされたログまたは計画が変更されました。コストエディタを再度開きます。</translation>
+    </message>
+    <message>
+        <source>Reading the Club Log credential from the system keystore…</source>
+        <translation>システム キーストアからクラブ ログ認証情報を読み取り中…</translation>
+    </message>
+    <message>
+        <source>Club Log: cty.xml download timed out; try again.</source>
+        <translation>クラブログ: cty.xml のダウンロードがタイムアウトしました。もう一度やり直してください。</translation>
+    </message>
+    <message>
+        <source>Club Log: the system keystore did not respond. Check for a permission request and try again.</source>
+        <translation>クラブ ログ: システム キーストアが応答しませんでした。許可リクエストを確認して、再試行してください。</translation>
+    </message>
+    <message>
+        <source>Choose a local JSON file</source>
+        <translation>ローカルの JSON ファイルを選択します</translation>
+    </message>
+    <message>
+        <source>The log or station profile is unavailable</source>
+        <translation>ログまたはステーション プロファイルが利用できません</translation>
+    </message>
+    <message>
+        <source>Choose a file other than the log database</source>
+        <translation>ログデータベース以外のファイルを選択してください</translation>
+    </message>
+    <message>
+        <source>The preview changed; refresh it before exporting</source>
+        <translation>プレビューが変更されました。エクスポートする前に更新してください</translation>
+    </message>
+    <message>
+        <source>Invalid reviewed choices</source>
+        <translation>無効なレビュー済みの選択肢</translation>
+    </message>
+    <message>
+        <source>Review file exceeds 128 MiB</source>
+        <translation>レビュー ファイルが 128 MiB を超えています</translation>
+    </message>
+    <message>
+        <source>Invalid review JSON</source>
+        <translation>無効なレビュー JSON</translation>
+    </message>
+    <message>
+        <source>The preview changed; refresh it before importing</source>
+        <translation>プレビューが変更されました。インポートする前に更新してください</translation>
+    </message>
+    <message>
+        <source>Restored an older review; recheck current location, propagation and frequency evidence</source>
+        <translation>古いレビューを復元しました。現在の位置、伝播、および周波数の証拠を再確認します</translation>
+    </message>
+    <message>
+        <source>A Marathon export is already running</source>
+        <translation>マラソンエクスポートはすでに実行中です</translation>
+    </message>
+    <message>
+        <source>Choose a file-backed log, valid year and station profile</source>
+        <translation>ファイルにバックアップされたログ、有効な年、およびステーションのプロファイルを選択してください</translation>
+    </message>
+    <message>
+        <source>The log file changed or cannot be identified; reopen it before exporting.</source>
+        <translation>ログ ファイルが変更されたか、識別できません。エクスポートする前に再度開きます。</translation>
+    </message>
+    <message>
+        <source>Choose a local ADIF file</source>
+        <translation>ローカルのADIFファイルを選択してください</translation>
+    </message>
+    <message>
+        <source>Too many VUCC choices.</source>
+        <translation>VUCC の選択肢が多すぎます。</translation>
+    </message>
+    <message>
+        <source>A selected QSO changed; refresh the VUCC review.</source>
+        <translation>選択した QSO が変更されました。 VUCC レビューを更新します。</translation>
+    </message>
+    <message>
+        <source>Too many VUCC pages.</source>
+        <translation>VUCC ページが多すぎます。</translation>
+    </message>
+    <message>
+        <source>Invalid VUCC alternative page.</source>
+        <translation>無効な VUCC 代替ページです。</translation>
+    </message>
+    <message>
+        <source>A selected QSO no longer qualifies for this preview.</source>
+        <translation>選択した QSO はこのプレビューの対象ではなくなりました。</translation>
+    </message>
+    <message>
+        <source>Choose a local JSON file.</source>
+        <translation>ローカルの JSON ファイルを選択します。</translation>
+    </message>
+    <message>
+        <source>The log changed; reopen it.</source>
+        <translation>ログが変更されました。再度開きます。</translation>
+    </message>
+    <message>
+        <source>Choose a file other than the log database.</source>
+        <translation>ログデータベース以外のファイルを選択してください。</translation>
+    </message>
+    <message>
+        <source>The VUCC preview changed; refresh it before saving.</source>
+        <translation>VUCC プレビューが変更されました。保存する前に更新してください。</translation>
+    </message>
+    <message>
+        <source>The review is too large to save.</source>
+        <translation>レビューが大きすぎて保存できません。</translation>
+    </message>
+    <message>
+        <source>Could not save the VUCC review.</source>
+        <translation>VUCC レビューを保存できませんでした。</translation>
+    </message>
+    <message>
+        <source>Cannot open the VUCC review.</source>
+        <translation>VUCC レビューを開けません。</translation>
+    </message>
+    <message>
+        <source>The VUCC review is too large.</source>
+        <translation>VUCC のレビューが大きすぎます。</translation>
+    </message>
+    <message>
+        <source>Invalid VUCC review file.</source>
+        <translation>VUCC レビュー ファイルが無効です。</translation>
+    </message>
+    <message>
+        <source>This VUCC review is invalid or belongs to another log file.</source>
+        <translation>この VUCC レビューは無効であるか、別のログ ファイルに属しています。</translation>
+    </message>
+    <message>
+        <source>The log or VUCC preview changed; this review cannot be restored.</source>
+        <translation>ログまたは VUCC プレビューが変更されました。このレビューは復元できません。</translation>
+    </message>
+    <message>
+        <source>Choose a local CSV file.</source>
+        <translation>ローカルの CSV ファイルを選択します。</translation>
+    </message>
+    <message>
+        <source>The VUCC preview changed; refresh it before exporting.</source>
+        <translation>VUCC プレビューが変更されました。エクスポートする前に更新してください。</translation>
+    </message>
+    <message>
+        <source>A candidate has no callsign; review it before exporting.</source>
+        <translation>候補者にはコールサインがありません。エクスポートする前に確認してください。</translation>
+    </message>
+    <message>
+        <source>Could not write the VUCC review file.</source>
+        <translation>VUCC レビュー ファイルを書き込めませんでした。</translation>
+    </message>
+    <message>
+        <source>The log changed; refresh the preview.</source>
+        <translation>ログが変更されました。プレビューを更新します。</translation>
+    </message>
+    <message>
+        <source>A band-scoped serial grant is required for this contest; QSO not saved.</source>
+        <translation>このコンテストには、バンドを対象としたシリアル助成金が必要です。 QSOが保存されませんでした。</translation>
+    </message>
+    <message>
+        <source>Invalid supplied contest serial; QSO not saved.</source>
+        <translation>提供されたコンテストのシリアルが無効です。 QSOが保存されませんでした。</translation>
+    </message>
+    <message>
+        <source>Sent serial and numeric exchange do not match; QSO not saved.</source>
+        <translation>送信されたシリアル番号と数値交換が一致しません。 QSOが保存されませんでした。</translation>
+    </message>
+    <message>
+        <source>Cannot check contest serials; QSO not saved.</source>
+        <translation>コンテストのシリアルを確認できません。 QSOが保存されませんでした。</translation>
+    </message>
+    <message>
+        <source>Contest serial %1 is already used in this session; QSO not saved.</source>
+        <translation>コンテスト シリアル %1 はこのセッションですでに使用されています。 QSOが保存されませんでした。</translation>
+    </message>
+    <message>
+        <source>Contest serial unavailable or exhausted; QSO not saved.</source>
+        <translation>コンテストのシリアルが入手できないか、使い果たされています。 QSOが保存されませんでした。</translation>
+    </message>
+    <message>
+        <source>Incoming QSO %1 has an identity conflicting with the activation profile; profile fields were not filled and the profile is unassigned.</source>
+        <translation>受信 QSO %1 には、アクティベーション プロファイルと競合する ID があります。プロファイルフィールドが入力されておらず、プロファイルは割り当てられていません。</translation>
+    </message>
+    <message>
+        <source>Extension credential configuration is invalid.</source>
+        <translation>拡張機能の資格情報の構成が無効です。</translation>
+    </message>
+    <message>
+        <source>An extension with this ID already has a key.</source>
+        <translation>この ID を持つ拡張機能にはすでにキーがあります。</translation>
+    </message>
+    <message>
+        <source>Invalid extension ID or permissions.</source>
+        <translation>拡張機能 ID または権限が無効です。</translation>
+    </message>
+    <message>
+        <source>Could not save extension credentials.</source>
+        <translation>拡張機能の認証情報を保存できませんでした。</translation>
+    </message>
+    <message>
+        <source>Extension key was not found.</source>
+        <translation>拡張キーが見つかりませんでした。</translation>
+    </message>
+    <message>
+        <source>The log changed; reload the notification.</source>
+        <translation>ログが変更されました。通知をリロードします。</translation>
+    </message>
+    <message>
+        <source>The request is in use, changed, or could not be reviewed; reload and try again.</source>
+        <translation>リクエストが使用中か変更されているか、レビューできませんでした。リロードして再試行してください。</translation>
+    </message>
+    <message>
+        <source>The log changed; reload the request before review.</source>
+        <translation>ログが変更されました。レビューする前にリクエストをリロードしてください。</translation>
+    </message>
+    <message>
+        <source>Invalid extension credentials; extension access is disabled</source>
+        <translation>無効な拡張認証情報です。拡張機能へのアクセスが無効になっています</translation>
+    </message>
+    <message>
+        <source>Enter valid custom field definitions as a JSON array.</source>
+        <translation>有効なカスタム フィールド定義を JSON 配列として入力します。</translation>
+    </message>
+    <message>
+        <source>Custom field settings changed; reopen and review before saving.</source>
+        <translation>カスタムフィールドの設定が変更されました。保存する前にもう一度開いて確認してください。</translation>
+    </message>
+    <message>
+        <source>Invalid type for custom field %1.</source>
+        <translation>カスタムフィールド %1 のタイプが無効です。</translation>
+    </message>
+    <message>
+        <source>Provide unique, non-empty allowed values for %1.</source>
+        <translation>%1 には空ではない一意の許容値を指定します。</translation>
+    </message>
+    <message>
+        <source>The unit for %1 is too long.</source>
+        <translation>%1 の単位が長すぎます。</translation>
+    </message>
+    <message>
+        <source>The condition for %1 must refer to a different configured custom field and have a value.</source>
+        <translation>%1 の条件は、別の構成済みカスタム フィールドを参照し、値を持つ必要があります。</translation>
+    </message>
+    <message>
+        <source>The formula for %1 is invalid, has an invalid dependency or forms a cycle.</source>
+        <translation>%1 の式が無効であるか、無効な依存関係があるか、循環を形成しています。</translation>
+    </message>
+    <message>
+        <source>Saved custom field settings are invalid; repair them before saving.</source>
+        <translation>保存されたカスタム フィールド設定は無効です。保存する前に修復してください。</translation>
+    </message>
+    <message>
+        <source>Open a serial-enabled contest session to use an experimental grant.</source>
+        <translation>実験的な助成金を使用するには、シリアル対応のコンテスト セッションを開きます。</translation>
+    </message>
+    <message>
+        <source>No matching experimental serial grant is available; request one first.</source>
+        <translation>一致する実験的シリアル助成金は利用できません。まず 1 つリクエストしてください。</translation>
+    </message>
+    <message>
+        <source>The selected serial grant changed; review it before logging.</source>
+        <translation>選択されたシリアル許可が変更されました。ログに記録する前に確認してください。</translation>
+    </message>
+    <message>
+        <source>Enter a valid satellite transmit frequency in MHz.</source>
+        <translation>有効な衛星送信周波数を MHz 単位で入力します。</translation>
+    </message>
+    <message>
+        <source>Enter a valid satellite receive frequency in MHz.</source>
+        <translation>有効な衛星受信周波数を MHz 単位で入力します。</translation>
+    </message>
+    <message>
+        <source>The satellite transmit frequency does not match the selected band.</source>
+        <translation>衛星送信周波数が選択した帯域と一致しません。</translation>
+    </message>
+    <message>
+        <source>Cannot read custom field settings; the QSO was not saved.</source>
+        <translation>カスタムフィールド設定を読み取れません。 QSOは保存されませんでした。</translation>
+    </message>
+    <message>
+        <source>Custom field settings are being edited. Retry saving the QSO shortly.</source>
+        <translation>カスタムフィールド設定を編集中です。すぐに QSO の保存を再試行してください。</translation>
+    </message>
+    <message>
+        <source>Custom field settings changed while this draft was open. Refresh the fields and review their values before saving.</source>
+        <translation>このドラフトを開いている間にカスタム フィールドの設定が変更されました。保存する前にフィールドを更新し、値を確認します。</translation>
     </message>
     <message>
         <source>Invalid custom ADIF field: %1</source>
@@ -11522,6 +20351,30 @@ QSL の状態: %6 · UTC が不完全: %7。
         <translation>カスタム項目の代わりに標準の %1 項目を使ってください。</translation>
     </message>
     <message>
+        <source>%1 conflicts with derived-field provenance; remove that custom value before logging.</source>
+        <translation>%1 は派生フィールドの来歴と矛盾します。ログに記録する前にそのカスタム値を削除してください。</translation>
+    </message>
+    <message>
+        <source>Cannot record derived-field provenance</source>
+        <translation>派生フィールドの来歴を記録できません</translation>
+    </message>
+    <message>
+        <source>Contest transmitter must be 0 or 1.</source>
+        <translation>コンテストの送信者は 0 または 1 でなければなりません。</translation>
+    </message>
+    <message>
+        <source>The radio net draft&apos;s log or session changed; reopen the draft.</source>
+        <translation>ラジオ ネット ドラフトのログまたはセッションが変更されました。ドラフトを再度開きます。</translation>
+    </message>
+    <message>
+        <source>Cannot read rover session: %1</source>
+        <translation>ローバーセッションを読み取れません: %1</translation>
+    </message>
+    <message>
+        <source>Enter a valid %1 zone (1–%2), or leave it empty.</source>
+        <translation>有効な %1 ゾーン (1 ～ %2) を入力するか、空のままにします。</translation>
+    </message>
+    <message>
         <source>Logged %1 %2 %3 (manual)</source>
         <translation>記録しました %1 %2 %3 (手入力)</translation>
     </message>
@@ -11532,12 +20385,64 @@ QSL の状態: %6 · UTC が不完全: %7。
         </translation>
     </message>
     <message>
+        <source>The log changed; reopen and review the QSO.</source>
+        <translation>ログが変更されました。再度QSOを確認してください。</translation>
+    </message>
+    <message>
+        <source>Choose one value for each conflicting field.</source>
+        <translation>競合するフィールドごとに 1 つの値を選択します。</translation>
+    </message>
+    <message>
+        <source>Could not resolve the fields; reopen and review the QSO. %1</source>
+        <translation>フィールドを解決できませんでした。再度QSOを確認してください。 %1</translation>
+    </message>
+    <message>
+        <source>The QSO or log changed; review the serial association again.</source>
+        <translation>QSO またはログが変更されました。シリアルの関連付けを再度確認してください。</translation>
+    </message>
+    <message>
+        <source>The QSO band, frequency or serial does not match the contest event.</source>
+        <translation>QSO バンド、周波数、またはシリアルがコンテスト イベントと一致しません。</translation>
+    </message>
+    <message>
+        <source>This serial is already used by another QSO in the same band.</source>
+        <translation>このシリアルは、同じバンド内の別の QSO によってすでに使用されています。</translation>
+    </message>
+    <message>
+        <source>More than one request uses this serial in the log.</source>
+        <translation>複数のリクエストがログ内のこのシリアルを使用します。</translation>
+    </message>
+    <message>
+        <source>This serial has also been retired.</source>
+        <translation>このシリアルも廃止されました。</translation>
+    </message>
+    <message>
+        <source>The consumed request or contest session is no longer available.</source>
+        <translation>消費されたリクエストまたはコンテスト セッションは利用できなくなります。</translation>
+    </message>
+    <message>
+        <source>Could not restore the serial association: %1</source>
+        <translation>シリアル関連付けを復元できませんでした: %1</translation>
+    </message>
+    <message>
+        <source>Cannot read ADIF repair history.</source>
+        <translation>ADIF 修復履歴を読み取れません。</translation>
+    </message>
+    <message>
         <source>Cannot read attachment: %1</source>
         <translation>添付ファイルを読み取れません: %1</translation>
     </message>
     <message>
+        <source>A selected QSO is unavailable; select the contacts again</source>
+        <translation>選択した QSO は利用できません。連絡先を再度選択します</translation>
+    </message>
+    <message>
         <source>Choose at least one QSO and a non-empty file</source>
         <translation>QSO を 1 件以上と、空でないファイルを選んでください</translation>
+    </message>
+    <message>
+        <source>The existing attachment does not match this file; review the QSL archive</source>
+        <translation>既存の添付ファイルはこのファイルと一致しません。 QSL アーカイブを確認する</translation>
     </message>
     <message>
         <source>Cannot store QSL attachment</source>
@@ -11546,6 +20451,10 @@ QSL の状態: %6 · UTC が不完全: %7。
     <message>
         <source>Attached %1 to %n QSO(s)</source>
         <translation>%1 を %n 件の QSO に添付しました</translation>
+    </message>
+    <message>
+        <source>The archived attachment is damaged; review the QSL archive before exporting</source>
+        <translation>アーカイブされた添付ファイルが破損しています。エクスポートする前に QSL アーカイブを確認してください</translation>
     </message>
     <message>
         <source>Attachment not found</source>
@@ -11654,6 +20563,18 @@ QSL の状態: %6 · UTC が不完全: %7。
     <message>
         <source>A callsign has no spaces</source>
         <translation>コールサインに空白は入りません</translation>
+    </message>
+    <message>
+        <source>The QSO changed; reload and review before saving.</source>
+        <translation>QSO が変更されました。保存する前にリロードして確認してください。</translation>
+    </message>
+    <message>
+        <source>The QSO or activation session changed; reload and review before saving.</source>
+        <translation>QSO またはアクティベーション セッションが変更されました。保存する前にリロードして確認してください。</translation>
+    </message>
+    <message>
+        <source>The QSL status changed; reload and review before saving.</source>
+        <translation>QSL ステータスが変更されました。保存する前にリロードして確認してください。</translation>
     </message>
     <message>
         <source>Cannot save the QSO</source>
@@ -11944,52 +20865,88 @@ QSL の状態: %6 · UTC が不完全: %7。
         <translation>対応付けできなかった ADIF フィールドを保持しました: %1</translation>
     </message>
     <message>
-        <source>An import finished on a log that is no longer open</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Import undo: %1 changed, %2 unavailable, %3 failed. Review these QSO before proceeding.</source>
-        <translation type="unfinished"></translation>
+        <translation>インポートの取り消し: %1 が変更されました、%2 は利用できません、%3 は失敗しました。続行する前に、これらの QSO を確認してください。</translation>
     </message>
     <message>
         <source>Import undo finished on a log that is no longer open</source>
-        <translation type="unfinished"></translation>
+        <translation>開いていないログでインポートの取り消しが完了しました</translation>
     </message>
     <message>
         <source>Import undo cancelled; unprocessed QSO remain available for retry.</source>
-        <translation type="unfinished"></translation>
+        <translation>インポートの取り消しがキャンセルされました。未処理の QSO は再試行可能のままです。</translation>
     </message>
     <message>
         <source>No recorded import is available to undo.</source>
-        <translation type="unfinished"></translation>
+        <translation>記録されたインポートを元に戻すことはできません。</translation>
     </message>
     <message>
         <source>No verified import baseline</source>
-        <translation type="unfinished"></translation>
+        <translation>検証されたインポートベースラインがありません</translation>
     </message>
     <message>
         <source>QSO edited after import</source>
-        <translation type="unfinished"></translation>
+        <translation>インポート後に QSO を編集しました</translation>
     </message>
     <message>
         <source>QSO, QSL or attachment changed</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO、QSL、または添付ファイルが変更されました</translation>
     </message>
     <message>
         <source>QSO unavailable or identity changed</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO が利用できないか、ID が変更されました</translation>
     </message>
     <message>
         <source>Could not move QSO to recycle history</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO をリサイクル履歴に移動できませんでした</translation>
     </message>
     <message>
         <source>The log or import changed; preview the undo again</source>
-        <translation type="unfinished"></translation>
+        <translation>ログまたはインポートが変更されました。元に戻すをもう一度プレビューします</translation>
+    </message>
+    <message>
+        <source>Select QSO and a field first.</source>
+        <translation>最初に QSO とフィールドを選択します。</translation>
+    </message>
+    <message>
+        <source>Cannot verify the open log; reopen it and search again</source>
+        <translation>開いているログを確認できません。再度開いて再度検索してください</translation>
+    </message>
+    <message>
+        <source>The log changed during the search; search again</source>
+        <translation>検索中にログが変更されました。もう一度検索してください</translation>
+    </message>
+    <message>
+        <source>Some duplicate groups could not be merged; search and review again</source>
+        <translation>一部の重複グループをマージできませんでした。検索してもう一度見直してください</translation>
+    </message>
+    <message>
+        <source>The log changed after review; search again</source>
+        <translation>ログはレビュー後に変更されました。もう一度検索してください</translation>
+    </message>
+    <message>
+        <source>Preview the import again before keeping possible duplicates.</source>
+        <translation>重複する可能性があるものを保持する前に、インポートを再度プレビューします。</translation>
+    </message>
+    <message>
+        <source>Log identity changed; import cancelled.</source>
+        <translation>ログ ID が変更されました。輸入がキャンセルされました。</translation>
+    </message>
+    <message>
+        <source>Import finished on a different or replaced log: %1. %2 QSO saved, %3 duplicates, %4 rejected. Review the original log before retrying.</source>
+        <translation>インポートは別のログまたは置換されたログで終了しました: %1。 %2 QSO が保存されました、%3 は重複しました、%4 は拒否されました。再試行する前に、元のログを確認してください。</translation>
+    </message>
+    <message>
+        <source>Import undo moved %1 QSO in the original log before its context changed; inspect that log before retrying.</source>
+        <translation>インポートの取り消しにより、コンテキストが変更される前に元のログ内の %1 QSO が移動されました。再試行する前にそのログを調べてください。</translation>
     </message>
     <message>
         <source>Undid the last import: %1 QSO(s) moved to the recycle history.</source>
         <translation>直前のインポートを取り消しました。%1 件の QSO をごみ箱の履歴へ移動しました。</translation>
+    </message>
+    <message>
+        <source>LoTW grid observation added or linked after import</source>
+        <translation>LoTW グリッド観測がインポート後に追加またはリンクされました</translation>
     </message>
     <message>
         <source>Cannot write %1: %2</source>
@@ -12006,6 +20963,10 @@ QSL の状態: %6 · UTC が不完全: %7。
         <translation>%1 へエクスポート中…</translation>
     </message>
     <message>
+        <source>ADIF export failed</source>
+        <translation>ADIF エクスポートに失敗しました</translation>
+    </message>
+    <message>
         <source>Choose the first or the last day of the period</source>
         <translation>期間の最初の日か最後の日を選んでください</translation>
     </message>
@@ -12016,6 +20977,90 @@ QSL の状態: %6 · UTC が不完全: %7。
     <message>
         <source>%1 · %2 MB</source>
         <translation>%1 · %2 MB</translation>
+    </message>
+    <message>
+        <source>Choose a local settings file.</source>
+        <translation>ローカル設定ファイルを選択します。</translation>
+    </message>
+    <message>
+        <source>Open a log before exporting settings.</source>
+        <translation>設定をエクスポートする前にログを開きます。</translation>
+    </message>
+    <message>
+        <source>Choose a file other than the active application settings.</source>
+        <translation>アクティブなアプリケーション設定以外のファイルを選択してください。</translation>
+    </message>
+    <message>
+        <source>Could not export settings resources: %1</source>
+        <translation>設定リソースをエクスポートできませんでした: %1</translation>
+    </message>
+    <message>
+        <source>Could not export settings: %1</source>
+        <translation>設定をエクスポートできませんでした: %1</translation>
+    </message>
+    <message>
+        <source>Open a saved log and choose a local settings file.</source>
+        <translation>保存されたログを開き、ローカル設定ファイルを選択します。</translation>
+    </message>
+    <message>
+        <source>Could not read settings: %1</source>
+        <translation>設定を読み取れませんでした: %1</translation>
+    </message>
+    <message>
+        <source>The file changed after the preview. Please review it again.</source>
+        <translation>プレビュー後にファイルが変更されました。もう一度見直してください。</translation>
+    </message>
+    <message>
+        <source>Could not review QSO matches: %1</source>
+        <translation>QSO マッチをレビューできませんでした: %1</translation>
+    </message>
+    <message>
+        <source>A QSO match changed. Please review the settings file again.</source>
+        <translation>QSOマッチが変更されました。設定ファイルを再度見直してください。</translation>
+    </message>
+    <message>
+        <source>Could not prepare settings import: %1</source>
+        <translation>設定のインポートを準備できませんでした: %1</translation>
+    </message>
+    <message>
+        <source>Could not cancel settings import: %1</source>
+        <translation>設定のインポートをキャンセルできませんでした: %1</translation>
+    </message>
+    <message>
+        <source>Operating location %1 has a different grid or DXCC in this log. Review the station profiles, then restart to retry.</source>
+        <translation>このログでは、操作場所 %1 に別のグリッドまたは DXCC が含まれています。ステーションのプロファイルを確認し、再起動して再試行してください。</translation>
+    </message>
+    <message>
+        <source>Imported station profiles disagree about the grid or DXCC for operating location %1. Correct the source profiles and export again.</source>
+        <translation>インポートされたステーション プロファイルは、運用場所 %1 のグリッドまたは DXCC に関して一致しません。ソースプロファイルを修正して、再度エクスポートしてください。</translation>
+    </message>
+    <message>
+        <source>CTY.DAT and CTY.CSV would not work together on this computer. Update the country files so they match, then restart to retry, or cancel the import.</source>
+        <translation>CTY.DAT と CTY.CSV は、このコンピュータでは一緒に動作しません。国ファイルが一致するように更新し、再起動して再試行するか、インポートをキャンセルしてください。</translation>
+    </message>
+    <message>
+        <source>Settings import is pending: %1. Some items may already have been imported. Fix the problem and restart to retry, or cancel the pending import in Settings.</source>
+        <translation>設定のインポートは保留中です: %1。すでに輸入されている商品もございます。問題を修正して再起動して再試行するか、設定で保留中のインポートをキャンセルしてください。</translation>
+    </message>
+    <message>
+        <source>Settings import finished with items kept or not imported. Check the details below, device connections and service credentials.</source>
+        <translation>設定のインポートは項目を保持したまま、またはインポートされなかった状態で終了しました。以下の詳細、デバイス接続およびサービス資格情報を確認してください。</translation>
+    </message>
+    <message>
+        <source>Settings import completed. Check device connections and service credentials.</source>
+        <translation>設定のインポートが完了しました。デバイスの接続とサービス資格情報を確認します。</translation>
+    </message>
+    <message>
+        <source>Existing items kept: %1</source>
+        <translation>既存のアイテムは保持されます: %1</translation>
+    </message>
+    <message>
+        <source>Existing award claims kept: %1</source>
+        <translation>既存の特典請求は保持されます: %1</translation>
+    </message>
+    <message>
+        <source>Award claims not imported: referenced QSOs were not found or were deleted: %1</source>
+        <translation>アワードクレームはインポートされませんでした: 参照された QSO が見つからないか、削除されました: %1</translation>
     </message>
     <message>
         <source>Backup failed: %1</source>
@@ -12062,6 +21107,10 @@ QSL の状態: %6 · UTC が不完全: %7。
         <translation>LoTW: 設定 → QSL のサービス に、ユーザー名とパスワードを入れてください</translation>
     </message>
     <message>
+        <source>LoTW: cannot verify the open log; reopen it before syncing</source>
+        <translation>LoTW: 開いているログを確認できません。同期する前に再度開きます</translation>
+    </message>
+    <message>
         <source>LoTW: downloading the confirmations of the QSOs from %1 to %2…</source>
         <translation>LoTW：%1 から %2 までの QSO のコンファメーションをダウンロード中…</translation>
     </message>
@@ -12074,12 +21123,36 @@ QSL の状態: %6 · UTC が不完全: %7。
         <translation>LoTW: %1 からの確認を取り込んでいます…</translation>
     </message>
     <message>
+        <source>LoTW: the log changed during download; no confirmations were applied</source>
+        <translation>LoTW: ダウンロード中にログが変更されました。確認は適用されませんでした</translation>
+    </message>
+    <message>
         <source>LoTW: password not available (%1)</source>
         <translation>LoTW: パスワードが使えません (%1)</translation>
     </message>
     <message>
         <source>LoTW: %1 new confirmations, %2 already marked, %3 not in the log</source>
         <translation>LoTW: 新しい確認 %1 件、すでに印の付いていたもの %2 件、ログにないもの %3 件</translation>
+    </message>
+    <message>
+        <source>; %1 previously confirmed QSO(s) updated with LoTW location details</source>
+        <translation>; %1 以前に確認された QSO が LoTW 位置の詳細で更新されました</translation>
+    </message>
+    <message>
+        <source>; %1 QSO(s) have location differences to review (first 10 in activity)</source>
+        <translation>; %1 QSO には確認する場所の違いがあります (アクティビティ内の最初の 10 件)</translation>
+    </message>
+    <message>
+        <source>; %1 database error(s), download cursor not advanced</source>
+        <translation>; %1 データベース エラー、ダウンロード カーソルが進みません</translation>
+    </message>
+    <message>
+        <source>; %1 ambiguous and %2 invalid records, download cursor not advanced</source>
+        <translation>; %1 があいまいで、%2 無効なレコード、ダウンロード カーソルが進んでいません</translation>
+    </message>
+    <message>
+        <source>; the next sync will recheck the full history</source>
+        <translation>;次回の同期では完全な履歴が再チェックされます</translation>
     </message>
     <message>
         <source>  not in the log: %1</source>
@@ -12102,6 +21175,18 @@ QSL の状態: %6 · UTC が不完全: %7。
         <translation>コール、バンドまたは日付がありません</translation>
     </message>
     <message>
+        <source>Choose a local file.</source>
+        <translation>ローカル ファイルを選択します。</translation>
+    </message>
+    <message>
+        <source>No LoTW download report is available.</source>
+        <translation>LoTW ダウンロード レポートは利用できません。</translation>
+    </message>
+    <message>
+        <source>Could not save LoTW report: %1</source>
+        <translation>LoTW レポートを保存できませんでした: %1</translation>
+    </message>
+    <message>
         <source>eQSL: no account in Setup → QSL services</source>
         <translation>eQSL: 設定 → QSL のサービス にアカウントがありません</translation>
     </message>
@@ -12122,12 +21207,28 @@ QSL の状態: %6 · UTC が不完全: %7。
         <translation>%1：期間の開始が終了より後です</translation>
     </message>
     <message>
+        <source>Confirmations: cannot verify the open log; reopen it before syncing</source>
+        <translation>確認: 開いているログを確認できません。同期する前に再度開きます</translation>
+    </message>
+    <message>
         <source>QRZ: add the logbook API key in Setup → QSL services</source>
         <translation>QRZ: 設定 → QSL のサービス に、ログブックの API キーを入れてください</translation>
     </message>
     <message>
         <source>eQSL: add username and password in Setup → QSL services</source>
         <translation>eQSL: 設定 → QSL のサービス に、ユーザー名とパスワードを入れてください</translation>
+    </message>
+    <message>
+        <source>Confirmations: the log changed during download; no further confirmations were applied</source>
+        <translation>確認: ダウンロード中にログが変更されました。それ以上の確認は適用されませんでした</translation>
+    </message>
+    <message>
+        <source>Confirmation download cancelled</source>
+        <translation>確認のダウンロードがキャンセルされました</translation>
+    </message>
+    <message>
+        <source>Cannot save confirmation retry state; download not started</source>
+        <translation>確認の再試行状態を保存できません。ダウンロードが開始されていません</translation>
     </message>
     <message>
         <source>%1: downloading the confirmations of the QSOs from %2 to %3…</source>
@@ -12189,6 +21290,12 @@ QSL の状態: %6 · UTC が不完全: %7。
             <numerusform> · %n 件は開いているアクティベーション「%1」の重複としてとばしました</numerusform>
         </translation>
     </message>
+    <message numerus="yes">
+        <source> · %n QSO(s) need activation-period review</source>
+        <translation>
+            <numerusform> · %n QSOは活発化のperiodの検討を必要とします</numerusform>
+        </translation>
+    </message>
     <message>
         <source>Not recovered: %1 (%2)</source>
         <translation>取り戻せませんでした: %1 (%2)</translation>
@@ -12202,12 +21309,76 @@ QSL の状態: %6 · UTC が不完全: %7。
         <translation>%1 から取り戻しました → %2 %3 %4 %5</translation>
     </message>
     <message>
+        <source>General QSL settings</source>
+        <translation>一般的な QSL 設定</translation>
+    </message>
+    <message>
+        <source>Station profile: %1</source>
+        <translation>ステーションプロファイル: %1</translation>
+    </message>
+    <message>
         <source>%1: %2 new confirmations in the period, %3 already marked, %4 not in the log</source>
         <translation>%1: 期間内の新しい確認 %2 件、すでに印の付いていたもの %3 件、ログにないもの %4 件</translation>
     </message>
     <message>
         <source>%1: %2 new confirmations, %3 already marked, %4 not in the log</source>
         <translation>%1: 新しい確認 %2 件、すでに印の付いていたもの %3 件、ログにないもの %4 件</translation>
+    </message>
+    <message>
+        <source>; %1 ambiguous and %2 invalid records require review</source>
+        <translation>; %1 あいまいなレコードと %2 無効なレコードはレビューが必要です</translation>
+    </message>
+    <message>
+        <source>Choose a file-backed log and valid report filters</source>
+        <translation>ファイルにバックアップされたログと有効なレポート フィルターを選択してください</translation>
+    </message>
+    <message>
+        <source>Invalid report definition</source>
+        <translation>無効なレポート定義</translation>
+    </message>
+    <message>
+        <source>Cannot save report filters</source>
+        <translation>レポートフィルターを保存できません</translation>
+    </message>
+    <message>
+        <source>Invalid report filters</source>
+        <translation>無効なレポートフィルター</translation>
+    </message>
+    <message>
+        <source>Run a complete report for the current log first</source>
+        <translation>最初に現在のログの完全なレポートを実行します</translation>
+    </message>
+    <message>
+        <source>Choose a local CSV file</source>
+        <translation>ローカルの CSV ファイルを選択します</translation>
+    </message>
+    <message>
+        <source>Cannot write the CSV file</source>
+        <translation>CSVファイルを書き込めません</translation>
+    </message>
+    <message>
+        <source>Cannot prepare the CSV report</source>
+        <translation>CSVレポートを準備できません</translation>
+    </message>
+    <message>
+        <source>Cannot write the report context</source>
+        <translation>レポートコンテキストを書き込めません</translation>
+    </message>
+    <message>
+        <source>A report PDF is already being exported</source>
+        <translation>レポート PDF はすでにエクスポートされています</translation>
+    </message>
+    <message>
+        <source>Choose a local PDF file</source>
+        <translation>ローカルの PDF ファイルを選択してください</translation>
+    </message>
+    <message>
+        <source>The open log changed; reload the report list</source>
+        <translation>開いているログが変更されました。レポートリストをリロードします</translation>
+    </message>
+    <message>
+        <source>Invalid report year</source>
+        <translation>無効なレポート年です</translation>
     </message>
     <message numerus="yes">
         <source>Completing %n QSO from the callbook…</source>
@@ -12366,40 +21537,76 @@ QSL の状態: %6 · UTC が不完全: %7。
         <translation>重複グループ %1 件を統合：%2 件の QSO を削除（履歴に保持）、%3 件失敗</translation>
     </message>
     <message>
+        <source>  %1 records need review because required data is missing or inconsistent</source>
+        <translation>  %1 必要なデータが欠落しているか矛盾しているため、レコードを確認する必要があります</translation>
+    </message>
+    <message>
+        <source>%1 %2 %3: location differs from LoTW (%4); review the QSO</source>
+        <translation>%1 %2 %3: 場所は LoTW (%4) とは異なります。 QSOを確認する</translation>
+    </message>
+    <message>
+        <source>QSO belongs to another station profile; check its account download</source>
+        <translation>QSO は別のステーション プロファイルに属します。アカウントのダウンロードを確認してください</translation>
+    </message>
+    <message>
+        <source>no QSO with this call within 30 minutes on this band and mode for satellite %1</source>
+        <translation>この帯域および衛星 %1 のモードでは、30 分以内にこのコールで QSO がありません</translation>
+    </message>
+    <message>
         <source>Repaired %1 QSO from an old import; %2 failed (previous text stays in history)</source>
         <translation>古いインポートの QSO %1 件を修復、%2 件失敗（以前のテキストは履歴に残ります）</translation>
     </message>
     <message>
         <source>Enter a valid station locator</source>
-        <translation type="unfinished"></translation>
+        <translation>有効な駅ロケータを入力してください</translation>
     </message>
     <message>
         <source>Enter the station locator explicitly when rover and activation are both active.</source>
-        <translation type="unfinished"></translation>
+        <translation>探査機とアクティベーションの両方がアクティブな場合は、ステーション ロケーターを明示的に入力します。</translation>
     </message>
     <message>
         <source>The rover session uses a different station profile; enter the locator explicitly.</source>
-        <translation type="unfinished"></translation>
+        <translation>移動局セッションは別のステーション プロファイルを使用します。ロケーターを明示的に入力します。</translation>
     </message>
     <message>
         <source>The rover locator is unavailable</source>
-        <translation type="unfinished"></translation>
+        <translation>ローバーロケーターは利用できません</translation>
     </message>
     <message>
         <source>The radio net session or participant no longer matches this QSO.</source>
-        <translation type="unfinished"></translation>
+        <translation>無線ネット セッションまたは参加者はこの QSO と一致しなくなりました。</translation>
     </message>
     <message>
         <source>The radio net session uses a different station profile.</source>
-        <translation type="unfinished"></translation>
+        <translation>無線ネット セッションは別のステーション プロファイルを使用します。</translation>
     </message>
     <message>
         <source>Enter an explicit valid historical UTC time</source>
-        <translation type="unfinished"></translation>
+        <translation>明示的に有効な過去の UTC 時間を入力してください</translation>
     </message>
     <message>
         <source>Historical entry cannot be assigned to a current radio net session.</source>
-        <translation type="unfinished"></translation>
+        <translation>履歴エントリを現在の無線ネット セッションに割り当てることはできません。</translation>
+    </message>
+    <message>
+        <source>; accounts requiring review: %1</source>
+        <translation>;レビューが必要なアカウント: %1</translation>
+    </message>
+    <message>
+        <source>Campaign data changed; updating</source>
+        <translation>キャンペーンデータの変更、更新</translation>
+    </message>
+    <message>
+        <source>The open log changed</source>
+        <translation>オープンログが変更されました</translation>
+    </message>
+    <message>
+        <source>The open log changed. Check the original log for the result.</source>
+        <translation>オープンログが変更されました。元のログを結果にチェックします。</translation>
+    </message>
+    <message>
+        <source>An import finished on a log that is no longer open</source>
+        <translation>もはや開いていないログで終わるインポート</translation>
     </message>
 </context>
 <context>
@@ -12437,6 +21644,14 @@ QSL の状態: %6 · UTC が不完全: %7。
         <translation>使用中のログは削除できません。先に別のログを開いてください。</translation>
     </message>
     <message>
+        <source>The log file is not available.</source>
+        <translation>ログ ファイルは使用できません。</translation>
+    </message>
+    <message>
+        <source>The default log could not be saved.</source>
+        <translation>デフォルトのログを保存できませんでした。</translation>
+    </message>
+    <message>
         <source>This log is not in the list.</source>
         <translation>このログは一覧にありません。</translation>
     </message>
@@ -12448,8 +21663,196 @@ QSL の状態: %6 · UTC が不完全: %7。
 <context>
     <name>decolog::app::NetController</name>
     <message>
+        <source>Fragments sent; missing fragments can be requested.</source>
+        <translation>フラグメントが送信されました。欠落しているフラグメントをリクエストできます。</translation>
+    </message>
+    <message>
+        <source>Retry stopped: the network or log changed. Reconfigure and retry.</source>
+        <translation>再試行が停止されました: ネットワークまたはログが変更されました。再構成して再試行してください。</translation>
+    </message>
+    <message>
         <source>off</source>
         <translation>切</translation>
+    </message>
+    <message>
+        <source>Review the current comparison again before importing.</source>
+        <translation>インポートする前に、現在の比較をもう一度確認してください。</translation>
+    </message>
+    <message>
+        <source>Review the current comparison again before applying changes.</source>
+        <translation>変更を適用する前に、現在の比較をもう一度確認してください。</translation>
+    </message>
+    <message>
+        <source>Use a random 64-character hexadecimal key, or leave it empty for unencrypted transfer.</source>
+        <translation>ランダムな 64 文字の 16 進キーを使用するか、暗号化されない転送の場合は空のままにします。</translation>
+    </message>
+    <message>
+        <source>Unencrypted transfer selected.</source>
+        <translation>暗号化されていない転送が選択されました。</translation>
+    </message>
+    <message>
+        <source>Shared-key protection selected for this session.</source>
+        <translation>このセッションに対して共有キー保護が選択されました。</translation>
+    </message>
+    <message>
+        <source>Protected datagram too large; shorten station or network identifiers.</source>
+        <translation>保護されたデータグラムが大きすぎます。ステーションまたはネットワークの識別子を短縮します。</translation>
+    </message>
+    <message>
+        <source>Enter a running network, a different sender ID and a valid transfer ID.</source>
+        <translation>実行中のネットワーク、別の送信者 ID、および有効な転送 ID を入力します。</translation>
+    </message>
+    <message>
+        <source>Waiting for the selected sender and transfer.</source>
+        <translation>選択された送信者と転送を待機しています。</translation>
+    </message>
+    <message>
+        <source>Enter a valid QSO UUID, recipient and transfer ID on a running network.</source>
+        <translation>実行中のネットワーク上の有効な QSO UUID、受信者、および転送 ID を入力します。</translation>
+    </message>
+    <message>
+        <source>A QSO transfer is already being prepared or sent.</source>
+        <translation>QSO 転送はすでに準備中または送信中です。</translation>
+    </message>
+    <message>
+        <source>Cannot identify the source log.</source>
+        <translation>ソースログを特定できません。</translation>
+    </message>
+    <message>
+        <source>Preparing the selected QSO…</source>
+        <translation>選択した QSO を準備しています…</translation>
+    </message>
+    <message>
+        <source>No incomplete QSO transfer is ready.</source>
+        <translation>未完了の QSO 転送は準備されていません。</translation>
+    </message>
+    <message>
+        <source>Enter both a contest scope and an authority ID, or leave both empty to disable.</source>
+        <translation>コンテストの範囲と機関 ID の両方を入力するか、両方を空のままにして無効にします。</translation>
+    </message>
+    <message>
+        <source>Experimental serials disabled.</source>
+        <translation>試験的なシリアルは無効になっています。</translation>
+    </message>
+    <message>
+        <source>Configured; no request checked yet.</source>
+        <translation>設定済み。まだリクエストはチェックされていません。</translation>
+    </message>
+    <message>
+        <source>Enter a valid contest event, band and authority ID.</source>
+        <translation>有効なコンテスト イベント、バンド、および権限のある ID を入力してください。</translation>
+    </message>
+    <message>
+        <source>Open the original log before configuring band serials.</source>
+        <translation>バンドのシリアルを設定する前に、元のログを開いてください。</translation>
+    </message>
+    <message>
+        <source>Cannot check the contest event in the log.</source>
+        <translation>コンテストイベントをログで確認できません。</translation>
+    </message>
+    <message>
+        <source>Could not set the contest event: %1</source>
+        <translation>コンテストイベントを設定できませんでした: %1</translation>
+    </message>
+    <message>
+        <source>Enter a positive minimum serial.</source>
+        <translation>正の最小シリアル値を入力します。</translation>
+    </message>
+    <message>
+        <source>Enable the network and configure the contest scope and authority first.</source>
+        <translation>まずネットワークを有効にし、コンテストの範囲と権限を設定します。</translation>
+    </message>
+    <message>
+        <source>Serial operation in progress; retry shortly.</source>
+        <translation>シリアル操作が進行中です。すぐに再試行してください。</translation>
+    </message>
+    <message>
+        <source>Open the original file-backed log before requesting a serial.</source>
+        <translation>シリアルを要求する前に、ファイルにバックアップされた元のログを開いてください。</translation>
+    </message>
+    <message>
+        <source>Open a tracked serial-enabled contest session first.</source>
+        <translation>まず、追跡されたシリアル対応のコンテスト セッションを開きます。</translation>
+    </message>
+    <message>
+        <source>A file-backed log is required.</source>
+        <translation>ファイルにバックアップされたログが必要です。</translation>
+    </message>
+    <message>
+        <source>Authority returned a serial already assigned for this band. Request paused; review the authorities and request.</source>
+        <translation>当局は、このバンドにすでに割り当てられているシリアル番号を返しました。リクエストは一時停止されました。当局を調べて要請してください。</translation>
+    </message>
+    <message>
+        <source>Authority returned a serial already retired for this band. Request paused; review the authority and request.</source>
+        <translation>当局は、このバンドに関してすでに廃止されたシリアル番号を返却しました。リクエストは一時停止されました。権限を確認してリクエストしてください。</translation>
+    </message>
+    <message>
+        <source>Request failed: %1</source>
+        <translation>リクエストが失敗しました: %1</translation>
+    </message>
+    <message>
+        <source>The serial grant changed; review the current request.</source>
+        <translation>シリアル許可が変更されました。現在のリクエストを確認してください。</translation>
+    </message>
+    <message>
+        <source>Experimental grant: %1; select it explicitly for a manual QSO.</source>
+        <translation>実験的助成金: %1;手動 QSO の場合は明示的に選択してください。</translation>
+    </message>
+    <message>
+        <source>The serial request or contest changed; review it again.</source>
+        <translation>シリアルリクエストまたはコンテストが変更されました。もう一度見直してください。</translation>
+    </message>
+    <message>
+        <source>Pending; no serial granted. Retrying while the authority is unavailable.</source>
+        <translation>保留中。シリアルは付与されません。権限が利用できない状態で再試行します。</translation>
+    </message>
+    <message>
+        <source>Saved serial request belongs to another activation or needs review.</source>
+        <translation>保存されたシリアル リクエストは別のアクティベーションに属しているか、レビューが必要です。</translation>
+    </message>
+    <message>
+        <source>No saved serial request for this scope.</source>
+        <translation>このスコープには保存されたシリアル リクエストがありません。</translation>
+    </message>
+    <message>
+        <source>Cannot recover serial request: %1</source>
+        <translation>シリアルリクエストを回復できません: %1</translation>
+    </message>
+    <message>
+        <source>The saved serial request names a different authority; review the configuration.</source>
+        <translation>保存されたシリアル要求には別の権限が指定されます。構成を見直してください。</translation>
+    </message>
+    <message>
+        <source>Open the original log before reviewing contest serials.</source>
+        <translation>コンテストのシリアルを確認する前に、元のログを開いてください。</translation>
+    </message>
+    <message>
+        <source>The contest session changed; refresh the review.</source>
+        <translation>コンテストのセッションが変更されました。レビューを更新します。</translation>
+    </message>
+    <message>
+        <source>Could not retire the serial request: %1</source>
+        <translation>シリアルリクエストをリタイアできませんでした: %1</translation>
+    </message>
+    <message>
+        <source>Serial request retired. The authority may have reserved a serial; do not reuse it.</source>
+        <translation>シリアルリクエストは廃止されました。当局がシリアル番号を予約している可能性があります。再利用しないでください。</translation>
+    </message>
+    <message>
+        <source>Could not bind the reviewed serial request: %1</source>
+        <translation>レビューされたシリアルリクエストをバインドできませんでした: %1</translation>
+    </message>
+    <message>
+        <source>Serial request associated with the current contest; verify the authority before use.</source>
+        <translation>現在のコンテストに関連付けられたシリアル リクエスト。使用する前に権限を確認してください。</translation>
+    </message>
+    <message>
+        <source>Experimental grant used; request the next serial.</source>
+        <translation>実験的助成金が使用されました。次のシリアルをリクエストします。</translation>
+    </message>
+    <message>
+        <source>Unable to save serial grant. Request paused; check the log before retrying.</source>
+        <translation>シリアル許可を保存できません。リクエストは一時停止されました。再試行する前にログを確認してください。</translation>
     </message>
     <message>
         <source>on the network %1 (UDP %2) as %3</source>
@@ -12464,8 +21867,88 @@ QSL の状態: %6 · UTC が不完全: %7。
         <translation>%1 がネットワークを離れました</translation>
     </message>
     <message>
+        <source>Enter up to 32 letters, digits, / or ? without spaces.</source>
+        <translation>最大 32 文字の文字、数字、/ または ? を入力します。スペースなしで。</translation>
+    </message>
+    <message>
+        <source>This callsign is already queued.</source>
+        <translation>このコールサインはすでにキューに登録されています。</translation>
+    </message>
+    <message>
+        <source>The callsign queue is full (100 entries).</source>
+        <translation>コールサイン キューがいっぱいです (100 エントリ)。</translation>
+    </message>
+    <message>
+        <source>Contest serial unavailable or exhausted; no grant sent.</source>
+        <translation>コンテストのシリアルが入手できないか、使い果たされています。助成金は送られませんでした。</translation>
+    </message>
+    <message>
         <source>spot %1 %2 %3</source>
         <translation>スポット %1 %2 %3</translation>
+    </message>
+    <message>
+        <source>Enter a valid contest scope with an open file-backed log.</source>
+        <translation>開いているファイルにバックアップされたログを使用して、有効なコンテスト範囲を入力します。</translation>
+    </message>
+    <message>
+        <source>Handoff offers are unauthenticated; delivery is not confirmed.</source>
+        <translation>ハンドオフオファーは認証されていません。配達は確認されていません。</translation>
+    </message>
+    <message>
+        <source>Log or network changed; configure the handoff scope again.</source>
+        <translation>ログまたはネットワークが変更されました。ハンドオフ スコープを再度設定します。</translation>
+    </message>
+    <message>
+        <source>Cannot read handoff history: %1</source>
+        <translation>ハンドオフ履歴を読み取れません: %1</translation>
+    </message>
+    <message>
+        <source>Cannot read handoff offers: %1</source>
+        <translation>ハンドオフオファーを読み取れません: %1</translation>
+    </message>
+    <message>
+        <source>Enter the sked time in UTC.</source>
+        <translation>時差時間を UTC で入力します。</translation>
+    </message>
+    <message>
+        <source>Configure a running network and the current log&apos;s handoff scope first.</source>
+        <translation>最初に、実行中のネットワークと現在のログのハンドオフ スコープを構成します。</translation>
+    </message>
+    <message>
+        <source>Enter a valid recipient, callsign, frequency and UTC sked time.</source>
+        <translation>有効な受信者、コールサイン、周波数、UTC スケタイムを入力します。</translation>
+    </message>
+    <message>
+        <source>Handoff datagram is too large; shorten station or network identifiers.</source>
+        <translation>ハンドオフ データグラムが大きすぎます。ステーションまたはネットワークの識別子を短縮します。</translation>
+    </message>
+    <message>
+        <source>Cannot save handoff offer: %1</source>
+        <translation>ハンドオフオファーを保存できません: %1</translation>
+    </message>
+    <message>
+        <source>Offer transmission attempted; delivery is not confirmed.</source>
+        <translation>オファーの送信が試行されました。配達は確認されていません。</translation>
+    </message>
+    <message>
+        <source>Handoff offer not found in this log and scope.</source>
+        <translation>ハンドオフ オファーがこのログとスコープに見つかりません。</translation>
+    </message>
+    <message>
+        <source>Cannot change handoff state: %1</source>
+        <translation>ハンドオフ状態を変更できません: %1</translation>
+    </message>
+    <message>
+        <source>Handoff state saved locally, but the datagram is too large.</source>
+        <translation>ハンドオフ状態はローカルに保存されましたが、データグラムが大きすぎます。</translation>
+    </message>
+    <message>
+        <source>Status transmission attempted; delivery and station identity are not confirmed.</source>
+        <translation>ステータスの送信が試行されました。配達とステーションの身元は確認されていません。</translation>
+    </message>
+    <message>
+        <source>Sked %1 at %2 UTC on %3 Hz from %4</source>
+        <translation>%4 から %3 Hz の %2 UTC で %1 を傾斜しました</translation>
     </message>
     <message>
         <source>%1 joined the network</source>
@@ -12474,6 +21957,50 @@ QSL の状態: %6 · UTC が不完全: %7。
     <message>
         <source>Serial collision detected: %1 was already assigned locally; verify the contest log</source>
         <translation>通し番号の衝突を検出: %1 はすでにローカルで割り当て済みです。コンテストログを確認してください</translation>
+    </message>
+    <message>
+        <source>Replay limit reached; start a new transfer with a new key.</source>
+        <translation>再生制限に達しました。新しいキーを使用して新しい転送を開始します。</translation>
+    </message>
+    <message>
+        <source>Handoff offer received; sender identity is not authenticated.</source>
+        <translation>引き継ぎの申し出を受け取りました。送信者の身元が認証されていません。</translation>
+    </message>
+    <message>
+        <source>Remote handoff status received; station identity is not authenticated.</source>
+        <translation>リモートハンドオフステータスを受信しました。ステーション ID が認証されていません。</translation>
+    </message>
+    <message>
+        <source>QSO received for inspection; nothing was added to the log.</source>
+        <translation>検査のために QSO を受信しました。ログには何も追加されませんでした。</translation>
+    </message>
+    <message>
+        <source>Receiving QSO fragments…</source>
+        <translation>QSOフラグメントを受信中…</translation>
+    </message>
+    <message>
+        <source>A log changed; compare again.</source>
+        <translation>ログが変更されました。もう一度比較してください。</translation>
+    </message>
+    <message>
+        <source>Cannot recover shared serials; allocation is paused.</source>
+        <translation>共有されたシリアルを回復できません。割り当ては一時停止されます。</translation>
+    </message>
+    <message>
+        <source>Comparison cancelled</source>
+        <translation>キャンセル</translation>
+    </message>
+    <message>
+        <source>Sending QSO fragments…</source>
+        <translation>QSOフラグメントの送信...</translation>
+    </message>
+    <message>
+        <source>The log or received transfer changed; review again.</source>
+        <translation>ログまたは受信した転送が変更されました。再度確認します。</translation>
+    </message>
+    <message>
+        <source>The network or source log changed.</source>
+        <translation>ネットワークまたはソースログの変更。</translation>
     </message>
 </context>
 <context>
@@ -12509,6 +22036,10 @@ QSL の状態: %6 · UTC が不完全: %7。
         </translation>
     </message>
     <message>
+        <source>Cannot verify log or file identity</source>
+        <translation>ログまたはファイルのアイデンティティを検証できません</translation>
+    </message>
+    <message>
         <source>no QSL waiting for an answer</source>
         <translation>返事を待っている QSL はありません</translation>
     </message>
@@ -12523,6 +22054,10 @@ QSL の状態: %6 · UTC が不完全: %7。
         <translation>
             <numerusform>%n 件の QSO を列から外しました</numerusform>
         </translation>
+    </message>
+    <message>
+        <source>; unchanged: already queued, sent, confirmed or route changed</source>
+        <translation>;変更なし: すでにキューに入れられているか、送信済み、確認済み、またはルートが変更されました</translation>
     </message>
     <message numerus="yes">
         <source>%n label(s) written</source>
@@ -12649,6 +22184,10 @@ QSL の状態: %6 · UTC が不完全: %7。
         <translation>QSL カード: %1 (%2)</translation>
     </message>
     <message>
+        <source>The original log or QSO identity is missing.</source>
+        <translation>元のログまたは QSO ID がありません。</translation>
+    </message>
+    <message>
         <source>%1: the Cloud is not linked, so there is nowhere to send from</source>
         <translation>%1: クラウドが接続されておらず、送る元がありません</translation>
     </message>
@@ -12671,6 +22210,10 @@ QSL の状態: %6 · UTC が不完全: %7。
     <message>
         <source>Sending by email is not available.</source>
         <translation>メールでの送信は使えません。</translation>
+    </message>
+    <message>
+        <source>Cannot verify log identity</source>
+        <translation>ログの ID を検証できません</translation>
     </message>
     <message numerus="yes">
         <source>Looking up %n address(es)…</source>
@@ -12960,6 +22503,66 @@ QSL の状態: %6 · UTC が不完全: %7。
         <translation>個人の Club Log トークンを旧キー欄から削除しました。安全な認証情報を確認してください</translation>
     </message>
     <message>
+        <source>Wavelog: settings changed; request the stations again</source>
+        <translation>Wavelog: 設定が変更されました。もう一度放送局にリクエストしてください</translation>
+    </message>
+    <message>
+        <source>LoTW automatic upload paused: review the previous batch before retrying</source>
+        <translation>LoTW 自動アップロードが一時停止されました: 再試行する前に前のバッチを確認してください</translation>
+    </message>
+    <message>
+        <source>CRX: a previous request needs review before another upload</source>
+        <translation>CRX: 別のアップロードの前に、前のリクエストを確認する必要があります</translation>
+    </message>
+    <message>
+        <source>HRDLog: a previous request needs review before another upload</source>
+        <translation>HRDLog: 別のアップロードの前に以前のリクエストを確認する必要があります</translation>
+    </message>
+    <message>
+        <source>CRX: cannot clear the recovery checkpoint; review the request</source>
+        <translation>CRX: 回復チェックポイントをクリアできません。リクエストを確認する</translation>
+    </message>
+    <message>
+        <source>CRX: could not confirm deletion of QSO %1. The remote link was kept; check the remote log before retrying. %2</source>
+        <translation>CRX: QSO %1 の削除が確認できませんでした。リモートリンクは維持されました。再試行する前にリモート ログを確認してください。 %2</translation>
+    </message>
+    <message>
+        <source>CRX: deletion of QSO %1 was confirmed, but the local status could not be saved. Check the remote log before retrying.</source>
+        <translation>CRX: QSO %1 の削除は確認されましたが、ローカルステータスを保存できませんでした。再試行する前にリモート ログを確認してください。</translation>
+    </message>
+    <message>
+        <source>CRX: upload stopped after the current request</source>
+        <translation>CRX: 現在のリクエスト後にアップロードが停止しました</translation>
+    </message>
+    <message>
+        <source>Club Log: cannot read local QSL status; the batch remains awaiting review</source>
+        <translation>クラブログ: ローカル QSL ステータスを読み取ることができません。バッチはレビュー待ちのままです</translation>
+    </message>
+    <message>
+        <source>%1: could not save the status of QSO %2 locally. Check the remote log before retrying; automatic upload was stopped.</source>
+        <translation>%1: QSO %2 のステータスをローカルに保存できませんでした。再試行する前にリモート ログを確認してください。自動アップロードが停止されました。</translation>
+    </message>
+    <message>
+        <source>Wavelog: cannot clear the recovery checkpoint; review the request</source>
+        <translation>Wavelog: 回復チェックポイントをクリアできません。リクエストを確認する</translation>
+    </message>
+    <message>
+        <source>HRDLog: cannot clear the recovery checkpoint; review the request</source>
+        <translation>HRDLog: 回復チェックポイントをクリアできません。リクエストを確認する</translation>
+    </message>
+    <message>
+        <source>QSO %1: %2</source>
+        <translation>QSO %1: %2</translation>
+    </message>
+    <message>
+        <source>Wavelog: upload stopped after the current request</source>
+        <translation>Wavelog: 現在のリクエスト後にアップロードが停止されました</translation>
+    </message>
+    <message>
+        <source>HRDLog: upload stopped after the current request</source>
+        <translation>HRDLog: 現在のリクエスト後にアップロードが停止しました</translation>
+    </message>
+    <message>
         <source>Station changed; refresh the OQRS requests</source>
         <translation>局が変更されました。OQRS リクエストを更新してください</translation>
     </message>
@@ -13004,6 +22607,10 @@ QSL の状態: %6 · UTC が不完全: %7。
         <translation>Club Log: 保存された QSO リストが無効です。照合が必要です</translation>
     </message>
     <message>
+        <source>Club Log: cannot review pending QSO data: %1</source>
+        <translation>クラブログ: 保留中の QSO データを確認できません: %1</translation>
+    </message>
+    <message>
         <source>Club Log: local QSO data changed; review the pending upload before resuming</source>
         <translation>Club Log: ローカルの QSO データが変更されました。再開する前に保留中のアップロードを確認してください</translation>
     </message>
@@ -13020,8 +22627,112 @@ QSL の状態: %6 · UTC が不完全: %7。
         <translation>Club Log の個人トークンは、旧 API キー欄ではなく、安全な Club Log 認証情報欄に保存してください</translation>
     </message>
     <message>
+        <source>Club Log: wait for the keychain operation to finish</source>
+        <translation>クラブログ: キーチェーン操作が完了するまで待ちます</translation>
+    </message>
+    <message>
+        <source>Wavelog: server changed; choose the station again</source>
+        <translation>Wavelog: サーバーが変更されました。もう一度駅を選択してください</translation>
+    </message>
+    <message>
+        <source>Wavelog: a previous request needs review before another upload</source>
+        <translation>Wavelog: 別のアップロードの前に、以前のリクエストをレビューする必要があります</translation>
+    </message>
+    <message>
+        <source>LoTW: an earlier batch needs review before another upload</source>
+        <translation>LoTW: 別のアップロードの前に以前のバッチをレビューする必要があります</translation>
+    </message>
+    <message>
+        <source>no credentials configured</source>
+        <translation>資格情報が構成されていません</translation>
+    </message>
+    <message>
+        <source>Wavelog: cannot clear the checkpoint; open its original log and review the remote QSO</source>
+        <translation>Wavelog: チェックポイントをクリアできません。元のログを開いてリモート QSO を確認します。</translation>
+    </message>
+    <message>
+        <source>Wavelog: checkpoint cleared after operator review; QSO statuses were not changed</source>
+        <translation>Wavelog: オペレーターのレビュー後にチェックポイントがクリアされました。 QSOステータスは変化しませんでした</translation>
+    </message>
+    <message>
+        <source>HRDLog: cannot clear the checkpoint; open its original log and review the remote QSO</source>
+        <translation>HRDLog: チェックポイントをクリアできません。元のログを開いてリモート QSO を確認します。</translation>
+    </message>
+    <message>
+        <source>HRDLog: checkpoint cleared after operator review; QSO statuses were not changed</source>
+        <translation>HRDLog: オペレーターのレビュー後にチェックポイントがクリアされました。 QSOステータスは変化しませんでした</translation>
+    </message>
+    <message>
+        <source>CRX: cannot clear the checkpoint; open its original log and review the remote QSO</source>
+        <translation>CRX: チェックポイントをクリアできません。元のログを開いてリモート QSO を確認します。</translation>
+    </message>
+    <message>
+        <source>CRX: checkpoint cleared after operator review; QSO statuses were not changed</source>
+        <translation>CRX: オペレーターのレビュー後にチェックポイントがクリアされました。 QSOステータスは変化しませんでした</translation>
+    </message>
+    <message>
+        <source>CRX: cannot complete recovery; the request may have changed or still be running</source>
+        <translation>CRX: リカバリを完了できません。リクエストは変更されたか、まだ実行中の可能性があります</translation>
+    </message>
+    <message>
+        <source>CRX: operator review recorded; local QSO statuses were not changed</source>
+        <translation>CRX: オペレーターのレビューが記録されました。ローカルQSOステータスは変更されませんでした</translation>
+    </message>
+    <message>
+        <source>LoTW: an upload is still running; review it after it stops</source>
+        <translation>LoTW: アップロードはまだ実行中です。止まったら見直す</translation>
+    </message>
+    <message>
+        <source>LoTW: cannot clear the checkpoint; open its original log and review the batch</source>
+        <translation>LoTW: チェックポイントをクリアできません。元のログを開いてバッチを確認します</translation>
+    </message>
+    <message>
+        <source>LoTW: checkpoint cleared after operator review; QSO statuses were not changed</source>
+        <translation>LoTW: オペレーターのレビュー後にチェックポイントがクリアされました。 QSOステータスは変化しませんでした</translation>
+    </message>
+    <message>
+        <source>%1: an upload is still in progress; try again shortly</source>
+        <translation>%1: アップロードはまだ進行中です。すぐにもう一度試してください</translation>
+    </message>
+    <message>
+        <source>%1: the previous operation needs attention before retrying</source>
+        <translation>%1: 再試行する前に、前の操作に注意する必要があります</translation>
+    </message>
+    <message>
+        <source>%1: retrying the previous upload; the earlier result was not confirmed</source>
+        <translation>%1: 前回のアップロードを再試行しています。以前の結果は確認されていませんでした</translation>
+    </message>
+    <message>
         <source>Club Log: this contact is already awaiting verification</source>
         <translation>Club Log: この交信はすでに確認待ちです</translation>
+    </message>
+    <message>
+        <source>LoTW: cannot lock the upload checkpoint; no upload started</source>
+        <translation>LoTW: アップロード チェックポイントをロックできません。アップロードは開始されていません</translation>
+    </message>
+    <message>
+        <source>LoTW: another upload or review is in progress</source>
+        <translation>LoTW: 別のアップロードまたはレビューが進行中です</translation>
+    </message>
+    <message>
+        <source>LoTW: cannot verify the open log</source>
+        <translation>LoTW: 開いているログを確認できません</translation>
+    </message>
+    <message>
+        <source>LoTW: cannot prepare the batch</source>
+        <translation>LoTW: バッチを準備できません</translation>
+    </message>
+    <message>
+        <source>LoTW: cannot prepare the batch: %1</source>
+        <translation>LoTW: バッチを準備できません: %1</translation>
+    </message>
+    <message>
+        <source>LoTW: cannot save the batch checkpoint; no upload started</source>
+        <translation>LoTW: バッチ チェックポイントを保存できません。アップロードは開始されていません</translation>
+    </message>
+    <message>
+        <source>LoTW: cannot write the temporary ADIF</source>
+        <translation>LoTW: 一時ADIFを書き込めません</translation>
     </message>
     <message numerus="yes">
         <source>Club Log: %n QSO belong to another station and remain pending</source>
@@ -13034,12 +22745,72 @@ QSL の状態: %6 · UTC が不完全: %7。
         <translation>Club Log: 保留中の交信で有効な局のものはありません</translation>
     </message>
     <message>
+        <source>Club Log: finish reviewing the legacy API key in the system keystore</source>
+        <translation>クラブ ログ: システム キーストア内のレガシー API キーの確認を完了します</translation>
+    </message>
+    <message>
+        <source>Club Log: the legacy API key could not be read (%1)</source>
+        <translation>クラブログ: 従来の API キーを読み取れませんでした (%1)</translation>
+    </message>
+    <message>
+        <source>Club Log: cannot prepare batch: %1</source>
+        <translation>クラブログ: バッチを準備できません: %1</translation>
+    </message>
+    <message>
+        <source>Club Log: invalid or conflicting ADIF; review the QSO before sending.</source>
+        <translation>クラブログ: 無効または競合するADIF。送信する前に QSO を確認してください。</translation>
+    </message>
+    <message>
         <source>Club Log: an upload is unresolved or its checkpoint could not be saved; review it before sending</source>
         <translation>Club Log: アップロードが未解決か、そのチェックポイントを保存できませんでした。送信前に確認してください</translation>
     </message>
     <message>
+        <source>Wavelog: credentials are being changed; try again</source>
+        <translation>Wavelog: 資格情報が変更されています。もう一度試してください</translation>
+    </message>
+    <message>
+        <source>CRX: cannot create the recovery checkpoint; no request was sent</source>
+        <translation>CRX: 回復チェックポイントを作成できません。リクエストは送信されませんでした</translation>
+    </message>
+    <message>
+        <source>%1: cannot prepare QSO %2: %3</source>
+        <translation>%1: QSO を準備できません %2: %3</translation>
+    </message>
+    <message>
+        <source>CRX: QSO changed while preparing the request; try again</source>
+        <translation>CRX: リクエストの準備中に QSO が変更されました。もう一度試してください</translation>
+    </message>
+    <message>
+        <source>%1: could not save the upload status locally. Check the remote log before retrying.</source>
+        <translation>%1: アップロード ステータスをローカルに保存できませんでした。再試行する前にリモート ログを確認してください。</translation>
+    </message>
+    <message>
+        <source>Wavelog: server or station changed; choose the station again. No request was sent.</source>
+        <translation>Wavelog: サーバーまたはステーションが変更されました。再度駅を選択してください。リクエストは送信されませんでした。</translation>
+    </message>
+    <message>
+        <source>Wavelog: cannot create the recovery checkpoint; no request was sent</source>
+        <translation>Wavelog: 回復チェックポイントを作成できません。リクエストは送信されませんでした</translation>
+    </message>
+    <message>
+        <source>HRDLog: cannot create the recovery checkpoint; no request was sent</source>
+        <translation>HRDLog: 回復チェックポイントを作成できません。リクエストは送信されませんでした</translation>
+    </message>
+    <message>
+        <source>Wavelog: QSO changed while preparing the request; try again</source>
+        <translation>Wavelog: リクエストの準備中に QSO が変更されました。もう一度試してください</translation>
+    </message>
+    <message>
+        <source>HRDLog: QSO changed while preparing the request; try again</source>
+        <translation>HRDLog: リクエストの準備中に QSO が変更されました。もう一度試してください</translation>
+    </message>
+    <message>
         <source>Club Log: every contact was found in the log; upload processing details are unavailable</source>
         <translation>Club Log: すべての交信がログブックに見つかりました。アップロード処理の詳細は利用できません</translation>
+    </message>
+    <message>
+        <source>Club Log: cannot review remaining QSO data: %1</source>
+        <translation>クラブログ: 残りの QSO データを確認できません: %1</translation>
     </message>
     <message>
         <source>Club Log: %1 contacts found; %2 still awaiting verification</source>
@@ -13058,6 +22829,10 @@ QSL の状態: %6 · UTC が不完全: %7。
         <translation>Club Log への自動アップロードを一時停止しました。再試行の前に拒否された交信を修正してください</translation>
     </message>
     <message>
+        <source>LoTW: checkpoint could not be cleared; review the batch before retrying</source>
+        <translation>LoTW: チェックポイントをクリアできませんでした。再試行する前にバッチを確認してください</translation>
+    </message>
+    <message>
         <source>Club Log: could not clear upload checkpoint; check before sending again</source>
         <translation>Club Log: アップロードのチェックポイントを消去できませんでした。再送信の前に確認してください</translation>
     </message>
@@ -13066,8 +22841,32 @@ QSL の状態: %6 · UTC が不完全: %7。
         <translation>Club Log: リモートの結果を受け取りましたが、ローカルへの保存に失敗しました。照合のためチェックポイントを保持しています</translation>
     </message>
     <message>
+        <source>Wavelog request is still in progress; wait for its result before reviewing the checkpoint</source>
+        <translation>Wavelog リクエストはまだ進行中です。チェックポイントを確認する前に結果を待ちます</translation>
+    </message>
+    <message>
+        <source>HRDLog request is still in progress; wait for its result before reviewing the checkpoint</source>
+        <translation>HRDLog リクエストはまだ進行中です。チェックポイントを確認する前に結果を待ちます</translation>
+    </message>
+    <message>
+        <source>CRX request is still in progress; wait for its result before reviewing the checkpoint</source>
+        <translation>CRX リクエストはまだ進行中です。チェックポイントを確認する前に結果を待ちます</translation>
+    </message>
+    <message>
+        <source>LoTW upload cancelled after launch; check the original batch in LoTW before retrying</source>
+        <translation>LoTW アップロードは開始後にキャンセルされました。再試行する前に、LoTW で元のバッチを確認してください</translation>
+    </message>
+    <message>
         <source>Download received; see the import preview</source>
         <translation>ダウンロードを受信しました。インポートのプレビューをご確認ください</translation>
+    </message>
+    <message>
+        <source>Club Log: could not remove the legacy API key (%1)</source>
+        <translation>クラブログ: 従来の API キー (%1) を削除できません。</translation>
+    </message>
+    <message>
+        <source>Club Log: could not save the legacy API key in the system keystore</source>
+        <translation>クラブ ログ: システム キーストアのレガシー API キーを保存できません。</translation>
     </message>
 </context>
 <context>
@@ -13230,12 +23029,20 @@ QSL の状態: %6 · UTC が不完全: %7。
         <translation>%1 で Hamlib が立ち上がりました (機種 %2、%3 baud)</translation>
     </message>
     <message>
+        <source>Radio profiles could not be read. The original settings were kept; restore a settings backup before changing radio profiles.</source>
+        <translation>無線プロファイルを読み取れませんでした。元の設定は保持されました。無線プロファイルを変更する前に、設定のバックアップを復元してください。</translation>
+    </message>
+    <message>
         <source>%1 is reserved for another program (Decodium): DecoDXLog does not open it. Pick another port in Setup → Radio, for instance the shared virtual port of Decodium, or change the reservation there</source>
         <translation>%1 は別のプログラム (Decodium) 用に予約されています。DecoDXLog は開きません。設定 → 無線機で別のポート (たとえば Decodium の共有仮想ポート) を選ぶか、そこで予約を変更してください</translation>
     </message>
     <message>
         <source>Shared CAT off</source>
         <translation>共有 CAT をオフにしました</translation>
+    </message>
+    <message>
+        <source>Shared CAT available on local network port %1</source>
+        <translation>ローカル ネットワーク ポート %1 で共有 CAT が利用可能</translation>
     </message>
     <message>
         <source>Shared CAT on 127.0.0.1:%1: other programs connect as &quot;Hamlib NET rigctl&quot;</source>
@@ -13391,6 +23198,18 @@ QSL の状態: %6 · UTC が不完全: %7。
     <message>
         <source>Rotor: memory &quot;%1&quot; at %2°</source>
         <translation>ローテーター: メモリー「%1」は %2°</translation>
+    </message>
+    <message>
+        <source>Elevation control is unavailable with the ARCO connection.</source>
+        <translation>ARCO 接続では標高制御は利用できません。</translation>
+    </message>
+    <message>
+        <source>Connect the rotor before sending elevation.</source>
+        <translation>高度を送信する前にローターを接続してください。</translation>
+    </message>
+    <message>
+        <source>Enter a valid azimuth.</source>
+        <translation>有効な方位角を入力してください。</translation>
     </message>
     <message>
         <source>Simulated control box, starting…</source>
@@ -13727,6 +23546,18 @@ QSL の状態: %6 · UTC が不完全: %7。
 <context>
     <name>decolog::app::VoiceKeyerController</name>
     <message>
+        <source>Finish or cancel the pending settings import first.</source>
+        <translation>まず保留中の設定のインポートを終了するかキャンセルしてください。</translation>
+    </message>
+    <message>
+        <source>Could not save the voice message review.</source>
+        <translation>音声メッセージのレビューを保存できませんでした。</translation>
+    </message>
+    <message>
+        <source>Review voice messages and labels after the interrupted settings import.</source>
+        <translation>設定のインポートが中断された後、音声メッセージとラベルを確認します。</translation>
+    </message>
+    <message>
         <source>F%1 has no recorded message</source>
         <translation>F%1 に録音メッセージがありません</translation>
     </message>
@@ -13779,6 +23610,117 @@ QSL の状態: %6 · UTC が不完全: %7。
     </message>
 </context>
 <context>
+    <name>decolog::core</name>
+    <message>
+        <source>The destination exists and is not a POTA catalogue.</source>
+        <translation>宛先は存在しますが、POTA カタログではありません。</translation>
+    </message>
+    <message>
+        <source>The CSV is unavailable or exceeds the size limit.</source>
+        <translation>CSV は使用できないか、サイズ制限を超えています。</translation>
+    </message>
+    <message>
+        <source>Cannot create a CSV snapshot.</source>
+        <translation>CSV スナップショットを作成できません。</translation>
+    </message>
+    <message>
+        <source>Cannot copy the CSV snapshot.</source>
+        <translation>CSV スナップショットをコピーできません。</translation>
+    </message>
+    <message>
+        <source>Catalogue import cancelled or cannot read the CSV.</source>
+        <translation>カタログのインポートがキャンセルされたか、CSV を読み取れません。</translation>
+    </message>
+    <message>
+        <source>Invalid POTA CSV header.</source>
+        <translation>POTA CSV ヘッダーが無効です。</translation>
+    </message>
+    <message>
+        <source>The POTA CSV is missing required columns.</source>
+        <translation>POTA CSV に必須の列がありません。</translation>
+    </message>
+    <message>
+        <source>Cannot create the catalogue directory.</source>
+        <translation>カタログ ディレクトリを作成できません。</translation>
+    </message>
+    <message>
+        <source>Cannot create a temporary catalogue.</source>
+        <translation>一時カタログを作成できません。</translation>
+    </message>
+    <message>
+        <source>Cannot create the temporary catalogue.</source>
+        <translation>一時カタログを作成できません。</translation>
+    </message>
+    <message>
+        <source>Cannot initialise the catalogue.</source>
+        <translation>カタログを初期化できません。</translation>
+    </message>
+    <message>
+        <source>The CSV contains a malformed record.</source>
+        <translation>CSV に不正な形式のレコードが含まれています。</translation>
+    </message>
+    <message>
+        <source>The CSV contains an invalid reference or status.</source>
+        <translation>CSV に無効な参照またはステータスが含まれています。</translation>
+    </message>
+    <message>
+        <source>The CSV contains duplicate references or cannot be stored.</source>
+        <translation>CSV に重複した参照が含まれているか、保存できません。</translation>
+    </message>
+    <message>
+        <source>Catalogue import cancelled.</source>
+        <translation>カタログのインポートがキャンセルされました。</translation>
+    </message>
+    <message>
+        <source>The CSV is empty or cannot be read.</source>
+        <translation>CSV が空であるか、読み取ることができません。</translation>
+    </message>
+    <message>
+        <source>Cannot store catalogue metadata.</source>
+        <translation>カタログのメタデータを保存できません。</translation>
+    </message>
+    <message>
+        <source>Cannot commit the catalogue.</source>
+        <translation>カタログをコミットできません。</translation>
+    </message>
+    <message>
+        <source>The destination changed and is not a POTA catalogue.</source>
+        <translation>送付先が変更になりPOTAカタログではなくなりました。</translation>
+    </message>
+    <message>
+        <source>Cannot save the catalogue.</source>
+        <translation>カタログを保存できません。</translation>
+    </message>
+    <message>
+        <source>Catalogue import cancelled or cannot read the catalogue.</source>
+        <translation>カタログのインポートがキャンセルされたか、カタログを読み取れません。</translation>
+    </message>
+    <message>
+        <source>Cannot commit the catalogue file.</source>
+        <translation>カタログ ファイルをコミットできません。</translation>
+    </message>
+    <message>
+        <source>The destination exists and is not a SOTA catalogue.</source>
+        <translation>宛先は存在しますが、SOTA カタログではありません。</translation>
+    </message>
+    <message>
+        <source>The SOTA CSV header or version is invalid.</source>
+        <translation>SOTA CSV ヘッダーまたはバージョンが無効です。</translation>
+    </message>
+    <message>
+        <source>The SOTA CSV is missing required columns.</source>
+        <translation>SOTA CSV に必須の列がありません。</translation>
+    </message>
+    <message>
+        <source>The CSV contains an invalid reference or validity period.</source>
+        <translation>CSV に無効な参照または有効期間が含まれています。</translation>
+    </message>
+    <message>
+        <source>The destination changed and is not a SOTA catalogue.</source>
+        <translation>宛先が変更されましたが、SOTA カタログではありません。</translation>
+    </message>
+</context>
+<context>
     <name>decolog::core::CallbookClient</name>
     <message>
         <source>%1 not found on %2</source>
@@ -13802,6 +23744,21 @@ QSL の状態: %6 · UTC が不完全: %7。
     </message>
 </context>
 <context>
+    <name>decolog::core::CatShare</name>
+    <message>
+        <source>Shared CAT client disconnected before releasing PTT. Release requested.</source>
+        <translation>PTT を解放する前に共有 CAT クライアントが切断されました。リリースが要求されました。</translation>
+    </message>
+    <message>
+        <source>The radio reported RX before the shared CAT client released PTT.</source>
+        <translation>共有 CAT クライアントが PTT をリリースする前に、無線が RX を報告しました。</translation>
+    </message>
+    <message>
+        <source>PTT status unavailable during shared CAT transmission.</source>
+        <translation>共有CAT送信中はPTTステータスが利用できません。</translation>
+    </message>
+</context>
+<context>
     <name>decolog::core::CloudSync</name>
     <message>
         <source>This Cloud server does not know shared logs yet: it has to be updated.</source>
@@ -13810,6 +23767,10 @@ QSL の状態: %6 · UTC が不完全: %7。
     <message>
         <source>This Cloud server does not know this request (%1): it is older than your DecoDXLog and has to be updated.</source>
         <translation>この Cloud のサーバーは、この頼み方 (%1) を知りません。あなたの DecoDXLog より古いので、新しくする必要があります。</translation>
+    </message>
+    <message>
+        <source>Invalid Cloud download response</source>
+        <translation>無効なクラウド ダウンロード応答</translation>
     </message>
 </context>
 <context>
@@ -14076,6 +24037,18 @@ QSL の状態: %6 · UTC が不完全: %7。
         <translation>このプロファイルの QSO だけ。空欄 = 共通のアカウント</translation>
     </message>
     <message>
+        <source>A credential operation is already in progress for this service</source>
+        <translation>このサービスに対して資格情報操作がすでに進行中です</translation>
+    </message>
+    <message>
+        <source>Wavelog credentials are being changed by another process</source>
+        <translation>Wavelog 認証情報が別のプロセスによって変更されています</translation>
+    </message>
+    <message>
+        <source>Cannot record the credential change</source>
+        <translation>資格情報の変更を記録できません</translation>
+    </message>
+    <message>
         <source>Account saved</source>
         <translation>アカウントを保存しました</translation>
     </message>
@@ -14090,6 +24063,10 @@ QSL の状態: %6 · UTC が不完全: %7。
     <message>
         <source>Removed</source>
         <translation>外しました</translation>
+    </message>
+    <message>
+        <source>System keystore did not respond; check for a permission request</source>
+        <translation>システム キーストアが応答しませんでした。許可リクエストをチェックする</translation>
     </message>
     <message>
         <source>No system keystore in this build</source>
@@ -14143,6 +24120,157 @@ QSL の状態: %6 · UTC が不完全: %7。
         <source>Cannot read the system keystore</source>
         <translation>システムのキーストアを読み取れません</translation>
     </message>
+    <message>
+        <source>Could not remove the credential</source>
+        <translation>クレデンシャルを削除できません</translation>
+    </message>
+</context>
+<context>
+    <name>decolog::core::CredentialTransferJob</name>
+    <message>
+        <source>Open a saved log, choose a safe local file and use a password of at least 12 characters.</source>
+        <translation>保存されたログを開き、安全なローカル ファイルを選択し、12 文字以上のパスワードを使用します。</translation>
+    </message>
+    <message>
+        <source>Cannot read credential settings; no file was written.</source>
+        <translation>資格情報設定を読み取ることができません。ファイルは書き込まれませんでした。</translation>
+    </message>
+    <message>
+        <source>Some credentials need review: %1. You can export the available credentials separately.</source>
+        <translation>一部の認証情報は確認が必要です: %1。利用可能な認証情報を個別にエクスポートできます。</translation>
+    </message>
+    <message>
+        <source>A saved cluster password has no matching source or needs review; no file was written.</source>
+        <translation>保存されたクラスター パスワードには一致するソースがないか、確認が必要です。ファイルは書き込まれませんでした。</translation>
+    </message>
+    <message>
+        <source>Cannot read the cluster sources; no file was written.</source>
+        <translation>クラスターソースを読み取ることができません。ファイルは書き込まれませんでした。</translation>
+    </message>
+    <message>
+        <source>A cluster source changed; no file was written.</source>
+        <translation>クラスターソースが変更されました。ファイルは書き込まれませんでした。</translation>
+    </message>
+    <message>
+        <source>There are no stored service credentials to export.</source>
+        <translation>エクスポートする保存されたサービス資格情報はありません。</translation>
+    </message>
+    <message>
+        <source>A credential or station changed during export; no file was written.</source>
+        <translation>エクスポート中に資格情報またはステーションが変更されました。ファイルは書き込まれませんでした。</translation>
+    </message>
+    <message>
+        <source>Reading credentials from the system keychain…</source>
+        <translation>システム キーチェーンから資格情報を読み取り中…</translation>
+    </message>
+    <message>
+        <source>The log changed; no credential file was written.</source>
+        <translation>ログが変更されました。認証情報ファイルは書き込まれませんでした。</translation>
+    </message>
+    <message>
+        <source>Could not protect the credentials; no file was written.</source>
+        <translation>資格情報を保護できませんでした。ファイルは書き込まれませんでした。</translation>
+    </message>
+    <message>
+        <source>Choose a safe file outside the log database.</source>
+        <translation>ログ データベースの外部にある安全なファイルを選択してください。</translation>
+    </message>
+    <message>
+        <source>Could not write the protected credential file.</source>
+        <translation>保護された資格情報ファイルを書き込めませんでした。</translation>
+    </message>
+    <message>
+        <source>Protected credentials exported; %1 unavailable credentials were omitted.</source>
+        <translation>保護された資格情報がエクスポートされました。 %1 使用できない資格情報が省略されました。</translation>
+    </message>
+    <message>
+        <source>Protected credentials exported.</source>
+        <translation>保護された資格情報がエクスポートされました。</translation>
+    </message>
+    <message>
+        <source>Open a saved log and choose a protected credential file.</source>
+        <translation>保存されたログを開き、保護された認証情報ファイルを選択します。</translation>
+    </message>
+    <message>
+        <source>Could not read the protected credential file.</source>
+        <translation>保護された資格情報ファイルを読み取ることができませんでした。</translation>
+    </message>
+    <message>
+        <source>Password incorrect or protected credential file invalid.</source>
+        <translation>パスワードが間違っているか、保護された資格情報ファイルが無効です。</translation>
+    </message>
+    <message>
+        <source>A cluster source is missing or differs in host, port or login. Import and review the sources first.</source>
+        <translation>クラスターのソースが欠落しているか、ホスト、ポート、またはログインが異なります。まずソースをインポートして確認します。</translation>
+    </message>
+    <message>
+        <source>A station profile is missing. Import the settings and profiles first.</source>
+        <translation>ステーション プロファイルがありません。まず設定とプロファイルをインポートします。</translation>
+    </message>
+    <message>
+        <source>No credentials imported; %1 already exist. The file omitted %2 unavailable credentials.</source>
+        <translation>認証情報はインポートされませんでした。 %1 はすでに存在します。ファイルでは、%2 の使用できない資格情報が省略されています。</translation>
+    </message>
+    <message>
+        <source>No credentials imported; %1 already exist.</source>
+        <translation>認証情報はインポートされませんでした。 %1 はすでに存在します。</translation>
+    </message>
+    <message>
+        <source>Wait for the current QSL upload to finish before importing credentials.</source>
+        <translation>資格情報をインポートする前に、現在の QSL アップロードが完了するまで待ちます。</translation>
+    </message>
+    <message>
+        <source>Saving credentials in the system keychain…</source>
+        <translation>認証情報をシステム キーチェーンに保存しています…</translation>
+    </message>
+    <message>
+        <source>The log changed; %1 credentials were imported.</source>
+        <translation>ログが変更されました。 %1 資格情報がインポートされました。</translation>
+    </message>
+    <message>
+        <source>Imported %1 credentials; %2 existing credentials were kept. The file omitted %3 unavailable credentials.</source>
+        <translation>%1 資格情報をインポートしました。 %2 既存の認証情報は保持されました。ファイルでは、%3 の使用できない資格情報が省略されています。</translation>
+    </message>
+    <message>
+        <source>Imported %1 credentials; %2 existing credentials were kept.</source>
+        <translation>%1 資格情報をインポートしました。 %2 既存の認証情報は保持されました。</translation>
+    </message>
+    <message>
+        <source>A station profile changed; %1 credentials were imported.</source>
+        <translation>ステーションのプロファイルが変更されました。 %1 資格情報がインポートされました。</translation>
+    </message>
+    <message>
+        <source>Could not restore cluster commands; disconnect the source and retry. %1 entries were imported.</source>
+        <translation>クラスターコマンドを復元できませんでした。ソースを切断して再試行してください。 %1 エントリがインポートされました。</translation>
+    </message>
+    <message>
+        <source>A credential could not be read or changed during export; no file was written.</source>
+        <translation>エクスポート中にクレデンシャルが読み込まれたり変更したりすることはできません。 ファイルが書かれていません。</translation>
+    </message>
+    <message>
+        <source>Could not bind the node password to its source; %1 credentials were imported.</source>
+        <translation>ノードのパスワードをソースにバインドできません。%1の認証情報はインポートされました。</translation>
+    </message>
+    <message>
+        <source>Could not check the system keychain; %1 credentials were imported. You can retry.</source>
+        <translation>システムキーホルダーをチェックできません。 %1の資格情報がインポートされました。 再試すことができます。</translation>
+    </message>
+    <message>
+        <source>Could not prepare the services for credential import.</source>
+        <translation>クレデンシャルインポートのサービスは準備できません。</translation>
+    </message>
+    <message>
+        <source>Could not save a credential; %1 were imported. You can retry.</source>
+        <translation>%1がインポートされました。再試すことができます。</translation>
+    </message>
+    <message>
+        <source>The legacy Club Log key was stored securely, but another key is active. Review the setting.</source>
+        <translation>レガシークラブのログキーは安全に保存されていましたが、別のキーはアクティブです。設定を確認してください。</translation>
+    </message>
+    <message>
+        <source>Waiting for the system keychain. Check for an authorization request.</source>
+        <translation>システムキーホルダーを待ちます。 承認リクエストを確認してください。</translation>
+    </message>
 </context>
 <context>
     <name>decolog::core::CwKeyer</name>
@@ -14163,7 +24291,26 @@ QSL の状態: %6 · UTC が不完全: %7。
     </message>
 </context>
 <context>
+    <name>decolog::core::DecoPortLogServer</name>
+    <message>
+        <source>no password: DecoPort does not run unsigned</source>
+        <translation>パスワードがありません: DecoPort は署名なしでは動作しません</translation>
+    </message>
+    <message>
+        <source>DecoPort: %1 ignored for %2 minutes, wrong or missing signature</source>
+        <translation>DecoPort: %1 を %2 分間無視します（署名が正しくないか、ありません）</translation>
+    </message>
+    <message>
+        <source>DecoPort: QSO %1 not sent, the record is empty or too long</source>
+        <translation>DecoPort: QSO %1 は送信されませんでした（レコードが空か長すぎます）</translation>
+    </message>
+</context>
+<context>
     <name>decolog::core::LotwClient</name>
+    <message>
+        <source>LoTW: username and password are required</source>
+        <translation>LoTW: ユーザー名とパスワードが必要です</translation>
+    </message>
     <message>
         <source>LoTW: download cancelled</source>
         <translation>LoTW: 取り込みをやめました</translation>
@@ -14201,6 +24348,357 @@ QSL の状態: %6 · UTC が不完全: %7。
     </message>
 </context>
 <context>
+    <name>decolog::core::PredictPassPlanner</name>
+    <message>
+        <source>Invalid pass response size</source>
+        <translation>無効なパス応答サイズです</translation>
+    </message>
+</context>
+<context>
+    <name>decolog::core::PredictTracker</name>
+    <message>
+        <source>A current tracker reading and current orbital data are required.</source>
+        <translation>現在のトラッカーの読み取り値と現在の軌道データが必要です。</translation>
+    </message>
+    <message>
+        <source>Read the selected satellite before pointing the rotor.</source>
+        <translation>ローターを向ける前に、選択した衛星を読み取ります。</translation>
+    </message>
+    <message>
+        <source>The satellite is below the horizon or its position is invalid.</source>
+        <translation>衛星が地平線の下にあるか、衛星の位置が無効です。</translation>
+    </message>
+    <message>
+        <source>Enter finite positive nominal frequencies.</source>
+        <translation>有限の正の公称周波数を入力します。</translation>
+    </message>
+    <message>
+        <source>Independent frequencies do not use a transponder offset.</source>
+        <translation>独立した周波数では、トランスポンダー オフセットは使用されません。</translation>
+    </message>
+    <message>
+        <source>Enter a positive half bandwidth and an offset inside it.</source>
+        <translation>正の半帯域幅とその内側のオフセットを入力します。</translation>
+    </message>
+    <message>
+        <source>Unsupported transponder mapping.</source>
+        <translation>サポートされていないトランスポンダー マッピング。</translation>
+    </message>
+    <message>
+        <source>The resulting nominal frequencies are invalid.</source>
+        <translation>結果として得られる公称周波数は無効です。</translation>
+    </message>
+    <message>
+        <source>A current PREDICT reading is required</source>
+        <translation>現在の PREDICT 読み取り値が必要です</translation>
+    </message>
+    <message>
+        <source>Enter valid positive TX and RX frequencies in MHz</source>
+        <translation>有効な正の TX および RX 周波数を MHz 単位で入力します。</translation>
+    </message>
+    <message>
+        <source>The tracker reading has expired; read it again</source>
+        <translation>トラッカーの読み取りの有効期限が切れています。もう一度読んでください</translation>
+    </message>
+    <message>
+        <source>Orbital data is old or dated in the future</source>
+        <translation>軌道データが古いか、未来の日付です</translation>
+    </message>
+    <message>
+        <source>Doppler correction produced an invalid frequency</source>
+        <translation>ドップラー補正により無効な周波数が生成されました</translation>
+    </message>
+</context>
+<context>
+    <name>decolog::core::QslOcrAcquisition</name>
+    <message>
+        <source>Choose a completed OCR image and one to 100 QSO</source>
+        <translation>完成した OCR 画像と 1 ～ 100 の QSO を選択してください</translation>
+    </message>
+    <message>
+        <source>Cannot open review history</source>
+        <translation>レビュー履歴を開けません</translation>
+    </message>
+    <message>
+        <source>Acquisition is unavailable</source>
+        <translation>取得不可</translation>
+    </message>
+    <message>
+        <source>Cannot read review history</source>
+        <translation>レビュー履歴が読めない</translation>
+    </message>
+    <message>
+        <source>Review history cancelled</source>
+        <translation>レビュー履歴がキャンセルされました</translation>
+    </message>
+    <message>
+        <source>Choose an open file-backed log</source>
+        <translation>開いているファイルにバックアップされたログを選択します</translation>
+    </message>
+    <message>
+        <source>Choose an acquisition and a reviewed text of at most 65536 characters</source>
+        <translation>取得内容と最大 65536 文字のレビュー済みテキストを選択してください</translation>
+    </message>
+    <message>
+        <source>Acquisition is unavailable or undone</source>
+        <translation>取得が利用できないか取り消されています</translation>
+    </message>
+    <message>
+        <source>Review changed; refresh before saving</source>
+        <translation>レビューが変更されました。保存する前に更新する</translation>
+    </message>
+    <message>
+        <source>Cannot save the reviewed text</source>
+        <translation>レビューしたテキストを保存できません</translation>
+    </message>
+    <message>
+        <source>Invalid OCR acquisition</source>
+        <translation>無効な OCR 取得</translation>
+    </message>
+    <message>
+        <source>The selected log is unavailable</source>
+        <translation>選択したログは利用できません</translation>
+    </message>
+    <message>
+        <source>Invalid or duplicate QSO selection</source>
+        <translation>無効または重複した QSO 選択</translation>
+    </message>
+    <message>
+        <source>The OCR image copy is unavailable</source>
+        <translation>OCR イメージのコピーは使用できません</translation>
+    </message>
+    <message>
+        <source>Acquisition cancelled</source>
+        <translation>取得がキャンセルされました</translation>
+    </message>
+    <message>
+        <source>The OCR image copy changed; read the image again</source>
+        <translation>OCR イメージ コピーが変更されました。もう一度画像を読んでください</translation>
+    </message>
+    <message>
+        <source>A selected QSO changed or is no longer available; search again</source>
+        <translation>選択した QSO が変更されたか、利用できなくなりました。もう一度検索してください</translation>
+    </message>
+    <message>
+        <source>The existing attachment does not match the image copy; review the QSL archive</source>
+        <translation>既存の添付ファイルはイメージ コピーと一致しません。 QSL アーカイブを確認する</translation>
+    </message>
+    <message>
+        <source>Cannot save the OCR acquisition</source>
+        <translation>OCR取得を保存できません</translation>
+    </message>
+    <message>
+        <source>Choose a QSO in an open file-backed log</source>
+        <translation>開いているファイルにバックアップされたログで QSO を選択する</translation>
+    </message>
+    <message>
+        <source>Cannot open the log for reviewing acquisitions</source>
+        <translation>取得を確認するためにログを開けません</translation>
+    </message>
+    <message>
+        <source>Cannot review OCR acquisitions</source>
+        <translation>OCR取得を確認できません</translation>
+    </message>
+    <message>
+        <source>Review cancelled</source>
+        <translation>レビューがキャンセルされました</translation>
+    </message>
+    <message>
+        <source>The open log changed</source>
+        <translation>オープンログが変更されました</translation>
+    </message>
+    <message>
+        <source>The operation was saved in the original log; the open log has changed. Review the original log before repeating it.</source>
+        <translation>操作は元のログに保存されました。オープンログが変更されました。繰り返す前に元のログを確認してください。</translation>
+    </message>
+    <message>
+        <source>The operation failed in the original log; the open log has changed. %1</source>
+        <translation>元のログでは操作が失敗しました。オープンログが変更されました。 %1</translation>
+    </message>
+    <message>
+        <source>Choose a saved OCR acquisition</source>
+        <translation>保存された OCR 取得を選択します</translation>
+    </message>
+    <message>
+        <source>Undo cancelled</source>
+        <translation>元に戻すがキャンセルされました</translation>
+    </message>
+    <message>
+        <source>Acquisition is unavailable or already undone</source>
+        <translation>取得は利用できないか、すでに取り消されています</translation>
+    </message>
+    <message>
+        <source>A QSO or attachment link changed; undo requires manual review</source>
+        <translation>QSO または添付リンクが変更されました。元に戻すには手動での確認が必要です</translation>
+    </message>
+    <message>
+        <source>Acquisition has no recorded QSO</source>
+        <translation>取得には記録された QSO がありません</translation>
+    </message>
+    <message>
+        <source>Cannot undo the OCR acquisition</source>
+        <translation>OCR取得を元に戻すことはできません</translation>
+    </message>
+</context>
+<context>
+    <name>decolog::core::QslOcrSearch</name>
+    <message>
+        <source>Choose a valid UTC date and time</source>
+        <translation>有効な UTC 日付と時刻を選択してください</translation>
+    </message>
+    <message>
+        <source>Choose a callsign and an open file-backed log</source>
+        <translation>コールサインと開いているファイルバックアップされたログを選択します</translation>
+    </message>
+    <message>
+        <source>Cannot open the log for searching</source>
+        <translation>検索のためにログを開けません</translation>
+    </message>
+    <message>
+        <source>Cannot search the log</source>
+        <translation>ログを検索できません</translation>
+    </message>
+    <message>
+        <source>Search cancelled</source>
+        <translation>検索がキャンセルされました</translation>
+    </message>
+    <message>
+        <source>The open log changed</source>
+        <translation>オープンログが変更されました</translation>
+    </message>
+</context>
+<context>
+    <name>decolog::core::RadioNet</name>
+    <message>
+        <source>Log is not open</source>
+        <translation>ログが開いていません</translation>
+    </message>
+    <message>
+        <source>Radio net session not found</source>
+        <translation>無線ネットセッションが見つかりません</translation>
+    </message>
+    <message>
+        <source>Enter a session name (up to 160 characters)</source>
+        <translation>セッション名を入力します(最大160文字)</translation>
+    </message>
+    <message>
+        <source>Enter a reminder duration from 1 to 86400 seconds</source>
+        <translation>リマインダーの継続時間を 1 ～ 86400 秒の範囲で入力します</translation>
+    </message>
+    <message>
+        <source>Cannot save session</source>
+        <translation>セッションを保存できません</translation>
+    </message>
+    <message>
+        <source>Open an active radio net first</source>
+        <translation>まずアクティブな無線ネットを開きます</translation>
+    </message>
+    <message>
+        <source>The log file changed; reopen it</source>
+        <translation>ログ ファイルが変更されました。再度開きます</translation>
+    </message>
+    <message>
+        <source>Invalid radio net reminder deadline</source>
+        <translation>ラジオネットリマインダーの期限が無効です</translation>
+    </message>
+    <message>
+        <source>Radio net session changed; select it again</source>
+        <translation>ラジオ ネット セッションが変更されました。もう一度選択してください</translation>
+    </message>
+    <message>
+        <source>Use 2–32 letters, digits or slashes for the callsign</source>
+        <translation>コールサインには 2 ～ 32 個の文字、数字、またはスラッシュを使用します</translation>
+    </message>
+    <message>
+        <source>Name or notes are too long</source>
+        <translation>名前またはメモが長すぎます</translation>
+    </message>
+    <message>
+        <source>Cannot save check-in</source>
+        <translation>チェックインを保存できません</translation>
+    </message>
+    <message>
+        <source>Participant changed; reopen the editor</source>
+        <translation>参加者が変更されました。エディタを再度開く</translation>
+    </message>
+    <message>
+        <source>Cannot save participant</source>
+        <translation>参加者を保存できません</translation>
+    </message>
+    <message>
+        <source>Invalid participant status</source>
+        <translation>無効な参加者のステータス</translation>
+    </message>
+    <message>
+        <source>Participant not found</source>
+        <translation>参加者が見つかりません</translation>
+    </message>
+    <message>
+        <source>Cannot save status</source>
+        <translation>ステータスを保存できません</translation>
+    </message>
+    <message>
+        <source>No available participants</source>
+        <translation>参加可能な参加者がいません</translation>
+    </message>
+    <message>
+        <source>Cannot save turn</source>
+        <translation>ターンを保存できません</translation>
+    </message>
+    <message>
+        <source>Invalid movement</source>
+        <translation>無効な動き</translation>
+    </message>
+    <message>
+        <source>Participant is already at the edge</source>
+        <translation>参加者はすでに端にいます</translation>
+    </message>
+    <message>
+        <source>Cannot reorder participant</source>
+        <translation>参加者を並べ替えることはできません</translation>
+    </message>
+    <message>
+        <source>Cannot close session</source>
+        <translation>セッションを閉じることができません</translation>
+    </message>
+    <message>
+        <source>Select a closed session</source>
+        <translation>クローズドセッションを選択してください</translation>
+    </message>
+    <message>
+        <source>Cannot reopen session</source>
+        <translation>セッションを再開できません</translation>
+    </message>
+    <message>
+        <source>Select a session and a local export file</source>
+        <translation>セッションとローカル エクスポート ファイルを選択します</translation>
+    </message>
+    <message>
+        <source>A file-backed log is required for export</source>
+        <translation>エクスポートにはファイルにバックアップされたログが必要です</translation>
+    </message>
+    <message>
+        <source>The log file changed; reopen it before exporting</source>
+        <translation>ログ ファイルが変更されました。エクスポートする前に再度開きます</translation>
+    </message>
+    <message>
+        <source>Choose a file outside the open log database</source>
+        <translation>開いているログ データベースの外にあるファイルを選択してください</translation>
+    </message>
+    <message>
+        <source>Export cancelled</source>
+        <translation>エクスポートがキャンセルされました</translation>
+    </message>
+    <message>
+        <source>Export saved from the original log %1; the current log or session changed.</source>
+        <translation>元のログ %1 から保存されたエクスポート。現在のログまたはセッションが変更されました。</translation>
+    </message>
+    <message>
+        <source>Export from the original log %1 failed: %2</source>
+        <translation>元のログ %1 からのエクスポートが失敗しました: %2</translation>
+    </message>
+</context>
+<context>
     <name>decolog::core::RigControl</name>
     <message>
         <source>Radio connected (rigctld %1:%2)</source>
@@ -14217,6 +24715,30 @@ QSL の状態: %6 · UTC が不完全: %7。
     <message>
         <source>Radio off</source>
         <translation>無線機は切ってあります</translation>
+    </message>
+    <message>
+        <source>Shared CAT: the radio has not confirmed RX yet. PTT release is still in progress.</source>
+        <translation>共有 CAT: 無線はまだ RX を確認していません。 PTT リリースはまだ進行中です。</translation>
+    </message>
+    <message>
+        <source>PTT release was not acknowledged. Check the radio&apos;s TX state.</source>
+        <translation>PTT リリースが認識されませんでした。無線機の TX 状態を確認します。</translation>
+    </message>
+    <message>
+        <source>Shared CAT: frequency check timed out before transmission.</source>
+        <translation>共有 CAT: 送信前に周波数チェックがタイムアウトしました。</translation>
+    </message>
+    <message>
+        <source>Shared CAT: TX could not be confirmed; releasing PTT. Check the radio connection and PTT readback.</source>
+        <translation>共有CAT: TXが確認できませんでした。 PTTを解放します。無線接続と PTT リードバックを確認します。</translation>
+    </message>
+    <message>
+        <source>Shared CAT: requested %1 Hz, radio reports %2 Hz. Transmission cancelled.</source>
+        <translation>共有 CAT: %1 Hz をリクエストしました。無線は %2 Hz を報告します。送信がキャンセルされました。</translation>
+    </message>
+    <message>
+        <source>Shared CAT: could not verify the frequency before transmission.</source>
+        <translation>共有 CAT: 送信前に周波数を確認できませんでした。</translation>
     </message>
     <message>
         <source>The radio is not connected: nothing sent in CW</source>
@@ -14321,6 +24843,10 @@ QSL の状態: %6 · UTC が不完全: %7。
 <context>
     <name>decolog::core::RotorLink</name>
     <message>
+        <source>rotctld position has expired</source>
+        <translation>rotctld ポジションの有効期限が切れました</translation>
+    </message>
+    <message>
         <source>Rotor: connected to DecoRotor on %1:%2</source>
         <translation>ローテーター: %1:%2 の DecoRotor につながりました</translation>
     </message>
@@ -14356,12 +24882,110 @@ QSL の状態: %6 · UTC が不完全: %7。
         <source>Rotor: connected to MicroHAM ARCO on %1</source>
         <translation>ローテーター: %1 の MicroHAM ARCO に接続しました</translation>
     </message>
+    <message>
+        <source>Rotor gateway reported an unspecified error</source>
+        <translation>Rotor ゲートウェイが不特定のエラーを報告しました</translation>
+    </message>
+    <message>
+        <source>rotctld command rejected: %1</source>
+        <translation>rotctld コマンドが拒否されました: %1</translation>
+    </message>
+    <message>
+        <source>Invalid rotctld position response</source>
+        <translation>無効な rotctld 位置応答</translation>
+    </message>
+</context>
+<context>
+    <name>decolog::core::RoverSession</name>
+    <message>
+        <source>Log is not open</source>
+        <translation>ログが開いていません</translation>
+    </message>
+    <message>
+        <source>Enter a session name and a valid locator</source>
+        <translation>セッション名と有効なロケーターを入力してください</translation>
+    </message>
+    <message>
+        <source>The selected station profile is not available</source>
+        <translation>選択したステーション プロファイルは利用できません</translation>
+    </message>
+    <message>
+        <source>Cannot save rover session</source>
+        <translation>ローバーセッションを保存できません</translation>
+    </message>
+    <message>
+        <source>Enter a valid locator</source>
+        <translation>有効なロケーターを入力してください</translation>
+    </message>
+    <message>
+        <source>Start a rover session first</source>
+        <translation>まずローバーセッションを開始します</translation>
+    </message>
+    <message>
+        <source>Cannot save rover position</source>
+        <translation>ローバーの位置を保存できません</translation>
+    </message>
+    <message>
+        <source>No active rover session</source>
+        <translation>アクティブなローバー セッションがありません</translation>
+    </message>
+    <message>
+        <source>Rover session not found</source>
+        <translation>ローバーセッションが見つかりません</translation>
+    </message>
+    <message>
+        <source>Cannot read rover session</source>
+        <translation>ローバーセッションを読み取れません</translation>
+    </message>
+    <message>
+        <source>The QSO time is outside the rover position history</source>
+        <translation>QSO 時間が探査機の位置履歴の範囲外です</translation>
+    </message>
+    <message>
+        <source>Several rover positions were recorded in this minute; resolve the QSO locator manually</source>
+        <translation>この分間にいくつかの探査機の位置が記録されました。 QSO ロケーターを手動で解決する</translation>
+    </message>
+    <message>
+        <source>Cannot read rover position history</source>
+        <translation>探査機の位置履歴を読み取れません</translation>
+    </message>
+    <message>
+        <source>System clock moved backwards; cannot record rover position</source>
+        <translation>システムクロックが逆方向に移動しました。探査機の位置を記録できません</translation>
+    </message>
 </context>
 <context>
     <name>decolog::core::SolarFetcher</name>
     <message>
         <source>The solar data cannot be read</source>
         <translation>太陽のデータが読めません</translation>
+    </message>
+</context>
+<context>
+    <name>decolog::core::SotaCatalogue</name>
+    <message>
+        <source>The download exceeds the size limit.</source>
+        <translation>ダウンロードはサイズ制限を超えています。</translation>
+    </message>
+    <message>
+        <source>The download is too large or cannot be saved.</source>
+        <translation>ダウンロードが大きすぎるか、保存できません。</translation>
+    </message>
+    <message>
+        <source>Catalogue update cancelled.</source>
+        <translation>カタログの更新は中止されました。</translation>
+    </message>
+    <message>
+        <source>The catalogue redirect is not permitted.</source>
+        <translation>カタログのリダイレクトは許可されません。</translation>
+    </message>
+    <message>
+        <source>Cannot reset the download file.</source>
+        <translation>ダウンロードファイルをリセットできません。</translation>
+    </message>
+    <message>
+        <source>The catalogue download failed or was incomplete.</source>
+        <translation>カタログのダウンロードが失敗したか、不完全でした。</translation>
     </message>
 </context>
 <context>
@@ -14396,6 +25020,49 @@ QSL の状態: %6 · UTC が不完全: %7。
     </message>
 </context>
 <context>
+    <name>decolog::core::TesseractOcr</name>
+    <message>
+        <source>OCR timed out</source>
+        <translation>OCRがタイムアウトしました</translation>
+    </message>
+    <message>
+        <source>Cannot start the OCR engine</source>
+        <translation>OCR エンジンを開始できません</translation>
+    </message>
+    <message>
+        <source>OCR cancelled</source>
+        <translation>OCRがキャンセルされました</translation>
+    </message>
+    <message>
+        <source>OCR output is too large</source>
+        <translation>OCR出力が大きすぎます</translation>
+    </message>
+    <message>
+        <source>OCR engine failed</source>
+        <translation>OCR エンジンが失敗しました</translation>
+    </message>
+    <message>
+        <source>Choose a readable local image up to 32 MB</source>
+        <translation>最大 32 MB の読み取り可能なローカル イメージを選択してください</translation>
+    </message>
+    <message>
+        <source>Unsupported image or image dimensions too large</source>
+        <translation>サポートされていない画像、または画像のサイズが大きすぎます</translation>
+    </message>
+    <message>
+        <source>Tesseract OCR was not found</source>
+        <translation>Tesseract OCR が見つかりませんでした</translation>
+    </message>
+    <message>
+        <source>Cannot create a temporary image copy</source>
+        <translation>一時的なイメージコピーを作成できません</translation>
+    </message>
+    <message>
+        <source>Cannot read the image</source>
+        <translation>画像を読み取れません</translation>
+    </message>
+</context>
+<context>
     <name>decolog::core::TqslUploader</name>
     <message>
         <source>TQSL not found: install Trusted QSL, or set its path in Setup → QSL services</source>
@@ -14404,6 +25071,10 @@ QSL の状態: %6 · UTC が不完全: %7。
     <message>
         <source>TQSL has no certificate: import your LoTW certificate in TQSL first</source>
         <translation>TQSL に証明書がありません。先に LoTW の証明書を TQSL に読み込ませてください</translation>
+    </message>
+    <message>
+        <source>TQSL stopped after launch; check LoTW before retrying</source>
+        <translation>TQSL は起動後に停止しました。再試行する前に LoTW を確認してください</translation>
     </message>
     <message>
         <source>TQSL stopped unexpectedly</source>
@@ -14454,6 +25125,30 @@ QSL の状態: %6 · UTC が不完全: %7。
     <message>
         <source>Club Log: invalid real-time batch</source>
         <translation>Club Log: リアルタイムのバッチが無効です</translation>
+    </message>
+    <message>
+        <source>QRZ: API key is required</source>
+        <translation>QRZ: APIキーが必要です</translation>
+    </message>
+    <message>
+        <source>eQSL: username and password are required</source>
+        <translation>eQSL: ユーザー名とパスワードが必要です</translation>
+    </message>
+    <message>
+        <source>HRDLog: callsign and upload code are required</source>
+        <translation>HRDLog: コールサインとアップロード コードが必要です</translation>
+    </message>
+    <message>
+        <source>Wavelog: API key and station are required</source>
+        <translation>Wavelog: API キーとステーションが必要です</translation>
+    </message>
+    <message>
+        <source>API key is required</source>
+        <translation>APIキーが必要です</translation>
+    </message>
+    <message>
+        <source>Club Log: invalid or conflicting ADIF; review the QSO before sending.</source>
+        <translation>クラブログ: 無効または競合するADIF。送信する前に QSO を確認してください。</translation>
     </message>
     <message>
         <source>Club Log: real-time batch HTTP %1; verify contacts before retrying</source>
@@ -14568,6 +25263,34 @@ QSL の状態: %6 · UTC が不完全: %7。
         <translation>Club Log REST: QSO を 1 件だけと、局のコールサインが必要です</translation>
     </message>
     <message>
+        <source>CRX: API key is required</source>
+        <translation>CRX: API キーが必要です</translation>
+    </message>
+    <message>
+        <source>CRX: QSO date or UTC time is missing or invalid</source>
+        <translation>CRX: QSO 日付または UTC 時間が欠落しているか無効です</translation>
+    </message>
+    <message>
+        <source>HRDLog: response uncertain; check the remote log before retrying (%1)</source>
+        <translation>HRDLog: 応答は不確かです。再試行する前にリモート ログを確認してください (%1)</translation>
+    </message>
+    <message>
+        <source>CRX: response lost; check the remote log before retrying (%1)</source>
+        <translation>CRX: 応答が失われました。再試行する前にリモート ログを確認してください (%1)</translation>
+    </message>
+    <message>
+        <source>CRX: response has a missing, invalid or unexpected QSO ID; check the remote log before retrying</source>
+        <translation>CRX: 応答に欠落している、無効な、または予期しない QSO ID があります。再試行する前にリモートログを確認してください</translation>
+    </message>
+    <message>
+        <source>CRX: response uncertain; check the remote log before retrying (%1)</source>
+        <translation>CRX: 応答は不確かです。再試行する前にリモート ログを確認してください (%1)</translation>
+    </message>
+    <message>
+        <source>Club Log REST: ambiguous response; check the remote log before retrying</source>
+        <translation>Club Log REST: あいまいな応答。再試行する前にリモートログを確認してください</translation>
+    </message>
+    <message>
         <source>Club Log REST: HTTP %1 (%2)</source>
         <translation>Club Log REST: HTTP %1 (%2)</translation>
     </message>
@@ -14575,1059 +25298,13 @@ QSL の状態: %6 · UTC が不完全: %7。
         <source>Club Log REST: HTTP %1: %2</source>
         <translation>Club Log REST: HTTP %1: %2</translation>
     </message>
-</context>
-
-<context>
-    <name>RadioNetDialog</name>
     <message>
-        <source>Radio net manager</source>
-        <translation type="unfinished"></translation>
+        <source>Wavelog: response uncertain; check the remote log before retrying (%1)</source>
+        <translation>Wavelog: 反応は不確実。再試行する前にリモート ログを確認してください (%1)</translation>
     </message>
     <message>
-        <source>Roster entries do not create QSO</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Radio net session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>New session name</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>New radio net session name</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Start session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Close session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reopen</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Started: %1 UTC</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Start or select a session.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Callsign</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Participant callsign</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Name</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Participant name</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Notes</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Participant notes</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Check in</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Next turn</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Participants</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Participant status for %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Present</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Waiting</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Absent</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Departed</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Move %1 up</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Move %1 down</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Participants: %1 · Present: %2 · Waiting: %3 · Absent: %4 · Departed: %5 · Check-ins: %6</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Session history</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Newer</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Older</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reminder set for %1 UTC</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reminder cleared</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reminder (seconds)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reminder duration in seconds</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Set reminder</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Clear reminder</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reminder in %1 s</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reminder due</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Recent session history (latest 200)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Session started</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Session closed</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Session reopened</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Checked in · %1 · %2</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Checked in</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Turn</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Order changed</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Status: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Export radio net session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>JSON files (*.json)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Session exported.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Export failed: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Export JSON…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cancel export</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Finish or close the existing radio-net QSO draft first.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>New QSO…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Prepare QSO for %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reported session QSO</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Show history</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Show reported QSO</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reported metadata may come from an imported log and does not prove local participation.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reported participant: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-
-<context>
-    <name>decolog::core::RadioNet</name>
-    <message>
-        <source>Log is not open</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Radio net session not found</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Enter a session name (up to 160 characters)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Enter a reminder duration from 1 to 86400 seconds</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot save session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Open an active radio net first</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Use 2–32 letters, digits or slashes for the callsign</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Name or notes are too long</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot save check-in</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Invalid participant status</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Participant not found</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot save status</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>No available participants</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot save turn</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Invalid movement</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Participant is already at the edge</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot reorder participant</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot close session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Select a closed session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot reopen session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Select a session and a local export file</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>A file-backed log is required for export</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Choose a file outside the open log database</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Export cancelled</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>PredictDialog</name>
-    <message>
-        <source>PREDICT satellite tracker</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Read-only: the tracker controls neither radio nor rotor</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>PREDICT UDP server</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>IP address</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Tracker IP address</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Tracker port</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Exact satellite name</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Read snapshot</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Snapshot received</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Tracker error: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Enter a numeric IP, port and satellite name (up to 25 characters).</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reading…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Satellite: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Azimuth: %1° · Elevation: %2°</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Next AOS/LOS (Unix UTC): %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Doppler at 100 MHz: %1 Hz</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Received (UTC): %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>TLE epoch (UTC): %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>TLE age unavailable</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>TLE epoch is in the future; check clocks.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>TLE is %1 days old; update orbital data before use.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>TLE age: %1 days (check suitability for this satellite).</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>A received snapshot does not guarantee current tracking. PREDICT must be running and its orbital data must be maintained.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Port</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Load satellites</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Available tracked satellites</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Satellite list received</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Enter a numeric IP and a valid port.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Refresh automatically (2.5 s after each reading)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Predict next pass</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Following pass</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cancel prediction</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Predicting pass…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Pass received</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Enter a valid server and satellite name for pass prediction.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Pass UTC: %1 – %2 · maximum sampled elevation %3°</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Prediction TLE epoch: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Orbital data may be stale; verify before use.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Read the selected satellite first.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Finish or close the existing satellite QSO draft first.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Review the draft before saving; no radio command was sent.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Nominal uplink TX MHz</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Nominal downlink RX MHz</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Preview Doppler</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Corrected TX %1 MHz · RX %2 MHz</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Prepare QSO…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Tracker reading expired; read it again.</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>decolog::core::PredictTracker</name>
-    <message>
-        <source>A current PREDICT reading is required</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Enter valid positive TX and RX frequencies in MHz</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The tracker reading has expired; read it again</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Orbital data is old or dated in the future</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Doppler correction produced an invalid frequency</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>RoverDialog</name>
-    <message>
-        <source>Rover location history</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Manual QSO locations; no radio control</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>A session records locator changes. New manual QSO use the position for their UTC minute. Other incoming QSO are not changed.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>If positions change in the same minute, or an activation is active, enter My grid explicitly in the full QSO dialog.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>New rover session name</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Station locator</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Rover station locator</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Start rover</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Record position</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Close rover</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Active: %1 · current locator: %2</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>No active rover session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Rover session history</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>decolog::core::RoverSession</name>
-    <message>
-        <source>Log is not open</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Enter a session name and a valid locator</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The selected station profile is not available</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot save rover session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Enter a valid locator</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Start a rover session first</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot save rover position</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>No active rover session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Rover session not found</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The QSO time is outside the rover position history</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Several rover positions were recorded in this minute; resolve the QSO locator manually</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot read rover position history</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>System clock moved backwards; cannot record rover position</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>QslOcrDialog</name>
-    <message>
-        <source>Read QSL image locally</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Review every result</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Select a local QSL image</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Images (*.png *.jpg *.jpeg *.tif *.tiff *.bmp *.webp)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Local OCR is a suggestion only. Verify calls, dates, times and every other field against the image. It does not change the QSO or confirmation status.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Choose image…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>No image selected</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Read image</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Engine: %1 · English model</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Tesseract OCR is not installed or not on the search path.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reading locally…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Recognized text</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Low-confidence words (below 75/100; not a probability)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Use Import scan or image in the QSO detail to attach the original separately.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Unverified suggestions — select a callsign to search the current log.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Suggested callsigns</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Find exact callsign</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cancel search</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Date</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Time</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Band</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Mode</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Showing the first 100 matches; refine the search separately.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>No exact callsign matches in the current log.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Some suggestions are omitted; review the complete OCR text.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cancel</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Temporary image copy · SHA-256 %1…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Selected for attachment: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Approval stores the OCR image copy and recognized text with the selected QSO; it does not mark them confirmed.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Approve and attach copy</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cancel save</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Saved: %1 QSO, %2 new links</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Use Import scan or image in the QSO detail to attach a different file separately.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Select QSO %1 for attachment</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>decolog::core::TesseractOcr</name>
-    <message>
-        <source>OCR timed out</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot start the OCR engine</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>OCR cancelled</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>OCR output is too large</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>OCR engine failed</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Choose a readable local image up to 32 MB</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Unsupported image or image dimensions too large</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Tesseract OCR was not found</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot create a temporary image copy</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot read the image</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>decolog::core::QslOcrSearch</name>
-    <message>
-        <source>Choose a callsign and an open file-backed log</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot open the log for searching</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot search the log</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Search cancelled</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The open log changed</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>decolog::core::QslOcrAcquisition</name>
-    <message>
-        <source>Choose a completed OCR image and one to 100 QSO</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Invalid OCR acquisition</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The selected log is unavailable</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Invalid or duplicate QSO selection</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The OCR image copy is unavailable</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Acquisition cancelled</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The OCR image copy changed; read the image again</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>A selected QSO changed or is no longer available; search again</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot save the OCR acquisition</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Choose a QSO in an open file-backed log</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot open the log for reviewing acquisitions</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot review OCR acquisitions</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Review cancelled</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The open log changed</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Choose a saved OCR acquisition</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Undo cancelled</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Acquisition is unavailable or already undone</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>A QSO or attachment link changed; undo requires manual review</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Acquisition has no recorded QSO</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot undo the OCR acquisition</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>QslOcrHistoryDialog</name>
-    <message>
-        <source>OCR acquisition history</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Review every affected QSO</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Undo links created by this acquisition for up to %1 QSO? Existing or later-used links are protected. The image and audit record remain.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cancel</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Undo acquisition links</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>An acquisition can involve several QSO. Review every target before undoing it.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Refresh</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Newer</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Older</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Working…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Undone</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>No OCR acquisitions for this QSO.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Image SHA-256: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Affected QSO (new links are marked +):</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>changed or unavailable</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Recognized text (first 4096 characters)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Undo is unavailable because a link is legacy, changed or missing. Review manually.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Undo acquisition…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Undone at %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>Activation</name>
-    <message>
-        <source>Unsupported or invalid additional program: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Too many references for %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Invalid or duplicate %1 reference: %2</source>
-        <translation type="unfinished"></translation>
+        <source>unexpected QSO count</source>
+        <translation>予期せぬQSO数</translation>
     </message>
 </context>
 </TS>

@@ -97,6 +97,21 @@
     </message>
 </context>
 <context>
+    <name>Activation</name>
+    <message>
+        <source>Unsupported or invalid additional program: %1</source>
+        <translation>Nem támogatott vagy érvénytelen kiegészítő program: %1</translation>
+    </message>
+    <message>
+        <source>Too many references for %1</source>
+        <translation>Túl sok hivatkozás a %1-hoz</translation>
+    </message>
+    <message>
+        <source>Invalid or duplicate %1 reference: %2</source>
+        <translation>Érvénytelen vagy ismétlődő %1 hivatkozás: %2</translation>
+    </message>
+</context>
+<context>
     <name>ActivationController</name>
     <message>
         <source>Activation references cannot contain empty items</source>
@@ -105,6 +120,10 @@
     <message>
         <source>Activation references cannot contain duplicates: %1</source>
         <translation>Az aktiválási hivatkozások nem tartalmazhatnak duplikátumokat: %1</translation>
+    </message>
+    <message>
+        <source>The additional %1 reference conflicts with the primary reference.</source>
+        <translation>A további %1 hivatkozás ütközik az elsődleges referenciával.</translation>
     </message>
     <message>
         <source>Zones</source>
@@ -133,6 +152,30 @@
     <message>
         <source>W/VE QTH</source>
         <translation>W/VE QTH</translation>
+    </message>
+    <message>
+        <source>Cannot complete the log preview.</source>
+        <translation>Nem lehet befejezni a napló előnézetét.</translation>
+    </message>
+    <message>
+        <source>Cannot fingerprint the session QSO.</source>
+        <translation>A QSO munkamenet ujjlenyomata nem lehetséges.</translation>
+    </message>
+    <message>
+        <source>Cannot open a consistent preview of the log.</source>
+        <translation>A napló konzisztens előnézete nem nyitható meg.</translation>
+    </message>
+    <message>
+        <source>Cannot read the session QSO.</source>
+        <translation>A QSO munkamenet nem olvasható.</translation>
+    </message>
+    <message>
+        <source>Preview cancelled.</source>
+        <translation>Előnézet megszakítva.</translation>
+    </message>
+    <message>
+        <source>The session journal is unavailable or inconsistent.</source>
+        <translation>A munkamenet naplója nem érhető el vagy inkonzisztens.</translation>
     </message>
 </context>
 <context>
@@ -210,6 +253,14 @@
         <translation>Contestek és aktiválások</translation>
     </message>
     <message>
+        <source>The log or QSO changed; recalculate the preview before opening it.</source>
+        <translation>A napló vagy a QSO megváltozott; Számolja újra az előnézetet, mielőtt megnyitná.</translation>
+    </message>
+    <message>
+        <source>Partition file saved. Review it before submission.</source>
+        <translation>Partíciófájl mentve. Tekintse át a benyújtás előtt.</translation>
+    </message>
+    <message>
         <source>Call history file (N1MM format)</source>
         <translation>Call history fájl (N1MM formátum)</translation>
     </message>
@@ -220,6 +271,50 @@
     <message>
         <source>All files (*)</source>
         <translation>Minden fájl (*)</translation>
+    </message>
+    <message>
+        <source>Save programme partition</source>
+        <translation>Mentse el a programpartíciót</translation>
+    </message>
+    <message>
+        <source>Cannot start the export. Recalculate the preview and choose a different file.</source>
+        <translation>Nem lehet elindítani az exportálást. Számítsa ki újra az előnézetet, és válasszon másik fájlt.</translation>
+    </message>
+    <message>
+        <source>Import SOTA summit list CSV</source>
+        <translation>Importálja a SOTA-csúcslista CSV-fájlját</translation>
+    </message>
+    <message>
+        <source>CSV files (*.csv)</source>
+        <translation>CSV-fájlok (*.csv)</translation>
+    </message>
+    <message>
+        <source>Cannot start the catalogue import.</source>
+        <translation>A katalógus importálása nem indítható el.</translation>
+    </message>
+    <message>
+        <source>SOTA catalogue downloaded over HTTPS and installed. The list is not signed.</source>
+        <translation>A SOTA katalógus HTTPS-en keresztül letöltve és telepítve. A lista nincs aláírva.</translation>
+    </message>
+    <message>
+        <source>SOTA catalogue imported. File origin was not independently verified.</source>
+        <translation>SOTA katalógus importálva. A fájl eredetét nem ellenőrizték függetlenül.</translation>
+    </message>
+    <message>
+        <source>Import POTA park list CSV</source>
+        <translation>POTA parklista CSV importálása</translation>
+    </message>
+    <message>
+        <source>POTA snapshot imported. File origin was not independently verified.</source>
+        <translation>POTA-pillanatkép importálva. A fájl eredetét nem ellenőrizték függetlenül.</translation>
+    </message>
+    <message>
+        <source>Could not count QSO awaiting activation-period review.</source>
+        <translation>Az aktiválási időszak felülvizsgálatára váró QSO nem számítható be.</translation>
+    </message>
+    <message>
+        <source>%1 QSO awaiting activation-period review are excluded from session totals and exports. Identify them in the programme preview, then open each QSO for review.</source>
+        <translation>Az aktiválási időszak felülvizsgálatára váró %1 QSO nem szerepel a munkamenetek összesítésében és az exportálásban. Azonosítsa őket a program előnézetében, majd nyissa meg az egyes QSO-kat felülvizsgálatra.</translation>
     </message>
     <message>
         <source>pick it from the list</source>
@@ -264,6 +359,10 @@
     <message>
         <source>Shared on the network</source>
         <translation>Megosztva a hálózaton</translation>
+    </message>
+    <message>
+        <source>Shared serials are assigned on save. Without a received grant, a local number may be used; a network split or lost reply can cause duplicates. Uniqueness is not guaranteed.</source>
+        <translation>A megosztott sorozatok hozzárendelése mentéskor történik. Támogatás nélkül helyi szám használható; a hálózati megszakadás vagy a válasz elvesztése ismétlődéseket okozhat. Az egyediség nem garantált.</translation>
     </message>
     <message>
         <source>Bands of this edition</source>
@@ -314,6 +413,334 @@
         <translation>A QSO-k megkapják az aktiválási mezőket (MY_SIG, MY_SIG_INFO, MY_SOTA_REF…), a hely lokátorát és a címkét. Az a hívójel, amellyel ebben a munkamenetben ugyanazon a sávon és módban már volt QSO, duplikátumnak számít, bármikor is volt.</translation>
     </message>
     <message>
+        <source>Offline SOTA catalogue · list date %1 · %2 summits · installed %3 · file %4 · SHA-256 %5. %6</source>
+        <translation>Offline SOTA katalógus · lista dátuma %1 · %2 csúcsok · telepített %3 · fájl %4 · SHA-256 %5. %6</translation>
+    </message>
+    <message>
+        <source>HTTPS source: %1; list is not signed.</source>
+        <translation>HTTPS forrás: %1; lista nincs aláírva.</translation>
+    </message>
+    <message>
+        <source>File origin is unverified.</source>
+        <translation>A fájl eredete nincs ellenőrizve.</translation>
+    </message>
+    <message>
+        <source>No offline SOTA catalogue installed. Download the official list, then import the CSV.</source>
+        <translation>Nincs telepítve offline SOTA katalógus. Töltse le a hivatalos listát, majd importálja a CSV-t.</translation>
+    </message>
+    <message>
+        <source>Update SOTA list online</source>
+        <translation>Frissítse a SOTA listát online</translation>
+    </message>
+    <message>
+        <source>Cannot start SOTA update.</source>
+        <translation>Nem lehet elindítani a SOTA frissítést.</translation>
+    </message>
+    <message>
+        <source>Cancel SOTA import</source>
+        <translation>SOTA importálás megszakítása</translation>
+    </message>
+    <message>
+        <source>Import SOTA CSV…</source>
+        <translation>SOTA CSV importálása…</translation>
+    </message>
+    <message>
+        <source>Summit reference, e.g. I/LM-001</source>
+        <translation>A csúcstalálkozó referenciája, pl. I/LM-001</translation>
+    </message>
+    <message>
+        <source>Check offline</source>
+        <translation>Ellenőrizze offline módban</translation>
+    </message>
+    <message>
+        <source>SOTA lookup: %1 · %2 · %3–%4. Catalogue presence and dates do not prove activation eligibility.</source>
+        <translation>SOTA keresés: %1 · %2 · %3–%4. A katalógus jelenléte és a dátumok nem igazolják az aktiválási jogosultságot.</translation>
+    </message>
+    <message>
+        <source>in list for this date</source>
+        <translation>listában erre a dátumra</translation>
+    </message>
+    <message>
+        <source>outside listed dates</source>
+        <translation>a felsorolt dátumokon kívül</translation>
+    </message>
+    <message>
+        <source>not found in imported list</source>
+        <translation>nem található az importált listában</translation>
+    </message>
+    <message>
+        <source>catalogue unavailable</source>
+        <translation>katalógus nem elérhető</translation>
+    </message>
+    <message>
+        <source>invalid date</source>
+        <translation>érvénytelen dátum</translation>
+    </message>
+    <message>
+        <source>Offline POTA snapshot · %1 parks · imported %2 · file %3 · SHA-256 %4. Local file origin is unverified.</source>
+        <translation>Offline POTA pillanatkép · %1 parkok · importált %2 · fájl %3 · SHA-256 %4. A helyi fájl eredete nincs ellenőrizve.</translation>
+    </message>
+    <message>
+        <source>No offline POTA snapshot installed. Download the park list, then import the CSV.</source>
+        <translation>Nincs offline POTA pillanatkép telepítve. Töltse le a parklistát, majd importálja a CSV-t.</translation>
+    </message>
+    <message>
+        <source>Open POTA list source</source>
+        <translation>Nyissa meg a POTA lista forrását</translation>
+    </message>
+    <message>
+        <source>Cancel POTA import</source>
+        <translation>POTA importálás megszakítása</translation>
+    </message>
+    <message>
+        <source>Import POTA CSV…</source>
+        <translation>POTA CSV importálása…</translation>
+    </message>
+    <message>
+        <source>Park reference, e.g. US-0015@US-MD</source>
+        <translation>Park referencia, pl. US-0015@US-MD</translation>
+    </message>
+    <message>
+        <source>Check snapshot</source>
+        <translation>Pillanatkép ellenőrzése</translation>
+    </message>
+    <message>
+        <source>POTA snapshot: %1 · %2 · listed locations %3 · requested location %4. This snapshot does not establish historical status or eligibility.</source>
+        <translation>POTA pillanatfelvétel: %1 · %2 · felsorolt helyek %3 · kért hely %4. Ez a pillanatkép nem állapít meg korábbi állapotot vagy jogosultságot.</translation>
+    </message>
+    <message>
+        <source>active in snapshot</source>
+        <translation>pillanatfelvételben aktív</translation>
+    </message>
+    <message>
+        <source>inactive in snapshot</source>
+        <translation>inaktív pillanatfelvételen</translation>
+    </message>
+    <message>
+        <source>invalid reference</source>
+        <translation>érvénytelen hivatkozás</translation>
+    </message>
+    <message>
+        <source>listed in snapshot</source>
+        <translation>pillanatképen szerepel</translation>
+    </message>
+    <message>
+        <source>not listed in snapshot</source>
+        <translation>nem szerepel a pillanatképen</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>ismeretlen</translation>
+    </message>
+    <message>
+        <source>Closed tracked sessions: select one to review its reported QSO. Older untracked sessions are not inferred.</source>
+        <translation>Lezárt nyomon követett munkamenetek: válasszon egyet a jelentett QSO ellenőrzéséhez. A régebbi, nyomon nem követett munkamenetekre a rendszer nem következtet.</translation>
+    </message>
+    <message>
+        <source>%1 · %2 – %3 UTC</source>
+        <translation>%1 · %2 – %3 UTC</translation>
+    </message>
+    <message>
+        <source>Session</source>
+        <translation>Munkamenet</translation>
+    </message>
+    <message>
+        <source>Preview</source>
+        <translation>Előnézet</translation>
+    </message>
+    <message>
+        <source>Newer sessions</source>
+        <translation>Újabb foglalkozások</translation>
+    </message>
+    <message>
+        <source>Older sessions</source>
+        <translation>Régebbi foglalkozások</translation>
+    </message>
+    <message>
+        <source>Cancel programme preview</source>
+        <translation>A program előnézetének megszakítása</translation>
+    </message>
+    <message>
+        <source>Preview reported programme groups</source>
+        <translation>A jelentett programcsoportok előnézete</translation>
+    </message>
+    <message>
+        <source>Cancel partition export</source>
+        <translation>A partíció exportálásának megszakítása</translation>
+    </message>
+    <message>
+        <source>%1 QSO report this session. Groups are not eligibility checks or submission files; imported or edited identifiers can be inaccurate. Network QSO may be missing. Missing station call, operator or grid is shown as —. Recalculate after changes.</source>
+        <translation>%1 QSO jelenti ezt a munkamenetet. A csoportok nem alkalmassági ellenőrzések vagy benyújtási fájlok; az importált vagy szerkesztett azonosítók pontatlanok lehetnek. Lehet, hogy a hálózati QSO hiányzik. A hiányzó állomás hívása, kezelője vagy hálózata a következővel jelenik meg: —. A változtatások után számítsa újra.</translation>
+    </message>
+    <message>
+        <source>Excluded from grouping: %1 missing/invalid UTC date; %2 without operator programme references; %3 awaiting activation-period review. %4 groups.</source>
+        <translation>Kizárva a csoportosításból: %1 hiányzik/érvénytelen UTC dátum; %2 kezelői program hivatkozások nélkül; A %3 az aktiválási időszak felülvizsgálatára vár. %4 csoportok.</translation>
+    </message>
+    <message>
+        <source>Excluded QSO #%1 · %2 · %3: %4</source>
+        <translation>Kizárt QSO #%1 · %2 · %3: %4</translation>
+    </message>
+    <message>
+        <source>missing or invalid UTC date</source>
+        <translation>hiányzik vagy érvénytelen az UTC dátum</translation>
+    </message>
+    <message>
+        <source>activation period needs review</source>
+        <translation>az aktiválási időszakot felül kell vizsgálni</translation>
+    </message>
+    <message>
+        <source>no operator programme reference</source>
+        <translation>nincs kezelői program hivatkozás</translation>
+    </message>
+    <message>
+        <source>Open QSO…</source>
+        <translation>QSO megnyitása…</translation>
+    </message>
+    <message>
+        <source>Previous exclusions</source>
+        <translation>Korábbi kizárások</translation>
+    </message>
+    <message>
+        <source>Page %1</source>
+        <translation>Oldal %1</translation>
+    </message>
+    <message>
+        <source>Next exclusions</source>
+        <translation>Következő kizárások</translation>
+    </message>
+    <message>
+        <source>Possible POTA duplicates: %1 QSO. Account and location are not verified and other duplicates may be missed.</source>
+        <translation>Lehetséges POTA másolatok: %1 QSO. A fiók és a hely nincs ellenőrizve, és előfordulhat, hogy más másolatok hiányoznak.</translation>
+    </message>
+    <message>
+        <source>Possible duplicate QSO #%1 · %2 · %3 · %4</source>
+        <translation>Lehetséges ismétlődő QSO #%1 · %2 · %3 · %4</translation>
+    </message>
+    <message>
+        <source>Previous duplicates</source>
+        <translation>Korábbi másolatok</translation>
+    </message>
+    <message>
+        <source>Next duplicates</source>
+        <translation>Következő duplikációk</translation>
+    </message>
+    <message>
+        <source>POTA correspondent references to review: %1 QSO. Open a QSO to inspect its fields.</source>
+        <translation>A POTA levelező referenciái a felülvizsgálathoz: %1 QSO. Nyisson meg egy QSO-t a mezőinek ellenőrzéséhez.</translation>
+    </message>
+    <message>
+        <source>POTA review QSO #%1 · %2 · %3: %4</source>
+        <translation>POTA áttekintés QSO #%1 · %2 · %3: %4</translation>
+    </message>
+    <message>
+        <source>multiple correspondent parks</source>
+        <translation>több levelező park</translation>
+    </message>
+    <message>
+        <source>unrecognized correspondent reference</source>
+        <translation>fel nem ismert tudósítói hivatkozás</translation>
+    </message>
+    <message>
+        <source>SIG fields differ or are incomplete</source>
+        <translation>A SIG mezők eltérőek vagy hiányosak</translation>
+    </message>
+    <message>
+        <source>Previous review QSO</source>
+        <translation>Előző értékelés QSO</translation>
+    </message>
+    <message>
+        <source>Next review QSO</source>
+        <translation>Következő értékelés QSO</translation>
+    </message>
+    <message>
+        <source>POTA group checks use the imported snapshot from %1 (SHA-256 %2). File origin is unverified; status is not historical and does not establish eligibility.</source>
+        <translation>A POTA csoportellenőrzések a %1 (SHA-256 %2) importált pillanatképet használják. A fájl eredete nincs ellenőrizve; státusz nem történelmi és nem alapozza meg a jogosultságot.</translation>
+    </message>
+    <message>
+        <source>POTA snapshot unavailable; references could not be checked against a list.</source>
+        <translation>POTA pillanatkép nem érhető el; a hivatkozásokat nem lehetett listához hasonlítani.</translation>
+    </message>
+    <message>
+        <source>SOTA group checks use list %1 (SHA-256 %2). %3 A listed date is not activation eligibility.</source>
+        <translation>A SOTA csoportellenőrzések a %1 (SHA-256 %2) listát használják. %3 A felsorolt ​​dátum nem jogosult az aktiválásra.</translation>
+    </message>
+    <message>
+        <source>Downloaded over HTTPS; the list is not signed.</source>
+        <translation>Letöltve HTTPS-en keresztül; a lista nincs aláírva.</translation>
+    </message>
+    <message>
+        <source>SOTA catalogue unavailable; references could not be checked against a list.</source>
+        <translation>A SOTA katalógus nem elérhető; a hivatkozásokat nem lehetett listához hasonlítani.</translation>
+    </message>
+    <message>
+        <source>Review missing station and operator calls. POTA requires at least one; WWFF identifies the station and the individual operator separately. Counts do not validate callsigns or eligibility.</source>
+        <translation>Tekintse át a hiányzó állomás- és kezelői hívásokat. A POTA-hoz legalább egy szükséges; A WWFF külön azonosítja az állomást és az egyéni üzemeltetőt. A számlálók nem igazolják a hívójeleket vagy a jogosultságot.</translation>
+    </message>
+    <message>
+        <source>%1 · %2 · %3 UTC · station %4 · operator %5 · grid %6: %7 QSO</source>
+        <translation>%1 · %2 · %3 UTC · állomás %4 · kezelő %5 · rács %6: %7 QSO</translation>
+    </message>
+    <message>
+        <source> · missing station call: %1; missing operator: %2; missing both: %3</source>
+        <translation> · hiányzó állomás hívása: %1; hiányzó operátor: %2; mindkettő hiányzik: %3</translation>
+    </message>
+    <message>
+        <source> · reference does not match local syntax; verify it</source>
+        <translation> · a hivatkozás nem egyezik a helyi szintaxissal; ellenőrizze azt</translation>
+    </message>
+    <message>
+        <source> · correspondent park needs review: %1 QSO</source>
+        <translation> · A levelezőpark felülvizsgálata szükséges: %1 QSO</translation>
+    </message>
+    <message>
+        <source> · POTA snapshot: %1%2%3</source>
+        <translation> · POTA pillanatfelvétel: %1%2%3</translation>
+    </message>
+    <message>
+        <source>not in imported snapshot</source>
+        <translation>nincs importált pillanatképen</translation>
+    </message>
+    <message>
+        <source>unavailable</source>
+        <translation>nem elérhető</translation>
+    </message>
+    <message>
+        <source>location listed in snapshot</source>
+        <translation>pillanatfelvételen felsorolt hely</translation>
+    </message>
+    <message>
+        <source>location not listed in snapshot</source>
+        <translation>a hely nem szerepel a pillanatképen</translation>
+    </message>
+    <message>
+        <source>location unknown</source>
+        <translation>hely ismeretlen</translation>
+    </message>
+    <message>
+        <source> · SOTA list: %1%2</source>
+        <translation> · SOTA lista: %1%2</translation>
+    </message>
+    <message>
+        <source>listed for this day</source>
+        <translation>erre a napra sorolva</translation>
+    </message>
+    <message>
+        <source>not in imported list</source>
+        <translation>nincs az importált listán</translation>
+    </message>
+    <message>
+        <source>Export…</source>
+        <translation>Export…</translation>
+    </message>
+    <message>
+        <source>Previous groups</source>
+        <translation>Előző csoportok</translation>
+    </message>
+    <message>
+        <source>Next groups</source>
+        <translation>Következő csoportok</translation>
+    </message>
+    <message>
         <source>Export ADIF (%1)</source>
         <translation>ADIF exportálása (%1)</translation>
     </message>
@@ -357,19 +784,19 @@
     </message>
     <message>
         <source>Additional operator references (format checked; catalogue and eligibility not verified). Changes apply to future QSO only.</source>
-        <translation type="unfinished"></translation>
+        <translation>További üzemeltetői hivatkozások (a formátum ellenőrizve; a katalógus és a jogosultság nem ellenőrizve). A változtatások csak a jövőbeli QSO-ra vonatkoznak.</translation>
     </message>
     <message>
         <source>If an additional program is also the primary kind, its references must match the primary reference.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ha egy további program is az elsődleges fajta, akkor a hivatkozásainak meg kell egyeznie az elsődleges hivatkozással.</translation>
     </message>
     <message>
         <source>Local QSO total; programme eligibility not verified</source>
-        <translation type="unfinished"></translation>
+        <translation>Helyi QSO összesen; a program jogosultsága nincs igazolva</translation>
     </message>
     <message>
         <source>The existing ADIF export is not split by programme, reference or UTC day. Review and prepare separate submission files as required.</source>
-        <translation type="unfinished"></translation>
+        <translation>A meglévő ADIF-export nincs felosztva program, referencia vagy UTC-nap szerint. Tekintse át és szükség szerint készítsen külön benyújtási fájlokat.</translation>
     </message>
 </context>
 <context>
@@ -381,6 +808,14 @@
     <message>
         <source>Grid statistics</source>
         <translation>Lokátorstatisztika</translation>
+    </message>
+    <message>
+        <source>QSO %1: invalid ADIF extra fields</source>
+        <translation>QSO %1: érvénytelen ADIF extra mezők</translation>
+    </message>
+    <message>
+        <source>QSO %1: ambiguous or invalid CREDIT_GRANTED field</source>
+        <translation>QSO %1: kétértelmű vagy érvénytelen CREDIT_GRANTED mező</translation>
     </message>
     <message>
         <source>Diploma: 30 castles in 5 different regions (20 for stations outside Italy), at least one in the province of Cuneo. So far: %1 in %2 regions, Cuneo %3.</source>
@@ -413,6 +848,10 @@
     <message>
         <source>Official WAC counts six continents; Antarctica is shown but not counted.</source>
         <translation>A hivatalos WAC hat kontinenst számol; az Antarktisz látszik, de nem számít bele.</translation>
+    </message>
+    <message>
+        <source>Satellite DXCC preview: satellite contacts since 1 March 1965; LoTW or paper confirmations. Confirmation must identify a satellite QSO. Verify eligibility and credit with ARRL/LoTW; this is not official credit.</source>
+        <translation>Műholdas DXCC előnézet: műholdkapcsolatok 1965. március 1. óta; LoTW vagy papíralapú visszaigazolások. A megerősítésnek egy műholdas QSO-t kell azonosítania. Ellenőrizze a jogosultságot és a jóváírást az ARRL/LoTW segítségével; ez nem hivatalos hitel.</translation>
     </message>
     <message>
         <source>QSOs on 60 m are counted here, but the ARRL does not accept them: for the official count switch off &quot;60 m&quot;.</source>
@@ -532,8 +971,854 @@
         <translation>Digitális</translation>
     </message>
     <message>
+        <source>Loading QSOs…</source>
+        <translation>QSO-k betöltése…</translation>
+    </message>
+    <message>
+        <source>Could not load QSOs; the log may have changed. Try again.</source>
+        <translation>Nem sikerült betölteni a QSO-kat; a napló megváltozhatott. Próbáld újra.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n QSO(s) with the current award filters · click a row to open</source>
+        <translation>
+            <numerusform>%n QSO az aktuális díjszűrőkkel · kattintson egy sorra a megnyitáshoz</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>No received QSL</source>
+        <translation>Nem érkezett QSL</translation>
+    </message>
+    <message>
+        <source>Recorded ADIF credits: %1</source>
+        <translation>Rögzített ADIF-kreditek: %1</translation>
+    </message>
+    <message>
+        <source>Open a log before saving goals</source>
+        <translation>A célok mentése előtt nyisson meg egy naplót</translation>
+    </message>
+    <message>
+        <source>The saved QSL goals changed. Reload them before saving.</source>
+        <translation>A mentett QSL-célok megváltoztak. Mentés előtt töltse be őket újra.</translation>
+    </message>
+    <message>
+        <source>recorded sent %1 · %2 days ago (UTC)</source>
+        <translation>rögzített elküldve %1 · %2 napja (UTC)</translation>
+    </message>
+    <message>
+        <source>recorded sent date %1 is in the future; verify</source>
+        <translation>a rögzített elküldési dátum %1 a jövőben van; ellenőrizni</translation>
+    </message>
+    <message>
+        <source>sent date not recorded</source>
+        <translation>a küldés dátuma nincs rögzítve</translation>
+    </message>
+    <message>
+        <source>invalid sent date: %1</source>
+        <translation>érvénytelen küldési dátum: %1</translation>
+    </message>
+    <message>
+        <source>Potential QSL plan</source>
+        <translation>Lehetséges QSL terv</translation>
+    </message>
+    <message>
+        <source>Review before requesting; no messages are sent</source>
+        <translation>kérés előtt tekintse át; nem küldenek üzenetet</translation>
+    </message>
+    <message>
+        <source>Potential benefits use current award filters and rules. Candidates are shown by QSO ID; priority greedily covers new benefits, with ties favouring sent/unconfirmed accepted services, then QSO ID. Costs and success probabilities are not ranked. Review before action.</source>
+        <translation>A potenciális előnyök a jelenlegi díjszűrőket és szabályokat használják. A jelölteket a QSO ID mutatja; A prioritás mohón takarja az új előnyöket, a kapcsolatok előnyben részesítik az elküldött/nem megerősített elfogadott szolgáltatásokat, majd a QSO ID-t. A költségek és a siker valószínűsége nincs rangsorolva. Tekintse át a cselekvés előtt.</translation>
+    </message>
+    <message>
+        <source>Station: %1 · award account (exact local match): %2</source>
+        <translation>Állomás: %1 · díjszámla (pontos helyi meccs): %2</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>ismeretlen</translation>
+    </message>
+    <message>
+        <source>all stations</source>
+        <translation>minden állomás</translation>
+    </message>
+    <message>
+        <source>all accounts</source>
+        <translation>minden fiók</translation>
+    </message>
+    <message>
+        <source>Calculating…</source>
+        <translation>Számítás…</translation>
+    </message>
+    <message>
+        <source>Build plan</source>
+        <translation>Építési terv</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>Törlés</translation>
+    </message>
+    <message>
+        <source>Reload saved goals</source>
+        <translation>Mentett gólok újratöltése</translation>
+    </message>
+    <message>
+        <source>Select at least one award.</source>
+        <translation>Válasszon ki legalább egy díjat.</translation>
+    </message>
+    <message>
+        <source>Calculating from a log snapshot…</source>
+        <translation>Számítás naplópillanatfelvételből…</translation>
+    </message>
+    <message>
+        <source>The log or award settings changed. Updating the plan…</source>
+        <translation>A napló vagy a díj beállításai megváltoztak. Terv frissítése…</translation>
+    </message>
+    <message>
+        <source>%1 potential benefits · %2 candidate QSO</source>
+        <translation>%1 lehetséges előnyök · %2 jelölt QSO</translation>
+    </message>
+    <message>
+        <source>Select awards and build a plan.</source>
+        <translation>Válassza ki a díjakat, és készítsen tervet.</translation>
+    </message>
+    <message>
+        <source>Paper routes by recorded QSL via text and channel; group benefits can overlap · %1 candidate(s) missing one or both</source>
+        <translation>Papír útvonalak rögzített QSL segítségével szövegen és csatornán keresztül; A csoport előnyei átfedhetik egymást · A %1 jelölt(ek)ből hiányzik az egyik vagy mindkettő</translation>
+    </message>
+    <message>
+        <source>Recorded electronic requests awaiting confirmation; potential benefits may overlap between services.</source>
+        <translation>Rögzített elektronikus kérések megerősítésre várnak; a potenciális előnyök átfedésben lehetnek a szolgáltatások között.</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · %3 potential benefits</source>
+        <translation>%1: %2 QSO · %3 lehetséges előnyök</translation>
+    </message>
+    <message>
+        <source>Show QSO</source>
+        <translation>QSO megjelenítése</translation>
+    </message>
+    <message>
+        <source>Show QSO awaiting %1</source>
+        <translation>A QSO megjelenítése a %1-ra vár</translation>
+    </message>
+    <message>
+        <source>Potential benefits without a recorded sent or received confirmation; some may be queued. Station use of these services is unknown: verify independently. Benefits can overlap across services.</source>
+        <translation>Lehetséges előnyök rögzített elküldött vagy fogadott visszaigazolás nélkül; néhány sorba kerülhet. Ezen szolgáltatások állomáshasználata ismeretlen: ellenőrizze függetlenül. Az előnyök átfedhetik egymást a szolgáltatások között.</translation>
+    </message>
+    <message>
+        <source> · queued %1 · requested by you %2</source>
+        <translation> · sorban áll %1 · Ön kérte %2</translation>
+    </message>
+    <message>
+        <source>Show unverified QSO for %1</source>
+        <translation>Ellenőrizetlen QSO megjelenítése a %1 számára</translation>
+    </message>
+    <message>
+        <source>Queued</source>
+        <translation>Sorban</translation>
+    </message>
+    <message>
+        <source>Show queued QSO for %1</source>
+        <translation>Sorban lévő QSO megjelenítése a %1 számára</translation>
+    </message>
+    <message>
+        <source>Requested</source>
+        <translation>Kért</translation>
+    </message>
+    <message>
+        <source>Show requested QSO for %1</source>
+        <translation>A kért QSO megjelenítése a %1 számára</translation>
+    </message>
+    <message>
+        <source>Showing queued QSO for %1</source>
+        <translation>Sorban lévő QSO megjelenítése a %1 számára</translation>
+    </message>
+    <message>
+        <source>Showing requested QSO for %1</source>
+        <translation>A kért QSO megjelenítése a %1 számára</translation>
+    </message>
+    <message>
+        <source>Showing unverified QSO for %1</source>
+        <translation>Ellenőrizetlen QSO megjelenítése a %1 számára</translation>
+    </message>
+    <message>
+        <source>Showing QSO awaiting %1</source>
+        <translation>A %1-ra váró QSO megjelenítése</translation>
+    </message>
+    <message>
+        <source>Show all candidates</source>
+        <translation>Mutasd az összes jelöltet</translation>
+    </message>
+    <message>
+        <source>bureau</source>
+        <translation>büró</translation>
+    </message>
+    <message>
+        <source>direct</source>
+        <translation>direkt</translation>
+    </message>
+    <message>
+        <source>QSO: %1 · potential benefits: %2</source>
+        <translation>QSO: %1 · lehetséges előnyök: %2</translation>
+    </message>
+    <message>
+        <source>Cost error: %1 — edit or clear it</source>
+        <translation>Költséghiba: %1 — szerkessze vagy törölje</translation>
+    </message>
+    <message>
+        <source>cost unknown</source>
+        <translation>költsége ismeretlen</translation>
+    </message>
+    <message>
+        <source>%1 %2 · %3</source>
+        <translation>%1 %2 · %3</translation>
+    </message>
+    <message>
+        <source>operator estimate</source>
+        <translation>operátori becslés</translation>
+    </message>
+    <message>
+        <source>operator-supplied source: %1 (%2)</source>
+        <translation>kezelő által biztosított forrás: %1 (%2)</translation>
+    </message>
+    <message>
+        <source>Edit cost</source>
+        <translation>Költség szerkesztése</translation>
+    </message>
+    <message>
+        <source>manager unknown</source>
+        <translation>menedzser ismeretlen</translation>
+    </message>
+    <message>
+        <source>Priority %1 · adds %2 · %3 already sent/unconfirmed</source>
+        <translation>Prioritás %1 · %2 hozzáadása · %3 már elküldve/meg nem erősített</translation>
+    </message>
+    <message>
+        <source>Review required: no accepted confirmation route is available</source>
+        <translation>Felülvizsgálat szükséges: nem áll rendelkezésre elfogadott visszaigazolási útvonal</translation>
+    </message>
+    <message>
+        <source>Alternative: its benefits are covered by higher-priority candidates</source>
+        <translation>Alternatíva: előnyeit magasabb prioritású jelöltek fedezik</translation>
+    </message>
+    <message>
+        <source>alternatives: %1</source>
+        <translation>alternatívák: %1</translation>
+    </message>
+    <message>
+        <source> (first %1 of %2)</source>
+        <translation> (%2 első %1)</translation>
+    </message>
+    <message>
+        <source>sent/unconfirmed alternatives: %1</source>
+        <translation>elküldött/meg nem erősített alternatívák: %1</translation>
+    </message>
+    <message>
+        <source>Sent/unconfirmed services: %1 · route source: %2 · observed: %3 · %4</source>
+        <translation>Elküldött/nem megerősített szolgáltatások: %1 · útvonal forrása: %2 · megfigyelt: %3 · %4</translation>
+    </message>
+    <message>
+        <source>none recorded</source>
+        <translation>egyiket sem rögzítették</translation>
+    </message>
+    <message>
+        <source>route age unknown</source>
+        <translation>útvonal kora ismeretlen</translation>
+    </message>
+    <message>
+        <source>route evidence older than 180 days; verify</source>
+        <translation>az útvonalat 180 napnál régebbi bizonyítékok; ellenőrizni</translation>
+    </message>
+    <message>
+        <source>verify route</source>
+        <translation>ellenőrizni az útvonalat</translation>
+    </message>
+    <message>
+        <source>Queued to send: %1 · Requested by you: %2 · Requested by the contacted station: %3</source>
+        <translation>Sorban a küldéshez: %1 · Ön által kért: %2 · A megkeresett állomás kérte: %3</translation>
+    </message>
+    <message>
+        <source>Confirmation marked ignored or invalid: %1. Review its QSL status before using this route.</source>
+        <translation>Figyelmen kívül hagyott vagy érvénytelen megerősítés: %1. Az útvonal használata előtt ellenőrizze a QSL állapotát.</translation>
+    </message>
+    <message>
+        <source>Sending marked ignored or invalid: %1. Review its QSL status before queueing.</source>
+        <translation>Figyelmen kívül hagyottként vagy érvénytelenként megjelölt küldés: %1. A sorba helyezés előtt ellenőrizze a QSL állapotát.</translation>
+    </message>
+    <message>
+        <source>Open QSO</source>
+        <translation>Nyissa meg a QSO-t</translation>
+    </message>
+    <message>
+        <source>View all alternatives</source>
+        <translation>Tekintse meg az összes alternatívát</translation>
+    </message>
+    <message>
+        <source>Review paper queue</source>
+        <translation>Tekintse át a papírsort</translation>
+    </message>
+    <message>
+        <source>Open paper QSL queue</source>
+        <translation>Nyissa meg a papír QSL-sort</translation>
+    </message>
+    <message>
+        <source>Review paper QSL queue</source>
+        <translation>Tekintse át a papír QSL-sort</translation>
+    </message>
+    <message>
+        <source>No QSL will be sent</source>
+        <translation>A rendszer nem küld QSL-t</translation>
+    </message>
+    <message>
+        <source>Add %1 · QSO #%2 to the paper queue?</source>
+        <translation>Hozzáadja a %1 · QSO #%2 elemet a papírok sorához?</translation>
+    </message>
+    <message>
+        <source>Review the QSO and route first. Already queued, sent, confirmed, ignored, edited or changed-route records are left unchanged. A request from the contacted station can be queued. This does not send a request.</source>
+        <translation>Először nézze át a QSO-t és az útvonalat. A már sorban álló, elküldött, megerősített, figyelmen kívül hagyott, szerkesztett vagy módosított útvonalrekordok változatlanok maradnak. A megkeresett állomás kérése sorba állítható. Ez nem küld kérést.</translation>
+    </message>
+    <message>
+        <source>Bureau</source>
+        <translation>Bureau</translation>
+    </message>
+    <message>
+        <source>Direct</source>
+        <translation>Közvetlen</translation>
+    </message>
+    <message>
+        <source>Confirm queue</source>
+        <translation>Sor megerősítése</translation>
+    </message>
+    <message>
+        <source>The plan changed. Rebuild and review the QSO.</source>
+        <translation>A terv megváltozott. Építse újra és tekintse át a QSO-t.</translation>
+    </message>
+    <message>
+        <source>The operation could not be started. Check the log and queue status.</source>
+        <translation>A műveletet nem lehetett elindítani. Ellenőrizze a napló és a sor állapotát.</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Mégse</translation>
+    </message>
+    <message>
+        <source>QSO alternatives</source>
+        <translation>QSO alternatívák</translation>
+    </message>
+    <message>
+        <source>Potential alternatives for one benefit</source>
+        <translation>Lehetséges alternatívák egy előnyhöz</translation>
+    </message>
+    <message>
+        <source>Alternatives for %1</source>
+        <translation>Alternatívák a %1 számára</translation>
+    </message>
+    <message>
+        <source>No alternatives</source>
+        <translation>Nincsenek alternatívák</translation>
+    </message>
+    <message>
+        <source>%1 alternatives · page starts at %2</source>
+        <translation>%1 alternatívák · az oldal a következővel kezdődik: %2</translation>
+    </message>
+    <message>
+        <source>QSO #%1</source>
+        <translation>QSO #%1</translation>
+    </message>
+    <message>
+        <source>sent/unconfirmed on an accepted service</source>
+        <translation>elfogadott szolgáltatáson elküldve/vissza nem igazolva</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>Előző</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>Következő</translation>
+    </message>
+    <message>
+        <source>Paper route cost</source>
+        <translation>Papír útköltség</translation>
+    </message>
+    <message>
+        <source>User supplied; not independently verified</source>
+        <translation>Felhasználó által biztosított; független nem igazolt</translation>
+    </message>
+    <message>
+        <source>The reviewed log or plan changed; reopen the cost editor.</source>
+        <translation>A felülvizsgált napló vagy terv megváltozott; nyissa meg újra a költségszerkesztőt.</translation>
+    </message>
+    <message>
+        <source>%1 · %2. Amount is per route as entered; no currency conversion or source verification is performed.</source>
+        <translation>%1 · %2. Az összeg a megadott útvonalonként értendő; nem történik valutaváltás vagy forrásellenőrzés.</translation>
+    </message>
+    <message>
+        <source>Amount, e.g. 12.50</source>
+        <translation>Összeg, pl. 12.50</translation>
+    </message>
+    <message>
+        <source>Route cost amount</source>
+        <translation>Az útvonal költségének összege</translation>
+    </message>
+    <message>
+        <source>Currency</source>
+        <translation>Pénznem</translation>
+    </message>
+    <message>
+        <source>Route cost currency</source>
+        <translation>Az útvonal költségének pénzneme</translation>
+    </message>
+    <message>
+        <source>Estimate</source>
+        <translation>Becslés</translation>
+    </message>
+    <message>
+        <source>Source supplied</source>
+        <translation>Forrás biztosított</translation>
+    </message>
+    <message>
+        <source>Source or note (required for source supplied)</source>
+        <translation>Forrás vagy megjegyzés (kötelező a megadott forráshoz)</translation>
+    </message>
+    <message>
+        <source>Cost source</source>
+        <translation>Költségforrás</translation>
+    </message>
+    <message>
+        <source>Observation date YYYY-MM-DD (required for source supplied)</source>
+        <translation>Observation date YYYY-MM-DD (need for source provided)</translation>
+    </message>
+    <message>
+        <source>Cost observation date</source>
+        <translation>Költségmegfigyelési dátum</translation>
+    </message>
+    <message>
+        <source>Save cost</source>
+        <translation>Költségmegtakarítás</translation>
+    </message>
+    <message>
+        <source>The open log changed. Reopen this editor.</source>
+        <translation>A nyitott napló megváltozott. Nyissa meg újra ezt a szerkesztőt.</translation>
+    </message>
+    <message>
+        <source>Clear cost</source>
+        <translation>Egyértelmű költség</translation>
+    </message>
+    <message>
+        <source>QSO %1: unrecognised propagation %2; review recorded path</source>
+        <translation>QSO %1: fel nem ismert terjedés %2; felülvizsgálja a rögzített útvonalat</translation>
+    </message>
+    <message>
+        <source>The preview changed; refresh it before exporting</source>
+        <translation>Az előnézet megváltozott; exportálás előtt frissítse</translation>
+    </message>
+    <message>
+        <source>The preview changed; refresh it before importing</source>
+        <translation>Az előnézet megváltozott; importálás előtt frissítse</translation>
+    </message>
+    <message>
+        <source>Exported %1 QSO; %2 invalid UTC timestamps skipped. Review before uploading.</source>
+        <translation>Exportált %1 QSO; %2 érvénytelen UTC időbélyegek kihagyva. Feltöltés előtt tekintse át.</translation>
+    </message>
+    <message>
+        <source>Export failed: %1</source>
+        <translation>Az exportálás sikertelen: %1</translation>
+    </message>
+    <message>
+        <source>Save VUCC review</source>
+        <translation>VUCC áttekintés mentése</translation>
+    </message>
+    <message>
+        <source>Save failed: %1</source>
+        <translation>A mentés nem sikerült: %1</translation>
+    </message>
+    <message>
+        <source>Review saved locally; it is not an ARRL application.</source>
+        <translation>Az értékelés helyben mentve; ez nem egy ARRL alkalmazás.</translation>
+    </message>
+    <message>
+        <source>Open VUCC review</source>
+        <translation>Nyissa meg a VUCC felülvizsgálatát</translation>
+    </message>
+    <message>
+        <source>Open failed: %1</source>
+        <translation>Sikertelen megnyitás: %1</translation>
+    </message>
+    <message>
+        <source>Review restored; verify current evidence before applying.</source>
+        <translation>A felülvizsgálat visszaállítva; jelentkezés előtt ellenőrizze az aktuális bizonyítékokat.</translation>
+    </message>
+    <message>
+        <source>The review changed; refresh and check it.</source>
+        <translation>A felülvizsgálat megváltozott; frissítse és ellenőrizze.</translation>
+    </message>
+    <message>
+        <source>Export VUCC working list</source>
+        <translation>VUCC munkalista exportálása</translation>
+    </message>
+    <message>
+        <source>CSV files (*.csv)</source>
+        <translation>CSV-fájlok (*.csv)</translation>
+    </message>
+    <message>
+        <source>Working list exported. It is not an ARRL application.</source>
+        <translation>Munkalista exportálva. Ez nem egy ARRL alkalmazás.</translation>
+    </message>
+    <message>
+        <source>VUCC candidate review</source>
+        <translation>VUCC jelöltek áttekintése</translation>
+    </message>
+    <message>
+        <source>Local LoTW or paper confirmation status only. Non-satellite contacts without propagation data are assumed non-satellite and require review. Verify confirmation, propagation, grids, location, band and account with ARRL; these candidates are not award credit.</source>
+        <translation>Csak helyi LoTW vagy papíralapú megerősítési állapot. A terjedési adatokkal nem rendelkező nem műhold érintkezőket nem műholdnak kell tekinteni, és felül kell vizsgálni. Ellenőrizze a megerősítést, a terjedést, a rácsokat, a helyet, a sávot és a fiókot az ARRL-nél; ezek a jelöltek nem kapnak elismerést.</translation>
+    </message>
+    <message>
+        <source>Cannot preview: %1</source>
+        <translation>Az előnézet nem tekinthető meg: %1</translation>
+    </message>
+    <message>
+        <source>invalid request</source>
+        <translation>érvénytelen kérés</translation>
+    </message>
+    <message>
+        <source>Reset selections and refresh</source>
+        <translation>Kijelölések alaphelyzetbe állítása és frissítés</translation>
+    </message>
+    <message>
+        <source>Aeronautical calls need review. Confirm only if the other station was on the ground; contacts with aircraft in flight do not count.</source>
+        <translation>A légiforgalmi hívásokat felül kell vizsgálni. Csak akkor erősítse meg, ha a másik állomás a földön volt; a repülés közbeni repülőgépekkel való érintkezés nem számít.</translation>
+    </message>
+    <message>
+        <source>%1 · QSO %2 · %3</source>
+        <translation>%1 · QSO %2 · %3</translation>
+    </message>
+    <message>
+        <source>Undo ground confirmation</source>
+        <translation>A földelés megerősítésének visszavonása</translation>
+    </message>
+    <message>
+        <source>Confirm on ground</source>
+        <translation>Erősítse meg a földön</translation>
+    </message>
+    <message>
+        <source>Operating-site screen: %1 QSO without usable location; %2 with incomplete, invalid or conflicting coordinates; %3 location pairs exceed %4 km under the assumptions below. Compared %5 of %6 unique locations; showing up to ten warnings. Coordinates are assumed WGS84 and accurate within 10 m; locator cells are broad. All positions and eligibility require review.%7</source>
+        <translation>Működési helyszín képernyő: %1 QSO használható hely nélkül; %2 hiányos, érvénytelen vagy ütköző koordinátákkal; A %3 helypárok meghaladják a %4 km-t az alábbi feltételezések szerint. A %6 egyedi helyszínek %5 összehasonlítása; legfeljebb tíz figyelmeztetést jelenít meg. A koordinátákat WGS84-nek tekintik, és 10 m-en belül pontosak; A lokátorsejtek szélesek. Minden pozíció és alkalmasság felülvizsgálatot igényel.%7</translation>
+    </message>
+    <message>
+        <source> The screen is incomplete because there are too many locations.</source>
+        <translation> A képernyő nem teljes, mert túl sok hely van.</translation>
+    </message>
+    <message>
+        <source>Grids shown come from the local QSO; their presence on the confirmation has not been verified.</source>
+        <translation>A látható rácsok a helyi QSO-tól származnak; jelenlétüket a visszaigazoláson nem ellenőrizték.</translation>
+    </message>
+    <message>
+        <source>Candidate grids and recorded evidence</source>
+        <translation>Jelölt rácsok és rögzített bizonyítékok</translation>
+    </message>
+    <message>
+        <source>%1 · %7 · QSO %2 · local confirmation: %3%4 · %5 · %6</source>
+        <translation>%1 · %7 · QSO %2 · Helyi megerősítés: %3%4 · %5 · %6</translation>
+    </message>
+    <message>
+        <source> · other recorded: %1</source>
+        <translation> · egyéb felvétel: %1</translation>
+    </message>
+    <message>
+        <source>propagation unreported; verify</source>
+        <translation>szaporodás nem jelentett; ellenőrizni</translation>
+    </message>
+    <message>
+        <source>satellite name missing; verify</source>
+        <translation>hiányzik a műhold neve; ellenőrizni</translation>
+    </message>
+    <message>
+        <source>satellite %1 · TX %2 / RX %3</source>
+        <translation>műholdas %1 · TX %2 / RX %3</translation>
+    </message>
+    <message>
+        <source>propagation %1</source>
+        <translation>szaporítása %1</translation>
+    </message>
+    <message>
+        <source>callsign missing</source>
+        <translation>hívójel hiányzik</translation>
+    </message>
+    <message>
+        <source> · on ground: operator confirmed</source>
+        <translation> · a földön: a kezelő megerősítette</translation>
+    </message>
+    <message>
+        <source> · Alternatives (showing %1 of %2): %3</source>
+        <translation> · Alternatívák (a %1 a %2 képen): %3</translation>
+    </message>
+    <message>
+        <source> · LoTW observations (match unverified; showing %1 of %2): %3</source>
+        <translation> · LoTW megfigyelések (ellenőrizetlen egyezés; %1/%2): %3</translation>
+    </message>
+    <message>
+        <source>local grid listed</source>
+        <translation>helyi hálózat szerepel</translation>
+    </message>
+    <message>
+        <source>different grid</source>
+        <translation>különböző rács</translation>
+    </message>
+    <message>
+        <source>grid data unusable</source>
+        <translation>grid adatok használhatatlanok</translation>
+    </message>
+    <message>
+        <source> · from previously merged QSO %1</source>
+        <translation> · a korábban egyesített QSO %1-ból</translation>
+    </message>
+    <message>
+        <source>‹</source>
+        <translation>‹</translation>
+    </message>
+    <message>
+        <source>Previous alternatives for %1</source>
+        <translation>A %1 korábbi alternatívái</translation>
+    </message>
+    <message>
+        <source>%1/%2</source>
+        <translation>%1/%2</translation>
+    </message>
+    <message>
+        <source>›</source>
+        <translation>›</translation>
+    </message>
+    <message>
+        <source>Next alternatives for %1</source>
+        <translation>A következő alternatívák a %1 számára</translation>
+    </message>
+    <message>
+        <source>Choose QSO…</source>
+        <translation>Válassza a QSO-t…</translation>
+    </message>
+    <message>
+        <source>History…</source>
+        <translation>Történelem…</translation>
+    </message>
+    <message>
+        <source>Excluded or duplicate candidates</source>
+        <translation>Kizárt vagy ismétlődő jelöltek</translation>
+    </message>
+    <message>
+        <source>Use this working list to review grid/callsign pairs against the ARRL record sheet or LoTW. It is not an application or proof of award credit.</source>
+        <translation>Ezzel a munkalistával ellenőrizheti a rács/hívójel párokat az ARRL adatlapon vagy a LoTW-n. Ez nem pályázat vagy igazolás a jutalom elismeréséről.</translation>
+    </message>
+    <message>
+        <source>Save review…</source>
+        <translation>Vélemény mentése…</translation>
+    </message>
+    <message>
+        <source>Export working CSV…</source>
+        <translation>Működő CSV exportálása…</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Bezárás</translation>
+    </message>
+    <message>
+        <source>VUCC</source>
+        <translation>VUCC</translation>
+    </message>
+    <message>
+        <source>VUCC is an ARRL award for confirmed grids on eligible VHF and higher bands. This local preview is not official award credit.</source>
+        <translation>A VUCC egy ARRL-díj a jogosult VHF és magasabb sávokon megerősített hálózatokért. Ez a helyi előnézet nem hivatalos díj.</translation>
+    </message>
+    <message>
+        <source>VUCC category</source>
+        <translation>VUCC kategória</translation>
+    </message>
+    <message>
+        <source>Non-satellite</source>
+        <translation>Nem műhold</translation>
+    </message>
+    <message>
+        <source>Satellite</source>
+        <translation>Műhold</translation>
+    </message>
+    <message>
+        <source>Open review…</source>
+        <translation>Vélemény megnyitása…</translation>
+    </message>
+    <message>
+        <source>Review VUCC candidates</source>
+        <translation>Tekintse át a VUCC jelölteket</translation>
+    </message>
+    <message>
+        <source>Review</source>
+        <translation>Tekintse át</translation>
+    </message>
+    <message>
+        <source>Use initial threshold</source>
+        <translation>Használja a kezdeti küszöböt</translation>
+    </message>
+    <message>
+        <source>ARRL initial threshold: %1 grids (January 2026); your target remains editable.</source>
+        <translation>ARRL kezdeti küszöb: %1 rácsok (2026. január); a cél szerkeszthető marad.</translation>
+    </message>
+    <message>
+        <source>No supported initial threshold for this selection.</source>
+        <translation>Ehhez a kiválasztáshoz nincs támogatott kezdeti küszöb.</translation>
+    </message>
+    <message>
+        <source>LoTW grid observation history</source>
+        <translation>LoTW rács megfigyelési története</translation>
+    </message>
+    <message>
+        <source>Stored observations are based on a local heuristic match and are not proof of award credit.</source>
+        <translation>A tárolt megfigyelések helyi heurisztikus egyezésen alapulnak, és nem bizonyítják a jutalom elismerését.</translation>
+    </message>
+    <message>
+        <source>%1 · grid %2 · boundary grids %3</source>
+        <translation>%1 · rács %2 · határrácsok %3</translation>
+    </message>
+    <message>
+        <source> · latest match: %1 seconds apart, station %2, LoTW update %3 (%4 contexts)</source>
+        <translation> · legutóbbi találat: %1 másodperc különbséggel, állomás %2, LoTW frissítés %3 (%4 kontextusok)</translation>
+    </message>
+    <message>
+        <source>Page %1</source>
+        <translation>Oldal %1</translation>
+    </message>
+    <message>
+        <source>CQ DX Marathon</source>
+        <translation>CQ DX Maraton</translation>
+    </message>
+    <message>
+        <source>Annual UTC programme: 1 January to 31 December. This local preview is not an official result.</source>
+        <translation>Éves UTC program: január 1-től december 31-ig. Ez a helyi előnézet nem hivatalos eredmény.</translation>
+    </message>
+    <message>
+        <source>CQ DX Marathon station profile</source>
+        <translation>CQ DX Marathon állomás profilja</translation>
+    </message>
+    <message>
+        <source>Choose station profile</source>
+        <translation>Válassza ki az állomás profilját</translation>
+    </message>
+    <message>
         <source>Phone</source>
         <translation>Fone</translation>
+    </message>
+    <message>
+        <source>CQ DX Marathon band filter</source>
+        <translation>CQ DX Marathon sávszűrő</translation>
+    </message>
+    <message>
+        <source>Review candidates</source>
+        <translation>Tekintse át a jelölteket</translation>
+    </message>
+    <message>
+        <source>Open reviewed JSON</source>
+        <translation>Ellenőrzött JSON megnyitása</translation>
+    </message>
+    <message>
+        <source>Export review ADIF</source>
+        <translation>Áttekintés exportálása ADIF</translation>
+    </message>
+    <message>
+        <source>2026: one candidate per entity; zones are selected separately.</source>
+        <translation>2026: entitásonként egy jelölt; a zónákat külön kell kiválasztani.</translation>
+    </message>
+    <message>
+        <source>Confirm that this station profile&apos;s QSOs are from one operating location; the profile alone does not verify this.</source>
+        <translation>Erősítse meg, hogy az állomásprofil QSO-i egy működési helyről származnak; a profil önmagában ezt nem igazolja.</translation>
+    </message>
+    <message>
+        <source>A specific mode is a local analysis filter, not an official entry category.</source>
+        <translation>Egy adott mód egy helyi elemzési szűrő, nem pedig egy hivatalos belépési kategória.</translation>
+    </message>
+    <message>
+        <source>Review ADIF contains all QSO for the selected profile and year, including alternatives and stored fields. Inspect it and review eligibility in the official submission tool; exporting does not submit an entry.</source>
+        <translation>Áttekintés Az ADIF tartalmazza az összes QSO-t a kiválasztott profilhoz és évhez, beleértve az alternatívákat és a tárolt mezőket. Vizsgálja meg és tekintse át a jogosultságot a hivatalos benyújtási eszközben; exportáló nem ad be bejegyzést.</translation>
+    </message>
+    <message>
+        <source>DXCC / Marathon entities: %1 · WAZ zones: %2 · total: %3 · excluded: %4</source>
+        <translation>DXCC / Marathon entitások: %1 · WAZ zónák: %2 · összesen: %3 · kizárva: %4</translation>
+    </message>
+    <message>
+        <source>Reviewed JSON exported</source>
+        <translation>Ellenőrzött JSON exportálva</translation>
+    </message>
+    <message>
+        <source>Open CQ DX Marathon reviewed JSON</source>
+        <translation>Az Open CQ DX Marathon felülvizsgálta a JSON-t</translation>
+    </message>
+    <message>
+        <source>Import failed: %1</source>
+        <translation>Sikertelen importálás: %1</translation>
+    </message>
+    <message>
+        <source>Reviewed choices restored</source>
+        <translation>Felülvizsgált döntések visszaállítása</translation>
+    </message>
+    <message>
+        <source>CQ DX Marathon candidate review</source>
+        <translation>CQ DX Marathon jelölt felülvizsgálata</translation>
+    </message>
+    <message>
+        <source>Preliminary data, not official credit. The 2026 list v1.1 is described as of 2023. Missing propagation does not prove a direct contact. JSON includes reviewed choices; review ADIF includes all alternatives. Review the entry in the official tool.</source>
+        <translation>Előzetes adatok, nem hivatalos hitel. A 2026 v1.1 lista leírása szerint a 2023. Hiányzó szaporítás nem bizonyít közvetlen kapcsolatot. JSON magában foglalja a felülvizsgált választási; felülvizsgálata ADIF tartalmazza az összes alternatívát. Tekintse át a bejegyzést a hivatalos eszköz.</translation>
+    </message>
+    <message>
+        <source>Recorded own grid squares: %1 · missing: %2 · invalid: %3. Different squares require review; matching squares do not prove a single location.</source>
+        <translation>Saját rácsnégyzetek felvétele: %1 · hiányzik: %2 · érvénytelen: %3. Különböző négyzetek szükséges felülvizsgálat; egyező terek nem bizonyítanak egyetlen helyet.</translation>
+    </message>
+    <message>
+        <source>Entity candidates</source>
+        <translation>Tagjelölt</translation>
+    </message>
+    <message>
+        <source>QSO %1 · %2 · Marathon entity %3 · DXCC %4 · REGION %5 · %6 · CQ zone %7 · %8 %9 · %10</source>
+        <translation>QSO %1 · %2 · Marathon entitás %3 · DXCC %4 · RÉGIÓ %5 · %6 · CQ zóna %7 · %8 %9 · %10</translation>
+    </message>
+    <message>
+        <source>not recorded</source>
+        <translation>nincs rögzítve</translation>
+    </message>
+    <message>
+        <source> · %1 MHz</source>
+        <translation> · %1 MHz</translation>
+    </message>
+    <message>
+        <source>Next alternative</source>
+        <translation>Következő alternatíva</translation>
+    </message>
+    <message>
+        <source>Independent zone candidates</source>
+        <translation>Független övezetjelöltek</translation>
+    </message>
+    <message>
+        <source>QSO %1 · %2 · CQ zone %3 · DXCC %4 · %5 %6 · %7</source>
+        <translation>QSO %1 · %2 · CQ zóna %3 · DXCC %4 · %5 %6 · %7</translation>
+    </message>
+    <message>
+        <source>Automatic selection exclusions and review warnings</source>
+        <translation>Automatikus kizárás és figyelmeztetések felülvizsgálata</translation>
+    </message>
+    <message>
+        <source>Export CQ DX Marathon review ADIF</source>
+        <translation>Export CQ DX Marathon felülvizsgálat ADIF</translation>
+    </message>
+    <message>
+        <source>ADIF files (*.adi *.adif)</source>
+        <translation>ADIF fájlok (*.adi *.adif)</translation>
+    </message>
+    <message>
+        <source>Year or profile changed; select the file again.</source>
+        <translation>Az év vagy profil megváltozott; válassza ki újra a fájlt.</translation>
+    </message>
+    <message>
+        <source>Could not calculate awards: %1</source>
+        <translation>Nem sikerült kiszámítani a díjakat: %1</translation>
+    </message>
+    <message>
+        <source>QSL plan</source>
+        <translation>QSL-terv</translation>
     </message>
     <message>
         <source>Confirmed by</source>
@@ -548,8 +1833,40 @@
         <translation>Minden állomás</translation>
     </message>
     <message>
+        <source>Select recorded award account</source>
+        <translation>Rögzített odaítélési számla kiválasztása</translation>
+    </message>
+    <message>
+        <source>All accounts</source>
+        <translation>Összes számla</translation>
+    </message>
+    <message>
+        <source>Choose account</source>
+        <translation>Számla kiválasztása</translation>
+    </message>
+    <message>
+        <source>Award account (exact)</source>
+        <translation>Díjszámla (pontos)</translation>
+    </message>
+    <message>
+        <source>Account (exact match)</source>
+        <translation>Számla (pontos egyezés)</translation>
+    </message>
+    <message>
         <source>All tags</source>
         <translation>Minden címke</translation>
+    </message>
+    <message>
+        <source>Sort by</source>
+        <translation>Rendezés</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Név</translation>
+    </message>
+    <message>
+        <source>Prefix</source>
+        <translation>Prefix</translation>
     </message>
     <message>
         <source>Claims</source>
@@ -640,6 +1957,14 @@
         <translation>soha nem volt</translation>
     </message>
     <message>
+        <source>Confirmed</source>
+        <translation>Megerősítve</translation>
+    </message>
+    <message>
+        <source>Worked</source>
+        <translation>Működött</translation>
+    </message>
+    <message>
         <source>Everything worked. Well done.</source>
         <translation>Minden megvan. Szép munka.</translation>
     </message>
@@ -668,6 +1993,10 @@
         <translation>meglévő / igazolt</translation>
     </message>
     <message>
+        <source>Green: confirmed · amber: worked. Click a callsign to see the QSOs for that band; click the row for all bands.</source>
+        <translation>Zöld: megerősített · borostyánsárga: dolgozott. Kattintson egy hívójelre az adott sáv QSO-inak megtekintéséhez; kattintson az összes sáv sorára.</translation>
+    </message>
+    <message>
         <source>● confirmed  ○ worked  ·  double-click opens the first QSO. DXCC counts entities with a DXCC number; use Setup → General → Fill missing DXCC for older QSOs.</source>
         <translation>● igazolt  ○ meglévő  ·  a dupla kattintás megnyitja az első QSO-t. A DXCC a DXCC-számmal rendelkező entitásokat számolja; régebbi QSO-khoz használd a Beállítások → Általános → Hiányzó DXCC pótlása pontot.</translation>
     </message>
@@ -685,7 +2014,7 @@
     </message>
     <message>
         <source>All files (*)</source>
-        <translation type="unfinished">Minden fájl (*)</translation>
+        <translation>Minden fájl (*)</translation>
     </message>
     <message>
         <source>Paste verified external result JSON</source>
@@ -740,14 +2069,6 @@
         <translation>Kijelölve: %1 · kizárva: %2</translation>
     </message>
     <message>
-        <source>Entity candidates: %1 · zone candidates: %2 · excluded: %3</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Select a station profile above. Confirm that its QSOs are from one operating location; the profile alone does not verify this.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>VUCC preview</source>
         <translation>VUCC előnézet</translation>
     </message>
@@ -789,7 +2110,7 @@
     </message>
     <message>
         <source>Candidate GRID4: %1 / %2 · excluded: %3 · external rules verified: %4</source>
-        <translation type="unfinished"></translation>
+        <translation>GRID4 jelölt: %1 / %2 · kizárva: %3 · külső szabályok ellenőrizve: %4</translation>
     </message>
     <message>
         <source>yes</source>
@@ -798,6 +2119,14 @@
     <message>
         <source>no</source>
         <translation>nem</translation>
+    </message>
+    <message>
+        <source>Entity candidates: %1 · zone candidates: %2 · excluded: %3</source>
+        <translation>Szervezetek jelöltjei: %1 · zónajelöltek: %2 · kizárva: %3</translation>
+    </message>
+    <message>
+        <source>Select a station profile above. Confirm that its QSOs are from one operating location; the profile alone does not verify this.</source>
+        <translation>Válassza ki a fenti állomás profilt. Ellenőrizze, hogy a QSOs egy műveleti helyről származik, a profil önmagában nem igazolja ezt.</translation>
     </message>
 </context>
 <context>
@@ -883,6 +2212,10 @@
     <message>
         <source>Propagation</source>
         <translation>Terjedés</translation>
+    </message>
+    <message>
+        <source>FreeDV Reporter</source>
+        <translation>FreeDV riporter</translation>
     </message>
     <message>
         <source>Open statistics</source>
@@ -1052,6 +2385,10 @@
 <context>
     <name>BulkEditDialog</name>
     <message>
+        <source>Changed: %1 · unchanged: %2 · failed: %3</source>
+        <translation>Módosítva: %1 · változatlan: %2 · sikertelen: %3</translation>
+    </message>
+    <message>
         <source>CHANGE A FIELD ON %1 QSO</source>
         <translation>EGY MEZŐ MÓDOSÍTÁSA %1 QSO-BAN</translation>
     </message>
@@ -1072,6 +2409,10 @@
         <translation>Csak ahol a mező üres</translation>
     </message>
     <message>
+        <source>For QSL statuses, N is treated as empty. Other existing values are left unchanged when this option is enabled.</source>
+        <translation>A QSL állapotok esetén az N üresnek számít. A többi meglévő érték változatlan marad, ha ez az opció engedélyezve van.</translation>
+    </message>
+    <message>
         <source>With this many QSO the change runs in the background: the log stays usable and the progress shows in its header.</source>
         <translation>Ennyi QSO-nál a módosítás a háttérben fut: a napló használható marad, a haladás a fejlécében látszik.</translation>
     </message>
@@ -1080,19 +2421,199 @@
         <translation>Mégse</translation>
     </message>
     <message>
+        <source>Hide</source>
+        <translation>Elrejtés</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Bezárás</translation>
+    </message>
+    <message>
         <source>Change %1 QSO</source>
         <translation>%1 QSO módosítása</translation>
+    </message>
+    <message>
+        <source>Applying changes… Hiding this window does not cancel the operation.</source>
+        <translation>Módosítások alkalmazása... Az ablak elrejtése nem törli a műveletet.</translation>
     </message>
 </context>
 <context>
     <name>Cabrillo</name>
     <message>
+        <source>A header field contains a control character; correct it before export.</source>
+        <translation>A fejléc mező tartalmaz egy vezérlőkaraktert; javítsa ki az exportálás előtt.</translation>
+    </message>
+    <message>
         <source>The station callsign is missing</source>
         <translation>Hiányzik az állomás hívójele</translation>
     </message>
     <message>
+        <source>The station callsign contains invalid characters.</source>
+        <translation>Az állomás hívójele érvénytelen karaktereket tartalmaz.</translation>
+    </message>
+    <message>
         <source>The contest name is missing</source>
         <translation>Hiányzik a verseny neve</translation>
+    </message>
+    <message>
+        <source>CQ WPX RTTY requires RTTY category mode.</source>
+        <translation>A CQ WPX RTTY RTTY kategória módot igényel.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter requires MIXED, CW or SSB as the mode category; phone contacts may include FM.</source>
+        <translation>Az ARRL 10-Meter MIXED, CW vagy SSB módot igényel; a telefonos kapcsolatok között lehet FM.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter multi-operator entries require the mixed mode category.</source>
+        <translation>Az ARRL 10 méteres többkezelős bejegyzésekhez vegyes módú kategória szükséges.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter multi-operator entries require the operator callsigns.</source>
+        <translation>ARRL 10 méteres több operátoros bejegyzésekhez kezelői hívójelek szükségesek.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter requires the 10-meter band category.</source>
+        <translation>Az ARRL 10-Meterhez a 10 méteres sáv kategóriája szükséges.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter has no multi-operator QRP category.</source>
+        <translation>Az ARRL 10-Meternek nincs több operátoros QRP kategóriája.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter multi-operator entries use one transmitter.</source>
+        <translation>Az ARRL 10 méteres többkezelõs bejegyzések egy adót használnak.</translation>
+    </message>
+    <message>
+        <source>CQ WPX multi-operator entries require the operator callsigns.</source>
+        <translation>A CQ WPX több operátoros bejegyzésekhez operátori hívójelekre van szükség.</translation>
+    </message>
+    <message>
+        <source>CQ WPX multi-operator entries require the all band category.</source>
+        <translation>A CQ WPX több operátoros bejegyzésekhez az all band kategória szükséges.</translation>
+    </message>
+    <message>
+        <source>CQ WPX category band is not available for the selected contest.</source>
+        <translation>A CQ WPX kategória sávja nem érhető el a kiválasztott versenyen.</translation>
+    </message>
+    <message>
+        <source>CQ WPX category mode must match the selected contest.</source>
+        <translation>A CQ WPX kategória módnak meg kell felelnie a kiválasztott versenynek.</translation>
+    </message>
+    <message>
+        <source>CQ WW RTTY: QSO %1 has a missing or invalid callsign, UTC date or time.</source>
+        <translation>CQ WW RTTY: QSO %1 hiányzó vagy érvénytelen hívójel, UTC dátum vagy idő.</translation>
+    </message>
+    <message>
+        <source>CQ WW RTTY: QSO %1 has a missing or invalid sent or received signal report.</source>
+        <translation>CQ WW RTTY: A QSO %1 küldött vagy fogadott jel jelentése hiányzik vagy érvénytelen.</translation>
+    </message>
+    <message>
+        <source>CQ WW RTTY: QSO %1 needs a contest band or a frequency consistent with its band.</source>
+        <translation>CQ WW RTTY: A QSO %1-nak versenysávra vagy a sávjával megegyező frekvenciára van szüksége.</translation>
+    </message>
+    <message>
+        <source>CQ WW RTTY: QSO %1 requires transmitter ID 0 or 1 in APP_DECOLOG_CONTEST_TX_ID.</source>
+        <translation>CQ WW RTTY: A QSO %1 0 vagy 1 adóazonosítót igényel a APP_DECOLOG_CONTEST_TX_ID alkalmazásban.</translation>
+    </message>
+    <message>
+        <source>CQ WW RTTY: QSO %1 is not in RTTY mode.</source>
+        <translation>CQ WW RTTY: A QSO %1 nincs RTTY módban.</translation>
+    </message>
+    <message>
+        <source>CQ WW RTTY: QSO %1 requires sent and received exchanges with zone and location.</source>
+        <translation>CQ WW RTTY: A QSO %1 küldött és fogadott központokat igényel zónával és hellyel.</translation>
+    </message>
+    <message>
+        <source>CQ WW RTTY: QSO %1 has a sent location inconsistent with the DX station header.</source>
+        <translation>CQ WW RTTY: A QSO %1 küldési helye nem egyeztethető össze a DX állomás fejlécével.</translation>
+    </message>
+    <message>
+        <source>CQ WW RTTY: QSO %1 has a received location inconsistent with its recorded DXCC; review the log.</source>
+        <translation>CQ WW RTTY: A QSO %1 vételi helye nem egyeztethető össze a rögzített DXCC-vel; nézze át a naplót.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter: QSO %1 has cross-band, relayed or satellite data, or an invalid receive frequency; review it before export.</source>
+        <translation>ARRL 10-Meter: QSO %1 keresztsávú, közvetített vagy műholdadatokkal rendelkezik, vagy érvénytelen vételi frekvencia; exportálás előtt tekintse át.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter: QSO %1 has a station callsign different from the header; review it before export.</source>
+        <translation>ARRL 10-Meter: QSO %1 állomás hívójele eltér a fejléctől; exportálás előtt tekintse át.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter: QSO %1 has a missing or invalid contest frequency, band or mode; correct it before export.</source>
+        <translation>ARRL 10-Meter: QSO %1 hiányzó vagy érvénytelen versenyfrekvencia, sáv vagy mód; javítsa ki az exportálás előtt.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter: QSO %1 is missing a sent or received signal report; correct it before export.</source>
+        <translation>ARRL 10-Meter: QSO %1 hiányzik egy küldött vagy fogadott jel jelentés; javítsa ki az exportálás előtt.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter: QSO %1 has a signal report that does not fit the Cabrillo field; correct it before export.</source>
+        <translation>ARRL 10-Meter: QSO %1 olyan jeljelentéssel rendelkezik, amely nem illeszkedik a Cabrillo mezőhöz; javítsa ki az exportálás előtt.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter: QSO %1 is missing a recorded sent or received exchange; correct it before export.</source>
+        <translation>ARRL 10-Meter: QSO %1 hiányzik egy rögzített küldött vagy fogadott adatcsere; javítsa ki az exportálás előtt.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter: QSO %1 has an exchange that does not fit the Cabrillo field; correct it before export.</source>
+        <translation>ARRL 10-Meter: QSO %1 van egy cseréje, amely nem illeszkedik a Cabrillo mezőbe; javítsa ki az exportálás előtt.</translation>
+    </message>
+    <message>
+        <source>CQ WPX RTTY: QSO %1 has a mode or band outside the contest; review it before export.</source>
+        <translation>CQ WPX RTTY: A QSO %1-nak van egy módja vagy sávja a versenyen kívül; exportálás előtt tekintse át.</translation>
+    </message>
+    <message>
+        <source>CQ WPX: QSO %1 has a mode or band outside the contest; review it before export.</source>
+        <translation>CQ WPX: A QSO %1-nak van egy módja vagy sávja a versenyen kívül; exportálás előtt tekintse át.</translation>
+    </message>
+    <message>
+        <source>CQ WPX: QSO %1 is missing a sent or received signal report; correct it before export.</source>
+        <translation>CQ WPX: QSO %1 hiányzik egy küldött vagy fogadott jel jelentés; javítsa ki az exportálás előtt.</translation>
+    </message>
+    <message>
+        <source>CQ WPX: QSO %1 has a signal report that does not fit the Cabrillo field; correct it before export.</source>
+        <translation>CQ WPX: A QSO %1 jeljelentése nem illik a Cabrillo mezőhöz; javítsa ki az exportálás előtt.</translation>
+    </message>
+    <message>
+        <source>CQ WPX: QSO %1 requires transmitter ID 0 or 1 for MULTI-TWO.</source>
+        <translation>CQ WPX: A QSO %1 0 vagy 1 adóazonosítót igényel a MULTI-TWO esetén.</translation>
+    </message>
+    <message>
+        <source>CQ WPX: QSO %1 has no valid recorded sent serial; correct it before export.</source>
+        <translation>CQ WPX: QSO %1 nem rendelkezik érvényes rögzített elküldött sorozattal; javítsa ki az exportálás előtt.</translation>
+    </message>
+    <message>
+        <source>CQ WPX: QSO %1 has no valid recorded received serial; correct it before export.</source>
+        <translation>CQ WPX: QSO %1 nem rendelkezik érvényes rögzített fogadott sorozattal; javítsa ki az exportálás előtt.</translation>
+    </message>
+    <message>
+        <source>QSO %1 has no mode; correct it before export.</source>
+        <translation>A QSO %1-nak nincs módja; javítsa ki az exportálás előtt.</translation>
+    </message>
+    <message>
+        <source>QSO %1 has a missing or invalid frequency or band; correct it before export.</source>
+        <translation>A QSO %1 frekvenciája vagy sávja hiányzik vagy érvénytelen; javítsa ki az exportálás előtt.</translation>
+    </message>
+    <message>
+        <source>QSO %1 has whitespace or control characters in a signal report; correct it before export.</source>
+        <translation>A QSO %1 szóközt vagy vezérlőkaraktereket tartalmaz a jeljelentésben; javítsa ki az exportálás előtt.</translation>
+    </message>
+    <message>
+        <source>QSO %1 has a line break in its contest exchange; correct it before export.</source>
+        <translation>A QSO %1 versenybörzében sortörés van; javítsa ki az exportálás előtt.</translation>
+    </message>
+    <message>
+        <source>QSO %1 has a missing or invalid callsign; correct it before export.</source>
+        <translation>A QSO %1 hívójele hiányzik vagy érvénytelen; javítsa ki az exportálás előtt.</translation>
+    </message>
+    <message>
+        <source>CQ WPX: QSO %1 is too long to place the transmitter ID in column 81; review its fields.</source>
+        <translation>CQ WPX: A QSO %1 túl hosszú ahhoz, hogy az adóazonosítót a 81. oszlopba helyezze; tekintse át a mezőit.</translation>
+    </message>
+    <message>
+        <source>QSO %1 has a missing callsign or a missing or invalid date or time; correct it before export.</source>
+        <translation>A QSO %1 hívójele hiányzik, vagy hiányzik vagy érvénytelen dátum vagy idő; javítsa ki az exportálás előtt.</translation>
     </message>
     <message>
         <source>No usable QSO</source>
@@ -1138,6 +2659,18 @@ Az a hívójel, amivel a Decodium dolgozik, magától megjelenik itt.</translati
     <message>
         <source>NEW DXCC on %1</source>
         <translation>ÚJ DXCC ezen: %1</translation>
+    </message>
+    <message>
+        <source>Show map</source>
+        <translation>Térkép megjelenítése</translation>
+    </message>
+    <message>
+        <source>Preview the flight from your station to this callsign</source>
+        <translation>Tekintse meg a járat előnézetét az állomásáról erre a hívójelre</translation>
+    </message>
+    <message>
+        <source>The station and destination positions are needed to show the map</source>
+        <translation>A térkép megjelenítéséhez szükség van az állomásra és a célállomásra</translation>
     </message>
     <message>
         <source>Distance</source>
@@ -1197,7 +2730,7 @@ Az a hívójel, amivel a Decodium dolgozik, magától megjelenik itt.</translati
     </message>
     <message>
         <source>Entity</source>
-        <translation type="unfinished">Entitás</translation>
+        <translation>Entitás</translation>
     </message>
     <message>
         <source>Loading QSOs…</source>
@@ -1220,6 +2753,10 @@ Az a hívójel, amivel a Decodium dolgozik, magától megjelenik itt.</translati
     <message>
         <source>Unconfirmed</source>
         <translation>Nincs megerősítve</translation>
+    </message>
+    <message>
+        <source>DXCC differs: CTY %1 (%2); callbook %3 (%4). Verify before logging.</source>
+        <translation>A DXCC különbözik: CTY %1 (%2); hívókönyv %3 (%4). Bejelentkezés előtt ellenőrizze.</translation>
     </message>
     <message>
         <source>View on QRZ.com</source>
@@ -1292,16 +2829,28 @@ Az a hívójel, amivel a Decodium dolgozik, magától megjelenik itt.</translati
         <translation>A módosítások azonnal mentésre kerülnek. Egy offline másolat megmarad; az Újratöltés újra beolvassa az eredeti fájlt.</translation>
     </message>
     <message>
+        <source>Choosing a new source keeps this list&apos;s existing column settings.</source>
+        <translation>Ha új forrást választ, a lista meglévő oszlopbeállításai megmaradnak.</translation>
+    </message>
+    <message>
         <source>%1 entries · imported %2</source>
         <translation>%1 bejegyzés · importálva: %2</translation>
+    </message>
+    <message>
+        <source>Offline copy only; choose a source file to enable reload.</source>
+        <translation>Csak offline másolat; válasszon egy forrásfájlt az újratöltés engedélyezéséhez.</translation>
     </message>
     <message>
         <source>Reload</source>
         <translation>Újratöltés</translation>
     </message>
     <message>
+        <source>Choose source…</source>
+        <translation>Válassz forrást…</translation>
+    </message>
+    <message>
         <source>Remove</source>
-        <translation type="unfinished">Eltávolítás</translation>
+        <translation>Eltávolítás</translation>
     </message>
     <message>
         <source>Add a list…</source>
@@ -1321,7 +2870,7 @@ Az a hívójel, amivel a Decodium dolgozik, magától megjelenik itt.</translati
     </message>
     <message>
         <source>Auto</source>
-        <translation type="unfinished">Auto</translation>
+        <translation>Auto</translation>
     </message>
     <message>
         <source>Comma</source>
@@ -1393,7 +2942,11 @@ Az a hívójel, amivel a Decodium dolgozik, magától megjelenik itt.</translati
     </message>
     <message>
         <source>All files (*)</source>
-        <translation type="unfinished">Minden fájl (*)</translation>
+        <translation>Minden fájl (*)</translation>
+    </message>
+    <message>
+        <source>Choose a local source for this list</source>
+        <translation>Válasszon helyi forrást ehhez a listához</translation>
     </message>
     <message>
         <source>Remove list</source>
@@ -1476,6 +3029,18 @@ Az a hívójel, amivel a Decodium dolgozik, magától megjelenik itt.</translati
         <translation>DX Cluster</translation>
     </message>
     <message>
+        <source>%1 · radio %2 · rotor %3</source>
+        <translation>%1 · rádió %2 · rotor %3</translation>
+    </message>
+    <message>
+        <source>No spot selected</source>
+        <translation>Nincs kiválasztott hely</translation>
+    </message>
+    <message>
+        <source>Last: %1</source>
+        <translation>Utolsó: %1</translation>
+    </message>
+    <message>
         <source>%1/%2 online</source>
         <translation>%1/%2 online</translation>
     </message>
@@ -1525,11 +3090,11 @@ Az a hívójel, amivel a Decodium dolgozik, magától megjelenik itt.</translati
     </message>
     <message>
         <source>DXCC</source>
-        <translation type="unfinished">DXCC</translation>
+        <translation>DXCC</translation>
     </message>
     <message>
         <source>Propagation</source>
-        <translation type="unfinished">Terjedés</translation>
+        <translation>Terjedés</translation>
     </message>
     <message>
         <source>Freshness min</source>
@@ -1546,6 +3111,22 @@ Az a hívójel, amivel a Decodium dolgozik, magától megjelenik itt.</translati
     <message>
         <source>Show in Call info</source>
         <translation>Megjelenítés a Hívójel-infóban</translation>
+    </message>
+    <message>
+        <source>Tune on radio 1</source>
+        <translation>Rádióhangolás 1</translation>
+    </message>
+    <message>
+        <source>Tune on radio 2</source>
+        <translation>Rádióhangolás 2</translation>
+    </message>
+    <message>
+        <source>Point rotor 1</source>
+        <translation>Pont rotor 1</translation>
+    </message>
+    <message>
+        <source>Point rotor 2</source>
+        <translation>Pont rotor 2</translation>
     </message>
     <message>
         <source>Point the rotor at %1 (%2°)</source>
@@ -1672,6 +3253,18 @@ Az a hívójel, amivel a Decodium dolgozik, magától megjelenik itt.</translati
         <translation>szorzó</translation>
     </message>
     <message>
+        <source>Outside contest</source>
+        <translation>Külső verseny</translation>
+    </message>
+    <message>
+        <source>Outside band</source>
+        <translation>Zenekaron kívül</translation>
+    </message>
+    <message>
+        <source>Points ?</source>
+        <translation>Pontok?</translation>
+    </message>
+    <message>
         <source>unconf.</source>
         <translation>nem ig.</translation>
     </message>
@@ -1721,7 +3314,7 @@ Az a hívójel, amivel a Decodium dolgozik, magától megjelenik itt.</translati
     </message>
     <message>
         <source>Modes</source>
-        <translation type="unfinished">Módok</translation>
+        <translation>Módok</translation>
     </message>
     <message>
         <source>DX Assistant available modes</source>
@@ -2144,6 +3737,10 @@ Az a hívójel, amivel a Decodium dolgozik, magától megjelenik itt.</translati
         <translation>Verseny</translation>
     </message>
     <message>
+        <source>Unavailable</source>
+        <translation>Nem elérhető</translation>
+    </message>
+    <message>
         <source>Contest entry · no session</source>
         <translation>Verseny bevitel · nincs munkamenet</translation>
     </message>
@@ -2188,6 +3785,14 @@ Az a hívójel, amivel a Decodium dolgozik, magától megjelenik itt.</translati
         <translation>Sorsz. v</translation>
     </message>
     <message>
+        <source>Band-scoped serial macros are unavailable while radio 2 has focus; select radio 1.</source>
+        <translation>A sáv hatókörű soros makrók nem érhetők el, amíg a Radio 2 fókuszban van; válassza ki a rádiót 1.</translation>
+    </message>
+    <message>
+        <source>The selected serial grant changed; review it before transmitting.</source>
+        <translation>A kiválasztott sorozattámogatás megváltozott; továbbítás előtt nézze át.</translation>
+    </message>
+    <message>
         <source>%1 · log</source>
         <translation>%1 · napló</translation>
     </message>
@@ -2202,6 +3807,22 @@ Az a hívójel, amivel a Decodium dolgozik, magától megjelenik itt.</translati
     <message>
         <source>Log</source>
         <translation>Napló</translation>
+    </message>
+    <message>
+        <source>Use experimental serial %1 · band %2 · event %3 · authority %4</source>
+        <translation>Kísérleti soros %1 használata · %2 sáv · esemény %3 · jogosultság %4</translation>
+    </message>
+    <message>
+        <source>Use experimental serial %1 · scope %2 · authority %3</source>
+        <translation>Kísérleti soros %1 használata · hatókör %2 · jogosultság %3</translation>
+    </message>
+    <message>
+        <source>Use experimental serial: no grant available</source>
+        <translation>Kísérleti sorozat használata: nem áll rendelkezésre támogatás</translation>
+    </message>
+    <message>
+        <source>UDP IDs are unauthenticated; multiple authorities can issue the same number. Verify before transmitting.</source>
+        <translation>Az UDP-azonosítók nem hitelesítettek; több hatóság is kiadhatja ugyanazt a számot. Az átvitel előtt ellenőrizze.</translation>
     </message>
     <message>
         <source>no known call</source>
@@ -2257,6 +3878,30 @@ Az a hívójel, amivel a Decodium dolgozik, magától megjelenik itt.</translati
 <context>
     <name>ContestNetPanel</name>
     <message>
+        <source>None</source>
+        <translation>Nincs</translation>
+    </message>
+    <message>
+        <source>Offered</source>
+        <translation>Felajánlott</translation>
+    </message>
+    <message>
+        <source>Pending</source>
+        <translation>Függőben</translation>
+    </message>
+    <message>
+        <source>Accepted</source>
+        <translation>Elfogadva</translation>
+    </message>
+    <message>
+        <source>Declined</source>
+        <translation>Elutasítva</translation>
+    </message>
+    <message>
+        <source>Completed</source>
+        <translation>Befejezve</translation>
+    </message>
+    <message>
         <source>Station network</source>
         <translation>Állomáshálózat</translation>
     </message>
@@ -2284,6 +3929,22 @@ Az a hívójel, amivel a Decodium dolgozik, magától megjelenik itt.</translati
         <source> · sent %1 · received %2</source>
         <translation> · küldve %1 · fogadva %2</translation>
     </message>
+    <message>
+        <source>Serial experiment…</source>
+        <translation>Soros kísérlet…</translation>
+    </message>
+    <message>
+        <source>Multiplier handoff…</source>
+        <translation>Szorzó átadás…</translation>
+    </message>
+    <message>
+        <source>Compare logs…</source>
+        <translation>Naplók összehasonlítása…</translation>
+    </message>
+    <message>
+        <source>QSO transfer experiment…</source>
+        <translation>QSO átviteli kísérlet…</translation>
+    </message>
     <message numerus="yes">
         <source>%n QSO</source>
         <translation>
@@ -2305,6 +3966,630 @@ Az a hívójel, amivel a Decodium dolgozik, magától megjelenik itt.</translati
     <message>
         <source>Spot %1</source>
         <translation>Spot %1</translation>
+    </message>
+    <message>
+        <source>Multiplier handoff</source>
+        <translation>Szorzó átadás</translation>
+    </message>
+    <message>
+        <source>Experimental station network</source>
+        <translation>Kísérleti állomás hálózat</translation>
+    </message>
+    <message>
+        <source>Enter a frequency in whole hertz.</source>
+        <translation>Adjon meg egy frekvenciát teljes hertzben.</translation>
+    </message>
+    <message>
+        <source>Station identities are not authenticated and delivery is not confirmed. Agree the same contest scope with the other station. This station ID: %1</source>
+        <translation>Az állomások azonosítása nincs hitelesítve, és a kézbesítés nincs megerősítve. Egyezzen meg ugyanazt a versenykört a másik állomással. Az állomás azonosítója: %1</translation>
+    </message>
+    <message>
+        <source>Status messages can be lost and station identities can be impersonated. Retry or verify status with the other operator.</source>
+        <translation>Az állapotüzenetek elveszhetnek, és az állomásazonosítók megszemélyesíthetők. Próbálja újra, vagy ellenőrizze az állapotot a másik operátorral.</translation>
+    </message>
+    <message>
+        <source>Accepted incoming skeds appear in Activity once per app session, from five minutes before to ten minutes after the scheduled time while this scope is configured.</source>
+        <translation>Az elfogadott bejövő skedek alkalmazásmunkamenetenként egyszer jelennek meg a tevékenységben, az ütemezett időpont előtt öt perccel az után tíz perccel, amíg ez a hatókör konfigurálva van.</translation>
+    </message>
+    <message>
+        <source>Contest scope</source>
+        <translation>Verseny hatóköre</translation>
+    </message>
+    <message>
+        <source>Same scope on every station</source>
+        <translation>Ugyanaz a kör minden állomáson</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>Alkalmaz</translation>
+    </message>
+    <message>
+        <source>Active scope: %1</source>
+        <translation>Aktív hatótáv: %1</translation>
+    </message>
+    <message>
+        <source>none</source>
+        <translation>nincs</translation>
+    </message>
+    <message>
+        <source>Recipient station ID</source>
+        <translation>Címzett állomás azonosítója</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Hívójel</translation>
+    </message>
+    <message>
+        <source>Frequency (Hz)</source>
+        <translation>Frekvencia (Hz)</translation>
+    </message>
+    <message>
+        <source>Send offer</source>
+        <translation>Ajánlat küldése</translation>
+    </message>
+    <message>
+        <source>Sked time UTC (optional)</source>
+        <translation>Sked time UTC (opcionális)</translation>
+    </message>
+    <message>
+        <source>Skeds require a station version that supports them.</source>
+        <translation>A Sked-ekhez olyan állomásverzió szükséges, amely támogatja őket.</translation>
+    </message>
+    <message>
+        <source>Received offers</source>
+        <translation>Beérkezett ajánlatok</translation>
+    </message>
+    <message>
+        <source>%1 · %2 Hz · from %3 · %4 UTC</source>
+        <translation>%1 · %2 Hz · %3 -tól · %4 UTC</translation>
+    </message>
+    <message>
+        <source>Sked: %1</source>
+        <translation>Sked: %1</translation>
+    </message>
+    <message>
+        <source>Accept</source>
+        <translation>Elfogadás</translation>
+    </message>
+    <message>
+        <source>Decline</source>
+        <translation>Elutasítás</translation>
+    </message>
+    <message>
+        <source>Complete</source>
+        <translation>Teljes</translation>
+    </message>
+    <message>
+        <source>Resend status</source>
+        <translation>Újraküldés állapota</translation>
+    </message>
+    <message>
+        <source>History</source>
+        <translation>Előzmények</translation>
+    </message>
+    <message>
+        <source>Sent offers — reported status is unauthenticated</source>
+        <translation>Elküldött ajánlatok – a bejelentett állapot nem hitelesített</translation>
+    </message>
+    <message>
+        <source>%1 · %2 Hz · to %3 · %4 UTC</source>
+        <translation>%1 · %2 Hz · - %3 · %4 UTC</translation>
+    </message>
+    <message>
+        <source>No status received</source>
+        <translation>Nem érkezett állapot</translation>
+    </message>
+    <message>
+        <source>Retry</source>
+        <translation>Próbálja újra</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Bezárás</translation>
+    </message>
+    <message>
+        <source>Handoff history</source>
+        <translation>Az átadás története</translation>
+    </message>
+    <message>
+        <source>History begins when this feature is installed; older changes may be missing. Remote states are unauthenticated.</source>
+        <translation>Az előzmények a szolgáltatás telepítésével kezdődnek; régebbi változtatások hiányozhatnak. A távoli állapotok nem hitelesítettek.</translation>
+    </message>
+    <message>
+        <source>%1 UTC · %2 → %3</source>
+        <translation>%1 UTC · %2 → %3</translation>
+    </message>
+    <message>
+        <source>Contest serial event review</source>
+        <translation>Versenysorozat eseményeinek áttekintése</translation>
+    </message>
+    <message>
+        <source>Event: %1 · session: %2</source>
+        <translation>Esemény: %1 · munkamenet: %2</translation>
+    </message>
+    <message>
+        <source>No band serial event is bound to this session.</source>
+        <translation>Ehhez a szekcióhoz semmilyen zenekari sorozat esemény nincs kötve.</translation>
+    </message>
+    <message>
+        <source>Pending or unused granted requests from this station can be retired. Check whether a granted number was already sent on air; never reuse a retired number.</source>
+        <translation>Az állomástól származó függőben lévő vagy fel nem használt kérések visszavonhatók. Ellenőrizze, hogy az engedélyezett számot elküldték-e már éterben; soha ne használjon fel újra egy nyugdíjas számot.</translation>
+    </message>
+    <message>
+        <source>%1 · %2 · serial %3 · authority %4 · requester %5 · request %6</source>
+        <translation>%1 · %2 · soros %3 · jogosultság %4 · kérő %5 · kérés %6</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>nyugdíjas</translation>
+    </message>
+    <message>
+        <source>paused: serial %1 already assigned</source>
+        <translation>szüneteltetett: soros %1 már hozzá van rendelve</translation>
+    </message>
+    <message>
+        <source>paused: retired serial %1 returned</source>
+        <translation>szünetel: a %1 megszűnt sorozata visszaérkezett</translation>
+    </message>
+    <message>
+        <source>Retire…</source>
+        <translation>Nyugdíjba vonulás…</translation>
+    </message>
+    <message>
+        <source>Requests may change while you browse. Refresh before making decisions.</source>
+        <translation>A kérések böngészés közben változhatnak. Döntéshozatal előtt frissítsen.</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>Előző</translation>
+    </message>
+    <message>
+        <source>Page %1</source>
+        <translation>Oldal %1</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>Következő</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>Frissítés</translation>
+    </message>
+    <message>
+        <source>Retire serial request?</source>
+        <translation>Megszünteti a sorozatkérést?</translation>
+    </message>
+    <message>
+        <source>Serial request retired. The authority may have reserved a serial; do not reuse it.</source>
+        <translation>A soros kérés visszavonva. Előfordulhat, hogy a hatóság lefoglalt egy sorozatot; ne használja újra.</translation>
+    </message>
+    <message>
+        <source>Retire granted serial %1 for %2? Check whether it was sent on air. It will be permanently unavailable for this request; never reuse it. A QSO already logged cannot be retired this way.</source>
+        <translation>A %2 sorozatú %1 visszavonása? Ellenőrizze, hogy adásba került-e. Ennél a kérésnél végleg nem lesz elérhető; soha ne használd fel újra. A már bejelentkezett QSO-t nem lehet így megszüntetni.</translation>
+    </message>
+    <message>
+        <source>Retire request %1 for %2? The authority may already have reserved a serial. Never reuse that number.</source>
+        <translation>A %1 kérelmének visszavonása a %2 számára? Lehet, hogy a hatóság már lefoglalt egy sorozatot. Soha ne használja újra ezt a számot.</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Mégse</translation>
+    </message>
+    <message>
+        <source>Retire request</source>
+        <translation>Nyugdíjkérelem</translation>
+    </message>
+    <message>
+        <source>Experimental serial authority</source>
+        <translation>Kísérleti soros jogosultság</translation>
+    </message>
+    <message>
+        <source>Test only · configured for this session</source>
+        <translation>Csak teszt · konfigurálva ehhez a munkamenethez</translation>
+    </message>
+    <message>
+        <source>Experimental UDP serials. Sender IDs are not authenticated; multiple authorities can issue the same number. A grant must be selected explicitly for each manual QSO.</source>
+        <translation>Kísérleti UDP sorozatok. A feladóazonosítók nincsenek hitelesítve; több hatóság is kiadhatja ugyanazt a számot. Minden kézi QSO-hoz kifejezetten ki kell választani egy támogatást.</translation>
+    </message>
+    <message>
+        <source>This station ID: %1. Select one authority for the contest. Configuration is cleared on restart; after reconfiguration a saved request resumes when the network is on. Leave both fields empty to disable.</source>
+        <translation>Az állomás azonosítója: %1. Válasszon ki egy hatóságot a versenyhez. A konfiguráció törlődik újraindításkor; az újrakonfigurálás után a mentett kérés folytatódik, ha a hálózat be van kapcsolva. A letiltáshoz hagyja üresen mindkét mezőt.</translation>
+    </message>
+    <message>
+        <source>CQ WPX serials by band (experimental)</source>
+        <translation>CQ WPX sorozatok sávonként (kísérleti)</translation>
+    </message>
+    <message>
+        <source>Event ID</source>
+        <translation>Esemény azonosítója</translation>
+    </message>
+    <message>
+        <source>Band for this station</source>
+        <translation>Zenekar ennek az állomásnak</translation>
+    </message>
+    <message>
+        <source>For example: 20m</source>
+        <translation>Például: 20m</translation>
+    </message>
+    <message>
+        <source>Use the same event ID and one authority on every station. Apply the new band before requesting a serial. Check the QSO band before transmitting.</source>
+        <translation>Minden állomáson ugyanazt az eseményazonosítót és egy hatóságot használja. Alkalmazza az új sávot, mielőtt egy sorozatot kér. Az átvitel előtt ellenőrizze a QSO sávot.</translation>
+    </message>
+    <message>
+        <source>Authority station ID</source>
+        <translation>Hatósági állomás azonosítója</translation>
+    </message>
+    <message>
+        <source>Explicit authority ID</source>
+        <translation>Explicit hatóság azonosítója</translation>
+    </message>
+    <message>
+        <source>Minimum serial</source>
+        <translation>Minimális sorozatszám</translation>
+    </message>
+    <message>
+        <source>Review the old request before associating it with the current contest. Verify scope and authority with the other stations. Scope: %1 · authority: %2 · state: %3 · serial: %4 · request: %5 · contest session: %6 · contest: %7</source>
+        <translation>Tekintse át a régi kérést, mielőtt a jelenlegi versenyhez csatlakozna. Ellenőrizze a többi állomás hatókörét és hatáskörét. %1 · hatóság: %2 · állam: %3 · sorozat: %4 · kérés: %5 · versenyülés: %6 · verseny: %7</translation>
+    </message>
+    <message>
+        <source>Review band event</source>
+        <translation>Felülvizsgálati sáv esemény</translation>
+    </message>
+    <message>
+        <source>Review old request</source>
+        <translation>A régi kérelem felülvizsgálata</translation>
+    </message>
+    <message>
+        <source>No unbound request is available for review.</source>
+        <translation>Nem áll rendelkezésre független kérelem felülvizsgálatra.</translation>
+    </message>
+    <message>
+        <source>Associate with this contest</source>
+        <translation>Társul a verseny</translation>
+    </message>
+    <message>
+        <source>Request associated with this contest.</source>
+        <translation>A kéréssel kapcsolatban.</translation>
+    </message>
+    <message>
+        <source>Applied for this session.</source>
+        <translation>Jelentkeztem erre az ülésre.</translation>
+    </message>
+    <message>
+        <source>Request / retry</source>
+        <translation>Kérelem / visszaállítás</translation>
+    </message>
+    <message>
+        <source>Checking the saved request…</source>
+        <translation>A mentett kérés ellenőrzése...</translation>
+    </message>
+    <message>
+        <source>Experimental QSO transfer</source>
+        <translation>Kísérleti QSO transzfer</translation>
+    </message>
+    <message>
+        <source>Shared-key mode encrypts only this experimental transfer. Group and station IDs remain visible; anyone with the key can impersonate a station. Legacy QSO and other network messages remain unencrypted. Use a new random key and transfer ID, and share the key separately.</source>
+        <translation>Megosztott-kulcs mód titkosítja csak ezt a kísérleti transzfer. Csoportos és állomás azonosítói továbbra is látható; bárki, aki a kulcs lehet megszemélyesíteni egy állomás. Legacy QSO és más hálózati üzenetek nem titkosítva maradnak. Új, véletlenszerűen kiválasztott kulcsot és továbbítási azonosítót használjon, és a kulcsot külön-külön ossza meg.</translation>
+    </message>
+    <message>
+        <source>Experimental UDP broadcast: QSO data is not encrypted and any listener on the network may read it. Station IDs are not authenticated. Only share data with trusted stations and networks.</source>
+        <translation>Kísérleti UDP adás: QSO adatok nem titkosítva, és bármely hallgató a hálózaton lehet olvasni. Állomás azonosítókat nem hitelesítik. Csak az adatok megosztására megbízható állomások és hálózatok.</translation>
+    </message>
+    <message>
+        <source>Your station ID: %1. Both stations must enter the same transfer ID. The receiver arms first; the sender then sends one QSO. Received data is added only after review and confirmation.</source>
+        <translation>Az állomás azonosítója: %1. Mindkét állomásnak meg kell adnia ugyanazt a transzfer ID. A fogadó kar először; a feladó majd küld egy QSO. Kapott adatokat csak a felülvizsgálat és a megerősítés után.</translation>
+    </message>
+    <message>
+        <source>Shared key (64 hexadecimal characters; optional)</source>
+        <translation>Megosztott kulcs (64 hexadecimális karakter; választható)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Megjelenítés</translation>
+    </message>
+    <message>
+        <source>Generate</source>
+        <translation>Létrehoz</translation>
+    </message>
+    <message>
+        <source>Use key</source>
+        <translation>Használja a kulcsot</translation>
+    </message>
+    <message>
+        <source>Set the same random key on both stations before arming or sending. Leave it empty and choose Use key for unencrypted mode. Keys are not saved and are removed from this session when this window closes.</source>
+        <translation>Élesítés vagy küldés előtt mindkét állomáson állítsa be ugyanazt a véletlenszerű gombot. Hagyja üresen, és válassza a Kulcs használata titkosítatlan módhoz lehetőséget. A kulcsok nem kerülnek mentésre, és az ablak bezárásakor törlődnek ebből a munkamenetből.</translation>
+    </message>
+    <message>
+        <source>Other station ID</source>
+        <translation>Egyéb állomásazonosító</translation>
+    </message>
+    <message>
+        <source>Transfer ID</source>
+        <translation>Átigazolási azonosító</translation>
+    </message>
+    <message>
+        <source>QSO UUID to send</source>
+        <translation>QSO UUID küldendő</translation>
+    </message>
+    <message>
+        <source>Arm receiver</source>
+        <translation>Kar vevő</translation>
+    </message>
+    <message>
+        <source>Send QSO</source>
+        <translation>QSO küldése</translation>
+    </message>
+    <message>
+        <source>Request missing</source>
+        <translation>Hiányzik a kérés</translation>
+    </message>
+    <message>
+        <source>Review received QSO…</source>
+        <translation>Értékelés érkezett QSO…</translation>
+    </message>
+    <message>
+        <source>Cannot review the received QSO; check the current log.</source>
+        <translation>A kapott QSO nem ellenőrizhető; ellenőrizze az aktuális naplót.</translation>
+    </message>
+    <message>
+        <source>Received %1 · UUID %2 · revision %3 · deleted %4</source>
+        <translation>Érkezett %1 · UUID %2 · revízió %3 · törölve %4</translation>
+    </message>
+    <message>
+        <source>yes</source>
+        <translation>igen</translation>
+    </message>
+    <message>
+        <source>no</source>
+        <translation>nem</translation>
+    </message>
+    <message>
+        <source>The receiver automatically requests the first or missing fragments every two seconds. Transfer state expires after five minutes of inactivity. If integrity verification fails, arm the receiver again. Closing this window clears the transfer.</source>
+        <translation>A vevő két másodpercenként automatikusan lekéri az első vagy hiányzó töredékeket. Az átviteli állapot öt perc inaktivitás után lejár. Ha az integritás ellenőrzése sikertelen, élesítse újra a vevőt. Az ablak bezárása törli az átvitelt.</translation>
+    </message>
+    <message>
+        <source>Choose another DecoDXLog log</source>
+        <translation>Válasszon másik DecoDXLog naplót</translation>
+    </message>
+    <message>
+        <source>DecoDXLog logs (*.sqlite *.db)</source>
+        <translation>DecoDXLog naplók (*.sqlite *.db)</translation>
+    </message>
+    <message>
+        <source>All files (*)</source>
+        <translation>Minden fájl (*)</translation>
+    </message>
+    <message>
+        <source>Cannot start comparison; choose an existing log and reopen the current log if necessary.</source>
+        <translation>Nem lehet elindítani az összehasonlítást; válasszon egy meglévő naplót, és szükség esetén nyissa meg újra az aktuális naplót.</translation>
+    </message>
+    <message>
+        <source>Compare station logs</source>
+        <translation>Hasonlítsa össze az állomásnaplókat</translation>
+    </message>
+    <message>
+        <source>Snapshot comparison · imports require confirmation</source>
+        <translation>Pillanatképek összehasonlítása · Az importálás megerősítést igényel</translation>
+    </message>
+    <message>
+        <source>Only current log</source>
+        <translation>Csak az aktuális napló</translation>
+    </message>
+    <message>
+        <source>Only selected log</source>
+        <translation>Csak a kiválasztott napló</translation>
+    </message>
+    <message>
+        <source>Revision differs</source>
+        <translation>A felülvizsgálat különbözik</translation>
+    </message>
+    <message>
+        <source>Content differs</source>
+        <translation>A tartalom eltérő</translation>
+    </message>
+    <message>
+        <source>Deletion differs</source>
+        <translation>A törlés eltérő</translation>
+    </message>
+    <message>
+        <source>Compare the open log with a local copy from another station. The comparison does not contact the station. Missing QSO can be imported after inspection and confirmation. Matching covers ADIF fields only; attachments and local metadata are excluded.</source>
+        <translation>Hasonlítsa össze a nyitott naplót egy másik állomás helyi másolatával. Az összehasonlítás nem veszi fel a kapcsolatot az állomással. A hiányzó QSO ellenőrzés és megerősítés után importálható. Az egyező csak az ADIF mezőket fedi le; mellékletek és helyi metaadatok kizárva.</translation>
+    </message>
+    <message>
+        <source>Choose log…</source>
+        <translation>Napló kiválasztása…</translation>
+    </message>
+    <message>
+        <source>Cancel comparison</source>
+        <translation>Összehasonlítás megszakítása</translation>
+    </message>
+    <message>
+        <source>Comparing snapshots…</source>
+        <translation>Pillanatképek összehasonlítása…</translation>
+    </message>
+    <message>
+        <source>A log changed or was replaced; compare again.</source>
+        <translation>Egy napló megváltozott vagy ki lett cserélve; hasonlítsa össze újra.</translation>
+    </message>
+    <message>
+        <source>Matching %1 · only current %2 · only selected %3 · revision %4 · content %5 · deletion %6</source>
+        <translation>Egyező %1 · csak aktuális %2 · csak kiválasztva %3 · revízió %4 · tartalom %5 · törlés %6</translation>
+    </message>
+    <message>
+        <source>Showing the first 200 differences; counts include all records.</source>
+        <translation>Az első 200 különbség megjelenítése; a számok tartalmazzák az összes rekordot.</translation>
+    </message>
+    <message>
+        <source>Current: %1 %2 %3 %4 · rev %5</source>
+        <translation>Jelenlegi: %1 %2 %3 %4 · fordulat %5</translation>
+    </message>
+    <message>
+        <source>Selected: %1 %2 %3 %4 · rev %5</source>
+        <translation>Kiválasztva: %1 %2 %3 %4 · rev %5</translation>
+    </message>
+    <message>
+        <source>Inspect all fields…</source>
+        <translation>Vizsgálja meg az összes mezőt…</translation>
+    </message>
+    <message>
+        <source>A log changed; compare again.</source>
+        <translation>Egy napló megváltozott; hasonlítsa össze újra.</translation>
+    </message>
+    <message>
+        <source>%1: current %2 · selected %3</source>
+        <translation>%1: jelenlegi %2 · kiválasztott %3</translation>
+    </message>
+    <message>
+        <source>not present</source>
+        <translation>nincs jelen</translation>
+    </message>
+    <message>
+        <source>%1 additional fields omitted</source>
+        <translation>%1 további mezők kimaradva</translation>
+    </message>
+    <message>
+        <source>Inspect QSO fields</source>
+        <translation>Ellenőrizze a QSO mezőket</translation>
+    </message>
+    <message>
+        <source>Read-only snapshot · no changes applied</source>
+        <translation>Csak olvasható pillanatkép · nincs módosítás alkalmazva</translation>
+    </message>
+    <message>
+        <source>Fields are shown up to 2048 characters. Long values are marked; attachments and local metadata are not shown.</source>
+        <translation>A mezők legfeljebb 2048 karakter hosszúak. A hosszú értékek meg vannak jelölve; a mellékletek és a helyi metaadatok nem jelennek meg.</translation>
+    </message>
+    <message>
+        <source>Sender %1 · source log %2</source>
+        <translation>Feladó %1 · forrásnapló %2</translation>
+    </message>
+    <message>
+        <source>Received over the network with a shared key. Any key holder can impersonate a station; verify the source before applying.</source>
+        <translation>Hálózaton keresztül érkezett megosztott kulccsal. Bármely kulcstartó kiadhatja magát egy állomásnak; jelentkezés előtt ellenőrizze a forrást.</translation>
+    </message>
+    <message>
+        <source>Received over the network without authentication. The sender can be impersonated; verify the source before applying.</source>
+        <translation>Hálózaton keresztül érkezett hitelesítés nélkül. A feladó megszemélyesíthető; jelentkezés előtt ellenőrizze a forrást.</translation>
+    </message>
+    <message>
+        <source>The received snapshot may no longer match the sender&apos;s current log.</source>
+        <translation>Előfordulhat, hogy a fogadott pillanatkép már nem egyezik a küldő aktuális naplójával.</translation>
+    </message>
+    <message>
+        <source>Open and read every page of each long field before importing or applying. Remaining: %1</source>
+        <translation>Nyissa meg és olvassa el az egyes hosszú mezők minden oldalát az importálás vagy alkalmazás előtt. Maradék: %1</translation>
+    </message>
+    <message>
+        <source>Reading QSO snapshots…</source>
+        <translation>QSO-pillanatképek olvasása…</translation>
+    </message>
+    <message>
+        <source>Read field name…</source>
+        <translation>Mezőnév olvasása…</translation>
+    </message>
+    <message>
+        <source>Read current value…</source>
+        <translation>Aktuális érték olvasása…</translation>
+    </message>
+    <message>
+        <source>Read selected value…</source>
+        <translation>Kiválasztott érték olvasása…</translation>
+    </message>
+    <message>
+        <source>Import this missing QSO…</source>
+        <translation>Importálja ezt a hiányzó QSO-t…</translation>
+    </message>
+    <message>
+        <source>Review deletion…</source>
+        <translation>Törlés áttekintése…</translation>
+    </message>
+    <message>
+        <source>Review selected changes…</source>
+        <translation>A kiválasztott módosítások áttekintése…</translation>
+    </message>
+    <message>
+        <source>Read long field</source>
+        <translation>Olvassa el a hosszú mezőt</translation>
+    </message>
+    <message>
+        <source>Read through position %1 of %2</source>
+        <translation>Olvassa be a %2 %1 pozícióját</translation>
+    </message>
+    <message>
+        <source>Restart</source>
+        <translation>Indítsa újra</translation>
+    </message>
+    <message>
+        <source>Next page</source>
+        <translation>Következő oldal</translation>
+    </message>
+    <message>
+        <source>Import reviewed QSO?</source>
+        <translation>Áttekintett QSO importálása?</translation>
+    </message>
+    <message>
+        <source>Received QSO imported.</source>
+        <translation>Fogadott QSO importált.</translation>
+    </message>
+    <message>
+        <source>QSO imported. Compare the logs again.</source>
+        <translation>QSO importálva. Hasonlítsa össze újra a naplókat.</translation>
+    </message>
+    <message>
+        <source>Import this QSO into the current log? Its ADIF fields and QSL states will be copied. Attachments, local service metadata and station profile are not copied. The QSO may be included in the normal Cloud sync.</source>
+        <translation>Importálja ezt a QSO-t az aktuális naplóba? Az ADIF-mezők és a QSL-állapotok másolásra kerülnek. A mellékletek, a helyi szolgáltatás metaadatai és az állomásprofil nem másolódnak. A QSO szerepelhet a normál felhőszinkronban.</translation>
+    </message>
+    <message>
+        <source>The current log will be checked again. Existing or duplicate QSO are not overwritten.</source>
+        <translation>Az aktuális napló újraellenőrzésre kerül. A meglévő vagy ismétlődő QSO-k nem íródnak felül.</translation>
+    </message>
+    <message>
+        <source>The current log and selected log will be checked again. Existing or duplicate QSO are not overwritten.</source>
+        <translation>Az aktuális napló és a kiválasztott napló ismét ellenőrzésre kerül. A meglévő vagy ismétlődő QSO-k nem íródnak felül.</translation>
+    </message>
+    <message>
+        <source>Import QSO</source>
+        <translation>QSO importálása</translation>
+    </message>
+    <message>
+        <source>Delete current QSO?</source>
+        <translation>Törli a jelenlegi QSO-t?</translation>
+    </message>
+    <message>
+        <source>Apply selected QSO fields?</source>
+        <translation>Alkalmazza a kiválasztott QSO mezőket?</translation>
+    </message>
+    <message>
+        <source>Received change applied.</source>
+        <translation>Fogadott módosítás alkalmazva.</translation>
+    </message>
+    <message>
+        <source>Change applied. Compare the logs again.</source>
+        <translation>Módosítás alkalmazva. Hasonlítsa össze újra a naplókat.</translation>
+    </message>
+    <message>
+        <source>Delete the current QSO? It remains in history, and configured services may receive a deletion.</source>
+        <translation>Törli az aktuális QSO-t? Az előzményekben marad, és a konfigurált szolgáltatások törlésre kerülhetnek.</translation>
+    </message>
+    <message>
+        <source>Replace the current QSO&apos;s ADIF fields and QSL states with the received values? Existing station profile and attachments remain. Configured services may receive the change.</source>
+        <translation>Lecseréli az aktuális QSO ADIF-mezőit és QSL-állapotait a kapott értékekkel? A meglévő állomásprofil és a mellékletek megmaradnak. A konfigurált szolgáltatások megkaphatják a változást.</translation>
+    </message>
+    <message>
+        <source>Replace the current QSO&apos;s ADIF fields and QSL states with the selected log&apos;s values? Existing station profile and attachments remain. Configured services may receive the change.</source>
+        <translation>Lecseréli az aktuális QSO ADIF-mezőit és QSL-állapotait a kiválasztott naplóértékekre? A meglévő állomásprofil és a mellékletek megmaradnak. A konfigurált szolgáltatások megkaphatják a változást.</translation>
+    </message>
+    <message>
+        <source>The QSO will be checked again. This is an explicit choice, not an automatic merge.</source>
+        <translation>A QSO újraellenőrzésre kerül. Ez explicit választás, nem automatikus összevonás.</translation>
+    </message>
+    <message>
+        <source>Delete QSO</source>
+        <translation>QSO törlése</translation>
+    </message>
+    <message>
+        <source>Apply changes</source>
+        <translation>Változtatások alkalmazása</translation>
     </message>
 </context>
 <context>
@@ -2420,8 +4705,520 @@ Az a hívójel, amivel a Decodium dolgozik, magától megjelenik itt.</translati
         <translation>A(z) %1 szabályai nincsenek a programban: a QSO-k bekerülnek a naplóba és a Cabrillóba, de az eredményt máshol kell számolni.</translation>
     </message>
     <message>
+        <source>The contest score changed. Reopen this list to refresh it.</source>
+        <translation>A verseny pontszáma megváltozott. Nyissa meg újra ezt a listát a frissítéshez.</translation>
+    </message>
+    <message>
+        <source>The QSO or session changed. Refresh the contest score.</source>
+        <translation>A QSO vagy munkamenet megváltozott. Frissítse a verseny pontszámát.</translation>
+    </message>
+    <message>
+        <source>The QSO or log changed. Run the review again.</source>
+        <translation>A QSO vagy a napló megváltozott. Futtassa újra a felülvizsgálatot.</translation>
+    </message>
+    <message>
+        <source>callsign missing</source>
+        <translation>hívójel hiányzik</translation>
+    </message>
+    <message>
+        <source>band missing</source>
+        <translation>zenekar hiányzik</translation>
+    </message>
+    <message>
+        <source>not on 10 metres</source>
+        <translation>nem 10 méteren</translation>
+    </message>
+    <message>
+        <source>mode missing</source>
+        <translation>mód hiányzik</translation>
+    </message>
+    <message>
+        <source>mode not eligible</source>
+        <translation>mód nem használható</translation>
+    </message>
+    <message>
+        <source>received report missing</source>
+        <translation>hiányzik a kapott jelentés</translation>
+    </message>
+    <message>
+        <source>received report needs review</source>
+        <translation>a kapott jelentést felül kell vizsgálni</translation>
+    </message>
+    <message>
+        <source>frequency invalid</source>
+        <translation>frekvencia érvénytelen</translation>
+    </message>
+    <message>
+        <source>frequency missing</source>
+        <translation>frekvencia hiányzik</translation>
+    </message>
+    <message>
+        <source>frequency outside 10 metres</source>
+        <translation>frekvencia 10 méteren kívül</translation>
+    </message>
+    <message>
+        <source>CW frequency outside contest limit</source>
+        <translation>CW frekvencia a versenyhatáron kívül</translation>
+    </message>
+    <message>
+        <source>cross-band contact</source>
+        <translation>keresztsávos érintkezés</translation>
+    </message>
+    <message>
+        <source>receive frequency invalid; review the contact</source>
+        <translation>vételi frekvencia érvénytelen; tekintse át az elérhetőséget</translation>
+    </message>
+    <message>
+        <source>contact through a repeater or gateway</source>
+        <translation>kapcsolatfelvétel átjátszón vagy átjárón keresztül</translation>
+    </message>
+    <message>
+        <source>internet-assisted path requires review; remote control alone may be permitted</source>
+        <translation>az internettel támogatott útvonal felülvizsgálatot igényel; a távirányító önmagában is megengedett</translation>
+    </message>
+    <message>
+        <source>unrecognised propagation requires review</source>
+        <translation>a fel nem ismert terjedés felülvizsgálatot igényel</translation>
+    </message>
+    <message>
+        <source>satellite contact requires rule review</source>
+        <translation>a műholdas kapcsolattartás szabály felülvizsgálatát igényel</translation>
+    </message>
+    <message>
+        <source>station origin not reviewed</source>
+        <translation>állomás eredete nincs felülvizsgálva</translation>
+    </message>
+    <message>
+        <source>received serial invalid</source>
+        <translation>a kapott sorozat érvénytelen</translation>
+    </message>
+    <message>
+        <source>DXCC not verified or conflicts with origin</source>
+        <translation>A DXCC nincs ellenőrizve, vagy ütközik az eredettel</translation>
+    </message>
+    <message>
+        <source>received exchange invalid</source>
+        <translation>a kapott csere érvénytelen</translation>
+    </message>
+    <message>
+        <source>contest period not reviewed</source>
+        <translation>a verseny időszakát nem vizsgálták felül</translation>
+    </message>
+    <message>
+        <source>QSO time unavailable</source>
+        <translation>A QSO idő nem elérhető</translation>
+    </message>
+    <message>
+        <source>outside contest period</source>
+        <translation>versenyidőszakon kívül</translation>
+    </message>
+    <message>
+        <source>QSO crosses contest start; review timing</source>
+        <translation>QSO keresztek verseny kezdete; felülvizsgálati időzítés</translation>
+    </message>
+    <message>
+        <source>recorded QSO end time is invalid</source>
+        <translation>a rögzített QSO befejezési időpont érvénytelen</translation>
+    </message>
+    <message>
+        <source>QSO end is at or beyond contest end; review timing</source>
+        <translation>A QSO vége a verseny végén van vagy azon túl van; felülvizsgálati időzítés</translation>
+    </message>
+    <message>
+        <source>contest-call identity not reviewed</source>
+        <translation>versenyfelhívás identitása nincs felülvizsgálva</translation>
+    </message>
+    <message>
+        <source>duplicate contacts have different multipliers; review both</source>
+        <translation>a duplikált kapcsolatoknak különböző szorzói vannak; tekintse át mindkettőt</translation>
+    </message>
+    <message>
+        <source>excluded by operator from this preview</source>
+        <translation>operátor kizárta ebből az előnézetből</translation>
+    </message>
+    <message>
+        <source>outside the selected mode category</source>
+        <translation>a kiválasztott mód kategórián kívül</translation>
+    </message>
+    <message>
+        <source>needs review</source>
+        <translation>felülvizsgálatra szorul</translation>
+    </message>
+    <message>
+        <source>candidate: %1 points, %2</source>
+        <translation>jelölt: %1 pont, %2</translation>
+    </message>
+    <message>
+        <source>duplicate candidate</source>
+        <translation>ismétlődő jelölt</translation>
+    </message>
+    <message>
+        <source>excluded: %1</source>
+        <translation>kizárva: %1</translation>
+    </message>
+    <message>
+        <source>check: %1</source>
+        <translation>ellenőrzés: %1</translation>
+    </message>
+    <message>
+        <source>The log or session changed. Run the review again.</source>
+        <translation>A napló vagy a munkamenet megváltozott. Futtassa le a felülvizsgálat újra.</translation>
+    </message>
+    <message>
+        <source>Declared operating time</source>
+        <translation>Üzemeltetési idő</translation>
+    </message>
+    <message>
+        <source>Enter every operating interval within the contest period, one UTC start/end pair per line. Silence between logged QSO does not establish an off period. Times and completeness are your declaration.</source>
+        <translation>Minden működési intervallumot a verseny időtartama alatt kell megadni, egy UTC start / end pair per line. A log QSO közötti csend nem hoz létre kikapcsolt időszakot. Az idő és a teljesség a nyilatkozat.</translation>
+    </message>
+    <message>
+        <source>I included all operating intervals for this period</source>
+        <translation>Minden működési időt belefoglaltam ebbe az időszakba.</translation>
+    </message>
+    <message>
+        <source>Check declared time</source>
+        <translation>A bejelentett idő ellenőrzése</translation>
+    </message>
+    <message>
+        <source>Declared: %1 h · Counted including short breaks: %2 h · Over 36 h: %3 · Breaks under 30 min: %4 · QSO outside declared intervals: %5 · Uncertain QSO: %6 · Duration needs review: %7. Verify the declaration and rules.</source>
+        <translation>Meghatározás: %1 A rövid szüneteket is beleértve: %2 Több mint 36 óra: %3 · 30 perc alatti törés: %4 · QSO a bejelentett időközönként kívül: %5 · Bizonytalan QSO: %6 · Időtartam felülvizsgálat: %7. Ellenőrizze a nyilatkozatot és a szabályokat.</translation>
+    </message>
+    <message>
+        <source>yes</source>
+        <translation>igen</translation>
+    </message>
+    <message>
+        <source>no</source>
+        <translation>nem</translation>
+    </message>
+    <message>
+        <source>No declaration checked yet.</source>
+        <translation>Még nem ellenőrizték a nyilatkozatot.</translation>
+    </message>
+    <message>
+        <source>Begins before contest; ends after start</source>
+        <translation>A verseny kezdete; a befejezés kezdete után</translation>
+    </message>
+    <message>
+        <source>Ends outside operation</source>
+        <translation>A külső működés befejezése</translation>
+    </message>
+    <message>
+        <source>Starts outside operation</source>
+        <translation>A külső működés kezdete</translation>
+    </message>
+    <message>
+        <source>Invalid end time</source>
+        <translation>Érvénytelen befejezési idő</translation>
+    </message>
+    <message>
+        <source>Start and end are identical</source>
+        <translation>A kezdet és a vég azonos.</translation>
+    </message>
+    <message>
+        <source>Uncertain session assignment</source>
+        <translation>Bizonytalan munkamenet kijelölése</translation>
+    </message>
+    <message>
+        <source>Start time unavailable</source>
+        <translation>A kezdési idő nem érhető el</translation>
+    </message>
+    <message>
+        <source>End time unavailable</source>
+        <translation>Végidő nem áll rendelkezésre</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Bezárás</translation>
+    </message>
+    <message>
+        <source>Review QSO: %1</source>
+        <translation>QSO: %1</translation>
+    </message>
+    <message>
+        <source>Recorded: %1 · %2 · %3 MHz · report %4 · exchange %5 · DXCC %6</source>
+        <translation>Felvétel: %1 · %2 · %3 · report %4 · exchange %5 · DXCC %6</translation>
+    </message>
+    <message>
+        <source>Propagation: %1 · satellite: %2 · receive band: %3 · receive frequency: %4 MHz</source>
+        <translation>Szaporàtás: %1 · szatellit: %2 · fogadási sáv: %3 · fogadási frekvencia: %4 MHz</translation>
+    </message>
+    <message>
+        <source>Review the station&apos;s actual operating location and its contest-call identity. These are your assertions, not automatic verification. Edit the QSO separately if recorded data is wrong.</source>
+        <translation>Tekintse át az állomás tényleges működési helyét és a versenyhívás identitását. Ezek az állításai, nem automatikus ellenőrzés. A QSO szerkesztése külön, ha a rögzített adatok tévesek.</translation>
+    </message>
+    <message>
+        <source>Select station origin…</source>
+        <translation>Az állomás eredetének kiválasztása...</translation>
+    </message>
+    <message>
+        <source>United States (including Alaska and Hawaii)</source>
+        <translation>Amerikai Egyesült Államok (Alaszkát és Hawaiit is beleértve)</translation>
+    </message>
+    <message>
+        <source>Canada</source>
+        <translation>Kanada</translation>
+    </message>
+    <message>
+        <source>Mexico</source>
+        <translation>Mexikó</translation>
+    </message>
+    <message>
+        <source>Other DX entity</source>
+        <translation>Más DX entitás</translation>
+    </message>
+    <message>
+        <source>Maritime mobile</source>
+        <translation>Tengeri mobil</translation>
+    </message>
+    <message>
+        <source>Reviewed contest-call identity without portable suffix</source>
+        <translation>Felülvizsgálva a versenyfelhívás azonosságát hordozható utótag nélkül</translation>
+    </message>
+    <message>
+        <source>I reviewed the station origin and contest-call identity</source>
+        <translation>Áttekintettem az állomás eredetét és a versenyhívás azonosságát</translation>
+    </message>
+    <message>
+        <source>I verified this DXCC entity is eligible</source>
+        <translation>Megerősítettem, hogy ez a DXCC entitás jogosult</translation>
+    </message>
+    <message>
+        <source>Exclude this QSO from this preview only</source>
+        <translation>Ezt a QSO-t csak ebből az előnézetből zárja ki</translation>
+    </message>
+    <message>
+        <source>Remove review</source>
+        <translation>Vélemény eltávolítása</translation>
+    </message>
+    <message>
+        <source>Exclude</source>
+        <translation>Kizárás</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Mégse</translation>
+    </message>
+    <message>
+        <source>Use review</source>
+        <translation>Használja az áttekintést</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter · period review</source>
+        <translation>ARRL 10-Meter · időszak áttekintése</translation>
+    </message>
+    <message>
+        <source>Enter the official edition start in UTC. Reviews up to 1,000 tracked session QSO; uncertain assignments require separate review. Period counts are a snapshot; the provisional score is not official or an eligibility check.</source>
+        <translation>Adja meg a hivatalos kiadás kezdetét UTC-ben. Akár 1000 nyomon követett QSO munkamenet áttekintése; a bizonytalan feladatok külön felülvizsgálatot igényelnek. A periódusszámok pillanatfelvételek; az ideiglenes pontszám nem hivatalos vagy nem alkalmassági ellenőrzés.</translation>
+    </message>
+    <message>
+        <source>Year</source>
+        <translation>Év</translation>
+    </message>
+    <message>
+        <source>Suggest start</source>
+        <translation>Indítási javaslat</translation>
+    </message>
+    <message>
+        <source>Enter a year between 1900 and 9998.</source>
+        <translation>Adjon meg egy évet 1900 és 9998 között.</translation>
+    </message>
+    <message>
+        <source>Suggestion follows the recurring ARRL 10-Meter rule v1.3b. Verify the official calendar for the edition; you can edit the start.</source>
+        <translation>A javaslat az ismétlődő ARRL 10 méteres szabályt v1.3b követi. Ellenőrizze a kiadás hivatalos naptárát; szerkesztheti a kezdést.</translation>
+    </message>
+    <message>
+        <source>The start changed. Run the review again.</source>
+        <translation>A kezdés megváltozott. Futtassa újra a felülvizsgálatot.</translation>
+    </message>
+    <message>
+        <source>Review</source>
+        <translation>Tekintse át</translation>
+    </message>
+    <message>
+        <source>Inside: %1 · Outside: %2 · Check time: %3 · Uncertain assignment: %4</source>
+        <translation>Belül: %1 · Külső: %2 · Ellenőrzési idő: %3 · Bizonytalan hozzárendelés: %4</translation>
+    </message>
+    <message>
+        <source>No review run yet.</source>
+        <translation>Még nem futott felülvizsgálat.</translation>
+    </message>
+    <message>
+        <source>time unavailable</source>
+        <translation>idő nem elérhető</translation>
+    </message>
+    <message>
+        <source>inside</source>
+        <translation>belül</translation>
+    </message>
+    <message>
+        <source>outside</source>
+        <translation>kívül</translation>
+    </message>
+    <message>
+        <source>crosses contest start</source>
+        <translation>keresztverseny kezdete</translation>
+    </message>
+    <message>
+        <source>uncertain assignment</source>
+        <translation>bizonytalan hozzárendelés</translation>
+    </message>
+    <message>
+        <source>check time</source>
+        <translation>ellenőrzési idő</translation>
+    </message>
+    <message>
+        <source>excluded by you</source>
+        <translation>Ön kizárta.</translation>
+    </message>
+    <message>
+        <source>reviewed</source>
+        <translation>felülvizsgálták</translation>
+    </message>
+    <message>
+        <source>Provisional %1 score: %2 points × %3 multipliers = %4 · usable %5 · review %6 · excluded %7 · duplicates %8. Not an official score.</source>
+        <translation>Ideiglenes %1 pontszám: %2 pont × %3 szorzó = %4 · használható %5 · felülvizsgálat %6 · kizárva %7 · másolás %8. Nem hivatalos pontszám.</translation>
+    </message>
+    <message>
+        <source>Reviews are temporary. Only explicitly reviewed QSO can contribute; category, operating time and official eligibility are not checked.</source>
+        <translation>Vélemények ideiglenes. Csak kifejezetten felülvizsgált QSO tud hozzájárulni; kategória, a működési idő és a hivatalos támogathatóság nem ellenőrizhető.</translation>
+    </message>
+    <message>
+        <source>Declared-time review: %1 conflicts, %2 uncertain QSO, %3 durations to review, %4 short breaks; over 36 h: %5. It does not change the candidate score; category and eligibility remain unchecked.</source>
+        <translation>A megállapított idő felülvizsgálata: %1 konfliktusok, %2 bizonytalan QSO, %3 felülvizsgálandó időtartamok, %4 rövid szünetek; több mint 36 óra: %5. Ez nem változtatja meg a jelölt pontszámot; kategória és támogathatóság továbbra sem ellenőrizhető.</translation>
+    </message>
+    <message>
+        <source>Declared operating time not reviewed. Category and eligibility remain unchecked.</source>
+        <translation>A meghatározott működési idő nem került felülvizsgálásra. A kategória és a jogosultság nem ellenőrizhető.</translation>
+    </message>
+    <message>
+        <source>Mixed</source>
+        <translation>Vegyes</translation>
+    </message>
+    <message>
+        <source>CW only</source>
+        <translation>Kizárólag CW</translation>
+    </message>
+    <message>
+        <source>Phone only</source>
+        <translation>Csak telefonon</translation>
+    </message>
+    <message>
+        <source>Calculate provisional score</source>
+        <translation>Az ideiglenes pontszám kiszámítása</translation>
+    </message>
+    <message>
+        <source>Operating time…</source>
+        <translation>Működési idő...</translation>
+    </message>
+    <message>
+        <source>Repeated QSO with conflicting details</source>
+        <translation>Ismételt QSO ellentmondásos részletekkel</translation>
+    </message>
+    <message>
+        <source>Showing %1 of %2 conflicts. Open either QSO to review its exchange.</source>
+        <translation>%1 megjelenítése a %2 konfliktusokból. Nyissa meg a QSO-t, hogy áttekintse a cserét.</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>Előző</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>Következő</translation>
+    </message>
+    <message>
+        <source>QSO outside contest rules</source>
+        <translation>QSO versenyszabályok</translation>
+    </message>
+    <message>
+        <source>Showing %1 of %2 QSO. Review the mode, band and date/time in each QSO.</source>
+        <translation>%1 megjelenítése %2 QSO. Tekintse át a módot, sáv és dátum / idő minden QSO.</translation>
+    </message>
+    <message>
+        <source>invalid date/time</source>
+        <translation>érvénytelen dátum / idő</translation>
+    </message>
+    <message>
+        <source>Open QSO</source>
+        <translation>Nyissa meg a QSO-t</translation>
+    </message>
+    <message>
+        <source>QSO needing exchange review</source>
+        <translation>QSO szükséges csere felülvizsgálat</translation>
+    </message>
+    <message>
+        <source>Showing %1 of %2 QSO. Review the received exchange in each QSO.</source>
+        <translation>Megjelenítve %1 a %2 QSO. Tekintse át a kapott csere minden QSO.</translation>
+    </message>
+    <message>
+        <source>QSO needing geography review</source>
+        <translation>QSO Földrajz felülvizsgálat</translation>
+    </message>
+    <message>
+        <source>Showing %1 of %2 QSO. Review the saved data and lookup; neither is automatically assumed correct.</source>
+        <translation>A %1 %2 QSO megjelenítése. Tekintse át a tárolt adatokat és keresse fel; egyik sem automatikusan helyesnek tekinthető.</translation>
+    </message>
+    <message>
+        <source>saved continent: %1; lookup: %2</source>
+        <translation>mentett kontinens: %1; Keresés: %2</translation>
+    </message>
+    <message>
+        <source>country, continent or zone needs review</source>
+        <translation>ország, kontinens vagy zóna felülvizsgálatra szorul</translation>
+    </message>
+    <message>
+        <source>Use saved…</source>
+        <translation>Mentett használat…</translation>
+    </message>
+    <message>
+        <source>Confirm saved continent</source>
+        <translation>Mentett kontinens megerősítése</translation>
+    </message>
+    <message>
+        <source>Use the saved continent %1 for %2 in this contest, despite lookup suggesting %3? Confirm only after checking the contact. This affects the provisional score.</source>
+        <translation>A %1 mentett kontinenst használja a %2 számára ebben a versenyben, annak ellenére, hogy a keresés a %3-t javasolja? Csak a kapcsolat ellenőrzése után erősítse meg. Ez befolyásolja az ideiglenes pontszámot.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter scoring is provisional. The Cabrillo header offers a provisional export for operator review.</source>
+        <translation>ARRL 10 méteres pontozás ideiglenes. A Cabrillo fejléc ideiglenes exportálást kínál a kezelői felülvizsgálathoz.</translation>
+    </message>
+    <message>
+        <source>The rules of %1 are not in the program: QSO remain in the log, but scoring and Cabrillo export require a verified rule sheet.</source>
+        <translation>A %1 szabályai nincsenek benne a programban: a QSO a naplóban marad, de a pontozáshoz és a Cabrillo exporthoz egy ellenőrzött szabálylap szükséges.</translation>
+    </message>
+    <message>
         <source>No contest session open.</source>
         <translation>Nincs nyitott contest-munkamenet.</translation>
+    </message>
+    <message>
+        <source>Review contest period…</source>
+        <translation>A verseny időszakának áttekintése…</translation>
+    </message>
+    <message>
+        <source>%1 QSO excluded from the score need mode, band or date/time review: %2</source>
+        <translation>%1 QSO kizárva a pontszám igény mód, sáv vagy dátum/idő felülvizsgálatából: %2</translation>
+    </message>
+    <message>
+        <source>Review QSO…</source>
+        <translation>Tekintse át a QSO-t…</translation>
+    </message>
+    <message>
+        <source>%1 QSO have a missing or invalid received exchange; review them in the log: %2</source>
+        <translation>A %1 QSO-ban hiányzik vagy érvénytelen a fogadott csere; tekintse át őket a naplóban: %2</translation>
+    </message>
+    <message>
+        <source>%1 QSO need country, continent or zone review; their points are not included.</source>
+        <translation>%1 A QSO-nak ország, kontinens vagy zóna felülvizsgálatára van szüksége; pontjaik nem szerepelnek benne.</translation>
+    </message>
+    <message>
+        <source>%1 repeated QSO have conflicting details; review them in the log: %2</source>
+        <translation>A %1 ismételt QSO-nak ellentmondó részletei vannak; tekintse át őket a naplóban: %2</translation>
+    </message>
+    <message>
+        <source>Review conflicting QSO…</source>
+        <translation>Az ütköző QSO áttekintése…</translation>
     </message>
     <message>
         <source>Points</source>
@@ -2485,6 +5282,46 @@ Az a hívójel, amivel a Decodium dolgozik, magától megjelenik itt.</translati
     <message>
         <source>Contest</source>
         <translation>Verseny</translation>
+    </message>
+    <message>
+        <source>Station location (DX or state/province)</source>
+        <translation>Állomás helye (DX vagy állam/tartomány)</translation>
+    </message>
+    <message>
+        <source>Sent zone and location</source>
+        <translation>Elküldött zóna és hely</translation>
+    </message>
+    <message>
+        <source>%1 QSO need band, mode or time review. The log can be exported, but its incomplete score will not be added automatically.</source>
+        <translation>A %1 QSO-nak sáv-, mód- vagy időbeli felülvizsgálatra van szüksége. A napló exportálható, de a hiányos pontszáma nem kerül automatikusan hozzáadásra.</translation>
+    </message>
+    <message>
+        <source>%1 QSO have a missing or invalid received exchange. Review the log; the score will not be added automatically.</source>
+        <translation>A %1 QSO-ban hiányzik vagy érvénytelen a fogadott csere. Tekintse át a naplót; a pontszám nem kerül automatikusan hozzáadásra.</translation>
+    </message>
+    <message>
+        <source>%1 repeated QSO have conflicting provinces. Check the log; the score will not be added automatically.</source>
+        <translation>A %1 ismételt QSO-nak ütköző tartományai vannak. Ellenőrizze a naplót; a pontszám nem kerül automatikusan hozzáadásra.</translation>
+    </message>
+    <message>
+        <source>Provisional score: verify each station&apos;s operating location and licence, the contest period and all other eligibility rules before submitting.</source>
+        <translation>Ideiglenes pontszám: beküldés előtt ellenőrizze az egyes állomások működési helyét és engedélyét, a verseny időtartamát és az összes többi alkalmassági szabályt.</translation>
+    </message>
+    <message>
+        <source>%1 QSO need geography review. The log can be exported, but its incomplete score will not be added automatically.</source>
+        <translation>A %1 QSO-nak földrajzi felülvizsgálatra van szüksége. A napló exportálható, de a hiányos pontszáma nem kerül automatikusan hozzáadásra.</translation>
+    </message>
+    <message>
+        <source>Quick export is unavailable. Use the Cabrillo header in the contest window for a provisional log requiring review.</source>
+        <translation>A gyors exportálás nem érhető el. Használja a Cabrillo fejlécet a versenyablakban egy felülvizsgálatot igénylő ideiglenes naplóhoz.</translation>
+    </message>
+    <message>
+        <source>Cabrillo export is unavailable because this contest has no verified rule sheet.</source>
+        <translation>A Cabrillo-export nem érhető el, mert ennek a versenynek nincs ellenőrzött szabálylapja.</translation>
+    </message>
+    <message>
+        <source>The contest score is unavailable and will not be added automatically.</source>
+        <translation>A verseny pontszáma nem érhető el, és nem adjuk hozzá automatikusan.</translation>
     </message>
     <message>
         <source>QSO</source>
@@ -2634,6 +5471,42 @@ Az a hívójel, amivel a Decodium dolgozik, magától megjelenik itt.</translati
         <translation>Sorsz. v</translation>
     </message>
     <message>
+        <source>Cannot start report review.</source>
+        <translation>A jelentés áttekintése nem indítható el.</translation>
+    </message>
+    <message>
+        <source>Selection changed; load goals again. A save may have completed for the previous selection.</source>
+        <translation>A választék megváltozott; újra betölteni a célokat. Lehetséges, hogy az előző kijelölés mentése befejeződött.</translation>
+    </message>
+    <message>
+        <source>Saved goals removed from this log.</source>
+        <translation>A mentett gólok eltávolítva ebből a naplóból.</translation>
+    </message>
+    <message>
+        <source>Goals saved in this log.</source>
+        <translation>A naplóba mentett gólok.</translation>
+    </message>
+    <message>
+        <source>Goals loaded; edit and save explicitly.</source>
+        <translation>Betöltött gólok; szerkeszteni és kifejezetten menteni.</translation>
+    </message>
+    <message>
+        <source>The selection changed; compare again.</source>
+        <translation>A kiválasztás megváltozott; hasonlítsa össze újra.</translation>
+    </message>
+    <message>
+        <source>Band-scoped serial macros are unavailable while radio 2 has focus; select radio 1.</source>
+        <translation>A sáv hatókörű soros makrók nem érhetők el, amíg a Radio 2 fókuszban van; válassza ki a rádiót 1.</translation>
+    </message>
+    <message>
+        <source>The selected serial grant changed; review it before transmitting.</source>
+        <translation>A kiválasztott sorozattámogatás megváltozott; továbbítás előtt nézze át.</translation>
+    </message>
+    <message>
+        <source>Log changed; load goals again before saving.</source>
+        <translation>A napló megváltozott; töltse be újra a célokat mentés előtt.</translation>
+    </message>
+    <message>
         <source>%1 · log</source>
         <translation>%1 · napló</translation>
     </message>
@@ -2646,8 +5519,28 @@ Az a hívójel, amivel a Decodium dolgozik, magától megjelenik itt.</translati
         <translation>%1 · ország</translation>
     </message>
     <message>
+        <source>Unavailable</source>
+        <translation>Nem elérhető</translation>
+    </message>
+    <message>
         <source>Log</source>
         <translation>Napló</translation>
+    </message>
+    <message>
+        <source>Use experimental serial %1 · band %2 · event %3 · authority %4</source>
+        <translation>Kísérleti soros %1 használata · %2 sáv · esemény %3 · jogosultság %4</translation>
+    </message>
+    <message>
+        <source>Use experimental serial %1 · scope %2 · authority %3</source>
+        <translation>Kísérleti soros %1 használata · hatókör %2 · jogosultság %3</translation>
+    </message>
+    <message>
+        <source>Use experimental serial: no grant available</source>
+        <translation>Kísérleti sorozat használata: nem áll rendelkezésre támogatás</translation>
+    </message>
+    <message>
+        <source>UDP IDs are unauthenticated; multiple authorities can issue the same number. Verify before transmitting.</source>
+        <translation>Az UDP-azonosítók nem hitelesítettek; több hatóság is kiadhatja ugyanazt a számot. Az átvitel előtt ellenőrizze.</translation>
     </message>
     <message>
         <source>CW macros</source>
@@ -2702,6 +5595,10 @@ Az a hívójel, amivel a Decodium dolgozik, magától megjelenik itt.</translati
         <translation>A munkamenet utolsó QSO-i</translation>
     </message>
     <message>
+        <source>Audio…</source>
+        <translation>Hang…</translation>
+    </message>
+    <message>
         <source>No QSO in this session yet.</source>
         <translation>Ebben a munkamenetben még nincs QSO.</translation>
     </message>
@@ -2714,8 +5611,498 @@ Az a hívójel, amivel a Decodium dolgozik, magától megjelenik itt.</translati
         <translation>A munkamenet ADIF-je…</translation>
     </message>
     <message>
+        <source>Review CQ WW report…</source>
+        <translation>Tekintse át a CQ WW jelentését…</translation>
+    </message>
+    <message>
+        <source>Compare periods…</source>
+        <translation>Időszakok összehasonlítása…</translation>
+    </message>
+    <message>
+        <source>Report history…</source>
+        <translation>Előzmények bejelentése…</translation>
+    </message>
+    <message>
+        <source>Audio recording…</source>
+        <translation>Hangfelvétel…</translation>
+    </message>
+    <message>
+        <source>Session audio…</source>
+        <translation>Munkamenet hangja…</translation>
+    </message>
+    <message>
         <source>Enter logs · Esc clears · space moves to the report</source>
         <translation>az Enter naplóz · az Esc töröl · a szóköz a riportra ugrik</translation>
+    </message>
+    <message>
+        <source>Export original report</source>
+        <translation>Eredeti jelentés exportálása</translation>
+    </message>
+    <message>
+        <source>Text reports (*.rpt *.txt)</source>
+        <translation>Szöveges jelentések (*.rpt *.txt)</translation>
+    </message>
+    <message>
+        <source>Choose a CQ WW log checking report</source>
+        <translation>Válasszon egy CQ WW naplóellenőrzési jelentést</translation>
+    </message>
+    <message>
+        <source>Cannot export: reload history and choose a destination other than the log database.</source>
+        <translation>Nem exportálható: töltse be újra az előzményeket, és válasszon más célhelyet, mint a naplóadatbázis.</translation>
+    </message>
+    <message>
+        <source>Archived CQ WW reports</source>
+        <translation>Archivált CQ WW jelentések</translation>
+    </message>
+    <message>
+        <source>Cannot load report history.</source>
+        <translation>A jelentéselőzmények nem tölthetők be.</translation>
+    </message>
+    <message>
+        <source>The log or report changed; reload the history.</source>
+        <translation>A napló vagy jelentés megváltozott; töltse be újra az előzményeket.</translation>
+    </message>
+    <message>
+        <source>Original report copies in the current log. Opening a copy does not change QSO.</source>
+        <translation>Az eredeti jelentés másolatai az aktuális naplóban. A másolat megnyitása nem változtatja meg a QSO-t.</translation>
+    </message>
+    <message>
+        <source>Loading…</source>
+        <translation>Betöltés…</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Exportálás</translation>
+    </message>
+    <message>
+        <source>Review</source>
+        <translation>Tekintse át</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>Előző</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>Következő</translation>
+    </message>
+    <message>
+        <source>The log changed or the reviewed copy is unavailable; review the report again.</source>
+        <translation>A napló megváltozott, vagy a felülvizsgált másolat nem érhető el; nézze át újra a jelentést.</translation>
+    </message>
+    <message>
+        <source>CQ WW report review</source>
+        <translation>CQ WW jelentés áttekintése</translation>
+    </message>
+    <message>
+        <source>Read-only review. Only three own-log error sections are interpreted; line previews are limited to 1024 characters. The original file and QSO are unchanged.</source>
+        <translation>Csak olvasható áttekintés. Csak három saját napló hibaszakasz kerül értelmezésre; a soros előnézetek 1024 karakterre korlátozódnak. Az eredeti fájl és a QSO változatlan.</translation>
+    </message>
+    <message>
+        <source>Reading report…</source>
+        <translation>Beszámoló olvasása…</translation>
+    </message>
+    <message>
+        <source>%1 · %2 · NIL %3 · calls %4 · exchanges %5 · unrecognised %6</source>
+        <translation>%1 · %2 · NIL %3 · hívások %4 · cserék %5 · felismeretlen %6</translation>
+    </message>
+    <message>
+        <source>Showing up to 500 findings and 200 unrecognised lines; review the original file for the complete text.</source>
+        <translation>Akár 500 lelet és 200 fel nem ismert sor megjelenítése; nézze át az eredeti fájlt a teljes szövegért.</translation>
+    </message>
+    <message>
+        <source>Line %1 · %2 · %3</source>
+        <translation>%1 vonal · %2 · %3</translation>
+    </message>
+    <message>
+        <source>Find QSO</source>
+        <translation>Keresse meg a QSO-t</translation>
+    </message>
+    <message>
+        <source>Save reviewed copy to log</source>
+        <translation>Ellenőrzött másolat mentése a naplóba</translation>
+    </message>
+    <message>
+        <source>Compare contest periods</source>
+        <translation>Hasonlítsa össze a versenyidőszakokat</translation>
+    </message>
+    <message>
+        <source>Enter the contest ID and both dates for each period.</source>
+        <translation>Minden időszakhoz adja meg a versenyazonosítót és mindkét dátumot.</translation>
+    </message>
+    <message>
+        <source>Cannot save or load these goals; reload them for the current log.</source>
+        <translation>Ezeket a célokat nem lehet menteni vagy betölteni; töltse be újra az aktuális naplóhoz.</translation>
+    </message>
+    <message>
+        <source>Day %1 · A %2 · B %3</source>
+        <translation>Nap %1 · A %2 · B %3</translation>
+    </message>
+    <message>
+        <source>Counts QSO with the recorded contest ID in each inclusive UTC date range. Days align by position in the selected ranges; only days with activity are listed. Counts do not measure operating time. Missing operator or own radio stays unknown. Overlapping dates count in both periods. QSO goals are optional; load and save them explicitly in this log. These are logged activity counts, not scores, credit or eligibility.</source>
+        <translation>Minden egyes UTC dátumtartományban a rögzített versenyazonosítóval számolja a QSO-t. A napok pozíció szerint igazodnak a kiválasztott tartományokban; csak az aktivitással töltött napok vannak felsorolva. A számlálók nem mérik a működési időt. Hiányzó kezelő vagy saját rádió ismeretlen marad. Az átfedő dátumok mindkét időszakban számítanak. A QSO célok nem kötelezőek; töltse be és mentse kifejezetten ebbe a naplóba. Ezek naplózott tevékenységszámok, nem pontszámok, kreditek vagy jogosultság.</translation>
+    </message>
+    <message>
+        <source>Contest ID</source>
+        <translation>Versenyazonosító</translation>
+    </message>
+    <message>
+        <source>Recorded CONTEST_ID</source>
+        <translation>CONTEST_ID rögzítve</translation>
+    </message>
+    <message>
+        <source>Period A from</source>
+        <translation>A periódus tól</translation>
+    </message>
+    <message>
+        <source>Period B from</source>
+        <translation>B időszak tól</translation>
+    </message>
+    <message>
+        <source>QSO goals (0 = unset)</source>
+        <translation>QSO célok (0 = nincs beállítva)</translation>
+    </message>
+    <message>
+        <source>A</source>
+        <translation>A</translation>
+    </message>
+    <message>
+        <source>Period A QSO goal</source>
+        <translation>A QSO-cél időszak</translation>
+    </message>
+    <message>
+        <source>B</source>
+        <translation>B</translation>
+    </message>
+    <message>
+        <source>Period B QSO goal</source>
+        <translation>B periódus QSO cél</translation>
+    </message>
+    <message>
+        <source>Load goals</source>
+        <translation>Célok betöltése</translation>
+    </message>
+    <message>
+        <source>Save goals</source>
+        <translation>Gólok mentése</translation>
+    </message>
+    <message>
+        <source>Remove saved A and B</source>
+        <translation>Távolítsa el a mentett A-t és B-t</translation>
+    </message>
+    <message>
+        <source>Compare</source>
+        <translation>Hasonlítsa össze</translation>
+    </message>
+    <message>
+        <source>Enter both dates for each period.</source>
+        <translation>Adja meg mindkét dátumot minden időszakhoz.</translation>
+    </message>
+    <message>
+        <source>Cannot compare this log now.</source>
+        <translation>Ezt a naplót most nem lehet összehasonlítani.</translation>
+    </message>
+    <message>
+        <source>Compare CQ WW reports</source>
+        <translation>Hasonlítsa össze a CQ WW jelentéseket</translation>
+    </message>
+    <message>
+        <source>Comparing…</source>
+        <translation>Összehasonlítás…</translation>
+    </message>
+    <message>
+        <source>A: %1 QSO · B: %2 QSO</source>
+        <translation>A: %1 QSO · B: %2 QSO</translation>
+    </message>
+    <message>
+        <source>Goal A: %1 / %2 · %3% · %4 remaining</source>
+        <translation>A cél: %1 / %2 · %3% · %4 maradt</translation>
+    </message>
+    <message>
+        <source>Goal B: %1 / %2 · %3% · %4 remaining</source>
+        <translation>B cél: %1 / %2 · %3% · %4 maradt</translation>
+    </message>
+    <message>
+        <source>%1 records have an invalid UTC timestamp and were excluded.</source>
+        <translation>A %1 rekordok érvénytelen UTC időbélyeggel rendelkeznek, ezért kizárásra kerültek.</translation>
+    </message>
+    <message>
+        <source>Own radio</source>
+        <translation>Saját rádió</translation>
+    </message>
+    <message>
+        <source>Operator</source>
+        <translation>Operátor</translation>
+    </message>
+    <message>
+        <source>UTC hour</source>
+        <translation>UTC óra</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>ismeretlen</translation>
+    </message>
+    <message>
+        <source>A %1 · B %2 · Δ —</source>
+        <translation>A %1 · B %2 · Δ —</translation>
+    </message>
+    <message>
+        <source>A %1 · B %2 · Δ %3</source>
+        <translation>A %1 · B %2 · Δ %3</translation>
+    </message>
+    <message>
+        <source>Choose CQ WW report for period A</source>
+        <translation>Válassza a CQ WW jelentést az A időszakra</translation>
+    </message>
+    <message>
+        <source>Choose CQ WW report for period B</source>
+        <translation>Válassza a CQ WW jelentést a B időszakra</translation>
+    </message>
+    <message>
+        <source>Compare CQ WW report findings</source>
+        <translation>Hasonlítsa össze a CQ WW jelentés eredményeit</translation>
+    </message>
+    <message>
+        <source>Uses the contest ID and UTC periods in the comparison window. Only NIL, incorrect call and incorrect exchange sections are counted. Unrecognised lines and unsupported sections are not evidence of no errors. Findings are not matched to QSO, scores or eligibility; verify station and edition.</source>
+        <translation>A versenyazonosítót és az UTC-időszakokat használja az összehasonlító ablakban. Csak a NIL, a hibás hívások és a helytelen csere szakaszok számítanak. A fel nem ismert vonalak és a nem támogatott szakaszok nem jelentik a hibák hiányát. Az eredmények nem felelnek meg a QSO-nak, a pontszámoknak vagy a jogosultságnak; ellenőrizze az állomást és a kiadást.</translation>
+    </message>
+    <message>
+        <source>Select report A</source>
+        <translation>Válassza ki az A jelentést</translation>
+    </message>
+    <message>
+        <source>Select report B</source>
+        <translation>Válassza ki a B jelentést</translation>
+    </message>
+    <message>
+        <source>Compare findings</source>
+        <translation>A megállapítások összehasonlítása</translation>
+    </message>
+    <message>
+        <source>Select two local report files.</source>
+        <translation>Válasszon ki két helyi jelentésfájlt.</translation>
+    </message>
+    <message>
+        <source>A: %1 · %2 · %3
+NIL %4 · incorrect call %5 · incorrect exchange %6
+Unrecognised lines %7 · findings outside period %8</source>
+        <translation>A: %1 · %2 · %3
+NIL %4 · helytelen hívás %5 · helytelen csere %6
+Nem ismert sorok %7 · a megfigyelések az időszakon kívül %8</translation>
+    </message>
+    <message>
+        <source>B: %1 · %2 · %3
+NIL %4 · incorrect call %5 · incorrect exchange %6
+Unrecognised lines %7 · findings outside period %8</source>
+        <translation>B: %1 · %2 · %3
+NIL %4 · helytelen hívás %5 · helytelen csere %6
+Nem ismert sorok %7 · a megfigyelések az időszakon kívül %8</translation>
+    </message>
+    <message>
+        <source>Contest session audio</source>
+        <translation>A munkamenet hangjának tesztelése</translation>
+    </message>
+    <message>
+        <source>%1 interrupted recordings%2</source>
+        <translation>%1 megszakította a %2</translation>
+    </message>
+    <message>
+        <source> · scan limited</source>
+        <translation> · korlátozott letapogatás</translation>
+    </message>
+    <message>
+        <source>%1 possible recordings · %2 files checked%3</source>
+        <translation>%1 lehetséges felvételek · %2 fájlok ellenőrzése %3</translation>
+    </message>
+    <message>
+        <source> · search limited</source>
+        <translation> · keresés korlátozott</translation>
+    </message>
+    <message>
+        <source>Optional local audio recording. The folder limit counts contest WAV and partial files and never deletes them. Select the receiving input and a folder; this does not control the radio or PTT. Recording continues if this window is closed.</source>
+        <translation>Választható helyi audio felvétel. A mappa limit számít a WAV és részleges fájlok ellen, és soha nem törli őket. Válassza ki a bevitelt és a mappát; ez nem vezérli a rádiót vagy a PTT-t. A felvétel folytatódik, ha ez az ablak zárva van.</translation>
+    </message>
+    <message>
+        <source>Input</source>
+        <translation>Bemenet</translation>
+    </message>
+    <message>
+        <source>The saved audio input is unavailable. Choose an input before recording.</source>
+        <translation>A mentett audió bemenet nem érhető el. A felvétel előtt válassza ki a bemenetet.</translation>
+    </message>
+    <message>
+        <source>Choose folder…</source>
+        <translation>Válassza ki a mappát...</translation>
+    </message>
+    <message>
+        <source>No folder selected</source>
+        <translation>Nincs kijelölve mappa</translation>
+    </message>
+    <message>
+        <source>Total contest audio folder limit (MiB)</source>
+        <translation>Az audió mappa teljes versenye (MiB)</translation>
+    </message>
+    <message>
+        <source>Start recording</source>
+        <translation>A felvétel megkezdése</translation>
+    </message>
+    <message>
+        <source> · %1 bytes</source>
+        <translation> · %1 bájtok</translation>
+    </message>
+    <message>
+        <source>Interrupted recordings…</source>
+        <translation>Megszakította a felvételeket...</translation>
+    </message>
+    <message>
+        <source>Choose partial…</source>
+        <translation>Válasszon részleges...</translation>
+    </message>
+    <message>
+        <source>Review QSO %1 at %2. Choose the recording covering its UTC time; playback starts up to 10 seconds earlier. Timing is approximate and does not prove an association.</source>
+        <translation>Tekintse át a QSO %1-t a %2-nál. Válassza ki a UTC-idejét lefedő felvételt; a lejátszás 10 másodperccel korábban kezdődik. Az időzítés hozzávetőleges és nem bizonyít asszociációt.</translation>
+    </message>
+    <message>
+        <source>Find recordings in folder</source>
+        <translation>Felvételek keresése a mappában</translation>
+    </message>
+    <message>
+        <source>Searching…</source>
+        <translation>Keresés…</translation>
+    </message>
+    <message>
+        <source>Choose a folder and a valid UTC QSO time.</source>
+        <translation>Válasszon ki egy mappát és egy érvényes UTC QSO időt.</translation>
+    </message>
+    <message>
+        <source>Start %1 · duration %2 s · QSO offset %3 s</source>
+        <translation>Indítás %1 · időtartam %2 s · QSO eltolás %3 s</translation>
+    </message>
+    <message>
+        <source>Select</source>
+        <translation>Válassza ki</translation>
+    </message>
+    <message>
+        <source>Choose recording…</source>
+        <translation>Felvétel kiválasztása…</translation>
+    </message>
+    <message>
+        <source>No recording selected</source>
+        <translation>Nincs felvétel kiválasztva</translation>
+    </message>
+    <message>
+        <source>Playback output</source>
+        <translation>Lejátszási kimenet</translation>
+    </message>
+    <message>
+        <source>Play for QSO</source>
+        <translation>Játssz a QSO-ban</translation>
+    </message>
+    <message>
+        <source>Stop playback</source>
+        <translation>Lejátszás leállítása</translation>
+    </message>
+    <message>
+        <source>The saved audio output is unavailable. Choose an output before playback.</source>
+        <translation>A mentett hangkimenet nem érhető el. Lejátszás előtt válasszon kimenetet.</translation>
+    </message>
+    <message>
+        <source>−10 s</source>
+        <translation>−10 s</translation>
+    </message>
+    <message>
+        <source>+10 s</source>
+        <translation>+10 s</translation>
+    </message>
+    <message>
+        <source>Approx. %1 s / %2 s</source>
+        <translation>kb. %1 s / %2 s</translation>
+    </message>
+    <message>
+        <source>Interrupted contest recordings</source>
+        <translation>A verseny felvételei megszakadtak</translation>
+    </message>
+    <message>
+        <source>Review partial files before recovery. A file being recorded by another instance cannot be recovered. No file is recovered automatically.</source>
+        <translation>A helyreállítás előtt tekintse át a részfájlokat. Egy másik példány által rögzített fájl nem állítható vissza. Egyetlen fájl sem áll helyre automatikusan.</translation>
+    </message>
+    <message>
+        <source>Recover</source>
+        <translation>Helyreállítás</translation>
+    </message>
+    <message>
+        <source>Choose interrupted contest recording</source>
+        <translation>Válassza ki a megszakított versenyrögzítést</translation>
+    </message>
+    <message>
+        <source>Partial contest audio (*.wav.part)</source>
+        <translation>Részleges versenyhang (*.wav.part)</translation>
+    </message>
+    <message>
+        <source>Choose contest recording</source>
+        <translation>Válassza ki a verseny felvételét</translation>
+    </message>
+    <message>
+        <source>WAV audio (*.wav)</source>
+        <translation>WAV hang (*.wav)</translation>
+    </message>
+    <message>
+        <source>Choose audio recording folder</source>
+        <translation>Válassza ki a hangfelvétel mappát</translation>
+    </message>
+    <message>
+        <source>Cannot search this log now.</source>
+        <translation>Jelenleg nem lehet keresni ebben a naplóban.</translation>
+    </message>
+    <message>
+        <source>This QSO or log changed; search again before opening.</source>
+        <translation>Ez a QSO vagy napló megváltozott; nyitás előtt keressen újra.</translation>
+    </message>
+    <message>
+        <source>Possible local QSO</source>
+        <translation>Lehetséges helyi QSO</translation>
+    </message>
+    <message>
+        <source>Suggestions share the reported or suggested corrected call, band and mode family within the selected UTC minute window. Ordered by time proximity, then call basis. Check time, station, frequency, exchange and context; current profile data may have changed. No QSO is changed.</source>
+        <translation>Javaslatok megosztása a jelentett vagy javasolt javított hívás, sáv és mód család a kiválasztott UTC minute ablakban. Rendelte az idő közelsége, majd a hívás alapja. Ellenőrizze az időt, állomás, frekvencia, csere és kontextus; a jelenlegi profiladatok változhattak. Nem QSO megváltozott.</translation>
+    </message>
+    <message>
+        <source>Additional minutes before and after</source>
+        <translation>További perc előtt és után</translation>
+    </message>
+    <message>
+        <source>Search again</source>
+        <translation>Keresés újra</translation>
+    </message>
+    <message>
+        <source>Line %1 · %2 · ±%3 min · %4 shown%5</source>
+        <translation>Vonal %1 · %2 · ±%3 min · %4 látható%5</translation>
+    </message>
+    <message>
+        <source> · more matches exist</source>
+        <translation> · több gyufa létezik</translation>
+    </message>
+    <message>
+        <source>QSO #%1 · %2 · station %3 (%4)
+Frequency: QSO %5 kHz / report %6 kHz · received: QSO %7 / report %8 · contest %9</source>
+        <translation>QSO #%1 · %2 · állomás %3 (%4)
+Gyakoriság: QSO %5 kHz / jelentés %6 kHz · kapott: QSO %7 / Jelentés %8 · verseny %9</translation>
+    </message>
+    <message>
+        <source>Call: %1 (%2)</source>
+        <translation>Hívás: %1 (%2)</translation>
+    </message>
+    <message>
+        <source>report correction</source>
+        <translation>a jelentés korrekciója</translation>
+    </message>
+    <message>
+        <source>as reported</source>
+        <translation>a jelentett adatok szerint</translation>
+    </message>
+    <message>
+        <source>Open QSO</source>
+        <translation>Nyissa meg a QSO-t</translation>
     </message>
     <message>
         <source>ADIF of the session</source>
@@ -2738,6 +6125,26 @@ Az a hívójel, amivel a Decodium dolgozik, magától megjelenik itt.</translati
         <translation>Minden fájl (*)</translation>
     </message>
     <message>
+        <source>Repeated sent serials (band / serial / count): %1</source>
+        <translation>Ismételt küldött sorozatok (sáv / sorozat / szám): %1</translation>
+    </message>
+    <message>
+        <source>No repeated valid sent serials found on the same band. Check missing values, sequence and source log before submission.</source>
+        <translation>Nem található ismétlődő érvényes küldött sorozatok ugyanazon a sávon. Ellenőrizze a hiányzó értékeket, szekvencia és forrás napló benyújtása előtt.</translation>
+    </message>
+    <message>
+        <source>%1 additional findings are not shown.</source>
+        <translation>A %1 további eredményeit nem mutatták ki.</translation>
+    </message>
+    <message>
+        <source>Sent serials decreasing over time (band / earlier maximum / later / call): %1</source>
+        <translation>Idővel csökkenő sorozatok (sáv / korábbi maximum / később / hívás): %1</translation>
+    </message>
+    <message>
+        <source>Review is advisory: check missing or invalid values, equal timestamps and the source log.</source>
+        <translation>Felülvizsgálat tanácsadó: ellenőrizze a hiányzó vagy érvénytelen értékek, egyenlő időbélyegzők és a forrásnapló.</translation>
+    </message>
+    <message>
         <source>Cabrillo header</source>
         <translation>Cabrillo-fejléc</translation>
     </message>
@@ -2754,6 +6161,10 @@ Az a hívójel, amivel a Decodium dolgozik, magától megjelenik itt.</translati
         <translation>Hely (szekció, zóna)</translation>
     </message>
     <message>
+        <source>Sent zone and location</source>
+        <translation>Elküldött zóna és hely</translation>
+    </message>
+    <message>
         <source>Operators</source>
         <translation>Operátorok</translation>
     </message>
@@ -2764,6 +6175,14 @@ Az a hívójel, amivel a Decodium dolgozik, magától megjelenik itt.</translati
     <message>
         <source>Category</source>
         <translation>Kategória</translation>
+    </message>
+    <message>
+        <source>Transmitters</source>
+        <translation>Átvitel</translation>
+    </message>
+    <message>
+        <source>Review sent serial numbers separately for each band before export. Automatic serial allocation does not manage unlimited-transmitter sequences.</source>
+        <translation>Felülvizsgálat küldött sorozatszámok külön minden sáv előtt export. Automatikus sorozatkiosztás nem kezeli unlimited-transmitter szekvenciák.</translation>
     </message>
     <message>
         <source>Power</source>
@@ -2782,12 +6201,52 @@ Az a hívójel, amivel a Decodium dolgozik, magától megjelenik itt.</translati
         <translation>Megjegyzés</translation>
     </message>
     <message>
+        <source>Provisional ARRL 10-Meter export: review all QSO, category, dates and exchanges before submission. No score is claimed. SSB is the phone category and may include FM contacts.</source>
+        <translation>Ideiglenes ARRL 10- Meter export: felülvizsgáljuk az összes QSOAz SSB a telefon kategória, és tartalmazhat FM kapcsolatok.</translation>
+    </message>
+    <message>
+        <source>Year</source>
+        <translation>Év</translation>
+    </message>
+    <message>
+        <source>Suggest start</source>
+        <translation>Indítási javaslat</translation>
+    </message>
+    <message>
+        <source>Enter a year between 1900 and 9998.</source>
+        <translation>Adjon meg egy évet 1900 és 9998 között.</translation>
+    </message>
+    <message>
+        <source>Verified contest start UTC, e.g. 2026-12-12T00:00:00Z</source>
+        <translation>Ellenőrzött verseny indul UTC, pl. 2026- 12- 12T00: 00: 00Z</translation>
+    </message>
+    <message>
+        <source>I will review the provisional log before submission</source>
+        <translation>Átnézem az ideiglenes naplót, mielőtt benyújtom.</translation>
+    </message>
+    <message>
         <source>The exchange sent is the serial number of the session; the received one is what was typed in “Nr r”. Frequencies go out in kHz, VHF and up as the band number.</source>
         <translation>Az adott kód a munkamenet sorszáma; a kapott az, amit a „Sorsz. v” mezőbe írtál. A frekvenciák kHz-ben mennek ki, VHF-től fölfelé a sáv számaként.</translation>
     </message>
     <message>
         <source>Close</source>
         <translation>Bezárás</translation>
+    </message>
+    <message>
+        <source>Open QSO to review</source>
+        <translation>QSO megnyitása a felülvizsgálat céljából</translation>
+    </message>
+    <message>
+        <source>Reviewing sent serials…</source>
+        <translation>Átvizsgálva a küldött sorozatokat...</translation>
+    </message>
+    <message>
+        <source>Review sent serials</source>
+        <translation>A küldött sorozatok áttekintése</translation>
+    </message>
+    <message>
+        <source>Cannot start serial review; reopen the log and retry.</source>
+        <translation>Nem sikerült elindítani a sorozat felülvizsgálatát; újra megnyitni a naplót és újra kipróbálni.</translation>
     </message>
     <message>
         <source>Write the file…</source>
@@ -2855,6 +6314,10 @@ Az a hívójel, amivel a Decodium dolgozik, magától megjelenik itt.</translati
     <message>
         <source>REST token: email is not required. The log callsign comes from the active station profile: %1.</source>
         <translation>REST-token: e-mail nem szükséges. A napló hívójele az aktív állomásprofilból származik: %1.</translation>
+    </message>
+    <message>
+        <source>Credential change incomplete — save the secret again</source>
+        <translation>A credential change incomplete - mentse a titkot újra</translation>
     </message>
     <message>
         <source>Check confirms the secret is in the system keystore; it does not test the Club Log connection.</source>
@@ -2993,6 +6456,10 @@ Jobb kattintás: módosítás</translation>
     <message>
         <source>Click to go back to ggmorse</source>
         <translation>Kattints a ggmorse-ra való visszatéréshez</translation>
+    </message>
+    <message>
+        <source>Review and choose the imported model: %1</source>
+        <translation>A behozott modell felülvizsgálata és kiválasztása: %1</translation>
     </message>
     <message>
         <source>Choose the neural CW model (.onnx) for the decoder</source>
@@ -3197,6 +6664,17 @@ Jobb kattintás: módosítás</translation>
     </message>
 </context>
 <context>
+    <name>DecodiumLog</name>
+    <message>
+        <source>Conflicting repeated field %1 in the recovered ADIF segment; review the source log.</source>
+        <translation>Összeférhetetlenség ismételt mező %1 a visszanyert ADIF szegmensben; vizsgálja felül a forrás napló.</translation>
+    </message>
+    <message>
+        <source>Malformed ADIF in the recovered segment; review the source log.</source>
+        <translation>Malformált ADIF a visszanyert szegmensben; vizsgálja felül a forrás napló.</translation>
+    </message>
+</context>
+<context>
     <name>DecodiumPanel</name>
     <message>
         <source>Decodium</source>
@@ -3379,6 +6857,10 @@ A Decodiumban: Settings → Reporting → UDP Server 127.0.0.1, port: %1, és &q
         <translation>%1 csoport található, %2 bejelölve</translation>
     </message>
     <message>
+        <source>Duplicate review: %1</source>
+        <translation>Duplicate review: %1</translation>
+    </message>
+    <message>
         <source>%1 QSO</source>
         <translation>%1 QSO</translation>
     </message>
@@ -3440,6 +6922,14 @@ A Decodiumban: Settings → Reporting → UDP Server 127.0.0.1, port: %1, és &q
     <message>
         <source>WAV audio (*.wav)</source>
         <translation>WAV hang (*.wav)</translation>
+    </message>
+    <message>
+        <source>Settings import was interrupted. Check voice recordings and labels before transmitting.</source>
+        <translation>A beállítások importálása félbeszakadt. A hangfelvételek és a címkék ellenőrzése a továbbítás előtt.</translation>
+    </message>
+    <message>
+        <source>Review confirmed</source>
+        <translation>Megerősített felülvizsgálat</translation>
     </message>
     <message>
         <source>stop</source>
@@ -3528,6 +7018,306 @@ A Decodiumban: Settings → Reporting → UDP Server 127.0.0.1, port: %1, és &q
         <translation>A frissítés sikertelen. A legutóbb mentett naptár látszik.</translation>
     </message>
     <message>
+        <source>Use previous campaign revision</source>
+        <translation>A korábbi kampány felülvizsgálata</translation>
+    </message>
+    <message>
+        <source>Replace the current editor contents with this revision? Unsaved edits in the editor will be lost. The campaign is not changed until you save.</source>
+        <translation>Helyezze vissza a jelenlegi szerkesztői tartalmat ezzel a módosítással! A mentés nélküli szerkesztői elemek elvesznek. A kampány nem változik, amíg meg nem menti.</translation>
+    </message>
+    <message>
+        <source>Campaign history</source>
+        <translation>Kampány története</translation>
+    </message>
+    <message>
+        <source>Previous saved revisions</source>
+        <translation>Előző mentett revíziók</translation>
+    </message>
+    <message>
+        <source>The log changed; reopen the campaign history.</source>
+        <translation>A napló megváltozott, újra megnyitotta a kampány előzményeit.</translation>
+    </message>
+    <message>
+        <source>The campaign changed; reopen its history.</source>
+        <translation>A kampány megváltozott, újra megnyitotta a történelmet.</translation>
+    </message>
+    <message>
+        <source>The previous station profile is unavailable; restore it before using this revision.</source>
+        <translation>Az előző állomás profil nem érhető el; a módosítás használata előtt állítsa vissza.</translation>
+    </message>
+    <message>
+        <source>Previous revision %1 loaded as a draft. Review all fields and save to create a new revision.</source>
+        <translation>Előző felülvizsgálat %1 betöltve, mint egy tervezet. Áttekintés minden területen, és mentse, hogy hozzon létre egy új felülvizsgálat.</translation>
+    </message>
+    <message>
+        <source>Only changes saved after history was introduced are available. Older revisions cannot be recovered here.</source>
+        <translation>Csak a történelem bevezetése után elmentett változtatások állnak rendelkezésre. Idős felülvizsgálatokat itt nem lehet visszaszerezni.</translation>
+    </message>
+    <message>
+        <source>Revision %1 · %2
+Calls: %3 · %4 → %5
+Source: %6 · observed: %7
+Bands: %8 · modes: %9
+Profile: %10 · archived: %11 · watched: %12
+Goals: %13</source>
+        <translation>Felülvizsgálat %1 · %2
+Hívások: %3 · %4 → %5
+Forrás: %6 · %7
+Kötvények: %8 · mód: %9
+Profil: %10 · archivált: %11 * Watched: %12
+Célok: %13</translation>
+    </message>
+    <message>
+        <source>Replaced at (UTC): %1</source>
+        <translation>Helyettesítve: UTC: %1</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>ismeretlen</translation>
+    </message>
+    <message>
+        <source>Edited from revision %1</source>
+        <translation>Szerkesztve a %1 felülvizsgálatból</translation>
+    </message>
+    <message>
+        <source>Use as draft</source>
+        <translation>Draft-ként történő felhasználás</translation>
+    </message>
+    <message>
+        <source>Use revision %1 as draft</source>
+        <translation>A %1 revízió használata a tervezetben</translation>
+    </message>
+    <message>
+        <source>Newer revisions</source>
+        <translation>Újabb javítások</translation>
+    </message>
+    <message>
+        <source>Older revisions</source>
+        <translation>Idősebb revíziók</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Bezárás</translation>
+    </message>
+    <message>
+        <source>Review announced dates</source>
+        <translation>A bejelentett időpontok felülvizsgálata</translation>
+    </message>
+    <message>
+        <source>Choose the campaign explicitly</source>
+        <translation>Válassza ki a kampány kifejezetten</translation>
+    </message>
+    <message>
+        <source>Choose a campaign first.</source>
+        <translation>Válassz egy kampányt először.</translation>
+    </message>
+    <message>
+        <source>The open log changed; review again.</source>
+        <translation>A nyitott napló megváltozott, újra átnézi.</translation>
+    </message>
+    <message>
+        <source>The calendar observation time is unavailable. Update the calendar and review again.</source>
+        <translation>A naptár megfigyelési ideje nem érhető el. Frissítse a naptárt és vizsgálja felül újra.</translation>
+    </message>
+    <message>
+        <source>The station profile is unavailable or changed; select a profile again.</source>
+        <translation>Az állomás profilja nem érhető el, vagy megváltozott; válasszon újra egy profilt.</translation>
+    </message>
+    <message>
+        <source>The feed has no stable event identity. Select the intended campaign and compare the announcement yourself; calls alone do not establish a match.</source>
+        <translation>A feed-nek nincs stabil eseményazonosítója. Válassza ki a tervezett kampányt, és hasonlítsa össze a bejelentést maga; a hívások önmagukban nem hoznak létre egyezést.</translation>
+    </message>
+    <message>
+        <source>Announcement: %1 · %2 · %3 → %4
+Source: %5 · observed: %6</source>
+        <translation>Bejelentés: %1 · %2 · %3 → %4
+Forrás: %5 · %6</translation>
+    </message>
+    <message>
+        <source>archived</source>
+        <translation>archivált</translation>
+    </message>
+    <message>
+        <source>No campaign selected</source>
+        <translation>Nincs kiválasztott kampány</translation>
+    </message>
+    <message>
+        <source>Selected: %1 · %2
+Current: %3 → %4 · source: %5
+Proposed: %6 → %7 · source: %8</source>
+        <translation>Kiválasztott: %1 · %2
+Jelenleg: %3 → %4 · forrás: %5
+Javasolt: %6 → %7 · forrás: %8</translation>
+    </message>
+    <message>
+        <source>Apply dates to selected campaign</source>
+        <translation>A kijelölt kampány időpontjainak alkalmazása</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Mégse</translation>
+    </message>
+    <message>
+        <source>DX campaigns</source>
+        <translation>DX kampányok</translation>
+    </message>
+    <message>
+        <source>Local log · source data requires review</source>
+        <translation>A helyi naplózási · forrásadatok felülvizsgálatra szorulnak</translation>
+    </message>
+    <message>
+        <source>This revision was edited from revision %1.</source>
+        <translation>Ezt a felülvizsgálatot a %1 felülvizsgálatból szerkesztették.</translation>
+    </message>
+    <message>
+        <source>The open log changed; reopen the campaign.</source>
+        <translation>A nyitott napló megváltozott, újra megnyitotta a kampányt.</translation>
+    </message>
+    <message>
+        <source>Saved campaigns</source>
+        <translation>Mentett kampányok</translation>
+    </message>
+    <message>
+        <source>New campaign</source>
+        <translation>Új kampány</translation>
+    </message>
+    <message>
+        <source>Review the announcement and operating period before saving.</source>
+        <translation>A megtakarítás előtt vizsgálja felül a bejelentést és a működési időszakot.</translation>
+    </message>
+    <message>
+        <source>Campaign name</source>
+        <translation>Kampány neve</translation>
+    </message>
+    <message>
+        <source>Callsigns, comma separated</source>
+        <translation>Hívójelek, vesszővel elválasztva</translation>
+    </message>
+    <message>
+        <source>Start YYYY-MM-DD UTC</source>
+        <translation>A YYYY-MM-DD UTC elindítása</translation>
+    </message>
+    <message>
+        <source>End YYYY-MM-DD UTC, inclusive</source>
+        <translation>Vége YYYY-MM-DD UTC, inclusive</translation>
+    </message>
+    <message>
+        <source>Source</source>
+        <translation>Forrás</translation>
+    </message>
+    <message>
+        <source>Source observed at YYYY-MM-DDTHH:MM:SSZ</source>
+        <translation>ÉÉÉÉ-HH-NNHH:MM:SSZ-kor megfigyelt forrás</translation>
+    </message>
+    <message>
+        <source>Bands, comma separated</source>
+        <translation>Sávok, vesszővel elválasztva</translation>
+    </message>
+    <message>
+        <source>Modes, comma separated</source>
+        <translation>Módok, vesszővel elválasztva</translation>
+    </message>
+    <message>
+        <source>All station profiles</source>
+        <translation>Minden állomásprofil</translation>
+    </message>
+    <message>
+        <source>Archived</source>
+        <translation>Archivált</translation>
+    </message>
+    <message>
+        <source>Watch spots</source>
+        <translation>Figyelje a foltokat</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Mentés</translation>
+    </message>
+    <message>
+        <source>History</source>
+        <translation>Előzmények</translation>
+    </message>
+    <message>
+        <source>Refresh matrix</source>
+        <translation>Mátrix frissítése</translation>
+    </message>
+    <message>
+        <source>Watched active campaigns add matching fresh spots to the activity log, respecting the cluster filter and active station profile. Repeated alerts are limited.</source>
+        <translation>A megfigyelt aktív kampányok megfelelő friss helyeket adnak hozzá a tevékenységnaplóhoz, tiszteletben tartva a klaszterszűrőt és az aktív állomásprofilt. Az ismétlődő riasztások korlátozottak.</translation>
+    </message>
+    <message>
+        <source>Alert only for open campaign goals</source>
+        <translation>Figyelmeztetés csak nyitott kampánycélokra</translation>
+    </message>
+    <message>
+        <source>Matrix uses saved bands, modes and dates; goals are saved with the campaign. LoTW/card confirmations are local observations, not award credit. With goal-only alerts, cells without a selected goal are excluded.</source>
+        <translation>A Matrix mentett sávokat, módokat és dátumokat használ; a célokat menti a kampány. A LoTW/kártya visszaigazolások helyi megfigyelések, nem jutalomjóváírás. A csak célra vonatkozó figyelmeztetések esetén a kiválasztott cél nélküli cellák kizárásra kerülnek.</translation>
+    </message>
+    <message>
+        <source>Goals: %1%2</source>
+        <translation>Célok: %1%2</translation>
+    </message>
+    <message>
+        <source> · unsaved</source>
+        <translation> · nincs mentve</translation>
+    </message>
+    <message>
+        <source>Clear goals</source>
+        <translation>Világos célok</translation>
+    </message>
+    <message>
+        <source>%1 goal(s) are outside the entered matrix and remain saved until cleared.</source>
+        <translation>A %1 cél(ok) kívül esnek a megadott mátrixon, és a törlésig mentve marad(nak).</translation>
+    </message>
+    <message>
+        <source>confirmed</source>
+        <translation>igazolt</translation>
+    </message>
+    <message>
+        <source>worked</source>
+        <translation>meglévő</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>hiányzik</translation>
+    </message>
+    <message>
+        <source>goal open</source>
+        <translation>kapu nyitva</translation>
+    </message>
+    <message>
+        <source>No goal</source>
+        <translation>Nincs gól</translation>
+    </message>
+    <message>
+        <source>Work</source>
+        <translation>Munka</translation>
+    </message>
+    <message>
+        <source>Confirm</source>
+        <translation>Erősítse meg</translation>
+    </message>
+    <message>
+        <source>Fresh spots for the saved campaign (30 min, current cluster filters). Open campaign goals rank first when the matrix is ready; DX Assistant ranks within each group using the cluster&apos;s global log context. This is not verified award credit.</source>
+        <translation>Friss helyek a mentett kampány (30 perc, jelenlegi cluster szűrők). Nyílt kampány célok rangsorolása első, ha a mátrix kész; DX asszisztens rangsorol minden csoportban a klaszter globális logok kontextusában. Ez nem hitelesített díj hitel.</translation>
+    </message>
+    <message>
+        <source>score %1</source>
+        <translation>pontszám %1</translation>
+    </message>
+    <message>
+        <source>source unknown</source>
+        <translation>forrás ismeretlen</translation>
+    </message>
+    <message>
+        <source>goal met</source>
+        <translation>cél teljesítve</translation>
+    </message>
+    <message>
+        <source>Campaigns</source>
+        <translation>Kampány</translation>
+    </message>
+    <message>
         <source>Updating…</source>
         <translation>Frissítés…</translation>
     </message>
@@ -3553,11 +7343,19 @@ A Decodiumban: Settings → Reporting → UDP Server 127.0.0.1, port: %1, és &q
     </message>
     <message>
         <source>All</source>
-        <translation type="unfinished">Mind</translation>
+        <translation>Mind</translation>
     </message>
     <message>
         <source>No details provided</source>
         <translation>Nincs megadva részlet</translation>
+    </message>
+    <message>
+        <source>Plan campaign</source>
+        <translation>Terv kampány</translation>
+    </message>
+    <message>
+        <source>Review date update</source>
+        <translation>Felülvizsgálati dátum frissítése</translation>
     </message>
     <message>
         <source>No matching operations</source>
@@ -3574,6 +7372,49 @@ A Decodiumban: Settings → Reporting → UDP Server 127.0.0.1, port: %1, és &q
     <message>
         <source>Open DXCAL feed</source>
         <translation>DXCAL feed megnyitása</translation>
+    </message>
+</context>
+<context>
+    <name>DxccPicker</name>
+    <message>
+        <source>exact callsign exception</source>
+        <translation>pontos hívójel-kivétel</translation>
+    </message>
+    <message>
+        <source>prefix exception</source>
+        <translation>előtag-kivétel</translation>
+    </message>
+    <message>
+        <source>entity default</source>
+        <translation>A gazdálkodó egység nemteljesítése</translation>
+    </message>
+    <message>
+        <source>Force DXCC entity for this QSO</source>
+        <translation>Erő DXCC erre a QSO</translation>
+    </message>
+    <message>
+        <source>Select the entity explicitly. CQ and ITU zones can vary within an entity: verify the state and zones for this station before saving. Leave unknown zones empty.</source>
+        <translation>Válassza ki kifejezetten az entitás. CQ és ITU zónák eltérhetnek egy entitáson belül: ellenőrizze az állam és a zónák az állomás mentése előtt. Hagyja ismeretlen zónák üres.</translation>
+    </message>
+    <message>
+        <source>%1 %2: %3 (DXCC %4), CQ %5 (%6), ITU %7 (%8)</source>
+        <translation>%1 %2: %3 (DXCC %4), CQ %5 (%6), ITU %7 (%8)</translation>
+    </message>
+    <message>
+        <source>Select a source to use its zones…</source>
+        <translation>Válasszon ki egy forrást, hogy használja a zónáit...</translation>
+    </message>
+    <message>
+        <source>Replace CQ and ITU with suggestions when DXCC matches</source>
+        <translation>A CQ és a ITU helyettesítése a DXCC mérkőzések esetén</translation>
+    </message>
+    <message>
+        <source>Search by name, prefix or DXCC number</source>
+        <translation>Keresés neve, előneve vagy DXCC száma alapján</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Mégse</translation>
     </message>
 </context>
 <context>
@@ -3707,6 +7548,81 @@ A Decodiumban: Settings → Reporting → UDP Server 127.0.0.1, port: %1, és &q
     <message>
         <source>flrig at %1</source>
         <translation>flrig: %1</translation>
+    </message>
+</context>
+<context>
+    <name>FreeDvReporterPanel</name>
+    <message>
+        <source>Disconnect</source>
+        <translation>Bontás</translation>
+    </message>
+    <message>
+        <source>Connect</source>
+        <translation>Csatlakozás</translation>
+    </message>
+    <message>
+        <source>Connected to the public feed</source>
+        <translation>A nyilvános takarmányhoz csatlakoztatva</translation>
+    </message>
+    <message>
+        <source>Connecting to FreeDV Reporter…</source>
+        <translation>Csatlakozás a FreeDV riporterhez...</translation>
+    </message>
+    <message>
+        <source>Disconnected</source>
+        <translation>Kikapcsolás</translation>
+    </message>
+    <message>
+        <source>%1 stations</source>
+        <translation>%1 állomások</translation>
+    </message>
+    <message>
+        <source>Public station reports from FreeDV Reporter. This panel is read-only and sends no station, frequency, or transmission reports.</source>
+        <translation>Közszolgálati jelentések a FreeDV Reporter. Ez a panel csak olvasható, és nem küld állomás, frekvencia, vagy átviteli jelentések.</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Hívójel</translation>
+    </message>
+    <message>
+        <source>Grid</source>
+        <translation>Grid</translation>
+    </message>
+    <message>
+        <source>Frequency</source>
+        <translation>Frekvencia</translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <translation>Üzemmód</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Állam</translation>
+    </message>
+    <message>
+        <source>Message / heard station</source>
+        <translation>Üzenet / hallott állomás</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Ismeretlen</translation>
+    </message>
+    <message>
+        <source>Hears %1%2</source>
+        <translation>%1%2 hallható</translation>
+    </message>
+    <message>
+        <source>Heard by %1%2</source>
+        <translation>Hallotta a %1%2</translation>
+    </message>
+    <message>
+        <source>No station reports are currently available.</source>
+        <translation>Jelenleg nem állnak rendelkezésre állomásjelentések.</translation>
+    </message>
+    <message>
+        <source>Connect to load the current public station reports.</source>
+        <translation>Csatlakozás az aktuális nyilvános állomásjelentések betöltéséhez.</translation>
     </message>
 </context>
 <context>
@@ -3984,6 +7900,256 @@ A Decodiumban: Settings → Reporting → UDP Server 127.0.0.1, port: %1, és &q
     </message>
 </context>
 <context>
+    <name>LogDatabase</name>
+    <message>
+        <source>ADIF contains an invalid field length or incomplete tag; review the source before importing.</source>
+        <translation>Az ADIF érvénytelen mezőhosszt vagy hiányos címkét tartalmaz; importálás előtt tekintse át a forrást.</translation>
+    </message>
+    <message>
+        <source>ADIF record %1 has conflicting values for repeated field %2; review the source before importing.</source>
+        <translation>A %1 ADIF-rekord értéke ütközik a %2 ismétlődő mezőben; importálás előtt tekintse át a forrást.</translation>
+    </message>
+    <message>
+        <source>Incomplete log database: essential QSO or QSL tables are missing.</source>
+        <translation>Hiányos naplóadatbázis: hiányoznak a lényeges QSO vagy QSL táblák.</translation>
+    </message>
+    <message>
+        <source>Incomplete log database: essential QSO or QSL columns are missing.</source>
+        <translation>Hiányos naplóadatbázis: hiányoznak a lényeges QSO vagy QSL oszlopok.</translation>
+    </message>
+    <message>
+        <source>Invalid or unreadable database schema version.</source>
+        <translation>Érvénytelen vagy olvashatatlan adatbázisséma verzió.</translation>
+    </message>
+    <message>
+        <source>This log uses a newer database schema. Open it with a newer version of DecoDXLog.</source>
+        <translation>Ez a napló egy újabb adatbázissémát használ. Nyissa meg a DecoDXLog újabb verziójával.</translation>
+    </message>
+    <message>
+        <source>Existing database has no DecoDXLog schema; it was not initialized.</source>
+        <translation>A meglévő adatbázisban nincs DecoDXLog séma; nem volt inicializálva.</translation>
+    </message>
+    <message>
+        <source>Rover session or position changed; review the locator before saving.</source>
+        <translation>A Rover munkamenete vagy pozíciója megváltozott; Mentés előtt tekintse át a lokátort.</translation>
+    </message>
+    <message>
+        <source>Contest event changed; refresh the review</source>
+        <translation>A verseny eseménye megváltozott; frissítse a véleményt</translation>
+    </message>
+    <message>
+        <source>A contest serial request is missing; the review is incomplete.</source>
+        <translation>Hiányzik a versenysorozat kérelme; az áttekintés hiányos.</translation>
+    </message>
+    <message>
+        <source>This QSO has a consumed band serial; reconcile it before changing its session, band or sent serial.</source>
+        <translation>Ennek a QSO-nak lemerült sávja van; egyeztetni kell a munkamenet, a sáv vagy az elküldött sorozat megváltoztatása előtt.</translation>
+    </message>
+    <message>
+        <source>Contest serial history is incomplete; review this QSO before editing.</source>
+        <translation>A versenysorozat előzményei hiányosak; szerkesztés előtt tekintse át ezt a QSO-t.</translation>
+    </message>
+    <message>
+        <source>Confirmation has an invalid frequency; review it before matching</source>
+        <translation>A megerősítés gyakorisága érvénytelen; nézze át a párosítás előtt</translation>
+    </message>
+    <message>
+        <source>Confirmation has an unrecognized frequency; review it before matching</source>
+        <translation>A megerősítésnek fel nem ismert gyakorisága van; párosítás előtt nézze át</translation>
+    </message>
+    <message>
+        <source>Confirmation frequency and band disagree; review it before matching</source>
+        <translation>A megerősítési frekvencia és a sáv nem egyezik; nézze át a párosítás előtt</translation>
+    </message>
+    <message>
+        <source>Confirmation has an invalid receive frequency; review it before matching</source>
+        <translation>A megerősítés érvénytelen vételi frekvenciával rendelkezik; nézze át a párosítás előtt</translation>
+    </message>
+    <message>
+        <source>Confirmation has an unrecognized receive frequency; review it before matching</source>
+        <translation>A megerősítésnek fel nem ismert vételi frekvenciája van; nézze át a párosítás előtt</translation>
+    </message>
+    <message>
+        <source>Confirmation receive frequency and band disagree; review it before matching</source>
+        <translation>A megerősítés vételi frekvenciája és sávja nem egyezik; nézze át a párosítás előtt</translation>
+    </message>
+    <message>
+        <source>Confirmation has no mode; review it before matching</source>
+        <translation>A megerősítésnek nincs módja; nézze át a párosítás előtt</translation>
+    </message>
+    <message>
+        <source>Satellite confirmation has no satellite name; review it before matching</source>
+        <translation>A műhold megerősítésének nincs műhold neve; nézze át a párosítás előtt</translation>
+    </message>
+    <message>
+        <source>Confirmation names a satellite without satellite propagation; review it before matching</source>
+        <translation>A megerősítés elnevez egy műholdat anélkül, hogy a műhold terjedne; nézze át a párosítás előtt</translation>
+    </message>
+    <message>
+        <source>Confirmation has no receive band and matching satellite QSOs have different receive bands</source>
+        <translation>A megerősítésnek nincs vételi sávja, és a megfelelő műholdas QSO-k eltérő vételi sávokkal rendelkeznek</translation>
+    </message>
+    <message>
+        <source>Confirmation and a possible satellite QSO lack a reliable receive band</source>
+        <translation>A megerősítés és az esetleges műholdas QSO hiányzik a megbízható vételi sávból</translation>
+    </message>
+    <message>
+        <source>A possible matching QSO has invalid or inconsistent receive frequency and band</source>
+        <translation>Egy lehetséges egyező QSO vételi frekvenciája és sávja érvénytelen vagy inkonzisztens</translation>
+    </message>
+    <message>
+        <source>A possible matching QSO has no receive band; review it before matching</source>
+        <translation>Egy lehetséges illeszkedő QSO-nak nincs vételi sávja; nézze át a párosítás előtt</translation>
+    </message>
+    <message>
+        <source>A possible matching QSO has contradictory satellite information</source>
+        <translation>Egy lehetséges illeszkedő QSO ellentmondásos műholdinformációkkal rendelkezik</translation>
+    </message>
+    <message>
+        <source>A possible matching QSO has incomplete satellite information</source>
+        <translation>Egy lehetséges egyező QSO nem rendelkezik teljes műhold információval</translation>
+    </message>
+    <message>
+        <source>Confirmation lacks propagation information for a possible satellite QSO</source>
+        <translation>A megerősítésből hiányzik egy lehetséges műholdas QSO terjedési információja</translation>
+    </message>
+    <message>
+        <source>No matching QSO for satellite %1</source>
+        <translation>Nincs megfelelő QSO a %1 műholdhoz</translation>
+    </message>
+    <message>
+        <source>The log file changed during import; remaining QSO were not imported.</source>
+        <translation>A naplófájl megváltozott az importálás során; a fennmaradó QSO-t nem importálták.</translation>
+    </message>
+</context>
+<context>
+    <name>LogMigration</name>
+    <message>
+        <source>UTF-32 CSV is not supported</source>
+        <translation>Az UTF-32 CSV nem támogatott</translation>
+    </message>
+    <message>
+        <source>CSV declares UTF-16 but contains invalid or incomplete data</source>
+        <translation>A CSV UTF-16-ot deklarál, de érvénytelen vagy hiányos adatokat tartalmaz</translation>
+    </message>
+    <message>
+        <source>CSV declares UTF-8 but contains invalid byte sequences</source>
+        <translation>A CSV UTF-8-at deklarál, de érvénytelen bájtsorozatokat tartalmaz</translation>
+    </message>
+    <message>
+        <source>row %1: unclosed quoted field</source>
+        <translation>sor %1: lezáratlan idézőjel mező</translation>
+    </message>
+    <message>
+        <source>row %1: invalid CSV quoting</source>
+        <translation>sor %1: érvénytelen CSV-idézet</translation>
+    </message>
+    <message>
+        <source>row %1: conflicting values for mapped field %2</source>
+        <translation>sor %1: ütköző értékek a %2 leképezett mezőhöz</translation>
+    </message>
+    <message>
+        <source>row %1: extra CSV values have no column header</source>
+        <translation>sor %1: az extra CSV-értékeknek nincs oszlopfejléce</translation>
+    </message>
+    <message>
+        <source>row %1: offset end time requires a separate date and explicit offset</source>
+        <translation>sor %1: az eltolás befejezési időpontja külön dátumot és kifejezett eltolást igényel</translation>
+    </message>
+    <message>
+        <source>row %1: invalid end timestamp or offset</source>
+        <translation>sor %1: érvénytelen befejezési időbélyeg vagy eltolás</translation>
+    </message>
+    <message>
+        <source>row %1: combined start date conflicts with separate start date</source>
+        <translation>sor %1: a kombinált kezdési dátum ütközik a külön kezdő dátummal</translation>
+    </message>
+    <message>
+        <source>row %1: unsupported or ambiguous separate timestamp and offset</source>
+        <translation>sor %1: nem támogatott vagy félreérthető külön időbélyeg és eltolás</translation>
+    </message>
+    <message>
+        <source>row %1: separate offset time requires one valid date</source>
+        <translation>sor %1: a külön eltolási időhöz egy érvényes dátum szükséges</translation>
+    </message>
+    <message>
+        <source>row %1: offset timestamp conflicts with separate date or time, or an end time requiring conversion</source>
+        <translation>sor %1: az eltolási időbélyeg ütközik külön dátummal vagy időponttal, vagy egy átalakítást igénylő befejezési időponttal</translation>
+    </message>
+    <message>
+        <source>row %1: invalid timestamp or UTC offset</source>
+        <translation>sor %1: érvénytelen időbélyeg vagy UTC-eltolás</translation>
+    </message>
+    <message>
+        <source>row %1: offset end timestamp requires explicit offset on start</source>
+        <translation>sor %1: az eltolás befejezésének időbélyegzője kifejezett eltolást igényel az indításkor</translation>
+    </message>
+    <message>
+        <source>row %1: end timestamp precedes start</source>
+        <translation>sor %1: a befejezési időbélyeg megelőzi a kezdést</translation>
+    </message>
+    <message>
+        <source>row %1: invalid start time</source>
+        <translation>sor %1: érvénytelen kezdési idő</translation>
+    </message>
+    <message>
+        <source>row %1: invalid start date</source>
+        <translation>sor %1: érvénytelen kezdési dátum</translation>
+    </message>
+    <message>
+        <source>row %1: invalid end date</source>
+        <translation>sor %1: érvénytelen befejezési dátum</translation>
+    </message>
+    <message>
+        <source>row %1: combined end date conflicts with separate end date</source>
+        <translation>sor %1: a kombinált befejezési dátum ütközik a különálló befejezési dátummal</translation>
+    </message>
+    <message>
+        <source>row %1: invalid end time</source>
+        <translation>sor %1: érvénytelen befejezési idő</translation>
+    </message>
+    <message>
+        <source>row %1: invalid frequency</source>
+        <translation>sor %1: érvénytelen frekvencia</translation>
+    </message>
+    <message>
+        <source>row %1: frequency does not match the stated band</source>
+        <translation>sor %1: a frekvencia nem egyezik a megadott sávval</translation>
+    </message>
+    <message>
+        <source>row %1: frequency unit is ambiguous; specify a matching band</source>
+        <translation>sor %1: a frekvencia mértékegysége nem egyértelmű; adjon meg egy megfelelő sávot</translation>
+    </message>
+    <message>
+        <source>row %1: unmapped CSV data conflicts with a supplied preservation field</source>
+        <translation>sor %1: a leképezetlen CSV-adatok ütköznek a megadott megőrzési mezővel</translation>
+    </message>
+    <message>
+        <source>row %1: original timestamp field conflicts with CSV input</source>
+        <translation>sor %1: az eredeti időbélyeg mező ütközik a CSV-bemenettel</translation>
+    </message>
+    <message>
+        <source>row %1: original end timestamp field conflicts with CSV input</source>
+        <translation>sor %1: az eredeti befejezési időbélyeg mező ütközik a CSV-bemenettel</translation>
+    </message>
+    <message>
+        <source>row %1: callsign is missing; review the source before importing</source>
+        <translation>sor %1: hiányzik a hívójel; importálás előtt tekintse át a forrást</translation>
+    </message>
+    <message>
+        <source>N1MM DXLOG is missing the TS timestamp column; review the source before importing</source>
+        <translation>Az N1MM DXLOG-ból hiányzik a TS időbélyeg oszlopa; importálás előtt tekintse át a forrást</translation>
+    </message>
+    <message>
+        <source>N1MM record %1 has no callsign; review the source before importing</source>
+        <translation>A %1 N1MM rekordnak nincs hívójele; importálás előtt tekintse át a forrást</translation>
+    </message>
+    <message>
+        <source>N1MM record %1 has an invalid frequency</source>
+        <translation>A %1 N1MM rekord frekvenciája érvénytelen</translation>
+    </message>
+</context>
+<context>
     <name>LogbookPanel</name>
     <message>
         <source>confirmed</source>
@@ -4006,6 +8172,10 @@ A Decodiumban: Settings → Reporting → UDP Server 127.0.0.1, port: %1, és &q
         <translation>nem igazolt</translation>
     </message>
     <message>
+        <source>HRDLog upload pending</source>
+        <translation>A HRDLog feltöltés függőben</translation>
+    </message>
+    <message>
         <source>Logbook</source>
         <translation>Napló</translation>
     </message>
@@ -4015,11 +8185,11 @@ A Decodiumban: Settings → Reporting → UDP Server 127.0.0.1, port: %1, és &q
     </message>
     <message>
         <source>Undoing import %1%</source>
-        <translation type="unfinished"></translation>
+        <translation>Importálás visszavonása %1%</translation>
     </message>
     <message>
         <source>Checking import %1%</source>
-        <translation type="unfinished"></translation>
+        <translation>Importálás ellenőrzése: %1%</translation>
     </message>
     <message>
         <source>Importing %1%</source>
@@ -4202,6 +8372,10 @@ Nyisd meg egyszer a DecoDXLog-ban a frissítéshez.</translation>
     <message>
         <source>Counting the log…</source>
         <translation>A napló számolása…</translation>
+    </message>
+    <message>
+        <source>The log changed or values could not be loaded. Reopen this filter.</source>
+        <translation>A napló megváltozott, vagy az értékek nem tölthetők be. Nyissa meg újra ezt a szűrőt.</translation>
     </message>
     <message>
         <source>No QSO in the log has this field filled in.</source>
@@ -4536,6 +8710,10 @@ Nyisd meg egyszer a DecoDXLog-ban a frissítéshez.</translation>
         <translation>most nyitva</translation>
     </message>
     <message>
+        <source>default</source>
+        <translation>alapértelmezett</translation>
+    </message>
+    <message>
         <source>%1 — the file is not there any more</source>
         <translation>%1 — a fájl már nincs meg</translation>
     </message>
@@ -4544,6 +8722,14 @@ Nyisd meg egyszer a DecoDXLog-ban a frissítéshez.</translation>
         <translation>
             <numerusform>%1 · %n QSO</numerusform>
         </translation>
+    </message>
+    <message>
+        <source>Set as default</source>
+        <translation>Beállítás alapértelmezettként</translation>
+    </message>
+    <message>
+        <source>Default log saved. It will open at startup.</source>
+        <translation>Az alapértelmezett napló mentve. Indításkor megnyílik.</translation>
     </message>
     <message>
         <source>Open</source>
@@ -4591,7 +8777,7 @@ Nyisd meg egyszer a DecoDXLog-ban a frissítéshez.</translation>
     </message>
     <message>
         <source>Contest</source>
-        <translation type="unfinished">Verseny</translation>
+        <translation>Verseny</translation>
     </message>
     <message>
         <source>Award</source>
@@ -4619,11 +8805,11 @@ Nyisd meg egyszer a DecoDXLog-ban a frissítéshez.</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Mégse</translation>
+        <translation>Mégse</translation>
     </message>
     <message>
         <source>Delete</source>
-        <translation type="unfinished">Törlés</translation>
+        <translation>Törlés</translation>
     </message>
     <message>
         <source>Log deleted: it is in the Recycle Bin.</source>
@@ -4651,6 +8837,22 @@ Nyisd meg egyszer a DecoDXLog-ban a frissítéshez.</translation>
     <message>
         <source>LoTW: unexpected answer</source>
         <translation>LoTW: váratlan válasz</translation>
+    </message>
+    <message>
+        <source>LoTW: incomplete report (unterminated record or tag)</source>
+        <translation>LoTW: hiányos jelentés (nem lezárt rekord vagy címke)</translation>
+    </message>
+    <message>
+        <source>LoTW: invalid ADIF field length in report</source>
+        <translation>LoTW: érvénytelen ADIF-mezőhossz a jelentésben</translation>
+    </message>
+    <message>
+        <source>LoTW: conflicting repeated field %1 in record %2; review the report</source>
+        <translation>LoTW: ütköző ismétlődő %1 mező a %2 rekordban; tekintse át a jelentést</translation>
+    </message>
+    <message>
+        <source>LoTW: incomplete report (expected %1 records, received %2)</source>
+        <translation>LoTW: hiányos jelentés (várt %1 rekordok, érkezett %2)</translation>
     </message>
 </context>
 <context>
@@ -4775,8 +8977,56 @@ Nyisd meg egyszer a DecoDXLog-ban a frissítéshez.</translation>
         <translation>Hordozható</translation>
     </message>
     <message>
+        <source>Radio net reminders unavailable — open Net Manager</source>
+        <translation>A rádiós netes emlékeztetők nem érhetők el — nyissa meg a Net Managert</translation>
+    </message>
+    <message>
+        <source>Radio net reminder due: %1 — open Net Manager</source>
+        <translation>Rádióhálós emlékeztető esedékes: %1 — nyissa meg a Net Managert</translation>
+    </message>
+    <message>
         <source>Import a log</source>
         <translation>Napló importálása</translation>
+    </message>
+    <message>
+        <source>Choose the source, then review the file before importing</source>
+        <translation>Válassza ki a forrást, majd az importálás előtt tekintse át a fájlt</translation>
+    </message>
+    <message>
+        <source>Other or generic</source>
+        <translation>Egyéb vagy általános</translation>
+    </message>
+    <message>
+        <source>Choose an ADIF, CSV/TSV or supported N1MM database file.</source>
+        <translation>Válasszon egy ADIF, CSV/TSV vagy támogatott N1MM adatbázisfájlt.</translation>
+    </message>
+    <message>
+        <source>In Log4OM 2, use File → Export ADIF and select the fields you want to keep.</source>
+        <translation>A Log4OM 2 programban használja a Fájl → ADIF exportálása menüpontot, és válassza ki a megtartani kívánt mezőket.</translation>
+    </message>
+    <message>
+        <source>In DXKeeper, export the desired Log Page Display as ADIF; check its filters and selected records.</source>
+        <translation>A DXKeeperben exportálja a kívánt naplóoldal-megjelenítést ADIF-ként; ellenőrizze a szűrőit és a kiválasztott rekordokat.</translation>
+    </message>
+    <message>
+        <source>Export the desired Logger32 log to ADIF and check the exported record range.</source>
+        <translation>Exportálja a kívánt Logger32 naplót ADIF-be, és ellenőrizze az exportált rekordtartományt.</translation>
+    </message>
+    <message>
+        <source>In Ham Radio Deluxe Logbook, use File → Export and select ADIF and the fields to include.</source>
+        <translation>A Ham Radio Deluxe Logbookban használja a Fájl → Exportálás menüpontot, és válassza ki az ADIF-et, és a felvenni kívánt mezőket.</translation>
+    </message>
+    <message>
+        <source>In MacLoggerDX, use File → Export ADIF; a selection can limit the records exported.</source>
+        <translation>A MacLoggerDX-ben válassza a Fájl → ADIF exportálása parancsot; a kijelölés korlátozhatja az exportált rekordokat.</translation>
+    </message>
+    <message>
+        <source>Choose an N1MM Logger+ .s3db database or an ADIF export of the desired contest log.</source>
+        <translation>Válasszon egy N1MM Logger+ .s3db adatbázist vagy egy ADIF-exportot a kívánt versenynaplóból.</translation>
+    </message>
+    <message>
+        <source>An ADIF export is not a complete backup. Keep the original log and review profiles, confirmations, attachments and extra fields.</source>
+        <translation>Az ADIF-exportálás nem egy teljes biztonsági másolat. Őrizze meg az eredeti naplót, és tekintse át a profilokat, a megerősítéseket, a mellékleteket és az extra mezőket.</translation>
     </message>
     <message>
         <source>ADIF files (*.adi *.adif)</source>
@@ -4799,48 +9049,76 @@ Nyisd meg egyszer a DecoDXLog-ban a frissítéshez.</translation>
         <translation>Minden fájl (*)</translation>
     </message>
     <message>
+        <source>Source program</source>
+        <translation>Forrás program</translation>
+    </message>
+    <message>
+        <source>The source choice suggests file types; it does not verify the exporter or change the import parser.</source>
+        <translation>A forrás kiválasztása fájltípusokat javasol; nem ellenőrzi az exportőrt és nem módosítja az import elemzőt.</translation>
+    </message>
+    <message>
+        <source>Choose file…</source>
+        <translation>Válasszon fájlt…</translation>
+    </message>
+    <message>
+        <source>Preparing import preview</source>
+        <translation>Importálási előnézet előkészítése</translation>
+    </message>
+    <message>
+        <source>Checking the log and source file. Cancelling may wait for the current file or database operation to finish.</source>
+        <translation>A napló és a forrásfájl ellenőrzése. A megszakítás megvárhatja, amíg az aktuális fájl vagy adatbázis művelet befejeződik.</translation>
+    </message>
+    <message>
+        <source>Cancel preview</source>
+        <translation>Az előnézet megszakítása</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Bezárás</translation>
+    </message>
+    <message>
         <source>Undo last import</source>
-        <translation type="unfinished"></translation>
+        <translation>Az utolsó importálás visszavonása</translation>
     </message>
     <message>
         <source>Move unchanged QSO from the latest recorded import to the recycle history? Changed, unavailable and older unverified entries remain in the log for review.</source>
-        <translation type="unfinished"></translation>
+        <translation>Áthelyezi a változatlan QSO-t a legutóbbi rögzített importálásból az újrahasznosítási előzményekbe? A módosított, elérhetetlen és régebbi, ellenőrizetlen bejegyzések a naplóban maradnak ellenőrzés céljából.</translation>
     </message>
     <message>
         <source>Import undo result</source>
-        <translation type="unfinished"></translation>
+        <translation>A visszavonási eredmény importálása</translation>
     </message>
     <message>
         <source>Moved to recycle: %1 · already there: %2 · changed: %3 · unavailable: %4 · failed: %5</source>
-        <translation type="unfinished"></translation>
+        <translation>Újrahasznosításba áthelyezve: %1 · már megvan: %2 · megváltozott: %3 · nem elérhető: %4 · sikertelen: %5</translation>
     </message>
     <message>
         <source>Stopped before all QSO were processed. You can retry.</source>
-        <translation type="unfinished"></translation>
+        <translation>Az összes QSO feldolgozása előtt leállt. Megpróbálhatod újra.</translation>
     </message>
     <message>
         <source>Showing the first 200 issues; %1 more are not shown.</source>
-        <translation type="unfinished"></translation>
+        <translation>Az első 200 szám megjelenítése; %1 több nem látható.</translation>
     </message>
     <message>
         <source>QSO %1 · %2 · %3</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO %1 · %2 · %3</translation>
     </message>
     <message>
         <source>Candidates: %1 · already in recycle: %2 · changed: %3 · unavailable: %4 · failed: %5</source>
-        <translation type="unfinished"></translation>
+        <translation>Jelöltek: %1 · már újrahasznosításban: %2 · megváltozott: %3 · nem elérhető: %4 · sikertelen: %5</translation>
     </message>
     <message>
         <source>Preview stopped; run it again before undoing.</source>
-        <translation type="unfinished"></translation>
+        <translation>Az előnézet leállt; futtassa újra, mielőtt visszavonná.</translation>
     </message>
     <message>
         <source>No recorded import is available to undo.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nincs visszavonható rögzített importálás.</translation>
     </message>
     <message>
         <source>The preview can change while the log is active; each QSO is checked again before it is moved.</source>
-        <translation type="unfinished"></translation>
+        <translation>Az előnézet módosulhat, amíg a napló aktív; minden QSO újra ellenőrzésre kerül, mielőtt áthelyezné.</translation>
     </message>
     <message>
         <source>Import preview</source>
@@ -4875,6 +9153,54 @@ A további mezők megmaradnak: %8</translation>
     <message>
         <source>Cancel</source>
         <translation>Mégse</translation>
+    </message>
+    <message>
+        <source>Default log unavailable</source>
+        <translation>Az alapértelmezett napló nem érhető el</translation>
+    </message>
+    <message>
+        <source>The default log could not be found: %1. A log at the original location was opened instead. Reconnect the drive or choose a log in the Log window.</source>
+        <translation>Az alapértelmezett napló nem található: %1. Ehelyett egy naplót nyitottak meg az eredeti helyen. Csatlakoztassa újra a meghajtót, vagy válasszon egy naplót a Napló ablakban.</translation>
+    </message>
+    <message>
+        <source>%1 records read from %2. The reviewed snapshot will be imported.
+Estimated result: %3 new · %4 duplicates · %5 rejected.
+QSL status: %6 · incomplete UTC: %7.
+Additional fields found (review mapping after import): %8</source>
+        <translation>%1 a nyilvántartásból származó adatok %2. Az áttekintett pillanatfelvétel kerül importálásra.
+Becsült eredmény: %3 Új %4 Megismétli %5 elutasítva.
+QSL státus: %6 · hiányos UTC: %7.
+További mezők találhatók (a behozatal utáni feltérképezés felülvizsgálata): %8</translation>
+    </message>
+    <message>
+        <source>The last ADIF record has no end marker. Check the source file for truncation before importing.</source>
+        <translation>Az utolsó ADIF rekordnak nincs végjelölője. Ellenőrizze a forrás fájlt csonkítás előtt importálás.</translation>
+    </message>
+    <message>
+        <source>Unrecognized CSV columns in %1 record(s) are preserved as additional data and are not mapped to log fields. Column numbers and headings (up to 100): %2</source>
+        <translation>A %1 rekord (ek) fel nem ismert CSV oszlopai további adatokként megőrződnek, és nem lesznek feltérképezve a naplómezőkre. Oszlopszámok és címek (legfeljebb 100): %2</translation>
+    </message>
+    <message>
+        <source>Unrecognized N1MM columns in %1 record(s) are preserved as additional data and are not mapped to log fields. Column numbers and names (up to 100): %2</source>
+        <translation>Ismeretlen N1MM oszlopok %1 rekord (ek) megőrzik, mint további adatok, és nem feltérképezték, hogy naplómezők. Oszlopszámok és nevek (legfeljebb 100): %2</translation>
+    </message>
+    <message>
+        <source>Program-field mappings detected in the source (including records that may be rejected or duplicates):
+%1</source>
+        <translation>A forrásnál észlelt programmező-feltérképezések (beleértve az elutasítható feljegyzéseket vagy a másolatokat):
+%1</translation>
+    </message>
+    <message>
+        <source>Keep all possible duplicates</source>
+        <translation>Az összes lehetséges másolat megtartása</translation>
+    </message>
+    <message>
+        <source>This imports all valid records, including possible duplicates. Estimated: %1 new · %2 rejected. Review duplicates afterward.</source>
+        <translation>Ez importálja az összes érvényes rekordot, beleértve a lehetséges másolatokat. Becsült: %1 new · %2 elutasítva. Felülvizsgálat másodpéldányok után.</translation>
+    </message>
+    <message>
+        <source>Possible duplicates are skipped and may contain different information. Select the option above to keep all valid records for review.</source>
+        <translation>A lehetséges másolatok kimaradnak, és különböző információkat tartalmazhatnak. Válassza ki a fenti opciót, hogy az összes érvényes feljegyzést felülvizsgáljuk.</translation>
     </message>
     <message>
         <source>Import</source>
@@ -5019,6 +9345,54 @@ A további mezők megmaradnak: %8</translation>
         <translation>Nincs állomásprofil</translation>
     </message>
     <message>
+        <source>Cannot refresh while %1 contains a value and is removed or calculated. Copy or clear that value first.</source>
+        <translation>Nem lehet frissíteni, amíg a %1 tartalmaz egy értéket, és eltávolítják vagy kiszámítják. Először másolja le vagy törölje ki ezt az értéket.</translation>
+    </message>
+    <message>
+        <source>Tracker frequencies are a fixed snapshot; review them before saving. The band follows TX frequency; changing mode or band does not tune the radio or replace the frequencies.</source>
+        <translation>A nyomkövető frekvenciák rögzített pillanatképek; a megtakarítás előtt felülvizsgálják azokat. A sáv a TX frekvenciát követi; a változó üzemmód vagy sáv nem hangolja be a rádiót, és nem cseréli ki a frekvenciákat.</translation>
+    </message>
+    <message>
+        <source>At the tracker snapshot, %1 was below the tracker station&apos;s horizon (%2°). Verify the pass and station location before operating.</source>
+        <translation>A nyomkövető pillanatfelvételén a %1 a nyomkövető állomás látóhatára alatt volt (%2 °). Működés előtt ellenőrizze a belépőt és az állomás elhelyezkedését.</translation>
+    </message>
+    <message>
+        <source>The satellite, propagation mode or frequencies differ from the tracker snapshot; its timestamp will not be saved with this QSO.</source>
+        <translation>A műhold, a terjedési mód vagy a frekvenciák eltérnek a nyomkövető pillanatfelvételétől; időbélyegzője nem lesz elmentve ezzel a QSO-val.</translation>
+    </message>
+    <message>
+        <source>Tracker snapshot received at %1. This is not confirmation of the radio frequency.</source>
+        <translation>A %1-nál kapott nyomkövető pillanatfelvétel. Ez nem a rádiófrekvencia megerősítése.</translation>
+    </message>
+    <message>
+        <source>The tracker snapshot has expired. Frequencies in this draft do not update automatically; verify them before saving.</source>
+        <translation>A nyomkövető pillanatfelvétel lejárt. A program gyakorisága nem frissül automatikusan; a megtakarítás előtt ellenőrizze azokat.</translation>
+    </message>
+    <message>
+        <source>Custom field settings changed. Refresh the fields and review their values before saving.</source>
+        <translation>Az egyéni mezőbeállítások megváltoztak. Frissítse a mezőket és vizsgálja felül értékeiket a mentés előtt.</translation>
+    </message>
+    <message>
+        <source>Refresh fields</source>
+        <translation>Frissített mezők</translation>
+    </message>
+    <message>
+        <source>Received zone and location</source>
+        <translation>Átvett zóna és helyszín</translation>
+    </message>
+    <message>
+        <source>Received serial</source>
+        <translation>Kapott sorozat</translation>
+    </message>
+    <message>
+        <source>Contest transmitter</source>
+        <translation>Versenyadó</translation>
+    </message>
+    <message>
+        <source>Not assigned</source>
+        <translation>Nincs hozzárendelve</translation>
+    </message>
+    <message>
         <source>Callsign</source>
         <translation>Hívójel</translation>
     </message>
@@ -5067,16 +9441,20 @@ A további mezők megmaradnak: %8</translation>
         <translation>új állomás</translation>
     </message>
     <message>
+        <source>Force DXCC…</source>
+        <translation>DXCC...</translation>
+    </message>
+    <message>
         <source>Band</source>
         <translation>Sáv</translation>
     </message>
     <message>
         <source>Freq / TX MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>Freq / TX MHz</translation>
     </message>
     <message>
         <source>RX frequency MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>RX frekvencia MHz</translation>
     </message>
     <message>
         <source>Freq MHz</source>
@@ -5175,6 +9553,30 @@ A további mezők megmaradnak: %8</translation>
         <translation>pota, portable</translation>
     </message>
     <message>
+        <source>required if %1 = %2</source>
+        <translation>szükséges, ha %1 = %2</translation>
+    </message>
+    <message>
+        <source>calculated: %1</source>
+        <translation>számított: %1</translation>
+    </message>
+    <message>
+        <source>Calculated when logging</source>
+        <translation>Naplózáskor számítjuk</translation>
+    </message>
+    <message>
+        <source>YYYY-MM-DD</source>
+        <translation>YYYY-MM-DD</translation>
+    </message>
+    <message>
+        <source>Y or N</source>
+        <translation>Y vagy N</translation>
+    </message>
+    <message>
+        <source>%1 (%2) value</source>
+        <translation>%1 (%2) értéke</translation>
+    </message>
+    <message>
         <source>CLEAR</source>
         <translation>TÖRLÉS</translation>
     </message>
@@ -5187,56 +9589,56 @@ A további mezők megmaradnak: %8</translation>
         <translation>QSO NAPLÓZÁSA</translation>
     </message>
     <message>
-        <source>Tracker frequencies are a fixed snapshot; review them before saving.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>My grid (optional)</source>
-        <translation type="unfinished"></translation>
+        <translation>Saját rács (nem kötelező)</translation>
     </message>
     <message>
         <source>Historical QSO entry</source>
-        <translation type="unfinished"></translation>
+        <translation>Történelmi QSO bejegyzés</translation>
     </message>
     <message>
         <source>Enter a valid UTC date first.</source>
-        <translation type="unfinished"></translation>
+        <translation>Először adjon meg egy érvényes UTC dátumot.</translation>
     </message>
     <message>
         <source>Cannot advance this UTC date.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ezt az UTC dátumot nem lehet előrelépni.</translation>
     </message>
     <message>
         <source>Enter an explicit valid UTC date and time.</source>
-        <translation type="unfinished"></translation>
+        <translation>Adjon meg egy kifejezetten érvényes UTC dátumot és időt.</translation>
     </message>
     <message>
         <source>The time is earlier on the same date. Confirm it or advance the UTC date.</source>
-        <translation type="unfinished"></translation>
+        <translation>Az idő ugyanazon a napon korábbi. Erősítse meg, vagy állítsa előre az UTC dátumot.</translation>
     </message>
     <message>
         <source>Use the selected station profile for historical QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>Használja a kiválasztott állomásprofilt a korábbi QSO-hoz</translation>
     </message>
     <message>
         <source>Use selected station profile details</source>
-        <translation type="unfinished"></translation>
+        <translation>Használja a kiválasztott állomásprofil részleteit</translation>
     </message>
     <message>
         <source>Next UTC day</source>
-        <translation type="unfinished"></translation>
+        <translation>Következő UTC nap</translation>
     </message>
     <message>
         <source>Confirm earlier time on the same UTC date</source>
-        <translation type="unfinished"></translation>
+        <translation>Erősítse meg a korábbi időpontot ugyanazon az UTC dátumon</translation>
     </message>
     <message>
         <source>Confirm the earlier time on this same UTC date, or use Next UTC day.</source>
-        <translation type="unfinished"></translation>
+        <translation>Erősítse meg a korábbi időpontot ugyanazon az UTC dátumon, vagy használja a Következő UTC napot.</translation>
     </message>
     <message>
         <source>Historical data: review before saving</source>
-        <translation type="unfinished"></translation>
+        <translation>Történelmi adatok: mentés előtt tekintse át</translation>
+    </message>
+    <message>
+        <source>Tracker frequencies are a fixed snapshot; review them before saving.</source>
+        <translation>A nyomkövető frekvenciák rögzített pillanatképek; a megtakarítás előtt felülvizsgálják azokat.</translation>
     </message>
 </context>
 <context>
@@ -5250,8 +9652,60 @@ A további mezők megmaradnak: %8</translation>
         <translation>Új QSO mezői</translation>
     </message>
     <message>
+        <source>Custom field recovery archive</source>
+        <translation>Egyedi mező-helyreállítási archívum</translation>
+    </message>
+    <message>
+        <source>Read-only originals saved during repair. Showing %1 of %2, starting at %3.</source>
+        <translation>A javítás során mentett, csak olvasható eredetik. A %2 %1 megjelenítése, a %3 kezdettel.</translation>
+    </message>
+    <message>
+        <source>This entry is truncated in the viewer.</source>
+        <translation>Ez a bejegyzés csonkolva van a megjelenítőben.</translation>
+    </message>
+    <message>
+        <source>Previous part</source>
+        <translation>Előző rész</translation>
+    </message>
+    <message>
+        <source>Next part</source>
+        <translation>Következő rész</translation>
+    </message>
+    <message>
+        <source>Characters %1–%2 of %3</source>
+        <translation>Karakterek %1–%2/%3</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>Előző</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>Következő</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Bezárás</translation>
+    </message>
+    <message>
+        <source>Repair custom fields</source>
+        <translation>Egyéni mezők javítása</translation>
+    </message>
+    <message>
+        <source>Correct the JSON array below. The original invalid text will be kept in the settings recovery archive.</source>
+        <translation>Javítsa ki az alábbi JSON-tömböt. Az eredeti érvénytelen szöveg a beállítások helyreállítási archívumában marad.</translation>
+    </message>
+    <message>
+        <source>Save correction</source>
+        <translation>Javítás mentése</translation>
+    </message>
+    <message>
         <source>Choose the optional fields shown in the compact New QSO panel. Callsign, UTC, band, frequency, mode and reports always remain available.</source>
         <translation>Válaszd ki a kompakt Új QSO panelen megjelenő választható mezőket. A hívójel, UTC, sáv, frekvencia, üzemmód és jelentések mindig elérhetők maradnak.</translation>
+    </message>
+    <message>
+        <source>Show local callsign queue</source>
+        <translation>Helyi hívójel-sor megjelenítése</translation>
     </message>
     <message>
         <source>STANDARD FIELDS</source>
@@ -5260,6 +9714,10 @@ A további mezők megmaradnak: %8</translation>
     <message>
         <source>Show %1 in New QSO</source>
         <translation>%1 megjelenítése az Új QSO-ban</translation>
+    </message>
+    <message>
+        <source>Recovery archive…</source>
+        <translation>Helyreállítási archívum…</translation>
     </message>
     <message>
         <source>CUSTOM ADIF FIELDS</source>
@@ -5272,6 +9730,10 @@ A további mezők megmaradnak: %8</translation>
     <message>
         <source>Add fields such as RDA or an APP_ field. Use the exact ADIF name; the optional label is what appears in the panel. STATE and TX_PWR are already available above.</source>
         <translation>Adj hozzá mezőket, például RDA-t vagy egy APP_ mezőt. Használd a pontos ADIF-nevet; a választható címke jelenik meg a panelen. A STATE és a TX_PWR már elérhető fent.</translation>
+    </message>
+    <message>
+        <source>Numeric formulas use {FIELD}, decimal constants with a dot, +, -, *, / and parentheses. Refer only to configured numeric custom fields. Missing inputs leave the result empty; the formula and input locale are recorded with the QSO.</source>
+        <translation>A numerikus képletek {FIELD}-t, decimális állandókat ponttal, +, -, *, / és zárójeleket használnak. Csak a konfigurált numerikus egyéni mezőkre hivatkozzon. A hiányzó bemenetek üresen hagyják az eredményt; a képletet és a beviteli területet a QSO rögzíti.</translation>
     </message>
     <message>
         <source>No custom fields configured.</source>
@@ -5306,16 +9768,84 @@ A további mezők megmaradnak: %8</translation>
         <translation>A(z) %1 egyéni mező eltávolítása</translation>
     </message>
     <message>
+        <source>Text</source>
+        <translation>Szöveg</translation>
+    </message>
+    <message>
+        <source>Number</source>
+        <translation>Szám</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Dátum</translation>
+    </message>
+    <message>
+        <source>Boolean</source>
+        <translation>Boolean</translation>
+    </message>
+    <message>
+        <source>List</source>
+        <translation>Lista</translation>
+    </message>
+    <message>
+        <source>Custom field type</source>
+        <translation>Egyéni mezőtípus</translation>
+    </message>
+    <message>
+        <source>Unit</source>
+        <translation>Egység</translation>
+    </message>
+    <message>
+        <source>Custom field unit</source>
+        <translation>Egyedi terepi egység</translation>
+    </message>
+    <message>
+        <source>Allowed values, comma separated</source>
+        <translation>Engedélyezett értékek, vesszővel elválasztva</translation>
+    </message>
+    <message>
+        <source>Custom field allowed values</source>
+        <translation>Egyéni mező megengedett értékei</translation>
+    </message>
+    <message>
+        <source>Required if custom field…</source>
+        <translation>Kötelező, ha egyéni mező…</translation>
+    </message>
+    <message>
+        <source>Required if custom field</source>
+        <translation>Egyéni mező esetén kötelező</translation>
+    </message>
+    <message>
+        <source>…equals this value</source>
+        <translation>… megegyezik ezzel az értékkel</translation>
+    </message>
+    <message>
+        <source>Required if field equals</source>
+        <translation>Kötelező, ha a mező egyenlő</translation>
+    </message>
+    <message>
+        <source>Optional formula, e.g. {APP_POWER} * 2</source>
+        <translation>Választható képlet, pl. {APP_POWER} * 2</translation>
+    </message>
+    <message>
+        <source>Numeric derived field formula</source>
+        <translation>Numerikus származtatott mezőképlet</translation>
+    </message>
+    <message>
+        <source>Repair invalid definitions…</source>
+        <translation>Érvénytelen definíciók javítása…</translation>
+    </message>
+    <message>
         <source>Restore defaults</source>
         <translation>Alapértékek visszaállítása</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Mégse</translation>
+        <translation>Mégse</translation>
     </message>
     <message>
         <source>Save</source>
-        <translation type="unfinished">Mentés</translation>
+        <translation>Mentés</translation>
     </message>
 </context>
 <context>
@@ -5335,6 +9865,14 @@ A további mezők megmaradnak: %8</translation>
     <message>
         <source>Choose fields</source>
         <translation>Mezők kiválasztása</translation>
+    </message>
+    <message>
+        <source>Cannot refresh while %1 contains a value and is removed or calculated. Copy or clear that value first.</source>
+        <translation>Nem lehet frissíteni, amíg a %1 tartalmaz egy értéket, és eltávolítják vagy kiszámítják. Először másolja le vagy törölje ki ezt az értéket.</translation>
+    </message>
+    <message>
+        <source>Clear the current callsign before loading the queue.</source>
+        <translation>A sor betöltése előtt törölje az aktuális hívójelet.</translation>
     </message>
     <message>
         <source>Full form (Ctrl+N)</source>
@@ -5359,6 +9897,46 @@ A további mezők megmaradnak: %8</translation>
     <message>
         <source>Callsign</source>
         <translation>Hívójel</translation>
+    </message>
+    <message>
+        <source>Force DXCC…</source>
+        <translation>DXCC...</translation>
+    </message>
+    <message>
+        <source>Selected: %1 (%2)</source>
+        <translation>Kiválasztva: %1 (%2)</translation>
+    </message>
+    <message>
+        <source>CQ zone (verify)</source>
+        <translation>CQ zóna (ellenőrzés)</translation>
+    </message>
+    <message>
+        <source>ITU zone (verify)</source>
+        <translation>ITU zóna (ellenőrzés)</translation>
+    </message>
+    <message>
+        <source>Call for local queue (not saved)</source>
+        <translation>Helyi sor hívása (nincs mentve)</translation>
+    </message>
+    <message>
+        <source>Queue</source>
+        <translation>Sor</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Eltávolítás</translation>
+    </message>
+    <message>
+        <source>Move queued call up</source>
+        <translation>A sorba állított hívás áthelyezése felfelé</translation>
+    </message>
+    <message>
+        <source>Move queued call down</source>
+        <translation>A sorba állított hívás áthelyezése lefelé</translation>
+    </message>
+    <message>
+        <source>Load next</source>
+        <translation>Következő betöltés</translation>
     </message>
     <message>
         <source>Date UTC</source>
@@ -5406,11 +9984,11 @@ A további mezők megmaradnak: %8</translation>
     </message>
     <message>
         <source>State</source>
-        <translation type="unfinished">Állam</translation>
+        <translation>Állam</translation>
     </message>
     <message>
         <source>TX pwr W</source>
-        <translation type="unfinished">Adóteljesítmény W</translation>
+        <translation>Adóteljesítmény W</translation>
     </message>
     <message>
         <source>Prop</source>
@@ -5425,6 +10003,26 @@ A további mezők megmaradnak: %8</translation>
         <translation>Sat mód</translation>
     </message>
     <message>
+        <source>Shared serial is assigned on save. Without a received grant, a local number may be used and may duplicate another station&apos;s number. Check the saved QSO before transmitting.</source>
+        <translation>A megosztott sorozat hozzárendelése mentéskor történik. Kapott engedély nélkül egy helyi szám használható, és megkettőzheti egy másik állomás számát. Küldés előtt ellenőrizze a mentett QSO-t.</translation>
+    </message>
+    <message>
+        <source>Use experimental serial %1 · band %2 · event %3 · authority %4</source>
+        <translation>Kísérleti soros %1 használata · %2 sáv · esemény %3 · jogosultság %4</translation>
+    </message>
+    <message>
+        <source>Use experimental serial %1 (scope %2, authority %3) for this QSO</source>
+        <translation>Ehhez a QSO-hoz használja a kísérleti %1 sorozatot (hatókör: %2, jogosultság: %3)</translation>
+    </message>
+    <message>
+        <source>Use experimental serial: no grant available</source>
+        <translation>Kísérleti sorozat használata: nem áll rendelkezésre támogatás</translation>
+    </message>
+    <message>
+        <source>UDP IDs are unauthenticated; multiple authorities can issue the same number. Verify before transmitting.</source>
+        <translation>Az UDP-azonosítók nem hitelesítettek; több hatóság is kiadhatja ugyanazt a számot. Az átvitel előtt ellenőrizze.</translation>
+    </message>
+    <message>
         <source>Nr rcvd</source>
         <translation>Kapott sorsz.</translation>
     </message>
@@ -5433,12 +10031,60 @@ A további mezők megmaradnak: %8</translation>
         <translation>Adott sorsz.</translation>
     </message>
     <message>
+        <source>Unavailable</source>
+        <translation>Nem elérhető</translation>
+    </message>
+    <message>
+        <source>On save</source>
+        <translation>Mentéskor</translation>
+    </message>
+    <message>
         <source>Comment</source>
         <translation>Megjegyzés</translation>
     </message>
     <message>
+        <source>Received zone and location</source>
+        <translation>Átvett zóna és helyszín</translation>
+    </message>
+    <message>
+        <source>Contest transmitter</source>
+        <translation>Versenyadó</translation>
+    </message>
+    <message>
+        <source>Not assigned</source>
+        <translation>Nincs hozzárendelve</translation>
+    </message>
+    <message>
+        <source>required if %1 = %2</source>
+        <translation>szükséges, ha %1 = %2</translation>
+    </message>
+    <message>
+        <source>calculated: %1</source>
+        <translation>számított: %1</translation>
+    </message>
+    <message>
+        <source>Calculated when logging</source>
+        <translation>Naplózáskor számítjuk</translation>
+    </message>
+    <message>
+        <source>YYYY-MM-DD</source>
+        <translation>YYYY-MM-DD</translation>
+    </message>
+    <message>
+        <source>Y or N</source>
+        <translation>Y vagy N</translation>
+    </message>
+    <message>
         <source>%1 (%2) value</source>
         <translation>%1 (%2) értéke</translation>
+    </message>
+    <message>
+        <source>Custom field settings changed. Refresh the fields and review their values before saving.</source>
+        <translation>Az egyéni mezőbeállítások megváltoztak. Frissítse a mezőket és vizsgálja felül értékeiket a mentés előtt.</translation>
+    </message>
+    <message>
+        <source>Refresh fields</source>
+        <translation>Frissített mezők</translation>
     </message>
     <message>
         <source>LOG QSO</source>
@@ -5621,6 +10267,520 @@ A további mezők megmaradnak: %8</translation>
     </message>
 </context>
 <context>
+    <name>PotaCatalogue</name>
+    <message>
+        <source>Cannot commit the catalogue file.</source>
+        <translation>A katalógusfájl nem véglegesíthető.</translation>
+    </message>
+    <message>
+        <source>Cannot commit the catalogue.</source>
+        <translation>A katalógust nem lehet véglegesíteni.</translation>
+    </message>
+    <message>
+        <source>Cannot copy the CSV snapshot.</source>
+        <translation>A CSV-pillanatkép nem másolható.</translation>
+    </message>
+    <message>
+        <source>Cannot create a CSV snapshot.</source>
+        <translation>Nem lehet CSV-pillanatképet létrehozni.</translation>
+    </message>
+    <message>
+        <source>Cannot create a temporary catalogue.</source>
+        <translation>Nem lehet ideiglenes katalógust létrehozni.</translation>
+    </message>
+    <message>
+        <source>Cannot create the catalogue directory.</source>
+        <translation>Nem lehet létrehozni a katalóguskönyvtárat.</translation>
+    </message>
+    <message>
+        <source>Cannot create the temporary catalogue.</source>
+        <translation>Az ideiglenes katalógus nem hozható létre.</translation>
+    </message>
+    <message>
+        <source>Cannot initialise the catalogue.</source>
+        <translation>A katalógust nem lehet inicializálni.</translation>
+    </message>
+    <message>
+        <source>Cannot save the catalogue.</source>
+        <translation>A katalógus nem menthető.</translation>
+    </message>
+    <message>
+        <source>Cannot store catalogue metadata.</source>
+        <translation>A katalógus metaadatai nem tárolhatók.</translation>
+    </message>
+    <message>
+        <source>Catalogue import cancelled or cannot read the CSV.</source>
+        <translation>A katalógus importálása megszakadt, vagy a CSV-fájl nem olvasható.</translation>
+    </message>
+    <message>
+        <source>Catalogue import cancelled or cannot read the catalogue.</source>
+        <translation>A katalógus importálása megszakadt, vagy a katalógus nem olvasható.</translation>
+    </message>
+    <message>
+        <source>Catalogue import cancelled.</source>
+        <translation>A katalógus importálása megszakítva.</translation>
+    </message>
+    <message>
+        <source>Invalid POTA CSV header.</source>
+        <translation>Érvénytelen POTA CSV-fejléc.</translation>
+    </message>
+    <message>
+        <source>The CSV contains a malformed record.</source>
+        <translation>A CSV hibás formátumú rekordot tartalmaz.</translation>
+    </message>
+    <message>
+        <source>The CSV contains an invalid reference or status.</source>
+        <translation>A CSV érvénytelen hivatkozást vagy állapotot tartalmaz.</translation>
+    </message>
+    <message>
+        <source>The CSV contains duplicate references or cannot be stored.</source>
+        <translation>A CSV ismétlődő hivatkozásokat tartalmaz, vagy nem tárolható.</translation>
+    </message>
+    <message>
+        <source>The CSV is empty or cannot be read.</source>
+        <translation>A CSV üres vagy nem olvasható.</translation>
+    </message>
+    <message>
+        <source>The CSV is unavailable or exceeds the size limit.</source>
+        <translation>A CSV nem érhető el, vagy meghaladja a méretkorlátot.</translation>
+    </message>
+    <message>
+        <source>The POTA CSV is missing required columns.</source>
+        <translation>A POTA CSV-ből hiányoznak a kötelező oszlopok.</translation>
+    </message>
+    <message>
+        <source>The destination changed and is not a POTA catalogue.</source>
+        <translation>A rendeltetési hely megváltozott, és nem POTA katalógus.</translation>
+    </message>
+    <message>
+        <source>The destination exists and is not a POTA catalogue.</source>
+        <translation>A cél létezik, és nem POTA katalógus.</translation>
+    </message>
+</context>
+<context>
+    <name>PredictDialog</name>
+    <message>
+        <source>PREDICT satellite tracker</source>
+        <translation>PREDICT műholdas nyomkövető</translation>
+    </message>
+    <message>
+        <source>PREDICT UDP server</source>
+        <translation>PREDICT UDP szerver</translation>
+    </message>
+    <message>
+        <source>IP address</source>
+        <translation>IP-cím</translation>
+    </message>
+    <message>
+        <source>Tracker IP address</source>
+        <translation>Tracker IP-címe</translation>
+    </message>
+    <message>
+        <source>Tracker port</source>
+        <translation>Tracker port</translation>
+    </message>
+    <message>
+        <source>Exact satellite name</source>
+        <translation>A műhold pontos neve</translation>
+    </message>
+    <message>
+        <source>Read snapshot</source>
+        <translation>Pillanatkép olvasása</translation>
+    </message>
+    <message>
+        <source>Snapshot received</source>
+        <translation>Pillanatkép érkezett</translation>
+    </message>
+    <message>
+        <source>Tracker error: %1</source>
+        <translation>Tracker hiba: %1</translation>
+    </message>
+    <message>
+        <source>Enter a numeric IP, port and satellite name (up to 25 characters).</source>
+        <translation>Adjon meg egy numerikus IP-címet, portot és műholdnevet (legfeljebb 25 karakter).</translation>
+    </message>
+    <message>
+        <source>Tracker is read-only. Rotor 1 moves only when you request or enable pointing.</source>
+        <translation>A Tracker csak olvasható. Az 1. rotor csak akkor mozog, ha kéri vagy engedélyezi a mutatást.</translation>
+    </message>
+    <message>
+        <source>Enter a valid UTC start in YYYY-MM-DDTHH:MM:SSZ format, or leave it empty for now.</source>
+        <translation>Adjon meg egy érvényes UTC-kezdetet ÉÉÉÉ-HH-NNTHH:MM:SSZ formátumban, vagy hagyja most üresen.</translation>
+    </message>
+    <message>
+        <source>Read the selected satellite before pointing the rotor.</source>
+        <translation>Olvassa el a kiválasztott műholdat, mielőtt rámutat a rotorra.</translation>
+    </message>
+    <message>
+        <source>Rotor 1 must be connected and support azimuth and elevation.</source>
+        <translation>Az 1. forgórésznek csatlakoztatva kell lennie, és támogatnia kell az irányszöget és a magasságot.</translation>
+    </message>
+    <message>
+        <source>Turn off Follow DX on rotor 1 before satellite pointing.</source>
+        <translation>Műholdas mutatás előtt kapcsolja ki a Kövesse a DX-et az 1-es rotoron.</translation>
+    </message>
+    <message>
+        <source>Rotor 1 is no longer ready for satellite pointing.</source>
+        <translation>Az 1. forgórész már nem áll készen a műholdmutatásra.</translation>
+    </message>
+    <message>
+        <source>Pointing requested for rotor 1; verify the rotor position.</source>
+        <translation>Az 1. forgórészhez kért mutatást; ellenőrizze a rotor helyzetét.</translation>
+    </message>
+    <message>
+        <source>Stop requested. Verify that rotor 1 has stopped.</source>
+        <translation>Stop kérve. Ellenőrizze, hogy az 1. forgórész leállt.</translation>
+    </message>
+    <message>
+        <source>No stop command was sent. Rotor 1 may still be moving.</source>
+        <translation>Nem küldtek leállítási parancsot. Lehet, hogy az 1. rotor még mozog.</translation>
+    </message>
+    <message>
+        <source>Automatic rotor tracking stopped: the rotor reported an error.</source>
+        <translation>Az automatikus rotorkövetés leállt: a rotor hibát jelzett.</translation>
+    </message>
+    <message>
+        <source>Automatic rotor tracking stopped: rotor unavailable or Follow DX enabled.</source>
+        <translation>A rotor automatikus követése leállt: a rotor nem elérhető vagy a DX követése engedélyezett.</translation>
+    </message>
+    <message>
+        <source>Automatic rotor tracking stopped for another rotor command.</source>
+        <translation>Az automatikus rotorkövetés leállt egy másik rotorparancsra.</translation>
+    </message>
+    <message>
+        <source>Automatic rotor tracking stopped because rotor limits are changing.</source>
+        <translation>Az automatikus rotorkövetés leállt, mert a rotor határértékei változnak.</translation>
+    </message>
+    <message>
+        <source>Select a transponder model.</source>
+        <translation>Válasszon transzponder modellt.</translation>
+    </message>
+    <message>
+        <source>Pass selected for review; no radio command sent.</source>
+        <translation>Ellenőrzésre kiválasztott igazolvány; nem küldtek rádióparancsot.</translation>
+    </message>
+    <message>
+        <source>Reading…</source>
+        <translation>Olvasás…</translation>
+    </message>
+    <message>
+        <source>Passes received; orbital data changed, so the previous tracker reading was cleared.</source>
+        <translation>Kapott bérletek; a pályaadatok megváltoztak, így az előző nyomkövető leolvasása törlődött.</translation>
+    </message>
+    <message>
+        <source>Requested passes received</source>
+        <translation>A kért bérletek megérkeztek</translation>
+    </message>
+    <message>
+        <source>Incomplete schedule: %1</source>
+        <translation>Hiányos menetrend: %1</translation>
+    </message>
+    <message>
+        <source>Pass received; orbital data changed, so the previous tracker reading was cleared.</source>
+        <translation>Pass kapott; a pályaadatok megváltoztak, így az előző nyomkövető leolvasása törlődött.</translation>
+    </message>
+    <message>
+        <source>Pass received; orbital data changed, so the previous schedule was cleared.</source>
+        <translation>Pass kapott; a pályaadatok megváltoztak, így a korábbi ütemezés törlésre került.</translation>
+    </message>
+    <message>
+        <source>Snapshot received; orbital data changed, so previous predictions were cleared.</source>
+        <translation>Pillanatfelvétel érkezett; a pályaadatok megváltoztak, így a korábbi előrejelzések törlésre kerültek.</translation>
+    </message>
+    <message>
+        <source>Automatic rotor tracking stopped; review the tracker and rotor.</source>
+        <translation>Az automatikus rotorkövetés leállt; tekintse át a nyomkövetőt és a rotort.</translation>
+    </message>
+    <message>
+        <source>Automatic rotor tracking stopped.</source>
+        <translation>Az automatikus rotorkövetés leállt.</translation>
+    </message>
+    <message>
+        <source>Point rotor 1 to satellite</source>
+        <translation>Irányítsa az 1-es rotort a műholdra</translation>
+    </message>
+    <message>
+        <source>Point rotor 1 to the current satellite position</source>
+        <translation>Irányítsa az 1. rotort a műhold aktuális pozíciójára</translation>
+    </message>
+    <message>
+        <source>Other clients of an external rotor server may issue commands that this tracker cannot detect.</source>
+        <translation>A külső rotorszerver más kliensei olyan parancsokat adhatnak ki, amelyeket ez a nyomkövető nem észlel.</translation>
+    </message>
+    <message>
+        <source>Track satellite with rotor 1 automatically</source>
+        <translation>Automatikusan nyomon követhető műhold az 1-es rotorral</translation>
+    </message>
+    <message>
+        <source>Automatic rotor tracking stopped; verify the rotor has stopped.</source>
+        <translation>Az automatikus rotorkövetés leállt; ellenőrizze, hogy a rotor leállt.</translation>
+    </message>
+    <message>
+        <source>Transponder model</source>
+        <translation>Transzponder modell</translation>
+    </message>
+    <message>
+        <source>Independent frequencies / FM</source>
+        <translation>Független frekvenciák / FM</translation>
+    </message>
+    <message>
+        <source>Linear: inverting</source>
+        <translation>Lineáris: invertáló</translation>
+    </message>
+    <message>
+        <source>Linear: non-inverting</source>
+        <translation>Lineáris: nem invertáló</translation>
+    </message>
+    <message>
+        <source>Uplink centre offset (kHz)</source>
+        <translation>Felfelé irányuló kapcsolat középponti eltolása (kHz)</translation>
+    </message>
+    <message>
+        <source>Uplink centre offset in kHz</source>
+        <translation>Felfelé irányuló kapcsolat középponti eltolása kHz-ben</translation>
+    </message>
+    <message>
+        <source>Half bandwidth (kHz)</source>
+        <translation>Fél sávszélesség (kHz)</translation>
+    </message>
+    <message>
+        <source>Linear half bandwidth in kHz</source>
+        <translation>Lineáris fél sávszélesség kHz-ben</translation>
+    </message>
+    <message>
+        <source>Enter nominal uplink/downlink centre frequencies and half bandwidth for this transponder. This ideal 1:1 mapping is not a satellite catalogue; verify current limits and operating mode.</source>
+        <translation>Adja meg a névleges felfelé/lefelé irányuló kapcsolati középfrekvenciákat és a fél sávszélességet ehhez a transzponderhez. Ez az ideális 1:1 leképezés nem egy műholdas katalógus; ellenőrizze az áramkorlátokat és az üzemmódot.</translation>
+    </message>
+    <message>
+        <source>Uplink centre TX MHz</source>
+        <translation>Uplink center TX MHz</translation>
+    </message>
+    <message>
+        <source>Downlink centre RX MHz</source>
+        <translation>Downlink center RX MHz</translation>
+    </message>
+    <message>
+        <source>Planning start UTC: YYYY-MM-DDTHH:MM:SSZ (empty = now)</source>
+        <translation>Tervezés kezdete UTC: ÉÉÉÉ-HH-NNTHH:MM:SSZ (üres = most)</translation>
+    </message>
+    <message>
+        <source>Optional UTC planning start</source>
+        <translation>Opcionális UTC tervezés kezdete</translation>
+    </message>
+    <message>
+        <source>Minimum sampled elevation (°)</source>
+        <translation>Minimális mintavételi magasság (°)</translation>
+    </message>
+    <message>
+        <source>Minimum sampled elevation in degrees</source>
+        <translation>Minimális mintavételi magasság fokban</translation>
+    </message>
+    <message>
+        <source>Number of passes</source>
+        <translation>Passzok száma</translation>
+    </message>
+    <message>
+        <source>Number of predicted passes</source>
+        <translation>Az előre jelzett passzok száma</translation>
+    </message>
+    <message>
+        <source>Plan passes</source>
+        <translation>A terv átmegy</translation>
+    </message>
+    <message>
+        <source>Predicting passes…</source>
+        <translation>Passzok előrejelzése…</translation>
+    </message>
+    <message>
+        <source>Enter a valid server and satellite name.</source>
+        <translation>Adjon meg egy érvényes szerver- és műholdnevet.</translation>
+    </message>
+    <message>
+        <source>Cancel plan</source>
+        <translation>Terv lemondása</translation>
+    </message>
+    <message>
+        <source>Predicting pass %1 of %2…</source>
+        <translation>A %2 %1 előrejelzése…</translation>
+    </message>
+    <message>
+        <source>Showing %1 of %2 predicted passes at or above the minimum sampled elevation.</source>
+        <translation>%1/%2 előrejelzett áthaladások megjelenítése a minimális mintavételi magasságon vagy felett.</translation>
+    </message>
+    <message>
+        <source>Predictions use sampled elevations and the same TLE. Check the TLE epoch and current operating conditions before use.</source>
+        <translation>Az előrejelzések mintavételezett magasságokat és ugyanazt a TLE-t használják. Használat előtt ellenőrizze a TLE korszakát és az aktuális működési feltételeket.</translation>
+    </message>
+    <message>
+        <source>UTC %1 – %2 · maximum sampled elevation %3° · TLE epoch %4</source>
+        <translation>UTC %1 – %2 · maximális mintavételi magasság %3° · TLE korszak %4</translation>
+    </message>
+    <message>
+        <source>Selected</source>
+        <translation>Kiválasztva</translation>
+    </message>
+    <message>
+        <source>Select</source>
+        <translation>Válassza ki</translation>
+    </message>
+    <message>
+        <source>Select pass %1</source>
+        <translation>Válassza ki a %1 bérletet</translation>
+    </message>
+    <message>
+        <source>Selected pass UTC: %1 – %2 · maximum sampled elevation %3°</source>
+        <translation>Kiválasztott út UTC: %1 – %2 · maximális mintavételi magasság %3°</translation>
+    </message>
+    <message>
+        <source>Satellite: %1</source>
+        <translation>Műhold: %1</translation>
+    </message>
+    <message>
+        <source>Azimuth: %1° · Elevation: %2°</source>
+        <translation>Azimut: %1° · Magasság: %2°</translation>
+    </message>
+    <message>
+        <source>Below the tracker station&apos;s horizon at this snapshot. Verify the pass and station location before operating.</source>
+        <translation>A nyomkövető állomás horizontja alatt ezen a pillanatfelvételen. Használat előtt ellenőrizze a bérlet és az állomás helyét.</translation>
+    </message>
+    <message>
+        <source>Next AOS/LOS (Unix UTC): %1</source>
+        <translation>Következő AOS/LOS (Unix UTC): %1</translation>
+    </message>
+    <message>
+        <source>Doppler at 100 MHz: %1 Hz</source>
+        <translation>Doppler 100 MHz-en: %1 Hz</translation>
+    </message>
+    <message>
+        <source>Received (UTC): %1</source>
+        <translation>Érkezett (UTC): %1</translation>
+    </message>
+    <message>
+        <source>TLE epoch (UTC): %1</source>
+        <translation>TLE korszak (UTC): %1</translation>
+    </message>
+    <message>
+        <source>TLE age unavailable</source>
+        <translation>A TLE korosztálya nem érhető el</translation>
+    </message>
+    <message>
+        <source>TLE epoch is in the future; check clocks.</source>
+        <translation>A TLE korszaka a jövőben van; ellenőrizze az órákat.</translation>
+    </message>
+    <message>
+        <source>TLE is %1 days old; update orbital data before use.</source>
+        <translation>A TLE %1 napos; használat előtt frissítse a pályaadatokat.</translation>
+    </message>
+    <message>
+        <source>TLE age: %1 days (check suitability for this satellite).</source>
+        <translation>TLE kora: %1 nap (ellenőrizze az alkalmasságot ehhez a műholdhoz).</translation>
+    </message>
+    <message>
+        <source>A received snapshot does not guarantee current tracking. PREDICT must be running and its orbital data must be maintained.</source>
+        <translation>A kapott pillanatkép nem garantálja az aktuális követést. A PREDICT-nek futnia kell, és a pályaadatait fenn kell tartani.</translation>
+    </message>
+    <message>
+        <source>Port</source>
+        <translation>Port</translation>
+    </message>
+    <message>
+        <source>Load satellites</source>
+        <translation>Műholdak betöltése</translation>
+    </message>
+    <message>
+        <source>Available tracked satellites</source>
+        <translation>Elérhető nyomon követett műholdak</translation>
+    </message>
+    <message>
+        <source>Satellite list received</source>
+        <translation>Műholdlista érkezett</translation>
+    </message>
+    <message>
+        <source>Enter a numeric IP and a valid port.</source>
+        <translation>Adjon meg egy numerikus IP-címet és egy érvényes portot.</translation>
+    </message>
+    <message>
+        <source>Refresh automatically (2.5 s after each reading)</source>
+        <translation>Automatikus frissítés (2,5 másodperccel minden leolvasás után)</translation>
+    </message>
+    <message>
+        <source>Predict next pass</source>
+        <translation>Megjósolni a következő lépést</translation>
+    </message>
+    <message>
+        <source>Following pass</source>
+        <translation>Következő passz</translation>
+    </message>
+    <message>
+        <source>Cancel prediction</source>
+        <translation>Az előrejelzés visszavonása</translation>
+    </message>
+    <message>
+        <source>Predicting pass…</source>
+        <translation>Pass előrejelzése…</translation>
+    </message>
+    <message>
+        <source>Pass received</source>
+        <translation>Pass érkezett</translation>
+    </message>
+    <message>
+        <source>Enter a valid server and satellite name for pass prediction.</source>
+        <translation>Adjon meg egy érvényes szerver- és műholdnevet az előrejelzéshez.</translation>
+    </message>
+    <message>
+        <source>Prediction TLE epoch: %1</source>
+        <translation>Előrejelzési TLE korszak: %1</translation>
+    </message>
+    <message>
+        <source>Orbital data may be stale; verify before use.</source>
+        <translation>A pályaadatok elavultak lehetnek; használat előtt ellenőrizze.</translation>
+    </message>
+    <message>
+        <source>Read the selected satellite first.</source>
+        <translation>Először olvassa el a kiválasztott műholdat.</translation>
+    </message>
+    <message>
+        <source>Finish or close the existing satellite QSO draft first.</source>
+        <translation>Először fejezze be vagy zárja be a meglévő műholdas QSO piszkozatot.</translation>
+    </message>
+    <message>
+        <source>Review the draft before saving; no radio command was sent.</source>
+        <translation>Mentés előtt tekintse át a piszkozatot; rádióparancsot nem küldtek.</translation>
+    </message>
+    <message>
+        <source>Nominal uplink TX MHz</source>
+        <translation>Névleges felfelé irányuló TX MHz</translation>
+    </message>
+    <message>
+        <source>Nominal downlink RX MHz</source>
+        <translation>Névleges lefelé irányuló RX MHz</translation>
+    </message>
+    <message>
+        <source>Preview Doppler</source>
+        <translation>Doppler előnézet</translation>
+    </message>
+    <message>
+        <source>Corrected TX %1 MHz · RX %2 MHz</source>
+        <translation>Javított TX %1 MHz · RX %2 MHz</translation>
+    </message>
+    <message>
+        <source>Prepare QSO…</source>
+        <translation>QSO előkészítése…</translation>
+    </message>
+    <message>
+        <source>Tracker reading expired; read it again.</source>
+        <translation>A nyomkövető leolvasása lejárt; olvasd el újra.</translation>
+    </message>
+    <message>
+        <source>Read-only: the tracker controls neither radio nor rotor</source>
+        <translation>Csak olvasható: a nyomkövető sem rádiót, sem rotort nem vezérel</translation>
+    </message>
+    <message>
+        <source>Pass UTC: %1 – %2 · maximum sampled elevation %3°</source>
+        <translation>Pass UTC: %1 - %2 · a mintavételnek alávetett legnagyobb emelkedés %3 °</translation>
+    </message>
+</context>
+<context>
     <name>PropagationPanel</name>
     <message>
         <source>good</source>
@@ -5734,6 +10894,10 @@ A további mezők megmaradnak: %8</translation>
         <translation>A Club Log letöltés más állomáshívójelet tartalmaz; semmi sem lett importálva</translation>
     </message>
     <message>
+        <source>Cannot estimate this import: %1</source>
+        <translation>Ez az importálás nem becsülhető meg: %1</translation>
+    </message>
+    <message>
         <source>Club Log download contains an invalid remote QSO identifier; nothing was imported</source>
         <translation>A Club Log letöltés érvénytelen távoli QSO-azonosítót tartalmaz; semmi sem lett importálva</translation>
     </message>
@@ -5746,12 +10910,36 @@ A további mezők megmaradnak: %8</translation>
         <translation>Az ideiglenes Club Log letöltés nem készíthető elő az előnézethez</translation>
     </message>
     <message>
+        <source>Log file changed before the paper QSL operation</source>
+        <translation>A naplófájl megváltozott a papír QSL művelet előtt</translation>
+    </message>
+    <message>
+        <source>Log identity changed before the paper QSL operation</source>
+        <translation>A naplóazonosító megváltozott a papíralapú QSL művelet előtt</translation>
+    </message>
+    <message>
+        <source>Log file changed during the paper QSL operation</source>
+        <translation>A naplófájl megváltozott a papír QSL művelet során</translation>
+    </message>
+    <message>
         <source>The original QSO no longer matches the log.</source>
         <translation>Az eredeti QSO már nem egyezik a naplóval.</translation>
     </message>
     <message>
+        <source>Cannot read current QSL status: %1</source>
+        <translation>Nem olvasható a jelenlegi QSL állapot: %1</translation>
+    </message>
+    <message>
         <source>The original log is unavailable.</source>
         <translation>Az eredeti napló nem érhető el.</translation>
+    </message>
+    <message>
+        <source>The original log file changed.</source>
+        <translation>Az eredeti naplófájl megváltozott.</translation>
+    </message>
+    <message>
+        <source>Log identity changed during email preparation</source>
+        <translation>A naplóazonosító az e-mail előkészítése során megváltozott</translation>
     </message>
 </context>
 <context>
@@ -5809,8 +10997,44 @@ A további mezők megmaradnak: %8</translation>
         <translation>az API-kulcsot nem fogadta el%1: ellenőrizd a crx.cloud oldalon (felhasználó → My account → my-api), és illeszd be újra: Beállítások → QSL-szolgáltatások</translation>
     </message>
     <message>
+        <source>TQSL cancelled after launch; check LoTW before retrying</source>
+        <translation>A TQSL az indítás után törölve; ellenőrizze a LoTW-t, mielőtt újra próbálkozna</translation>
+    </message>
+    <message>
+        <source>TQSL received an unexpected LoTW response; check LoTW before retrying (%1)</source>
+        <translation>A TQSL váratlan LoTW választ kapott; újrapróbálkozás előtt ellenőrizze a LoTW-t (%1)</translation>
+    </message>
+    <message>
+        <source>TQSL network failure; check LoTW before retrying (%1)</source>
+        <translation>TQSL hálózati hiba; újrapróbálkozás előtt ellenőrizze a LoTW-t (%1)</translation>
+    </message>
+    <message>
+        <source>TQSL: error %1 %2; check LoTW before retrying</source>
+        <translation>TQSL: hiba %1 %2; ellenőrizze a LoTW-t, mielőtt újra próbálkozna</translation>
+    </message>
+    <message>
+        <source>CRX Logbook: unrecognised response; check the remote log before retrying</source>
+        <translation>CRX Logbook: fel nem ismert válasz; újrapróbálkozás előtt ellenőrizze a távoli naplót</translation>
+    </message>
+    <message>
+        <source>CRX Logbook: conflicting success and error; check the remote log before retrying</source>
+        <translation>CRX Logbook: egymásnak ellentmondó siker és hiba; újrapróbálkozás előtt ellenőrizze a távoli naplót</translation>
+    </message>
+    <message>
+        <source>CRX Logbook: contradictory HTTP status %1; check the remote log before retrying</source>
+        <translation>CRX Logbook: ellentmondásos HTTP állapot %1; újrapróbálkozás előtt ellenőrizze a távoli naplót</translation>
+    </message>
+    <message>
+        <source>CRX Logbook: duplicate response is ambiguous; check the remote log before retrying</source>
+        <translation>CRX Logbook: a duplikált válasz kétértelmű; újrapróbálkozás előtt ellenőrizze a távoli naplót</translation>
+    </message>
+    <message>
         <source>unexpected answer</source>
         <translation>váratlan válasz</translation>
+    </message>
+    <message>
+        <source>Wavelog: response uncertain; check the remote log before retrying</source>
+        <translation>Wavelog: válasz bizonytalan; újrapróbálkozás előtt ellenőrizze a távoli naplót</translation>
     </message>
     <message>
         <source>Wavelog: already there</source>
@@ -5915,7 +11139,7 @@ A további mezők megmaradnak: %8</translation>
     <name>QslCardController</name>
     <message>
         <source>No QSO to make a card for.</source>
-        <translation type="unfinished">Nincs QSO, amiről lapot lehetne készíteni.</translation>
+        <translation>Nincs QSO, amiről lapot lehetne készíteni.</translation>
     </message>
 </context>
 <context>
@@ -6324,6 +11548,18 @@ A további mezők megmaradnak: %8</translation>
 <context>
     <name>QslDownload</name>
     <message>
+        <source>eQSL: conflicting repeated field %1 in record %2; review the response</source>
+        <translation>eQSL: ütköző ismétlődő %1 mező a %2 rekordban; tekintse át a választ</translation>
+    </message>
+    <message>
+        <source>eQSL: invalid or incomplete ADIF response</source>
+        <translation>eQSL: érvénytelen vagy hiányos ADIF-válasz</translation>
+    </message>
+    <message>
+        <source>QRZ: invalid or incomplete ADIF response</source>
+        <translation>QRZ: érvénytelen vagy hiányos ADIF-válasz</translation>
+    </message>
+    <message>
         <source>QRZ: unexpected answer</source>
         <translation>QRZ: váratlan válasz</translation>
     </message>
@@ -6334,6 +11570,14 @@ A további mezők megmaradnak: %8</translation>
     <message>
         <source>QRZ: %1</source>
         <translation>QRZ: %1</translation>
+    </message>
+    <message>
+        <source>QRZ: conflicting repeated field %1 in record %2; review the response</source>
+        <translation>QRZ: ellentmondó ismétlődő mező %1 rögzítve %2; felülvizsgálja a választ</translation>
+    </message>
+    <message>
+        <source>eQSL: username and password are required</source>
+        <translation>eQSL: felhasználónév és jelszó szükséges</translation>
     </message>
     <message>
         <source>eQSL: download stopped</source>
@@ -6352,8 +11596,20 @@ A további mezők megmaradnak: %8</translation>
         <translation>eQSL: a fájl nem készült el (%1)</translation>
     </message>
     <message>
+        <source>QRZ: logbook API key is required</source>
+        <translation>QRZ: API kulcsnapló szükséges</translation>
+    </message>
+    <message>
+        <source>QRZ Logbook refused the confirmation request (HTTP %1). Check the Logbook API key and subscription.</source>
+        <translation>A QRZ logbook visszautasította a visszaigazolást (HTTP %1). Ellenőrizze a Logbook API billentyűt és az előfizetést.</translation>
+    </message>
+    <message>
         <source>QRZ: download stopped</source>
         <translation>QRZ: a letöltés leállítva</translation>
+    </message>
+    <message>
+        <source>QRZ: pagination could not continue safely; no confirmations were imported</source>
+        <translation>QRZ: nem folytatódhatott a fordítás biztonságosan; nem érkezett megerősítés</translation>
     </message>
 </context>
 <context>
@@ -6431,6 +11687,62 @@ A további mezők megmaradnak: %8</translation>
         <translation>hiba</translation>
     </message>
     <message>
+        <source>Save LoTW report</source>
+        <translation>A LoTW jelentése mentése</translation>
+    </message>
+    <message>
+        <source>Text files (*.txt)</source>
+        <translation>Szövegfájlok (*.txt)</translation>
+    </message>
+    <message>
+        <source>LoTW report saved.</source>
+        <translation>LoTW jelentés mentve.</translation>
+    </message>
+    <message>
+        <source>This candidate has changed or is no longer available. Run the download again.</source>
+        <translation>Ez a jelölt megváltozott, vagy már nem elérhető. Futtassa le újra a letöltést.</translation>
+    </message>
+    <message>
+        <source>own location updated</source>
+        <translation>saját hely frissítve</translation>
+    </message>
+    <message>
+        <source>details updated</source>
+        <translation>az adatok aktualizálása</translation>
+    </message>
+    <message>
+        <source>other profile</source>
+        <translation>egyéb profil</translation>
+    </message>
+    <message>
+        <source>ambiguous</source>
+        <translation>kétértelmű</translation>
+    </message>
+    <message>
+        <source>location differs</source>
+        <translation>a hely különbözik</translation>
+    </message>
+    <message>
+        <source>database error</source>
+        <translation>adatbázishiba</translation>
+    </message>
+    <message>
+        <source>invalid</source>
+        <translation>érvénytelen</translation>
+    </message>
+    <message>
+        <source>QSO IDs: %1</source>
+        <translation>QSO IDs: %1</translation>
+    </message>
+    <message>
+        <source>%1 (%2): %3 new, %4 already marked, %5 not matched, %6 invalid, %7 ambiguous, %8 database errors</source>
+        <translation>%1 (%2): %3 új, %4 már megjelölve, %5 nem egyezett, %6 érvénytelen, %7 kétértelmű, %8 adatbázis hibák</translation>
+    </message>
+    <message>
+        <source>database errors</source>
+        <translation>adatbázishibák</translation>
+    </message>
+    <message>
         <source>No confirmations downloaded yet: use LoTW, eQSL or QRZ in the QSL tab.</source>
         <translation>Még nincs letöltött visszaigazolás: használd a LoTW-t, az eQSL-t vagy a QRZ-t a QSL fülön.</translation>
     </message>
@@ -6455,6 +11767,22 @@ A további mezők megmaradnak: %8</translation>
         <translation>Minden</translation>
     </message>
     <message>
+        <source>Details updated</source>
+        <translation>Részletek aktualizálása</translation>
+    </message>
+    <message>
+        <source>Own location updated</source>
+        <translation>A saját hely frissítése</translation>
+    </message>
+    <message>
+        <source>Ambiguous</source>
+        <translation>Ambicionális</translation>
+    </message>
+    <message>
+        <source>Location differences</source>
+        <translation>Elhelyezési különbségek</translation>
+    </message>
+    <message>
         <source>only new DXCC</source>
         <translation>csak új DXCC</translation>
     </message>
@@ -6465,6 +11793,14 @@ A további mezők megmaradnak: %8</translation>
     <message>
         <source>Pick a row</source>
         <translation>Válassz egy sort</translation>
+    </message>
+    <message>
+        <source>Candidates are from the saved download summary; recheck the current log before acting.</source>
+        <translation>A jelöltek a mentett letöltési összefoglalóból származnak; mielőtt cselekszik, ellenőrizze újra az aktuális naplót.</translation>
+    </message>
+    <message>
+        <source>Open QSO</source>
+        <translation>Nyissa meg a QSO-t</translation>
     </message>
     <message>
         <source>The eQSL card of a row shows up here.</source>
@@ -6483,6 +11819,10 @@ A további mezők megmaradnak: %8</translation>
         <translation>QSO megnyitása</translation>
     </message>
     <message>
+        <source>Save LoTW report…</source>
+        <translation>LoTW jelentés mentése…</translation>
+    </message>
+    <message>
         <source>Copy as text</source>
         <translation>Másolás szövegként</translation>
     </message>
@@ -6497,6 +11837,462 @@ A további mezők megmaradnak: %8</translation>
     <message>
         <source>Close</source>
         <translation>Bezárás</translation>
+    </message>
+</context>
+<context>
+    <name>QslOcrDialog</name>
+    <message>
+        <source>Read QSL image locally</source>
+        <translation>QSL kép olvasása helyben</translation>
+    </message>
+    <message>
+        <source>Review every result</source>
+        <translation>Tekintse át az összes eredményt</translation>
+    </message>
+    <message>
+        <source>Select a local QSL image</source>
+        <translation>Válasszon ki egy helyi QSL-képet</translation>
+    </message>
+    <message>
+        <source>Images (*.png *.jpg *.jpeg *.tif *.tiff *.bmp *.webp)</source>
+        <translation>Képek (*.png *.jpg *.jpeg *.tif *.tiff *.bmp *.webp)</translation>
+    </message>
+    <message>
+        <source>All files (*)</source>
+        <translation>Minden fájl (*)</translation>
+    </message>
+    <message>
+        <source>Local OCR is a suggestion only. Verify calls, dates, times and every other field against the image. It does not change the QSO or confirmation status.</source>
+        <translation>A helyi OCR csak javaslat. Ellenőrizd a képen a hívásokat, dátumokat, időpontokat és minden más mezőt. Nem változtatja meg a QSO vagy a megerősítés állapotát.</translation>
+    </message>
+    <message>
+        <source>Choose image…</source>
+        <translation>Kép kiválasztása…</translation>
+    </message>
+    <message>
+        <source>No image selected</source>
+        <translation>Nincs kép kiválasztva</translation>
+    </message>
+    <message>
+        <source>Read image</source>
+        <translation>Kép olvasása</translation>
+    </message>
+    <message>
+        <source>Engine: %1 · English model</source>
+        <translation>Motor: %1 · Angol modell</translation>
+    </message>
+    <message>
+        <source>Tesseract OCR is not installed or not on the search path.</source>
+        <translation>A Tesseract OCR nincs telepítve, vagy nincs a keresési útvonalon.</translation>
+    </message>
+    <message>
+        <source>Reading locally…</source>
+        <translation>Helyi olvasás…</translation>
+    </message>
+    <message>
+        <source>Recognized text</source>
+        <translation>Felismert szöveg</translation>
+    </message>
+    <message>
+        <source>Unverified suggestions — choose a callsign or enter one manually. Optional date and time filters use UTC and apply only when selected.</source>
+        <translation>Ellenőrizetlen javaslatok – válasszon hívójelet, vagy írjon be egyet manuálisan. Az opcionális dátum- és időszűrők UTC-t használnak, és csak akkor érvényesek, ha kiválasztják.</translation>
+    </message>
+    <message>
+        <source>Choose a callsign…</source>
+        <translation>Válasszon hívójelet…</translation>
+    </message>
+    <message>
+        <source>Manual callsign</source>
+        <translation>Kézi hívójel</translation>
+    </message>
+    <message>
+        <source>similar calls</source>
+        <translation>hasonló hívások</translation>
+    </message>
+    <message>
+        <source>Include similar calls (one character added, removed, substituted or adjacent swap)</source>
+        <translation>Hasonló hívások szerepeltetése (egy karakter hozzáadva, eltávolítva, helyettesítve vagy szomszédos csere)</translation>
+    </message>
+    <message>
+        <source>Similar matches are suggestions only; verify each callsign on the image, including any slash.</source>
+        <translation>A hasonló egyezések csak javaslatok; ellenőrizze minden hívójelet a képen, beleértve a perjeleket is.</translation>
+    </message>
+    <message>
+        <source>A suggested time may be local. Confirm the UTC time and date before searching; no time-zone conversion is applied.</source>
+        <translation>A javasolt időpont helyi lehet. Keresés előtt erősítse meg az UTC időt és dátumot; nincs időzóna-konverzió alkalmazva.</translation>
+    </message>
+    <message>
+        <source>Manual UTC date YYYY-MM-DD</source>
+        <translation>Kézi UTC dátum YYYY-MM-DD</translation>
+    </message>
+    <message>
+        <source>Manual UTC date</source>
+        <translation>Kézi UTC dátum</translation>
+    </message>
+    <message>
+        <source>Manual UTC time HH:MM</source>
+        <translation>Kézi UTC idő HH:MM</translation>
+    </message>
+    <message>
+        <source>Manual UTC time</source>
+        <translation>Kézi UTC idő</translation>
+    </message>
+    <message>
+        <source>Manual date or time overrides its selected suggestion. Date and time filter the search; band and mode remain suggestions for review. Ambiguous dates require an explicit choice.</source>
+        <translation>A kézi dátum vagy idő felülírja a kiválasztott javaslatot. Dátum és idő szűri a keresést; a sáv és a mód továbbra is felülvizsgálatra vonatkozó javaslatok maradnak. A kétértelmű dátumok egyértelmű választást igényelnek.</translation>
+    </message>
+    <message>
+        <source>Results for: %1</source>
+        <translation>Találatok a következőre: %1</translation>
+    </message>
+    <message>
+        <source>No matches for the selected search criteria in the current log.</source>
+        <translation>Nincs találat a kiválasztott keresési feltételekre az aktuális naplóban.</translation>
+    </message>
+    <message>
+        <source>similar — verify</source>
+        <translation>hasonló — ellenőrizze</translation>
+    </message>
+    <message>
+        <source>invalid recorded timestamp: %1</source>
+        <translation>érvénytelen rögzített időbélyeg: %1</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Eltávolítás</translation>
+    </message>
+    <message>
+        <source>Remove QSO %1 from selection</source>
+        <translation>Távolítsa el a QSO %1-t a kijelölésből</translation>
+    </message>
+    <message>
+        <source>Low-confidence words (below 75/100; not a probability)</source>
+        <translation>Alacsony megbízhatóságú szavak (75/100 alatt; nem valószínű)</translation>
+    </message>
+    <message>
+        <source>Suggested callsigns</source>
+        <translation>Javasolt hívójelek</translation>
+    </message>
+    <message>
+        <source>Find exact callsign</source>
+        <translation>Keresse meg a pontos hívójelet</translation>
+    </message>
+    <message>
+        <source>Cancel search</source>
+        <translation>Keresés megszakítása</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Dátum</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Idő</translation>
+    </message>
+    <message>
+        <source>Band</source>
+        <translation>Sáv</translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <translation>Üzemmód</translation>
+    </message>
+    <message>
+        <source>Showing the first 100 matches; refine the search separately.</source>
+        <translation>Az első 100 találat megjelenítése; külön finomítsa a keresést.</translation>
+    </message>
+    <message>
+        <source>Some suggestions are omitted; review the complete OCR text.</source>
+        <translation>Néhány javaslat kimaradt; tekintse át a teljes OCR-szöveget.</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Mégse</translation>
+    </message>
+    <message>
+        <source>Temporary image copy · SHA-256 %1…</source>
+        <translation>Ideiglenes képmásolat · SHA-256 %1…</translation>
+    </message>
+    <message>
+        <source>Selected for attachment: %1</source>
+        <translation>Rögzítésre kiválasztva: %1</translation>
+    </message>
+    <message>
+        <source>Approval stores the OCR image copy and recognized text with the selected QSO; it does not mark them confirmed.</source>
+        <translation>A jóváhagyás eltárolja az OCR képmásolatot és a felismert szöveget a kiválasztott QSO-val; nem jelöli őket megerősítettnek.</translation>
+    </message>
+    <message>
+        <source>Approve and attach copy</source>
+        <translation>Jóváhagyni és csatolni a másolatot</translation>
+    </message>
+    <message>
+        <source>Cancel save</source>
+        <translation>Mentés megszakítása</translation>
+    </message>
+    <message>
+        <source>Saved: %1 QSO, %2 new links</source>
+        <translation>Mentve: %1 QSO, %2 új linkek</translation>
+    </message>
+    <message>
+        <source>Use Import scan or image in the QSO detail to attach a different file separately.</source>
+        <translation>Másik fájl külön csatolásához használja a beolvasás vagy kép importálását a QSO-részletben.</translation>
+    </message>
+    <message>
+        <source>Select QSO %1 for attachment</source>
+        <translation>A rögzítéshez válassza a QSO %1 lehetőséget</translation>
+    </message>
+    <message>
+        <source>Use Import scan or image in the QSO detail to attach the original separately.</source>
+        <translation>A QSO részletben importlekérdezés vagy kép használata az eredeti külön csatolásához.</translation>
+    </message>
+    <message>
+        <source>Unverified suggestions — select a callsign to search the current log.</source>
+        <translation>Nem ellenőrzött javaslatok - válasszon egy hívójelet az aktuális napló kereséséhez.</translation>
+    </message>
+    <message>
+        <source>No exact callsign matches in the current log.</source>
+        <translation>Nincs pontos találat a hívásjelzőre az aktuális naplóban.</translation>
+    </message>
+</context>
+<context>
+    <name>QslOcrHistoryDialog</name>
+    <message>
+        <source>OCR acquisition history</source>
+        <translation>OCR beszerzési előzmények</translation>
+    </message>
+    <message>
+        <source>Review every affected QSO</source>
+        <translation>Tekintse át az összes érintett QSO-t</translation>
+    </message>
+    <message>
+        <source>Undo links created by this acquisition for up to %1 QSO? Existing or later-used links are protected. The image and audit record remain.</source>
+        <translation>Visszavonja az akvizícióval létrehozott linkeket a %1 QSO-ig? A meglévő vagy később használt hivatkozások védettek. A kép és az ellenőrzési jegyzőkönyv megmarad.</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Mégse</translation>
+    </message>
+    <message>
+        <source>Undo acquisition links</source>
+        <translation>Az beszerzési linkek visszavonása</translation>
+    </message>
+    <message>
+        <source>An acquisition can involve several QSO. Review every target before undoing it.</source>
+        <translation>Egy akvizíció több QSO-t is magában foglalhat. Tekintse át az összes célt, mielőtt visszavonná.</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>Frissítés</translation>
+    </message>
+    <message>
+        <source>Newer</source>
+        <translation>Újabb</translation>
+    </message>
+    <message>
+        <source>Saved transcription revisions</source>
+        <translation>Mentett átírási változatok</translation>
+    </message>
+    <message>
+        <source>Older</source>
+        <translation>Régebbi</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Bezárás</translation>
+    </message>
+    <message>
+        <source>Revision %1 · %2</source>
+        <translation>Revízió %1 · %2</translation>
+    </message>
+    <message>
+        <source>No saved revisions.</source>
+        <translation>Nincs mentett változat.</translation>
+    </message>
+    <message>
+        <source>This revision is truncated in the viewer.</source>
+        <translation>Ez a revízió csonkolva van a megtekintőben.</translation>
+    </message>
+    <message>
+        <source>Working…</source>
+        <translation>Dolgozom…</translation>
+    </message>
+    <message>
+        <source>Undone</source>
+        <translation>Visszavonva</translation>
+    </message>
+    <message>
+        <source>No OCR acquisitions for this QSO.</source>
+        <translation>Nincs OCR beszerzés ehhez a QSO-hoz.</translation>
+    </message>
+    <message>
+        <source>Image SHA-256: %1</source>
+        <translation>SHA-256 kép: %1</translation>
+    </message>
+    <message>
+        <source>Affected QSO (new links are marked +):</source>
+        <translation>Érintett QSO (az új linkek + jelzéssel vannak ellátva):</translation>
+    </message>
+    <message>
+        <source>changed or unavailable</source>
+        <translation>megváltozott vagy nem elérhető</translation>
+    </message>
+    <message>
+        <source>Recognized text (first 4096 characters)</source>
+        <translation>Felismert szöveg (első 4096 karakter)</translation>
+    </message>
+    <message>
+        <source>Operator-reviewed transcription (optional; previous revisions are retained)</source>
+        <translation>A kezelő által felülvizsgált átírás (opcionális; a korábbi verziók megmaradnak)</translation>
+    </message>
+    <message>
+        <source>The OCR preview is truncated; enter the reviewed text explicitly.</source>
+        <translation>Az OCR előnézet csonka; kifejezetten írja be a vizsgált szöveget.</translation>
+    </message>
+    <message>
+        <source>Save reviewed text</source>
+        <translation>Ellenőrzött szöveg mentése</translation>
+    </message>
+    <message>
+        <source>Review history…</source>
+        <translation>Előzmények áttekintése…</translation>
+    </message>
+    <message>
+        <source>Latest review: %1</source>
+        <translation>Legutóbbi értékelés: %1</translation>
+    </message>
+    <message>
+        <source>No reviewed transcription saved</source>
+        <translation>Nincs mentett felülvizsgált átirat</translation>
+    </message>
+    <message>
+        <source>Undo is unavailable because a link is legacy, changed or missing. Review manually.</source>
+        <translation>A visszavonás nem érhető el, mert egy hivatkozás örökölt, megváltozott vagy hiányzik. Tekintse át manuálisan.</translation>
+    </message>
+    <message>
+        <source>Undo acquisition…</source>
+        <translation>Beszerzés visszavonása…</translation>
+    </message>
+    <message>
+        <source>Undone at %1</source>
+        <translation>Visszavonás: %1</translation>
+    </message>
+</context>
+<context>
+    <name>QslPlanner</name>
+    <message>
+        <source>Log unavailable or route invalid</source>
+        <translation>A napló nem érhető el, vagy az útvonal érvénytelen</translation>
+    </message>
+    <message>
+        <source>Invalid saved QSL route cost</source>
+        <translation>Érvénytelen mentett QSL útvonal költség</translation>
+    </message>
+    <message>
+        <source>Saved QSL route cost does not match the route</source>
+        <translation>A mentett QSL útvonal költsége nem egyezik az útvonallal</translation>
+    </message>
+    <message>
+        <source>Cannot read award data while planning: %1</source>
+        <translation>Tervezés közben nem olvashatók a díjadatok: %1</translation>
+    </message>
+    <message>
+        <source>Invalid ADIF extra fields</source>
+        <translation>Érvénytelen ADIF extra mezők</translation>
+    </message>
+    <message>
+        <source>Invalid ADIF extra field value</source>
+        <translation>Érvénytelen ADIF extra mezőérték</translation>
+    </message>
+    <message>
+        <source>Ambiguous ADIF extra fields</source>
+        <translation>Kétértelmű ADIF extra mezők</translation>
+    </message>
+    <message>
+        <source>Cannot read QSO %1 while planning: %2</source>
+        <translation>A QSO %1 nem olvasható tervezés közben: %2</translation>
+    </message>
+</context>
+<context>
+    <name>QslServiceHints</name>
+    <message>
+        <source>LoTW · ARRL</source>
+        <translation>LoTW · ARRL</translation>
+    </message>
+    <message>
+        <source>LoTW · callbook</source>
+        <translation>LoTW · hívókönyv</translation>
+    </message>
+    <message>
+        <source>LoTW</source>
+        <translation>LoTW</translation>
+    </message>
+    <message>
+        <source>eQSL · member</source>
+        <translation>eQSL · tag</translation>
+    </message>
+    <message>
+        <source>eQSL · callbook</source>
+        <translation>eQSL · hívókönyv</translation>
+    </message>
+    <message>
+        <source>eQSL</source>
+        <translation>eQSL</translation>
+    </message>
+    <message>
+        <source>ARRL list: uploaded to LoTW within the last 365 days; not a QSO confirmation.</source>
+        <translation>ARRL lista: az elmúlt 365 napban feltöltve a LoTW-re; nem QSO megerősítés.</translation>
+    </message>
+    <message>
+        <source>Callbook indication if available; dim means unknown, not a negative result.</source>
+        <translation>Hívókönyv jelzés, ha van; A dim ismeretlent jelent, nem negatív eredményt.</translation>
+    </message>
+    <message>
+        <source>Listed in the official eQSL membership directory.</source>
+        <translation>A hivatalos eQSL tagsági jegyzékben szerepel.</translation>
+    </message>
+    <message>
+        <source>The callbook reports that this station accepts eQSL.</source>
+        <translation>A telefonkönyv szerint ez az állomás elfogadja a eQSL-t.</translation>
+    </message>
+    <message>
+        <source>eQSL membership is unknown for this callsign.</source>
+        <translation>A eQSL tagság nem ismert erre a hívójelre vonatkozóan.</translation>
+    </message>
+    <message>
+        <source>QRZ profile</source>
+        <translation>QRZ profil</translation>
+    </message>
+    <message>
+        <source>QRZ</source>
+        <translation>QRZ</translation>
+    </message>
+    <message>
+        <source>Callbook profile lookup; it does not verify QRZ Logbook use.</source>
+        <translation>Hívókönyv profil keresés; ez nem ellenőrzi a QRZ logbook használatát.</translation>
+    </message>
+    <message>
+        <source>HamQTH profile</source>
+        <translation>HamQTH profil</translation>
+    </message>
+    <message>
+        <source>HamQTH</source>
+        <translation>HamQTH</translation>
+    </message>
+    <message>
+        <source>Callbook profile lookup; it does not verify logbook use.</source>
+        <translation>Telefonkönyv profil keresés; nem ellenőrzi a hajónapló használatát.</translation>
+    </message>
+    <message>
+        <source>CRX</source>
+        <translation>CRX</translation>
+    </message>
+    <message>
+        <source>The other station&apos;s service status is unavailable.</source>
+        <translation>A másik állomás szolgálati állapota nem elérhető.</translation>
+    </message>
+    <message>
+        <source>HRDLog</source>
+        <translation>HRDLog</translation>
     </message>
 </context>
 <context>
@@ -6694,12 +12490,240 @@ A további mezők megmaradnak: %8</translation>
         <translation>Az én lokátorom</translation>
     </message>
     <message>
+        <source>Review contest serial association</source>
+        <translation>Felülvizsgálati verseny sorozat egyesület</translation>
+    </message>
+    <message>
+        <source>Verify this association against your contest records. The request will be linked to this QSO; the QSO and serial will not be changed. Other conflicts can still prevent the repair.</source>
+        <translation>Ellenőrizze ezt a társítást a verseny rekordok. A kérés kapcsolódik ehhez a QSO; a QSO és a soros nem változik. Más konfliktusok még mindig megakadályozzák a javítás.</translation>
+    </message>
+    <message>
+        <source>QSO %1 · serial %2 · band %3 · event %4
+Session %5
+Authority %6 · station %7
+Request %8</source>
+        <translation>QSO %1 · sorozat %2 · zenekar %3 · esemény %4
+Munkamenet %5
+Hatóság %6 · állomás %7
+Kérelem %8</translation>
+    </message>
+    <message>
+        <source>Restore association</source>
+        <translation>A társulás helyreállítása</translation>
+    </message>
+    <message>
+        <source>ADIF repair history</source>
+        <translation>ADIF javítási előzmények</translation>
+    </message>
+    <message>
+        <source>Most recent 20 repairs. Original values are kept for review; this view does not restore them.</source>
+        <translation>Legutóbbi 20 javítás. Eredeti értékek tartják felülvizsgálat; ez a nézet nem állítja vissza őket.</translation>
+    </message>
+    <message>
+        <source>Revision %1 · %2</source>
+        <translation>Revízió %1 · %2</translation>
+    </message>
+    <message>
+        <source>Original:</source>
+        <translation>Eredeti:</translation>
+    </message>
+    <message>
+        <source>(truncated)</source>
+        <translation>(csonkított)</translation>
+    </message>
+    <message>
+        <source>Kept keys:</source>
+        <translation>Kulcsok megtartása:</translation>
+    </message>
+    <message>
+        <source>After repair:</source>
+        <translation>Javítás után:</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Bezárás</translation>
+    </message>
+    <message>
+        <source>Cloud conflict history · read only</source>
+        <translation>Felhő-konfliktus története</translation>
+    </message>
+    <message>
+        <source>These are versions retained by the cloud server. They do not change the local QSO.</source>
+        <translation>Ezek a verziók a felhőszerver által megtartott változatok. Nem változtatják meg a helyi QSO-t.</translation>
+    </message>
+    <message>
+        <source>Loading cloud history…</source>
+        <translation>A felhőtörténelem betöltése...</translation>
+    </message>
+    <message>
+        <source>No cloud conflict history for this QSO.</source>
+        <translation>A QSO-nak nincs felhőkonfliktusa.</translation>
+    </message>
+    <message>
+        <source>Revision %1 · %2 · deleted: %3</source>
+        <translation>Review %1 · %2 · delete: %3</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>ismeretlen</translation>
+    </message>
+    <message>
+        <source>yes</source>
+        <translation>igen</translation>
+    </message>
+    <message>
+        <source>no</source>
+        <translation>nem</translation>
+    </message>
+    <message>
+        <source>Older history: metadata unavailable</source>
+        <translation>Régi történet: nem elérhető metaadatok</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>Előző</translation>
+    </message>
+    <message>
+        <source>Page %1</source>
+        <translation>Oldal %1</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>Következő</translation>
+    </message>
+    <message>
+        <source>Recorded activation changes</source>
+        <translation>Rögzített aktiválási változások</translation>
+    </message>
+    <message>
+        <source>These are application-recorded changes, not proof of the physical site or operator. Profile IDs refer to the recorded selection, not historical profile contents. Long values may be shortened.</source>
+        <translation>Ezek az alkalmazás- rögzített változások, nem a fizikai hely vagy az operátor bizonyítása. A profilazonosító a rögzített kiválasztásra vonatkozik, nem a korábbi profiltartalomra. A hosszú értékek lerövidíthetők.</translation>
+    </message>
+    <message>
+        <source>%1 · %2 · programme %3 · reference %4 · grid %5 · profile ID %6
+Additional references: %7</source>
+        <translation>%1 · %2 · program %3 · hivatkozás %4 · rács %5 · profilazonosító %6
+További hivatkozások: %7</translation>
+    </message>
+    <message>
+        <source>%1 · %2 · recorded state is invalid or too large to display</source>
+        <translation>%1 · %2 · rögzített állapot érvénytelen vagy túl nagy ahhoz, hogy megjelenjen</translation>
+    </message>
+    <message>
+        <source>Keep the existing association</source>
+        <translation>A meglévő társulás megtartása</translation>
+    </message>
+    <message>
+        <source>Active session: %1</source>
+        <translation>Aktív munkamenet: %1</translation>
+    </message>
+    <message>
+        <source>The session could not be checked; reload and review it before saving.</source>
+        <translation>Az ülés nem ellenőrizhető; újra betölthető és felülvizsgálható a megtakarítás előtt.</translation>
+    </message>
+    <message>
+        <source>Review recovered activation</source>
+        <translation>A visszaszerzett aktiválás felülvizsgálata</translation>
+    </message>
+    <message>
+        <source>The QSO overlaps an uncertain activation period. Check the original records and enter only known values. Review any existing session association below. Applying changes the draft; save the QSO separately.</source>
+        <translation>A QSO egy bizonytalan aktiválási időszakot fedez le. Ellenőrizze az eredeti rekordokat, és csak ismert értékeket adjon meg. Az alábbi munkamenet-társulások felülvizsgálata. A tervezet módosítása; a QSO mentése külön.</translation>
+    </message>
+    <message>
+        <source>Existing session identifier: %1</source>
+        <translation>Meglévő munkamenet-azonosító: %1</translation>
+    </message>
+    <message>
+        <source>Remove this session association</source>
+        <translation>A munkamenet-társulás eltávolítása</translation>
+    </message>
+    <message>
+        <source>Optional: choose a recorded session only after checking its dates and your records. Selection does not prove the QSO belongs to it.</source>
+        <translation>Választható: csak a dátumok és a feljegyzések ellenőrzése után válasszon egy rögzített munkamenetet. A választás nem bizonyítja, hogy a QSO az övé.</translation>
+    </message>
+    <message>
+        <source>Review recorded changes…</source>
+        <translation>A feljegyzett változások áttekintése...</translation>
+    </message>
+    <message>
+        <source>Previous sessions</source>
+        <translation>Korábbi ülések</translation>
+    </message>
+    <message>
+        <source>Next sessions</source>
+        <translation>Következő ülések</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>Kiválasztott: %1</translation>
+    </message>
+    <message>
         <source>Station call</source>
         <translation>Az állomás hívójele</translation>
     </message>
     <message>
         <source>Operator</source>
         <translation>Operátor</translation>
+    </message>
+    <message>
+        <source>My POTA reference</source>
+        <translation>Saját POTA hivatkozás</translation>
+    </message>
+    <message>
+        <source>My SOTA reference</source>
+        <translation>Saját SOTA hivatkozás</translation>
+    </message>
+    <message>
+        <source>My WWFF reference</source>
+        <translation>Saját WWFF hivatkozás</translation>
+    </message>
+    <message>
+        <source>My IOTA reference</source>
+        <translation>A IOTA referenciám</translation>
+    </message>
+    <message>
+        <source>Apply reviewed values</source>
+        <translation>Felülvizsgált értékek alkalmazása</translation>
+    </message>
+    <message>
+        <source>Review derived values</source>
+        <translation>Tekintse át a származtatott értékeket</translation>
+    </message>
+    <message>
+        <source>Uses the formulas and numeric locale recorded with this QSO (%1). Review the proposed values; applying changes the draft only. Save the QSO separately.</source>
+        <translation>Az ezzel a QSO-val rögzített képleteket és numerikus területi beállításokat használja (%1). Tekintse át a javasolt értékeket; alkalmazása csak a tervezetet módosítja. Mentse el a QSO-t külön.</translation>
+    </message>
+    <message>
+        <source>Apply to draft</source>
+        <translation>Alkalmazás a piszkozatra</translation>
+    </message>
+    <message>
+        <source>The QSO or draft changed; review the calculation again.</source>
+        <translation>A QSO vagy tervezet megváltozott; nézze át újra a számítást.</translation>
+    </message>
+    <message>
+        <source>Recovered activation period is uncertain. Review the site, references and operator against your records.</source>
+        <translation>A helyreállított aktiválási időszak bizonytalan. Tekintse át a webhelyet, a hivatkozásokat és az üzemeltetőt a nyilvántartásaihoz képest.</translation>
+    </message>
+    <message>
+        <source>Review activation…</source>
+        <translation>Aktiválás ellenőrzése…</translation>
+    </message>
+    <message>
+        <source>Derived values may be stale: %1. Recorded inputs or results may have changed, or the calculation may be inconsistent; values are not recalculated automatically.</source>
+        <translation>A származtatott értékek elavultak lehetnek: %1. Lehetséges, hogy a rögzített bemenetek vagy eredmények megváltoztak, vagy a számítás következetlen; az értékeket nem számítják újra automatikusan.</translation>
+    </message>
+    <message>
+        <source>Derived-field provenance cannot be checked for this QSO. Review the stored values and formula manually.</source>
+        <translation>Ennek a QSO-nak a származtatott helye nem ellenőrizhető. Tekintse át manuálisan a tárolt értékeket és képletet.</translation>
+    </message>
+    <message>
+        <source>Review calculation…</source>
+        <translation>Tekintse át a számítást…</translation>
+    </message>
+    <message>
+        <source>Force DXCC…</source>
+        <translation>DXCC...</translation>
     </message>
     <message>
         <source>Band RX</source>
@@ -6738,8 +12762,44 @@ A további mezők megmaradnak: %8</translation>
         <translation>Y igen · N nem · R kérve · Q sorban · I mellőzve · M módosítva · V ellenőrizve</translation>
     </message>
     <message>
+        <source>Contest transmitter</source>
+        <translation>Versenyadó</translation>
+    </message>
+    <message>
+        <source>Not assigned</source>
+        <translation>Nincs hozzárendelve</translation>
+    </message>
+    <message>
+        <source>Invalid saved value: %1</source>
+        <translation>Érvénytelen mentett érték: %1</translation>
+    </message>
+    <message>
+        <source>Received zone and location</source>
+        <translation>Átvett zóna és helyszín</translation>
+    </message>
+    <message>
+        <source>Clearing the received exchange also clears its saved numeric SRX value.</source>
+        <translation>A fogadott központ törlése törli a mentett numerikus SRX értékét is.</translation>
+    </message>
+    <message>
         <source>Fields without a column of their own, kept exactly as they arrived (adif_extra). They go back out on export.</source>
         <translation>Olyan mezők, amelyeknek nincs saját oszlopuk; pontosan úgy maradnak, ahogy megérkeztek (adif_extra). Exportáláskor visszamennek.</translation>
+    </message>
+    <message>
+        <source>(empty)</source>
+        <translation>(üres)</translation>
+    </message>
+    <message>
+        <source>This QSO contains repeated identical ADIF field names. The guided repair cannot safely choose between them. Keep a backup and ask for assistance before changing this QSO.</source>
+        <translation>Ez a QSO ismétlődő azonos ADIF mezőneveket tartalmaz. Az irányított javítás nem tud biztonságosan választani közülük. Készítsen biztonsági másolatot, és kérjen segítséget a QSO megváltoztatása előtt.</translation>
+    </message>
+    <message>
+        <source>I reviewed the selected original values</source>
+        <translation>Áttekintettem a kiválasztott eredeti értékeket</translation>
+    </message>
+    <message>
+        <source>Resolve conflicting fields</source>
+        <translation>Oldja fel az ütköző mezőket</translation>
     </message>
     <message>
         <source>FIELD_NAME</source>
@@ -6752,6 +12812,14 @@ A további mezők megmaradnak: %8</translation>
     <message>
         <source>+ Add</source>
         <translation>+ Hozzáadás</translation>
+    </message>
+    <message>
+        <source>Cloud conflict history…</source>
+        <translation>Felhőkonfliktus előzményei…</translation>
+    </message>
+    <message>
+        <source>ADIF repair history…</source>
+        <translation>ADIF javítási előzmények…</translation>
     </message>
     <message>
         <source>No earlier revisions: this QSO has never been edited.</source>
@@ -6798,6 +12866,10 @@ A további mezők megmaradnak: %8</translation>
         <translation>üres</translation>
     </message>
     <message>
+        <source>Confirm state</source>
+        <translation>Állapot megerősítése</translation>
+    </message>
+    <message>
         <source>Undo</source>
         <translation>Visszavonás</translation>
     </message>
@@ -6838,6 +12910,30 @@ A további mezők megmaradnak: %8</translation>
         <translation>nem igazolt</translation>
     </message>
     <message>
+        <source>This QSO contains conflicting ADIF fields. Some displayed values may be incomplete. Saving and exporting this QSO are disabled until the conflict is resolved.</source>
+        <translation>Ez a QSO ütköző ADIF mezőket tartalmaz. Előfordulhat, hogy egyes megjelenített értékek hiányosak. A QSO mentése és exportálása le van tiltva, amíg az ütközést meg nem oldják.</translation>
+    </message>
+    <message>
+        <source>This QSO could not be read safely. Some displayed values may be incomplete. Saving and exporting are disabled; keep a backup and ask for assistance.</source>
+        <translation>Ez a QSO nem olvasható biztonságosan. Előfordulhat, hogy egyes megjelenített értékek hiányosak. A mentés és az exportálás le van tiltva; készítsen biztonsági másolatot, és kérjen segítséget.</translation>
+    </message>
+    <message>
+        <source>Could not read the contest serial association; review before changing this QSO.</source>
+        <translation>Nem sikerült elolvasni a verseny sorozat társítását; tekintse át a QSO módosítása előtt.</translation>
+    </message>
+    <message>
+        <source>Contest serial: %1 · %2 · event %3 · authority %4. Band, session and sent serial are locked; a correction workflow is not yet available.</source>
+        <translation>Versenysorozat: %1 · %2 · rendezvény %3 · hatóság %4. A sáv, a munkamenet és az elküldött sorozat zárolva van; korrekciós munkafolyamat még nem áll rendelkezésre.</translation>
+    </message>
+    <message>
+        <source>Review serial association…</source>
+        <translation>Soros társítás áttekintése…</translation>
+    </message>
+    <message>
+        <source>No unambiguous missing association was found.</source>
+        <translation>Nem találtunk egyértelműen hiányzó összefüggést.</translation>
+    </message>
+    <message>
         <source>soft delete · kept in history</source>
         <translation>puha törlés · megmarad az előzményekben</translation>
     </message>
@@ -6855,11 +12951,11 @@ A további mezők megmaradnak: %8</translation>
     </message>
     <message>
         <source>Read image with local OCR…</source>
-        <translation type="unfinished"></translation>
+        <translation>Kép olvasása helyi OCR-rel…</translation>
     </message>
     <message>
         <source>OCR acquisition history…</source>
-        <translation type="unfinished"></translation>
+        <translation>OCR beszerzési előzmények…</translation>
     </message>
 </context>
 <context>
@@ -6869,16 +12965,24 @@ A további mezők megmaradnak: %8</translation>
         <translation>QSO-térkép</translation>
     </message>
     <message>
+        <source>Path preview</source>
+        <translation>Útvonal előnézete</translation>
+    </message>
+    <message>
         <source>Station or contact coordinates missing</source>
         <translation>Hiányoznak az állomás vagy a kapcsolat koordinátái</translation>
     </message>
     <message>
+        <source>Approximate destination (DXCC centre)</source>
+        <translation>Hozzávetőleges cél (DXCC központ)</translation>
+    </message>
+    <message>
         <source>Satellite</source>
-        <translation type="unfinished">Műhold</translation>
+        <translation>Műhold</translation>
     </message>
     <message>
         <source>Replay</source>
-        <translation type="unfinished">Dekódolások ismétlése</translation>
+        <translation>Dekódolások ismétlése</translation>
     </message>
 </context>
 <context>
@@ -7126,6 +13230,297 @@ A további mezők megmaradnak: %8</translation>
     <message>
         <source>LoTW confirmation (month)</source>
         <translation>LoTW-visszaigazolás (hónap)</translation>
+    </message>
+</context>
+<context>
+    <name>RadioNetDialog</name>
+    <message>
+        <source>Radio net manager</source>
+        <translation>Rádióhálózat menedzser</translation>
+    </message>
+    <message>
+        <source>Roster entries do not create QSO</source>
+        <translation>A névsor bejegyzései nem hoznak létre QSO-t</translation>
+    </message>
+    <message>
+        <source>Edit participant</source>
+        <translation>Résztvevő szerkesztése</translation>
+    </message>
+    <message>
+        <source>Save participant</source>
+        <translation>Résztvevő mentése</translation>
+    </message>
+    <message>
+        <source>The log changed; reopen the editor.</source>
+        <translation>A napló megváltozott; nyissa meg újra a szerkesztőt.</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Mégse</translation>
+    </message>
+    <message>
+        <source>Details updated · %1 · %2</source>
+        <translation>Részletek frissítve · %1 · %2</translation>
+    </message>
+    <message>
+        <source>Details updated</source>
+        <translation>Részletek aktualizálása</translation>
+    </message>
+    <message>
+        <source>Radio net session</source>
+        <translation>Rádióháló munkamenet</translation>
+    </message>
+    <message>
+        <source>New session name</source>
+        <translation>Új munkamenet neve</translation>
+    </message>
+    <message>
+        <source>New radio net session name</source>
+        <translation>Új rádióhálózati munkamenet neve</translation>
+    </message>
+    <message>
+        <source>Start session</source>
+        <translation>Munkamenet indítása</translation>
+    </message>
+    <message>
+        <source>Close session</source>
+        <translation>Munkamenet bezárása</translation>
+    </message>
+    <message>
+        <source>Reopen</source>
+        <translation>Nyissa meg újra</translation>
+    </message>
+    <message>
+        <source>Radio net reminders unavailable: %1</source>
+        <translation>Rádióhálós emlékeztetők nem érhetők el: %1</translation>
+    </message>
+    <message>
+        <source>Reminder due for %1 — select session</source>
+        <translation>Emlékeztető esedékes a %1 esetén – válasszon munkamenetet</translation>
+    </message>
+    <message>
+        <source>Started: %1 UTC</source>
+        <translation>Indított: %1 UTC</translation>
+    </message>
+    <message>
+        <source>Start or select a session.</source>
+        <translation>Indítsa el vagy válasszon egy munkamenetet.</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Hívójel</translation>
+    </message>
+    <message>
+        <source>Participant callsign</source>
+        <translation>Résztvevő hívójele</translation>
+    </message>
+    <message>
+        <source>Participant differs from QSO call</source>
+        <translation>A résztvevő eltér a QSO hívástól</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Név</translation>
+    </message>
+    <message>
+        <source>Participant name</source>
+        <translation>Résztvevő neve</translation>
+    </message>
+    <message>
+        <source>Notes</source>
+        <translation>Jegyzetek</translation>
+    </message>
+    <message>
+        <source>Participant notes</source>
+        <translation>Résztvevő bankjegyek</translation>
+    </message>
+    <message>
+        <source>Check in</source>
+        <translation>Jelentkezzen be!</translation>
+    </message>
+    <message>
+        <source>Next turn</source>
+        <translation>Következő kör</translation>
+    </message>
+    <message>
+        <source>Participants</source>
+        <translation>Résztvevők</translation>
+    </message>
+    <message>
+        <source>Participant status for %1</source>
+        <translation>A %1 résztvevői státusza</translation>
+    </message>
+    <message>
+        <source>Present</source>
+        <translation>Jelen</translation>
+    </message>
+    <message>
+        <source>Waiting</source>
+        <translation>Várakozás</translation>
+    </message>
+    <message>
+        <source>Absent</source>
+        <translation>Hiányzó</translation>
+    </message>
+    <message>
+        <source>Departed</source>
+        <translation>Eloszlás</translation>
+    </message>
+    <message>
+        <source>Move %1 up</source>
+        <translation>Mozgassa a %1-t felfelé</translation>
+    </message>
+    <message>
+        <source>Move %1 down</source>
+        <translation>Mozgassa le a %1-t</translation>
+    </message>
+    <message>
+        <source>Participants: %1 · Present: %2 · Waiting: %3 · Absent: %4 · Departed: %5 · Check-ins: %6</source>
+        <translation>Résztvevők: %1 · Jelen: %2 · Várakozás: %3 · Távollét: %4 · Eloszlás: %5 · Ellenőrzés: %6</translation>
+    </message>
+    <message>
+        <source>Session history</source>
+        <translation>Munkamenet előzményei</translation>
+    </message>
+    <message>
+        <source>Newer</source>
+        <translation>Újabb</translation>
+    </message>
+    <message>
+        <source>Older</source>
+        <translation>Régebbi</translation>
+    </message>
+    <message>
+        <source>Reminder set for %1 UTC</source>
+        <translation>Emlékeztető készlet a %1 UTC-hoz</translation>
+    </message>
+    <message>
+        <source>Reminder cleared</source>
+        <translation>Törölve</translation>
+    </message>
+    <message>
+        <source>Reminder (seconds)</source>
+        <translation>Emlékeztető (másodperc)</translation>
+    </message>
+    <message>
+        <source>Reminder duration in seconds</source>
+        <translation>Emlékeztető időtartam másodpercben</translation>
+    </message>
+    <message>
+        <source>Set reminder</source>
+        <translation>Emlékeztető beállítása</translation>
+    </message>
+    <message>
+        <source>Clear reminder</source>
+        <translation>Emlékeztető törlése</translation>
+    </message>
+    <message>
+        <source>Reminder in %1 s</source>
+        <translation>Emlékeztető a %1-ban</translation>
+    </message>
+    <message>
+        <source>Reminder due</source>
+        <translation>Emlékeztető @ title: column</translation>
+    </message>
+    <message>
+        <source>Session started</source>
+        <translation>Megkezdődött az ülés</translation>
+    </message>
+    <message>
+        <source>Session closed</source>
+        <translation>Az ülés lezárva</translation>
+    </message>
+    <message>
+        <source>Session reopened</source>
+        <translation>Az ülés újra megnyílt</translation>
+    </message>
+    <message>
+        <source>Checked in · %1 · %2</source>
+        <translation>Bejelentkezett · %1 · %2</translation>
+    </message>
+    <message>
+        <source>Checked in</source>
+        <translation>Bejelentkezett</translation>
+    </message>
+    <message>
+        <source>Turn</source>
+        <translation>Forduljon</translation>
+    </message>
+    <message>
+        <source>Order changed</source>
+        <translation>Megrendelés megváltozott</translation>
+    </message>
+    <message>
+        <source>Status: %1</source>
+        <translation>Állapot: %1</translation>
+    </message>
+    <message>
+        <source>Export radio net session</source>
+        <translation>Rádióhálózati munkamenet exportálása</translation>
+    </message>
+    <message>
+        <source>JSON files (*.json)</source>
+        <translation>JSON fájlok (*.json)</translation>
+    </message>
+    <message>
+        <source>Session exported.</source>
+        <translation>Munkamenet exportálva.</translation>
+    </message>
+    <message>
+        <source>Export failed: %1</source>
+        <translation>Az exportálás sikertelen: %1</translation>
+    </message>
+    <message>
+        <source>Export JSON…</source>
+        <translation>JSON exportálása…</translation>
+    </message>
+    <message>
+        <source>Cancel export</source>
+        <translation>Az exportálás megszakítása</translation>
+    </message>
+    <message>
+        <source>Finish or close the existing radio-net QSO draft first.</source>
+        <translation>Először fejezze be vagy zárja be a meglévő rádióhálózati QSO tervezetet.</translation>
+    </message>
+    <message>
+        <source>Edit…</source>
+        <translation>Szerkesztés…</translation>
+    </message>
+    <message>
+        <source>Edit participant %1</source>
+        <translation>Résztvevő szerkesztése: %1</translation>
+    </message>
+    <message>
+        <source>New QSO…</source>
+        <translation>Új QSO…</translation>
+    </message>
+    <message>
+        <source>Prepare QSO for %1</source>
+        <translation>QSO előkészítése a %1 számára</translation>
+    </message>
+    <message>
+        <source>Reported session QSO</source>
+        <translation>Jelentett munkamenet QSO</translation>
+    </message>
+    <message>
+        <source>Show history</source>
+        <translation>Előzmények megjelenítése</translation>
+    </message>
+    <message>
+        <source>Show reported QSO</source>
+        <translation>Jelentett QSO megjelenítése</translation>
+    </message>
+    <message>
+        <source>Reported metadata may come from an imported log and does not prove local participation.</source>
+        <translation>A jelentett metaadatok importált naplóból származhatnak, és nem igazolják a helyi részvételt.</translation>
+    </message>
+    <message>
+        <source>Reported participant: %1</source>
+        <translation>Jelentett résztvevő: %1</translation>
+    </message>
+    <message>
+        <source>Recent session history (latest 200)</source>
+        <translation>A legutóbbi ülésszak előzménye (legutóbbi 200)</translation>
     </message>
 </context>
 <context>
@@ -7712,6 +14107,88 @@ A további mezők megmaradnak: %8</translation>
     </message>
 </context>
 <context>
+    <name>RoverDialog</name>
+    <message>
+        <source>Rover location history</source>
+        <translation>A Rover helytörténete</translation>
+    </message>
+    <message>
+        <source>Manual QSO locations; no radio control</source>
+        <translation>Kézi QSO helyek; nincs rádióvezérlés</translation>
+    </message>
+    <message>
+        <source>A session records locator changes. New manual QSO use the position for their UTC minute. Other incoming QSO are not changed.</source>
+        <translation>A munkamenet rögzíti a lokátor változásait. Az új manuális QSO az UTC-percük pozícióját használja. A többi bejövő QSO nem változik.</translation>
+    </message>
+    <message>
+        <source>If positions change in the same minute, or an activation is active, enter My grid explicitly in the full QSO dialog.</source>
+        <translation>Ha a pozíciók ugyanabban a percben megváltoznak, vagy egy aktiválás aktív, akkor a teljes QSO párbeszédablakban kifejezetten írja be a Saját rács mezőt.</translation>
+    </message>
+    <message>
+        <source>New rover session name</source>
+        <translation>Új rover munkamenet neve</translation>
+    </message>
+    <message>
+        <source>Station locator</source>
+        <translation>Állomáskereső</translation>
+    </message>
+    <message>
+        <source>Rover station locator</source>
+        <translation>Rover állomáskereső</translation>
+    </message>
+    <message>
+        <source>Start rover</source>
+        <translation>Indítsa el a rovert</translation>
+    </message>
+    <message>
+        <source>Record position</source>
+        <translation>Helyzet rögzítése</translation>
+    </message>
+    <message>
+        <source>Close rover</source>
+        <translation>Zárja be a rovert</translation>
+    </message>
+    <message>
+        <source>Active: %1 · current locator: %2</source>
+        <translation>Aktív: %1 · aktuális lokátor: %2</translation>
+    </message>
+    <message>
+        <source>No active rover session</source>
+        <translation>Nincs aktív rover munkamenet</translation>
+    </message>
+    <message>
+        <source>Rover session history</source>
+        <translation>A Rover munkamenet előzményei</translation>
+    </message>
+</context>
+<context>
+    <name>SettingsTransfer</name>
+    <message>
+        <source>Unsupported station profile field: %1</source>
+        <translation>Nem támogatott állomásprofil mező: %1</translation>
+    </message>
+    <message>
+        <source>Unsupported settings section: %1</source>
+        <translation>Nem támogatott beállítások szakasz: %1</translation>
+    </message>
+    <message>
+        <source>Invalid or unsupported cluster sources</source>
+        <translation>Érvénytelen vagy nem támogatott fürtforrások</translation>
+    </message>
+    <message>
+        <source>Invalid or unsupported radio profile field</source>
+        <translation>Érvénytelen vagy nem támogatott rádióprofil mező</translation>
+    </message>
+    <message>
+        <source>Invalid or unsupported rotor gateway configuration</source>
+        <translation>Érvénytelen vagy nem támogatott rotorátjáró-konfiguráció</translation>
+    </message>
+    <message>
+        <source>Invalid or unsupported watched files</source>
+        <translation>Érvénytelen vagy nem támogatott figyelt fájlok</translation>
+    </message>
+</context>
+<context>
     <name>SetupDialog</name>
     <message>
         <source>Setup</source>
@@ -7802,6 +14279,174 @@ A további mezők megmaradnak: %8</translation>
         <translation>ADIF-naplók (*.adi *.adif)</translation>
     </message>
     <message>
+        <source>Yes</source>
+        <translation>Igen</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Nem</translation>
+    </message>
+    <message>
+        <source>Title: %1</source>
+        <translation>Cím: %1</translation>
+    </message>
+    <message>
+        <source>Revision: %1</source>
+        <translation>Verzió: %1</translation>
+    </message>
+    <message>
+        <source>Callsigns: %1</source>
+        <translation>Hívójelek: %1</translation>
+    </message>
+    <message>
+        <source>Dates: %1 – %2</source>
+        <translation>Dátumok: %1 – %2</translation>
+    </message>
+    <message>
+        <source>Source: %1</source>
+        <translation>Forrás: %1</translation>
+    </message>
+    <message>
+        <source>Verified: %1</source>
+        <translation>Ellenőrzött: %1</translation>
+    </message>
+    <message>
+        <source>Bands: %1</source>
+        <translation>Sávok: %1</translation>
+    </message>
+    <message>
+        <source>Modes: %1</source>
+        <translation>Üzemmódok: %1</translation>
+    </message>
+    <message>
+        <source>Objectives: %1</source>
+        <translation>Célok: %1</translation>
+    </message>
+    <message>
+        <source>Station profile UUID: %1</source>
+        <translation>Állomásprofil UUID: %1</translation>
+    </message>
+    <message>
+        <source>All profiles</source>
+        <translation>Minden profil</translation>
+    </message>
+    <message>
+        <source>Archived: %1</source>
+        <translation>Archivált: %1</translation>
+    </message>
+    <message>
+        <source>Watch: %1</source>
+        <translation>Óra: %1</translation>
+    </message>
+    <message>
+        <source>Watch objectives only: %1</source>
+        <translation>Csak óraobjektívek: %1</translation>
+    </message>
+    <message>
+        <source>unchanged</source>
+        <translation>változatlan</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>bekapcsolva</translation>
+    </message>
+    <message>
+        <source>Imported settings: state %1 · port %2. Applying changes the link immediately.</source>
+        <translation>Importált beállítások: állapot %1 · port %2. Az alkalmazás azonnal megváltoztatja a hivatkozást.</translation>
+    </message>
+    <message>
+        <source>Settings file saved, but its summary could not be read: %1</source>
+        <translation>A beállítási fájl elmentve, de az összegzése nem olvasható: %1</translation>
+    </message>
+    <message>
+        <source>Settings file saved. Excluded: %1 credential-related entries and %2 unclassified entries.</source>
+        <translation>A beállítási fájl mentve. Kizárva: %1 hitelesítő adatokkal kapcsolatos bejegyzések és %2 besorolatlan bejegyzések.</translation>
+    </message>
+    <message>
+        <source>Mark API request reviewed</source>
+        <translation>Az API-kérés megjelölése felülvizsgáltnak</translation>
+    </message>
+    <message>
+        <source>Have you checked the original request, the log and any external effects? This records that you reviewed an unknown outcome; it does not modify or resend any QSO. The reviewed key remains blocked without automatic expiry. Do not retry blindly with another key.</source>
+        <translation>Ellenőrizte az eredeti kérést, a naplót és bármilyen külső hatást? Ez rögzíti, hogy Ön egy ismeretlen eredményt vizsgált meg; nem módosít és nem küld újra semmilyen QSO-t. A vizsgált kulcs automatikus lejárat nélkül blokkolva marad. Ne próbálkozzon vakon másik kulccsal.</translation>
+    </message>
+    <message>
+        <source>Review recorded; the original outcome remains unknown.</source>
+        <translation>Felvétel rögzítve; az eredeti végeredmény továbbra is ismeretlen.</translation>
+    </message>
+    <message>
+        <source>Review uncertain API notifications</source>
+        <translation>Tekintse át a bizonytalan API-értesítéseket</translation>
+    </message>
+    <message>
+        <source>Have you checked these contacts and the affected services? The delivery outcome can remain unknown. This clears the warning without sending anything and retains the recorded API response for another 30 days.</source>
+        <translation>Ellenőrizte ezeket az elérhetőségeket és az érintett szolgáltatásokat? A szállítás eredménye ismeretlen maradhat. Ez törli a figyelmeztetést anélkül, hogy bármit is küldene, és a rögzített API-választ további 30 napig megőrzi.</translation>
+    </message>
+    <message>
+        <source>Warning cleared; delivery may still be unknown.</source>
+        <translation>Figyelmeztetés törölve; a szállítás továbbra is ismeretlen lehet.</translation>
+    </message>
+    <message>
+        <source>Review LoTW batch</source>
+        <translation>Tekintse át a LoTW tételt</translation>
+    </message>
+    <message>
+        <source>After an application crash, TQSL may still be running; wait until it stops. Clear this checkpoint only after checking the original batch in LoTW and correcting local QSO statuses. Clearing does not mark any QSO as sent and can allow another upload.</source>
+        <translation>Az alkalmazás összeomlása után a TQSL továbbra is futhat; várja meg, amíg leáll. Ezt az ellenőrzési pontot csak az eredeti köteg LoTW-ben történő ellenőrzése és a helyi QSO állapotok javítása után törölje. A törlés nem jelöl meg QSO-t elküldöttként, és újabb feltöltést tesz lehetővé.</translation>
+    </message>
+    <message>
+        <source>Review HRDLog request</source>
+        <translation>Tekintse át a HRDLog kérést</translation>
+    </message>
+    <message>
+        <source>Check the original QSO in HRDLog and correct its local status before clearing this warning. Clearing it does not mark the QSO as sent and can permit another request.</source>
+        <translation>A figyelmeztetés törlése előtt ellenőrizze az eredeti QSO-t a HRDLog-ban, és javítsa a helyi állapotát. Ennek törlése nem jelöli a QSO-t elküldöttként, és engedélyezhet egy újabb kérést.</translation>
+    </message>
+    <message>
+        <source>Review Wavelog request</source>
+        <translation>Tekintse át a Wavelog kérést</translation>
+    </message>
+    <message>
+        <source>Check the original QSO in the Wavelog station identified below and correct its local status before clearing this warning. Clearing it does not mark the QSO as sent and can permit another request.</source>
+        <translation>Ellenőrizze az eredeti QSO-t az alább azonosított Wavelog állomáson, és javítsa ki a helyi állapotát a figyelmeztetés törlése előtt. Ennek törlése nem jelöli a QSO-t elküldöttként, és engedélyezhet egy újabb kérést.</translation>
+    </message>
+    <message>
+        <source>Review CRX request</source>
+        <translation>Tekintse át a CRX-kérést</translation>
+    </message>
+    <message>
+        <source>Check the original QSO in the remote CRX log and correct its local status before clearing this warning. Clearing it does not mark the QSO as sent and permits another request.</source>
+        <translation>A figyelmeztetés törlése előtt ellenőrizze az eredeti QSO-t a távoli CRX naplóban, és javítsa ki a helyi állapotát. Ennek törlése nem jelöli meg a QSO-t elküldöttként, és engedélyez egy újabb kérést.</translation>
+    </message>
+    <message>
+        <source>Recover CRX request without original log</source>
+        <translation>CRX kérés helyreállítása az eredeti napló nélkül</translation>
+    </message>
+    <message>
+        <source>Use this only if the original log file is unavailable or was replaced. Have you checked the remote CRX log? This records your review, clears the warning and permits another request. It does not update any local QSO; a retry may create a duplicate.</source>
+        <translation>Ezt csak akkor használja, ha az eredeti naplófájl nem érhető el, vagy lecserélték. Ellenőrizte a távoli CRX naplót? Ez rögzíti a felülvizsgálatot, törli a figyelmeztetést, és engedélyezi az újabb kérést. Nem frissít semmilyen helyi QSO-t; egy újrapróbálkozás ismétlődést hozhat létre.</translation>
+    </message>
+    <message>
+        <source>Export settings</source>
+        <translation>Beállítások exportálása</translation>
+    </message>
+    <message>
+        <source>JSON files (*.json)</source>
+        <translation>JSON fájlok (*.json)</translation>
+    </message>
+    <message>
+        <source>Review settings file</source>
+        <translation>Tekintse át a beállítási fájlt</translation>
+    </message>
+    <message>
+        <source>Export protected credentials</source>
+        <translation>Védett hitelesítő adatok exportálása</translation>
+    </message>
+    <message>
+        <source>Import protected credentials</source>
+        <translation>Védett hitelesítő adatok importálása</translation>
+    </message>
+    <message>
         <source>Backup folder</source>
         <translation>A mentések mappája</translation>
     </message>
@@ -7812,6 +14457,218 @@ A további mezők megmaradnak: %8</translation>
     <message>
         <source>DecoDXLog %1 · Qt %2 · %3</source>
         <translation>DecoDXLog %1 · Qt %2 · %3</translation>
+    </message>
+    <message>
+        <source>Transfer settings</source>
+        <translation>Beállítások átvitele</translation>
+    </message>
+    <message>
+        <source>Export portable settings and station profiles to JSON. Passwords are excluded. Some settings and external resources are not yet included; keep a full backup of your log.</source>
+        <translation>A hordozható beállítások és állomásprofilok exportálása JSON-ba. A jelszavak kizárva. Egyes beállítások és külső erőforrások még nincsenek benne; készítsen teljes biztonsági másolatot a naplójáról.</translation>
+    </message>
+    <message>
+        <source>Contest and activation sessions, their serial numbers, and local API access keys stay with the original log or computer. Keep a log backup and create new API keys on the destination.</source>
+        <translation>A verseny- és aktiválási munkamenetek, azok sorozatszámai és helyi API-hozzáférési kulcsai az eredeti naplóban vagy számítógépen maradnak. Készítsen biztonsági másolatot a naplóról, és hozzon létre új API-kulcsokat a célhelyen.</translation>
+    </message>
+    <message>
+        <source>The settings file can contain identifying details of QSOs referenced by award claims.</source>
+        <translation>A beállítási fájl tartalmazhatja az odaítélési igényekben hivatkozott QSO-k azonosító részleteit.</translation>
+    </message>
+    <message>
+        <source>Export settings…</source>
+        <translation>Beállítások exportálása…</translation>
+    </message>
+    <message>
+        <source>Review settings file…</source>
+        <translation>Tekintse át a beállítási fájlt…</translation>
+    </message>
+    <message>
+        <source>A settings import is pending for: %1</source>
+        <translation>A beállítások importálása függőben van a következőhöz: %1</translation>
+    </message>
+    <message>
+        <source>Cancel pending settings import</source>
+        <translation>A függőben lévő beállítások importálásának megszakítása</translation>
+    </message>
+    <message>
+        <source>Pending settings import cancelled.</source>
+        <translation>A függőben lévő beállítások importálása törölve.</translation>
+    </message>
+    <message>
+        <source>Portable settings: %1 · Device settings: %2 · Station profiles: %3 (%4 new) · Resources: %5. Existing profiles and conflicting resources are kept.</source>
+        <translation>Hordozható beállítások: %1 · Szerszámbeállítások: %2 · Állomás profilok: %3 (%4 új) · Források: %5. Meglévő profilok és egymásnak ellentmondó erőforrások megmaradnak.</translation>
+    </message>
+    <message>
+        <source>Saved reports: %1 · Contest goals: %2 · DX campaigns: %3 · QSL costs: %4 · QSL selections: %5 · Current activity report: %6. Existing items with the same identity are kept.</source>
+        <translation>Mentett jelentések: %1 · Versenycélok: %2 · DX kampányok: %3 · QSL költségek: %4 · QSL választás: %5 · Jelenlegi tevékenységi jelentés: %6. Meglévő elemek azonos identitással tartják.</translation>
+    </message>
+    <message>
+        <source>yes</source>
+        <translation>igen</translation>
+    </message>
+    <message>
+        <source>no</source>
+        <translation>nem</translation>
+    </message>
+    <message>
+        <source>Award claims: %1 · ready: %2 · already present: %3 · with missing QSOs: %4. These counts are checked again at import; see the activity log for skipped claims.</source>
+        <translation>A %1 a %2 már jelen van: %3 a hiányzó QSOs: %4. Ezek a számok újra ellenőrizhetők importáláskor; lásd a kihagyott állítások aktivitási naplóját.</translation>
+    </message>
+    <message>
+        <source>Claims with missing QSOs (first five): %1</source>
+        <translation>Hiányzó QSOs (első öt): %1</translation>
+    </message>
+    <message>
+        <source>Possible matching QSOs (candidate count in parentheses): %1. Suggestions are not linked automatically.</source>
+        <translation>Lehetséges egyezés QSOs (jelölt száma zárójelben): %1. Javaslatok nem kapcsolódnak automatikusan.</translation>
+    </message>
+    <message>
+        <source>Review each suggested QSO before choosing it. Only selected matches are imported; changed or deleted QSOs stop the import.</source>
+        <translation>Minden javasolt QSO felülvizsgálata a választás előtt. Csak a kiválasztott mérkőzések importáltak; a QSOs módosítása vagy törlése esetén állítsuk le az importot.</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>Előző</translation>
+    </message>
+    <message>
+        <source>Page %1 of %2</source>
+        <translation>A %1 %2</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>Következő</translation>
+    </message>
+    <message>
+        <source>Do not associate</source>
+        <translation>Nem társítható</translation>
+    </message>
+    <message>
+        <source>The imported activity report replaces the current report filter in this log.</source>
+        <translation>Az importált tevékenységről szóló jelentés az ebben a naplóban lévő aktuális jelentésszűrő helyébe lép.</translation>
+    </message>
+    <message>
+        <source>Excluded from export: %1 credential-related entries and %2 unclassified entries.</source>
+        <translation>Exportból kizárva: %1 hitelképességgel kapcsolatos bejegyzések és %2 nem minősített bejegyzések.</translation>
+    </message>
+    <message>
+        <source>Imported portable settings replace the corresponding settings on this computer when you restart.</source>
+        <translation>Az importált hordozható beállítások az újraindításkor helyettesítik a megfelelő beállításokat ezen a számítógépen.</translation>
+    </message>
+    <message>
+        <source>This file includes the number of backups to keep. A lower number can remove older backup copies during future cleanup. Check the backup settings after import.</source>
+        <translation>Ez a fájl tartalmazza a megőrzések számát. A későbbi tisztítás során egy kisebb szám eltávolíthatja a régebbi másolatokat. Ellenőrizze a mentés beállításokat importálás után.</translation>
+    </message>
+    <message>
+        <source>Saved log filters are merged by name. Existing conflicting filters are kept; filters from older files with an unidentifiable station are skipped.</source>
+        <translation>A megspórolt naplószűrők neve szerint vannak összevonva. A meglévő ütköző szűrők megtartva vannak; a régebbi, azonosíthatatlan állomással rendelkező fájlokból származó szűrők kimaradnak.</translation>
+    </message>
+    <message>
+        <source>Existing CRX logbook and Wavelog station selections are kept when these services are already configured here.</source>
+        <translation>A meglévő CRX-napló és Wavelog állomás kiválasztását akkor tartják meg, ha ezek a szolgáltatások már itt konfiguráltak.</translation>
+    </message>
+    <message>
+        <source>An existing cloud account keeps its server and synchronization preferences.</source>
+        <translation>Egy meglévő felhő fiók megtartja szerverét és szinkronizációs preferenciáit.</translation>
+    </message>
+    <message>
+        <source>Cluster sources are merged by identity. Login commands are included only in the protected credentials file; restart after importing settings and disable the matching source before restoring commands.</source>
+        <translation>A klaszter forrásait azonosság egyesíti. A bejelentkezési parancsok csak a védett adatállomány részét képezik; a beállítások importálása után újraindul, és a parancsok visszaállítása előtt letiltja a megfelelő forrást.</translation>
+    </message>
+    <message>
+        <source>Include device settings (review ports and paths after import)</source>
+        <translation>Az eszköz beállításainak beillesztése (a portok és utak felülvizsgálata a behozatal után)</translation>
+    </message>
+    <message>
+        <source>Imported watched files and Decodium recovery are disabled until you review their paths. CAT sharing, automatic rotor following and band routing also stay off.</source>
+        <translation>Importált megtekintett fájlok és a Dinátrium helyreállítás nem kapcsolható, amíg nem vizsgálja meg az útvonalakat. CAT megosztás, automatikus rotor követi, és a sáv útvonal is marad ki.</translation>
+    </message>
+    <message>
+        <source>The imported N1MM port waits for review in the connection settings; the local port is kept.</source>
+        <translation>Az importált N1MM port a kapcsolat beállításai között várja a felülvizsgálatot; a helyi portot megtartjuk.</translation>
+    </message>
+    <message>
+        <source>The imported local API port waits for review in the connection settings; the local port is kept.</source>
+        <translation>Az importált helyi API-port a kapcsolat beállításai között várja a felülvizsgálatot; a helyi port megtartva van.</translation>
+    </message>
+    <message>
+        <source>Imported UDP addresses and port wait for review in the connection settings; local values are kept.</source>
+        <translation>Importált UDP címek és port várja a felülvizsgálat a kapcsolat beállítások; helyi értékek megtartása.</translation>
+    </message>
+    <message>
+        <source>Imported DecoLink and HamHub settings wait for review in the connection settings; local values are kept.</source>
+        <translation>Az importált DecoLink- és HamHub-beállítások a csatlakozási beállításokban várják a felülvizsgálatot; helyi értékeket őriznek.</translation>
+    </message>
+    <message>
+        <source>Radio profiles are merged by identity. Existing profiles and the active local selection are kept.</source>
+        <translation>A rádióprofilokat az identitás egyesíti. A meglévő profilok és az aktív helyi kiválasztás megmarad.</translation>
+    </message>
+    <message>
+        <source>Existing window mirrors are kept. Imported mirrors start with mouse forwarding disabled; review their target before enabling it.</source>
+        <translation>A meglévő tükrök megőrződnek. Az importált tükrök az egértovábbítás letiltásával kezdődnek; tekintse át a célt, mielőtt engedélyezné.</translation>
+    </message>
+    <message>
+        <source>Prepare import for next start</source>
+        <translation>Készítse elő az importálást a következő kezdéshez</translation>
+    </message>
+    <message>
+        <source>Import prepared. Close and reopen DecoDXLog with this log to apply it.</source>
+        <translation>Import előkészítve. Zárja be, majd nyissa meg újra a DecoDXLog programot ezzel a naplóval az alkalmazáshoz.</translation>
+    </message>
+    <message>
+        <source>Protected service credentials</source>
+        <translation>Védett szolgáltatási hitelesítő adatok</translation>
+    </message>
+    <message>
+        <source>Optional separate encrypted file for service accounts, including station-specific accounts. Import station profiles first. Existing credentials stay unchanged. Automatic QSL uploads are paused during import and can be re-enabled afterwards.</source>
+        <translation>Opcionális külön titkosított fájl a szolgáltatásfiókokhoz, beleértve az állomásspecifikus fiókokat is. Először importálja az állomásprofilokat. A meglévő hitelesítő adatok változatlanok maradnak. Az automatikus QSL-feltöltések szünetelnek az importálás során, és utána újra engedélyezhetők.</translation>
+    </message>
+    <message>
+        <source>The DecoDXLog Cloud sign-in is not included. Sign in again on the destination computer after importing.</source>
+        <translation>A DecoDXLog Cloud bejelentkezést nem tartalmazza. Az importálás után jelentkezzen be újra a célszámítógépen.</translation>
+    </message>
+    <message>
+        <source>If a HamHub credential is imported, the HamHub link stays off until you enable it again.</source>
+        <translation>Ha HamHub hitelesítő adatot importál, a HamHub hivatkozás kikapcsolva marad, amíg újra nem engedélyezi.</translation>
+    </message>
+    <message>
+        <source>New cluster sources are imported disabled. Restore their credentials and commands, then enable them when ready. Existing sources are unchanged.</source>
+        <translation>Az új fürtforrások importálása le van tiltva. Állítsa vissza hitelesítő adataikat és parancsaikat, majd engedélyezze őket, ha készen áll. A meglévő források változatlanok.</translation>
+    </message>
+    <message>
+        <source>The protected file also contains cluster login commands. Import settings and restart first, then disable each matching cluster source before restoring commands. Restored commands are stored in the normal settings file.</source>
+        <translation>A védett fájl fürtbejelentkezési parancsokat is tartalmaz. Először importálja a beállításokat és indítsa újra, majd a parancsok visszaállítása előtt tiltsa le az egyes megfelelő fürtforrásokat. A visszaállított parancsok a normál beállítási fájlban tárolódnak.</translation>
+    </message>
+    <message>
+        <source>A restored legacy Club Log application API key is saved in the system keystore. Older existing keys may still be in the normal settings file.</source>
+        <translation>A rendszer kulcstárába menti a visszaállított régi Club Log alkalmazás API-kulcsát. A régebbi meglévő kulcsok továbbra is a normál beállítási fájlban lehetnek.</translation>
+    </message>
+    <message>
+        <source>Export available credentials even if some need review</source>
+        <translation>Exportálja a rendelkezésre álló hitelesítő adatokat, még akkor is, ha néhányat felül kell vizsgálni</translation>
+    </message>
+    <message>
+        <source>The file will be incomplete if credentials are unavailable. They remain unchanged on this computer; the result reports how many were omitted.</source>
+        <translation>A fájl hiányos lesz, ha a hitelesítési adatok nem állnak rendelkezésre. Ezen a számítógépen változatlanok maradnak; az eredmény azt jelenti, hogy hányat hagytak ki.</translation>
+    </message>
+    <message>
+        <source>Protected credential transfer needs the system keychain and OpenSSL.</source>
+        <translation>A védett hitelesítő adatok átviteléhez rendszerkulcstartóra és OpenSSL-re van szükség.</translation>
+    </message>
+    <message>
+        <source>File password (at least 12 characters for export)</source>
+        <translation>Fájljelszó (legalább 12 karakter az exportáláshoz)</translation>
+    </message>
+    <message>
+        <source>Repeat password for export</source>
+        <translation>Ismételje meg a jelszót az exportáláshoz</translation>
+    </message>
+    <message>
+        <source>Export protected credentials…</source>
+        <translation>Védett hitelesítő adatok exportálása…</translation>
+    </message>
+    <message>
+        <source>Import protected credentials…</source>
+        <translation>Védett hitelesítő adatok importálása…</translation>
     </message>
     <message>
         <source>Log file</source>
@@ -7848,6 +14705,10 @@ A további mezők megmaradnak: %8</translation>
     <message>
         <source>Load newer cty.csv…</source>
         <translation>Újabb cty.csv betöltése…</translation>
+    </message>
+    <message>
+        <source>CTY.DAT: %1. Updated automatically; CTY.CSV supplies DXCC numbers and remains the fallback.</source>
+        <translation>CTY.DAT: %1. automatikusan frissül; A CTY.CSV DXCC-számokat szolgáltat, és továbbra is a tartalék.</translation>
     </message>
     <message>
         <source>Source: %1. Updated files: country-files.com (AD1C). New QSOs from Decodium and manual entries get DXCC, country, zones and continent automatically; imported ADIF is kept as it is.</source>
@@ -7914,6 +14775,38 @@ A további mezők megmaradnak: %8</translation>
         <translation>Ugyanaz a hívójel, sáv és mód/almód ezen az időablakon belül ugyanannak a QSO-nak számít.</translation>
     </message>
     <message>
+        <source>Accessibility</source>
+        <translation>Hozzáférhetőség</translation>
+    </message>
+    <message>
+        <source>Interface size</source>
+        <translation>Interfész mérete</translation>
+    </message>
+    <message>
+        <source>Normal (100%)</source>
+        <translation>Normál (100%)</translation>
+    </message>
+    <message>
+        <source>Large (125%)</source>
+        <translation>nagy (125%)</translation>
+    </message>
+    <message>
+        <source>Very large (150%)</source>
+        <translation>nagyon nagy (150%)</translation>
+    </message>
+    <message>
+        <source>Restart DecoDXLog to apply the interface size.</source>
+        <translation>Indítsa újra a DecoDXLog alkalmazást az interfész méretének alkalmazásához.</translation>
+    </message>
+    <message>
+        <source>High contrast</source>
+        <translation>Magas kontraszt</translation>
+    </message>
+    <message>
+        <source>Increased spacing</source>
+        <translation>Megnövelt távolság</translation>
+    </message>
+    <message>
         <source>Theme</source>
         <translation>Téma</translation>
     </message>
@@ -7978,6 +14871,18 @@ A további mezők megmaradnak: %8</translation>
         <translation>Decodium / WSJT-X UDP</translation>
     </message>
     <message>
+        <source>Imported UDP settings are waiting for review. Loading them below does not change the connection until you press Apply.</source>
+        <translation>Az importált UDP-beállítások ellenőrzésre várnak. Az alábbi letöltésük nem módosítja a kapcsolatot, amíg meg nem nyomja az Alkalmaz gombot.</translation>
+    </message>
+    <message>
+        <source>Use imported UDP settings</source>
+        <translation>Használja az importált UDP-beállításokat</translation>
+    </message>
+    <message>
+        <source>Discard imported UDP settings</source>
+        <translation>Az importált UDP-beállítások elvetése</translation>
+    </message>
+    <message>
         <source>Port</source>
         <translation>Port</translation>
     </message>
@@ -8030,8 +14935,196 @@ A további mezők megmaradnak: %8</translation>
         <translation>nem található: válaszd ki</translation>
     </message>
     <message>
+        <source>Imported N1MM port %1 is waiting for review. Loading it below does not start the listener until you press Apply.</source>
+        <translation>Az importált N1MM %1 port felülvizsgálatra vár. Az alábbi betöltése nem indítja el a figyelőt, amíg meg nem nyomja az Alkalmaz gombot.</translation>
+    </message>
+    <message>
+        <source>Use imported port</source>
+        <translation>Használja az importált portot</translation>
+    </message>
+    <message>
+        <source>Discard imported port</source>
+        <translation>Az importált port elvetése</translation>
+    </message>
+    <message>
+        <source>Imported API port %1 is waiting for review. Loading it below does not start the interface until you press Apply.</source>
+        <translation>Az importált API-port %1 felülvizsgálatra vár. Az alábbi betöltése nem indítja el a felületet, amíg meg nem nyomja az Alkalmaz gombot.</translation>
+    </message>
+    <message>
+        <source>Full access key (can log QSO)</source>
+        <translation>Teljes hozzáférési kulcs (naplózhatja a QSO-t)</translation>
+    </message>
+    <message>
+        <source>Read-only key (cannot log QSO)</source>
+        <translation>Csak olvasható kulcs (nem lehet naplózni a QSO-t)</translation>
+    </message>
+    <message>
+        <source>Replace read-only key</source>
+        <translation>Cserélje ki a csak olvasható kulcsot</translation>
+    </message>
+    <message>
+        <source>Create read-only key</source>
+        <translation>Hozzon létre csak olvasható kulcsot</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Visszavonás</translation>
+    </message>
+    <message>
+        <source>Extension read-only keys</source>
+        <translation>Kiterjesztés csak olvasható kulcsok</translation>
+    </message>
+    <message>
+        <source>Keys are stored in local settings. Give each trusted extension only the reads it needs; removing an extension does not revoke its key automatically.</source>
+        <translation>A kulcsokat a helyi beállítások tárolják. Minden megbízható bővítménynek csak a szükséges olvasatokat adja meg; a kiterjesztés eltávolítása nem vonja vissza automatikusan a kulcsát.</translation>
+    </message>
+    <message>
+        <source>Extension ID</source>
+        <translation>Bővítmény azonosítója</translation>
+    </message>
+    <message>
+        <source>Create extension key</source>
+        <translation>Hozzon létre bővítménykulcsot</translation>
+    </message>
+    <message>
+        <source>QSO</source>
+        <translation>QSO</translation>
+    </message>
+    <message>
+        <source>Tracker</source>
+        <translation>Nyomkövető</translation>
+    </message>
+    <message>
+        <source>Worked status</source>
+        <translation>Dolgozott állapot</translation>
+    </message>
+    <message>
+        <source>App status</source>
+        <translation>Alkalmazás állapota</translation>
+    </message>
+    <message>
+        <source>QSO events</source>
+        <translation>QSO események</translation>
+    </message>
+    <message>
+        <source>Review unresolved API requests</source>
+        <translation>Tekintse át a megoldatlan API-kérelmeket</translation>
+    </message>
+    <message>
+        <source>A request may still be running or may have stopped before or after saving QSO. Check the log before any retry; this view does not clear requests. Showing at most 50 requests per page and 10 contacts each.</source>
+        <translation>Előfordulhat, hogy egy kérés még fut, vagy leállt a QSO mentése előtt vagy után. Minden újrapróbálkozás előtt ellenőrizze a naplót; ez a nézet nem tisztázza a kéréseket. Oldalanként legfeljebb 50 kérés és egyenként 10 névjegy jelenik meg.</translation>
+    </message>
+    <message>
+        <source>No unresolved API requests found in this log.</source>
+        <translation>Ebben a naplóban nem található megoldatlan API-kérelem.</translation>
+    </message>
+    <message>
+        <source>No unresolved requests on this page; refresh the list.</source>
+        <translation>Nincsenek megoldatlan kérések ezen az oldalon; frissítse a listát.</translation>
+    </message>
+    <message>
+        <source>Request %1 · %2 · source %3</source>
+        <translation>Kérelem %1 · %2 · forrás %3</translation>
+    </message>
+    <message>
+        <source>Requested serial: %1 · exchange: %2</source>
+        <translation>Kért széria: %1 · csere: %2</translation>
+    </message>
+    <message>
+        <source>not supplied</source>
+        <translation>nem szállítják</translation>
+    </message>
+    <message>
+        <source>Possible match in log</source>
+        <translation>Lehetséges egyezés a naplóban</translation>
+    </message>
+    <message>
+        <source>No duplicate found</source>
+        <translation>Nem található ismétlődés</translation>
+    </message>
+    <message>
+        <source>Match not checked</source>
+        <translation>Az egyezés nincs ellenőrizve</translation>
+    </message>
+    <message>
+        <source>Repeated field %1 has conflicting values; inspect the original request.</source>
+        <translation>A %1 ismétlődő mező értékei ütköznek; nézze meg az eredeti kérelmet.</translation>
+    </message>
+    <message>
+        <source>Contact details are incomplete; inspect the original request.</source>
+        <translation>Az elérhetőségi adatok hiányosak; nézze meg az eredeti kérelmet.</translation>
+    </message>
+    <message>
+        <source>Mark reviewed…</source>
+        <translation>Mark felülvizsgálta…</translation>
+    </message>
+    <message>
+        <source>Matches use the duplicate check at review time; verify each contact in the log before acting.</source>
+        <translation>A mérkőzések ismétlődő ellenőrzést használnak a felülvizsgálat idején; minden kapcsolatfelvétel ellenőrzése a naplóban, mielőtt cselekszik.</translation>
+    </message>
+    <message>
+        <source>Page %1</source>
+        <translation>Oldal %1</translation>
+    </message>
+    <message>
+        <source>Notifications may still be in progress or may have stopped. Check the QSO and each service before taking action. Remote delivery is not guaranteed.</source>
+        <translation>Lehet, hogy az értesítések még folyamatban vannak, vagy leálltak. Mielőtt intézkedne, ellenőrizze a QSO-t és az egyes szolgáltatásokat. A távszállítás nem garantált.</translation>
+    </message>
+    <message>
+        <source>No uncertain API notifications on this page.</source>
+        <translation>Nincsenek bizonytalan API-értesítések ezen az oldalon.</translation>
+    </message>
+    <message>
+        <source>The log changed; reload the notification.</source>
+        <translation>A napló megváltozott; töltse be újra az értesítést.</translation>
+    </message>
+    <message>
+        <source>Request %1 · %2 · %3 QSO</source>
+        <translation>%1 · %2 · %3 QSO kérése</translation>
+    </message>
+    <message>
+        <source>QSO ID %1 · original contact no longer found · UUID %2</source>
+        <translation>QSO ID %1 · az eredeti kapcsolat már nem található · UUID %2</translation>
+    </message>
+    <message>
+        <source>%1 · %2 UTC · %3 · %4 · ID %5 · %6</source>
+        <translation>%1 · %2 UTC · %3 · %4 · ID %5 · %6</translation>
+    </message>
+    <message>
+        <source>deleted; current log data</source>
+        <translation>törölve; aktuális naplóadatok</translation>
+    </message>
+    <message>
+        <source>changed since save; current log data</source>
+        <translation>a mentés óta megváltozott; aktuális naplóadatok</translation>
+    </message>
+    <message>
+        <source>unchanged since save</source>
+        <translation>mentés óta változatlan</translation>
+    </message>
+    <message>
+        <source>Could not load this page; reload the notification.</source>
+        <translation>Nem sikerült betölteni ezt az oldalt; töltse be újra az értesítést.</translation>
+    </message>
+    <message>
+        <source>QSO page %1</source>
+        <translation>QSO oldal %1</translation>
+    </message>
+    <message>
+        <source>View every QSO page before marking this notification reviewed.</source>
+        <translation>Tekintse meg az összes QSO oldalt, mielőtt felülvizsgáltnak jelölné ezt az értesítést.</translation>
+    </message>
+    <message>
         <source>DecoLink · log towards Decodium</source>
         <translation>DecoLink · a napló a Decodium felé</translation>
+    </message>
+    <message>
+        <source>Apply imported link settings</source>
+        <translation>Alkalmazza az importált linkbeállításokat</translation>
+    </message>
+    <message>
+        <source>Discard imported link settings</source>
+        <translation>Az importált linkbeállítások elvetése</translation>
     </message>
     <message>
         <source>Share the log with Decodium</source>
@@ -8220,6 +15313,46 @@ A további mezők megmaradnak: %8</translation>
         <translation>Mégse</translation>
     </message>
     <message>
+        <source>Campaign conflict. Local: %1, revision %2, %3, %4 to %5. Cloud: %6, revision %7, %8, %9 to %10.</source>
+        <translation>Kampánykonfliktus. Helyi: %1, revízió: %2, %3, %4 – %5. Felhő: %6, revízió: %7, %8, %9 – %10.</translation>
+    </message>
+    <message>
+        <source>Local campaign details</source>
+        <translation>A helyi kampány részletei</translation>
+    </message>
+    <message>
+        <source>Cloud campaign details</source>
+        <translation>Felhőkampány részletei</translation>
+    </message>
+    <message>
+        <source>Keep local campaign</source>
+        <translation>Tartsa meg a helyi kampányt</translation>
+    </message>
+    <message>
+        <source>Use Cloud campaign</source>
+        <translation>Felhőkampány használata</translation>
+    </message>
+    <message>
+        <source>%1 was deleted remotely but has local edits. Keep local to send it again, or accept the remote deletion; the local version remains in history.</source>
+        <translation>A %1-t távolról törölték, de helyi szerkesztéseket tartalmaz. Tartsa meg a helyi értéket az újbóli elküldéshez, vagy fogadja el a távoli törlést; a helyi változat a történelemben marad.</translation>
+    </message>
+    <message>
+        <source>Keep local QSO</source>
+        <translation>Tartsa meg a helyi QSO-t</translation>
+    </message>
+    <message>
+        <source>Accept remote deletion</source>
+        <translation>Távoli törlés elfogadása</translation>
+    </message>
+    <message>
+        <source>Cloud passwords may replace passwords already on this device, or a previous import was interrupted. Allowing a retry can replace local service passwords with the cloud versions. You can turn password sync off to keep the local values.</source>
+        <translation>A felhőjelszavak helyettesíthetik az eszközön már meglévő jelszavakat, vagy egy korábbi importálás megszakadt. Az újrapróbálkozás engedélyezése a helyi szolgáltatás jelszavait a felhőverziókra cserélheti. A helyi értékek megőrzéséhez kikapcsolhatja a jelszó-szinkronizálást.</translation>
+    </message>
+    <message>
+        <source>Allow cloud retry</source>
+        <translation>Újrapróbálkozás engedélyezése a felhőben</translation>
+    </message>
+    <message>
         <source>Danger zone</source>
         <translation>Veszélyzóna</translation>
     </message>
@@ -8256,6 +15389,18 @@ A további mezők megmaradnak: %8</translation>
         <translation>Naponta egyszer</translation>
     </message>
     <message>
+        <source>Confirmations are matched by call, band, mode group (data, CW, phone) and time within 30 minutes, as LoTW does. A confirmed QSO becomes a new revision; grid, zones, state and county from LoTW update the matched contact. Earlier values remain in its history. Uploading to LoTW still goes through TQSL.</source>
+        <translation>A visszaigazolásokat 30 percen belül egyezteti a hívás, a sáv, a módcsoport (adat, CW, telefon) és az idő, ahogyan a LoTW teszi. A megerősített QSO új verzióvá válik; rács, zónák, állam és megye a LoTW-től frissíti az egyező kapcsolattartót. A korábbi értékek megmaradtak a történetében. A LoTW-re való feltöltés továbbra is TQSL-en keresztül történik.</translation>
+    </message>
+    <message>
+        <source>Include QRZ Logbook</source>
+        <translation>Tartalmazza a QRZ naplót</translation>
+    </message>
+    <message>
+        <source>eQSL: the eQSLs received in the Inbox, without the SWL reports. QRZ Logbook: the QSOs of your logbook on QRZ that the other station confirmed. Only what arrived after the last download. Auto sync uses credentials from QSL services or a station profile. Enable QRZ Logbook here to include it in automatic confirmation checks. Confirmations are matched as for LoTW.</source>
+        <translation>eQSL: az e-QSL-ek, amelyeket az inbox-on kaptak, a SWL-jelentések nélkül. QRZ Hajónapló: a QSOs a naplóban QRZ hogy a másik állomás megerősítette. Csak mi érkezett az utolsó letöltés után. Auto sync használ hitelesítő QSL szolgáltatások vagy egy állomás profil. Engedélyezze QRZ Logbook itt, hogy belefoglalja az automatikus visszaigazoló ellenőrzések. Megerősítések egyeznek, mint a LoTW.</translation>
+    </message>
+    <message>
         <source>Sending to LoTW (TQSL)</source>
         <translation>Küldés a LoTW-be (TQSL)</translation>
     </message>
@@ -8272,8 +15417,36 @@ A további mezők megmaradnak: %8</translation>
         <translation>A tanúsítvány a TQSL-ben marad: a DecoDXLog ír egy ideiglenes ADIF-et, a TQSL aláírja és elküldi. A duplikátum nem hiba, a LoTW egyszerűen megtartja, ami már megvan neki. A küldés, az automatikus küldés és a számlálók az alsó QSL fülön vannak.</translation>
     </message>
     <message>
+        <source>LoTW batch awaiting review: %1 contacts, location %2, log %3. No new LoTW upload can start until reviewed.</source>
+        <translation>LoTW tétel várja felülvizsgálat: %1 kapcsolatok, hely %2, log %3. Nincs új LoTW feltöltés lehet kezdeni, amíg felül.</translation>
+    </message>
+    <message>
+        <source>Acknowledge reviewed LoTW batch…</source>
+        <translation>Elismerés áttekintett LoTW tétel...</translation>
+    </message>
+    <message>
         <source>the key Club Log gave you</source>
         <translation>a kulcs, amit a Club Logtól kaptál</translation>
+    </message>
+    <message>
+        <source>CRX request awaiting review: %1 · %2 · %3 %4 UTC · %5 · log %6. Check the remote log before retrying.</source>
+        <translation>CRX kérés várakozó felülvizsgálat: %1 · %2 · %3 %4 UTC · %5 · log %6. Ellenőrizze a távoli napló újraindítása előtt.</translation>
+    </message>
+    <message>
+        <source>CRX log ID: %1 · CRX QSO ID: %2 · Local QSO ID: %3</source>
+        <translation>CRX log ID: %1 · CRX QSO ID: %2 · Local QSO ID: %3</translation>
+    </message>
+    <message>
+        <source>Acknowledge reviewed CRX request…</source>
+        <translation>A CRX-kérelem ellenőrzése...</translation>
+    </message>
+    <message>
+        <source>Original log unavailable: review CRX request…</source>
+        <translation>Eredeti napló nem áll rendelkezésre: felülvizsgáljuk a CRX kérést...</translation>
+    </message>
+    <message>
+        <source>CRX recovery reviews (latest first; retained locally, up to 100)</source>
+        <translation>CRX helyreállítási vélemények (legutóbbi első; helyben megtartva, 100-ig)</translation>
     </message>
     <message>
         <source>Logbook on CRX</source>
@@ -8290,6 +15463,14 @@ A további mezők megmaradnak: %8</translation>
     <message>
         <source>Send QSOs from</source>
         <translation>QSO-k küldése ettől</translation>
+    </message>
+    <message>
+        <source>HRDLog request awaiting review: %1 · %2 %3 UTC · %4 · local QSO %5 · log %6. Check HRDLog before retrying.</source>
+        <translation>HRDLog kérelem felülvizsgálat alatt áll: %1 · %2 %3 UTC · %4 · helyi QSO %5 · log %6Ellenőrizzék a HRDLog-ot, mielőtt újra megpróbálják.</translation>
+    </message>
+    <message>
+        <source>Acknowledge reviewed HRDLog request…</source>
+        <translation>A HRDLog kérése...</translation>
     </message>
     <message>
         <source>QSL by email</source>
@@ -8868,6 +16049,34 @@ A további mezők megmaradnak: %8</translation>
         <translation>A Wavelog (és a Cloudlog) a saját oldaladon futó webes napló. Lent az oldal címét kéri (például log.oldalam.hu) és egy olvasási és írási jogú API-kulcsot, amelyet a Wavelogban az Account → API keys alatt készítesz; utána az állomást, amelybe írni kell. A küldés, az automatikus küldés és a számlálók lent a QSL fülön vannak.</translation>
     </message>
     <message>
+        <source>Wavelog request awaiting review: %1 · %2 %3 UTC · %4 · local QSO %5 · log %6 · server %7 · station %8. Check the original Wavelog server before retrying.</source>
+        <translation>A Wavelog kérése felülvizsgálatra vár: %1 · %2 %3 UTC · %4 · helyi QSO %5 · log %6 · szerver %7 · állomás %8. Ellenőrizze az eredeti Wavelog szervert, mielőtt újra megpróbálja.</translation>
+    </message>
+    <message>
+        <source>Acknowledge reviewed Wavelog request…</source>
+        <translation>A Wavelog kérését felülvizsgáltuk...</translation>
+    </message>
+    <message>
+        <source>Radio profiles could not be read. The original settings were kept; restore a settings backup before changing radio profiles.</source>
+        <translation>A rádióprofilokat nem sikerült leolvasni. Az eredeti beállításokat megtartottuk; a rádiós profilok megváltoztatása előtt visszaállítottuk a biztonsági beállításokat.</translation>
+    </message>
+    <message>
+        <source>Imported radio profiles: %1. You can use them while keeping the unreadable original locally. Restart DecoDXLog to apply them; the radio remains disconnected.</source>
+        <translation>Importált rádióprofilok: %1. Használhatja őket, miközben a olvashatatlan eredeti helyi.</translation>
+    </message>
+    <message>
+        <source>Use imported radio profiles</source>
+        <translation>Import rádióprofilok használata</translation>
+    </message>
+    <message>
+        <source>Imported profiles are ready. Restart DecoDXLog to use them.</source>
+        <translation>Importált profilok készen állnak.</translation>
+    </message>
+    <message>
+        <source>Could not prepare radio profile recovery. The original settings are still kept.</source>
+        <translation>Nem sikerült előkészíteni a rádiós profil helyreállítását. Az eredeti beállítások még mindig meg vannak tartva.</translation>
+    </message>
+    <message>
         <source>flrig (XML-RPC)</source>
         <translation>flrig (XML-RPC)</translation>
     </message>
@@ -8892,12 +16101,20 @@ A további mezők megmaradnak: %8</translation>
         <translation>például COM5, COM9</translation>
     </message>
     <message>
+        <source>TS-590S: CAT DATA SEND selects the radio&apos;s USB/ACC2 data input for generic CAT PTT commands, independently of mode. Explicit microphone or data requests from a CAT client are respected. Select the input in the radio&apos;s menu 63. For generic front-microphone PTT, select The CAT itself (RIG).</source>
+        <translation>TS- 590S: CAT ADATSEND kiválasztja a rádió USB / ACC2 adatbevitelét generikus CAT PTT parancsok, függetlenül a mód. Explicit mikrofon vagy adatkérés a CAT client are respect. Válassza ki a bemenet a rádió menüben 63. Általános front- mikrofon PTT, válassza ki a CAT maga (RIG).</translation>
+    </message>
+    <message>
         <source>Reserved ports are not offered in the lists, are skipped when looking for the radio and are never opened for the CAT, the PTT, the CW key, the rotor or the SO2R box. To share the radio with Decodium, use its shared virtual port (DecoPort, a COM pair created by com0com): pick that port here, the same radio model as Decodium and its speed, or press Find the radio.</source>
         <translation>A lefoglalt portok nem szerepelnek a listákban, a rádió keresésekor kimaradnak, és soha nem nyílnak meg CAT-hoz, PTT-hez, CW-kulcshoz, rotorhoz vagy SO2R-dobozhoz. Ha a rádiót meg akarja osztani a Decodiummal, használja annak megosztott virtuális portját (DecoPort, a com0com által létrehozott COM-pár): válassza itt azt a portot, a Decodiummal azonos rádiótípust és annak sebességét, vagy nyomja meg a Rádió keresése gombot.</translation>
     </message>
     <message>
         <source>The port chosen above is reserved: DecoDXLog will not open it. Pick another one.</source>
         <translation>A fent kiválasztott port le van foglalva: a DecoDXLog nem nyitja meg. Válasszon másikat.</translation>
+    </message>
+    <message>
+        <source>CAT DATA SEND (USB/ACC2)</source>
+        <translation>CAT DATA SEND (USB / ACC2)</translation>
     </message>
     <message>
         <source>Advanced serial parameters</source>
@@ -8976,8 +16193,20 @@ A további mezők megmaradnak: %8</translation>
         <translation>Adás engedélyezése</translation>
     </message>
     <message>
+        <source>Allow connections from the local network</source>
+        <translation>Kapcsolatok engedélyezése a helyi hálózatból</translation>
+    </message>
+    <message>
+        <source>Local network clients can connect without a password. Control and transmit permissions apply to all connected clients. Protect this port with your firewall and never forward it to the Internet.</source>
+        <translation>A helyi hálózati kliensek jelszó nélkül is csatlakozhatnak. Az ellenőrzési és továbbítási engedélyek minden kapcsolódó kliensre érvényesek. Védje ezt a portot a tűzfalával, és soha ne továbbítsa az internetre.</translation>
+    </message>
+    <message>
         <source>Listening on 127.0.0.1:%1 · connected programs: %2 · in the other programs choose &quot;Hamlib NET rigctl&quot; with 127.0.0.1:%1</source>
         <translation>Figyel: 127.0.0.1:%1 · csatlakozott programok: %2 · a többi programban válaszd a &quot;Hamlib NET rigctl&quot;-t, 127.0.0.1:%1</translation>
+    </message>
+    <message>
+        <source>Listening on the local network, port %1 · connected programs: %2</source>
+        <translation>A helyi hálózat, port figyelése %1 · csatlakoztatott programok: %2</translation>
     </message>
     <message>
         <source>Sharing not started: %1</source>
@@ -9020,6 +16249,14 @@ A további mezők megmaradnak: %8</translation>
         <translation>K1EL WinKeyer</translation>
     </message>
     <message>
+        <source>Enable reviewed keyer</source>
+        <translation>Ellenőrzött kulcs engedélyezése</translation>
+    </message>
+    <message>
+        <source>review port before opening</source>
+        <translation>tekintse át a portot nyitás előtt</translation>
+    </message>
+    <message>
         <source>WinKeyer v%1 ready</source>
         <translation>WinKeyer v%1 kész</translation>
     </message>
@@ -9034,6 +16271,66 @@ A további mezők megmaradnak: %8</translation>
     <message>
         <source>SO2R · two radios</source>
         <translation>SO2R · két rádió</translation>
+    </message>
+    <message>
+        <source>Spot routing by band. Routed spots tune only the selected radio and do not change the active entry, transmit focus or Decodium. Unavailable radios are not substituted.</source>
+        <translation>Spot útvonalválasztás sávonként. Az irányított spotok csak a kiválasztott rádiót hangolják, és nem változtatják meg az aktív bejegyzést, az adás fókuszát vagy a Decodiumot. A nem elérhető rádiók nem helyettesíthetők.</translation>
+    </message>
+    <message>
+        <source>Apply radio rules to band changes too</source>
+        <translation>Alkalmazza a rádiószabályokat a sávváltásoknál is</translation>
+    </message>
+    <message>
+        <source>Routed tuning requires the selected radio to report RX. A transmission reported by Decodium also blocks tuning.</source>
+        <translation>Az irányított hangoláshoz a kiválasztott rádiónak RX-et kell jelentenie. A Decodium által közölt adás szintén blokkolja a hangolást.</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Alapértelmezett</translation>
+    </message>
+    <message>
+        <source>Radio 1</source>
+        <translation>Rádió 1</translation>
+    </message>
+    <message>
+        <source>Radio 2</source>
+        <translation>Rádió 2</translation>
+    </message>
+    <message>
+        <source>Second rotor</source>
+        <translation>Második rotor</translation>
+    </message>
+    <message>
+        <source>Protocol</source>
+        <translation>Protokoll</translation>
+    </message>
+    <message>
+        <source>rotor 2 connected</source>
+        <translation>2. rotor csatlakoztatva</translation>
+    </message>
+    <message>
+        <source>rotor 2 not connected</source>
+        <translation>a 2. rotor nincs csatlakoztatva</translation>
+    </message>
+    <message>
+        <source>Stop rotor 2</source>
+        <translation>Állítsa le a 2. rotort</translation>
+    </message>
+    <message>
+        <source>Automatically point the assigned rotor when tuning a routed spot</source>
+        <translation>Automatikusan irányítsa a hozzárendelt rotort egy irányított pont hangolásakor</translation>
+    </message>
+    <message>
+        <source>Rotor 2 antenna offsets are in degrees; zero means the antenna follows the rotor heading.</source>
+        <translation>A 2. rotor antenna eltolódásai fokban vannak megadva; a nulla azt jelenti, hogy az antenna a rotor irányát követi.</translation>
+    </message>
+    <message>
+        <source>Rotor 1</source>
+        <translation>Rotor 1</translation>
+    </message>
+    <message>
+        <source>Rotor 2</source>
+        <translation>2. rotor</translation>
     </message>
     <message>
         <source>Second radio</source>
@@ -9261,7 +16558,7 @@ A további mezők megmaradnak: %8</translation>
     </message>
     <message>
         <source>Profile name</source>
-        <translation type="unfinished">Profil neve</translation>
+        <translation>Profil neve</translation>
     </message>
     <message>
         <source>New</source>
@@ -9273,7 +16570,7 @@ A további mezők megmaradnak: %8</translation>
     </message>
     <message>
         <source>Delete</source>
-        <translation type="unfinished">Törlés</translation>
+        <translation>Törlés</translation>
     </message>
     <message>
         <source>Each profile stores the CAT link, radio model, serial parameters, PTT/keyer ports and decoder audio device. Changes are saved automatically. The selected profile is restored when DecoDXLog starts again.</source>
@@ -9334,6 +16631,97 @@ A további mezők megmaradnak: %8</translation>
     <message>
         <source>Updating DXCC in the background…</source>
         <translation>DXCC frissítése a háttérben…</translation>
+    </message>
+</context>
+<context>
+    <name>SotaCatalogue</name>
+    <message>
+        <source>Cannot commit the catalogue file.</source>
+        <translation>A katalógusfájl nem véglegesíthető.</translation>
+    </message>
+    <message>
+        <source>Cannot commit the catalogue.</source>
+        <translation>A katalógust nem lehet véglegesíteni.</translation>
+    </message>
+    <message>
+        <source>Cannot copy the CSV snapshot.</source>
+        <translation>A CSV-pillanatkép nem másolható.</translation>
+    </message>
+    <message>
+        <source>Cannot create a CSV snapshot.</source>
+        <translation>Nem lehet CSV-pillanatképet létrehozni.</translation>
+    </message>
+    <message>
+        <source>Cannot create a temporary catalogue.</source>
+        <translation>Nem lehet ideiglenes katalógust létrehozni.</translation>
+    </message>
+    <message>
+        <source>Cannot create the catalogue directory.</source>
+        <translation>Nem lehet létrehozni a katalóguskönyvtárat.</translation>
+    </message>
+    <message>
+        <source>Cannot create the temporary catalogue.</source>
+        <translation>Az ideiglenes katalógus nem hozható létre.</translation>
+    </message>
+    <message>
+        <source>Cannot initialise the catalogue.</source>
+        <translation>A katalógust nem lehet inicializálni.</translation>
+    </message>
+    <message>
+        <source>Cannot save the catalogue.</source>
+        <translation>A katalógus nem menthető.</translation>
+    </message>
+    <message>
+        <source>Cannot store catalogue metadata.</source>
+        <translation>A katalógus metaadatai nem tárolhatók.</translation>
+    </message>
+    <message>
+        <source>Catalogue import cancelled or cannot read the CSV.</source>
+        <translation>A katalógus importálása megszakadt, vagy a CSV-fájl nem olvasható.</translation>
+    </message>
+    <message>
+        <source>Catalogue import cancelled or cannot read the catalogue.</source>
+        <translation>A katalógus importálása megszakadt, vagy a katalógus nem olvasható.</translation>
+    </message>
+    <message>
+        <source>Catalogue import cancelled.</source>
+        <translation>A katalógus importálása megszakítva.</translation>
+    </message>
+    <message>
+        <source>The CSV contains a malformed record.</source>
+        <translation>A CSV hibás formátumú rekordot tartalmaz.</translation>
+    </message>
+    <message>
+        <source>The CSV contains an invalid reference or validity period.</source>
+        <translation>A CSV érvénytelen hivatkozást vagy érvényességi időszakot tartalmaz.</translation>
+    </message>
+    <message>
+        <source>The CSV contains duplicate references or cannot be stored.</source>
+        <translation>A CSV ismétlődő hivatkozásokat tartalmaz, vagy nem tárolható.</translation>
+    </message>
+    <message>
+        <source>The CSV is empty or cannot be read.</source>
+        <translation>A CSV üres vagy nem olvasható.</translation>
+    </message>
+    <message>
+        <source>The CSV is unavailable or exceeds the size limit.</source>
+        <translation>A CSV nem érhető el, vagy meghaladja a méretkorlátot.</translation>
+    </message>
+    <message>
+        <source>The SOTA CSV header or version is invalid.</source>
+        <translation>A SOTA CSV fejléce vagy verziója érvénytelen.</translation>
+    </message>
+    <message>
+        <source>The SOTA CSV is missing required columns.</source>
+        <translation>A SOTA CSV-ből hiányoznak a kötelező oszlopok.</translation>
+    </message>
+    <message>
+        <source>The destination changed and is not a SOTA catalogue.</source>
+        <translation>Az úti cél megváltozott, és nem SOTA katalógus.</translation>
+    </message>
+    <message>
+        <source>The destination exists and is not a SOTA catalogue.</source>
+        <translation>A cél létezik, és nem SOTA katalógus.</translation>
     </message>
 </context>
 <context>
@@ -9710,8 +17098,88 @@ A további mezők megmaradnak: %8</translation>
 <context>
     <name>StatsWindow</name>
     <message>
+        <source>Loaded report: %1</source>
+        <translation>Betöltött jelentés: %1</translation>
+    </message>
+    <message>
+        <source>Enter a four-digit year or leave it empty.</source>
+        <translation>Adjon meg egy négyjegyű évet, vagy hagyja üresen.</translation>
+    </message>
+    <message>
+        <source>Load a saved report before updating it.</source>
+        <translation>Frissítés előtt töltsön be egy mentett jelentést.</translation>
+    </message>
+    <message>
+        <source>Saved report: %1</source>
+        <translation>Mentett jelentés: %1</translation>
+    </message>
+    <message>
+        <source>UTC day</source>
+        <translation>UTC nap</translation>
+    </message>
+    <message>
+        <source>UTC hour</source>
+        <translation>UTC óra</translation>
+    </message>
+    <message>
+        <source>No grouping</source>
+        <translation>Nincs csoportosítás</translation>
+    </message>
+    <message>
         <source>DecoDXLog — Statistics</source>
         <translation>DecoDXLog — Statisztika</translation>
+    </message>
+    <message>
+        <source>PDF exported.</source>
+        <translation>PDF exportálva.</translation>
+    </message>
+    <message>
+        <source>Export activity report</source>
+        <translation>Export tevékenységi jelentés</translation>
+    </message>
+    <message>
+        <source>CSV files (*.csv)</source>
+        <translation>CSV-fájlok (*.csv)</translation>
+    </message>
+    <message>
+        <source>CSV exported.</source>
+        <translation>CSV exportálva.</translation>
+    </message>
+    <message>
+        <source>Export report context</source>
+        <translation>Jelentés környezetének exportálása</translation>
+    </message>
+    <message>
+        <source>JSON files (*.json)</source>
+        <translation>JSON fájlok (*.json)</translation>
+    </message>
+    <message>
+        <source>Report context exported.</source>
+        <translation>Jelentéskörnyezet exportálva.</translation>
+    </message>
+    <message>
+        <source>Export report PDF</source>
+        <translation>Jelentés PDF exportálása</translation>
+    </message>
+    <message>
+        <source>PDF files (*.pdf)</source>
+        <translation>PDF-fájlok (*.pdf)</translation>
+    </message>
+    <message>
+        <source>Remove saved report &apos;%1&apos; from this log?</source>
+        <translation>Eltávolítja a &apos;%1&apos; mentett jelentést ebből a naplóból?</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Mégse</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Eltávolítás</translation>
+    </message>
+    <message>
+        <source>Saved report removed.</source>
+        <translation>A mentett jelentés eltávolítva.</translation>
     </message>
     <message>
         <source>no QSO</source>
@@ -9744,6 +17212,10 @@ A további mezők megmaradnak: %8</translation>
     <message>
         <source>Awards and rankings</source>
         <translation>Diplomok és rangsorok</translation>
+    </message>
+    <message>
+        <source>Activity report</source>
+        <translation>Tevékenységi jelentés</translation>
     </message>
     <message>
         <source>Refresh</source>
@@ -9816,6 +17288,242 @@ A további mezők megmaradnak: %8</translation>
     <message>
         <source>no continent on these QSOs (fill in the DXCC)</source>
         <translation>ezeken a QSO-kon nincs földrész (pótold a DXCC-t)</translation>
+    </message>
+    <message>
+        <source>Group recorded values by one to three dimensions and choose an aggregation. Custom fields use their stored ADIF text; missing values remain blank. Results do not establish award credit and are a read snapshot.</source>
+        <translation>Csoportosítsa a rögzített értékeket egy-három dimenzió szerint, és válasszon összesítést. Az egyéni mezők a tárolt ADIF-szövegüket használják; a hiányzó értékek üresen maradnak. Az eredmények nem határozzák meg a jutalmat, és egy olvasási pillanatkép.</translation>
+    </message>
+    <message>
+        <source>Annual activity by station callsign and operator recorded in each QSO. Enter the club station callsign to restrict the report; blank station or operator values are not inferred. The log does not establish club membership. Results are a read snapshot.</source>
+        <translation>Az egyes QSO-kban rögzített éves tevékenység állomás hívójel és kezelő szerint. Írja be a klubállomás hívójelét a jelentés korlátozásához; üres állomás vagy operátor értékek nem következtetnek be. A napló nem állapít meg klubtagságot. Az eredmények egy olvasási pillanatkép.</translation>
+    </message>
+    <message>
+        <source>Confirmed records by service and elapsed UTC calendar days from QSO to recorded receipt date. Missing, invalid or earlier dates are excluded from the average. A QSO can appear under multiple services; this is not official award credit. Results are a read snapshot and may not include later changes.</source>
+        <translation>A szolgáltatás által megerősített rekordok és a QSO-tól a beérkezés rögzítési dátumáig eltelt UTC naptári napok. A hiányzó, érvénytelen vagy korábbi dátumok nem szerepelnek az átlagban. Egy QSO több szolgáltatás alatt is megjelenhet; ez nem hivatalos kitüntetés. Az eredmények olvasási pillanatképek, és nem tartalmazhatnak későbbi módosításokat.</translation>
+    </message>
+    <message>
+        <source>Activity by reported antenna, band and own grid. Blank values were not recorded in the QSO; current station profiles are not used to fill gaps. Results are a read snapshot and may not include later changes.</source>
+        <translation>Aktivitás jelentett antenna, sáv és saját hálózat szerint. Az üres értékeket nem rögzítették a QSO-ban; az aktuális állomásprofilokat nem használják hiánypótlásra. Az eredmények olvasási pillanatképek, és nem tartalmazhatnak későbbi módosításokat.</translation>
+    </message>
+    <message>
+        <source>Station activity</source>
+        <translation>Állomás tevékenysége</translation>
+    </message>
+    <message>
+        <source>Confirmation times</source>
+        <translation>Megerősítési idők</translation>
+    </message>
+    <message>
+        <source>Annual club activity</source>
+        <translation>Éves klub tevékenység</translation>
+    </message>
+    <message>
+        <source>Custom report</source>
+        <translation>Egyéni jelentés</translation>
+    </message>
+    <message>
+        <source>Report type</source>
+        <translation>Jelentés típusa</translation>
+    </message>
+    <message>
+        <source>UTC year (all)</source>
+        <translation>UTC év (összes)</translation>
+    </message>
+    <message>
+        <source>Report UTC year</source>
+        <translation>UTC év jelentése</translation>
+    </message>
+    <message>
+        <source>Band (all)</source>
+        <translation>Band (mind)</translation>
+    </message>
+    <message>
+        <source>Report band</source>
+        <translation>Jelentészenekar</translation>
+    </message>
+    <message>
+        <source>Run report</source>
+        <translation>Jelentés futtatása</translation>
+    </message>
+    <message>
+        <source>Export context separately to preserve filters even for an empty CSV. Its SHA-256 identifies the CSV from this report snapshot.</source>
+        <translation>Exportálja külön a kontextust, hogy megőrizze a szűrőket még egy üres CSV esetén is. Az SHA-256 azonosítja a CSV-t a jelentés pillanatképen.</translation>
+    </message>
+    <message>
+        <source>Save filters</source>
+        <translation>Szűrők mentése</translation>
+    </message>
+    <message>
+        <source>Filters saved in this log.</source>
+        <translation>A naplóba mentett szűrők.</translation>
+    </message>
+    <message>
+        <source>Load filters</source>
+        <translation>Szűrők betöltése</translation>
+    </message>
+    <message>
+        <source>Filters loaded from this log.</source>
+        <translation>A naplóból betöltött szűrők.</translation>
+    </message>
+    <message>
+        <source>Export CSV…</source>
+        <translation>CSV exportálása…</translation>
+    </message>
+    <message>
+        <source>Export PDF…</source>
+        <translation>PDF exportálása…</translation>
+    </message>
+    <message>
+        <source>Export context…</source>
+        <translation>Kontextus exportálása…</translation>
+    </message>
+    <message>
+        <source>Saved reports</source>
+        <translation>Mentett jelentések</translation>
+    </message>
+    <message>
+        <source>Reload list</source>
+        <translation>Lista újratöltése</translation>
+    </message>
+    <message>
+        <source>Load report</source>
+        <translation>Jelentés betöltése</translation>
+    </message>
+    <message>
+        <source>Remove…</source>
+        <translation>Eltávolítás…</translation>
+    </message>
+    <message>
+        <source>Saved report name</source>
+        <translation>Mentett jelentés neve</translation>
+    </message>
+    <message>
+        <source>Save as new</source>
+        <translation>Mentés újként</translation>
+    </message>
+    <message>
+        <source>Update loaded report</source>
+        <translation>Frissítse a betöltött jelentést</translation>
+    </message>
+    <message>
+        <source>Recorded club station callsign (all if blank)</source>
+        <translation>Felvett klubállomás hívójel (ha üres)</translation>
+    </message>
+    <message>
+        <source>Recorded club station callsign</source>
+        <translation>Felvett klubállomás hívójele</translation>
+    </message>
+    <message>
+        <source>Recorded mode or submode (all if blank)</source>
+        <translation>Rögzített mód vagy almód (ha üres)</translation>
+    </message>
+    <message>
+        <source>Report recorded mode or submode</source>
+        <translation>Jelentés rögzítési mód vagy almód</translation>
+    </message>
+    <message>
+        <source>Mode filter matches the recorded submode when present, otherwise the recorded mode; it does not expand mode families.</source>
+        <translation>Az üzemmódszűrő megfelel a rögzített almódnak, ha van, egyébként a rögzített módnak; módcsaládokat nem bővít.</translation>
+    </message>
+    <message>
+        <source>First grouping dimension</source>
+        <translation>Első csoportosítási dimenzió</translation>
+    </message>
+    <message>
+        <source>Second grouping dimension</source>
+        <translation>Második csoportosítási dimenzió</translation>
+    </message>
+    <message>
+        <source>Third grouping dimension</source>
+        <translation>Harmadik csoportosítási dimenzió</translation>
+    </message>
+    <message>
+        <source>Count QSO</source>
+        <translation>Számolja a QSO-t</translation>
+    </message>
+    <message>
+        <source>Distinct calls</source>
+        <translation>Különleges hívások</translation>
+    </message>
+    <message>
+        <source>Distinct UTC days</source>
+        <translation>Különálló UTC napok</translation>
+    </message>
+    <message>
+        <source>Mean TX power (W)</source>
+        <translation>Átlagos TX teljesítmény (W)</translation>
+    </message>
+    <message>
+        <source>Distinct recorded DXCC</source>
+        <translation>Különleges rögzített DXCC</translation>
+    </message>
+    <message>
+        <source>Aggregation</source>
+        <translation>Összevonás</translation>
+    </message>
+    <message>
+        <source>Preparing report…</source>
+        <translation>Jelentés készítése…</translation>
+    </message>
+    <message>
+        <source>Snapshot %1 · year %2 · band %3 · %4 groups%5</source>
+        <translation>Pillanatkép %1 · év %2 · sáv %3 · %4 csoportok%5</translation>
+    </message>
+    <message>
+        <source>all</source>
+        <translation>mind</translation>
+    </message>
+    <message>
+        <source> · truncated; refine filters before export</source>
+        <translation> · csonka; finomítsa a szűrőket az exportálás előtt</translation>
+    </message>
+    <message>
+        <source>Recorded mode or submode: %1</source>
+        <translation>Felvételi mód vagy almód: %1</translation>
+    </message>
+    <message>
+        <source>Recorded station filter: %1</source>
+        <translation>Rögzített állomásszűrő: %1</translation>
+    </message>
+    <message>
+        <source>Mean TX power (W) · samples · excluded</source>
+        <translation>Átlagos TX teljesítmény (W) · minták · kizárva</translation>
+    </message>
+    <message>
+        <source>UTC year · recorded station · recorded operator · QSO</source>
+        <translation>UTC év · rögzített állomás · rögzített operátor · QSO</translation>
+    </message>
+    <message>
+        <source>Service · confirmed · dated · missing · invalid · earlier · average days</source>
+        <translation>Szolgáltatás · megerősített · kelt · hiányzó · érvénytelen · korábbi · átlagos napok</translation>
+    </message>
+    <message>
+        <source>Antenna · band · own grid · QSO</source>
+        <translation>Antenna · sáv · saját grid · QSO</translation>
+    </message>
+    <message>
+        <source>Counts distinct UTC calendar dates with at least one recorded QSO; unparseable dates are excluded. This does not measure operating duration or award eligibility.</source>
+        <translation>Különálló UTC naptári dátumokat számol legalább egy rögzített QSO-val; nem elemezhető dátumok kizárva. Ez nem méri a működés időtartamát vagy az odaítélésre való jogosultságot.</translation>
+    </message>
+    <message>
+        <source>Uses recorded TX power, not measured output. Missing, invalid and negative values are excluded; zero is included.</source>
+        <translation>Rögzített TX teljesítményt használ, nem mért kimenetet. A hiányzó, érvénytelen és negatív értékek ki vannak zárva; nulla benne van.</translation>
+    </message>
+    <message>
+        <source>Day and hour use recorded timestamps in UTC; invalid timestamps are grouped as not recorded.</source>
+        <translation>Napi és órahasználati rögzített időbélyegek UTC-ben; az érvénytelen időbélyegek nem rögzítettként vannak csoportosítva.</translation>
+    </message>
+    <message>
+        <source>DXCC groups use the numeric entity recorded in each QSO. Missing or zero values are grouped as not recorded; entity and award eligibility are not verified.</source>
+        <translation>A DXCC csoportok az egyes QSO-kban rögzített numerikus entitásokat használják. A hiányzó vagy nulla értékek nem rögzítettként vannak csoportosítva; jogalany és odaítélésre való jogosultság nincs ellenőrizve.</translation>
+    </message>
+    <message>
+        <source>Counts distinct positive DXCC numbers recorded in matching QSO; missing values are excluded. This does not validate entities, identify new ones, or establish award credit.</source>
+        <translation>Számolja a megfelelő QSO-ban rögzített pozitív DXCC-számokat; a hiányzó értékeket kizárjuk. Ez nem érvényesít entitásokat, nem azonosít újakat, és nem állapít meg jutalmat.</translation>
+    </message>
+    <message>
+        <source>(not recorded)</source>
+        <translation>(nem rögzített)</translation>
     </message>
 </context>
 <context>
@@ -9893,11 +17601,11 @@ A további mezők megmaradnak: %8</translation>
     </message>
     <message>
         <source>PREDICT satellite tracker…</source>
-        <translation type="unfinished"></translation>
+        <translation>PREDICT műholdas nyomkövető…</translation>
     </message>
     <message>
         <source>Radio net manager…</source>
-        <translation type="unfinished"></translation>
+        <translation>Rádióhálózat menedzser…</translation>
     </message>
     <message>
         <source>Decodium traffic monitor…</source>
@@ -9905,15 +17613,23 @@ A további mezők megmaradnak: %8</translation>
     </message>
     <message>
         <source>Undo last import…</source>
-        <translation type="unfinished"></translation>
+        <translation>Utolsó importálás visszavonása…</translation>
     </message>
     <message>
         <source>Import a log (ADIF, CSV, N1MM)…</source>
         <translation>Napló importálása (ADIF, CSV, N1MM)…</translation>
     </message>
     <message>
+        <source>Main menu</source>
+        <translation>Főmenü</translation>
+    </message>
+    <message>
         <source>Export a period (from… to…)…</source>
         <translation>Időszak (-tól… -ig…) exportálása…</translation>
+    </message>
+    <message>
+        <source>Rover</source>
+        <translation>Rover</translation>
     </message>
     <message>
         <source>Split off</source>
@@ -9938,6 +17654,14 @@ A további mezők megmaradnak: %8</translation>
     <message>
         <source>Setup ▾</source>
         <translation>Beállítások ▾</translation>
+    </message>
+    <message>
+        <source>VUCC</source>
+        <translation>VUCC</translation>
+    </message>
+    <message>
+        <source>Marathon</source>
+        <translation>Maraton</translation>
     </message>
     <message>
         <source>Contest Mode · %1 · %2/%3 ▾</source>
@@ -10014,6 +17738,10 @@ A további mezők megmaradnak: %8</translation>
     <message>
         <source>Panels</source>
         <translation>Panelek</translation>
+    </message>
+    <message>
+        <source>A complete callsign matches exactly. Use call: for partial calls, or all: to search calls, locators, names, QTH and comments.</source>
+        <translation>A teljes hívójel pontosan megegyezik. Használja a hívást: részleges hívásokhoz vagy összeshez: hívások, helymeghatározók, nevek, QTH és megjegyzések kereséséhez.</translation>
     </message>
     <message>
         <source>Search: %1</source>
@@ -10105,15 +17833,15 @@ A további mezők megmaradnak: %8</translation>
     </message>
     <message>
         <source>Rover location history…</source>
-        <translation type="unfinished"></translation>
+        <translation>A Rover helyelőzményei…</translation>
     </message>
     <message>
         <source>Rover: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Rover: %1</translation>
     </message>
     <message>
         <source>Historical QSO entry…</source>
-        <translation type="unfinished"></translation>
+        <translation>Történelmi QSO bejegyzés…</translation>
     </message>
 </context>
 <context>
@@ -10422,6 +18150,25 @@ A további mezők megmaradnak: %8</translation>
     </message>
 </context>
 <context>
+    <name>Vucc</name>
+    <message>
+        <source>QSO %1: invalid receive frequency needs review</source>
+        <translation>QSO %1: az érvénytelen vételi frekvenciát felül kell vizsgálni</translation>
+    </message>
+    <message>
+        <source>QSO %1: unrecognized receive frequency needs review</source>
+        <translation>QSO %1: az ismeretlen vételi frekvenciát felül kell vizsgálni</translation>
+    </message>
+    <message>
+        <source>QSO %1: recorded crossband or inconsistent receive frequency needs review</source>
+        <translation>QSO %1: Felvett keresztsáv vagy inkonzisztens vételi frekvencia felülvizsgálatra szorul</translation>
+    </message>
+    <message>
+        <source>QSO %1: ambiguous ADIF extra fields</source>
+        <translation>QSO %1: kétértelmű ADIF extra mezők</translation>
+    </message>
+</context>
+<context>
     <name>WebClusterButton</name>
     <message>
         <source>Open the web cluster</source>
@@ -10724,6 +18471,33 @@ A további mezők megmaradnak: %8</translation>
     </message>
 </context>
 <context>
+    <name>decolog::app</name>
+    <message>
+        <source>Cannot open a consistent preview of the log.</source>
+        <translation>A napló konzisztens előnézete nem nyitható meg.</translation>
+    </message>
+    <message>
+        <source>The session journal is unavailable or inconsistent.</source>
+        <translation>A munkamenet naplója nem érhető el vagy inkonzisztens.</translation>
+    </message>
+    <message>
+        <source>Cannot read the session QSO.</source>
+        <translation>A QSO munkamenet nem olvasható.</translation>
+    </message>
+    <message>
+        <source>Preview cancelled.</source>
+        <translation>Előnézet megszakítva.</translation>
+    </message>
+    <message>
+        <source>Cannot fingerprint the session QSO.</source>
+        <translation>A QSO munkamenet ujjlenyomata nem lehetséges.</translation>
+    </message>
+    <message>
+        <source>Cannot complete the log preview.</source>
+        <translation>Nem lehet befejezni a napló előnézetét.</translation>
+    </message>
+</context>
+<context>
     <name>decolog::app::ActivationController</name>
     <message>
         <source>Choose what kind of session it is</source>
@@ -10738,8 +18512,16 @@ A további mezők megmaradnak: %8</translation>
         <translation>Egy versenyhez kell a neve (CONTEST_ID)</translation>
     </message>
     <message>
+        <source>Cannot save activation session</source>
+        <translation>Az aktiválási munkamenet nem menthető</translation>
+    </message>
+    <message>
         <source>Session open: %1 · grid %2</source>
         <translation>Munkamenet nyitva: %1 · lokátor %2</translation>
+    </message>
+    <message>
+        <source>Cannot change the contest. Check for a pending or granted serial and database errors.</source>
+        <translation>A versenyen nem lehet változtatni. Ellenőrizze a függőben lévő vagy engedélyezett sorozat- és adatbázishibákat.</translation>
     </message>
     <message numerus="yes">
         <source>Session closed: %1 · %n QSO</source>
@@ -10762,12 +18544,312 @@ A további mezők megmaradnak: %8</translation>
         </translation>
     </message>
     <message>
+        <source>Open a tracked ARRL-10 contest session first.</source>
+        <translation>Először nyisson meg egy nyomon követett ARRL-10 versenyülést.</translation>
+    </message>
+    <message>
+        <source>Enter the reviewed contest start with an explicit UTC offset.</source>
+        <translation>Adja meg a felülvizsgált verseny kezdetét explicit UTC-eltolással.</translation>
+    </message>
+    <message>
+        <source>The open log file cannot be verified; reopen it before reviewing.</source>
+        <translation>A megnyitott naplófájl nem ellenőrizhető; áttekintés előtt nyissa meg újra.</translation>
+    </message>
+    <message>
+        <source>Cannot verify the log revision.</source>
+        <translation>A naplóváltozat nem ellenőrizhető.</translation>
+    </message>
+    <message>
+        <source>Cannot open a consistent session review.</source>
+        <translation>Nem lehet konzisztens munkamenet-ellenőrzést nyitni.</translation>
+    </message>
+    <message>
+        <source>Cannot read the session QSO.</source>
+        <translation>A QSO munkamenet nem olvasható.</translation>
+    </message>
+    <message>
+        <source>Session exceeds the 1,000-QSO review limit.</source>
+        <translation>A munkamenet meghaladja az 1000 QSO felülvizsgálati korlátot.</translation>
+    </message>
+    <message>
+        <source>Cannot read a session QSO: %1</source>
+        <translation>Nem olvasható egy munkamenet QSO: %1</translation>
+    </message>
+    <message>
+        <source>Cannot finish reading the session QSO.</source>
+        <translation>Nem lehet befejezni a QSO munkamenet olvasását.</translation>
+    </message>
+    <message>
+        <source>Cannot finish the consistent session review.</source>
+        <translation>Nem lehet befejezni a következetes munkamenet-ellenőrzést.</translation>
+    </message>
+    <message>
+        <source>The log file changed; run the review again.</source>
+        <translation>A naplófájl megváltozott; futtassa újra a felülvizsgálatot.</translation>
+    </message>
+    <message>
+        <source>The log changed; run the review again.</source>
+        <translation>A napló megváltozott; futtassa újra a felülvizsgálatot.</translation>
+    </message>
+    <message>
+        <source>Select a valid contest mode category.</source>
+        <translation>Válasszon érvényes versenymód-kategóriát.</translation>
+    </message>
+    <message>
+        <source>The session review changed; run it again before scoring.</source>
+        <translation>A munkamenet áttekintése megváltozott; futtassa újra a pontozás előtt.</translation>
+    </message>
+    <message>
+        <source>Too many review entries.</source>
+        <translation>Túl sok értékelési bejegyzés.</translation>
+    </message>
+    <message>
+        <source>A review entry is invalid or duplicated.</source>
+        <translation>A felülvizsgálati bejegyzés érvénytelen vagy ismétlődő.</translation>
+    </message>
+    <message>
+        <source>Review the DXCC eligibility before using a DX entry.</source>
+        <translation>A DX bejegyzés használata előtt ellenőrizze a DXCC jogosultságot.</translation>
+    </message>
+    <message>
+        <source>Cannot open a consistent score preview.</source>
+        <translation>Nem nyitható meg a konzisztens pontszám előnézete.</translation>
+    </message>
+    <message>
+        <source>Resolve the uncertain session assignment before reviewing this QSO.</source>
+        <translation>A QSO áttekintése előtt oldja meg a bizonytalan munkamenet-hozzárendelést.</translation>
+    </message>
+    <message>
+        <source>Cannot finish the consistent score preview.</source>
+        <translation>Nem lehet befejezni a következetes pontszám előnézetét.</translation>
+    </message>
+    <message>
+        <source>Confirm that all operating intervals for this period are included.</source>
+        <translation>Győződjön meg arról, hogy az erre az időszakra vonatkozó összes működési intervallumot tartalmazza.</translation>
+    </message>
+    <message>
+        <source>The interval list is too long.</source>
+        <translation>Az intervallumlista túl hosszú.</translation>
+    </message>
+    <message>
+        <source>The session review changed; run it again.</source>
+        <translation>A munkamenet áttekintése megváltozott; futtasd újra.</translation>
+    </message>
+    <message>
+        <source>Use one UTC start/end interval per line.</source>
+        <translation>Soronként egy UTC kezdési/végi intervallumot használjon.</translation>
+    </message>
+    <message>
+        <source>Each interval endpoint must have an explicit UTC offset.</source>
+        <translation>Minden intervallum-végpontnak explicit UTC-eltolásnak kell lennie.</translation>
+    </message>
+    <message>
+        <source>Use at most 100 operating intervals.</source>
+        <translation>Legfeljebb 100 üzemi intervallumot használjon.</translation>
+    </message>
+    <message>
+        <source>Operating intervals overlap.</source>
+        <translation>A működési intervallumok átfedik egymást.</translation>
+    </message>
+    <message>
+        <source>Check that each UTC interval is valid and inside the 48-hour contest period.</source>
+        <translation>Ellenőrizze, hogy minden UTC-intervallum érvényes-e, és a 48 órás versenyidőszakon belül van-e.</translation>
+    </message>
+    <message>
+        <source>Invalid review page.</source>
+        <translation>Érvénytelen véleményoldal.</translation>
+    </message>
+    <message>
+        <source>This session has no tracked identity; its QSO cannot be attributed automatically.</source>
+        <translation>Ennek a munkamenetnek nincs nyomon követett identitása; a QSO nem rendelhető hozzá automatikusan.</translation>
+    </message>
+    <message>
+        <source>The log is not open.</source>
+        <translation>A napló nincs nyitva.</translation>
+    </message>
+    <message>
+        <source>The log or session changed; recalculate the preview.</source>
+        <translation>A napló vagy a munkamenet megváltozott; újraszámolja az előnézetet.</translation>
+    </message>
+    <message>
+        <source>The activation history cannot be checked.</source>
+        <translation>Az aktiválási előzmények nem ellenőrizhetők.</translation>
+    </message>
+    <message>
+        <source>The activation session changed; select it again.</source>
+        <translation>Az aktiválási munkamenet megváltozott; válassza ki újra.</translation>
+    </message>
+    <message>
+        <source>The log identity changed.</source>
+        <translation>A napló azonosítója megváltozott.</translation>
+    </message>
+    <message>
+        <source>The log changed; the change may have completed in the previous log.</source>
+        <translation>A napló megváltozott; a változás az előző naplóban befejeződhetett.</translation>
+    </message>
+    <message>
+        <source>The log changed; load goals again.</source>
+        <translation>A napló megváltozott; újra betölteni a célokat.</translation>
+    </message>
+    <message>
+        <source>Cannot open the selected report file.</source>
+        <translation>A kiválasztott jelentésfájl nem nyitható meg.</translation>
+    </message>
+    <message>
+        <source>Could not read the complete report file.</source>
+        <translation>Nem sikerült beolvasni a teljes jelentésfájlt.</translation>
+    </message>
+    <message>
+        <source>The log changed; compare again.</source>
+        <translation>A napló megváltozott; hasonlítsa össze újra.</translation>
+    </message>
+    <message>
+        <source>The reviewed log identity changed.</source>
+        <translation>A felülvizsgált naplóazonosító megváltozott.</translation>
+    </message>
+    <message>
+        <source>The log changed; search again.</source>
+        <translation>A napló megváltozott; keressen újra.</translation>
+    </message>
+    <message>
+        <source>The log changed; reload report history.</source>
+        <translation>A napló megváltozott; jelentéstörténet újratöltése.</translation>
+    </message>
+    <message>
+        <source>The archived report is no longer available.</source>
+        <translation>Az archivált jelentés már nem érhető el.</translation>
+    </message>
+    <message>
+        <source>The archived report changed or is damaged.</source>
+        <translation>Az archivált jelentés megváltozott vagy sérült.</translation>
+    </message>
+    <message>
+        <source>Choose a file other than the log database and its SQLite files.</source>
+        <translation>Válasszon más fájlt, mint a naplóadatbázis és a hozzá tartozó SQLite-fájlok.</translation>
+    </message>
+    <message>
+        <source>Exported to %1.</source>
+        <translation>%1-ba exportálva.</translation>
+    </message>
+    <message>
+        <source>Saved in %1 (report %2).</source>
+        <translation>Mentve: %1 (jelentés: %2).</translation>
+    </message>
+    <message>
+        <source>Could not archive the report.</source>
+        <translation>Nem sikerült archiválni a jelentést.</translation>
+    </message>
+    <message>
+        <source>A tracked session and an open file-backed log are required.</source>
+        <translation>Nyomon követett munkamenetre és nyílt fájlokkal alátámasztott naplóra van szükség.</translation>
+    </message>
+    <message>
+        <source>Cannot open the log for preview.</source>
+        <translation>A napló nem nyitható meg előnézethez.</translation>
+    </message>
+    <message>
+        <source>Preview cancelled.</source>
+        <translation>Előnézet megszakítva.</translation>
+    </message>
+    <message>
+        <source>Cannot open the log for export.</source>
+        <translation>Nem lehet megnyitni a naplót exportáláshoz.</translation>
+    </message>
+    <message>
+        <source>Cannot open a consistent export snapshot.</source>
+        <translation>Nem lehet konzisztens exportálási pillanatképet megnyitni.</translation>
+    </message>
+    <message>
+        <source>The selected group changed; calculate the preview again.</source>
+        <translation>A kiválasztott csoport megváltozott; számítsa ki újra az előnézetet.</translation>
+    </message>
+    <message>
+        <source>Cannot read QSO %1: %2</source>
+        <translation>Nem olvasható a QSO %1: %2</translation>
+    </message>
+    <message>
+        <source>QSO %1 is missing the required POTA field %2.</source>
+        <translation>A QSO %1-ból hiányzik a kötelező %2 POTA mező.</translation>
+    </message>
+    <message>
+        <source>QSO %1 has an unrecognized ADIF band for POTA.</source>
+        <translation>A QSO %1 egy fel nem ismert ADIF sávval rendelkezik a POTA számára.</translation>
+    </message>
+    <message>
+        <source>QSO %1 has invalid characters in POTA field %2.</source>
+        <translation>A QSO %1 érvénytelen karaktereket tartalmaz a %2 POTA mezőben.</translation>
+    </message>
+    <message>
+        <source>QSO %1 has the same CALL and %2; POTA does not accept contacts with yourself.</source>
+        <translation>A QSO %1 ugyanazt a CALL-t és a %2-t tartalmazza; A POTA nem fogadja el a kapcsolatot önmagával.</translation>
+    </message>
+    <message>
+        <source>QSO %1 has a future UTC date, which POTA does not accept.</source>
+        <translation>A QSO %1 jövőbeli UTC dátummal rendelkezik, amit a POTA nem fogad el.</translation>
+    </message>
+    <message>
+        <source>Cannot complete the export snapshot.</source>
+        <translation>Az exportálási pillanatkép nem fejezhető be.</translation>
+    </message>
+    <message>
+        <source>Export cancelled.</source>
+        <translation>Exportálás megszakítva.</translation>
+    </message>
+    <message>
+        <source>Cannot write the export or export cancelled.</source>
+        <translation>Az exportálás nem írható be, vagy az exportálás megszakítva.</translation>
+    </message>
+    <message>
+        <source>The log is unavailable; reopen it and retry.</source>
+        <translation>A napló nem érhető el; nyissa meg újra, és próbálja újra.</translation>
+    </message>
+    <message>
+        <source>The log changed during export; retry with the current score.</source>
+        <translation>A napló megváltozott az exportálás során; próbálja újra az aktuális pontszámmal.</translation>
+    </message>
+    <message>
+        <source>The log is unavailable; reopen it and retry the export.</source>
+        <translation>A napló nem érhető el; nyissa meg újra, és próbálja újra az exportálást.</translation>
+    </message>
+    <message>
+        <source>Cannot open a consistent export snapshot; retry the export.</source>
+        <translation>Nem lehet konzisztens exportálási pillanatképet megnyitni; próbálja újra az exportálást.</translation>
+    </message>
+    <message>
+        <source>The contest differs from the active session; select the correct contest before exporting.</source>
+        <translation>A verseny eltér az aktív üléstől; exportálás előtt válassza ki a megfelelő versenyt.</translation>
+    </message>
+    <message>
+        <source>The log or contest session changed; review the provisional export again.</source>
+        <translation>A napló vagy a versenyszakasz megváltozott; vizsgálja felül az ideiglenes kivitelt.</translation>
+    </message>
+    <message>
+        <source>Cannot check session assignments; retry the export.</source>
+        <translation>Nem lehet ellenőrizni a munkamenet-hozzárendeléseket; próbálja újra az exportálást.</translation>
+    </message>
+    <message>
+        <source>QSO %1 (%2) has an uncertain session assignment; review it before exporting.</source>
+        <translation>A QSO %1 (%2) bizonytalan munkamenet-hozzárendeléssel rendelkezik; exportálás előtt tekintse át.</translation>
+    </message>
+    <message>
         <source>No QSO in this session yet</source>
         <translation>Ebben a munkamenetben még nincs QSO</translation>
     </message>
     <message>
         <source>Cabrillo export is unavailable: this contest has no verified rule sheet</source>
         <translation>A Cabrillo-exportálás nem érhető el: ehhez a versenyhez nincs ellenőrzött szabálylap</translation>
+    </message>
+    <message>
+        <source>The Cabrillo band category differs from the active session; select the same band before using the automatic score.</source>
+        <translation>A Cabrillo zenekar kategória eltér az aktív munkamenettől; válassza ki ugyanazt a sávot az automatikus kotta használata előtt.</translation>
+    </message>
+    <message>
+        <source>QSO %1 (%2) has a time outside or uncertain for the reviewed contest period; review it before exporting.</source>
+        <translation>A QSO %1 (%2) ideje kívül esik vagy bizonytalan a vizsgált versenyidőszakban; exportálás előtt tekintse át.</translation>
+    </message>
+    <message>
+        <source>Cannot finish the export snapshot; retry the export.</source>
+        <translation>Nem lehet befejezni az exportálási pillanatképet; próbálja újra az exportálást.</translation>
     </message>
     <message>
         <source>Nothing to write</source>
@@ -10783,6 +18865,10 @@ A további mezők megmaradnak: %8</translation>
             <numerusform>Cabrillo megírva: %1 (%n QSO)</numerusform>
         </translation>
     </message>
+    <message>
+        <source>Cannot export ADIF: %1</source>
+        <translation>Nem exportálható ADIF: %1</translation>
+    </message>
     <message numerus="yes">
         <source>%n QSO of the session → %1</source>
         <translation>
@@ -10794,16 +18880,16 @@ A további mezők megmaradnak: %8</translation>
         <translation>Csere</translation>
     </message>
     <message>
-        <source>The additional %1 reference conflicts with the primary reference.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Additional programs must be a map of references.</source>
-        <translation type="unfinished"></translation>
+        <translation>A további programoknak referenciatérképnek kell lenniük.</translation>
     </message>
     <message>
         <source>Open a session first</source>
-        <translation type="unfinished"></translation>
+        <translation>Először nyisson meg egy munkamenetet</translation>
+    </message>
+    <message>
+        <source>The additional %1 reference conflicts with the primary reference.</source>
+        <translation>A további %1 hivatkozás ütközik az elsődleges referenciával.</translation>
     </message>
 </context>
 <context>
@@ -10945,6 +19031,18 @@ A további mezők megmaradnak: %8</translation>
         <translation>Cloud: %1</translation>
     </message>
     <message>
+        <source>Cloud: the log or account changed; sync again</source>
+        <translation>Felhő: a napló vagy a fiók megváltozott; szinkronizálja újra</translation>
+    </message>
+    <message>
+        <source>Cloud: this server cannot safely sync campaigns yet</source>
+        <translation>Felhő: ez a szerver még nem tudja biztonságosan szinkronizálni a kampányokat</translation>
+    </message>
+    <message>
+        <source>Cloud: history is unavailable or the log changed</source>
+        <translation>Felhő: az előzmények nem érhetők el, vagy a napló megváltozott</translation>
+    </message>
+    <message>
         <source>Invite created: give the code to the operator. It is shown only now.</source>
         <translation>Meghívó létrehozva: add oda a kódot az operátornak. Csak most látszik.</translation>
     </message>
@@ -10955,6 +19053,66 @@ A további mezők megmaradnak: %8</translation>
     <message>
         <source>Cloud: you joined the shared log of %1</source>
         <translation>Cloud: beléptél %1 megosztott naplójába</translation>
+    </message>
+    <message>
+        <source>Cloud: the log or account changed during download; sync again</source>
+        <translation>Felhő: a napló vagy a fiók megváltozott a letöltés során; szinkronizálja újra</translation>
+    </message>
+    <message>
+        <source>Cloud: campaign changed or could not be saved; sync and review again</source>
+        <translation>Felhő: a kampány megváltozott vagy nem menthető; szinkronizálja és nézze át újra</translation>
+    </message>
+    <message>
+        <source>Cloud: campaign decision saved; sync again</source>
+        <translation>Felhő: kampánydöntés mentve; szinkronizálja újra</translation>
+    </message>
+    <message>
+        <source>Cloud: the remote QSO changed; sync again before resolving the deletion</source>
+        <translation>Felhő: a távoli QSO megváltozott; szinkronizálja újra a törlés feloldása előtt</translation>
+    </message>
+    <message>
+        <source>Cloud: the QSO changed; sync again before resolving the deletion</source>
+        <translation>Felhő: a QSO megváltozott; szinkronizálja újra a törlés feloldása előtt</translation>
+    </message>
+    <message>
+        <source>Cloud: deletion decision saved; sync again</source>
+        <translation>Felhő: a törlési döntés mentve; szinkronizálja újra</translation>
+    </message>
+    <message>
+        <source>Cloud: download could not be fully saved; sync again</source>
+        <translation>Felhő: a letöltést nem sikerült teljesen elmenteni; szinkronizálja újra</translation>
+    </message>
+    <message>
+        <source>Cloud: a remote deletion conflicts with a local edit; review the QSO</source>
+        <translation>Felhő: a távoli törlés ütközik a helyi szerkesztéssel; tekintse át a QSO-t</translation>
+    </message>
+    <message>
+        <source>Cloud: review the downloaded settings before continuing sync</source>
+        <translation>Felhő: tekintse át a letöltött beállításokat a szinkronizálás folytatása előtt</translation>
+    </message>
+    <message>
+        <source>Cloud: campaign %1 needs review before sync can continue</source>
+        <translation>Felhő: A %1 kampányt felül kell vizsgálni a szinkronizálás folytatása előtt</translation>
+    </message>
+    <message>
+        <source>Cloud: the log changed during upload; sync again</source>
+        <translation>Felhő: a napló megváltozott a feltöltés során; szinkronizálja újra</translation>
+    </message>
+    <message>
+        <source>Cloud: a newer remote QSO exists; the local edit is retained. Sync again to review it in history</source>
+        <translation>Felhő: létezik egy újabb távoli QSO; a helyi szerkesztés megmarad. Szinkronizálja újra, hogy áttekintse az előzményekben</translation>
+    </message>
+    <message>
+        <source>Cloud: upload response incomplete or could not be applied; sync again</source>
+        <translation>Felhő: a feltöltési válasz hiányos vagy nem alkalmazható; szinkronizálja újra</translation>
+    </message>
+    <message>
+        <source>Cloud: campaign queue requires review</source>
+        <translation>Felhő: a kampánysort ellenőrizni kell</translation>
+    </message>
+    <message>
+        <source>Cloud: status could not be refreshed: %1</source>
+        <translation>Felhő: az állapot nem frissíthető: %1</translation>
     </message>
     <message>
         <source>Cloud: linked — sync will unlock it when needed</source>
@@ -11017,12 +19175,28 @@ A további mezők megmaradnak: %8</translation>
         <translation>Cloud: még nincs összekötve</translation>
     </message>
     <message>
+        <source>Cloud: open the log before syncing</source>
+        <translation>Felhő: szinkronizálás előtt nyissa meg a naplót</translation>
+    </message>
+    <message>
         <source>Cloud: syncing…</source>
         <translation>Cloud: szinkronizálás…</translation>
     </message>
     <message>
+        <source>Cloud: remote passwords may replace local passwords; review before retrying</source>
+        <translation>Felhő: a távoli jelszavak helyettesíthetik a helyi jelszavakat; újrapróbálkozás előtt tekintse át</translation>
+    </message>
+    <message>
         <source>Cloud: sign in first</source>
         <translation>Cloud: előbb lépj be</translation>
+    </message>
+    <message>
+        <source>Cloud: the log changed; reopen it and sync again</source>
+        <translation>Felhő: a napló megváltozott; nyissa meg újra, és szinkronizálja újra</translation>
+    </message>
+    <message>
+        <source>Cloud: the log changed during upload preparation; sync again</source>
+        <translation>Felhő: a napló megváltozott a feltöltés előkészítése során; szinkronizálja újra</translation>
     </message>
     <message numerus="yes">
         <source>Cloud: settings waiting for confirmation (%n change(s))</source>
@@ -11037,8 +19211,44 @@ A további mezők megmaradnak: %8</translation>
         </translation>
     </message>
     <message>
+        <source>Cloud: the log or account changed; download settings again</source>
+        <translation>Felhő: a napló vagy a fiók megváltozott; töltse le újra a beállításokat</translation>
+    </message>
+    <message>
+        <source>Cloud: could not save the settings decision; try again</source>
+        <translation>Felhő: nem sikerült menteni a beállításokat; próbáld újra</translation>
+    </message>
+    <message>
         <source>Cloud: remote settings discarded on this device</source>
         <translation>Felhő: a távoli beállítások elvetve ezen az eszközön</translation>
+    </message>
+    <message>
+        <source>Cloud: sign in and select a QSO to view its history</source>
+        <translation>Felhő: jelentkezzen be, és válasszon egy QSO-t az előzmények megtekintéséhez</translation>
+    </message>
+    <message>
+        <source>Cloud: checking the remote campaign…</source>
+        <translation>Felhő: távoli kampány ellenőrzése…</translation>
+    </message>
+    <message>
+        <source>Cloud: checking the remote deletion…</source>
+        <translation>Felhő: a távoli törlés ellenőrzése…</translation>
+    </message>
+    <message>
+        <source>Cloud: cannot reset the password import; try again</source>
+        <translation>Felhő: nem lehet visszaállítani a jelszóimportálást; próbáld újra</translation>
+    </message>
+    <message>
+        <source>Cloud: password import ready to retry; sync again</source>
+        <translation>Felhő: jelszóimportálás készen áll az újrapróbálkozásra; szinkronizálja újra</translation>
+    </message>
+    <message>
+        <source>Cloud: wait for the current sync before enabling password sync</source>
+        <translation>Felhő: várja meg az aktuális szinkronizálást, mielőtt engedélyezi a jelszószinkronizálást</translation>
+    </message>
+    <message>
+        <source>Cloud: cannot enable password sync; cursor could not be reset</source>
+        <translation>Felhő: nem engedélyezhető a jelszó szinkronizálása; kurzort nem sikerült visszaállítani</translation>
     </message>
     <message>
         <source>Cloud: the vault did not open</source>
@@ -11047,6 +19257,10 @@ A további mezők megmaradnak: %8</translation>
     <message>
         <source>Cloud: vault open on this device</source>
         <translation>Cloud: a széf nyitva ezen a gépen</translation>
+    </message>
+    <message>
+        <source>Cloud: review the interrupted password import before retrying</source>
+        <translation>Felhő: tekintse át a megszakított jelszóimportálást, mielőtt újra próbálkozna</translation>
     </message>
     <message>
         <source>Cloud: the service passwords are waiting for you to sign in on this device</source>
@@ -11082,6 +19296,22 @@ A további mezők megmaradnak: %8</translation>
             <numerusform>Cloud: %n duplikátum felismerve</numerusform>
         </translation>
     </message>
+    <message>
+        <source>Cloud: password import checkpoint could not be cleared</source>
+        <translation>Cloud: jelszó import ellenőrző pont nem sikerült</translation>
+    </message>
+    <message>
+        <source>Cloud: password sync state could not be saved; sync again</source>
+        <translation>Cloud: a jelszó szinkronizálását nem sikerült elmenteni; sync újra</translation>
+    </message>
+    <message>
+        <source>Cloud: service passwords saved; sync again</source>
+        <translation>Cloud: szerviz jelszavak mentve; szinkron újra</translation>
+    </message>
+    <message>
+        <source>Cloud: service passwords were not fully saved; sync again</source>
+        <translation>Felhő: a kiszolgáló jelszavak nem mentettek meg teljesen; szinkron újra</translation>
+    </message>
 </context>
 <context>
     <name>decolog::app::ClusterController</name>
@@ -11096,6 +19326,18 @@ A további mezők megmaradnak: %8</translation>
     <message>
         <source>no keystore</source>
         <translation>nincs kulcstartó</translation>
+    </message>
+    <message>
+        <source>the saved node password belongs to a different source endpoint; review and save it again</source>
+        <translation>a mentett csomópontjelszó egy másik forrásvégponthoz tartozik; tekintse át és mentse el újra</translation>
+    </message>
+    <message>
+        <source>The saved node password belongs to a different source endpoint; review and save it again.</source>
+        <translation>A mentett csomópontjelszó egy másik forrásvégponthoz tartozik; tekintse át és mentse el újra.</translation>
+    </message>
+    <message>
+        <source>Cannot save the node password endpoint; the password was not changed.</source>
+        <translation>Nem menthető a csomópont jelszava végpontja; a jelszó nem változott.</translation>
     </message>
     <message>
         <source>Saving the node password in the system keystore…</source>
@@ -11150,6 +19392,10 @@ A további mezők megmaradnak: %8</translation>
         <translation>a meglévők listájának újraépítése: %1 s</translation>
     </message>
     <message>
+        <source>Default radio / Decodium</source>
+        <translation>Alapértelmezett rádió / Decodium</translation>
+    </message>
+    <message>
         <source>Tune radio and Decodium: %1</source>
         <translation>Rádió és Decodium ráhangolva: %1</translation>
     </message>
@@ -11164,6 +19410,30 @@ A további mezők megmaradnak: %8</translation>
     <message>
         <source>Nowhere to send %1: the radio is not connected and Decodium is not there either.</source>
         <translation>%1 nincs hova menjen: a rádió nincs összekötve, és a Decodium sem.</translation>
+    </message>
+    <message>
+        <source>Radio %1 · checking TX state</source>
+        <translation>Rádió %1 · TX állapot ellenőrzése</translation>
+    </message>
+    <message>
+        <source>Radio %1 · command sent</source>
+        <translation>Rádió %1 · parancs elküldve</translation>
+    </message>
+    <message>
+        <source>Radio %1 · command not sent</source>
+        <translation>Radio %1 · parancs nem lett elküldve</translation>
+    </message>
+    <message>
+        <source>Radio unavailable</source>
+        <translation>A rádió nem elérhető</translation>
+    </message>
+    <message>
+        <source>Rotor %1 · command sent</source>
+        <translation>Rotor %1 · parancs elküldve</translation>
+    </message>
+    <message>
+        <source>Rotor %1 unavailable or bearing unknown</source>
+        <translation>A %1 rotor nem elérhető vagy a csapágy ismeretlen</translation>
     </message>
     <message>
         <source>Alert</source>
@@ -11188,6 +19458,125 @@ A további mezők megmaradnak: %8</translation>
     <message>
         <source>%1 LoTW users · updated today</source>
         <translation>%1 LoTW-felhasználó · ma frissítve</translation>
+    </message>
+</context>
+<context>
+    <name>decolog::app::ContestAudioController</name>
+    <message>
+        <source>Audio input disconnected; recording left partial for recovery.</source>
+        <translation>Hangbemenet leválasztva; a felvétel részlegesen maradt a helyreállításhoz.</translation>
+    </message>
+    <message>
+        <source>Audio output disconnected; playback stopped.</source>
+        <translation>Hangkimenet leválasztva; a lejátszás leállt.</translation>
+    </message>
+    <message>
+        <source>System default</source>
+        <translation>Rendszer alapértelmezett</translation>
+    </message>
+    <message>
+        <source>Select a completed local WAV and a valid UTC QSO time; stop recording first.</source>
+        <translation>Válasszon ki egy kitöltött helyi WAV-ot és egy érvényes UTC QSO időt; először állítsa le a felvételt.</translation>
+    </message>
+    <message>
+        <source>Playback is disabled during tests.</source>
+        <translation>A lejátszás le van tiltva a tesztek alatt.</translation>
+    </message>
+    <message>
+        <source>Selected playback output is unavailable or does not support this recording format.</source>
+        <translation>A kiválasztott lejátszási kimenet nem érhető el, vagy nem támogatja ezt a felvételi formátumot.</translation>
+    </message>
+    <message>
+        <source>Cannot open or seek the recording.</source>
+        <translation>Nem lehet megnyitni vagy keresni a felvételt.</translation>
+    </message>
+    <message>
+        <source>Audio playback stopped unexpectedly.</source>
+        <translation>A hanglejátszás váratlanul leállt.</translation>
+    </message>
+    <message>
+        <source>Playback finished.</source>
+        <translation>A lejátszás befejeződött.</translation>
+    </message>
+    <message>
+        <source>Playing from up to ten seconds before the QSO timestamp; timing is approximate.</source>
+        <translation>Lejátszás akár tíz másodperccel a QSO időbélyeg előtt; az időzítés hozzávetőleges.</translation>
+    </message>
+    <message>
+        <source>Cannot seek the recording.</source>
+        <translation>Nem lehet keresni a felvételt.</translation>
+    </message>
+    <message>
+        <source>Playback position changed; timing is approximate.</source>
+        <translation>Lejátszási pozíció megváltozott; az időzítés hozzávetőleges.</translation>
+    </message>
+    <message>
+        <source>Stop recording and playback, then select a local partial file.</source>
+        <translation>Állítsa le a felvételt és a lejátszást, majd válasszon egy helyi részfájlt.</translation>
+    </message>
+    <message>
+        <source>Audio folder is in use by another recording or recovery.</source>
+        <translation>Az audio mappát egy másik felvétel vagy helyreállítás használja.</translation>
+    </message>
+    <message>
+        <source>Recovery failed: %1</source>
+        <translation>Sikertelen helyreállítás: %1</translation>
+    </message>
+    <message>
+        <source>Recording recovered. Review its timing and audio before use.</source>
+        <translation>A felvétel helyreállt. Használat előtt ellenőrizze az időzítést és a hangot.</translation>
+    </message>
+    <message>
+        <source>Choose a local folder and a limit between 1 and 1024 MiB.</source>
+        <translation>Válasszon egy helyi mappát és 1 és 1024 MiB közötti korlátot.</translation>
+    </message>
+    <message>
+        <source>Selected audio input is unavailable.</source>
+        <translation>A kiválasztott hangbemenet nem érhető el.</translation>
+    </message>
+    <message>
+        <source>Selected input has an unsupported audio format.</source>
+        <translation>A kiválasztott bemenet hangformátuma nem támogatott.</translation>
+    </message>
+    <message>
+        <source>Audio folder is in use or unavailable.</source>
+        <translation>A hangmappa használatban van vagy nem érhető el.</translation>
+    </message>
+    <message>
+        <source>Contest audio folder limit reached; choose a larger limit or another folder.</source>
+        <translation>Elérte a verseny hangmappájának korlátját; válasszon nagyobb korlátot vagy másik mappát.</translation>
+    </message>
+    <message>
+        <source>Audio input stopped unexpectedly.</source>
+        <translation>A hangbemenet váratlanul leállt.</translation>
+    </message>
+    <message>
+        <source>Cannot start audio input.</source>
+        <translation>Nem lehet elindítani a hangbemenetet.</translation>
+    </message>
+    <message>
+        <source>Unsupported audio format.</source>
+        <translation>Nem támogatott hangformátum.</translation>
+    </message>
+    <message>
+        <source>Recording session audio.</source>
+        <translation>Munkamenet hangjának rögzítése.</translation>
+    </message>
+    <message>
+        <source>Audio stream ended unexpectedly.</source>
+        <translation>A hangfolyam váratlanul véget ért.</translation>
+    </message>
+    <message>
+        <source>Recording stopped at the size limit.</source>
+        <translation>A rögzítés leállt a méretkorlátnál.</translation>
+    </message>
+    <message>
+        <source>Recording stopped.</source>
+        <translation>A felvétel leállt.</translation>
+    </message>
+    <message>
+        <source>Incomplete audio frame; recover the partial recording.</source>
+        <translation>Hiányos audio keret; visszaállítani a részleges felvételt.</translation>
     </message>
 </context>
 <context>
@@ -11459,7 +19848,7 @@ A további mezők megmaradnak: %8</translation>
     </message>
     <message>
         <source>QTH</source>
-        <translation type="unfinished">QTH</translation>
+        <translation>QTH</translation>
     </message>
     <message>
         <source>State / province</source>
@@ -11503,11 +19892,451 @@ A további mezők megmaradnak: %8</translation>
     </message>
     <message>
         <source>Enter a valid receive frequency in MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>Adjon meg egy érvényes vételi frekvenciát MHz-ben</translation>
     </message>
     <message>
         <source>Enter a valid UTC date</source>
         <translation>Adj meg érvényes UTC dátumot</translation>
+    </message>
+    <message>
+        <source>%1: ADIF rejected because repeated fields have different values; checking for a structured QSO.</source>
+        <translation>%1: ADIF elutasítva, mert az ismétlődő mezők értéke eltérő; strukturált QSO ellenőrzése.</translation>
+    </message>
+    <message>
+        <source>%1: malformed ADIF rejected; checking for a structured QSO.</source>
+        <translation>%1: hibás formátumú ADIF elutasítva; strukturált QSO ellenőrzése.</translation>
+    </message>
+    <message>
+        <source>no credentials configured</source>
+        <translation>nincsenek beállítva hitelesítő adatok</translation>
+    </message>
+    <message>
+        <source>Cannot open the log for award calculation; check the file and reopen it.</source>
+        <translation>Nem nyitható meg a napló a díj kiszámításához; ellenőrizze a fájlt, és nyissa meg újra.</translation>
+    </message>
+    <message>
+        <source>Radio unavailable or duplicate connection</source>
+        <translation>A rádió nem érhető el, vagy duplikált a kapcsolat</translation>
+    </message>
+    <message>
+        <source>The digital client is transmitting</source>
+        <translation>A digitális kliens közvetít</translation>
+    </message>
+    <message>
+        <source>CAT cannot confirm that the radio is receiving</source>
+        <translation>A CAT nem tudja megerősíteni, hogy a rádió veszi-e</translation>
+    </message>
+    <message>
+        <source>Radio selection or connection changed</source>
+        <translation>Megváltozott a rádióválasztás vagy a csatlakozás</translation>
+    </message>
+    <message>
+        <source>Transmission in progress</source>
+        <translation>Átvitel folyamatban</translation>
+    </message>
+    <message>
+        <source>updating QSL upload status in the log table</source>
+        <translation>a QSL feltöltési állapot frissítése a naplótáblázatban</translation>
+    </message>
+    <message>
+        <source>Invalid link</source>
+        <translation>Érvénytelen link</translation>
+    </message>
+    <message>
+        <source>Could not save link settings; the proposal is kept for review.</source>
+        <translation>Nem sikerült menteni a hivatkozás beállításait; a javaslatot megőrzik felülvizsgálatra.</translation>
+    </message>
+    <message>
+        <source>No imported link settings to apply.</source>
+        <translation>Nincsenek érvényes importált linkbeállítások.</translation>
+    </message>
+    <message>
+        <source>Invalid imported link port.</source>
+        <translation>Érvénytelen importált hivatkozási port.</translation>
+    </message>
+    <message>
+        <source>Could not save network settings; the proposal is kept for review.</source>
+        <translation>Nem sikerült menteni a hálózati beállításokat; a javaslatot megőrzik felülvizsgálatra.</translation>
+    </message>
+    <message>
+        <source>Invalid network port.</source>
+        <translation>Érvénytelen hálózati port.</translation>
+    </message>
+    <message>
+        <source>%1 (CSV %2)</source>
+        <translation>%1 (CSV %2)</translation>
+    </message>
+    <message>
+        <source>Not loaded: %1</source>
+        <translation>Nincs betöltve: %1</translation>
+    </message>
+    <message>
+        <source>Not installed</source>
+        <translation>Nincs telepítve</translation>
+    </message>
+    <message>
+        <source>CTY.DAT %1 (DXCC mapping: CTY.CSV)</source>
+        <translation>CTY.DAT %1 (DXCC leképezés: CTY.CSV)</translation>
+    </message>
+    <message>
+        <source>Updating CTY.DAT in the background…</source>
+        <translation>CTY.DAT frissítése a háttérben…</translation>
+    </message>
+    <message>
+        <source>Update failed; using the saved country data</source>
+        <translation>A frissítés nem sikerült; a mentett országadatok felhasználásával</translation>
+    </message>
+    <message>
+        <source>Could not save CTY.DAT; using saved country data</source>
+        <translation>A CTY.DAT nem menthető; mentett országadatok használatával</translation>
+    </message>
+    <message>
+        <source>Cannot load campaigns: %1</source>
+        <translation>A kampányok nem tölthetők be: %1</translation>
+    </message>
+    <message>
+        <source>%1 campaign(s) could not be read and are not shown or watched.</source>
+        <translation>A %1 kampány(ok) nem olvashatók, és nem jelennek meg vagy néznek.</translation>
+    </message>
+    <message>
+        <source>Cannot load campaign watchlist: %1</source>
+        <translation>A kampányfigyelőlista nem tölthető be: %1</translation>
+    </message>
+    <message>
+        <source>Watched %1: %2 · %3 · %4 (%5 kHz)</source>
+        <translation>Nézett %1: %2 · %3 · %4 (%5 kHz)</translation>
+    </message>
+    <message>
+        <source>The log changed; reopen the campaign review.</source>
+        <translation>A napló megváltozott; nyissa meg újra a kampány felülvizsgálatát.</translation>
+    </message>
+    <message>
+        <source>The station profile changed; review the campaign again.</source>
+        <translation>Az állomás profilja megváltozott; tekintse át újra a kampányt.</translation>
+    </message>
+    <message>
+        <source>Log changed</source>
+        <translation>Napló módosult</translation>
+    </message>
+    <message>
+        <source>Cannot check campaign log changes</source>
+        <translation>A kampánynapló változásait nem lehet ellenőrizni</translation>
+    </message>
+    <message>
+        <source>The saved QSL goals changed. Reload them before saving.</source>
+        <translation>A mentett QSL-célok megváltoztak. Mentés előtt töltse be őket újra.</translation>
+    </message>
+    <message>
+        <source>Cannot save QSL goals</source>
+        <translation>Nem lehet menteni a QSL-célokat</translation>
+    </message>
+    <message>
+        <source>Choose at least one award and open a log</source>
+        <translation>Válasszon ki legalább egy díjat, és nyisson egy naplót</translation>
+    </message>
+    <message>
+        <source>Log file changed; reopen it before planning</source>
+        <translation>A naplófájl megváltozott; tervezés előtt nyissa ki újra</translation>
+    </message>
+    <message>
+        <source>Cannot verify the log snapshot</source>
+        <translation>A napló pillanatképe nem ellenőrizhető</translation>
+    </message>
+    <message>
+        <source>Plan is no longer current</source>
+        <translation>A terv már nem aktuális</translation>
+    </message>
+    <message>
+        <source>QSO is not in the plan</source>
+        <translation>A QSO nem szerepel a tervben</translation>
+    </message>
+    <message>
+        <source>Benefit is not in the plan</source>
+        <translation>A haszon nem szerepel a tervben</translation>
+    </message>
+    <message>
+        <source>The reviewed log or plan changed; reopen the cost editor.</source>
+        <translation>A felülvizsgált napló vagy terv megváltozott; nyissa meg újra a költségszerkesztőt.</translation>
+    </message>
+    <message>
+        <source>Reading the Club Log credential from the system keystore…</source>
+        <translation>A Club Log hitelesítő adatainak beolvasása a rendszer kulcstárolójából…</translation>
+    </message>
+    <message>
+        <source>Club Log: cty.xml download timed out; try again.</source>
+        <translation>Klubnapló: cty.xml letöltési időtúllépés; próbáld újra.</translation>
+    </message>
+    <message>
+        <source>Club Log: the system keystore did not respond. Check for a permission request and try again.</source>
+        <translation>Klubnapló: a rendszer kulcstárolója nem válaszolt. Ellenőrizze, van-e engedélykérés, és próbálja újra.</translation>
+    </message>
+    <message>
+        <source>Choose a local JSON file</source>
+        <translation>Válasszon egy helyi JSON-fájlt</translation>
+    </message>
+    <message>
+        <source>The log or station profile is unavailable</source>
+        <translation>A napló- vagy állomásprofil nem érhető el</translation>
+    </message>
+    <message>
+        <source>Choose a file other than the log database</source>
+        <translation>Válasszon a naplóadatbázistól eltérő fájlt</translation>
+    </message>
+    <message>
+        <source>The preview changed; refresh it before exporting</source>
+        <translation>Az előnézet megváltozott; exportálás előtt frissítse</translation>
+    </message>
+    <message>
+        <source>Invalid reviewed choices</source>
+        <translation>Érvénytelen felülvizsgált választások</translation>
+    </message>
+    <message>
+        <source>Review file exceeds 128 MiB</source>
+        <translation>A felülvizsgálati fájl meghaladja a 128 MiB-ot</translation>
+    </message>
+    <message>
+        <source>Invalid review JSON</source>
+        <translation>Érvénytelen vélemény JSON</translation>
+    </message>
+    <message>
+        <source>The preview changed; refresh it before importing</source>
+        <translation>Az előnézet megváltozott; importálás előtt frissítse</translation>
+    </message>
+    <message>
+        <source>Restored an older review; recheck current location, propagation and frequency evidence</source>
+        <translation>Visszaállított egy régebbi áttekintést; ellenőrizze újra az aktuális helyet, terjedést és frekvenciát</translation>
+    </message>
+    <message>
+        <source>A Marathon export is already running</source>
+        <translation>A Marathon export már fut</translation>
+    </message>
+    <message>
+        <source>Choose a file-backed log, valid year and station profile</source>
+        <translation>Válasszon egy fájlalapú naplót, érvényes évet és állomásprofilt</translation>
+    </message>
+    <message>
+        <source>The log file changed or cannot be identified; reopen it before exporting.</source>
+        <translation>A naplófájl megváltozott vagy nem azonosítható; exportálás előtt nyissa ki újra.</translation>
+    </message>
+    <message>
+        <source>Choose a local ADIF file</source>
+        <translation>Válasszon egy helyi ADIF-fájlt</translation>
+    </message>
+    <message>
+        <source>Too many VUCC choices.</source>
+        <translation>Túl sok VUCC-választás.</translation>
+    </message>
+    <message>
+        <source>A selected QSO changed; refresh the VUCC review.</source>
+        <translation>Egy kiválasztott QSO megváltozott; frissítse a VUCC áttekintést.</translation>
+    </message>
+    <message>
+        <source>Too many VUCC pages.</source>
+        <translation>Túl sok VUCC oldal.</translation>
+    </message>
+    <message>
+        <source>Invalid VUCC alternative page.</source>
+        <translation>Érvénytelen VUCC alternatív oldal.</translation>
+    </message>
+    <message>
+        <source>A selected QSO no longer qualifies for this preview.</source>
+        <translation>A kiválasztott QSO már nem jogosult erre az előnézetre.</translation>
+    </message>
+    <message>
+        <source>Choose a local JSON file.</source>
+        <translation>Válasszon egy helyi JSON-fájlt.</translation>
+    </message>
+    <message>
+        <source>The log changed; reopen it.</source>
+        <translation>A napló megváltozott; nyissa meg újra.</translation>
+    </message>
+    <message>
+        <source>Choose a file other than the log database.</source>
+        <translation>Válasszon a naplóadatbázistól eltérő fájlt.</translation>
+    </message>
+    <message>
+        <source>The VUCC preview changed; refresh it before saving.</source>
+        <translation>A VUCC előnézet megváltozott; mentés előtt frissítse.</translation>
+    </message>
+    <message>
+        <source>The review is too large to save.</source>
+        <translation>A vélemény túl nagy a mentéshez.</translation>
+    </message>
+    <message>
+        <source>Could not save the VUCC review.</source>
+        <translation>Nem sikerült menteni a VUCC áttekintést.</translation>
+    </message>
+    <message>
+        <source>Cannot open the VUCC review.</source>
+        <translation>A VUCC áttekintése nem nyitható meg.</translation>
+    </message>
+    <message>
+        <source>The VUCC review is too large.</source>
+        <translation>A VUCC áttekintése túl nagy.</translation>
+    </message>
+    <message>
+        <source>Invalid VUCC review file.</source>
+        <translation>Érvénytelen VUCC felülvizsgálati fájl.</translation>
+    </message>
+    <message>
+        <source>This VUCC review is invalid or belongs to another log file.</source>
+        <translation>Ez a VUCC áttekintés érvénytelen, vagy egy másik naplófájlhoz tartozik.</translation>
+    </message>
+    <message>
+        <source>The log or VUCC preview changed; this review cannot be restored.</source>
+        <translation>A napló vagy a VUCC előnézet megváltozott; ezt a felülvizsgálatot nem lehet visszaállítani.</translation>
+    </message>
+    <message>
+        <source>Choose a local CSV file.</source>
+        <translation>Válasszon egy helyi CSV-fájlt.</translation>
+    </message>
+    <message>
+        <source>The VUCC preview changed; refresh it before exporting.</source>
+        <translation>A VUCC előnézet megváltozott; exportálás előtt frissítse.</translation>
+    </message>
+    <message>
+        <source>A candidate has no callsign; review it before exporting.</source>
+        <translation>Egy jelöltnek nincs hívójele; exportálás előtt tekintse át.</translation>
+    </message>
+    <message>
+        <source>Could not write the VUCC review file.</source>
+        <translation>Nem sikerült megírni a VUCC áttekintési fájlt.</translation>
+    </message>
+    <message>
+        <source>The log changed; refresh the preview.</source>
+        <translation>A napló megváltozott; frissítse az előnézetet.</translation>
+    </message>
+    <message>
+        <source>A band-scoped serial grant is required for this contest; QSO not saved.</source>
+        <translation>Ehhez a versenyhez sávos hatókörű sorozattámogatás szükséges; A QSO nincs elmentve.</translation>
+    </message>
+    <message>
+        <source>Invalid supplied contest serial; QSO not saved.</source>
+        <translation>Érvénytelen megadott versenysorozat; A QSO nincs elmentve.</translation>
+    </message>
+    <message>
+        <source>Sent serial and numeric exchange do not match; QSO not saved.</source>
+        <translation>Az elküldött soros és numerikus adatcsere nem egyezik; A QSO nincs elmentve.</translation>
+    </message>
+    <message>
+        <source>Cannot check contest serials; QSO not saved.</source>
+        <translation>Nem lehet ellenőrizni a versenysorozatokat; A QSO nincs elmentve.</translation>
+    </message>
+    <message>
+        <source>Contest serial %1 is already used in this session; QSO not saved.</source>
+        <translation>A %1 versenysorozat már használatban van ezen az ülésen; A QSO nincs elmentve.</translation>
+    </message>
+    <message>
+        <source>Contest serial unavailable or exhausted; QSO not saved.</source>
+        <translation>A versenysorozat nem elérhető vagy kimerült; A QSO nincs elmentve.</translation>
+    </message>
+    <message>
+        <source>Incoming QSO %1 has an identity conflicting with the activation profile; profile fields were not filled and the profile is unassigned.</source>
+        <translation>A bejövő QSO %1 azonosítója ütközik az aktiválási profillal; a profilmezők nincsenek kitöltve, és a profil nincs hozzárendelve.</translation>
+    </message>
+    <message>
+        <source>Extension credential configuration is invalid.</source>
+        <translation>A bővítmény hitelesítési adatainak konfigurációja érvénytelen.</translation>
+    </message>
+    <message>
+        <source>An extension with this ID already has a key.</source>
+        <translation>Az ezzel az azonosítóval rendelkező melléknek már van kulcsa.</translation>
+    </message>
+    <message>
+        <source>Invalid extension ID or permissions.</source>
+        <translation>Érvénytelen bővítményazonosító vagy engedélyek.</translation>
+    </message>
+    <message>
+        <source>Could not save extension credentials.</source>
+        <translation>Nem sikerült menteni a bővítmény hitelesítő adatait.</translation>
+    </message>
+    <message>
+        <source>Extension key was not found.</source>
+        <translation>A bővítménykulcs nem található.</translation>
+    </message>
+    <message>
+        <source>The log changed; reload the notification.</source>
+        <translation>A napló megváltozott; töltse be újra az értesítést.</translation>
+    </message>
+    <message>
+        <source>The request is in use, changed, or could not be reviewed; reload and try again.</source>
+        <translation>A kérelem használatban van, módosult vagy nem ellenőrizhető; töltse be újra, és próbálja újra.</translation>
+    </message>
+    <message>
+        <source>The log changed; reload the request before review.</source>
+        <translation>A napló megváltozott; a felülvizsgálat előtt töltse be újra a kérést.</translation>
+    </message>
+    <message>
+        <source>Invalid extension credentials; extension access is disabled</source>
+        <translation>Érvénytelen bővítmény hitelesítő adatok; a bővítmény elérése le van tiltva</translation>
+    </message>
+    <message>
+        <source>Enter valid custom field definitions as a JSON array.</source>
+        <translation>Adjon meg érvényes egyéni meződefiníciókat JSON-tömbként.</translation>
+    </message>
+    <message>
+        <source>Custom field settings changed; reopen and review before saving.</source>
+        <translation>Az egyéni mezőbeállítások megváltoztak; Mentés előtt nyissa meg újra és tekintse át.</translation>
+    </message>
+    <message>
+        <source>Invalid type for custom field %1.</source>
+        <translation>A %1 egyéni mező típusa érvénytelen.</translation>
+    </message>
+    <message>
+        <source>Provide unique, non-empty allowed values for %1.</source>
+        <translation>Adjon meg egyedi, nem üres megengedett értékeket a %1 számára.</translation>
+    </message>
+    <message>
+        <source>The unit for %1 is too long.</source>
+        <translation>A %1 egység túl hosszú.</translation>
+    </message>
+    <message>
+        <source>The condition for %1 must refer to a different configured custom field and have a value.</source>
+        <translation>A %1 feltételének egy másik konfigurált egyéni mezőre kell hivatkoznia, és értékkel kell rendelkeznie.</translation>
+    </message>
+    <message>
+        <source>The formula for %1 is invalid, has an invalid dependency or forms a cycle.</source>
+        <translation>A %1 képlete érvénytelen, érvénytelen a függősége, vagy ciklust alkot.</translation>
+    </message>
+    <message>
+        <source>Saved custom field settings are invalid; repair them before saving.</source>
+        <translation>A mentett egyéni mezőbeállítások érvénytelenek; mentés előtt javítsa meg őket.</translation>
+    </message>
+    <message>
+        <source>Open a serial-enabled contest session to use an experimental grant.</source>
+        <translation>Kísérleti támogatás használatához nyisson meg egy soros versenyprogramot.</translation>
+    </message>
+    <message>
+        <source>No matching experimental serial grant is available; request one first.</source>
+        <translation>Nem áll rendelkezésre megfelelő kísérleti sorozattámogatás; először kérjen egyet.</translation>
+    </message>
+    <message>
+        <source>The selected serial grant changed; review it before logging.</source>
+        <translation>A kiválasztott sorozattámogatás megváltozott; naplózás előtt nézze át.</translation>
+    </message>
+    <message>
+        <source>Enter a valid satellite transmit frequency in MHz.</source>
+        <translation>Adjon meg egy érvényes műholdas adási frekvenciát MHz-ben.</translation>
+    </message>
+    <message>
+        <source>Enter a valid satellite receive frequency in MHz.</source>
+        <translation>Adjon meg egy érvényes műholdvételi frekvenciát MHz-ben.</translation>
+    </message>
+    <message>
+        <source>The satellite transmit frequency does not match the selected band.</source>
+        <translation>A műhold adási frekvenciája nem egyezik a kiválasztott sávval.</translation>
+    </message>
+    <message>
+        <source>Cannot read custom field settings; the QSO was not saved.</source>
+        <translation>Az egyéni mezőbeállítások nem olvashatók; a QSO nem lett elmentve.</translation>
+    </message>
+    <message>
+        <source>Custom field settings are being edited. Retry saving the QSO shortly.</source>
+        <translation>Az egyéni mezőbeállítások szerkesztése folyamatban van. Hamarosan próbálja meg újra elmenteni a QSO-t.</translation>
+    </message>
+    <message>
+        <source>Custom field settings changed while this draft was open. Refresh the fields and review their values before saving.</source>
+        <translation>Az egyéni mezőbeállítások módosultak, amíg ez a vázlat nyitva volt. Mentés előtt frissítse a mezőket, és tekintse át értékeiket.</translation>
     </message>
     <message>
         <source>Invalid custom ADIF field: %1</source>
@@ -11522,6 +20351,30 @@ A további mezők megmaradnak: %8</translation>
         <translation>Egyéni mező helyett használd a szabványos %1 mezőt.</translation>
     </message>
     <message>
+        <source>%1 conflicts with derived-field provenance; remove that custom value before logging.</source>
+        <translation>A %1 ütközik a származtatott mező eredetével; távolítsa el az egyéni értéket a naplózás előtt.</translation>
+    </message>
+    <message>
+        <source>Cannot record derived-field provenance</source>
+        <translation>Nem rögzíthető a származtatott mező eredetű származás</translation>
+    </message>
+    <message>
+        <source>Contest transmitter must be 0 or 1.</source>
+        <translation>A verseny jeladójának 0-nak vagy 1-nek kell lennie.</translation>
+    </message>
+    <message>
+        <source>The radio net draft&apos;s log or session changed; reopen the draft.</source>
+        <translation>A rádióhálózat tervezetének naplója vagy munkamenete megváltozott; nyissa meg újra a piszkozatot.</translation>
+    </message>
+    <message>
+        <source>Cannot read rover session: %1</source>
+        <translation>A rover munkamenet nem olvasható: %1</translation>
+    </message>
+    <message>
+        <source>Enter a valid %1 zone (1–%2), or leave it empty.</source>
+        <translation>Adjon meg egy érvényes %1 zónát (1–%2), vagy hagyja üresen.</translation>
+    </message>
+    <message>
         <source>Logged %1 %2 %3 (manual)</source>
         <translation>Naplózva %1 %2 %3 (kézzel)</translation>
     </message>
@@ -11532,12 +20385,64 @@ A további mezők megmaradnak: %8</translation>
         </translation>
     </message>
     <message>
+        <source>The log changed; reopen and review the QSO.</source>
+        <translation>A napló megváltozott; nyissa meg újra és tekintse át a QSO-t.</translation>
+    </message>
+    <message>
+        <source>Choose one value for each conflicting field.</source>
+        <translation>Válasszon egy értéket minden ütköző mezőhöz.</translation>
+    </message>
+    <message>
+        <source>Could not resolve the fields; reopen and review the QSO. %1</source>
+        <translation>Nem sikerült feloldani a mezőket; nyissa meg újra és tekintse át a QSO-t. %1</translation>
+    </message>
+    <message>
+        <source>The QSO or log changed; review the serial association again.</source>
+        <translation>A QSO vagy napló megváltozott; nézze át újra a soros társítást.</translation>
+    </message>
+    <message>
+        <source>The QSO band, frequency or serial does not match the contest event.</source>
+        <translation>A QSO sáv, frekvencia vagy sorozat nem egyezik a versenyeseményével.</translation>
+    </message>
+    <message>
+        <source>This serial is already used by another QSO in the same band.</source>
+        <translation>Ezt a sorozatot egy másik QSO már használja ugyanabban a sávban.</translation>
+    </message>
+    <message>
+        <source>More than one request uses this serial in the log.</source>
+        <translation>Egynél több kérelem használja ezt a sorozatot a naplóban.</translation>
+    </message>
+    <message>
+        <source>This serial has also been retired.</source>
+        <translation>Ez a sorozat is megszűnt.</translation>
+    </message>
+    <message>
+        <source>The consumed request or contest session is no longer available.</source>
+        <translation>A felhasznált kérelem vagy versenymunka már nem érhető el.</translation>
+    </message>
+    <message>
+        <source>Could not restore the serial association: %1</source>
+        <translation>Nem sikerült visszaállítani a soros társítást: %1</translation>
+    </message>
+    <message>
+        <source>Cannot read ADIF repair history.</source>
+        <translation>Az ADIF javítási előzményei nem olvashatók.</translation>
+    </message>
+    <message>
         <source>Cannot read attachment: %1</source>
         <translation>A melléklet nem olvasható: %1</translation>
     </message>
     <message>
+        <source>A selected QSO is unavailable; select the contacts again</source>
+        <translation>A kiválasztott QSO nem érhető el; válassza ki újra a névjegyeket</translation>
+    </message>
+    <message>
         <source>Choose at least one QSO and a non-empty file</source>
         <translation>Válasszon legalább egy QSO-t és egy nem üres fájlt</translation>
+    </message>
+    <message>
+        <source>The existing attachment does not match this file; review the QSL archive</source>
+        <translation>A meglévő melléklet nem egyezik ezzel a fájllal; tekintse át a QSL archívumot</translation>
     </message>
     <message>
         <source>Cannot store QSL attachment</source>
@@ -11546,6 +20451,10 @@ A további mezők megmaradnak: %8</translation>
     <message>
         <source>Attached %1 to %n QSO(s)</source>
         <translation>%1 csatolva %n QSO-hoz</translation>
+    </message>
+    <message>
+        <source>The archived attachment is damaged; review the QSL archive before exporting</source>
+        <translation>Az archivált melléklet sérült; exportálás előtt tekintse át a QSL archívumot</translation>
     </message>
     <message>
         <source>Attachment not found</source>
@@ -11654,6 +20563,18 @@ A további mezők megmaradnak: %8</translation>
     <message>
         <source>A callsign has no spaces</source>
         <translation>A hívójelben nincs szóköz</translation>
+    </message>
+    <message>
+        <source>The QSO changed; reload and review before saving.</source>
+        <translation>A QSO megváltozott; Mentés előtt töltse be újra és tekintse át.</translation>
+    </message>
+    <message>
+        <source>The QSO or activation session changed; reload and review before saving.</source>
+        <translation>A QSO vagy aktiválási munkamenet megváltozott; Mentés előtt töltse be újra és tekintse át.</translation>
+    </message>
+    <message>
+        <source>The QSL status changed; reload and review before saving.</source>
+        <translation>A QSL állapot megváltozott; Mentés előtt töltse be újra és tekintse át.</translation>
     </message>
     <message>
         <source>Cannot save the QSO</source>
@@ -11944,52 +20865,88 @@ A további mezők megmaradnak: %8</translation>
         <translation>Meg nem feleltetett ADIF-mezők megőrizve: %1</translation>
     </message>
     <message>
-        <source>An import finished on a log that is no longer open</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Import undo: %1 changed, %2 unavailable, %3 failed. Review these QSO before proceeding.</source>
-        <translation type="unfinished"></translation>
+        <translation>Importálás visszavonása: %1 módosult, %2 nem érhető el, %3 sikertelen. A folytatás előtt tekintse át ezeket a QSO-kat.</translation>
     </message>
     <message>
         <source>Import undo finished on a log that is no longer open</source>
-        <translation type="unfinished"></translation>
+        <translation>Az importálás visszavonása befejeződött egy már nem nyitott naplón</translation>
     </message>
     <message>
         <source>Import undo cancelled; unprocessed QSO remain available for retry.</source>
-        <translation type="unfinished"></translation>
+        <translation>Az importálás visszavonása megszakítva; a feldolgozatlan QSO elérhető marad az újrapróbálkozáshoz.</translation>
     </message>
     <message>
         <source>No recorded import is available to undo.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nincs visszavonható rögzített importálás.</translation>
     </message>
     <message>
         <source>No verified import baseline</source>
-        <translation type="unfinished"></translation>
+        <translation>Nincs ellenőrzött importálási alapállapot</translation>
     </message>
     <message>
         <source>QSO edited after import</source>
-        <translation type="unfinished"></translation>
+        <translation>A QSO importálás után szerkesztve</translation>
     </message>
     <message>
         <source>QSO, QSL or attachment changed</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO, QSL vagy melléklet megváltozott</translation>
     </message>
     <message>
         <source>QSO unavailable or identity changed</source>
-        <translation type="unfinished"></translation>
+        <translation>A QSO nem érhető el, vagy az identitás megváltozott</translation>
     </message>
     <message>
         <source>Could not move QSO to recycle history</source>
-        <translation type="unfinished"></translation>
+        <translation>A QSO nem helyezhető át az előzmények újrahasznosításába</translation>
     </message>
     <message>
         <source>The log or import changed; preview the undo again</source>
-        <translation type="unfinished"></translation>
+        <translation>A napló vagy az import megváltozott; tekintse meg újra a visszavonást</translation>
+    </message>
+    <message>
+        <source>Select QSO and a field first.</source>
+        <translation>Először válassza ki a QSO-t és egy mezőt.</translation>
+    </message>
+    <message>
+        <source>Cannot verify the open log; reopen it and search again</source>
+        <translation>Nem lehet ellenőrizni a nyitott naplót; nyissa meg újra, és keressen újra</translation>
+    </message>
+    <message>
+        <source>The log changed during the search; search again</source>
+        <translation>A napló megváltozott a keresés során; keressen újra</translation>
+    </message>
+    <message>
+        <source>Some duplicate groups could not be merged; search and review again</source>
+        <translation>Néhány ismétlődő csoport nem egyesíthető; keressen és tekintse át újra</translation>
+    </message>
+    <message>
+        <source>The log changed after review; search again</source>
+        <translation>A napló az áttekintés után megváltozott; keressen újra</translation>
+    </message>
+    <message>
+        <source>Preview the import again before keeping possible duplicates.</source>
+        <translation>Tekintse meg újra az importálás előnézetét, mielőtt megtartja az esetleges ismétlődéseket.</translation>
+    </message>
+    <message>
+        <source>Log identity changed; import cancelled.</source>
+        <translation>A naplóazonosító megváltozott; import törölve.</translation>
+    </message>
+    <message>
+        <source>Import finished on a different or replaced log: %1. %2 QSO saved, %3 duplicates, %4 rejected. Review the original log before retrying.</source>
+        <translation>Az importálás befejeződött egy másik vagy lecserélt naplón: %1. %2 QSO mentve, %3 ismétlődések, %4 elutasítva. Az újrapróbálkozás előtt tekintse át az eredeti naplót.</translation>
+    </message>
+    <message>
+        <source>Import undo moved %1 QSO in the original log before its context changed; inspect that log before retrying.</source>
+        <translation>Az eredeti naplóba áthelyezett %1 QSO importálás visszavonása, mielőtt a kontextus megváltozott volna; ellenőrizze a naplót, mielőtt újra próbálkozna.</translation>
     </message>
     <message>
         <source>Undid the last import: %1 QSO(s) moved to the recycle history.</source>
         <translation>Az utolsó importálás visszavonva: %1 QSO átkerült a kuka előzményeibe.</translation>
+    </message>
+    <message>
+        <source>LoTW grid observation added or linked after import</source>
+        <translation>LoTW rácsmegfigyelés hozzáadva vagy összekapcsolva az importálás után</translation>
     </message>
     <message>
         <source>Cannot write %1: %2</source>
@@ -12006,6 +20963,10 @@ A további mezők megmaradnak: %8</translation>
         <translation>Exportálás ide: %1…</translation>
     </message>
     <message>
+        <source>ADIF export failed</source>
+        <translation>Az ADIF-exportálás nem sikerült</translation>
+    </message>
+    <message>
         <source>Choose the first or the last day of the period</source>
         <translation>Válaszd ki az időszak első vagy utolsó napját</translation>
     </message>
@@ -12016,6 +20977,90 @@ A további mezők megmaradnak: %8</translation>
     <message>
         <source>%1 · %2 MB</source>
         <translation>%1 · %2 MB</translation>
+    </message>
+    <message>
+        <source>Choose a local settings file.</source>
+        <translation>Válasszon egy helyi beállításfájlt.</translation>
+    </message>
+    <message>
+        <source>Open a log before exporting settings.</source>
+        <translation>A beállítások exportálása előtt nyisson meg egy naplót.</translation>
+    </message>
+    <message>
+        <source>Choose a file other than the active application settings.</source>
+        <translation>Válasszon az aktív alkalmazásbeállításoktól eltérő fájlt.</translation>
+    </message>
+    <message>
+        <source>Could not export settings resources: %1</source>
+        <translation>Nem sikerült exportálni a beállítások erőforrásait: %1</translation>
+    </message>
+    <message>
+        <source>Could not export settings: %1</source>
+        <translation>Nem sikerült exportálni a beállításokat: %1</translation>
+    </message>
+    <message>
+        <source>Open a saved log and choose a local settings file.</source>
+        <translation>Nyisson meg egy mentett naplót, és válasszon egy helyi beállításfájlt.</translation>
+    </message>
+    <message>
+        <source>Could not read settings: %1</source>
+        <translation>Nem sikerült beolvasni a beállításokat: %1</translation>
+    </message>
+    <message>
+        <source>The file changed after the preview. Please review it again.</source>
+        <translation>A fájl megváltozott az előnézet után. Kérjük, tekintse át újra.</translation>
+    </message>
+    <message>
+        <source>Could not review QSO matches: %1</source>
+        <translation>Nem sikerült áttekinteni a QSO egyezéseket: %1</translation>
+    </message>
+    <message>
+        <source>A QSO match changed. Please review the settings file again.</source>
+        <translation>Egy QSO meccs megváltozott. Kérjük, tekintse át újra a beállításfájlt.</translation>
+    </message>
+    <message>
+        <source>Could not prepare settings import: %1</source>
+        <translation>Nem sikerült előkészíteni a beállítások importálását: %1</translation>
+    </message>
+    <message>
+        <source>Could not cancel settings import: %1</source>
+        <translation>Nem sikerült megszakítani a beállítások importálását: %1</translation>
+    </message>
+    <message>
+        <source>Operating location %1 has a different grid or DXCC in this log. Review the station profiles, then restart to retry.</source>
+        <translation>A %1 működési helyén más rács vagy DXCC található ebben a naplóban. Tekintse át az állomásprofilokat, majd indítsa újra az újrapróbálkozáshoz.</translation>
+    </message>
+    <message>
+        <source>Imported station profiles disagree about the grid or DXCC for operating location %1. Correct the source profiles and export again.</source>
+        <translation>Az importált állomásprofilok nem értenek egyet a %1 működési hely hálózatával vagy DXCC-vel kapcsolatban. Javítsa ki a forrásprofilokat, és exportálja újra.</translation>
+    </message>
+    <message>
+        <source>CTY.DAT and CTY.CSV would not work together on this computer. Update the country files so they match, then restart to retry, or cancel the import.</source>
+        <translation>A CTY.DAT és a CTY.CSV nem működne együtt ezen a számítógépen. Frissítse az országfájlokat, hogy megegyezzenek, majd indítsa újra az újrapróbálkozáshoz, vagy szakítsa meg az importálást.</translation>
+    </message>
+    <message>
+        <source>Settings import is pending: %1. Some items may already have been imported. Fix the problem and restart to retry, or cancel the pending import in Settings.</source>
+        <translation>A beállítások importálása függőben van: %1. Lehet, hogy egyes elemeket már importáltak. Javítsa ki a problémát, és indítsa újra az újrapróbálkozáshoz, vagy szakítsa meg a függőben lévő importálást a Beállításokban.</translation>
+    </message>
+    <message>
+        <source>Settings import finished with items kept or not imported. Check the details below, device connections and service credentials.</source>
+        <translation>A beállítások importálása befejeződött a megtartott vagy nem importált tételekkel. Ellenőrizze az alábbi részleteket, az eszközcsatlakozásokat és a szerviz hitelesítő adatokat.</translation>
+    </message>
+    <message>
+        <source>Settings import completed. Check device connections and service credentials.</source>
+        <translation>A beállítások importálása befejeződött. Ellenőrizze az eszközcsatlakozásokat és a szerviz hitelesítő adatokat.</translation>
+    </message>
+    <message>
+        <source>Existing items kept: %1</source>
+        <translation>Meglévő tárgyak: %1</translation>
+    </message>
+    <message>
+        <source>Existing award claims kept: %1</source>
+        <translation>Meglévő odaítélési igények megtartva: %1</translation>
+    </message>
+    <message>
+        <source>Award claims not imported: referenced QSOs were not found or were deleted: %1</source>
+        <translation>Az odaítélési igények nem importálva: a hivatkozott QSO-k nem találhatók vagy törölve lettek: %1</translation>
     </message>
     <message>
         <source>Backup failed: %1</source>
@@ -12062,6 +21107,10 @@ A további mezők megmaradnak: %8</translation>
         <translation>LoTW: add meg a felhasználónevet és a jelszót a Beállítások → QSL-szolgáltatások alatt</translation>
     </message>
     <message>
+        <source>LoTW: cannot verify the open log; reopen it before syncing</source>
+        <translation>LoTW: nem tudja ellenőrizni a nyitott naplót; szinkronizálás előtt nyissa meg újra</translation>
+    </message>
+    <message>
         <source>LoTW: downloading the confirmations of the QSOs from %1 to %2…</source>
         <translation>LoTW: a QSO-k visszaigazolásainak letöltése %1 és %2 között…</translation>
     </message>
@@ -12074,12 +21123,36 @@ A további mezők megmaradnak: %8</translation>
         <translation>LoTW: igazolások letöltése ettől: %1…</translation>
     </message>
     <message>
+        <source>LoTW: the log changed during download; no confirmations were applied</source>
+        <translation>LoTW: a napló a letöltés során megváltozott; nem alkalmaztak megerősítéseket</translation>
+    </message>
+    <message>
         <source>LoTW: password not available (%1)</source>
         <translation>LoTW: a jelszó nem érhető el (%1)</translation>
     </message>
     <message>
         <source>LoTW: %1 new confirmations, %2 already marked, %3 not in the log</source>
         <translation>LoTW: %1 új igazolás, %2 már meg volt jelölve, %3 nincs a naplóban</translation>
+    </message>
+    <message>
+        <source>; %1 previously confirmed QSO(s) updated with LoTW location details</source>
+        <translation>; A %1 korábban megerősített QSO(k) frissítve a LoTW helyadatokkal</translation>
+    </message>
+    <message>
+        <source>; %1 QSO(s) have location differences to review (first 10 in activity)</source>
+        <translation>; A %1 QSO(k) helykülönbségeit át kell tekinteni (az első 10 tevékenységben)</translation>
+    </message>
+    <message>
+        <source>; %1 database error(s), download cursor not advanced</source>
+        <translation>; %1 adatbázishiba(k), a letöltési kurzor nem halad</translation>
+    </message>
+    <message>
+        <source>; %1 ambiguous and %2 invalid records, download cursor not advanced</source>
+        <translation>; %1 kétértelmű és %2 érvénytelen rekordok, a letöltési kurzor nem halad</translation>
+    </message>
+    <message>
+        <source>; the next sync will recheck the full history</source>
+        <translation>; a következő szinkronizálás újra ellenőrzi a teljes előzményeket</translation>
     </message>
     <message>
         <source>  not in the log: %1</source>
@@ -12102,6 +21175,18 @@ A további mezők megmaradnak: %8</translation>
         <translation>hiányzik a hívójel, a sáv vagy a dátum</translation>
     </message>
     <message>
+        <source>Choose a local file.</source>
+        <translation>Válasszon egy helyi fájlt.</translation>
+    </message>
+    <message>
+        <source>No LoTW download report is available.</source>
+        <translation>Nem érhető el LoTW letöltési jelentés.</translation>
+    </message>
+    <message>
+        <source>Could not save LoTW report: %1</source>
+        <translation>Nem sikerült menteni a LoTW jelentést: %1</translation>
+    </message>
+    <message>
         <source>eQSL: no account in Setup → QSL services</source>
         <translation>eQSL: nincs fiók a Beállítások → QSL-szolgáltatások alatt</translation>
     </message>
@@ -12122,12 +21207,28 @@ A további mezők megmaradnak: %8</translation>
         <translation>%1: az időszak a vége után kezdődik</translation>
     </message>
     <message>
+        <source>Confirmations: cannot verify the open log; reopen it before syncing</source>
+        <translation>Megerősítések: nem tudja ellenőrizni a nyitott naplót; szinkronizálás előtt nyissa meg újra</translation>
+    </message>
+    <message>
         <source>QRZ: add the logbook API key in Setup → QSL services</source>
         <translation>QRZ: add meg a napló API-kulcsát a Beállítások → QSL-szolgáltatások alatt</translation>
     </message>
     <message>
         <source>eQSL: add username and password in Setup → QSL services</source>
         <translation>eQSL: add meg a felhasználónevet és a jelszót a Beállítások → QSL-szolgáltatások alatt</translation>
+    </message>
+    <message>
+        <source>Confirmations: the log changed during download; no further confirmations were applied</source>
+        <translation>Megerősítések: a napló letöltés közben megváltozott; további megerősítéseket nem alkalmaztak</translation>
+    </message>
+    <message>
+        <source>Confirmation download cancelled</source>
+        <translation>A megerősítés letöltése megszakítva</translation>
+    </message>
+    <message>
+        <source>Cannot save confirmation retry state; download not started</source>
+        <translation>Nem menthető a megerősítési újrapróbálkozás állapota; a letöltés nem indult el</translation>
     </message>
     <message>
         <source>%1: downloading the confirmations of the QSOs from %2 to %3…</source>
@@ -12189,6 +21290,12 @@ A további mezők megmaradnak: %8</translation>
             <numerusform> · %n kihagyva, mert duplikátum a nyitott „%1” aktiválásban</numerusform>
         </translation>
     </message>
+    <message numerus="yes">
+        <source> · %n QSO(s) need activation-period review</source>
+        <translation>
+            <numerusform> · %n QSO-nak aktiválási időszakra van szüksége</numerusform>
+        </translation>
+    </message>
     <message>
         <source>Not recovered: %1 (%2)</source>
         <translation>Nincs visszahozva: %1 (%2)</translation>
@@ -12202,12 +21309,76 @@ A további mezők megmaradnak: %8</translation>
         <translation>Visszahozva innen: %1 → %2 %3 %4 %5</translation>
     </message>
     <message>
+        <source>General QSL settings</source>
+        <translation>Általános QSL beállítások</translation>
+    </message>
+    <message>
+        <source>Station profile: %1</source>
+        <translation>Állomásprofil: %1</translation>
+    </message>
+    <message>
         <source>%1: %2 new confirmations in the period, %3 already marked, %4 not in the log</source>
         <translation>%1: %2 új igazolás az időszakban, %3 már meg volt jelölve, %4 nincs a naplóban</translation>
     </message>
     <message>
         <source>%1: %2 new confirmations, %3 already marked, %4 not in the log</source>
         <translation>%1: %2 új igazolás, %3 már meg volt jelölve, %4 nincs a naplóban</translation>
+    </message>
+    <message>
+        <source>; %1 ambiguous and %2 invalid records require review</source>
+        <translation>; A %1 kétértelmű és a %2 érvénytelen rekordok felülvizsgálatot igényelnek</translation>
+    </message>
+    <message>
+        <source>Choose a file-backed log and valid report filters</source>
+        <translation>Válasszon egy fájlalapú naplót és érvényes jelentésszűrőket</translation>
+    </message>
+    <message>
+        <source>Invalid report definition</source>
+        <translation>Érvénytelen jelentésdefiníció</translation>
+    </message>
+    <message>
+        <source>Cannot save report filters</source>
+        <translation>A jelentésszűrők nem menthetők</translation>
+    </message>
+    <message>
+        <source>Invalid report filters</source>
+        <translation>Érvénytelen jelentésszűrők</translation>
+    </message>
+    <message>
+        <source>Run a complete report for the current log first</source>
+        <translation>Először futtasson egy teljes jelentést az aktuális naplóhoz</translation>
+    </message>
+    <message>
+        <source>Choose a local CSV file</source>
+        <translation>Válasszon egy helyi CSV-fájlt</translation>
+    </message>
+    <message>
+        <source>Cannot write the CSV file</source>
+        <translation>Nem lehet írni a CSV-fájlt</translation>
+    </message>
+    <message>
+        <source>Cannot prepare the CSV report</source>
+        <translation>Nem lehet elkészíteni a CSV-jelentést</translation>
+    </message>
+    <message>
+        <source>Cannot write the report context</source>
+        <translation>Nem lehet megírni a jelentés kontextusát</translation>
+    </message>
+    <message>
+        <source>A report PDF is already being exported</source>
+        <translation>Egy jelentés PDF-fájl exportálása már folyamatban van</translation>
+    </message>
+    <message>
+        <source>Choose a local PDF file</source>
+        <translation>Válasszon egy helyi PDF-fájlt</translation>
+    </message>
+    <message>
+        <source>The open log changed; reload the report list</source>
+        <translation>A nyitott napló megváltozott; töltse be újra a jelentéslistát</translation>
+    </message>
+    <message>
+        <source>Invalid report year</source>
+        <translation>Érvénytelen jelentésév</translation>
     </message>
     <message numerus="yes">
         <source>Completing %n QSO from the callbook…</source>
@@ -12366,40 +21537,76 @@ A további mezők megmaradnak: %8</translation>
         <translation>%1 duplikátumcsoport egyesítve: %2 QSO törölve (az előzményekben megmarad); %3 sikertelen</translation>
     </message>
     <message>
+        <source>  %1 records need review because required data is missing or inconsistent</source>
+        <translation>  A %1 rekordokat felül kell vizsgálni, mert hiányoznak a szükséges adatok vagy nem következetesek</translation>
+    </message>
+    <message>
+        <source>%1 %2 %3: location differs from LoTW (%4); review the QSO</source>
+        <translation>%1 %2 %3: a hely eltér a LoTW-től (%4); tekintse át a QSO-t</translation>
+    </message>
+    <message>
+        <source>QSO belongs to another station profile; check its account download</source>
+        <translation>A QSO egy másik állomásprofilhoz tartozik; ellenőrizze a fiók letöltését</translation>
+    </message>
+    <message>
+        <source>no QSO with this call within 30 minutes on this band and mode for satellite %1</source>
+        <translation>nincs QSO ezzel a hívással 30 percen belül ezen a sávon és üzemmódban a %1 műholdhoz</translation>
+    </message>
+    <message>
         <source>Repaired %1 QSO from an old import; %2 failed (previous text stays in history)</source>
         <translation>%1 QSO javítva egy régi importból; %2 sikertelen (a korábbi szöveg az előzményekben marad)</translation>
     </message>
     <message>
         <source>Enter a valid station locator</source>
-        <translation type="unfinished"></translation>
+        <translation>Adjon meg egy érvényes állomáskeresőt</translation>
     </message>
     <message>
         <source>Enter the station locator explicitly when rover and activation are both active.</source>
-        <translation type="unfinished"></translation>
+        <translation>Adja meg kifejezetten az állomáskeresőt, ha a rover és az aktiválás is aktív.</translation>
     </message>
     <message>
         <source>The rover session uses a different station profile; enter the locator explicitly.</source>
-        <translation type="unfinished"></translation>
+        <translation>A rover munkamenet egy másik állomásprofilt használ; kifejezetten adja meg a lokátort.</translation>
     </message>
     <message>
         <source>The rover locator is unavailable</source>
-        <translation type="unfinished"></translation>
+        <translation>A rover lokátor nem érhető el</translation>
     </message>
     <message>
         <source>The radio net session or participant no longer matches this QSO.</source>
-        <translation type="unfinished"></translation>
+        <translation>A rádióháló munkamenete vagy résztvevője már nem egyezik ezzel a QSO-val.</translation>
     </message>
     <message>
         <source>The radio net session uses a different station profile.</source>
-        <translation type="unfinished"></translation>
+        <translation>A rádióhálózati munkamenet más állomásprofilt használ.</translation>
     </message>
     <message>
         <source>Enter an explicit valid historical UTC time</source>
-        <translation type="unfinished"></translation>
+        <translation>Adjon meg egy kifejezett érvényes történelmi UTC időt</translation>
     </message>
     <message>
         <source>Historical entry cannot be assigned to a current radio net session.</source>
-        <translation type="unfinished"></translation>
+        <translation>A korábbi bejegyzés nem rendelhető hozzá egy aktuális rádióhálózati munkamenethez.</translation>
+    </message>
+    <message>
+        <source>; accounts requiring review: %1</source>
+        <translation>; felülvizsgálatot igénylő fiókok: %1</translation>
+    </message>
+    <message>
+        <source>Campaign data changed; updating</source>
+        <translation>A kampányadatok megváltoztak; frissítések</translation>
+    </message>
+    <message>
+        <source>The open log changed</source>
+        <translation>A nyitott napló megváltozott</translation>
+    </message>
+    <message>
+        <source>The open log changed. Check the original log for the result.</source>
+        <translation>A nyitott napló megváltozott. Ellenőrizze az eredeti napló az eredményt.</translation>
+    </message>
+    <message>
+        <source>An import finished on a log that is no longer open</source>
+        <translation>A behozatal befejeződött a napló, hogy már nem nyitott</translation>
     </message>
 </context>
 <context>
@@ -12437,6 +21644,14 @@ A további mezők megmaradnak: %8</translation>
         <translation>A használt napló nem törölhető: előbb nyiss meg egy másikat.</translation>
     </message>
     <message>
+        <source>The log file is not available.</source>
+        <translation>A naplófájl nem érhető el.</translation>
+    </message>
+    <message>
+        <source>The default log could not be saved.</source>
+        <translation>Az alapértelmezett naplót nem sikerült elmenteni.</translation>
+    </message>
+    <message>
         <source>This log is not in the list.</source>
         <translation>Ez a napló nincs a listán.</translation>
     </message>
@@ -12448,8 +21663,196 @@ A további mezők megmaradnak: %8</translation>
 <context>
     <name>decolog::app::NetController</name>
     <message>
+        <source>Fragments sent; missing fragments can be requested.</source>
+        <translation>Elküldött töredékek; hiányzó töredékek kérhetők.</translation>
+    </message>
+    <message>
+        <source>Retry stopped: the network or log changed. Reconfigure and retry.</source>
+        <translation>Újrapróbálkozás leállítva: a hálózat vagy a napló megváltozott. Konfigurálja újra és próbálja újra.</translation>
+    </message>
+    <message>
         <source>off</source>
         <translation>ki</translation>
+    </message>
+    <message>
+        <source>Review the current comparison again before importing.</source>
+        <translation>Az importálás előtt tekintse át újra az aktuális összehasonlítást.</translation>
+    </message>
+    <message>
+        <source>Review the current comparison again before applying changes.</source>
+        <translation>A módosítások alkalmazása előtt tekintse át újra az aktuális összehasonlítást.</translation>
+    </message>
+    <message>
+        <source>Use a random 64-character hexadecimal key, or leave it empty for unencrypted transfer.</source>
+        <translation>Használjon véletlenszerű, 64 karakterből álló hexadecimális kulcsot, vagy hagyja üresen a titkosítatlan átvitelhez.</translation>
+    </message>
+    <message>
+        <source>Unencrypted transfer selected.</source>
+        <translation>Titkosítatlan átvitel kiválasztva.</translation>
+    </message>
+    <message>
+        <source>Shared-key protection selected for this session.</source>
+        <translation>Megosztott kulcsú védelem kiválasztva ehhez a munkamenethez.</translation>
+    </message>
+    <message>
+        <source>Protected datagram too large; shorten station or network identifiers.</source>
+        <translation>A védett datagram túl nagy; lerövidíti az állomás vagy a hálózat azonosítóit.</translation>
+    </message>
+    <message>
+        <source>Enter a running network, a different sender ID and a valid transfer ID.</source>
+        <translation>Adjon meg egy futó hálózatot, egy másik küldőazonosítót és egy érvényes átviteli azonosítót.</translation>
+    </message>
+    <message>
+        <source>Waiting for the selected sender and transfer.</source>
+        <translation>Várakozás a kiválasztott feladóra és az átvitelre.</translation>
+    </message>
+    <message>
+        <source>Enter a valid QSO UUID, recipient and transfer ID on a running network.</source>
+        <translation>Adjon meg egy érvényes QSO UUID-t, a címzettet és az átviteli azonosítót egy futó hálózaton.</translation>
+    </message>
+    <message>
+        <source>A QSO transfer is already being prepared or sent.</source>
+        <translation>Már folyamatban van egy QSO átvitel előkészítése vagy küldése.</translation>
+    </message>
+    <message>
+        <source>Cannot identify the source log.</source>
+        <translation>A forrásnapló nem azonosítható.</translation>
+    </message>
+    <message>
+        <source>Preparing the selected QSO…</source>
+        <translation>A kiválasztott QSO előkészítése…</translation>
+    </message>
+    <message>
+        <source>No incomplete QSO transfer is ready.</source>
+        <translation>Nincs kész QSO átvitel.</translation>
+    </message>
+    <message>
+        <source>Enter both a contest scope and an authority ID, or leave both empty to disable.</source>
+        <translation>Adja meg a verseny hatókörét és a jogosultságazonosítót is, vagy hagyja mindkettőt üresen a letiltáshoz.</translation>
+    </message>
+    <message>
+        <source>Experimental serials disabled.</source>
+        <translation>A kísérleti sorozatok letiltva.</translation>
+    </message>
+    <message>
+        <source>Configured; no request checked yet.</source>
+        <translation>Konfigurált; még nincs ellenőrizve kérés.</translation>
+    </message>
+    <message>
+        <source>Enter a valid contest event, band and authority ID.</source>
+        <translation>Adjon meg egy érvényes versenyeseményt, zenekart és jogosultságazonosítót.</translation>
+    </message>
+    <message>
+        <source>Open the original log before configuring band serials.</source>
+        <translation>Nyissa meg az eredeti naplót a sávsorok konfigurálása előtt.</translation>
+    </message>
+    <message>
+        <source>Cannot check the contest event in the log.</source>
+        <translation>A verseny eseménye nem ellenőrizhető a naplóban.</translation>
+    </message>
+    <message>
+        <source>Could not set the contest event: %1</source>
+        <translation>Nem sikerült beállítani a verseny eseményét: %1</translation>
+    </message>
+    <message>
+        <source>Enter a positive minimum serial.</source>
+        <translation>Adjon meg egy pozitív minimum sorozatot.</translation>
+    </message>
+    <message>
+        <source>Enable the network and configure the contest scope and authority first.</source>
+        <translation>Engedélyezze a hálózatot, és először konfigurálja a verseny hatókörét és jogosultságát.</translation>
+    </message>
+    <message>
+        <source>Serial operation in progress; retry shortly.</source>
+        <translation>Soros működés folyamatban; rövidesen próbálja újra.</translation>
+    </message>
+    <message>
+        <source>Open the original file-backed log before requesting a serial.</source>
+        <translation>Nyissa meg az eredeti fájlokkal alátámasztott naplót, mielőtt sorozatot kér.</translation>
+    </message>
+    <message>
+        <source>Open a tracked serial-enabled contest session first.</source>
+        <translation>Először nyisson meg egy nyomon követett soros versenyprogramot.</translation>
+    </message>
+    <message>
+        <source>A file-backed log is required.</source>
+        <translation>Fájlokkal alátámasztott napló szükséges.</translation>
+    </message>
+    <message>
+        <source>Authority returned a serial already assigned for this band. Request paused; review the authorities and request.</source>
+        <translation>A hatóság visszaadott egy ehhez a sávhoz már hozzárendelt sorozatot. A kérés szünetel; tekintse át a hatóságokat és kérjen.</translation>
+    </message>
+    <message>
+        <source>Authority returned a serial already retired for this band. Request paused; review the authority and request.</source>
+        <translation>Az Authority visszaadott egy már visszavonult sorozatot ehhez a zenekarhoz. A kérés szünetel; tekintse át a hatóságot és kérjen.</translation>
+    </message>
+    <message>
+        <source>Request failed: %1</source>
+        <translation>Sikertelen kérés: %1</translation>
+    </message>
+    <message>
+        <source>The serial grant changed; review the current request.</source>
+        <translation>Változott a soros támogatás; tekintse át az aktuális kérelmet.</translation>
+    </message>
+    <message>
+        <source>Experimental grant: %1; select it explicitly for a manual QSO.</source>
+        <translation>Kísérleti támogatás: %1; kifejezetten válassza ki a kézi QSO-hoz.</translation>
+    </message>
+    <message>
+        <source>The serial request or contest changed; review it again.</source>
+        <translation>A soros kérés vagy verseny megváltozott; nézze át újra.</translation>
+    </message>
+    <message>
+        <source>Pending; no serial granted. Retrying while the authority is unavailable.</source>
+        <translation>Függőben; nincs megadva sorozat. Újrapróbálkozás, amíg a jogosultság nem elérhető.</translation>
+    </message>
+    <message>
+        <source>Saved serial request belongs to another activation or needs review.</source>
+        <translation>A mentett soros kérelem egy másik aktiváláshoz tartozik, vagy felülvizsgálatra szorul.</translation>
+    </message>
+    <message>
+        <source>No saved serial request for this scope.</source>
+        <translation>Nincs mentett soros kérés ehhez a hatókörhöz.</translation>
+    </message>
+    <message>
+        <source>Cannot recover serial request: %1</source>
+        <translation>Nem lehet visszaállítani a soros kérést: %1</translation>
+    </message>
+    <message>
+        <source>The saved serial request names a different authority; review the configuration.</source>
+        <translation>A mentett soros kérés egy másik hatóságot nevez meg; tekintse át a konfigurációt.</translation>
+    </message>
+    <message>
+        <source>Open the original log before reviewing contest serials.</source>
+        <translation>A versenysorozatok áttekintése előtt nyissa meg az eredeti naplót.</translation>
+    </message>
+    <message>
+        <source>The contest session changed; refresh the review.</source>
+        <translation>A verseny menete megváltozott; frissítse a véleményt.</translation>
+    </message>
+    <message>
+        <source>Could not retire the serial request: %1</source>
+        <translation>Nem sikerült visszavonni a sorozatkérést: %1</translation>
+    </message>
+    <message>
+        <source>Serial request retired. The authority may have reserved a serial; do not reuse it.</source>
+        <translation>A soros kérés visszavonva. Előfordulhat, hogy a hatóság lefoglalt egy sorozatot; ne használja újra.</translation>
+    </message>
+    <message>
+        <source>Could not bind the reviewed serial request: %1</source>
+        <translation>Nem sikerült lekötni a felülvizsgált sorozatkérést: %1</translation>
+    </message>
+    <message>
+        <source>Serial request associated with the current contest; verify the authority before use.</source>
+        <translation>Az aktuális versenyhez kapcsolódó soros kérés; használat előtt ellenőrizze a jogosultságot.</translation>
+    </message>
+    <message>
+        <source>Experimental grant used; request the next serial.</source>
+        <translation>Felhasznált kísérleti támogatás; kérje a következő sorozatot.</translation>
+    </message>
+    <message>
+        <source>Unable to save serial grant. Request paused; check the log before retrying.</source>
+        <translation>Nem sikerült menteni a sorozatos támogatást. A kérés szünetel; újrapróbálkozás előtt ellenőrizze a naplót.</translation>
     </message>
     <message>
         <source>on the network %1 (UDP %2) as %3</source>
@@ -12464,8 +21867,88 @@ A további mezők megmaradnak: %8</translation>
         <translation>%1 kilépett a hálózatból</translation>
     </message>
     <message>
+        <source>Enter up to 32 letters, digits, / or ? without spaces.</source>
+        <translation>Adjon meg legfeljebb 32 betűt, számjegyet, / vagy ? szóközök nélkül.</translation>
+    </message>
+    <message>
+        <source>This callsign is already queued.</source>
+        <translation>Ez a hívójel már sorban áll.</translation>
+    </message>
+    <message>
+        <source>The callsign queue is full (100 entries).</source>
+        <translation>A hívójelsor megtelt (100 bejegyzés).</translation>
+    </message>
+    <message>
+        <source>Contest serial unavailable or exhausted; no grant sent.</source>
+        <translation>A versenysorozat nem elérhető vagy kimerült; nem küldtek támogatást.</translation>
+    </message>
+    <message>
         <source>spot %1 %2 %3</source>
         <translation>spot %1 %2 %3</translation>
+    </message>
+    <message>
+        <source>Enter a valid contest scope with an open file-backed log.</source>
+        <translation>Adjon meg egy érvényes versenyhatókört egy nyitott fájllal támogatott naplóval.</translation>
+    </message>
+    <message>
+        <source>Handoff offers are unauthenticated; delivery is not confirmed.</source>
+        <translation>Az átadási ajánlatok nem hitelesítettek; a szállítás nincs visszaigazolva.</translation>
+    </message>
+    <message>
+        <source>Log or network changed; configure the handoff scope again.</source>
+        <translation>A napló vagy a hálózat megváltozott; konfigurálja újra az átadási hatókört.</translation>
+    </message>
+    <message>
+        <source>Cannot read handoff history: %1</source>
+        <translation>Az átadási előzmények nem olvashatók: %1</translation>
+    </message>
+    <message>
+        <source>Cannot read handoff offers: %1</source>
+        <translation>Az átadási ajánlatok nem olvashatók: %1</translation>
+    </message>
+    <message>
+        <source>Enter the sked time in UTC.</source>
+        <translation>Adja meg a sked időt UTC-ben.</translation>
+    </message>
+    <message>
+        <source>Configure a running network and the current log&apos;s handoff scope first.</source>
+        <translation>Először konfiguráljon egy futó hálózatot és az aktuális napló átadási hatókörét.</translation>
+    </message>
+    <message>
+        <source>Enter a valid recipient, callsign, frequency and UTC sked time.</source>
+        <translation>Adja meg az érvényes címzettet, a hívójelet, a frekvenciát és az UTC sked időt.</translation>
+    </message>
+    <message>
+        <source>Handoff datagram is too large; shorten station or network identifiers.</source>
+        <translation>Az átadási datagram túl nagy; lerövidíti az állomás vagy a hálózat azonosítóit.</translation>
+    </message>
+    <message>
+        <source>Cannot save handoff offer: %1</source>
+        <translation>Az átadási ajánlat nem menthető: %1</translation>
+    </message>
+    <message>
+        <source>Offer transmission attempted; delivery is not confirmed.</source>
+        <translation>Az ajánlat továbbítása megkísérelt; a szállítás nincs visszaigazolva.</translation>
+    </message>
+    <message>
+        <source>Handoff offer not found in this log and scope.</source>
+        <translation>Az átadási ajánlat nem található ebben a naplóban és hatókörben.</translation>
+    </message>
+    <message>
+        <source>Cannot change handoff state: %1</source>
+        <translation>Az átadási állapot nem módosítható: %1</translation>
+    </message>
+    <message>
+        <source>Handoff state saved locally, but the datagram is too large.</source>
+        <translation>Az átadás állapota helyileg mentve, de a datagram túl nagy.</translation>
+    </message>
+    <message>
+        <source>Status transmission attempted; delivery and station identity are not confirmed.</source>
+        <translation>Állapotátviteli kísérlet; a szállítás és az állomás azonossága nincs megerősítve.</translation>
+    </message>
+    <message>
+        <source>Sked %1 at %2 UTC on %3 Hz from %4</source>
+        <translation>Sked %1 %2 UTC-n %3 Hz-en a %4-tól</translation>
     </message>
     <message>
         <source>%1 joined the network</source>
@@ -12474,6 +21957,50 @@ A további mezők megmaradnak: %8</translation>
     <message>
         <source>Serial collision detected: %1 was already assigned locally; verify the contest log</source>
         <translation>Sorszám-ütközés: a(z) %1 már ki volt osztva helyben; ellenőrizze a versenynaplót</translation>
+    </message>
+    <message>
+        <source>Replay limit reached; start a new transfer with a new key.</source>
+        <translation>Elérte az ismétlési korlátot; új átvitelt új kulccsal kezdeni.</translation>
+    </message>
+    <message>
+        <source>Handoff offer received; sender identity is not authenticated.</source>
+        <translation>Átadási ajánlat érkezett; a feladó személyazonossága nincs hitelesítve.</translation>
+    </message>
+    <message>
+        <source>Remote handoff status received; station identity is not authenticated.</source>
+        <translation>Távoli átadási állapot érkezett; az állomás azonosítója nincs hitelesítve.</translation>
+    </message>
+    <message>
+        <source>QSO received for inspection; nothing was added to the log.</source>
+        <translation>ellenőrzésre kapott QSO; semmit nem adtak hozzá a naplóhoz.</translation>
+    </message>
+    <message>
+        <source>Receiving QSO fragments…</source>
+        <translation>QSO töredékek fogadása…</translation>
+    </message>
+    <message>
+        <source>A log changed; compare again.</source>
+        <translation>Egy napló megváltozott; hasonlítsa össze újra.</translation>
+    </message>
+    <message>
+        <source>Cannot recover shared serials; allocation is paused.</source>
+        <translation>Nem sikerült visszaállítani a megosztott sorozatokat; a hozzárendelés szünetel.</translation>
+    </message>
+    <message>
+        <source>Comparison cancelled</source>
+        <translation>Az összehasonlítás törölve</translation>
+    </message>
+    <message>
+        <source>Sending QSO fragments…</source>
+        <translation>QSO fragmentumok küldése...</translation>
+    </message>
+    <message>
+        <source>The log or received transfer changed; review again.</source>
+        <translation>A napló vagy kapott átutalás megváltozott; felül újra.</translation>
+    </message>
+    <message>
+        <source>The network or source log changed.</source>
+        <translation>A hálózat vagy a forrásnapló megváltozott.</translation>
     </message>
 </context>
 <context>
@@ -12509,6 +22036,10 @@ A további mezők megmaradnak: %8</translation>
         </translation>
     </message>
     <message>
+        <source>Cannot verify log or file identity</source>
+        <translation>Nem lehet ellenőrizni a napló vagy a fájl azonosságát</translation>
+    </message>
+    <message>
         <source>no QSL waiting for an answer</source>
         <translation>nincs válaszra váró QSL</translation>
     </message>
@@ -12523,6 +22054,10 @@ A további mezők megmaradnak: %8</translation>
         <translation>
             <numerusform>%n QSO kivéve a sorból</numerusform>
         </translation>
+    </message>
+    <message>
+        <source>; unchanged: already queued, sent, confirmed or route changed</source>
+        <translation>; változatlan: már sorban áll, elküldve, megerősítve vagy módosult az útvonal</translation>
     </message>
     <message numerus="yes">
         <source>%n label(s) written</source>
@@ -12649,6 +22184,10 @@ A további mezők megmaradnak: %8</translation>
         <translation>QSL-lapok: %1 (%2)</translation>
     </message>
     <message>
+        <source>The original log or QSO identity is missing.</source>
+        <translation>Az eredeti napló vagy QSO azonosító hiányzik.</translation>
+    </message>
+    <message>
         <source>%1: the Cloud is not linked, so there is nowhere to send from</source>
         <translation>%1: a Felhő nincs összekapcsolva, nincs honnan küldeni</translation>
     </message>
@@ -12671,6 +22210,10 @@ A további mezők megmaradnak: %8</translation>
     <message>
         <source>Sending by email is not available.</source>
         <translation>Az e-mailben küldés nem érhető el.</translation>
+    </message>
+    <message>
+        <source>Cannot verify log identity</source>
+        <translation>Nem lehet ellenőrizni a napló azonosságát</translation>
     </message>
     <message numerus="yes">
         <source>Looking up %n address(es)…</source>
@@ -12960,6 +22503,66 @@ A további mezők megmaradnak: %8</translation>
         <translation>A személyes Club Log-tokent eltávolítottuk a régi kulcsmezőből; ellenőrizze a biztonságos hitelesítő adatot</translation>
     </message>
     <message>
+        <source>Wavelog: settings changed; request the stations again</source>
+        <translation>Wavelog: beállítások megváltoztak; kérje újra az állomásokat</translation>
+    </message>
+    <message>
+        <source>LoTW automatic upload paused: review the previous batch before retrying</source>
+        <translation>LoTW automatikus feltöltés szünetel: tekintse át az előző köteget, mielőtt újra próbálkozna</translation>
+    </message>
+    <message>
+        <source>CRX: a previous request needs review before another upload</source>
+        <translation>CRX: egy korábbi kérést felül kell vizsgálni egy újabb feltöltés előtt</translation>
+    </message>
+    <message>
+        <source>HRDLog: a previous request needs review before another upload</source>
+        <translation>HRDLog: egy korábbi kérést felül kell vizsgálni egy újabb feltöltés előtt</translation>
+    </message>
+    <message>
+        <source>CRX: cannot clear the recovery checkpoint; review the request</source>
+        <translation>CRX: nem tudja törölni a helyreállítási ellenőrzési pontot; felülvizsgálja a kérelmet</translation>
+    </message>
+    <message>
+        <source>CRX: could not confirm deletion of QSO %1. The remote link was kept; check the remote log before retrying. %2</source>
+        <translation>CRX: nem sikerült megerősíteni a QSO %1 törlését. A távoli link megmaradt; újrapróbálkozás előtt ellenőrizze a távoli naplót. %2</translation>
+    </message>
+    <message>
+        <source>CRX: deletion of QSO %1 was confirmed, but the local status could not be saved. Check the remote log before retrying.</source>
+        <translation>CRX: A QSO %1 törlését megerősítették, de a helyi állapotot nem sikerült elmenteni. Az újrapróbálkozás előtt ellenőrizze a távoli naplót.</translation>
+    </message>
+    <message>
+        <source>CRX: upload stopped after the current request</source>
+        <translation>CRX: a feltöltés leállt az aktuális kérés után</translation>
+    </message>
+    <message>
+        <source>Club Log: cannot read local QSL status; the batch remains awaiting review</source>
+        <translation>Klubnapló: nem tudja olvasni a helyi QSL állapotot; a tétel továbbra is felülvizsgálatra vár</translation>
+    </message>
+    <message>
+        <source>%1: could not save the status of QSO %2 locally. Check the remote log before retrying; automatic upload was stopped.</source>
+        <translation>%1: nem sikerült helyileg menteni a QSO %2 állapotát. Az újrapróbálkozás előtt ellenőrizze a távoli naplót; az automatikus feltöltés leállt.</translation>
+    </message>
+    <message>
+        <source>Wavelog: cannot clear the recovery checkpoint; review the request</source>
+        <translation>Wavelog: nem tudja törölni a helyreállítási ellenőrzési pontot; felülvizsgálja a kérelmet</translation>
+    </message>
+    <message>
+        <source>HRDLog: cannot clear the recovery checkpoint; review the request</source>
+        <translation>HRDLog: nem tudja törölni a helyreállítási ellenőrzési pontot; felülvizsgálja a kérelmet</translation>
+    </message>
+    <message>
+        <source>QSO %1: %2</source>
+        <translation>QSO %1: %2</translation>
+    </message>
+    <message>
+        <source>Wavelog: upload stopped after the current request</source>
+        <translation>Wavelog: a feltöltés leállt az aktuális kérés után</translation>
+    </message>
+    <message>
+        <source>HRDLog: upload stopped after the current request</source>
+        <translation>HRDLog: a feltöltés leállt az aktuális kérés után</translation>
+    </message>
+    <message>
         <source>Station changed; refresh the OQRS requests</source>
         <translation>Az állomás megváltozott; frissítse az OQRS-kéréseket</translation>
     </message>
@@ -13004,6 +22607,10 @@ A további mezők megmaradnak: %8</translation>
         <translation>Club Log: érvénytelen mentett QSO-lista; egyeztetés szükséges</translation>
     </message>
     <message>
+        <source>Club Log: cannot review pending QSO data: %1</source>
+        <translation>Klubnapló: nem lehet áttekinteni a függőben lévő QSO adatokat: %1</translation>
+    </message>
+    <message>
         <source>Club Log: local QSO data changed; review the pending upload before resuming</source>
         <translation>Club Log: a helyi QSO-adatok megváltoztak; folytatás előtt tekintse át a függőben lévő feltöltést</translation>
     </message>
@@ -13020,8 +22627,112 @@ A további mezők megmaradnak: %8</translation>
         <translation>A személyes Club Log-tokeneket a biztonságos Club Log-hitelesítő mezőben kell menteni, nem a régi API-kulcs mezőben</translation>
     </message>
     <message>
+        <source>Club Log: wait for the keychain operation to finish</source>
+        <translation>Klubnapló: várja meg, amíg a kulcstartó művelet befejeződik</translation>
+    </message>
+    <message>
+        <source>Wavelog: server changed; choose the station again</source>
+        <translation>Wavelog: a szerver megváltozott; válassza ki újra az állomást</translation>
+    </message>
+    <message>
+        <source>Wavelog: a previous request needs review before another upload</source>
+        <translation>Wavelog: egy korábbi kérelmet felül kell vizsgálni egy újabb feltöltés előtt</translation>
+    </message>
+    <message>
+        <source>LoTW: an earlier batch needs review before another upload</source>
+        <translation>LoTW: egy korábbi köteget felül kell vizsgálni egy újabb feltöltés előtt</translation>
+    </message>
+    <message>
+        <source>no credentials configured</source>
+        <translation>nincsenek beállítva hitelesítő adatok</translation>
+    </message>
+    <message>
+        <source>Wavelog: cannot clear the checkpoint; open its original log and review the remote QSO</source>
+        <translation>Wavelog: nem tudja törölni az ellenőrzőpontot; nyissa meg az eredeti naplót, és tekintse át a távoli QSO-t</translation>
+    </message>
+    <message>
+        <source>Wavelog: checkpoint cleared after operator review; QSO statuses were not changed</source>
+        <translation>Hullámnapló: az ellenőrzőpont törölve a kezelői ellenőrzés után; A QSO állapotok nem változtak</translation>
+    </message>
+    <message>
+        <source>HRDLog: cannot clear the checkpoint; open its original log and review the remote QSO</source>
+        <translation>HRDLog: nem tudja törölni az ellenőrzőpontot; nyissa meg az eredeti naplót, és tekintse át a távoli QSO-t</translation>
+    </message>
+    <message>
+        <source>HRDLog: checkpoint cleared after operator review; QSO statuses were not changed</source>
+        <translation>HRDLog: az ellenőrzőpont törölve a kezelői ellenőrzés után; A QSO állapotok nem változtak</translation>
+    </message>
+    <message>
+        <source>CRX: cannot clear the checkpoint; open its original log and review the remote QSO</source>
+        <translation>CRX: nem tudja törölni az ellenőrzőpontot; nyissa meg az eredeti naplót, és tekintse át a távoli QSO-t</translation>
+    </message>
+    <message>
+        <source>CRX: checkpoint cleared after operator review; QSO statuses were not changed</source>
+        <translation>CRX: az ellenőrzőpont törölve a kezelői ellenőrzés után; A QSO állapotok nem változtak</translation>
+    </message>
+    <message>
+        <source>CRX: cannot complete recovery; the request may have changed or still be running</source>
+        <translation>CRX: nem tudja befejezni a helyreállítást; lehet, hogy a kérés megváltozott, vagy még mindig fut</translation>
+    </message>
+    <message>
+        <source>CRX: operator review recorded; local QSO statuses were not changed</source>
+        <translation>CRX: kezelői felülvizsgálat rögzített; a helyi QSO állapotok nem változtak</translation>
+    </message>
+    <message>
+        <source>LoTW: an upload is still running; review it after it stops</source>
+        <translation>LoTW: a feltöltés még mindig fut; nézze át, miután leállt</translation>
+    </message>
+    <message>
+        <source>LoTW: cannot clear the checkpoint; open its original log and review the batch</source>
+        <translation>LoTW: nem tudja törölni az ellenőrzőpontot; nyissa meg az eredeti naplót, és tekintse át a köteget</translation>
+    </message>
+    <message>
+        <source>LoTW: checkpoint cleared after operator review; QSO statuses were not changed</source>
+        <translation>LoTW: az ellenőrzőpont törölve a kezelői ellenőrzés után; A QSO állapotok nem változtak</translation>
+    </message>
+    <message>
+        <source>%1: an upload is still in progress; try again shortly</source>
+        <translation>%1: a feltöltés még folyamatban van; próbálja újra rövidesen</translation>
+    </message>
+    <message>
+        <source>%1: the previous operation needs attention before retrying</source>
+        <translation>%1: az előző műveletet az újrapróbálkozás előtt figyelni kell</translation>
+    </message>
+    <message>
+        <source>%1: retrying the previous upload; the earlier result was not confirmed</source>
+        <translation>%1: az előző feltöltés újrapróbálása; a korábbi eredményt nem erősítették meg</translation>
+    </message>
+    <message>
         <source>Club Log: this contact is already awaiting verification</source>
         <translation>Club Log: ez a kapcsolat már ellenőrzésre vár</translation>
+    </message>
+    <message>
+        <source>LoTW: cannot lock the upload checkpoint; no upload started</source>
+        <translation>LoTW: nem tudja zárolni a feltöltési ellenőrzőpontot; nem indult el a feltöltés</translation>
+    </message>
+    <message>
+        <source>LoTW: another upload or review is in progress</source>
+        <translation>LoTW: újabb feltöltés vagy felülvizsgálat van folyamatban</translation>
+    </message>
+    <message>
+        <source>LoTW: cannot verify the open log</source>
+        <translation>LoTW: nem tudja ellenőrizni a nyitott naplót</translation>
+    </message>
+    <message>
+        <source>LoTW: cannot prepare the batch</source>
+        <translation>LoTW: nem tudja elkészíteni a köteget</translation>
+    </message>
+    <message>
+        <source>LoTW: cannot prepare the batch: %1</source>
+        <translation>LoTW: nem tudja elkészíteni a tételt: %1</translation>
+    </message>
+    <message>
+        <source>LoTW: cannot save the batch checkpoint; no upload started</source>
+        <translation>LoTW: nem tudja menteni a kötegelt ellenőrzési pontot; nem indult el a feltöltés</translation>
+    </message>
+    <message>
+        <source>LoTW: cannot write the temporary ADIF</source>
+        <translation>LoTW: nem tudja írni az ideiglenes ADIF-et</translation>
     </message>
     <message numerus="yes">
         <source>Club Log: %n QSO belong to another station and remain pending</source>
@@ -13034,12 +22745,72 @@ A további mezők megmaradnak: %8</translation>
         <translation>Club Log: egyetlen függőben lévő kapcsolat sem tartozik az aktív állomáshoz</translation>
     </message>
     <message>
+        <source>Club Log: finish reviewing the legacy API key in the system keystore</source>
+        <translation>Klubnapló: fejezze be a régi API-kulcs áttekintését a rendszer kulcstárolójában</translation>
+    </message>
+    <message>
+        <source>Club Log: the legacy API key could not be read (%1)</source>
+        <translation>Klubnapló: a régi API-kulcs nem olvasható (%1)</translation>
+    </message>
+    <message>
+        <source>Club Log: cannot prepare batch: %1</source>
+        <translation>Klubnapló: nem lehet elkészíteni a tételt: %1</translation>
+    </message>
+    <message>
+        <source>Club Log: invalid or conflicting ADIF; review the QSO before sending.</source>
+        <translation>Klubnapló: érvénytelen vagy ütköző ADIF; elküldés előtt nézze át a QSO-t.</translation>
+    </message>
+    <message>
         <source>Club Log: an upload is unresolved or its checkpoint could not be saved; review it before sending</source>
         <translation>Club Log: egy feltöltés nincs lezárva, vagy ellenőrzőpontja nem menthető; küldés előtt tekintse át</translation>
     </message>
     <message>
+        <source>Wavelog: credentials are being changed; try again</source>
+        <translation>Wavelog: a hitelesítési adatok módosulnak; próbáld újra</translation>
+    </message>
+    <message>
+        <source>CRX: cannot create the recovery checkpoint; no request was sent</source>
+        <translation>CRX: nem tudja létrehozni a helyreállítási ellenőrzőpontot; nem küldtek kérést</translation>
+    </message>
+    <message>
+        <source>%1: cannot prepare QSO %2: %3</source>
+        <translation>%1: nem tudja elkészíteni a QSO-t. %2: %3</translation>
+    </message>
+    <message>
+        <source>CRX: QSO changed while preparing the request; try again</source>
+        <translation>CRX: A QSO megváltozott a kérés előkészítése során; próbáld újra</translation>
+    </message>
+    <message>
+        <source>%1: could not save the upload status locally. Check the remote log before retrying.</source>
+        <translation>%1: nem sikerült helyileg menteni a feltöltési állapotot. Az újrapróbálkozás előtt ellenőrizze a távoli naplót.</translation>
+    </message>
+    <message>
+        <source>Wavelog: server or station changed; choose the station again. No request was sent.</source>
+        <translation>Wavelog: szerver vagy állomás megváltozott; válassza ki újra az állomást. Nem küldtek kérést.</translation>
+    </message>
+    <message>
+        <source>Wavelog: cannot create the recovery checkpoint; no request was sent</source>
+        <translation>Wavelog: nem tudja létrehozni a helyreállítási ellenőrzőpontot; nem küldtek kérést</translation>
+    </message>
+    <message>
+        <source>HRDLog: cannot create the recovery checkpoint; no request was sent</source>
+        <translation>HRDLog: nem tudja létrehozni a helyreállítási ellenőrzőpontot; nem küldtek kérést</translation>
+    </message>
+    <message>
+        <source>Wavelog: QSO changed while preparing the request; try again</source>
+        <translation>Wavelog: QSO módosult a kérés előkészítése során; próbáld újra</translation>
+    </message>
+    <message>
+        <source>HRDLog: QSO changed while preparing the request; try again</source>
+        <translation>HRDLog: QSO módosult a kérés előkészítése során; próbáld újra</translation>
+    </message>
+    <message>
         <source>Club Log: every contact was found in the log; upload processing details are unavailable</source>
         <translation>Club Log: minden kapcsolat megtalálható a naplóban; a feltöltés feldolgozásának részletei nem érhetők el</translation>
+    </message>
+    <message>
+        <source>Club Log: cannot review remaining QSO data: %1</source>
+        <translation>Klubnapló: nem tudja ellenőrizni a fennmaradó QSO adatokat: %1</translation>
     </message>
     <message>
         <source>Club Log: %1 contacts found; %2 still awaiting verification</source>
@@ -13058,6 +22829,10 @@ A további mezők megmaradnak: %8</translation>
         <translation>A Club Log automatikus feltöltése szüneteltetve: az újrapróbálkozás előtt javítsa a visszautasított kapcsolatokat</translation>
     </message>
     <message>
+        <source>LoTW: checkpoint could not be cleared; review the batch before retrying</source>
+        <translation>LoTW: az ellenőrzőpont nem törölhető; tekintse át a köteget, mielőtt újra próbálkozna</translation>
+    </message>
+    <message>
         <source>Club Log: could not clear upload checkpoint; check before sending again</source>
         <translation>Club Log: a feltöltési ellenőrzőpont nem törölhető; ellenőrizze, mielőtt újra küldene</translation>
     </message>
@@ -13066,8 +22841,32 @@ A további mezők megmaradnak: %8</translation>
         <translation>Club Log: a távoli eredmény megérkezett, de a helyi mentés sikertelen; az ellenőrzőpont egyeztetésre megmarad</translation>
     </message>
     <message>
+        <source>Wavelog request is still in progress; wait for its result before reviewing the checkpoint</source>
+        <translation>Wavelog kérés még folyamatban van; várja meg az eredményt, mielőtt áttekinti az ellenőrzőpontot</translation>
+    </message>
+    <message>
+        <source>HRDLog request is still in progress; wait for its result before reviewing the checkpoint</source>
+        <translation>A HRDLog kérés még folyamatban van; várja meg az eredményt, mielőtt áttekinti az ellenőrzőpontot</translation>
+    </message>
+    <message>
+        <source>CRX request is still in progress; wait for its result before reviewing the checkpoint</source>
+        <translation>A CRX kérés még folyamatban van; várja meg az eredményt, mielőtt áttekinti az ellenőrzőpontot</translation>
+    </message>
+    <message>
+        <source>LoTW upload cancelled after launch; check the original batch in LoTW before retrying</source>
+        <translation>LoTW feltöltés az indítás után megszakítva; újrapróbálkozás előtt ellenőrizze az eredeti köteget a LoTW-ben</translation>
+    </message>
+    <message>
         <source>Download received; see the import preview</source>
         <translation>A letöltés megérkezett; lásd az importálási előnézetet</translation>
+    </message>
+    <message>
+        <source>Club Log: could not remove the legacy API key (%1)</source>
+        <translation>Club Log: nem sikerült eltávolítani a örökölt API kulcsot (%1)</translation>
+    </message>
+    <message>
+        <source>Club Log: could not save the legacy API key in the system keystore</source>
+        <translation>Club Log: nem tudta menteni a hagyaték API gombot a rendszer kulcstartóban</translation>
     </message>
 </context>
 <context>
@@ -13230,12 +23029,20 @@ A további mezők megmaradnak: %8</translation>
         <translation>A Hamlib elindult itt: %1 (modell %2, %3 baud)</translation>
     </message>
     <message>
+        <source>Radio profiles could not be read. The original settings were kept; restore a settings backup before changing radio profiles.</source>
+        <translation>A rádióprofilokat nem sikerült leolvasni. Az eredeti beállításokat megtartottuk; a rádiós profilok megváltoztatása előtt visszaállítottuk a biztonsági beállításokat.</translation>
+    </message>
+    <message>
         <source>%1 is reserved for another program (Decodium): DecoDXLog does not open it. Pick another port in Setup → Radio, for instance the shared virtual port of Decodium, or change the reservation there</source>
         <translation>A(z) %1 egy másik programnak (Decodium) van fenntartva: a DecoDXLog nem nyitja meg. Válasszon másik portot a Beállítások → Rádió alatt, például a Decodium megosztott virtuális portját, vagy ott módosítsa a foglalást</translation>
     </message>
     <message>
         <source>Shared CAT off</source>
         <translation>Megosztott CAT kikapcsolva</translation>
+    </message>
+    <message>
+        <source>Shared CAT available on local network port %1</source>
+        <translation>Megosztott CAT elérhető a helyi hálózati %1 porton</translation>
     </message>
     <message>
         <source>Shared CAT on 127.0.0.1:%1: other programs connect as &quot;Hamlib NET rigctl&quot;</source>
@@ -13391,6 +23198,18 @@ A további mezők megmaradnak: %8</translation>
     <message>
         <source>Rotor: memory &quot;%1&quot; at %2°</source>
         <translation>Forgató: „%1” memória %2°-on</translation>
+    </message>
+    <message>
+        <source>Elevation control is unavailable with the ARCO connection.</source>
+        <translation>Az ARCO csatlakozással a magasságszabályozás nem érhető el.</translation>
+    </message>
+    <message>
+        <source>Connect the rotor before sending elevation.</source>
+        <translation>Csatlakoztassa a rotort a magasság küldése előtt.</translation>
+    </message>
+    <message>
+        <source>Enter a valid azimuth.</source>
+        <translation>Adjon meg egy érvényes irányszöget.</translation>
     </message>
     <message>
         <source>Simulated control box, starting…</source>
@@ -13727,6 +23546,18 @@ A további mezők megmaradnak: %8</translation>
 <context>
     <name>decolog::app::VoiceKeyerController</name>
     <message>
+        <source>Finish or cancel the pending settings import first.</source>
+        <translation>Először fejezze be vagy szakítsa meg a függőben lévő beállítások importálását.</translation>
+    </message>
+    <message>
+        <source>Could not save the voice message review.</source>
+        <translation>Nem sikerült menteni a hangüzenet áttekintését.</translation>
+    </message>
+    <message>
+        <source>Review voice messages and labels after the interrupted settings import.</source>
+        <translation>A megszakított beállítások importálása után tekintse át a hangüzeneteket és a címkéket.</translation>
+    </message>
+    <message>
         <source>F%1 has no recorded message</source>
         <translation>F%1-hez nincs felvett üzenet</translation>
     </message>
@@ -13779,6 +23610,117 @@ A további mezők megmaradnak: %8</translation>
     </message>
 </context>
 <context>
+    <name>decolog::core</name>
+    <message>
+        <source>The destination exists and is not a POTA catalogue.</source>
+        <translation>A cél létezik, és nem POTA katalógus.</translation>
+    </message>
+    <message>
+        <source>The CSV is unavailable or exceeds the size limit.</source>
+        <translation>A CSV nem érhető el, vagy meghaladja a méretkorlátot.</translation>
+    </message>
+    <message>
+        <source>Cannot create a CSV snapshot.</source>
+        <translation>Nem lehet CSV-pillanatképet létrehozni.</translation>
+    </message>
+    <message>
+        <source>Cannot copy the CSV snapshot.</source>
+        <translation>A CSV-pillanatkép nem másolható.</translation>
+    </message>
+    <message>
+        <source>Catalogue import cancelled or cannot read the CSV.</source>
+        <translation>A katalógus importálása megszakadt, vagy a CSV-fájl nem olvasható.</translation>
+    </message>
+    <message>
+        <source>Invalid POTA CSV header.</source>
+        <translation>Érvénytelen POTA CSV-fejléc.</translation>
+    </message>
+    <message>
+        <source>The POTA CSV is missing required columns.</source>
+        <translation>A POTA CSV-ből hiányoznak a kötelező oszlopok.</translation>
+    </message>
+    <message>
+        <source>Cannot create the catalogue directory.</source>
+        <translation>Nem lehet létrehozni a katalóguskönyvtárat.</translation>
+    </message>
+    <message>
+        <source>Cannot create a temporary catalogue.</source>
+        <translation>Nem lehet ideiglenes katalógust létrehozni.</translation>
+    </message>
+    <message>
+        <source>Cannot create the temporary catalogue.</source>
+        <translation>Az ideiglenes katalógus nem hozható létre.</translation>
+    </message>
+    <message>
+        <source>Cannot initialise the catalogue.</source>
+        <translation>A katalógust nem lehet inicializálni.</translation>
+    </message>
+    <message>
+        <source>The CSV contains a malformed record.</source>
+        <translation>A CSV hibás formátumú rekordot tartalmaz.</translation>
+    </message>
+    <message>
+        <source>The CSV contains an invalid reference or status.</source>
+        <translation>A CSV érvénytelen hivatkozást vagy állapotot tartalmaz.</translation>
+    </message>
+    <message>
+        <source>The CSV contains duplicate references or cannot be stored.</source>
+        <translation>A CSV ismétlődő hivatkozásokat tartalmaz, vagy nem tárolható.</translation>
+    </message>
+    <message>
+        <source>Catalogue import cancelled.</source>
+        <translation>A katalógus importálása megszakítva.</translation>
+    </message>
+    <message>
+        <source>The CSV is empty or cannot be read.</source>
+        <translation>A CSV üres vagy nem olvasható.</translation>
+    </message>
+    <message>
+        <source>Cannot store catalogue metadata.</source>
+        <translation>A katalógus metaadatai nem tárolhatók.</translation>
+    </message>
+    <message>
+        <source>Cannot commit the catalogue.</source>
+        <translation>A katalógust nem lehet véglegesíteni.</translation>
+    </message>
+    <message>
+        <source>The destination changed and is not a POTA catalogue.</source>
+        <translation>A rendeltetési hely megváltozott, és nem POTA katalógus.</translation>
+    </message>
+    <message>
+        <source>Cannot save the catalogue.</source>
+        <translation>A katalógus nem menthető.</translation>
+    </message>
+    <message>
+        <source>Catalogue import cancelled or cannot read the catalogue.</source>
+        <translation>A katalógus importálása megszakadt, vagy a katalógus nem olvasható.</translation>
+    </message>
+    <message>
+        <source>Cannot commit the catalogue file.</source>
+        <translation>A katalógusfájl nem véglegesíthető.</translation>
+    </message>
+    <message>
+        <source>The destination exists and is not a SOTA catalogue.</source>
+        <translation>A cél létezik, és nem SOTA katalógus.</translation>
+    </message>
+    <message>
+        <source>The SOTA CSV header or version is invalid.</source>
+        <translation>A SOTA CSV fejléce vagy verziója érvénytelen.</translation>
+    </message>
+    <message>
+        <source>The SOTA CSV is missing required columns.</source>
+        <translation>A SOTA CSV-ből hiányoznak a kötelező oszlopok.</translation>
+    </message>
+    <message>
+        <source>The CSV contains an invalid reference or validity period.</source>
+        <translation>A CSV érvénytelen hivatkozást vagy érvényességi időszakot tartalmaz.</translation>
+    </message>
+    <message>
+        <source>The destination changed and is not a SOTA catalogue.</source>
+        <translation>Az úti cél megváltozott, és nem SOTA katalógus.</translation>
+    </message>
+</context>
+<context>
     <name>decolog::core::CallbookClient</name>
     <message>
         <source>%1 not found on %2</source>
@@ -13802,6 +23744,21 @@ A további mezők megmaradnak: %8</translation>
     </message>
 </context>
 <context>
+    <name>decolog::core::CatShare</name>
+    <message>
+        <source>Shared CAT client disconnected before releasing PTT. Release requested.</source>
+        <translation>A megosztott CAT-kliens kapcsolat megszakadt a PTT kiadása előtt. Kiadás kérve.</translation>
+    </message>
+    <message>
+        <source>The radio reported RX before the shared CAT client released PTT.</source>
+        <translation>A rádió jelentette az RX-et, mielőtt a megosztott CAT kliens kiadta volna a PTT-t.</translation>
+    </message>
+    <message>
+        <source>PTT status unavailable during shared CAT transmission.</source>
+        <translation>A PTT állapot nem érhető el megosztott CAT átvitel közben.</translation>
+    </message>
+</context>
+<context>
     <name>decolog::core::CloudSync</name>
     <message>
         <source>This Cloud server does not know shared logs yet: it has to be updated.</source>
@@ -13810,6 +23767,10 @@ A további mezők megmaradnak: %8</translation>
     <message>
         <source>This Cloud server does not know this request (%1): it is older than your DecoDXLog and has to be updated.</source>
         <translation>Ez a Cloud-szerver nem ismeri ezt a kérést (%1): régebbi, mint a te DecoDXLogod, és frissíteni kell.</translation>
+    </message>
+    <message>
+        <source>Invalid Cloud download response</source>
+        <translation>Érvénytelen Cloud letöltési válasz</translation>
     </message>
 </context>
 <context>
@@ -14076,6 +24037,18 @@ A további mezők megmaradnak: %8</translation>
         <translation>Csak e profil QSO-ihoz; üres = az általános fiók</translation>
     </message>
     <message>
+        <source>A credential operation is already in progress for this service</source>
+        <translation>A szolgáltatáshoz már folyamatban van egy hitelesítési művelet</translation>
+    </message>
+    <message>
+        <source>Wavelog credentials are being changed by another process</source>
+        <translation>A Wavelog hitelesítő adatokat egy másik folyamat módosítja</translation>
+    </message>
+    <message>
+        <source>Cannot record the credential change</source>
+        <translation>Nem lehet rögzíteni a hitelesítő adatok módosítását</translation>
+    </message>
+    <message>
         <source>Account saved</source>
         <translation>A fiók elmentve</translation>
     </message>
@@ -14090,6 +24063,10 @@ A további mezők megmaradnak: %8</translation>
     <message>
         <source>Removed</source>
         <translation>Eltávolítva</translation>
+    </message>
+    <message>
+        <source>System keystore did not respond; check for a permission request</source>
+        <translation>A rendszer kulcstárolója nem válaszolt; ellenőrizze az engedélykérést</translation>
     </message>
     <message>
         <source>No system keystore in this build</source>
@@ -14143,6 +24120,157 @@ A további mezők megmaradnak: %8</translation>
         <source>Cannot read the system keystore</source>
         <translation>A rendszer kulcstárolója nem olvasható</translation>
     </message>
+    <message>
+        <source>Could not remove the credential</source>
+        <translation>Nem sikerült eltávolítani a hitelképességet</translation>
+    </message>
+</context>
+<context>
+    <name>decolog::core::CredentialTransferJob</name>
+    <message>
+        <source>Open a saved log, choose a safe local file and use a password of at least 12 characters.</source>
+        <translation>Nyisson meg egy mentett naplót, válasszon egy biztonságos helyi fájlt, és használjon legalább 12 karakteres jelszót.</translation>
+    </message>
+    <message>
+        <source>Cannot read credential settings; no file was written.</source>
+        <translation>A hitelesítő adatok beállításai nem olvashatók; nem írtak fájlt.</translation>
+    </message>
+    <message>
+        <source>Some credentials need review: %1. You can export the available credentials separately.</source>
+        <translation>Néhány hitelesítő adatot felül kell vizsgálni: %1. A rendelkezésre álló hitelesítő adatokat külön exportálhatja.</translation>
+    </message>
+    <message>
+        <source>A saved cluster password has no matching source or needs review; no file was written.</source>
+        <translation>A mentett fürtjelszónak nincs megfelelő forrása, vagy felülvizsgálatra szorul; nem írtak fájlt.</translation>
+    </message>
+    <message>
+        <source>Cannot read the cluster sources; no file was written.</source>
+        <translation>Nem lehet olvasni a fürt forrásait; nem írtak fájlt.</translation>
+    </message>
+    <message>
+        <source>A cluster source changed; no file was written.</source>
+        <translation>A fürt forrás megváltozott; nem írtak fájlt.</translation>
+    </message>
+    <message>
+        <source>There are no stored service credentials to export.</source>
+        <translation>Nincsenek tárolt szolgáltatási hitelesítési adatok, amelyeket exportálni lehetne.</translation>
+    </message>
+    <message>
+        <source>A credential or station changed during export; no file was written.</source>
+        <translation>Az exportálás során megváltozott hitelesítési adat vagy állomás; nem írtak fájlt.</translation>
+    </message>
+    <message>
+        <source>Reading credentials from the system keychain…</source>
+        <translation>Hitelesítési adatok beolvasása a rendszer kulcstartójából…</translation>
+    </message>
+    <message>
+        <source>The log changed; no credential file was written.</source>
+        <translation>A napló megváltozott; nem írtak hitelesítő fájlt.</translation>
+    </message>
+    <message>
+        <source>Could not protect the credentials; no file was written.</source>
+        <translation>Nem sikerült megvédeni a hitelesítő adatokat; nem írtak fájlt.</translation>
+    </message>
+    <message>
+        <source>Choose a safe file outside the log database.</source>
+        <translation>Válasszon egy biztonságos fájlt a naplóadatbázison kívül.</translation>
+    </message>
+    <message>
+        <source>Could not write the protected credential file.</source>
+        <translation>Nem sikerült beírni a védett hitelesítő fájlt.</translation>
+    </message>
+    <message>
+        <source>Protected credentials exported; %1 unavailable credentials were omitted.</source>
+        <translation>Védett hitelesítő adatok exportálva; A %1 nem elérhető hitelesítő adatok kimaradtak.</translation>
+    </message>
+    <message>
+        <source>Protected credentials exported.</source>
+        <translation>A védett hitelesítő adatok exportálva.</translation>
+    </message>
+    <message>
+        <source>Open a saved log and choose a protected credential file.</source>
+        <translation>Nyisson meg egy mentett naplót, és válasszon egy védett hitelesítő fájlt.</translation>
+    </message>
+    <message>
+        <source>Could not read the protected credential file.</source>
+        <translation>Nem sikerült beolvasni a védett hitelesítő fájlt.</translation>
+    </message>
+    <message>
+        <source>Password incorrect or protected credential file invalid.</source>
+        <translation>A jelszó helytelen vagy a védett hitelesítő adatfájl érvénytelen.</translation>
+    </message>
+    <message>
+        <source>A cluster source is missing or differs in host, port or login. Import and review the sources first.</source>
+        <translation>Egy fürtforrás hiányzik, vagy gazdagépben, portban vagy bejelentkezésben különbözik. Először importálja és tekintse át a forrásokat.</translation>
+    </message>
+    <message>
+        <source>A station profile is missing. Import the settings and profiles first.</source>
+        <translation>Hiányzik egy állomásprofil. Először importálja a beállításokat és a profilokat.</translation>
+    </message>
+    <message>
+        <source>No credentials imported; %1 already exist. The file omitted %2 unavailable credentials.</source>
+        <translation>Nincs importált hitelesítő adat; A %1 már létezik. A fájlból kihagyták a %2 nem elérhető hitelesítő adatokat.</translation>
+    </message>
+    <message>
+        <source>No credentials imported; %1 already exist.</source>
+        <translation>Nincs importált hitelesítő adat; A %1 már létezik.</translation>
+    </message>
+    <message>
+        <source>Wait for the current QSL upload to finish before importing credentials.</source>
+        <translation>A hitelesítő adatok importálása előtt várja meg, amíg az aktuális QSL-feltöltés befejeződik.</translation>
+    </message>
+    <message>
+        <source>Saving credentials in the system keychain…</source>
+        <translation>Hitelesítési adatok mentése a rendszer kulcstartójában…</translation>
+    </message>
+    <message>
+        <source>The log changed; %1 credentials were imported.</source>
+        <translation>A napló megváltozott; A %1 hitelesítő adatok importálva.</translation>
+    </message>
+    <message>
+        <source>Imported %1 credentials; %2 existing credentials were kept. The file omitted %3 unavailable credentials.</source>
+        <translation>Importált %1 hitelesítő adatok; A %2 meglévő hitelesítő adatokat megőriztük. A fájlból kihagyták a %3 nem elérhető hitelesítő adatokat.</translation>
+    </message>
+    <message>
+        <source>Imported %1 credentials; %2 existing credentials were kept.</source>
+        <translation>Importált %1 hitelesítő adatok; A %2 meglévő hitelesítő adatokat megőriztük.</translation>
+    </message>
+    <message>
+        <source>A station profile changed; %1 credentials were imported.</source>
+        <translation>Az állomás profilja megváltozott; A %1 hitelesítő adatok importálva.</translation>
+    </message>
+    <message>
+        <source>Could not restore cluster commands; disconnect the source and retry. %1 entries were imported.</source>
+        <translation>Nem sikerült visszaállítani a fürt parancsokat; válassza le a forrást, és próbálja újra. A %1 bejegyzések importálva.</translation>
+    </message>
+    <message>
+        <source>A credential could not be read or changed during export; no file was written.</source>
+        <translation>Az exportálás során nem lehetett hitelesítő olvasni vagy módosítani; nem volt fájl.</translation>
+    </message>
+    <message>
+        <source>Could not bind the node password to its source; %1 credentials were imported.</source>
+        <translation>A csomópont jelszavát nem sikerült a forrásához kötni; a %1-hitelesítő adatait importálták.</translation>
+    </message>
+    <message>
+        <source>Could not check the system keychain; %1 credentials were imported. You can retry.</source>
+        <translation>Nem sikerült ellenőrizni a rendszer kulcstartóját; a %1 hitelesítő adatait importálták.</translation>
+    </message>
+    <message>
+        <source>Could not prepare the services for credential import.</source>
+        <translation>Nem sikerült előkészíteni a szolgáltatásokat hitelképes importra.</translation>
+    </message>
+    <message>
+        <source>Could not save a credential; %1 were imported. You can retry.</source>
+        <translation>Nem sikerült elmenteni a hitelkártyát; a %1 importáltak.</translation>
+    </message>
+    <message>
+        <source>The legacy Club Log key was stored securely, but another key is active. Review the setting.</source>
+        <translation>Az örökség Club Log kulcsot biztonságosan tárolták, de egy másik kulcs aktív.</translation>
+    </message>
+    <message>
+        <source>Waiting for the system keychain. Check for an authorization request.</source>
+        <translation>A rendszer kulcstartójára várunk. Ellenőrizze, van-e engedélykérelem.</translation>
+    </message>
 </context>
 <context>
     <name>decolog::core::CwKeyer</name>
@@ -14163,7 +24291,26 @@ A további mezők megmaradnak: %8</translation>
     </message>
 </context>
 <context>
+    <name>decolog::core::DecoPortLogServer</name>
+    <message>
+        <source>no password: DecoPort does not run unsigned</source>
+        <translation>nincs jelszó: a DecoPort aláírás nélkül nem működik</translation>
+    </message>
+    <message>
+        <source>DecoPort: %1 ignored for %2 minutes, wrong or missing signature</source>
+        <translation>DecoPort: %1 figyelmen kívül hagyva %2 percig, hibás vagy hiányzó aláírás</translation>
+    </message>
+    <message>
+        <source>DecoPort: QSO %1 not sent, the record is empty or too long</source>
+        <translation>DecoPort: a(z) %1 QSO nem lett elküldve, a rekord üres vagy túl hosszú</translation>
+    </message>
+</context>
+<context>
     <name>decolog::core::LotwClient</name>
+    <message>
+        <source>LoTW: username and password are required</source>
+        <translation>LoTW: felhasználónév és jelszó szükséges</translation>
+    </message>
     <message>
         <source>LoTW: download cancelled</source>
         <translation>LoTW: a letöltés megszakítva</translation>
@@ -14201,6 +24348,357 @@ A további mezők megmaradnak: %8</translation>
     </message>
 </context>
 <context>
+    <name>decolog::core::PredictPassPlanner</name>
+    <message>
+        <source>Invalid pass response size</source>
+        <translation>Érvénytelen megfelelő válaszméret</translation>
+    </message>
+</context>
+<context>
+    <name>decolog::core::PredictTracker</name>
+    <message>
+        <source>A current tracker reading and current orbital data are required.</source>
+        <translation>Az aktuális nyomkövető leolvasására és az aktuális pályaadatokra van szükség.</translation>
+    </message>
+    <message>
+        <source>Read the selected satellite before pointing the rotor.</source>
+        <translation>Olvassa el a kiválasztott műholdat, mielőtt rámutat a rotorra.</translation>
+    </message>
+    <message>
+        <source>The satellite is below the horizon or its position is invalid.</source>
+        <translation>A műhold a horizont alatt van, vagy helytelen.</translation>
+    </message>
+    <message>
+        <source>Enter finite positive nominal frequencies.</source>
+        <translation>Adjon meg véges pozitív névleges frekvenciákat.</translation>
+    </message>
+    <message>
+        <source>Independent frequencies do not use a transponder offset.</source>
+        <translation>A független frekvenciák nem használnak transzpondereltolást.</translation>
+    </message>
+    <message>
+        <source>Enter a positive half bandwidth and an offset inside it.</source>
+        <translation>Adjon meg egy pozitív fél sávszélességet és egy eltolást a belsejében.</translation>
+    </message>
+    <message>
+        <source>Unsupported transponder mapping.</source>
+        <translation>Nem támogatott transzponderleképezés.</translation>
+    </message>
+    <message>
+        <source>The resulting nominal frequencies are invalid.</source>
+        <translation>A kapott névleges frekvenciák érvénytelenek.</translation>
+    </message>
+    <message>
+        <source>A current PREDICT reading is required</source>
+        <translation>Egy aktuális PREDICT leolvasás szükséges</translation>
+    </message>
+    <message>
+        <source>Enter valid positive TX and RX frequencies in MHz</source>
+        <translation>Adja meg az érvényes pozitív TX és RX frekvenciákat MHz-ben</translation>
+    </message>
+    <message>
+        <source>The tracker reading has expired; read it again</source>
+        <translation>A nyomkövető olvasási ideje lejárt; olvasd el újra</translation>
+    </message>
+    <message>
+        <source>Orbital data is old or dated in the future</source>
+        <translation>Az orbitális adatok régiek vagy jövőre keltettek</translation>
+    </message>
+    <message>
+        <source>Doppler correction produced an invalid frequency</source>
+        <translation>A Doppler korrekció érvénytelen frekvenciát produkált</translation>
+    </message>
+</context>
+<context>
+    <name>decolog::core::QslOcrAcquisition</name>
+    <message>
+        <source>Choose a completed OCR image and one to 100 QSO</source>
+        <translation>Válasszon egy kész OCR-képet és egy 100 QSO-t</translation>
+    </message>
+    <message>
+        <source>Cannot open review history</source>
+        <translation>A véleményelőzmények nem nyithatók meg</translation>
+    </message>
+    <message>
+        <source>Acquisition is unavailable</source>
+        <translation>Az akvizíció nem érhető el</translation>
+    </message>
+    <message>
+        <source>Cannot read review history</source>
+        <translation>Nem olvasható a véleményezési előzmények</translation>
+    </message>
+    <message>
+        <source>Review history cancelled</source>
+        <translation>Az értékelési előzmények törölve</translation>
+    </message>
+    <message>
+        <source>Choose an open file-backed log</source>
+        <translation>Válasszon egy megnyitott, fájlokkal alátámasztott naplót</translation>
+    </message>
+    <message>
+        <source>Choose an acquisition and a reviewed text of at most 65536 characters</source>
+        <translation>Válasszon egy beszerzést és egy legfeljebb 65536 karakterből álló áttekintett szöveget</translation>
+    </message>
+    <message>
+        <source>Acquisition is unavailable or undone</source>
+        <translation>Az akvizíció nem elérhető vagy visszavonva</translation>
+    </message>
+    <message>
+        <source>Review changed; refresh before saving</source>
+        <translation>A felülvizsgálat megváltozott; mentés előtt frissítse</translation>
+    </message>
+    <message>
+        <source>Cannot save the reviewed text</source>
+        <translation>A felülvizsgált szöveg nem menthető</translation>
+    </message>
+    <message>
+        <source>Invalid OCR acquisition</source>
+        <translation>Érvénytelen OCR-szerzés</translation>
+    </message>
+    <message>
+        <source>The selected log is unavailable</source>
+        <translation>A kiválasztott napló nem érhető el</translation>
+    </message>
+    <message>
+        <source>Invalid or duplicate QSO selection</source>
+        <translation>Érvénytelen vagy ismétlődő QSO-kiválasztás</translation>
+    </message>
+    <message>
+        <source>The OCR image copy is unavailable</source>
+        <translation>Az OCR képmásolat nem érhető el</translation>
+    </message>
+    <message>
+        <source>Acquisition cancelled</source>
+        <translation>Az akvizíció törölve</translation>
+    </message>
+    <message>
+        <source>The OCR image copy changed; read the image again</source>
+        <translation>Az OCR képmásolat megváltozott; olvasd el újra a képet</translation>
+    </message>
+    <message>
+        <source>A selected QSO changed or is no longer available; search again</source>
+        <translation>Egy kiválasztott QSO megváltozott vagy már nem elérhető; keressen újra</translation>
+    </message>
+    <message>
+        <source>The existing attachment does not match the image copy; review the QSL archive</source>
+        <translation>A meglévő melléklet nem egyezik a képmásolattal; tekintse át a QSL archívumot</translation>
+    </message>
+    <message>
+        <source>Cannot save the OCR acquisition</source>
+        <translation>Az OCR felvétel nem menthető</translation>
+    </message>
+    <message>
+        <source>Choose a QSO in an open file-backed log</source>
+        <translation>Válasszon ki egy QSO-t egy nyitott fájllal támogatott naplóban</translation>
+    </message>
+    <message>
+        <source>Cannot open the log for reviewing acquisitions</source>
+        <translation>Nem nyitható meg a napló a beszerzések áttekintésére</translation>
+    </message>
+    <message>
+        <source>Cannot review OCR acquisitions</source>
+        <translation>Nem lehet áttekinteni az OCR beszerzéseket</translation>
+    </message>
+    <message>
+        <source>Review cancelled</source>
+        <translation>A felülvizsgálat megszakítva</translation>
+    </message>
+    <message>
+        <source>The open log changed</source>
+        <translation>A nyitott napló megváltozott</translation>
+    </message>
+    <message>
+        <source>The operation was saved in the original log; the open log has changed. Review the original log before repeating it.</source>
+        <translation>A műveletet az eredeti naplóba mentettük; a nyitott napló megváltozott. Tekintse át az eredeti naplót, mielőtt megismételné.</translation>
+    </message>
+    <message>
+        <source>The operation failed in the original log; the open log has changed. %1</source>
+        <translation>A művelet meghiúsult az eredeti naplóban; a nyitott napló megváltozott. %1</translation>
+    </message>
+    <message>
+        <source>Choose a saved OCR acquisition</source>
+        <translation>Válasszon egy mentett OCR-szerzést</translation>
+    </message>
+    <message>
+        <source>Undo cancelled</source>
+        <translation>Visszavonás törölve</translation>
+    </message>
+    <message>
+        <source>Acquisition is unavailable or already undone</source>
+        <translation>Az akvizíció nem érhető el, vagy már visszavonták</translation>
+    </message>
+    <message>
+        <source>A QSO or attachment link changed; undo requires manual review</source>
+        <translation>Egy QSO vagy melléklet hivatkozás megváltozott; A visszavonás kézi ellenőrzést igényel</translation>
+    </message>
+    <message>
+        <source>Acquisition has no recorded QSO</source>
+        <translation>Az akvizíciónak nincs rögzített QSO-ja</translation>
+    </message>
+    <message>
+        <source>Cannot undo the OCR acquisition</source>
+        <translation>Az OCR felvétel nem vonható vissza</translation>
+    </message>
+</context>
+<context>
+    <name>decolog::core::QslOcrSearch</name>
+    <message>
+        <source>Choose a valid UTC date and time</source>
+        <translation>Válasszon egy érvényes UTC dátumot és időt</translation>
+    </message>
+    <message>
+        <source>Choose a callsign and an open file-backed log</source>
+        <translation>Válasszon egy hívójelet és egy megnyitott fájlalapú naplót</translation>
+    </message>
+    <message>
+        <source>Cannot open the log for searching</source>
+        <translation>Nem lehet megnyitni a naplót kereséshez</translation>
+    </message>
+    <message>
+        <source>Cannot search the log</source>
+        <translation>Nem lehet keresni a naplóban</translation>
+    </message>
+    <message>
+        <source>Search cancelled</source>
+        <translation>Keresés megszakítva</translation>
+    </message>
+    <message>
+        <source>The open log changed</source>
+        <translation>A nyitott napló megváltozott</translation>
+    </message>
+</context>
+<context>
+    <name>decolog::core::RadioNet</name>
+    <message>
+        <source>Log is not open</source>
+        <translation>A napló nincs megnyitva</translation>
+    </message>
+    <message>
+        <source>Radio net session not found</source>
+        <translation>Rádióhálózati munkamenet nem található</translation>
+    </message>
+    <message>
+        <source>Enter a session name (up to 160 characters)</source>
+        <translation>Adja meg a munkamenet nevét (legfeljebb 160 karakter)</translation>
+    </message>
+    <message>
+        <source>Enter a reminder duration from 1 to 86400 seconds</source>
+        <translation>Adja meg az emlékeztető időtartamát 1 és 86 400 másodperc között</translation>
+    </message>
+    <message>
+        <source>Cannot save session</source>
+        <translation>A munkamenet nem menthető</translation>
+    </message>
+    <message>
+        <source>Open an active radio net first</source>
+        <translation>Először nyisson meg egy aktív rádióhálózatot</translation>
+    </message>
+    <message>
+        <source>The log file changed; reopen it</source>
+        <translation>A naplófájl megváltozott; nyissa meg újra</translation>
+    </message>
+    <message>
+        <source>Invalid radio net reminder deadline</source>
+        <translation>Érvénytelen rádióháló emlékeztető határidő</translation>
+    </message>
+    <message>
+        <source>Radio net session changed; select it again</source>
+        <translation>A rádió net munkamenete megváltozott; válassza ki újra</translation>
+    </message>
+    <message>
+        <source>Use 2–32 letters, digits or slashes for the callsign</source>
+        <translation>Hívójelként használjon 2–32 betűt, számjegyet vagy perjelet</translation>
+    </message>
+    <message>
+        <source>Name or notes are too long</source>
+        <translation>A név vagy a megjegyzések túl hosszúak</translation>
+    </message>
+    <message>
+        <source>Cannot save check-in</source>
+        <translation>A bejelentkezést nem lehet menteni</translation>
+    </message>
+    <message>
+        <source>Participant changed; reopen the editor</source>
+        <translation>Résztvevő megváltozott; nyissa meg újra a szerkesztőt</translation>
+    </message>
+    <message>
+        <source>Cannot save participant</source>
+        <translation>A résztvevő nem menthető</translation>
+    </message>
+    <message>
+        <source>Invalid participant status</source>
+        <translation>Érvénytelen résztvevői állapot</translation>
+    </message>
+    <message>
+        <source>Participant not found</source>
+        <translation>Résztvevő nem található</translation>
+    </message>
+    <message>
+        <source>Cannot save status</source>
+        <translation>Az állapot nem menthető</translation>
+    </message>
+    <message>
+        <source>No available participants</source>
+        <translation>Nincs elérhető résztvevő</translation>
+    </message>
+    <message>
+        <source>Cannot save turn</source>
+        <translation>A fordulót nem lehet menteni</translation>
+    </message>
+    <message>
+        <source>Invalid movement</source>
+        <translation>Érvénytelen mozgás</translation>
+    </message>
+    <message>
+        <source>Participant is already at the edge</source>
+        <translation>A résztvevő már a szélén van</translation>
+    </message>
+    <message>
+        <source>Cannot reorder participant</source>
+        <translation>A résztvevőt nem lehet átrendelni</translation>
+    </message>
+    <message>
+        <source>Cannot close session</source>
+        <translation>Nem lehet bezárni a munkamenetet</translation>
+    </message>
+    <message>
+        <source>Select a closed session</source>
+        <translation>Válasszon egy zárt munkamenetet</translation>
+    </message>
+    <message>
+        <source>Cannot reopen session</source>
+        <translation>A munkamenet nem nyitható újra</translation>
+    </message>
+    <message>
+        <source>Select a session and a local export file</source>
+        <translation>Válasszon ki egy munkamenetet és egy helyi exportfájlt</translation>
+    </message>
+    <message>
+        <source>A file-backed log is required for export</source>
+        <translation>Az exportáláshoz fájlalapú napló szükséges</translation>
+    </message>
+    <message>
+        <source>The log file changed; reopen it before exporting</source>
+        <translation>A naplófájl megváltozott; exportálás előtt nyissa ki újra</translation>
+    </message>
+    <message>
+        <source>Choose a file outside the open log database</source>
+        <translation>Válasszon egy fájlt a nyitott naplóadatbázison kívül</translation>
+    </message>
+    <message>
+        <source>Export cancelled</source>
+        <translation>Exportálás megszakítva</translation>
+    </message>
+    <message>
+        <source>Export saved from the original log %1; the current log or session changed.</source>
+        <translation>Exportálás mentve az eredeti naplóból %1; az aktuális napló vagy munkamenet megváltozott.</translation>
+    </message>
+    <message>
+        <source>Export from the original log %1 failed: %2</source>
+        <translation>Nem sikerült exportálni az eredeti naplóból %1: %2</translation>
+    </message>
+</context>
+<context>
     <name>decolog::core::RigControl</name>
     <message>
         <source>Radio connected (rigctld %1:%2)</source>
@@ -14217,6 +24715,30 @@ A további mezők megmaradnak: %8</translation>
     <message>
         <source>Radio off</source>
         <translation>A rádió ki van kapcsolva</translation>
+    </message>
+    <message>
+        <source>Shared CAT: the radio has not confirmed RX yet. PTT release is still in progress.</source>
+        <translation>Megosztott CAT: a rádió még nem erősítette meg az RX-et. A PTT kiadása még folyamatban van.</translation>
+    </message>
+    <message>
+        <source>PTT release was not acknowledged. Check the radio&apos;s TX state.</source>
+        <translation>A PTT kiadását nem vették tudomásul. Ellenőrizze a rádió TX állapotát.</translation>
+    </message>
+    <message>
+        <source>Shared CAT: frequency check timed out before transmission.</source>
+        <translation>Megosztott CAT: a frekvencia ellenőrzése lejárt az átvitel előtt.</translation>
+    </message>
+    <message>
+        <source>Shared CAT: TX could not be confirmed; releasing PTT. Check the radio connection and PTT readback.</source>
+        <translation>Megosztott CAT: A TX nem erősíthető meg; PTT felszabadítása. Ellenőrizze a rádiókapcsolatot és a PTT visszaolvasást.</translation>
+    </message>
+    <message>
+        <source>Shared CAT: requested %1 Hz, radio reports %2 Hz. Transmission cancelled.</source>
+        <translation>Megosztott CAT: kért %1 Hz, rádió jelenti a %2 Hz. Az átvitel megszakítva.</translation>
+    </message>
+    <message>
+        <source>Shared CAT: could not verify the frequency before transmission.</source>
+        <translation>Megosztott CAT: nem sikerült ellenőrizni a frekvenciát az átvitel előtt.</translation>
     </message>
     <message>
         <source>The radio is not connected: nothing sent in CW</source>
@@ -14321,6 +24843,10 @@ A további mezők megmaradnak: %8</translation>
 <context>
     <name>decolog::core::RotorLink</name>
     <message>
+        <source>rotctld position has expired</source>
+        <translation>rotctld pozíció lejárt</translation>
+    </message>
+    <message>
         <source>Rotor: connected to DecoRotor on %1:%2</source>
         <translation>Forgató: csatlakozva a DecoRotorhoz itt: %1:%2</translation>
     </message>
@@ -14356,12 +24882,110 @@ A további mezők megmaradnak: %8</translation>
         <source>Rotor: connected to MicroHAM ARCO on %1</source>
         <translation>Rotor: csatlakozva a MicroHAM ARCO-hoz (%1)</translation>
     </message>
+    <message>
+        <source>Rotor gateway reported an unspecified error</source>
+        <translation>A Rotor átjáró meg nem határozott hibát jelentett</translation>
+    </message>
+    <message>
+        <source>rotctld command rejected: %1</source>
+        <translation>rotctld parancs elutasítva: %1</translation>
+    </message>
+    <message>
+        <source>Invalid rotctld position response</source>
+        <translation>Érvénytelen rotctld pozícióválasz</translation>
+    </message>
+</context>
+<context>
+    <name>decolog::core::RoverSession</name>
+    <message>
+        <source>Log is not open</source>
+        <translation>A napló nincs megnyitva</translation>
+    </message>
+    <message>
+        <source>Enter a session name and a valid locator</source>
+        <translation>Adja meg a munkamenet nevét és egy érvényes lokátort</translation>
+    </message>
+    <message>
+        <source>The selected station profile is not available</source>
+        <translation>A kiválasztott állomásprofil nem érhető el</translation>
+    </message>
+    <message>
+        <source>Cannot save rover session</source>
+        <translation>Nem menthető a rover munkamenet</translation>
+    </message>
+    <message>
+        <source>Enter a valid locator</source>
+        <translation>Adjon meg egy érvényes lokátort</translation>
+    </message>
+    <message>
+        <source>Start a rover session first</source>
+        <translation>Először indítson el egy rover munkamenetet</translation>
+    </message>
+    <message>
+        <source>Cannot save rover position</source>
+        <translation>Nem menthető a rover pozíciója</translation>
+    </message>
+    <message>
+        <source>No active rover session</source>
+        <translation>Nincs aktív rover munkamenet</translation>
+    </message>
+    <message>
+        <source>Rover session not found</source>
+        <translation>A Rover munkamenet nem található</translation>
+    </message>
+    <message>
+        <source>Cannot read rover session</source>
+        <translation>A rover munkamenet nem olvasható</translation>
+    </message>
+    <message>
+        <source>The QSO time is outside the rover position history</source>
+        <translation>A QSO idő kívül esik a rover pozícióelőzményén</translation>
+    </message>
+    <message>
+        <source>Several rover positions were recorded in this minute; resolve the QSO locator manually</source>
+        <translation>Ebben a percben több rover pozíciót is rögzítettek; manuálisan oldja meg a QSO lokátort</translation>
+    </message>
+    <message>
+        <source>Cannot read rover position history</source>
+        <translation>A rover pozícióelőzményei nem olvashatók</translation>
+    </message>
+    <message>
+        <source>System clock moved backwards; cannot record rover position</source>
+        <translation>A rendszeróra hátrafelé mozdult; nem tudja rögzíteni a rover pozícióját</translation>
+    </message>
 </context>
 <context>
     <name>decolog::core::SolarFetcher</name>
     <message>
         <source>The solar data cannot be read</source>
         <translation>A napadatok nem olvashatók</translation>
+    </message>
+</context>
+<context>
+    <name>decolog::core::SotaCatalogue</name>
+    <message>
+        <source>The download exceeds the size limit.</source>
+        <translation>A letöltés meghaladja a méretkorlátot.</translation>
+    </message>
+    <message>
+        <source>The download is too large or cannot be saved.</source>
+        <translation>A letöltés túl nagy, vagy nem menthető.</translation>
+    </message>
+    <message>
+        <source>Catalogue update cancelled.</source>
+        <translation>A katalógus frissítése megszakítva.</translation>
+    </message>
+    <message>
+        <source>The catalogue redirect is not permitted.</source>
+        <translation>A katalógus átirányítása nem engedélyezett.</translation>
+    </message>
+    <message>
+        <source>Cannot reset the download file.</source>
+        <translation>Nem lehet visszaállítani a letöltött fájlt.</translation>
+    </message>
+    <message>
+        <source>The catalogue download failed or was incomplete.</source>
+        <translation>A katalógus letöltése nem sikerült vagy nem fejeződött be.</translation>
     </message>
 </context>
 <context>
@@ -14396,6 +25020,49 @@ A további mezők megmaradnak: %8</translation>
     </message>
 </context>
 <context>
+    <name>decolog::core::TesseractOcr</name>
+    <message>
+        <source>OCR timed out</source>
+        <translation>Az OCR időtúllépés</translation>
+    </message>
+    <message>
+        <source>Cannot start the OCR engine</source>
+        <translation>Nem lehet elindítani az OCR motort</translation>
+    </message>
+    <message>
+        <source>OCR cancelled</source>
+        <translation>OCR törölve</translation>
+    </message>
+    <message>
+        <source>OCR output is too large</source>
+        <translation>Az OCR kimenet túl nagy</translation>
+    </message>
+    <message>
+        <source>OCR engine failed</source>
+        <translation>Az OCR motor meghibásodott</translation>
+    </message>
+    <message>
+        <source>Choose a readable local image up to 32 MB</source>
+        <translation>Válasszon egy legfeljebb 32 MB méretű, olvasható helyi képet</translation>
+    </message>
+    <message>
+        <source>Unsupported image or image dimensions too large</source>
+        <translation>Nem támogatott kép vagy a kép mérete túl nagy</translation>
+    </message>
+    <message>
+        <source>Tesseract OCR was not found</source>
+        <translation>A Tesseact OCR nem található</translation>
+    </message>
+    <message>
+        <source>Cannot create a temporary image copy</source>
+        <translation>Nem lehet ideiglenes képmásolatot létrehozni</translation>
+    </message>
+    <message>
+        <source>Cannot read the image</source>
+        <translation>A kép nem olvasható</translation>
+    </message>
+</context>
+<context>
     <name>decolog::core::TqslUploader</name>
     <message>
         <source>TQSL not found: install Trusted QSL, or set its path in Setup → QSL services</source>
@@ -14404,6 +25071,10 @@ A további mezők megmaradnak: %8</translation>
     <message>
         <source>TQSL has no certificate: import your LoTW certificate in TQSL first</source>
         <translation>A TQSL-nek nincs tanúsítványa: előbb olvasd be a LoTW-tanúsítványodat a TQSL-be</translation>
+    </message>
+    <message>
+        <source>TQSL stopped after launch; check LoTW before retrying</source>
+        <translation>A TQSL leállt az indítás után; ellenőrizze a LoTW-t, mielőtt újra próbálkozna</translation>
     </message>
     <message>
         <source>TQSL stopped unexpectedly</source>
@@ -14454,6 +25125,30 @@ A további mezők megmaradnak: %8</translation>
     <message>
         <source>Club Log: invalid real-time batch</source>
         <translation>Club Log: érvénytelen valós idejű köteg</translation>
+    </message>
+    <message>
+        <source>QRZ: API key is required</source>
+        <translation>QRZ: API-kulcs szükséges</translation>
+    </message>
+    <message>
+        <source>eQSL: username and password are required</source>
+        <translation>eQSL: felhasználónév és jelszó szükséges</translation>
+    </message>
+    <message>
+        <source>HRDLog: callsign and upload code are required</source>
+        <translation>HRDLog: hívójel és feltöltési kód szükséges</translation>
+    </message>
+    <message>
+        <source>Wavelog: API key and station are required</source>
+        <translation>Wavelog: API kulcs és állomás szükséges</translation>
+    </message>
+    <message>
+        <source>API key is required</source>
+        <translation>API-kulcs szükséges</translation>
+    </message>
+    <message>
+        <source>Club Log: invalid or conflicting ADIF; review the QSO before sending.</source>
+        <translation>Klubnapló: érvénytelen vagy ütköző ADIF; elküldés előtt nézze át a QSO-t.</translation>
     </message>
     <message>
         <source>Club Log: real-time batch HTTP %1; verify contacts before retrying</source>
@@ -14568,6 +25263,34 @@ A további mezők megmaradnak: %8</translation>
         <translation>Club Log REST: pontosan egy QSO és állomáshívójel szükséges</translation>
     </message>
     <message>
+        <source>CRX: API key is required</source>
+        <translation>CRX: API-kulcs szükséges</translation>
+    </message>
+    <message>
+        <source>CRX: QSO date or UTC time is missing or invalid</source>
+        <translation>CRX: A QSO dátum vagy az UTC idő hiányzik vagy érvénytelen</translation>
+    </message>
+    <message>
+        <source>HRDLog: response uncertain; check the remote log before retrying (%1)</source>
+        <translation>HRDLog: válasz bizonytalan; újrapróbálkozás előtt ellenőrizze a távoli naplót (%1)</translation>
+    </message>
+    <message>
+        <source>CRX: response lost; check the remote log before retrying (%1)</source>
+        <translation>CRX: válasz elveszett; újrapróbálkozás előtt ellenőrizze a távoli naplót (%1)</translation>
+    </message>
+    <message>
+        <source>CRX: response has a missing, invalid or unexpected QSO ID; check the remote log before retrying</source>
+        <translation>CRX: a válasz hiányzó, érvénytelen vagy váratlan QSO azonosítót tartalmaz; újrapróbálkozás előtt ellenőrizze a távoli naplót</translation>
+    </message>
+    <message>
+        <source>CRX: response uncertain; check the remote log before retrying (%1)</source>
+        <translation>CRX: válasz bizonytalan; újrapróbálkozás előtt ellenőrizze a távoli naplót (%1)</translation>
+    </message>
+    <message>
+        <source>Club Log REST: ambiguous response; check the remote log before retrying</source>
+        <translation>Club Log REST: kétértelmű válasz; újrapróbálkozás előtt ellenőrizze a távoli naplót</translation>
+    </message>
+    <message>
         <source>Club Log REST: HTTP %1 (%2)</source>
         <translation>Club Log REST: HTTP %1 (%2)</translation>
     </message>
@@ -14575,1059 +25298,13 @@ A további mezők megmaradnak: %8</translation>
         <source>Club Log REST: HTTP %1: %2</source>
         <translation>Club Log REST: HTTP %1: %2</translation>
     </message>
-</context>
-
-<context>
-    <name>RadioNetDialog</name>
     <message>
-        <source>Radio net manager</source>
-        <translation type="unfinished"></translation>
+        <source>Wavelog: response uncertain; check the remote log before retrying (%1)</source>
+        <translation>Wavelog: válasz bizonytalan; újrapróbálkozás előtt ellenőrizze a távoli naplót (%1)</translation>
     </message>
     <message>
-        <source>Roster entries do not create QSO</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Radio net session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>New session name</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>New radio net session name</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Start session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Close session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reopen</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Started: %1 UTC</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Start or select a session.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Callsign</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Participant callsign</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Name</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Participant name</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Notes</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Participant notes</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Check in</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Next turn</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Participants</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Participant status for %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Present</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Waiting</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Absent</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Departed</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Move %1 up</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Move %1 down</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Participants: %1 · Present: %2 · Waiting: %3 · Absent: %4 · Departed: %5 · Check-ins: %6</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Session history</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Newer</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Older</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reminder set for %1 UTC</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reminder cleared</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reminder (seconds)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reminder duration in seconds</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Set reminder</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Clear reminder</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reminder in %1 s</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reminder due</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Recent session history (latest 200)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Session started</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Session closed</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Session reopened</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Checked in · %1 · %2</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Checked in</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Turn</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Order changed</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Status: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Export radio net session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>JSON files (*.json)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Session exported.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Export failed: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Export JSON…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cancel export</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Finish or close the existing radio-net QSO draft first.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>New QSO…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Prepare QSO for %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reported session QSO</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Show history</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Show reported QSO</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reported metadata may come from an imported log and does not prove local participation.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reported participant: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-
-<context>
-    <name>decolog::core::RadioNet</name>
-    <message>
-        <source>Log is not open</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Radio net session not found</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Enter a session name (up to 160 characters)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Enter a reminder duration from 1 to 86400 seconds</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot save session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Open an active radio net first</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Use 2–32 letters, digits or slashes for the callsign</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Name or notes are too long</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot save check-in</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Invalid participant status</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Participant not found</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot save status</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>No available participants</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot save turn</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Invalid movement</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Participant is already at the edge</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot reorder participant</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot close session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Select a closed session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot reopen session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Select a session and a local export file</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>A file-backed log is required for export</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Choose a file outside the open log database</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Export cancelled</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>PredictDialog</name>
-    <message>
-        <source>PREDICT satellite tracker</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Read-only: the tracker controls neither radio nor rotor</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>PREDICT UDP server</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>IP address</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Tracker IP address</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Tracker port</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Exact satellite name</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Read snapshot</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Snapshot received</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Tracker error: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Enter a numeric IP, port and satellite name (up to 25 characters).</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reading…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Satellite: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Azimuth: %1° · Elevation: %2°</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Next AOS/LOS (Unix UTC): %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Doppler at 100 MHz: %1 Hz</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Received (UTC): %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>TLE epoch (UTC): %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>TLE age unavailable</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>TLE epoch is in the future; check clocks.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>TLE is %1 days old; update orbital data before use.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>TLE age: %1 days (check suitability for this satellite).</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>A received snapshot does not guarantee current tracking. PREDICT must be running and its orbital data must be maintained.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Port</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Load satellites</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Available tracked satellites</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Satellite list received</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Enter a numeric IP and a valid port.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Refresh automatically (2.5 s after each reading)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Predict next pass</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Following pass</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cancel prediction</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Predicting pass…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Pass received</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Enter a valid server and satellite name for pass prediction.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Pass UTC: %1 – %2 · maximum sampled elevation %3°</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Prediction TLE epoch: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Orbital data may be stale; verify before use.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Read the selected satellite first.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Finish or close the existing satellite QSO draft first.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Review the draft before saving; no radio command was sent.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Nominal uplink TX MHz</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Nominal downlink RX MHz</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Preview Doppler</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Corrected TX %1 MHz · RX %2 MHz</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Prepare QSO…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Tracker reading expired; read it again.</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>decolog::core::PredictTracker</name>
-    <message>
-        <source>A current PREDICT reading is required</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Enter valid positive TX and RX frequencies in MHz</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The tracker reading has expired; read it again</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Orbital data is old or dated in the future</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Doppler correction produced an invalid frequency</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>RoverDialog</name>
-    <message>
-        <source>Rover location history</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Manual QSO locations; no radio control</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>A session records locator changes. New manual QSO use the position for their UTC minute. Other incoming QSO are not changed.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>If positions change in the same minute, or an activation is active, enter My grid explicitly in the full QSO dialog.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>New rover session name</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Station locator</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Rover station locator</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Start rover</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Record position</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Close rover</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Active: %1 · current locator: %2</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>No active rover session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Rover session history</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>decolog::core::RoverSession</name>
-    <message>
-        <source>Log is not open</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Enter a session name and a valid locator</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The selected station profile is not available</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot save rover session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Enter a valid locator</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Start a rover session first</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot save rover position</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>No active rover session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Rover session not found</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The QSO time is outside the rover position history</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Several rover positions were recorded in this minute; resolve the QSO locator manually</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot read rover position history</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>System clock moved backwards; cannot record rover position</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>QslOcrDialog</name>
-    <message>
-        <source>Read QSL image locally</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Review every result</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Select a local QSL image</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Images (*.png *.jpg *.jpeg *.tif *.tiff *.bmp *.webp)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Local OCR is a suggestion only. Verify calls, dates, times and every other field against the image. It does not change the QSO or confirmation status.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Choose image…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>No image selected</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Read image</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Engine: %1 · English model</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Tesseract OCR is not installed or not on the search path.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reading locally…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Recognized text</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Low-confidence words (below 75/100; not a probability)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Use Import scan or image in the QSO detail to attach the original separately.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Unverified suggestions — select a callsign to search the current log.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Suggested callsigns</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Find exact callsign</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cancel search</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Date</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Time</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Band</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Mode</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Showing the first 100 matches; refine the search separately.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>No exact callsign matches in the current log.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Some suggestions are omitted; review the complete OCR text.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cancel</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Temporary image copy · SHA-256 %1…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Selected for attachment: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Approval stores the OCR image copy and recognized text with the selected QSO; it does not mark them confirmed.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Approve and attach copy</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cancel save</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Saved: %1 QSO, %2 new links</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Use Import scan or image in the QSO detail to attach a different file separately.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Select QSO %1 for attachment</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>decolog::core::TesseractOcr</name>
-    <message>
-        <source>OCR timed out</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot start the OCR engine</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>OCR cancelled</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>OCR output is too large</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>OCR engine failed</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Choose a readable local image up to 32 MB</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Unsupported image or image dimensions too large</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Tesseract OCR was not found</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot create a temporary image copy</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot read the image</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>decolog::core::QslOcrSearch</name>
-    <message>
-        <source>Choose a callsign and an open file-backed log</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot open the log for searching</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot search the log</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Search cancelled</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The open log changed</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>decolog::core::QslOcrAcquisition</name>
-    <message>
-        <source>Choose a completed OCR image and one to 100 QSO</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Invalid OCR acquisition</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The selected log is unavailable</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Invalid or duplicate QSO selection</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The OCR image copy is unavailable</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Acquisition cancelled</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The OCR image copy changed; read the image again</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>A selected QSO changed or is no longer available; search again</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot save the OCR acquisition</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Choose a QSO in an open file-backed log</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot open the log for reviewing acquisitions</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot review OCR acquisitions</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Review cancelled</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The open log changed</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Choose a saved OCR acquisition</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Undo cancelled</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Acquisition is unavailable or already undone</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>A QSO or attachment link changed; undo requires manual review</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Acquisition has no recorded QSO</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot undo the OCR acquisition</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>QslOcrHistoryDialog</name>
-    <message>
-        <source>OCR acquisition history</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Review every affected QSO</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Undo links created by this acquisition for up to %1 QSO? Existing or later-used links are protected. The image and audit record remain.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cancel</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Undo acquisition links</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>An acquisition can involve several QSO. Review every target before undoing it.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Refresh</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Newer</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Older</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Working…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Undone</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>No OCR acquisitions for this QSO.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Image SHA-256: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Affected QSO (new links are marked +):</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>changed or unavailable</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Recognized text (first 4096 characters)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Undo is unavailable because a link is legacy, changed or missing. Review manually.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Undo acquisition…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Undone at %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>Activation</name>
-    <message>
-        <source>Unsupported or invalid additional program: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Too many references for %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Invalid or duplicate %1 reference: %2</source>
-        <translation type="unfinished"></translation>
+        <source>unexpected QSO count</source>
+        <translation>váratlan QSO szám</translation>
     </message>
 </context>
 </TS>

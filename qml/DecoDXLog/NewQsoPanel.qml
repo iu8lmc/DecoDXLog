@@ -58,10 +58,12 @@ GlassPanel {
     readonly property var liveCustomFields: decolog.newQsoCustomFields
     property var customFields: []
     property bool customRefreshPending: false
-    readonly property bool customDefinitionsChanged: JSON.stringify(customFields) !== JSON.stringify(liveCustomFields)
+    readonly property bool customDefinitionsDiffer: JSON.stringify(customFields) !== JSON.stringify(liveCustomFields)
     onLiveCustomFieldsChanged: {
-        if (!root.manualEntryStarted && !callField.text.trim().length && Object.keys(root.customAdifValues()).length === 0)
-            root.customFields=JSON.parse(JSON.stringify(root.liveCustomFields))
+        Qt.callLater(function() {
+            if (!root.manualEntryStarted && !callField.text.trim().length && Object.keys(root.customAdifValues()).length === 0)
+                root.customFields=JSON.parse(JSON.stringify(root.liveCustomFields))
+        })
     }
     property var experimentalSelection: ({})
     property var forcedDxcc: ({})
@@ -1112,7 +1114,7 @@ GlassPanel {
                 RowLayout {
                     Layout.fillWidth: true
                     spacing: 8
-                    visible: root.customDefinitionsChanged
+                    visible: root.customDefinitionsDiffer
                     Text { Layout.fillWidth: true; wrapMode: Text.Wrap; color: Theme.warningColor
                         text: qsTr("Custom field settings changed. Refresh the fields and review their values before saving.") }
                     GlassButton { text: qsTr("Refresh fields"); enabled: !root.customRefreshPending; onClicked: root.refreshCustomDefinitions() }

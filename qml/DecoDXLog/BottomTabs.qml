@@ -12,7 +12,7 @@ GlassPanel {
     // Per le prove: la previsione verso un locatore.
     function showForecast(grid) { currentTab = 5; propagationPanel.showForecast(grid) }
 
-    // 0 Awards · 1 Statistics · 2 QSL Upload · 3 Activity log · 4 DX Cluster · 5 Propagation
+    // 0 Awards · 1 Statistics · 2 QSL Upload · 3 Activity log · 4 DX Cluster · 5 Propagation · 6 FreeDV Reporter
     property int currentTab: 3
     signal awardRequested(string id)
     signal clusterRequested(int tab)
@@ -24,7 +24,7 @@ GlassPanel {
             spacing: 2
             Repeater {
                 model: [qsTr("Awards"), qsTr("Statistics"), qsTr("QSL Upload"), qsTr("Activity log"),
-                        qsTr("DX Cluster"), qsTr("Propagation")]
+                        qsTr("DX Cluster"), qsTr("Propagation"), qsTr("FreeDV Reporter")]
                 TabChip {
                     required property string modelData
                     required property int index
@@ -587,5 +587,8 @@ GlassPanel {
 
         // ── Propagazione ────────────────────────────────────────────────────
         PropagationPanel { id: propagationPanel }
+
+        // Feed pubblico di sola lettura, con collegamento avviato dall'utente.
+        FreeDvReporterPanel {}
     }
 }

@@ -35,8 +35,8 @@ signals:
 private:
     struct Task {
         QString service; QString target; QString profileUuid; QString account; quint64 generation{0};
-        QString sourceId; QString sourceHost; int sourcePort{0}; QString sourceLogin; QString sourceType;
-        QString commandSnapshot;
+        QString sourceId{}; QString sourceHost{}; int sourcePort{0}; QString sourceLogin{}; QString sourceType{};
+        QString commandSnapshot{};
     };
     bool currentLogMatches() const;
     bool profileMatches(const Task& task) const;

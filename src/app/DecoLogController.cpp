@@ -337,6 +337,7 @@ DecoLogController::DecoLogController(QObject* parent)
     : QObject(parent)
 {
     m_activityModel = new ActivityModel(kMaxActivity, this);
+    m_freeDvReporter = new FreeDvReporterController(this);
     m_qslPlanPool.setMaxThreadCount(1);
     m_dxCampaignPool.setMaxThreadCount(1);
     m_dxCampaignMonitor.setInterval(1000);

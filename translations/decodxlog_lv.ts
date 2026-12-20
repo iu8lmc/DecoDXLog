@@ -97,6 +97,21 @@
     </message>
 </context>
 <context>
+    <name>Activation</name>
+    <message>
+        <source>Unsupported or invalid additional program: %1</source>
+        <translation>Neatbalstīta vai nederīga papildu programma: %1</translation>
+    </message>
+    <message>
+        <source>Too many references for %1</source>
+        <translation>Pārāk daudz atsauču uz %1</translation>
+    </message>
+    <message>
+        <source>Invalid or duplicate %1 reference: %2</source>
+        <translation>Nederīga vai dublēta %1 atsauce: %2</translation>
+    </message>
+</context>
+<context>
     <name>ActivationController</name>
     <message>
         <source>Activation references cannot contain empty items</source>
@@ -105,6 +120,10 @@
     <message>
         <source>Activation references cannot contain duplicates: %1</source>
         <translation>Aktivizācijas atsauces nedrīkst saturēt dublikātus: %1</translation>
+    </message>
+    <message>
+        <source>The additional %1 reference conflicts with the primary reference.</source>
+        <translation>Papildu %1 atsauce ir pretrunā ar primāro atsauci.</translation>
     </message>
     <message>
         <source>Zones</source>
@@ -133,6 +152,30 @@
     <message>
         <source>W/VE QTH</source>
         <translation>W/VE QTH</translation>
+    </message>
+    <message>
+        <source>Cannot complete the log preview.</source>
+        <translation>Neizdevās pabeigt žurnāla priekšskatījumu.</translation>
+    </message>
+    <message>
+        <source>Cannot fingerprint the session QSO.</source>
+        <translation>Neizdevās noņemt pirkstu nospiedumus sesijai QSO.</translation>
+    </message>
+    <message>
+        <source>Cannot open a consistent preview of the log.</source>
+        <translation>Neizdevās atvērt pastāvīgu žurnāla priekšskatījumu.</translation>
+    </message>
+    <message>
+        <source>Cannot read the session QSO.</source>
+        <translation>Neizdevās nolasīt sesiju QSO.</translation>
+    </message>
+    <message>
+        <source>Preview cancelled.</source>
+        <translation>Priekšskatījums atcelts.</translation>
+    </message>
+    <message>
+        <source>The session journal is unavailable or inconsistent.</source>
+        <translation>Sesiju žurnāls nav pieejams vai ir pretrunīgs.</translation>
     </message>
 </context>
 <context>
@@ -210,6 +253,14 @@
         <translation>Konkursi un aktivizēšanas</translation>
     </message>
     <message>
+        <source>The log or QSO changed; recalculate the preview before opening it.</source>
+        <translation>Mainīts žurnāls vai QSO; pārrēķiniet priekšskatījumu pirms tā atvēršanas.</translation>
+    </message>
+    <message>
+        <source>Partition file saved. Review it before submission.</source>
+        <translation>Sadalījuma fails ir saglabāts. Pārskatiet to pirms iesniegšanas.</translation>
+    </message>
+    <message>
         <source>Call history file (N1MM format)</source>
         <translation>Call history fails (N1MM formāts)</translation>
     </message>
@@ -220,6 +271,50 @@
     <message>
         <source>All files (*)</source>
         <translation>Visi faili (*)</translation>
+    </message>
+    <message>
+        <source>Save programme partition</source>
+        <translation>Saglabājiet programmas nodalījumu</translation>
+    </message>
+    <message>
+        <source>Cannot start the export. Recalculate the preview and choose a different file.</source>
+        <translation>Nevar sākt eksportēšanu. Pārrēķiniet priekšskatījumu un izvēlieties citu failu.</translation>
+    </message>
+    <message>
+        <source>Import SOTA summit list CSV</source>
+        <translation>Importēt SOTA samita saraksta CSV</translation>
+    </message>
+    <message>
+        <source>CSV files (*.csv)</source>
+        <translation>CSV faili (*.csv)</translation>
+    </message>
+    <message>
+        <source>Cannot start the catalogue import.</source>
+        <translation>Nevar sākt kataloga importēšanu.</translation>
+    </message>
+    <message>
+        <source>SOTA catalogue downloaded over HTTPS and installed. The list is not signed.</source>
+        <translation>SOTA katalogs ir lejupielādēts, izmantojot HTTPS, un instalēts. Saraksts nav parakstīts.</translation>
+    </message>
+    <message>
+        <source>SOTA catalogue imported. File origin was not independently verified.</source>
+        <translation>SOTA katalogs importēts. Faila izcelsme netika neatkarīgi pārbaudīta.</translation>
+    </message>
+    <message>
+        <source>Import POTA park list CSV</source>
+        <translation>Importēt POTA parku sarakstu CSV</translation>
+    </message>
+    <message>
+        <source>POTA snapshot imported. File origin was not independently verified.</source>
+        <translation>POTA momentuzņēmums ir importēts. Faila izcelsme netika neatkarīgi pārbaudīta.</translation>
+    </message>
+    <message>
+        <source>Could not count QSO awaiting activation-period review.</source>
+        <translation>Nevarēja ieskaitīt QSO, kas gaida aktivizācijas perioda pārskatīšanu.</translation>
+    </message>
+    <message>
+        <source>%1 QSO awaiting activation-period review are excluded from session totals and exports. Identify them in the programme preview, then open each QSO for review.</source>
+        <translation>%1 QSO, kas gaida aktivizācijas perioda pārskatīšanu, tiek izslēgti no sesiju kopsummas un eksporta. Identificējiet tos programmas priekšskatījumā, pēc tam atveriet katru QSO pārskatīšanai.</translation>
     </message>
     <message>
         <source>pick it from the list</source>
@@ -264,6 +359,10 @@
     <message>
         <source>Shared on the network</source>
         <translation>Koplietots tīklā</translation>
+    </message>
+    <message>
+        <source>Shared serials are assigned on save. Without a received grant, a local number may be used; a network split or lost reply can cause duplicates. Uniqueness is not guaranteed.</source>
+        <translation>Koplietojamie seriāli tiek piešķirti saglabāšanas laikā. Bez saņemtās dotācijas var izmantot vietējo numuru; tīkla sadalīšana vai atbildes pazaudēšana var izraisīt dublikātus. Unikalitāte nav garantēta.</translation>
     </message>
     <message>
         <source>Bands of this edition</source>
@@ -314,6 +413,334 @@
         <translation>QSO saņem aktivizētāja laukus (MY_SIG, MY_SIG_INFO, MY_SOTA_REF…), vietas lokatoru un birku. Izsaukuma signāls, kas šajā sesijā jau nostrādāts tajā pašā joslā un režīmā, skaitās dublikāts, lai kad tas būtu bijis.</translation>
     </message>
     <message>
+        <source>Offline SOTA catalogue · list date %1 · %2 summits · installed %3 · file %4 · SHA-256 %5. %6</source>
+        <translation>Bezsaistes SOTA katalogs · saraksta datums %1 · %2 virsotnes · instalēta %3 · fails %4 · SHA-256 %5. %6</translation>
+    </message>
+    <message>
+        <source>HTTPS source: %1; list is not signed.</source>
+        <translation>HTTPS avots: %1; saraksts nav parakstīts.</translation>
+    </message>
+    <message>
+        <source>File origin is unverified.</source>
+        <translation>Faila izcelsme nav pārbaudīta.</translation>
+    </message>
+    <message>
+        <source>No offline SOTA catalogue installed. Download the official list, then import the CSV.</source>
+        <translation>Nav instalēts neviens bezsaistes SOTA katalogs. Lejupielādējiet oficiālo sarakstu un pēc tam importējiet CSV.</translation>
+    </message>
+    <message>
+        <source>Update SOTA list online</source>
+        <translation>Atjauniniet SOTA sarakstu tiešsaistē</translation>
+    </message>
+    <message>
+        <source>Cannot start SOTA update.</source>
+        <translation>Nevar sākt SOTA atjaunināšanu.</translation>
+    </message>
+    <message>
+        <source>Cancel SOTA import</source>
+        <translation>Atcelt SOTA importēšanu</translation>
+    </message>
+    <message>
+        <source>Import SOTA CSV…</source>
+        <translation>Importēt SOTA CSV…</translation>
+    </message>
+    <message>
+        <source>Summit reference, e.g. I/LM-001</source>
+        <translation>Virsotnes atsauce, piem. I/LM-001</translation>
+    </message>
+    <message>
+        <source>Check offline</source>
+        <translation>Pārbaudiet bezsaistē</translation>
+    </message>
+    <message>
+        <source>SOTA lookup: %1 · %2 · %3–%4. Catalogue presence and dates do not prove activation eligibility.</source>
+        <translation>SOTA meklēšana: %1 · %2 · %3–%4. Kataloga klātbūtne un datumi nepierāda aktivizācijas piemērotību.</translation>
+    </message>
+    <message>
+        <source>in list for this date</source>
+        <translation>sarakstā šim datumam</translation>
+    </message>
+    <message>
+        <source>outside listed dates</source>
+        <translation>ārpus uzskaitītajiem datumiem</translation>
+    </message>
+    <message>
+        <source>not found in imported list</source>
+        <translation>nav atrasts importēto sarakstā</translation>
+    </message>
+    <message>
+        <source>catalogue unavailable</source>
+        <translation>katalogs nav pieejams</translation>
+    </message>
+    <message>
+        <source>invalid date</source>
+        <translation>nederīgs datums</translation>
+    </message>
+    <message>
+        <source>Offline POTA snapshot · %1 parks · imported %2 · file %3 · SHA-256 %4. Local file origin is unverified.</source>
+        <translation>Bezsaistes POTA momentuzņēmums · %1 parki · importēti %2 · fails %3 · SHA-256 %4. Vietējā faila izcelsme nav pārbaudīta.</translation>
+    </message>
+    <message>
+        <source>No offline POTA snapshot installed. Download the park list, then import the CSV.</source>
+        <translation>Nav instalēts neviens bezsaistes POTA momentuzņēmums. Lejupielādējiet parku sarakstu un pēc tam importējiet CSV.</translation>
+    </message>
+    <message>
+        <source>Open POTA list source</source>
+        <translation>Atveriet POTA saraksta avotu</translation>
+    </message>
+    <message>
+        <source>Cancel POTA import</source>
+        <translation>Atcelt POTA importēšanu</translation>
+    </message>
+    <message>
+        <source>Import POTA CSV…</source>
+        <translation>Importēt POTA&#xa0;CSV…</translation>
+    </message>
+    <message>
+        <source>Park reference, e.g. US-0015@US-MD</source>
+        <translation>Parka atsauce, piem. US-0015@US-MD</translation>
+    </message>
+    <message>
+        <source>Check snapshot</source>
+        <translation>Pārbaudiet momentuzņēmumu</translation>
+    </message>
+    <message>
+        <source>POTA snapshot: %1 · %2 · listed locations %3 · requested location %4. This snapshot does not establish historical status or eligibility.</source>
+        <translation>POTA momentuzņēmums: %1 · %2 · norādītās atrašanās vietas %3 · pieprasītā atrašanās vieta %4. Šis momentuzņēmums nenosaka vēsturisko statusu vai piemērotību.</translation>
+    </message>
+    <message>
+        <source>active in snapshot</source>
+        <translation>aktīvs momentuzņēmumā</translation>
+    </message>
+    <message>
+        <source>inactive in snapshot</source>
+        <translation>neaktīvs momentuzņēmumā</translation>
+    </message>
+    <message>
+        <source>invalid reference</source>
+        <translation>nederīga atsauce</translation>
+    </message>
+    <message>
+        <source>listed in snapshot</source>
+        <translation>uzskaitīti momentuzņēmumā</translation>
+    </message>
+    <message>
+        <source>not listed in snapshot</source>
+        <translation>nav norādīts momentuzņēmumā</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>nezināms</translation>
+    </message>
+    <message>
+        <source>Closed tracked sessions: select one to review its reported QSO. Older untracked sessions are not inferred.</source>
+        <translation>Slēgtas izsekotās sesijas: atlasiet vienu, lai pārskatītu tās ziņoto QSO. Vecākas neizsekotās sesijas netiek izsecinātas.</translation>
+    </message>
+    <message>
+        <source>%1 · %2 – %3 UTC</source>
+        <translation>%1 · %2 – %3 UTC</translation>
+    </message>
+    <message>
+        <source>Session</source>
+        <translation>Sesija</translation>
+    </message>
+    <message>
+        <source>Preview</source>
+        <translation>Priekšskatījums</translation>
+    </message>
+    <message>
+        <source>Newer sessions</source>
+        <translation>Jaunākas sesijas</translation>
+    </message>
+    <message>
+        <source>Older sessions</source>
+        <translation>Vecākas sesijas</translation>
+    </message>
+    <message>
+        <source>Cancel programme preview</source>
+        <translation>Atcelt programmas priekšskatījumu</translation>
+    </message>
+    <message>
+        <source>Preview reported programme groups</source>
+        <translation>Priekšskatiet ziņoto programmu grupas</translation>
+    </message>
+    <message>
+        <source>Cancel partition export</source>
+        <translation>Atcelt nodalījuma eksportēšanu</translation>
+    </message>
+    <message>
+        <source>%1 QSO report this session. Groups are not eligibility checks or submission files; imported or edited identifiers can be inaccurate. Network QSO may be missing. Missing station call, operator or grid is shown as —. Recalculate after changes.</source>
+        <translation>%1 QSO ziņo par šo sesiju. Grupas nav atbilstības pārbaudes vai iesniegšanas faili; importētie vai rediģētie identifikatori var būt neprecīzi. Tīkla QSO var nebūt. Trūkst stacijas izsaukuma, operatora vai tīkla tiek parādīts kā —. Pārrēķināt pēc izmaiņām.</translation>
+    </message>
+    <message>
+        <source>Excluded from grouping: %1 missing/invalid UTC date; %2 without operator programme references; %3 awaiting activation-period review. %4 groups.</source>
+        <translation>Izslēgts no grupēšanas: %1 trūkst/nederīgs UTC datums; %2 bez operatora programmas norādēm; %3 gaida aktivizācijas perioda pārskatīšanu. %4 grupas.</translation>
+    </message>
+    <message>
+        <source>Excluded QSO #%1 · %2 · %3: %4</source>
+        <translation>Izslēgts QSO #%1 · %2 · %3: %4</translation>
+    </message>
+    <message>
+        <source>missing or invalid UTC date</source>
+        <translation>trūkst vai nav derīgs UTC datums</translation>
+    </message>
+    <message>
+        <source>activation period needs review</source>
+        <translation>aktivizācijas periods ir jāpārskata</translation>
+    </message>
+    <message>
+        <source>no operator programme reference</source>
+        <translation>nav operatora programmas atsauces</translation>
+    </message>
+    <message>
+        <source>Open QSO…</source>
+        <translation>Atvērt QSO…</translation>
+    </message>
+    <message>
+        <source>Previous exclusions</source>
+        <translation>Iepriekšējie izņēmumi</translation>
+    </message>
+    <message>
+        <source>Page %1</source>
+        <translation>Lapa %1</translation>
+    </message>
+    <message>
+        <source>Next exclusions</source>
+        <translation>Nākamie izņēmumi</translation>
+    </message>
+    <message>
+        <source>Possible POTA duplicates: %1 QSO. Account and location are not verified and other duplicates may be missed.</source>
+        <translation>Iespējamie POTA dublikāti: %1 QSO. Konts un atrašanās vieta nav verificēti, un citi dublikāti var tikt pazaudēti.</translation>
+    </message>
+    <message>
+        <source>Possible duplicate QSO #%1 · %2 · %3 · %4</source>
+        <translation>Iespējamais QSO dublikāts #%1 · %2 · %3 · %4</translation>
+    </message>
+    <message>
+        <source>Previous duplicates</source>
+        <translation>Iepriekšējie dublikāti</translation>
+    </message>
+    <message>
+        <source>Next duplicates</source>
+        <translation>Nākamie dublikāti</translation>
+    </message>
+    <message>
+        <source>POTA correspondent references to review: %1 QSO. Open a QSO to inspect its fields.</source>
+        <translation>POTA korespondentu atsauces uz pārskatīšanu: %1 QSO. Atveriet QSO, lai pārbaudītu tā laukus.</translation>
+    </message>
+    <message>
+        <source>POTA review QSO #%1 · %2 · %3: %4</source>
+        <translation>POTA apskats QSO #%1 · %2 · %3: %4</translation>
+    </message>
+    <message>
+        <source>multiple correspondent parks</source>
+        <translation>vairāki korespondentu parki</translation>
+    </message>
+    <message>
+        <source>unrecognized correspondent reference</source>
+        <translation>neatpazīta korespondenta atsauce</translation>
+    </message>
+    <message>
+        <source>SIG fields differ or are incomplete</source>
+        <translation>SIG lauki atšķiras vai ir nepilnīgi</translation>
+    </message>
+    <message>
+        <source>Previous review QSO</source>
+        <translation>Iepriekšējais apskats QSO</translation>
+    </message>
+    <message>
+        <source>Next review QSO</source>
+        <translation>Nākamais QSO apskats</translation>
+    </message>
+    <message>
+        <source>POTA group checks use the imported snapshot from %1 (SHA-256 %2). File origin is unverified; status is not historical and does not establish eligibility.</source>
+        <translation>POTA grupas pārbaudēs tiek izmantots no %1 (SHA-256 %2) importētais momentuzņēmums. Faila izcelsme nav pārbaudīta; statuss nav vēsturisks un nenosaka atbilstību.</translation>
+    </message>
+    <message>
+        <source>POTA snapshot unavailable; references could not be checked against a list.</source>
+        <translation>POTA momentuzņēmums nav pieejams; atsauces nevarēja salīdzināt ar sarakstu.</translation>
+    </message>
+    <message>
+        <source>SOTA group checks use list %1 (SHA-256 %2). %3 A listed date is not activation eligibility.</source>
+        <translation>SOTA grupas pārbaudēs izmanto sarakstu %1 (SHA-256 %2). %3 Norādītais datums nav piemērots aktivizēšanai.</translation>
+    </message>
+    <message>
+        <source>Downloaded over HTTPS; the list is not signed.</source>
+        <translation>Lejupielādēts, izmantojot HTTPS; saraksts nav parakstīts.</translation>
+    </message>
+    <message>
+        <source>SOTA catalogue unavailable; references could not be checked against a list.</source>
+        <translation>SOTA katalogs nav pieejams; atsauces nevarēja salīdzināt ar sarakstu.</translation>
+    </message>
+    <message>
+        <source>Review missing station and operator calls. POTA requires at least one; WWFF identifies the station and the individual operator separately. Counts do not validate callsigns or eligibility.</source>
+        <translation>Pārskatiet trūkstošās stacijas un operatora zvanus. POTA ir nepieciešams vismaz viens; WWFF staciju un atsevišķo operatoru identificē atsevišķi. Skaitļi neapstiprina izsaukuma signālus vai piemērotību.</translation>
+    </message>
+    <message>
+        <source>%1 · %2 · %3 UTC · station %4 · operator %5 · grid %6: %7 QSO</source>
+        <translation>%1 · %2 · %3 UTC · stacija %4 · operators %5 · režģis %6: %7 QSO</translation>
+    </message>
+    <message>
+        <source> · missing station call: %1; missing operator: %2; missing both: %3</source>
+        <translation> · pazudis stacijas izsaukums: %1; trūkst operatora: %2; trūkst abu: %3</translation>
+    </message>
+    <message>
+        <source> · reference does not match local syntax; verify it</source>
+        <translation> · atsauce neatbilst vietējai sintaksei; pārbaudiet to</translation>
+    </message>
+    <message>
+        <source> · correspondent park needs review: %1 QSO</source>
+        <translation> · korespondentparkam nepieciešams pārskatīt: %1 QSO</translation>
+    </message>
+    <message>
+        <source> · POTA snapshot: %1%2%3</source>
+        <translation> · POTA momentuzņēmums: %1%2%3</translation>
+    </message>
+    <message>
+        <source>not in imported snapshot</source>
+        <translation>nav importētajā momentuzņēmumā</translation>
+    </message>
+    <message>
+        <source>unavailable</source>
+        <translation>nav pieejams</translation>
+    </message>
+    <message>
+        <source>location listed in snapshot</source>
+        <translation>momentuzņēmumā norādītā atrašanās vieta</translation>
+    </message>
+    <message>
+        <source>location not listed in snapshot</source>
+        <translation>atrašanās vieta nav norādīta momentuzņēmumā</translation>
+    </message>
+    <message>
+        <source>location unknown</source>
+        <translation>atrašanās vieta nav zināma</translation>
+    </message>
+    <message>
+        <source> · SOTA list: %1%2</source>
+        <translation> · SOTA saraksts: %1%2</translation>
+    </message>
+    <message>
+        <source>listed for this day</source>
+        <translation>uzskaitīti šai dienai</translation>
+    </message>
+    <message>
+        <source>not in imported list</source>
+        <translation>nav importēto sarakstā</translation>
+    </message>
+    <message>
+        <source>Export…</source>
+        <translation>Eksportēt…</translation>
+    </message>
+    <message>
+        <source>Previous groups</source>
+        <translation>Iepriekšējās grupas</translation>
+    </message>
+    <message>
+        <source>Next groups</source>
+        <translation>Nākamās grupas</translation>
+    </message>
+    <message>
         <source>Export ADIF (%1)</source>
         <translation>Eksportēt ADIF (%1)</translation>
     </message>
@@ -359,19 +786,19 @@
     </message>
     <message>
         <source>Additional operator references (format checked; catalogue and eligibility not verified). Changes apply to future QSO only.</source>
-        <translation type="unfinished"></translation>
+        <translation>Papildu operatora atsauces (formāts pārbaudīts; katalogs un atbilstība nav pārbaudīta). Izmaiņas attiecas tikai uz turpmāko QSO.</translation>
     </message>
     <message>
         <source>If an additional program is also the primary kind, its references must match the primary reference.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ja papildu programma ir arī primārais veids, tās atsaucēm ir jāatbilst primārajai atsaucei.</translation>
     </message>
     <message>
         <source>Local QSO total; programme eligibility not verified</source>
-        <translation type="unfinished"></translation>
+        <translation>Vietējais QSO kopējais; programmas atbilstība nav pārbaudīta</translation>
     </message>
     <message>
         <source>The existing ADIF export is not split by programme, reference or UTC day. Review and prepare separate submission files as required.</source>
-        <translation type="unfinished"></translation>
+        <translation>Esošais ADIF eksports nav sadalīts pēc programmas, atsauces vai UTC&#xa0;dienām. Pārskatiet un pēc vajadzības sagatavojiet atsevišķus iesniegšanas failus.</translation>
     </message>
 </context>
 <context>
@@ -383,6 +810,14 @@
     <message>
         <source>Grid statistics</source>
         <translation>Lokatoru statistika</translation>
+    </message>
+    <message>
+        <source>QSO %1: invalid ADIF extra fields</source>
+        <translation>QSO %1: nederīgi ADIF papildu lauki</translation>
+    </message>
+    <message>
+        <source>QSO %1: ambiguous or invalid CREDIT_GRANTED field</source>
+        <translation>QSO %1: neskaidrs vai nederīgs lauks CREDIT_GRANTED</translation>
     </message>
     <message>
         <source>Diploma: 30 castles in 5 different regions (20 for stations outside Italy), at least one in the province of Cuneo. So far: %1 in %2 regions, Cuneo %3.</source>
@@ -415,6 +850,10 @@
     <message>
         <source>Official WAC counts six continents; Antarctica is shown but not counted.</source>
         <translation>Oficiālais WAC skaita sešus kontinentus; Antarktīda tiek rādīta, bet netiek skaitīta.</translation>
+    </message>
+    <message>
+        <source>Satellite DXCC preview: satellite contacts since 1 March 1965; LoTW or paper confirmations. Confirmation must identify a satellite QSO. Verify eligibility and credit with ARRL/LoTW; this is not official credit.</source>
+        <translation>Satelīta DXCC priekšskatījums: satelīta kontakti kopš 1965. gada 1. marta; LoTW vai papīra apstiprinājumi. Apstiprinājumā ir jānorāda satelīta QSO. Pārbaudiet atbilstību un kredītu ar ARRL/LoTW; tas nav oficiālais kredīts.</translation>
     </message>
     <message>
         <source>QSOs on 60 m are counted here, but the ARRL does not accept them: for the official count switch off &quot;60 m&quot;.</source>
@@ -536,8 +975,856 @@
         <translation>Digitālie</translation>
     </message>
     <message>
+        <source>Loading QSOs…</source>
+        <translation>Notiek QSO ielāde…</translation>
+    </message>
+    <message>
+        <source>Could not load QSOs; the log may have changed. Try again.</source>
+        <translation>Nevarēja ielādēt QSO; žurnāls var būt mainījies. Mēģiniet vēlreiz.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n QSO(s) with the current award filters · click a row to open</source>
+        <translation>
+            <numerusform>%n QSO ar esošajiem piešķiršanas filtriem · noklikšķiniet uz rindas, lai atvērtu</numerusform>
+            <numerusform>%n QSOs ar esošajiem piešķiršanas filtriem · noklikšķiniet uz rindas, lai atvērtu</numerusform>
+            <numerusform>%n QSOs ar esošajiem piešķiršanas filtriem · noklikšķiniet uz rindas, lai atvērtu</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>No received QSL</source>
+        <translation>Nav saņemts QSL</translation>
+    </message>
+    <message>
+        <source>Recorded ADIF credits: %1</source>
+        <translation>Ierakstītie ADIF kredīti: %1</translation>
+    </message>
+    <message>
+        <source>Open a log before saving goals</source>
+        <translation>Pirms mērķu saglabāšanas atveriet žurnālu</translation>
+    </message>
+    <message>
+        <source>The saved QSL goals changed. Reload them before saving.</source>
+        <translation>Mainīti saglabātie QSL mērķi. Pirms saglabāšanas atkārtoti ielādējiet tos.</translation>
+    </message>
+    <message>
+        <source>recorded sent %1 · %2 days ago (UTC)</source>
+        <translation>ierakstīts nosūtīts %1 · %2&#xa0;dienas pirms (UTC)</translation>
+    </message>
+    <message>
+        <source>recorded sent date %1 is in the future; verify</source>
+        <translation>ierakstītais nosūtīšanas datums %1 ir nākotnē; pārbaudīt</translation>
+    </message>
+    <message>
+        <source>sent date not recorded</source>
+        <translation>nosūtīšanas datums nav reģistrēts</translation>
+    </message>
+    <message>
+        <source>invalid sent date: %1</source>
+        <translation>nederīgs nosūtīšanas datums: %1</translation>
+    </message>
+    <message>
+        <source>Potential QSL plan</source>
+        <translation>Potenciālais QSL plāns</translation>
+    </message>
+    <message>
+        <source>Review before requesting; no messages are sent</source>
+        <translation>Pārskatiet pirms pieprasīšanas; ziņas netiek nosūtītas</translation>
+    </message>
+    <message>
+        <source>Potential benefits use current award filters and rules. Candidates are shown by QSO ID; priority greedily covers new benefits, with ties favouring sent/unconfirmed accepted services, then QSO ID. Costs and success probabilities are not ranked. Review before action.</source>
+        <translation>Potenciālie ieguvumi izmanto pašreizējos balvu filtrus un noteikumus. Kandidātus uzrāda QSO ID; prioritāte mantkārīgi aptver jaunas priekšrocības, ar saitēm dodot priekšroku nosūtītiem/neapstiprinātiem pieņemtajiem pakalpojumiem, pēc tam QSO ID. Izmaksas un veiksmes varbūtības nav sarindotas. Pārskatiet pirms darbības.</translation>
+    </message>
+    <message>
+        <source>Station: %1 · award account (exact local match): %2</source>
+        <translation>Stacija: %1 · balvu konts (precīza vietējā atbilstība): %2</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>nezināms</translation>
+    </message>
+    <message>
+        <source>all stations</source>
+        <translation>visas stacijas</translation>
+    </message>
+    <message>
+        <source>all accounts</source>
+        <translation>visi konti</translation>
+    </message>
+    <message>
+        <source>Calculating…</source>
+        <translation>Notiek aprēķināšana…</translation>
+    </message>
+    <message>
+        <source>Build plan</source>
+        <translation>Veidot plānu</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>Notīrīt</translation>
+    </message>
+    <message>
+        <source>Reload saved goals</source>
+        <translation>Atkārtoti ielādējiet saglabātos mērķus</translation>
+    </message>
+    <message>
+        <source>Select at least one award.</source>
+        <translation>Izvēlieties vismaz vienu balvu.</translation>
+    </message>
+    <message>
+        <source>Calculating from a log snapshot…</source>
+        <translation>Notiek aprēķins no žurnāla momentuzņēmuma…</translation>
+    </message>
+    <message>
+        <source>The log or award settings changed. Updating the plan…</source>
+        <translation>Mainīti žurnāla vai balvas iestatījumi. Notiek plāna atjaunināšana…</translation>
+    </message>
+    <message>
+        <source>%1 potential benefits · %2 candidate QSO</source>
+        <translation>%1 potenciālie ieguvumi · %2 kandidāts QSO</translation>
+    </message>
+    <message>
+        <source>Select awards and build a plan.</source>
+        <translation>Izvēlieties balvas un izveidojiet plānu.</translation>
+    </message>
+    <message>
+        <source>Paper routes by recorded QSL via text and channel; group benefits can overlap · %1 candidate(s) missing one or both</source>
+        <translation>Papīra maršruti, izmantojot ierakstītu QSL, izmantojot tekstu un kanālu; grupas priekšrocības var pārklāties · %1 kandidātiem trūkst viena vai abu</translation>
+    </message>
+    <message>
+        <source>Recorded electronic requests awaiting confirmation; potential benefits may overlap between services.</source>
+        <translation>Ierakstīti elektroniski pieprasījumi, kas gaida apstiprinājumu; potenciālie ieguvumi var pārklāties starp pakalpojumiem.</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · %3 potential benefits</source>
+        <translation>%1: %2 QSO · %3 potenciālie ieguvumi</translation>
+    </message>
+    <message>
+        <source>Show QSO</source>
+        <translation>Rādīt QSO</translation>
+    </message>
+    <message>
+        <source>Show QSO awaiting %1</source>
+        <translation>Rādīt QSO gaida %1</translation>
+    </message>
+    <message>
+        <source>Potential benefits without a recorded sent or received confirmation; some may be queued. Station use of these services is unknown: verify independently. Benefits can overlap across services.</source>
+        <translation>Iespējamie ieguvumi bez ierakstīta nosūtīta vai saņemta apstiprinājuma; daži var būt rindā. Šo pakalpojumu stacijas izmantošana nav zināma: pārbaudiet neatkarīgi. Pakalpojumu priekšrocības var pārklāties.</translation>
+    </message>
+    <message>
+        <source> · queued %1 · requested by you %2</source>
+        <translation> · rindā %1 · jūs pieprasījāt %2</translation>
+    </message>
+    <message>
+        <source>Show unverified QSO for %1</source>
+        <translation>Rādīt nepārbaudītu QSO %1</translation>
+    </message>
+    <message>
+        <source>Queued</source>
+        <translation>Rindā</translation>
+    </message>
+    <message>
+        <source>Show queued QSO for %1</source>
+        <translation>Rādīt QSO rindā %1</translation>
+    </message>
+    <message>
+        <source>Requested</source>
+        <translation>Pieprasīts</translation>
+    </message>
+    <message>
+        <source>Show requested QSO for %1</source>
+        <translation>Rādīt pieprasīto QSO priekš %1</translation>
+    </message>
+    <message>
+        <source>Showing queued QSO for %1</source>
+        <translation>Tiek rādīts %1 rindā esošais QSO</translation>
+    </message>
+    <message>
+        <source>Showing requested QSO for %1</source>
+        <translation>Tiek rādīts pieprasītais QSO %1</translation>
+    </message>
+    <message>
+        <source>Showing unverified QSO for %1</source>
+        <translation>Tiek rādīts nepārbaudīts QSO %1</translation>
+    </message>
+    <message>
+        <source>Showing QSO awaiting %1</source>
+        <translation>Tiek rādīts QSO, kas gaida %1</translation>
+    </message>
+    <message>
+        <source>Show all candidates</source>
+        <translation>Rādīt visus kandidātus</translation>
+    </message>
+    <message>
+        <source>bureau</source>
+        <translation>birojs</translation>
+    </message>
+    <message>
+        <source>direct</source>
+        <translation>tiešais</translation>
+    </message>
+    <message>
+        <source>QSO: %1 · potential benefits: %2</source>
+        <translation>QSO: %1 · potenciālie ieguvumi: %2</translation>
+    </message>
+    <message>
+        <source>Cost error: %1 — edit or clear it</source>
+        <translation>Izmaksu kļūda: %1 — rediģējiet vai notīriet to</translation>
+    </message>
+    <message>
+        <source>cost unknown</source>
+        <translation>izmaksas nav zināmas</translation>
+    </message>
+    <message>
+        <source>%1 %2 · %3</source>
+        <translation>%1 %2 · %3</translation>
+    </message>
+    <message>
+        <source>operator estimate</source>
+        <translation>operatora aplēse</translation>
+    </message>
+    <message>
+        <source>operator-supplied source: %1 (%2)</source>
+        <translation>operatora nodrošinātais avots: %1 (%2)</translation>
+    </message>
+    <message>
+        <source>Edit cost</source>
+        <translation>Rediģēt izmaksas</translation>
+    </message>
+    <message>
+        <source>manager unknown</source>
+        <translation>menedžeris nezināms</translation>
+    </message>
+    <message>
+        <source>Priority %1 · adds %2 · %3 already sent/unconfirmed</source>
+        <translation>Prioritāte %1 · pievieno %2 · %3 jau nosūtīts/neapstiprināts</translation>
+    </message>
+    <message>
+        <source>Review required: no accepted confirmation route is available</source>
+        <translation>Nepieciešama pārskatīšana: nav pieejams apstiprināts apstiprinājuma maršruts</translation>
+    </message>
+    <message>
+        <source>Alternative: its benefits are covered by higher-priority candidates</source>
+        <translation>Alternatīva: tās priekšrocības sedz augstākas prioritātes kandidāti</translation>
+    </message>
+    <message>
+        <source>alternatives: %1</source>
+        <translation>alternatīvas: %1</translation>
+    </message>
+    <message>
+        <source> (first %1 of %2)</source>
+        <translation> (pirmais %1 no %2)</translation>
+    </message>
+    <message>
+        <source>sent/unconfirmed alternatives: %1</source>
+        <translation>nosūtītās/neapstiprinātās alternatīvas: %1</translation>
+    </message>
+    <message>
+        <source>Sent/unconfirmed services: %1 · route source: %2 · observed: %3 · %4</source>
+        <translation>Nosūtītie/neapstiprinātie pakalpojumi: %1 · maršruta avots: %2 · novērots: %3 · %4</translation>
+    </message>
+    <message>
+        <source>none recorded</source>
+        <translation>neviens nav ierakstīts</translation>
+    </message>
+    <message>
+        <source>route age unknown</source>
+        <translation>maršruta vecums nav zināms</translation>
+    </message>
+    <message>
+        <source>route evidence older than 180 days; verify</source>
+        <translation>maršruta pierādījumi, kas vecāki par 180 dienām; pārbaudīt</translation>
+    </message>
+    <message>
+        <source>verify route</source>
+        <translation>pārbaudīt maršrutu</translation>
+    </message>
+    <message>
+        <source>Queued to send: %1 · Requested by you: %2 · Requested by the contacted station: %3</source>
+        <translation>Nosūtīšanas rindā: %1 · Jūs pieprasījāt: %2 · Pieprasīja saziņas stacija: %3</translation>
+    </message>
+    <message>
+        <source>Confirmation marked ignored or invalid: %1. Review its QSL status before using this route.</source>
+        <translation>Apstiprinājums atzīmēts kā ignorēts vai nederīgs: %1. Pirms šī maršruta izmantošanas pārskatiet tā QSL statusu.</translation>
+    </message>
+    <message>
+        <source>Sending marked ignored or invalid: %1. Review its QSL status before queueing.</source>
+        <translation>Sūtīšana atzīmēta kā ignorēta vai nederīga: %1. Pirms rindas pārskatiet tā QSL statusu.</translation>
+    </message>
+    <message>
+        <source>Open QSO</source>
+        <translation>Atveriet QSO</translation>
+    </message>
+    <message>
+        <source>View all alternatives</source>
+        <translation>Skatīt visas alternatīvas</translation>
+    </message>
+    <message>
+        <source>Review paper queue</source>
+        <translation>Pārskatiet papīra rindu</translation>
+    </message>
+    <message>
+        <source>Open paper QSL queue</source>
+        <translation>Atvērt papīra QSL rindu</translation>
+    </message>
+    <message>
+        <source>Review paper QSL queue</source>
+        <translation>Pārskatiet papīra QSL rindu</translation>
+    </message>
+    <message>
+        <source>No QSL will be sent</source>
+        <translation>QSL netiks nosūtīts</translation>
+    </message>
+    <message>
+        <source>Add %1 · QSO #%2 to the paper queue?</source>
+        <translation>Vai pievienot papīra rindai %1 · QSO #%2?</translation>
+    </message>
+    <message>
+        <source>Review the QSO and route first. Already queued, sent, confirmed, ignored, edited or changed-route records are left unchanged. A request from the contacted station can be queued. This does not send a request.</source>
+        <translation>Vispirms pārskatiet QSO un maršrutu. Rindā jau esošie, nosūtītie, apstiprinātie, ignorētie, rediģētie vai mainītie maršruta ieraksti tiek atstāti nemainīgi. Pieprasījumu no saziņas stacijas var ievietot rindā. Tas nenosūta pieprasījumu.</translation>
+    </message>
+    <message>
+        <source>Bureau</source>
+        <translation>Birojs</translation>
+    </message>
+    <message>
+        <source>Direct</source>
+        <translation>Tieša</translation>
+    </message>
+    <message>
+        <source>Confirm queue</source>
+        <translation>Apstiprināt rindu</translation>
+    </message>
+    <message>
+        <source>The plan changed. Rebuild and review the QSO.</source>
+        <translation>Plāns mainījās. Pārbūvējiet un pārskatiet QSO.</translation>
+    </message>
+    <message>
+        <source>The operation could not be started. Check the log and queue status.</source>
+        <translation>Operāciju nevarēja sākt. Pārbaudiet žurnāla un rindas statusu.</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Atcelt</translation>
+    </message>
+    <message>
+        <source>QSO alternatives</source>
+        <translation>QSO alternatīvas</translation>
+    </message>
+    <message>
+        <source>Potential alternatives for one benefit</source>
+        <translation>Viena labuma iespējamās alternatīvas</translation>
+    </message>
+    <message>
+        <source>Alternatives for %1</source>
+        <translation>%1 alternatīvas</translation>
+    </message>
+    <message>
+        <source>No alternatives</source>
+        <translation>Nav alternatīvu</translation>
+    </message>
+    <message>
+        <source>%1 alternatives · page starts at %2</source>
+        <translation>%1 alternatīvas · lapa sākas ar %2</translation>
+    </message>
+    <message>
+        <source>QSO #%1</source>
+        <translation>QSO #%1</translation>
+    </message>
+    <message>
+        <source>sent/unconfirmed on an accepted service</source>
+        <translation>nosūtīts/neapstiprināts pieņemtā pakalpojumā</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>Iepriekšējais</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>Nākamais</translation>
+    </message>
+    <message>
+        <source>Paper route cost</source>
+        <translation>Papīra maršruta izmaksas</translation>
+    </message>
+    <message>
+        <source>User supplied; not independently verified</source>
+        <translation>Lietotājs nodrošināts; nav neatkarīgi pārbaudīts</translation>
+    </message>
+    <message>
+        <source>The reviewed log or plan changed; reopen the cost editor.</source>
+        <translation>Pārskatītais žurnāls vai plāns mainīts; atkārtoti atveriet izmaksu redaktoru.</translation>
+    </message>
+    <message>
+        <source>%1 · %2. Amount is per route as entered; no currency conversion or source verification is performed.</source>
+        <translation>%1 · %2. Summa norādīta par maršrutu, kā ievadīts; netiek veikta valūtas konvertācija vai avota pārbaude.</translation>
+    </message>
+    <message>
+        <source>Amount, e.g. 12.50</source>
+        <translation>Summa, piem. 12.50</translation>
+    </message>
+    <message>
+        <source>Route cost amount</source>
+        <translation>Maršruta izmaksu summa</translation>
+    </message>
+    <message>
+        <source>Currency</source>
+        <translation>Valūta</translation>
+    </message>
+    <message>
+        <source>Route cost currency</source>
+        <translation>Maršruta izmaksu valūta</translation>
+    </message>
+    <message>
+        <source>Estimate</source>
+        <translation>Tāme</translation>
+    </message>
+    <message>
+        <source>Source supplied</source>
+        <translation>Piegādāts avots</translation>
+    </message>
+    <message>
+        <source>Source or note (required for source supplied)</source>
+        <translation>Avots vai piezīme (nepieciešams norādītajam avotam)</translation>
+    </message>
+    <message>
+        <source>Cost source</source>
+        <translation>Izmaksu avots</translation>
+    </message>
+    <message>
+        <source>Observation date YYYY-MM-DD (required for source supplied)</source>
+        <translation>Novērošanas datums YYYY-MM-DD (vajadzīgs avotam)</translation>
+    </message>
+    <message>
+        <source>Cost observation date</source>
+        <translation>Izmaksu novērošanas datums</translation>
+    </message>
+    <message>
+        <source>Save cost</source>
+        <translation>Ietaupiet izmaksas</translation>
+    </message>
+    <message>
+        <source>The open log changed. Reopen this editor.</source>
+        <translation>Atvērtais žurnāls ir mainīts. Atkārtoti atveriet šo redaktoru.</translation>
+    </message>
+    <message>
+        <source>Clear cost</source>
+        <translation>Skaidras izmaksas</translation>
+    </message>
+    <message>
+        <source>QSO %1: unrecognised propagation %2; review recorded path</source>
+        <translation>QSO %1: neatpazīta izplatīšanās %2; pārskatiet ierakstīto ceļu</translation>
+    </message>
+    <message>
+        <source>The preview changed; refresh it before exporting</source>
+        <translation>Priekšskatījums mainīts; atsvaidziniet to pirms eksportēšanas</translation>
+    </message>
+    <message>
+        <source>The preview changed; refresh it before importing</source>
+        <translation>Priekšskatījums mainīts; atsvaidziniet to pirms importēšanas</translation>
+    </message>
+    <message>
+        <source>Exported %1 QSO; %2 invalid UTC timestamps skipped. Review before uploading.</source>
+        <translation>Eksportēts %1 QSO; %2 ir izlaisti nederīgi UTC laikspiedoli. Pārskatiet pirms augšupielādes.</translation>
+    </message>
+    <message>
+        <source>Export failed: %1</source>
+        <translation>Eksportēšana neizdevās: %1</translation>
+    </message>
+    <message>
+        <source>Save VUCC review</source>
+        <translation>Saglabāt VUCC pārskatu</translation>
+    </message>
+    <message>
+        <source>Save failed: %1</source>
+        <translation>Saglabāt neizdevās: %1</translation>
+    </message>
+    <message>
+        <source>Review saved locally; it is not an ARRL application.</source>
+        <translation>Atsauksme saglabāta lokāli; tā nav ARRL lietojumprogramma.</translation>
+    </message>
+    <message>
+        <source>Open VUCC review</source>
+        <translation>Atveriet VUCC pārskatu</translation>
+    </message>
+    <message>
+        <source>Open failed: %1</source>
+        <translation>Atvēršana neizdevās: %1</translation>
+    </message>
+    <message>
+        <source>Review restored; verify current evidence before applying.</source>
+        <translation>Pārskats atjaunots; pirms pieteikuma iesniegšanas pārbaudiet pašreizējos pierādījumus.</translation>
+    </message>
+    <message>
+        <source>The review changed; refresh and check it.</source>
+        <translation>Pārskats mainījies; atsvaidziniet un pārbaudiet to.</translation>
+    </message>
+    <message>
+        <source>Export VUCC working list</source>
+        <translation>Eksportēt VUCC darba sarakstu</translation>
+    </message>
+    <message>
+        <source>CSV files (*.csv)</source>
+        <translation>CSV faili (*.csv)</translation>
+    </message>
+    <message>
+        <source>Working list exported. It is not an ARRL application.</source>
+        <translation>Darba saraksts eksportēts. Tā nav ARRL lietojumprogramma.</translation>
+    </message>
+    <message>
+        <source>VUCC candidate review</source>
+        <translation>VUCC kandidātu apskats</translation>
+    </message>
+    <message>
+        <source>Local LoTW or paper confirmation status only. Non-satellite contacts without propagation data are assumed non-satellite and require review. Verify confirmation, propagation, grids, location, band and account with ARRL; these candidates are not award credit.</source>
+        <translation>Tikai vietējā LoTW vai papīra apstiprinājuma statuss. Kontakti, kas nav satelīti, bez izplatības datiem, tiek uzskatīti par nesatelītiem un ir jāpārskata. Pārbaudiet apstiprinājumu, izplatību, režģus, atrašanās vietu, joslu un kontu ar ARRL; šie kandidāti nav apbalvoti.</translation>
+    </message>
+    <message>
+        <source>Cannot preview: %1</source>
+        <translation>Nevar priekšskatīt: %1</translation>
+    </message>
+    <message>
+        <source>invalid request</source>
+        <translation>nederīgs pieprasījums</translation>
+    </message>
+    <message>
+        <source>Reset selections and refresh</source>
+        <translation>Atiestatīt atlasi un atsvaidzināt</translation>
+    </message>
+    <message>
+        <source>Aeronautical calls need review. Confirm only if the other station was on the ground; contacts with aircraft in flight do not count.</source>
+        <translation>Aeronavigācijas izsaukumi ir jāpārskata. Apstipriniet tikai tad, ja otra stacija atradās uz zemes; kontakti ar lidmašīnu lidojumā netiek skaitīti.</translation>
+    </message>
+    <message>
+        <source>%1 · QSO %2 · %3</source>
+        <translation>%1 · QSO %2 · %3</translation>
+    </message>
+    <message>
+        <source>Undo ground confirmation</source>
+        <translation>Atsaukt zemes apstiprinājumu</translation>
+    </message>
+    <message>
+        <source>Confirm on ground</source>
+        <translation>Apstipriniet uz zemes</translation>
+    </message>
+    <message>
+        <source>Operating-site screen: %1 QSO without usable location; %2 with incomplete, invalid or conflicting coordinates; %3 location pairs exceed %4 km under the assumptions below. Compared %5 of %6 unique locations; showing up to ten warnings. Coordinates are assumed WGS84 and accurate within 10 m; locator cells are broad. All positions and eligibility require review.%7</source>
+        <translation>Darbības vietas ekrāns: %1 QSO bez izmantojamās vietas; %2 ar nepilnīgām, nederīgām vai pretrunīgām koordinātām; %3 atrašanās vietu pāri pārsniedz %4 km saskaņā ar tālāk norādītajiem pieņēmumiem. Salīdzinātas %5 no %6 unikālajām vietām; rāda līdz desmit brīdinājumiem. Koordinātas tiek pieņemtas WGS84 un precīzas 10 m robežās; lokatora šūnas ir plašas. Visas pozīcijas un atbilstība ir jāpārskata.%7</translation>
+    </message>
+    <message>
+        <source> The screen is incomplete because there are too many locations.</source>
+        <translation> Ekrāns ir nepilnīgs, jo ir pārāk daudz atrašanās vietu.</translation>
+    </message>
+    <message>
+        <source>Grids shown come from the local QSO; their presence on the confirmation has not been verified.</source>
+        <translation>Parādītie režģi nāk no vietējā QSO; viņu klātbūtne apstiprinājumā nav pārbaudīta.</translation>
+    </message>
+    <message>
+        <source>Candidate grids and recorded evidence</source>
+        <translation>Kandidātu režģi un reģistrētie pierādījumi</translation>
+    </message>
+    <message>
+        <source>%1 · %7 · QSO %2 · local confirmation: %3%4 · %5 · %6</source>
+        <translation>%1 · %7 · QSO %2 · vietējais apstiprinājums: %3%4 · %5 · %6</translation>
+    </message>
+    <message>
+        <source> · other recorded: %1</source>
+        <translation> · cits ieraksts: %1</translation>
+    </message>
+    <message>
+        <source>propagation unreported; verify</source>
+        <translation>pavairošana nav reģistrēta; pārbaudīt</translation>
+    </message>
+    <message>
+        <source>satellite name missing; verify</source>
+        <translation>trūkst satelīta nosaukuma; pārbaudīt</translation>
+    </message>
+    <message>
+        <source>satellite %1 · TX %2 / RX %3</source>
+        <translation>satelīts %1 · TX %2 / RX %3</translation>
+    </message>
+    <message>
+        <source>propagation %1</source>
+        <translation>pavairošana %1</translation>
+    </message>
+    <message>
+        <source>callsign missing</source>
+        <translation>trūkst izsaukuma signāla</translation>
+    </message>
+    <message>
+        <source> · on ground: operator confirmed</source>
+        <translation> · uz zemes: operators apstiprināts</translation>
+    </message>
+    <message>
+        <source> · Alternatives (showing %1 of %2): %3</source>
+        <translation> · Alternatīvas (tiek rādīts %1 no %2): %3</translation>
+    </message>
+    <message>
+        <source> · LoTW observations (match unverified; showing %1 of %2): %3</source>
+        <translation> · LoTW novērojumi (atbilstība nav pārbaudīta; rāda %1 no %2): %3</translation>
+    </message>
+    <message>
+        <source>local grid listed</source>
+        <translation>norādīts vietējais tīkls</translation>
+    </message>
+    <message>
+        <source>different grid</source>
+        <translation>atšķirīgs režģis</translation>
+    </message>
+    <message>
+        <source>grid data unusable</source>
+        <translation>režģa dati nav lietojami</translation>
+    </message>
+    <message>
+        <source> · from previously merged QSO %1</source>
+        <translation> · no iepriekš apvienotā QSO %1</translation>
+    </message>
+    <message>
+        <source>‹</source>
+        <translation>‹</translation>
+    </message>
+    <message>
+        <source>Previous alternatives for %1</source>
+        <translation>Iepriekšējās %1 alternatīvas</translation>
+    </message>
+    <message>
+        <source>%1/%2</source>
+        <translation>%1/%2</translation>
+    </message>
+    <message>
+        <source>›</source>
+        <translation>›</translation>
+    </message>
+    <message>
+        <source>Next alternatives for %1</source>
+        <translation>Nākamās %1 alternatīvas</translation>
+    </message>
+    <message>
+        <source>Choose QSO…</source>
+        <translation>Izvēlieties QSO…</translation>
+    </message>
+    <message>
+        <source>History…</source>
+        <translation>Vēsture…</translation>
+    </message>
+    <message>
+        <source>Excluded or duplicate candidates</source>
+        <translation>Izslēgtie vai dublētie kandidāti</translation>
+    </message>
+    <message>
+        <source>Use this working list to review grid/callsign pairs against the ARRL record sheet or LoTW. It is not an application or proof of award credit.</source>
+        <translation>Izmantojiet šo darba sarakstu, lai pārskatītu režģa/izsaukuma signālu pārus, salīdzinot ar ARRL ierakstu lapu vai LoTW. Tas nav pieteikums vai balvas kredīta pierādījums.</translation>
+    </message>
+    <message>
+        <source>Save review…</source>
+        <translation>Saglabāt atsauksmi…</translation>
+    </message>
+    <message>
+        <source>Export working CSV…</source>
+        <translation>Eksportēt darba CSV…</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Aizvērt</translation>
+    </message>
+    <message>
+        <source>VUCC</source>
+        <translation>VUCC</translation>
+    </message>
+    <message>
+        <source>VUCC is an ARRL award for confirmed grids on eligible VHF and higher bands. This local preview is not official award credit.</source>
+        <translation>VUCC ir ARRL balva apstiprinātiem tīkliem piemērotās VHF un augstākās joslās. Šis vietējais priekšskatījums nav oficiāla balva.</translation>
+    </message>
+    <message>
+        <source>VUCC category</source>
+        <translation>VUCC kategorija</translation>
+    </message>
+    <message>
+        <source>Non-satellite</source>
+        <translation>Ne-satelīts</translation>
+    </message>
+    <message>
+        <source>Satellite</source>
+        <translation>Satelīts</translation>
+    </message>
+    <message>
+        <source>Open review…</source>
+        <translation>Atvērt atsauksmi…</translation>
+    </message>
+    <message>
+        <source>Review VUCC candidates</source>
+        <translation>Pārskatiet VUCC kandidātus</translation>
+    </message>
+    <message>
+        <source>Review</source>
+        <translation>Pārskats</translation>
+    </message>
+    <message>
+        <source>Use initial threshold</source>
+        <translation>Izmantojiet sākotnējo slieksni</translation>
+    </message>
+    <message>
+        <source>ARRL initial threshold: %1 grids (January 2026); your target remains editable.</source>
+        <translation>ARRL sākotnējais slieksnis: %1 režģi (2026.&#xa0;gada janvāris); jūsu mērķis joprojām ir rediģējams.</translation>
+    </message>
+    <message>
+        <source>No supported initial threshold for this selection.</source>
+        <translation>Šai atlasei netiek atbalstīts sākotnējais slieksnis.</translation>
+    </message>
+    <message>
+        <source>LoTW grid observation history</source>
+        <translation>LoTW tīkla novērojumu vēsture</translation>
+    </message>
+    <message>
+        <source>Stored observations are based on a local heuristic match and are not proof of award credit.</source>
+        <translation>Saglabātie novērojumi ir balstīti uz lokālu heiristisku atbilstību, un tie nav balvas iegūšanas pierādījums.</translation>
+    </message>
+    <message>
+        <source>%1 · grid %2 · boundary grids %3</source>
+        <translation>%1 · režģis %2 · robežrežģi %3</translation>
+    </message>
+    <message>
+        <source> · latest match: %1 seconds apart, station %2, LoTW update %3 (%4 contexts)</source>
+        <translation> · jaunākā atbilstība: %1 sekunžu intervāls, stacija %2, LoTW atjauninājums %3 (%4 konteksti)</translation>
+    </message>
+    <message>
+        <source>Page %1</source>
+        <translation>Lapa %1</translation>
+    </message>
+    <message>
+        <source>CQ DX Marathon</source>
+        <translation>CQ DX maratons</translation>
+    </message>
+    <message>
+        <source>Annual UTC programme: 1 January to 31 December. This local preview is not an official result.</source>
+        <translation>Ikgadējā UTC programma: no 1. janvāra līdz 31. decembrim. Šis vietējais priekšskatījums nav oficiāls rezultāts.</translation>
+    </message>
+    <message>
+        <source>CQ DX Marathon station profile</source>
+        <translation>CQ DX Marathon stacijas profils</translation>
+    </message>
+    <message>
+        <source>Choose station profile</source>
+        <translation>Izvēlieties stacijas profilu</translation>
+    </message>
+    <message>
         <source>Phone</source>
         <translation>Fone</translation>
+    </message>
+    <message>
+        <source>CQ DX Marathon band filter</source>
+        <translation>CQ DX Marathon joslas filtrs</translation>
+    </message>
+    <message>
+        <source>Review candidates</source>
+        <translation>Pārskatiet kandidātus</translation>
+    </message>
+    <message>
+        <source>Open reviewed JSON</source>
+        <translation>Atvērt pārskatīto JSON</translation>
+    </message>
+    <message>
+        <source>Export review ADIF</source>
+        <translation>Eksportēt pārskatu ADIF</translation>
+    </message>
+    <message>
+        <source>2026: one candidate per entity; zones are selected separately.</source>
+        <translation>2026.&#xa0;gads: viens kandidāts no katras vienības; zonas tiek atlasītas atsevišķi.</translation>
+    </message>
+    <message>
+        <source>Confirm that this station profile&apos;s QSOs are from one operating location; the profile alone does not verify this.</source>
+        <translation>Apstipriniet, ka šī stacijas profila QSO ir no vienas darbības vietas; profils vien to nepārbauda.</translation>
+    </message>
+    <message>
+        <source>A specific mode is a local analysis filter, not an official entry category.</source>
+        <translation>Konkrēts režīms ir vietējais analīzes filtrs, nevis oficiāla ieraksta kategorija.</translation>
+    </message>
+    <message>
+        <source>Review ADIF contains all QSO for the selected profile and year, including alternatives and stored fields. Inspect it and review eligibility in the official submission tool; exporting does not submit an entry.</source>
+        <translation>Pārskatīšanas ADIF satur visus QSO atlasītajam profilam un gadam, ieskaitot alternatīvas un saglabātos laukus. Pārbaudiet to un pārbaudiet atbilstību oficiālajā iesniegšanas rīkā; eksportējot neiesniedz ierakstu.</translation>
+    </message>
+    <message>
+        <source>DXCC / Marathon entities: %1 · WAZ zones: %2 · total: %3 · excluded: %4</source>
+        <translation>DXCC / Marathon vienības: %1 · WAZ zonas: %2 · kopā: %3 · izslēgtas: %4</translation>
+    </message>
+    <message>
+        <source>Reviewed JSON exported</source>
+        <translation>Pārskatītais JSON ir eksportēts</translation>
+    </message>
+    <message>
+        <source>Open CQ DX Marathon reviewed JSON</source>
+        <translation>Open CQ DX Marathon pārskatīja JSON</translation>
+    </message>
+    <message>
+        <source>Import failed: %1</source>
+        <translation>Importēšana neizdevās: %1</translation>
+    </message>
+    <message>
+        <source>Reviewed choices restored</source>
+        <translation>Pārskatītās izvēles atjaunotas</translation>
+    </message>
+    <message>
+        <source>CQ DX Marathon candidate review</source>
+        <translation>CQ DX Marathon kandidāta pārskats</translation>
+    </message>
+    <message>
+        <source>Preliminary data, not official credit. The 2026 list v1.1 is described as of 2023. Missing propagation does not prove a direct contact. JSON includes reviewed choices; review ADIF includes all alternatives. Review the entry in the official tool.</source>
+        <translation>Provizoriskie dati, nav oficiāls kredīts. 2026 saraksts v1.1 ir aprakstīts kā 2023. gads. Trūkstošā pavairošana nepierāda tiešu kontaktu. JSON ietver pārskatītas izvēles; pārskatīšana ADIF ietver visas alternatīvas. Pārskatiet ierakstu oficiālajā instrumentā.</translation>
+    </message>
+    <message>
+        <source>Recorded own grid squares: %1 · missing: %2 · invalid: %3. Different squares require review; matching squares do not prove a single location.</source>
+        <translation>Ierakstītie pašu režģa kvadrāti: %1 · trūkst: %2 · nederīgs: %3. Dažādiem kvadrātiem ir nepieciešams pārskats; saskaņot kvadrātu nav pierādīt vienu vietu.</translation>
+    </message>
+    <message>
+        <source>Entity candidates</source>
+        <translation>Struktūras kandidāti</translation>
+    </message>
+    <message>
+        <source>QSO %1 · %2 · Marathon entity %3 · DXCC %4 · REGION %5 · %6 · CQ zone %7 · %8 %9 · %10</source>
+        <translation>QSO %1 · %2 · Marathon vienība %3 · DXCC %4 · REĢIONS %5 · %6 · CQ zona %7 · %8 %9 · %10</translation>
+    </message>
+    <message>
+        <source>not recorded</source>
+        <translation>nav reģistrēts</translation>
+    </message>
+    <message>
+        <source> · %1 MHz</source>
+        <translation> · %1 MHz</translation>
+    </message>
+    <message>
+        <source>Next alternative</source>
+        <translation>Nākamā alternatīva</translation>
+    </message>
+    <message>
+        <source>Independent zone candidates</source>
+        <translation>Neatkarīgo zonu kandidāti</translation>
+    </message>
+    <message>
+        <source>QSO %1 · %2 · CQ zone %3 · DXCC %4 · %5 %6 · %7</source>
+        <translation>QSO %1 · %2 · CQ zona %3 · DXCC %4 · %5 %6 · %7</translation>
+    </message>
+    <message>
+        <source>Automatic selection exclusions and review warnings</source>
+        <translation>Automātiska izslēgšana no atlases un pārskatīšanas brīdinājumi</translation>
+    </message>
+    <message>
+        <source>Export CQ DX Marathon review ADIF</source>
+        <translation>Eksportēt CQ DX Marathon pārskats ADIF</translation>
+    </message>
+    <message>
+        <source>ADIF files (*.adi *.adif)</source>
+        <translation>ADIF faili (*.adi *.adif)</translation>
+    </message>
+    <message>
+        <source>Year or profile changed; select the file again.</source>
+        <translation>Gads vai profils mainīts; vēlreiz izvēlieties failu.</translation>
+    </message>
+    <message>
+        <source>Could not calculate awards: %1</source>
+        <translation>Neizdevās aprēķināt balvas: %1</translation>
+    </message>
+    <message>
+        <source>QSL plan</source>
+        <translation>QSL plāns</translation>
     </message>
     <message>
         <source>Confirmed by</source>
@@ -552,8 +1839,40 @@
         <translation>Visas stacijas</translation>
     </message>
     <message>
+        <source>Select recorded award account</source>
+        <translation>Izvēlieties ierakstīto piešķiršanas kontu</translation>
+    </message>
+    <message>
+        <source>All accounts</source>
+        <translation>Visi konti</translation>
+    </message>
+    <message>
+        <source>Choose account</source>
+        <translation>Izvēlieties kontu</translation>
+    </message>
+    <message>
+        <source>Award account (exact)</source>
+        <translation>Piešķiršanas konts (precīzi)</translation>
+    </message>
+    <message>
+        <source>Account (exact match)</source>
+        <translation>Konts (precīza atbilstība)</translation>
+    </message>
+    <message>
         <source>All tags</source>
         <translation>Visas birkas</translation>
+    </message>
+    <message>
+        <source>Sort by</source>
+        <translation>Kārtot pēc</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Vārds</translation>
+    </message>
+    <message>
+        <source>Prefix</source>
+        <translation>Prefikss</translation>
     </message>
     <message>
         <source>Claims</source>
@@ -644,6 +1963,14 @@
         <translation>nekad nav nostrādāts</translation>
     </message>
     <message>
+        <source>Confirmed</source>
+        <translation>Apstiprināti</translation>
+    </message>
+    <message>
+        <source>Worked</source>
+        <translation>Strādāja</translation>
+    </message>
+    <message>
         <source>Everything worked. Well done.</source>
         <translation>Viss nostrādāts. Labi padarīts.</translation>
     </message>
@@ -672,6 +1999,10 @@
         <translation>nostrādāti / apstiprināti</translation>
     </message>
     <message>
+        <source>Green: confirmed · amber: worked. Click a callsign to see the QSOs for that band; click the row for all bands.</source>
+        <translation>Zaļš: apstiprināts · dzintars: nostrādāts. Noklikšķiniet uz izsaukuma signāla, lai redzētu šīs joslas QSO; noklikšķiniet uz rindas visām joslām.</translation>
+    </message>
+    <message>
         <source>● confirmed  ○ worked  ·  double-click opens the first QSO. DXCC counts entities with a DXCC number; use Setup → General → Fill missing DXCC for older QSOs.</source>
         <translation>● apstiprināts  ○ nostrādāts  ·  dubultklikšķis atver pirmo QSO. DXCC skaita vienības ar DXCC numuru; vecākiem QSO izmanto Iestatījumi → Vispārīgi → Aizpildīt trūkstošos DXCC.</translation>
     </message>
@@ -689,7 +2020,7 @@
     </message>
     <message>
         <source>All files (*)</source>
-        <translation type="unfinished">Visi faili (*)</translation>
+        <translation>Visi faili (*)</translation>
     </message>
     <message>
         <source>Paste verified external result JSON</source>
@@ -744,14 +2075,6 @@
         <translation>Atlasīti: %1 · izslēgti: %2</translation>
     </message>
     <message>
-        <source>Entity candidates: %1 · zone candidates: %2 · excluded: %3</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Select a station profile above. Confirm that its QSOs are from one operating location; the profile alone does not verify this.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>VUCC preview</source>
         <translation>VUCC priekšskatījums</translation>
     </message>
@@ -793,7 +2116,7 @@
     </message>
     <message>
         <source>Candidate GRID4: %1 / %2 · excluded: %3 · external rules verified: %4</source>
-        <translation type="unfinished"></translation>
+        <translation>Kandidāts GRID4: %1 / %2 · izslēgts: %3 · ārējie noteikumi pārbaudīti: %4</translation>
     </message>
     <message>
         <source>yes</source>
@@ -802,6 +2125,14 @@
     <message>
         <source>no</source>
         <translation>nē</translation>
+    </message>
+    <message>
+        <source>Entity candidates: %1 · zone candidates: %2 · excluded: %3</source>
+        <translation>Vienības kandidāti: %1 · zona kandidāti: %2 · izslēgts: %3</translation>
+    </message>
+    <message>
+        <source>Select a station profile above. Confirm that its QSOs are from one operating location; the profile alone does not verify this.</source>
+        <translation>Izvēlieties stacijas profilu iepriekš. Apstipriniet, ka tās QSOs ir no vienas ekspluatācijas vietas; tikai profils to nepārbauda.</translation>
     </message>
 </context>
 <context>
@@ -891,6 +2222,10 @@
     <message>
         <source>Propagation</source>
         <translation>Izplatīšanās</translation>
+    </message>
+    <message>
+        <source>FreeDV Reporter</source>
+        <translation>FreeDV reportieris</translation>
     </message>
     <message>
         <source>Open statistics</source>
@@ -1060,6 +2395,10 @@
 <context>
     <name>BulkEditDialog</name>
     <message>
+        <source>Changed: %1 · unchanged: %2 · failed: %3</source>
+        <translation>Mainīts: %1 · nemainīgs: %2 · neizdevās: %3</translation>
+    </message>
+    <message>
         <source>CHANGE A FIELD ON %1 QSO</source>
         <translation>MAINĪT LAUKU %1 QSO</translation>
     </message>
@@ -1080,6 +2419,10 @@
         <translation>Tikai tur, kur lauks ir tukšs</translation>
     </message>
     <message>
+        <source>For QSL statuses, N is treated as empty. Other existing values are left unchanged when this option is enabled.</source>
+        <translation>QSL statusiem N tiek uzskatīts par tukšu. Citas esošās vērtības tiek atstātas nemainīgas, kad šī opcija ir iespējota.</translation>
+    </message>
+    <message>
         <source>With this many QSO the change runs in the background: the log stays usable and the progress shows in its header.</source>
         <translation>Ar tik daudz QSO izmaiņa notiek fonā: žurnāls paliek lietojams, un progress redzams tā galvenē.</translation>
     </message>
@@ -1088,19 +2431,199 @@
         <translation>Atcelt</translation>
     </message>
     <message>
+        <source>Hide</source>
+        <translation>Slēpt</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Aizvērt</translation>
+    </message>
+    <message>
         <source>Change %1 QSO</source>
         <translation>Mainīt %1 QSO</translation>
+    </message>
+    <message>
+        <source>Applying changes… Hiding this window does not cancel the operation.</source>
+        <translation>Notiek izmaiņu piemērošana... Paslēpjot šo logu, darbība netiek atcelta.</translation>
     </message>
 </context>
 <context>
     <name>Cabrillo</name>
     <message>
+        <source>A header field contains a control character; correct it before export.</source>
+        <translation>Galvenes laukā ir vadības rakstzīme; izlabojiet to pirms eksportēšanas.</translation>
+    </message>
+    <message>
         <source>The station callsign is missing</source>
         <translation>Trūkst stacijas izsaukuma signāla</translation>
     </message>
     <message>
+        <source>The station callsign contains invalid characters.</source>
+        <translation>Stacijas izsaukuma signāls satur nederīgas rakstzīmes.</translation>
+    </message>
+    <message>
         <source>The contest name is missing</source>
         <translation>Trūkst sacensību nosaukuma</translation>
+    </message>
+    <message>
+        <source>CQ WPX RTTY requires RTTY category mode.</source>
+        <translation>CQ WPX RTTY ir nepieciešams RTTY kategorijas režīms.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter requires MIXED, CW or SSB as the mode category; phone contacts may include FM.</source>
+        <translation>ARRL 10-Meter kā režīma kategoriju pieprasa MIXED, CW vai SSB; tālruņa kontaktos var būt FM.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter multi-operator entries require the mixed mode category.</source>
+        <translation>ARRL 10&#xa0;metru vairāku operatoru ierakstiem ir nepieciešama jauktā režīma kategorija.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter multi-operator entries require the operator callsigns.</source>
+        <translation>ARRL 10&#xa0;metru vairāku operatoru ierakstiem ir nepieciešami operatora izsaukuma signāli.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter requires the 10-meter band category.</source>
+        <translation>ARRL&#xa0;10&#xa0;Meter ir nepieciešama 10&#xa0;metru joslas kategorija.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter has no multi-operator QRP category.</source>
+        <translation>ARRL 10-Meter nav vairāku operatoru QRP kategorijas.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter multi-operator entries use one transmitter.</source>
+        <translation>ARRL 10&#xa0;metru vairāku operatoru ierakstiem tiek izmantots viens raidītājs.</translation>
+    </message>
+    <message>
+        <source>CQ WPX multi-operator entries require the operator callsigns.</source>
+        <translation>CQ WPX vairāku operatoru ierakstiem ir nepieciešami operatora izsaukuma signāli.</translation>
+    </message>
+    <message>
+        <source>CQ WPX multi-operator entries require the all band category.</source>
+        <translation>CQ WPX vairāku operatoru ierakstiem ir nepieciešama visu joslu kategorija.</translation>
+    </message>
+    <message>
+        <source>CQ WPX category band is not available for the selected contest.</source>
+        <translation>CQ WPX kategorijas josla nav pieejama atlasītajam konkursam.</translation>
+    </message>
+    <message>
+        <source>CQ WPX category mode must match the selected contest.</source>
+        <translation>CQ WPX kategorijas režīmam jāatbilst atlasītajam konkursam.</translation>
+    </message>
+    <message>
+        <source>CQ WW RTTY: QSO %1 has a missing or invalid callsign, UTC date or time.</source>
+        <translation>CQ WW RTTY: QSO %1 ir pazudis vai nederīgs izsaukuma signāls, UTC datums vai laiks.</translation>
+    </message>
+    <message>
+        <source>CQ WW RTTY: QSO %1 has a missing or invalid sent or received signal report.</source>
+        <translation>CQ WW RTTY: QSO %1 trūkst nosūtītā vai saņemtā signāla ziņojuma vai tas nav derīgs.</translation>
+    </message>
+    <message>
+        <source>CQ WW RTTY: QSO %1 needs a contest band or a frequency consistent with its band.</source>
+        <translation>CQ WW RTTY: QSO %1 ir nepieciešama konkursa josla vai frekvence, kas atbilst tās joslai.</translation>
+    </message>
+    <message>
+        <source>CQ WW RTTY: QSO %1 requires transmitter ID 0 or 1 in APP_DECOLOG_CONTEST_TX_ID.</source>
+        <translation>CQ WW RTTY: QSO %1 ir nepieciešams raidītāja&#xa0;ID&#xa0;0 vai&#xa0;1 lietotnē APP_DECOLOG_CONTEST_TX_ID.</translation>
+    </message>
+    <message>
+        <source>CQ WW RTTY: QSO %1 is not in RTTY mode.</source>
+        <translation>CQ WW RTTY: QSO %1 nav RTTY režīmā.</translation>
+    </message>
+    <message>
+        <source>CQ WW RTTY: QSO %1 requires sent and received exchanges with zone and location.</source>
+        <translation>CQ WW RTTY: QSO %1 nepieciešama nosūtīta un saņemta apmaiņa ar zonu un atrašanās vietu.</translation>
+    </message>
+    <message>
+        <source>CQ WW RTTY: QSO %1 has a sent location inconsistent with the DX station header.</source>
+        <translation>CQ WW RTTY: QSO %1 nosūtītā vieta neatbilst DX stacijas galvenei.</translation>
+    </message>
+    <message>
+        <source>CQ WW RTTY: QSO %1 has a received location inconsistent with its recorded DXCC; review the log.</source>
+        <translation>CQ WW RTTY: QSO %1 saņemtā atrašanās vieta neatbilst tās ierakstītajam DXCC; pārskatiet žurnālu.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter: QSO %1 has cross-band, relayed or satellite data, or an invalid receive frequency; review it before export.</source>
+        <translation>ARRL 10&#xa0;metrs: QSO %1 ir pārrobežu joslas, releju vai satelīta dati vai nederīga uztveršanas frekvence; pārskatiet to pirms eksportēšanas.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter: QSO %1 has a station callsign different from the header; review it before export.</source>
+        <translation>ARRL 10-Meter: QSO %1 stacijas izsaukuma signāls atšķiras no galvenes; pārskatiet to pirms eksportēšanas.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter: QSO %1 has a missing or invalid contest frequency, band or mode; correct it before export.</source>
+        <translation>ARRL 10&#xa0;metrs: QSO %1 trūkst konkursa frekvences, joslas vai režīma vai tā nav derīga; izlabojiet to pirms eksportēšanas.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter: QSO %1 is missing a sent or received signal report; correct it before export.</source>
+        <translation>ARRL 10-Meter: QSO %1 trūkst nosūtītā vai saņemtā signāla ziņojuma; izlabojiet to pirms eksportēšanas.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter: QSO %1 has a signal report that does not fit the Cabrillo field; correct it before export.</source>
+        <translation>ARRL 10-Meter: QSO %1 ir signāla ziņojums, kas neatbilst Cabrillo laukam; izlabojiet to pirms eksportēšanas.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter: QSO %1 is missing a recorded sent or received exchange; correct it before export.</source>
+        <translation>ARRL 10-Meter: QSO %1 trūkst ierakstītas nosūtītas vai saņemtas apmaiņas; izlabojiet to pirms eksportēšanas.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter: QSO %1 has an exchange that does not fit the Cabrillo field; correct it before export.</source>
+        <translation>ARRL 10-Meter: QSO %1 ir maiņa, kas neatbilst Cabrillo laukam; izlabojiet to pirms eksportēšanas.</translation>
+    </message>
+    <message>
+        <source>CQ WPX RTTY: QSO %1 has a mode or band outside the contest; review it before export.</source>
+        <translation>CQ WPX RTTY: QSO %1 ir režīms vai josla ārpus konkursa; pārskatiet to pirms eksportēšanas.</translation>
+    </message>
+    <message>
+        <source>CQ WPX: QSO %1 has a mode or band outside the contest; review it before export.</source>
+        <translation>CQ WPX: QSO %1 ir režīms vai josla ārpus konkursa; pārskatiet to pirms eksportēšanas.</translation>
+    </message>
+    <message>
+        <source>CQ WPX: QSO %1 is missing a sent or received signal report; correct it before export.</source>
+        <translation>CQ WPX: QSO %1 trūkst nosūtīta vai saņemta signāla ziņojuma; izlabojiet to pirms eksportēšanas.</translation>
+    </message>
+    <message>
+        <source>CQ WPX: QSO %1 has a signal report that does not fit the Cabrillo field; correct it before export.</source>
+        <translation>CQ WPX: QSO %1 ir signāla ziņojums, kas neatbilst Cabrillo laukam; izlabojiet to pirms eksportēšanas.</translation>
+    </message>
+    <message>
+        <source>CQ WPX: QSO %1 requires transmitter ID 0 or 1 for MULTI-TWO.</source>
+        <translation>CQ WPX: QSO %1 nepieciešams raidītāja ID 0 vai 1 MULTI-TWO.</translation>
+    </message>
+    <message>
+        <source>CQ WPX: QSO %1 has no valid recorded sent serial; correct it before export.</source>
+        <translation>CQ WPX: QSO %1 nav derīgas ierakstītas nosūtītas sērijas; izlabojiet to pirms eksportēšanas.</translation>
+    </message>
+    <message>
+        <source>CQ WPX: QSO %1 has no valid recorded received serial; correct it before export.</source>
+        <translation>CQ WPX: QSO %1 nav derīgas ierakstītas saņemtas sērijas; izlabojiet to pirms eksportēšanas.</translation>
+    </message>
+    <message>
+        <source>QSO %1 has no mode; correct it before export.</source>
+        <translation>QSO %1 nav režīma; izlabojiet to pirms eksportēšanas.</translation>
+    </message>
+    <message>
+        <source>QSO %1 has a missing or invalid frequency or band; correct it before export.</source>
+        <translation>QSO %1 trūkst vai nederīga frekvence vai josla; izlabojiet to pirms eksportēšanas.</translation>
+    </message>
+    <message>
+        <source>QSO %1 has whitespace or control characters in a signal report; correct it before export.</source>
+        <translation>QSO %1 signāla ziņojumā ir atstarpes vai vadības rakstzīmes; izlabojiet to pirms eksportēšanas.</translation>
+    </message>
+    <message>
+        <source>QSO %1 has a line break in its contest exchange; correct it before export.</source>
+        <translation>QSO %1 konkursa apmaiņā ir līnijas pārtraukums; izlabojiet to pirms eksportēšanas.</translation>
+    </message>
+    <message>
+        <source>QSO %1 has a missing or invalid callsign; correct it before export.</source>
+        <translation>QSO %1 ir pazudis vai nederīgs izsaukuma signāls; izlabojiet to pirms eksportēšanas.</translation>
+    </message>
+    <message>
+        <source>CQ WPX: QSO %1 is too long to place the transmitter ID in column 81; review its fields.</source>
+        <translation>CQ WPX: QSO %1 ir pārāk garš, lai ievietotu raidītāja ID 81. ailē; pārskatiet tās laukus.</translation>
+    </message>
+    <message>
+        <source>QSO %1 has a missing callsign or a missing or invalid date or time; correct it before export.</source>
+        <translation>QSO %1 trūkst izsaukuma signāla vai trūkst datuma vai laika, vai tas nav derīgs; izlabojiet to pirms eksportēšanas.</translation>
     </message>
     <message>
         <source>No usable QSO</source>
@@ -1146,6 +2669,18 @@ Tas izsaukuma signāls, ar ko strādā Decodium, šeit parādās pats.</translat
     <message>
         <source>NEW DXCC on %1</source>
         <translation>JAUNS DXCC uz %1</translation>
+    </message>
+    <message>
+        <source>Show map</source>
+        <translation>Rādīt karti</translation>
+    </message>
+    <message>
+        <source>Preview the flight from your station to this callsign</source>
+        <translation>Priekšskatiet lidojumu no savas stacijas uz šo izsaukuma signālu</translation>
+    </message>
+    <message>
+        <source>The station and destination positions are needed to show the map</source>
+        <translation>Lai parādītu karti, ir nepieciešamas stacijas un galamērķa pozīcijas</translation>
     </message>
     <message>
         <source>Distance</source>
@@ -1205,7 +2740,7 @@ Tas izsaukuma signāls, ar ko strādā Decodium, šeit parādās pats.</translat
     </message>
     <message>
         <source>Entity</source>
-        <translation type="unfinished">Vienība</translation>
+        <translation>Vienība</translation>
     </message>
     <message>
         <source>Loading QSOs…</source>
@@ -1230,6 +2765,10 @@ Tas izsaukuma signāls, ar ko strādā Decodium, šeit parādās pats.</translat
     <message>
         <source>Unconfirmed</source>
         <translation>Nav apstiprināts</translation>
+    </message>
+    <message>
+        <source>DXCC differs: CTY %1 (%2); callbook %3 (%4). Verify before logging.</source>
+        <translation>DXCC atšķiras: CTY %1 (%2); zvanu grāmata %3 (%4). Pirms pieteikšanās pārbaudiet.</translation>
     </message>
     <message>
         <source>View on QRZ.com</source>
@@ -1302,16 +2841,28 @@ Tas izsaukuma signāls, ar ko strādā Decodium, šeit parādās pats.</translat
         <translation>Izmaiņas tiek saglabātas uzreiz. Tiek glabāta bezsaistes kopija; „Pārlādēt” vēlreiz nolasa oriģinālo failu.</translation>
     </message>
     <message>
+        <source>Choosing a new source keeps this list&apos;s existing column settings.</source>
+        <translation>Izvēloties jaunu avotu, tiek saglabāti šī saraksta esošie kolonnu iestatījumi.</translation>
+    </message>
+    <message>
         <source>%1 entries · imported %2</source>
         <translation>%1 ieraksti · importēts %2</translation>
+    </message>
+    <message>
+        <source>Offline copy only; choose a source file to enable reload.</source>
+        <translation>Tikai bezsaistes kopija; izvēlieties avota failu, lai iespējotu atkārtotu ielādi.</translation>
     </message>
     <message>
         <source>Reload</source>
         <translation>Pārlādēt</translation>
     </message>
     <message>
+        <source>Choose source…</source>
+        <translation>Izvēlieties avotu…</translation>
+    </message>
+    <message>
         <source>Remove</source>
-        <translation type="unfinished">Noņemt</translation>
+        <translation>Noņemt</translation>
     </message>
     <message>
         <source>Add a list…</source>
@@ -1331,7 +2882,7 @@ Tas izsaukuma signāls, ar ko strādā Decodium, šeit parādās pats.</translat
     </message>
     <message>
         <source>Auto</source>
-        <translation type="unfinished">Auto</translation>
+        <translation>Auto</translation>
     </message>
     <message>
         <source>Comma</source>
@@ -1403,7 +2954,11 @@ Tas izsaukuma signāls, ar ko strādā Decodium, šeit parādās pats.</translat
     </message>
     <message>
         <source>All files (*)</source>
-        <translation type="unfinished">Visi faili (*)</translation>
+        <translation>Visi faili (*)</translation>
+    </message>
+    <message>
+        <source>Choose a local source for this list</source>
+        <translation>Izvēlieties šim sarakstam vietējo avotu</translation>
     </message>
     <message>
         <source>Remove list</source>
@@ -1486,6 +3041,18 @@ Tas izsaukuma signāls, ar ko strādā Decodium, šeit parādās pats.</translat
         <translation>DX klasteris</translation>
     </message>
     <message>
+        <source>%1 · radio %2 · rotor %3</source>
+        <translation>%1 · radio %2 · rotors %3</translation>
+    </message>
+    <message>
+        <source>No spot selected</source>
+        <translation>Nav izvēlēta neviena vieta</translation>
+    </message>
+    <message>
+        <source>Last: %1</source>
+        <translation>Pēdējais: %1</translation>
+    </message>
+    <message>
         <source>%1/%2 online</source>
         <translation>%1/%2 tiešsaistē</translation>
     </message>
@@ -1535,11 +3102,11 @@ Tas izsaukuma signāls, ar ko strādā Decodium, šeit parādās pats.</translat
     </message>
     <message>
         <source>DXCC</source>
-        <translation type="unfinished">DXCC</translation>
+        <translation>DXCC</translation>
     </message>
     <message>
         <source>Propagation</source>
-        <translation type="unfinished">Izplatīšanās</translation>
+        <translation>Izplatīšanās</translation>
     </message>
     <message>
         <source>Freshness min</source>
@@ -1556,6 +3123,22 @@ Tas izsaukuma signāls, ar ko strādā Decodium, šeit parādās pats.</translat
     <message>
         <source>Show in Call info</source>
         <translation>Rādīt sadaļā Izsaukuma info</translation>
+    </message>
+    <message>
+        <source>Tune on radio 1</source>
+        <translation>Klausieties radio 1</translation>
+    </message>
+    <message>
+        <source>Tune on radio 2</source>
+        <translation>Klausieties radio 2</translation>
+    </message>
+    <message>
+        <source>Point rotor 1</source>
+        <translation>Punkta rotors 1</translation>
+    </message>
+    <message>
+        <source>Point rotor 2</source>
+        <translation>Punkta rotors 2</translation>
     </message>
     <message>
         <source>Point the rotor at %1 (%2°)</source>
@@ -1682,6 +3265,18 @@ Tas izsaukuma signāls, ar ko strādā Decodium, šeit parādās pats.</translat
         <translation>reiz.</translation>
     </message>
     <message>
+        <source>Outside contest</source>
+        <translation>Ārpus sacensības</translation>
+    </message>
+    <message>
+        <source>Outside band</source>
+        <translation>Ārpus joslas</translation>
+    </message>
+    <message>
+        <source>Points ?</source>
+        <translation>Punkti?</translation>
+    </message>
+    <message>
         <source>unconf.</source>
         <translation>neapst.</translation>
     </message>
@@ -1731,7 +3326,7 @@ Tas izsaukuma signāls, ar ko strādā Decodium, šeit parādās pats.</translat
     </message>
     <message>
         <source>Modes</source>
-        <translation type="unfinished">Režīmi</translation>
+        <translation>Režīmi</translation>
     </message>
     <message>
         <source>DX Assistant available modes</source>
@@ -2154,6 +3749,10 @@ Tas izsaukuma signāls, ar ko strādā Decodium, šeit parādās pats.</translat
         <translation>Sacensības</translation>
     </message>
     <message>
+        <source>Unavailable</source>
+        <translation>Nav pieejams</translation>
+    </message>
+    <message>
         <source>Contest entry · no session</source>
         <translation>Konkursa ievade · nav sesijas</translation>
     </message>
@@ -2198,6 +3797,14 @@ Tas izsaukuma signāls, ar ko strādā Decodium, šeit parādās pats.</translat
         <translation>Nr s</translation>
     </message>
     <message>
+        <source>Band-scoped serial macros are unavailable while radio 2 has focus; select radio 1.</source>
+        <translation>Joslas diapazona sērijas makro nav pieejami, kamēr radio 2 ir fokuss; izvēlieties radio 1.</translation>
+    </message>
+    <message>
+        <source>The selected serial grant changed; review it before transmitting.</source>
+        <translation>Mainīta atlasītā sērijas dotācija; pārskatiet to pirms pārsūtīšanas.</translation>
+    </message>
+    <message>
         <source>%1 · log</source>
         <translation>%1 · žurnāls</translation>
     </message>
@@ -2212,6 +3819,22 @@ Tas izsaukuma signāls, ar ko strādā Decodium, šeit parādās pats.</translat
     <message>
         <source>Log</source>
         <translation>Žurnāls</translation>
+    </message>
+    <message>
+        <source>Use experimental serial %1 · band %2 · event %3 · authority %4</source>
+        <translation>Izmantot eksperimentālo seriālu %1 · josla %2 · notikums %3 · autoritāte %4</translation>
+    </message>
+    <message>
+        <source>Use experimental serial %1 · scope %2 · authority %3</source>
+        <translation>Izmantot eksperimentālo sērijas %1 · darbības joma %2 · autoritāte %3</translation>
+    </message>
+    <message>
+        <source>Use experimental serial: no grant available</source>
+        <translation>Izmantot eksperimentālu seriālu: dotācija nav pieejama</translation>
+    </message>
+    <message>
+        <source>UDP IDs are unauthenticated; multiple authorities can issue the same number. Verify before transmitting.</source>
+        <translation>UDP&#xa0;ID nav autentificēti; vairākas iestādes var izsniegt vienu un to pašu numuru. Pirms pārsūtīšanas pārbaudiet.</translation>
     </message>
     <message>
         <source>no known call</source>
@@ -2267,6 +3890,30 @@ Tas izsaukuma signāls, ar ko strādā Decodium, šeit parādās pats.</translat
 <context>
     <name>ContestNetPanel</name>
     <message>
+        <source>None</source>
+        <translation>Nav</translation>
+    </message>
+    <message>
+        <source>Offered</source>
+        <translation>Piedāvāja</translation>
+    </message>
+    <message>
+        <source>Pending</source>
+        <translation>Gaida</translation>
+    </message>
+    <message>
+        <source>Accepted</source>
+        <translation>Pieņemts</translation>
+    </message>
+    <message>
+        <source>Declined</source>
+        <translation>Noraidīts</translation>
+    </message>
+    <message>
+        <source>Completed</source>
+        <translation>Pabeigts</translation>
+    </message>
+    <message>
         <source>Station network</source>
         <translation>Stacijas tīkls</translation>
     </message>
@@ -2294,6 +3941,22 @@ Tas izsaukuma signāls, ar ko strādā Decodium, šeit parādās pats.</translat
         <source> · sent %1 · received %2</source>
         <translation> · nosūtīti %1 · saņemti %2</translation>
     </message>
+    <message>
+        <source>Serial experiment…</source>
+        <translation>Sērijveida eksperiments…</translation>
+    </message>
+    <message>
+        <source>Multiplier handoff…</source>
+        <translation>Reizinātāja nodošana…</translation>
+    </message>
+    <message>
+        <source>Compare logs…</source>
+        <translation>Salīdziniet žurnālus…</translation>
+    </message>
+    <message>
+        <source>QSO transfer experiment…</source>
+        <translation>QSO pārsūtīšanas eksperiments…</translation>
+    </message>
     <message numerus="yes">
         <source>%n QSO</source>
         <translation>
@@ -2317,6 +3980,630 @@ Tas izsaukuma signāls, ar ko strādā Decodium, šeit parādās pats.</translat
     <message>
         <source>Spot %1</source>
         <translation>Spots %1</translation>
+    </message>
+    <message>
+        <source>Multiplier handoff</source>
+        <translation>Reizinātāja nodošana</translation>
+    </message>
+    <message>
+        <source>Experimental station network</source>
+        <translation>Eksperimentālo staciju tīkls</translation>
+    </message>
+    <message>
+        <source>Enter a frequency in whole hertz.</source>
+        <translation>Ievadiet frekvenci veselos hercos.</translation>
+    </message>
+    <message>
+        <source>Station identities are not authenticated and delivery is not confirmed. Agree the same contest scope with the other station. This station ID: %1</source>
+        <translation>Stacijas identitāte nav autentificēta un piegāde nav apstiprināta. Piekrītu tai pašai konkursa jomai ar otru staciju. Šī stacija ID: %1</translation>
+    </message>
+    <message>
+        <source>Status messages can be lost and station identities can be impersonated. Retry or verify status with the other operator.</source>
+        <translation>Stāvokļa ziņojumus var pazaudēt un staciju identitātes var uzspiest. Mēģiniet vēlreiz vai pārbaudiet statusu ar otru operatoru.</translation>
+    </message>
+    <message>
+        <source>Accepted incoming skeds appear in Activity once per app session, from five minutes before to ten minutes after the scheduled time while this scope is configured.</source>
+        <translation>Pieņemtie ienākošie skati parādās darbībā vienu reizi uz programmas sesiju, no piecām minūtēm pirms līdz desmit minūtēm pēc ieplānotā laika, kamēr šī joma ir konfigurēta.</translation>
+    </message>
+    <message>
+        <source>Contest scope</source>
+        <translation>Konkursa joma</translation>
+    </message>
+    <message>
+        <source>Same scope on every station</source>
+        <translation>Viena un tā pati darbības joma katrā stacijā</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>Pielietot</translation>
+    </message>
+    <message>
+        <source>Active scope: %1</source>
+        <translation>Aktīvā darbības joma: %1</translation>
+    </message>
+    <message>
+        <source>none</source>
+        <translation>nav</translation>
+    </message>
+    <message>
+        <source>Recipient station ID</source>
+        <translation>Saņēmējstacijas ID</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Zvana signāls</translation>
+    </message>
+    <message>
+        <source>Frequency (Hz)</source>
+        <translation>Frekvence (Hz)</translation>
+    </message>
+    <message>
+        <source>Send offer</source>
+        <translation>Sūtīt piedāvājumu</translation>
+    </message>
+    <message>
+        <source>Sked time UTC (optional)</source>
+        <translation>Ratiņkrēsla laiks UTC (pēc izvēles)</translation>
+    </message>
+    <message>
+        <source>Skeds require a station version that supports them.</source>
+        <translation>Skaņiem ir nepieciešama stacijas versija, kas tos atbalsta.</translation>
+    </message>
+    <message>
+        <source>Received offers</source>
+        <translation>Saņemtie piedāvājumi</translation>
+    </message>
+    <message>
+        <source>%1 · %2 Hz · from %3 · %4 UTC</source>
+        <translation>%1 · %2 Hz · no %3 · %4 UTC</translation>
+    </message>
+    <message>
+        <source>Sked: %1</source>
+        <translation>Sped: %1</translation>
+    </message>
+    <message>
+        <source>Accept</source>
+        <translation>Pieņemt</translation>
+    </message>
+    <message>
+        <source>Decline</source>
+        <translation>Noraidīt</translation>
+    </message>
+    <message>
+        <source>Complete</source>
+        <translation>Pilnīga</translation>
+    </message>
+    <message>
+        <source>Resend status</source>
+        <translation>Atgriezt statusu</translation>
+    </message>
+    <message>
+        <source>History</source>
+        <translation>Vēsture</translation>
+    </message>
+    <message>
+        <source>Sent offers — reported status is unauthenticated</source>
+        <translation>Nosūtāmie piedāvājumi – paziņotais statuss ir neautentisks</translation>
+    </message>
+    <message>
+        <source>%1 · %2 Hz · to %3 · %4 UTC</source>
+        <translation>%1 · %2 Hz · līdz %3 · %4 UTC</translation>
+    </message>
+    <message>
+        <source>No status received</source>
+        <translation>Statuss nav saņemts</translation>
+    </message>
+    <message>
+        <source>Retry</source>
+        <translation>Mēģiniet vēlreiz</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Aizvērt</translation>
+    </message>
+    <message>
+        <source>Handoff history</source>
+        <translation>Nodošanas vēsture</translation>
+    </message>
+    <message>
+        <source>History begins when this feature is installed; older changes may be missing. Remote states are unauthenticated.</source>
+        <translation>Vēsture sākas, kad šī funkcija ir instalēta; var nebūt vecāku izmaiņu. Attālinātie stāvokļi nav autentificēti.</translation>
+    </message>
+    <message>
+        <source>%1 UTC · %2 → %3</source>
+        <translation>%1 UTC · %2 → %3</translation>
+    </message>
+    <message>
+        <source>Contest serial event review</source>
+        <translation>Konkursa seriāla notikumu apskats</translation>
+    </message>
+    <message>
+        <source>Event: %1 · session: %2</source>
+        <translation>Pasākums: %1 · sesija: %2</translation>
+    </message>
+    <message>
+        <source>No band serial event is bound to this session.</source>
+        <translation>Šai sesijai nav saistīts neviens grupas seriāla pasākums.</translation>
+    </message>
+    <message>
+        <source>Pending or unused granted requests from this station can be retired. Check whether a granted number was already sent on air; never reuse a retired number.</source>
+        <translation>Neapstiprinātie vai neizmantotie piešķirtie pieprasījumi no šīs stacijas var tikt atsaukti. Pārbaudiet, vai piešķirtais numurs jau ir nosūtīts ēterā; nekad atkārtoti neizmantojiet veco numuru.</translation>
+    </message>
+    <message>
+        <source>%1 · %2 · serial %3 · authority %4 · requester %5 · request %6</source>
+        <translation>%1 · %2 · sērijas %3 · iestāde %4 · pieprasītājs %5 · pieprasījums %6</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>pensijā</translation>
+    </message>
+    <message>
+        <source>paused: serial %1 already assigned</source>
+        <translation>pauzēts: sērijas %1 jau piešķirts</translation>
+    </message>
+    <message>
+        <source>paused: retired serial %1 returned</source>
+        <translation>apturēts: atgriezts seriāls %1</translation>
+    </message>
+    <message>
+        <source>Retire…</source>
+        <translation>Aiziet pensijā…</translation>
+    </message>
+    <message>
+        <source>Requests may change while you browse. Refresh before making decisions.</source>
+        <translation>Pārlūkošanas laikā pieprasījumi var mainīties. Pirms lēmumu pieņemšanas atsvaidziniet to.</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>Iepriekšējais</translation>
+    </message>
+    <message>
+        <source>Page %1</source>
+        <translation>Lapa %1</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>Nākamais</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>Atjaunināt</translation>
+    </message>
+    <message>
+        <source>Retire serial request?</source>
+        <translation>Vai atcelt sērijas pieprasījumu?</translation>
+    </message>
+    <message>
+        <source>Serial request retired. The authority may have reserved a serial; do not reuse it.</source>
+        <translation>Sērijas pieprasījums ir atcelts. Iestāde, iespējams, ir rezervējusi seriālu; neizmantojiet to atkārtoti.</translation>
+    </message>
+    <message>
+        <source>Retire granted serial %1 for %2? Check whether it was sent on air. It will be permanently unavailable for this request; never reuse it. A QSO already logged cannot be retired this way.</source>
+        <translation>Vai jums ir piešķirts %1 sērijas seriāls %2? Pārbaudiet, vai tas tika nosūtīts ēterā. Šim pieprasījumam tas pastāvīgi nebūs pieejams; nekad neizmantojiet to atkārtoti. Jau reģistrētu QSO šādā veidā nevar atsaukt.</translation>
+    </message>
+    <message>
+        <source>Retire request %1 for %2? The authority may already have reserved a serial. Never reuse that number.</source>
+        <translation>Vai noņemt pieprasījumu %1, kas paredzēts %2? Iespējams, iestāde jau ir rezervējusi seriālu. Nekad neizmantojiet šo numuru atkārtoti.</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Atcelt</translation>
+    </message>
+    <message>
+        <source>Retire request</source>
+        <translation>Pensijas pieprasījums</translation>
+    </message>
+    <message>
+        <source>Experimental serial authority</source>
+        <translation>Eksperimentālā seriālā autoritāte</translation>
+    </message>
+    <message>
+        <source>Test only · configured for this session</source>
+        <translation>Tikai tests · konfigurēts šai sesijai</translation>
+    </message>
+    <message>
+        <source>Experimental UDP serials. Sender IDs are not authenticated; multiple authorities can issue the same number. A grant must be selected explicitly for each manual QSO.</source>
+        <translation>Eksperimentālās UDP sērijas. Sūtītāja ID nav autentificētas; vairākas iestādes var izsniegt vienu un to pašu numuru. Katrai rokasgrāmatai ir jāizvēlas dotācija QSO.</translation>
+    </message>
+    <message>
+        <source>This station ID: %1. Select one authority for the contest. Configuration is cleared on restart; after reconfiguration a saved request resumes when the network is on. Leave both fields empty to disable.</source>
+        <translation>Šī stacija ID: %1. Izvēlieties vienu konkursa iestādi. Konfigurācija tiek notīrīta pārstartējot; pēc saglabātā pieprasījuma pārkonfigurācijas atsākas, kad tīkls ir ieslēgts. Atstājiet abus laukus tukšus, lai atspējotu.</translation>
+    </message>
+    <message>
+        <source>CQ WPX serials by band (experimental)</source>
+        <translation>CQ WPX seriāli pa joslām (eksperimentāli)</translation>
+    </message>
+    <message>
+        <source>Event ID</source>
+        <translation>Notikuma ID</translation>
+    </message>
+    <message>
+        <source>Band for this station</source>
+        <translation>Grupa šai stacijai</translation>
+    </message>
+    <message>
+        <source>For example: 20m</source>
+        <translation>Piemēram: 20m</translation>
+    </message>
+    <message>
+        <source>Use the same event ID and one authority on every station. Apply the new band before requesting a serial. Check the QSO band before transmitting.</source>
+        <translation>Izmantojiet vienu notikuma ID un vienu iestādi katrā stacijā. Pirms seriāla pieprasīšanas lietojiet jauno joslu. Pirms raidīšanas pārbaudiet QSO joslu.</translation>
+    </message>
+    <message>
+        <source>Authority station ID</source>
+        <translation>Pārvaldes stacijas ID</translation>
+    </message>
+    <message>
+        <source>Explicit authority ID</source>
+        <translation>Skaidri norādīts iestādes identifikators</translation>
+    </message>
+    <message>
+        <source>Minimum serial</source>
+        <translation>Minimālā sērija</translation>
+    </message>
+    <message>
+        <source>Review the old request before associating it with the current contest. Verify scope and authority with the other stations. Scope: %1 · authority: %2 · state: %3 · serial: %4 · request: %5 · contest session: %6 · contest: %7</source>
+        <translation>Pārskatīt veco pieprasījumu, pirms asociēt to ar pašreizējo konkursu. Pārbaudīt darbības jomu un pilnvaras ar citām stacijām. Darbības joma: %1 · iestāde: %2 · stāvoklis %3 · sērija: %4 · pieprasījums: %5 · Konkursa sesija: %6 · konkurss: %7</translation>
+    </message>
+    <message>
+        <source>Review band event</source>
+        <translation>Pārskatīšanas grupas pasākums</translation>
+    </message>
+    <message>
+        <source>Review old request</source>
+        <translation>Pārskatīt veco pieprasījumu</translation>
+    </message>
+    <message>
+        <source>No unbound request is available for review.</source>
+        <translation>Neatsaistīts pieprasījums pārskatīšanai nav pieejams.</translation>
+    </message>
+    <message>
+        <source>Associate with this contest</source>
+        <translation>Saistīts ar šo konkursu</translation>
+    </message>
+    <message>
+        <source>Request associated with this contest.</source>
+        <translation>Pieprasījums saistīts ar šo konkursu.</translation>
+    </message>
+    <message>
+        <source>Applied for this session.</source>
+        <translation>Pielietots šai sesijai.</translation>
+    </message>
+    <message>
+        <source>Request / retry</source>
+        <translation>Pieprasījums/atkārtojums</translation>
+    </message>
+    <message>
+        <source>Checking the saved request…</source>
+        <translation>Pārbauda saglabāto pieprasījumu...</translation>
+    </message>
+    <message>
+        <source>Experimental QSO transfer</source>
+        <translation>Eksperimentālais QSO pārnesums</translation>
+    </message>
+    <message>
+        <source>Shared-key mode encrypts only this experimental transfer. Group and station IDs remain visible; anyone with the key can impersonate a station. Legacy QSO and other network messages remain unencrypted. Use a new random key and transfer ID, and share the key separately.</source>
+        <translation>Koplietošanas taustiņu režīms šifrē tikai šo eksperimentālo pārsūtīšanu. Grupas un stacijas ID paliek redzami; jebkurš ar atslēgu var uzstāties stacijā. Legacy QSO un citi tīkla ziņojumi paliek nešifrēti. Lietojiet jaunu nejaušu atslēgu un pārsūtīšanas ID, un kopīgojiet atslēgu atsevišķi.</translation>
+    </message>
+    <message>
+        <source>Experimental UDP broadcast: QSO data is not encrypted and any listener on the network may read it. Station IDs are not authenticated. Only share data with trusted stations and networks.</source>
+        <translation>Eksperimentālā UDP pārraide: QSO dati nav šifrēti un jebkurš klausītājs tīklā var to nolasīt. Stacijas ID nav autentificēti. Tikai kopīgot datus ar uzticamām stacijām un tīkliem.</translation>
+    </message>
+    <message>
+        <source>Your station ID: %1. Both stations must enter the same transfer ID. The receiver arms first; the sender then sends one QSO. Received data is added only after review and confirmation.</source>
+        <translation>Jūsu stacijas ID: %1. Abām stacijām jāievada viens un tas pats pārsūtīšanas ID. Uztvērējs rokas pirmais; pēc tam sūtītājs nosūta vienu QSO. Saņemtie dati tiek pievienoti tikai pēc izskatīšanas un apstiprināšanas.</translation>
+    </message>
+    <message>
+        <source>Shared key (64 hexadecimal characters; optional)</source>
+        <translation>Koplietotā atslēga (64&#xa0;heksadecimālās rakstzīmes; neobligāti)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Rādīt</translation>
+    </message>
+    <message>
+        <source>Generate</source>
+        <translation>Ģenerēt</translation>
+    </message>
+    <message>
+        <source>Use key</source>
+        <translation>Izmantojiet atslēgu</translation>
+    </message>
+    <message>
+        <source>Set the same random key on both stations before arming or sending. Leave it empty and choose Use key for unencrypted mode. Keys are not saved and are removed from this session when this window closes.</source>
+        <translation>Pirms aktivizēšanas vai nosūtīšanas abās stacijās iestatiet vienu un to pašu izlases taustiņu. Atstājiet to tukšu un izvēlieties Izmantot atslēgu nešifrētajam režīmam. Atslēgas netiek saglabātas un tiek noņemtas no šīs sesijas, kad šis logs tiek aizvērts.</translation>
+    </message>
+    <message>
+        <source>Other station ID</source>
+        <translation>Citas stacijas ID</translation>
+    </message>
+    <message>
+        <source>Transfer ID</source>
+        <translation>Pārsūtīšanas&#xa0;ID</translation>
+    </message>
+    <message>
+        <source>QSO UUID to send</source>
+        <translation>QSO UUID nosūtīt</translation>
+    </message>
+    <message>
+        <source>Arm receiver</source>
+        <translation>Roku uztvērējs</translation>
+    </message>
+    <message>
+        <source>Send QSO</source>
+        <translation>Sūtīt QSO</translation>
+    </message>
+    <message>
+        <source>Request missing</source>
+        <translation>Trūkst pieprasījuma</translation>
+    </message>
+    <message>
+        <source>Review received QSO…</source>
+        <translation>Pārskats saņemts QSO…</translation>
+    </message>
+    <message>
+        <source>Cannot review the received QSO; check the current log.</source>
+        <translation>Nevar pārskatīt saņemto QSO; pārbaudiet pašreizējo žurnālu.</translation>
+    </message>
+    <message>
+        <source>Received %1 · UUID %2 · revision %3 · deleted %4</source>
+        <translation>Saņemts %1 · UUID %2 · pārskatīts %3 · dzēsts %4</translation>
+    </message>
+    <message>
+        <source>yes</source>
+        <translation>jā</translation>
+    </message>
+    <message>
+        <source>no</source>
+        <translation>nē</translation>
+    </message>
+    <message>
+        <source>The receiver automatically requests the first or missing fragments every two seconds. Transfer state expires after five minutes of inactivity. If integrity verification fails, arm the receiver again. Closing this window clears the transfer.</source>
+        <translation>Uztvērējs automātiski pieprasa pirmos vai trūkstošos fragmentus ik pēc divām sekundēm. Pārsūtīšanas statuss beidzas pēc piecu minūšu neaktivitātes. Ja integritātes pārbaude neizdodas, vēlreiz aktivizējiet uztvērēju. Aizverot šo logu, pārsūtīšana tiek notīrīta.</translation>
+    </message>
+    <message>
+        <source>Choose another DecoDXLog log</source>
+        <translation>Izvēlieties citu DecoDXLog žurnālu</translation>
+    </message>
+    <message>
+        <source>DecoDXLog logs (*.sqlite *.db)</source>
+        <translation>DecoDXLog žurnāli (*.sqlite *.db)</translation>
+    </message>
+    <message>
+        <source>All files (*)</source>
+        <translation>Visi faili (*)</translation>
+    </message>
+    <message>
+        <source>Cannot start comparison; choose an existing log and reopen the current log if necessary.</source>
+        <translation>Nevar sākt salīdzināšanu; izvēlieties esošu žurnālu un, ja nepieciešams, atkārtoti atveriet pašreizējo žurnālu.</translation>
+    </message>
+    <message>
+        <source>Compare station logs</source>
+        <translation>Salīdziniet staciju žurnālus</translation>
+    </message>
+    <message>
+        <source>Snapshot comparison · imports require confirmation</source>
+        <translation>Momentuzņēmumu salīdzinājums · importēšanai nepieciešams apstiprinājums</translation>
+    </message>
+    <message>
+        <source>Only current log</source>
+        <translation>Tikai pašreizējais žurnāls</translation>
+    </message>
+    <message>
+        <source>Only selected log</source>
+        <translation>Tikai izvēlētais žurnāls</translation>
+    </message>
+    <message>
+        <source>Revision differs</source>
+        <translation>Revīzija atšķiras</translation>
+    </message>
+    <message>
+        <source>Content differs</source>
+        <translation>Saturs atšķiras</translation>
+    </message>
+    <message>
+        <source>Deletion differs</source>
+        <translation>Dzēšana atšķiras</translation>
+    </message>
+    <message>
+        <source>Compare the open log with a local copy from another station. The comparison does not contact the station. Missing QSO can be imported after inspection and confirmation. Matching covers ADIF fields only; attachments and local metadata are excluded.</source>
+        <translation>Salīdziniet atvērto žurnālu ar lokālo kopiju no citas stacijas. Salīdzinājums nekontaktējas ar staciju. Trūkst QSO var importēt pēc pārbaudes un apstiprināšanas. Saskaņošana aptver tikai ADIF laukus; nav iekļauti pielikumi un lokālie metadati.</translation>
+    </message>
+    <message>
+        <source>Choose log…</source>
+        <translation>Izvēlēties žurnālu...</translation>
+    </message>
+    <message>
+        <source>Cancel comparison</source>
+        <translation>Atcelt salīdzinājumu</translation>
+    </message>
+    <message>
+        <source>Comparing snapshots…</source>
+        <translation>Salīdzinot momentuzņēmumus...</translation>
+    </message>
+    <message>
+        <source>A log changed or was replaced; compare again.</source>
+        <translation>Žurnāls mainīts vai tika nomainīts; salīdzināt vēlreiz.</translation>
+    </message>
+    <message>
+        <source>Matching %1 · only current %2 · only selected %3 · revision %4 · content %5 · deletion %6</source>
+        <translation>Atbilst %1 · tikai pašreizējam %2 · tikai izvēlētajam %3 · pārskatīšana %4 · saturs %5 · dzēšana %6</translation>
+    </message>
+    <message>
+        <source>Showing the first 200 differences; counts include all records.</source>
+        <translation>Parādot pirmās 200 atšķirības; skaits ietver visus ierakstus.</translation>
+    </message>
+    <message>
+        <source>Current: %1 %2 %3 %4 · rev %5</source>
+        <translation>Strāva: %1 %2 %3 %4 · rev %5</translation>
+    </message>
+    <message>
+        <source>Selected: %1 %2 %3 %4 · rev %5</source>
+        <translation>Izvēlēts: %1 %2 %3 %4 · rev %5</translation>
+    </message>
+    <message>
+        <source>Inspect all fields…</source>
+        <translation>Pārbaudīt visus laukus...</translation>
+    </message>
+    <message>
+        <source>A log changed; compare again.</source>
+        <translation>Žurnāls ir mainījies; salīdziniet vēlreiz.</translation>
+    </message>
+    <message>
+        <source>%1: current %2 · selected %3</source>
+        <translation>%1: pašreizējā %2 · izvēlētā %3</translation>
+    </message>
+    <message>
+        <source>not present</source>
+        <translation>nav</translation>
+    </message>
+    <message>
+        <source>%1 additional fields omitted</source>
+        <translation>%1 papildu lauki izlaisti</translation>
+    </message>
+    <message>
+        <source>Inspect QSO fields</source>
+        <translation>Inspicēt QSO laukus</translation>
+    </message>
+    <message>
+        <source>Read-only snapshot · no changes applied</source>
+        <translation>Tikai lasāms momentuzņēmums · nekādas izmaiņas nav piemērotas</translation>
+    </message>
+    <message>
+        <source>Fields are shown up to 2048 characters. Long values are marked; attachments and local metadata are not shown.</source>
+        <translation>Lauki tiek rādīti līdz 2048 rakstzīmēm. Gari lielumi tiek atzīmēti; pielikumi un lokālie metadati netiek rādīti.</translation>
+    </message>
+    <message>
+        <source>Sender %1 · source log %2</source>
+        <translation>Sūtītājs %1 · avota log %2</translation>
+    </message>
+    <message>
+        <source>Received over the network with a shared key. Any key holder can impersonate a station; verify the source before applying.</source>
+        <translation>Saņemts pa tīklu ar koplietotu atslēgu. Jebkurš atslēgas turētājs var uzstāties stacijā; pirms pieteikšanās pārbaudīt avotu.</translation>
+    </message>
+    <message>
+        <source>Received over the network without authentication. The sender can be impersonated; verify the source before applying.</source>
+        <translation>Saņemts tīklā bez autentificēšanas. Sūtītāju var uzspiest; pirms pieteikšanās pārbaudiet avotu.</translation>
+    </message>
+    <message>
+        <source>The received snapshot may no longer match the sender&apos;s current log.</source>
+        <translation>Saņemtais momentuzņēmums var vairs neatbilst sūtītāja aktīvajam žurnālam.</translation>
+    </message>
+    <message>
+        <source>Open and read every page of each long field before importing or applying. Remaining: %1</source>
+        <translation>Atvērt un izlasīt katru lapu no katra gara lauka pirms importēšanas vai pieteikšanās. Paliek: %1</translation>
+    </message>
+    <message>
+        <source>Reading QSO snapshots…</source>
+        <translation>Lasa QSO momentuzņēmumus...</translation>
+    </message>
+    <message>
+        <source>Read field name…</source>
+        <translation>Lasīt lauka nosaukumu...</translation>
+    </message>
+    <message>
+        <source>Read current value…</source>
+        <translation>Nolasīt pašreizējo vērtību...</translation>
+    </message>
+    <message>
+        <source>Read selected value…</source>
+        <translation>Lasīt izvēlēto vērtību...</translation>
+    </message>
+    <message>
+        <source>Import this missing QSO…</source>
+        <translation>Importēt šo trūkstošo QSO...</translation>
+    </message>
+    <message>
+        <source>Review deletion…</source>
+        <translation>Pārskatīt dzēšanu...</translation>
+    </message>
+    <message>
+        <source>Review selected changes…</source>
+        <translation>Pārskatīt izvēlētās izmaiņas...</translation>
+    </message>
+    <message>
+        <source>Read long field</source>
+        <translation>Lasīt garu lauku</translation>
+    </message>
+    <message>
+        <source>Read through position %1 of %2</source>
+        <translation>Ielasiet %1 pozīcijā %2</translation>
+    </message>
+    <message>
+        <source>Restart</source>
+        <translation>Pārstartēt</translation>
+    </message>
+    <message>
+        <source>Next page</source>
+        <translation>Nākamā lapa</translation>
+    </message>
+    <message>
+        <source>Import reviewed QSO?</source>
+        <translation>Importēt pārskatītu QSO?</translation>
+    </message>
+    <message>
+        <source>Received QSO imported.</source>
+        <translation>Saņemts importēts QSO.</translation>
+    </message>
+    <message>
+        <source>QSO imported. Compare the logs again.</source>
+        <translation>QSO importēts. Salīdzināt apaļkokus vēlreiz.</translation>
+    </message>
+    <message>
+        <source>Import this QSO into the current log? Its ADIF fields and QSL states will be copied. Attachments, local service metadata and station profile are not copied. The QSO may be included in the normal Cloud sync.</source>
+        <translation>Importēt šo QSO aktīvajā žurnālā? Tā ADIF lauki un QSL dati tiks kopēti. Pielikumi, lokālie servisa metadati un stacijas profils netiek kopēti. QSO var tikt iekļauti parastajā Cloud sinhronizācijā.</translation>
+    </message>
+    <message>
+        <source>The current log will be checked again. Existing or duplicate QSO are not overwritten.</source>
+        <translation>Aktīvais žurnāls tiks pārbaudīts vēlreiz. QSO nav pārrakstīts.</translation>
+    </message>
+    <message>
+        <source>The current log and selected log will be checked again. Existing or duplicate QSO are not overwritten.</source>
+        <translation>Aktīvais žurnāls un izvēlētais žurnāls tiks pārbaudīts vēlreiz. QSO nav pārrakstīts vai dublēts.</translation>
+    </message>
+    <message>
+        <source>Import QSO</source>
+        <translation>Importēt QSO</translation>
+    </message>
+    <message>
+        <source>Delete current QSO?</source>
+        <translation>Dzēst aktīvo QSO?</translation>
+    </message>
+    <message>
+        <source>Apply selected QSO fields?</source>
+        <translation>Pielietot izvēlētos QSO laukus?</translation>
+    </message>
+    <message>
+        <source>Received change applied.</source>
+        <translation>Saņemtās izmaiņas pielietotas.</translation>
+    </message>
+    <message>
+        <source>Change applied. Compare the logs again.</source>
+        <translation>Mainīt piemērots. Salīdzināt žurnālus vēlreiz.</translation>
+    </message>
+    <message>
+        <source>Delete the current QSO? It remains in history, and configured services may receive a deletion.</source>
+        <translation>Dzēst pašreizējo QSO? Tas paliek vēsturē, un konfigurētie servisi var saņemt dzēšanu.</translation>
+    </message>
+    <message>
+        <source>Replace the current QSO&apos;s ADIF fields and QSL states with the received values? Existing station profile and attachments remain. Configured services may receive the change.</source>
+        <translation>Aizvietot pašreizējos QSO ADIF laukus un QSL laukus ar saņemtajām vērtībām? Saglabājas esošais stacijas profils un pielikumi. Konfigurētie servisi var saņemt izmaiņas.</translation>
+    </message>
+    <message>
+        <source>Replace the current QSO&apos;s ADIF fields and QSL states with the selected log&apos;s values? Existing station profile and attachments remain. Configured services may receive the change.</source>
+        <translation>Aizvietot aktīvos QSO ADIF laukus un QSL laukus ar izvēlētajām žurnāla vērtībām? Saglabājas esošais stacijas profils un pielikumi. Konfigurētie servisi var saņemt izmaiņas.</translation>
+    </message>
+    <message>
+        <source>The QSO will be checked again. This is an explicit choice, not an automatic merge.</source>
+        <translation>QSO tiks vēlreiz pārbaudīts. Šī ir skaidra izvēle, nevis automātiska apvienošana.</translation>
+    </message>
+    <message>
+        <source>Delete QSO</source>
+        <translation>Dzēst QSO</translation>
+    </message>
+    <message>
+        <source>Apply changes</source>
+        <translation>Piemērot izmaiņas</translation>
     </message>
 </context>
 <context>
@@ -2432,8 +4719,520 @@ Tas izsaukuma signāls, ar ko strādā Decodium, šeit parādās pats.</translat
         <translation>%1 noteikumu programmā nav: QSO nonāk žurnālā un Cabrillo, bet rezultāts jāskaitīa citur.</translation>
     </message>
     <message>
+        <source>The contest score changed. Reopen this list to refresh it.</source>
+        <translation>Konkursa rezultāts ir mainījies. Atsvaidzināt šo sarakstu.</translation>
+    </message>
+    <message>
+        <source>The QSO or session changed. Refresh the contest score.</source>
+        <translation>QSO vai sesija mainīta. Atsvaidzināt konkursa rezultātu.</translation>
+    </message>
+    <message>
+        <source>The QSO or log changed. Run the review again.</source>
+        <translation>QSO vai log mainīts. Palaist pārskatīšanu vēlreiz.</translation>
+    </message>
+    <message>
+        <source>callsign missing</source>
+        <translation>trūkst izsaukuma signāla</translation>
+    </message>
+    <message>
+        <source>band missing</source>
+        <translation>nav joslas</translation>
+    </message>
+    <message>
+        <source>not on 10 metres</source>
+        <translation>nav uz 10 metriem</translation>
+    </message>
+    <message>
+        <source>mode missing</source>
+        <translation>Režīms trūkst</translation>
+    </message>
+    <message>
+        <source>mode not eligible</source>
+        <translation>režīms nav piemērots</translation>
+    </message>
+    <message>
+        <source>received report missing</source>
+        <translation>Saņemtā ziņojuma trūkst</translation>
+    </message>
+    <message>
+        <source>received report needs review</source>
+        <translation>Saņemtais ziņojums ir jāpārskata</translation>
+    </message>
+    <message>
+        <source>frequency invalid</source>
+        <translation>frekvence nav derīga</translation>
+    </message>
+    <message>
+        <source>frequency missing</source>
+        <translation>biežums nav</translation>
+    </message>
+    <message>
+        <source>frequency outside 10 metres</source>
+        <translation>frekvence ārpus 10 metriem,</translation>
+    </message>
+    <message>
+        <source>CW frequency outside contest limit</source>
+        <translation>CW frekvence ārpus konkursa ierobežojuma</translation>
+    </message>
+    <message>
+        <source>cross-band contact</source>
+        <translation>starpjoslu kontakts</translation>
+    </message>
+    <message>
+        <source>receive frequency invalid; review the contact</source>
+        <translation>saņemt frekvenci nederīgu; pārskatīt kontaktu</translation>
+    </message>
+    <message>
+        <source>contact through a repeater or gateway</source>
+        <translation>kontakts caur atkārtotāju vai vārteju</translation>
+    </message>
+    <message>
+        <source>internet-assisted path requires review; remote control alone may be permitted</source>
+        <translation>Ir jāpārskata interneta atbalsts; var atļaut tikai tālvadības pulti</translation>
+    </message>
+    <message>
+        <source>unrecognised propagation requires review</source>
+        <translation>neatzīta pavairošana ir jāpārskata</translation>
+    </message>
+    <message>
+        <source>satellite contact requires rule review</source>
+        <translation>Satelītu kontaktu prasa noteikumu pārskatīšana</translation>
+    </message>
+    <message>
+        <source>station origin not reviewed</source>
+        <translation>stacijas sākums nav pārskatīts</translation>
+    </message>
+    <message>
+        <source>received serial invalid</source>
+        <translation>saņēma seriālu nederīgs</translation>
+    </message>
+    <message>
+        <source>DXCC not verified or conflicts with origin</source>
+        <translation>DXCC nav pārbaudīts vai ir konflikti ar izcelsmi</translation>
+    </message>
+    <message>
+        <source>received exchange invalid</source>
+        <translation>ir saņēmis apmaiņu nederīgu</translation>
+    </message>
+    <message>
+        <source>contest period not reviewed</source>
+        <translation>konkursa periods nav pārskatīts</translation>
+    </message>
+    <message>
+        <source>QSO time unavailable</source>
+        <translation>QSO laiks nav pieejams</translation>
+    </message>
+    <message>
+        <source>outside contest period</source>
+        <translation>ārpus konkursa perioda</translation>
+    </message>
+    <message>
+        <source>QSO crosses contest start; review timing</source>
+        <translation>QSO krusti konkursa sākums; pārskats laiks</translation>
+    </message>
+    <message>
+        <source>recorded QSO end time is invalid</source>
+        <translation>ierakstītais QSO beigu laiks nav derīgs</translation>
+    </message>
+    <message>
+        <source>QSO end is at or beyond contest end; review timing</source>
+        <translation>QSO beigas ir konkursa beigās vai vēlāk; pārskatīšanas laiks</translation>
+    </message>
+    <message>
+        <source>contest-call identity not reviewed</source>
+        <translation>konkursa uzaicinājuma identitāte nav pārskatīta</translation>
+    </message>
+    <message>
+        <source>duplicate contacts have different multipliers; review both</source>
+        <translation>dublēt kontakti ir dažādi reizinātāji; pārskatīt gan</translation>
+    </message>
+    <message>
+        <source>excluded by operator from this preview</source>
+        <translation>operators izslēdz no šī priekšskatījuma</translation>
+    </message>
+    <message>
+        <source>outside the selected mode category</source>
+        <translation>ārpus izvēlētā režīma kategorijas</translation>
+    </message>
+    <message>
+        <source>needs review</source>
+        <translation>Vajadzības pārskatīšana</translation>
+    </message>
+    <message>
+        <source>candidate: %1 points, %2</source>
+        <translation>kandidāts: %1 punkti, %2</translation>
+    </message>
+    <message>
+        <source>duplicate candidate</source>
+        <translation>kandidāta dublikāts</translation>
+    </message>
+    <message>
+        <source>excluded: %1</source>
+        <translation>izņemot: %1</translation>
+    </message>
+    <message>
+        <source>check: %1</source>
+        <translation>pārbaudīt: %1</translation>
+    </message>
+    <message>
+        <source>The log or session changed. Run the review again.</source>
+        <translation>Mainīts žurnāls vai sesija. Atkārtoti palaist pārskatu.</translation>
+    </message>
+    <message>
+        <source>Declared operating time</source>
+        <translation>Deklarētais darbības laiks</translation>
+    </message>
+    <message>
+        <source>Enter every operating interval within the contest period, one UTC start/end pair per line. Silence between logged QSO does not establish an off period. Times and completeness are your declaration.</source>
+        <translation>Ievadiet katru darbības intervālu konkursa periodā, vienu UTC sākuma/gala pāri katrā rindā. Klusums starp pieslēdzies QSO neveido izslēgšanas periodu. Laiks un pilnīgums ir jūsu deklarācija.</translation>
+    </message>
+    <message>
+        <source>I included all operating intervals for this period</source>
+        <translation>Es iekļāvu visus darbības intervālus šim periodam</translation>
+    </message>
+    <message>
+        <source>Check declared time</source>
+        <translation>Pārbaudīt deklarēto laiku</translation>
+    </message>
+    <message>
+        <source>Declared: %1 h · Counted including short breaks: %2 h · Over 36 h: %3 · Breaks under 30 min: %4 · QSO outside declared intervals: %5 · Uncertain QSO: %6 · Duration needs review: %7. Verify the declaration and rules.</source>
+        <translation>Deklarēts: %1 h · Saskaitīts ar īsiem pārtraukumiem: %2 h · Virs 36 h: %3 · Pārtraukumi zem 30 min: %4 · QSO ārpus deklarētajiem intervāliem: %5 · Nenoteikts QSO: %6 · Ilgums nepieciešams pārskats: %7. Pārbaudīt deklarāciju un noteikumus.</translation>
+    </message>
+    <message>
+        <source>yes</source>
+        <translation>jā</translation>
+    </message>
+    <message>
+        <source>no</source>
+        <translation>nē</translation>
+    </message>
+    <message>
+        <source>No declaration checked yet.</source>
+        <translation>Vēl nav pārbaudīta deklarācija.</translation>
+    </message>
+    <message>
+        <source>Begins before contest; ends after start</source>
+        <translation>Sākas pirms konkursa; beidzas pēc starta</translation>
+    </message>
+    <message>
+        <source>Ends outside operation</source>
+        <translation>Ārpusdarbības beigas</translation>
+    </message>
+    <message>
+        <source>Starts outside operation</source>
+        <translation>Sāk darbību ārpus sistēmas</translation>
+    </message>
+    <message>
+        <source>Invalid end time</source>
+        <translation>Nederīgs beigu laiks</translation>
+    </message>
+    <message>
+        <source>Start and end are identical</source>
+        <translation>Sākums un beigas ir identiski</translation>
+    </message>
+    <message>
+        <source>Uncertain session assignment</source>
+        <translation>Neskaidrs sesijas uzdevums</translation>
+    </message>
+    <message>
+        <source>Start time unavailable</source>
+        <translation>Sākuma laiks nav pieejams</translation>
+    </message>
+    <message>
+        <source>End time unavailable</source>
+        <translation>Beigu laiks nav pieejams</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Aizvērt</translation>
+    </message>
+    <message>
+        <source>Review QSO: %1</source>
+        <translation>Pārskatīšana QSO: %1</translation>
+    </message>
+    <message>
+        <source>Recorded: %1 · %2 · %3 MHz · report %4 · exchange %5 · DXCC %6</source>
+        <translation>Ierakstīts: %1 · %2 · %3 MHz · ziņojums %4 · apmaiņa %5 · DXCC %6</translation>
+    </message>
+    <message>
+        <source>Propagation: %1 · satellite: %2 · receive band: %3 · receive frequency: %4 MHz</source>
+        <translation>Pavairošana: %1 · satelīts: %2 · uzņemšanas josla: %3 · saņem frekvences: %4 MHz</translation>
+    </message>
+    <message>
+        <source>Review the station&apos;s actual operating location and its contest-call identity. These are your assertions, not automatic verification. Edit the QSO separately if recorded data is wrong.</source>
+        <translation>Pārskatīt stacijas faktisko darbības vietu un tās konkursa izsaukuma identitāti. Tie ir jūsu apgalvojumi, nevis automātiska pārbaude. Rediģējiet QSO atsevišķi, ja reģistrētie dati ir nepareizi.</translation>
+    </message>
+    <message>
+        <source>Select station origin…</source>
+        <translation>Atzīmējiet jūsu makro beigu objektu.</translation>
+    </message>
+    <message>
+        <source>United States (including Alaska and Hawaii)</source>
+        <translation>Amerikas Savienotās Valstis (ieskaitot Aļasku un Havaju salas)</translation>
+    </message>
+    <message>
+        <source>Canada</source>
+        <translation>Kanāda</translation>
+    </message>
+    <message>
+        <source>Mexico</source>
+        <translation>Meksika</translation>
+    </message>
+    <message>
+        <source>Other DX entity</source>
+        <translation>Cits DX uzņēmums</translation>
+    </message>
+    <message>
+        <source>Maritime mobile</source>
+        <translation>Mobilais jūras transports</translation>
+    </message>
+    <message>
+        <source>Reviewed contest-call identity without portable suffix</source>
+        <translation>Pārskatīta konkursa izsaukuma identitāte bez pārnēsājama sufiksa</translation>
+    </message>
+    <message>
+        <source>I reviewed the station origin and contest-call identity</source>
+        <translation>Pārskatīju stacijas izcelsmi un konkursa izsaukuma identitāti</translation>
+    </message>
+    <message>
+        <source>I verified this DXCC entity is eligible</source>
+        <translation>Es pārbaudīju šo DXCC uzņēmumu, kas ir atbilstīgs</translation>
+    </message>
+    <message>
+        <source>Exclude this QSO from this preview only</source>
+        <translation>Izslēgt šo QSO tikai no šī priekšskatījuma</translation>
+    </message>
+    <message>
+        <source>Remove review</source>
+        <translation>Izņemt pārskatīšanu</translation>
+    </message>
+    <message>
+        <source>Exclude</source>
+        <translation>Izslēgt</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Atcelt</translation>
+    </message>
+    <message>
+        <source>Use review</source>
+        <translation>Izmantošanas pārskatīšana</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter · period review</source>
+        <translation>ARRL 10-Meter · perioda pārskats</translation>
+    </message>
+    <message>
+        <source>Enter the official edition start in UTC. Reviews up to 1,000 tracked session QSO; uncertain assignments require separate review. Period counts are a snapshot; the provisional score is not official or an eligibility check.</source>
+        <translation>Ievadiet oficiālo izdevuma sākumu UTC. Pārskati līdz 1000 izsekoto sesiju QSO; Neskaidri uzdevumi prasa atsevišķu pārskatīšanu. Periodu skaits ir momentuzņēmums; provizoriskais rezultāts nav oficiāls vai atbilstības pārbaude.</translation>
+    </message>
+    <message>
+        <source>Year</source>
+        <translation>Gads</translation>
+    </message>
+    <message>
+        <source>Suggest start</source>
+        <translation>Ieteikt palaišanu</translation>
+    </message>
+    <message>
+        <source>Enter a year between 1900 and 9998.</source>
+        <translation>Ievadiet gadu no 1900. līdz 9998. gadam.</translation>
+    </message>
+    <message>
+        <source>Suggestion follows the recurring ARRL 10-Meter rule v1.3b. Verify the official calendar for the edition; you can edit the start.</source>
+        <translation>Ierosinājums seko atkārtojas ARRL 10-Meter noteikums v1.3b. Pārbaudīt oficiālo kalendāru izdevumam; jūs varat rediģēt sākumu.</translation>
+    </message>
+    <message>
+        <source>The start changed. Run the review again.</source>
+        <translation>Sākums mainījās. Palaist pārskatīšanu vēlreiz.</translation>
+    </message>
+    <message>
+        <source>Review</source>
+        <translation>Pārskats</translation>
+    </message>
+    <message>
+        <source>Inside: %1 · Outside: %2 · Check time: %3 · Uncertain assignment: %4</source>
+        <translation>Iekšpusē: %1 · Ārpusē: %2 · Pārbaudiet laiku: %3 · Nenoteikts uzdevums: %4</translation>
+    </message>
+    <message>
+        <source>No review run yet.</source>
+        <translation>Vēl nav veikta pārskatīšana.</translation>
+    </message>
+    <message>
+        <source>time unavailable</source>
+        <translation>laiks nav pieejams</translation>
+    </message>
+    <message>
+        <source>inside</source>
+        <translation>iekšpuse</translation>
+    </message>
+    <message>
+        <source>outside</source>
+        <translation>ārpus</translation>
+    </message>
+    <message>
+        <source>crosses contest start</source>
+        <translation>krusti konkursa sākums</translation>
+    </message>
+    <message>
+        <source>uncertain assignment</source>
+        <translation>neskaidra piešķiršana</translation>
+    </message>
+    <message>
+        <source>check time</source>
+        <translation>pārbaudes laiks</translation>
+    </message>
+    <message>
+        <source>excluded by you</source>
+        <translation>Jūs izslēdzat</translation>
+    </message>
+    <message>
+        <source>reviewed</source>
+        <translation>pārskatīts</translation>
+    </message>
+    <message>
+        <source>Provisional %1 score: %2 points × %3 multipliers = %4 · usable %5 · review %6 · excluded %7 · duplicates %8. Not an official score.</source>
+        <translation>Pagaidu %1 punktu skaits: %2 punktu skaits × %3 reizinātāji = %4 · izmantojams %5 · apskats %6 · izslēgts %7 · dublē %8. Nav oficiāls punktu skaits.</translation>
+    </message>
+    <message>
+        <source>Reviews are temporary. Only explicitly reviewed QSO can contribute; category, operating time and official eligibility are not checked.</source>
+        <translation>Atsauksmes ir pagaidu. Tikai skaidri pārskatīts QSO var dot savu ieguldījumu; kategorija, darbības laiks un oficiālās tiesības netiek pārbaudītas.</translation>
+    </message>
+    <message>
+        <source>Declared-time review: %1 conflicts, %2 uncertain QSO, %3 durations to review, %4 short breaks; over 36 h: %5. It does not change the candidate score; category and eligibility remain unchecked.</source>
+        <translation>Deklarētā laika pārskats: %1 konflikti, %2 neskaidrs QSO, %3 ilgums, lai pārskatītu, %4 īsie pārtraukumi; vairāk nekā 36 h: %5. Tas nemaina kandidātu vērtējumu; kategorija un tiesības joprojām nav pārbaudītas.</translation>
+    </message>
+    <message>
+        <source>Declared operating time not reviewed. Category and eligibility remain unchecked.</source>
+        <translation>Deklarētais darbības laiks nav pārskatīts. Kategorija un atbilstība netiek pārbaudīta.</translation>
+    </message>
+    <message>
+        <source>Mixed</source>
+        <translation>Jaukts</translation>
+    </message>
+    <message>
+        <source>CW only</source>
+        <translation>Tikai CW</translation>
+    </message>
+    <message>
+        <source>Phone only</source>
+        <translation>Tikai tālrunis</translation>
+    </message>
+    <message>
+        <source>Calculate provisional score</source>
+        <translation>Aprēķināt provizorisko rezultātu</translation>
+    </message>
+    <message>
+        <source>Operating time…</source>
+        <translation>Darbības laiks...</translation>
+    </message>
+    <message>
+        <source>Repeated QSO with conflicting details</source>
+        <translation>Atkārtota QSO ar pretrunīgām detaļām</translation>
+    </message>
+    <message>
+        <source>Showing %1 of %2 conflicts. Open either QSO to review its exchange.</source>
+        <translation>Rāda %1 %2 konfliktus. Atveriet vai nu QSO, lai pārskatītu tās apmaiņu.</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>Iepriekšējais</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>Nākamais</translation>
+    </message>
+    <message>
+        <source>QSO outside contest rules</source>
+        <translation>QSO ārpus konkursa noteikumiem</translation>
+    </message>
+    <message>
+        <source>Showing %1 of %2 QSO. Review the mode, band and date/time in each QSO.</source>
+        <translation>Rāda %1 %2 QSO. Pārskatiet režīmu, joslu un datumu/laiku katrā QSO.</translation>
+    </message>
+    <message>
+        <source>invalid date/time</source>
+        <translation>Nederīga diena/laiks</translation>
+    </message>
+    <message>
+        <source>Open QSO</source>
+        <translation>Atveriet QSO</translation>
+    </message>
+    <message>
+        <source>QSO needing exchange review</source>
+        <translation>QSO nepieciešams apmaiņas pārskats</translation>
+    </message>
+    <message>
+        <source>Showing %1 of %2 QSO. Review the received exchange in each QSO.</source>
+        <translation>Rāda %1 %2 QSO. Pārskatiet saņemto apmaiņu katrā QSO.</translation>
+    </message>
+    <message>
+        <source>QSO needing geography review</source>
+        <translation>QSO nepieciešams ģeogrāfijas pārskats</translation>
+    </message>
+    <message>
+        <source>Showing %1 of %2 QSO. Review the saved data and lookup; neither is automatically assumed correct.</source>
+        <translation>Rāda %1 %2 QSO. Pārskatiet saglabātos datus un apskatu; neviens automātiski netiek uzskatīts par pareizu.</translation>
+    </message>
+    <message>
+        <source>saved continent: %1; lookup: %2</source>
+        <translation>saglabāts kontinents: %1; lookup: %2</translation>
+    </message>
+    <message>
+        <source>country, continent or zone needs review</source>
+        <translation>Valsts, kontinenta vai zonas vajadzību pārskatīšana</translation>
+    </message>
+    <message>
+        <source>Use saved…</source>
+        <translation>Lietot saglabāto...</translation>
+    </message>
+    <message>
+        <source>Confirm saved continent</source>
+        <translation>Apstiprināt saglabāto kontinentu</translation>
+    </message>
+    <message>
+        <source>Use the saved continent %1 for %2 in this contest, despite lookup suggesting %3? Confirm only after checking the contact. This affects the provisional score.</source>
+        <translation>Izmantojiet saglabāto kontinentu %1 %2 šajā konkursā, neskatoties uz atsauksmi, kas liecina %3? Apstipriniet tikai pēc kontakta pārbaudes. Tas ietekmē provizorisko rezultātu.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter scoring is provisional. The Cabrillo header offers a provisional export for operator review.</source>
+        <translation>ARRL 10-Meter scoring ir pagaidu. Cabrillo header piedāvā pagaidu eksportu operatora pārskatīšanai.</translation>
+    </message>
+    <message>
+        <source>The rules of %1 are not in the program: QSO remain in the log, but scoring and Cabrillo export require a verified rule sheet.</source>
+        <translation>No %1 noteikumi nav programmā: QSO paliek log, bet vērtēšanas un Cabrillo eksports prasa pārbaudītu noteikumu lapu.</translation>
+    </message>
+    <message>
         <source>No contest session open.</source>
         <translation>Nav atvērtas konkursa sesijas.</translation>
+    </message>
+    <message>
+        <source>Review contest period…</source>
+        <translation>Pārskatīšanas periods...</translation>
+    </message>
+    <message>
+        <source>%1 QSO excluded from the score need mode, band or date/time review: %2</source>
+        <translation>%1 QSO izslēgts no rezultāta nepieciešamības režīma, joslas vai datuma/laika pārskata: %2</translation>
+    </message>
+    <message>
+        <source>Review QSO…</source>
+        <translation>Pārskati QSO...</translation>
+    </message>
+    <message>
+        <source>%1 QSO have a missing or invalid received exchange; review them in the log: %2</source>
+        <translation>%1 QSO ir trūkstoša vai nederīga apmaiņa saņemta; pārskatīt tos log: %2</translation>
+    </message>
+    <message>
+        <source>%1 QSO need country, continent or zone review; their points are not included.</source>
+        <translation>%1 QSO nepieciešams valsts, kontinenta vai zonas pārskats; to punkti nav iekļauti.</translation>
+    </message>
+    <message>
+        <source>%1 repeated QSO have conflicting details; review them in the log: %2</source>
+        <translation>%1 atkārtots QSO ir pretrunīgas detaļas; pārskatīt tos log: %2</translation>
+    </message>
+    <message>
+        <source>Review conflicting QSO…</source>
+        <translation>Atsauksme pretrunīgi QSO...</translation>
     </message>
     <message>
         <source>Points</source>
@@ -2501,6 +5300,46 @@ Tas izsaukuma signāls, ar ko strādā Decodium, šeit parādās pats.</translat
     <message>
         <source>Contest</source>
         <translation>Sacensības</translation>
+    </message>
+    <message>
+        <source>Station location (DX or state/province)</source>
+        <translation>Stacijas atrašanās vieta (DX vai stāvoklis/province)</translation>
+    </message>
+    <message>
+        <source>Sent zone and location</source>
+        <translation>Nosūtītā zona un atrašanās vieta</translation>
+    </message>
+    <message>
+        <source>%1 QSO need band, mode or time review. The log can be exported, but its incomplete score will not be added automatically.</source>
+        <translation>%1 QSO nepieciešams joslas, režīma vai laika pārskats. Žurnālu var eksportēt, bet tā nepilnīgais rezultāts netiks pievienots automātiski.</translation>
+    </message>
+    <message>
+        <source>%1 QSO have a missing or invalid received exchange. Review the log; the score will not be added automatically.</source>
+        <translation>%1 QSO ir trūkstoša vai nederīga saņemtā apmaiņa. Pārskatiet žurnālu, rezultāts netiks pievienots automātiski.</translation>
+    </message>
+    <message>
+        <source>%1 repeated QSO have conflicting provinces. Check the log; the score will not be added automatically.</source>
+        <translation>%1 atkārtots QSO ir pretrunīgas provinces. Pārbaudiet žurnālu, rezultāts netiks pievienots automātiski.</translation>
+    </message>
+    <message>
+        <source>Provisional score: verify each station&apos;s operating location and licence, the contest period and all other eligibility rules before submitting.</source>
+        <translation>Provizorisks rezultāts: pirms iesniegšanas pārbaudīt katras stacijas ekspluatācijas vietu un licenci, konkursa periodu un visus pārējos atbilstības noteikumus.</translation>
+    </message>
+    <message>
+        <source>%1 QSO need geography review. The log can be exported, but its incomplete score will not be added automatically.</source>
+        <translation>%1 QSO ir nepieciešams ģeogrāfijas pārskats. Žurnālu var eksportēt, bet tā nepilnīgais rezultāts netiks pievienots automātiski.</translation>
+    </message>
+    <message>
+        <source>Quick export is unavailable. Use the Cabrillo header in the contest window for a provisional log requiring review.</source>
+        <translation>Ātrs eksports nav pieejams. Konkursa logā izmantojiet Cabrillo galveni pagaidu žurnālam, kas prasa pārskatīšanu.</translation>
+    </message>
+    <message>
+        <source>Cabrillo export is unavailable because this contest has no verified rule sheet.</source>
+        <translation>Kabriljo eksports nav pieejams, jo šim konkursam nav pārbaudītas noteikumu lapas.</translation>
+    </message>
+    <message>
+        <source>The contest score is unavailable and will not be added automatically.</source>
+        <translation>Konkursa rezultāts nav pieejams un netiks pievienots automātiski.</translation>
     </message>
     <message>
         <source>QSO</source>
@@ -2654,6 +5493,42 @@ Tas izsaukuma signāls, ar ko strādā Decodium, šeit parādās pats.</translat
         <translation>Nr s</translation>
     </message>
     <message>
+        <source>Cannot start report review.</source>
+        <translation>Neizdevās palaist ziņojuma pārskatīšanu.</translation>
+    </message>
+    <message>
+        <source>Selection changed; load goals again. A save may have completed for the previous selection.</source>
+        <translation>Iezīmētais mainīts; ielādēt mērķus vēlreiz. Iepriekšējās izvēles saglabāšana varētu būt pabeigta.</translation>
+    </message>
+    <message>
+        <source>Saved goals removed from this log.</source>
+        <translation>Saglabātie mērķi noņemti no šī žurnāla.</translation>
+    </message>
+    <message>
+        <source>Goals saved in this log.</source>
+        <translation>Mērķi saglabāti šajā žurnālā.</translation>
+    </message>
+    <message>
+        <source>Goals loaded; edit and save explicitly.</source>
+        <translation>Mērķi ielādēti, rediģēt un saglabāt skaidri.</translation>
+    </message>
+    <message>
+        <source>The selection changed; compare again.</source>
+        <translation>Izlase mainījās; salīdziniet vēlreiz.</translation>
+    </message>
+    <message>
+        <source>Band-scoped serial macros are unavailable while radio 2 has focus; select radio 1.</source>
+        <translation>Joslas diapazona sērijas makro nav pieejami, kamēr radio 2 ir fokuss; izvēlieties radio 1.</translation>
+    </message>
+    <message>
+        <source>The selected serial grant changed; review it before transmitting.</source>
+        <translation>Mainīta atlasītā sērijas dotācija; pārskatiet to pirms pārsūtīšanas.</translation>
+    </message>
+    <message>
+        <source>Log changed; load goals again before saving.</source>
+        <translation>Žurnāls mainīts; ielādēt mērķus vēlreiz pirms saglabāšanas.</translation>
+    </message>
+    <message>
         <source>%1 · log</source>
         <translation>%1 · žurnāls</translation>
     </message>
@@ -2666,8 +5541,28 @@ Tas izsaukuma signāls, ar ko strādā Decodium, šeit parādās pats.</translat
         <translation>%1 · valsts</translation>
     </message>
     <message>
+        <source>Unavailable</source>
+        <translation>Nav pieejams</translation>
+    </message>
+    <message>
         <source>Log</source>
         <translation>Žurnāls</translation>
+    </message>
+    <message>
+        <source>Use experimental serial %1 · band %2 · event %3 · authority %4</source>
+        <translation>Izmantot eksperimentālo seriālu %1 · josla %2 · notikums %3 · autoritāte %4</translation>
+    </message>
+    <message>
+        <source>Use experimental serial %1 · scope %2 · authority %3</source>
+        <translation>Izmantot eksperimentālo sērijas %1 · darbības joma %2 · autoritāte %3</translation>
+    </message>
+    <message>
+        <source>Use experimental serial: no grant available</source>
+        <translation>Izmantot eksperimentālu seriālu: dotācija nav pieejama</translation>
+    </message>
+    <message>
+        <source>UDP IDs are unauthenticated; multiple authorities can issue the same number. Verify before transmitting.</source>
+        <translation>UDP&#xa0;ID nav autentificēti; vairākas iestādes var izsniegt vienu un to pašu numuru. Pirms pārsūtīšanas pārbaudiet.</translation>
     </message>
     <message>
         <source>CW macros</source>
@@ -2722,6 +5617,10 @@ Tas izsaukuma signāls, ar ko strādā Decodium, šeit parādās pats.</translat
         <translation>Sesijas pēdējie QSO</translation>
     </message>
     <message>
+        <source>Audio…</source>
+        <translation>Audio...</translation>
+    </message>
+    <message>
         <source>No QSO in this session yet.</source>
         <translation>Šajā sesijā vēl nav neviena QSO.</translation>
     </message>
@@ -2734,8 +5633,498 @@ Tas izsaukuma signāls, ar ko strādā Decodium, šeit parādās pats.</translat
         <translation>Sesijas ADIF…</translation>
     </message>
     <message>
+        <source>Review CQ WW report…</source>
+        <translation>Pārskatīt CQ WW ziņojumu...</translation>
+    </message>
+    <message>
+        <source>Compare periods…</source>
+        <translation>Salīdzināt periodus...</translation>
+    </message>
+    <message>
+        <source>Report history…</source>
+        <translation>Ziņot vēsturi...</translation>
+    </message>
+    <message>
+        <source>Audio recording…</source>
+        <translation>Audio ierakstīšana...</translation>
+    </message>
+    <message>
+        <source>Session audio…</source>
+        <translation>Sesijas audio...</translation>
+    </message>
+    <message>
         <source>Enter logs · Esc clears · space moves to the report</source>
         <translation>Enter ieraksta · Esc notīra · atstarpe pāriet uz raportu</translation>
+    </message>
+    <message>
+        <source>Export original report</source>
+        <translation>Eksportēt sākotnējo ziņojumu</translation>
+    </message>
+    <message>
+        <source>Text reports (*.rpt *.txt)</source>
+        <translation>Teksta ziņojumi (*.rpt *.txt)</translation>
+    </message>
+    <message>
+        <source>Choose a CQ WW log checking report</source>
+        <translation>Izvēlieties CQ WW žurnāla pārbaudes ziņojumu</translation>
+    </message>
+    <message>
+        <source>Cannot export: reload history and choose a destination other than the log database.</source>
+        <translation>Nevar eksportēt: pārlādēt vēsturi un izvēlieties citu mērķi, nevis žurnāla datubāzi.</translation>
+    </message>
+    <message>
+        <source>Archived CQ WW reports</source>
+        <translation>Arhivēts CQ WW reports</translation>
+    </message>
+    <message>
+        <source>Cannot load report history.</source>
+        <translation>Neizdevās ielādēt atskaišu vēsturi.</translation>
+    </message>
+    <message>
+        <source>The log or report changed; reload the history.</source>
+        <translation>Mainīts žurnāls vai ziņojums; pārlādē vēsturi.</translation>
+    </message>
+    <message>
+        <source>Original report copies in the current log. Opening a copy does not change QSO.</source>
+        <translation>Oriģinālās ziņojuma kopijas aktīvajā žurnālā. Kopijas atvēršana nemaina QSO.</translation>
+    </message>
+    <message>
+        <source>Loading…</source>
+        <translation>Ielādē...</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Eksportēt</translation>
+    </message>
+    <message>
+        <source>Review</source>
+        <translation>Pārskats</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>Iepriekšējais</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>Nākamais</translation>
+    </message>
+    <message>
+        <source>The log changed or the reviewed copy is unavailable; review the report again.</source>
+        <translation>Mainītais žurnāls vai pārskatītā kopija nav pieejama; vēlreiz pārskata ziņojumu.</translation>
+    </message>
+    <message>
+        <source>CQ WW report review</source>
+        <translation>CQ WW ziņojuma pārskats</translation>
+    </message>
+    <message>
+        <source>Read-only review. Only three own-log error sections are interpreted; line previews are limited to 1024 characters. The original file and QSO are unchanged.</source>
+        <translation>Tikai lasāma pārskatīšana. Tikai trīs paša loga kļūdu sadaļas tiek interpretētas; rindu priekšskatījumi ir ierobežoti līdz 1024 rakstzīmēm. Sākotnējais fails un QSO nav mainīts.</translation>
+    </message>
+    <message>
+        <source>Reading report…</source>
+        <translation>Lasīšanas ziņojums...</translation>
+    </message>
+    <message>
+        <source>%1 · %2 · NIL %3 · calls %4 · exchanges %5 · unrecognised %6</source>
+        <translation>%1 · %2 · NIL %3 · zvani %4 · apmaiņas %5 · neatpazīts %6</translation>
+    </message>
+    <message>
+        <source>Showing up to 500 findings and 200 unrecognised lines; review the original file for the complete text.</source>
+        <translation>Tiek rādīti līdz 500 atklājumiem un 200 neatpazītu rindu; pārskata oriģinālo failu pilnam tekstam.</translation>
+    </message>
+    <message>
+        <source>Line %1 · %2 · %3</source>
+        <translation>Līnija %1 · %2 · %3</translation>
+    </message>
+    <message>
+        <source>Find QSO</source>
+        <translation>Atrast QSO</translation>
+    </message>
+    <message>
+        <source>Save reviewed copy to log</source>
+        <translation>Saglabāt pārskatīto kopiju žurnālā</translation>
+    </message>
+    <message>
+        <source>Compare contest periods</source>
+        <translation>Salīdzināšanas konkursa termiņi</translation>
+    </message>
+    <message>
+        <source>Enter the contest ID and both dates for each period.</source>
+        <translation>Ieraksta konkursa ID un abus datumus katram periodam.</translation>
+    </message>
+    <message>
+        <source>Cannot save or load these goals; reload them for the current log.</source>
+        <translation>Neizdevās saglabāt vai ielādēt šos mērķus, pārlādēt tos aktīvajam žurnālam.</translation>
+    </message>
+    <message>
+        <source>Day %1 · A %2 · B %3</source>
+        <translation>Diena %1 · A %2 · B %3</translation>
+    </message>
+    <message>
+        <source>Counts QSO with the recorded contest ID in each inclusive UTC date range. Days align by position in the selected ranges; only days with activity are listed. Counts do not measure operating time. Missing operator or own radio stays unknown. Overlapping dates count in both periods. QSO goals are optional; load and save them explicitly in this log. These are logged activity counts, not scores, credit or eligibility.</source>
+        <translation>Skaita QSO ar ierakstīto konkursa ID katrā iekļaujošajā UTC datumu diapazonā. Dienas saskaņot pēc pozīcijas izvēlētajos diapazonos; ir uzskaitītas tikai dienas ar aktivitāti. Skaiti nav izmērīts darbības laiks. Nav zināms operators vai sava radio. Overlapping date count in abos periodos. QSO mērķi ir fakultatīvi; ielādēt un saglabāt tos skaidri šajā žurnālā. Tie ir pieteikti darbību skaits, nevis rādītāji, kredīts vai tiesības.</translation>
+    </message>
+    <message>
+        <source>Contest ID</source>
+        <translation>Konkursa ID</translation>
+    </message>
+    <message>
+        <source>Recorded CONTEST_ID</source>
+        <translation>Ierakstīts CONTEST_ID</translation>
+    </message>
+    <message>
+        <source>Period A from</source>
+        <translation>Laikposms A no</translation>
+    </message>
+    <message>
+        <source>Period B from</source>
+        <translation>B periods no</translation>
+    </message>
+    <message>
+        <source>QSO goals (0 = unset)</source>
+        <translation>QSO mērķi (0 = atstatīts)</translation>
+    </message>
+    <message>
+        <source>A</source>
+        <translation>A</translation>
+    </message>
+    <message>
+        <source>Period A QSO goal</source>
+        <translation>Periods A QSO mērķis</translation>
+    </message>
+    <message>
+        <source>B</source>
+        <translation>B</translation>
+    </message>
+    <message>
+        <source>Period B QSO goal</source>
+        <translation>Mērķis periodā B QSO</translation>
+    </message>
+    <message>
+        <source>Load goals</source>
+        <translation>Ielādēt mērķus</translation>
+    </message>
+    <message>
+        <source>Save goals</source>
+        <translation>Saglabāt mērķus</translation>
+    </message>
+    <message>
+        <source>Remove saved A and B</source>
+        <translation>Noņemt saglabāto A un B</translation>
+    </message>
+    <message>
+        <source>Compare</source>
+        <translation>Salīdzināt</translation>
+    </message>
+    <message>
+        <source>Enter both dates for each period.</source>
+        <translation>Ieraksta abus katra perioda datumus.</translation>
+    </message>
+    <message>
+        <source>Cannot compare this log now.</source>
+        <translation>Neizdevās salīdzināt šo žurnālu tagad.</translation>
+    </message>
+    <message>
+        <source>Compare CQ WW reports</source>
+        <translation>Paskaidrojumi par CQ WW reports</translation>
+    </message>
+    <message>
+        <source>Comparing…</source>
+        <translation>Salīdzinājums...</translation>
+    </message>
+    <message>
+        <source>A: %1 QSO · B: %2 QSO</source>
+        <translation>A: %1 QSO · B: %2 QSO</translation>
+    </message>
+    <message>
+        <source>Goal A: %1 / %2 · %3% · %4 remaining</source>
+        <translation>A mērķis: %1 / %2 · %3% · %4 atlikusī</translation>
+    </message>
+    <message>
+        <source>Goal B: %1 / %2 · %3% · %4 remaining</source>
+        <translation>Mērķis B: %1 / %2 · %3% · %4 atlikusī</translation>
+    </message>
+    <message>
+        <source>%1 records have an invalid UTC timestamp and were excluded.</source>
+        <translation>%1 ierakstiem ir nederīgs UTC laika zīmogs, un tie netika iekļauti.</translation>
+    </message>
+    <message>
+        <source>Own radio</source>
+        <translation>Paša radio</translation>
+    </message>
+    <message>
+        <source>Operator</source>
+        <translation>Operators</translation>
+    </message>
+    <message>
+        <source>UTC hour</source>
+        <translation>UTC stunda</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>nezināms</translation>
+    </message>
+    <message>
+        <source>A %1 · B %2 · Δ —</source>
+        <translation>A %1 · B %2 · Δ –</translation>
+    </message>
+    <message>
+        <source>A %1 · B %2 · Δ %3</source>
+        <translation>A %1 · B %2 · Δ %3</translation>
+    </message>
+    <message>
+        <source>Choose CQ WW report for period A</source>
+        <translation>Izvēlieties CQ WW ziņojumu A periodam</translation>
+    </message>
+    <message>
+        <source>Choose CQ WW report for period B</source>
+        <translation>Izvēlieties CQ WW ziņojumu B periodam</translation>
+    </message>
+    <message>
+        <source>Compare CQ WW report findings</source>
+        <translation>Paskaidrojumi par CQ WW report diseases</translation>
+    </message>
+    <message>
+        <source>Uses the contest ID and UTC periods in the comparison window. Only NIL, incorrect call and incorrect exchange sections are counted. Unrecognised lines and unsupported sections are not evidence of no errors. Findings are not matched to QSO, scores or eligibility; verify station and edition.</source>
+        <translation>Izmanto konkursa ID un UTC periodus salīdzināšanas logā. Tiek skaitīts tikai NIL, nepareizs izsaukums un nepareiza apmaiņa sekcijas. Neatpazītas rindas un neatbalstītas sekcijas neliecina par kļūdām. Meklējumi nav saskaņoti ar QSO, punktiem vai atbilstību; pārbaudīt staciju un izdevumu.</translation>
+    </message>
+    <message>
+        <source>Select report A</source>
+        <translation>Izvēlieties ziņojumu A</translation>
+    </message>
+    <message>
+        <source>Select report B</source>
+        <translation>Izvēlieties ziņojumu B</translation>
+    </message>
+    <message>
+        <source>Compare findings</source>
+        <translation>Salīdzināt konstatējumus</translation>
+    </message>
+    <message>
+        <source>Select two local report files.</source>
+        <translation>Izvēlieties divus lokālos ziņojuma failus.</translation>
+    </message>
+    <message>
+        <source>A: %1 · %2 · %3
+NIL %4 · incorrect call %5 · incorrect exchange %6
+Unrecognised lines %7 · findings outside period %8</source>
+        <translation>A: %1 · %2 · %3
+NIL %4 · nepareizs izsaukums %5 · nepareiza apmaiņa %6
+Neatpazītas rindas %7 · konstatējumi ārpus perioda %8</translation>
+    </message>
+    <message>
+        <source>B: %1 · %2 · %3
+NIL %4 · incorrect call %5 · incorrect exchange %6
+Unrecognised lines %7 · findings outside period %8</source>
+        <translation>B: %1 · %2 · %3
+NIL %4 · nepareizs izsaukums %5 · nepareiza apmaiņa %6
+Neatpazītas rindas %7 · konstatējumi ārpus perioda %8</translation>
+    </message>
+    <message>
+        <source>Contest session audio</source>
+        <translation>Konkursa sesijas audio</translation>
+    </message>
+    <message>
+        <source>%1 interrupted recordings%2</source>
+        <translation>%1 pārtrauca ierakstus%2</translation>
+    </message>
+    <message>
+        <source> · scan limited</source>
+        <translation> · skenēšana ierobežota</translation>
+    </message>
+    <message>
+        <source>%1 possible recordings · %2 files checked%3</source>
+        <translation>%1 iespējamie ieraksti · %2 faili pārbaudīti%3</translation>
+    </message>
+    <message>
+        <source> · search limited</source>
+        <translation> · meklēšanas ierobežojums</translation>
+    </message>
+    <message>
+        <source>Optional local audio recording. The folder limit counts contest WAV and partial files and never deletes them. Select the receiving input and a folder; this does not control the radio or PTT. Recording continues if this window is closed.</source>
+        <translation>Papildus lokālā audio ierakstīšana. Mapē tiek skaitīti WAV un daļējie faili un nekad tos neizdzēš. Izvēlieties saņemošo ievadi un mapi; tas nekontrolē radio vai PTT. Ierakstīšana turpinās, ja šis logs ir aizvērts.</translation>
+    </message>
+    <message>
+        <source>Input</source>
+        <translation>Ievade</translation>
+    </message>
+    <message>
+        <source>The saved audio input is unavailable. Choose an input before recording.</source>
+        <translation>Saglabātā audio ieeja nav pieejama. Izvēlieties ievadi pirms ieraksta.</translation>
+    </message>
+    <message>
+        <source>Choose folder…</source>
+        <translation>Izvēlēties mapi...</translation>
+    </message>
+    <message>
+        <source>No folder selected</source>
+        <translation>Nav izvēlēta mape</translation>
+    </message>
+    <message>
+        <source>Total contest audio folder limit (MiB)</source>
+        <translation>Kopējais konkursa audio mapes ierobežojums (MiB)</translation>
+    </message>
+    <message>
+        <source>Start recording</source>
+        <translation>Sākt ierakstīšanu</translation>
+    </message>
+    <message>
+        <source> · %1 bytes</source>
+        <translation> · %1 baiti</translation>
+    </message>
+    <message>
+        <source>Interrupted recordings…</source>
+        <translation>Pārtraukti ieraksti...</translation>
+    </message>
+    <message>
+        <source>Choose partial…</source>
+        <translation>Izvēlēties daļēju...</translation>
+    </message>
+    <message>
+        <source>Review QSO %1 at %2. Choose the recording covering its UTC time; playback starts up to 10 seconds earlier. Timing is approximate and does not prove an association.</source>
+        <translation>Atsauksme QSO %1 pie %2. Izvēlieties ierakstu, kas aptver tās UTC laiku; atskaņošana sākas līdz 10 sekundēm agrāk. Laiks ir aptuvens un nepierāda asociāciju.</translation>
+    </message>
+    <message>
+        <source>Find recordings in folder</source>
+        <translation>Meklēt ierakstus mapē</translation>
+    </message>
+    <message>
+        <source>Searching…</source>
+        <translation>Meklē…</translation>
+    </message>
+    <message>
+        <source>Choose a folder and a valid UTC QSO time.</source>
+        <translation>Izvēlieties mapi un derīgu UTC QSO laiku.</translation>
+    </message>
+    <message>
+        <source>Start %1 · duration %2 s · QSO offset %3 s</source>
+        <translation>Sāk %1 · ilgums %2 s · QSO nobīde %3 s</translation>
+    </message>
+    <message>
+        <source>Select</source>
+        <translation>Izvēlēties</translation>
+    </message>
+    <message>
+        <source>Choose recording…</source>
+        <translation>Izvēlēties ierakstu...</translation>
+    </message>
+    <message>
+        <source>No recording selected</source>
+        <translation>Nav izvēlēts neviens ieraksts</translation>
+    </message>
+    <message>
+        <source>Playback output</source>
+        <translation>Atskaņošanas izvade</translation>
+    </message>
+    <message>
+        <source>Play for QSO</source>
+        <translation>Spēlēt priekš QSO</translation>
+    </message>
+    <message>
+        <source>Stop playback</source>
+        <translation>Apturēt atskaņošanu</translation>
+    </message>
+    <message>
+        <source>The saved audio output is unavailable. Choose an output before playback.</source>
+        <translation>Saglabātais audio izvads nav pieejams. Izvēlieties izvadu pirms atskaņošanas.</translation>
+    </message>
+    <message>
+        <source>−10 s</source>
+        <translation>–10 s</translation>
+    </message>
+    <message>
+        <source>+10 s</source>
+        <translation>+10 s</translation>
+    </message>
+    <message>
+        <source>Approx. %1 s / %2 s</source>
+        <translation>Aptuveni %1 / %2 s</translation>
+    </message>
+    <message>
+        <source>Interrupted contest recordings</source>
+        <translation>Pārtraukti konkursa ieraksti</translation>
+    </message>
+    <message>
+        <source>Review partial files before recovery. A file being recorded by another instance cannot be recovered. No file is recovered automatically.</source>
+        <translation>Pārskatīt daļējus failus pirms atgūšanas. Failu, ko reģistrē cita instance, nevar atgūt. Neviens fails netiek automātiski atgūts.</translation>
+    </message>
+    <message>
+        <source>Recover</source>
+        <translation>Atgūt</translation>
+    </message>
+    <message>
+        <source>Choose interrupted contest recording</source>
+        <translation>Izvēlieties pārtraukto konkursa ierakstu</translation>
+    </message>
+    <message>
+        <source>Partial contest audio (*.wav.part)</source>
+        <translation>Daļēja konkursa audio (*.wav.part)</translation>
+    </message>
+    <message>
+        <source>Choose contest recording</source>
+        <translation>Izvēlieties konkursa ierakstu</translation>
+    </message>
+    <message>
+        <source>WAV audio (*.wav)</source>
+        <translation>WAV audio (*.wav)</translation>
+    </message>
+    <message>
+        <source>Choose audio recording folder</source>
+        <translation>Izvēlieties audio ierakstīšanas mapi</translation>
+    </message>
+    <message>
+        <source>Cannot search this log now.</source>
+        <translation>Neizdevās tagad meklēt šo žurnālu.</translation>
+    </message>
+    <message>
+        <source>This QSO or log changed; search again before opening.</source>
+        <translation>Šis QSO vai log mainīts; meklēt vēlreiz pirms atvēršanas.</translation>
+    </message>
+    <message>
+        <source>Possible local QSO</source>
+        <translation>Iespējamā lokālā QSO</translation>
+    </message>
+    <message>
+        <source>Suggestions share the reported or suggested corrected call, band and mode family within the selected UTC minute window. Ordered by time proximity, then call basis. Check time, station, frequency, exchange and context; current profile data may have changed. No QSO is changed.</source>
+        <translation>Ieteikumi koplieto ziņoto vai ieteikto laboto zvanu, joslu un režīmu saimi izvēlētajā UTC minūtes logā. Pasūta pēc laika tuvuma, tad zvana bāzi. Pārbaudiet laiku, staciju, frekvenci, apmaiņu un kontekstu; pašreizējie profila dati var būt mainījušies. QSO nav mainīts.</translation>
+    </message>
+    <message>
+        <source>Additional minutes before and after</source>
+        <translation>Papildu minūtes pirms un pēc</translation>
+    </message>
+    <message>
+        <source>Search again</source>
+        <translation>Meklēt vēlreiz</translation>
+    </message>
+    <message>
+        <source>Line %1 · %2 · ±%3 min · %4 shown%5</source>
+        <translation>Līnija %1 · %2 · ±%3 min · %4 uzrādīts %5</translation>
+    </message>
+    <message>
+        <source> · more matches exist</source>
+        <translation> · vairāk atbilst eksistē</translation>
+    </message>
+    <message>
+        <source>QSO #%1 · %2 · station %3 (%4)
+Frequency: QSO %5 kHz / report %6 kHz · received: QSO %7 / report %8 · contest %9</source>
+        <translation>QSO #%1 · %2 · stacija %3 (%4)
+Biežums: QSO %5 kHz/ziņojums %6 kHz · saņemts: QSO %7 / ziņojums %8 · konkurss %9</translation>
+    </message>
+    <message>
+        <source>Call: %1 (%2)</source>
+        <translation>Zvans: %1 (%2)</translation>
+    </message>
+    <message>
+        <source>report correction</source>
+        <translation>Ziņojuma labojums</translation>
+    </message>
+    <message>
+        <source>as reported</source>
+        <translation>kā ziņots</translation>
+    </message>
+    <message>
+        <source>Open QSO</source>
+        <translation>Atveriet QSO</translation>
     </message>
     <message>
         <source>ADIF of the session</source>
@@ -2758,6 +6147,26 @@ Tas izsaukuma signāls, ar ko strādā Decodium, šeit parādās pats.</translat
         <translation>Visi faili (*)</translation>
     </message>
     <message>
+        <source>Repeated sent serials (band / serial / count): %1</source>
+        <translation>Atkārtoti nosūtītie seriāli (band / seriāls / skaits): %1</translation>
+    </message>
+    <message>
+        <source>No repeated valid sent serials found on the same band. Check missing values, sequence and source log before submission.</source>
+        <translation>Tajā pašā joslā netika atrastas atkārtoti derīgas nosūtītās sērijas. Pirms iesniegšanas pārbaudiet trūkstošās vērtības, sekvences un avota žurnālu.</translation>
+    </message>
+    <message>
+        <source>%1 additional findings are not shown.</source>
+        <translation>%1 papildu atrades nav uzrādītas.</translation>
+    </message>
+    <message>
+        <source>Sent serials decreasing over time (band / earlier maximum / later / call): %1</source>
+        <translation>Nosūtītie seriāli laika gaitā samazinās (josla / agrāk maksimālais / vēlāk / zvans): %1</translation>
+    </message>
+    <message>
+        <source>Review is advisory: check missing or invalid values, equal timestamps and the source log.</source>
+        <translation>Pārskats ir konsultatīvs: pārbaudīt trūkstošas vai nederīgas vērtības, vienāds laika zīmogi un avota žurnālu.</translation>
+    </message>
+    <message>
         <source>Cabrillo header</source>
         <translation>Cabrillo galvene</translation>
     </message>
@@ -2774,6 +6183,10 @@ Tas izsaukuma signāls, ar ko strādā Decodium, šeit parādās pats.</translat
         <translation>Vieta (sekcija, zona)</translation>
     </message>
     <message>
+        <source>Sent zone and location</source>
+        <translation>Nosūtītā zona un atrašanās vieta</translation>
+    </message>
+    <message>
         <source>Operators</source>
         <translation>Operatori</translation>
     </message>
@@ -2784,6 +6197,14 @@ Tas izsaukuma signāls, ar ko strādā Decodium, šeit parādās pats.</translat
     <message>
         <source>Category</source>
         <translation>Kategorija</translation>
+    </message>
+    <message>
+        <source>Transmitters</source>
+        <translation>Pārraidītāji</translation>
+    </message>
+    <message>
+        <source>Review sent serial numbers separately for each band before export. Automatic serial allocation does not manage unlimited-transmitter sequences.</source>
+        <translation>Atsauksme nosūtīja sērijas numurus atsevišķi katrai joslai pirms eksportēšanas. Automātiskā sērijas sadale nepārvalda neierobežots-raidītājs sekvences.</translation>
     </message>
     <message>
         <source>Power</source>
@@ -2802,12 +6223,52 @@ Tas izsaukuma signāls, ar ko strādā Decodium, šeit parādās pats.</translat
         <translation>Soapbox</translation>
     </message>
     <message>
+        <source>Provisional ARRL 10-Meter export: review all QSO, category, dates and exchanges before submission. No score is claimed. SSB is the phone category and may include FM contacts.</source>
+        <translation>Pagaidu ARRL 10-Meter eksports: pārskatīt visu QSO, kategorija, datumi un apmaiņa pirms iesniegšanas. Nav norādīts punktu skaits. SSB ir tālruņa kategorija un var ietvert FM kontaktus.</translation>
+    </message>
+    <message>
+        <source>Year</source>
+        <translation>Gads</translation>
+    </message>
+    <message>
+        <source>Suggest start</source>
+        <translation>Ieteikt palaišanu</translation>
+    </message>
+    <message>
+        <source>Enter a year between 1900 and 9998.</source>
+        <translation>Ievadiet gadu no 1900. līdz 9998. gadam.</translation>
+    </message>
+    <message>
+        <source>Verified contest start UTC, e.g. 2026-12-12T00:00:00Z</source>
+        <translation>Apstiprināts konkursa sākums UTC, piem., 2026-12-12T00:00:00Z</translation>
+    </message>
+    <message>
+        <source>I will review the provisional log before submission</source>
+        <translation>Es pārskatīs provizorisko žurnālu pirms iesniegšanas</translation>
+    </message>
+    <message>
         <source>The exchange sent is the serial number of the session; the received one is what was typed in “Nr r”. Frequencies go out in kHz, VHF and up as the band number.</source>
         <translation>Nosūtītais kods ir sesijas kārtas numurs; saņemtais ir tas, kas ierakstīts laukā „Nr s”. Frekvences iet ārā kHz, no VHF un augstāk — kā joslas numurs.</translation>
     </message>
     <message>
         <source>Close</source>
         <translation>Aizvērt</translation>
+    </message>
+    <message>
+        <source>Open QSO to review</source>
+        <translation>Atvērt QSO pārskatīšanai</translation>
+    </message>
+    <message>
+        <source>Reviewing sent serials…</source>
+        <translation>Pārskatot nosūtītās sērijas...</translation>
+    </message>
+    <message>
+        <source>Review sent serials</source>
+        <translation>Pārskatīšana, kas nosūtīta pēc kārtas</translation>
+    </message>
+    <message>
+        <source>Cannot start serial review; reopen the log and retry.</source>
+        <translation>Nevar palaist seriālu pārskatu; atkārtoti atveriet žurnālu un vēlreiz mēģiniet.</translation>
     </message>
     <message>
         <source>Write the file…</source>
@@ -2875,6 +6336,10 @@ Tas izsaukuma signāls, ar ko strādā Decodium, šeit parādās pats.</translat
     <message>
         <source>REST token: email is not required. The log callsign comes from the active station profile: %1.</source>
         <translation>REST pilnvara: e-pasts nav nepieciešams. Žurnāla izsaukuma zīme nāk no aktīvā stacijas profila: %1.</translation>
+    </message>
+    <message>
+        <source>Credential change incomplete — save the secret again</source>
+        <translation>Credentiālās izmaiņas nepilnīgas — saglabāt noslēpumu vēlreiz</translation>
     </message>
     <message>
         <source>Check confirms the secret is in the system keystore; it does not test the Club Log connection.</source>
@@ -3013,6 +6478,10 @@ Labais klikšķis: mainīt</translation>
     <message>
         <source>Click to go back to ggmorse</source>
         <translation>Noklikšķiniet, lai atgrieztos pie ggmorse</translation>
+    </message>
+    <message>
+        <source>Review and choose the imported model: %1</source>
+        <translation>Pārskatīt un izvēlēties importēto modeli: %1</translation>
     </message>
     <message>
         <source>Choose the neural CW model (.onnx) for the decoder</source>
@@ -3217,6 +6686,17 @@ Labais klikšķis: mainīt</translation>
     </message>
 </context>
 <context>
+    <name>DecodiumLog</name>
+    <message>
+        <source>Conflicting repeated field %1 in the recovered ADIF segment; review the source log.</source>
+        <translation>Konfliktējošs atkārtots lauks %1 atgūtajā ADIF segmentā; pārskata avota žurnālu.</translation>
+    </message>
+    <message>
+        <source>Malformed ADIF in the recovered segment; review the source log.</source>
+        <translation>Sakropļots ADIF atgūtajā segmentā; pārskata avota žurnālu.</translation>
+    </message>
+</context>
+<context>
     <name>DecodiumPanel</name>
     <message>
         <source>Decodium</source>
@@ -3399,6 +6879,10 @@ Decodium: Settings → Reporting → UDP Server 127.0.0.1, ports %1, un &quot;Ac
         <translation>Atrastas %1 grupas, atzīmētas %2</translation>
     </message>
     <message>
+        <source>Duplicate review: %1</source>
+        <translation>Dublēts pārskats: %1</translation>
+    </message>
+    <message>
         <source>%1 QSO</source>
         <translation>%1 QSO</translation>
     </message>
@@ -3460,6 +6944,14 @@ Decodium: Settings → Reporting → UDP Server 127.0.0.1, ports %1, un &quot;Ac
     <message>
         <source>WAV audio (*.wav)</source>
         <translation>WAV audio (*.wav)</translation>
+    </message>
+    <message>
+        <source>Settings import was interrupted. Check voice recordings and labels before transmitting.</source>
+        <translation>Iestatījumi tika pārtraukti. Pārbaudiet balss ierakstus un etiķetes pirms pārraidīšanas.</translation>
+    </message>
+    <message>
+        <source>Review confirmed</source>
+        <translation>Pārskatīšana apstiprināta</translation>
     </message>
     <message>
         <source>stop</source>
@@ -3548,6 +7040,306 @@ Decodium: Settings → Reporting → UDP Server 127.0.0.1, ports %1, un &quot;Ac
         <translation>Atjaunināšana neizdevās. Tiek rādīts pēdējais saglabātais kalendārs.</translation>
     </message>
     <message>
+        <source>Use previous campaign revision</source>
+        <translation>Izmantot iepriekšējo kampaņas pārskatīšanu</translation>
+    </message>
+    <message>
+        <source>Replace the current editor contents with this revision? Unsaved edits in the editor will be lost. The campaign is not changed until you save.</source>
+        <translation>Aizvietot pašreizējā redaktora saturu ar šo revīziju? Nesaglabātās rediģēšanas redaktorā tiks pazaudētas. Kampaņa netiks mainīta, kamēr jūs nesaglabāsiet.</translation>
+    </message>
+    <message>
+        <source>Campaign history</source>
+        <translation>Kampaņas vēsture</translation>
+    </message>
+    <message>
+        <source>Previous saved revisions</source>
+        <translation>Iepriekšējās saglabātās versijas</translation>
+    </message>
+    <message>
+        <source>The log changed; reopen the campaign history.</source>
+        <translation>Žurnāls mainījās; atsāka kampaņas vēsturi.</translation>
+    </message>
+    <message>
+        <source>The campaign changed; reopen its history.</source>
+        <translation>Kampaņa mainījās; atsāka savu vēsturi.</translation>
+    </message>
+    <message>
+        <source>The previous station profile is unavailable; restore it before using this revision.</source>
+        <translation>Iepriekšējais stacijas profils nav pieejams; atjaunot to pirms šīs pārskatīšanas.</translation>
+    </message>
+    <message>
+        <source>Previous revision %1 loaded as a draft. Review all fields and save to create a new revision.</source>
+        <translation>Iepriekšējā revīzija %1 ielādēta kā melnraksts. Pārskatiet visus laukus un saglabājiet, lai izveidotu jaunu revīziju.</translation>
+    </message>
+    <message>
+        <source>Only changes saved after history was introduced are available. Older revisions cannot be recovered here.</source>
+        <translation>Ir pieejamas tikai izmaiņas, kas saglabātas pēc vēstures ieviešanas. Šeit nevar atgūt vecākus labojumus.</translation>
+    </message>
+    <message>
+        <source>Revision %1 · %2
+Calls: %3 · %4 → %5
+Source: %6 · observed: %7
+Bands: %8 · modes: %9
+Profile: %10 · archived: %11 · watched: %12
+Goals: %13</source>
+        <translation>Pārskatīšana %1 · %2
+Zvani: %3 · %4 → %5
+Avots: %6 · novērots: %7
+Joslas: %8 · režīmi: %9
+Profils: %10 · arhivēts: %11 · noskatījās: %12
+Mērķi %13</translation>
+    </message>
+    <message>
+        <source>Replaced at (UTC): %1</source>
+        <translation>Aizstāts pie (UTC): %1</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>nezināms</translation>
+    </message>
+    <message>
+        <source>Edited from revision %1</source>
+        <translation>Rediģēts no revīzijas %1</translation>
+    </message>
+    <message>
+        <source>Use as draft</source>
+        <translation>Izmantot kā melnrakstu</translation>
+    </message>
+    <message>
+        <source>Use revision %1 as draft</source>
+        <translation>Izmantot revīziju %1 kā projektu</translation>
+    </message>
+    <message>
+        <source>Newer revisions</source>
+        <translation>Jaunākas izmaiņas</translation>
+    </message>
+    <message>
+        <source>Older revisions</source>
+        <translation>Vecākas versijas</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Aizvērt</translation>
+    </message>
+    <message>
+        <source>Review announced dates</source>
+        <translation>Paziņotie pārskatīšanas datumi</translation>
+    </message>
+    <message>
+        <source>Choose the campaign explicitly</source>
+        <translation>Izvēlēties kampaņu skaidri</translation>
+    </message>
+    <message>
+        <source>Choose a campaign first.</source>
+        <translation>Vispirms izvēlieties kampaņu.</translation>
+    </message>
+    <message>
+        <source>The open log changed; review again.</source>
+        <translation>Atvērtais žurnāls ir mainījies; vēlreiz pārskats.</translation>
+    </message>
+    <message>
+        <source>The calendar observation time is unavailable. Update the calendar and review again.</source>
+        <translation>Kalendāra novērošanas laiks nav pieejams. Atjaunināt kalendāru un vēlreiz pārskatīt.</translation>
+    </message>
+    <message>
+        <source>The station profile is unavailable or changed; select a profile again.</source>
+        <translation>Stacijas profils ir nepieejams vai mainīts; vēlreiz izvēlieties profilu.</translation>
+    </message>
+    <message>
+        <source>The feed has no stable event identity. Select the intended campaign and compare the announcement yourself; calls alone do not establish a match.</source>
+        <translation>Baram nav stabilas notikuma identitātes. Izvēlieties paredzēto kampaņu un salīdziniet paziņojumu pats; zvani vieni paši neveido sakritību.</translation>
+    </message>
+    <message>
+        <source>Announcement: %1 · %2 · %3 → %4
+Source: %5 · observed: %6</source>
+        <translation>Paziņojums: %1 · %2 · %3 → %4
+Avots: %5 · novērots: %6</translation>
+    </message>
+    <message>
+        <source>archived</source>
+        <translation>arhivēts</translation>
+    </message>
+    <message>
+        <source>No campaign selected</source>
+        <translation>Nav izvēlēta kampaņa</translation>
+    </message>
+    <message>
+        <source>Selected: %1 · %2
+Current: %3 → %4 · source: %5
+Proposed: %6 → %7 · source: %8</source>
+        <translation>Izvēlēts: %1 · %2
+Pašreizējais: %3 → %4 · avots: %5
+Ierosinātais: %6 → %7 · avots: %8</translation>
+    </message>
+    <message>
+        <source>Apply dates to selected campaign</source>
+        <translation>Pielietot datumus izvēlētajai kampaņai</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Atcelt</translation>
+    </message>
+    <message>
+        <source>DX campaigns</source>
+        <translation>Kampaņas DX</translation>
+    </message>
+    <message>
+        <source>Local log · source data requires review</source>
+        <translation>Lokālais žurnāls · avota dati ir jāpārskata</translation>
+    </message>
+    <message>
+        <source>This revision was edited from revision %1.</source>
+        <translation>Šī revīzija tika rediģēta no versijas %1.</translation>
+    </message>
+    <message>
+        <source>The open log changed; reopen the campaign.</source>
+        <translation>Atvērtais žurnāls mainījās; atsāka kampaņu.</translation>
+    </message>
+    <message>
+        <source>Saved campaigns</source>
+        <translation>Saglabātas kampaņas</translation>
+    </message>
+    <message>
+        <source>New campaign</source>
+        <translation>Jauna kampaņa</translation>
+    </message>
+    <message>
+        <source>Review the announcement and operating period before saving.</source>
+        <translation>Pārskatiet paziņojumu un darbības periodu pirms ietaupījuma.</translation>
+    </message>
+    <message>
+        <source>Campaign name</source>
+        <translation>Kampaņas nosaukums</translation>
+    </message>
+    <message>
+        <source>Callsigns, comma separated</source>
+        <translation>Izsaukuma signāls, atdalīts ar komatu</translation>
+    </message>
+    <message>
+        <source>Start YYYY-MM-DD UTC</source>
+        <translation>Sākt YYYY-MM-DD UTC</translation>
+    </message>
+    <message>
+        <source>End YYYY-MM-DD UTC, inclusive</source>
+        <translation>Beigt YYYY-MM-DD UTC, ieskaitot</translation>
+    </message>
+    <message>
+        <source>Source</source>
+        <translation>Avots</translation>
+    </message>
+    <message>
+        <source>Source observed at YYYY-MM-DDTHH:MM:SSZ</source>
+        <translation>Avots novērots GGGG-MM-DDTHH:MM:SSZ</translation>
+    </message>
+    <message>
+        <source>Bands, comma separated</source>
+        <translation>Jostas, atdalītas ar komatu</translation>
+    </message>
+    <message>
+        <source>Modes, comma separated</source>
+        <translation>Režīmi, atdalīti ar komatu</translation>
+    </message>
+    <message>
+        <source>All station profiles</source>
+        <translation>Visi staciju profili</translation>
+    </message>
+    <message>
+        <source>Archived</source>
+        <translation>Arhivēts</translation>
+    </message>
+    <message>
+        <source>Watch spots</source>
+        <translation>Skatīšanās vietas</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Saglabāt</translation>
+    </message>
+    <message>
+        <source>History</source>
+        <translation>Vēsture</translation>
+    </message>
+    <message>
+        <source>Refresh matrix</source>
+        <translation>Atsvaidzināt matricu</translation>
+    </message>
+    <message>
+        <source>Watched active campaigns add matching fresh spots to the activity log, respecting the cluster filter and active station profile. Repeated alerts are limited.</source>
+        <translation>Vērotās aktīvās kampaņas pievieno atbilstošus svaigus punktus aktivitātes žurnālā, ievērojot klastera filtru un aktīvās stacijas profilu. Atkārtoti brīdinājumi ir ierobežoti.</translation>
+    </message>
+    <message>
+        <source>Alert only for open campaign goals</source>
+        <translation>Brīdinājums tikai par kampaņas atklātiem mērķiem</translation>
+    </message>
+    <message>
+        <source>Matrix uses saved bands, modes and dates; goals are saved with the campaign. LoTW/card confirmations are local observations, not award credit. With goal-only alerts, cells without a selected goal are excluded.</source>
+        <translation>Matrice izmanto saglabātās joslas, režīmus un datumus; ar kampaņu tiek saglabāti mērķi. LoTW/card apstiprinājumi ir lokāli novērojumi, nevis piešķirt kredītu. Ar tikai mērķa brīdinājumiem šūnas bez izvēlēta mērķa tiek izslēgtas.</translation>
+    </message>
+    <message>
+        <source>Goals: %1%2</source>
+        <translation>Mērķi: %1%2</translation>
+    </message>
+    <message>
+        <source> · unsaved</source>
+        <translation> · nesaglabāts</translation>
+    </message>
+    <message>
+        <source>Clear goals</source>
+        <translation>Tīrīt mērķus</translation>
+    </message>
+    <message>
+        <source>%1 goal(s) are outside the entered matrix and remain saved until cleared.</source>
+        <translation>%1 mērķis(-i) ir ārpus ievadītās matricas un paliek saglabāts, līdz tiek noskaidrots.</translation>
+    </message>
+    <message>
+        <source>confirmed</source>
+        <translation>apstiprināts</translation>
+    </message>
+    <message>
+        <source>worked</source>
+        <translation>nostrādāts</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>Nav</translation>
+    </message>
+    <message>
+        <source>goal open</source>
+        <translation>atvērta</translation>
+    </message>
+    <message>
+        <source>No goal</source>
+        <translation>Nav mērķa</translation>
+    </message>
+    <message>
+        <source>Work</source>
+        <translation>Darbs</translation>
+    </message>
+    <message>
+        <source>Confirm</source>
+        <translation>Apstiprināt</translation>
+    </message>
+    <message>
+        <source>Fresh spots for the saved campaign (30 min, current cluster filters). Open campaign goals rank first when the matrix is ready; DX Assistant ranks within each group using the cluster&apos;s global log context. This is not verified award credit.</source>
+        <translation>Svaigas vietas saglabātajai kampaņai (30 min, pašreizējie klastera filtri). Atvērti kampaņas mērķi ierindojas pirmajā vietā, kad matrice ir gatava; DX Assistant ierindojas katrā grupā, izmantojot klastera globālo žurnālu kontekstu. Tas nav pārbaudīts bonusu kredīts.</translation>
+    </message>
+    <message>
+        <source>score %1</source>
+        <translation>punktu skaits %1</translation>
+    </message>
+    <message>
+        <source>source unknown</source>
+        <translation>avots nezināms</translation>
+    </message>
+    <message>
+        <source>goal met</source>
+        <translation>sasniegtais mērķis</translation>
+    </message>
+    <message>
+        <source>Campaigns</source>
+        <translation>Kampaņas</translation>
+    </message>
+    <message>
         <source>Updating…</source>
         <translation>Notiek atjaunināšana…</translation>
     </message>
@@ -3573,11 +7365,19 @@ Decodium: Settings → Reporting → UDP Server 127.0.0.1, ports %1, un &quot;Ac
     </message>
     <message>
         <source>All</source>
-        <translation type="unfinished">Visi</translation>
+        <translation>Visi</translation>
     </message>
     <message>
         <source>No details provided</source>
         <translation>Informācija nav norādīta</translation>
+    </message>
+    <message>
+        <source>Plan campaign</source>
+        <translation>Plāna kampaņa</translation>
+    </message>
+    <message>
+        <source>Review date update</source>
+        <translation>Pārskatīšanas datuma atjaunināšana</translation>
     </message>
     <message>
         <source>No matching operations</source>
@@ -3594,6 +7394,49 @@ Decodium: Settings → Reporting → UDP Server 127.0.0.1, ports %1, un &quot;Ac
     <message>
         <source>Open DXCAL feed</source>
         <translation>Atvērt DXCAL plūsmu</translation>
+    </message>
+</context>
+<context>
+    <name>DxccPicker</name>
+    <message>
+        <source>exact callsign exception</source>
+        <translation>precīzs izsaukuma signāls, izņemot</translation>
+    </message>
+    <message>
+        <source>prefix exception</source>
+        <translation>prefiksa izņēmums</translation>
+    </message>
+    <message>
+        <source>entity default</source>
+        <translation>uzņēmuma saistību neizpilde</translation>
+    </message>
+    <message>
+        <source>Force DXCC entity for this QSO</source>
+        <translation>Piespiedu DXCC vienība šai QSO</translation>
+    </message>
+    <message>
+        <source>Select the entity explicitly. CQ and ITU zones can vary within an entity: verify the state and zones for this station before saving. Leave unknown zones empty.</source>
+        <translation>Skaidri izvēlieties objektu. CQ un ITU zonas var atšķirties subjekta robežās: pirms saglabāšanas pārbaudiet stacijas stāvokli un zonas. Atstājiet nezināmās zonas tukšas.</translation>
+    </message>
+    <message>
+        <source>%1 %2: %3 (DXCC %4), CQ %5 (%6), ITU %7 (%8)</source>
+        <translation>%1 %2: %3 (DXCC %4), CQ %5 (%6), ITU %7 (%8)</translation>
+    </message>
+    <message>
+        <source>Select a source to use its zones…</source>
+        <translation>Atzīmējiet jūsu makro beigu objektu.</translation>
+    </message>
+    <message>
+        <source>Replace CQ and ITU with suggestions when DXCC matches</source>
+        <translation>Aizvietot CQ un ITU ar ieteikumiem, kad DXCC sakrīt</translation>
+    </message>
+    <message>
+        <source>Search by name, prefix or DXCC number</source>
+        <translation>Meklēt pēc nosaukuma, prefiksa vai DXCC numura</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Atcelt</translation>
     </message>
 </context>
 <context>
@@ -3727,6 +7570,81 @@ Decodium: Settings → Reporting → UDP Server 127.0.0.1, ports %1, un &quot;Ac
     <message>
         <source>flrig at %1</source>
         <translation>flrig %1</translation>
+    </message>
+</context>
+<context>
+    <name>FreeDvReporterPanel</name>
+    <message>
+        <source>Disconnect</source>
+        <translation>Atslēgties</translation>
+    </message>
+    <message>
+        <source>Connect</source>
+        <translation>Pieslēgties</translation>
+    </message>
+    <message>
+        <source>Connected to the public feed</source>
+        <translation>Pieslēdzas sabiedriskajai barībai</translation>
+    </message>
+    <message>
+        <source>Connecting to FreeDV Reporter…</source>
+        <translation>Pieslēdzas FreeDV reportierim...</translation>
+    </message>
+    <message>
+        <source>Disconnected</source>
+        <translation>Atvienots</translation>
+    </message>
+    <message>
+        <source>%1 stations</source>
+        <translation>%1 stacijas</translation>
+    </message>
+    <message>
+        <source>Public station reports from FreeDV Reporter. This panel is read-only and sends no station, frequency, or transmission reports.</source>
+        <translation>Publisko staciju ziņojumi no FreeDV Reporter. Šis panelis ir tikai lasāms un nesūta stacijas, frekvences vai pārraides ziņojumus.</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Zvana signāls</translation>
+    </message>
+    <message>
+        <source>Grid</source>
+        <translation>Režģis</translation>
+    </message>
+    <message>
+        <source>Frequency</source>
+        <translation>Biežums</translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <translation>Režīms</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Štats</translation>
+    </message>
+    <message>
+        <source>Message / heard station</source>
+        <translation>Ziņojums / dzirdētā stacija</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Nezināms</translation>
+    </message>
+    <message>
+        <source>Hears %1%2</source>
+        <translation>Variants %1%2</translation>
+    </message>
+    <message>
+        <source>Heard by %1%2</source>
+        <translation>Uzklausa %1%2</translation>
+    </message>
+    <message>
+        <source>No station reports are currently available.</source>
+        <translation>Šobrīd nav pieejami ziņojumi par stacijām.</translation>
+    </message>
+    <message>
+        <source>Connect to load the current public station reports.</source>
+        <translation>Savienoties, lai ielādētu pašreizējo publisko staciju ziņojumus.</translation>
     </message>
 </context>
 <context>
@@ -4004,6 +7922,256 @@ Decodium: Settings → Reporting → UDP Server 127.0.0.1, ports %1, un &quot;Ac
     </message>
 </context>
 <context>
+    <name>LogDatabase</name>
+    <message>
+        <source>ADIF contains an invalid field length or incomplete tag; review the source before importing.</source>
+        <translation>ADIF satur nederīgu lauka garumu vai nepilnīgu tagu; pārskatīt avotu pirms importēšanas.</translation>
+    </message>
+    <message>
+        <source>ADIF record %1 has conflicting values for repeated field %2; review the source before importing.</source>
+        <translation>ADIF ieraksts %1 ir pretrunīgas vērtības atkārtotam laukam %2; pārskata avotu pirms importēšanas.</translation>
+    </message>
+    <message>
+        <source>Incomplete log database: essential QSO or QSL tables are missing.</source>
+        <translation>Nepilnīga žurnālu datubāze: trūkst būtisku QSO vai QSL tabulu.</translation>
+    </message>
+    <message>
+        <source>Incomplete log database: essential QSO or QSL columns are missing.</source>
+        <translation>Nepilnīga žurnāla datubāze: trūkst būtisku QSO vai QSL kolonnu.</translation>
+    </message>
+    <message>
+        <source>Invalid or unreadable database schema version.</source>
+        <translation>Nederīga vai nelasāma datubāzes shēmas versija.</translation>
+    </message>
+    <message>
+        <source>This log uses a newer database schema. Open it with a newer version of DecoDXLog.</source>
+        <translation>Šis žurnāls izmanto jaunāku datubāzes shēmu. Atver to ar jaunāku DecoDXLog versiju.</translation>
+    </message>
+    <message>
+        <source>Existing database has no DecoDXLog schema; it was not initialized.</source>
+        <translation>Esošai datu bāzei nav DecoDXLog shēmas; tā netika inicializēta.</translation>
+    </message>
+    <message>
+        <source>Rover session or position changed; review the locator before saving.</source>
+        <translation>Rover sesija vai pozīcija mainīta; pirms saglabāšanas pārskatīt vietrādi.</translation>
+    </message>
+    <message>
+        <source>Contest event changed; refresh the review</source>
+        <translation>Konkursa notikums mainīts; atsvaidzināt pārskatīšanu</translation>
+    </message>
+    <message>
+        <source>A contest serial request is missing; the review is incomplete.</source>
+        <translation>Trūkst konkursa sērijas pieprasījuma; pārskatīšana ir nepilnīga.</translation>
+    </message>
+    <message>
+        <source>This QSO has a consumed band serial; reconcile it before changing its session, band or sent serial.</source>
+        <translation>Šis QSO ir patērēts joslas seriāls; saskaņot to pirms mainīt savu sesiju, grupu vai nosūtīts seriāls.</translation>
+    </message>
+    <message>
+        <source>Contest serial history is incomplete; review this QSO before editing.</source>
+        <translation>Konkursa seriāla vēsture ir nepilnīga; pirms rediģēšanas apskatiet šo QSO.</translation>
+    </message>
+    <message>
+        <source>Confirmation has an invalid frequency; review it before matching</source>
+        <translation>Apstiprinājums ir nederīgs; pārskata to pirms saskaņošanas</translation>
+    </message>
+    <message>
+        <source>Confirmation has an unrecognized frequency; review it before matching</source>
+        <translation>Apstiprinājumam ir neatpazīta frekvence; pārskata to pirms saskaņošanas</translation>
+    </message>
+    <message>
+        <source>Confirmation frequency and band disagree; review it before matching</source>
+        <translation>Apstiprinājuma frekvence un grupa nepiekrīt; pārskata to pirms saskaņošanas</translation>
+    </message>
+    <message>
+        <source>Confirmation has an invalid receive frequency; review it before matching</source>
+        <translation>Apstiprinājums ir nederīgs saņemt frekvenci; pārskatīt to pirms saskaņošanas</translation>
+    </message>
+    <message>
+        <source>Confirmation has an unrecognized receive frequency; review it before matching</source>
+        <translation>Apstiprinājums ir neatpazīts saņem frekvenci; pārskatīt to pirms saskaņošanas</translation>
+    </message>
+    <message>
+        <source>Confirmation receive frequency and band disagree; review it before matching</source>
+        <translation>Apstiprinājums saņem frekvenci un joslu nepiekrīt; pārskata to pirms saskaņošanas</translation>
+    </message>
+    <message>
+        <source>Confirmation has no mode; review it before matching</source>
+        <translation>Apstiprinājumam nav režīma; pirms saskaņošanas to pārskatīt</translation>
+    </message>
+    <message>
+        <source>Satellite confirmation has no satellite name; review it before matching</source>
+        <translation>Satelītu apstiprinājums nav satelīta nosaukumu; pārskatīt to pirms saskaņošanas</translation>
+    </message>
+    <message>
+        <source>Confirmation names a satellite without satellite propagation; review it before matching</source>
+        <translation>Apstiprinājums nosauc satelītu bez satelītu pavairošanu; pārskatīt to pirms saskaņošanas</translation>
+    </message>
+    <message>
+        <source>Confirmation has no receive band and matching satellite QSOs have different receive bands</source>
+        <translation>Apstiprinājums nav uztveršanas josla un atbilstošais pavadonis QSOs ir dažādas uztveršanas joslas</translation>
+    </message>
+    <message>
+        <source>Confirmation and a possible satellite QSO lack a reliable receive band</source>
+        <translation>Apstiprinājums un iespējamais satelīts QSO trūkst uzticamu uztveršanas joslu</translation>
+    </message>
+    <message>
+        <source>A possible matching QSO has invalid or inconsistent receive frequency and band</source>
+        <translation>Iespējamā QSO atbilstība ir nederīga vai nekonsekventa saņem frekvence un josla</translation>
+    </message>
+    <message>
+        <source>A possible matching QSO has no receive band; review it before matching</source>
+        <translation>Iespējamā atbilstība QSO nav saņemšanas josla; pirms saskaņošanas to pārskatīt</translation>
+    </message>
+    <message>
+        <source>A possible matching QSO has contradictory satellite information</source>
+        <translation>Iespējamā atbilstība QSO ir pretrunīga satelīta informācija</translation>
+    </message>
+    <message>
+        <source>A possible matching QSO has incomplete satellite information</source>
+        <translation>Iespējamā saskaņošana QSO ir nepilnīga satelītu informācija</translation>
+    </message>
+    <message>
+        <source>Confirmation lacks propagation information for a possible satellite QSO</source>
+        <translation>Apstiprinājums trūkst pavairošanas informācijas iespējamam pavadonim QSO</translation>
+    </message>
+    <message>
+        <source>No matching QSO for satellite %1</source>
+        <translation>Nav atbilstoša QSO satelītam %1</translation>
+    </message>
+    <message>
+        <source>The log file changed during import; remaining QSO were not imported.</source>
+        <translation>Importēšanas laikā tika mainīts žurnāla fails; netika importēts atlikušais QSO.</translation>
+    </message>
+</context>
+<context>
+    <name>LogMigration</name>
+    <message>
+        <source>UTF-32 CSV is not supported</source>
+        <translation>UTF- 32 CSV nav atbalstīts</translation>
+    </message>
+    <message>
+        <source>CSV declares UTF-16 but contains invalid or incomplete data</source>
+        <translation>CSV paziņo UTF-16, bet satur nederīgus vai nepilnīgus datus</translation>
+    </message>
+    <message>
+        <source>CSV declares UTF-8 but contains invalid byte sequences</source>
+        <translation>CSV deklarē UTF-8, bet satur nederīgu baitu sekvences</translation>
+    </message>
+    <message>
+        <source>row %1: unclosed quoted field</source>
+        <translation>rinda %1: nenoslēgts citēts lauks</translation>
+    </message>
+    <message>
+        <source>row %1: invalid CSV quoting</source>
+        <translation>rinda %1: nederīgs CSV citāts</translation>
+    </message>
+    <message>
+        <source>row %1: conflicting values for mapped field %2</source>
+        <translation>rinda %1: pretrunīgās vērtības kartētam laukam %2</translation>
+    </message>
+    <message>
+        <source>row %1: extra CSV values have no column header</source>
+        <translation>rinda %1: papildu CSV vērtībām nav kolonnas galvenes</translation>
+    </message>
+    <message>
+        <source>row %1: offset end time requires a separate date and explicit offset</source>
+        <translation>rinda %1: nobīdes beigu laiks prasa atsevišķu datumu un skaidru nobīdes laiku</translation>
+    </message>
+    <message>
+        <source>row %1: invalid end timestamp or offset</source>
+        <translation>rinda %1: nederīgs beigu laika zīmogs vai nobīde</translation>
+    </message>
+    <message>
+        <source>row %1: combined start date conflicts with separate start date</source>
+        <translation>rinda %1: kombinētais sākuma datums ir konflikts ar atsevišķu sākuma datumu</translation>
+    </message>
+    <message>
+        <source>row %1: unsupported or ambiguous separate timestamp and offset</source>
+        <translation>rinda %1: neatbalstīts vai neskaidrs atsevišķs laika zīmogs un nobīde</translation>
+    </message>
+    <message>
+        <source>row %1: separate offset time requires one valid date</source>
+        <translation>rinda %1: atsevišķs nobīdes laiks prasa vienu derīgu datumu</translation>
+    </message>
+    <message>
+        <source>row %1: offset timestamp conflicts with separate date or time, or an end time requiring conversion</source>
+        <translation>rinda %1: nobīdes laika zīmoga konflikti ar atsevišķu datumu vai laiku, vai beigu laiks, kas prasa konvertāciju</translation>
+    </message>
+    <message>
+        <source>row %1: invalid timestamp or UTC offset</source>
+        <translation>rinda %1: nederīgs laika zīmogs vai UTC nobīde</translation>
+    </message>
+    <message>
+        <source>row %1: offset end timestamp requires explicit offset on start</source>
+        <translation>rinda %1: nobīdes beigu laika zīmogs pieprasa skaidru nobīdi sākumā</translation>
+    </message>
+    <message>
+        <source>row %1: end timestamp precedes start</source>
+        <translation>rinda %1: beigu laika zīmogs pirms sākuma</translation>
+    </message>
+    <message>
+        <source>row %1: invalid start time</source>
+        <translation>rinda %1: nederīgs sākuma laiks</translation>
+    </message>
+    <message>
+        <source>row %1: invalid start date</source>
+        <translation>rinda %1: nederīgs sākuma datums</translation>
+    </message>
+    <message>
+        <source>row %1: invalid end date</source>
+        <translation>rinda %1: nederīgs beigu datums</translation>
+    </message>
+    <message>
+        <source>row %1: combined end date conflicts with separate end date</source>
+        <translation>rinda %1: apvienoti beigu datuma konflikti ar atsevišķu beigu datumu</translation>
+    </message>
+    <message>
+        <source>row %1: invalid end time</source>
+        <translation>rinda %1: nederīgs beigu laiks</translation>
+    </message>
+    <message>
+        <source>row %1: invalid frequency</source>
+        <translation>rinda %1: nederīga frekvence</translation>
+    </message>
+    <message>
+        <source>row %1: frequency does not match the stated band</source>
+        <translation>rinda %1: frekvence neatbilst norādītajai joslai</translation>
+    </message>
+    <message>
+        <source>row %1: frequency unit is ambiguous; specify a matching band</source>
+        <translation>rinda %1: frekvenču mērvienība nav viennozīmīga; norādīt atbilstošo joslu</translation>
+    </message>
+    <message>
+        <source>row %1: unmapped CSV data conflicts with a supplied preservation field</source>
+        <translation>rinda %1: neaprīkots CSV datu konflikts ar piegādāto saglabāšanas lauku</translation>
+    </message>
+    <message>
+        <source>row %1: original timestamp field conflicts with CSV input</source>
+        <translation>rinda %1: oriģināls laika zīmoga lauks konflikti ar CSV ievadi</translation>
+    </message>
+    <message>
+        <source>row %1: original end timestamp field conflicts with CSV input</source>
+        <translation>rinda %1: sākotnējais beigu laika zīmoga lauks konflikti ar CSV ievadi</translation>
+    </message>
+    <message>
+        <source>row %1: callsign is missing; review the source before importing</source>
+        <translation>rinda %1: zvanīšana nav; pārskatīt avotu pirms importēšanas</translation>
+    </message>
+    <message>
+        <source>N1MM DXLOG is missing the TS timestamp column; review the source before importing</source>
+        <translation>N1MM DXLOG trūkst TS laika zīmoga kolonnas; pārskata avotu pirms importēšanas</translation>
+    </message>
+    <message>
+        <source>N1MM record %1 has no callsign; review the source before importing</source>
+        <translation>N1MM ieraksts %1 nav zvanīt; pārskatīt avotu pirms importēšanas</translation>
+    </message>
+    <message>
+        <source>N1MM record %1 has an invalid frequency</source>
+        <translation>N1MM ieraksts %1 ir nederīgs</translation>
+    </message>
+</context>
+<context>
     <name>LogbookPanel</name>
     <message>
         <source>confirmed</source>
@@ -4026,6 +8194,10 @@ Decodium: Settings → Reporting → UDP Server 127.0.0.1, ports %1, un &quot;Ac
         <translation>nav apstiprināts</translation>
     </message>
     <message>
+        <source>HRDLog upload pending</source>
+        <translation>HRDLog augšupielāde vēl nav pabeigta</translation>
+    </message>
+    <message>
         <source>Logbook</source>
         <translation>Žurnāls</translation>
     </message>
@@ -4035,11 +8207,11 @@ Decodium: Settings → Reporting → UDP Server 127.0.0.1, ports %1, un &quot;Ac
     </message>
     <message>
         <source>Undoing import %1%</source>
-        <translation type="unfinished"></translation>
+        <translation>Atsauc importu %1%</translation>
     </message>
     <message>
         <source>Checking import %1%</source>
-        <translation type="unfinished"></translation>
+        <translation>Pārbauda importēto %1%</translation>
     </message>
     <message>
         <source>Importing %1%</source>
@@ -4222,6 +8394,10 @@ Atver to vienreiz DecoDXLog, lai atjauninātu.</translation>
     <message>
         <source>Counting the log…</source>
         <translation>Skaita žurnālu…</translation>
+    </message>
+    <message>
+        <source>The log changed or values could not be loaded. Reopen this filter.</source>
+        <translation>Neizdevās ielādēt žurnāla izmaiņas vai vērtības. Atvērt šo filtru.</translation>
     </message>
     <message>
         <source>No QSO in the log has this field filled in.</source>
@@ -4558,6 +8734,10 @@ Atver to vienreiz DecoDXLog, lai atjauninātu.</translation>
         <translation>atvērts tagad</translation>
     </message>
     <message>
+        <source>default</source>
+        <translation>noklusētais</translation>
+    </message>
+    <message>
         <source>%1 — the file is not there any more</source>
         <translation>%1 — faila vairs nav</translation>
     </message>
@@ -4568,6 +8748,14 @@ Atver to vienreiz DecoDXLog, lai atjauninātu.</translation>
             <numerusform>%1 · %n QSO</numerusform>
             <numerusform>%1 · %n QSO</numerusform>
         </translation>
+    </message>
+    <message>
+        <source>Set as default</source>
+        <translation>Uzstādīt kā noklusēto</translation>
+    </message>
+    <message>
+        <source>Default log saved. It will open at startup.</source>
+        <translation>Noklusētais žurnāls saglabāts. Tas tiks atvērts, sākot darbu.</translation>
     </message>
     <message>
         <source>Open</source>
@@ -4615,7 +8803,7 @@ Atver to vienreiz DecoDXLog, lai atjauninātu.</translation>
     </message>
     <message>
         <source>Contest</source>
-        <translation type="unfinished">Sacensības</translation>
+        <translation>Sacensības</translation>
     </message>
     <message>
         <source>Award</source>
@@ -4643,11 +8831,11 @@ Atver to vienreiz DecoDXLog, lai atjauninātu.</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Atcelt</translation>
+        <translation>Atcelt</translation>
     </message>
     <message>
         <source>Delete</source>
-        <translation type="unfinished">Dzēst</translation>
+        <translation>Dzēst</translation>
     </message>
     <message>
         <source>Log deleted: it is in the Recycle Bin.</source>
@@ -4675,6 +8863,22 @@ Atver to vienreiz DecoDXLog, lai atjauninātu.</translation>
     <message>
         <source>LoTW: unexpected answer</source>
         <translation>LoTW: negaidīta atbilde</translation>
+    </message>
+    <message>
+        <source>LoTW: incomplete report (unterminated record or tag)</source>
+        <translation>LoTW: nepilnīgs ziņojums (neizpildīts ieraksts vai tags)</translation>
+    </message>
+    <message>
+        <source>LoTW: invalid ADIF field length in report</source>
+        <translation>LoTW: nederīgs ADIF lauka garums ziņojumā</translation>
+    </message>
+    <message>
+        <source>LoTW: conflicting repeated field %1 in record %2; review the report</source>
+        <translation>LoTW: pretrunīgs atkārtots lauks %1 ierakstā %2; pārskata ziņojumu</translation>
+    </message>
+    <message>
+        <source>LoTW: incomplete report (expected %1 records, received %2)</source>
+        <translation>LoTW: nepilnīgais ziņojums (paredzētie %1 ieraksti, saņemtie %2)</translation>
     </message>
 </context>
 <context>
@@ -4799,8 +9003,56 @@ Atver to vienreiz DecoDXLog, lai atjauninātu.</translation>
         <translation>Portatīvs</translation>
     </message>
     <message>
+        <source>Radio net reminders unavailable — open Net Manager</source>
+        <translation>Radio tīkla atgādinājumi nav pieejami — atvērts tīkla pārvaldnieks</translation>
+    </message>
+    <message>
+        <source>Radio net reminder due: %1 — open Net Manager</source>
+        <translation>Radio tīkla atgādinājuma termiņš: %1 — open Net Manager</translation>
+    </message>
+    <message>
         <source>Import a log</source>
         <translation>Importēt žurnālu</translation>
+    </message>
+    <message>
+        <source>Choose the source, then review the file before importing</source>
+        <translation>Izvēlieties avotu, pēc tam pārskatīt failu pirms importēšanas</translation>
+    </message>
+    <message>
+        <source>Other or generic</source>
+        <translation>Citi vai vispārēji</translation>
+    </message>
+    <message>
+        <source>Choose an ADIF, CSV/TSV or supported N1MM database file.</source>
+        <translation>Izvēlieties ADIF, CSV/TSV vai atbalstīto N1MM datubāzes failu.</translation>
+    </message>
+    <message>
+        <source>In Log4OM 2, use File → Export ADIF and select the fields you want to keep.</source>
+        <translation>Log4OM 2, izmantot Fails → Eksportēt ADIF un izvēlieties laukus, kurus vēlaties saglabāt.</translation>
+    </message>
+    <message>
+        <source>In DXKeeper, export the desired Log Page Display as ADIF; check its filters and selected records.</source>
+        <translation>In DXKeeeper, eksportēt vēlamo log Page Display kā ADIF; pārbaudīt tā filtrus un izvēlētos ierakstus.</translation>
+    </message>
+    <message>
+        <source>Export the desired Logger32 log to ADIF and check the exported record range.</source>
+        <translation>Eksportēt vēlamo Logger32 log uz ADIF un pārbaudīt eksportēto ierakstu diapazonu.</translation>
+    </message>
+    <message>
+        <source>In Ham Radio Deluxe Logbook, use File → Export and select ADIF and the fields to include.</source>
+        <translation>In Ham Radio Deluxe žurnāls, izmantot File → Eksportēt un izvēlieties ADIF un laukus, lai iekļautu.</translation>
+    </message>
+    <message>
+        <source>In MacLoggerDX, use File → Export ADIF; a selection can limit the records exported.</source>
+        <translation>MacLoggerDX, izmantot Fails → Eksportēt ADIF; izlase var ierobežot ierakstus eksportēt.</translation>
+    </message>
+    <message>
+        <source>Choose an N1MM Logger+ .s3db database or an ADIF export of the desired contest log.</source>
+        <translation>Izvēlieties N1MM Logger+.s3db datu bāzi vai ADIF vēlamā konkursa žurnāla eksportu.</translation>
+    </message>
+    <message>
+        <source>An ADIF export is not a complete backup. Keep the original log and review profiles, confirmations, attachments and extra fields.</source>
+        <translation>ADIF eksports nav pilnīga rezerves kopija. Saglabājiet sākotnējo žurnālu un pārskatīt profilus, apstiprinājumus, pielikumus un papildus laukus.</translation>
     </message>
     <message>
         <source>ADIF files (*.adi *.adif)</source>
@@ -4823,48 +9075,76 @@ Atver to vienreiz DecoDXLog, lai atjauninātu.</translation>
         <translation>Visi faili (*)</translation>
     </message>
     <message>
+        <source>Source program</source>
+        <translation>Pirmkoda programma</translation>
+    </message>
+    <message>
+        <source>The source choice suggests file types; it does not verify the exporter or change the import parser.</source>
+        <translation>Avota izvēle liecina par failu veidiem; tā nepārbauda eksportētāju vai nemaina importa parseri.</translation>
+    </message>
+    <message>
+        <source>Choose file…</source>
+        <translation>Izvēlieties failu...</translation>
+    </message>
+    <message>
+        <source>Preparing import preview</source>
+        <translation>Gatavojas importēšanas priekšskatījumam</translation>
+    </message>
+    <message>
+        <source>Checking the log and source file. Cancelling may wait for the current file or database operation to finish.</source>
+        <translation>Pārbauda žurnāla un pirmkoda failu. Pārtraukšana var gaidīt, līdz tiks pabeigta pašreizējā faila vai datubāzes darbība.</translation>
+    </message>
+    <message>
+        <source>Cancel preview</source>
+        <translation>Atcelt priekšskatījumu</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Aizvērt</translation>
+    </message>
+    <message>
         <source>Undo last import</source>
-        <translation type="unfinished"></translation>
+        <translation>Atsaukt pēdējo importu</translation>
     </message>
     <message>
         <source>Move unchanged QSO from the latest recorded import to the recycle history? Changed, unavailable and older unverified entries remain in the log for review.</source>
-        <translation type="unfinished"></translation>
+        <translation>Pārvietot nemainītu QSO no pēdējā reģistrētā importa uz otrreizējās pārstrādes vēsturi? Mainītie, nepieejamie un vecākie nepārbaudītie ieraksti paliek žurnālā pārskatīšanai.</translation>
     </message>
     <message>
         <source>Import undo result</source>
-        <translation type="unfinished"></translation>
+        <translation>Importēt undošanas rezultātu</translation>
     </message>
     <message>
         <source>Moved to recycle: %1 · already there: %2 · changed: %3 · unavailable: %4 · failed: %5</source>
-        <translation type="unfinished"></translation>
+        <translation>Pārcelts uz otrreizēju pārstrādi: %1 · jau tur: %2 · mainīts: %3 · nav pieejams: %4 · neizdevās: %5</translation>
     </message>
     <message>
         <source>Stopped before all QSO were processed. You can retry.</source>
-        <translation type="unfinished"></translation>
+        <translation>Apturēts, pirms visi QSO tika apstrādāti. Jūs varat mēģināt vēlreiz.</translation>
     </message>
     <message>
         <source>Showing the first 200 issues; %1 more are not shown.</source>
-        <translation type="unfinished"></translation>
+        <translation>Rāda pirmos 200 izdevumus; %1 vairāk netiek rādīti.</translation>
     </message>
     <message>
         <source>QSO %1 · %2 · %3</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO %1 · %2 · %3</translation>
     </message>
     <message>
         <source>Candidates: %1 · already in recycle: %2 · changed: %3 · unavailable: %4 · failed: %5</source>
-        <translation type="unfinished"></translation>
+        <translation>Kandidāti: %1 · jau otrreizējā pārstrādē: %2 · mainīts: %3 · nav pieejams: %4 · neizdevās: %5</translation>
     </message>
     <message>
         <source>Preview stopped; run it again before undoing.</source>
-        <translation type="unfinished"></translation>
+        <translation>Priekšskatījums apturēts; palaist to vēlreiz pirms atsaukšanas.</translation>
     </message>
     <message>
         <source>No recorded import is available to undo.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nav pieejams neviens ierakstīts imports, ko atsaukt.</translation>
     </message>
     <message>
         <source>The preview can change while the log is active; each QSO is checked again before it is moved.</source>
-        <translation type="unfinished"></translation>
+        <translation>Priekšskatījums var mainīties, kamēr žurnāls ir aktīvs; katrs QSO tiek pārbaudīts vēlreiz pirms tā pārvietošanas.</translation>
     </message>
     <message>
         <source>Import preview</source>
@@ -4899,6 +9179,54 @@ Papildu lauki tiek saglabāti: %8</translation>
     <message>
         <source>Cancel</source>
         <translation>Atcelt</translation>
+    </message>
+    <message>
+        <source>Default log unavailable</source>
+        <translation>Noklusētais žurnāls nav pieejams</translation>
+    </message>
+    <message>
+        <source>The default log could not be found: %1. A log at the original location was opened instead. Reconnect the drive or choose a log in the Log window.</source>
+        <translation>Noklusēto žurnālu neizdevās atrast: %1. Tā vietā tika atvērts žurnāls sākotnējā atrašanās vietā. Atvienojiet disku vai izvēlieties žurnālu žurnāla logā.</translation>
+    </message>
+    <message>
+        <source>%1 records read from %2. The reviewed snapshot will be imported.
+Estimated result: %3 new · %4 duplicates · %5 rejected.
+QSL status: %6 · incomplete UTC: %7.
+Additional fields found (review mapping after import): %8</source>
+        <translation>%1 ieraksti no %2. Pārskatītais momentuzņēmums tiks importēts.
+Paredzamais rezultāts: %3 jauns · %4 dublikāti · %5 noraidīts.
+QSL statuss: %6 · nepilnīgs UTC: %7.
+Atrasti papildu lauki (apskatiet kartēšanu pēc importēšanas): %8</translation>
+    </message>
+    <message>
+        <source>The last ADIF record has no end marker. Check the source file for truncation before importing.</source>
+        <translation>Pēdējo ADIF ierakstam nav gala marķiera. Pirms importēšanas pārbaudiet avota failu atzarošanai.</translation>
+    </message>
+    <message>
+        <source>Unrecognized CSV columns in %1 record(s) are preserved as additional data and are not mapped to log fields. Column numbers and headings (up to 100): %2</source>
+        <translation>Neatpazītas CSV slejas %1 ieraksts(-i) tiek saglabāts(-i) kā papildu dati un netiek kartēts(-i) uz žurnāla laukiem. Kolonnu numuri un virsraksti (līdz 100): %2</translation>
+    </message>
+    <message>
+        <source>Unrecognized N1MM columns in %1 record(s) are preserved as additional data and are not mapped to log fields. Column numbers and names (up to 100): %2</source>
+        <translation>Neatpazītas N1MM kolonnas %1 ierakstā tiek saglabātas kā papildu dati un netiek kartētas žurnalēšanas laukos. Kolonnu numuri un nosaukumi (līdz 100): %2</translation>
+    </message>
+    <message>
+        <source>Program-field mappings detected in the source (including records that may be rejected or duplicates):
+%1</source>
+        <translation>Avotā konstatēti programmas lauka kartējumi (ieskaitot ierakstus, kurus var noraidīt vai dublēt):
+%1</translation>
+    </message>
+    <message>
+        <source>Keep all possible duplicates</source>
+        <translation>Saglabāt visus iespējamos dublikātus</translation>
+    </message>
+    <message>
+        <source>This imports all valid records, including possible duplicates. Estimated: %1 new · %2 rejected. Review duplicates afterward.</source>
+        <translation>Šis importē visus derīgos ierakstus, ieskaitot iespējamos dublikātus. Aprēķināts: %1 jauns · %2 noraidīts. Pārskatīšana dublējas pēc tam.</translation>
+    </message>
+    <message>
+        <source>Possible duplicates are skipped and may contain different information. Select the option above to keep all valid records for review.</source>
+        <translation>Iespējamie dublikāti tiek izlaisti un var saturēt atšķirīgu informāciju. Izvēlieties iepriekš minēto iespēju, lai saglabātu visus derīgos ierakstus pārskatīšanai.</translation>
     </message>
     <message>
         <source>Import</source>
@@ -5043,6 +9371,54 @@ Papildu lauki tiek saglabāti: %8</translation>
         <translation>Nav stacijas profila</translation>
     </message>
     <message>
+        <source>Cannot refresh while %1 contains a value and is removed or calculated. Copy or clear that value first.</source>
+        <translation>Nevar atsvaidzināt, kamēr %1 satur vērtību un tiek izņemts vai aprēķināts. Vispirms nokopējiet vai notīriet šo vērtību.</translation>
+    </message>
+    <message>
+        <source>Tracker frequencies are a fixed snapshot; review them before saving. The band follows TX frequency; changing mode or band does not tune the radio or replace the frequencies.</source>
+        <translation>Trakera frekvences ir fiksēts momentuzņēmums; pirms saglabāšanas tās pārskata. Grupa seko TX frekvencei; mainot režīmu vai joslu, radio neskaņo un neaizstāj frekvences.</translation>
+    </message>
+    <message>
+        <source>At the tracker snapshot, %1 was below the tracker station&apos;s horizon (%2°). Verify the pass and station location before operating.</source>
+        <translation>Trakera momentuzņēmums, %1 bija zem trakeru stacijas horizonta (%2°). Pirms ekspluatācijas pārbauda caurlaidi un stacijas atrašanās vietu.</translation>
+    </message>
+    <message>
+        <source>The satellite, propagation mode or frequencies differ from the tracker snapshot; its timestamp will not be saved with this QSO.</source>
+        <translation>Pavadonis, pavairošanas režīms vai frekvences atšķiras no trakera momentuzņēmums; tā laika zīmogs netiks saglabāts ar šo QSO.</translation>
+    </message>
+    <message>
+        <source>Tracker snapshot received at %1. This is not confirmation of the radio frequency.</source>
+        <translation>Trakera momentuzņēmums, kas saņemts %1. Tas nav radio frekvences apstiprinājums.</translation>
+    </message>
+    <message>
+        <source>The tracker snapshot has expired. Frequencies in this draft do not update automatically; verify them before saving.</source>
+        <translation>Trakera momentuzņēmums ir beidzies. Frekvences šajā projektā neatjaunojas automātiski; pirms saglabāšanas pārbaudiet tos.</translation>
+    </message>
+    <message>
+        <source>Custom field settings changed. Refresh the fields and review their values before saving.</source>
+        <translation>Pielāgoti lauku iestatījumi mainīti. Atsvaidzināt laukus un pirms saglabāšanas pārskatīt to vērtības.</translation>
+    </message>
+    <message>
+        <source>Refresh fields</source>
+        <translation>Atsvaidzināt laukus</translation>
+    </message>
+    <message>
+        <source>Received zone and location</source>
+        <translation>Saņemtā zona un atrašanās vieta</translation>
+    </message>
+    <message>
+        <source>Received serial</source>
+        <translation>Saņemts seriāls</translation>
+    </message>
+    <message>
+        <source>Contest transmitter</source>
+        <translation>Konkursa raidītājs</translation>
+    </message>
+    <message>
+        <source>Not assigned</source>
+        <translation>Nav piešķirts</translation>
+    </message>
+    <message>
         <source>Callsign</source>
         <translation>Izsaukuma signāls</translation>
     </message>
@@ -5091,16 +9467,20 @@ Papildu lauki tiek saglabāti: %8</translation>
         <translation>jauna stacija</translation>
     </message>
     <message>
+        <source>Force DXCC…</source>
+        <translation>Piespiest DXCC...</translation>
+    </message>
+    <message>
         <source>Band</source>
         <translation>Josla</translation>
     </message>
     <message>
         <source>Freq / TX MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>Freq/TX MHz</translation>
     </message>
     <message>
         <source>RX frequency MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>RX frekvenču MHz</translation>
     </message>
     <message>
         <source>Freq MHz</source>
@@ -5199,6 +9579,30 @@ Papildu lauki tiek saglabāti: %8</translation>
         <translation>pota, portable</translation>
     </message>
     <message>
+        <source>required if %1 = %2</source>
+        <translation>nepieciešams, ja %1 = %2</translation>
+    </message>
+    <message>
+        <source>calculated: %1</source>
+        <translation>aprēķināts: %1</translation>
+    </message>
+    <message>
+        <source>Calculated when logging</source>
+        <translation>Aprēķināts, piesakoties</translation>
+    </message>
+    <message>
+        <source>YYYY-MM-DD</source>
+        <translation>YYYY-MM-DD</translation>
+    </message>
+    <message>
+        <source>Y or N</source>
+        <translation>Y vai N</translation>
+    </message>
+    <message>
+        <source>%1 (%2) value</source>
+        <translation>%1 (%2) vērtība</translation>
+    </message>
+    <message>
         <source>CLEAR</source>
         <translation>NOTĪRĪT</translation>
     </message>
@@ -5211,56 +9615,56 @@ Papildu lauki tiek saglabāti: %8</translation>
         <translation>IERAKSTĪT QSO</translation>
     </message>
     <message>
-        <source>Tracker frequencies are a fixed snapshot; review them before saving.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>My grid (optional)</source>
-        <translation type="unfinished"></translation>
+        <translation>Mans koordinātu tīkls (fakultatīvi)</translation>
     </message>
     <message>
         <source>Historical QSO entry</source>
-        <translation type="unfinished"></translation>
+        <translation>Vēsturisks QSO ieraksts</translation>
     </message>
     <message>
         <source>Enter a valid UTC date first.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ievadiet derīgu UTC datumu.</translation>
     </message>
     <message>
         <source>Cannot advance this UTC date.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nevar pārvirzīt šo UTC datumu.</translation>
     </message>
     <message>
         <source>Enter an explicit valid UTC date and time.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ievadiet skaidri noteiktu UTC datumu un laiku.</translation>
     </message>
     <message>
         <source>The time is earlier on the same date. Confirm it or advance the UTC date.</source>
-        <translation type="unfinished"></translation>
+        <translation>Laiks ir ātrāks tajā pašā datumā. Apstipriniet to vai avansējiet UTC datumu.</translation>
     </message>
     <message>
         <source>Use the selected station profile for historical QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>Izmantot izvēlēto stacijas profilu vēsturiskajam QSO</translation>
     </message>
     <message>
         <source>Use selected station profile details</source>
-        <translation type="unfinished"></translation>
+        <translation>Lietot izvēlētās stacijas profila detaļas</translation>
     </message>
     <message>
         <source>Next UTC day</source>
-        <translation type="unfinished"></translation>
+        <translation>Nākamā UTC diena</translation>
     </message>
     <message>
         <source>Confirm earlier time on the same UTC date</source>
-        <translation type="unfinished"></translation>
+        <translation>Apstiprināt agrāku laiku tajā pašā UTC datumā</translation>
     </message>
     <message>
         <source>Confirm the earlier time on this same UTC date, or use Next UTC day.</source>
-        <translation type="unfinished"></translation>
+        <translation>Apstiprināt agrāku laiku šajā pašā UTC datumā, vai lietot Nākamo UTC dienu.</translation>
     </message>
     <message>
         <source>Historical data: review before saving</source>
-        <translation type="unfinished"></translation>
+        <translation>Vēsturiskie dati: pārskats pirms saglabāšanas</translation>
+    </message>
+    <message>
+        <source>Tracker frequencies are a fixed snapshot; review them before saving.</source>
+        <translation>Trakera frekvences ir fiksēts momentuzņēmums; pirms saglabāšanas tās pārskatīt.</translation>
     </message>
 </context>
 <context>
@@ -5274,8 +9678,60 @@ Papildu lauki tiek saglabāti: %8</translation>
         <translation>Jaunā QSO lauki</translation>
     </message>
     <message>
+        <source>Custom field recovery archive</source>
+        <translation>Pielāgots lauka atgūšanas arhīvs</translation>
+    </message>
+    <message>
+        <source>Read-only originals saved during repair. Showing %1 of %2, starting at %3.</source>
+        <translation>Remonta laikā saglabāti tikai lasāmie oriģināli. Rāda %1 %2, sākot ar %3.</translation>
+    </message>
+    <message>
+        <source>This entry is truncated in the viewer.</source>
+        <translation>Šis ieraksts skatītājā ir saīsināts.</translation>
+    </message>
+    <message>
+        <source>Previous part</source>
+        <translation>Iepriekšējā daļa</translation>
+    </message>
+    <message>
+        <source>Next part</source>
+        <translation>Nākamā daļa</translation>
+    </message>
+    <message>
+        <source>Characters %1–%2 of %3</source>
+        <translation>Rakstzīmes %1–%2 no %3</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>Iepriekšējais</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>Nākamais</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Aizvērt</translation>
+    </message>
+    <message>
+        <source>Repair custom fields</source>
+        <translation>Remonta pielāgotie lauki</translation>
+    </message>
+    <message>
+        <source>Correct the JSON array below. The original invalid text will be kept in the settings recovery archive.</source>
+        <translation>Izlabojiet JSON masīvu zemāk. Oriģinālais nederīgais teksts tiks saglabāts iestatījumu atjaunošanas arhīvā.</translation>
+    </message>
+    <message>
+        <source>Save correction</source>
+        <translation>Saglabāt korekciju</translation>
+    </message>
+    <message>
         <source>Choose the optional fields shown in the compact New QSO panel. Callsign, UTC, band, frequency, mode and reports always remain available.</source>
         <translation>Izvēlies neobligātos laukus, ko rāda kompaktajā Jaunā QSO panelī. Callsign, UTC, band, frekvence, mode un ziņojumi vienmēr paliek pieejami.</translation>
+    </message>
+    <message>
+        <source>Show local callsign queue</source>
+        <translation>Rādīt lokālo izsaukumu rindu</translation>
     </message>
     <message>
         <source>STANDARD FIELDS</source>
@@ -5284,6 +9740,10 @@ Papildu lauki tiek saglabāti: %8</translation>
     <message>
         <source>Show %1 in New QSO</source>
         <translation>Rādīt %1 Jaunajā QSO</translation>
+    </message>
+    <message>
+        <source>Recovery archive…</source>
+        <translation>Atkopšanas arhīvs...</translation>
     </message>
     <message>
         <source>CUSTOM ADIF FIELDS</source>
@@ -5296,6 +9756,10 @@ Papildu lauki tiek saglabāti: %8</translation>
     <message>
         <source>Add fields such as RDA or an APP_ field. Use the exact ADIF name; the optional label is what appears in the panel. STATE and TX_PWR are already available above.</source>
         <translation>Pievieno laukus, piemēram, RDA vai APP_ lauku. Izmanto precīzu ADIF nosaukumu; neobligātā birka ir tas, kas parādās panelī. STATE un TX_PWR jau ir pieejami augstāk.</translation>
+    </message>
+    <message>
+        <source>Numeric formulas use {FIELD}, decimal constants with a dot, +, -, *, / and parentheses. Refer only to configured numeric custom fields. Missing inputs leave the result empty; the formula and input locale are recorded with the QSO.</source>
+        <translation>Ciparu formulas izmanto {FIELD}, decimālkonstantes ar punktu, +, -, *, / un iekavās. Attiecas tikai uz konfigurētiem ciparu pielāgotiem laukiem. Trūkstošo ieeju atstāj rezultātu tukšu; formula un ievade lokalizējas tiek pierakstīta ar QSO.</translation>
     </message>
     <message>
         <source>No custom fields configured.</source>
@@ -5330,16 +9794,84 @@ Papildu lauki tiek saglabāti: %8</translation>
         <translation>Noņemt pielāgoto lauku %1</translation>
     </message>
     <message>
+        <source>Text</source>
+        <translation>Teksts</translation>
+    </message>
+    <message>
+        <source>Number</source>
+        <translation>Numurs</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Datums</translation>
+    </message>
+    <message>
+        <source>Boolean</source>
+        <translation>Bula</translation>
+    </message>
+    <message>
+        <source>List</source>
+        <translation>Saraksts</translation>
+    </message>
+    <message>
+        <source>Custom field type</source>
+        <translation>Pielāgots lauka tips</translation>
+    </message>
+    <message>
+        <source>Unit</source>
+        <translation>Mērvienība</translation>
+    </message>
+    <message>
+        <source>Custom field unit</source>
+        <translation>Pielāgota lauka vienība</translation>
+    </message>
+    <message>
+        <source>Allowed values, comma separated</source>
+        <translation>Atļautās vērtības, atdalītas ar komatu</translation>
+    </message>
+    <message>
+        <source>Custom field allowed values</source>
+        <translation>Pielāgotas lauka atļautās vērtības</translation>
+    </message>
+    <message>
+        <source>Required if custom field…</source>
+        <translation>Nepieciešams, ja atzīmēts lauks...</translation>
+    </message>
+    <message>
+        <source>Required if custom field</source>
+        <translation>Obligāts, ja pielāgots lauks</translation>
+    </message>
+    <message>
+        <source>…equals this value</source>
+        <translation>...vienāda ar šo vērtību</translation>
+    </message>
+    <message>
+        <source>Required if field equals</source>
+        <translation>Obligāti, ja lauks ir vienāds</translation>
+    </message>
+    <message>
+        <source>Optional formula, e.g. {APP_POWER} * 2</source>
+        <translation>Fakultatīva formula, piemēram, {APP_POWER} * 2</translation>
+    </message>
+    <message>
+        <source>Numeric derived field formula</source>
+        <translation>Lauka formula, kas atvasināta no cipariem</translation>
+    </message>
+    <message>
+        <source>Repair invalid definitions…</source>
+        <translation>Remonts nederīgas definīcijas...</translation>
+    </message>
+    <message>
         <source>Restore defaults</source>
         <translation>Atjaunot noklusējumus</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Atcelt</translation>
+        <translation>Atcelt</translation>
     </message>
     <message>
         <source>Save</source>
-        <translation type="unfinished">Saglabāt</translation>
+        <translation>Saglabāt</translation>
     </message>
 </context>
 <context>
@@ -5359,6 +9891,14 @@ Papildu lauki tiek saglabāti: %8</translation>
     <message>
         <source>Choose fields</source>
         <translation>Izvēlēties laukus</translation>
+    </message>
+    <message>
+        <source>Cannot refresh while %1 contains a value and is removed or calculated. Copy or clear that value first.</source>
+        <translation>Nevar atsvaidzināt, kamēr %1 satur vērtību un tiek izņemts vai aprēķināts. Vispirms nokopējiet vai notīriet šo vērtību.</translation>
+    </message>
+    <message>
+        <source>Clear the current callsign before loading the queue.</source>
+        <translation>Notīrīt aktīvos izsaukumus, pirms ielādēt rindu. @ info: whatsthis</translation>
     </message>
     <message>
         <source>Full form (Ctrl+N)</source>
@@ -5383,6 +9923,46 @@ Papildu lauki tiek saglabāti: %8</translation>
     <message>
         <source>Callsign</source>
         <translation>Izsaukuma signāls</translation>
+    </message>
+    <message>
+        <source>Force DXCC…</source>
+        <translation>Piespiest DXCC...</translation>
+    </message>
+    <message>
+        <source>Selected: %1 (%2)</source>
+        <translation>Izvēlēts: %1 (%2)</translation>
+    </message>
+    <message>
+        <source>CQ zone (verify)</source>
+        <translation>CQ zona (pārbaude)</translation>
+    </message>
+    <message>
+        <source>ITU zone (verify)</source>
+        <translation>ITU zona (pārbaude)</translation>
+    </message>
+    <message>
+        <source>Call for local queue (not saved)</source>
+        <translation>Zvanīt vietējai rindai (nav saglabāta)</translation>
+    </message>
+    <message>
+        <source>Queue</source>
+        <translation>Rinda</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Noņemt</translation>
+    </message>
+    <message>
+        <source>Move queued call up</source>
+        <translation>Pārvietot ierindotu izsaukumu uz augšu</translation>
+    </message>
+    <message>
+        <source>Move queued call down</source>
+        <translation>Pārvietot ierindoto zvanu uz leju</translation>
+    </message>
+    <message>
+        <source>Load next</source>
+        <translation>Ielādēt nākamo</translation>
     </message>
     <message>
         <source>Date UTC</source>
@@ -5430,11 +10010,11 @@ Papildu lauki tiek saglabāti: %8</translation>
     </message>
     <message>
         <source>State</source>
-        <translation type="unfinished">Štats</translation>
+        <translation>Štats</translation>
     </message>
     <message>
         <source>TX pwr W</source>
-        <translation type="unfinished">TX jauda W</translation>
+        <translation>TX jauda W</translation>
     </message>
     <message>
         <source>Prop</source>
@@ -5449,6 +10029,26 @@ Papildu lauki tiek saglabāti: %8</translation>
         <translation>Sat veids</translation>
     </message>
     <message>
+        <source>Shared serial is assigned on save. Without a received grant, a local number may be used and may duplicate another station&apos;s number. Check the saved QSO before transmitting.</source>
+        <translation>Koplietošanas seriāls tiek piešķirts uz vietas. Bez dotācijas var tikt izmantots vietējais numurs, un tas var dublēt citas stacijas numuru. Pirms raidīšanas pārbaudiet saglabāto QSO.</translation>
+    </message>
+    <message>
+        <source>Use experimental serial %1 · band %2 · event %3 · authority %4</source>
+        <translation>Izmantot eksperimentālo seriālu %1 · josla %2 · notikums %3 · autoritāte %4</translation>
+    </message>
+    <message>
+        <source>Use experimental serial %1 (scope %2, authority %3) for this QSO</source>
+        <translation>Izmantot eksperimentālo seriālu %1 (Scope %2, iestāde %3) šim QSO</translation>
+    </message>
+    <message>
+        <source>Use experimental serial: no grant available</source>
+        <translation>Izmantot eksperimentālu seriālu: dotācija nav pieejama</translation>
+    </message>
+    <message>
+        <source>UDP IDs are unauthenticated; multiple authorities can issue the same number. Verify before transmitting.</source>
+        <translation>UDP&#xa0;ID nav autentificēti; vairākas iestādes var izsniegt vienu un to pašu numuru. Pirms pārsūtīšanas pārbaudiet.</translation>
+    </message>
+    <message>
         <source>Nr rcvd</source>
         <translation>Saņemtais nr</translation>
     </message>
@@ -5457,12 +10057,60 @@ Papildu lauki tiek saglabāti: %8</translation>
         <translation>Nosūtītais nr</translation>
     </message>
     <message>
+        <source>Unavailable</source>
+        <translation>Nav pieejams</translation>
+    </message>
+    <message>
+        <source>On save</source>
+        <translation>Saglabāt</translation>
+    </message>
+    <message>
         <source>Comment</source>
         <translation>Piezīme</translation>
     </message>
     <message>
+        <source>Received zone and location</source>
+        <translation>Saņemtā zona un atrašanās vieta</translation>
+    </message>
+    <message>
+        <source>Contest transmitter</source>
+        <translation>Konkursa raidītājs</translation>
+    </message>
+    <message>
+        <source>Not assigned</source>
+        <translation>Nav piešķirts</translation>
+    </message>
+    <message>
+        <source>required if %1 = %2</source>
+        <translation>nepieciešams, ja %1 = %2</translation>
+    </message>
+    <message>
+        <source>calculated: %1</source>
+        <translation>aprēķināts: %1</translation>
+    </message>
+    <message>
+        <source>Calculated when logging</source>
+        <translation>Aprēķināts, piesakoties</translation>
+    </message>
+    <message>
+        <source>YYYY-MM-DD</source>
+        <translation>YYYY-MM-DD</translation>
+    </message>
+    <message>
+        <source>Y or N</source>
+        <translation>Y vai N</translation>
+    </message>
+    <message>
         <source>%1 (%2) value</source>
         <translation>%1 (%2) vērtība</translation>
+    </message>
+    <message>
+        <source>Custom field settings changed. Refresh the fields and review their values before saving.</source>
+        <translation>Pielāgoti lauku iestatījumi mainīti. Atsvaidzināt laukus un pirms saglabāšanas pārskatīt to vērtības.</translation>
+    </message>
+    <message>
+        <source>Refresh fields</source>
+        <translation>Atsvaidzināt laukus</translation>
     </message>
     <message>
         <source>LOG QSO</source>
@@ -5647,6 +10295,520 @@ Papildu lauki tiek saglabāti: %8</translation>
     </message>
 </context>
 <context>
+    <name>PotaCatalogue</name>
+    <message>
+        <source>Cannot commit the catalogue file.</source>
+        <translation>Nevar nodot kataloga failu.</translation>
+    </message>
+    <message>
+        <source>Cannot commit the catalogue.</source>
+        <translation>Nevar nodot katalogu.</translation>
+    </message>
+    <message>
+        <source>Cannot copy the CSV snapshot.</source>
+        <translation>Nevar nokopēt CSV momentuzņēmumu.</translation>
+    </message>
+    <message>
+        <source>Cannot create a CSV snapshot.</source>
+        <translation>Neizdevās izveidot CSV momentuzņēmumu.</translation>
+    </message>
+    <message>
+        <source>Cannot create a temporary catalogue.</source>
+        <translation>Neizdevās izveidot pagaidu katalogu.</translation>
+    </message>
+    <message>
+        <source>Cannot create the catalogue directory.</source>
+        <translation>Neizdevās izveidot kataloga mapi.</translation>
+    </message>
+    <message>
+        <source>Cannot create the temporary catalogue.</source>
+        <translation>Neizdevās izveidot pagaidu katalogu.</translation>
+    </message>
+    <message>
+        <source>Cannot initialise the catalogue.</source>
+        <translation>Neizdevās inicializēt katalogu.</translation>
+    </message>
+    <message>
+        <source>Cannot save the catalogue.</source>
+        <translation>Nevar saglabāt katalogu.</translation>
+    </message>
+    <message>
+        <source>Cannot store catalogue metadata.</source>
+        <translation>Neizdevās saglabāt kataloga metadatus.</translation>
+    </message>
+    <message>
+        <source>Catalogue import cancelled or cannot read the CSV.</source>
+        <translation>Kataloga imports atcelts vai nevar nolasīt CSV.</translation>
+    </message>
+    <message>
+        <source>Catalogue import cancelled or cannot read the catalogue.</source>
+        <translation>Kataloga importēšana atcelta vai nevar nolasīt katalogu.</translation>
+    </message>
+    <message>
+        <source>Catalogue import cancelled.</source>
+        <translation>Katalogs imports atcelts.</translation>
+    </message>
+    <message>
+        <source>Invalid POTA CSV header.</source>
+        <translation>Nederīga POTA CSV galvene.</translation>
+    </message>
+    <message>
+        <source>The CSV contains a malformed record.</source>
+        <translation>CSV satur kļūdainu ierakstu.</translation>
+    </message>
+    <message>
+        <source>The CSV contains an invalid reference or status.</source>
+        <translation>CSV satur nederīgu atsauci vai statusu.</translation>
+    </message>
+    <message>
+        <source>The CSV contains duplicate references or cannot be stored.</source>
+        <translation>CSV satur atkārtotas atsauces vai to nevar uzglabāt.</translation>
+    </message>
+    <message>
+        <source>The CSV is empty or cannot be read.</source>
+        <translation>CSV ir tukšs vai to nevar nolasīt.</translation>
+    </message>
+    <message>
+        <source>The CSV is unavailable or exceeds the size limit.</source>
+        <translation>CSV nav pieejams vai pārsniedz izmēru ierobežojumu.</translation>
+    </message>
+    <message>
+        <source>The POTA CSV is missing required columns.</source>
+        <translation>POTA CSV trūkst nepieciešamo aiļu.</translation>
+    </message>
+    <message>
+        <source>The destination changed and is not a POTA catalogue.</source>
+        <translation>Galamērķis mainīts un nav POTA katalogs.</translation>
+    </message>
+    <message>
+        <source>The destination exists and is not a POTA catalogue.</source>
+        <translation>Galamērķis pastāv un nav POTA katalogs.</translation>
+    </message>
+</context>
+<context>
+    <name>PredictDialog</name>
+    <message>
+        <source>PREDICT satellite tracker</source>
+        <translation>PREDICT satelītnovērotājs</translation>
+    </message>
+    <message>
+        <source>PREDICT UDP server</source>
+        <translation>PREDICT UDP serveris</translation>
+    </message>
+    <message>
+        <source>IP address</source>
+        <translation>IP adrese</translation>
+    </message>
+    <message>
+        <source>Tracker IP address</source>
+        <translation>Trakera IP adrese</translation>
+    </message>
+    <message>
+        <source>Tracker port</source>
+        <translation>Trakera ports</translation>
+    </message>
+    <message>
+        <source>Exact satellite name</source>
+        <translation>Precīzs pavadoņa nosaukums</translation>
+    </message>
+    <message>
+        <source>Read snapshot</source>
+        <translation>Lasīšanas momentuzņēmums</translation>
+    </message>
+    <message>
+        <source>Snapshot received</source>
+        <translation>Saņemtais momentuzņēmumu skaits</translation>
+    </message>
+    <message>
+        <source>Tracker error: %1</source>
+        <translation>Trakera kļūda: %1</translation>
+    </message>
+    <message>
+        <source>Enter a numeric IP, port and satellite name (up to 25 characters).</source>
+        <translation>Ievadiet skaitlisku IP, ostas un pavadoņa nosaukumu (līdz 25 zīmēm).</translation>
+    </message>
+    <message>
+        <source>Tracker is read-only. Rotor 1 moves only when you request or enable pointing.</source>
+        <translation>Trakeris ir tikai lasāms. Rotors 1 kustas tikai tad, kad jūs pieprasāt vai ieslēdzat punktu.</translation>
+    </message>
+    <message>
+        <source>Enter a valid UTC start in YYYY-MM-DDTHH:MM:SSZ format, or leave it empty for now.</source>
+        <translation>Ievadiet derīgu UTC sākumu GGGG- MM- DDTHH:MM:SSZ formātā, vai atstājiet to tukšu.</translation>
+    </message>
+    <message>
+        <source>Read the selected satellite before pointing the rotor.</source>
+        <translation>Izlasiet izvēlēto pavadoni pirms tēmēšanas uz rotoru.</translation>
+    </message>
+    <message>
+        <source>Rotor 1 must be connected and support azimuth and elevation.</source>
+        <translation>Rotoram 1 jābūt savienotam un atbalstīt azimutu un pacēlumu.</translation>
+    </message>
+    <message>
+        <source>Turn off Follow DX on rotor 1 before satellite pointing.</source>
+        <translation>Izslēdziet Sekojiet DX uz 1. rotora pirms pavadoņa tēmēšanas.</translation>
+    </message>
+    <message>
+        <source>Rotor 1 is no longer ready for satellite pointing.</source>
+        <translation>Rotors 1 vairs nav gatavs pavadoņa tēmēšanai.</translation>
+    </message>
+    <message>
+        <source>Pointing requested for rotor 1; verify the rotor position.</source>
+        <translation>Norādīšana, kas prasīta attiecībā uz 1. rotoru; pārbaudīt rotora pozīciju.</translation>
+    </message>
+    <message>
+        <source>Stop requested. Verify that rotor 1 has stopped.</source>
+        <translation>Pārbaudīt, vai 1. rotors ir apturēts.</translation>
+    </message>
+    <message>
+        <source>No stop command was sent. Rotor 1 may still be moving.</source>
+        <translation>Netika nosūtīta stop komanda. Rotors 1 joprojām var kustēties.</translation>
+    </message>
+    <message>
+        <source>Automatic rotor tracking stopped: the rotor reported an error.</source>
+        <translation>Automātiskā rotora sekošana pārtraukta: rotors ziņoja par kļūdu.</translation>
+    </message>
+    <message>
+        <source>Automatic rotor tracking stopped: rotor unavailable or Follow DX enabled.</source>
+        <translation>Automātiska rotora sekošana pārtraukta: rotors nav pieejams vai tam ir iespējots DX.</translation>
+    </message>
+    <message>
+        <source>Automatic rotor tracking stopped for another rotor command.</source>
+        <translation>automātiska rotora sekošana citai rotora komandai.</translation>
+    </message>
+    <message>
+        <source>Automatic rotor tracking stopped because rotor limits are changing.</source>
+        <translation>Automātiskā rotora sekošana pārtraukta, jo mainās rotora ierobežojumi.</translation>
+    </message>
+    <message>
+        <source>Select a transponder model.</source>
+        <translation>Izvēlieties transpondera modeli.</translation>
+    </message>
+    <message>
+        <source>Pass selected for review; no radio command sent.</source>
+        <translation>Atkārtošanai izvēlētās pasi; radio komanda nav nosūtīta.</translation>
+    </message>
+    <message>
+        <source>Reading…</source>
+        <translation>Lasa...</translation>
+    </message>
+    <message>
+        <source>Passes received; orbital data changed, so the previous tracker reading was cleared.</source>
+        <translation>Saņemtās caurlaides; orbitālie dati mainījās, tāpēc iepriekšējais trakera lasījums tika noskaidrots.</translation>
+    </message>
+    <message>
+        <source>Requested passes received</source>
+        <translation>Saņemtās caurlaides</translation>
+    </message>
+    <message>
+        <source>Incomplete schedule: %1</source>
+        <translation>Nepilnīgs grafiks: %1</translation>
+    </message>
+    <message>
+        <source>Pass received; orbital data changed, so the previous tracker reading was cleared.</source>
+        <translation>Tika saņemta caurlaide; orbitālie dati mainījās, tāpēc iepriekšējais trakera lasījums tika noskaidrots.</translation>
+    </message>
+    <message>
+        <source>Pass received; orbital data changed, so the previous schedule was cleared.</source>
+        <translation>Tika saņemta caurlaide; orbitālie dati mainījās, tāpēc iepriekšējais grafiks tika noskaidrots.</translation>
+    </message>
+    <message>
+        <source>Snapshot received; orbital data changed, so previous predictions were cleared.</source>
+        <translation>Saņemtie momentšāvēji; orbitālie dati mainījās, tāpēc iepriekšējās prognozes tika noskaidrotas.</translation>
+    </message>
+    <message>
+        <source>Automatic rotor tracking stopped; review the tracker and rotor.</source>
+        <translation>Automātiskā rotora sekošana pārtraukta; pārskatīt marķieri un rotoru.</translation>
+    </message>
+    <message>
+        <source>Automatic rotor tracking stopped.</source>
+        <translation>Automātiskā rotoru sekošana pārtraukta.</translation>
+    </message>
+    <message>
+        <source>Point rotor 1 to satellite</source>
+        <translation>No rotora 1 līdz pavadonim</translation>
+    </message>
+    <message>
+        <source>Point rotor 1 to the current satellite position</source>
+        <translation>1. rotors pašreizējā pavadoņa pozīcijā</translation>
+    </message>
+    <message>
+        <source>Other clients of an external rotor server may issue commands that this tracker cannot detect.</source>
+        <translation>Citi ārējā rotora servera klienti var izdot komandas, kuras šis trakers nevar noteikt.</translation>
+    </message>
+    <message>
+        <source>Track satellite with rotor 1 automatically</source>
+        <translation>Track satelīts ar rotoru 1 automātiski</translation>
+    </message>
+    <message>
+        <source>Automatic rotor tracking stopped; verify the rotor has stopped.</source>
+        <translation>Automātiskā rotora sekošana pārtraukta; pārbaudīt rotoru ir pārtraukta.</translation>
+    </message>
+    <message>
+        <source>Transponder model</source>
+        <translation>Transpondera modelis</translation>
+    </message>
+    <message>
+        <source>Independent frequencies / FM</source>
+        <translation>Neatkarīgas frekvences / FM</translation>
+    </message>
+    <message>
+        <source>Linear: inverting</source>
+        <translation>Lineārs: apgriežot</translation>
+    </message>
+    <message>
+        <source>Linear: non-inverting</source>
+        <translation>Lineārie: neinvertējošie</translation>
+    </message>
+    <message>
+        <source>Uplink centre offset (kHz)</source>
+        <translation>Augšlīnijas centra nobīde (kHz)</translation>
+    </message>
+    <message>
+        <source>Uplink centre offset in kHz</source>
+        <translation>Augšlīnijas centra nobīde, izteikta kHz</translation>
+    </message>
+    <message>
+        <source>Half bandwidth (kHz)</source>
+        <translation>Pus joslas platums (kHz)</translation>
+    </message>
+    <message>
+        <source>Linear half bandwidth in kHz</source>
+        <translation>Lineārais joslas platums, izteikts kHz</translation>
+    </message>
+    <message>
+        <source>Enter nominal uplink/downlink centre frequencies and half bandwidth for this transponder. This ideal 1:1 mapping is not a satellite catalogue; verify current limits and operating mode.</source>
+        <translation>Ievadiet nominālās augšupsaites/lejupiesaistes centra frekvences un pusi joslas platuma šim transponderam. Šī ideāla kartēšana 1: 1 nav satelīta katalogs; pārbaudiet pašreizējās robežas un darbības režīmu.</translation>
+    </message>
+    <message>
+        <source>Uplink centre TX MHz</source>
+        <translation>Augšlīnijas centrs TX MHz</translation>
+    </message>
+    <message>
+        <source>Downlink centre RX MHz</source>
+        <translation>Lejuplīnijas centrs RX MHz</translation>
+    </message>
+    <message>
+        <source>Planning start UTC: YYYY-MM-DDTHH:MM:SSZ (empty = now)</source>
+        <translation>Plānošanas sākums UTC: GGGG-MM-DDTHH:MM:SSZ (tukšs = tagad)</translation>
+    </message>
+    <message>
+        <source>Optional UTC planning start</source>
+        <translation>Papildus UTC plānošanas sākums</translation>
+    </message>
+    <message>
+        <source>Minimum sampled elevation (°)</source>
+        <translation>Minimālais pieļaujamais augstums (°)</translation>
+    </message>
+    <message>
+        <source>Minimum sampled elevation in degrees</source>
+        <translation>Minimālais pieļaujamais augstums grādos</translation>
+    </message>
+    <message>
+        <source>Number of passes</source>
+        <translation>Caurlaižu skaits</translation>
+    </message>
+    <message>
+        <source>Number of predicted passes</source>
+        <translation>Prognozēto caurlaižu skaits</translation>
+    </message>
+    <message>
+        <source>Plan passes</source>
+        <translation>Plāna caurlaides</translation>
+    </message>
+    <message>
+        <source>Predicting passes…</source>
+        <translation>Prognozējamās caurlaides...</translation>
+    </message>
+    <message>
+        <source>Enter a valid server and satellite name.</source>
+        <translation>Ievadiet derīgu servera un pavadoņa nosaukumu.</translation>
+    </message>
+    <message>
+        <source>Cancel plan</source>
+        <translation>Atcelt plānu</translation>
+    </message>
+    <message>
+        <source>Predicting pass %1 of %2…</source>
+        <translation>Paredzot caurlaidi %1 no %2...</translation>
+    </message>
+    <message>
+        <source>Showing %1 of %2 predicted passes at or above the minimum sampled elevation.</source>
+        <translation>Rāda %1 %2 prognozēto pārlidojumu minimālo vai virs noteiktā augstuma.</translation>
+    </message>
+    <message>
+        <source>Predictions use sampled elevations and the same TLE. Check the TLE epoch and current operating conditions before use.</source>
+        <translation>Pareģojumos tiek izmantoti paraugi, kas ņemti no paaugstinātajiem līmeņiem, un tie paši TLE. Pirms lietošanas pārbaudiet TLE laikmetu un pašreizējos darbības apstākļus.</translation>
+    </message>
+    <message>
+        <source>UTC %1 – %2 · maximum sampled elevation %3° · TLE epoch %4</source>
+        <translation>UTC %1 – %2 · maksimālais pieļaujamais pacēlums %3° · TLE epoch %4</translation>
+    </message>
+    <message>
+        <source>Selected</source>
+        <translation>Izvēlēts</translation>
+    </message>
+    <message>
+        <source>Select</source>
+        <translation>Izvēlēties</translation>
+    </message>
+    <message>
+        <source>Select pass %1</source>
+        <translation>Izvēlieties caurlaidi %1</translation>
+    </message>
+    <message>
+        <source>Selected pass UTC: %1 – %2 · maximum sampled elevation %3°</source>
+        <translation>Izvēlētā caurlaide UTC: %1 – %2 · maksimālais pieļaujamais pacēlums %3°</translation>
+    </message>
+    <message>
+        <source>Satellite: %1</source>
+        <translation>Satelīts: %1</translation>
+    </message>
+    <message>
+        <source>Azimuth: %1° · Elevation: %2°</source>
+        <translation>Azimuts: %1° · Paaugstinājums: %2°</translation>
+    </message>
+    <message>
+        <source>Below the tracker station&apos;s horizon at this snapshot. Verify the pass and station location before operating.</source>
+        <translation>Zem sliežu ceļa stacijas horizonta šajā momentuzņēmums. Pirms darbības pārbaudiet caurlaidi un stacijas atrašanās vietu.</translation>
+    </message>
+    <message>
+        <source>Next AOS/LOS (Unix UTC): %1</source>
+        <translation>Nākamais AOS/LOS (Unix UTC): %1</translation>
+    </message>
+    <message>
+        <source>Doppler at 100 MHz: %1 Hz</source>
+        <translation>Doplers pie 100 MHz: %1 Hz</translation>
+    </message>
+    <message>
+        <source>Received (UTC): %1</source>
+        <translation>Saņemts (UTC): %1</translation>
+    </message>
+    <message>
+        <source>TLE epoch (UTC): %1</source>
+        <translation>TLE epohs (UTC): %1</translation>
+    </message>
+    <message>
+        <source>TLE age unavailable</source>
+        <translation>TLE vecums nav pieejams</translation>
+    </message>
+    <message>
+        <source>TLE epoch is in the future; check clocks.</source>
+        <translation>TLE epohs ir nākotnē; check pulksteņi.</translation>
+    </message>
+    <message>
+        <source>TLE is %1 days old; update orbital data before use.</source>
+        <translation>TLE ir %1 dienas vecs; pirms lietošanas atjaunina orbitālos datus.</translation>
+    </message>
+    <message>
+        <source>TLE age: %1 days (check suitability for this satellite).</source>
+        <translation>TLE vecums: %1 dienas (pārbaudes piemērotība šim pavadonim).</translation>
+    </message>
+    <message>
+        <source>A received snapshot does not guarantee current tracking. PREDICT must be running and its orbital data must be maintained.</source>
+        <translation>Saņemts momentuzņēmums negarantē pašreizējo izsekošanu. PREDICT ir jādarbojas un tā orbitālie dati ir jāsaglabā.</translation>
+    </message>
+    <message>
+        <source>Port</source>
+        <translation>Ports</translation>
+    </message>
+    <message>
+        <source>Load satellites</source>
+        <translation>Ielādēt satelītus</translation>
+    </message>
+    <message>
+        <source>Available tracked satellites</source>
+        <translation>Pieejamie kāpurķēžu pavadoņi</translation>
+    </message>
+    <message>
+        <source>Satellite list received</source>
+        <translation>Saņemtais satelītsaraksts</translation>
+    </message>
+    <message>
+        <source>Enter a numeric IP and a valid port.</source>
+        <translation>Ievadiet ciparu IP un derīgu portu.</translation>
+    </message>
+    <message>
+        <source>Refresh automatically (2.5 s after each reading)</source>
+        <translation>Atsvaidzināt automātiski (2,5 s pēc katra nolasījuma)</translation>
+    </message>
+    <message>
+        <source>Predict next pass</source>
+        <translation>Paredzam nākamo piespēli</translation>
+    </message>
+    <message>
+        <source>Following pass</source>
+        <translation>Pēc pārejas</translation>
+    </message>
+    <message>
+        <source>Cancel prediction</source>
+        <translation>Atcelt paredzēšanu</translation>
+    </message>
+    <message>
+        <source>Predicting pass…</source>
+        <translation>Prognozējamā caurlaide...</translation>
+    </message>
+    <message>
+        <source>Pass received</source>
+        <translation>Saņemts nokārtojums</translation>
+    </message>
+    <message>
+        <source>Enter a valid server and satellite name for pass prediction.</source>
+        <translation>Ievadiet derīgu serveri un pavadoņa nosaukumu caurlaides prognozēšanai.</translation>
+    </message>
+    <message>
+        <source>Prediction TLE epoch: %1</source>
+        <translation>Nosacījums TLE laikmetam: %1</translation>
+    </message>
+    <message>
+        <source>Orbital data may be stale; verify before use.</source>
+        <translation>Orbitālie dati var būt stacionāri; pirms lietošanas pārbaudīt.</translation>
+    </message>
+    <message>
+        <source>Read the selected satellite first.</source>
+        <translation>Vispirms izlasiet izvēlēto pavadoni.</translation>
+    </message>
+    <message>
+        <source>Finish or close the existing satellite QSO draft first.</source>
+        <translation>Pabeigt vai aizvērt esošo pavadoni QSO drafts pirmais.</translation>
+    </message>
+    <message>
+        <source>Review the draft before saving; no radio command was sent.</source>
+        <translation>Pārskatiet projektu pirms saglabāšanas; radio komanda netika nosūtīta.</translation>
+    </message>
+    <message>
+        <source>Nominal uplink TX MHz</source>
+        <translation>Nominālais augšupsaites TX MHz</translation>
+    </message>
+    <message>
+        <source>Nominal downlink RX MHz</source>
+        <translation>Nominālais lejuplīnijas RX MHz</translation>
+    </message>
+    <message>
+        <source>Preview Doppler</source>
+        <translation>Priekšskatīt dopleru</translation>
+    </message>
+    <message>
+        <source>Corrected TX %1 MHz · RX %2 MHz</source>
+        <translation>Koriģētais TX %1 MHz · RX %2 MHz</translation>
+    </message>
+    <message>
+        <source>Prepare QSO…</source>
+        <translation>Sagatavot QSO...</translation>
+    </message>
+    <message>
+        <source>Tracker reading expired; read it again.</source>
+        <translation>Tracker lasīšana beidzās; izlasiet to vēlreiz.</translation>
+    </message>
+    <message>
+        <source>Read-only: the tracker controls neither radio nor rotor</source>
+        <translation>Tikai lasāms: marķieris nevada ne radio, ne rotoru</translation>
+    </message>
+    <message>
+        <source>Pass UTC: %1 – %2 · maximum sampled elevation %3°</source>
+        <translation>Pass UTC: %1 – %2 · maksimālais pieļaujamais pacēlums %3°</translation>
+    </message>
+</context>
+<context>
     <name>PropagationPanel</name>
     <message>
         <source>good</source>
@@ -5760,6 +10922,10 @@ Papildu lauki tiek saglabāti: %8</translation>
         <translation>Club Log lejupielādē ir cits stacijas izsaukuma zīme; nekas nav importēts</translation>
     </message>
     <message>
+        <source>Cannot estimate this import: %1</source>
+        <translation>Neizdevās noteikt šo importu: %1</translation>
+    </message>
+    <message>
         <source>Club Log download contains an invalid remote QSO identifier; nothing was imported</source>
         <translation>Club Log lejupielādē ir nederīgs attālā QSO identifikators; nekas nav importēts</translation>
     </message>
@@ -5772,12 +10938,36 @@ Papildu lauki tiek saglabāti: %8</translation>
         <translation>Pagaidu Club Log lejupielādi nevar sagatavot priekšskatījumam</translation>
     </message>
     <message>
+        <source>Log file changed before the paper QSL operation</source>
+        <translation>Žurnalēšanas fails mainīts pirms papīra QSL darbības</translation>
+    </message>
+    <message>
+        <source>Log identity changed before the paper QSL operation</source>
+        <translation>Žurnalēšanas identitāte mainīta pirms papīra QSL operācijas</translation>
+    </message>
+    <message>
+        <source>Log file changed during the paper QSL operation</source>
+        <translation>Žurnalēšanas fails mainīts papīra QSL darbības laikā</translation>
+    </message>
+    <message>
         <source>The original QSO no longer matches the log.</source>
         <translation>Sākotnējais QSO vairs neatbilst žurnālam.</translation>
     </message>
     <message>
+        <source>Cannot read current QSL status: %1</source>
+        <translation>Neizdevās nolasīt pašreizējo QSL statusu: %1</translation>
+    </message>
+    <message>
         <source>The original log is unavailable.</source>
         <translation>Sākotnējais žurnāls nav pieejams.</translation>
+    </message>
+    <message>
+        <source>The original log file changed.</source>
+        <translation>Sākotnējais žurnāla fails ir mainīts.</translation>
+    </message>
+    <message>
+        <source>Log identity changed during email preparation</source>
+        <translation>Žurnāla identitāte mainīta e- pasta sagatavošanas laikā</translation>
     </message>
 </context>
 <context>
@@ -5835,8 +11025,44 @@ Papildu lauki tiek saglabāti: %8</translation>
         <translation>API atslēga netika pieņemta%1: pārbaudi to crx.cloud (lietotājs → My account → my-api) un ielīmē vēlreiz sadaļā Iestatījumi → QSL pakalpojumi</translation>
     </message>
     <message>
+        <source>TQSL cancelled after launch; check LoTW before retrying</source>
+        <translation>TQSL atcelts pēc palaišanas; pārbaudiet LoTW pirms atkārtotās importēšanas</translation>
+    </message>
+    <message>
+        <source>TQSL received an unexpected LoTW response; check LoTW before retrying (%1)</source>
+        <translation>TQSL saņēma negaidītu LoTW atbildes reakciju; pārbaudiet LoTW pirms atkārtotās importēšanas (%1)</translation>
+    </message>
+    <message>
+        <source>TQSL network failure; check LoTW before retrying (%1)</source>
+        <translation>TQSL tīkla kļūda; pārbaude LoTW pirms importēšanas (%1)</translation>
+    </message>
+    <message>
+        <source>TQSL: error %1 %2; check LoTW before retrying</source>
+        <translation>TQSL: kļūda %1 %2; pārbaudiet LoTW pirms atkārtotās importēšanas</translation>
+    </message>
+    <message>
+        <source>CRX Logbook: unrecognised response; check the remote log before retrying</source>
+        <translation>CRX žurnāls: neatpazīta atbilde; pārbaudiet attālināto žurnālu pirms atkārtotas importēšanas</translation>
+    </message>
+    <message>
+        <source>CRX Logbook: conflicting success and error; check the remote log before retrying</source>
+        <translation>CRX zvejas žurnāls: pretrunīgi panākumi un kļūda; pārbaudiet attālināto žurnālu pirms atkārtotas meklēšanas</translation>
+    </message>
+    <message>
+        <source>CRX Logbook: contradictory HTTP status %1; check the remote log before retrying</source>
+        <translation>CRX zvejas žurnāls: pretrunīgs HTTP statuss %1; pārbaudiet attālināto žurnālu pirms atkārtotas importēšanas</translation>
+    </message>
+    <message>
+        <source>CRX Logbook: duplicate response is ambiguous; check the remote log before retrying</source>
+        <translation>CRX žurnāls: dublikāta atbilde nav viennozīmīga; pirms atkārtotas importēšanas pārbaudiet attālināto žurnālu</translation>
+    </message>
+    <message>
         <source>unexpected answer</source>
         <translation>negaidīta atbilde</translation>
+    </message>
+    <message>
+        <source>Wavelog: response uncertain; check the remote log before retrying</source>
+        <translation>Viļņu žurnāls: atbilde neskaidra; pārbaudīt attālināto žurnālu, pirms mēģināt vēlreiz</translation>
     </message>
     <message>
         <source>Wavelog: already there</source>
@@ -5943,7 +11169,7 @@ Papildu lauki tiek saglabāti: %8</translation>
     <name>QslCardController</name>
     <message>
         <source>No QSO to make a card for.</source>
-        <translation type="unfinished">Nav neviena QSO, par ko taisīt kartīti.</translation>
+        <translation>Nav neviena QSO, par ko taisīt kartīti.</translation>
     </message>
 </context>
 <context>
@@ -6354,6 +11580,18 @@ Papildu lauki tiek saglabāti: %8</translation>
 <context>
     <name>QslDownload</name>
     <message>
+        <source>eQSL: conflicting repeated field %1 in record %2; review the response</source>
+        <translation>eQSL: konfliktējošs atkārtots lauks %1 ierakstā %2; pārskata atbildes reakciju</translation>
+    </message>
+    <message>
+        <source>eQSL: invalid or incomplete ADIF response</source>
+        <translation>eQSL: nederīga vai nepilnīga ADIF atbildes reakcija</translation>
+    </message>
+    <message>
+        <source>QRZ: invalid or incomplete ADIF response</source>
+        <translation>QRZ: nederīga vai nepilnīga ADIF atbildes reakcija</translation>
+    </message>
+    <message>
         <source>QRZ: unexpected answer</source>
         <translation>QRZ: negaidīta atbilde</translation>
     </message>
@@ -6364,6 +11602,14 @@ Papildu lauki tiek saglabāti: %8</translation>
     <message>
         <source>QRZ: %1</source>
         <translation>QRZ: %1</translation>
+    </message>
+    <message>
+        <source>QRZ: conflicting repeated field %1 in record %2; review the response</source>
+        <translation>QRZ: konfliktējošs atkārtots lauks %1 ierakstā %2; pārskata atbildes reakciju</translation>
+    </message>
+    <message>
+        <source>eQSL: username and password are required</source>
+        <translation>eQSL: nepieciešams lietotājvārds un parole</translation>
     </message>
     <message>
         <source>eQSL: download stopped</source>
@@ -6382,8 +11628,20 @@ Papildu lauki tiek saglabāti: %8</translation>
         <translation>eQSL: fails netika sagatavots (%1)</translation>
     </message>
     <message>
+        <source>QRZ: logbook API key is required</source>
+        <translation>QRZ: nepieciešama API žurnāla atslēga</translation>
+    </message>
+    <message>
+        <source>QRZ Logbook refused the confirmation request (HTTP %1). Check the Logbook API key and subscription.</source>
+        <translation>QRZ žurnāls noraidīja apstiprinājuma pieprasījumu (HTTP %1). Pārbaudiet žurnāla API atslēgu un abonementu.</translation>
+    </message>
+    <message>
         <source>QRZ: download stopped</source>
         <translation>QRZ: lejupielāde apturēta</translation>
+    </message>
+    <message>
+        <source>QRZ: pagination could not continue safely; no confirmations were imported</source>
+        <translation>QRZ: paginācija nevarēja droši turpināties; netika importēti apstiprinājumi</translation>
     </message>
 </context>
 <context>
@@ -6461,6 +11719,62 @@ Papildu lauki tiek saglabāti: %8</translation>
         <translation>kļūdas</translation>
     </message>
     <message>
+        <source>Save LoTW report</source>
+        <translation>Saglabāt LoTW ziņojumu</translation>
+    </message>
+    <message>
+        <source>Text files (*.txt)</source>
+        <translation>Teksta faili (*.txt)</translation>
+    </message>
+    <message>
+        <source>LoTW report saved.</source>
+        <translation>LoTW ziņojums saglabāts.</translation>
+    </message>
+    <message>
+        <source>This candidate has changed or is no longer available. Run the download again.</source>
+        <translation>Šis kandidāts ir mainījies vai vairs nav pieejams. Darbināt lejupielādi vēlreiz.</translation>
+    </message>
+    <message>
+        <source>own location updated</source>
+        <translation>atjaunināta sava atrašanās vieta</translation>
+    </message>
+    <message>
+        <source>details updated</source>
+        <translation>atjaunināta informācija</translation>
+    </message>
+    <message>
+        <source>other profile</source>
+        <translation>cits profils</translation>
+    </message>
+    <message>
+        <source>ambiguous</source>
+        <translation>neskaidra</translation>
+    </message>
+    <message>
+        <source>location differs</source>
+        <translation>atrašanās vieta atšķiras</translation>
+    </message>
+    <message>
+        <source>database error</source>
+        <translation>datubāzes kļūda</translation>
+    </message>
+    <message>
+        <source>invalid</source>
+        <translation>nederīgs</translation>
+    </message>
+    <message>
+        <source>QSO IDs: %1</source>
+        <translation>QSO ID: %1</translation>
+    </message>
+    <message>
+        <source>%1 (%2): %3 new, %4 already marked, %5 not matched, %6 invalid, %7 ambiguous, %8 database errors</source>
+        <translation>%1 (%2): %3 jauns, %4 jau atzīmēts, %5 nav saskaņots, %6 nederīgs, %7 neskaidrs, %8 datubāzes kļūdas</translation>
+    </message>
+    <message>
+        <source>database errors</source>
+        <translation>datubāzes kļūdas</translation>
+    </message>
+    <message>
         <source>No confirmations downloaded yet: use LoTW, eQSL or QRZ in the QSL tab.</source>
         <translation>Vēl nav lejupielādētu apstiprinājumu: izmanto LoTW, eQSL vai QRZ cilnē QSL.</translation>
     </message>
@@ -6485,6 +11799,22 @@ Papildu lauki tiek saglabāti: %8</translation>
         <translation>Viss</translation>
     </message>
     <message>
+        <source>Details updated</source>
+        <translation>Atjaunināta informācija</translation>
+    </message>
+    <message>
+        <source>Own location updated</source>
+        <translation>Atjaunota pašu atrašanās vieta</translation>
+    </message>
+    <message>
+        <source>Ambiguous</source>
+        <translation>Neviennozīmīgi</translation>
+    </message>
+    <message>
+        <source>Location differences</source>
+        <translation>Atrašanās vietas atšķirības</translation>
+    </message>
+    <message>
         <source>only new DXCC</source>
         <translation>tikai jauni DXCC</translation>
     </message>
@@ -6495,6 +11825,14 @@ Papildu lauki tiek saglabāti: %8</translation>
     <message>
         <source>Pick a row</source>
         <translation>Izvēlies rindu</translation>
+    </message>
+    <message>
+        <source>Candidates are from the saved download summary; recheck the current log before acting.</source>
+        <translation>Kandidāti ir no saglabātā lejupielādes kopsavilkuma; pirms darbības vēlreiz pārbaudiet pašreizējo žurnālu.</translation>
+    </message>
+    <message>
+        <source>Open QSO</source>
+        <translation>Atveriet QSO</translation>
     </message>
     <message>
         <source>The eQSL card of a row shows up here.</source>
@@ -6513,6 +11851,10 @@ Papildu lauki tiek saglabāti: %8</translation>
         <translation>Atvērt QSO</translation>
     </message>
     <message>
+        <source>Save LoTW report…</source>
+        <translation>Saglabāt LoTW atskaiti...</translation>
+    </message>
+    <message>
         <source>Copy as text</source>
         <translation>Kopēt kā tekstu</translation>
     </message>
@@ -6527,6 +11869,462 @@ Papildu lauki tiek saglabāti: %8</translation>
     <message>
         <source>Close</source>
         <translation>Aizvērt</translation>
+    </message>
+</context>
+<context>
+    <name>QslOcrDialog</name>
+    <message>
+        <source>Read QSL image locally</source>
+        <translation>Lasīt QSL attēlu lokāli</translation>
+    </message>
+    <message>
+        <source>Review every result</source>
+        <translation>Pārskatīt visus rezultātus</translation>
+    </message>
+    <message>
+        <source>Select a local QSL image</source>
+        <translation>Izvēlieties lokālo QSL attēlu</translation>
+    </message>
+    <message>
+        <source>Images (*.png *.jpg *.jpeg *.tif *.tiff *.bmp *.webp)</source>
+        <translation>Attēli (*.png *.jpg *.jpeg *.tif *.tiff *.bmp *.webp)</translation>
+    </message>
+    <message>
+        <source>All files (*)</source>
+        <translation>Visi faili (*)</translation>
+    </message>
+    <message>
+        <source>Local OCR is a suggestion only. Verify calls, dates, times and every other field against the image. It does not change the QSO or confirmation status.</source>
+        <translation>Lokālie OCR ir tikai ieteikums. Pārbaudīt zvanus, datumus, laikus un visus citus laukus pret attēlu. Tas nemaina QSO vai apstiprinājuma statusu.</translation>
+    </message>
+    <message>
+        <source>Choose image…</source>
+        <translation>Izvēlēties attēlu...</translation>
+    </message>
+    <message>
+        <source>No image selected</source>
+        <translation>Nav izvēlēts attēls</translation>
+    </message>
+    <message>
+        <source>Read image</source>
+        <translation>Lasiet attēlu</translation>
+    </message>
+    <message>
+        <source>Engine: %1 · English model</source>
+        <translation>Dzinējs: %1 · Angļu modelis</translation>
+    </message>
+    <message>
+        <source>Tesseract OCR is not installed or not on the search path.</source>
+        <translation>Tesseract OCR nav instalēts vai nav uz meklēšanas ceļa.</translation>
+    </message>
+    <message>
+        <source>Reading locally…</source>
+        <translation>Lasa lokāli...</translation>
+    </message>
+    <message>
+        <source>Recognized text</source>
+        <translation>Atzītais teksts</translation>
+    </message>
+    <message>
+        <source>Unverified suggestions — choose a callsign or enter one manually. Optional date and time filters use UTC and apply only when selected.</source>
+        <translation>Nepārbaudīti ieteikumi — izvēlieties izsaukumu vai ievadiet vienu manuāli. Papildus datuma un laika filtri izmanto UTC un pieteikties tikai pēc izvēles.</translation>
+    </message>
+    <message>
+        <source>Choose a callsign…</source>
+        <translation>Izvēlēties izsaukumu...</translation>
+    </message>
+    <message>
+        <source>Manual callsign</source>
+        <translation>Manuāla izsaukšana</translation>
+    </message>
+    <message>
+        <source>similar calls</source>
+        <translation>līdzīgi zvani</translation>
+    </message>
+    <message>
+        <source>Include similar calls (one character added, removed, substituted or adjacent swap)</source>
+        <translation>Iekļaut līdzīgus izsaukumus (viena rakstzīme pievienota, noņemta, aizstāta vai blakus swap)</translation>
+    </message>
+    <message>
+        <source>Similar matches are suggestions only; verify each callsign on the image, including any slash.</source>
+        <translation>Līdzīgas atbilstības ir tikai ieteikumi; pārbaudīt katru izsaukumu uz attēla, ieskaitot jebkuru slīpsvītru.</translation>
+    </message>
+    <message>
+        <source>A suggested time may be local. Confirm the UTC time and date before searching; no time-zone conversion is applied.</source>
+        <translation>Ieteicamais laiks var būt lokāls. Apstipriniet UTC laiku un datumu pirms meklēšanas; laika zonu pārveidošana netiek piemērota.</translation>
+    </message>
+    <message>
+        <source>Manual UTC date YYYY-MM-DD</source>
+        <translation>Manuāls UTC datums YYYY-MM-DD</translation>
+    </message>
+    <message>
+        <source>Manual UTC date</source>
+        <translation>Rokasgrāmatas UTC datums</translation>
+    </message>
+    <message>
+        <source>Manual UTC time HH:MM</source>
+        <translation>Manuāls UTC laiks HH:MM</translation>
+    </message>
+    <message>
+        <source>Manual UTC time</source>
+        <translation>Manuālais UTC laiks</translation>
+    </message>
+    <message>
+        <source>Manual date or time overrides its selected suggestion. Date and time filter the search; band and mode remain suggestions for review. Ambiguous dates require an explicit choice.</source>
+        <translation>Manuāls datums vai laiks aizstāj izvēlēto ieteikumu. Datums un laiks filtrē meklēšanu; josla un režīms paliek ieteikumi pārskatīšanai. Nenozīmīgi datumi prasa skaidru izvēli.</translation>
+    </message>
+    <message>
+        <source>Results for: %1</source>
+        <translation>Rezultāti: %1</translation>
+    </message>
+    <message>
+        <source>No matches for the selected search criteria in the current log.</source>
+        <translation>Aktīvajā žurnālā nav atbilstības izvēlētajiem meklēšanas kritērijiem.</translation>
+    </message>
+    <message>
+        <source>similar — verify</source>
+        <translation>līdzīgs – pārbaude</translation>
+    </message>
+    <message>
+        <source>invalid recorded timestamp: %1</source>
+        <translation>nederīgs reģistrētais laika zīmogs: %1</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Noņemt</translation>
+    </message>
+    <message>
+        <source>Remove QSO %1 from selection</source>
+        <translation>Izņemt no izvēles QSO %1</translation>
+    </message>
+    <message>
+        <source>Low-confidence words (below 75/100; not a probability)</source>
+        <translation>Zemas ticamības vārdi (zem 75/100; nav varbūtības)</translation>
+    </message>
+    <message>
+        <source>Suggested callsigns</source>
+        <translation>Ieteiktie izsaukumi</translation>
+    </message>
+    <message>
+        <source>Find exact callsign</source>
+        <translation>Atrast precīzu izsaukumu signālu</translation>
+    </message>
+    <message>
+        <source>Cancel search</source>
+        <translation>Atcelt meklēšanu</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Datums</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Laiks</translation>
+    </message>
+    <message>
+        <source>Band</source>
+        <translation>Grupa</translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <translation>Režīms</translation>
+    </message>
+    <message>
+        <source>Showing the first 100 matches; refine the search separately.</source>
+        <translation>Parāda pirmās 100 spēles; precizēt meklēšanu atsevišķi.</translation>
+    </message>
+    <message>
+        <source>Some suggestions are omitted; review the complete OCR text.</source>
+        <translation>Daži ieteikumi ir izlaisti; pārskata pilnu OCR tekstu.</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Atcelt</translation>
+    </message>
+    <message>
+        <source>Temporary image copy · SHA-256 %1…</source>
+        <translation>Pagaidu attēla kopija · SHA-256 %1...</translation>
+    </message>
+    <message>
+        <source>Selected for attachment: %1</source>
+        <translation>Iezīmēts pielikumam: %1</translation>
+    </message>
+    <message>
+        <source>Approval stores the OCR image copy and recognized text with the selected QSO; it does not mark them confirmed.</source>
+        <translation>Apstiprinot glabā OCR attēla kopiju un atzītu tekstu ar izvēlēto QSO; tas nav atzīmēt tos apstiprināts.</translation>
+    </message>
+    <message>
+        <source>Approve and attach copy</source>
+        <translation>Apstiprināt un pievienot kopiju</translation>
+    </message>
+    <message>
+        <source>Cancel save</source>
+        <translation>Atcelt saglabāšanu</translation>
+    </message>
+    <message>
+        <source>Saved: %1 QSO, %2 new links</source>
+        <translation>Saglabāts: %1 QSO, %2 jaunas saites</translation>
+    </message>
+    <message>
+        <source>Use Import scan or image in the QSO detail to attach a different file separately.</source>
+        <translation>Izmantot Importa skenēšanu vai attēlu QSO detaļā, lai pievienotu citu failu atsevišķi.</translation>
+    </message>
+    <message>
+        <source>Select QSO %1 for attachment</source>
+        <translation>Izvēlieties pielikumam QSO %1</translation>
+    </message>
+    <message>
+        <source>Use Import scan or image in the QSO detail to attach the original separately.</source>
+        <translation>Lietot Importa skenēšanu vai attēlu QSO detaļā, lai pievienotu oriģinālu atsevišķi.</translation>
+    </message>
+    <message>
+        <source>Unverified suggestions — select a callsign to search the current log.</source>
+        <translation>Nepārbaudīti ieteikumi — izvēlieties zvanus, lai meklētu aktīvo žurnālu.</translation>
+    </message>
+    <message>
+        <source>No exact callsign matches in the current log.</source>
+        <translation>Nav precīzu izsaukumu pašreizējā žurnālā.</translation>
+    </message>
+</context>
+<context>
+    <name>QslOcrHistoryDialog</name>
+    <message>
+        <source>OCR acquisition history</source>
+        <translation>OCR iegādes vēsture</translation>
+    </message>
+    <message>
+        <source>Review every affected QSO</source>
+        <translation>Pārskatīt katru skarto QSO</translation>
+    </message>
+    <message>
+        <source>Undo links created by this acquisition for up to %1 QSO? Existing or later-used links are protected. The image and audit record remain.</source>
+        <translation>Atsaukt saites, kas izveidotas ar šo iegādi līdz %1 QSO? Esošās vai vēlāk izmantotās saites ir aizsargātas. Attēla un audita ieraksts paliek.</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Atcelt</translation>
+    </message>
+    <message>
+        <source>Undo acquisition links</source>
+        <translation>Atsaukt iegūšanas saites</translation>
+    </message>
+    <message>
+        <source>An acquisition can involve several QSO. Review every target before undoing it.</source>
+        <translation>Iegādē var būt iesaistīti vairāki QSO. Pārskatiet katru mērķi pirms tā atsaukšanas.</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>Atjaunināt</translation>
+    </message>
+    <message>
+        <source>Newer</source>
+        <translation>Jaunāks</translation>
+    </message>
+    <message>
+        <source>Saved transcription revisions</source>
+        <translation>Saglabātās transkripcijas versijas</translation>
+    </message>
+    <message>
+        <source>Older</source>
+        <translation>Vecāki</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Aizvērt</translation>
+    </message>
+    <message>
+        <source>Revision %1 · %2</source>
+        <translation>Pārskatīšana %1 · %2</translation>
+    </message>
+    <message>
+        <source>No saved revisions.</source>
+        <translation>Nav saglabātu labojumu.</translation>
+    </message>
+    <message>
+        <source>This revision is truncated in the viewer.</source>
+        <translation>Šī revīzija skatītājā ir saīsināta.</translation>
+    </message>
+    <message>
+        <source>Working…</source>
+        <translation>Strādā…</translation>
+    </message>
+    <message>
+        <source>Undone</source>
+        <translation>Atcelts</translation>
+    </message>
+    <message>
+        <source>No OCR acquisitions for this QSO.</source>
+        <translation>Attiecībā uz šo QSO netiek veiktas OCR iegādes.</translation>
+    </message>
+    <message>
+        <source>Image SHA-256: %1</source>
+        <translation>Attēls SHA-256: %1</translation>
+    </message>
+    <message>
+        <source>Affected QSO (new links are marked +):</source>
+        <translation>Ietekmēta QSO (jaunas saites atzīmētas +):</translation>
+    </message>
+    <message>
+        <source>changed or unavailable</source>
+        <translation>mainīts vai nav pieejams</translation>
+    </message>
+    <message>
+        <source>Recognized text (first 4096 characters)</source>
+        <translation>Atzītais teksts (pirmās 4096 rakstzīmes)</translation>
+    </message>
+    <message>
+        <source>Operator-reviewed transcription (optional; previous revisions are retained)</source>
+        <translation>Transkripcija, ko izskata operators (nav obligāti; saglabā iepriekšējo pārskatīšanu)</translation>
+    </message>
+    <message>
+        <source>The OCR preview is truncated; enter the reviewed text explicitly.</source>
+        <translation>OCR priekšskatījums ir saīsināts; precīzi ievadiet pārskatīto tekstu.</translation>
+    </message>
+    <message>
+        <source>Save reviewed text</source>
+        <translation>Saglabāt pārskatīto tekstu</translation>
+    </message>
+    <message>
+        <source>Review history…</source>
+        <translation>Atkārto vēsturi...</translation>
+    </message>
+    <message>
+        <source>Latest review: %1</source>
+        <translation>Jaunākā pārskatīšana: %1</translation>
+    </message>
+    <message>
+        <source>No reviewed transcription saved</source>
+        <translation>Nav pārskatītas transkripcijas saglabāta</translation>
+    </message>
+    <message>
+        <source>Undo is unavailable because a link is legacy, changed or missing. Review manually.</source>
+        <translation>Atsaukt nav iespējams, jo saite ir mantojums, mainīta vai trūkst. Pārskatīšana manuāli.</translation>
+    </message>
+    <message>
+        <source>Undo acquisition…</source>
+        <translation>Atsaukt iegūšanu...</translation>
+    </message>
+    <message>
+        <source>Undone at %1</source>
+        <translation>%1</translation>
+    </message>
+</context>
+<context>
+    <name>QslPlanner</name>
+    <message>
+        <source>Log unavailable or route invalid</source>
+        <translation>Žurnāls nav pieejams vai maršruts nav derīgs</translation>
+    </message>
+    <message>
+        <source>Invalid saved QSL route cost</source>
+        <translation>Nederīgas QSL maršruta izmaksas</translation>
+    </message>
+    <message>
+        <source>Saved QSL route cost does not match the route</source>
+        <translation>Saglabātās QSL maršruta izmaksas neatbilst maršrutam</translation>
+    </message>
+    <message>
+        <source>Cannot read award data while planning: %1</source>
+        <translation>Neizdodas nolasīt piešķiršanas datus plānojot: %1</translation>
+    </message>
+    <message>
+        <source>Invalid ADIF extra fields</source>
+        <translation>Nederīgi ADIF papildus lauki</translation>
+    </message>
+    <message>
+        <source>Invalid ADIF extra field value</source>
+        <translation>Nederīga ADIF papildus lauka vērtība</translation>
+    </message>
+    <message>
+        <source>Ambiguous ADIF extra fields</source>
+        <translation>Nenozīmīgi ADIF papildu lauki</translation>
+    </message>
+    <message>
+        <source>Cannot read QSO %1 while planning: %2</source>
+        <translation>Neizdodas nolasīt QSO %1, plānojot: %2</translation>
+    </message>
+</context>
+<context>
+    <name>QslServiceHints</name>
+    <message>
+        <source>LoTW · ARRL</source>
+        <translation>LoTW · ARRL</translation>
+    </message>
+    <message>
+        <source>LoTW · callbook</source>
+        <translation>LoTW · zvans</translation>
+    </message>
+    <message>
+        <source>LoTW</source>
+        <translation>LoTW</translation>
+    </message>
+    <message>
+        <source>eQSL · member</source>
+        <translation>eQSL · loceklis</translation>
+    </message>
+    <message>
+        <source>eQSL · callbook</source>
+        <translation>eQSL · zvans</translation>
+    </message>
+    <message>
+        <source>eQSL</source>
+        <translation>eQSL</translation>
+    </message>
+    <message>
+        <source>ARRL list: uploaded to LoTW within the last 365 days; not a QSO confirmation.</source>
+        <translation>ARRL saraksts: augšupielādēts LoTW pēdējo 365 dienu laikā; nav QSO apstiprinājums.</translation>
+    </message>
+    <message>
+        <source>Callbook indication if available; dim means unknown, not a negative result.</source>
+        <translation>Zvanu grāmatas norāde, ja tāda ir pieejama; dim nozīmē nezināmu, nevis negatīvu rezultātu.</translation>
+    </message>
+    <message>
+        <source>Listed in the official eQSL membership directory.</source>
+        <translation>Uzskaitīts oficiālajā eQSL biedru direktorijā.</translation>
+    </message>
+    <message>
+        <source>The callbook reports that this station accepts eQSL.</source>
+        <translation>Zvanu grāmata ziņo, ka šī stacija pieņem eQSL.</translation>
+    </message>
+    <message>
+        <source>eQSL membership is unknown for this callsign.</source>
+        <translation>eQSL dalība nav zināma šai izsaukšanai.</translation>
+    </message>
+    <message>
+        <source>QRZ profile</source>
+        <translation>QRZ profils</translation>
+    </message>
+    <message>
+        <source>QRZ</source>
+        <translation>QRZ</translation>
+    </message>
+    <message>
+        <source>Callbook profile lookup; it does not verify QRZ Logbook use.</source>
+        <translation>Zvanu grāmatas profila apsekošana; tas nepārbauda QRZ žurnāla lietošanu.</translation>
+    </message>
+    <message>
+        <source>HamQTH profile</source>
+        <translation>HAMQTH profils</translation>
+    </message>
+    <message>
+        <source>HamQTH</source>
+        <translation>KARSTUMS</translation>
+    </message>
+    <message>
+        <source>Callbook profile lookup; it does not verify logbook use.</source>
+        <translation>Zvanu grāmatas profila apskats; tas nepārbauda žurnāla izmantošanu.</translation>
+    </message>
+    <message>
+        <source>CRX</source>
+        <translation>CRA</translation>
+    </message>
+    <message>
+        <source>The other station&apos;s service status is unavailable.</source>
+        <translation>Otras stacijas pakalpojumu statuss nav pieejams.</translation>
+    </message>
+    <message>
+        <source>HRDLog</source>
+        <translation>HRDLog</translation>
     </message>
 </context>
 <context>
@@ -6724,12 +12522,240 @@ Papildu lauki tiek saglabāti: %8</translation>
         <translation>Mans lokators</translation>
     </message>
     <message>
+        <source>Review contest serial association</source>
+        <translation>Pārskatīšanas konkursa sērijveida asociācija</translation>
+    </message>
+    <message>
+        <source>Verify this association against your contest records. The request will be linked to this QSO; the QSO and serial will not be changed. Other conflicts can still prevent the repair.</source>
+        <translation>Pārbaudīt šo saistību pret jūsu konkursa ierakstiem. Pieprasījums tiks piesaistīts QSO; QSO un seriāls netiks mainīts. Citi konflikti joprojām var novērst remontu.</translation>
+    </message>
+    <message>
+        <source>QSO %1 · serial %2 · band %3 · event %4
+Session %5
+Authority %6 · station %7
+Request %8</source>
+        <translation>QSO %1 · sērija %2 · josla %3 · notikums %4
+Sesija %5
+Vadība %6 · stacija %7
+Pieprasījums %8</translation>
+    </message>
+    <message>
+        <source>Restore association</source>
+        <translation>Atjaunošanas saistība</translation>
+    </message>
+    <message>
+        <source>ADIF repair history</source>
+        <translation>ADIF remonta vēsture</translation>
+    </message>
+    <message>
+        <source>Most recent 20 repairs. Original values are kept for review; this view does not restore them.</source>
+        <translation>Jaunākie 20 remontdarbi. Oriģinālās vērtības tiek saglabātas pārskatīšanai; šis skats tos neatjauno.</translation>
+    </message>
+    <message>
+        <source>Revision %1 · %2</source>
+        <translation>Pārskatīšana %1 · %2</translation>
+    </message>
+    <message>
+        <source>Original:</source>
+        <translation>Oriģināls:</translation>
+    </message>
+    <message>
+        <source>(truncated)</source>
+        <translation>(atdalīti)</translation>
+    </message>
+    <message>
+        <source>Kept keys:</source>
+        <translation>Apturētās atslēgas:</translation>
+    </message>
+    <message>
+        <source>After repair:</source>
+        <translation>Pēc remonta:</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Aizvērt</translation>
+    </message>
+    <message>
+        <source>Cloud conflict history · read only</source>
+        <translation>Mākoņu konfliktu vēsture · lasīt tikai</translation>
+    </message>
+    <message>
+        <source>These are versions retained by the cloud server. They do not change the local QSO.</source>
+        <translation>Tās ir mākoņservera saglabātās versijas. Tās nemaina lokālo QSO.</translation>
+    </message>
+    <message>
+        <source>Loading cloud history…</source>
+        <translation>Ielādē mākoņa vēsturi...</translation>
+    </message>
+    <message>
+        <source>No cloud conflict history for this QSO.</source>
+        <translation>Nav mākoņu konflikta vēstures šai QSO.</translation>
+    </message>
+    <message>
+        <source>Revision %1 · %2 · deleted: %3</source>
+        <translation>Pārskatīšana %1 · %2 · svītrots: %3</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>nezināms</translation>
+    </message>
+    <message>
+        <source>yes</source>
+        <translation>jā</translation>
+    </message>
+    <message>
+        <source>no</source>
+        <translation>nē</translation>
+    </message>
+    <message>
+        <source>Older history: metadata unavailable</source>
+        <translation>Vecāka vēsture: metadati nav pieejami</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>Iepriekšējais</translation>
+    </message>
+    <message>
+        <source>Page %1</source>
+        <translation>Lapa %1</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>Nākamais</translation>
+    </message>
+    <message>
+        <source>Recorded activation changes</source>
+        <translation>Reģistrētās aktivizēšanas izmaiņas</translation>
+    </message>
+    <message>
+        <source>These are application-recorded changes, not proof of the physical site or operator. Profile IDs refer to the recorded selection, not historical profile contents. Long values may be shortened.</source>
+        <translation>Tās ir programmas ierakstītas izmaiņas, nevis pierādījums par fizisko vietu vai operatoru. Profilu ID attiecas uz ierakstīto izvēli, nevis vēsturiskā profila saturu. Garās vērtības var tikt saīsinātas.</translation>
+    </message>
+    <message>
+        <source>%1 · %2 · programme %3 · reference %4 · grid %5 · profile ID %6
+Additional references: %7</source>
+        <translation>%1 · %2 · programma %3 · atsauce %4 · koordinātu tīkls %5 · profila ID %6
+Papildu atsauces: %7</translation>
+    </message>
+    <message>
+        <source>%1 · %2 · recorded state is invalid or too large to display</source>
+        <translation>%1 · %2 · ierakstītais stāvoklis ir nederīgs vai pārāk liels, lai to parādītu</translation>
+    </message>
+    <message>
+        <source>Keep the existing association</source>
+        <translation>Saglabāt esošo asociāciju</translation>
+    </message>
+    <message>
+        <source>Active session: %1</source>
+        <translation>Aktīvā sesija: %1</translation>
+    </message>
+    <message>
+        <source>The session could not be checked; reload and review it before saving.</source>
+        <translation>Neizdevās pārbaudīt sesiju; pirms saglabāšanas to pārlādēt un pārskatīt.</translation>
+    </message>
+    <message>
+        <source>Review recovered activation</source>
+        <translation>Atgūtās aktivizācijas pārskatīšana</translation>
+    </message>
+    <message>
+        <source>The QSO overlaps an uncertain activation period. Check the original records and enter only known values. Review any existing session association below. Applying changes the draft; save the QSO separately.</source>
+        <translation>QSO pārklājas ar neskaidru aktivizācijas periodu. Pārbaudiet oriģinālos ierakstus un ievadiet tikai zināmās vērtības. Pārskatiet zemāk esošo sesiju asociāciju. Izmainot projektu, saglabājiet QSO atsevišķi.</translation>
+    </message>
+    <message>
+        <source>Existing session identifier: %1</source>
+        <translation>Esošais sesijas identifikators: %1</translation>
+    </message>
+    <message>
+        <source>Remove this session association</source>
+        <translation>Izņemt šo sesijas asociāciju</translation>
+    </message>
+    <message>
+        <source>Optional: choose a recorded session only after checking its dates and your records. Selection does not prove the QSO belongs to it.</source>
+        <translation>Pēc izvēles: izvēlieties ierakstīto sesiju tikai pēc datuma un ierakstu pārbaudes. Izvēle nepierāda QSO piederību.</translation>
+    </message>
+    <message>
+        <source>Review recorded changes…</source>
+        <translation>Pārskatīt ierakstītās izmaiņas...</translation>
+    </message>
+    <message>
+        <source>Previous sessions</source>
+        <translation>Iepriekšējās sesijas</translation>
+    </message>
+    <message>
+        <source>Next sessions</source>
+        <translation>Nākamās sesijas</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>Izvēlēts: %1</translation>
+    </message>
+    <message>
         <source>Station call</source>
         <translation>Stacijas izsaukuma signāls</translation>
     </message>
     <message>
         <source>Operator</source>
         <translation>Operator</translation>
+    </message>
+    <message>
+        <source>My POTA reference</source>
+        <translation>Mana POTA atsauce</translation>
+    </message>
+    <message>
+        <source>My SOTA reference</source>
+        <translation>Mana SOTA atsauce</translation>
+    </message>
+    <message>
+        <source>My WWFF reference</source>
+        <translation>Mana WWFF atsauce</translation>
+    </message>
+    <message>
+        <source>My IOTA reference</source>
+        <translation>Mana IOTA atsauce</translation>
+    </message>
+    <message>
+        <source>Apply reviewed values</source>
+        <translation>Pielietot pārskatītās vērtības</translation>
+    </message>
+    <message>
+        <source>Review derived values</source>
+        <translation>Pārskatīšanā iegūtās vērtības</translation>
+    </message>
+    <message>
+        <source>Uses the formulas and numeric locale recorded with this QSO (%1). Review the proposed values; applying changes the draft only. Save the QSO separately.</source>
+        <translation>Izmanto formulas un ciparu locale ierakstīts ar šo QSO (%1). Pārskatiet ierosinātās vērtības; piemērojot izmaiņas tikai uz melnrakstu. Saglabājiet QSO atsevišķi.</translation>
+    </message>
+    <message>
+        <source>Apply to draft</source>
+        <translation>Pielietot projektam</translation>
+    </message>
+    <message>
+        <source>The QSO or draft changed; review the calculation again.</source>
+        <translation>QSO vai projekts mainīts; vēlreiz pārskata aprēķinu.</translation>
+    </message>
+    <message>
+        <source>Recovered activation period is uncertain. Review the site, references and operator against your records.</source>
+        <translation>Atgūt aktivizācijas periods ir neskaidrs. Pārskatiet vietni, atsauces un operatoru, salīdzinot ar jūsu ierakstiem.</translation>
+    </message>
+    <message>
+        <source>Review activation…</source>
+        <translation>Pārskatīt aktivizāciju...</translation>
+    </message>
+    <message>
+        <source>Derived values may be stale: %1. Recorded inputs or results may have changed, or the calculation may be inconsistent; values are not recalculated automatically.</source>
+        <translation>Atvasinātās vērtības var būt neskaidras: %1. Ierakstītie dati vai rezultāti var būt mainījušies, vai arī aprēķini var būt pretrunīgi; vērtības netiek pārrēķinātas automātiski.</translation>
+    </message>
+    <message>
+        <source>Derived-field provenance cannot be checked for this QSO. Review the stored values and formula manually.</source>
+        <translation>Atvasināto lauku provenience nevar pārbaudīt uz šo QSO. Pārskatīt saglabātās vērtības un formulu manuāli.</translation>
+    </message>
+    <message>
+        <source>Review calculation…</source>
+        <translation>Pārskatīt aprēķinu...</translation>
+    </message>
+    <message>
+        <source>Force DXCC…</source>
+        <translation>Piespiest DXCC...</translation>
     </message>
     <message>
         <source>Band RX</source>
@@ -6768,8 +12794,44 @@ Papildu lauki tiek saglabāti: %8</translation>
         <translation>Y jā · N nē · R pieprasīta · Q rindā · I ignorēt · M mainīta · V pārbaudīta</translation>
     </message>
     <message>
+        <source>Contest transmitter</source>
+        <translation>Konkursa raidītājs</translation>
+    </message>
+    <message>
+        <source>Not assigned</source>
+        <translation>Nav piešķirts</translation>
+    </message>
+    <message>
+        <source>Invalid saved value: %1</source>
+        <translation>Nederīga saglabātā vērtība: %1</translation>
+    </message>
+    <message>
+        <source>Received zone and location</source>
+        <translation>Saņemtā zona un atrašanās vieta</translation>
+    </message>
+    <message>
+        <source>Clearing the received exchange also clears its saved numeric SRX value.</source>
+        <translation>Saņemtās apmaiņas tīrvērte arī dzēš tās saglabāto skaitlisko SRX vērtību.</translation>
+    </message>
+    <message>
         <source>Fields without a column of their own, kept exactly as they arrived (adif_extra). They go back out on export.</source>
         <translation>Lauki bez savas kolonnas, saglabāti tieši tādi, kādi atnāca (adif_extra). Eksportējot tie iziet atpakaļ.</translation>
+    </message>
+    <message>
+        <source>(empty)</source>
+        <translation>(tukšs)</translation>
+    </message>
+    <message>
+        <source>This QSO contains repeated identical ADIF field names. The guided repair cannot safely choose between them. Keep a backup and ask for assistance before changing this QSO.</source>
+        <translation>Šis QSO satur atkārtotus identiskus ADIF lauka nosaukumus. Gida remonts nevar droši izvēlēties starp tiem. Saglabājiet rezerves kopiju un lūdziet palīdzību, pirms šo QSO izmainiet.</translation>
+    </message>
+    <message>
+        <source>I reviewed the selected original values</source>
+        <translation>Es pārskatīju izvēlētās oriģinālās vērtības</translation>
+    </message>
+    <message>
+        <source>Resolve conflicting fields</source>
+        <translation>Atrisināt pretrunīgus laukus</translation>
     </message>
     <message>
         <source>FIELD_NAME</source>
@@ -6782,6 +12844,14 @@ Papildu lauki tiek saglabāti: %8</translation>
     <message>
         <source>+ Add</source>
         <translation>+ Pievienot</translation>
+    </message>
+    <message>
+        <source>Cloud conflict history…</source>
+        <translation>Mākoņu konfliktu vēsture...</translation>
+    </message>
+    <message>
+        <source>ADIF repair history…</source>
+        <translation>ADIF remonta vēsture...</translation>
     </message>
     <message>
         <source>No earlier revisions: this QSO has never been edited.</source>
@@ -6828,6 +12898,10 @@ Papildu lauki tiek saglabāti: %8</translation>
         <translation>tukšs</translation>
     </message>
     <message>
+        <source>Confirm state</source>
+        <translation>Apstiprināt stāvokli</translation>
+    </message>
+    <message>
         <source>Undo</source>
         <translation>Atsaukt</translation>
     </message>
@@ -6868,6 +12942,30 @@ Papildu lauki tiek saglabāti: %8</translation>
         <translation>neapstiprināts</translation>
     </message>
     <message>
+        <source>This QSO contains conflicting ADIF fields. Some displayed values may be incomplete. Saving and exporting this QSO are disabled until the conflict is resolved.</source>
+        <translation>Šis QSO satur pretrunīgus ADIF laukus. Dažas rādītās vērtības var būt nepilnīgas. QSO saglabāšana un eksportēšana ir atslēgta līdz konflikta atrisināšanai.</translation>
+    </message>
+    <message>
+        <source>This QSO could not be read safely. Some displayed values may be incomplete. Saving and exporting are disabled; keep a backup and ask for assistance.</source>
+        <translation>Šo QSO neizdevās droši nolasīt. Dažas rādītās vērtības var būt nepilnīgas. Saglabāšana un eksportēšana ir atslēgta, saglabā rezerves kopiju un lūdz palīdzību.</translation>
+    </message>
+    <message>
+        <source>Could not read the contest serial association; review before changing this QSO.</source>
+        <translation>Neizdevās nolasīt konkursa seriālu asociāciju; atsauksme pirms šī izmainīšanas QSO.</translation>
+    </message>
+    <message>
+        <source>Contest serial: %1 · %2 · event %3 · authority %4. Band, session and sent serial are locked; a correction workflow is not yet available.</source>
+        <translation>Konkursa seriāls: %1 · %2 · notikums %3 · iestāde %4. Grupa, sesija un nosūtītais seriāls ir bloķēti; korekcijas darbplūsma vēl nav pieejama.</translation>
+    </message>
+    <message>
+        <source>Review serial association…</source>
+        <translation>Pārskatīt seriālo asociāciju...</translation>
+    </message>
+    <message>
+        <source>No unambiguous missing association was found.</source>
+        <translation>Netika atrasta nepārprotama, trūkstoša asociācija.</translation>
+    </message>
+    <message>
         <source>soft delete · kept in history</source>
         <translation>mīkstā dzēšana · paliek vēsturē</translation>
     </message>
@@ -6885,11 +12983,11 @@ Papildu lauki tiek saglabāti: %8</translation>
     </message>
     <message>
         <source>Read image with local OCR…</source>
-        <translation type="unfinished"></translation>
+        <translation>Lasiet attēlu ar lokālo OCR...</translation>
     </message>
     <message>
         <source>OCR acquisition history…</source>
-        <translation type="unfinished"></translation>
+        <translation>OCR iegādes vēsture...</translation>
     </message>
 </context>
 <context>
@@ -6899,16 +12997,24 @@ Papildu lauki tiek saglabāti: %8</translation>
         <translation>QSO karte</translation>
     </message>
     <message>
+        <source>Path preview</source>
+        <translation>Ceļa priekšskatījums</translation>
+    </message>
+    <message>
         <source>Station or contact coordinates missing</source>
         <translation>Trūkst stacijas vai sakara koordinātu</translation>
     </message>
     <message>
+        <source>Approximate destination (DXCC centre)</source>
+        <translation>Aptuvenais galamērķis (DXCC centrs)</translation>
+    </message>
+    <message>
         <source>Satellite</source>
-        <translation type="unfinished">Satelīts</translation>
+        <translation>Satelīts</translation>
     </message>
     <message>
         <source>Replay</source>
-        <translation type="unfinished">Atkārtot dekodējumus</translation>
+        <translation>Atkārtot dekodējumus</translation>
     </message>
 </context>
 <context>
@@ -7156,6 +13262,297 @@ Papildu lauki tiek saglabāti: %8</translation>
     <message>
         <source>LoTW confirmation (month)</source>
         <translation>LoTW apstiprinājums (mēnesis)</translation>
+    </message>
+</context>
+<context>
+    <name>RadioNetDialog</name>
+    <message>
+        <source>Radio net manager</source>
+        <translation>Radiotīklu pārvaldnieks</translation>
+    </message>
+    <message>
+        <source>Roster entries do not create QSO</source>
+        <translation>Saraksta ieraksti neveido QSO</translation>
+    </message>
+    <message>
+        <source>Edit participant</source>
+        <translation>Rediģēt dalībnieku</translation>
+    </message>
+    <message>
+        <source>Save participant</source>
+        <translation>Saglabāt dalībnieku</translation>
+    </message>
+    <message>
+        <source>The log changed; reopen the editor.</source>
+        <translation>Mainīts žurnāls; no jauna atveriet redaktoru.</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Atcelt</translation>
+    </message>
+    <message>
+        <source>Details updated · %1 · %2</source>
+        <translation>Sīkāka informācija atjaunināta · %1 · %2</translation>
+    </message>
+    <message>
+        <source>Details updated</source>
+        <translation>Atjaunināta informācija</translation>
+    </message>
+    <message>
+        <source>Radio net session</source>
+        <translation>Radio tīkla sesija</translation>
+    </message>
+    <message>
+        <source>New session name</source>
+        <translation>Jaunas sesijas nosaukums</translation>
+    </message>
+    <message>
+        <source>New radio net session name</source>
+        <translation>Jauna radio tīkla sesijas nosaukums</translation>
+    </message>
+    <message>
+        <source>Start session</source>
+        <translation>Sākt sesiju</translation>
+    </message>
+    <message>
+        <source>Close session</source>
+        <translation>Aizvērt sesiju</translation>
+    </message>
+    <message>
+        <source>Reopen</source>
+        <translation>Atkārtoti atvērt</translation>
+    </message>
+    <message>
+        <source>Radio net reminders unavailable: %1</source>
+        <translation>Radio tīkla atgādinājumi nav pieejami: %1</translation>
+    </message>
+    <message>
+        <source>Reminder due for %1 — select session</source>
+        <translation>%1 atgādinājums — izvēlieties sesiju</translation>
+    </message>
+    <message>
+        <source>Started: %1 UTC</source>
+        <translation>Palaists: %1 UTC</translation>
+    </message>
+    <message>
+        <source>Start or select a session.</source>
+        <translation>Sākt vai izvēlieties sesiju.</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Zvana signāls</translation>
+    </message>
+    <message>
+        <source>Participant callsign</source>
+        <translation>Dalībnieka izsaukums</translation>
+    </message>
+    <message>
+        <source>Participant differs from QSO call</source>
+        <translation>Dalībnieks atšķiras no QSO izsaukuma</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Vārds</translation>
+    </message>
+    <message>
+        <source>Participant name</source>
+        <translation>Dalībnieka nosaukums</translation>
+    </message>
+    <message>
+        <source>Notes</source>
+        <translation>Piezīmes</translation>
+    </message>
+    <message>
+        <source>Participant notes</source>
+        <translation>Dalībnieku piezīmes</translation>
+    </message>
+    <message>
+        <source>Check in</source>
+        <translation>Iebraukšana</translation>
+    </message>
+    <message>
+        <source>Next turn</source>
+        <translation>Nākamais gājiens</translation>
+    </message>
+    <message>
+        <source>Participants</source>
+        <translation>Dalībnieki</translation>
+    </message>
+    <message>
+        <source>Participant status for %1</source>
+        <translation>Dalībnieka statuss %1</translation>
+    </message>
+    <message>
+        <source>Present</source>
+        <translation>Ieradušies</translation>
+    </message>
+    <message>
+        <source>Waiting</source>
+        <translation>Gaida</translation>
+    </message>
+    <message>
+        <source>Absent</source>
+        <translation>Nav</translation>
+    </message>
+    <message>
+        <source>Departed</source>
+        <translation>Atdalīts</translation>
+    </message>
+    <message>
+        <source>Move %1 up</source>
+        <translation>Pārvietot %1 uz augšu</translation>
+    </message>
+    <message>
+        <source>Move %1 down</source>
+        <translation>Pārvietot %1 uz leju</translation>
+    </message>
+    <message>
+        <source>Participants: %1 · Present: %2 · Waiting: %3 · Absent: %4 · Departed: %5 · Check-ins: %6</source>
+        <translation>Dalībnieki: %1 · Iesniegts: %2 · Gaida: %3 · Absent: %4 · Departed: %5 · Check-ins: %6</translation>
+    </message>
+    <message>
+        <source>Session history</source>
+        <translation>Sesijas vēsture</translation>
+    </message>
+    <message>
+        <source>Newer</source>
+        <translation>Jaunāks</translation>
+    </message>
+    <message>
+        <source>Older</source>
+        <translation>Vecāki</translation>
+    </message>
+    <message>
+        <source>Reminder set for %1 UTC</source>
+        <translation>%1 UTC atgādinājuma komplekts</translation>
+    </message>
+    <message>
+        <source>Reminder cleared</source>
+        <translation>Atgādinājums noskaidrots</translation>
+    </message>
+    <message>
+        <source>Reminder (seconds)</source>
+        <translation>Atgādinājums (sekundes)</translation>
+    </message>
+    <message>
+        <source>Reminder duration in seconds</source>
+        <translation>Atgādinājuma ilgums sekundēs</translation>
+    </message>
+    <message>
+        <source>Set reminder</source>
+        <translation>Uzstādīt atgādinājumu</translation>
+    </message>
+    <message>
+        <source>Clear reminder</source>
+        <translation>Tīrīt atgādinājumu</translation>
+    </message>
+    <message>
+        <source>Reminder in %1 s</source>
+        <translation>Atgādinājums %1</translation>
+    </message>
+    <message>
+        <source>Reminder due</source>
+        <translation>Datums:</translation>
+    </message>
+    <message>
+        <source>Session started</source>
+        <translation>Sesijas sākums</translation>
+    </message>
+    <message>
+        <source>Session closed</source>
+        <translation>Sesijas slēgšana</translation>
+    </message>
+    <message>
+        <source>Session reopened</source>
+        <translation>Atkārtota sesija</translation>
+    </message>
+    <message>
+        <source>Checked in · %1 · %2</source>
+        <translation>Pārbaudīts · %1 · %2</translation>
+    </message>
+    <message>
+        <source>Checked in</source>
+        <translation>Pārbaudīts</translation>
+    </message>
+    <message>
+        <source>Turn</source>
+        <translation>Gājiens</translation>
+    </message>
+    <message>
+        <source>Order changed</source>
+        <translation>Kārtība mainīta</translation>
+    </message>
+    <message>
+        <source>Status: %1</source>
+        <translation>Statuss: %1</translation>
+    </message>
+    <message>
+        <source>Export radio net session</source>
+        <translation>Eksportēt radio tīkla sesiju</translation>
+    </message>
+    <message>
+        <source>JSON files (*.json)</source>
+        <translation>JSON faili (*.json)</translation>
+    </message>
+    <message>
+        <source>Session exported.</source>
+        <translation>Eksportēta sesija.</translation>
+    </message>
+    <message>
+        <source>Export failed: %1</source>
+        <translation>Eksportēšana neizdevās: %1</translation>
+    </message>
+    <message>
+        <source>Export JSON…</source>
+        <translation>Eksportēt JSON...</translation>
+    </message>
+    <message>
+        <source>Cancel export</source>
+        <translation>Atcelt eksportu</translation>
+    </message>
+    <message>
+        <source>Finish or close the existing radio-net QSO draft first.</source>
+        <translation>Pabeigt vai aizvērt esošo radio-net QSO drafts pirmais.</translation>
+    </message>
+    <message>
+        <source>Edit…</source>
+        <translation>Rediģēt...</translation>
+    </message>
+    <message>
+        <source>Edit participant %1</source>
+        <translation>Rediģēt dalībnieku %1</translation>
+    </message>
+    <message>
+        <source>New QSO…</source>
+        <translation>Jauns QSO...</translation>
+    </message>
+    <message>
+        <source>Prepare QSO for %1</source>
+        <translation>Sagatavot QSO %1</translation>
+    </message>
+    <message>
+        <source>Reported session QSO</source>
+        <translation>Ziņotā sesija QSO</translation>
+    </message>
+    <message>
+        <source>Show history</source>
+        <translation>Rādīt vēsturi</translation>
+    </message>
+    <message>
+        <source>Show reported QSO</source>
+        <translation>Rādīt ziņotās QSO</translation>
+    </message>
+    <message>
+        <source>Reported metadata may come from an imported log and does not prove local participation.</source>
+        <translation>Ziņotie metadati var būt no importēta žurnāla un nepierāda vietējo līdzdalību.</translation>
+    </message>
+    <message>
+        <source>Reported participant: %1</source>
+        <translation>Ziņotais dalībnieks: %1</translation>
+    </message>
+    <message>
+        <source>Recent session history (latest 200)</source>
+        <translation>Nesenās sesijas vēsture (jaunākais 200)</translation>
     </message>
 </context>
 <context>
@@ -7756,6 +14153,88 @@ Papildu lauki tiek saglabāti: %8</translation>
     </message>
 </context>
 <context>
+    <name>RoverDialog</name>
+    <message>
+        <source>Rover location history</source>
+        <translation>Rover atrašanās vietas vēsture</translation>
+    </message>
+    <message>
+        <source>Manual QSO locations; no radio control</source>
+        <translation>Rokasgrāmata QSO atrašanās vietas; nav radio vadības</translation>
+    </message>
+    <message>
+        <source>A session records locator changes. New manual QSO use the position for their UTC minute. Other incoming QSO are not changed.</source>
+        <translation>Sesijas ierakstu atrašanās vietas izmaiņas. Jauna rokasgrāmata QSO izmanto pozīciju to UTC minūte. Citi ienākošie QSO netiek mainīti.</translation>
+    </message>
+    <message>
+        <source>If positions change in the same minute, or an activation is active, enter My grid explicitly in the full QSO dialog.</source>
+        <translation>Ja pozīcijas mainās tajā pašā minūtē, vai aktivizējas, ievadiet manu režģi skaidri visā QSO dialogā.</translation>
+    </message>
+    <message>
+        <source>New rover session name</source>
+        <translation>Jaunas sesijas nosaukums</translation>
+    </message>
+    <message>
+        <source>Station locator</source>
+        <translation>Stacijas atrašanās vieta</translation>
+    </message>
+    <message>
+        <source>Rover station locator</source>
+        <translation>Rover stacijas atrašanās vieta</translation>
+    </message>
+    <message>
+        <source>Start rover</source>
+        <translation>Sākt</translation>
+    </message>
+    <message>
+        <source>Record position</source>
+        <translation>Ieraksta pozīcija</translation>
+    </message>
+    <message>
+        <source>Close rover</source>
+        <translation>Aizvērt rover</translation>
+    </message>
+    <message>
+        <source>Active: %1 · current locator: %2</source>
+        <translation>Aktīvs: %1 · strāvas vietrādis: %2</translation>
+    </message>
+    <message>
+        <source>No active rover session</source>
+        <translation>Nav aktīva ievadsesijas</translation>
+    </message>
+    <message>
+        <source>Rover session history</source>
+        <translation>Rover sesijas vēsture</translation>
+    </message>
+</context>
+<context>
+    <name>SettingsTransfer</name>
+    <message>
+        <source>Unsupported station profile field: %1</source>
+        <translation>Neatbalstīts stacijas profila lauks: %1</translation>
+    </message>
+    <message>
+        <source>Unsupported settings section: %1</source>
+        <translation>Neatbalstīta iestatījumu sadaļa: %1</translation>
+    </message>
+    <message>
+        <source>Invalid or unsupported cluster sources</source>
+        <translation>Nederīgi vai neatbalstīti kopu avoti</translation>
+    </message>
+    <message>
+        <source>Invalid or unsupported radio profile field</source>
+        <translation>Nederīgs vai neatbalstīts radio profila lauks</translation>
+    </message>
+    <message>
+        <source>Invalid or unsupported rotor gateway configuration</source>
+        <translation>Nederīga vai neatbalstīta rotora vārtejas konfigurācija</translation>
+    </message>
+    <message>
+        <source>Invalid or unsupported watched files</source>
+        <translation>Nederīgi vai neatbalstīti skatīšanās faili</translation>
+    </message>
+</context>
+<context>
     <name>SetupDialog</name>
     <message>
         <source>Setup</source>
@@ -7846,6 +14325,174 @@ Papildu lauki tiek saglabāti: %8</translation>
         <translation>ADIF žurnāli (*.adi *.adif)</translation>
     </message>
     <message>
+        <source>Yes</source>
+        <translation>Jā</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Nē</translation>
+    </message>
+    <message>
+        <source>Title: %1</source>
+        <translation>Tituls: %1</translation>
+    </message>
+    <message>
+        <source>Revision: %1</source>
+        <translation>Revīzija: %1</translation>
+    </message>
+    <message>
+        <source>Callsigns: %1</source>
+        <translation>Zvana zīmes: %1</translation>
+    </message>
+    <message>
+        <source>Dates: %1 – %2</source>
+        <translation>Datums: %1 – %2</translation>
+    </message>
+    <message>
+        <source>Source: %1</source>
+        <translation>Avots: %1</translation>
+    </message>
+    <message>
+        <source>Verified: %1</source>
+        <translation>Apstiprināts: %1</translation>
+    </message>
+    <message>
+        <source>Bands: %1</source>
+        <translation>Joslas: %1</translation>
+    </message>
+    <message>
+        <source>Modes: %1</source>
+        <translation>Režīmi: %1</translation>
+    </message>
+    <message>
+        <source>Objectives: %1</source>
+        <translation>Mērķi: %1</translation>
+    </message>
+    <message>
+        <source>Station profile UUID: %1</source>
+        <translation>Stacijas profils UUID: %1</translation>
+    </message>
+    <message>
+        <source>All profiles</source>
+        <translation>Visi profili</translation>
+    </message>
+    <message>
+        <source>Archived: %1</source>
+        <translation>Arhivēts: %1</translation>
+    </message>
+    <message>
+        <source>Watch: %1</source>
+        <translation>Skatīties: %1</translation>
+    </message>
+    <message>
+        <source>Watch objectives only: %1</source>
+        <translation>Vērot tikai mērķus: %1</translation>
+    </message>
+    <message>
+        <source>unchanged</source>
+        <translation>nemainīts</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>ieslēgts</translation>
+    </message>
+    <message>
+        <source>Imported settings: state %1 · port %2. Applying changes the link immediately.</source>
+        <translation>Importētie iestatījumi: norādiet %1 · ports %2. Tūlīt veiciet izmaiņas saitē.</translation>
+    </message>
+    <message>
+        <source>Settings file saved, but its summary could not be read: %1</source>
+        <translation>Iestatījumi fails saglabāts, bet tā kopsavilkumu neizdevās nolasīt: %1</translation>
+    </message>
+    <message>
+        <source>Settings file saved. Excluded: %1 credential-related entries and %2 unclassified entries.</source>
+        <translation>Iestatījumi saglabāti. Izslēgti: %1 ar credential saistītie ieraksti un %2 neklasificēti ieraksti.</translation>
+    </message>
+    <message>
+        <source>Mark API request reviewed</source>
+        <translation>Mark API pieprasījums pārskatīts</translation>
+    </message>
+    <message>
+        <source>Have you checked the original request, the log and any external effects? This records that you reviewed an unknown outcome; it does not modify or resend any QSO. The reviewed key remains blocked without automatic expiry. Do not retry blindly with another key.</source>
+        <translation>Vai esat pārbaudījis oriģinālo pieprasījumu, žurnālu un jebkurus ārējus efektus? Šie ieraksti, ka jūs pārskatījāt nezināmu rezultātu; tas nemaina vai neatjauno QSO. Pārskatītais taustiņš paliek bloķēts bez automātiska termiņa beigām. Nemēģiniet akli vēlreiz mēģināt ar citu taustiņu.</translation>
+    </message>
+    <message>
+        <source>Review recorded; the original outcome remains unknown.</source>
+        <translation>Reģistrēts pārskats; sākotnējais rezultāts joprojām nav zināms.</translation>
+    </message>
+    <message>
+        <source>Review uncertain API notifications</source>
+        <translation>Pārskatīt neskaidros API paziņojumus</translation>
+    </message>
+    <message>
+        <source>Have you checked these contacts and the affected services? The delivery outcome can remain unknown. This clears the warning without sending anything and retains the recorded API response for another 30 days.</source>
+        <translation>Vai esat pārbaudījis šos kontaktus un ietekmētos pakalpojumus? Piegādes rezultāts var palikt nezināms. Tas notīra brīdinājumu, nesūtot neko, un saglabā ierakstīto API atbildi vēl 30 dienas.</translation>
+    </message>
+    <message>
+        <source>Warning cleared; delivery may still be unknown.</source>
+        <translation>Brīdinājuma dzēšana; piegāde var joprojām būt nezināma.</translation>
+    </message>
+    <message>
+        <source>Review LoTW batch</source>
+        <translation>Pārskatīšana LoTW sērija</translation>
+    </message>
+    <message>
+        <source>After an application crash, TQSL may still be running; wait until it stops. Clear this checkpoint only after checking the original batch in LoTW and correcting local QSO statuses. Clearing does not mark any QSO as sent and can allow another upload.</source>
+        <translation>Pēc programmas avārijas TQSL joprojām var darboties, gaidīt, līdz tas apstājas. Notīriet šo kontrolpunktu tikai pēc oriģinālās partijas pārbaudes LoTW un labojiet lokālos QSO statusus. Tīrīšana neatzīmē QSO kā nosūtītu un var atļaut citu augšupielādi.</translation>
+    </message>
+    <message>
+        <source>Review HRDLog request</source>
+        <translation>Pārskatīt HRDLog pieprasījumu</translation>
+    </message>
+    <message>
+        <source>Check the original QSO in HRDLog and correct its local status before clearing this warning. Clearing it does not mark the QSO as sent and can permit another request.</source>
+        <translation>Pārbaudiet oriģinālo QSO in HRDLog un labojiet tā lokālo statusu pirms šī brīdinājuma dzēšanas. Notīrīšana tas neatzīmē QSO kā nosūtīts un var atļaut citu pieprasījumu.</translation>
+    </message>
+    <message>
+        <source>Review Wavelog request</source>
+        <translation>Pārskatīšanas Wavelog pieprasījums</translation>
+    </message>
+    <message>
+        <source>Check the original QSO in the Wavelog station identified below and correct its local status before clearing this warning. Clearing it does not mark the QSO as sent and can permit another request.</source>
+        <translation>Pārbaudiet QSO oriģinālu Wavelog stacijā, kas norādīta zemāk, un izlabojiet tā vietējo statusu pirms šī brīdinājuma dzēšanas. Notīrīšana tam nav atzīmēt QSO kā nosūtīts, un var atļaut citu pieprasījumu.</translation>
+    </message>
+    <message>
+        <source>Review CRX request</source>
+        <translation>Pārskatīšanas CRX pieprasījums</translation>
+    </message>
+    <message>
+        <source>Check the original QSO in the remote CRX log and correct its local status before clearing this warning. Clearing it does not mark the QSO as sent and permits another request.</source>
+        <translation>Pārbaudiet oriģinālu QSO attālinātajā CRX logā un izlabojiet tā lokālo statusu pirms šī brīdinājuma dzēšanas. Notīrīšana neatzīmē QSO kā nosūtītu un atļauj citu pieprasījumu.</translation>
+    </message>
+    <message>
+        <source>Recover CRX request without original log</source>
+        <translation>Atgūt CRX pieprasījumu bez oriģināla žurnāla</translation>
+    </message>
+    <message>
+        <source>Use this only if the original log file is unavailable or was replaced. Have you checked the remote CRX log? This records your review, clears the warning and permits another request. It does not update any local QSO; a retry may create a duplicate.</source>
+        <translation>Lietojiet šo tikai tad, ja sākotnējais žurnāla fails nav pieejams vai tika nomainīts. Vai esat pārbaudījis attālināto CRX žurnālu? Tas ieraksta jūsu pārskatu, atbrīvo brīdinājumu un atļauj citu pieprasījumu. Tas neatjauno lokālo QSO; retry var izveidot dublikātu.</translation>
+    </message>
+    <message>
+        <source>Export settings</source>
+        <translation>Eksportēt iestatījumus</translation>
+    </message>
+    <message>
+        <source>JSON files (*.json)</source>
+        <translation>JSON faili (*.json)</translation>
+    </message>
+    <message>
+        <source>Review settings file</source>
+        <translation>Atsauksmes iestatījumu fails</translation>
+    </message>
+    <message>
+        <source>Export protected credentials</source>
+        <translation>Eksportēt aizsargātas pilnvaras</translation>
+    </message>
+    <message>
+        <source>Import protected credentials</source>
+        <translation>Importēt aizsargātās pilnvaras</translation>
+    </message>
+    <message>
         <source>Backup folder</source>
         <translation>Rezerves kopiju mape</translation>
     </message>
@@ -7856,6 +14503,218 @@ Papildu lauki tiek saglabāti: %8</translation>
     <message>
         <source>DecoDXLog %1 · Qt %2 · %3</source>
         <translation>DecoDXLog %1 · Qt %2 · %3</translation>
+    </message>
+    <message>
+        <source>Transfer settings</source>
+        <translation>Pārsūtīšanas iestatījumi</translation>
+    </message>
+    <message>
+        <source>Export portable settings and station profiles to JSON. Passwords are excluded. Some settings and external resources are not yet included; keep a full backup of your log.</source>
+        <translation>Eksportēt portatīvos iestatījumus un stacijas profilus uz JSON. Paroles ir izslēgtas. Daži iestatījumi un ārējie resursi vēl nav iekļauti; saglabājiet pilnu žurnāla dublējumu.</translation>
+    </message>
+    <message>
+        <source>Contest and activation sessions, their serial numbers, and local API access keys stay with the original log or computer. Keep a log backup and create new API keys on the destination.</source>
+        <translation>Konkursa un aktivizācijas sesijas, to sērijas numuri, un vietējās API piekļuves atslēgas palikt ar sākotnējo žurnālu vai datoru. Saglabājiet žurnālu dublējumu un izveidot jaunas API atslēgas uz galamērķi.</translation>
+    </message>
+    <message>
+        <source>The settings file can contain identifying details of QSOs referenced by award claims.</source>
+        <translation>Iestatījumu fails var saturēt identifikācijas datus par QSOs, atsaucoties uz bonusu prasījumiem.</translation>
+    </message>
+    <message>
+        <source>Export settings…</source>
+        <translation>Eksportēt iestatījumus...</translation>
+    </message>
+    <message>
+        <source>Review settings file…</source>
+        <translation>Atsauksmes iestatījumu fails...</translation>
+    </message>
+    <message>
+        <source>A settings import is pending for: %1</source>
+        <translation>Tiek gaidīti importēšanas iestatījumi: %1</translation>
+    </message>
+    <message>
+        <source>Cancel pending settings import</source>
+        <translation>Atcelt gaidāmo iestatījumu importēšanu</translation>
+    </message>
+    <message>
+        <source>Pending settings import cancelled.</source>
+        <translation>Kamēr iestatījumi netiks importēti, tie tiks atcelti.</translation>
+    </message>
+    <message>
+        <source>Portable settings: %1 · Device settings: %2 · Station profiles: %3 (%4 new) · Resources: %5. Existing profiles and conflicting resources are kept.</source>
+        <translation>Portatīvie iestatījumi: %1 · Ierīces iestatījumi: %2 · Stacijas profili: %3 (%4 jauns) · Resursi: %5. Tiek saglabāti esošie profili un pretrunīgie resursi.</translation>
+    </message>
+    <message>
+        <source>Saved reports: %1 · Contest goals: %2 · DX campaigns: %3 · QSL costs: %4 · QSL selections: %5 · Current activity report: %6. Existing items with the same identity are kept.</source>
+        <translation>Saglabātās atskaites: %1 · Konkursa mērķi: %2 · DX kampaņas: %3 · QSL izmaksas: %4 · QSL izlases: %5 · Aktuālās aktivitātes atskaite: %6. Tiek saglabāti esošie priekšmeti ar tādu pašu identitāti.</translation>
+    </message>
+    <message>
+        <source>yes</source>
+        <translation>jā</translation>
+    </message>
+    <message>
+        <source>no</source>
+        <translation>nē</translation>
+    </message>
+    <message>
+        <source>Award claims: %1 · ready: %2 · already present: %3 · with missing QSOs: %4. These counts are checked again at import; see the activity log for skipped claims.</source>
+        <translation>Piešķirtā summa: %1 · ready: %2 · jau ir: %3 · ar trūkstošo QSOs: %4. Šie skaitļi tiek pārbaudīti atkal importējot; skatīt darbības žurnālu izlaistajām prasībām.</translation>
+    </message>
+    <message>
+        <source>Claims with missing QSOs (first five): %1</source>
+        <translation>Apgalvojumi ar trūkstošu QSOs (pirmais piecinieks): %1</translation>
+    </message>
+    <message>
+        <source>Possible matching QSOs (candidate count in parentheses): %1. Suggestions are not linked automatically.</source>
+        <translation>Iespējamā atbilstība QSOs (kandidātu skaits iekavās): %1. Ieteikumi nav automātiski saistīti.</translation>
+    </message>
+    <message>
+        <source>Review each suggested QSO before choosing it. Only selected matches are imported; changed or deleted QSOs stop the import.</source>
+        <translation>Pārskatiet katru ieteikto QSO pirms tā izvēles. Importētas tiek tikai izvēlētās atbilstības; mainīts vai dzēsts QSOs pārtraukt importu.</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>Iepriekšējais</translation>
+    </message>
+    <message>
+        <source>Page %1 of %2</source>
+        <translation>%1 lapa %2</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>Nākamais</translation>
+    </message>
+    <message>
+        <source>Do not associate</source>
+        <translation>Neiesaistīties</translation>
+    </message>
+    <message>
+        <source>The imported activity report replaces the current report filter in this log.</source>
+        <translation>Importētais darbības pārskats aizvieto šī žurnāla pašreizējo ziņojuma filtru.</translation>
+    </message>
+    <message>
+        <source>Excluded from export: %1 credential-related entries and %2 unclassified entries.</source>
+        <translation>Izslēgts no eksporta: %1 ar credential saistīti ieraksti un %2 neklasificēti ieraksti.</translation>
+    </message>
+    <message>
+        <source>Imported portable settings replace the corresponding settings on this computer when you restart.</source>
+        <translation>Importētie portatīvie iestatījumi aizvieto atbilstošos iestatījumus šajā datorā, kad pārstartējat.</translation>
+    </message>
+    <message>
+        <source>This file includes the number of backups to keep. A lower number can remove older backup copies during future cleanup. Check the backup settings after import.</source>
+        <translation>Šis fails satur saglabājamo rezerves kopiju skaitu. Zemāks skaits var noņemt vecākas rezerves kopijas, veicot turpmāko sakopšanu. Pēc importēšanas pārbaudiet rezerves kopiju iestatījumus.</translation>
+    </message>
+    <message>
+        <source>Saved log filters are merged by name. Existing conflicting filters are kept; filters from older files with an unidentifiable station are skipped.</source>
+        <translation>Saglabātie žurnāla filtri tiek apvienoti pēc nosaukuma. Tiek turēti esošie pretrunīgie filtri; filtri no vecākiem failiem ar neidentificējamu staciju tiek izlaisti.</translation>
+    </message>
+    <message>
+        <source>Existing CRX logbook and Wavelog station selections are kept when these services are already configured here.</source>
+        <translation>Esošās CRX zvejas žurnāla un Wavelog staciju izvēles tiek saglabātas, kad šie pakalpojumi jau ir konfigurēti šeit.</translation>
+    </message>
+    <message>
+        <source>An existing cloud account keeps its server and synchronization preferences.</source>
+        <translation>Esošs mākoņa konts saglabā servera un sinhronizācijas iestatījumus.</translation>
+    </message>
+    <message>
+        <source>Cluster sources are merged by identity. Login commands are included only in the protected credentials file; restart after importing settings and disable the matching source before restoring commands.</source>
+        <translation>Kopu avoti tiek apvienoti pēc identitātes. Pieteikšanās komandas tiek iekļautas tikai aizsargātajā akreditācijas failā; pārstartēt pēc importēšanas iestatījumus un atspējot atbilstošo avotu pirms komandu atjaunošanas.</translation>
+    </message>
+    <message>
+        <source>Include device settings (review ports and paths after import)</source>
+        <translation>Iekļaut ierīces iestatījumus (skatīt portus un ceļus pēc importēšanas)</translation>
+    </message>
+    <message>
+        <source>Imported watched files and Decodium recovery are disabled until you review their paths. CAT sharing, automatic rotor following and band routing also stay off.</source>
+        <translation>Importētie skatījās failus un Decodium atgūšana ir atslēgts, līdz jūs pārskatīt savus ceļus. CAT kopīgošana, automātisko rotoru pēc un joslas maršrutēšanas arī palikt off.</translation>
+    </message>
+    <message>
+        <source>The imported N1MM port waits for review in the connection settings; the local port is kept.</source>
+        <translation>Importētais N1MM ports gaida pārskatīšanu savienojuma iestatījumos; vietējā ports tiek saglabāts.</translation>
+    </message>
+    <message>
+        <source>The imported local API port waits for review in the connection settings; the local port is kept.</source>
+        <translation>Importētais vietējais API ports gaida pārskatīšanu savienojuma iestatījumos; vietējais ports tiek turēts.</translation>
+    </message>
+    <message>
+        <source>Imported UDP addresses and port wait for review in the connection settings; local values are kept.</source>
+        <translation>Importētas UDP adreses un ports gaidīt pārskatīšanu savienojuma uzstādījumos; vietējās vērtības tiek saglabātas.</translation>
+    </message>
+    <message>
+        <source>Imported DecoLink and HamHub settings wait for review in the connection settings; local values are kept.</source>
+        <translation>Importēti DecoLink un HamHub iestatījumi gaida atsauksmi savienojuma iestatījumos; lokālās vērtības tiek saglabātas.</translation>
+    </message>
+    <message>
+        <source>Radio profiles are merged by identity. Existing profiles and the active local selection are kept.</source>
+        <translation>Radio profili tiek apvienoti pēc identitātes. Tiek saglabāti esošie profili un aktīvā lokālā atlase.</translation>
+    </message>
+    <message>
+        <source>Existing window mirrors are kept. Imported mirrors start with mouse forwarding disabled; review their target before enabling it.</source>
+        <translation>Tiek turēti esošie logu spoguļi. Importētie spoguļi sāk ar izslēgtu peles pāradresēšanu; pirms to ieslēgšanas apskatiet mērķi.</translation>
+    </message>
+    <message>
+        <source>Prepare import for next start</source>
+        <translation>Sagatavot importu nākamajai palaišanai</translation>
+    </message>
+    <message>
+        <source>Import prepared. Close and reopen DecoDXLog with this log to apply it.</source>
+        <translation>Importēt sagatavotos. Aizvērt un atkārtoti atvērt DecoDXLog ar šo žurnālu, lai piemērotu to.</translation>
+    </message>
+    <message>
+        <source>Protected service credentials</source>
+        <translation>Aizsargājamo pakalpojumu pilnvaras</translation>
+    </message>
+    <message>
+        <source>Optional separate encrypted file for service accounts, including station-specific accounts. Import station profiles first. Existing credentials stay unchanged. Automatic QSL uploads are paused during import and can be re-enabled afterwards.</source>
+        <translation>Fakultatīvs atsevišķs šifrēts fails pakalpojumu kontiem, tai skaitā stacijām specifiskiem kontiem. Vispirms importēt staciju profilus. Esošie dati paliek nemainīti. Automātiskās QSL augšupielādes tiek apturētas importēšanas laikā un pēc tam var tikt atkārtoti aktivizētas.</translation>
+    </message>
+    <message>
+        <source>The DecoDXLog Cloud sign-in is not included. Sign in again on the destination computer after importing.</source>
+        <translation>DecoDXLog mākoņa pierakstīšanās nav iekļauta. Pierakstieties vēlreiz galamērķa datorā pēc importēšanas.</translation>
+    </message>
+    <message>
+        <source>If a HamHub credential is imported, the HamHub link stays off until you enable it again.</source>
+        <translation>Ja HamHub kredentials tiek importēts, HamHub saite paliek off, līdz jūs ļaujat to vēlreiz.</translation>
+    </message>
+    <message>
+        <source>New cluster sources are imported disabled. Restore their credentials and commands, then enable them when ready. Existing sources are unchanged.</source>
+        <translation>Tiek importēti jauni klasteru avoti. Atjaunot to akreditācijas datus un komandas, tad ieslēgt tos, kad tie ir gatavi. Esošie avoti netiek mainīti.</translation>
+    </message>
+    <message>
+        <source>The protected file also contains cluster login commands. Import settings and restart first, then disable each matching cluster source before restoring commands. Restored commands are stored in the normal settings file.</source>
+        <translation>Aizsargātais fails satur arī klastera pieteikšanās komandas. Vispirms importējiet iestatījumus un pārstartējiet, pēc tam atspējojiet katru atbilstošo klastera avotu, pirms atjaunojiet komandas. Atjaunotās komandas tiek saglabātas normālo iestatījumu failā.</translation>
+    </message>
+    <message>
+        <source>A restored legacy Club Log application API key is saved in the system keystore. Older existing keys may still be in the normal settings file.</source>
+        <translation>Atjaunotā mantotā kluba žurnāla lietojumprogrammas API atslēga tiek saglabāta sistēmas atslēgā. Vecākas esošās atslēgas vēl var būt normālo iestatījumu failā.</translation>
+    </message>
+    <message>
+        <source>Export available credentials even if some need review</source>
+        <translation>Eksportēt pieejamos akreditācijas datus pat tad, ja daži nepieciešams pārskatīt</translation>
+    </message>
+    <message>
+        <source>The file will be incomplete if credentials are unavailable. They remain unchanged on this computer; the result reports how many were omitted.</source>
+        <translation>Fails būs nepilnīgs, ja nav pieejami dati. Datorā tie paliek nemainīti; rezultāts ziņo, cik daudz tika izlaists.</translation>
+    </message>
+    <message>
+        <source>Protected credential transfer needs the system keychain and OpenSSL.</source>
+        <translation>Aizsargātam kredentālam pārvedumam ir nepieciešama sistēmas atslēgu ķēde un OpenSSL.</translation>
+    </message>
+    <message>
+        <source>File password (at least 12 characters for export)</source>
+        <translation>Faila parole (vismaz 12 eksportēšanas rakstzīmes)</translation>
+    </message>
+    <message>
+        <source>Repeat password for export</source>
+        <translation>Atkārtot paroli eksportam</translation>
+    </message>
+    <message>
+        <source>Export protected credentials…</source>
+        <translation>Eksportēt aizsargātos akreditācijas datus...</translation>
+    </message>
+    <message>
+        <source>Import protected credentials…</source>
+        <translation>Importēt aizsargātus akreditācijas datus...</translation>
     </message>
     <message>
         <source>Log file</source>
@@ -7892,6 +14751,10 @@ Papildu lauki tiek saglabāti: %8</translation>
     <message>
         <source>Load newer cty.csv…</source>
         <translation>Ielādēt jaunāku cty.csv…</translation>
+    </message>
+    <message>
+        <source>CTY.DAT: %1. Updated automatically; CTY.CSV supplies DXCC numbers and remains the fallback.</source>
+        <translation>PTY.DAT: %1. Atjaunots automātiski; CTY.CSV piegādā DXCC numurus un paliek rezerves.</translation>
     </message>
     <message>
         <source>Source: %1. Updated files: country-files.com (AD1C). New QSOs from Decodium and manual entries get DXCC, country, zones and continent automatically; imported ADIF is kept as it is.</source>
@@ -7958,6 +14821,38 @@ Papildu lauki tiek saglabāti: %8</translation>
         <translation>Tas pats izsaukuma signāls, josla un režīms/apakšrežīms šajā logā skaitās par to pašu QSO.</translation>
     </message>
     <message>
+        <source>Accessibility</source>
+        <translation>Pieejamība</translation>
+    </message>
+    <message>
+        <source>Interface size</source>
+        <translation>Saskarnes izmērs</translation>
+    </message>
+    <message>
+        <source>Normal (100%)</source>
+        <translation>Normāls (100%)</translation>
+    </message>
+    <message>
+        <source>Large (125%)</source>
+        <translation>Liels (125%)</translation>
+    </message>
+    <message>
+        <source>Very large (150%)</source>
+        <translation>Ļoti lieli (150%)</translation>
+    </message>
+    <message>
+        <source>Restart DecoDXLog to apply the interface size.</source>
+        <translation>Pārstartēt DecoDXLog, lai piemērotu saskarnes izmēru.</translation>
+    </message>
+    <message>
+        <source>High contrast</source>
+        <translation>Augsts kontrasts</translation>
+    </message>
+    <message>
+        <source>Increased spacing</source>
+        <translation>Palielināts atstatums</translation>
+    </message>
+    <message>
         <source>Theme</source>
         <translation>Tēma</translation>
     </message>
@@ -8022,6 +14917,18 @@ Papildu lauki tiek saglabāti: %8</translation>
         <translation>Decodium / WSJT-X UDP</translation>
     </message>
     <message>
+        <source>Imported UDP settings are waiting for review. Loading them below does not change the connection until you press Apply.</source>
+        <translation>Importētie UDP iestatījumi gaida pārskatīšanu. Ielādējot tos zemāk nemaina savienojumu, kamēr nenospiedīsiet Piesakies.</translation>
+    </message>
+    <message>
+        <source>Use imported UDP settings</source>
+        <translation>Lietot importētos UDP iestatījumus</translation>
+    </message>
+    <message>
+        <source>Discard imported UDP settings</source>
+        <translation>Izmest importētos UDP iestatījumus</translation>
+    </message>
+    <message>
         <source>Port</source>
         <translation>Ports</translation>
     </message>
@@ -8074,8 +14981,196 @@ Papildu lauki tiek saglabāti: %8</translation>
         <translation>nav atrasts: izvēlies to</translation>
     </message>
     <message>
+        <source>Imported N1MM port %1 is waiting for review. Loading it below does not start the listener until you press Apply.</source>
+        <translation>Importētais N1MM ports %1 gaida atsauksmi. Ielādējot to zemāk, klausītājs nesākas, kamēr nav nospiests Piesakies.</translation>
+    </message>
+    <message>
+        <source>Use imported port</source>
+        <translation>Lietot importēto portu</translation>
+    </message>
+    <message>
+        <source>Discard imported port</source>
+        <translation>Izmest importēto portu</translation>
+    </message>
+    <message>
+        <source>Imported API port %1 is waiting for review. Loading it below does not start the interface until you press Apply.</source>
+        <translation>Importētais API ports %1 gaida atsauksmi. Ielādējot to zemāk, interfeisu nesākas, kamēr nenospiežat Pielietot.</translation>
+    </message>
+    <message>
+        <source>Full access key (can log QSO)</source>
+        <translation>Pilnas piekļuves taustiņš (var pieteikties QSO)</translation>
+    </message>
+    <message>
+        <source>Read-only key (cannot log QSO)</source>
+        <translation>Tikai lasāma atslēga (nevar pieteikties QSO)</translation>
+    </message>
+    <message>
+        <source>Replace read-only key</source>
+        <translation>Aizvietot tikai lasāmu atslēgu</translation>
+    </message>
+    <message>
+        <source>Create read-only key</source>
+        <translation>Izveidot tikai lasāmu atslēgu</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Atsaukt</translation>
+    </message>
+    <message>
+        <source>Extension read-only keys</source>
+        <translation>Tikai lasāma paplašinājuma taustiņi</translation>
+    </message>
+    <message>
+        <source>Keys are stored in local settings. Give each trusted extension only the reads it needs; removing an extension does not revoke its key automatically.</source>
+        <translation>Atslēgas tiek glabātas vietējos uzstādījumos. Dodiet katram uzticamam paplašinājumam tikai vajadzīgos nolasījumus; paplašinājuma noņemšana automātiski neatceļ tā atslēgu.</translation>
+    </message>
+    <message>
+        <source>Extension ID</source>
+        <translation>Paplašinājuma ID</translation>
+    </message>
+    <message>
+        <source>Create extension key</source>
+        <translation>Izveidot paplašinājuma atslēgu</translation>
+    </message>
+    <message>
+        <source>QSO</source>
+        <translation>QSO</translation>
+    </message>
+    <message>
+        <source>Tracker</source>
+        <translation>Trakeris</translation>
+    </message>
+    <message>
+        <source>Worked status</source>
+        <translation>Darba statuss</translation>
+    </message>
+    <message>
+        <source>App status</source>
+        <translation>Lietotnes statuss</translation>
+    </message>
+    <message>
+        <source>QSO events</source>
+        <translation>QSO notikumi</translation>
+    </message>
+    <message>
+        <source>Review unresolved API requests</source>
+        <translation>Pārskatīt neatrisinātos API pieprasījumus</translation>
+    </message>
+    <message>
+        <source>A request may still be running or may have stopped before or after saving QSO. Check the log before any retry; this view does not clear requests. Showing at most 50 requests per page and 10 contacts each.</source>
+        <translation>Pieprasījums var turpināt darboties vai arī tas var būt apturēts pirms vai pēc QSO saglabāšanas. Pārbaudiet žurnālu pirms jebkuru atkārtotu mēģinājumu; šis skats neizskaidro pieprasījumus. Tiek rādīti ne vairāk kā 50 pieprasījumi uz lapu un 10 kontakti uz katru.</translation>
+    </message>
+    <message>
+        <source>No unresolved API requests found in this log.</source>
+        <translation>Šajā žurnālā nav atrasts neviens neatrisināts API pieprasījums.</translation>
+    </message>
+    <message>
+        <source>No unresolved requests on this page; refresh the list.</source>
+        <translation>Šajā lapā nav neatrisinātu pieprasījumu; atsvaidzināt sarakstu.</translation>
+    </message>
+    <message>
+        <source>Request %1 · %2 · source %3</source>
+        <translation>Pieprasīt %1 · %2 · avots %3</translation>
+    </message>
+    <message>
+        <source>Requested serial: %1 · exchange: %2</source>
+        <translation>Pieprasītā sērija: %1 · apmaiņa: %2</translation>
+    </message>
+    <message>
+        <source>not supplied</source>
+        <translation>nav piegādāts</translation>
+    </message>
+    <message>
+        <source>Possible match in log</source>
+        <translation>Iespējama atbilstība žurnālā</translation>
+    </message>
+    <message>
+        <source>No duplicate found</source>
+        <translation>Nav atrasts dublikāts</translation>
+    </message>
+    <message>
+        <source>Match not checked</source>
+        <translation>Atbilsta nav pārbaudīta</translation>
+    </message>
+    <message>
+        <source>Repeated field %1 has conflicting values; inspect the original request.</source>
+        <translation>Atkārtotam laukam %1 ir pretrunīgas vērtības; pārbaudiet sākotnējo pieprasījumu.</translation>
+    </message>
+    <message>
+        <source>Contact details are incomplete; inspect the original request.</source>
+        <translation>Kontaktinformācija ir nepilnīga; pārbaudiet sākotnējo pieprasījumu.</translation>
+    </message>
+    <message>
+        <source>Mark reviewed…</source>
+        <translation>Atzīmēt apskatīts...</translation>
+    </message>
+    <message>
+        <source>Matches use the duplicate check at review time; verify each contact in the log before acting.</source>
+        <translation>Matches izmantot dublikātu pārbaudi pārskatīšanas laikā; pārbaudīt katru kontaktu žurnālā pirms darbības.</translation>
+    </message>
+    <message>
+        <source>Page %1</source>
+        <translation>Lapa %1</translation>
+    </message>
+    <message>
+        <source>Notifications may still be in progress or may have stopped. Check the QSO and each service before taking action. Remote delivery is not guaranteed.</source>
+        <translation>Paziņojumi vēl var būt sagatavoti vai ir apturēti. Pārbaudiet QSO un katru pakalpojumu pirms darbības uzsākšanas. Attālināta piegāde nav garantēta.</translation>
+    </message>
+    <message>
+        <source>No uncertain API notifications on this page.</source>
+        <translation>Šajā lapā nav neskaidru API paziņojumu.</translation>
+    </message>
+    <message>
+        <source>The log changed; reload the notification.</source>
+        <translation>Mainīts žurnāls; pārlādē paziņojumu.</translation>
+    </message>
+    <message>
+        <source>Request %1 · %2 · %3 QSO</source>
+        <translation>Pieprasījums %1 · %2 · %3 QSO</translation>
+    </message>
+    <message>
+        <source>QSO ID %1 · original contact no longer found · UUID %2</source>
+        <translation>QSO ID %1 · sākotnējais kontakts vairs nav atrasts · UUID %2</translation>
+    </message>
+    <message>
+        <source>%1 · %2 UTC · %3 · %4 · ID %5 · %6</source>
+        <translation>%1 · %2 UTC · %3 · %4 · ID %5 · %6</translation>
+    </message>
+    <message>
+        <source>deleted; current log data</source>
+        <translation>dzēsti; pašreizējie žurnāla dati</translation>
+    </message>
+    <message>
+        <source>changed since save; current log data</source>
+        <translation>mainīts kopš saglabāšanas; tekošie žurnāla dati</translation>
+    </message>
+    <message>
+        <source>unchanged since save</source>
+        <translation>nemainīts kopš saglabāšanas</translation>
+    </message>
+    <message>
+        <source>Could not load this page; reload the notification.</source>
+        <translation>Neizdevās ielādēt šo lapu; pārlādēt paziņojumu.</translation>
+    </message>
+    <message>
+        <source>QSO page %1</source>
+        <translation>QSO lapa %1</translation>
+    </message>
+    <message>
+        <source>View every QSO page before marking this notification reviewed.</source>
+        <translation>Pirms šī paziņojuma iezīmēšanas skatīt katru QSO lapu.</translation>
+    </message>
+    <message>
         <source>DecoLink · log towards Decodium</source>
         <translation>DecoLink · žurnāls uz Decodium</translation>
+    </message>
+    <message>
+        <source>Apply imported link settings</source>
+        <translation>Pielietot importētās saites iestatījumus</translation>
+    </message>
+    <message>
+        <source>Discard imported link settings</source>
+        <translation>Izmest importētos saites iestatījumus</translation>
     </message>
     <message>
         <source>Share the log with Decodium</source>
@@ -8266,6 +15361,46 @@ Papildu lauki tiek saglabāti: %8</translation>
         <translation>Atcelt</translation>
     </message>
     <message>
+        <source>Campaign conflict. Local: %1, revision %2, %3, %4 to %5. Cloud: %6, revision %7, %8, %9 to %10.</source>
+        <translation>Kampaņas konflikts. Vietējs: %1, revīzijs %2, %3, %4 līdz %5. Mākoņdati: %6, revīzijs %7, %8, %9 līdz %10.</translation>
+    </message>
+    <message>
+        <source>Local campaign details</source>
+        <translation>Informācija par vietējo kampaņu</translation>
+    </message>
+    <message>
+        <source>Cloud campaign details</source>
+        <translation>Mākoņa kampaņas informācija</translation>
+    </message>
+    <message>
+        <source>Keep local campaign</source>
+        <translation>Saglabāt vietējo kampaņu</translation>
+    </message>
+    <message>
+        <source>Use Cloud campaign</source>
+        <translation>Izmantot mākoņa kampaņu</translation>
+    </message>
+    <message>
+        <source>%1 was deleted remotely but has local edits. Keep local to send it again, or accept the remote deletion; the local version remains in history.</source>
+        <translation>%1 tika izdzēsts attālināti, bet tam ir lokālas rediģēšanas. Paturēt lokālu, lai to nosūtītu vēlreiz, vai pieņemt attālināto dzēšanu; lokālā versija paliek vēsturē.</translation>
+    </message>
+    <message>
+        <source>Keep local QSO</source>
+        <translation>Saglabāt lokālo QSO</translation>
+    </message>
+    <message>
+        <source>Accept remote deletion</source>
+        <translation>Pieņemt attālinātu dzēšanu</translation>
+    </message>
+    <message>
+        <source>Cloud passwords may replace passwords already on this device, or a previous import was interrupted. Allowing a retry can replace local service passwords with the cloud versions. You can turn password sync off to keep the local values.</source>
+        <translation>Mākoņa paroles var aizvietot jau šajā ierīcē esošās paroles, vai iepriekšēja importēšana tika pārtraukta. Ļauj vēlreiz mēģināt var aizvietot lokālās servisa paroles ar mākoņa versijām. Paroles sinhronizēšanu varat izslēgt, lai saglabātu lokālās vērtības.</translation>
+    </message>
+    <message>
+        <source>Allow cloud retry</source>
+        <translation>Atļaut mākoņa atkārtotu meklēšanu</translation>
+    </message>
+    <message>
         <source>Danger zone</source>
         <translation>Bīstamā zona</translation>
     </message>
@@ -8302,6 +15437,18 @@ Papildu lauki tiek saglabāti: %8</translation>
         <translation>Reizi dienā</translation>
     </message>
     <message>
+        <source>Confirmations are matched by call, band, mode group (data, CW, phone) and time within 30 minutes, as LoTW does. A confirmed QSO becomes a new revision; grid, zones, state and county from LoTW update the matched contact. Earlier values remain in its history. Uploading to LoTW still goes through TQSL.</source>
+        <translation>Apstiprinājumi tiek saskaņoti ar zvanu, joslu, režīma grupu (dati, CW, tālrunis) un laiku 30 minūšu laikā, kā to dara LoTW. Apstiprināts QSO kļūst par jaunu revīziju; koordinātu tīkls, zonas, valsts un grāfiste no LoTW atjaunina saskaņoto kontaktu. Agrākās vērtības paliek tās vēsturē. Augšuplādēšana LoTW joprojām notiek caur TQSL.</translation>
+    </message>
+    <message>
+        <source>Include QRZ Logbook</source>
+        <translation>Iekļaut QRZ žurnālu</translation>
+    </message>
+    <message>
+        <source>eQSL: the eQSLs received in the Inbox, without the SWL reports. QRZ Logbook: the QSOs of your logbook on QRZ that the other station confirmed. Only what arrived after the last download. Auto sync uses credentials from QSL services or a station profile. Enable QRZ Logbook here to include it in automatic confirmation checks. Confirmations are matched as for LoTW.</source>
+        <translation>eQSL: eQSL, kas saņemti Inbox, bez SWL ziņojumiem. QRZ žurnāls: QSOs jūsu zvejas žurnāla QRZ, ko cita stacija apstiprināja. Tikai tas, kas ieradās pēc pēdējās lejupielādes. Autosync izmanto QSL pakalpojumu vai stacijas profilu. Ieslēdziet QRZ žurnālu, lai iekļautu to automātiskajās apstiprināšanas pārbaudēs. Apstiprinājumi tiek saskaņoti ar LoTW.</translation>
+    </message>
+    <message>
         <source>Sending to LoTW (TQSL)</source>
         <translation>Sūtīšana uz LoTW (TQSL)</translation>
     </message>
@@ -8318,8 +15465,36 @@ Papildu lauki tiek saglabāti: %8</translation>
         <translation>Sertifikāts paliek TQSL: DecoDXLog uzraksta pagaidu ADIF, TQSL to paraksta un nosūta. Dublikāti nav kļūda, LoTW vienkārši patur to, kas tai jau ir. Sūtīšana, automātiskā sūtīšana un skaitītāji ir QSL cilnē apakšā.</translation>
     </message>
     <message>
+        <source>LoTW batch awaiting review: %1 contacts, location %2, log %3. No new LoTW upload can start until reviewed.</source>
+        <translation>LoTW partija gaida atsauksmi: %1 kontakti, atrašanās vieta %2, log %3. Nav jauna LoTW augšupielāde var sākties, līdz tā tiks pārskatīta.</translation>
+    </message>
+    <message>
+        <source>Acknowledge reviewed LoTW batch…</source>
+        <translation>Apstiprināta LoTW sērija...</translation>
+    </message>
+    <message>
         <source>the key Club Log gave you</source>
         <translation>atslēga, ko tev iedevis Club Log</translation>
+    </message>
+    <message>
+        <source>CRX request awaiting review: %1 · %2 · %3 %4 UTC · %5 · log %6. Check the remote log before retrying.</source>
+        <translation>CRX pieprasījums, kas gaida pārskatīšanu: %1 · %2 · %3 %4 UTC · %5 · log %6. Pārbaudi attālināto žurnālu pirms atkārtotas zādzības.</translation>
+    </message>
+    <message>
+        <source>CRX log ID: %1 · CRX QSO ID: %2 · Local QSO ID: %3</source>
+        <translation>CRX log ID: %1 · CRX QSO ID: %2 · Lokālais QSO ID: %3</translation>
+    </message>
+    <message>
+        <source>Acknowledge reviewed CRX request…</source>
+        <translation>Apstiprināts pārskatīts CRX pieprasījums...</translation>
+    </message>
+    <message>
+        <source>Original log unavailable: review CRX request…</source>
+        <translation>Orģinālais žurnāls nav pieejams: pārskatīšana CRX pieprasījums...</translation>
+    </message>
+    <message>
+        <source>CRX recovery reviews (latest first; retained locally, up to 100)</source>
+        <translation>CRX atgūšanas pārskati (pēdējie pirmie; saglabāti lokāli, līdz 100)</translation>
     </message>
     <message>
         <source>Logbook on CRX</source>
@@ -8336,6 +15511,14 @@ Papildu lauki tiek saglabāti: %8</translation>
     <message>
         <source>Send QSOs from</source>
         <translation>Sūtīt QSO no</translation>
+    </message>
+    <message>
+        <source>HRDLog request awaiting review: %1 · %2 %3 UTC · %4 · local QSO %5 · log %6. Check HRDLog before retrying.</source>
+        <translation>HRDLog pieprasījums gaida pārskatīšanu: %1 · %2 %3 UTC · %4 · local QSO %5 · log %6. Pārbaudiet HDRLog pirms atkārtotas importēšanas.</translation>
+    </message>
+    <message>
+        <source>Acknowledge reviewed HRDLog request…</source>
+        <translation>Apstiprināts HARDLog pieprasījums...</translation>
     </message>
     <message>
         <source>QSL by email</source>
@@ -8914,6 +16097,34 @@ Papildu lauki tiek saglabāti: %8</translation>
         <translation>Wavelog (un Cloudlog) ir tīmekļa žurnāls tavā vietnē. Zemāk vajag vietnes adresi (piemēram, log.manavietne.lv) un API atslēgu ar lasīšanas un rakstīšanas tiesībām, izveidotu Wavelog sadaļā Account → API keys; pēc tam staciju, kurā rakstīt. Sūtīšana, automātiskā sūtīšana un skaitītāji ir QSL cilnē apakšā.</translation>
     </message>
     <message>
+        <source>Wavelog request awaiting review: %1 · %2 %3 UTC · %4 · local QSO %5 · log %6 · server %7 · station %8. Check the original Wavelog server before retrying.</source>
+        <translation>Wavelog pieprasījums gaida pārskatīšanu: %1 · %2 %3 UTC · %4 · lokāls QSO %5 · log %6 · serveris %7 · stacija %8. Pārbaudīt sākotnējo Wavelog serveri, pirms retriting.</translation>
+    </message>
+    <message>
+        <source>Acknowledge reviewed Wavelog request…</source>
+        <translation>Apstiprināts pārskatīts Wavelog pieprasījums...</translation>
+    </message>
+    <message>
+        <source>Radio profiles could not be read. The original settings were kept; restore a settings backup before changing radio profiles.</source>
+        <translation>Nevar nolasīt radio profilus. Sākotnējie iestatījumi tika saglabāti, atjaunot iestatījumu rezerves kopiju pirms radio profilu maiņas.</translation>
+    </message>
+    <message>
+        <source>Imported radio profiles: %1. You can use them while keeping the unreadable original locally. Restart DecoDXLog to apply them; the radio remains disconnected.</source>
+        <translation>Importētie radio profili: %1. Tos var izmantot, saglabājot nelasāmo oriģinālu lokāli. Pārstartējiet DecoDXLog, lai tos pielietotu; radio paliek atvienots.</translation>
+    </message>
+    <message>
+        <source>Use imported radio profiles</source>
+        <translation>Izmantot importētos radio profilus</translation>
+    </message>
+    <message>
+        <source>Imported profiles are ready. Restart DecoDXLog to use them.</source>
+        <translation>Importētie profili ir gatavi. Restart DecoDXLog tos izmantot.</translation>
+    </message>
+    <message>
+        <source>Could not prepare radio profile recovery. The original settings are still kept.</source>
+        <translation>Neizdevās sagatavot radio profila atgūšanu. Sākotnējie iestatījumi joprojām tiek saglabāti.</translation>
+    </message>
+    <message>
         <source>flrig (XML-RPC)</source>
         <translation>flrig (XML-RPC)</translation>
     </message>
@@ -8938,12 +16149,20 @@ Papildu lauki tiek saglabāti: %8</translation>
         <translation>piemēram, COM5, COM9</translation>
     </message>
     <message>
+        <source>TS-590S: CAT DATA SEND selects the radio&apos;s USB/ACC2 data input for generic CAT PTT commands, independently of mode. Explicit microphone or data requests from a CAT client are respected. Select the input in the radio&apos;s menu 63. For generic front-microphone PTT, select The CAT itself (RIG).</source>
+        <translation>TS-590S: CAT DATU SENDS izvēlas radio USB/ACC2 datu ievadi vispārīgai informācijai CAT PTT komandas, neatkarīgi no režīma. Skaidrs mikrofons vai datu pieprasījumi no CAT klients tiek ievērots. Izvēlieties ievadi radio izvēlnē 63. Vispārējai priekšpusei- mikrofonam PTT, izvēlieties CAT pati (RIG).</translation>
+    </message>
+    <message>
         <source>Reserved ports are not offered in the lists, are skipped when looking for the radio and are never opened for the CAT, the PTT, the CW key, the rotor or the SO2R box. To share the radio with Decodium, use its shared virtual port (DecoPort, a COM pair created by com0com): pick that port here, the same radio model as Decodium and its speed, or press Find the radio.</source>
         <translation>Rezervētie porti netiek rādīti sarakstos, tiek izlaisti, meklējot radio, un nekad netiek atvērti CAT, PTT, CW atslēgai, rotatoram vai SO2R kārbiņai. Lai radio dalītu ar Decodium, izmantojiet tā koplietoto virtuālo portu (DecoPort, com0com izveidots COM pāris): izvēlieties šeit šo portu, to pašu radio modeli, ko Decodium, un tā ātrumu, vai nospiediet Atrast radio.</translation>
     </message>
     <message>
         <source>The port chosen above is reserved: DecoDXLog will not open it. Pick another one.</source>
         <translation>Augstāk izvēlētais ports ir rezervēts: DecoDXLog to neatvērs. Izvēlieties citu.</translation>
+    </message>
+    <message>
+        <source>CAT DATA SEND (USB/ACC2)</source>
+        <translation>CAT DATU SENDS (USB/ACC2)</translation>
     </message>
     <message>
         <source>Advanced serial parameters</source>
@@ -9022,8 +16241,20 @@ Papildu lauki tiek saglabāti: %8</translation>
         <translation>Atļaut raidīšanu</translation>
     </message>
     <message>
+        <source>Allow connections from the local network</source>
+        <translation>Atļaut savienojumus no lokālā tīkla</translation>
+    </message>
+    <message>
+        <source>Local network clients can connect without a password. Control and transmit permissions apply to all connected clients. Protect this port with your firewall and never forward it to the Internet.</source>
+        <translation>Lokālā tīkla klienti var pieslēgties bez paroles. Kontroles un pārraides atļaujas attiecas uz visiem pieslēgtajiem klientiem. Aizsargājiet šo portu ar jūsu ugunsmūri un nekad nepārsūtiet to uz Internetu.</translation>
+    </message>
+    <message>
         <source>Listening on 127.0.0.1:%1 · connected programs: %2 · in the other programs choose &quot;Hamlib NET rigctl&quot; with 127.0.0.1:%1</source>
         <translation>Klausās 127.0.0.1:%1 · pieslēgtās programmas: %2 · citās programmās izvēlies &quot;Hamlib NET rigctl&quot; ar 127.0.0.1:%1</translation>
+    </message>
+    <message>
+        <source>Listening on the local network, port %1 · connected programs: %2</source>
+        <translation>Klausoties lokālajā tīklā, portē %1 · savienotās programmas: %2</translation>
     </message>
     <message>
         <source>Sharing not started: %1</source>
@@ -9066,6 +16297,14 @@ Papildu lauki tiek saglabāti: %8</translation>
         <translation>K1EL WinKeyer</translation>
     </message>
     <message>
+        <source>Enable reviewed keyer</source>
+        <translation>Ieslēgt pārskatīto taustiņu</translation>
+    </message>
+    <message>
+        <source>review port before opening</source>
+        <translation>pārskata osta pirms atvēršanas</translation>
+    </message>
+    <message>
         <source>WinKeyer v%1 ready</source>
         <translation>WinKeyer v%1 gatavs</translation>
     </message>
@@ -9080,6 +16319,66 @@ Papildu lauki tiek saglabāti: %8</translation>
     <message>
         <source>SO2R · two radios</source>
         <translation>SO2R · divi radio</translation>
+    </message>
+    <message>
+        <source>Spot routing by band. Routed spots tune only the selected radio and do not change the active entry, transmit focus or Decodium. Unavailable radios are not substituted.</source>
+        <translation>Routed routing by band. Routed spots melodija tikai izvēlēto radio un nemaina aktīvo ierakstu, pārraidīt fokusu vai Decodium. Nepieejamie radio nav aizstāti.</translation>
+    </message>
+    <message>
+        <source>Apply radio rules to band changes too</source>
+        <translation>Piemērot radio noteikumus joslas izmaiņām pārāk</translation>
+    </message>
+    <message>
+        <source>Routed tuning requires the selected radio to report RX. A transmission reported by Decodium also blocks tuning.</source>
+        <translation>Routed tuning prasa izvēlēto radio ziņot RX. Pārraide ziņo Decodium arī bloku tuning.</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Noklusētais</translation>
+    </message>
+    <message>
+        <source>Radio 1</source>
+        <translation>Radio 1</translation>
+    </message>
+    <message>
+        <source>Radio 2</source>
+        <translation>Radio 2</translation>
+    </message>
+    <message>
+        <source>Second rotor</source>
+        <translation>Otrais rotors</translation>
+    </message>
+    <message>
+        <source>Protocol</source>
+        <translation>Protokols</translation>
+    </message>
+    <message>
+        <source>rotor 2 connected</source>
+        <translation>rotors savienots</translation>
+    </message>
+    <message>
+        <source>rotor 2 not connected</source>
+        <translation>rotors 2 nav savienots</translation>
+    </message>
+    <message>
+        <source>Stop rotor 2</source>
+        <translation>Apstādināt rotoru 2</translation>
+    </message>
+    <message>
+        <source>Automatically point the assigned rotor when tuning a routed spot</source>
+        <translation>Automātiski tēmē piešķirto rotoru, kad tiek regulēts maršrutēts punkts</translation>
+    </message>
+    <message>
+        <source>Rotor 2 antenna offsets are in degrees; zero means the antenna follows the rotor heading.</source>
+        <translation>Rotora 2 antenas nobīdes ir grādos; nulle nozīmē, ka antena seko rotora kursam.</translation>
+    </message>
+    <message>
+        <source>Rotor 1</source>
+        <translation>Rotors 1</translation>
+    </message>
+    <message>
+        <source>Rotor 2</source>
+        <translation>Rotors 2</translation>
     </message>
     <message>
         <source>Second radio</source>
@@ -9307,7 +16606,7 @@ Papildu lauki tiek saglabāti: %8</translation>
     </message>
     <message>
         <source>Profile name</source>
-        <translation type="unfinished">Profila nosaukums</translation>
+        <translation>Profila nosaukums</translation>
     </message>
     <message>
         <source>New</source>
@@ -9319,7 +16618,7 @@ Papildu lauki tiek saglabāti: %8</translation>
     </message>
     <message>
         <source>Delete</source>
-        <translation type="unfinished">Dzēst</translation>
+        <translation>Dzēst</translation>
     </message>
     <message>
         <source>Each profile stores the CAT link, radio model, serial parameters, PTT/keyer ports and decoder audio device. Changes are saved automatically. The selected profile is restored when DecoDXLog starts again.</source>
@@ -9380,6 +16679,97 @@ Papildu lauki tiek saglabāti: %8</translation>
     <message>
         <source>Updating DXCC in the background…</source>
         <translation>DXCC atjaunināšana fonā…</translation>
+    </message>
+</context>
+<context>
+    <name>SotaCatalogue</name>
+    <message>
+        <source>Cannot commit the catalogue file.</source>
+        <translation>Nevar nodot kataloga failu.</translation>
+    </message>
+    <message>
+        <source>Cannot commit the catalogue.</source>
+        <translation>Nevar nodot katalogu.</translation>
+    </message>
+    <message>
+        <source>Cannot copy the CSV snapshot.</source>
+        <translation>Nevar nokopēt CSV momentuzņēmumu.</translation>
+    </message>
+    <message>
+        <source>Cannot create a CSV snapshot.</source>
+        <translation>Neizdevās izveidot CSV momentuzņēmumu.</translation>
+    </message>
+    <message>
+        <source>Cannot create a temporary catalogue.</source>
+        <translation>Neizdevās izveidot pagaidu katalogu.</translation>
+    </message>
+    <message>
+        <source>Cannot create the catalogue directory.</source>
+        <translation>Neizdevās izveidot kataloga mapi.</translation>
+    </message>
+    <message>
+        <source>Cannot create the temporary catalogue.</source>
+        <translation>Neizdevās izveidot pagaidu katalogu.</translation>
+    </message>
+    <message>
+        <source>Cannot initialise the catalogue.</source>
+        <translation>Neizdevās inicializēt katalogu.</translation>
+    </message>
+    <message>
+        <source>Cannot save the catalogue.</source>
+        <translation>Nevar saglabāt katalogu.</translation>
+    </message>
+    <message>
+        <source>Cannot store catalogue metadata.</source>
+        <translation>Neizdevās saglabāt kataloga metadatus.</translation>
+    </message>
+    <message>
+        <source>Catalogue import cancelled or cannot read the CSV.</source>
+        <translation>Kataloga imports atcelts vai nevar nolasīt CSV.</translation>
+    </message>
+    <message>
+        <source>Catalogue import cancelled or cannot read the catalogue.</source>
+        <translation>Kataloga importēšana atcelta vai nevar nolasīt katalogu.</translation>
+    </message>
+    <message>
+        <source>Catalogue import cancelled.</source>
+        <translation>Katalogs imports atcelts.</translation>
+    </message>
+    <message>
+        <source>The CSV contains a malformed record.</source>
+        <translation>CSV satur kļūdainu ierakstu.</translation>
+    </message>
+    <message>
+        <source>The CSV contains an invalid reference or validity period.</source>
+        <translation>CSV satur nederīgu atsauces vai derīguma termiņu.</translation>
+    </message>
+    <message>
+        <source>The CSV contains duplicate references or cannot be stored.</source>
+        <translation>CSV satur atkārtotas atsauces vai to nevar uzglabāt.</translation>
+    </message>
+    <message>
+        <source>The CSV is empty or cannot be read.</source>
+        <translation>CSV ir tukšs vai to nevar nolasīt.</translation>
+    </message>
+    <message>
+        <source>The CSV is unavailable or exceeds the size limit.</source>
+        <translation>CSV nav pieejams vai pārsniedz izmēru ierobežojumu.</translation>
+    </message>
+    <message>
+        <source>The SOTA CSV header or version is invalid.</source>
+        <translation>SOTA CSV galvene vai versija nav derīga.</translation>
+    </message>
+    <message>
+        <source>The SOTA CSV is missing required columns.</source>
+        <translation>SOTA CSV trūkst nepieciešamo aiļu.</translation>
+    </message>
+    <message>
+        <source>The destination changed and is not a SOTA catalogue.</source>
+        <translation>Galamērķis mainīts un nav SOTA katalogs.</translation>
+    </message>
+    <message>
+        <source>The destination exists and is not a SOTA catalogue.</source>
+        <translation>Galamērķis pastāv un nav SOTA katalogs.</translation>
     </message>
 </context>
 <context>
@@ -9756,8 +17146,88 @@ Papildu lauki tiek saglabāti: %8</translation>
 <context>
     <name>StatsWindow</name>
     <message>
+        <source>Loaded report: %1</source>
+        <translation>Ielādētais ziņojums: %1</translation>
+    </message>
+    <message>
+        <source>Enter a four-digit year or leave it empty.</source>
+        <translation>Ievadiet četrciparu gadu vai atstājiet to tukšu.</translation>
+    </message>
+    <message>
+        <source>Load a saved report before updating it.</source>
+        <translation>Ielādējiet saglabāto ziņojumu pirms tā atjaunināšanas.</translation>
+    </message>
+    <message>
+        <source>Saved report: %1</source>
+        <translation>Saglabāts ziņojums: %1</translation>
+    </message>
+    <message>
+        <source>UTC day</source>
+        <translation>UTC dienā</translation>
+    </message>
+    <message>
+        <source>UTC hour</source>
+        <translation>UTC stunda</translation>
+    </message>
+    <message>
+        <source>No grouping</source>
+        <translation>Nav grupējumu</translation>
+    </message>
+    <message>
         <source>DecoDXLog — Statistics</source>
         <translation>DecoDXLog — Statistika</translation>
+    </message>
+    <message>
+        <source>PDF exported.</source>
+        <translation>PDF eksportēja.</translation>
+    </message>
+    <message>
+        <source>Export activity report</source>
+        <translation>Eksporta darbības pārskats</translation>
+    </message>
+    <message>
+        <source>CSV files (*.csv)</source>
+        <translation>CSV faili (*.csv)</translation>
+    </message>
+    <message>
+        <source>CSV exported.</source>
+        <translation>CSV eksportēts.</translation>
+    </message>
+    <message>
+        <source>Export report context</source>
+        <translation>Eksporta ziņojuma konteksts</translation>
+    </message>
+    <message>
+        <source>JSON files (*.json)</source>
+        <translation>JSON faili (*.json)</translation>
+    </message>
+    <message>
+        <source>Report context exported.</source>
+        <translation>Ziņojums konteksts eksportēts.</translation>
+    </message>
+    <message>
+        <source>Export report PDF</source>
+        <translation>Eksportēt ziņojumu PDF</translation>
+    </message>
+    <message>
+        <source>PDF files (*.pdf)</source>
+        <translation>PDF faili (*.pdf)</translation>
+    </message>
+    <message>
+        <source>Remove saved report &apos;%1&apos; from this log?</source>
+        <translation>Izņemt saglabāto ziņojumu &apos;%1&apos; no šī žurnāla?</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Atcelt</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Noņemt</translation>
+    </message>
+    <message>
+        <source>Saved report removed.</source>
+        <translation>Saglabātais ziņojums ir izņemts.</translation>
     </message>
     <message>
         <source>no QSO</source>
@@ -9790,6 +17260,10 @@ Papildu lauki tiek saglabāti: %8</translation>
     <message>
         <source>Awards and rankings</source>
         <translation>Diplomi un reitingi</translation>
+    </message>
+    <message>
+        <source>Activity report</source>
+        <translation>Darbības pārskats</translation>
     </message>
     <message>
         <source>Refresh</source>
@@ -9862,6 +17336,242 @@ Papildu lauki tiek saglabāti: %8</translation>
     <message>
         <source>no continent on these QSOs (fill in the DXCC)</source>
         <translation>šiem QSO nav kontinenta (aizpildi DXCC)</translation>
+    </message>
+    <message>
+        <source>Group recorded values by one to three dimensions and choose an aggregation. Custom fields use their stored ADIF text; missing values remain blank. Results do not establish award credit and are a read snapshot.</source>
+        <translation>Grupa reģistrē vērtības ar vienu līdz trim dimensijām un izvēlas agregāciju. Pielāgoti lauki izmanto to saglabāto ADIF tekstu; trūkstošās vērtības paliek tukšas. Rezultāti neveido bonuspunktu un ir lasāms momentuzņēmums.</translation>
+    </message>
+    <message>
+        <source>Annual activity by station callsign and operator recorded in each QSO. Enter the club station callsign to restrict the report; blank station or operator values are not inferred. The log does not establish club membership. Results are a read snapshot.</source>
+        <translation>Gadskārtējā darbība ar stacijas izsaukumu un operators ierakstīts katrā QSO. Ievadiet kluba stacijas izsaukumu, lai ierobežotu ziņojumu; tukša stacija vai operatora vērtības netiek secināts. Žurnāls nenosaka kluba dalību. Rezultāti ir lasāms momentuzņēmums.</translation>
+    </message>
+    <message>
+        <source>Confirmed records by service and elapsed UTC calendar days from QSO to recorded receipt date. Missing, invalid or earlier dates are excluded from the average. A QSO can appear under multiple services; this is not official award credit. Results are a read snapshot and may not include later changes.</source>
+        <translation>Apstiprinātie ieraksti pēc servisa un pagājušas UTC kalendārās dienas no QSO līdz reģistrētam saņemšanas datumam. Trūkstošie, nederīgie vai agrākie datumi ir izslēgti no vidējā. QSO var parādīties vairāku pakalpojumu ietvaros; tas nav oficiāls bonuss. Rezultāti ir lasāms momentuzņēmums un var neietvert vēlākas izmaiņas.</translation>
+    </message>
+    <message>
+        <source>Activity by reported antenna, band and own grid. Blank values were not recorded in the QSO; current station profiles are not used to fill gaps. Results are a read snapshot and may not include later changes.</source>
+        <translation>Aktivitāte pēc ziņotās antenas, joslas un pašu tīkla. Tukšās vērtības netika ierakstītas QSO; pašreizējie staciju profili netiek izmantoti, lai aizpildītu tukšumus. Rezultāti ir lasāms momentuzņēmums un var neietvert vēlākas izmaiņas.</translation>
+    </message>
+    <message>
+        <source>Station activity</source>
+        <translation>Stacijas darbība</translation>
+    </message>
+    <message>
+        <source>Confirmation times</source>
+        <translation>Apstiprinājuma laiki</translation>
+    </message>
+    <message>
+        <source>Annual club activity</source>
+        <translation>Klubu darbība gadā</translation>
+    </message>
+    <message>
+        <source>Custom report</source>
+        <translation>Pielāgota atskaite</translation>
+    </message>
+    <message>
+        <source>Report type</source>
+        <translation>Ziņojuma veids</translation>
+    </message>
+    <message>
+        <source>UTC year (all)</source>
+        <translation>UTC gads (visi)</translation>
+    </message>
+    <message>
+        <source>Report UTC year</source>
+        <translation>UTC gada pārskats</translation>
+    </message>
+    <message>
+        <source>Band (all)</source>
+        <translation>Lente (visi)</translation>
+    </message>
+    <message>
+        <source>Report band</source>
+        <translation>Pārskata grupa</translation>
+    </message>
+    <message>
+        <source>Run report</source>
+        <translation>Darbināšanas atskaite</translation>
+    </message>
+    <message>
+        <source>Export context separately to preserve filters even for an empty CSV. Its SHA-256 identifies the CSV from this report snapshot.</source>
+        <translation>Eksportēt kontekstu atsevišķi, lai saglabātu filtrus pat tukšai CSV. Tās SHA-256 identificē CSV no šī ziņojuma momentuzņēmumu.</translation>
+    </message>
+    <message>
+        <source>Save filters</source>
+        <translation>Saglabāt filtrus</translation>
+    </message>
+    <message>
+        <source>Filters saved in this log.</source>
+        <translation>Filtri, kas saglabāti šajā žurnālā.</translation>
+    </message>
+    <message>
+        <source>Load filters</source>
+        <translation>Slodzes filtri</translation>
+    </message>
+    <message>
+        <source>Filters loaded from this log.</source>
+        <translation>Filtri no šī žurnāla.</translation>
+    </message>
+    <message>
+        <source>Export CSV…</source>
+        <translation>Eksportēt CSV...</translation>
+    </message>
+    <message>
+        <source>Export PDF…</source>
+        <translation>Eksportēt PDF...</translation>
+    </message>
+    <message>
+        <source>Export context…</source>
+        <translation>Eksportēt kontekstu...</translation>
+    </message>
+    <message>
+        <source>Saved reports</source>
+        <translation>Saglabātie ziņojumi</translation>
+    </message>
+    <message>
+        <source>Reload list</source>
+        <translation>Pārlādēt sarakstu</translation>
+    </message>
+    <message>
+        <source>Load report</source>
+        <translation>Slodzes pārskats</translation>
+    </message>
+    <message>
+        <source>Remove…</source>
+        <translation>Izņemt...</translation>
+    </message>
+    <message>
+        <source>Saved report name</source>
+        <translation>Saglabātā ziņojuma nosaukums</translation>
+    </message>
+    <message>
+        <source>Save as new</source>
+        <translation>Saglabāt kā jaunu</translation>
+    </message>
+    <message>
+        <source>Update loaded report</source>
+        <translation>Atjaunināt ielādēto ziņojumu</translation>
+    </message>
+    <message>
+        <source>Recorded club station callsign (all if blank)</source>
+        <translation>Ierakstīts kluba stacijas izsaukums (visi, ja tukši)</translation>
+    </message>
+    <message>
+        <source>Recorded club station callsign</source>
+        <translation>Ierakstītā kluba stacija zvana</translation>
+    </message>
+    <message>
+        <source>Recorded mode or submode (all if blank)</source>
+        <translation>Ierakstītais režīms vai apakšrežīms (viss, ja tukšs)</translation>
+    </message>
+    <message>
+        <source>Report recorded mode or submode</source>
+        <translation>Ziņot par reģistrēto režīmu vai apakšrežīmu</translation>
+    </message>
+    <message>
+        <source>Mode filter matches the recorded submode when present, otherwise the recorded mode; it does not expand mode families.</source>
+        <translation>Režīma filtrs atbilst ierakstītajam apakšmodulim, ja tāds ir, pretējā gadījumā ierakstītajam režīmam; tas nepaplašina režīmu saimes.</translation>
+    </message>
+    <message>
+        <source>First grouping dimension</source>
+        <translation>Pirmā grupēšanas dimensija</translation>
+    </message>
+    <message>
+        <source>Second grouping dimension</source>
+        <translation>Otrā grupēšanas dimensija</translation>
+    </message>
+    <message>
+        <source>Third grouping dimension</source>
+        <translation>Trešā grupēšanas dimensija</translation>
+    </message>
+    <message>
+        <source>Count QSO</source>
+        <translation>Skaits QSO</translation>
+    </message>
+    <message>
+        <source>Distinct calls</source>
+        <translation>Atšķirīgi saucieni</translation>
+    </message>
+    <message>
+        <source>Distinct UTC days</source>
+        <translation>Atšķirības UTC dienas</translation>
+    </message>
+    <message>
+        <source>Mean TX power (W)</source>
+        <translation>Vidējā TX jauda (W)</translation>
+    </message>
+    <message>
+        <source>Distinct recorded DXCC</source>
+        <translation>Atšķirība reģistrēta DXCC</translation>
+    </message>
+    <message>
+        <source>Aggregation</source>
+        <translation>Apkopošana</translation>
+    </message>
+    <message>
+        <source>Preparing report…</source>
+        <translation>Sagatavo ziņojumu...</translation>
+    </message>
+    <message>
+        <source>Snapshot %1 · year %2 · band %3 · %4 groups%5</source>
+        <translation>Momentfoto %1 · gads %2 · josla %3 · %4 grupas%5</translation>
+    </message>
+    <message>
+        <source>all</source>
+        <translation>visi</translation>
+    </message>
+    <message>
+        <source> · truncated; refine filters before export</source>
+        <translation> · atdalīts; pirms eksportēšanas attīrīt filtrus</translation>
+    </message>
+    <message>
+        <source>Recorded mode or submode: %1</source>
+        <translation>Ierakstītais režīms vai apakšmodulis: %1</translation>
+    </message>
+    <message>
+        <source>Recorded station filter: %1</source>
+        <translation>Ierakstītas stacijas filtrs: %1</translation>
+    </message>
+    <message>
+        <source>Mean TX power (W) · samples · excluded</source>
+        <translation>Vidējā TX jauda (W) · paraugi · izslēgts</translation>
+    </message>
+    <message>
+        <source>UTC year · recorded station · recorded operator · QSO</source>
+        <translation>UTC gads · ierakstītā stacija · ierakstītais operators · QSO</translation>
+    </message>
+    <message>
+        <source>Service · confirmed · dated · missing · invalid · earlier · average days</source>
+        <translation>Pakalpojums · apstiprināts · datēts · trūkst · nederīgs · agrāk · vidēji dienas</translation>
+    </message>
+    <message>
+        <source>Antenna · band · own grid · QSO</source>
+        <translation>Antena · josla · pašu režģi · QSO</translation>
+    </message>
+    <message>
+        <source>Counts distinct UTC calendar dates with at least one recorded QSO; unparseable dates are excluded. This does not measure operating duration or award eligibility.</source>
+        <translation>Skaita atsevišķus UTC kalendāra datumus ar vismaz vienu ierakstītu QSO; nedalāmi datumi ir izslēgti. Tas nemēra darbības ilgumu vai piešķiršanas tiesības.</translation>
+    </message>
+    <message>
+        <source>Uses recorded TX power, not measured output. Missing, invalid and negative values are excluded; zero is included.</source>
+        <translation>Izmanto reģistrēto TX jaudu, nevis izmērīto produkciju. Trūkst, nederīgas un negatīvas vērtības ir izslēgtas; nulle ir iekļauta.</translation>
+    </message>
+    <message>
+        <source>Day and hour use recorded timestamps in UTC; invalid timestamps are grouped as not recorded.</source>
+        <translation>Dienas un stundu lietošanas reģistrētos laika zīmogus UTC; nederīgos laika zīmogus grupē kā neierakstītus.</translation>
+    </message>
+    <message>
+        <source>DXCC groups use the numeric entity recorded in each QSO. Missing or zero values are grouped as not recorded; entity and award eligibility are not verified.</source>
+        <translation>DXCC grupas izmanto skaitlisko vienību, kas ierakstīta katrā QSO. Trūkstošās vai nulles vērtības tiek grupētas, kā nav ierakstītas; entry un piešķiršanas tiesības netiek pārbaudītas.</translation>
+    </message>
+    <message>
+        <source>Counts distinct positive DXCC numbers recorded in matching QSO; missing values are excluded. This does not validate entities, identify new ones, or establish award credit.</source>
+        <translation>Skaita izteikti pozitīvus DXCC skaitļus, kas reģistrēti atbilstošos QSO; iztrūkstošās vērtības ir izslēgtas. Tas neapstiprina vienības, ne arī identificē jaunus, vai izveidot bonuspunktus.</translation>
+    </message>
+    <message>
+        <source>(not recorded)</source>
+        <translation>(nav reģistrēts)</translation>
     </message>
 </context>
 <context>
@@ -9939,11 +17649,11 @@ Papildu lauki tiek saglabāti: %8</translation>
     </message>
     <message>
         <source>PREDICT satellite tracker…</source>
-        <translation type="unfinished"></translation>
+        <translation>PREDICT satelīta trakeris...</translation>
     </message>
     <message>
         <source>Radio net manager…</source>
-        <translation type="unfinished"></translation>
+        <translation>Radiotīklu pārvaldnieks...</translation>
     </message>
     <message>
         <source>Decodium traffic monitor…</source>
@@ -9951,15 +17661,23 @@ Papildu lauki tiek saglabāti: %8</translation>
     </message>
     <message>
         <source>Undo last import…</source>
-        <translation type="unfinished"></translation>
+        <translation>Atsaukt pēdējo importu...</translation>
     </message>
     <message>
         <source>Import a log (ADIF, CSV, N1MM)…</source>
         <translation>Importēt žurnālu (ADIF, CSV, N1MM)…</translation>
     </message>
     <message>
+        <source>Main menu</source>
+        <translation>Galvenā izvēlne</translation>
+    </message>
+    <message>
         <source>Export a period (from… to…)…</source>
         <translation>Eksportēt periodu (no… līdz…)…</translation>
+    </message>
+    <message>
+        <source>Rover</source>
+        <translation>Rovers</translation>
     </message>
     <message>
         <source>Split off</source>
@@ -9984,6 +17702,14 @@ Papildu lauki tiek saglabāti: %8</translation>
     <message>
         <source>Setup ▾</source>
         <translation>Iestatījumi ▾</translation>
+    </message>
+    <message>
+        <source>VUCC</source>
+        <translation>VUCC</translation>
+    </message>
+    <message>
+        <source>Marathon</source>
+        <translation>Maratons</translation>
     </message>
     <message>
         <source>Contest Mode · %1 · %2/%3 ▾</source>
@@ -10060,6 +17786,10 @@ Papildu lauki tiek saglabāti: %8</translation>
     <message>
         <source>Panels</source>
         <translation>Paneļi</translation>
+    </message>
+    <message>
+        <source>A complete callsign matches exactly. Use call: for partial calls, or all: to search calls, locators, names, QTH and comments.</source>
+        <translation>Pilnīga zvans atbilst tieši. Izmantojiet zvanu: daļēju zvanu, vai visi: meklēt zvanus, vietrādi, nosaukumi, QTH un komentārus.</translation>
     </message>
     <message>
         <source>Search: %1</source>
@@ -10151,15 +17881,15 @@ Papildu lauki tiek saglabāti: %8</translation>
     </message>
     <message>
         <source>Rover location history…</source>
-        <translation type="unfinished"></translation>
+        <translation>Rover atrašanās vietas vēsture...</translation>
     </message>
     <message>
         <source>Rover: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Rover: %1</translation>
     </message>
     <message>
         <source>Historical QSO entry…</source>
-        <translation type="unfinished"></translation>
+        <translation>Vēsturisks QSO ieraksts...</translation>
     </message>
 </context>
 <context>
@@ -10468,6 +18198,25 @@ Papildu lauki tiek saglabāti: %8</translation>
     </message>
 </context>
 <context>
+    <name>Vucc</name>
+    <message>
+        <source>QSO %1: invalid receive frequency needs review</source>
+        <translation>QSO %1: nederīgs saņemt frekvences vajadzību pārskatu</translation>
+    </message>
+    <message>
+        <source>QSO %1: unrecognized receive frequency needs review</source>
+        <translation>QSO %1: neatpazīts saņem frekvences vajadzību pārskatu</translation>
+    </message>
+    <message>
+        <source>QSO %1: recorded crossband or inconsistent receive frequency needs review</source>
+        <translation>QSO %1: ierakstītā šķērsjosla vai nekonsekventi saņem frekvenču vajadzību pārbaudi</translation>
+    </message>
+    <message>
+        <source>QSO %1: ambiguous ADIF extra fields</source>
+        <translation>QSO %1: neskaidri ADIF papildu lauki</translation>
+    </message>
+</context>
+<context>
     <name>WebClusterButton</name>
     <message>
         <source>Open the web cluster</source>
@@ -10770,6 +18519,33 @@ Papildu lauki tiek saglabāti: %8</translation>
     </message>
 </context>
 <context>
+    <name>decolog::app</name>
+    <message>
+        <source>Cannot open a consistent preview of the log.</source>
+        <translation>Neizdevās atvērt pastāvīgu žurnāla priekšskatījumu.</translation>
+    </message>
+    <message>
+        <source>The session journal is unavailable or inconsistent.</source>
+        <translation>Sesiju žurnāls nav pieejams vai ir pretrunīgs.</translation>
+    </message>
+    <message>
+        <source>Cannot read the session QSO.</source>
+        <translation>Neizdevās nolasīt sesiju QSO.</translation>
+    </message>
+    <message>
+        <source>Preview cancelled.</source>
+        <translation>Priekšskatījums atcelts.</translation>
+    </message>
+    <message>
+        <source>Cannot fingerprint the session QSO.</source>
+        <translation>Neizdevās noņemt pirkstu nospiedumus sesijai QSO.</translation>
+    </message>
+    <message>
+        <source>Cannot complete the log preview.</source>
+        <translation>Neizdevās pabeigt žurnāla priekšskatījumu.</translation>
+    </message>
+</context>
+<context>
     <name>decolog::app::ActivationController</name>
     <message>
         <source>Choose what kind of session it is</source>
@@ -10784,8 +18560,16 @@ Papildu lauki tiek saglabāti: %8</translation>
         <translation>Sacensībām vajadzīgs to nosaukums (CONTEST_ID)</translation>
     </message>
     <message>
+        <source>Cannot save activation session</source>
+        <translation>Neizdevās saglabāt aktivizācijas sesiju</translation>
+    </message>
+    <message>
         <source>Session open: %1 · grid %2</source>
         <translation>Sesija atvērta: %1 · lokators %2</translation>
+    </message>
+    <message>
+        <source>Cannot change the contest. Check for a pending or granted serial and database errors.</source>
+        <translation>Nevar mainīt konkursu. Pārbaudiet, vai vēl nav vai nav piešķirtas virknes un datubāzes kļūdas.</translation>
     </message>
     <message numerus="yes">
         <source>Session closed: %1 · %n QSO</source>
@@ -10812,12 +18596,312 @@ Papildu lauki tiek saglabāti: %8</translation>
         </translation>
     </message>
     <message>
+        <source>Open a tracked ARRL-10 contest session first.</source>
+        <translation>Atvērt ARRL-10 konkursa sesiju pirmo reizi.</translation>
+    </message>
+    <message>
+        <source>Enter the reviewed contest start with an explicit UTC offset.</source>
+        <translation>Ievadiet pārskatīto konkursu sākas ar skaidru UTC ofset.</translation>
+    </message>
+    <message>
+        <source>The open log file cannot be verified; reopen it before reviewing.</source>
+        <translation>Atvērto žurnālu failu nevar pārbaudīt; pirms pārskatīšanas atveriet vēlreiz.</translation>
+    </message>
+    <message>
+        <source>Cannot verify the log revision.</source>
+        <translation>Neizdevās pārbaudīt žurnāla revīziju.</translation>
+    </message>
+    <message>
+        <source>Cannot open a consistent session review.</source>
+        <translation>Neizdevās atvērt konsekventu sesijas pārskatu.</translation>
+    </message>
+    <message>
+        <source>Cannot read the session QSO.</source>
+        <translation>Neizdevās nolasīt sesiju QSO.</translation>
+    </message>
+    <message>
+        <source>Session exceeds the 1,000-QSO review limit.</source>
+        <translation>Sesija pārsniedz 1000- QSO pārskata robežu.</translation>
+    </message>
+    <message>
+        <source>Cannot read a session QSO: %1</source>
+        <translation>Nevar nolasīt sesiju QSO: %1</translation>
+    </message>
+    <message>
+        <source>Cannot finish reading the session QSO.</source>
+        <translation>Nevar pabeigt sesijas lasīšanu QSO.</translation>
+    </message>
+    <message>
+        <source>Cannot finish the consistent session review.</source>
+        <translation>Neizdevās pabeigt konsekventu sesijas pārskatīšanu.</translation>
+    </message>
+    <message>
+        <source>The log file changed; run the review again.</source>
+        <translation>Mainīts žurnāla fails; vēlreiz palaist pārskatu.</translation>
+    </message>
+    <message>
+        <source>The log changed; run the review again.</source>
+        <translation>Žurnāls ir mainījies; vēlreiz veiciet pārskatīšanu.</translation>
+    </message>
+    <message>
+        <source>Select a valid contest mode category.</source>
+        <translation>Izvēlieties derīgu konkursa režīma kategoriju.</translation>
+    </message>
+    <message>
+        <source>The session review changed; run it again before scoring.</source>
+        <translation>Sesijas pārskats mainījās; palaist to vēlreiz pirms vērtēšanas.</translation>
+    </message>
+    <message>
+        <source>Too many review entries.</source>
+        <translation>Pārāk daudz pārskatīt ierakstus.</translation>
+    </message>
+    <message>
+        <source>A review entry is invalid or duplicated.</source>
+        <translation>Pārskatīšanas ieraksts nav derīgs vai dublēts.</translation>
+    </message>
+    <message>
+        <source>Review the DXCC eligibility before using a DX entry.</source>
+        <translation>Pārskatiet DXCC atbilstību, pirms izmantot DX ierakstu.</translation>
+    </message>
+    <message>
+        <source>Cannot open a consistent score preview.</source>
+        <translation>Neizdevās atvērt konsekventu rezultātu priekšskatījumu.</translation>
+    </message>
+    <message>
+        <source>Resolve the uncertain session assignment before reviewing this QSO.</source>
+        <translation>Atrisināt nenoteikto sesijas uzdevumu pirms pārskatīt šo QSO.</translation>
+    </message>
+    <message>
+        <source>Cannot finish the consistent score preview.</source>
+        <translation>Neizdevās pabeigt konsekventu rezultātu priekšskatījumu.</translation>
+    </message>
+    <message>
+        <source>Confirm that all operating intervals for this period are included.</source>
+        <translation>Apstipriniet, ka ir iekļauti visi šā perioda darbības intervāli.</translation>
+    </message>
+    <message>
+        <source>The interval list is too long.</source>
+        <translation>Intervālu saraksts ir pārāk garš.</translation>
+    </message>
+    <message>
+        <source>The session review changed; run it again.</source>
+        <translation>Sesijas pārskats ir mainījies; darbojiet to vēlreiz.</translation>
+    </message>
+    <message>
+        <source>Use one UTC start/end interval per line.</source>
+        <translation>Katrai līnijai izmantojiet vienu UTC sākuma/gala intervālu.</translation>
+    </message>
+    <message>
+        <source>Each interval endpoint must have an explicit UTC offset.</source>
+        <translation>Katram intervāla beigu punktam jābūt skaidri izteiktai UTC nobīdei.</translation>
+    </message>
+    <message>
+        <source>Use at most 100 operating intervals.</source>
+        <translation>Lietot ne vairāk kā 100 darbības intervālus.</translation>
+    </message>
+    <message>
+        <source>Operating intervals overlap.</source>
+        <translation>Darbības intervāli pārklājas.</translation>
+    </message>
+    <message>
+        <source>Check that each UTC interval is valid and inside the 48-hour contest period.</source>
+        <translation>Pārbaudiet, vai katrs UTC intervāls ir derīgs un 48 stundu konkursa periodā.</translation>
+    </message>
+    <message>
+        <source>Invalid review page.</source>
+        <translation>Nederīga pārskata lapa.</translation>
+    </message>
+    <message>
+        <source>This session has no tracked identity; its QSO cannot be attributed automatically.</source>
+        <translation>Šai sesijai nav izsekojamas identitātes; tās QSO nevar automātiski piedēvēt.</translation>
+    </message>
+    <message>
+        <source>The log is not open.</source>
+        <translation>Žurnāls nav atvērts.</translation>
+    </message>
+    <message>
+        <source>The log or session changed; recalculate the preview.</source>
+        <translation>Mainīts žurnāls vai sesija; pārkalkulēts priekšskatījums.</translation>
+    </message>
+    <message>
+        <source>The activation history cannot be checked.</source>
+        <translation>Nav iespējams pārbaudīt aktivizācijas vēsturi.</translation>
+    </message>
+    <message>
+        <source>The activation session changed; select it again.</source>
+        <translation>Aktivizācijas sesija ir mainījusies; izvēlieties to vēlreiz.</translation>
+    </message>
+    <message>
+        <source>The log identity changed.</source>
+        <translation>Žurnāla identitāte ir mainījusies.</translation>
+    </message>
+    <message>
+        <source>The log changed; the change may have completed in the previous log.</source>
+        <translation>Mainīts žurnāls; izmaiņas var būt pabeigtas iepriekšējā žurnālā.</translation>
+    </message>
+    <message>
+        <source>The log changed; load goals again.</source>
+        <translation>Mainīts žurnāls; ielādēt mērķus vēlreiz.</translation>
+    </message>
+    <message>
+        <source>Cannot open the selected report file.</source>
+        <translation>Neizdevās atvērt izvēlēto ziņojuma failu.</translation>
+    </message>
+    <message>
+        <source>Could not read the complete report file.</source>
+        <translation>Neizdevās nolasīt pilnu ziņojuma failu.</translation>
+    </message>
+    <message>
+        <source>The log changed; compare again.</source>
+        <translation>Žurnāls ir mainījies; salīdziniet vēlreiz.</translation>
+    </message>
+    <message>
+        <source>The reviewed log identity changed.</source>
+        <translation>Mainīta pārskatītā žurnāla identitāte.</translation>
+    </message>
+    <message>
+        <source>The log changed; search again.</source>
+        <translation>Žurnāls ir mainījies; meklēt vēlreiz.</translation>
+    </message>
+    <message>
+        <source>The log changed; reload report history.</source>
+        <translation>Mainīts žurnāls; pārlādēt pārskata vēsturi.</translation>
+    </message>
+    <message>
+        <source>The archived report is no longer available.</source>
+        <translation>Arhivētā atskaite vairs nav pieejama.</translation>
+    </message>
+    <message>
+        <source>The archived report changed or is damaged.</source>
+        <translation>Arhivētais ziņojums ir mainīts vai bojāts.</translation>
+    </message>
+    <message>
+        <source>Choose a file other than the log database and its SQLite files.</source>
+        <translation>Izvēlieties failu, kas nav žurnāla datu bāze un tās SQLite faili.</translation>
+    </message>
+    <message>
+        <source>Exported to %1.</source>
+        <translation>Eksportēts uz %1.</translation>
+    </message>
+    <message>
+        <source>Saved in %1 (report %2).</source>
+        <translation>Saglabāts %1 (ziņojums %2).</translation>
+    </message>
+    <message>
+        <source>Could not archive the report.</source>
+        <translation>Neizdevās arhivēt ziņojumu.</translation>
+    </message>
+    <message>
+        <source>A tracked session and an open file-backed log are required.</source>
+        <translation>Nepieciešama izsekojama sesija un atvērts ar failu atbalstīts žurnāls.</translation>
+    </message>
+    <message>
+        <source>Cannot open the log for preview.</source>
+        <translation>Neizdevās atvērt žurnālu priekšskatījumam.</translation>
+    </message>
+    <message>
+        <source>Preview cancelled.</source>
+        <translation>Priekšskatījums atcelts.</translation>
+    </message>
+    <message>
+        <source>Cannot open the log for export.</source>
+        <translation>Neizdevās atvērt žurnālu eksportam.</translation>
+    </message>
+    <message>
+        <source>Cannot open a consistent export snapshot.</source>
+        <translation>Neizdevās atvērt konsekventu eksporta momentuzņēmumu.</translation>
+    </message>
+    <message>
+        <source>The selected group changed; calculate the preview again.</source>
+        <translation>Izvēlētā grupa izmainījās, priekšapskati aprēķina vēlreiz.</translation>
+    </message>
+    <message>
+        <source>Cannot read QSO %1: %2</source>
+        <translation>Nevar nolasīt QSO %1: %2</translation>
+    </message>
+    <message>
+        <source>QSO %1 is missing the required POTA field %2.</source>
+        <translation>QSO %1 trūkst nepieciešamā POTA lauka %2.</translation>
+    </message>
+    <message>
+        <source>QSO %1 has an unrecognized ADIF band for POTA.</source>
+        <translation>QSO %1 ir ADIF josla POTA.</translation>
+    </message>
+    <message>
+        <source>QSO %1 has invalid characters in POTA field %2.</source>
+        <translation>QSO %1 ir nederīgas rakstzīmes POTA laukā %2.</translation>
+    </message>
+    <message>
+        <source>QSO %1 has the same CALL and %2; POTA does not accept contacts with yourself.</source>
+        <translation>QSO %1 ir viens un tas pats CALL un %2; POTA nepieņem kontaktus ar sevi.</translation>
+    </message>
+    <message>
+        <source>QSO %1 has a future UTC date, which POTA does not accept.</source>
+        <translation>QSO %1 ir nākotnes UTC datums, kuru POTA nepieņem.</translation>
+    </message>
+    <message>
+        <source>Cannot complete the export snapshot.</source>
+        <translation>Nevar pabeigt eksporta momentuzņēmumu.</translation>
+    </message>
+    <message>
+        <source>Export cancelled.</source>
+        <translation>Eksports atcelts.</translation>
+    </message>
+    <message>
+        <source>Cannot write the export or export cancelled.</source>
+        <translation>Nevar ierakstīt eksportu vai eksportu atceltu.</translation>
+    </message>
+    <message>
+        <source>The log is unavailable; reopen it and retry.</source>
+        <translation>Žurnāls nav pieejams; atkārtoti atveriet to un vēlreiz mēģiniet.</translation>
+    </message>
+    <message>
+        <source>The log changed during export; retry with the current score.</source>
+        <translation>Žurnals tika mainīts eksporta laikā; vēlreiz mēģināt ar pašreizējo rezultātu.</translation>
+    </message>
+    <message>
+        <source>The log is unavailable; reopen it and retry the export.</source>
+        <translation>Žurnāls nav pieejams; atkārtoti atveriet to un vēlreiz mēģiniet eksportēt.</translation>
+    </message>
+    <message>
+        <source>Cannot open a consistent export snapshot; retry the export.</source>
+        <translation>Nevar atvērt konsekventu eksporta momentuzņēmumu; vēlreiz mēģiniet eksportēt.</translation>
+    </message>
+    <message>
+        <source>The contest differs from the active session; select the correct contest before exporting.</source>
+        <translation>Konkurss atšķiras no aktīvās sesijas; izvēlieties pareizo konkursu pirms eksportēšanas.</translation>
+    </message>
+    <message>
+        <source>The log or contest session changed; review the provisional export again.</source>
+        <translation>Mainīta žurnāla vai konkursa sesija; vēlreiz pārskatīt pagaidu eksportu.</translation>
+    </message>
+    <message>
+        <source>Cannot check session assignments; retry the export.</source>
+        <translation>Nevar pārbaudīt sesijas uzdevumus; vēlreiz mēģināt eksportēt.</translation>
+    </message>
+    <message>
+        <source>QSO %1 (%2) has an uncertain session assignment; review it before exporting.</source>
+        <translation>QSO %1 (%2) ir neskaidrs sesijas uzdevums; pārskata to pirms eksportēšanas.</translation>
+    </message>
+    <message>
         <source>No QSO in this session yet</source>
         <translation>Šajā sesijā vēl nav neviena QSO</translation>
     </message>
     <message>
         <source>Cabrillo export is unavailable: this contest has no verified rule sheet</source>
         <translation>Cabrillo eksports nav pieejams: šīm sacensībām nav pārbaudītu noteikumu</translation>
+    </message>
+    <message>
+        <source>The Cabrillo band category differs from the active session; select the same band before using the automatic score.</source>
+        <translation>Kabriljo joslas kategorija atšķiras no aktīvās sesijas; izvēlieties to pašu joslu pirms automātiskā rezultāta izmantošanas.</translation>
+    </message>
+    <message>
+        <source>QSO %1 (%2) has a time outside or uncertain for the reviewed contest period; review it before exporting.</source>
+        <translation>QSO %1 (%2) ir laiks ārpus vai nenoteikts attiecībā uz pārskatīto konkursa periodu; pārskata to pirms eksportēšanas.</translation>
+    </message>
+    <message>
+        <source>Cannot finish the export snapshot; retry the export.</source>
+        <translation>Nevar pabeigt eksporta momentuzņēmumu; vēlreiz mēģiniet eksportēt.</translation>
     </message>
     <message>
         <source>Nothing to write</source>
@@ -10835,6 +18919,10 @@ Papildu lauki tiek saglabāti: %8</translation>
             <numerusform>Cabrillo ierakstīts: %1 (%n QSO)</numerusform>
         </translation>
     </message>
+    <message>
+        <source>Cannot export ADIF: %1</source>
+        <translation>Nevar eksportēt ADIF: %1</translation>
+    </message>
     <message numerus="yes">
         <source>%n QSO of the session → %1</source>
         <translation>
@@ -10848,16 +18936,16 @@ Papildu lauki tiek saglabāti: %8</translation>
         <translation>Apmaiņa</translation>
     </message>
     <message>
-        <source>The additional %1 reference conflicts with the primary reference.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Additional programs must be a map of references.</source>
-        <translation type="unfinished"></translation>
+        <translation>Papildu programmām jābūt atsauču kartei.</translation>
     </message>
     <message>
         <source>Open a session first</source>
-        <translation type="unfinished"></translation>
+        <translation>Vispirms atveriet sesiju</translation>
+    </message>
+    <message>
+        <source>The additional %1 reference conflicts with the primary reference.</source>
+        <translation>Papildu %1 atsauce ir pretrunā ar primāro atsauci.</translation>
     </message>
 </context>
 <context>
@@ -11005,6 +19093,18 @@ Papildu lauki tiek saglabāti: %8</translation>
         <translation>Cloud: %1</translation>
     </message>
     <message>
+        <source>Cloud: the log or account changed; sync again</source>
+        <translation>Mākonis: mainīts žurnāls vai konts; sinhronizēt vēlreiz</translation>
+    </message>
+    <message>
+        <source>Cloud: this server cannot safely sync campaigns yet</source>
+        <translation>Mākonis: šis serveris vēl nevar droši sinhronizēt kampaņas</translation>
+    </message>
+    <message>
+        <source>Cloud: history is unavailable or the log changed</source>
+        <translation>Mākonis: vēsture nav pieejama vai žurnāls ir mainīts</translation>
+    </message>
+    <message>
         <source>Invite created: give the code to the operator. It is shown only now.</source>
         <translation>Ielūgums izveidots: iedod kodu operatoram. Tas redzams tikai tagad.</translation>
     </message>
@@ -11015,6 +19115,66 @@ Papildu lauki tiek saglabāti: %8</translation>
     <message>
         <source>Cloud: you joined the shared log of %1</source>
         <translation>Cloud: tu pievienojies %1 koplietotajam žurnālam</translation>
+    </message>
+    <message>
+        <source>Cloud: the log or account changed during download; sync again</source>
+        <translation>Mākonis: lejupielādes laikā mainīts žurnāls vai konts; sinhronizēt vēlreiz</translation>
+    </message>
+    <message>
+        <source>Cloud: campaign changed or could not be saved; sync and review again</source>
+        <translation>Mākonis: mainīta kampaņa vai to neizdevās saglabāt; sinhronizēt un vēlreiz pārskatīt</translation>
+    </message>
+    <message>
+        <source>Cloud: campaign decision saved; sync again</source>
+        <translation>Mākonis: kampaņas lēmums saglabāts; vēlreiz sinhronizēt</translation>
+    </message>
+    <message>
+        <source>Cloud: the remote QSO changed; sync again before resolving the deletion</source>
+        <translation>Mākonis: mainīts attālinātais QSO; sinhronizēt vēlreiz, pirms novērst dzēšanu</translation>
+    </message>
+    <message>
+        <source>Cloud: the QSO changed; sync again before resolving the deletion</source>
+        <translation>Mākonis: mainīts QSO; sinhronizēt vēlreiz pirms dzēšanas</translation>
+    </message>
+    <message>
+        <source>Cloud: deletion decision saved; sync again</source>
+        <translation>Mākonis: saglabāts lēmums par dzēšanu; vēlreiz sinhronizēt</translation>
+    </message>
+    <message>
+        <source>Cloud: download could not be fully saved; sync again</source>
+        <translation>Mākonis: nevar pilnībā saglabāt lejupielādi; sinhronizēt vēlreiz</translation>
+    </message>
+    <message>
+        <source>Cloud: a remote deletion conflicts with a local edit; review the QSO</source>
+        <translation>Mākonis: attālināts dzēšanas konflikts ar lokālu rediģēšanu; skatiet QSO</translation>
+    </message>
+    <message>
+        <source>Cloud: review the downloaded settings before continuing sync</source>
+        <translation>Mākonis: pārskatīt lejupielādētos iestatījumus, pirms turpināt sinhronizāciju</translation>
+    </message>
+    <message>
+        <source>Cloud: campaign %1 needs review before sync can continue</source>
+        <translation>Mākonis: kampaņa %1 nepieciešams pārskats pirms sinhronizācijas var turpināt</translation>
+    </message>
+    <message>
+        <source>Cloud: the log changed during upload; sync again</source>
+        <translation>Mākonis: augšupielādes laikā mainīts žurnāls; sinhronizēt vēlreiz</translation>
+    </message>
+    <message>
+        <source>Cloud: a newer remote QSO exists; the local edit is retained. Sync again to review it in history</source>
+        <translation>Mākonis: pastāv jaunāks attālinātais QSO; saglabāta lokālā rediģēšana. Sinhronizēt vēlreiz, lai to pārskatītu vēsturē</translation>
+    </message>
+    <message>
+        <source>Cloud: upload response incomplete or could not be applied; sync again</source>
+        <translation>Mākonis: augšupielādes atbilde nepilnīga vai to neizdevās pielietot; sinhronizēt vēlreiz</translation>
+    </message>
+    <message>
+        <source>Cloud: campaign queue requires review</source>
+        <translation>Mākoņdatošana: kampaņas rindai nepieciešams pārskats</translation>
+    </message>
+    <message>
+        <source>Cloud: status could not be refreshed: %1</source>
+        <translation>Mākonis: statusu neizdevās atjaunot: %1</translation>
     </message>
     <message>
         <source>Cloud: linked — sync will unlock it when needed</source>
@@ -11077,12 +19237,28 @@ Papildu lauki tiek saglabāti: %8</translation>
         <translation>Cloud: vēl nav saistīts</translation>
     </message>
     <message>
+        <source>Cloud: open the log before syncing</source>
+        <translation>Mākonis: atveriet žurnālu pirms sinhronizēšanas</translation>
+    </message>
+    <message>
         <source>Cloud: syncing…</source>
         <translation>Cloud: sinhronizē…</translation>
     </message>
     <message>
+        <source>Cloud: remote passwords may replace local passwords; review before retrying</source>
+        <translation>Mākonis: attālinātās paroles var aizstāt lokālās paroles; pārskatīšana pirms atkārtotās meklēšanas</translation>
+    </message>
+    <message>
         <source>Cloud: sign in first</source>
         <translation>Cloud: vispirms pieteicies</translation>
+    </message>
+    <message>
+        <source>Cloud: the log changed; reopen it and sync again</source>
+        <translation>Mākonis: mainīts žurnāls; atkal atveriet to un sinhronizējiet vēlreiz</translation>
+    </message>
+    <message>
+        <source>Cloud: the log changed during upload preparation; sync again</source>
+        <translation>Mākonis: augšupielādes sagatavošanas laikā mainīts žurnāls; sinhronizēt vēlreiz</translation>
     </message>
     <message numerus="yes">
         <source>Cloud: settings waiting for confirmation (%n change(s))</source>
@@ -11101,8 +19277,44 @@ Papildu lauki tiek saglabāti: %8</translation>
         </translation>
     </message>
     <message>
+        <source>Cloud: the log or account changed; download settings again</source>
+        <translation>Mākonis: mainīts žurnāls vai konts; atkal lejupielādēt iestatījumus</translation>
+    </message>
+    <message>
+        <source>Cloud: could not save the settings decision; try again</source>
+        <translation>Mākonis: neizdevās saglabāt iestatījumu lēmumu; mēģiniet vēlreiz</translation>
+    </message>
+    <message>
         <source>Cloud: remote settings discarded on this device</source>
         <translation>Mākonis: attālie iestatījumi šajā ierīcē atmesti</translation>
+    </message>
+    <message>
+        <source>Cloud: sign in and select a QSO to view its history</source>
+        <translation>Mākonis: pieslēdzies un izvēlieties QSO, lai apskatītu tā vēsturi</translation>
+    </message>
+    <message>
+        <source>Cloud: checking the remote campaign…</source>
+        <translation>Mākonis: pārbaudot attālināto kampaņu...</translation>
+    </message>
+    <message>
+        <source>Cloud: checking the remote deletion…</source>
+        <translation>Mākonis: pārbaudot attālināto dzēšanu...</translation>
+    </message>
+    <message>
+        <source>Cloud: cannot reset the password import; try again</source>
+        <translation>Mākonis: nevar atiestatīt paroles importēšanu; mēģiniet vēlreiz</translation>
+    </message>
+    <message>
+        <source>Cloud: password import ready to retry; sync again</source>
+        <translation>Mākonis: paroles importēšana gatava atkārtotai meklēšanai; sinhronizēšana vēlreiz</translation>
+    </message>
+    <message>
+        <source>Cloud: wait for the current sync before enabling password sync</source>
+        <translation>Mākonis: gaidīt pašreizējo sinhronizāciju pirms ieslēgt sinhronizāciju ar paroli</translation>
+    </message>
+    <message>
+        <source>Cloud: cannot enable password sync; cursor could not be reset</source>
+        <translation>Mākonis: nevar ieslēgt paroles sinhronizāciju; neizdevās atiestatīt kursoru</translation>
     </message>
     <message>
         <source>Cloud: the vault did not open</source>
@@ -11111,6 +19323,10 @@ Papildu lauki tiek saglabāti: %8</translation>
     <message>
         <source>Cloud: vault open on this device</source>
         <translation>Cloud: seifs atvērts šajā ierīcē</translation>
+    </message>
+    <message>
+        <source>Cloud: review the interrupted password import before retrying</source>
+        <translation>Mākonis: pārskatīt pārtraukto paroles importēšanu pirms atkārtotas importēšanas</translation>
     </message>
     <message>
         <source>Cloud: the service passwords are waiting for you to sign in on this device</source>
@@ -11152,6 +19368,22 @@ Papildu lauki tiek saglabāti: %8</translation>
             <numerusform>Cloud: atpazīti %n dublikāti</numerusform>
         </translation>
     </message>
+    <message>
+        <source>Cloud: password import checkpoint could not be cleared</source>
+        <translation>Mākonis: neizdevās noskaidrot paroles importa kontrolpunktu</translation>
+    </message>
+    <message>
+        <source>Cloud: password sync state could not be saved; sync again</source>
+        <translation>Mākonis: neizdevās saglabāt paroles sinhronizācijas stāvokli; sinhronizēt vēlreiz</translation>
+    </message>
+    <message>
+        <source>Cloud: service passwords saved; sync again</source>
+        <translation>Mākonis: saglabātās pakalpojuma paroles; sinhronizēt vēlreiz</translation>
+    </message>
+    <message>
+        <source>Cloud: service passwords were not fully saved; sync again</source>
+        <translation>Mākonis: pakalpojuma paroles netika pilnībā saglabātas; sinhronizēt vēlreiz</translation>
+    </message>
 </context>
 <context>
     <name>decolog::app::ClusterController</name>
@@ -11166,6 +19398,18 @@ Papildu lauki tiek saglabāti: %8</translation>
     <message>
         <source>no keystore</source>
         <translation>nav atslēgu glabātuves</translation>
+    </message>
+    <message>
+        <source>the saved node password belongs to a different source endpoint; review and save it again</source>
+        <translation>saglabātā mezgla parole pieder citam avotam; pārskatīt un saglabāt to vēlreiz</translation>
+    </message>
+    <message>
+        <source>The saved node password belongs to a different source endpoint; review and save it again.</source>
+        <translation>Saglabātā mezgla parole pieder citam avotam; pārskatīt un saglabāt to vēlreiz.</translation>
+    </message>
+    <message>
+        <source>Cannot save the node password endpoint; the password was not changed.</source>
+        <translation>Neizdevās saglabāt paroles mezgla galarezultātu. Parole netika nomainīta.</translation>
     </message>
     <message>
         <source>Saving the node password in the system keystore…</source>
@@ -11220,6 +19464,10 @@ Papildu lauki tiek saglabāti: %8</translation>
         <translation>pārbūvē nostrādāto sarakstu: %1 s</translation>
     </message>
     <message>
+        <source>Default radio / Decodium</source>
+        <translation>Noklusētais radio/dekādijs</translation>
+    </message>
+    <message>
         <source>Tune radio and Decodium: %1</source>
         <translation>Uzregulēju staciju un Decodium: %1</translation>
     </message>
@@ -11234,6 +19482,30 @@ Papildu lauki tiek saglabāti: %8</translation>
     <message>
         <source>Nowhere to send %1: the radio is not connected and Decodium is not there either.</source>
         <translation>%1 nav kur sūtīt: stacija nav pieslēgta, un Decodium arī ne.</translation>
+    </message>
+    <message>
+        <source>Radio %1 · checking TX state</source>
+        <translation>Radio %1 · TX stāvokļa pārbaude</translation>
+    </message>
+    <message>
+        <source>Radio %1 · command sent</source>
+        <translation>Radio %1 · komanda nosūtīts</translation>
+    </message>
+    <message>
+        <source>Radio %1 · command not sent</source>
+        <translation>Radio %1 · komanda nav nosūtīta</translation>
+    </message>
+    <message>
+        <source>Radio unavailable</source>
+        <translation>Radio nav pieejams</translation>
+    </message>
+    <message>
+        <source>Rotor %1 · command sent</source>
+        <translation>Rotors %1 · komanda nosūtīta</translation>
+    </message>
+    <message>
+        <source>Rotor %1 unavailable or bearing unknown</source>
+        <translation>Rotors %1 nav pieejams vai nav zināms</translation>
     </message>
     <message>
         <source>Alert</source>
@@ -11258,6 +19530,125 @@ Papildu lauki tiek saglabāti: %8</translation>
     <message>
         <source>%1 LoTW users · updated today</source>
         <translation>%1 LoTW lietotāji · atjaunināts šodien</translation>
+    </message>
+</context>
+<context>
+    <name>decolog::app::ContestAudioController</name>
+    <message>
+        <source>Audio input disconnected; recording left partial for recovery.</source>
+        <translation>Skaņas ievade atvienota; lai atgūtu enerģiju, ieraksta pa kreisi.</translation>
+    </message>
+    <message>
+        <source>Audio output disconnected; playback stopped.</source>
+        <translation>Atvienots audio izvads; atskaņošana pārtraukta.</translation>
+    </message>
+    <message>
+        <source>System default</source>
+        <translation>Sistēmas noklusējums</translation>
+    </message>
+    <message>
+        <source>Select a completed local WAV and a valid UTC QSO time; stop recording first.</source>
+        <translation>Izvēlieties pabeigto lokālo WAV un derīgu UTC QSO laiku; vispirms apstāties ierakstam.</translation>
+    </message>
+    <message>
+        <source>Playback is disabled during tests.</source>
+        <translation>Testu laikā atskaņošana ir atslēgta.</translation>
+    </message>
+    <message>
+        <source>Selected playback output is unavailable or does not support this recording format.</source>
+        <translation>Izvēlētais atskaņošanas izvads nav pieejams vai neatbalsta šo ierakstīšanas formātu.</translation>
+    </message>
+    <message>
+        <source>Cannot open or seek the recording.</source>
+        <translation>Nevar atvērt vai meklēt ierakstu.</translation>
+    </message>
+    <message>
+        <source>Audio playback stopped unexpectedly.</source>
+        <translation>Audio atskaņošana negaidīti apstājās.</translation>
+    </message>
+    <message>
+        <source>Playback finished.</source>
+        <translation>Atskaņošana pabeigta.</translation>
+    </message>
+    <message>
+        <source>Playing from up to ten seconds before the QSO timestamp; timing is approximate.</source>
+        <translation>Atskaņo no līdz desmit sekundēm pirms QSO laika zīmoga; laiks ir aptuvens.</translation>
+    </message>
+    <message>
+        <source>Cannot seek the recording.</source>
+        <translation>Nevar meklēt ierakstu.</translation>
+    </message>
+    <message>
+        <source>Playback position changed; timing is approximate.</source>
+        <translation>Mainīta atskaņošanas pozīcija; laiks ir aptuvens.</translation>
+    </message>
+    <message>
+        <source>Stop recording and playback, then select a local partial file.</source>
+        <translation>Apturēt ierakstīšanu un atskaņošanu, pēc tam izvēlieties lokālo daļēju failu.</translation>
+    </message>
+    <message>
+        <source>Audio folder is in use by another recording or recovery.</source>
+        <translation>Audio mape tiek izmantota ar citu ierakstu vai atgūšanu.</translation>
+    </message>
+    <message>
+        <source>Recovery failed: %1</source>
+        <translation>Atkopšana neveiksmīga: %1</translation>
+    </message>
+    <message>
+        <source>Recording recovered. Review its timing and audio before use.</source>
+        <translation>Ierakstīšana atgūta. Pārskatiet tās laiku un audio pirms lietošanas.</translation>
+    </message>
+    <message>
+        <source>Choose a local folder and a limit between 1 and 1024 MiB.</source>
+        <translation>Izvēlieties lokālo mapi un limitu no 1 līdz 1024 MiB.</translation>
+    </message>
+    <message>
+        <source>Selected audio input is unavailable.</source>
+        <translation>Izvēlētais audio ievads nav pieejams.</translation>
+    </message>
+    <message>
+        <source>Selected input has an unsupported audio format.</source>
+        <translation>Izvēlētajam ievadam ir neatbalstīts audio formāts.</translation>
+    </message>
+    <message>
+        <source>Audio folder is in use or unavailable.</source>
+        <translation>Audio mape ir lietošanā vai nav pieejama.</translation>
+    </message>
+    <message>
+        <source>Contest audio folder limit reached; choose a larger limit or another folder.</source>
+        <translation>Konkursa audio mapes ierobežojums sasniegts; izvēlieties lielāku ierobežojumu vai citu mapi.</translation>
+    </message>
+    <message>
+        <source>Audio input stopped unexpectedly.</source>
+        <translation>Audio ieeja negaidīti apstājās.</translation>
+    </message>
+    <message>
+        <source>Cannot start audio input.</source>
+        <translation>Nevar palaist audio ievadi.</translation>
+    </message>
+    <message>
+        <source>Unsupported audio format.</source>
+        <translation>Neatbalstīts audio formāts.</translation>
+    </message>
+    <message>
+        <source>Recording session audio.</source>
+        <translation>Ieraksta sesijas audio.</translation>
+    </message>
+    <message>
+        <source>Audio stream ended unexpectedly.</source>
+        <translation>Audio straume negaidīti beidzās.</translation>
+    </message>
+    <message>
+        <source>Recording stopped at the size limit.</source>
+        <translation>Reģistrēšana pārtraukta pie izmēra ierobežojuma.</translation>
+    </message>
+    <message>
+        <source>Recording stopped.</source>
+        <translation>Ieraksts apturēts.</translation>
+    </message>
+    <message>
+        <source>Incomplete audio frame; recover the partial recording.</source>
+        <translation>Nepilnīgs audio rāmis; atgūt daļēju ierakstu.</translation>
     </message>
 </context>
 <context>
@@ -11533,7 +19924,7 @@ Papildu lauki tiek saglabāti: %8</translation>
     </message>
     <message>
         <source>QTH</source>
-        <translation type="unfinished">QTH</translation>
+        <translation>QTH</translation>
     </message>
     <message>
         <source>State / province</source>
@@ -11577,11 +19968,451 @@ Papildu lauki tiek saglabāti: %8</translation>
     </message>
     <message>
         <source>Enter a valid receive frequency in MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>Ievadiet derīgu uztveršanas frekvenci MHz</translation>
     </message>
     <message>
         <source>Enter a valid UTC date</source>
         <translation>Ievadi derīgu UTC datumu</translation>
+    </message>
+    <message>
+        <source>%1: ADIF rejected because repeated fields have different values; checking for a structured QSO.</source>
+        <translation>%1: ADIF noraidīts, jo atkārtotiem laukiem ir dažādas vērtības; pārbaudot strukturētu QSO.</translation>
+    </message>
+    <message>
+        <source>%1: malformed ADIF rejected; checking for a structured QSO.</source>
+        <translation>%1: izkropļots ADIF noraidīts; pārbaude strukturēta QSO.</translation>
+    </message>
+    <message>
+        <source>no credentials configured</source>
+        <translation>nav konfigurēti dati</translation>
+    </message>
+    <message>
+        <source>Cannot open the log for award calculation; check the file and reopen it.</source>
+        <translation>Neizdevās atvērt žurnālu piešķiršanas aprēķināšanai; pārbaudiet failu un atveriet to no jauna.</translation>
+    </message>
+    <message>
+        <source>Radio unavailable or duplicate connection</source>
+        <translation>Radio nepieejams vai dublēts savienojums</translation>
+    </message>
+    <message>
+        <source>The digital client is transmitting</source>
+        <translation>Digitālais klients pārraida</translation>
+    </message>
+    <message>
+        <source>CAT cannot confirm that the radio is receiving</source>
+        <translation>CAT nevar apstiprināt, ka radio saņem</translation>
+    </message>
+    <message>
+        <source>Radio selection or connection changed</source>
+        <translation>Radioizlase vai savienojums mainīts</translation>
+    </message>
+    <message>
+        <source>Transmission in progress</source>
+        <translation>Nosūtīšana notiek</translation>
+    </message>
+    <message>
+        <source>updating QSL upload status in the log table</source>
+        <translation>atjaunina QSL augšupielādes statusu žurnāla tabulā</translation>
+    </message>
+    <message>
+        <source>Invalid link</source>
+        <translation>Nederīga saite</translation>
+    </message>
+    <message>
+        <source>Could not save link settings; the proposal is kept for review.</source>
+        <translation>Neizdevās saglabāt saites iestatījumus; priekšlikums tiek turēts pārskatīšanai.</translation>
+    </message>
+    <message>
+        <source>No imported link settings to apply.</source>
+        <translation>Nav nevienas importētas saites iestatījumus, ko pieteikties.</translation>
+    </message>
+    <message>
+        <source>Invalid imported link port.</source>
+        <translation>Nederīgs importēts saites ports.</translation>
+    </message>
+    <message>
+        <source>Could not save network settings; the proposal is kept for review.</source>
+        <translation>Neizdevās saglabāt tīkla iestatījumus; priekšlikums tiek turēts pārskatīšanai.</translation>
+    </message>
+    <message>
+        <source>Invalid network port.</source>
+        <translation>Nederīgs tīkla ports.</translation>
+    </message>
+    <message>
+        <source>%1 (CSV %2)</source>
+        <translation>%1 (CSV %2)</translation>
+    </message>
+    <message>
+        <source>Not loaded: %1</source>
+        <translation>Nav ielādēts: %1</translation>
+    </message>
+    <message>
+        <source>Not installed</source>
+        <translation>Nav uzstādīts</translation>
+    </message>
+    <message>
+        <source>CTY.DAT %1 (DXCC mapping: CTY.CSV)</source>
+        <translation>CTY.DAT %1 (DXCC kartēšana: CTY.CSV)</translation>
+    </message>
+    <message>
+        <source>Updating CTY.DAT in the background…</source>
+        <translation>Atjaunina CTY.DAT fonā...</translation>
+    </message>
+    <message>
+        <source>Update failed; using the saved country data</source>
+        <translation>Neizdevās atjaunināt; izmantojot saglabātos valsts datus</translation>
+    </message>
+    <message>
+        <source>Could not save CTY.DAT; using saved country data</source>
+        <translation>Neizdevās saglabāt CTY.DAT; izmantojot saglabātos valsts datus</translation>
+    </message>
+    <message>
+        <source>Cannot load campaigns: %1</source>
+        <translation>Nevar ielādēt kampaņas: %1</translation>
+    </message>
+    <message>
+        <source>%1 campaign(s) could not be read and are not shown or watched.</source>
+        <translation>%1 kampaņu( s) neizdevās nolasīt un tā netiek rādīta vai noskatīta.</translation>
+    </message>
+    <message>
+        <source>Cannot load campaign watchlist: %1</source>
+        <translation>Neizdevās ielādēt kampaņu novērotāju sarakstu: %1</translation>
+    </message>
+    <message>
+        <source>Watched %1: %2 · %3 · %4 (%5 kHz)</source>
+        <translation>Vēroja %1: %2 · %3 · %4 (%5 kHz)</translation>
+    </message>
+    <message>
+        <source>The log changed; reopen the campaign review.</source>
+        <translation>Žurnāls mainījās; atsāka kampaņas pārskatīšanu.</translation>
+    </message>
+    <message>
+        <source>The station profile changed; review the campaign again.</source>
+        <translation>Stacijas profils mainījās; vēlreiz pārskata kampaņu.</translation>
+    </message>
+    <message>
+        <source>Log changed</source>
+        <translation>Žurnāls mainīts</translation>
+    </message>
+    <message>
+        <source>Cannot check campaign log changes</source>
+        <translation>Nevar pārbaudīt kampaņu žurnāla izmaiņas</translation>
+    </message>
+    <message>
+        <source>The saved QSL goals changed. Reload them before saving.</source>
+        <translation>Mainīti saglabātie QSL mērķi. Pirms saglabāšanas atkārtoti ielādējiet tos.</translation>
+    </message>
+    <message>
+        <source>Cannot save QSL goals</source>
+        <translation>Neizdevās saglabāt QSL mērķus</translation>
+    </message>
+    <message>
+        <source>Choose at least one award and open a log</source>
+        <translation>Izvēlieties vismaz vienu balvu un atveriet žurnālu</translation>
+    </message>
+    <message>
+        <source>Log file changed; reopen it before planning</source>
+        <translation>Žurnāla fails ir mainīts; pirms plānošanas atveriet vēlreiz</translation>
+    </message>
+    <message>
+        <source>Cannot verify the log snapshot</source>
+        <translation>Neizdevās pārbaudīt žurnāla momentuzņēmumu</translation>
+    </message>
+    <message>
+        <source>Plan is no longer current</source>
+        <translation>Plāns vairs nav aktuāls</translation>
+    </message>
+    <message>
+        <source>QSO is not in the plan</source>
+        <translation>QSO nav plānā</translation>
+    </message>
+    <message>
+        <source>Benefit is not in the plan</source>
+        <translation>Pabalsts plānā nav iekļauts</translation>
+    </message>
+    <message>
+        <source>The reviewed log or plan changed; reopen the cost editor.</source>
+        <translation>Pārskatītais žurnāls vai plāns mainīts; atkārtoti atveriet izmaksu redaktoru.</translation>
+    </message>
+    <message>
+        <source>Reading the Club Log credential from the system keystore…</source>
+        <translation>Lasot kluba žurnālu credential no sistēmas keystore...</translation>
+    </message>
+    <message>
+        <source>Club Log: cty.xml download timed out; try again.</source>
+        <translation>Kluba žurnāls: cty.xml lejupielāde noildze; mēģiniet vēlreiz.</translation>
+    </message>
+    <message>
+        <source>Club Log: the system keystore did not respond. Check for a permission request and try again.</source>
+        <translation>Kluba žurnāls: sistēmas taustiņš neatbildēja. Pārbaudiet atļaujas pieprasījumu un mēģiniet vēlreiz.</translation>
+    </message>
+    <message>
+        <source>Choose a local JSON file</source>
+        <translation>Izvēlieties lokālo JSON failu</translation>
+    </message>
+    <message>
+        <source>The log or station profile is unavailable</source>
+        <translation>Žurnāla vai stacijas profils nav pieejams</translation>
+    </message>
+    <message>
+        <source>Choose a file other than the log database</source>
+        <translation>Izvēlieties citu failu, nevis žurnāla datubāzi</translation>
+    </message>
+    <message>
+        <source>The preview changed; refresh it before exporting</source>
+        <translation>Priekšskatījums mainīts; atsvaidziniet to pirms eksportēšanas</translation>
+    </message>
+    <message>
+        <source>Invalid reviewed choices</source>
+        <translation>Nederīgas pārskatītas izvēles</translation>
+    </message>
+    <message>
+        <source>Review file exceeds 128 MiB</source>
+        <translation>Pārskatīšanas fails pārsniedz 128 MiB</translation>
+    </message>
+    <message>
+        <source>Invalid review JSON</source>
+        <translation>Nederīga pārskatīšana JSON</translation>
+    </message>
+    <message>
+        <source>The preview changed; refresh it before importing</source>
+        <translation>Priekšskatījums mainīts; atsvaidziniet to pirms importēšanas</translation>
+    </message>
+    <message>
+        <source>Restored an older review; recheck current location, propagation and frequency evidence</source>
+        <translation>Atjaunots vecāks pārskats; atkārtoti pārbaudīt pašreizējo atrašanās vietu, pavairošanu un frekvenču pierādījumus</translation>
+    </message>
+    <message>
+        <source>A Marathon export is already running</source>
+        <translation>Maratona eksports jau darbojas</translation>
+    </message>
+    <message>
+        <source>Choose a file-backed log, valid year and station profile</source>
+        <translation>Izvēlieties failu applūdināto žurnālu, derīgu gadu un stacijas profilu</translation>
+    </message>
+    <message>
+        <source>The log file changed or cannot be identified; reopen it before exporting.</source>
+        <translation>Žurnalēšanas fails ir mainīts vai to nevar identificēt; atveriet to no jauna pirms eksportēšanas.</translation>
+    </message>
+    <message>
+        <source>Choose a local ADIF file</source>
+        <translation>Izvēlieties lokālo ADIF failu</translation>
+    </message>
+    <message>
+        <source>Too many VUCC choices.</source>
+        <translation>Pārāk daudz Večeras izvēļu.</translation>
+    </message>
+    <message>
+        <source>A selected QSO changed; refresh the VUCC review.</source>
+        <translation>Izraudzītais QSO ir mainīts; atsvaidziniet VeCC pārskatu.</translation>
+    </message>
+    <message>
+        <source>Too many VUCC pages.</source>
+        <translation>Pārāk daudz VeCC lapu.</translation>
+    </message>
+    <message>
+        <source>Invalid VUCC alternative page.</source>
+        <translation>Nederīga VeCC alternatīvā lapa.</translation>
+    </message>
+    <message>
+        <source>A selected QSO no longer qualifies for this preview.</source>
+        <translation>Izvēlētais QSO vairs neatbilst šim priekšskatījumam.</translation>
+    </message>
+    <message>
+        <source>Choose a local JSON file.</source>
+        <translation>Izvēlieties lokālo JSON failu.</translation>
+    </message>
+    <message>
+        <source>The log changed; reopen it.</source>
+        <translation>Žurnāls ir mainījies; atver to no jauna.</translation>
+    </message>
+    <message>
+        <source>Choose a file other than the log database.</source>
+        <translation>Izvēlieties failu, kas nav žurnāla datubāze.</translation>
+    </message>
+    <message>
+        <source>The VUCC preview changed; refresh it before saving.</source>
+        <translation>VeCC priekšskatījums ir mainījies, atsvaidziniet to pirms saglabāšanas.</translation>
+    </message>
+    <message>
+        <source>The review is too large to save.</source>
+        <translation>Pārskatīšana ir pārāk liela, lai to glābtu.</translation>
+    </message>
+    <message>
+        <source>Could not save the VUCC review.</source>
+        <translation>Neizdevās saglabāt VeCC pārskatīšanu.</translation>
+    </message>
+    <message>
+        <source>Cannot open the VUCC review.</source>
+        <translation>Nevar atvērt VeCC pārskatu.</translation>
+    </message>
+    <message>
+        <source>The VUCC review is too large.</source>
+        <translation>VeCC pārskats ir pārāk liels.</translation>
+    </message>
+    <message>
+        <source>Invalid VUCC review file.</source>
+        <translation>Nederīgs VeCC pārskata fails.</translation>
+    </message>
+    <message>
+        <source>This VUCC review is invalid or belongs to another log file.</source>
+        <translation>Šis VeCC pārskats nav derīgs vai pieder citam žurnāla failam.</translation>
+    </message>
+    <message>
+        <source>The log or VUCC preview changed; this review cannot be restored.</source>
+        <translation>Žurnāla vai VeCC priekšskatījums ir mainīts; šo pārskatu nevar atjaunot.</translation>
+    </message>
+    <message>
+        <source>Choose a local CSV file.</source>
+        <translation>Izvēlieties lokālo CSV failu.</translation>
+    </message>
+    <message>
+        <source>The VUCC preview changed; refresh it before exporting.</source>
+        <translation>VUCC priekšskatījums ir mainījies; atsvaidzina to pirms eksportēšanas.</translation>
+    </message>
+    <message>
+        <source>A candidate has no callsign; review it before exporting.</source>
+        <translation>Kandidātam nav aicinājuma; pārskata to pirms eksportēšanas.</translation>
+    </message>
+    <message>
+        <source>Could not write the VUCC review file.</source>
+        <translation>Neizdevās ierakstīt VeCC pārskatīšanas failā.</translation>
+    </message>
+    <message>
+        <source>The log changed; refresh the preview.</source>
+        <translation>Žurnāls ir mainīts; atsvaidzina priekšskatījumu.</translation>
+    </message>
+    <message>
+        <source>A band-scoped serial grant is required for this contest; QSO not saved.</source>
+        <translation>Šim konkursam ir nepieciešams bandētai sērijas dotācija; QSO nav saglabāts.</translation>
+    </message>
+    <message>
+        <source>Invalid supplied contest serial; QSO not saved.</source>
+        <translation>Nederīgs piegādāts konkursa seriāls; QSO nav saglabāts.</translation>
+    </message>
+    <message>
+        <source>Sent serial and numeric exchange do not match; QSO not saved.</source>
+        <translation>Nosūtītā seriāla un skaitļu apmaiņa nesakrīt; QSO nav saglabāta.</translation>
+    </message>
+    <message>
+        <source>Cannot check contest serials; QSO not saved.</source>
+        <translation>Neizdevās pārbaudīt konkursa seriālus; QSO nav saglabāts.</translation>
+    </message>
+    <message>
+        <source>Contest serial %1 is already used in this session; QSO not saved.</source>
+        <translation>Konkursa seriāls %1 jau tiek izmantots šajā sesijā; QSO nav saglabāts.</translation>
+    </message>
+    <message>
+        <source>Contest serial unavailable or exhausted; QSO not saved.</source>
+        <translation>Konkursa seriāls nav pieejams vai izsmelts; QSO nav saglabāts.</translation>
+    </message>
+    <message>
+        <source>Incoming QSO %1 has an identity conflicting with the activation profile; profile fields were not filled and the profile is unassigned.</source>
+        <translation>Ienākošajam QSO %1 ir identitāte, kas ir pretēja aktivācijas profilam; profila lauki netika aizpildīti un profils nav piešķirts.</translation>
+    </message>
+    <message>
+        <source>Extension credential configuration is invalid.</source>
+        <translation>Paplašinājuma akreditācijas konfigurācija nav derīga.</translation>
+    </message>
+    <message>
+        <source>An extension with this ID already has a key.</source>
+        <translation>Paplašinājumam ar šo ID jau ir atslēga.</translation>
+    </message>
+    <message>
+        <source>Invalid extension ID or permissions.</source>
+        <translation>Nederīgs paplašinājuma ID vai atļaujas.</translation>
+    </message>
+    <message>
+        <source>Could not save extension credentials.</source>
+        <translation>Neizdevās saglabāt paplašinājuma datus.</translation>
+    </message>
+    <message>
+        <source>Extension key was not found.</source>
+        <translation>Paplašinājuma atslēga netika atrasta.</translation>
+    </message>
+    <message>
+        <source>The log changed; reload the notification.</source>
+        <translation>Mainīts žurnāls; pārlādē paziņojumu.</translation>
+    </message>
+    <message>
+        <source>The request is in use, changed, or could not be reviewed; reload and try again.</source>
+        <translation>Pieprasījums tiek izmantots, mainīts vai nevar tikt pārskatīts; pārlādēt un mēģināt vēlreiz.</translation>
+    </message>
+    <message>
+        <source>The log changed; reload the request before review.</source>
+        <translation>Mainīts žurnāls; pirms pārskatīšanas pārlādēt pieprasījumu.</translation>
+    </message>
+    <message>
+        <source>Invalid extension credentials; extension access is disabled</source>
+        <translation>Nederīgi paplašinājuma dati; piekļuve paplašinājumam ir atslēgta</translation>
+    </message>
+    <message>
+        <source>Enter valid custom field definitions as a JSON array.</source>
+        <translation>Ievadiet derīgas pielāgotu lauku definīcijas kā JSON masīvu.</translation>
+    </message>
+    <message>
+        <source>Custom field settings changed; reopen and review before saving.</source>
+        <translation>Pielāgoti lauku iestatījumi mainīti; pirms saglabāšanas no jauna atveriet un apskatiet.</translation>
+    </message>
+    <message>
+        <source>Invalid type for custom field %1.</source>
+        <translation>Nederīgs tips pielāgotam laukam %1.</translation>
+    </message>
+    <message>
+        <source>Provide unique, non-empty allowed values for %1.</source>
+        <translation>Norāda unikālas, netukšas atļautās %1 vērtības.</translation>
+    </message>
+    <message>
+        <source>The unit for %1 is too long.</source>
+        <translation>%1 ierīce ir pārāk gara.</translation>
+    </message>
+    <message>
+        <source>The condition for %1 must refer to a different configured custom field and have a value.</source>
+        <translation>%1 nosacījumam jābūt saistītam ar citu konfigurētu pielāgotu lauku un vērtību.</translation>
+    </message>
+    <message>
+        <source>The formula for %1 is invalid, has an invalid dependency or forms a cycle.</source>
+        <translation>formula %1 ir nederīgs, ir nederīga atkarība vai veido ciklu.</translation>
+    </message>
+    <message>
+        <source>Saved custom field settings are invalid; repair them before saving.</source>
+        <translation>Saglabātie pielāgotie lauku iestatījumi nav derīgi; pirms saglabāšanas tos labo.</translation>
+    </message>
+    <message>
+        <source>Open a serial-enabled contest session to use an experimental grant.</source>
+        <translation>Atvērt sērijveida iespējotu konkursa sesiju, lai izmantotu eksperimentālu dotāciju.</translation>
+    </message>
+    <message>
+        <source>No matching experimental serial grant is available; request one first.</source>
+        <translation>Nav pieejams atbilstošs eksperimentālais piešķīrums; vispirms pieprasīt.</translation>
+    </message>
+    <message>
+        <source>The selected serial grant changed; review it before logging.</source>
+        <translation>Izvēlētā sērijas dotācija ir mainīta; pārskata to pirms pieteikšanās.</translation>
+    </message>
+    <message>
+        <source>Enter a valid satellite transmit frequency in MHz.</source>
+        <translation>Ievadiet derīgu pavadoņa raidīšanas frekvenci MHz.</translation>
+    </message>
+    <message>
+        <source>Enter a valid satellite receive frequency in MHz.</source>
+        <translation>Ievadiet derīgu pavadoņa uztveršanas frekvenci MHz.</translation>
+    </message>
+    <message>
+        <source>The satellite transmit frequency does not match the selected band.</source>
+        <translation>Pavadoņa raidīšanas frekvence neatbilst izvēlētajai joslai.</translation>
+    </message>
+    <message>
+        <source>Cannot read custom field settings; the QSO was not saved.</source>
+        <translation>Neizdevās nolasīt pielāgotus lauka iestatījumus; QSO netika saglabāts.</translation>
+    </message>
+    <message>
+        <source>Custom field settings are being edited. Retry saving the QSO shortly.</source>
+        <translation>Tiek rediģēti pielāgotie lauku iestatījumi. Mēģiniet drīzumā saglabāt QSO.</translation>
+    </message>
+    <message>
+        <source>Custom field settings changed while this draft was open. Refresh the fields and review their values before saving.</source>
+        <translation>Atvērtā melnraksta laikā mainīti pielāgotie lauku iestatījumi. Atsvaidzināt laukus un pirms saglabāšanas pārskatīt to vērtības.</translation>
     </message>
     <message>
         <source>Invalid custom ADIF field: %1</source>
@@ -11596,6 +20427,30 @@ Papildu lauki tiek saglabāti: %8</translation>
         <translation>Pielāgota lauka vietā izmanto standarta lauku %1.</translation>
     </message>
     <message>
+        <source>%1 conflicts with derived-field provenance; remove that custom value before logging.</source>
+        <translation>%1 ir konflikts ar atvasinātu lauka pirmavotu; pirms piereģistrēšanās noņemiet šo pielāgoto vērtību.</translation>
+    </message>
+    <message>
+        <source>Cannot record derived-field provenance</source>
+        <translation>Nevar ierakstīt atvasinātā lauka izcelsmi</translation>
+    </message>
+    <message>
+        <source>Contest transmitter must be 0 or 1.</source>
+        <translation>Konkursa raidītājam jābūt 0 vai 1.</translation>
+    </message>
+    <message>
+        <source>The radio net draft&apos;s log or session changed; reopen the draft.</source>
+        <translation>Mainīts radiotīkla melnraksts vai sesija; atkārtoti atvērt melnrakstu.</translation>
+    </message>
+    <message>
+        <source>Cannot read rover session: %1</source>
+        <translation>Neizdevās nolasīt ievadsesija: %1</translation>
+    </message>
+    <message>
+        <source>Enter a valid %1 zone (1–%2), or leave it empty.</source>
+        <translation>Ievadiet derīgu %1 zonu (1–%2) vai atstājiet to tukšu.</translation>
+    </message>
+    <message>
         <source>Logged %1 %2 %3 (manual)</source>
         <translation>Ierakstīts %1 %2 %3 (ar roku)</translation>
     </message>
@@ -11608,12 +20463,64 @@ Papildu lauki tiek saglabāti: %8</translation>
         </translation>
     </message>
     <message>
+        <source>The log changed; reopen and review the QSO.</source>
+        <translation>Log mainīts; atkārtoti atvērt un pārskatīt QSO.</translation>
+    </message>
+    <message>
+        <source>Choose one value for each conflicting field.</source>
+        <translation>Izvēlieties vienu vērtību katram pretrunīgajam laukam.</translation>
+    </message>
+    <message>
+        <source>Could not resolve the fields; reopen and review the QSO. %1</source>
+        <translation>Neizdevās atrisināt laukus; atkārtoti atvērt un pārskatīt QSO. %1</translation>
+    </message>
+    <message>
+        <source>The QSO or log changed; review the serial association again.</source>
+        <translation>QSO vai log mainīts; vēlreiz pārskata seriālo asociāciju.</translation>
+    </message>
+    <message>
+        <source>The QSO band, frequency or serial does not match the contest event.</source>
+        <translation>QSO josla, frekvence vai seriāls nesakrīt ar konkursa notikumu.</translation>
+    </message>
+    <message>
+        <source>This serial is already used by another QSO in the same band.</source>
+        <translation>Šo seriālu jau izmanto cits QSO tajā pašā joslā.</translation>
+    </message>
+    <message>
+        <source>More than one request uses this serial in the log.</source>
+        <translation>Šo seriālu žurnālā izmanto vairāk nekā viens pieprasījums.</translation>
+    </message>
+    <message>
+        <source>This serial has also been retired.</source>
+        <translation>Arī šis seriāls ir ticis atvaļināts.</translation>
+    </message>
+    <message>
+        <source>The consumed request or contest session is no longer available.</source>
+        <translation>Patērētā pieprasījuma vai konkursa sesija vairs nav pieejama.</translation>
+    </message>
+    <message>
+        <source>Could not restore the serial association: %1</source>
+        <translation>Neizdevās atjaunot seriālo asociāciju: %1</translation>
+    </message>
+    <message>
+        <source>Cannot read ADIF repair history.</source>
+        <translation>Nevar nolasīt ADIF remonta vēsturi.</translation>
+    </message>
+    <message>
         <source>Cannot read attachment: %1</source>
         <translation>Pielikumu nevar nolasīt: %1</translation>
     </message>
     <message>
+        <source>A selected QSO is unavailable; select the contacts again</source>
+        <translation>Izvēlētais QSO nav pieejams; vēlreiz izvēlieties kontaktus</translation>
+    </message>
+    <message>
         <source>Choose at least one QSO and a non-empty file</source>
         <translation>Izvēlieties vismaz vienu QSO un netukšu failu</translation>
+    </message>
+    <message>
+        <source>The existing attachment does not match this file; review the QSL archive</source>
+        <translation>Esošais pielikums nesakrīt ar šo failu; skatiet QSL arhīvu</translation>
     </message>
     <message>
         <source>Cannot store QSL attachment</source>
@@ -11622,6 +20529,10 @@ Papildu lauki tiek saglabāti: %8</translation>
     <message>
         <source>Attached %1 to %n QSO(s)</source>
         <translation>%1 pievienots %n QSO</translation>
+    </message>
+    <message>
+        <source>The archived attachment is damaged; review the QSL archive before exporting</source>
+        <translation>Arhivētais pielikums ir bojāts; pārskata QSL arhīvu pirms eksportēšanas</translation>
     </message>
     <message>
         <source>Attachment not found</source>
@@ -11730,6 +20641,18 @@ Papildu lauki tiek saglabāti: %8</translation>
     <message>
         <source>A callsign has no spaces</source>
         <translation>Izsaukuma zīmē nav atstarpju</translation>
+    </message>
+    <message>
+        <source>The QSO changed; reload and review before saving.</source>
+        <translation>QSO ir mainīts, pārlādēt un pārskatīt pirms saglabāšanas.</translation>
+    </message>
+    <message>
+        <source>The QSO or activation session changed; reload and review before saving.</source>
+        <translation>QSO vai aktivizācijas sesija ir mainījusies; pārlādēt un pārskatīt pirms saglabāšanas.</translation>
+    </message>
+    <message>
+        <source>The QSL status changed; reload and review before saving.</source>
+        <translation>Pirms saglabāšanas mainījās QSL statuss; pārlādēt un pārskatīt.</translation>
     </message>
     <message>
         <source>Cannot save the QSO</source>
@@ -12024,52 +20947,88 @@ Papildu lauki tiek saglabāti: %8</translation>
         <translation>Nesaistītie ADIF lauki tiek saglabāti: %1</translation>
     </message>
     <message>
-        <source>An import finished on a log that is no longer open</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Import undo: %1 changed, %2 unavailable, %3 failed. Review these QSO before proceeding.</source>
-        <translation type="unfinished"></translation>
+        <translation>Importēt undo: %1 mainīts, %2 nav pieejams, %3 neizdevās. Pārskatiet šos QSO pirms procedūras.</translation>
     </message>
     <message>
         <source>Import undo finished on a log that is no longer open</source>
-        <translation type="unfinished"></translation>
+        <translation>Importēt atsaukts uz žurnāla, kas vairs nav atvērts</translation>
     </message>
     <message>
         <source>Import undo cancelled; unprocessed QSO remain available for retry.</source>
-        <translation type="unfinished"></translation>
+        <translation>Importēt undo atcelts; nepārstrādāts QSO ir pieejams atkārtotai meklēšanai.</translation>
     </message>
     <message>
         <source>No recorded import is available to undo.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nav pieejams neviens ierakstīts imports, ko atsaukt.</translation>
     </message>
     <message>
         <source>No verified import baseline</source>
-        <translation type="unfinished"></translation>
+        <translation>Nav apstiprināta importa bāzes līnija</translation>
     </message>
     <message>
         <source>QSO edited after import</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO rediģēts pēc importēšanas</translation>
     </message>
     <message>
         <source>QSO, QSL or attachment changed</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO, QSL vai pielikums mainīts</translation>
     </message>
     <message>
         <source>QSO unavailable or identity changed</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO nav pieejams vai identitāte mainīta</translation>
     </message>
     <message>
         <source>Could not move QSO to recycle history</source>
-        <translation type="unfinished"></translation>
+        <translation>Neizdevās pārvietot QSO, lai atkārtoti izmantotu vēsturi</translation>
     </message>
     <message>
         <source>The log or import changed; preview the undo again</source>
-        <translation type="unfinished"></translation>
+        <translation>Žurnāls vai imports ir mainīts; vēlreiz uzskatījiet par atsauktu</translation>
+    </message>
+    <message>
+        <source>Select QSO and a field first.</source>
+        <translation>Vispirms izvēlieties QSO un lauku.</translation>
+    </message>
+    <message>
+        <source>Cannot verify the open log; reopen it and search again</source>
+        <translation>Nevar pārbaudīt atvērto žurnālu, atkārtoti atvērt to un meklēt vēlreiz</translation>
+    </message>
+    <message>
+        <source>The log changed during the search; search again</source>
+        <translation>Žurnāls mainīts meklēšanas laikā; meklēt vēlreiz</translation>
+    </message>
+    <message>
+        <source>Some duplicate groups could not be merged; search and review again</source>
+        <translation>Dažas dublētas grupas neizdevās apvienot; meklēšana un pārskatīšana atkal</translation>
+    </message>
+    <message>
+        <source>The log changed after review; search again</source>
+        <translation>Žurnāls mainīts pēc pārskatīšanas; meklēt vēlreiz</translation>
+    </message>
+    <message>
+        <source>Preview the import again before keeping possible duplicates.</source>
+        <translation>Pirms iespējamo dublikātu saglabāšanas vēlreiz apskatiet importu.</translation>
+    </message>
+    <message>
+        <source>Log identity changed; import cancelled.</source>
+        <translation>Mainīta žurnāla identitāte; imports atcelts.</translation>
+    </message>
+    <message>
+        <source>Import finished on a different or replaced log: %1. %2 QSO saved, %3 duplicates, %4 rejected. Review the original log before retrying.</source>
+        <translation>Importēšana pabeigta uz cita vai aizstāta log: %1. %2 QSO saglabāts, %3 dublikāti, %4 noraidīts. Pārskatiet sākotnējo žurnālu pirms atkārtotas importēšanas.</translation>
+    </message>
+    <message>
+        <source>Import undo moved %1 QSO in the original log before its context changed; inspect that log before retrying.</source>
+        <translation>Importēt undo pārvietots %1 QSO oriģinālajā žurnālā pirms tā konteksta maiņas; pārbaudīt šo žurnālu pirms atkārtotas importēšanas.</translation>
     </message>
     <message>
         <source>Undid the last import: %1 QSO(s) moved to the recycle history.</source>
         <translation>Pēdējais imports atsaukts: %1 QSO pārvietoti uz atkritnes vēsturi.</translation>
+    </message>
+    <message>
+        <source>LoTW grid observation added or linked after import</source>
+        <translation>LoTW koordinātu tīkla novērojums pievienots vai saistīts pēc importēšanas</translation>
     </message>
     <message>
         <source>Cannot write %1: %2</source>
@@ -12088,6 +21047,10 @@ Papildu lauki tiek saglabāti: %8</translation>
         <translation>Eksportē uz %1…</translation>
     </message>
     <message>
+        <source>ADIF export failed</source>
+        <translation>ADIF eksports neizdevās</translation>
+    </message>
+    <message>
         <source>Choose the first or the last day of the period</source>
         <translation>Izvēlieties perioda pirmo vai pēdējo dienu</translation>
     </message>
@@ -12098,6 +21061,90 @@ Papildu lauki tiek saglabāti: %8</translation>
     <message>
         <source>%1 · %2 MB</source>
         <translation>%1 · %2 MB</translation>
+    </message>
+    <message>
+        <source>Choose a local settings file.</source>
+        <translation>Izvēlieties lokālo iestatījumu failu.</translation>
+    </message>
+    <message>
+        <source>Open a log before exporting settings.</source>
+        <translation>Atvērt žurnālu pirms eksportēšanas iestatījumiem.</translation>
+    </message>
+    <message>
+        <source>Choose a file other than the active application settings.</source>
+        <translation>Izvēlieties failu, kas nav aktīvās programmas iestatījumi.</translation>
+    </message>
+    <message>
+        <source>Could not export settings resources: %1</source>
+        <translation>Neizdevās eksportēt iestatījumu resursus: %1</translation>
+    </message>
+    <message>
+        <source>Could not export settings: %1</source>
+        <translation>Neizdevās eksportēt iestatījumus: %1</translation>
+    </message>
+    <message>
+        <source>Open a saved log and choose a local settings file.</source>
+        <translation>Atvērt saglabāto žurnālu un izvēlēties lokālo iestatījumu failu.</translation>
+    </message>
+    <message>
+        <source>Could not read settings: %1</source>
+        <translation>Neizdevās nolasīt iestatījumus: %1</translation>
+    </message>
+    <message>
+        <source>The file changed after the preview. Please review it again.</source>
+        <translation>Fails mainīts pēc priekšskatījuma. Lūdzu vēlreiz to pārskatīt.</translation>
+    </message>
+    <message>
+        <source>Could not review QSO matches: %1</source>
+        <translation>Neizdevās pārskatīt QSO atbilstības: %1</translation>
+    </message>
+    <message>
+        <source>A QSO match changed. Please review the settings file again.</source>
+        <translation>QSO atbilsme mainīta. Lūdzu vēlreiz apskatiet iestatījumu failu.</translation>
+    </message>
+    <message>
+        <source>Could not prepare settings import: %1</source>
+        <translation>Neizdevās sagatavot iestatījumus importēšanai: %1</translation>
+    </message>
+    <message>
+        <source>Could not cancel settings import: %1</source>
+        <translation>Neizdevās atcelt iestatījumus importēt: %1</translation>
+    </message>
+    <message>
+        <source>Operating location %1 has a different grid or DXCC in this log. Review the station profiles, then restart to retry.</source>
+        <translation>Darbības atrašanās vieta %1 ir atšķirīgs režģis vai DXCC šajā žurnālā. Pārskatiet staciju profilus, pēc tam restartēt, lai mēģinātu vēlreiz.</translation>
+    </message>
+    <message>
+        <source>Imported station profiles disagree about the grid or DXCC for operating location %1. Correct the source profiles and export again.</source>
+        <translation>Importētie staciju profili nav vienisprātis par režģa vai DXCC ekspluatācijas vietu %1. Labojiet avota profilus un eksportējiet vēlreiz.</translation>
+    </message>
+    <message>
+        <source>CTY.DAT and CTY.CSV would not work together on this computer. Update the country files so they match, then restart to retry, or cancel the import.</source>
+        <translation>CTY.DAT un CTY.CSV nestrādātu kopā šajā datorā. Atjaunināt valsts failus, lai tie atbilstu, pēc tam restartēt, lai vēlreiz mēģinātu, vai atceltu importu.</translation>
+    </message>
+    <message>
+        <source>Settings import is pending: %1. Some items may already have been imported. Fix the problem and restart to retry, or cancel the pending import in Settings.</source>
+        <translation>Iestatījumi importē tiek gaidīti: %1. Dažas vienības, iespējams, jau ir importētas. Fiksējiet problēmu un pārstartējiet, lai vēlreiz mēģinātu, vai atceliet plānoto importēšanu Iestatījumos.</translation>
+    </message>
+    <message>
+        <source>Settings import finished with items kept or not imported. Check the details below, device connections and service credentials.</source>
+        <translation>Iestatījumi importēt pabeigti ar precēm, kas tiek vai netiek importētas. Pārbaudiet informāciju zemāk, ierīču savienojumus un servisa akreditācijas datus.</translation>
+    </message>
+    <message>
+        <source>Settings import completed. Check device connections and service credentials.</source>
+        <translation>Iestatījumi importēt pabeigti. Pārbaudiet ierīces savienojumus un servisa datus.</translation>
+    </message>
+    <message>
+        <source>Existing items kept: %1</source>
+        <translation>Esošie glabātie priekšmeti: %1</translation>
+    </message>
+    <message>
+        <source>Existing award claims kept: %1</source>
+        <translation>Esošās atlīdzības prasības saglabātas: %1</translation>
+    </message>
+    <message>
+        <source>Award claims not imported: referenced QSOs were not found or were deleted: %1</source>
+        <translation>Neimportēti pieteikumi par līguma slēgšanas tiesību piešķiršanu: atsauce uz QSOs netika atrasta vai tika dzēsta: %1</translation>
     </message>
     <message>
         <source>Backup failed: %1</source>
@@ -12144,6 +21191,10 @@ Papildu lauki tiek saglabāti: %8</translation>
         <translation>LoTW: ieraksti lietotājvārdu un paroli sadaļā Iestatījumi → QSL pakalpojumi</translation>
     </message>
     <message>
+        <source>LoTW: cannot verify the open log; reopen it before syncing</source>
+        <translation>LoTW: nevar pārbaudīt atvērto žurnālu; atveriet to no jauna pirms sinhronizēšanas</translation>
+    </message>
+    <message>
         <source>LoTW: downloading the confirmations of the QSOs from %1 to %2…</source>
         <translation>LoTW: lejupielādē QSO apstiprinājumus no %1 līdz %2…</translation>
     </message>
@@ -12156,12 +21207,36 @@ Papildu lauki tiek saglabāti: %8</translation>
         <translation>LoTW: lejupielādē apstiprinājumus kopš %1…</translation>
     </message>
     <message>
+        <source>LoTW: the log changed during download; no confirmations were applied</source>
+        <translation>LoTW: žurnāls lejupielādes laikā ir mainījies; netika piemēroti apstiprinājumi</translation>
+    </message>
+    <message>
         <source>LoTW: password not available (%1)</source>
         <translation>LoTW: parole nav pieejama (%1)</translation>
     </message>
     <message>
         <source>LoTW: %1 new confirmations, %2 already marked, %3 not in the log</source>
         <translation>LoTW: %1 jauni apstiprinājumi, %2 jau atzīmēti, %3 nav žurnālā</translation>
+    </message>
+    <message>
+        <source>; %1 previously confirmed QSO(s) updated with LoTW location details</source>
+        <translation>; %1 iepriekš apstiprināts QSO, atjaunināts ar LoTW atrašanās vietas informāciju</translation>
+    </message>
+    <message>
+        <source>; %1 QSO(s) have location differences to review (first 10 in activity)</source>
+        <translation>; %1 QSO ir vietas atšķirības, ko pārskatīt (pirmais 10 darbībā)</translation>
+    </message>
+    <message>
+        <source>; %1 database error(s), download cursor not advanced</source>
+        <translation>; %1 datubāzes kļūda( s), lejupielādēt kursoru nav uzlabots</translation>
+    </message>
+    <message>
+        <source>; %1 ambiguous and %2 invalid records, download cursor not advanced</source>
+        <translation>; %1 divdomīgi un %2 nederīgi ieraksti, lejupielādēt kursoru nav uzlabots</translation>
+    </message>
+    <message>
+        <source>; the next sync will recheck the full history</source>
+        <translation>; nākamā sinhronizācija būs vēlreiz pārbaudīt visu vēsturi</translation>
     </message>
     <message>
         <source>  not in the log: %1</source>
@@ -12184,6 +21259,18 @@ Papildu lauki tiek saglabāti: %8</translation>
         <translation>trūkst izsaukuma, joslas vai datuma</translation>
     </message>
     <message>
+        <source>Choose a local file.</source>
+        <translation>Izvēlieties lokālo failu.</translation>
+    </message>
+    <message>
+        <source>No LoTW download report is available.</source>
+        <translation>LoTW lejupielādes ziņojums nav pieejams.</translation>
+    </message>
+    <message>
+        <source>Could not save LoTW report: %1</source>
+        <translation>Neizdevās saglabāt LoTW ziņojumu: %1</translation>
+    </message>
+    <message>
         <source>eQSL: no account in Setup → QSL services</source>
         <translation>eQSL: nav konta sadaļā Iestatījumi → QSL pakalpojumi</translation>
     </message>
@@ -12204,12 +21291,28 @@ Papildu lauki tiek saglabāti: %8</translation>
         <translation>%1: periods sākas pēc beigām</translation>
     </message>
     <message>
+        <source>Confirmations: cannot verify the open log; reopen it before syncing</source>
+        <translation>Apstiprinājumi: nevar pārbaudīt atvērto žurnālu; pirms sinhronizēšanas atveriet to no jauna</translation>
+    </message>
+    <message>
         <source>QRZ: add the logbook API key in Setup → QSL services</source>
         <translation>QRZ: ieraksti žurnāla API atslēgu sadaļā Iestatījumi → QSL pakalpojumi</translation>
     </message>
     <message>
         <source>eQSL: add username and password in Setup → QSL services</source>
         <translation>eQSL: ieraksti lietotājvārdu un paroli sadaļā Iestatījumi → QSL pakalpojumi</translation>
+    </message>
+    <message>
+        <source>Confirmations: the log changed during download; no further confirmations were applied</source>
+        <translation>Apstiprinājumi: lejupielādes laikā mainīts žurnāls; netika piemēroti papildu apstiprinājumi</translation>
+    </message>
+    <message>
+        <source>Confirmation download cancelled</source>
+        <translation>Apstiprinājuma lejupielāde atcelta</translation>
+    </message>
+    <message>
+        <source>Cannot save confirmation retry state; download not started</source>
+        <translation>Nevar saglabāt apstiprinājumu vēlreiz mēģināt stāvokli; lejupielāde nav sākta</translation>
     </message>
     <message>
         <source>%1: downloading the confirmations of the QSOs from %2 to %3…</source>
@@ -12279,6 +21382,14 @@ Papildu lauki tiek saglabāti: %8</translation>
             <numerusform> · %n izlaisti kā atvērtās aktivācijas “%1” dublikāti</numerusform>
         </translation>
     </message>
+    <message numerus="yes">
+        <source> · %n QSO(s) need activation-period review</source>
+        <translation>
+            <numerusform> · %n QSO nepieciešams aktivizācijas perioda pārskats</numerusform>
+            <numerusform> · %n QSOs nepieciešams aktivizācijas perioda pārskats</numerusform>
+            <numerusform> · %n QSOs nepieciešams aktivizācijas perioda pārskats</numerusform>
+        </translation>
+    </message>
     <message>
         <source>Not recovered: %1 (%2)</source>
         <translation>Nav atgūts: %1 (%2)</translation>
@@ -12292,12 +21403,76 @@ Papildu lauki tiek saglabāti: %8</translation>
         <translation>Atgūts no %1 → %2 %3 %4 %5</translation>
     </message>
     <message>
+        <source>General QSL settings</source>
+        <translation>Pamata QSL iestatījumi</translation>
+    </message>
+    <message>
+        <source>Station profile: %1</source>
+        <translation>Stacijas profils: %1</translation>
+    </message>
+    <message>
         <source>%1: %2 new confirmations in the period, %3 already marked, %4 not in the log</source>
         <translation>%1: %2 jauni apstiprinājumi periodā, %3 jau atzīmēti, %4 nav žurnālā</translation>
     </message>
     <message>
         <source>%1: %2 new confirmations, %3 already marked, %4 not in the log</source>
         <translation>%1: %2 jauni apstiprinājumi, %3 jau atzīmēti, %4 nav žurnālā</translation>
+    </message>
+    <message>
+        <source>; %1 ambiguous and %2 invalid records require review</source>
+        <translation>; %1 divdomīgi un %2 nederīgi ieraksti prasa pārskatīšanu</translation>
+    </message>
+    <message>
+        <source>Choose a file-backed log and valid report filters</source>
+        <translation>Izvēlieties failu applūdināto žurnālu un derīgus ziņojuma filtrus</translation>
+    </message>
+    <message>
+        <source>Invalid report definition</source>
+        <translation>Nederīga ziņojuma definīcija</translation>
+    </message>
+    <message>
+        <source>Cannot save report filters</source>
+        <translation>Neizdevās saglabāt ziņojuma filtrus</translation>
+    </message>
+    <message>
+        <source>Invalid report filters</source>
+        <translation>Nederīgi ziņojuma filtri</translation>
+    </message>
+    <message>
+        <source>Run a complete report for the current log first</source>
+        <translation>Darbināt pilnu atskaiti vispirms aktīvajam žurnālam</translation>
+    </message>
+    <message>
+        <source>Choose a local CSV file</source>
+        <translation>Izvēlieties lokālo CSV failu</translation>
+    </message>
+    <message>
+        <source>Cannot write the CSV file</source>
+        <translation>Nevar ierakstīt CSV failā</translation>
+    </message>
+    <message>
+        <source>Cannot prepare the CSV report</source>
+        <translation>Neizdevās sagatavot CSV ziņojumu</translation>
+    </message>
+    <message>
+        <source>Cannot write the report context</source>
+        <translation>Neizdevās ierakstīt ziņojuma kontekstu</translation>
+    </message>
+    <message>
+        <source>A report PDF is already being exported</source>
+        <translation>Ziņojums PDF jau tiek eksportēts</translation>
+    </message>
+    <message>
+        <source>Choose a local PDF file</source>
+        <translation>Izvēlieties vietējo PDF failu</translation>
+    </message>
+    <message>
+        <source>The open log changed; reload the report list</source>
+        <translation>Atvērtais žurnāls mainīts; pārlādēt ziņojumu sarakstu</translation>
+    </message>
+    <message>
+        <source>Invalid report year</source>
+        <translation>Nederīgs pārskata gads</translation>
     </message>
     <message numerus="yes">
         <source>Completing %n QSO from the callbook…</source>
@@ -12460,40 +21635,76 @@ Papildu lauki tiek saglabāti: %8</translation>
         <translation>Apvienotas %1 dublikātu grupas: dzēsti %2 QSO (saglabāti vēsturē); %3 neizdevās</translation>
     </message>
     <message>
+        <source>  %1 records need review because required data is missing or inconsistent</source>
+        <translation>  %1 ieraksti ir jāpārskata, jo trūkst nepieciešamo datu vai tie ir nekonsekventi</translation>
+    </message>
+    <message>
+        <source>%1 %2 %3: location differs from LoTW (%4); review the QSO</source>
+        <translation>%1 %2 %3: atrašanās vieta atšķiras no LoTW (%4); pārskatīt QSO</translation>
+    </message>
+    <message>
+        <source>QSO belongs to another station profile; check its account download</source>
+        <translation>QSO pieder citam stacijas profilam; pārbaudiet konta lejupielādi</translation>
+    </message>
+    <message>
+        <source>no QSO with this call within 30 minutes on this band and mode for satellite %1</source>
+        <translation>nav QSO ar šo zvanu 30 minūšu laikā šajā joslā un režīmā pavadonim %1</translation>
+    </message>
+    <message>
         <source>Repaired %1 QSO from an old import; %2 failed (previous text stays in history)</source>
         <translation>Salaboti %1 QSO no vecāka importa; %2 neizdevās (iepriekšējais teksts paliek vēsturē)</translation>
     </message>
     <message>
         <source>Enter a valid station locator</source>
-        <translation type="unfinished"></translation>
+        <translation>Ievadiet derīgu stacijas atrašanās vietu</translation>
     </message>
     <message>
         <source>Enter the station locator explicitly when rover and activation are both active.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ievadīt stacijas atrašanās vietu skaidri, kad rover un aktivizācija abi ir aktīvi.</translation>
     </message>
     <message>
         <source>The rover session uses a different station profile; enter the locator explicitly.</source>
-        <translation type="unfinished"></translation>
+        <translation>Rover sesija izmanto citu stacijas profilu; tieši ievadiet vietu.</translation>
     </message>
     <message>
         <source>The rover locator is unavailable</source>
-        <translation type="unfinished"></translation>
+        <translation>Rover vietrādis nav pieejams</translation>
     </message>
     <message>
         <source>The radio net session or participant no longer matches this QSO.</source>
-        <translation type="unfinished"></translation>
+        <translation>Radio tīkla sesija vai dalībnieks vairs neatbilst šim QSO.</translation>
     </message>
     <message>
         <source>The radio net session uses a different station profile.</source>
-        <translation type="unfinished"></translation>
+        <translation>Radiotīkla sesija izmanto citu stacijas profilu.</translation>
     </message>
     <message>
         <source>Enter an explicit valid historical UTC time</source>
-        <translation type="unfinished"></translation>
+        <translation>Ievadiet skaidri izteiktu, vēsturisku UTC laiku</translation>
     </message>
     <message>
         <source>Historical entry cannot be assigned to a current radio net session.</source>
-        <translation type="unfinished"></translation>
+        <translation>Vēsturisku ierakstu nevar piešķirt pašreizējai radio tīkla sesijai.</translation>
+    </message>
+    <message>
+        <source>; accounts requiring review: %1</source>
+        <translation>; konti, kas jāpārskata: %1</translation>
+    </message>
+    <message>
+        <source>Campaign data changed; updating</source>
+        <translation>Mainīti kampaņas dati; atjaunināšana</translation>
+    </message>
+    <message>
+        <source>The open log changed</source>
+        <translation>Atvērtais žurnāls mainīts</translation>
+    </message>
+    <message>
+        <source>The open log changed. Check the original log for the result.</source>
+        <translation>Atvērtais žurnāls ir mainījies. Pārbaudiet sākotnējo žurnālu, lai iegūtu rezultātu.</translation>
+    </message>
+    <message>
+        <source>An import finished on a log that is no longer open</source>
+        <translation>Importēšana pabeigta uz žurnāla, kas vairs nav atvērts</translation>
     </message>
 </context>
 <context>
@@ -12531,6 +21742,14 @@ Papildu lauki tiek saglabāti: %8</translation>
         <translation>Lietoto žurnālu nevar izdzēst: vispirms atveriet citu.</translation>
     </message>
     <message>
+        <source>The log file is not available.</source>
+        <translation>Žurnāla fails nav pieejams.</translation>
+    </message>
+    <message>
+        <source>The default log could not be saved.</source>
+        <translation>Noklusēto žurnālu neizdevās saglabāt.</translation>
+    </message>
+    <message>
         <source>This log is not in the list.</source>
         <translation>Šī žurnāla nav sarakstā.</translation>
     </message>
@@ -12542,8 +21761,196 @@ Papildu lauki tiek saglabāti: %8</translation>
 <context>
     <name>decolog::app::NetController</name>
     <message>
+        <source>Fragments sent; missing fragments can be requested.</source>
+        <translation>Nosūtīti fragmenti; var pieprasīt trūkstošos fragmentus.</translation>
+    </message>
+    <message>
+        <source>Retry stopped: the network or log changed. Reconfigure and retry.</source>
+        <translation>Mēģināt vēlreiz: mainīts tīkls vai žurnāls. Pārkonfigurēt un vēlreiz mēģināt.</translation>
+    </message>
+    <message>
         <source>off</source>
         <translation>izslēgts</translation>
+    </message>
+    <message>
+        <source>Review the current comparison again before importing.</source>
+        <translation>Pirms importēšanas vēlreiz pārskatīt pašreizējo salīdzinājumu.</translation>
+    </message>
+    <message>
+        <source>Review the current comparison again before applying changes.</source>
+        <translation>Pirms izmaiņu piemērošanas vēlreiz pārskatīt pašreizējo salīdzinājumu.</translation>
+    </message>
+    <message>
+        <source>Use a random 64-character hexadecimal key, or leave it empty for unencrypted transfer.</source>
+        <translation>Lietot nejaušu 64 rakstzīmju heksadecimālo atslēgu, vai atstāt to tukšu nešifrētai pārsūtīšanai.</translation>
+    </message>
+    <message>
+        <source>Unencrypted transfer selected.</source>
+        <translation>Izvēlēta nešifrēta pārsūtīšana.</translation>
+    </message>
+    <message>
+        <source>Shared-key protection selected for this session.</source>
+        <translation>Koplietošanas taustiņu aizsardzība izvēlēta šai sesijai.</translation>
+    </message>
+    <message>
+        <source>Protected datagram too large; shorten station or network identifiers.</source>
+        <translation>Aizsargājama datagramma pārāk liela; saīsināt staciju vai tīkla identifikatorus.</translation>
+    </message>
+    <message>
+        <source>Enter a running network, a different sender ID and a valid transfer ID.</source>
+        <translation>Ievadiet darbojošos tīklu, citu sūtītāja ID un derīgu pārsūtīšanas ID.</translation>
+    </message>
+    <message>
+        <source>Waiting for the selected sender and transfer.</source>
+        <translation>Gaida izvēlēto sūtītāju un pārsūtīšanu.</translation>
+    </message>
+    <message>
+        <source>Enter a valid QSO UUID, recipient and transfer ID on a running network.</source>
+        <translation>Ievadiet derīgu QSO UUID, saņēmējam un pārraidiet ID darbojošā tīklā.</translation>
+    </message>
+    <message>
+        <source>A QSO transfer is already being prepared or sent.</source>
+        <translation>QSO pārsūtīšana jau tiek sagatavota vai nosūtīta.</translation>
+    </message>
+    <message>
+        <source>Cannot identify the source log.</source>
+        <translation>Nevar identificēt avota žurnālu.</translation>
+    </message>
+    <message>
+        <source>Preparing the selected QSO…</source>
+        <translation>Sagatavo izvēlēto QSO...</translation>
+    </message>
+    <message>
+        <source>No incomplete QSO transfer is ready.</source>
+        <translation>Nav gatava nepilnīga QSO pārnešana.</translation>
+    </message>
+    <message>
+        <source>Enter both a contest scope and an authority ID, or leave both empty to disable.</source>
+        <translation>Ievadiet gan konkursa darbības jomu, gan iestādes ID, vai atstājiet abus tukšus, lai atspējotu.</translation>
+    </message>
+    <message>
+        <source>Experimental serials disabled.</source>
+        <translation>Eksperimentālie seriāli izslēgti.</translation>
+    </message>
+    <message>
+        <source>Configured; no request checked yet.</source>
+        <translation>Konfigurēts; vēl nav pārbaudīts neviens pieprasījums.</translation>
+    </message>
+    <message>
+        <source>Enter a valid contest event, band and authority ID.</source>
+        <translation>Ievadiet derīgu konkursa notikumu, grupu un iestādes ID.</translation>
+    </message>
+    <message>
+        <source>Open the original log before configuring band serials.</source>
+        <translation>Atvērt sākotnējo žurnālu pirms konfigurēšanas joslas seriāliem.</translation>
+    </message>
+    <message>
+        <source>Cannot check the contest event in the log.</source>
+        <translation>Neizdevās pārbaudīt konkursa notikumu žurnālā.</translation>
+    </message>
+    <message>
+        <source>Could not set the contest event: %1</source>
+        <translation>Neizdevās iestatīt konkursa notikumu: %1</translation>
+    </message>
+    <message>
+        <source>Enter a positive minimum serial.</source>
+        <translation>Ieraksta pozitīvu minimālo sēriju.</translation>
+    </message>
+    <message>
+        <source>Enable the network and configure the contest scope and authority first.</source>
+        <translation>Ieslēdziet tīklu un vispirms konfigurējiet konkursa tvērumu un autoritāti.</translation>
+    </message>
+    <message>
+        <source>Serial operation in progress; retry shortly.</source>
+        <translation>Notiek seriāla darbība; drīz atkārtojiet.</translation>
+    </message>
+    <message>
+        <source>Open the original file-backed log before requesting a serial.</source>
+        <translation>Pirms sērijas pieprasīšanas atveriet oriģinālo ar failu atbalstīto žurnālu.</translation>
+    </message>
+    <message>
+        <source>Open a tracked serial-enabled contest session first.</source>
+        <translation>Vispirms atveriet izsekotu sērijveida iespējotu konkursa sesiju.</translation>
+    </message>
+    <message>
+        <source>A file-backed log is required.</source>
+        <translation>Nepieciešams ar failu aprīkots žurnāls.</translation>
+    </message>
+    <message>
+        <source>Authority returned a serial already assigned for this band. Request paused; review the authorities and request.</source>
+        <translation>Iestāde atsūtīja šai grupai jau piešķirto seriālu. Pieprasījums tika apturēts; pārskatīt iestādes un pieprasījumu.</translation>
+    </message>
+    <message>
+        <source>Authority returned a serial already retired for this band. Request paused; review the authority and request.</source>
+        <translation>Iestāde atgrieza seriālu, kas jau bija atvaļināts šai grupai. Pieprasījums tika apturēts; pārskatīt iestādi un pieprasījumu.</translation>
+    </message>
+    <message>
+        <source>Request failed: %1</source>
+        <translation>Pieprasījums neizdevās: %1</translation>
+    </message>
+    <message>
+        <source>The serial grant changed; review the current request.</source>
+        <translation>Sērijveida dotācija ir mainīta; pārskatīt pašreizējo pieprasījumu.</translation>
+    </message>
+    <message>
+        <source>Experimental grant: %1; select it explicitly for a manual QSO.</source>
+        <translation>Eksperimentālā stipendija: %1; izvēlieties to manuālai QSO.</translation>
+    </message>
+    <message>
+        <source>The serial request or contest changed; review it again.</source>
+        <translation>Sērijveida pieprasījums vai konkurss ir mainīts; vēlreiz to pārskata.</translation>
+    </message>
+    <message>
+        <source>Pending; no serial granted. Retrying while the authority is unavailable.</source>
+        <translation>Gaida; nav piešķirts seriāls. Mēģina, kamēr iestāde nav pieejama.</translation>
+    </message>
+    <message>
+        <source>Saved serial request belongs to another activation or needs review.</source>
+        <translation>Saglabātais seriāla pieprasījums pieder citai aktivizēšanai vai nepieciešams pārskats.</translation>
+    </message>
+    <message>
+        <source>No saved serial request for this scope.</source>
+        <translation>Šai jomai nav saglabāta virknes pieprasījuma.</translation>
+    </message>
+    <message>
+        <source>Cannot recover serial request: %1</source>
+        <translation>Nevar atgūt seriāla pieprasījumu: %1</translation>
+    </message>
+    <message>
+        <source>The saved serial request names a different authority; review the configuration.</source>
+        <translation>Saglabāto seriālo pieprasījumu nosaukumi cita iestāde; pārskatīt konfigurāciju.</translation>
+    </message>
+    <message>
+        <source>Open the original log before reviewing contest serials.</source>
+        <translation>Atvērt sākotnējo žurnālu pirms pārskatīšanas konkursa seriāliem.</translation>
+    </message>
+    <message>
+        <source>The contest session changed; refresh the review.</source>
+        <translation>Konkursa sesija mainījās; atsvaidzināt pārskatīšanu.</translation>
+    </message>
+    <message>
+        <source>Could not retire the serial request: %1</source>
+        <translation>Neizdevās iziet no seriāla pieprasījuma: %1</translation>
+    </message>
+    <message>
+        <source>Serial request retired. The authority may have reserved a serial; do not reuse it.</source>
+        <translation>Sērijas pieprasījums ir atcelts. Iestāde, iespējams, ir rezervējusi seriālu; neizmantojiet to atkārtoti.</translation>
+    </message>
+    <message>
+        <source>Could not bind the reviewed serial request: %1</source>
+        <translation>Neizdevās piesaistīt pārskatīto seriāla pieprasījumu: %1</translation>
+    </message>
+    <message>
+        <source>Serial request associated with the current contest; verify the authority before use.</source>
+        <translation>Seriāla pieprasījums, kas saistīts ar pašreizējo konkursu; pirms izmantošanas pārbaudiet iestādi.</translation>
+    </message>
+    <message>
+        <source>Experimental grant used; request the next serial.</source>
+        <translation>Izmantots eksperimentālais piešķīrums; pieprasīt nākamo seriālu.</translation>
+    </message>
+    <message>
+        <source>Unable to save serial grant. Request paused; check the log before retrying.</source>
+        <translation>Nevar saglabāt sērijas piešķīrumu. Pieprasījums pauzēts; pārbaudiet žurnālu pirms atkārtotas importēšanas.</translation>
     </message>
     <message>
         <source>on the network %1 (UDP %2) as %3</source>
@@ -12558,8 +21965,88 @@ Papildu lauki tiek saglabāti: %8</translation>
         <translation>%1 pameta tīklu</translation>
     </message>
     <message>
+        <source>Enter up to 32 letters, digits, / or ? without spaces.</source>
+        <translation>Ievadiet līdz 32 burtiem, cipariem, / vai? bez atstarpēm.</translation>
+    </message>
+    <message>
+        <source>This callsign is already queued.</source>
+        <translation>Šis izsaukums jau ir ierindots rindā.</translation>
+    </message>
+    <message>
+        <source>The callsign queue is full (100 entries).</source>
+        <translation>Saucējrinda ir pilna (100 ieraksti).</translation>
+    </message>
+    <message>
+        <source>Contest serial unavailable or exhausted; no grant sent.</source>
+        <translation>Konkursa sērija nav pieejama vai ir izsmelta; nav nosūtīts piešķīrums.</translation>
+    </message>
+    <message>
         <source>spot %1 %2 %3</source>
         <translation>spots %1 %2 %3</translation>
+    </message>
+    <message>
+        <source>Enter a valid contest scope with an open file-backed log.</source>
+        <translation>Ievadiet derīgu konkursa tvērumu ar atvērtu ar failu atbalstītu žurnālu.</translation>
+    </message>
+    <message>
+        <source>Handoff offers are unauthenticated; delivery is not confirmed.</source>
+        <translation>Nodošanas piedāvājumi ir neautentizēti; piegāde nav apstiprināta.</translation>
+    </message>
+    <message>
+        <source>Log or network changed; configure the handoff scope again.</source>
+        <translation>Mainīts žurnāls vai tīkls; vēlreiz konfigurējiet izslēgšanas darbības jomu.</translation>
+    </message>
+    <message>
+        <source>Cannot read handoff history: %1</source>
+        <translation>Nevar nolasīt noklusējuma vēsturi: %1</translation>
+    </message>
+    <message>
+        <source>Cannot read handoff offers: %1</source>
+        <translation>Nevar nolasīt izdalīšanas piedāvājumus: %1</translation>
+    </message>
+    <message>
+        <source>Enter the sked time in UTC.</source>
+        <translation>Ievadiet skeda laiku UTC.</translation>
+    </message>
+    <message>
+        <source>Configure a running network and the current log&apos;s handoff scope first.</source>
+        <translation>Vispirms konfigurējiet darbojošos tīklu un pašreizējā žurnāla nodošanas darbības jomu.</translation>
+    </message>
+    <message>
+        <source>Enter a valid recipient, callsign, frequency and UTC sked time.</source>
+        <translation>Ievadiet derīgu adresātu, izsaukuma, frekvences un UTC skata laiku.</translation>
+    </message>
+    <message>
+        <source>Handoff datagram is too large; shorten station or network identifiers.</source>
+        <translation>Rokas datagramma ir pārāk liela; saīsināt staciju vai tīkla identifikatorus.</translation>
+    </message>
+    <message>
+        <source>Cannot save handoff offer: %1</source>
+        <translation>Neizdevās saglabāt noklusējuma piedāvājumu: %1</translation>
+    </message>
+    <message>
+        <source>Offer transmission attempted; delivery is not confirmed.</source>
+        <translation>Piedāvājuma pārsūtīšanas mēģinājums; piegāde nav apstiprināta.</translation>
+    </message>
+    <message>
+        <source>Handoff offer not found in this log and scope.</source>
+        <translation>Izslēgšanas piedāvājums nav atrasts šajā žurnālā un darbības jomā.</translation>
+    </message>
+    <message>
+        <source>Cannot change handoff state: %1</source>
+        <translation>Nevar nomainīt atvienošanas stāvokli: %1</translation>
+    </message>
+    <message>
+        <source>Handoff state saved locally, but the datagram is too large.</source>
+        <translation>Lokāli saglabāts brīvroku stāvoklis, bet datagramma ir pārāk liela.</translation>
+    </message>
+    <message>
+        <source>Status transmission attempted; delivery and station identity are not confirmed.</source>
+        <translation>Statusa pārraidīšanas mēģinājums; piegādes un stacijas identitāte netiek apstiprināta.</translation>
+    </message>
+    <message>
+        <source>Sked %1 at %2 UTC on %3 Hz from %4</source>
+        <translation>%1 %2 UTC %3 Hz no %4</translation>
     </message>
     <message>
         <source>%1 joined the network</source>
@@ -12568,6 +22055,50 @@ Papildu lauki tiek saglabāti: %8</translation>
     <message>
         <source>Serial collision detected: %1 was already assigned locally; verify the contest log</source>
         <translation>Konstatēts kārtas numura konflikts: %1 jau bija piešķirts lokāli; pārbaudiet sacensību žurnālu</translation>
+    </message>
+    <message>
+        <source>Replay limit reached; start a new transfer with a new key.</source>
+        <translation>Sasniegta atkārtošanas robeža; sākt jaunu pārsūtīšanu ar jaunu atslēgu.</translation>
+    </message>
+    <message>
+        <source>Handoff offer received; sender identity is not authenticated.</source>
+        <translation>Saņemtais nodošanas piedāvājums; sūtītāja identitāte nav autentificēta.</translation>
+    </message>
+    <message>
+        <source>Remote handoff status received; station identity is not authenticated.</source>
+        <translation>Saņemts attālinātas nodošanas statuss; stacijas identitāte nav autentificēta.</translation>
+    </message>
+    <message>
+        <source>QSO received for inspection; nothing was added to the log.</source>
+        <translation>QSO saņēma pārbaudei; nekas netika pievienots žurnālam.</translation>
+    </message>
+    <message>
+        <source>Receiving QSO fragments…</source>
+        <translation>Saņem QSO fragmentus...</translation>
+    </message>
+    <message>
+        <source>A log changed; compare again.</source>
+        <translation>Žurnāls ir mainījies; salīdziniet vēlreiz.</translation>
+    </message>
+    <message>
+        <source>Cannot recover shared serials; allocation is paused.</source>
+        <translation>Nevar atgūt koplietotos seriālus; sadalījums tiek apturēts.</translation>
+    </message>
+    <message>
+        <source>Comparison cancelled</source>
+        <translation>Salīdzinājums atcelts</translation>
+    </message>
+    <message>
+        <source>Sending QSO fragments…</source>
+        <translation>Sūta QSO fragmentus...</translation>
+    </message>
+    <message>
+        <source>The log or received transfer changed; review again.</source>
+        <translation>Žurnāls vai saņēma pārskaitījumu mainīts; pārskatīt vēlreiz.</translation>
+    </message>
+    <message>
+        <source>The network or source log changed.</source>
+        <translation>Mainīts tīkla vai avota žurnāls.</translation>
     </message>
 </context>
 <context>
@@ -12609,6 +22140,10 @@ Papildu lauki tiek saglabāti: %8</translation>
         </translation>
     </message>
     <message>
+        <source>Cannot verify log or file identity</source>
+        <translation>Nevar pārbaudīt žurnāla vai faila identitāti</translation>
+    </message>
+    <message>
         <source>no QSL waiting for an answer</source>
         <translation>neviena QSL negaida atbildi</translation>
     </message>
@@ -12627,6 +22162,10 @@ Papildu lauki tiek saglabāti: %8</translation>
             <numerusform>%n QSO izņemti no rindas</numerusform>
             <numerusform>%n QSO izņemti no rindas</numerusform>
         </translation>
+    </message>
+    <message>
+        <source>; unchanged: already queued, sent, confirmed or route changed</source>
+        <translation>; nemainīts: jau ierindots, nosūtīts, apstiprināts vai mainīts maršruts</translation>
     </message>
     <message numerus="yes">
         <source>%n label(s) written</source>
@@ -12757,6 +22296,10 @@ Papildu lauki tiek saglabāti: %8</translation>
         <translation>QSL kartītes: %1 (%2)</translation>
     </message>
     <message>
+        <source>The original log or QSO identity is missing.</source>
+        <translation>Trūkst sākotnējā žurnāla vai QSO identitātes.</translation>
+    </message>
+    <message>
         <source>%1: the Cloud is not linked, so there is nowhere to send from</source>
         <translation>%1: Mākonis nav savienots, nav no kurienes sūtīt</translation>
     </message>
@@ -12779,6 +22322,10 @@ Papildu lauki tiek saglabāti: %8</translation>
     <message>
         <source>Sending by email is not available.</source>
         <translation>Sūtīšana pa e-pastu nav pieejama.</translation>
+    </message>
+    <message>
+        <source>Cannot verify log identity</source>
+        <translation>Nevar pārbaudīt žurnāla identitāti</translation>
     </message>
     <message numerus="yes">
         <source>Looking up %n address(es)…</source>
@@ -13088,6 +22635,66 @@ Papildu lauki tiek saglabāti: %8</translation>
         <translation>Personīgā Club Log pilnvara ir noņemta no vecā atslēgas lauka; pārbaudiet drošos pieteikšanās datus</translation>
     </message>
     <message>
+        <source>Wavelog: settings changed; request the stations again</source>
+        <translation>Viļņu žurnāls: mainīti iestatījumi; pieprasīt stacijas vēlreiz</translation>
+    </message>
+    <message>
+        <source>LoTW automatic upload paused: review the previous batch before retrying</source>
+        <translation>LoTW automātiska augšupielādes pauzēta: pārskatīt iepriekšējo partiju pirms atkārtotas mēģiniet</translation>
+    </message>
+    <message>
+        <source>CRX: a previous request needs review before another upload</source>
+        <translation>CRX: iepriekšējam pieprasījumam ir nepieciešams pārskats pirms citas augšupielādes</translation>
+    </message>
+    <message>
+        <source>HRDLog: a previous request needs review before another upload</source>
+        <translation>HRDOG: iepriekšējam pieprasījumam ir nepieciešams pārskats pirms citas augšupielādes</translation>
+    </message>
+    <message>
+        <source>CRX: cannot clear the recovery checkpoint; review the request</source>
+        <translation>CRX: nevar noskaidrot atgūšanas kontrolpunktu; pārskatīt pieprasījumu</translation>
+    </message>
+    <message>
+        <source>CRX: could not confirm deletion of QSO %1. The remote link was kept; check the remote log before retrying. %2</source>
+        <translation>CRX: neizdevās apstiprināt QSO %1 dzēšanu. Attālinātā saite tika saglabāta; pirms atkārtotās importēšanas pārbaudiet attālināto žurnālu. %2</translation>
+    </message>
+    <message>
+        <source>CRX: deletion of QSO %1 was confirmed, but the local status could not be saved. Check the remote log before retrying.</source>
+        <translation>CRX: QSO %1 dzēšana tika apstiprināta, bet lokālo statusu neizdevās saglabāt. Pārbaudiet attālināto žurnālu pirms atkārtotas importēšanas.</translation>
+    </message>
+    <message>
+        <source>CRX: upload stopped after the current request</source>
+        <translation>CRX: augšupielāde apturēta pēc pašreizējā pieprasījuma</translation>
+    </message>
+    <message>
+        <source>Club Log: cannot read local QSL status; the batch remains awaiting review</source>
+        <translation>Kluba žurnāls: nevar nolasīt lokālo QSL statusu; partija paliek gaidot pārskatu</translation>
+    </message>
+    <message>
+        <source>%1: could not save the status of QSO %2 locally. Check the remote log before retrying; automatic upload was stopped.</source>
+        <translation>%1: neizdevās saglabāt QSO %2 statusu lokāli. Pārbaudīt attālināto žurnālu pirms atkārtotas importēšanas; tika pārtraukta automātiska augšupielāde.</translation>
+    </message>
+    <message>
+        <source>Wavelog: cannot clear the recovery checkpoint; review the request</source>
+        <translation>Wavelog: nevar notīrīt atgūšanas kontrolpunktu; pārskatīt pieprasījumu</translation>
+    </message>
+    <message>
+        <source>HRDLog: cannot clear the recovery checkpoint; review the request</source>
+        <translation>HRDLog: nevar notīrīt atgūšanas kontrolpunktu; pārskatīt pieprasījumu</translation>
+    </message>
+    <message>
+        <source>QSO %1: %2</source>
+        <translation>QSO %1: %2</translation>
+    </message>
+    <message>
+        <source>Wavelog: upload stopped after the current request</source>
+        <translation>Viļņu žurnāls: augšupielāde apturēta pēc pašreizējā pieprasījuma</translation>
+    </message>
+    <message>
+        <source>HRDLog: upload stopped after the current request</source>
+        <translation>HRDLog: augšupielāde apturēta pēc pašreizējā pieprasījuma</translation>
+    </message>
+    <message>
         <source>Station changed; refresh the OQRS requests</source>
         <translation>Stacija ir mainīta; atsvaidziniet OQRS pieprasījumus</translation>
     </message>
@@ -13132,6 +22739,10 @@ Papildu lauki tiek saglabāti: %8</translation>
         <translation>Club Log: saglabātais QSO saraksts nav derīgs; nepieciešama saskaņošana</translation>
     </message>
     <message>
+        <source>Club Log: cannot review pending QSO data: %1</source>
+        <translation>Kluba žurnāls: nevar pārskatīt QSO datus: %1</translation>
+    </message>
+    <message>
         <source>Club Log: local QSO data changed; review the pending upload before resuming</source>
         <translation>Club Log: vietējie QSO dati ir mainīti; pirms atsākšanas pārskatiet gaidošo augšupielādi</translation>
     </message>
@@ -13148,8 +22759,112 @@ Papildu lauki tiek saglabāti: %8</translation>
         <translation>Personīgās Club Log pilnvaras jāsaglabā drošajā Club Log pieteikšanās datu laukā, nevis vecajā API atslēgas laukā</translation>
     </message>
     <message>
+        <source>Club Log: wait for the keychain operation to finish</source>
+        <translation>Kluba žurnāls: gaidīt, kamēr pabeigs atslēgas ķēdes darbību</translation>
+    </message>
+    <message>
+        <source>Wavelog: server changed; choose the station again</source>
+        <translation>Viļņu žurnāls: mainīts serveris; vēlreiz izvēlieties staciju</translation>
+    </message>
+    <message>
+        <source>Wavelog: a previous request needs review before another upload</source>
+        <translation>Wavelog: iepriekšējam pieprasījumam nepieciešams pārskats pirms citas augšupielādes</translation>
+    </message>
+    <message>
+        <source>LoTW: an earlier batch needs review before another upload</source>
+        <translation>LoTW: agrāk partijai nepieciešams pārskats pirms citas augšupielādes</translation>
+    </message>
+    <message>
+        <source>no credentials configured</source>
+        <translation>nav konfigurēti dati</translation>
+    </message>
+    <message>
+        <source>Wavelog: cannot clear the checkpoint; open its original log and review the remote QSO</source>
+        <translation>Wavelog: nevar notīrīt kontrolpunktu; atver savu sākotnējo žurnālu un pārskatīt attālināto QSO</translation>
+    </message>
+    <message>
+        <source>Wavelog: checkpoint cleared after operator review; QSO statuses were not changed</source>
+        <translation>Wavelog: kontrolpunkts noskaidrots pēc operatora pārbaudes; QSO statusi netika mainīti</translation>
+    </message>
+    <message>
+        <source>HRDLog: cannot clear the checkpoint; open its original log and review the remote QSO</source>
+        <translation>HRDLog: nevar notīrīt kontrolpunktu; atveriet savu sākotnējo žurnālu un pārskatīt attālināto QSO</translation>
+    </message>
+    <message>
+        <source>HRDLog: checkpoint cleared after operator review; QSO statuses were not changed</source>
+        <translation>HRDLog: kontrolpunkts noskaidrots pēc operatora pārbaudes; QSO statusi netika mainīti</translation>
+    </message>
+    <message>
+        <source>CRX: cannot clear the checkpoint; open its original log and review the remote QSO</source>
+        <translation>CRX: nevar notīrīt kontrolpunktu; atveriet savu sākotnējo žurnālu un apskatiet attālināto QSO</translation>
+    </message>
+    <message>
+        <source>CRX: checkpoint cleared after operator review; QSO statuses were not changed</source>
+        <translation>CRX: kontrolpunkts noskaidrots pēc operatora pārbaudes; QSO statusi netika mainīti</translation>
+    </message>
+    <message>
+        <source>CRX: cannot complete recovery; the request may have changed or still be running</source>
+        <translation>CRX: nevar pabeigt atgūšanu; pieprasījums var būt mainījies vai joprojām darbojas</translation>
+    </message>
+    <message>
+        <source>CRX: operator review recorded; local QSO statuses were not changed</source>
+        <translation>CRX: operatora pārskats ierakstīts; lokālie QSO statusi netika mainīti</translation>
+    </message>
+    <message>
+        <source>LoTW: an upload is still running; review it after it stops</source>
+        <translation>LoTW: augšupielādes joprojām darbojas; pārskata to pēc apturēšanas</translation>
+    </message>
+    <message>
+        <source>LoTW: cannot clear the checkpoint; open its original log and review the batch</source>
+        <translation>LoTW: nevar notīrīt kontrolpunktu; atver savu sākotnējo žurnālu un pārskata partiju</translation>
+    </message>
+    <message>
+        <source>LoTW: checkpoint cleared after operator review; QSO statuses were not changed</source>
+        <translation>LoTW: kontrolpunkts noskaidrots pēc operatora pārbaudes; QSO statusi netika mainīti</translation>
+    </message>
+    <message>
+        <source>%1: an upload is still in progress; try again shortly</source>
+        <translation>%1: notiek augšupielāde; mēģiniet drīz vēlreiz</translation>
+    </message>
+    <message>
+        <source>%1: the previous operation needs attention before retrying</source>
+        <translation>%1: iepriekšējai operācijai ir jāpievērš uzmanība, pirms atkārtoti mēģiniet</translation>
+    </message>
+    <message>
+        <source>%1: retrying the previous upload; the earlier result was not confirmed</source>
+        <translation>%1: atkārto iepriekšējo augšupielādi; iepriekšējais rezultāts netika apstiprināts</translation>
+    </message>
+    <message>
         <source>Club Log: this contact is already awaiting verification</source>
         <translation>Club Log: šis sakars jau gaida pārbaudi</translation>
+    </message>
+    <message>
+        <source>LoTW: cannot lock the upload checkpoint; no upload started</source>
+        <translation>LoTW: nevar bloķēt augšupielādes kontrolpunktu; augšupielādes nav sāktas</translation>
+    </message>
+    <message>
+        <source>LoTW: another upload or review is in progress</source>
+        <translation>LoTW: notiek vēl viena augšupielāde vai pārskatīšana</translation>
+    </message>
+    <message>
+        <source>LoTW: cannot verify the open log</source>
+        <translation>LoTW: nevar pārbaudīt atvērto žurnālu</translation>
+    </message>
+    <message>
+        <source>LoTW: cannot prepare the batch</source>
+        <translation>LoTW: nevar sagatavot partiju</translation>
+    </message>
+    <message>
+        <source>LoTW: cannot prepare the batch: %1</source>
+        <translation>LoTW: nevar sagatavot partiju: %1</translation>
+    </message>
+    <message>
+        <source>LoTW: cannot save the batch checkpoint; no upload started</source>
+        <translation>LoTW: nevar saglabāt partijas kontrolpunktu; augšupielāde nav palaista</translation>
+    </message>
+    <message>
+        <source>LoTW: cannot write the temporary ADIF</source>
+        <translation>LoTW: nevar rakstīt pagaidu ADIF</translation>
     </message>
     <message numerus="yes">
         <source>Club Log: %n QSO belong to another station and remain pending</source>
@@ -13164,12 +22879,72 @@ Papildu lauki tiek saglabāti: %8</translation>
         <translation>Club Log: neviens gaidošais sakars nepieder aktīvajai stacijai</translation>
     </message>
     <message>
+        <source>Club Log: finish reviewing the legacy API key in the system keystore</source>
+        <translation>Kluba žurnāls: pabeigt pārskatot mantoto API atslēgu sistēmas taustiņu</translation>
+    </message>
+    <message>
+        <source>Club Log: the legacy API key could not be read (%1)</source>
+        <translation>Kluba žurnāls: mantoto API atslēgu neizdevās nolasīt (%1)</translation>
+    </message>
+    <message>
+        <source>Club Log: cannot prepare batch: %1</source>
+        <translation>Kluba žurnāls: nevar sagatavot partiju: %1</translation>
+    </message>
+    <message>
+        <source>Club Log: invalid or conflicting ADIF; review the QSO before sending.</source>
+        <translation>Kluba žurnāls: nederīgs vai pretrunīgs ADIF; pirms nosūtīšanas pārskatīt QSO.</translation>
+    </message>
+    <message>
         <source>Club Log: an upload is unresolved or its checkpoint could not be saved; review it before sending</source>
         <translation>Club Log: augšupielāde nav atrisināta vai tās kontrolpunktu nevarēja saglabāt; pārskatiet to pirms sūtīšanas</translation>
     </message>
     <message>
+        <source>Wavelog: credentials are being changed; try again</source>
+        <translation>Wavelog: tiek mainīti dati; mēģiniet vēlreiz</translation>
+    </message>
+    <message>
+        <source>CRX: cannot create the recovery checkpoint; no request was sent</source>
+        <translation>CRX: nevar izveidot atgūšanas kontrolpunktu; netika nosūtīts pieprasījums</translation>
+    </message>
+    <message>
+        <source>%1: cannot prepare QSO %2: %3</source>
+        <translation>%1: nevar sagatavot QSO %2: %3</translation>
+    </message>
+    <message>
+        <source>CRX: QSO changed while preparing the request; try again</source>
+        <translation>CRX: QSO mainīts, gatavojot pieprasījumu; mēģiniet vēlreiz</translation>
+    </message>
+    <message>
+        <source>%1: could not save the upload status locally. Check the remote log before retrying.</source>
+        <translation>%1: neizdevās saglabāt augšupielādes statusu lokāli. Pārbaudiet attālināto žurnālu, pirms vēlreiz mēģiniet.</translation>
+    </message>
+    <message>
+        <source>Wavelog: server or station changed; choose the station again. No request was sent.</source>
+        <translation>Wavelog: serveris vai stacija mainīta; vēlreiz izvēlieties staciju. Neviens pieprasījums netika nosūtīts.</translation>
+    </message>
+    <message>
+        <source>Wavelog: cannot create the recovery checkpoint; no request was sent</source>
+        <translation>Wavelog: nevar izveidot atgūšanas kontrolpunktu; netika nosūtīts neviens pieprasījums</translation>
+    </message>
+    <message>
+        <source>HRDLog: cannot create the recovery checkpoint; no request was sent</source>
+        <translation>HRCLog: nevar izveidot atgūšanas kontrolpunktu; netika nosūtīts pieprasījums</translation>
+    </message>
+    <message>
+        <source>Wavelog: QSO changed while preparing the request; try again</source>
+        <translation>Wavelog: QSO mainīts, gatavojot pieprasījumu; mēģiniet vēlreiz</translation>
+    </message>
+    <message>
+        <source>HRDLog: QSO changed while preparing the request; try again</source>
+        <translation>HRDLog: QSO mainīts, gatavojot pieprasījumu; mēģiniet vēlreiz</translation>
+    </message>
+    <message>
         <source>Club Log: every contact was found in the log; upload processing details are unavailable</source>
         <translation>Club Log: visi sakari ir atrasti žurnālā; augšupielādes apstrādes dati nav pieejami</translation>
+    </message>
+    <message>
+        <source>Club Log: cannot review remaining QSO data: %1</source>
+        <translation>Kluba žurnāls: nevar pārskatīt atlikušos QSO datus: %1</translation>
     </message>
     <message>
         <source>Club Log: %1 contacts found; %2 still awaiting verification</source>
@@ -13188,6 +22963,10 @@ Papildu lauki tiek saglabāti: %8</translation>
         <translation>Automātiska augšupielāde uz Club Log ir apturēta: pirms atkārtošanas izlabojiet noraidītos sakarus</translation>
     </message>
     <message>
+        <source>LoTW: checkpoint could not be cleared; review the batch before retrying</source>
+        <translation>LoTW: kontrolpunkts nevar tikt noskaidrots; pirms atkārtotas importēšanas pārbaudiet partiju</translation>
+    </message>
+    <message>
         <source>Club Log: could not clear upload checkpoint; check before sending again</source>
         <translation>Club Log: augšupielādes kontrolpunktu nevarēja notīrīt; pārbaudiet pirms atkārtotas sūtīšanas</translation>
     </message>
@@ -13196,8 +22975,32 @@ Papildu lauki tiek saglabāti: %8</translation>
         <translation>Club Log: attālais rezultāts saņemts, bet vietējā saglabāšana neizdevās; kontrolpunkts saglabāts saskaņošanai</translation>
     </message>
     <message>
+        <source>Wavelog request is still in progress; wait for its result before reviewing the checkpoint</source>
+        <translation>Wavelog pieprasījums joprojām turpinās; gaidīt tā rezultātu, pirms pārskatīt kontrolpunktu</translation>
+    </message>
+    <message>
+        <source>HRDLog request is still in progress; wait for its result before reviewing the checkpoint</source>
+        <translation>HRDLog pieprasījums joprojām tiek gatavots; gaidiet tā rezultātu pirms kontrolpunkta pārskatīšanas</translation>
+    </message>
+    <message>
+        <source>CRX request is still in progress; wait for its result before reviewing the checkpoint</source>
+        <translation>CRX pieprasījums joprojām tiek gatavots; gaidiet tā rezultātu, pirms pārskatīt kontrolpunktu</translation>
+    </message>
+    <message>
+        <source>LoTW upload cancelled after launch; check the original batch in LoTW before retrying</source>
+        <translation>LoTW augšupielāde atcelta pēc palaišanas; pārbaudiet oriģinālo partiju iekš LoTW pirms atkārtotas importēšanas</translation>
+    </message>
+    <message>
         <source>Download received; see the import preview</source>
         <translation>Lejupielāde saņemta; skatiet importa priekšskatījumu</translation>
+    </message>
+    <message>
+        <source>Club Log: could not remove the legacy API key (%1)</source>
+        <translation>Kluba žurnāls: neizdevās noņemt mantoto API atslēgu (%1)</translation>
+    </message>
+    <message>
+        <source>Club Log: could not save the legacy API key in the system keystore</source>
+        <translation>Kluba žurnāls: neizdevās saglabāt mantoto API atslēgu sistēmas taustiņā</translation>
     </message>
 </context>
 <context>
@@ -13362,12 +23165,20 @@ Papildu lauki tiek saglabāti: %8</translation>
         <translation>Hamlib palaists uz %1 (modelis %2, %3 bodi)</translation>
     </message>
     <message>
+        <source>Radio profiles could not be read. The original settings were kept; restore a settings backup before changing radio profiles.</source>
+        <translation>Nevar nolasīt radio profilus. Sākotnējie iestatījumi tika saglabāti, atjaunot iestatījumu rezerves kopiju pirms radio profilu maiņas.</translation>
+    </message>
+    <message>
         <source>%1 is reserved for another program (Decodium): DecoDXLog does not open it. Pick another port in Setup → Radio, for instance the shared virtual port of Decodium, or change the reservation there</source>
         <translation>%1 ir rezervēts citai programmai (Decodium): DecoDXLog to neatver. Izvēlieties citu portu sadaļā Iestatījumi → Radio, piemēram, Decodium koplietoto virtuālo portu, vai tur mainiet rezervāciju</translation>
     </message>
     <message>
         <source>Shared CAT off</source>
         <translation>Koplietotā CAT izslēgta</translation>
+    </message>
+    <message>
+        <source>Shared CAT available on local network port %1</source>
+        <translation>Koplietošana CAT pieejama lokālajā tīklā %1</translation>
     </message>
     <message>
         <source>Shared CAT on 127.0.0.1:%1: other programs connect as &quot;Hamlib NET rigctl&quot;</source>
@@ -13523,6 +23334,18 @@ Papildu lauki tiek saglabāti: %8</translation>
     <message>
         <source>Rotor: memory &quot;%1&quot; at %2°</source>
         <translation>Rotors: atmiņa „%1” uz %2°</translation>
+    </message>
+    <message>
+        <source>Elevation control is unavailable with the ARCO connection.</source>
+        <translation>Pacēluma kontrole nav pieejama ar ARCO savienojumu.</translation>
+    </message>
+    <message>
+        <source>Connect the rotor before sending elevation.</source>
+        <translation>Pievienojiet rotoru pirms nosūtīšanas pacēlumu.</translation>
+    </message>
+    <message>
+        <source>Enter a valid azimuth.</source>
+        <translation>Ievadiet derīgu azimutu.</translation>
     </message>
     <message>
         <source>Simulated control box, starting…</source>
@@ -13859,6 +23682,18 @@ Papildu lauki tiek saglabāti: %8</translation>
 <context>
     <name>decolog::app::VoiceKeyerController</name>
     <message>
+        <source>Finish or cancel the pending settings import first.</source>
+        <translation>Vispirms pabeigt vai atcelt gaidītos iestatījumus importēt.</translation>
+    </message>
+    <message>
+        <source>Could not save the voice message review.</source>
+        <translation>Neizdevās saglabāt balss ziņojuma pārskatīšanu.</translation>
+    </message>
+    <message>
+        <source>Review voice messages and labels after the interrupted settings import.</source>
+        <translation>Pārskatīt balss ziņojumus un etiķetes pēc pārtrauktie iestatījumi importēt.</translation>
+    </message>
+    <message>
         <source>F%1 has no recorded message</source>
         <translation>F%1 nav ierakstītas ziņas</translation>
     </message>
@@ -13911,6 +23746,117 @@ Papildu lauki tiek saglabāti: %8</translation>
     </message>
 </context>
 <context>
+    <name>decolog::core</name>
+    <message>
+        <source>The destination exists and is not a POTA catalogue.</source>
+        <translation>Galamērķis pastāv un nav POTA katalogs.</translation>
+    </message>
+    <message>
+        <source>The CSV is unavailable or exceeds the size limit.</source>
+        <translation>CSV nav pieejams vai pārsniedz izmēru ierobežojumu.</translation>
+    </message>
+    <message>
+        <source>Cannot create a CSV snapshot.</source>
+        <translation>Neizdevās izveidot CSV momentuzņēmumu.</translation>
+    </message>
+    <message>
+        <source>Cannot copy the CSV snapshot.</source>
+        <translation>Nevar nokopēt CSV momentuzņēmumu.</translation>
+    </message>
+    <message>
+        <source>Catalogue import cancelled or cannot read the CSV.</source>
+        <translation>Kataloga imports atcelts vai nevar nolasīt CSV.</translation>
+    </message>
+    <message>
+        <source>Invalid POTA CSV header.</source>
+        <translation>Nederīga POTA CSV galvene.</translation>
+    </message>
+    <message>
+        <source>The POTA CSV is missing required columns.</source>
+        <translation>POTA CSV trūkst nepieciešamo aiļu.</translation>
+    </message>
+    <message>
+        <source>Cannot create the catalogue directory.</source>
+        <translation>Neizdevās izveidot kataloga mapi.</translation>
+    </message>
+    <message>
+        <source>Cannot create a temporary catalogue.</source>
+        <translation>Neizdevās izveidot pagaidu katalogu.</translation>
+    </message>
+    <message>
+        <source>Cannot create the temporary catalogue.</source>
+        <translation>Neizdevās izveidot pagaidu katalogu.</translation>
+    </message>
+    <message>
+        <source>Cannot initialise the catalogue.</source>
+        <translation>Neizdevās inicializēt katalogu.</translation>
+    </message>
+    <message>
+        <source>The CSV contains a malformed record.</source>
+        <translation>CSV satur kļūdainu ierakstu.</translation>
+    </message>
+    <message>
+        <source>The CSV contains an invalid reference or status.</source>
+        <translation>CSV satur nederīgu atsauci vai statusu.</translation>
+    </message>
+    <message>
+        <source>The CSV contains duplicate references or cannot be stored.</source>
+        <translation>CSV satur atkārtotas atsauces vai to nevar uzglabāt.</translation>
+    </message>
+    <message>
+        <source>Catalogue import cancelled.</source>
+        <translation>Katalogs imports atcelts.</translation>
+    </message>
+    <message>
+        <source>The CSV is empty or cannot be read.</source>
+        <translation>CSV ir tukšs vai to nevar nolasīt.</translation>
+    </message>
+    <message>
+        <source>Cannot store catalogue metadata.</source>
+        <translation>Neizdevās saglabāt kataloga metadatus.</translation>
+    </message>
+    <message>
+        <source>Cannot commit the catalogue.</source>
+        <translation>Nevar nodot katalogu.</translation>
+    </message>
+    <message>
+        <source>The destination changed and is not a POTA catalogue.</source>
+        <translation>Galamērķis mainīts un nav POTA katalogs.</translation>
+    </message>
+    <message>
+        <source>Cannot save the catalogue.</source>
+        <translation>Nevar saglabāt katalogu.</translation>
+    </message>
+    <message>
+        <source>Catalogue import cancelled or cannot read the catalogue.</source>
+        <translation>Kataloga importēšana atcelta vai nevar nolasīt katalogu.</translation>
+    </message>
+    <message>
+        <source>Cannot commit the catalogue file.</source>
+        <translation>Nevar nodot kataloga failu.</translation>
+    </message>
+    <message>
+        <source>The destination exists and is not a SOTA catalogue.</source>
+        <translation>Galamērķis pastāv un nav SOTA katalogs.</translation>
+    </message>
+    <message>
+        <source>The SOTA CSV header or version is invalid.</source>
+        <translation>SOTA CSV galvene vai versija nav derīga.</translation>
+    </message>
+    <message>
+        <source>The SOTA CSV is missing required columns.</source>
+        <translation>SOTA CSV trūkst nepieciešamo aiļu.</translation>
+    </message>
+    <message>
+        <source>The CSV contains an invalid reference or validity period.</source>
+        <translation>CSV satur nederīgu atsauces vai derīguma termiņu.</translation>
+    </message>
+    <message>
+        <source>The destination changed and is not a SOTA catalogue.</source>
+        <translation>Galamērķis mainīts un nav SOTA katalogs.</translation>
+    </message>
+</context>
+<context>
     <name>decolog::core::CallbookClient</name>
     <message>
         <source>%1 not found on %2</source>
@@ -13934,6 +23880,21 @@ Papildu lauki tiek saglabāti: %8</translation>
     </message>
 </context>
 <context>
+    <name>decolog::core::CatShare</name>
+    <message>
+        <source>Shared CAT client disconnected before releasing PTT. Release requested.</source>
+        <translation>Koplietošanas CAT klients atvienojās, pirms atbrīvot PTT. Izlaide pieprasīta.</translation>
+    </message>
+    <message>
+        <source>The radio reported RX before the shared CAT client released PTT.</source>
+        <translation>Radio ziņoja RX pirms koplietošanas CAT klients izlaida PTT.</translation>
+    </message>
+    <message>
+        <source>PTT status unavailable during shared CAT transmission.</source>
+        <translation>PTT statuss nav pieejams dalītas CAT pārraides laikā.</translation>
+    </message>
+</context>
+<context>
     <name>decolog::core::CloudSync</name>
     <message>
         <source>This Cloud server does not know shared logs yet: it has to be updated.</source>
@@ -13942,6 +23903,10 @@ Papildu lauki tiek saglabāti: %8</translation>
     <message>
         <source>This Cloud server does not know this request (%1): it is older than your DecoDXLog and has to be updated.</source>
         <translation>Šis Cloud serveris šo pieprasījumu nepazīst (%1): tas ir vecāks par tavu DecoDXLog un ir jāatjaunina.</translation>
+    </message>
+    <message>
+        <source>Invalid Cloud download response</source>
+        <translation>Nederīga mākoņa lejupielādes atbilde</translation>
     </message>
 </context>
 <context>
@@ -14208,6 +24173,18 @@ Papildu lauki tiek saglabāti: %8</translation>
         <translation>Tikai šī profila QSO; tukšs = vispārējais konts</translation>
     </message>
     <message>
+        <source>A credential operation is already in progress for this service</source>
+        <translation>Šim pakalpojumam jau tiek veikta atrunu darbība</translation>
+    </message>
+    <message>
+        <source>Wavelog credentials are being changed by another process</source>
+        <translation>Viļņu žurnalēšanas dati tiek mainīti ar citu procesu</translation>
+    </message>
+    <message>
+        <source>Cannot record the credential change</source>
+        <translation>Nevar ierakstīt kredentiskās izmaiņas</translation>
+    </message>
+    <message>
         <source>Account saved</source>
         <translation>Konts saglabāts</translation>
     </message>
@@ -14222,6 +24199,10 @@ Papildu lauki tiek saglabāti: %8</translation>
     <message>
         <source>Removed</source>
         <translation>Noņemts</translation>
+    </message>
+    <message>
+        <source>System keystore did not respond; check for a permission request</source>
+        <translation>Sistēmas taustiņš neatbildēja; pārbaudiet atļaujas pieprasījumu</translation>
     </message>
     <message>
         <source>No system keystore in this build</source>
@@ -14275,6 +24256,157 @@ Papildu lauki tiek saglabāti: %8</translation>
         <source>Cannot read the system keystore</source>
         <translation>Nevar nolasīt sistēmas atslēgu glabātuvi</translation>
     </message>
+    <message>
+        <source>Could not remove the credential</source>
+        <translation>Neizdevās noņemt akreditācijas dokumentu</translation>
+    </message>
+</context>
+<context>
+    <name>decolog::core::CredentialTransferJob</name>
+    <message>
+        <source>Open a saved log, choose a safe local file and use a password of at least 12 characters.</source>
+        <translation>Atvērt saglabāto žurnālu, izvēlēties drošu lokālo failu un izmantot paroli vismaz 12 rakstzīmes.</translation>
+    </message>
+    <message>
+        <source>Cannot read credential settings; no file was written.</source>
+        <translation>Nevar nolasīt akreditācijas iestatījumus; neviens fails nav ierakstīts.</translation>
+    </message>
+    <message>
+        <source>Some credentials need review: %1. You can export the available credentials separately.</source>
+        <translation>Daži akreditācijas dati ir jāpārskata: %1. Pieejamos akreditācijas datus var eksportēt atsevišķi.</translation>
+    </message>
+    <message>
+        <source>A saved cluster password has no matching source or needs review; no file was written.</source>
+        <translation>Saglabātajai kopas parolei nav atbilstoša avota vai vajadzību pārskata; neviens fails nav ierakstīts.</translation>
+    </message>
+    <message>
+        <source>Cannot read the cluster sources; no file was written.</source>
+        <translation>Nevar nolasīt klastera avotus; netika rakstīts neviens fails.</translation>
+    </message>
+    <message>
+        <source>A cluster source changed; no file was written.</source>
+        <translation>Klastera avots mainīts; neviens fails netika ierakstīts.</translation>
+    </message>
+    <message>
+        <source>There are no stored service credentials to export.</source>
+        <translation>Eksportēšanai nav saglabāto pakalpojumu akreditācijas datu.</translation>
+    </message>
+    <message>
+        <source>A credential or station changed during export; no file was written.</source>
+        <translation>Eksportēšanas laikā mainīts kredents vai stacija; netika rakstīta neviena datne.</translation>
+    </message>
+    <message>
+        <source>Reading credentials from the system keychain…</source>
+        <translation>Lasa akreditācijas datus no sistēmas atslēgu ķēdes...</translation>
+    </message>
+    <message>
+        <source>The log changed; no credential file was written.</source>
+        <translation>Žurnāls ir mainīts; netika uzrakstīts neviens kredentāls fails.</translation>
+    </message>
+    <message>
+        <source>Could not protect the credentials; no file was written.</source>
+        <translation>Neizdevās aizsargāt datus; netika rakstīts neviens fails.</translation>
+    </message>
+    <message>
+        <source>Choose a safe file outside the log database.</source>
+        <translation>Izvēlieties drošu failu ārpus žurnāla datubāzes.</translation>
+    </message>
+    <message>
+        <source>Could not write the protected credential file.</source>
+        <translation>Neizdevās ierakstīt aizsargātu kredentiālo failu.</translation>
+    </message>
+    <message>
+        <source>Protected credentials exported; %1 unavailable credentials were omitted.</source>
+        <translation>Aizsargātie akreditācijas dati tika eksportēti; %1 nepieejamie dati tika izlaisti.</translation>
+    </message>
+    <message>
+        <source>Protected credentials exported.</source>
+        <translation>Aizsargājamie akreditācijas dati tiek eksportēti.</translation>
+    </message>
+    <message>
+        <source>Open a saved log and choose a protected credential file.</source>
+        <translation>Atver saglabāto žurnālu un izvēlieties aizsargātu kredentālo failu.</translation>
+    </message>
+    <message>
+        <source>Could not read the protected credential file.</source>
+        <translation>Neizdevās nolasīt aizsargātu kredentiālo failu.</translation>
+    </message>
+    <message>
+        <source>Password incorrect or protected credential file invalid.</source>
+        <translation>Parole nepareiza vai aizsargāta credential fails nederīgs.</translation>
+    </message>
+    <message>
+        <source>A cluster source is missing or differs in host, port or login. Import and review the sources first.</source>
+        <translation>Klastera avots trūkst vai atšķiras resursdatorā, portā vai pieteikšanās laikā. Vispirms importē un pārskata avotus.</translation>
+    </message>
+    <message>
+        <source>A station profile is missing. Import the settings and profiles first.</source>
+        <translation>Trūkst stacijas profila. Vispirms importējiet iestatījumus un profilus.</translation>
+    </message>
+    <message>
+        <source>No credentials imported; %1 already exist. The file omitted %2 unavailable credentials.</source>
+        <translation>Nav importētu datu; %1 jau eksistē. Fails izlaida %2 nepieejamus datus.</translation>
+    </message>
+    <message>
+        <source>No credentials imported; %1 already exist.</source>
+        <translation>Dati nav importēti; %1 jau eksistē.</translation>
+    </message>
+    <message>
+        <source>Wait for the current QSL upload to finish before importing credentials.</source>
+        <translation>Pagaidiet, līdz pašreizējā QSL augšupielāde pabeigs importēt akreditācijas datus.</translation>
+    </message>
+    <message>
+        <source>Saving credentials in the system keychain…</source>
+        <translation>Saglabā akreditācijas datus sistēmas atslēgu ķēdē...</translation>
+    </message>
+    <message>
+        <source>The log changed; %1 credentials were imported.</source>
+        <translation>Žurnāls mainīts; tika importēti %1 akreditācijas dati.</translation>
+    </message>
+    <message>
+        <source>Imported %1 credentials; %2 existing credentials were kept. The file omitted %3 unavailable credentials.</source>
+        <translation>Importētie %1 dati; %2 esošie dati tika saglabāti. Fails izlaida %3 nepieejamos datus.</translation>
+    </message>
+    <message>
+        <source>Imported %1 credentials; %2 existing credentials were kept.</source>
+        <translation>Importētie %1 dati; %2 esošie dati tika saglabāti.</translation>
+    </message>
+    <message>
+        <source>A station profile changed; %1 credentials were imported.</source>
+        <translation>Mainījās stacijas profils; tika importēti %1 akreditācijas dati.</translation>
+    </message>
+    <message>
+        <source>Could not restore cluster commands; disconnect the source and retry. %1 entries were imported.</source>
+        <translation>Neizdevās atjaunot klastera komandas; atvienojiet avotu un vēlreiz mēģiniet. %1 ieraksti tika importēti.</translation>
+    </message>
+    <message>
+        <source>A credential could not be read or changed during export; no file was written.</source>
+        <translation>Eksportēšanas laikā nevarēja nolasīt vai mainīt kredentiālu; netika rakstīts neviens fails.</translation>
+    </message>
+    <message>
+        <source>Could not bind the node password to its source; %1 credentials were imported.</source>
+        <translation>Neizdevās piesaistīt mezgla paroli avotam; tika importēti %1 dati.</translation>
+    </message>
+    <message>
+        <source>Could not check the system keychain; %1 credentials were imported. You can retry.</source>
+        <translation>Neizdevās pārbaudīt sistēmas atslēgu ķēdi; tika importēti %1 dati. Jūs varat vēlreiz mēģināt.</translation>
+    </message>
+    <message>
+        <source>Could not prepare the services for credential import.</source>
+        <translation>Neizdevās sagatavot servisus kredentiālajam importam.</translation>
+    </message>
+    <message>
+        <source>Could not save a credential; %1 were imported. You can retry.</source>
+        <translation>Neizdevās saglabāt kredentiālu. Tika importēts %1. Jūs varat vēlreiz mēģināt.</translation>
+    </message>
+    <message>
+        <source>The legacy Club Log key was stored securely, but another key is active. Review the setting.</source>
+        <translation>Mantojums Club Log taustiņš tika saglabāts droši, bet vēl viens taustiņš ir aktīvs. Pārskatiet iestatījumu.</translation>
+    </message>
+    <message>
+        <source>Waiting for the system keychain. Check for an authorization request.</source>
+        <translation>Gaida sistēmas atslēgu ķēdi. Pārbaudiet, vai nav autorizācijas pieprasījuma.</translation>
+    </message>
 </context>
 <context>
     <name>decolog::core::CwKeyer</name>
@@ -14295,7 +24427,26 @@ Papildu lauki tiek saglabāti: %8</translation>
     </message>
 </context>
 <context>
+    <name>decolog::core::DecoPortLogServer</name>
+    <message>
+        <source>no password: DecoPort does not run unsigned</source>
+        <translation>nav paroles: DecoPort nedarbojas bez paraksta</translation>
+    </message>
+    <message>
+        <source>DecoPort: %1 ignored for %2 minutes, wrong or missing signature</source>
+        <translation>DecoPort: %1 tiek ignorēts %2 minūtes, nepareizs vai trūkstošs paraksts</translation>
+    </message>
+    <message>
+        <source>DecoPort: QSO %1 not sent, the record is empty or too long</source>
+        <translation>DecoPort: QSO %1 nav nosūtīts, ieraksts ir tukšs vai pārāk garš</translation>
+    </message>
+</context>
+<context>
     <name>decolog::core::LotwClient</name>
+    <message>
+        <source>LoTW: username and password are required</source>
+        <translation>LoTW: nepieciešams lietotājvārds un parole</translation>
+    </message>
     <message>
         <source>LoTW: download cancelled</source>
         <translation>LoTW: lejupielāde atcelta</translation>
@@ -14333,6 +24484,357 @@ Papildu lauki tiek saglabāti: %8</translation>
     </message>
 </context>
 <context>
+    <name>decolog::core::PredictPassPlanner</name>
+    <message>
+        <source>Invalid pass response size</source>
+        <translation>Nederīgs pass response size</translation>
+    </message>
+</context>
+<context>
+    <name>decolog::core::PredictTracker</name>
+    <message>
+        <source>A current tracker reading and current orbital data are required.</source>
+        <translation>Vajadzīgi pašreizējie marķiera nolasīšanas un pašreizējie orbitālie dati.</translation>
+    </message>
+    <message>
+        <source>Read the selected satellite before pointing the rotor.</source>
+        <translation>Izlasiet izvēlēto pavadoni pirms tēmēšanas uz rotoru.</translation>
+    </message>
+    <message>
+        <source>The satellite is below the horizon or its position is invalid.</source>
+        <translation>Pavadonis atrodas zem horizonta vai arī tā novietojums nav derīgs.</translation>
+    </message>
+    <message>
+        <source>Enter finite positive nominal frequencies.</source>
+        <translation>Ievadīt galīgās pozitīvās nominālās frekvences.</translation>
+    </message>
+    <message>
+        <source>Independent frequencies do not use a transponder offset.</source>
+        <translation>Neatkarīgās frekvencēs neizmanto transpondera nobīdes.</translation>
+    </message>
+    <message>
+        <source>Enter a positive half bandwidth and an offset inside it.</source>
+        <translation>Ievadiet pozitīvu pusi joslas platumu un nobīdes iekšpusē.</translation>
+    </message>
+    <message>
+        <source>Unsupported transponder mapping.</source>
+        <translation>Neatbalstīta transponderu kartēšana.</translation>
+    </message>
+    <message>
+        <source>The resulting nominal frequencies are invalid.</source>
+        <translation>Iegūtās nominālās frekvences nav derīgas.</translation>
+    </message>
+    <message>
+        <source>A current PREDICT reading is required</source>
+        <translation>Nepieciešama pašreizēja PREDICT nolasīšana</translation>
+    </message>
+    <message>
+        <source>Enter valid positive TX and RX frequencies in MHz</source>
+        <translation>Ievadiet derīgas pozitīvas TX un RX frekvences MHz</translation>
+    </message>
+    <message>
+        <source>The tracker reading has expired; read it again</source>
+        <translation>Trakera lasīšanas termiņš ir beidzies; vēlreiz to izlasiet</translation>
+    </message>
+    <message>
+        <source>Orbital data is old or dated in the future</source>
+        <translation>Orbitālie dati ir veci vai datēti nākotnē</translation>
+    </message>
+    <message>
+        <source>Doppler correction produced an invalid frequency</source>
+        <translation>Doplera korekcija uzrādīja nederīgu frekvenci</translation>
+    </message>
+</context>
+<context>
+    <name>decolog::core::QslOcrAcquisition</name>
+    <message>
+        <source>Choose a completed OCR image and one to 100 QSO</source>
+        <translation>Izvēlieties pabeigto OCR attēlu un vienu no 100 QSO</translation>
+    </message>
+    <message>
+        <source>Cannot open review history</source>
+        <translation>Neizdevās atvērt pārskata vēsturi</translation>
+    </message>
+    <message>
+        <source>Acquisition is unavailable</source>
+        <translation>Iegāde nav pieejama</translation>
+    </message>
+    <message>
+        <source>Cannot read review history</source>
+        <translation>Neizdevās nolasīt atsauksmju vēsturi</translation>
+    </message>
+    <message>
+        <source>Review history cancelled</source>
+        <translation>Pārskatīšanas vēsture atcelta</translation>
+    </message>
+    <message>
+        <source>Choose an open file-backed log</source>
+        <translation>Izvēlieties atvērtu ar failu atbalstītu žurnālu</translation>
+    </message>
+    <message>
+        <source>Choose an acquisition and a reviewed text of at most 65536 characters</source>
+        <translation>Izvēlieties iegādi un pārskatītu tekstu ne vairāk kā 65536 rakstzīmes</translation>
+    </message>
+    <message>
+        <source>Acquisition is unavailable or undone</source>
+        <translation>Iegāde nav pieejama vai ir atsaukta</translation>
+    </message>
+    <message>
+        <source>Review changed; refresh before saving</source>
+        <translation>Atsauksme mainīta; atsvaidzināšana pirms saglabāšanas</translation>
+    </message>
+    <message>
+        <source>Cannot save the reviewed text</source>
+        <translation>Nevar saglabāt pārskatīto tekstu</translation>
+    </message>
+    <message>
+        <source>Invalid OCR acquisition</source>
+        <translation>Nederīga OCR iegāde</translation>
+    </message>
+    <message>
+        <source>The selected log is unavailable</source>
+        <translation>Izvēlētais žurnāls nav pieejams</translation>
+    </message>
+    <message>
+        <source>Invalid or duplicate QSO selection</source>
+        <translation>Nederīga vai dublē QSO iezīmēšana</translation>
+    </message>
+    <message>
+        <source>The OCR image copy is unavailable</source>
+        <translation>OCR attēla kopija nav pieejama</translation>
+    </message>
+    <message>
+        <source>Acquisition cancelled</source>
+        <translation>Iegāde atcelta</translation>
+    </message>
+    <message>
+        <source>The OCR image copy changed; read the image again</source>
+        <translation>Mainīta OCR attēla kopija; vēlreiz izlasiet attēlu</translation>
+    </message>
+    <message>
+        <source>A selected QSO changed or is no longer available; search again</source>
+        <translation>Izvēlētais QSO ir mainīts vai vairs nav pieejams; meklēt vēlreiz</translation>
+    </message>
+    <message>
+        <source>The existing attachment does not match the image copy; review the QSL archive</source>
+        <translation>Esošais pielikums neatbilst attēla kopijai; skatiet QSL arhīvu</translation>
+    </message>
+    <message>
+        <source>Cannot save the OCR acquisition</source>
+        <translation>Nevar saglabāt OCR iegādi</translation>
+    </message>
+    <message>
+        <source>Choose a QSO in an open file-backed log</source>
+        <translation>Izvēlieties QSO atvērtā failu atbalstītā logā</translation>
+    </message>
+    <message>
+        <source>Cannot open the log for reviewing acquisitions</source>
+        <translation>Nevar atvērt žurnālu pirkumu pārskatīšanai</translation>
+    </message>
+    <message>
+        <source>Cannot review OCR acquisitions</source>
+        <translation>Nevar pārskatīt OCR iegādes</translation>
+    </message>
+    <message>
+        <source>Review cancelled</source>
+        <translation>Pārskatīšana atcelta</translation>
+    </message>
+    <message>
+        <source>The open log changed</source>
+        <translation>Atvērtais žurnāls mainīts</translation>
+    </message>
+    <message>
+        <source>The operation was saved in the original log; the open log has changed. Review the original log before repeating it.</source>
+        <translation>Darbība tika saglabāta oriģinālajā žurnālā. Atvērtais žurnāls ir mainījies. Pārskatiet sākotnējo žurnālu pirms tā atkārtošanas.</translation>
+    </message>
+    <message>
+        <source>The operation failed in the original log; the open log has changed. %1</source>
+        <translation>Darbība oriģinālajā žurnālā neizdevās; atvērtais žurnāls ir mainījies. %1</translation>
+    </message>
+    <message>
+        <source>Choose a saved OCR acquisition</source>
+        <translation>Izvēlieties saglabāto OCR iegādi</translation>
+    </message>
+    <message>
+        <source>Undo cancelled</source>
+        <translation>Atcelt atceltu</translation>
+    </message>
+    <message>
+        <source>Acquisition is unavailable or already undone</source>
+        <translation>Iegāde nav pieejama vai jau ir atsaukta</translation>
+    </message>
+    <message>
+        <source>A QSO or attachment link changed; undo requires manual review</source>
+        <translation>QSO vai pielikuma saite mainīta; atsaukšana prasa manuālu pārskatīšanu</translation>
+    </message>
+    <message>
+        <source>Acquisition has no recorded QSO</source>
+        <translation>Iegāde nav reģistrēta QSO</translation>
+    </message>
+    <message>
+        <source>Cannot undo the OCR acquisition</source>
+        <translation>Nevar atsaukt OCR iegūšanu</translation>
+    </message>
+</context>
+<context>
+    <name>decolog::core::QslOcrSearch</name>
+    <message>
+        <source>Choose a valid UTC date and time</source>
+        <translation>Izvēlieties derīgu UTC datumu un laiku</translation>
+    </message>
+    <message>
+        <source>Choose a callsign and an open file-backed log</source>
+        <translation>Izvēlieties zvana un atvērtu ar failu aprīkots žurnālu</translation>
+    </message>
+    <message>
+        <source>Cannot open the log for searching</source>
+        <translation>Neizdevās atvērt žurnālu meklēšanai</translation>
+    </message>
+    <message>
+        <source>Cannot search the log</source>
+        <translation>Nevar pārmeklēt žurnālu</translation>
+    </message>
+    <message>
+        <source>Search cancelled</source>
+        <translation>Meklēšana atcelta</translation>
+    </message>
+    <message>
+        <source>The open log changed</source>
+        <translation>Atvērtais žurnāls mainīts</translation>
+    </message>
+</context>
+<context>
+    <name>decolog::core::RadioNet</name>
+    <message>
+        <source>Log is not open</source>
+        <translation>Žurnāls nav atvērts</translation>
+    </message>
+    <message>
+        <source>Radio net session not found</source>
+        <translation>Nav atrasta radio tīkla sesija</translation>
+    </message>
+    <message>
+        <source>Enter a session name (up to 160 characters)</source>
+        <translation>Ievadiet sesijas nosaukumu (līdz 160 rakstzīmēm)</translation>
+    </message>
+    <message>
+        <source>Enter a reminder duration from 1 to 86400 seconds</source>
+        <translation>Ievadiet atgādinājuma ilgumu no 1 līdz 86400 sekundēm</translation>
+    </message>
+    <message>
+        <source>Cannot save session</source>
+        <translation>Neizdevās saglabāt sesiju</translation>
+    </message>
+    <message>
+        <source>Open an active radio net first</source>
+        <translation>Vispirms atveriet aktīvo radiotīklu</translation>
+    </message>
+    <message>
+        <source>The log file changed; reopen it</source>
+        <translation>Mainīts žurnāla fails, atkārtoti atvērt to</translation>
+    </message>
+    <message>
+        <source>Invalid radio net reminder deadline</source>
+        <translation>Nederīgs atgādinājuma termiņš par radio tīklu</translation>
+    </message>
+    <message>
+        <source>Radio net session changed; select it again</source>
+        <translation>Mainīta radio tīkla sesija; izvēlieties to vēlreiz</translation>
+    </message>
+    <message>
+        <source>Use 2–32 letters, digits or slashes for the callsign</source>
+        <translation>Izmantot 2–32 burtus, ciparus vai slīpsvītrus izsaukumam</translation>
+    </message>
+    <message>
+        <source>Name or notes are too long</source>
+        <translation>Vārds vai piezīmes ir pārāk garas</translation>
+    </message>
+    <message>
+        <source>Cannot save check-in</source>
+        <translation>Nevar saglabāt reģistrēšanos</translation>
+    </message>
+    <message>
+        <source>Participant changed; reopen the editor</source>
+        <translation>Dalībnieks mainīts; atkārtoti atver redaktoru</translation>
+    </message>
+    <message>
+        <source>Cannot save participant</source>
+        <translation>Nevar saglabāt dalībnieku</translation>
+    </message>
+    <message>
+        <source>Invalid participant status</source>
+        <translation>Nederīgs dalībnieka statuss</translation>
+    </message>
+    <message>
+        <source>Participant not found</source>
+        <translation>Dalībnieki nav atrasti</translation>
+    </message>
+    <message>
+        <source>Cannot save status</source>
+        <translation>Nevar saglabāt statusu</translation>
+    </message>
+    <message>
+        <source>No available participants</source>
+        <translation>Dalībnieki nav pieejami</translation>
+    </message>
+    <message>
+        <source>Cannot save turn</source>
+        <translation>Nevar saglabāt pagriezienu</translation>
+    </message>
+    <message>
+        <source>Invalid movement</source>
+        <translation>Nederīga kustība</translation>
+    </message>
+    <message>
+        <source>Participant is already at the edge</source>
+        <translation>Dalībnieks jau ir pie malas</translation>
+    </message>
+    <message>
+        <source>Cannot reorder participant</source>
+        <translation>Nevar pārkārtot dalībnieku</translation>
+    </message>
+    <message>
+        <source>Cannot close session</source>
+        <translation>Neizdevās aizvērt sesiju</translation>
+    </message>
+    <message>
+        <source>Select a closed session</source>
+        <translation>Izvēlieties slēgtu sesiju</translation>
+    </message>
+    <message>
+        <source>Cannot reopen session</source>
+        <translation>Neizdevās atkārtoti atvērt sesiju</translation>
+    </message>
+    <message>
+        <source>Select a session and a local export file</source>
+        <translation>Izvēlieties sesiju un lokālo eksporta failu</translation>
+    </message>
+    <message>
+        <source>A file-backed log is required for export</source>
+        <translation>Eksportam nepieciešams ar failu aprīkots žurnāls</translation>
+    </message>
+    <message>
+        <source>The log file changed; reopen it before exporting</source>
+        <translation>Mainīts žurnāla fails; atkārtoti atvērt to pirms eksportēšanas</translation>
+    </message>
+    <message>
+        <source>Choose a file outside the open log database</source>
+        <translation>Izvēlieties failu ārpus atvērtā žurnāla datubāzes</translation>
+    </message>
+    <message>
+        <source>Export cancelled</source>
+        <translation>Eksports atcelts</translation>
+    </message>
+    <message>
+        <source>Export saved from the original log %1; the current log or session changed.</source>
+        <translation>Eksportēt saglabāto no oriģinālā žurnāla %1; izmainīts pašreizējais žurnāls vai sesija.</translation>
+    </message>
+    <message>
+        <source>Export from the original log %1 failed: %2</source>
+        <translation>Neizdevās eksportēt no oriģinālā log %1: %2</translation>
+    </message>
+</context>
+<context>
     <name>decolog::core::RigControl</name>
     <message>
         <source>Radio connected (rigctld %1:%2)</source>
@@ -14349,6 +24851,30 @@ Papildu lauki tiek saglabāti: %8</translation>
     <message>
         <source>Radio off</source>
         <translation>Radio izslēgta</translation>
+    </message>
+    <message>
+        <source>Shared CAT: the radio has not confirmed RX yet. PTT release is still in progress.</source>
+        <translation>Dalīta CAT: radio vēl nav apstiprinājusi RX. PTT atbrīvošana joprojām turpinās.</translation>
+    </message>
+    <message>
+        <source>PTT release was not acknowledged. Check the radio&apos;s TX state.</source>
+        <translation>PTT atbrīvošana netika apstiprināta. Pārbaudiet radio TX stāvokli.</translation>
+    </message>
+    <message>
+        <source>Shared CAT: frequency check timed out before transmission.</source>
+        <translation>Dalīta CAT: frekvenču pārbaude noildzis pirms pārraides.</translation>
+    </message>
+    <message>
+        <source>Shared CAT: TX could not be confirmed; releasing PTT. Check the radio connection and PTT readback.</source>
+        <translation>Koplietošanas CAT: TX nevar apstiprināt; atbrīvo PTT. Pārbaudiet radio savienojumu un PTT readback.</translation>
+    </message>
+    <message>
+        <source>Shared CAT: requested %1 Hz, radio reports %2 Hz. Transmission cancelled.</source>
+        <translation>Dalīta CAT: pieprasīts %1 Hz, radio ziņo %2 Hz. Pārraide atcelta.</translation>
+    </message>
+    <message>
+        <source>Shared CAT: could not verify the frequency before transmission.</source>
+        <translation>Dalīta CAT: nespēja pārbaudīt frekvenci pirms pārraides.</translation>
     </message>
     <message>
         <source>The radio is not connected: nothing sent in CW</source>
@@ -14453,6 +24979,10 @@ Papildu lauki tiek saglabāti: %8</translation>
 <context>
     <name>decolog::core::RotorLink</name>
     <message>
+        <source>rotctld position has expired</source>
+        <translation>pīkstiens ir beidzies</translation>
+    </message>
+    <message>
         <source>Rotor: connected to DecoRotor on %1:%2</source>
         <translation>Rotors: pieslēgts DecoRotor uz %1:%2</translation>
     </message>
@@ -14488,12 +25018,110 @@ Papildu lauki tiek saglabāti: %8</translation>
         <source>Rotor: connected to MicroHAM ARCO on %1</source>
         <translation>Rotors: savienots ar MicroHAM ARCO uz %1</translation>
     </message>
+    <message>
+        <source>Rotor gateway reported an unspecified error</source>
+        <translation>Rotora vārteja ziņoja par neprecizētu kļūdu</translation>
+    </message>
+    <message>
+        <source>rotctld command rejected: %1</source>
+        <translation>rotctld komanda noraidīta: %1</translation>
+    </message>
+    <message>
+        <source>Invalid rotctld position response</source>
+        <translation>Nederīga punkcijas pozīcijas atbilde</translation>
+    </message>
+</context>
+<context>
+    <name>decolog::core::RoverSession</name>
+    <message>
+        <source>Log is not open</source>
+        <translation>Žurnāls nav atvērts</translation>
+    </message>
+    <message>
+        <source>Enter a session name and a valid locator</source>
+        <translation>Ievadiet sesijas nosaukumu un derīgu vietu</translation>
+    </message>
+    <message>
+        <source>The selected station profile is not available</source>
+        <translation>Izvēlētais stacijas profils nav pieejams</translation>
+    </message>
+    <message>
+        <source>Cannot save rover session</source>
+        <translation>Neizdevās saglabāt rover sesiju</translation>
+    </message>
+    <message>
+        <source>Enter a valid locator</source>
+        <translation>Ievadiet derīgu vietrādi</translation>
+    </message>
+    <message>
+        <source>Start a rover session first</source>
+        <translation>Sākt ievadsesiju vispirms</translation>
+    </message>
+    <message>
+        <source>Cannot save rover position</source>
+        <translation>Nevar saglabāt rover pozīciju</translation>
+    </message>
+    <message>
+        <source>No active rover session</source>
+        <translation>Nav aktīva ievadsesijas</translation>
+    </message>
+    <message>
+        <source>Rover session not found</source>
+        <translation>Nav atrasta Rover sesija</translation>
+    </message>
+    <message>
+        <source>Cannot read rover session</source>
+        <translation>Nevar nolasīt rover sesiju</translation>
+    </message>
+    <message>
+        <source>The QSO time is outside the rover position history</source>
+        <translation>QSO laiks ir ārpus Rover pozīcijas vēstures</translation>
+    </message>
+    <message>
+        <source>Several rover positions were recorded in this minute; resolve the QSO locator manually</source>
+        <translation>Šajā minūtē tika reģistrētas vairākas rotācijas pozīcijas; atrisināt QSO vietrādi manuāli</translation>
+    </message>
+    <message>
+        <source>Cannot read rover position history</source>
+        <translation>Nevar nolasīt rover pozīcijas vēsturi</translation>
+    </message>
+    <message>
+        <source>System clock moved backwards; cannot record rover position</source>
+        <translation>Sistēmas pulkstenis pārvietots atpakaļ; nevar ierakstīt rotācijas pozīciju</translation>
+    </message>
 </context>
 <context>
     <name>decolog::core::SolarFetcher</name>
     <message>
         <source>The solar data cannot be read</source>
         <translation>Saules datus nevar nolasīt</translation>
+    </message>
+</context>
+<context>
+    <name>decolog::core::SotaCatalogue</name>
+    <message>
+        <source>The download exceeds the size limit.</source>
+        <translation>Lejupielāde pārsniedz izmēra ierobežojumu.</translation>
+    </message>
+    <message>
+        <source>The download is too large or cannot be saved.</source>
+        <translation>Lejupielāde ir pārāk liela vai to nevar saglabāt.</translation>
+    </message>
+    <message>
+        <source>Catalogue update cancelled.</source>
+        <translation>Kataloga Atjaunināšana atcelta.</translation>
+    </message>
+    <message>
+        <source>The catalogue redirect is not permitted.</source>
+        <translation>Kataloga pāradresēšana nav atļauta.</translation>
+    </message>
+    <message>
+        <source>Cannot reset the download file.</source>
+        <translation>Neizdevās atiestatīt lejupielādes failu.</translation>
+    </message>
+    <message>
+        <source>The catalogue download failed or was incomplete.</source>
+        <translation>Kataloga lejupielāde neizdevās vai bija nepilnīga.</translation>
     </message>
 </context>
 <context>
@@ -14528,6 +25156,49 @@ Papildu lauki tiek saglabāti: %8</translation>
     </message>
 </context>
 <context>
+    <name>decolog::core::TesseractOcr</name>
+    <message>
+        <source>OCR timed out</source>
+        <translation>OCR noildze</translation>
+    </message>
+    <message>
+        <source>Cannot start the OCR engine</source>
+        <translation>Nevar palaist OCR dzinēju</translation>
+    </message>
+    <message>
+        <source>OCR cancelled</source>
+        <translation>OCR atcelts</translation>
+    </message>
+    <message>
+        <source>OCR output is too large</source>
+        <translation>OCR izeja ir pārāk liela</translation>
+    </message>
+    <message>
+        <source>OCR engine failed</source>
+        <translation>OCR dzinējs neizdevās</translation>
+    </message>
+    <message>
+        <source>Choose a readable local image up to 32 MB</source>
+        <translation>Izvēlieties lasāmu lokālo attēlu līdz 32 MB</translation>
+    </message>
+    <message>
+        <source>Unsupported image or image dimensions too large</source>
+        <translation>Neatbalstīti attēla vai attēla izmēri pārāk lieli</translation>
+    </message>
+    <message>
+        <source>Tesseract OCR was not found</source>
+        <translation>Tesseract OCR netika atrasts</translation>
+    </message>
+    <message>
+        <source>Cannot create a temporary image copy</source>
+        <translation>Neizdevās izveidot pagaidu attēla kopiju</translation>
+    </message>
+    <message>
+        <source>Cannot read the image</source>
+        <translation>Neizdevās nolasīt attēlu</translation>
+    </message>
+</context>
+<context>
     <name>decolog::core::TqslUploader</name>
     <message>
         <source>TQSL not found: install Trusted QSL, or set its path in Setup → QSL services</source>
@@ -14536,6 +25207,10 @@ Papildu lauki tiek saglabāti: %8</translation>
     <message>
         <source>TQSL has no certificate: import your LoTW certificate in TQSL first</source>
         <translation>TQSL nav sertifikāta: vispirms importē savu LoTW sertifikātu TQSL</translation>
+    </message>
+    <message>
+        <source>TQSL stopped after launch; check LoTW before retrying</source>
+        <translation>Pēc palaišanas TQSL apstājās; pārbaudiet LoTW pirms atkārtotas zādzības</translation>
     </message>
     <message>
         <source>TQSL stopped unexpectedly</source>
@@ -14586,6 +25261,30 @@ Papildu lauki tiek saglabāti: %8</translation>
     <message>
         <source>Club Log: invalid real-time batch</source>
         <translation>Club Log: nederīga reāllaika paka</translation>
+    </message>
+    <message>
+        <source>QRZ: API key is required</source>
+        <translation>QRZ: API atslēga ir nepieciešama</translation>
+    </message>
+    <message>
+        <source>eQSL: username and password are required</source>
+        <translation>eQSL: nepieciešams lietotājvārds un parole</translation>
+    </message>
+    <message>
+        <source>HRDLog: callsign and upload code are required</source>
+        <translation>HRDLog: nepieciešams zvanīt un augšupielādēt kodu</translation>
+    </message>
+    <message>
+        <source>Wavelog: API key and station are required</source>
+        <translation>Wavelog: nepieciešams API taustiņš un stacija</translation>
+    </message>
+    <message>
+        <source>API key is required</source>
+        <translation>API atslēga ir nepieciešama</translation>
+    </message>
+    <message>
+        <source>Club Log: invalid or conflicting ADIF; review the QSO before sending.</source>
+        <translation>Kluba žurnāls: nederīgs vai pretrunīgs ADIF; pirms nosūtīšanas pārskatīt QSO.</translation>
     </message>
     <message>
         <source>Club Log: real-time batch HTTP %1; verify contacts before retrying</source>
@@ -14700,6 +25399,34 @@ Papildu lauki tiek saglabāti: %8</translation>
         <translation>Club Log REST: nepieciešams tieši viens QSO un stacijas izsaukuma zīme</translation>
     </message>
     <message>
+        <source>CRX: API key is required</source>
+        <translation>CRX: nepieciešama API atslēga</translation>
+    </message>
+    <message>
+        <source>CRX: QSO date or UTC time is missing or invalid</source>
+        <translation>CRX: QSO datums vai UTC laiks ir pazudis vai nav derīgs</translation>
+    </message>
+    <message>
+        <source>HRDLog: response uncertain; check the remote log before retrying (%1)</source>
+        <translation>HRDLog: atbilde neskaidra; pārbaudiet attālināto žurnālu pirms atkārtotas uzņemšanas (%1)</translation>
+    </message>
+    <message>
+        <source>CRX: response lost; check the remote log before retrying (%1)</source>
+        <translation>CRX: zaudēta atbilde; pārbaudiet attālināto žurnālu pirms atkārtotās uzņemšanas (%1)</translation>
+    </message>
+    <message>
+        <source>CRX: response has a missing, invalid or unexpected QSO ID; check the remote log before retrying</source>
+        <translation>CRX: atbildei nav zudusi, tā nav derīga vai ir negaidīta QSO ID; pirms atkārtotās meklēšanas pārbaudiet attālināto žurnālu</translation>
+    </message>
+    <message>
+        <source>CRX: response uncertain; check the remote log before retrying (%1)</source>
+        <translation>CRX: atbildes reakcija neskaidra; pārbaudiet attālināto žurnālu pirms atkārtotās uzņemšanas (%1)</translation>
+    </message>
+    <message>
+        <source>Club Log REST: ambiguous response; check the remote log before retrying</source>
+        <translation>Kluba žurnāla REST: neskaidra atbilde; pārbaudiet attālināto žurnālu, pirms vēlreiz mēģināt</translation>
+    </message>
+    <message>
         <source>Club Log REST: HTTP %1 (%2)</source>
         <translation>Club Log REST: HTTP %1 (%2)</translation>
     </message>
@@ -14707,1059 +25434,13 @@ Papildu lauki tiek saglabāti: %8</translation>
         <source>Club Log REST: HTTP %1: %2</source>
         <translation>Club Log REST: HTTP %1: %2</translation>
     </message>
-</context>
-
-<context>
-    <name>RadioNetDialog</name>
     <message>
-        <source>Radio net manager</source>
-        <translation type="unfinished"></translation>
+        <source>Wavelog: response uncertain; check the remote log before retrying (%1)</source>
+        <translation>Wavelog: atbilde neskaidra; pārbaudiet attālināto žurnālu pirms atkārtotas fotografēšanas (%1)</translation>
     </message>
     <message>
-        <source>Roster entries do not create QSO</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Radio net session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>New session name</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>New radio net session name</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Start session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Close session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reopen</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Started: %1 UTC</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Start or select a session.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Callsign</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Participant callsign</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Name</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Participant name</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Notes</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Participant notes</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Check in</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Next turn</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Participants</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Participant status for %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Present</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Waiting</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Absent</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Departed</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Move %1 up</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Move %1 down</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Participants: %1 · Present: %2 · Waiting: %3 · Absent: %4 · Departed: %5 · Check-ins: %6</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Session history</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Newer</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Older</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reminder set for %1 UTC</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reminder cleared</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reminder (seconds)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reminder duration in seconds</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Set reminder</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Clear reminder</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reminder in %1 s</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reminder due</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Recent session history (latest 200)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Session started</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Session closed</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Session reopened</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Checked in · %1 · %2</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Checked in</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Turn</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Order changed</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Status: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Export radio net session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>JSON files (*.json)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Session exported.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Export failed: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Export JSON…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cancel export</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Finish or close the existing radio-net QSO draft first.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>New QSO…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Prepare QSO for %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reported session QSO</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Show history</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Show reported QSO</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reported metadata may come from an imported log and does not prove local participation.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reported participant: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-
-<context>
-    <name>decolog::core::RadioNet</name>
-    <message>
-        <source>Log is not open</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Radio net session not found</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Enter a session name (up to 160 characters)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Enter a reminder duration from 1 to 86400 seconds</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot save session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Open an active radio net first</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Use 2–32 letters, digits or slashes for the callsign</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Name or notes are too long</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot save check-in</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Invalid participant status</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Participant not found</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot save status</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>No available participants</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot save turn</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Invalid movement</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Participant is already at the edge</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot reorder participant</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot close session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Select a closed session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot reopen session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Select a session and a local export file</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>A file-backed log is required for export</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Choose a file outside the open log database</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Export cancelled</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>PredictDialog</name>
-    <message>
-        <source>PREDICT satellite tracker</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Read-only: the tracker controls neither radio nor rotor</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>PREDICT UDP server</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>IP address</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Tracker IP address</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Tracker port</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Exact satellite name</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Read snapshot</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Snapshot received</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Tracker error: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Enter a numeric IP, port and satellite name (up to 25 characters).</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reading…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Satellite: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Azimuth: %1° · Elevation: %2°</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Next AOS/LOS (Unix UTC): %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Doppler at 100 MHz: %1 Hz</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Received (UTC): %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>TLE epoch (UTC): %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>TLE age unavailable</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>TLE epoch is in the future; check clocks.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>TLE is %1 days old; update orbital data before use.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>TLE age: %1 days (check suitability for this satellite).</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>A received snapshot does not guarantee current tracking. PREDICT must be running and its orbital data must be maintained.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Port</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Load satellites</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Available tracked satellites</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Satellite list received</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Enter a numeric IP and a valid port.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Refresh automatically (2.5 s after each reading)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Predict next pass</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Following pass</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cancel prediction</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Predicting pass…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Pass received</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Enter a valid server and satellite name for pass prediction.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Pass UTC: %1 – %2 · maximum sampled elevation %3°</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Prediction TLE epoch: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Orbital data may be stale; verify before use.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Read the selected satellite first.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Finish or close the existing satellite QSO draft first.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Review the draft before saving; no radio command was sent.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Nominal uplink TX MHz</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Nominal downlink RX MHz</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Preview Doppler</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Corrected TX %1 MHz · RX %2 MHz</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Prepare QSO…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Tracker reading expired; read it again.</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>decolog::core::PredictTracker</name>
-    <message>
-        <source>A current PREDICT reading is required</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Enter valid positive TX and RX frequencies in MHz</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The tracker reading has expired; read it again</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Orbital data is old or dated in the future</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Doppler correction produced an invalid frequency</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>RoverDialog</name>
-    <message>
-        <source>Rover location history</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Manual QSO locations; no radio control</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>A session records locator changes. New manual QSO use the position for their UTC minute. Other incoming QSO are not changed.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>If positions change in the same minute, or an activation is active, enter My grid explicitly in the full QSO dialog.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>New rover session name</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Station locator</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Rover station locator</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Start rover</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Record position</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Close rover</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Active: %1 · current locator: %2</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>No active rover session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Rover session history</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>decolog::core::RoverSession</name>
-    <message>
-        <source>Log is not open</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Enter a session name and a valid locator</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The selected station profile is not available</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot save rover session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Enter a valid locator</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Start a rover session first</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot save rover position</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>No active rover session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Rover session not found</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The QSO time is outside the rover position history</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Several rover positions were recorded in this minute; resolve the QSO locator manually</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot read rover position history</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>System clock moved backwards; cannot record rover position</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>QslOcrDialog</name>
-    <message>
-        <source>Read QSL image locally</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Review every result</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Select a local QSL image</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Images (*.png *.jpg *.jpeg *.tif *.tiff *.bmp *.webp)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Local OCR is a suggestion only. Verify calls, dates, times and every other field against the image. It does not change the QSO or confirmation status.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Choose image…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>No image selected</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Read image</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Engine: %1 · English model</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Tesseract OCR is not installed or not on the search path.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reading locally…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Recognized text</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Low-confidence words (below 75/100; not a probability)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Use Import scan or image in the QSO detail to attach the original separately.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Unverified suggestions — select a callsign to search the current log.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Suggested callsigns</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Find exact callsign</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cancel search</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Date</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Time</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Band</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Mode</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Showing the first 100 matches; refine the search separately.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>No exact callsign matches in the current log.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Some suggestions are omitted; review the complete OCR text.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cancel</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Temporary image copy · SHA-256 %1…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Selected for attachment: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Approval stores the OCR image copy and recognized text with the selected QSO; it does not mark them confirmed.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Approve and attach copy</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cancel save</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Saved: %1 QSO, %2 new links</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Use Import scan or image in the QSO detail to attach a different file separately.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Select QSO %1 for attachment</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>decolog::core::TesseractOcr</name>
-    <message>
-        <source>OCR timed out</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot start the OCR engine</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>OCR cancelled</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>OCR output is too large</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>OCR engine failed</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Choose a readable local image up to 32 MB</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Unsupported image or image dimensions too large</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Tesseract OCR was not found</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot create a temporary image copy</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot read the image</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>decolog::core::QslOcrSearch</name>
-    <message>
-        <source>Choose a callsign and an open file-backed log</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot open the log for searching</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot search the log</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Search cancelled</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The open log changed</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>decolog::core::QslOcrAcquisition</name>
-    <message>
-        <source>Choose a completed OCR image and one to 100 QSO</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Invalid OCR acquisition</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The selected log is unavailable</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Invalid or duplicate QSO selection</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The OCR image copy is unavailable</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Acquisition cancelled</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The OCR image copy changed; read the image again</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>A selected QSO changed or is no longer available; search again</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot save the OCR acquisition</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Choose a QSO in an open file-backed log</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot open the log for reviewing acquisitions</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot review OCR acquisitions</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Review cancelled</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The open log changed</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Choose a saved OCR acquisition</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Undo cancelled</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Acquisition is unavailable or already undone</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>A QSO or attachment link changed; undo requires manual review</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Acquisition has no recorded QSO</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot undo the OCR acquisition</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>QslOcrHistoryDialog</name>
-    <message>
-        <source>OCR acquisition history</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Review every affected QSO</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Undo links created by this acquisition for up to %1 QSO? Existing or later-used links are protected. The image and audit record remain.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cancel</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Undo acquisition links</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>An acquisition can involve several QSO. Review every target before undoing it.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Refresh</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Newer</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Older</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Working…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Undone</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>No OCR acquisitions for this QSO.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Image SHA-256: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Affected QSO (new links are marked +):</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>changed or unavailable</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Recognized text (first 4096 characters)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Undo is unavailable because a link is legacy, changed or missing. Review manually.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Undo acquisition…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Undone at %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>Activation</name>
-    <message>
-        <source>Unsupported or invalid additional program: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Too many references for %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Invalid or duplicate %1 reference: %2</source>
-        <translation type="unfinished"></translation>
+        <source>unexpected QSO count</source>
+        <translation>negaidīts QSO skaits</translation>
     </message>
 </context>
 </TS>

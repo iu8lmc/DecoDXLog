@@ -18,6 +18,7 @@
 #include "app/WorldClockController.h"
 #include "app/ActivityModel.h"
 #include "app/DecodeFeed.h"
+#include "app/FreeDvReporterController.h"
 #include "app/TrafficMonitor.h"
 #include "app/ChatController.h"
 #include "app/SuperCheckController.h"
@@ -187,6 +188,8 @@ class DecoLogController : public QObject {
     // Le due liste di decodifica di Decodium (Full Spectrum e Signal RX) e lo
     // stato di chi le manda, per il pannello Decodium.
     Q_PROPERTY(QObject* decodium READ decodium CONSTANT)
+    // Feed pubblico FreeDV Reporter: connessione manuale, sola lettura.
+    Q_PROPERTY(QObject* freeDvReporter READ freeDvReporter CONSTANT)
 
     Q_PROPERTY(QString lookupCall READ lookupCall WRITE setLookupCall NOTIFY lookupChanged)
     Q_PROPERTY(QVariantMap callInfo READ callInfo NOTIFY lookupChanged)
@@ -486,6 +489,7 @@ public:
     QObject* activity() const { return m_activityModel; }
     QObject* traffic() const { return m_traffic; }
     QObject* decodium() const { return m_decodeFeed; }
+    QObject* freeDvReporter() const { return m_freeDvReporter; }
 
     QString lookupCall() const { return m_lookupCall; }
     void setLookupCall(const QString& call);
@@ -1406,6 +1410,7 @@ private:
 
     QVariantList m_incoming;
     ActivityModel* m_activityModel{nullptr};
+    FreeDvReporterController* m_freeDvReporter{nullptr};
     TrafficMonitor* m_traffic{nullptr};
     DecodeFeed* m_decodeFeed{nullptr};
     // I conteggi del log, rifatti una volta dopo ogni cambiamento.

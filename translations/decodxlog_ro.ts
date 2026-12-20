@@ -97,6 +97,21 @@
     </message>
 </context>
 <context>
+    <name>Activation</name>
+    <message>
+        <source>Unsupported or invalid additional program: %1</source>
+        <translation>Program suplimentar nesuportat sau invalid: %1</translation>
+    </message>
+    <message>
+        <source>Too many references for %1</source>
+        <translation>Prea multe referinţe pentru %1</translation>
+    </message>
+    <message>
+        <source>Invalid or duplicate %1 reference: %2</source>
+        <translation>Referinţă nevalidă sau duplicat %1: %2</translation>
+    </message>
+</context>
+<context>
     <name>ActivationController</name>
     <message>
         <source>Activation references cannot contain empty items</source>
@@ -105,6 +120,10 @@
     <message>
         <source>Activation references cannot contain duplicates: %1</source>
         <translation>Referințele de activare nu pot conține duplicate: %1</translation>
+    </message>
+    <message>
+        <source>The additional %1 reference conflicts with the primary reference.</source>
+        <translation>Referinţa suplimentară %1 este în conflict cu referinţa primară.</translation>
     </message>
     <message>
         <source>Zones</source>
@@ -133,6 +152,30 @@
     <message>
         <source>W/VE QTH</source>
         <translation>QTH W/VE</translation>
+    </message>
+    <message>
+        <source>Cannot complete the log preview.</source>
+        <translation>Nu se poate finaliza avanpremiera jurnal.</translation>
+    </message>
+    <message>
+        <source>Cannot fingerprint the session QSO.</source>
+        <translation>Nu am putut imprima sesiunea QSO.</translation>
+    </message>
+    <message>
+        <source>Cannot open a consistent preview of the log.</source>
+        <translation>Nu se poate deschide o previzualizare consistentă a jurnalului.</translation>
+    </message>
+    <message>
+        <source>Cannot read the session QSO.</source>
+        <translation>Nu pot citi sesiunea QSO.</translation>
+    </message>
+    <message>
+        <source>Preview cancelled.</source>
+        <translation>Previzualizare anulată.</translation>
+    </message>
+    <message>
+        <source>The session journal is unavailable or inconsistent.</source>
+        <translation>Jurnalul sesiunii nu este disponibil sau inconsistent.</translation>
     </message>
 </context>
 <context>
@@ -210,6 +253,14 @@
         <translation>Concursuri și activări</translation>
     </message>
     <message>
+        <source>The log or QSO changed; recalculate the preview before opening it.</source>
+        <translation>Jurnalul sau QSO s-au schimbat; recalculați previzualizarea înainte de a o deschide.</translation>
+    </message>
+    <message>
+        <source>Partition file saved. Review it before submission.</source>
+        <translation>Fișier partiție salvat. Revizuiți-l înainte de depunere.</translation>
+    </message>
+    <message>
         <source>Call history file (N1MM format)</source>
         <translation>Fișier call history (format N1MM)</translation>
     </message>
@@ -220,6 +271,50 @@
     <message>
         <source>All files (*)</source>
         <translation>Toate fișierele (*)</translation>
+    </message>
+    <message>
+        <source>Save programme partition</source>
+        <translation>Salvează partiția programului</translation>
+    </message>
+    <message>
+        <source>Cannot start the export. Recalculate the preview and choose a different file.</source>
+        <translation>Nu pot porni exportul. Recalculați previzualizarea și alegeți un fișier diferit.</translation>
+    </message>
+    <message>
+        <source>Import SOTA summit list CSV</source>
+        <translation>Importă lista de summituri SOTA CSV</translation>
+    </message>
+    <message>
+        <source>CSV files (*.csv)</source>
+        <translation>Fișiere CSV (*.csv)</translation>
+    </message>
+    <message>
+        <source>Cannot start the catalogue import.</source>
+        <translation>Nu se poate porni importul catalogului.</translation>
+    </message>
+    <message>
+        <source>SOTA catalogue downloaded over HTTPS and installed. The list is not signed.</source>
+        <translation>Catalog SOTA descărcat peste HTTPS și instalat. Lista nu este semnată.</translation>
+    </message>
+    <message>
+        <source>SOTA catalogue imported. File origin was not independently verified.</source>
+        <translation>SOTA catalog importat. Originea fişierului nu a fost verificată independent.</translation>
+    </message>
+    <message>
+        <source>Import POTA park list CSV</source>
+        <translation>Importă lista de parcuri POTA CSV</translation>
+    </message>
+    <message>
+        <source>POTA snapshot imported. File origin was not independently verified.</source>
+        <translation>POTA instantaneu importat. Originea fișierului nu a fost verificată în mod independent.</translation>
+    </message>
+    <message>
+        <source>Could not count QSO awaiting activation-period review.</source>
+        <translation>Nu s-a putut număra QSO în aşteptarea revizuirii perioadei de activare.</translation>
+    </message>
+    <message>
+        <source>%1 QSO awaiting activation-period review are excluded from session totals and exports. Identify them in the programme preview, then open each QSO for review.</source>
+        <translation>%1 QSO în aşteptarea revizuirii perioadei de activare sunt excluse din totalul sesiunii şi din exporturi. Identificaţi-le în previzualizarea programului, apoi deschideţi fiecare QSO pentru revizuire.</translation>
     </message>
     <message>
         <source>pick it from the list</source>
@@ -264,6 +359,10 @@
     <message>
         <source>Shared on the network</source>
         <translation>Partajat în rețea</translation>
+    </message>
+    <message>
+        <source>Shared serials are assigned on save. Without a received grant, a local number may be used; a network split or lost reply can cause duplicates. Uniqueness is not guaranteed.</source>
+        <translation>Seriile partajate sunt atribuite pe salvare. Fără o subvenție primită, poate fi utilizat un număr local; un răspuns de rețea împărțit sau pierdut poate provoca duplicate. Uniqueness nu este garantat.</translation>
     </message>
     <message>
         <source>Bands of this edition</source>
@@ -314,6 +413,334 @@
         <translation>QSO-urile primesc câmpurile de activator (MY_SIG, MY_SIG_INFO, MY_SOTA_REF…), locatorul locului și eticheta. Un indicativ lucrat deja în această sesiune pe aceeași bandă și mod contează ca dublură, oricând ar fi fost.</translation>
     </message>
     <message>
+        <source>Offline SOTA catalogue · list date %1 · %2 summits · installed %3 · file %4 · SHA-256 %5. %6</source>
+        <translation>Offline SOTA catalog · data listei %1 · %2 summit-uri · instalate %3 · fișier %4 · SHA-256 %5. %6</translation>
+    </message>
+    <message>
+        <source>HTTPS source: %1; list is not signed.</source>
+        <translation>HTTPS sursă: %1; lista nu este semnată.</translation>
+    </message>
+    <message>
+        <source>File origin is unverified.</source>
+        <translation>Originea fişierului este neverificată.</translation>
+    </message>
+    <message>
+        <source>No offline SOTA catalogue installed. Download the official list, then import the CSV.</source>
+        <translation>Nu este instalat catalogul SOTA. Descărcați lista oficială, apoi importați CSV.</translation>
+    </message>
+    <message>
+        <source>Update SOTA list online</source>
+        <translation>Actualizează lista SOTA online</translation>
+    </message>
+    <message>
+        <source>Cannot start SOTA update.</source>
+        <translation>Nu pot porni actualizarea SOTA.</translation>
+    </message>
+    <message>
+        <source>Cancel SOTA import</source>
+        <translation>Anulează importul SOTA</translation>
+    </message>
+    <message>
+        <source>Import SOTA CSV…</source>
+        <translation>Importă SOTA CSV...</translation>
+    </message>
+    <message>
+        <source>Summit reference, e.g. I/LM-001</source>
+        <translation>Trimitere la summit, de exemplu I/LM-001</translation>
+    </message>
+    <message>
+        <source>Check offline</source>
+        <translation>Verificați offline</translation>
+    </message>
+    <message>
+        <source>SOTA lookup: %1 · %2 · %3–%4. Catalogue presence and dates do not prove activation eligibility.</source>
+        <translation>SOTA Cautare: %1 · %2 · %3?%4Prezenţa şi datele catalogului nu dovedesc eligibilitatea activării.</translation>
+    </message>
+    <message>
+        <source>in list for this date</source>
+        <translation>în lista pentru această dată</translation>
+    </message>
+    <message>
+        <source>outside listed dates</source>
+        <translation>în afara datelor enumerate</translation>
+    </message>
+    <message>
+        <source>not found in imported list</source>
+        <translation>negăsită în lista de import</translation>
+    </message>
+    <message>
+        <source>catalogue unavailable</source>
+        <translation>catalog indisponibil</translation>
+    </message>
+    <message>
+        <source>invalid date</source>
+        <translation>Data nudității</translation>
+    </message>
+    <message>
+        <source>Offline POTA snapshot · %1 parks · imported %2 · file %3 · SHA-256 %4. Local file origin is unverified.</source>
+        <translation>Offline POTA imagine · %1 parcuri · importate %2 · fișier %3 · SHA-256 %4Originea fişierului local este neverificată.</translation>
+    </message>
+    <message>
+        <source>No offline POTA snapshot installed. Download the park list, then import the CSV.</source>
+        <translation>Nu este instalat niciun instantaneu POTA offline. Descărcați lista de parc, apoi importați CSV.</translation>
+    </message>
+    <message>
+        <source>Open POTA list source</source>
+        <translation>Deschide sursa listei POTA</translation>
+    </message>
+    <message>
+        <source>Cancel POTA import</source>
+        <translation>Anulează importul POTA</translation>
+    </message>
+    <message>
+        <source>Import POTA CSV…</source>
+        <translation>Importă POTA CSV...</translation>
+    </message>
+    <message>
+        <source>Park reference, e.g. US-0015@US-MD</source>
+        <translation>Trimitere la parc, de exemplu US-0015@US-MD</translation>
+    </message>
+    <message>
+        <source>Check snapshot</source>
+        <translation>Verificați instantaneu</translation>
+    </message>
+    <message>
+        <source>POTA snapshot: %1 · %2 · listed locations %3 · requested location %4. This snapshot does not establish historical status or eligibility.</source>
+        <translation>POTA Fotografie: %1 · %2 · locații enumerate %3 · locatia solicitata %4Acest instantaneu nu stabileşte statutul istoric sau eligibilitatea.</translation>
+    </message>
+    <message>
+        <source>active in snapshot</source>
+        <translation>activă în instantaneu</translation>
+    </message>
+    <message>
+        <source>inactive in snapshot</source>
+        <translation>inactiv în instantaneu</translation>
+    </message>
+    <message>
+        <source>invalid reference</source>
+        <translation>referință nevalidă</translation>
+    </message>
+    <message>
+        <source>listed in snapshot</source>
+        <translation>listat în instantaneu</translation>
+    </message>
+    <message>
+        <source>not listed in snapshot</source>
+        <translation>nelistate în instantaneu</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>necunoscut</translation>
+    </message>
+    <message>
+        <source>Closed tracked sessions: select one to review its reported QSO. Older untracked sessions are not inferred.</source>
+        <translation>Sesiuni de urmarire inchise: selectaţi una pentru a revizui raportul QSO. Sesiuni mai vechi neurmate nu sunt deduse.</translation>
+    </message>
+    <message>
+        <source>%1 · %2 – %3 UTC</source>
+        <translation>%1 · %2 ا %3 UTC</translation>
+    </message>
+    <message>
+        <source>Session</source>
+        <translation>Sesiune</translation>
+    </message>
+    <message>
+        <source>Preview</source>
+        <translation>Previzualizare</translation>
+    </message>
+    <message>
+        <source>Newer sessions</source>
+        <translation>Sesiuni mai noi</translation>
+    </message>
+    <message>
+        <source>Older sessions</source>
+        <translation>Şedinţe mai vechi</translation>
+    </message>
+    <message>
+        <source>Cancel programme preview</source>
+        <translation>Anulează previzualizarea programului</translation>
+    </message>
+    <message>
+        <source>Preview reported programme groups</source>
+        <translation>Grupurile de programe raportate în vederea previzualizarei</translation>
+    </message>
+    <message>
+        <source>Cancel partition export</source>
+        <translation>Anulează exportul partiției</translation>
+    </message>
+    <message>
+        <source>%1 QSO report this session. Groups are not eligibility checks or submission files; imported or edited identifiers can be inaccurate. Network QSO may be missing. Missing station call, operator or grid is shown as —. Recalculate after changes.</source>
+        <translation>%1 QSO raportează această sesiune. Grupurile nu sunt controale de eligibilitate sau fişiere de depunere; identificatorii importaţi sau editaţi pot fi inexacti. Reţeaua QSO poate lipsi. Apelul la staţie, operatorul sau reţeaua lipsă este arătată ca fiind. Recalculaţi după modificări.</translation>
+    </message>
+    <message>
+        <source>Excluded from grouping: %1 missing/invalid UTC date; %2 without operator programme references; %3 awaiting activation-period review. %4 groups.</source>
+        <translation>Exclus din grupare: %1 lipsă/invalidă UTC data; %2 fără referințe ale programului operatorului; %3 așteaptă revizuirea perioadei de activare. %4 grupuri.</translation>
+    </message>
+    <message>
+        <source>Excluded QSO #%1 · %2 · %3: %4</source>
+        <translation>Exclus QSO #%1 · %2 · %3: %4</translation>
+    </message>
+    <message>
+        <source>missing or invalid UTC date</source>
+        <translation>dată lipsă sau invalidă UTC</translation>
+    </message>
+    <message>
+        <source>activation period needs review</source>
+        <translation>Perioada de activare necesită revizuire</translation>
+    </message>
+    <message>
+        <source>no operator programme reference</source>
+        <translation>nicio referință a programului operatorului</translation>
+    </message>
+    <message>
+        <source>Open QSO…</source>
+        <translation>Deschide QSO...</translation>
+    </message>
+    <message>
+        <source>Previous exclusions</source>
+        <translation>Excluderi anterioare</translation>
+    </message>
+    <message>
+        <source>Page %1</source>
+        <translation>Pagina %1</translation>
+    </message>
+    <message>
+        <source>Next exclusions</source>
+        <translation>Următoarele excluderi</translation>
+    </message>
+    <message>
+        <source>Possible POTA duplicates: %1 QSO. Account and location are not verified and other duplicates may be missed.</source>
+        <translation>Posibil POTA duplicate: %1 QSO. Contul și locația nu sunt verificate și alte duplicate pot fi omise.</translation>
+    </message>
+    <message>
+        <source>Possible duplicate QSO #%1 · %2 · %3 · %4</source>
+        <translation>Posibil duplicat QSO #%1 · %2 · %3 · %4</translation>
+    </message>
+    <message>
+        <source>Previous duplicates</source>
+        <translation>Duplicate anterioare</translation>
+    </message>
+    <message>
+        <source>Next duplicates</source>
+        <translation>Următoarele duplicate</translation>
+    </message>
+    <message>
+        <source>POTA correspondent references to review: %1 QSO. Open a QSO to inspect its fields.</source>
+        <translation>POTA Referințe corespondente la recenzie: %1 QSO. Deschide un QSO pentru a inspecta câmpurile sale.</translation>
+    </message>
+    <message>
+        <source>POTA review QSO #%1 · %2 · %3: %4</source>
+        <translation>POTA review QSO #%1 · %2 · %3: %4</translation>
+    </message>
+    <message>
+        <source>multiple correspondent parks</source>
+        <translation>mai multe parcuri corespondente</translation>
+    </message>
+    <message>
+        <source>unrecognized correspondent reference</source>
+        <translation>Trimitere nerecunoscută la corespondent</translation>
+    </message>
+    <message>
+        <source>SIG fields differ or are incomplete</source>
+        <translation>Câmpurile SIG diferă sau sunt incomplete</translation>
+    </message>
+    <message>
+        <source>Previous review QSO</source>
+        <translation>Revizuire anterioară QSO</translation>
+    </message>
+    <message>
+        <source>Next review QSO</source>
+        <translation>Următoarea recenzie QSO</translation>
+    </message>
+    <message>
+        <source>POTA group checks use the imported snapshot from %1 (SHA-256 %2). File origin is unverified; status is not historical and does not establish eligibility.</source>
+        <translation>POTA controale de grup utiliza instantaneu importat de la %1 (SHA-256 %2). Originea fișierului este neverificat; statutul nu este istoric și nu stabilește eligibilitatea.</translation>
+    </message>
+    <message>
+        <source>POTA snapshot unavailable; references could not be checked against a list.</source>
+        <translation>POTA instantaneu indisponibil; referințele nu au putut fi verificate pe o listă.</translation>
+    </message>
+    <message>
+        <source>SOTA group checks use list %1 (SHA-256 %2). %3 A listed date is not activation eligibility.</source>
+        <translation>SOTA grup controale utilizaţi lista %1 (SHA-256 %2). %3 O dată listată nu este eligibil pentru activare.</translation>
+    </message>
+    <message>
+        <source>Downloaded over HTTPS; the list is not signed.</source>
+        <translation>Descărcat peste HTTPS; lista nu este semnată.</translation>
+    </message>
+    <message>
+        <source>SOTA catalogue unavailable; references could not be checked against a list.</source>
+        <translation>Catalog SOTA indisponibil; referințele nu au putut fi verificate pe o listă.</translation>
+    </message>
+    <message>
+        <source>Review missing station and operator calls. POTA requires at least one; WWFF identifies the station and the individual operator separately. Counts do not validate callsigns or eligibility.</source>
+        <translation>Analiza apelurile lipsă ale staţiei şi operatorului. POTA necesită cel puţin unul; WWFF identifică staţia şi operatorul individual separat. Contele nu validează indicativele de apel sau eligibilitatea.</translation>
+    </message>
+    <message>
+        <source>%1 · %2 · %3 UTC · station %4 · operator %5 · grid %6: %7 QSO</source>
+        <translation>%1 · %2 · %3 UTC · stație %4 - operator %5 · grilă %6: %7 QSO</translation>
+    </message>
+    <message>
+        <source> · missing station call: %1; missing operator: %2; missing both: %3</source>
+        <translation> · apelul lipsă al staţiei: %1; operator lipsă: %2; lipsă ambele: %3</translation>
+    </message>
+    <message>
+        <source> · reference does not match local syntax; verify it</source>
+        <translation> · referinta nu se potriveste sintaxei locale; verifica</translation>
+    </message>
+    <message>
+        <source> · correspondent park needs review: %1 QSO</source>
+        <translation> · Parcul corespondent are nevoie de revizuire: %1 QSO</translation>
+    </message>
+    <message>
+        <source> · POTA snapshot: %1%2%3</source>
+        <translation> · POTA instantaneu: %1%2%3</translation>
+    </message>
+    <message>
+        <source>not in imported snapshot</source>
+        <translation>nu în instantaneu importat</translation>
+    </message>
+    <message>
+        <source>unavailable</source>
+        <translation>indisponibilă</translation>
+    </message>
+    <message>
+        <source>location listed in snapshot</source>
+        <translation>locaţie listată în instantaneu</translation>
+    </message>
+    <message>
+        <source>location not listed in snapshot</source>
+        <translation>locaţie nelistată în instantaneu</translation>
+    </message>
+    <message>
+        <source>location unknown</source>
+        <translation>locaţie necunoscută</translation>
+    </message>
+    <message>
+        <source> · SOTA list: %1%2</source>
+        <translation> · Lista SOTA: %1%2</translation>
+    </message>
+    <message>
+        <source>listed for this day</source>
+        <translation>listat pentru această zi</translation>
+    </message>
+    <message>
+        <source>not in imported list</source>
+        <translation>nu figurează pe lista importurilor</translation>
+    </message>
+    <message>
+        <source>Export…</source>
+        <translation>Exportă…</translation>
+    </message>
+    <message>
+        <source>Previous groups</source>
+        <translation>Grupurile anterioare</translation>
+    </message>
+    <message>
+        <source>Next groups</source>
+        <translation>Grupurile următoare</translation>
+    </message>
+    <message>
         <source>Export ADIF (%1)</source>
         <translation>Exportă ADIF (%1)</translation>
     </message>
@@ -359,19 +786,19 @@
     </message>
     <message>
         <source>Additional operator references (format checked; catalogue and eligibility not verified). Changes apply to future QSO only.</source>
-        <translation type="unfinished"></translation>
+        <translation>Referințe suplimentare ale operatorului (format verificat; catalog și eligibilitate neverificată). Modificările se aplică numai în viitor QSO.</translation>
     </message>
     <message>
         <source>If an additional program is also the primary kind, its references must match the primary reference.</source>
-        <translation type="unfinished"></translation>
+        <translation>În cazul în care un program suplimentar este, de asemenea, tipul primar, referințele sale trebuie să se potrivească cu referința primară.</translation>
     </message>
     <message>
         <source>Local QSO total; programme eligibility not verified</source>
-        <translation type="unfinished"></translation>
+        <translation>Total local QSO; eligibilitatea programului nu a fost verificată</translation>
     </message>
     <message>
         <source>The existing ADIF export is not split by programme, reference or UTC day. Review and prepare separate submission files as required.</source>
-        <translation type="unfinished"></translation>
+        <translation>Exportul existent ADIF nu este împărţit pe program, referinţă sau UTC. Revizuire şi pregătire fişiere de depunere separate, după cum este necesar.</translation>
     </message>
 </context>
 <context>
@@ -383,6 +810,14 @@
     <message>
         <source>Grid statistics</source>
         <translation>Statistici de locatori</translation>
+    </message>
+    <message>
+        <source>QSO %1: invalid ADIF extra fields</source>
+        <translation>QSO %1: câmpurile suplimentare ADIF</translation>
+    </message>
+    <message>
+        <source>QSO %1: ambiguous or invalid CREDIT_GRANTED field</source>
+        <translation>QSO %1: câmp ambiguu sau invalid CREDIT_GRANTED</translation>
     </message>
     <message>
         <source>Diploma: 30 castles in 5 different regions (20 for stations outside Italy), at least one in the province of Cuneo. So far: %1 in %2 regions, Cuneo %3.</source>
@@ -415,6 +850,10 @@
     <message>
         <source>Official WAC counts six continents; Antarctica is shown but not counted.</source>
         <translation>WAC oficial numără șase continente; Antarctica este afișată, dar nu este numărată.</translation>
+    </message>
+    <message>
+        <source>Satellite DXCC preview: satellite contacts since 1 March 1965; LoTW or paper confirmations. Confirmation must identify a satellite QSO. Verify eligibility and credit with ARRL/LoTW; this is not official credit.</source>
+        <translation>Satelit DXCC previzualizare: contacte prin satelit de la 1 martie 1965; LoTW confirmarea trebuie să identifice un satelit; QSO. Verificarea eligibilității și a creditului cu ARRL/LoTW; acest lucru nu este credit oficial.</translation>
     </message>
     <message>
         <source>QSOs on 60 m are counted here, but the ARRL does not accept them: for the official count switch off &quot;60 m&quot;.</source>
@@ -536,8 +975,856 @@
         <translation>Digital</translation>
     </message>
     <message>
+        <source>Loading QSOs…</source>
+        <translation>Se încarcă QSO-urile…</translation>
+    </message>
+    <message>
+        <source>Could not load QSOs; the log may have changed. Try again.</source>
+        <translation>Nu s-a putut încărca QSOs; jurnalul s-a schimbat. Încercați din nou.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n QSO(s) with the current award filters · click a row to open</source>
+        <translation>
+            <numerusform>%n QSO cu filtrele actuale de atribuire · faceți clic pe un rând pentru a deschide</numerusform>
+            <numerusform>%n QSOs cu filtrele actuale de atribuire · faceți clic pe un rând pentru a deschide</numerusform>
+            <numerusform>%n QSOs cu filtrele actuale de atribuire · faceți clic pe un rând pentru a deschide</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>No received QSL</source>
+        <translation>Nu s-a primit QSL</translation>
+    </message>
+    <message>
+        <source>Recorded ADIF credits: %1</source>
+        <translation>Înregistrat ADIF credite: %1</translation>
+    </message>
+    <message>
+        <source>Open a log before saving goals</source>
+        <translation>Deschide un jurnal înainte de a salva goluri</translation>
+    </message>
+    <message>
+        <source>The saved QSL goals changed. Reload them before saving.</source>
+        <translation>Obiectivele QSL salvate s-au schimbat. Reîncarcă-le înainte de a le salva.</translation>
+    </message>
+    <message>
+        <source>recorded sent %1 · %2 days ago (UTC)</source>
+        <translation>înregistrat trimis %1 · %2 zile în urmă (UTC)</translation>
+    </message>
+    <message>
+        <source>recorded sent date %1 is in the future; verify</source>
+        <translation>data la care a fost trimisă înregistrarea %1 este în viitor; verifica</translation>
+    </message>
+    <message>
+        <source>sent date not recorded</source>
+        <translation>data de expediere neînregistrată</translation>
+    </message>
+    <message>
+        <source>invalid sent date: %1</source>
+        <translation>Data nevalidă a trimiterii: %1</translation>
+    </message>
+    <message>
+        <source>Potential QSL plan</source>
+        <translation>Potențial plan QSL</translation>
+    </message>
+    <message>
+        <source>Review before requesting; no messages are sent</source>
+        <translation>Revizuire înainte de solicitare; nu sunt trimise mesaje</translation>
+    </message>
+    <message>
+        <source>Potential benefits use current award filters and rules. Candidates are shown by QSO ID; priority greedily covers new benefits, with ties favouring sent/unconfirmed accepted services, then QSO ID. Costs and success probabilities are not ranked. Review before action.</source>
+        <translation>Beneficiile potenţiale folosesc filtrele şi regulile actuale de atribuire. Candidaţii sunt prezentaţi de ID-ul QSO; prioritatea acoperă noi beneficii, cu legături în favoarea serviciilor acceptate trimise/neconfirmate, apoi QSO ID. Costurile şi probabilităţile de succes nu sunt clasificate.</translation>
+    </message>
+    <message>
+        <source>Station: %1 · award account (exact local match): %2</source>
+        <translation>Statie: %1 · cont de premiere (act local meci): %2</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>necunoscut</translation>
+    </message>
+    <message>
+        <source>all stations</source>
+        <translation>Toate posturile</translation>
+    </message>
+    <message>
+        <source>all accounts</source>
+        <translation>toate conturile</translation>
+    </message>
+    <message>
+        <source>Calculating…</source>
+        <translation>Calculez...</translation>
+    </message>
+    <message>
+        <source>Build plan</source>
+        <translation>Construiește un plan</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>Clar</translation>
+    </message>
+    <message>
+        <source>Reload saved goals</source>
+        <translation>Reîncarcă obiectivele salvate</translation>
+    </message>
+    <message>
+        <source>Select at least one award.</source>
+        <translation>Selectaţi cel puţin un premiu.</translation>
+    </message>
+    <message>
+        <source>Calculating from a log snapshot…</source>
+        <translation>Calculez dintr-o fotografie...</translation>
+    </message>
+    <message>
+        <source>The log or award settings changed. Updating the plan…</source>
+        <translation>Setările jurnalului sau premiului s-au schimbat. Actualizarea planului...</translation>
+    </message>
+    <message>
+        <source>%1 potential benefits · %2 candidate QSO</source>
+        <translation>%1 Beneficii potențiale · %2 candidat QSO</translation>
+    </message>
+    <message>
+        <source>Select awards and build a plan.</source>
+        <translation>Selectaţi premiile şi construiţi un plan.</translation>
+    </message>
+    <message>
+        <source>Paper routes by recorded QSL via text and channel; group benefits can overlap · %1 candidate(s) missing one or both</source>
+        <translation>Trasee de hârtie prin QSL înregistrate prin text și canal; beneficiile de grup se pot suprapune · %1 candidat (s) lipsesc unul sau ambele</translation>
+    </message>
+    <message>
+        <source>Recorded electronic requests awaiting confirmation; potential benefits may overlap between services.</source>
+        <translation>Cererile electronice înregistrate așteaptă confirmarea; potențialele beneficii se pot suprapune între servicii.</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · %3 potential benefits</source>
+        <translation>%1: %2 QSO · %3 Beneficii potențiale</translation>
+    </message>
+    <message>
+        <source>Show QSO</source>
+        <translation>Arată QSO</translation>
+    </message>
+    <message>
+        <source>Show QSO awaiting %1</source>
+        <translation>Arată QSO așteaptă %1</translation>
+    </message>
+    <message>
+        <source>Potential benefits without a recorded sent or received confirmation; some may be queued. Station use of these services is unknown: verify independently. Benefits can overlap across services.</source>
+        <translation>Beneficiile potenţiale fără confirmarea înregistrată sau primită; unele pot fi coadă. Utilizarea staţiei acestor servicii este necunoscută: verificaţi independent. Beneficiile se pot suprapune între servicii.</translation>
+    </message>
+    <message>
+        <source> · queued %1 · requested by you %2</source>
+        <translation> · Coadă %1 · solicitat de către dumneavoastră %2</translation>
+    </message>
+    <message>
+        <source>Show unverified QSO for %1</source>
+        <translation>Arată QSO neverificat pentru %1</translation>
+    </message>
+    <message>
+        <source>Queued</source>
+        <translation>Queued</translation>
+    </message>
+    <message>
+        <source>Show queued QSO for %1</source>
+        <translation>Afișează coada QSO pentru %1</translation>
+    </message>
+    <message>
+        <source>Requested</source>
+        <translation>Cerere</translation>
+    </message>
+    <message>
+        <source>Show requested QSO for %1</source>
+        <translation>Afișare solicitată QSO pentru %1</translation>
+    </message>
+    <message>
+        <source>Showing queued QSO for %1</source>
+        <translation>Se afişează coada QSO pentru %1</translation>
+    </message>
+    <message>
+        <source>Showing requested QSO for %1</source>
+        <translation>Se afișează solicitate QSO pentru %1</translation>
+    </message>
+    <message>
+        <source>Showing unverified QSO for %1</source>
+        <translation>Afișare neverificat QSO pentru %1</translation>
+    </message>
+    <message>
+        <source>Showing QSO awaiting %1</source>
+        <translation>Afișare QSO în așteptare %1</translation>
+    </message>
+    <message>
+        <source>Show all candidates</source>
+        <translation>Arată-le tuturor candidaților</translation>
+    </message>
+    <message>
+        <source>bureau</source>
+        <translation>birou</translation>
+    </message>
+    <message>
+        <source>direct</source>
+        <translation>direct</translation>
+    </message>
+    <message>
+        <source>QSO: %1 · potential benefits: %2</source>
+        <translation>QSO: %1 · Beneficii potențiale: %2</translation>
+    </message>
+    <message>
+        <source>Cost error: %1 — edit or clear it</source>
+        <translation>Eroare de cost: %1 Editare sau ștergere</translation>
+    </message>
+    <message>
+        <source>cost unknown</source>
+        <translation>costuri necunoscute</translation>
+    </message>
+    <message>
+        <source>%1 %2 · %3</source>
+        <translation>%1 %2 · %3</translation>
+    </message>
+    <message>
+        <source>operator estimate</source>
+        <translation>estimare operator</translation>
+    </message>
+    <message>
+        <source>operator-supplied source: %1 (%2)</source>
+        <translation>sursă furnizată de operator: %1 (%2)</translation>
+    </message>
+    <message>
+        <source>Edit cost</source>
+        <translation>Editează costul</translation>
+    </message>
+    <message>
+        <source>manager unknown</source>
+        <translation>manager necunoscut</translation>
+    </message>
+    <message>
+        <source>Priority %1 · adds %2 · %3 already sent/unconfirmed</source>
+        <translation>Prioritate %1 · adaugă %2 · %3 deja trimis/neconfirmat</translation>
+    </message>
+    <message>
+        <source>Review required: no accepted confirmation route is available</source>
+        <translation>Revizuire necesară: nu este disponibilă nicio cale de confirmare acceptată</translation>
+    </message>
+    <message>
+        <source>Alternative: its benefits are covered by higher-priority candidates</source>
+        <translation>Alternativă: beneficiile sale sunt acoperite de candidații cu prioritate superioară</translation>
+    </message>
+    <message>
+        <source>alternatives: %1</source>
+        <translation>alternative: %1</translation>
+    </message>
+    <message>
+        <source> (first %1 of %2)</source>
+        <translation> (primul %1 din %2)</translation>
+    </message>
+    <message>
+        <source>sent/unconfirmed alternatives: %1</source>
+        <translation>alternative trimise/neconfirmate: %1</translation>
+    </message>
+    <message>
+        <source>Sent/unconfirmed services: %1 · route source: %2 · observed: %3 · %4</source>
+        <translation>Servicii trimise/neconfirmate: %1 · sursa traseului: %2 · observate: %3 · %4</translation>
+    </message>
+    <message>
+        <source>none recorded</source>
+        <translation>nu s-a înregistrat</translation>
+    </message>
+    <message>
+        <source>route age unknown</source>
+        <translation>vârstă de cale necunoscută</translation>
+    </message>
+    <message>
+        <source>route evidence older than 180 days; verify</source>
+        <translation>dovezi de traseu mai vechi de 180 de zile; verifica</translation>
+    </message>
+    <message>
+        <source>verify route</source>
+        <translation>verifică ruta</translation>
+    </message>
+    <message>
+        <source>Queued to send: %1 · Requested by you: %2 · Requested by the contacted station: %3</source>
+        <translation>A cerut să trimită: %1 · Solicitat de dumneavoastră: %2 · Solicitat de statia contactata: %3</translation>
+    </message>
+    <message>
+        <source>Confirmation marked ignored or invalid: %1. Review its QSL status before using this route.</source>
+        <translation>Confirmarea marcată ignorată sau invalidă: %1. Revizuiţi starea QSL înainte de a utiliza această rută.</translation>
+    </message>
+    <message>
+        <source>Sending marked ignored or invalid: %1. Review its QSL status before queueing.</source>
+        <translation>Trimiterea marcată ignorată sau invalidă: %1. Revizuiți starea QSL înainte de a fi pusă la coadă.</translation>
+    </message>
+    <message>
+        <source>Open QSO</source>
+        <translation>Deschide QSO</translation>
+    </message>
+    <message>
+        <source>View all alternatives</source>
+        <translation>Vizualizați toate alternativele</translation>
+    </message>
+    <message>
+        <source>Review paper queue</source>
+        <translation>Coadă de hârtie recapitulativă</translation>
+    </message>
+    <message>
+        <source>Open paper QSL queue</source>
+        <translation>Coadă QSL pe hârtie deschisă</translation>
+    </message>
+    <message>
+        <source>Review paper QSL queue</source>
+        <translation>Hîrtie de revizuire coada QSL</translation>
+    </message>
+    <message>
+        <source>No QSL will be sent</source>
+        <translation>Nr QSL va fi trimis</translation>
+    </message>
+    <message>
+        <source>Add %1 · QSO #%2 to the paper queue?</source>
+        <translation>Adaugă %1 · QSO #%2 la coada de hârtie?</translation>
+    </message>
+    <message>
+        <source>Review the QSO and route first. Already queued, sent, confirmed, ignored, edited or changed-route records are left unchanged. A request from the contacted station can be queued. This does not send a request.</source>
+        <translation>Revizuiţi mai întâi înregistrările QSO şi ruta. Deja la coadă, trimise, confirmate, ignorate, editate sau modificate-ruta sunt lăsate neschimbate. O cerere de la staţia de contact poate fi coadă. Acest lucru nu trimite o cerere.</translation>
+    </message>
+    <message>
+        <source>Bureau</source>
+        <translation>Birou</translation>
+    </message>
+    <message>
+        <source>Direct</source>
+        <translation>Direct</translation>
+    </message>
+    <message>
+        <source>Confirm queue</source>
+        <translation>Confirmă coada</translation>
+    </message>
+    <message>
+        <source>The plan changed. Rebuild and review the QSO.</source>
+        <translation>Planul s-a schimbat. Reconstruieşte şi revizuieşte QSO.</translation>
+    </message>
+    <message>
+        <source>The operation could not be started. Check the log and queue status.</source>
+        <translation>Operaţiunea nu a putut fi pornită. Verificaţi starea jurnalului şi a cozii.</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Renunță</translation>
+    </message>
+    <message>
+        <source>QSO alternatives</source>
+        <translation>Alternative QSO</translation>
+    </message>
+    <message>
+        <source>Potential alternatives for one benefit</source>
+        <translation>Posibile alternative pentru un beneficiu</translation>
+    </message>
+    <message>
+        <source>Alternatives for %1</source>
+        <translation>Alternative pentru %1</translation>
+    </message>
+    <message>
+        <source>No alternatives</source>
+        <translation>Nu există alternative</translation>
+    </message>
+    <message>
+        <source>%1 alternatives · page starts at %2</source>
+        <translation>%1 alternative · pagina incepe de la %2</translation>
+    </message>
+    <message>
+        <source>QSO #%1</source>
+        <translation>QSO #%1</translation>
+    </message>
+    <message>
+        <source>sent/unconfirmed on an accepted service</source>
+        <translation>trimis/neconfirmat pe un serviciu acceptat</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>Precedent</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>Următorul</translation>
+    </message>
+    <message>
+        <source>Paper route cost</source>
+        <translation>Costuri de rută pe hârtie</translation>
+    </message>
+    <message>
+        <source>User supplied; not independently verified</source>
+        <translation>Utilizator furnizat; neverificat independent</translation>
+    </message>
+    <message>
+        <source>The reviewed log or plan changed; reopen the cost editor.</source>
+        <translation>Jurnalul sau planul revizuit s-au schimbat; redeschide editorul de costuri.</translation>
+    </message>
+    <message>
+        <source>%1 · %2. Amount is per route as entered; no currency conversion or source verification is performed.</source>
+        <translation>%1 · %2. Suma este pe rută, așa cum a fost introdusă; nu se efectuează nicio conversie monetară sau verificare a sursei.</translation>
+    </message>
+    <message>
+        <source>Amount, e.g. 12.50</source>
+        <translation>Suma, de exemplu 12,50</translation>
+    </message>
+    <message>
+        <source>Route cost amount</source>
+        <translation>Valoarea costurilor de rută</translation>
+    </message>
+    <message>
+        <source>Currency</source>
+        <translation>Moneda</translation>
+    </message>
+    <message>
+        <source>Route cost currency</source>
+        <translation>Moneda costului de rută</translation>
+    </message>
+    <message>
+        <source>Estimate</source>
+        <translation>Estimare</translation>
+    </message>
+    <message>
+        <source>Source supplied</source>
+        <translation>Sursa furnizată</translation>
+    </message>
+    <message>
+        <source>Source or note (required for source supplied)</source>
+        <translation>Sursa sau nota (necesară pentru sursa furnizată)</translation>
+    </message>
+    <message>
+        <source>Cost source</source>
+        <translation>Sursa costurilor</translation>
+    </message>
+    <message>
+        <source>Observation date YYYY-MM-DD (required for source supplied)</source>
+        <translation>Data de observare YYYY-MM-DD (necesar pentru sursa furnizată)</translation>
+    </message>
+    <message>
+        <source>Cost observation date</source>
+        <translation>Data de observare a costurilor</translation>
+    </message>
+    <message>
+        <source>Save cost</source>
+        <translation>Salvează costul</translation>
+    </message>
+    <message>
+        <source>The open log changed. Reopen this editor.</source>
+        <translation>Jurnalul deschis s-a schimbat. Redeschide acest editor.</translation>
+    </message>
+    <message>
+        <source>Clear cost</source>
+        <translation>Costuri clare</translation>
+    </message>
+    <message>
+        <source>QSO %1: unrecognised propagation %2; review recorded path</source>
+        <translation>QSO %1: propagare nerecunoscută %2; cale de revizuire înregistrată</translation>
+    </message>
+    <message>
+        <source>The preview changed; refresh it before exporting</source>
+        <translation>Previzualizarea sa schimbat; reîmprospătați-l înainte de export</translation>
+    </message>
+    <message>
+        <source>The preview changed; refresh it before importing</source>
+        <translation>Previzualizarea s-a schimbat; reîmprospătați-l înainte de import</translation>
+    </message>
+    <message>
+        <source>Exported %1 QSO; %2 invalid UTC timestamps skipped. Review before uploading.</source>
+        <translation>Exportat %1 QSO; %2 invalid UTC timestampuri omise. Revizuire înainte de încărcare.</translation>
+    </message>
+    <message>
+        <source>Export failed: %1</source>
+        <translation>Export eșuat: %1</translation>
+    </message>
+    <message>
+        <source>Save VUCC review</source>
+        <translation>Salvează revizuirea VUCC</translation>
+    </message>
+    <message>
+        <source>Save failed: %1</source>
+        <translation>Salvare eșuată: %1</translation>
+    </message>
+    <message>
+        <source>Review saved locally; it is not an ARRL application.</source>
+        <translation>Revizuire salvată local; nu este o aplicație ARRL.</translation>
+    </message>
+    <message>
+        <source>Open VUCC review</source>
+        <translation>Open VUCC review</translation>
+    </message>
+    <message>
+        <source>Open failed: %1</source>
+        <translation>Deschidere eșuată: %1</translation>
+    </message>
+    <message>
+        <source>Review restored; verify current evidence before applying.</source>
+        <translation>Revizuire restabilită; verificați dovezile actuale înainte de a aplica.</translation>
+    </message>
+    <message>
+        <source>The review changed; refresh and check it.</source>
+        <translation>Revizuirea sa schimbat; reîmprospătați și verificați-l.</translation>
+    </message>
+    <message>
+        <source>Export VUCC working list</source>
+        <translation>Exportă lista de lucru VUCC</translation>
+    </message>
+    <message>
+        <source>CSV files (*.csv)</source>
+        <translation>Fișiere CSV (*.csv)</translation>
+    </message>
+    <message>
+        <source>Working list exported. It is not an ARRL application.</source>
+        <translation>Lista de lucru exportată. Nu este o aplicație ARRL.</translation>
+    </message>
+    <message>
+        <source>VUCC candidate review</source>
+        <translation>Revizuire a candidatului VUCC</translation>
+    </message>
+    <message>
+        <source>Local LoTW or paper confirmation status only. Non-satellite contacts without propagation data are assumed non-satellite and require review. Verify confirmation, propagation, grids, location, band and account with ARRL; these candidates are not award credit.</source>
+        <translation>Doar statutul local LoTW sau de confirmare a hârtiei. Contactele non-satelite fără date de propagare sunt considerate non-satelite și necesită revizuire. Verificați confirmarea, propagarea, grilele, amplasarea, banda și contul cu ARRL; acești candidați nu sunt de acord cu creditul.</translation>
+    </message>
+    <message>
+        <source>Cannot preview: %1</source>
+        <translation>Nu pot previzualiza: %1</translation>
+    </message>
+    <message>
+        <source>invalid request</source>
+        <translation>cerere nevalidă</translation>
+    </message>
+    <message>
+        <source>Reset selections and refresh</source>
+        <translation>Restabilește selecția și reîmprospătează</translation>
+    </message>
+    <message>
+        <source>Aeronautical calls need review. Confirm only if the other station was on the ground; contacts with aircraft in flight do not count.</source>
+        <translation>Convorbirile aeriene necesită o revizuire. Confirmați numai dacă cealaltă stație a fost pe teren; contactele cu aeronavele în zbor nu contează.</translation>
+    </message>
+    <message>
+        <source>%1 · QSO %2 · %3</source>
+        <translation>%1 · QSO %2 · %3</translation>
+    </message>
+    <message>
+        <source>Undo ground confirmation</source>
+        <translation>Anulează confirmarea la sol</translation>
+    </message>
+    <message>
+        <source>Confirm on ground</source>
+        <translation>Confirmă pe teren</translation>
+    </message>
+    <message>
+        <source>Operating-site screen: %1 QSO without usable location; %2 with incomplete, invalid or conflicting coordinates; %3 location pairs exceed %4 km under the assumptions below. Compared %5 of %6 unique locations; showing up to ten warnings. Coordinates are assumed WGS84 and accurate within 10 m; locator cells are broad. All positions and eligibility require review.%7</source>
+        <translation>Ecran de funcționare: %1 QSO fără locație utilă; %2 cu coordonate incomplete, invalide sau contradictorii; %3 perechile de locație depășesc %4 km pe baza ipotezelor de mai jos. Comparativ %5 din %6 locaţii unice; apar până la zece avertismente. Coordonatele sunt asumate WGS84 şi exacte în 10 m; celulele locator sunt largi. Toate poziţiile şi eligibilitatea necesită revizuire.%7</translation>
+    </message>
+    <message>
+        <source> The screen is incomplete because there are too many locations.</source>
+        <translation> Ecranul este incomplet deoarece există prea multe locații.</translation>
+    </message>
+    <message>
+        <source>Grids shown come from the local QSO; their presence on the confirmation has not been verified.</source>
+        <translation>Grilele afișate provin de la QSO local; prezența lor pe confirmarea nu a fost verificată.</translation>
+    </message>
+    <message>
+        <source>Candidate grids and recorded evidence</source>
+        <translation>Grilele candidate și dovezile înregistrate</translation>
+    </message>
+    <message>
+        <source>%1 · %7 · QSO %2 · local confirmation: %3%4 · %5 · %6</source>
+        <translation>%1 · %7 · QSO %2 · confirmare locală: %3%4 · %5 · %6</translation>
+    </message>
+    <message>
+        <source> · other recorded: %1</source>
+        <translation> · altele înregistrate: %1</translation>
+    </message>
+    <message>
+        <source>propagation unreported; verify</source>
+        <translation>propagare neraportată; verificați</translation>
+    </message>
+    <message>
+        <source>satellite name missing; verify</source>
+        <translation>numele satelitului lipsă; verificați</translation>
+    </message>
+    <message>
+        <source>satellite %1 · TX %2 / RX %3</source>
+        <translation>satelit %1 · TX %2 / RX %3</translation>
+    </message>
+    <message>
+        <source>propagation %1</source>
+        <translation>propagare %1</translation>
+    </message>
+    <message>
+        <source>callsign missing</source>
+        <translation>Indicativul lipsă</translation>
+    </message>
+    <message>
+        <source> · on ground: operator confirmed</source>
+        <translation> · pe teren: confirmat de operator</translation>
+    </message>
+    <message>
+        <source> · Alternatives (showing %1 of %2): %3</source>
+        <translation> · Alternative (arată %1 din %2): %3</translation>
+    </message>
+    <message>
+        <source> · LoTW observations (match unverified; showing %1 of %2): %3</source>
+        <translation> · LoTW Observatii (martie neverificata; aratand %1 %2): %3</translation>
+    </message>
+    <message>
+        <source>local grid listed</source>
+        <translation>grilă locală listată</translation>
+    </message>
+    <message>
+        <source>different grid</source>
+        <translation>grilă diferită</translation>
+    </message>
+    <message>
+        <source>grid data unusable</source>
+        <translation>date de rețea inutilizabile</translation>
+    </message>
+    <message>
+        <source> · from previously merged QSO %1</source>
+        <translation> · de la fuzionarea anterioară QSO %1</translation>
+    </message>
+    <message>
+        <source>‹</source>
+        <translation>‹</translation>
+    </message>
+    <message>
+        <source>Previous alternatives for %1</source>
+        <translation>Alternative anterioare pentru %1</translation>
+    </message>
+    <message>
+        <source>%1/%2</source>
+        <translation>%1/%2</translation>
+    </message>
+    <message>
+        <source>›</source>
+        <translation>›</translation>
+    </message>
+    <message>
+        <source>Next alternatives for %1</source>
+        <translation>Următoarele alternative pentru %1</translation>
+    </message>
+    <message>
+        <source>Choose QSO…</source>
+        <translation>Alegeți QSO...</translation>
+    </message>
+    <message>
+        <source>History…</source>
+        <translation>Istorie...</translation>
+    </message>
+    <message>
+        <source>Excluded or duplicate candidates</source>
+        <translation>Candidați excluși sau duplicați</translation>
+    </message>
+    <message>
+        <source>Use this working list to review grid/callsign pairs against the ARRL record sheet or LoTW. It is not an application or proof of award credit.</source>
+        <translation>Utilizați această listă de lucru pentru a revizui perechile de grilă/semnale de apel față de foaia de înregistrare ARRL sau LoTW. Nu este o aplicație sau o dovadă a creditului de atribuire.</translation>
+    </message>
+    <message>
+        <source>Save review…</source>
+        <translation>Salvează recenzia...</translation>
+    </message>
+    <message>
+        <source>Export working CSV…</source>
+        <translation>Exportă CSV de lucru...</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Închide</translation>
+    </message>
+    <message>
+        <source>VUCC</source>
+        <translation>VUCC</translation>
+    </message>
+    <message>
+        <source>VUCC is an ARRL award for confirmed grids on eligible VHF and higher bands. This local preview is not official award credit.</source>
+        <translation>VUCC este un premiu ARRL pentru grilele confirmate pe VHF eligibile și benzi mai mari. Această previzualizare locală nu este un credit de atribuire oficial.</translation>
+    </message>
+    <message>
+        <source>VUCC category</source>
+        <translation>Categoria VUCC</translation>
+    </message>
+    <message>
+        <source>Non-satellite</source>
+        <translation>Non-satelit</translation>
+    </message>
+    <message>
+        <source>Satellite</source>
+        <translation>Satelit</translation>
+    </message>
+    <message>
+        <source>Open review…</source>
+        <translation>Recenzie deschisă...</translation>
+    </message>
+    <message>
+        <source>Review VUCC candidates</source>
+        <translation>Revizuire candidați VUCC</translation>
+    </message>
+    <message>
+        <source>Review</source>
+        <translation>Revizuire</translation>
+    </message>
+    <message>
+        <source>Use initial threshold</source>
+        <translation>Folosește pragul inițial</translation>
+    </message>
+    <message>
+        <source>ARRL initial threshold: %1 grids (January 2026); your target remains editable.</source>
+        <translation>ARRL prag inițial: %1 grile (ianuarie 2026); ținta rămâne editabilă.</translation>
+    </message>
+    <message>
+        <source>No supported initial threshold for this selection.</source>
+        <translation>Nu există un prag inițial susținut pentru această selecție.</translation>
+    </message>
+    <message>
+        <source>LoTW grid observation history</source>
+        <translation>Istoric de observare a grilei LoTW</translation>
+    </message>
+    <message>
+        <source>Stored observations are based on a local heuristic match and are not proof of award credit.</source>
+        <translation>Observaţiile stocate se bazează pe un meci local de euristică şi nu sunt dovada creditului acordat.</translation>
+    </message>
+    <message>
+        <source>%1 · grid %2 · boundary grids %3</source>
+        <translation>%1 · grilă %2 · grile limită %3</translation>
+    </message>
+    <message>
+        <source> · latest match: %1 seconds apart, station %2, LoTW update %3 (%4 contexts)</source>
+        <translation> · cel mai recent meci: %1 secunde distanță, stație %2, LoTW actualizare %3 (%4 contexte)</translation>
+    </message>
+    <message>
+        <source>Page %1</source>
+        <translation>Pagina %1</translation>
+    </message>
+    <message>
+        <source>CQ DX Marathon</source>
+        <translation>CQ DX Marathon</translation>
+    </message>
+    <message>
+        <source>Annual UTC programme: 1 January to 31 December. This local preview is not an official result.</source>
+        <translation>Programul anual UTC: 1 ianuarie-31 decembrie. Această previzualizare locală nu este un rezultat oficial.</translation>
+    </message>
+    <message>
+        <source>CQ DX Marathon station profile</source>
+        <translation>CQ DX Marathon profil stație</translation>
+    </message>
+    <message>
+        <source>Choose station profile</source>
+        <translation>Alegeți profilul postului</translation>
+    </message>
+    <message>
         <source>Phone</source>
         <translation>Fonie</translation>
+    </message>
+    <message>
+        <source>CQ DX Marathon band filter</source>
+        <translation>Filtru bandă CQ DX Maraton</translation>
+    </message>
+    <message>
+        <source>Review candidates</source>
+        <translation>Candidații la revizie</translation>
+    </message>
+    <message>
+        <source>Open reviewed JSON</source>
+        <translation>JSON revizuit deschis</translation>
+    </message>
+    <message>
+        <source>Export review ADIF</source>
+        <translation>Revizuirea exporturilor ADIF</translation>
+    </message>
+    <message>
+        <source>2026: one candidate per entity; zones are selected separately.</source>
+        <translation>2026: un candidat pe entitate; zonele sunt selectate separat.</translation>
+    </message>
+    <message>
+        <source>Confirm that this station profile&apos;s QSOs are from one operating location; the profile alone does not verify this.</source>
+        <translation>Confirmați că profilul acestui post QSOs este dintr-o locație de operare; numai profilul nu verifică acest lucru.</translation>
+    </message>
+    <message>
+        <source>A specific mode is a local analysis filter, not an official entry category.</source>
+        <translation>Un mod specific este un filtru de analiză locală, nu o categorie oficială de intrare.</translation>
+    </message>
+    <message>
+        <source>Review ADIF contains all QSO for the selected profile and year, including alternatives and stored fields. Inspect it and review eligibility in the official submission tool; exporting does not submit an entry.</source>
+        <translation>Revizuirea ADIF conține toate QSO pentru profilul selectat și an, inclusiv alternative și câmpuri stocate. Inspectați-l și revizuiți eligibilitatea în instrumentul oficial de depunere; exportul nu prezintă o intrare.</translation>
+    </message>
+    <message>
+        <source>DXCC / Marathon entities: %1 · WAZ zones: %2 · total: %3 · excluded: %4</source>
+        <translation>DXCC / entitati de maraton: %1 · WAZ zone: %2 · total: %3 · exclus: %4</translation>
+    </message>
+    <message>
+        <source>Reviewed JSON exported</source>
+        <translation>JSON revizuit exportat</translation>
+    </message>
+    <message>
+        <source>Open CQ DX Marathon reviewed JSON</source>
+        <translation>Open CQ DX Marathon revizuit JSON</translation>
+    </message>
+    <message>
+        <source>Import failed: %1</source>
+        <translation>Import eșuat: %1</translation>
+    </message>
+    <message>
+        <source>Reviewed choices restored</source>
+        <translation>Alegeri revizuite restaurate</translation>
+    </message>
+    <message>
+        <source>CQ DX Marathon candidate review</source>
+        <translation>CQ DX Marathon candidat revizuire</translation>
+    </message>
+    <message>
+        <source>Preliminary data, not official credit. The 2026 list v1.1 is described as of 2023. Missing propagation does not prove a direct contact. JSON includes reviewed choices; review ADIF includes all alternatives. Review the entry in the official tool.</source>
+        <translation>Date preliminare, nu credit oficial. Lista v1.1 2026 este descrisă ca din 2023. Propagarea lipsă nu se dovedește a fi un contact direct. JSON include opțiuni revizuite; revizuirea ADIF include toate alternativele. Revizuiți intrarea în instrumentul oficial.</translation>
+    </message>
+    <message>
+        <source>Recorded own grid squares: %1 · missing: %2 · invalid: %3. Different squares require review; matching squares do not prove a single location.</source>
+        <translation>Pătrate proprii de grilă înregistrate: %1 · lipsă: %2 · invalid: %3. Pătrate diferite necesită revizuire; pătratele de potrivire nu dovedesc o singură locație.</translation>
+    </message>
+    <message>
+        <source>Entity candidates</source>
+        <translation>Candidați la o entitate</translation>
+    </message>
+    <message>
+        <source>QSO %1 · %2 · Marathon entity %3 · DXCC %4 · REGION %5 · %6 · CQ zone %7 · %8 %9 · %10</source>
+        <translation>QSO %1 · %2 · entitate maraton %3 · DXCC %4 · REGIO %5 · %6 · CQ Zonă %7 · %8 %9 · %10</translation>
+    </message>
+    <message>
+        <source>not recorded</source>
+        <translation>neînregistrată</translation>
+    </message>
+    <message>
+        <source> · %1 MHz</source>
+        <translation> · %1 MHz</translation>
+    </message>
+    <message>
+        <source>Next alternative</source>
+        <translation>Următoarea alternativă</translation>
+    </message>
+    <message>
+        <source>Independent zone candidates</source>
+        <translation>Candidați pentru zona independentă</translation>
+    </message>
+    <message>
+        <source>QSO %1 · %2 · CQ zone %3 · DXCC %4 · %5 %6 · %7</source>
+        <translation>QSO %1 · %2 · CQ Zonă %3 · DXCC %4 · %5 %6 · %7</translation>
+    </message>
+    <message>
+        <source>Automatic selection exclusions and review warnings</source>
+        <translation>Excluderi automate de selecție și avertismente de revizuire</translation>
+    </message>
+    <message>
+        <source>Export CQ DX Marathon review ADIF</source>
+        <translation>Export CQ DX Marathon review ADIF</translation>
+    </message>
+    <message>
+        <source>ADIF files (*.adi *.adif)</source>
+        <translation>Fișiere ADIF (*.adi *.adif)</translation>
+    </message>
+    <message>
+        <source>Year or profile changed; select the file again.</source>
+        <translation>Anul sau profilul schimbat; selectați fișierul din nou.</translation>
+    </message>
+    <message>
+        <source>Could not calculate awards: %1</source>
+        <translation>Nu am putut calcula premiile: %1</translation>
+    </message>
+    <message>
+        <source>QSL plan</source>
+        <translation>Planul QSL</translation>
     </message>
     <message>
         <source>Confirmed by</source>
@@ -552,8 +1839,40 @@
         <translation>Toate stațiile</translation>
     </message>
     <message>
+        <source>Select recorded award account</source>
+        <translation>Alegeți contul de atribuire înregistrat</translation>
+    </message>
+    <message>
+        <source>All accounts</source>
+        <translation>Toate conturile</translation>
+    </message>
+    <message>
+        <source>Choose account</source>
+        <translation>Alegeți contul</translation>
+    </message>
+    <message>
+        <source>Award account (exact)</source>
+        <translation>Contul de atribuire (exact)</translation>
+    </message>
+    <message>
+        <source>Account (exact match)</source>
+        <translation>Cont (potrivire exactă)</translation>
+    </message>
+    <message>
         <source>All tags</source>
         <translation>Toate etichetele</translation>
+    </message>
+    <message>
+        <source>Sort by</source>
+        <translation>Sortează după</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Nume</translation>
+    </message>
+    <message>
+        <source>Prefix</source>
+        <translation>Prefix</translation>
     </message>
     <message>
         <source>Claims</source>
@@ -644,6 +1963,14 @@
         <translation>niciodată lucrat</translation>
     </message>
     <message>
+        <source>Confirmed</source>
+        <translation>Confirmate</translation>
+    </message>
+    <message>
+        <source>Worked</source>
+        <translation>Funcționate</translation>
+    </message>
+    <message>
         <source>Everything worked. Well done.</source>
         <translation>Totul lucrat. Bravo.</translation>
     </message>
@@ -672,6 +1999,10 @@
         <translation>lucrate / confirmate</translation>
     </message>
     <message>
+        <source>Green: confirmed · amber: worked. Click a callsign to see the QSOs for that band; click the row for all bands.</source>
+        <translation>Verde: confirmat · chihlimbar: lucrat. Faceți clic pe un callsign pentru a vedea QSOs pentru acea bandă; faceți clic pe rândul pentru toate benzile.</translation>
+    </message>
+    <message>
         <source>● confirmed  ○ worked  ·  double-click opens the first QSO. DXCC counts entities with a DXCC number; use Setup → General → Fill missing DXCC for older QSOs.</source>
         <translation>● confirmat  ○ lucrat  ·  dublu clic deschide primul QSO. DXCC numără entitățile cu număr DXCC; pentru QSO-uri mai vechi folosește Setări → General → Completează DXCC lipsă.</translation>
     </message>
@@ -689,7 +2020,7 @@
     </message>
     <message>
         <source>All files (*)</source>
-        <translation type="unfinished">Toate fișierele (*)</translation>
+        <translation>Toate fișierele (*)</translation>
     </message>
     <message>
         <source>Paste verified external result JSON</source>
@@ -744,14 +2075,6 @@
         <translation>Selectate: %1 · excluse: %2</translation>
     </message>
     <message>
-        <source>Entity candidates: %1 · zone candidates: %2 · excluded: %3</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Select a station profile above. Confirm that its QSOs are from one operating location; the profile alone does not verify this.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>VUCC preview</source>
         <translation>Previzualizare VUCC</translation>
     </message>
@@ -793,7 +2116,7 @@
     </message>
     <message>
         <source>Candidate GRID4: %1 / %2 · excluded: %3 · external rules verified: %4</source>
-        <translation type="unfinished"></translation>
+        <translation>Candidat GRID4: %1 / %2 · exclus: %3 · Norme externe verificate: %4</translation>
     </message>
     <message>
         <source>yes</source>
@@ -802,6 +2125,14 @@
     <message>
         <source>no</source>
         <translation>nu</translation>
+    </message>
+    <message>
+        <source>Entity candidates: %1 · zone candidates: %2 · excluded: %3</source>
+        <translation>Candidaţi la entităţi: %1 · candidaţi la zonă: %2 · excluşi: %3</translation>
+    </message>
+    <message>
+        <source>Select a station profile above. Confirm that its QSOs are from one operating location; the profile alone does not verify this.</source>
+        <translation>Selectați un profil de stație de mai sus. Confirmați că QSOs sunt dintr-o locație de operare; numai profilul nu verifică acest lucru.</translation>
     </message>
 </context>
 <context>
@@ -891,6 +2222,10 @@
     <message>
         <source>Propagation</source>
         <translation>Propagare</translation>
+    </message>
+    <message>
+        <source>FreeDV Reporter</source>
+        <translation>Reporter FreeDV</translation>
     </message>
     <message>
         <source>Open statistics</source>
@@ -1060,6 +2395,10 @@
 <context>
     <name>BulkEditDialog</name>
     <message>
+        <source>Changed: %1 · unchanged: %2 · failed: %3</source>
+        <translation>Modificat: %1 · nemodificat: %2 · a eșuat: %3</translation>
+    </message>
+    <message>
         <source>CHANGE A FIELD ON %1 QSO</source>
         <translation>SCHIMBĂ UN CÂMP ÎN %1 QSO</translation>
     </message>
@@ -1080,6 +2419,10 @@
         <translation>Doar unde câmpul e gol</translation>
     </message>
     <message>
+        <source>For QSL statuses, N is treated as empty. Other existing values are left unchanged when this option is enabled.</source>
+        <translation>Pentru statusurile QSL, N este tratat ca gol. Alte valori existente rămân neschimbate atunci când această opțiune este activată.</translation>
+    </message>
+    <message>
         <source>With this many QSO the change runs in the background: the log stays usable and the progress shows in its header.</source>
         <translation>Cu atâtea QSO-uri schimbarea rulează în fundal: logul rămâne utilizabil, iar progresul se vede în antetul lui.</translation>
     </message>
@@ -1088,19 +2431,199 @@
         <translation>Renunță</translation>
     </message>
     <message>
+        <source>Hide</source>
+        <translation>Ascunde</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Închide</translation>
+    </message>
+    <message>
         <source>Change %1 QSO</source>
         <translation>Schimbă %1 QSO</translation>
+    </message>
+    <message>
+        <source>Applying changes… Hiding this window does not cancel the operation.</source>
+        <translation>Aplicând modificări... Ascunderea acestei ferestre nu anulează operaţiunea.</translation>
     </message>
 </context>
 <context>
     <name>Cabrillo</name>
     <message>
+        <source>A header field contains a control character; correct it before export.</source>
+        <translation>Un câmp header conține un caracter de control; corectați-l înainte de export.</translation>
+    </message>
+    <message>
         <source>The station callsign is missing</source>
         <translation>Lipsește indicativul stației</translation>
     </message>
     <message>
+        <source>The station callsign contains invalid characters.</source>
+        <translation>Indicativul de apel al staţiei conţine caractere invalide.</translation>
+    </message>
+    <message>
         <source>The contest name is missing</source>
         <translation>Lipsește numele concursului</translation>
+    </message>
+    <message>
+        <source>CQ WPX RTTY requires RTTY category mode.</source>
+        <translation>CQ WPX RTTY necesită modul RTTY categorie.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter requires MIXED, CW or SSB as the mode category; phone contacts may include FM.</source>
+        <translation>ARRL 10-Meter cere amestecat, CW sau SSB ca categorie de mod; contactele telefonice pot include FM.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter multi-operator entries require the mixed mode category.</source>
+        <translation>ARRL 10-Meter intrări multi-operator necesită categoria de mod mixt.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter multi-operator entries require the operator callsigns.</source>
+        <translation>ARRL 10-Metru intrări multi-operator necesită indicatoarele de apel ale operatorului.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter requires the 10-meter band category.</source>
+        <translation>ARRL 10-Meter necesită categoria benzii de 10 metri.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter has no multi-operator QRP category.</source>
+        <translation>ARRL 10-Meter nu are o categorie QRP multioperatorie.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter multi-operator entries use one transmitter.</source>
+        <translation>ARRL 10-Meter intrări multi-operator folosesc un transmițător.</translation>
+    </message>
+    <message>
+        <source>CQ WPX multi-operator entries require the operator callsigns.</source>
+        <translation>CQ WPX intrări multi-operator necesită indicatoarele de apel ale operatorului.</translation>
+    </message>
+    <message>
+        <source>CQ WPX multi-operator entries require the all band category.</source>
+        <translation>Intrările multioperatorilor CQ WPX necesită toate categoriile de bandă.</translation>
+    </message>
+    <message>
+        <source>CQ WPX category band is not available for the selected contest.</source>
+        <translation>Banda CQ WPX nu este disponibilă pentru concursul selectat.</translation>
+    </message>
+    <message>
+        <source>CQ WPX category mode must match the selected contest.</source>
+        <translation>Modul CQ din categoria WPX trebuie să corespundă concursului selectat.</translation>
+    </message>
+    <message>
+        <source>CQ WW RTTY: QSO %1 has a missing or invalid callsign, UTC date or time.</source>
+        <translation>CQ WW RTTY: QSO %1 are un indicator de apel lipsă sau invalidă; UTC data sau ora.</translation>
+    </message>
+    <message>
+        <source>CQ WW RTTY: QSO %1 has a missing or invalid sent or received signal report.</source>
+        <translation>CQ WW RTTY: QSO %1 are un raport de semnal lipsă sau invalid trimis sau primit.</translation>
+    </message>
+    <message>
+        <source>CQ WW RTTY: QSO %1 needs a contest band or a frequency consistent with its band.</source>
+        <translation>CQ WW RTTY: QSO %1 are nevoie de o bandă de concurs sau de o frecvență compatibilă cu banda sa.</translation>
+    </message>
+    <message>
+        <source>CQ WW RTTY: QSO %1 requires transmitter ID 0 or 1 in APP_DECOLOG_CONTEST_TX_ID.</source>
+        <translation>CQ WW RTTY: QSO %1 necesită identificarea transmițătorului 0 sau 1 în APP_DECOLOG_CONTEST_TX_ID.</translation>
+    </message>
+    <message>
+        <source>CQ WW RTTY: QSO %1 is not in RTTY mode.</source>
+        <translation>CQ WW RTTY: QSO %1 nu este în RTTY modul.</translation>
+    </message>
+    <message>
+        <source>CQ WW RTTY: QSO %1 requires sent and received exchanges with zone and location.</source>
+        <translation>CQ WW RTTY: QSO %1 necesită schimburi trimise și primite cu zona și locația.</translation>
+    </message>
+    <message>
+        <source>CQ WW RTTY: QSO %1 has a sent location inconsistent with the DX station header.</source>
+        <translation>CQ WW RTTY: QSO %1 are o locație trimisă în contradicție cu antetul stației DX.</translation>
+    </message>
+    <message>
+        <source>CQ WW RTTY: QSO %1 has a received location inconsistent with its recorded DXCC; review the log.</source>
+        <translation>CQ WW RTTY: QSO %1 are o locație primită care nu corespunde cu cea înregistrată DXCC; revizuiește jurnalul.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter: QSO %1 has cross-band, relayed or satellite data, or an invalid receive frequency; review it before export.</source>
+        <translation>ARRL 10-Meter: QSO %1 are date încrucișate, transmise sau satelit, sau un invalid primi frecvența; revizuiți-l înainte de export.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter: QSO %1 has a station callsign different from the header; review it before export.</source>
+        <translation>ARRL 10-Meter: QSO %1 are un callsign de stație diferit de antet; revizuiți-l înainte de export.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter: QSO %1 has a missing or invalid contest frequency, band or mode; correct it before export.</source>
+        <translation>ARRL 10-Meter: QSO %1 are o frecvență, bandă sau mod de concurs lipsă sau invalidă; corectați-l înainte de export.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter: QSO %1 is missing a sent or received signal report; correct it before export.</source>
+        <translation>ARRL 10-Meter: QSO %1 lipsește un raport de semnal trimis sau primit; corectați-l înainte de export.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter: QSO %1 has a signal report that does not fit the Cabrillo field; correct it before export.</source>
+        <translation>ARRL 10-Meter: QSO %1 are un raport de semnal care nu se potrivește câmpului Cabrillo; corectați-l înainte de export.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter: QSO %1 is missing a recorded sent or received exchange; correct it before export.</source>
+        <translation>ARRL 10-Meter: QSO %1 lipsește un schimb înregistrat trimis sau primit; corectați-l înainte de export.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter: QSO %1 has an exchange that does not fit the Cabrillo field; correct it before export.</source>
+        <translation>ARRL 10-Meter: QSO %1 are un schimb care nu se potrivește câmpului Cabrillo; corectați-l înainte de export.</translation>
+    </message>
+    <message>
+        <source>CQ WPX RTTY: QSO %1 has a mode or band outside the contest; review it before export.</source>
+        <translation>CQ WPX RTTY: QSO %1 are un mod sau o bandă în afara concursului; revizuiți-l înainte de export.</translation>
+    </message>
+    <message>
+        <source>CQ WPX: QSO %1 has a mode or band outside the contest; review it before export.</source>
+        <translation>CQ WPX: QSO %1 are un mod sau o bandă în afara concursului; revizuiți-l înainte de export.</translation>
+    </message>
+    <message>
+        <source>CQ WPX: QSO %1 is missing a sent or received signal report; correct it before export.</source>
+        <translation>CQ WPX: QSO %1 lipsește un raport de semnal trimis sau primit; corectați-l înainte de export.</translation>
+    </message>
+    <message>
+        <source>CQ WPX: QSO %1 has a signal report that does not fit the Cabrillo field; correct it before export.</source>
+        <translation>CQ WPX: QSO %1 are un raport de semnal care nu se potrivește câmpului Cabrillo; corectați-l înainte de export.</translation>
+    </message>
+    <message>
+        <source>CQ WPX: QSO %1 requires transmitter ID 0 or 1 for MULTI-TWO.</source>
+        <translation>CQ WPX: QSO %1 necesită transmițător ID 0 sau 1 pentru MULTI-TWO.</translation>
+    </message>
+    <message>
+        <source>CQ WPX: QSO %1 has no valid recorded sent serial; correct it before export.</source>
+        <translation>CQ WPX: QSO %1 nu a înregistrat serialul trimis valabil; corectați-l înainte de export.</translation>
+    </message>
+    <message>
+        <source>CQ WPX: QSO %1 has no valid recorded received serial; correct it before export.</source>
+        <translation>CQ WPX: QSO %1 nu a înregistrat valabil serial primit; corectați-l înainte de export.</translation>
+    </message>
+    <message>
+        <source>QSO %1 has no mode; correct it before export.</source>
+        <translation>QSO %1 nu are nici un mod; corectați-l înainte de export.</translation>
+    </message>
+    <message>
+        <source>QSO %1 has a missing or invalid frequency or band; correct it before export.</source>
+        <translation>QSO %1 are o frecvență sau bandă lipsă sau invalidă; corectați-l înainte de export.</translation>
+    </message>
+    <message>
+        <source>QSO %1 has whitespace or control characters in a signal report; correct it before export.</source>
+        <translation>QSO %1 are albspațiu sau caractere de control într-un raport de semnal; corectați-l înainte de export.</translation>
+    </message>
+    <message>
+        <source>QSO %1 has a line break in its contest exchange; correct it before export.</source>
+        <translation>QSO %1 are o pauză de linie în schimbul de concurs; corectați-l înainte de export.</translation>
+    </message>
+    <message>
+        <source>QSO %1 has a missing or invalid callsign; correct it before export.</source>
+        <translation>QSO %1 are un indicativ de apel lipsă sau invalidă; corectați-l înainte de export.</translation>
+    </message>
+    <message>
+        <source>CQ WPX: QSO %1 is too long to place the transmitter ID in column 81; review its fields.</source>
+        <translation>CQ WPX: QSO %1 este prea lung pentru a plasa ID-ul transmițătorului în coloana 81; revizuiți câmpurile sale.</translation>
+    </message>
+    <message>
+        <source>QSO %1 has a missing callsign or a missing or invalid date or time; correct it before export.</source>
+        <translation>QSO %1 are un indicativ de apel lipsă sau o dată sau oră lipsă sau invalidă; corectați-l înainte de export.</translation>
     </message>
     <message>
         <source>No usable QSO</source>
@@ -1146,6 +2669,18 @@ Indicativul pe care îl lucrează Decodium apare aici singur.</translation>
     <message>
         <source>NEW DXCC on %1</source>
         <translation>DXCC NOU pe %1</translation>
+    </message>
+    <message>
+        <source>Show map</source>
+        <translation>Arată harta</translation>
+    </message>
+    <message>
+        <source>Preview the flight from your station to this callsign</source>
+        <translation>Previzualizează zborul de la staţia ta către acest apel.</translation>
+    </message>
+    <message>
+        <source>The station and destination positions are needed to show the map</source>
+        <translation>Pentru a arăta harta sunt necesare poziţiile staţiei şi destinaţiei</translation>
     </message>
     <message>
         <source>Distance</source>
@@ -1205,7 +2740,7 @@ Indicativul pe care îl lucrează Decodium apare aici singur.</translation>
     </message>
     <message>
         <source>Entity</source>
-        <translation type="unfinished">Entitate</translation>
+        <translation>Entitate</translation>
     </message>
     <message>
         <source>Loading QSOs…</source>
@@ -1230,6 +2765,10 @@ Indicativul pe care îl lucrează Decodium apare aici singur.</translation>
     <message>
         <source>Unconfirmed</source>
         <translation>Neconfirmat</translation>
+    </message>
+    <message>
+        <source>DXCC differs: CTY %1 (%2); callbook %3 (%4). Verify before logging.</source>
+        <translation>DXCC Diferă: CTY %1 (%2); callbook %3 (%4) Verificați înainte de exploatare.</translation>
     </message>
     <message>
         <source>View on QRZ.com</source>
@@ -1302,16 +2841,28 @@ Indicativul pe care îl lucrează Decodium apare aici singur.</translation>
         <translation>Modificările se salvează imediat. Se păstrează o copie offline; „Reîncarcă” citește din nou fișierul original.</translation>
     </message>
     <message>
+        <source>Choosing a new source keeps this list&apos;s existing column settings.</source>
+        <translation>Alegerea unei noi surse păstrează setările de coloană existente ale acestei liste.</translation>
+    </message>
+    <message>
         <source>%1 entries · imported %2</source>
         <translation>%1 intrări · importată la %2</translation>
+    </message>
+    <message>
+        <source>Offline copy only; choose a source file to enable reload.</source>
+        <translation>Doar copie offline; alege un fișier sursă pentru a activa reîncărcare.</translation>
     </message>
     <message>
         <source>Reload</source>
         <translation>Reîncarcă</translation>
     </message>
     <message>
+        <source>Choose source…</source>
+        <translation>Alege sursa...</translation>
+    </message>
+    <message>
         <source>Remove</source>
-        <translation type="unfinished"></translation>
+        <translation>Elimină</translation>
     </message>
     <message>
         <source>Add a list…</source>
@@ -1331,7 +2882,7 @@ Indicativul pe care îl lucrează Decodium apare aici singur.</translation>
     </message>
     <message>
         <source>Auto</source>
-        <translation type="unfinished">Auto</translation>
+        <translation>Auto</translation>
     </message>
     <message>
         <source>Comma</source>
@@ -1403,7 +2954,11 @@ Indicativul pe care îl lucrează Decodium apare aici singur.</translation>
     </message>
     <message>
         <source>All files (*)</source>
-        <translation type="unfinished">Toate fișierele (*)</translation>
+        <translation>Toate fișierele (*)</translation>
+    </message>
+    <message>
+        <source>Choose a local source for this list</source>
+        <translation>Alegeți o sursă locală pentru această listă</translation>
     </message>
     <message>
         <source>Remove list</source>
@@ -1486,6 +3041,18 @@ Indicativul pe care îl lucrează Decodium apare aici singur.</translation>
         <translation>Cluster DX</translation>
     </message>
     <message>
+        <source>%1 · radio %2 · rotor %3</source>
+        <translation>%1 · radio %2 · rotor %3</translation>
+    </message>
+    <message>
+        <source>No spot selected</source>
+        <translation>Niciun loc selectat</translation>
+    </message>
+    <message>
+        <source>Last: %1</source>
+        <translation>Ultima: %1</translation>
+    </message>
+    <message>
         <source>%1/%2 online</source>
         <translation>%1/%2 online</translation>
     </message>
@@ -1535,11 +3102,11 @@ Indicativul pe care îl lucrează Decodium apare aici singur.</translation>
     </message>
     <message>
         <source>DXCC</source>
-        <translation type="unfinished">DXCC</translation>
+        <translation>DXCC</translation>
     </message>
     <message>
         <source>Propagation</source>
-        <translation type="unfinished">Propagare</translation>
+        <translation>Propagare</translation>
     </message>
     <message>
         <source>Freshness min</source>
@@ -1556,6 +3123,22 @@ Indicativul pe care îl lucrează Decodium apare aici singur.</translation>
     <message>
         <source>Show in Call info</source>
         <translation>Arată în Info indicativ</translation>
+    </message>
+    <message>
+        <source>Tune on radio 1</source>
+        <translation>Tune la radio 1</translation>
+    </message>
+    <message>
+        <source>Tune on radio 2</source>
+        <translation>Tune la radio 2</translation>
+    </message>
+    <message>
+        <source>Point rotor 1</source>
+        <translation>Rotor punct 1</translation>
+    </message>
+    <message>
+        <source>Point rotor 2</source>
+        <translation>Rotor punct 2</translation>
     </message>
     <message>
         <source>Point the rotor at %1 (%2°)</source>
@@ -1682,6 +3265,18 @@ Indicativul pe care îl lucrează Decodium apare aici singur.</translation>
         <translation>mult</translation>
     </message>
     <message>
+        <source>Outside contest</source>
+        <translation>Concurs exterior</translation>
+    </message>
+    <message>
+        <source>Outside band</source>
+        <translation>Trupa exterioară</translation>
+    </message>
+    <message>
+        <source>Points ?</source>
+        <translation>Puncte?</translation>
+    </message>
+    <message>
         <source>unconf.</source>
         <translation>neconf.</translation>
     </message>
@@ -1731,7 +3326,7 @@ Indicativul pe care îl lucrează Decodium apare aici singur.</translation>
     </message>
     <message>
         <source>Modes</source>
-        <translation type="unfinished">Moduri</translation>
+        <translation>Moduri</translation>
     </message>
     <message>
         <source>DX Assistant available modes</source>
@@ -2154,6 +3749,10 @@ Indicativul pe care îl lucrează Decodium apare aici singur.</translation>
         <translation>Concurs</translation>
     </message>
     <message>
+        <source>Unavailable</source>
+        <translation>Indisponibil</translation>
+    </message>
+    <message>
         <source>Contest entry · no session</source>
         <translation>Introducere concurs · nicio sesiune</translation>
     </message>
@@ -2198,6 +3797,14 @@ Indicativul pe care îl lucrează Decodium apare aici singur.</translation>
         <translation>Nr p</translation>
     </message>
     <message>
+        <source>Band-scoped serial macros are unavailable while radio 2 has focus; select radio 1.</source>
+        <translation>Macrourile seriale cu bandă sunt indisponibile în timp ce radioul 2 are focalizare; selectaţi radioul 1.</translation>
+    </message>
+    <message>
+        <source>The selected serial grant changed; review it before transmitting.</source>
+        <translation>Grantul în serie selectat s-a schimbat; revizuiți-l înainte de transmitere.</translation>
+    </message>
+    <message>
         <source>%1 · log</source>
         <translation>%1 · log</translation>
     </message>
@@ -2212,6 +3819,22 @@ Indicativul pe care îl lucrează Decodium apare aici singur.</translation>
     <message>
         <source>Log</source>
         <translation>Jurnal</translation>
+    </message>
+    <message>
+        <source>Use experimental serial %1 · band %2 · event %3 · authority %4</source>
+        <translation>Folosește seria experimentală %1 · Bandă %2 · eveniment %3 · autoritate %4</translation>
+    </message>
+    <message>
+        <source>Use experimental serial %1 · scope %2 · authority %3</source>
+        <translation>Utilizați serial experimental %1 · domeniu de aplicare %2 · autoritate %3</translation>
+    </message>
+    <message>
+        <source>Use experimental serial: no grant available</source>
+        <translation>Utilizați seria experimentală: nu sunt disponibile granturi</translation>
+    </message>
+    <message>
+        <source>UDP IDs are unauthenticated; multiple authorities can issue the same number. Verify before transmitting.</source>
+        <translation>ID-urile UDP sunt neautentice; mai multe autorități pot emite același număr. Verificați înainte de transmitere.</translation>
     </message>
     <message>
         <source>no known call</source>
@@ -2267,6 +3890,30 @@ Indicativul pe care îl lucrează Decodium apare aici singur.</translation>
 <context>
     <name>ContestNetPanel</name>
     <message>
+        <source>None</source>
+        <translation>Niciunul</translation>
+    </message>
+    <message>
+        <source>Offered</source>
+        <translation>Oferită</translation>
+    </message>
+    <message>
+        <source>Pending</source>
+        <translation>În aşteptare</translation>
+    </message>
+    <message>
+        <source>Accepted</source>
+        <translation>Acceptat</translation>
+    </message>
+    <message>
+        <source>Declined</source>
+        <translation>Refuzat</translation>
+    </message>
+    <message>
+        <source>Completed</source>
+        <translation>Completat</translation>
+    </message>
+    <message>
         <source>Station network</source>
         <translation>Rețeaua stației</translation>
     </message>
@@ -2294,6 +3941,22 @@ Indicativul pe care îl lucrează Decodium apare aici singur.</translation>
         <source> · sent %1 · received %2</source>
         <translation> · trimise %1 · primite %2</translation>
     </message>
+    <message>
+        <source>Serial experiment…</source>
+        <translation>Experiment în serie...</translation>
+    </message>
+    <message>
+        <source>Multiplier handoff…</source>
+        <translation>Transfer multiplicator...</translation>
+    </message>
+    <message>
+        <source>Compare logs…</source>
+        <translation>Compară jurnalele...</translation>
+    </message>
+    <message>
+        <source>QSO transfer experiment…</source>
+        <translation>QSO transfer experiment...</translation>
+    </message>
     <message numerus="yes">
         <source>%n QSO</source>
         <translation>
@@ -2317,6 +3980,630 @@ Indicativul pe care îl lucrează Decodium apare aici singur.</translation>
     <message>
         <source>Spot %1</source>
         <translation>Spot %1</translation>
+    </message>
+    <message>
+        <source>Multiplier handoff</source>
+        <translation>Înmânare multiplică</translation>
+    </message>
+    <message>
+        <source>Experimental station network</source>
+        <translation>Rețea de stații experimentale</translation>
+    </message>
+    <message>
+        <source>Enter a frequency in whole hertz.</source>
+        <translation>Introdu o frecvenţă în total hertzi.</translation>
+    </message>
+    <message>
+        <source>Station identities are not authenticated and delivery is not confirmed. Agree the same contest scope with the other station. This station ID: %1</source>
+        <translation>Identităţile staţiei nu sunt autentificate şi livrarea nu este confirmată. %1</translation>
+    </message>
+    <message>
+        <source>Status messages can be lost and station identities can be impersonated. Retry or verify status with the other operator.</source>
+        <translation>Mesajele de stare pot fi pierdute şi identităţile staţiei pot fi imitate.</translation>
+    </message>
+    <message>
+        <source>Accepted incoming skeds appear in Activity once per app session, from five minutes before to ten minutes after the scheduled time while this scope is configured.</source>
+        <translation>Skeds primite acceptate apar în Activitate o dată pe sesiune de aplicații, de la cinci minute înainte de zece minute după ora programată în timp ce acest domeniu de aplicare este configurat.</translation>
+    </message>
+    <message>
+        <source>Contest scope</source>
+        <translation>Domeniul de aplicare al concursului</translation>
+    </message>
+    <message>
+        <source>Same scope on every station</source>
+        <translation>Același domeniu de aplicare pe fiecare stație</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>Aplică</translation>
+    </message>
+    <message>
+        <source>Active scope: %1</source>
+        <translation>Domeniul de aplicare activ: %1</translation>
+    </message>
+    <message>
+        <source>none</source>
+        <translation>nici una</translation>
+    </message>
+    <message>
+        <source>Recipient station ID</source>
+        <translation>ID-ul postului destinatar</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Indicativ</translation>
+    </message>
+    <message>
+        <source>Frequency (Hz)</source>
+        <translation>Frecvenţa (Hz)</translation>
+    </message>
+    <message>
+        <source>Send offer</source>
+        <translation>Trimite oferta</translation>
+    </message>
+    <message>
+        <source>Sked time UTC (optional)</source>
+        <translation>Timp de schiare UTC (opțional)</translation>
+    </message>
+    <message>
+        <source>Skeds require a station version that supports them.</source>
+        <translation>Schiţele necesită o versiune a staţiei care să le susţină.</translation>
+    </message>
+    <message>
+        <source>Received offers</source>
+        <translation>Oferte primite</translation>
+    </message>
+    <message>
+        <source>%1 · %2 Hz · from %3 · %4 UTC</source>
+        <translation>%1 · %2 Hz · din %3 · %4 UTC</translation>
+    </message>
+    <message>
+        <source>Sked: %1</source>
+        <translation>Schi: %1</translation>
+    </message>
+    <message>
+        <source>Accept</source>
+        <translation>Acceptă</translation>
+    </message>
+    <message>
+        <source>Decline</source>
+        <translation>Refuză</translation>
+    </message>
+    <message>
+        <source>Complete</source>
+        <translation>Completat</translation>
+    </message>
+    <message>
+        <source>Resend status</source>
+        <translation>Retrimite starea</translation>
+    </message>
+    <message>
+        <source>History</source>
+        <translation>Istoric</translation>
+    </message>
+    <message>
+        <source>Sent offers — reported status is unauthenticated</source>
+        <translation>Oferte trimise</translation>
+    </message>
+    <message>
+        <source>%1 · %2 Hz · to %3 · %4 UTC</source>
+        <translation>%1 · %2 Hz · la %3 · %4 UTC</translation>
+    </message>
+    <message>
+        <source>No status received</source>
+        <translation>Nu s-a primit statutul</translation>
+    </message>
+    <message>
+        <source>Retry</source>
+        <translation>Remetrie</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Închide</translation>
+    </message>
+    <message>
+        <source>Handoff history</source>
+        <translation>Istoricul de predare</translation>
+    </message>
+    <message>
+        <source>History begins when this feature is installed; older changes may be missing. Remote states are unauthenticated.</source>
+        <translation>Istoria începe atunci când această caracteristică este instalată; modificări mai vechi pot lipsi. stările de la distanță sunt neautentice.</translation>
+    </message>
+    <message>
+        <source>%1 UTC · %2 → %3</source>
+        <translation>%1 UTC · %2 → %3</translation>
+    </message>
+    <message>
+        <source>Contest serial event review</source>
+        <translation>Revizuire a evenimentelor în serie ale concursului</translation>
+    </message>
+    <message>
+        <source>Event: %1 · session: %2</source>
+        <translation>Eveniment: %1 · sesiune: %2</translation>
+    </message>
+    <message>
+        <source>No band serial event is bound to this session.</source>
+        <translation>Nici un eveniment serial nu este legat de această sesiune.</translation>
+    </message>
+    <message>
+        <source>Pending or unused granted requests from this station can be retired. Check whether a granted number was already sent on air; never reuse a retired number.</source>
+        <translation>Solicitările acordate în aşteptare sau neutilizate de la această staţie pot fi retrase. Verificaţi dacă un număr acordat a fost deja trimis în direct; nu refolosiţi niciodată un număr retras.</translation>
+    </message>
+    <message>
+        <source>%1 · %2 · serial %3 · authority %4 · requester %5 · request %6</source>
+        <translation>%1 · %2 · serial %3 · autoritate %4 · solicitant %5 · cerere %6</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>pensionat</translation>
+    </message>
+    <message>
+        <source>paused: serial %1 already assigned</source>
+        <translation>oprit: serial %1 deja atribuit</translation>
+    </message>
+    <message>
+        <source>paused: retired serial %1 returned</source>
+        <translation>oprit: serial retras %1 returnat</translation>
+    </message>
+    <message>
+        <source>Retire…</source>
+        <translation>Retrage-te...</translation>
+    </message>
+    <message>
+        <source>Requests may change while you browse. Refresh before making decisions.</source>
+        <translation>Solicitările se pot schimba în timp ce navigați. Reîmprospătați înainte de a lua decizii.</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>Precedent</translation>
+    </message>
+    <message>
+        <source>Page %1</source>
+        <translation>Pagina %1</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>Următorul</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>Reîmprospătează</translation>
+    </message>
+    <message>
+        <source>Retire serial request?</source>
+        <translation>Retrageţi cererea în serie?</translation>
+    </message>
+    <message>
+        <source>Serial request retired. The authority may have reserved a serial; do not reuse it.</source>
+        <translation>Cererea în serie s-a retras. Autoritatea poate fi rezervat un serial; nu-l refolosi.</translation>
+    </message>
+    <message>
+        <source>Retire granted serial %1 for %2? Check whether it was sent on air. It will be permanently unavailable for this request; never reuse it. A QSO already logged cannot be retired this way.</source>
+        <translation>Retrageți serialul acordat %1 pentru %2? Verificați dacă a fost trimis pe aer. Acesta va fi permanent indisponibil pentru această cerere; nu-l refolosiți. A QSO Deja logat nu poate fi retras în acest fel.</translation>
+    </message>
+    <message>
+        <source>Retire request %1 for %2? The authority may already have reserved a serial. Never reuse that number.</source>
+        <translation>Retragere cerere %1 pentru %2? Este posibil ca autoritatea să fi rezervat deja un serial. Niciodată să nu reutilizeze acest număr.</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Renunță</translation>
+    </message>
+    <message>
+        <source>Retire request</source>
+        <translation>Cererea de retragere</translation>
+    </message>
+    <message>
+        <source>Experimental serial authority</source>
+        <translation>Autoritatea în serie experimentală</translation>
+    </message>
+    <message>
+        <source>Test only · configured for this session</source>
+        <translation>Doar încercare · configurată pentru această sesiune</translation>
+    </message>
+    <message>
+        <source>Experimental UDP serials. Sender IDs are not authenticated; multiple authorities can issue the same number. A grant must be selected explicitly for each manual QSO.</source>
+        <translation>Seriile experimentale UDP. ID-urile expeditorului nu sunt autentificate; mai multe autorități pot emite același număr. Un grant trebuie selectat explicit pentru fiecare manual QSO.</translation>
+    </message>
+    <message>
+        <source>This station ID: %1. Select one authority for the contest. Configuration is cleared on restart; after reconfiguration a saved request resumes when the network is on. Leave both fields empty to disable.</source>
+        <translation>Această stație ID: %1. Selectați o autoritate pentru concurs. Configurarea este eliberată la repornire; după reconfigurarea unei cereri salvate se reia atunci când rețeaua este pornită. Lăsați ambele câmpuri goale pentru a dezactiva.</translation>
+    </message>
+    <message>
+        <source>CQ WPX serials by band (experimental)</source>
+        <translation>CQ WPX seriale de bandă (experimental)</translation>
+    </message>
+    <message>
+        <source>Event ID</source>
+        <translation>ID-ul evenimentului</translation>
+    </message>
+    <message>
+        <source>Band for this station</source>
+        <translation>Band pentru această stație</translation>
+    </message>
+    <message>
+        <source>For example: 20m</source>
+        <translation>De exemplu: 20 m</translation>
+    </message>
+    <message>
+        <source>Use the same event ID and one authority on every station. Apply the new band before requesting a serial. Check the QSO band before transmitting.</source>
+        <translation>Utilizați același ID de eveniment și o autoritate pe fiecare stație. Aplicați noua bandă înainte de a solicita un serial. Verificați banda QSO înainte de a transmite.</translation>
+    </message>
+    <message>
+        <source>Authority station ID</source>
+        <translation>ID-ul postului de autoritate</translation>
+    </message>
+    <message>
+        <source>Explicit authority ID</source>
+        <translation>ID-ul autorității explicite</translation>
+    </message>
+    <message>
+        <source>Minimum serial</source>
+        <translation>Seria minimă</translation>
+    </message>
+    <message>
+        <source>Review the old request before associating it with the current contest. Verify scope and authority with the other stations. Scope: %1 · authority: %2 · state: %3 · serial: %4 · request: %5 · contest session: %6 · contest: %7</source>
+        <translation>Revizuiți cererea veche înainte de a o asocia cu concursul actual. Verificați domeniul de aplicare și autoritatea cu celelalte stații. Domeniul de aplicare: %1 · autoritate: %2 · stare: %3 · serial: %4 · cerere: %5 · sesiune de concurs: %6 · concurs: %7</translation>
+    </message>
+    <message>
+        <source>Review band event</source>
+        <translation>Evenimentul de revizuire a benzii</translation>
+    </message>
+    <message>
+        <source>Review old request</source>
+        <translation>Reexaminarea vechii cereri</translation>
+    </message>
+    <message>
+        <source>No unbound request is available for review.</source>
+        <translation>Nu este disponibilă nicio cerere de revizuire nelegată.</translation>
+    </message>
+    <message>
+        <source>Associate with this contest</source>
+        <translation>Asociat cu acest concurs</translation>
+    </message>
+    <message>
+        <source>Request associated with this contest.</source>
+        <translation>Cerere asociată cu acest concurs.</translation>
+    </message>
+    <message>
+        <source>Applied for this session.</source>
+        <translation>Aplicat pentru această sesiune.</translation>
+    </message>
+    <message>
+        <source>Request / retry</source>
+        <translation>Cerere / rejudecare</translation>
+    </message>
+    <message>
+        <source>Checking the saved request…</source>
+        <translation>Verificarea cererii salvate...</translation>
+    </message>
+    <message>
+        <source>Experimental QSO transfer</source>
+        <translation>Transfer experimental QSO</translation>
+    </message>
+    <message>
+        <source>Shared-key mode encrypts only this experimental transfer. Group and station IDs remain visible; anyone with the key can impersonate a station. Legacy QSO and other network messages remain unencrypted. Use a new random key and transfer ID, and share the key separately.</source>
+        <translation>Modul Shared-cheie criptează doar acest transfer experimental. ID-urile de grup și stație rămân vizibile; oricine cu cheia poate imita o stație. Legacy QSO și alte mesaje de rețea rămân necriptate. Utilizați o cheie nouă aleatoare și ID-ul de transfer, și partajați cheia separat.</translation>
+    </message>
+    <message>
+        <source>Experimental UDP broadcast: QSO data is not encrypted and any listener on the network may read it. Station IDs are not authenticated. Only share data with trusted stations and networks.</source>
+        <translation>Transmisie experimentală UDP: datele QSO nu sunt criptate și nici un ascultător din rețea poate citi. ID-urile postului nu sunt autentificate.</translation>
+    </message>
+    <message>
+        <source>Your station ID: %1. Both stations must enter the same transfer ID. The receiver arms first; the sender then sends one QSO. Received data is added only after review and confirmation.</source>
+        <translation>ID-ul staţiei: %1. Ambele staţii trebuie să introducă acelaşi ID de transfer. Braţele receptorului mai întâi; expeditorul apoi trimite un QSO. Datele primite sunt adăugate numai după revizuire şi confirmare.</translation>
+    </message>
+    <message>
+        <source>Shared key (64 hexadecimal characters; optional)</source>
+        <translation>Cheie partajată (64 caractere hexazecimale; opțional)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Arată</translation>
+    </message>
+    <message>
+        <source>Generate</source>
+        <translation>Generează</translation>
+    </message>
+    <message>
+        <source>Use key</source>
+        <translation>Folosește cheia</translation>
+    </message>
+    <message>
+        <source>Set the same random key on both stations before arming or sending. Leave it empty and choose Use key for unencrypted mode. Keys are not saved and are removed from this session when this window closes.</source>
+        <translation>Setează aceeași cheie aleatorie pe ambele stații înainte de armare sau trimiterea. Lăsați-l gol și alegeți Tasta Utilizați pentru modul necriptat. Cheile nu sunt salvate și sunt eliminate din această sesiune atunci când această fereastră se închide.</translation>
+    </message>
+    <message>
+        <source>Other station ID</source>
+        <translation>Alte acte de identitate ale postului</translation>
+    </message>
+    <message>
+        <source>Transfer ID</source>
+        <translation>Codul de identificare al transferului</translation>
+    </message>
+    <message>
+        <source>QSO UUID to send</source>
+        <translation>QSO UUID pentru a trimite</translation>
+    </message>
+    <message>
+        <source>Arm receiver</source>
+        <translation>Receptor braț</translation>
+    </message>
+    <message>
+        <source>Send QSO</source>
+        <translation>Trimite QSO</translation>
+    </message>
+    <message>
+        <source>Request missing</source>
+        <translation>Cerere lipsă</translation>
+    </message>
+    <message>
+        <source>Review received QSO…</source>
+        <translation>Review primit QSO...</translation>
+    </message>
+    <message>
+        <source>Cannot review the received QSO; check the current log.</source>
+        <translation>Nu am putut revizui QSO primit; verificați jurnalul curent.</translation>
+    </message>
+    <message>
+        <source>Received %1 · UUID %2 · revision %3 · deleted %4</source>
+        <translation>Primit %1 · UUID %2 · revizie %3 · șterse %4</translation>
+    </message>
+    <message>
+        <source>yes</source>
+        <translation>da</translation>
+    </message>
+    <message>
+        <source>no</source>
+        <translation>nu</translation>
+    </message>
+    <message>
+        <source>The receiver automatically requests the first or missing fragments every two seconds. Transfer state expires after five minutes of inactivity. If integrity verification fails, arm the receiver again. Closing this window clears the transfer.</source>
+        <translation>Receptorul solicită automat primele fragmente sau lipsesc la fiecare două secunde. Starea de transfer expiră după cinci minute de inactivitate. Dacă verificarea integrității nu reușește, brațul receptorului din nou. Închiderea acestei ferestre șterge transferul.</translation>
+    </message>
+    <message>
+        <source>Choose another DecoDXLog log</source>
+        <translation>Alegeți un alt jurnal de decodareXLog</translation>
+    </message>
+    <message>
+        <source>DecoDXLog logs (*.sqlite *.db)</source>
+        <translation>Jurnale de decodareXLog (*.sqlite *.db)</translation>
+    </message>
+    <message>
+        <source>All files (*)</source>
+        <translation>Toate fișierele (*)</translation>
+    </message>
+    <message>
+        <source>Cannot start comparison; choose an existing log and reopen the current log if necessary.</source>
+        <translation>Nu se poate începe compararea; alegeți un jurnal existent și redeschideți jurnalul curent, dacă este necesar.</translation>
+    </message>
+    <message>
+        <source>Compare station logs</source>
+        <translation>Compară jurnalele stațiilor</translation>
+    </message>
+    <message>
+        <source>Snapshot comparison · imports require confirmation</source>
+        <translation>Comparaţie prin sondaj · importurile necesită confirmarea</translation>
+    </message>
+    <message>
+        <source>Only current log</source>
+        <translation>Numai jurnalul curent</translation>
+    </message>
+    <message>
+        <source>Only selected log</source>
+        <translation>Doar jurnalul selectat</translation>
+    </message>
+    <message>
+        <source>Revision differs</source>
+        <translation>Revizuire diferită</translation>
+    </message>
+    <message>
+        <source>Content differs</source>
+        <translation>Conţinutul diferă</translation>
+    </message>
+    <message>
+        <source>Deletion differs</source>
+        <translation>Ştergerea diferă.</translation>
+    </message>
+    <message>
+        <source>Compare the open log with a local copy from another station. The comparison does not contact the station. Missing QSO can be imported after inspection and confirmation. Matching covers ADIF fields only; attachments and local metadata are excluded.</source>
+        <translation>Comparați jurnalul deschis cu o copie locală de la o altă stație. Comparația nu contactează stația. Lipsește QSO poate fi importată după inspecție și confirmare. Potrivirea acoperă doar câmpurile ADIF; atașamentele și metadatele locale sunt excluse.</translation>
+    </message>
+    <message>
+        <source>Choose log…</source>
+        <translation>Alegeți jurnalul...</translation>
+    </message>
+    <message>
+        <source>Cancel comparison</source>
+        <translation>Renunță la comparație</translation>
+    </message>
+    <message>
+        <source>Comparing snapshots…</source>
+        <translation>Compar fotografiile...</translation>
+    </message>
+    <message>
+        <source>A log changed or was replaced; compare again.</source>
+        <translation>Un jurnal schimbat sau înlocuit; comparați din nou.</translation>
+    </message>
+    <message>
+        <source>Matching %1 · only current %2 · only selected %3 · revision %4 · content %5 · deletion %6</source>
+        <translation>Potrivire %1 · numai curent %2 · doar selectat %3 · revizie %4 · conţinut %5 · ştergere %6</translation>
+    </message>
+    <message>
+        <source>Showing the first 200 differences; counts include all records.</source>
+        <translation>Afişarea primelor 200 de diferenţe; numărătoarea include toate înregistrările.</translation>
+    </message>
+    <message>
+        <source>Current: %1 %2 %3 %4 · rev %5</source>
+        <translation>Curent: %1 %2 %3 %4 · rev %5</translation>
+    </message>
+    <message>
+        <source>Selected: %1 %2 %3 %4 · rev %5</source>
+        <translation>Selectat: %1 %2 %3 %4 · rev %5</translation>
+    </message>
+    <message>
+        <source>Inspect all fields…</source>
+        <translation>Inspectaţi toate câmpurile...</translation>
+    </message>
+    <message>
+        <source>A log changed; compare again.</source>
+        <translation>Un jurnal schimbat; compara din nou.</translation>
+    </message>
+    <message>
+        <source>%1: current %2 · selected %3</source>
+        <translation>%1: curent %2 · selectat %3</translation>
+    </message>
+    <message>
+        <source>not present</source>
+        <translation>neprezentat</translation>
+    </message>
+    <message>
+        <source>%1 additional fields omitted</source>
+        <translation>%1 câmpuri suplimentare omise</translation>
+    </message>
+    <message>
+        <source>Inspect QSO fields</source>
+        <translation>Inspectează câmpurile QSO</translation>
+    </message>
+    <message>
+        <source>Read-only snapshot · no changes applied</source>
+        <translation>Fotograf numai pentru citire · Nicio modificare aplicată</translation>
+    </message>
+    <message>
+        <source>Fields are shown up to 2048 characters. Long values are marked; attachments and local metadata are not shown.</source>
+        <translation>Câmpurile sunt afișate până la 2048 de caractere. Valorile lungi sunt marcate; atașamente și metadate locale nu sunt afișate.</translation>
+    </message>
+    <message>
+        <source>Sender %1 · source log %2</source>
+        <translation>Sender %1 · log sursă %2</translation>
+    </message>
+    <message>
+        <source>Received over the network with a shared key. Any key holder can impersonate a station; verify the source before applying.</source>
+        <translation>Primit prin reţea cu o cheie comună. Orice deţinător de cheie poate imita o staţie; verifica sursa înainte de a aplica.</translation>
+    </message>
+    <message>
+        <source>Received over the network without authentication. The sender can be impersonated; verify the source before applying.</source>
+        <translation>Primit prin rețea fără autentificare. expeditorul poate fi imitat; verifica sursa înainte de a aplica.</translation>
+    </message>
+    <message>
+        <source>The received snapshot may no longer match the sender&apos;s current log.</source>
+        <translation>Imaginile primite nu se mai pot potrivi cu jurnalul curent al expeditorului.</translation>
+    </message>
+    <message>
+        <source>Open and read every page of each long field before importing or applying. Remaining: %1</source>
+        <translation>Deschideți și citiți fiecare pagină a fiecărui câmp lung înainte de a importa sau aplica. %1</translation>
+    </message>
+    <message>
+        <source>Reading QSO snapshots…</source>
+        <translation>Citire imagini QSO...</translation>
+    </message>
+    <message>
+        <source>Read field name…</source>
+        <translation>Citeşte numele câmpului...</translation>
+    </message>
+    <message>
+        <source>Read current value…</source>
+        <translation>Citeşte valoarea curentă...</translation>
+    </message>
+    <message>
+        <source>Read selected value…</source>
+        <translation>Citește valoarea selectată...</translation>
+    </message>
+    <message>
+        <source>Import this missing QSO…</source>
+        <translation>Import acest lucru lipsește QSO...</translation>
+    </message>
+    <message>
+        <source>Review deletion…</source>
+        <translation>Revizuire ștergere...</translation>
+    </message>
+    <message>
+        <source>Review selected changes…</source>
+        <translation>Revizuire modificările selectate...</translation>
+    </message>
+    <message>
+        <source>Read long field</source>
+        <translation>Citește câmpul lung</translation>
+    </message>
+    <message>
+        <source>Read through position %1 of %2</source>
+        <translation>Citește prin poziția %1 a lui %2</translation>
+    </message>
+    <message>
+        <source>Restart</source>
+        <translation>Repornire</translation>
+    </message>
+    <message>
+        <source>Next page</source>
+        <translation>Pagina următoare</translation>
+    </message>
+    <message>
+        <source>Import reviewed QSO?</source>
+        <translation>Import revizuit QSO?</translation>
+    </message>
+    <message>
+        <source>Received QSO imported.</source>
+        <translation>Primit QSO importate.</translation>
+    </message>
+    <message>
+        <source>QSO imported. Compare the logs again.</source>
+        <translation>QSO importat. Comparați din nou jurnalele.</translation>
+    </message>
+    <message>
+        <source>Import this QSO into the current log? Its ADIF fields and QSL states will be copied. Attachments, local service metadata and station profile are not copied. The QSO may be included in the normal Cloud sync.</source>
+        <translation>Importă acest QSO în jurnalul curent? Câmpurile ADIF și stările QSL vor fi copiate. Atașamente, metadate de service locale și profil de stație nu sunt copiate. QSO poate fi inclus în sincronizarea normală Cloud.</translation>
+    </message>
+    <message>
+        <source>The current log will be checked again. Existing or duplicate QSO are not overwritten.</source>
+        <translation>Jurnalul curent va fi verificat din nou. Existã sau duplicat QSO nu sunt suprascrise.</translation>
+    </message>
+    <message>
+        <source>The current log and selected log will be checked again. Existing or duplicate QSO are not overwritten.</source>
+        <translation>Jurnalul curent și jurnalul selectat vor fi verificate din nou. Existent sau duplicat QSO nu sunt suprascrise.</translation>
+    </message>
+    <message>
+        <source>Import QSO</source>
+        <translation>Importă QSO</translation>
+    </message>
+    <message>
+        <source>Delete current QSO?</source>
+        <translation>Ștergeți QSO curent?</translation>
+    </message>
+    <message>
+        <source>Apply selected QSO fields?</source>
+        <translation>Aplică câmpurile selectate QSO?</translation>
+    </message>
+    <message>
+        <source>Received change applied.</source>
+        <translation>Se aplică modificarea primită.</translation>
+    </message>
+    <message>
+        <source>Change applied. Compare the logs again.</source>
+        <translation>Schimbare aplicată. Comparați din nou jurnalele.</translation>
+    </message>
+    <message>
+        <source>Delete the current QSO? It remains in history, and configured services may receive a deletion.</source>
+        <translation>Ștergeți QSO curent? Rămâne în istorie, iar serviciile configurate pot primi o ștergere.</translation>
+    </message>
+    <message>
+        <source>Replace the current QSO&apos;s ADIF fields and QSL states with the received values? Existing station profile and attachments remain. Configured services may receive the change.</source>
+        <translation>Înlocuiți câmpurile QSO ADIF actuale și statele QSL cu valorile primite? Profilul stației existente și atașamentele rămân. Serviciile configurate pot primi schimbarea.</translation>
+    </message>
+    <message>
+        <source>Replace the current QSO&apos;s ADIF fields and QSL states with the selected log&apos;s values? Existing station profile and attachments remain. Configured services may receive the change.</source>
+        <translation>Înlocuiți câmpurile QSO ADIF actuale și statele QSL cu valorile jurnalului selectat? Profilul stației existente și atașamentele rămân. Serviciile configurate pot primi schimbarea.</translation>
+    </message>
+    <message>
+        <source>The QSO will be checked again. This is an explicit choice, not an automatic merge.</source>
+        <translation>QSO va fi verificat din nou. Aceasta este o alegere explicită, nu unificare automată.</translation>
+    </message>
+    <message>
+        <source>Delete QSO</source>
+        <translation>Șterge QSO</translation>
+    </message>
+    <message>
+        <source>Apply changes</source>
+        <translation>Aplică modificările</translation>
     </message>
 </context>
 <context>
@@ -2432,8 +4719,520 @@ Indicativul pe care îl lucrează Decodium apare aici singur.</translation>
         <translation>Regulile de la %1 nu sunt în program: QSO-urile intră în jurnal și în Cabrillo, dar scorul trebuie numărat altundeva.</translation>
     </message>
     <message>
+        <source>The contest score changed. Reopen this list to refresh it.</source>
+        <translation>Scorul concursului s-a schimbat. Redeschide această listă pentru a o reîmprospăta.</translation>
+    </message>
+    <message>
+        <source>The QSO or session changed. Refresh the contest score.</source>
+        <translation>QSO sau sesiune schimbat. Reîmprospătați scorul concursului.</translation>
+    </message>
+    <message>
+        <source>The QSO or log changed. Run the review again.</source>
+        <translation>QSO sau jurnal schimbat. Rulați recenzia din nou.</translation>
+    </message>
+    <message>
+        <source>callsign missing</source>
+        <translation>Indicativul lipsă</translation>
+    </message>
+    <message>
+        <source>band missing</source>
+        <translation>Lipsește banda</translation>
+    </message>
+    <message>
+        <source>not on 10 metres</source>
+        <translation>nu pe 10 metri</translation>
+    </message>
+    <message>
+        <source>mode missing</source>
+        <translation>modul lipsă</translation>
+    </message>
+    <message>
+        <source>mode not eligible</source>
+        <translation>mod neeligibil</translation>
+    </message>
+    <message>
+        <source>received report missing</source>
+        <translation>a primit raportul lipsă</translation>
+    </message>
+    <message>
+        <source>received report needs review</source>
+        <translation>evaluarea nevoilor de raport primite</translation>
+    </message>
+    <message>
+        <source>frequency invalid</source>
+        <translation>frecvenţă invalidă</translation>
+    </message>
+    <message>
+        <source>frequency missing</source>
+        <translation>lipsă a frecvenţei</translation>
+    </message>
+    <message>
+        <source>frequency outside 10 metres</source>
+        <translation>frecvenţă în afara 10 metri</translation>
+    </message>
+    <message>
+        <source>CW frequency outside contest limit</source>
+        <translation>Frecvenţa CW în afara limitelor concursului</translation>
+    </message>
+    <message>
+        <source>cross-band contact</source>
+        <translation>Contactul între benzi</translation>
+    </message>
+    <message>
+        <source>receive frequency invalid; review the contact</source>
+        <translation>Primesc frecvenţa invalidă; revizuieşte contactul</translation>
+    </message>
+    <message>
+        <source>contact through a repeater or gateway</source>
+        <translation>contact printr-un repetor sau printr-o poartă</translation>
+    </message>
+    <message>
+        <source>internet-assisted path requires review; remote control alone may be permitted</source>
+        <translation>calea asistată de internet necesită revizuire; numai controlul la distanță poate fi permis</translation>
+    </message>
+    <message>
+        <source>unrecognised propagation requires review</source>
+        <translation>Propagarea nerecunoscută necesită revizuire</translation>
+    </message>
+    <message>
+        <source>satellite contact requires rule review</source>
+        <translation>Contactul prin satelit necesită revizuirea regulilor</translation>
+    </message>
+    <message>
+        <source>station origin not reviewed</source>
+        <translation>originea stației care nu a fost revizuită</translation>
+    </message>
+    <message>
+        <source>received serial invalid</source>
+        <translation>a primit invalid serial</translation>
+    </message>
+    <message>
+        <source>DXCC not verified or conflicts with origin</source>
+        <translation>DXCC nu a fost verificat sau intră în conflict cu originea</translation>
+    </message>
+    <message>
+        <source>received exchange invalid</source>
+        <translation>nevalidă a schimbului primit</translation>
+    </message>
+    <message>
+        <source>contest period not reviewed</source>
+        <translation>perioada de concurs care nu a fost revizuită</translation>
+    </message>
+    <message>
+        <source>QSO time unavailable</source>
+        <translation>Timp QSO indisponibil</translation>
+    </message>
+    <message>
+        <source>outside contest period</source>
+        <translation>perioada de concurs externă</translation>
+    </message>
+    <message>
+        <source>QSO crosses contest start; review timing</source>
+        <translation>QSO crosss concurs start; calendarul de revizuire</translation>
+    </message>
+    <message>
+        <source>recorded QSO end time is invalid</source>
+        <translation>Înregistrat QSO ora de sosire este invalidă</translation>
+    </message>
+    <message>
+        <source>QSO end is at or beyond contest end; review timing</source>
+        <translation>Sfarsitul QSO este la sau dincolo de finalul concursului; calendarul de revizuire</translation>
+    </message>
+    <message>
+        <source>contest-call identity not reviewed</source>
+        <translation>identitatea apelului de contestare care nu a fost revizuită</translation>
+    </message>
+    <message>
+        <source>duplicate contacts have different multipliers; review both</source>
+        <translation>contacte duplicate au multiplicatori diferiți; revizuiți ambele</translation>
+    </message>
+    <message>
+        <source>excluded by operator from this preview</source>
+        <translation>exclus de către operator din această previzualizare</translation>
+    </message>
+    <message>
+        <source>outside the selected mode category</source>
+        <translation>în afara categoriei de moduri selectate</translation>
+    </message>
+    <message>
+        <source>needs review</source>
+        <translation>revizuirea nevoilor</translation>
+    </message>
+    <message>
+        <source>candidate: %1 points, %2</source>
+        <translation>candidat: %1 puncte, %2</translation>
+    </message>
+    <message>
+        <source>duplicate candidate</source>
+        <translation>candidat duplicat</translation>
+    </message>
+    <message>
+        <source>excluded: %1</source>
+        <translation>exclus: %1</translation>
+    </message>
+    <message>
+        <source>check: %1</source>
+        <translation>verificare: %1</translation>
+    </message>
+    <message>
+        <source>The log or session changed. Run the review again.</source>
+        <translation>Jurnalul sau sesiunea s-au schimbat. Rulați recenzia din nou.</translation>
+    </message>
+    <message>
+        <source>Declared operating time</source>
+        <translation>Timpul de funcționare declarat</translation>
+    </message>
+    <message>
+        <source>Enter every operating interval within the contest period, one UTC start/end pair per line. Silence between logged QSO does not establish an off period. Times and completeness are your declaration.</source>
+        <translation>Introduceți fiecare interval de operare în perioada concursului, un UTC start/end pair pe linie. Tăcerea între logat QSO nu stabilește o perioadă de off.Timpurile și completitudinea sunt declarația dumneavoastră.</translation>
+    </message>
+    <message>
+        <source>I included all operating intervals for this period</source>
+        <translation>Am inclus toate intervalele de operare pentru această perioadă</translation>
+    </message>
+    <message>
+        <source>Check declared time</source>
+        <translation>Verificați ora declarată</translation>
+    </message>
+    <message>
+        <source>Declared: %1 h · Counted including short breaks: %2 h · Over 36 h: %3 · Breaks under 30 min: %4 · QSO outside declared intervals: %5 · Uncertain QSO: %6 · Duration needs review: %7. Verify the declaration and rules.</source>
+        <translation>Declarat: %1 h · Numărate inclusiv scurte pauze: %2 h · Peste 36 h: %3 · Se rupe sub 30 min: %4 · QSO intervale declarate exterioare: %5 · Nesigur QSO: %6 · Revizuirea nevoilor de durată: %7Verificati declaratia si regulile.</translation>
+    </message>
+    <message>
+        <source>yes</source>
+        <translation>da</translation>
+    </message>
+    <message>
+        <source>no</source>
+        <translation>nu</translation>
+    </message>
+    <message>
+        <source>No declaration checked yet.</source>
+        <translation>Nu s-a verificat încă nicio declaraţie.</translation>
+    </message>
+    <message>
+        <source>Begins before contest; ends after start</source>
+        <translation>Începe înainte de concurs; se termină după început</translation>
+    </message>
+    <message>
+        <source>Ends outside operation</source>
+        <translation>Sfârșitul operațiunii în afara zonei de operare</translation>
+    </message>
+    <message>
+        <source>Starts outside operation</source>
+        <translation>Începe o operație externă</translation>
+    </message>
+    <message>
+        <source>Invalid end time</source>
+        <translation>Timp de sfârșit nevalabil</translation>
+    </message>
+    <message>
+        <source>Start and end are identical</source>
+        <translation>Start şi sfârşit sunt identice</translation>
+    </message>
+    <message>
+        <source>Uncertain session assignment</source>
+        <translation>Atribuirea unei anumite sesiuni</translation>
+    </message>
+    <message>
+        <source>Start time unavailable</source>
+        <translation>Timp de pornire indisponibil</translation>
+    </message>
+    <message>
+        <source>End time unavailable</source>
+        <translation>Timpul de finalizare indisponibil</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Închide</translation>
+    </message>
+    <message>
+        <source>Review QSO: %1</source>
+        <translation>Revizuire QSO: %1</translation>
+    </message>
+    <message>
+        <source>Recorded: %1 · %2 · %3 MHz · report %4 · exchange %5 · DXCC %6</source>
+        <translation>Înregistrat: %1 · %2 · %3 MHz · raport %4 · schimb %5 · DXCC %6</translation>
+    </message>
+    <message>
+        <source>Propagation: %1 · satellite: %2 · receive band: %3 · receive frequency: %4 MHz</source>
+        <translation>Propagare: %1 · satelit: %2 · banda de primire: %3 · primiți frecvența: %4 MHz</translation>
+    </message>
+    <message>
+        <source>Review the station&apos;s actual operating location and its contest-call identity. These are your assertions, not automatic verification. Edit the QSO separately if recorded data is wrong.</source>
+        <translation>Analizaţi locaţia de operare reală a staţiei şi identitatea apelului de concurs. Acestea sunt afirmaţiile dumneavoastră, nu verificarea automată. Editaţi QSO separat, dacă datele înregistrate sunt greşite.</translation>
+    </message>
+    <message>
+        <source>Select station origin…</source>
+        <translation>Alegeți originea stației...</translation>
+    </message>
+    <message>
+        <source>United States (including Alaska and Hawaii)</source>
+        <translation>Statele Unite (inclusiv Alaska și Hawaii)</translation>
+    </message>
+    <message>
+        <source>Canada</source>
+        <translation>Canada</translation>
+    </message>
+    <message>
+        <source>Mexico</source>
+        <translation>Mexic</translation>
+    </message>
+    <message>
+        <source>Other DX entity</source>
+        <translation>Alte entități DX</translation>
+    </message>
+    <message>
+        <source>Maritime mobile</source>
+        <translation>Mobil maritim</translation>
+    </message>
+    <message>
+        <source>Reviewed contest-call identity without portable suffix</source>
+        <translation>Identitatea revizuită a apelului de concurs fără sufix portabil</translation>
+    </message>
+    <message>
+        <source>I reviewed the station origin and contest-call identity</source>
+        <translation>Am revăzut originea staţiei şi identitatea apelului la concurs.</translation>
+    </message>
+    <message>
+        <source>I verified this DXCC entity is eligible</source>
+        <translation>Am verificat această entitate DXCC este eligibil</translation>
+    </message>
+    <message>
+        <source>Exclude this QSO from this preview only</source>
+        <translation>Excludeţi acest QSO numai din această previzualizare</translation>
+    </message>
+    <message>
+        <source>Remove review</source>
+        <translation>Elimină revizuirea</translation>
+    </message>
+    <message>
+        <source>Exclude</source>
+        <translation>Exclude</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Renunță</translation>
+    </message>
+    <message>
+        <source>Use review</source>
+        <translation>Revizuirea utilizării</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter · period review</source>
+        <translation>ARRL 10-Metru · Revizuire perioadă</translation>
+    </message>
+    <message>
+        <source>Enter the official edition start in UTC. Reviews up to 1,000 tracked session QSO; uncertain assignments require separate review. Period counts are a snapshot; the provisional score is not official or an eligibility check.</source>
+        <translation>Introduceți ediția oficială începe în UTC. Revizuiri până la 1000 sesiune urmărită QSO; misiuni nesigure necesită revizuire separată. Numărarea perioadei sunt un instantaneu; scorul provizoriu nu este oficial sau un control de eligibilitate.</translation>
+    </message>
+    <message>
+        <source>Year</source>
+        <translation>An</translation>
+    </message>
+    <message>
+        <source>Suggest start</source>
+        <translation>Sugerează pornirea</translation>
+    </message>
+    <message>
+        <source>Enter a year between 1900 and 9998.</source>
+        <translation>Introdu un an intre 1900 si 9998.</translation>
+    </message>
+    <message>
+        <source>Suggestion follows the recurring ARRL 10-Meter rule v1.3b. Verify the official calendar for the edition; you can edit the start.</source>
+        <translation>Sugestii urmeaza recidiva ARRL 10-Metru regula v1.3b. Verificati calendarul oficial pentru editie; puteti edita startul.</translation>
+    </message>
+    <message>
+        <source>The start changed. Run the review again.</source>
+        <translation>S-a schimbat începutul.</translation>
+    </message>
+    <message>
+        <source>Review</source>
+        <translation>Revizuire</translation>
+    </message>
+    <message>
+        <source>Inside: %1 · Outside: %2 · Check time: %3 · Uncertain assignment: %4</source>
+        <translation>Înăuntru: %1 · În afara: %2 · Timpul de verificare: %3 · Atribuție nesigură: %4</translation>
+    </message>
+    <message>
+        <source>No review run yet.</source>
+        <translation>Nici o recenzie.</translation>
+    </message>
+    <message>
+        <source>time unavailable</source>
+        <translation>timp indisponibil</translation>
+    </message>
+    <message>
+        <source>inside</source>
+        <translation>Înăuntru</translation>
+    </message>
+    <message>
+        <source>outside</source>
+        <translation>afară.</translation>
+    </message>
+    <message>
+        <source>crosses contest start</source>
+        <translation>Începe concursul de cruci</translation>
+    </message>
+    <message>
+        <source>uncertain assignment</source>
+        <translation>misiune nesigură</translation>
+    </message>
+    <message>
+        <source>check time</source>
+        <translation>ora de verificare</translation>
+    </message>
+    <message>
+        <source>excluded by you</source>
+        <translation>excluse de către dumneavoastră</translation>
+    </message>
+    <message>
+        <source>reviewed</source>
+        <translation>revăzut</translation>
+    </message>
+    <message>
+        <source>Provisional %1 score: %2 points × %3 multipliers = %4 · usable %5 · review %6 · excluded %7 · duplicates %8. Not an official score.</source>
+        <translation>Scor provizoriu %1: %2 puncte × %3 multiplicatori = %4 · utilizabil %5 · recenzie %6 · exclus %7 · duplicate %8. Nu este un scor oficial.</translation>
+    </message>
+    <message>
+        <source>Reviews are temporary. Only explicitly reviewed QSO can contribute; category, operating time and official eligibility are not checked.</source>
+        <translation>Revizuirile sunt temporare. Doar QSO revizuit în mod explicit pot contribui; categoria, timpul de operare și eligibilitatea oficială nu sunt verificate.</translation>
+    </message>
+    <message>
+        <source>Declared-time review: %1 conflicts, %2 uncertain QSO, %3 durations to review, %4 short breaks; over 36 h: %5. It does not change the candidate score; category and eligibility remain unchecked.</source>
+        <translation>Recenzie în timp declarat: %1 conflicte, %2 incert QSO, %3 durate de revizuire, %4 pauze scurte; peste 36 h: %5. Nu schimbă scorul candidatului; categoria și eligibilitatea rămân neverificate.</translation>
+    </message>
+    <message>
+        <source>Declared operating time not reviewed. Category and eligibility remain unchecked.</source>
+        <translation>Timpul de funcționare declarat nu a fost revizuit. Categoria și eligibilitatea rămân necontrolate.</translation>
+    </message>
+    <message>
+        <source>Mixed</source>
+        <translation>Mixt</translation>
+    </message>
+    <message>
+        <source>CW only</source>
+        <translation>Numai CW</translation>
+    </message>
+    <message>
+        <source>Phone only</source>
+        <translation>Numai telefon</translation>
+    </message>
+    <message>
+        <source>Calculate provisional score</source>
+        <translation>Calculează scorul provizoriu</translation>
+    </message>
+    <message>
+        <source>Operating time…</source>
+        <translation>Timpul de operare...</translation>
+    </message>
+    <message>
+        <source>Repeated QSO with conflicting details</source>
+        <translation>Repetat QSO cu detalii contradictorii</translation>
+    </message>
+    <message>
+        <source>Showing %1 of %2 conflicts. Open either QSO to review its exchange.</source>
+        <translation>Se afişează %1 al conflictelor %2. Deschideţi fie QSO pentru a revizui schimbul său.</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>Precedent</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>Următorul</translation>
+    </message>
+    <message>
+        <source>QSO outside contest rules</source>
+        <translation>QSO în afara regulilor de concurs</translation>
+    </message>
+    <message>
+        <source>Showing %1 of %2 QSO. Review the mode, band and date/time in each QSO.</source>
+        <translation>Afișează %1 din %2 QSO. Revizuiți modul, banda și data/ora în fiecare QSO.</translation>
+    </message>
+    <message>
+        <source>invalid date/time</source>
+        <translation>Data/ora nevalidă</translation>
+    </message>
+    <message>
+        <source>Open QSO</source>
+        <translation>Deschide QSO</translation>
+    </message>
+    <message>
+        <source>QSO needing exchange review</source>
+        <translation>QSO nevoie de revizuire de schimb</translation>
+    </message>
+    <message>
+        <source>Showing %1 of %2 QSO. Review the received exchange in each QSO.</source>
+        <translation>Afișează %1 din %2 QSO. Revizuirea schimbului primit în fiecare QSO.</translation>
+    </message>
+    <message>
+        <source>QSO needing geography review</source>
+        <translation>QSO nevoie de revizuire geografie</translation>
+    </message>
+    <message>
+        <source>Showing %1 of %2 QSO. Review the saved data and lookup; neither is automatically assumed correct.</source>
+        <translation>Se afișează %1 de %2 QSO. Revizuiți datele salvate și căutarea; nici nu se presupune automat corect.</translation>
+    </message>
+    <message>
+        <source>saved continent: %1; lookup: %2</source>
+        <translation>continent salvat: %1; cautare: %2</translation>
+    </message>
+    <message>
+        <source>country, continent or zone needs review</source>
+        <translation>Este necesară revizuirea țării, a continentului sau a zonei</translation>
+    </message>
+    <message>
+        <source>Use saved…</source>
+        <translation>Folosește salvat...</translation>
+    </message>
+    <message>
+        <source>Confirm saved continent</source>
+        <translation>Confirmă continentul salvat</translation>
+    </message>
+    <message>
+        <source>Use the saved continent %1 for %2 in this contest, despite lookup suggesting %3? Confirm only after checking the contact. This affects the provisional score.</source>
+        <translation>Utilizați continentul salvat %1 pentru %2 în acest concurs, în ciuda căutării sugerând %3? Confirmați numai după verificarea contactului. Acest lucru afectează scorul provizoriu.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter scoring is provisional. The Cabrillo header offers a provisional export for operator review.</source>
+        <translation>ARRL 10-Metru punctaj este provizoriu. antetul Cabrillo oferă un export provizoriu pentru revizuirea operatorului.</translation>
+    </message>
+    <message>
+        <source>The rules of %1 are not in the program: QSO remain in the log, but scoring and Cabrillo export require a verified rule sheet.</source>
+        <translation>Regulile %1 nu sunt în program: QSO rămân în jurnal, dar notarea și exportul Cabrillo necesită o foaie de reguli verificată.</translation>
+    </message>
+    <message>
         <source>No contest session open.</source>
         <translation>Nicio sesiune de concurs deschisă.</translation>
+    </message>
+    <message>
+        <source>Review contest period…</source>
+        <translation>Perioada concursului de revizuire...</translation>
+    </message>
+    <message>
+        <source>%1 QSO excluded from the score need mode, band or date/time review: %2</source>
+        <translation>%1 QSO exclus din modul, banda sau data/ora de revizuire: %2</translation>
+    </message>
+    <message>
+        <source>Review QSO…</source>
+        <translation>Revizuire QSO...</translation>
+    </message>
+    <message>
+        <source>%1 QSO have a missing or invalid received exchange; review them in the log: %2</source>
+        <translation>%1 QSO au un schimb primit lipsă sau invalid; revizuiți-le în jurnalul: %2</translation>
+    </message>
+    <message>
+        <source>%1 QSO need country, continent or zone review; their points are not included.</source>
+        <translation>%1 QSO nevoie de țară, continent sau zona de revizuire; punctele lor nu sunt incluse.</translation>
+    </message>
+    <message>
+        <source>%1 repeated QSO have conflicting details; review them in the log: %2</source>
+        <translation>%1 repetat QSO au detalii contradictorii; revizuiți-le în jurnalul: %2</translation>
+    </message>
+    <message>
+        <source>Review conflicting QSO…</source>
+        <translation>Revizuire conflictuală QSO...</translation>
     </message>
     <message>
         <source>Points</source>
@@ -2501,6 +5300,46 @@ Indicativul pe care îl lucrează Decodium apare aici singur.</translation>
     <message>
         <source>Contest</source>
         <translation>Concurs</translation>
+    </message>
+    <message>
+        <source>Station location (DX or state/province)</source>
+        <translation>Locație stație (DX sau stare/provincie)</translation>
+    </message>
+    <message>
+        <source>Sent zone and location</source>
+        <translation>Zona trimisă și locația</translation>
+    </message>
+    <message>
+        <source>%1 QSO need band, mode or time review. The log can be exported, but its incomplete score will not be added automatically.</source>
+        <translation>%1 QSO nevoie de bandă, mod sau timp de revizuire. Jurnalul poate fi exportat, dar scorul său incomplet nu va fi adăugat automat.</translation>
+    </message>
+    <message>
+        <source>%1 QSO have a missing or invalid received exchange. Review the log; the score will not be added automatically.</source>
+        <translation>%1 QSO au un schimb de date recepţionat lipsă sau invalid. Revizuiţi jurnalul; scorul nu va fi adăugat automat.</translation>
+    </message>
+    <message>
+        <source>%1 repeated QSO have conflicting provinces. Check the log; the score will not be added automatically.</source>
+        <translation>%1 repetat QSO au provincii conflictuale. Verificați jurnalul; scorul nu va fi adăugat automat.</translation>
+    </message>
+    <message>
+        <source>Provisional score: verify each station&apos;s operating location and licence, the contest period and all other eligibility rules before submitting.</source>
+        <translation>Punctaj provizoriu: verificați locul de operare și licența fiecărei stații, perioada de concurs și toate celelalte norme de eligibilitate înainte de a depune cererea.</translation>
+    </message>
+    <message>
+        <source>%1 QSO need geography review. The log can be exported, but its incomplete score will not be added automatically.</source>
+        <translation>%1 QSO nevoie de revizuire geografie. Jurnalul poate fi exportat, dar scorul său incomplet nu va fi adăugat automat.</translation>
+    </message>
+    <message>
+        <source>Quick export is unavailable. Use the Cabrillo header in the contest window for a provisional log requiring review.</source>
+        <translation>Exportul rapid nu este disponibil. Utilizați antetul Cabrillo în fereastra concursului pentru un jurnal provizoriu care necesită revizuire.</translation>
+    </message>
+    <message>
+        <source>Cabrillo export is unavailable because this contest has no verified rule sheet.</source>
+        <translation>Exportul Cabrillo nu este disponibil deoarece acest concurs nu are o foaie de reguli verificată.</translation>
+    </message>
+    <message>
+        <source>The contest score is unavailable and will not be added automatically.</source>
+        <translation>Scorul concursului nu este disponibil și nu va fi adăugat automat.</translation>
     </message>
     <message>
         <source>QSO</source>
@@ -2654,6 +5493,42 @@ Indicativul pe care îl lucrează Decodium apare aici singur.</translation>
         <translation>Nr p</translation>
     </message>
     <message>
+        <source>Cannot start report review.</source>
+        <translation>Nu pot începe revizuirea raportului.</translation>
+    </message>
+    <message>
+        <source>Selection changed; load goals again. A save may have completed for the previous selection.</source>
+        <translation>Selecţia s-a schimbat; încă o dată s-au schimbat obiectivele de încărcare. O salvare poate fi finalizată pentru selecţia anterioară.</translation>
+    </message>
+    <message>
+        <source>Saved goals removed from this log.</source>
+        <translation>Scopuri salvate eliminate din acest jurnal.</translation>
+    </message>
+    <message>
+        <source>Goals saved in this log.</source>
+        <translation>Scopuri salvate în acest jurnal.</translation>
+    </message>
+    <message>
+        <source>Goals loaded; edit and save explicitly.</source>
+        <translation>Obiective încărcate; editați și salvați în mod explicit.</translation>
+    </message>
+    <message>
+        <source>The selection changed; compare again.</source>
+        <translation>Selecţia s-a schimbat; comparaţi din nou.</translation>
+    </message>
+    <message>
+        <source>Band-scoped serial macros are unavailable while radio 2 has focus; select radio 1.</source>
+        <translation>Macrourile seriale cu bandă sunt indisponibile în timp ce radioul 2 are focalizare; selectaţi radioul 1.</translation>
+    </message>
+    <message>
+        <source>The selected serial grant changed; review it before transmitting.</source>
+        <translation>Grantul în serie selectat s-a schimbat; revizuiți-l înainte de transmitere.</translation>
+    </message>
+    <message>
+        <source>Log changed; load goals again before saving.</source>
+        <translation>Log schimbat; încărcați din nou golurile înainte de economisire.</translation>
+    </message>
+    <message>
         <source>%1 · log</source>
         <translation>%1 · log</translation>
     </message>
@@ -2666,8 +5541,28 @@ Indicativul pe care îl lucrează Decodium apare aici singur.</translation>
         <translation>%1 · țară</translation>
     </message>
     <message>
+        <source>Unavailable</source>
+        <translation>Indisponibil</translation>
+    </message>
+    <message>
         <source>Log</source>
         <translation>Jurnal</translation>
+    </message>
+    <message>
+        <source>Use experimental serial %1 · band %2 · event %3 · authority %4</source>
+        <translation>Folosește seria experimentală %1 · Bandă %2 · eveniment %3 · autoritate %4</translation>
+    </message>
+    <message>
+        <source>Use experimental serial %1 · scope %2 · authority %3</source>
+        <translation>Utilizați serial experimental %1 · domeniu de aplicare %2 · autoritate %3</translation>
+    </message>
+    <message>
+        <source>Use experimental serial: no grant available</source>
+        <translation>Utilizați seria experimentală: nu sunt disponibile granturi</translation>
+    </message>
+    <message>
+        <source>UDP IDs are unauthenticated; multiple authorities can issue the same number. Verify before transmitting.</source>
+        <translation>ID-urile UDP sunt neautentice; mai multe autorități pot emite același număr. Verificați înainte de transmitere.</translation>
     </message>
     <message>
         <source>CW macros</source>
@@ -2722,6 +5617,10 @@ Indicativul pe care îl lucrează Decodium apare aici singur.</translation>
         <translation>Ultimele QSO-uri ale sesiunii</translation>
     </message>
     <message>
+        <source>Audio…</source>
+        <translation>Audio...</translation>
+    </message>
+    <message>
         <source>No QSO in this session yet.</source>
         <translation>Încă niciun QSO în această sesiune.</translation>
     </message>
@@ -2734,8 +5633,498 @@ Indicativul pe care îl lucrează Decodium apare aici singur.</translation>
         <translation>ADIF-ul sesiunii…</translation>
     </message>
     <message>
+        <source>Review CQ WW report…</source>
+        <translation>Raport CQ WW...</translation>
+    </message>
+    <message>
+        <source>Compare periods…</source>
+        <translation>Compară perioadele...</translation>
+    </message>
+    <message>
+        <source>Report history…</source>
+        <translation>Raportaţi istoria...</translation>
+    </message>
+    <message>
+        <source>Audio recording…</source>
+        <translation>Înregistrare audio...</translation>
+    </message>
+    <message>
+        <source>Session audio…</source>
+        <translation>Session audio...</translation>
+    </message>
+    <message>
         <source>Enter logs · Esc clears · space moves to the report</source>
         <translation>Enter înregistrează · Esc golește · spațiul trece la raport</translation>
+    </message>
+    <message>
+        <source>Export original report</source>
+        <translation>Exportă raportul original</translation>
+    </message>
+    <message>
+        <source>Text reports (*.rpt *.txt)</source>
+        <translation>Rapoarte text (*.rpt *.txt)</translation>
+    </message>
+    <message>
+        <source>Choose a CQ WW log checking report</source>
+        <translation>Alegeți un raport de verificare a jurnalului CQ WW</translation>
+    </message>
+    <message>
+        <source>Cannot export: reload history and choose a destination other than the log database.</source>
+        <translation>Nu se poate exporta: reîncarcă istoricul și alege o destinație alta decât baza de date jurnal.</translation>
+    </message>
+    <message>
+        <source>Archived CQ WW reports</source>
+        <translation>Arhivat rapoarte CQ WW</translation>
+    </message>
+    <message>
+        <source>Cannot load report history.</source>
+        <translation>Nu pot încărca istoricul raportului.</translation>
+    </message>
+    <message>
+        <source>The log or report changed; reload the history.</source>
+        <translation>Jurnalul sau raportul s-au schimbat; reîncărcați istoria.</translation>
+    </message>
+    <message>
+        <source>Original report copies in the current log. Opening a copy does not change QSO.</source>
+        <translation>Copiile originale ale raportului în jurnalul curent. Deschiderea unei copii nu schimbă QSO.</translation>
+    </message>
+    <message>
+        <source>Loading…</source>
+        <translation>Se încarcă...</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Exportă</translation>
+    </message>
+    <message>
+        <source>Review</source>
+        <translation>Revizuire</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>Precedent</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>Următorul</translation>
+    </message>
+    <message>
+        <source>The log changed or the reviewed copy is unavailable; review the report again.</source>
+        <translation>Jurnalul schimbat sau copia revizuită nu este disponibilă; revizuiți din nou raportul.</translation>
+    </message>
+    <message>
+        <source>CQ WW report review</source>
+        <translation>Analiza raportului CQ WW</translation>
+    </message>
+    <message>
+        <source>Read-only review. Only three own-log error sections are interpreted; line previews are limited to 1024 characters. The original file and QSO are unchanged.</source>
+        <translation>Read-only review. Doar trei secțiuni de eroare de jurnal propriu sunt interpretate; previzualizarea liniei este limitată la 1024 de caractere. Fișierul original și QSO sunt neschimbate.</translation>
+    </message>
+    <message>
+        <source>Reading report…</source>
+        <translation>Citirea raportului...</translation>
+    </message>
+    <message>
+        <source>%1 · %2 · NIL %3 · calls %4 · exchanges %5 · unrecognised %6</source>
+        <translation>%1 · %2 · NIL %3 · apeluri %4 · schimburi %5 · nerecunoscut %6</translation>
+    </message>
+    <message>
+        <source>Showing up to 500 findings and 200 unrecognised lines; review the original file for the complete text.</source>
+        <translation>Afişarea până la 500 de constatări şi 200 de linii nerecunoscute; revizuirea fişierului original pentru textul complet.</translation>
+    </message>
+    <message>
+        <source>Line %1 · %2 · %3</source>
+        <translation>Linia %1 · %2 · %3</translation>
+    </message>
+    <message>
+        <source>Find QSO</source>
+        <translation>Găsiți QSO</translation>
+    </message>
+    <message>
+        <source>Save reviewed copy to log</source>
+        <translation>Salvează copia revizuită în jurnal</translation>
+    </message>
+    <message>
+        <source>Compare contest periods</source>
+        <translation>Comparați perioadele de concurs</translation>
+    </message>
+    <message>
+        <source>Enter the contest ID and both dates for each period.</source>
+        <translation>Introduceți ID-ul concursului și ambele date pentru fiecare perioadă.</translation>
+    </message>
+    <message>
+        <source>Cannot save or load these goals; reload them for the current log.</source>
+        <translation>Nu pot salva sau încărca aceste goluri; reîncărcați-le pentru jurnalul curent.</translation>
+    </message>
+    <message>
+        <source>Day %1 · A %2 · B %3</source>
+        <translation>Ziua %1 · A %2 · B %3</translation>
+    </message>
+    <message>
+        <source>Counts QSO with the recorded contest ID in each inclusive UTC date range. Days align by position in the selected ranges; only days with activity are listed. Counts do not measure operating time. Missing operator or own radio stays unknown. Overlapping dates count in both periods. QSO goals are optional; load and save them explicitly in this log. These are logged activity counts, not scores, credit or eligibility.</source>
+        <translation>Numără QSO cu ID-ul de concurs înregistrat în fiecare interval de date UTC inclus. Zilele aliniate la poziția din intervalele selectate; doar zile cu activitatea sunt enumerate. Contele nu măsoară timpul de operare. Operatorul lipsă sau propriile sejururi radio necunoscute. Datele de supraaplicare contează în ambele perioade. Obiectivele QSO sunt opționale; încarcă și salvează-le în mod explicit în acest jurnal. Acestea sunt numere de activitate înregistrate, nu scoruri, credit sau eligibilitate.</translation>
+    </message>
+    <message>
+        <source>Contest ID</source>
+        <translation>ID-ul concursului</translation>
+    </message>
+    <message>
+        <source>Recorded CONTEST_ID</source>
+        <translation>Înregistrat CONTEST_ID</translation>
+    </message>
+    <message>
+        <source>Period A from</source>
+        <translation>Perioada A de la</translation>
+    </message>
+    <message>
+        <source>Period B from</source>
+        <translation>Perioada B de la</translation>
+    </message>
+    <message>
+        <source>QSO goals (0 = unset)</source>
+        <translation>QSO goluri (0 = unset)</translation>
+    </message>
+    <message>
+        <source>A</source>
+        <translation>A</translation>
+    </message>
+    <message>
+        <source>Period A QSO goal</source>
+        <translation>Perioada A QSO gol</translation>
+    </message>
+    <message>
+        <source>B</source>
+        <translation>B</translation>
+    </message>
+    <message>
+        <source>Period B QSO goal</source>
+        <translation>Perioada B QSO gol</translation>
+    </message>
+    <message>
+        <source>Load goals</source>
+        <translation>Încarcă obiectivele</translation>
+    </message>
+    <message>
+        <source>Save goals</source>
+        <translation>Salvează obiectivele</translation>
+    </message>
+    <message>
+        <source>Remove saved A and B</source>
+        <translation>Elimină salvat A și B</translation>
+    </message>
+    <message>
+        <source>Compare</source>
+        <translation>Compară</translation>
+    </message>
+    <message>
+        <source>Enter both dates for each period.</source>
+        <translation>Introduceți ambele date pentru fiecare perioadă.</translation>
+    </message>
+    <message>
+        <source>Cannot compare this log now.</source>
+        <translation>Nu se poate compara acest jurnal acum.</translation>
+    </message>
+    <message>
+        <source>Compare CQ WW reports</source>
+        <translation>Compară rapoartele CQ WW</translation>
+    </message>
+    <message>
+        <source>Comparing…</source>
+        <translation>Comparând...</translation>
+    </message>
+    <message>
+        <source>A: %1 QSO · B: %2 QSO</source>
+        <translation>A: %1 QSO · B: %2 QSO</translation>
+    </message>
+    <message>
+        <source>Goal A: %1 / %2 · %3% · %4 remaining</source>
+        <translation>Obiectivul A: %1 / %2 · %3% · %4 rămas</translation>
+    </message>
+    <message>
+        <source>Goal B: %1 / %2 · %3% · %4 remaining</source>
+        <translation>Obiectivul B: %1 / %2 · %3% · %4 rămas</translation>
+    </message>
+    <message>
+        <source>%1 records have an invalid UTC timestamp and were excluded.</source>
+        <translation>Înregistrările %1 au o marcă de timp UTC invalidă și au fost excluse.</translation>
+    </message>
+    <message>
+        <source>Own radio</source>
+        <translation>Radio propriu</translation>
+    </message>
+    <message>
+        <source>Operator</source>
+        <translation>Operator</translation>
+    </message>
+    <message>
+        <source>UTC hour</source>
+        <translation>Ora UTC</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>necunoscut</translation>
+    </message>
+    <message>
+        <source>A %1 · B %2 · Δ —</source>
+        <translation>A %1 · B %2 ·</translation>
+    </message>
+    <message>
+        <source>A %1 · B %2 · Δ %3</source>
+        <translation>A %1 · B %2 · Δ %3</translation>
+    </message>
+    <message>
+        <source>Choose CQ WW report for period A</source>
+        <translation>Alegeți raportul CQ WW pentru perioada A</translation>
+    </message>
+    <message>
+        <source>Choose CQ WW report for period B</source>
+        <translation>Alegeți raportul CQ WW pentru perioada B</translation>
+    </message>
+    <message>
+        <source>Compare CQ WW report findings</source>
+        <translation>Comparați constatările raportului CQ WW</translation>
+    </message>
+    <message>
+        <source>Uses the contest ID and UTC periods in the comparison window. Only NIL, incorrect call and incorrect exchange sections are counted. Unrecognised lines and unsupported sections are not evidence of no errors. Findings are not matched to QSO, scores or eligibility; verify station and edition.</source>
+        <translation>Folosește ID-ul concursului și UTC perioadele din fereastra de comparare. Doar secţiunile NIL, apel incorect şi schimb incorect sunt numărate. Liniile nerecunoscute şi secţiunile nesusţinute nu sunt dovezi de erori. QSO, scoruri sau eligibilitate; verifica stație și ediție.</translation>
+    </message>
+    <message>
+        <source>Select report A</source>
+        <translation>Selectează raportul A</translation>
+    </message>
+    <message>
+        <source>Select report B</source>
+        <translation>Alegeți raportul B</translation>
+    </message>
+    <message>
+        <source>Compare findings</source>
+        <translation>Compară constatările</translation>
+    </message>
+    <message>
+        <source>Select two local report files.</source>
+        <translation>Selectaţi două fişiere de raport locale.</translation>
+    </message>
+    <message>
+        <source>A: %1 · %2 · %3
+NIL %4 · incorrect call %5 · incorrect exchange %6
+Unrecognised lines %7 · findings outside period %8</source>
+        <translation>A: %1 · %2 · %3
+NIL %4 · apel incorect %5 · Schimb incorect %6
+Linii nerecunoscute %7 · constatări în afara perioadei %8</translation>
+    </message>
+    <message>
+        <source>B: %1 · %2 · %3
+NIL %4 · incorrect call %5 · incorrect exchange %6
+Unrecognised lines %7 · findings outside period %8</source>
+        <translation>B: %1 · %2 · %3
+NIL %4 · apel incorect %5 · Schimb incorect %6
+Linii nerecunoscute %7 · constatări în afara perioadei %8</translation>
+    </message>
+    <message>
+        <source>Contest session audio</source>
+        <translation>Concurs audio</translation>
+    </message>
+    <message>
+        <source>%1 interrupted recordings%2</source>
+        <translation>%1 a întrerupt înregistrările%2</translation>
+    </message>
+    <message>
+        <source> · scan limited</source>
+        <translation> · scanare limitată</translation>
+    </message>
+    <message>
+        <source>%1 possible recordings · %2 files checked%3</source>
+        <translation>%1 înregistrări posibile · %2 fișiere verificate%3</translation>
+    </message>
+    <message>
+        <source> · search limited</source>
+        <translation> · căutare limitată</translation>
+    </message>
+    <message>
+        <source>Optional local audio recording. The folder limit counts contest WAV and partial files and never deletes them. Select the receiving input and a folder; this does not control the radio or PTT. Recording continues if this window is closed.</source>
+        <translation>Înregistrare audio locală opțională. Limita de foldere numără concursul WAV și fișiere parțiale și nu le șterge niciodată. Selectați intrarea de primire și un dosar; acest lucru nu controlează radioul sau PTT. Înregistrarea continuă dacă această fereastră este închisă.</translation>
+    </message>
+    <message>
+        <source>Input</source>
+        <translation>Intrare</translation>
+    </message>
+    <message>
+        <source>The saved audio input is unavailable. Choose an input before recording.</source>
+        <translation>Intrarea audio salvată nu este disponibilă. Alegeți o intrare înainte de înregistrare.</translation>
+    </message>
+    <message>
+        <source>Choose folder…</source>
+        <translation>Alegeți dosarul...</translation>
+    </message>
+    <message>
+        <source>No folder selected</source>
+        <translation>Niciun dosar selectat</translation>
+    </message>
+    <message>
+        <source>Total contest audio folder limit (MiB)</source>
+        <translation>Limita totală a dosarului audio de concurs (MiB)</translation>
+    </message>
+    <message>
+        <source>Start recording</source>
+        <translation>Începe înregistrarea</translation>
+    </message>
+    <message>
+        <source> · %1 bytes</source>
+        <translation> · Octeți %1</translation>
+    </message>
+    <message>
+        <source>Interrupted recordings…</source>
+        <translation>Înregistrări întrerupte...</translation>
+    </message>
+    <message>
+        <source>Choose partial…</source>
+        <translation>Alege partial...</translation>
+    </message>
+    <message>
+        <source>Review QSO %1 at %2. Choose the recording covering its UTC time; playback starts up to 10 seconds earlier. Timing is approximate and does not prove an association.</source>
+        <translation>Revizuire QSO %1 la %2. Alegeți înregistrarea care acoperă timpul UTC; redarea începe cu până la 10 secunde mai devreme. Timingul este aproximativ și nu dovedește o asociere.</translation>
+    </message>
+    <message>
+        <source>Find recordings in folder</source>
+        <translation>Găsește înregistrări în dosar</translation>
+    </message>
+    <message>
+        <source>Searching…</source>
+        <translation>Caut…</translation>
+    </message>
+    <message>
+        <source>Choose a folder and a valid UTC QSO time.</source>
+        <translation>Alegeți un dosar și un timp UTC QSO valid.</translation>
+    </message>
+    <message>
+        <source>Start %1 · duration %2 s · QSO offset %3 s</source>
+        <translation>Start %1 · durata %2 s · QSO offset %3 s</translation>
+    </message>
+    <message>
+        <source>Select</source>
+        <translation>Alegeți</translation>
+    </message>
+    <message>
+        <source>Choose recording…</source>
+        <translation>Alegeți înregistrarea...</translation>
+    </message>
+    <message>
+        <source>No recording selected</source>
+        <translation>Nicio înregistrare selectată</translation>
+    </message>
+    <message>
+        <source>Playback output</source>
+        <translation>Ieșire din redare</translation>
+    </message>
+    <message>
+        <source>Play for QSO</source>
+        <translation>Joacă pentru QSO</translation>
+    </message>
+    <message>
+        <source>Stop playback</source>
+        <translation>Oprește redarea</translation>
+    </message>
+    <message>
+        <source>The saved audio output is unavailable. Choose an output before playback.</source>
+        <translation>Ieșirea audio salvată nu este disponibilă. Alegeți o ieșire înainte de redare.</translation>
+    </message>
+    <message>
+        <source>−10 s</source>
+        <translation>−10 s</translation>
+    </message>
+    <message>
+        <source>+10 s</source>
+        <translation>+10 s</translation>
+    </message>
+    <message>
+        <source>Approx. %1 s / %2 s</source>
+        <translation>Aprox. %1 s / %2 s</translation>
+    </message>
+    <message>
+        <source>Interrupted contest recordings</source>
+        <translation>Înregistrări întrerupte ale concursului</translation>
+    </message>
+    <message>
+        <source>Review partial files before recovery. A file being recorded by another instance cannot be recovered. No file is recovered automatically.</source>
+        <translation>Revizuire fișiere parțiale înainte de recuperare. Un fișier fiind înregistrat de o altă instanță nu poate fi recuperat. Niciun fișier nu este recuperat automat.</translation>
+    </message>
+    <message>
+        <source>Recover</source>
+        <translation>Recuperare</translation>
+    </message>
+    <message>
+        <source>Choose interrupted contest recording</source>
+        <translation>Alegeți înregistrarea convorbirilor întrerupte</translation>
+    </message>
+    <message>
+        <source>Partial contest audio (*.wav.part)</source>
+        <translation>Concurs parțial audio (*.wav.parte)</translation>
+    </message>
+    <message>
+        <source>Choose contest recording</source>
+        <translation>Alegeți înregistrarea concursului</translation>
+    </message>
+    <message>
+        <source>WAV audio (*.wav)</source>
+        <translation>Audio WAV (*.wav)</translation>
+    </message>
+    <message>
+        <source>Choose audio recording folder</source>
+        <translation>Alegeți dosarul de înregistrare audio</translation>
+    </message>
+    <message>
+        <source>Cannot search this log now.</source>
+        <translation>Nu pot căuta acest jurnal acum.</translation>
+    </message>
+    <message>
+        <source>This QSO or log changed; search again before opening.</source>
+        <translation>Acest QSO sau jurnal schimbat; căutați din nou înainte de deschidere.</translation>
+    </message>
+    <message>
+        <source>Possible local QSO</source>
+        <translation>Posibil local QSO</translation>
+    </message>
+    <message>
+        <source>Suggestions share the reported or suggested corrected call, band and mode family within the selected UTC minute window. Ordered by time proximity, then call basis. Check time, station, frequency, exchange and context; current profile data may have changed. No QSO is changed.</source>
+        <translation>Sugestiile împărtășesc apelul, banda și modul de familie corectate raportate sau sugerate în cadrul ferestrei minute UTC selectate. Comandat de proximitatea timpului, apoi baza de apel. Verificați ora, stația, frecvența, schimbul și contextul; datele de profil actuale pot fi modificate. Nu QSO este schimbat.</translation>
+    </message>
+    <message>
+        <source>Additional minutes before and after</source>
+        <translation>Alte minute înainte și după</translation>
+    </message>
+    <message>
+        <source>Search again</source>
+        <translation>Caută din nou.</translation>
+    </message>
+    <message>
+        <source>Line %1 · %2 · ±%3 min · %4 shown%5</source>
+        <translation>Linie %1 · %2 · ±%3 min · min %4 afișate%5</translation>
+    </message>
+    <message>
+        <source> · more matches exist</source>
+        <translation> · mai multe meciuri există</translation>
+    </message>
+    <message>
+        <source>QSO #%1 · %2 · station %3 (%4)
+Frequency: QSO %5 kHz / report %6 kHz · received: QSO %7 / report %8 · contest %9</source>
+        <translation>QSO #%1 · %2 · stație %3 (%4)
+Frecvenţă: QSO %5 kHz / raport %6 kHz · primit: QSO %7 / raport %8 · concurs %9</translation>
+    </message>
+    <message>
+        <source>Call: %1 (%2)</source>
+        <translation>Apel: %1 (%2)</translation>
+    </message>
+    <message>
+        <source>report correction</source>
+        <translation>Corecția în raport</translation>
+    </message>
+    <message>
+        <source>as reported</source>
+        <translation>după cum a fost raportat</translation>
+    </message>
+    <message>
+        <source>Open QSO</source>
+        <translation>Deschide QSO</translation>
     </message>
     <message>
         <source>ADIF of the session</source>
@@ -2758,6 +6147,26 @@ Indicativul pe care îl lucrează Decodium apare aici singur.</translation>
         <translation>Toate fișierele (*)</translation>
     </message>
     <message>
+        <source>Repeated sent serials (band / serial / count): %1</source>
+        <translation>Serialuri trimise repetat (band / serial / număr): %1</translation>
+    </message>
+    <message>
+        <source>No repeated valid sent serials found on the same band. Check missing values, sequence and source log before submission.</source>
+        <translation>Nu s-a găsit nicio serie de mesaje valide pe aceeaşi bandă. Verificaţi valorile lipsă, secvenţa şi jurnalul sursei înainte de depunere.</translation>
+    </message>
+    <message>
+        <source>%1 additional findings are not shown.</source>
+        <translation>%1 nu sunt prezentate constatări suplimentare.</translation>
+    </message>
+    <message>
+        <source>Sent serials decreasing over time (band / earlier maximum / later / call): %1</source>
+        <translation>Seriale trimise în scădere în timp (band / anterior maxim / mai târziu / apel): %1</translation>
+    </message>
+    <message>
+        <source>Review is advisory: check missing or invalid values, equal timestamps and the source log.</source>
+        <translation>Revizuire este consultativ: verificați valorile lipsă sau invalide, marcajele de timp egale și jurnalul sursă.</translation>
+    </message>
+    <message>
         <source>Cabrillo header</source>
         <translation>Antetul Cabrillo</translation>
     </message>
@@ -2774,6 +6183,10 @@ Indicativul pe care îl lucrează Decodium apare aici singur.</translation>
         <translation>Locație (secțiune, zonă)</translation>
     </message>
     <message>
+        <source>Sent zone and location</source>
+        <translation>Zona trimisă și locația</translation>
+    </message>
+    <message>
         <source>Operators</source>
         <translation>Operatori</translation>
     </message>
@@ -2784,6 +6197,14 @@ Indicativul pe care îl lucrează Decodium apare aici singur.</translation>
     <message>
         <source>Category</source>
         <translation>Categorie</translation>
+    </message>
+    <message>
+        <source>Transmitters</source>
+        <translation>Transmițători</translation>
+    </message>
+    <message>
+        <source>Review sent serial numbers separately for each band before export. Automatic serial allocation does not manage unlimited-transmitter sequences.</source>
+        <translation>Revizuire a trimis separat numere de serie pentru fiecare bandă înainte de export. Alocarea serială automată nu gestionează secvențe nelimitat-transmițător.</translation>
     </message>
     <message>
         <source>Power</source>
@@ -2802,12 +6223,52 @@ Indicativul pe care îl lucrează Decodium apare aici singur.</translation>
         <translation>Soapbox</translation>
     </message>
     <message>
+        <source>Provisional ARRL 10-Meter export: review all QSO, category, dates and exchanges before submission. No score is claimed. SSB is the phone category and may include FM contacts.</source>
+        <translation>ARRL 10-Meter export: revizui toate QSO, categorie, date și schimburi înainte de depunere. Nu este revendicat scor. SSB este categoria de telefon și poate include contacte FM.</translation>
+    </message>
+    <message>
+        <source>Year</source>
+        <translation>An</translation>
+    </message>
+    <message>
+        <source>Suggest start</source>
+        <translation>Sugerează pornirea</translation>
+    </message>
+    <message>
+        <source>Enter a year between 1900 and 9998.</source>
+        <translation>Introdu un an intre 1900 si 9998.</translation>
+    </message>
+    <message>
+        <source>Verified contest start UTC, e.g. 2026-12-12T00:00:00Z</source>
+        <translation>Concurs verificat începe UTC, de exemplu 2026-12-12T00:00:00Z</translation>
+    </message>
+    <message>
+        <source>I will review the provisional log before submission</source>
+        <translation>Voi revizui jurnalul provizoriu înainte de depunere.</translation>
+    </message>
+    <message>
         <source>The exchange sent is the serial number of the session; the received one is what was typed in “Nr r”. Frequencies go out in kHz, VHF and up as the band number.</source>
         <translation>Codul trimis este numărul de ordine al sesiunii; cel primit este ce s-a scris în „Nr p”. Frecvențele ies în kHz, de la VHF în sus ca număr de bandă.</translation>
     </message>
     <message>
         <source>Close</source>
         <translation>Închide</translation>
+    </message>
+    <message>
+        <source>Open QSO to review</source>
+        <translation>Deschide QSO pentru a revizui</translation>
+    </message>
+    <message>
+        <source>Reviewing sent serials…</source>
+        <translation>Revizuire seriale trimise...</translation>
+    </message>
+    <message>
+        <source>Review sent serials</source>
+        <translation>Revizuire seriale trimise</translation>
+    </message>
+    <message>
+        <source>Cannot start serial review; reopen the log and retry.</source>
+        <translation>Nu se poate începe revizuirea serială; se redeschide jurnalul și se rejudecă.</translation>
     </message>
     <message>
         <source>Write the file…</source>
@@ -2875,6 +6336,10 @@ Indicativul pe care îl lucrează Decodium apare aici singur.</translation>
     <message>
         <source>REST token: email is not required. The log callsign comes from the active station profile: %1.</source>
         <translation>Token REST: nu este necesar e-mailul. Indicativul jurnalului provine din profilul stației active: %1.</translation>
+    </message>
+    <message>
+        <source>Credential change incomplete — save the secret again</source>
+        <translation>Modificare credibilă incompletă</translation>
     </message>
     <message>
         <source>Check confirms the secret is in the system keystore; it does not test the Club Log connection.</source>
@@ -3013,6 +6478,10 @@ Clic dreapta: modific-o</translation>
     <message>
         <source>Click to go back to ggmorse</source>
         <translation>Fă clic pentru a reveni la ggmorse</translation>
+    </message>
+    <message>
+        <source>Review and choose the imported model: %1</source>
+        <translation>Revizuiţi şi alegeţi modelul importat: %1</translation>
     </message>
     <message>
         <source>Choose the neural CW model (.onnx) for the decoder</source>
@@ -3217,6 +6686,17 @@ Clic dreapta: modific-o</translation>
     </message>
 </context>
 <context>
+    <name>DecodiumLog</name>
+    <message>
+        <source>Conflicting repeated field %1 in the recovered ADIF segment; review the source log.</source>
+        <translation>Conflict repetat câmp %1 în segmentul recuperat ADIF; revizuiți jurnalul sursă.</translation>
+    </message>
+    <message>
+        <source>Malformed ADIF in the recovered segment; review the source log.</source>
+        <translation>Malformat ADIF în segmentul recuperat; revizuiți jurnalul sursă.</translation>
+    </message>
+</context>
+<context>
     <name>DecodiumPanel</name>
     <message>
         <source>Decodium</source>
@@ -3399,6 +6879,10 @@ In Decodium: Settings → Reporting → UDP Server 127.0.0.1, port %1, and &quot
         <translation>%1 grupuri găsite, %2 bifate</translation>
     </message>
     <message>
+        <source>Duplicate review: %1</source>
+        <translation>Recenzie duplicată: %1</translation>
+    </message>
+    <message>
         <source>%1 QSO</source>
         <translation>%1 QSO</translation>
     </message>
@@ -3460,6 +6944,14 @@ In Decodium: Settings → Reporting → UDP Server 127.0.0.1, port %1, and &quot
     <message>
         <source>WAV audio (*.wav)</source>
         <translation>Audio WAV (*.wav)</translation>
+    </message>
+    <message>
+        <source>Settings import was interrupted. Check voice recordings and labels before transmitting.</source>
+        <translation>Setări Importul a fost întrerupt. Verificați înregistrările vocale și etichetele înainte de a transmite.</translation>
+    </message>
+    <message>
+        <source>Review confirmed</source>
+        <translation>Revizuirea confirmată</translation>
     </message>
     <message>
         <source>stop</source>
@@ -3548,6 +7040,306 @@ In Decodium: Settings → Reporting → UDP Server 127.0.0.1, port %1, and &quot
         <translation>Actualizarea a eșuat. Se afișează ultimul calendar salvat.</translation>
     </message>
     <message>
+        <source>Use previous campaign revision</source>
+        <translation>Folosește revizia anterioară a campaniei</translation>
+    </message>
+    <message>
+        <source>Replace the current editor contents with this revision? Unsaved edits in the editor will be lost. The campaign is not changed until you save.</source>
+        <translation>Înlocuiți conținutul actual al editorului cu această revizuire? Editări nesalvate în editor vor fi pierdute. Campania nu este schimbată până când nu salvați.</translation>
+    </message>
+    <message>
+        <source>Campaign history</source>
+        <translation>Istoricul campaniei</translation>
+    </message>
+    <message>
+        <source>Previous saved revisions</source>
+        <translation>Revizuiri anterioare salvate</translation>
+    </message>
+    <message>
+        <source>The log changed; reopen the campaign history.</source>
+        <translation>Jurnalul s-a schimbat; redeschide istoria campaniei.</translation>
+    </message>
+    <message>
+        <source>The campaign changed; reopen its history.</source>
+        <translation>Campania s-a schimbat; i-a redeschis istoria.</translation>
+    </message>
+    <message>
+        <source>The previous station profile is unavailable; restore it before using this revision.</source>
+        <translation>Profilul anterior al staţiei nu este disponibil; restabileşte-l înainte de a utiliza această revizie.</translation>
+    </message>
+    <message>
+        <source>Previous revision %1 loaded as a draft. Review all fields and save to create a new revision.</source>
+        <translation>Revizuire anterioară %1 încărcat ca un proiect. Revizuiți toate câmpurile și salvați pentru a crea o nouă revizuire.</translation>
+    </message>
+    <message>
+        <source>Only changes saved after history was introduced are available. Older revisions cannot be recovered here.</source>
+        <translation>Sunt disponibile doar modificări salvate după introducerea istoriei. Revizuirile mai vechi nu pot fi recuperate aici.</translation>
+    </message>
+    <message>
+        <source>Revision %1 · %2
+Calls: %3 · %4 → %5
+Source: %6 · observed: %7
+Bands: %8 · modes: %9
+Profile: %10 · archived: %11 · watched: %12
+Goals: %13</source>
+        <translation>Revizie %1 · %2
+Apeluri: %3 · %4 → %5
+Sursă: %6 · observate: %7
+Bande: %8 · Moduri: %9
+Profil: %10 · arhivat: %11 · privit: %12
+Obiective: %13</translation>
+    </message>
+    <message>
+        <source>Replaced at (UTC): %1</source>
+        <translation>Înlocuit la (UTC): %1</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>necunoscut</translation>
+    </message>
+    <message>
+        <source>Edited from revision %1</source>
+        <translation>Editat din revizia %1</translation>
+    </message>
+    <message>
+        <source>Use as draft</source>
+        <translation>Utilizare ca proiect</translation>
+    </message>
+    <message>
+        <source>Use revision %1 as draft</source>
+        <translation>Utilizați revizuirea %1 ca proiect</translation>
+    </message>
+    <message>
+        <source>Newer revisions</source>
+        <translation>Revizuiri mai noi</translation>
+    </message>
+    <message>
+        <source>Older revisions</source>
+        <translation>Revizuiri mai vechi</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Închide</translation>
+    </message>
+    <message>
+        <source>Review announced dates</source>
+        <translation>Datele anunțate de revizuire</translation>
+    </message>
+    <message>
+        <source>Choose the campaign explicitly</source>
+        <translation>Alegeţi campania explicit</translation>
+    </message>
+    <message>
+        <source>Choose a campaign first.</source>
+        <translation>Alege o campanie mai întâi.</translation>
+    </message>
+    <message>
+        <source>The open log changed; review again.</source>
+        <translation>Jurnalul deschis s-a schimbat; revizuieşte din nou.</translation>
+    </message>
+    <message>
+        <source>The calendar observation time is unavailable. Update the calendar and review again.</source>
+        <translation>Timpul de observare calendar este indisponibil. Actualizați calendarul și revizuiți din nou.</translation>
+    </message>
+    <message>
+        <source>The station profile is unavailable or changed; select a profile again.</source>
+        <translation>Profilul staţiei nu este disponibil sau modificat; selectaţi din nou un profil.</translation>
+    </message>
+    <message>
+        <source>The feed has no stable event identity. Select the intended campaign and compare the announcement yourself; calls alone do not establish a match.</source>
+        <translation>Feed-ul nu are o identitate stabilă a evenimentului. Selectaţi campania dorită şi comparaţi anunţul singur; apelurile nu stabilesc o potrivire.</translation>
+    </message>
+    <message>
+        <source>Announcement: %1 · %2 · %3 → %4
+Source: %5 · observed: %6</source>
+        <translation>Anunţ: %1 · %2 · %3 → %4
+Sursă: %5 · observate: %6</translation>
+    </message>
+    <message>
+        <source>archived</source>
+        <translation>arhivat</translation>
+    </message>
+    <message>
+        <source>No campaign selected</source>
+        <translation>Nicio campanie selectată</translation>
+    </message>
+    <message>
+        <source>Selected: %1 · %2
+Current: %3 → %4 · source: %5
+Proposed: %6 → %7 · source: %8</source>
+        <translation>Selectat: %1 · %2
+Curent: %3 → %4 · sursa: %5
+Propunere: %6 → %7 · sursa: %8</translation>
+    </message>
+    <message>
+        <source>Apply dates to selected campaign</source>
+        <translation>Aplică datele pentru campania selectată</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Renunță</translation>
+    </message>
+    <message>
+        <source>DX campaigns</source>
+        <translation>Campanii DX</translation>
+    </message>
+    <message>
+        <source>Local log · source data requires review</source>
+        <translation>Jurnalul local · datele sursă necesită revizuire</translation>
+    </message>
+    <message>
+        <source>This revision was edited from revision %1.</source>
+        <translation>Această revizuire a fost editată din revizuirea %1.</translation>
+    </message>
+    <message>
+        <source>The open log changed; reopen the campaign.</source>
+        <translation>Jurnal deschis schimbat; redeschide campania.</translation>
+    </message>
+    <message>
+        <source>Saved campaigns</source>
+        <translation>Campanii salvate</translation>
+    </message>
+    <message>
+        <source>New campaign</source>
+        <translation>Campanie nouă</translation>
+    </message>
+    <message>
+        <source>Review the announcement and operating period before saving.</source>
+        <translation>Revizuiți anunțul și perioada de funcționare înainte de economisire.</translation>
+    </message>
+    <message>
+        <source>Campaign name</source>
+        <translation>Denumirea campaniei</translation>
+    </message>
+    <message>
+        <source>Callsigns, comma separated</source>
+        <translation>Indicatoare de apel, virgulă separată</translation>
+    </message>
+    <message>
+        <source>Start YYYY-MM-DD UTC</source>
+        <translation>Start YYYY-MM-DD UTC</translation>
+    </message>
+    <message>
+        <source>End YYYY-MM-DD UTC, inclusive</source>
+        <translation>Sfârşit YYYY-MM-DD UTC, inclusiv</translation>
+    </message>
+    <message>
+        <source>Source</source>
+        <translation>Sursă</translation>
+    </message>
+    <message>
+        <source>Source observed at YYYY-MM-DDTHH:MM:SSZ</source>
+        <translation>Sursa observată la AAAA-LL-ZZTHH:MM:SSZ</translation>
+    </message>
+    <message>
+        <source>Bands, comma separated</source>
+        <translation>Bande, virgulă separată</translation>
+    </message>
+    <message>
+        <source>Modes, comma separated</source>
+        <translation>Moduri, virgulă separată</translation>
+    </message>
+    <message>
+        <source>All station profiles</source>
+        <translation>Toate profilurile staţiei</translation>
+    </message>
+    <message>
+        <source>Archived</source>
+        <translation>Arhivat</translation>
+    </message>
+    <message>
+        <source>Watch spots</source>
+        <translation>Uita-te la spoturi</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Salvează</translation>
+    </message>
+    <message>
+        <source>History</source>
+        <translation>Istoric</translation>
+    </message>
+    <message>
+        <source>Refresh matrix</source>
+        <translation>Reîmprospătează matricea</translation>
+    </message>
+    <message>
+        <source>Watched active campaigns add matching fresh spots to the activity log, respecting the cluster filter and active station profile. Repeated alerts are limited.</source>
+        <translation>Campaniile active urmărite adaugă puncte noi de potrivire la jurnalul de activitate, respectând filtrul de grup și profilul postului activ. Alertele repetate sunt limitate.</translation>
+    </message>
+    <message>
+        <source>Alert only for open campaign goals</source>
+        <translation>Alertă numai pentru obiectivele campaniei deschise</translation>
+    </message>
+    <message>
+        <source>Matrix uses saved bands, modes and dates; goals are saved with the campaign. LoTW/card confirmations are local observations, not award credit. With goal-only alerts, cells without a selected goal are excluded.</source>
+        <translation>Matrix foloseste benzi salvate, moduri si date; obiectivele sunt salvate cu campania. LoTW/card confirmarile sunt observatii locale, nu credite premiate. Cu alerte numai scop, celulele fara un scop selectat sunt excluse.</translation>
+    </message>
+    <message>
+        <source>Goals: %1%2</source>
+        <translation>Obiective: %1%2</translation>
+    </message>
+    <message>
+        <source> · unsaved</source>
+        <translation> · nesalvat</translation>
+    </message>
+    <message>
+        <source>Clear goals</source>
+        <translation>Goluri clare</translation>
+    </message>
+    <message>
+        <source>%1 goal(s) are outside the entered matrix and remain saved until cleared.</source>
+        <translation>%1 gol (s) sunt în afara matricei introduse și rămân salvate până la ștergere.</translation>
+    </message>
+    <message>
+        <source>confirmed</source>
+        <translation>confirmat</translation>
+    </message>
+    <message>
+        <source>worked</source>
+        <translation>lucrat</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>lipsă</translation>
+    </message>
+    <message>
+        <source>goal open</source>
+        <translation>gol deschis</translation>
+    </message>
+    <message>
+        <source>No goal</source>
+        <translation>Niciun scop</translation>
+    </message>
+    <message>
+        <source>Work</source>
+        <translation>Munca</translation>
+    </message>
+    <message>
+        <source>Confirm</source>
+        <translation>Confirmă</translation>
+    </message>
+    <message>
+        <source>Fresh spots for the saved campaign (30 min, current cluster filters). Open campaign goals rank first when the matrix is ready; DX Assistant ranks within each group using the cluster&apos;s global log context. This is not verified award credit.</source>
+        <translation>Locuri proaspete pentru campania salvată (30 min, filtre curente de cluster). Golurile campaniei deschise sunt pe primul loc când matricea este pregătită; DX Assistant se clasează în cadrul fiecărui grup utilizând contextul jurnal global al grupului. Acest lucru nu este verificat creditul acordat.</translation>
+    </message>
+    <message>
+        <source>score %1</source>
+        <translation>scor %1</translation>
+    </message>
+    <message>
+        <source>source unknown</source>
+        <translation>sursă necunoscută</translation>
+    </message>
+    <message>
+        <source>goal met</source>
+        <translation>obiectiv atins</translation>
+    </message>
+    <message>
+        <source>Campaigns</source>
+        <translation>Campanie</translation>
+    </message>
+    <message>
         <source>Updating…</source>
         <translation>Se actualizează…</translation>
     </message>
@@ -3573,11 +7365,19 @@ In Decodium: Settings → Reporting → UDP Server 127.0.0.1, port %1, and &quot
     </message>
     <message>
         <source>All</source>
-        <translation type="unfinished">Toate</translation>
+        <translation>Toate</translation>
     </message>
     <message>
         <source>No details provided</source>
         <translation>Nu sunt furnizate detalii</translation>
+    </message>
+    <message>
+        <source>Plan campaign</source>
+        <translation>Planifică campania</translation>
+    </message>
+    <message>
+        <source>Review date update</source>
+        <translation>Actualizarea datei revizuirii</translation>
     </message>
     <message>
         <source>No matching operations</source>
@@ -3594,6 +7394,49 @@ In Decodium: Settings → Reporting → UDP Server 127.0.0.1, port %1, and &quot
     <message>
         <source>Open DXCAL feed</source>
         <translation>Deschide fluxul DXCAL</translation>
+    </message>
+</context>
+<context>
+    <name>DxccPicker</name>
+    <message>
+        <source>exact callsign exception</source>
+        <translation>Excepție exactă a indicativului de apel</translation>
+    </message>
+    <message>
+        <source>prefix exception</source>
+        <translation>excepție prefixă</translation>
+    </message>
+    <message>
+        <source>entity default</source>
+        <translation>Participație implicită</translation>
+    </message>
+    <message>
+        <source>Force DXCC entity for this QSO</source>
+        <translation>Force DXCC pentru această entitate QSO</translation>
+    </message>
+    <message>
+        <source>Select the entity explicitly. CQ and ITU zones can vary within an entity: verify the state and zones for this station before saving. Leave unknown zones empty.</source>
+        <translation>Selectați entitatea în mod explicit. CQ și ITU zonele pot varia în cadrul unei entități: verifica starea și zonele pentru această stație înainte de economisire. Lăsați zonele necunoscute goale.</translation>
+    </message>
+    <message>
+        <source>%1 %2: %3 (DXCC %4), CQ %5 (%6), ITU %7 (%8)</source>
+        <translation>%1 %2: %3 (DXCC %4), CQ %5 (%6), ITU %7 (%8)</translation>
+    </message>
+    <message>
+        <source>Select a source to use its zones…</source>
+        <translation>Alegeți o sursă pentru a utiliza zonele sale...</translation>
+    </message>
+    <message>
+        <source>Replace CQ and ITU with suggestions when DXCC matches</source>
+        <translation>Înlocuiți CQ și ITU cu sugestii atunci când DXCC meciuri</translation>
+    </message>
+    <message>
+        <source>Search by name, prefix or DXCC number</source>
+        <translation>Caută după nume, prefix sau număr DXCC</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Renunță</translation>
     </message>
 </context>
 <context>
@@ -3727,6 +7570,81 @@ In Decodium: Settings → Reporting → UDP Server 127.0.0.1, port %1, and &quot
     <message>
         <source>flrig at %1</source>
         <translation>flrig pe %1</translation>
+    </message>
+</context>
+<context>
+    <name>FreeDvReporterPanel</name>
+    <message>
+        <source>Disconnect</source>
+        <translation>Deconectare</translation>
+    </message>
+    <message>
+        <source>Connect</source>
+        <translation>Conectare</translation>
+    </message>
+    <message>
+        <source>Connected to the public feed</source>
+        <translation>Conectat la hrana publică pentru animale</translation>
+    </message>
+    <message>
+        <source>Connecting to FreeDV Reporter…</source>
+        <translation>Conectarea la FreeDV Reporter...</translation>
+    </message>
+    <message>
+        <source>Disconnected</source>
+        <translation>Deconectat</translation>
+    </message>
+    <message>
+        <source>%1 stations</source>
+        <translation>Posturi %1</translation>
+    </message>
+    <message>
+        <source>Public station reports from FreeDV Reporter. This panel is read-only and sends no station, frequency, or transmission reports.</source>
+        <translation>Posturi publice rapoarte de la FreeDV Reporter. Acest panou este doar citit și nu trimite nici o stație, frecvență, sau rapoarte de transmisie.</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Indicativ</translation>
+    </message>
+    <message>
+        <source>Grid</source>
+        <translation>Locator</translation>
+    </message>
+    <message>
+        <source>Frequency</source>
+        <translation>Frecvenţă</translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <translation>Mod</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Stat</translation>
+    </message>
+    <message>
+        <source>Message / heard station</source>
+        <translation>Mesaj / stație auzită</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Necunoscut</translation>
+    </message>
+    <message>
+        <source>Hears %1%2</source>
+        <translation>Hears %1%2</translation>
+    </message>
+    <message>
+        <source>Heard by %1%2</source>
+        <translation>Am auzit de %1%2</translation>
+    </message>
+    <message>
+        <source>No station reports are currently available.</source>
+        <translation>Nu există rapoarte de stație sunt disponibile în prezent.</translation>
+    </message>
+    <message>
+        <source>Connect to load the current public station reports.</source>
+        <translation>Conectați-vă pentru a încărca rapoartele actuale ale postului public.</translation>
     </message>
 </context>
 <context>
@@ -4004,6 +7922,256 @@ In Decodium: Settings → Reporting → UDP Server 127.0.0.1, port %1, and &quot
     </message>
 </context>
 <context>
+    <name>LogDatabase</name>
+    <message>
+        <source>ADIF contains an invalid field length or incomplete tag; review the source before importing.</source>
+        <translation>ADIF conține o lungime de câmp invalidă sau o etichetă incompletă; revizuiți sursa înainte de a importa.</translation>
+    </message>
+    <message>
+        <source>ADIF record %1 has conflicting values for repeated field %2; review the source before importing.</source>
+        <translation>ADIF record %1 are valori contradictorii pentru câmpul repetat %2; revizuiți sursa înainte de importare.</translation>
+    </message>
+    <message>
+        <source>Incomplete log database: essential QSO or QSL tables are missing.</source>
+        <translation>Baza de date incompletă a jurnalelor: lipsesc mesele esenţiale QSO sau QSL.</translation>
+    </message>
+    <message>
+        <source>Incomplete log database: essential QSO or QSL columns are missing.</source>
+        <translation>Baza de date incompletă a jurnalelor: lipsesc coloanele esenţiale QSO sau QSL.</translation>
+    </message>
+    <message>
+        <source>Invalid or unreadable database schema version.</source>
+        <translation>Versiunea nevalidă sau necitită a schemei de baze de date.</translation>
+    </message>
+    <message>
+        <source>This log uses a newer database schema. Open it with a newer version of DecoDXLog.</source>
+        <translation>Acest jurnal folosește o schemă de bază de date mai nouă. Deschide-l cu o versiune mai nouă a DecoDXLog.</translation>
+    </message>
+    <message>
+        <source>Existing database has no DecoDXLog schema; it was not initialized.</source>
+        <translation>Baza de date existentă nu are schema DecoDXLog; nu a fost inițializată.</translation>
+    </message>
+    <message>
+        <source>Rover session or position changed; review the locator before saving.</source>
+        <translation>Sesiunea Rover sau poziția schimbată; revizuiți localizatorul înainte de salvare.</translation>
+    </message>
+    <message>
+        <source>Contest event changed; refresh the review</source>
+        <translation>Evenimentul concursului s-a schimbat; reîmprospătați revizuirea</translation>
+    </message>
+    <message>
+        <source>A contest serial request is missing; the review is incomplete.</source>
+        <translation>O cerere în serie de concurs lipsește; revizuirea este incompletă.</translation>
+    </message>
+    <message>
+        <source>This QSO has a consumed band serial; reconcile it before changing its session, band or sent serial.</source>
+        <translation>Acest QSO are un serial de bandă consumat; reconciliază-l înainte de a-și schimba sesiunea, banda sau a trimis serialul.</translation>
+    </message>
+    <message>
+        <source>Contest serial history is incomplete; review this QSO before editing.</source>
+        <translation>Concursul de istorie serială este incompletă; revizuiți acest QSO înainte de editare.</translation>
+    </message>
+    <message>
+        <source>Confirmation has an invalid frequency; review it before matching</source>
+        <translation>Confirmarea are o frecvență invalidă; revizuiți-o înainte de potrivire</translation>
+    </message>
+    <message>
+        <source>Confirmation has an unrecognized frequency; review it before matching</source>
+        <translation>Confirmarea are o frecvență nerecunoscută; revizuiți-o înainte de potrivire</translation>
+    </message>
+    <message>
+        <source>Confirmation frequency and band disagree; review it before matching</source>
+        <translation>Frecvența confirmării și banda nu sunt de acord; revizuiți-l înainte de potrivire</translation>
+    </message>
+    <message>
+        <source>Confirmation has an invalid receive frequency; review it before matching</source>
+        <translation>Confirmarea unui invalid primește frecvența; revizuiți-o înainte de a se potrivi</translation>
+    </message>
+    <message>
+        <source>Confirmation has an unrecognized receive frequency; review it before matching</source>
+        <translation>Confirmarea are o frecvență primi nerecunoscut; revizuiți-l înainte de potrivire</translation>
+    </message>
+    <message>
+        <source>Confirmation receive frequency and band disagree; review it before matching</source>
+        <translation>Confirmarea primește frecvența și banda nu sunt de acord; revizuiți-l înainte de potrivire</translation>
+    </message>
+    <message>
+        <source>Confirmation has no mode; review it before matching</source>
+        <translation>Confirmarea nu are nici un mod; revizuiți-l înainte de potrivire</translation>
+    </message>
+    <message>
+        <source>Satellite confirmation has no satellite name; review it before matching</source>
+        <translation>Confirmarea prin satelit nu are nume de satelit; revizuiți-l înainte de potrivire</translation>
+    </message>
+    <message>
+        <source>Confirmation names a satellite without satellite propagation; review it before matching</source>
+        <translation>Confirmarea numelor unui satelit fără propagare prin satelit; revizuiți-l înainte de potrivire</translation>
+    </message>
+    <message>
+        <source>Confirmation has no receive band and matching satellite QSOs have different receive bands</source>
+        <translation>Confirmarea nu a primit banda și potrivire satelit QSOs au benzi diferite primi</translation>
+    </message>
+    <message>
+        <source>Confirmation and a possible satellite QSO lack a reliable receive band</source>
+        <translation>Confirmare și un posibil satelit QSO lipsa unei benzi de primire de încredere</translation>
+    </message>
+    <message>
+        <source>A possible matching QSO has invalid or inconsistent receive frequency and band</source>
+        <translation>O posibilă potrivire QSO a primit frecvență și bandă invalidă sau inconsecventă</translation>
+    </message>
+    <message>
+        <source>A possible matching QSO has no receive band; review it before matching</source>
+        <translation>O posibilă potrivire QSO nu a primit banda; revizuiți-l înainte de potrivire</translation>
+    </message>
+    <message>
+        <source>A possible matching QSO has contradictory satellite information</source>
+        <translation>O posibilă potrivire QSO are informaţii contradictorii prin satelit</translation>
+    </message>
+    <message>
+        <source>A possible matching QSO has incomplete satellite information</source>
+        <translation>O posibilă potrivire QSO are informații incomplete prin satelit</translation>
+    </message>
+    <message>
+        <source>Confirmation lacks propagation information for a possible satellite QSO</source>
+        <translation>Confirmarea lipseste informatii de propagare pentru un posibil satelit QSO</translation>
+    </message>
+    <message>
+        <source>No matching QSO for satellite %1</source>
+        <translation>Nici o potrivire QSO pentru satelit %1</translation>
+    </message>
+    <message>
+        <source>The log file changed during import; remaining QSO were not imported.</source>
+        <translation>Fişierul jurnal modificat în timpul importului; restul de QSO nu au fost importate.</translation>
+    </message>
+</context>
+<context>
+    <name>LogMigration</name>
+    <message>
+        <source>UTF-32 CSV is not supported</source>
+        <translation>UTF-32 CSV nu este suportată</translation>
+    </message>
+    <message>
+        <source>CSV declares UTF-16 but contains invalid or incomplete data</source>
+        <translation>CSV declară UTF-16, dar conține date invalide sau incomplete</translation>
+    </message>
+    <message>
+        <source>CSV declares UTF-8 but contains invalid byte sequences</source>
+        <translation>CSV declară UTF-8, dar conține secvențe octet invalide</translation>
+    </message>
+    <message>
+        <source>row %1: unclosed quoted field</source>
+        <translation>rândul %1: câmp cotat neînchis</translation>
+    </message>
+    <message>
+        <source>row %1: invalid CSV quoting</source>
+        <translation>rândul %1: citat CSV invalid</translation>
+    </message>
+    <message>
+        <source>row %1: conflicting values for mapped field %2</source>
+        <translation>rândul %1: valori contradictorii pentru câmpul cartografiat %2</translation>
+    </message>
+    <message>
+        <source>row %1: extra CSV values have no column header</source>
+        <translation>rândul %1: valorile CSV suplimentare nu au antet coloană</translation>
+    </message>
+    <message>
+        <source>row %1: offset end time requires a separate date and explicit offset</source>
+        <translation>rândul %1: timpul de sfârșit de compensare necesită o dată separată și o compensare explicită</translation>
+    </message>
+    <message>
+        <source>row %1: invalid end timestamp or offset</source>
+        <translation>Rândul %1: timbru final invalid sau offset</translation>
+    </message>
+    <message>
+        <source>row %1: combined start date conflicts with separate start date</source>
+        <translation>rândul %1: data de începere combinată a conflictelor cu data de începere separată</translation>
+    </message>
+    <message>
+        <source>row %1: unsupported or ambiguous separate timestamp and offset</source>
+        <translation>rândul %1: ștampilă de timp separată nesuportată sau ambiguă și compensare</translation>
+    </message>
+    <message>
+        <source>row %1: separate offset time requires one valid date</source>
+        <translation>rândul %1: timpul de compensare separat necesită o dată validă</translation>
+    </message>
+    <message>
+        <source>row %1: offset timestamp conflicts with separate date or time, or an end time requiring conversion</source>
+        <translation>rândul %1: offset timestamp conflicts with separate data or time, or a end time requiring convertition</translation>
+    </message>
+    <message>
+        <source>row %1: invalid timestamp or UTC offset</source>
+        <translation>rândul %1: offset de timp invalid sau UTC</translation>
+    </message>
+    <message>
+        <source>row %1: offset end timestamp requires explicit offset on start</source>
+        <translation>rândul %1: offset end timbru necesită compensare explicită la început</translation>
+    </message>
+    <message>
+        <source>row %1: end timestamp precedes start</source>
+        <translation>rândul %1: marca temporală de sfârșit precede pornirea</translation>
+    </message>
+    <message>
+        <source>row %1: invalid start time</source>
+        <translation>rândul %1: ora de începere invalidă</translation>
+    </message>
+    <message>
+        <source>row %1: invalid start date</source>
+        <translation>rândul %1: data de începere invalidă</translation>
+    </message>
+    <message>
+        <source>row %1: invalid end date</source>
+        <translation>Rândul %1: data de încheiere invalidă</translation>
+    </message>
+    <message>
+        <source>row %1: combined end date conflicts with separate end date</source>
+        <translation>Rândul %1: data de încheiere combinată se află în conflict cu data de încheiere separată</translation>
+    </message>
+    <message>
+        <source>row %1: invalid end time</source>
+        <translation>rândul %1: timp de sfârșit invalid</translation>
+    </message>
+    <message>
+        <source>row %1: invalid frequency</source>
+        <translation>Rândul %1: frecvenţă nevalidă</translation>
+    </message>
+    <message>
+        <source>row %1: frequency does not match the stated band</source>
+        <translation>rândul %1: frecvența nu corespunde benzii declarate</translation>
+    </message>
+    <message>
+        <source>row %1: frequency unit is ambiguous; specify a matching band</source>
+        <translation>rândul %1: unitatea de frecvențe este ambiguă; specificați o bandă de potrivire</translation>
+    </message>
+    <message>
+        <source>row %1: unmapped CSV data conflicts with a supplied preservation field</source>
+        <translation>rândul %1: neînregistrat conflicte de date CSV cu un câmp de conservare furnizat</translation>
+    </message>
+    <message>
+        <source>row %1: original timestamp field conflicts with CSV input</source>
+        <translation>rândul %1: câmpul inițial de timbru temporal intră în conflict cu intrarea CSV</translation>
+    </message>
+    <message>
+        <source>row %1: original end timestamp field conflicts with CSV input</source>
+        <translation>rândul %1: câmpul inițial al marcajelor de timp cu intrare CSV</translation>
+    </message>
+    <message>
+        <source>row %1: callsign is missing; review the source before importing</source>
+        <translation>rândul %1: indicativul de apel lipsește; revizuiți sursa înainte de importare</translation>
+    </message>
+    <message>
+        <source>N1MM DXLOG is missing the TS timestamp column; review the source before importing</source>
+        <translation>N1MM DXLOG lipsește coloana de timp TS; revizuiți sursa înainte de a importa</translation>
+    </message>
+    <message>
+        <source>N1MM record %1 has no callsign; review the source before importing</source>
+        <translation>N1MM înregistrare %1 nu are indicativ de apel; revizuiți sursa înainte de import</translation>
+    </message>
+    <message>
+        <source>N1MM record %1 has an invalid frequency</source>
+        <translation>N1MM înregistrare %1 are o frecvență invalidă</translation>
+    </message>
+</context>
+<context>
     <name>LogbookPanel</name>
     <message>
         <source>confirmed</source>
@@ -4026,6 +8194,10 @@ In Decodium: Settings → Reporting → UDP Server 127.0.0.1, port %1, and &quot
         <translation>neconfirmat</translation>
     </message>
     <message>
+        <source>HRDLog upload pending</source>
+        <translation>Încărcare HRDLog în curs</translation>
+    </message>
+    <message>
         <source>Logbook</source>
         <translation>Jurnal</translation>
     </message>
@@ -4035,11 +8207,11 @@ In Decodium: Settings → Reporting → UDP Server 127.0.0.1, port %1, and &quot
     </message>
     <message>
         <source>Undoing import %1%</source>
-        <translation type="unfinished"></translation>
+        <translation>Anulare import %1%</translation>
     </message>
     <message>
         <source>Checking import %1%</source>
-        <translation type="unfinished"></translation>
+        <translation>Verificarea importului %1%</translation>
     </message>
     <message>
         <source>Importing %1%</source>
@@ -4222,6 +8394,10 @@ Deschide-l o dată în DecoDXLog ca să-l actualizezi.</translation>
     <message>
         <source>Counting the log…</source>
         <translation>Număr logul…</translation>
+    </message>
+    <message>
+        <source>The log changed or values could not be loaded. Reopen this filter.</source>
+        <translation>Jurnalul schimbat sau valorile nu au putut fi încărcate. Redeschide acest filtru.</translation>
     </message>
     <message>
         <source>No QSO in the log has this field filled in.</source>
@@ -4558,6 +8734,10 @@ Deschide-l o dată în DecoDXLog ca să-l actualizezi.</translation>
         <translation>deschis acum</translation>
     </message>
     <message>
+        <source>default</source>
+        <translation>implicit</translation>
+    </message>
+    <message>
         <source>%1 — the file is not there any more</source>
         <translation>%1 — fișierul nu mai e acolo</translation>
     </message>
@@ -4568,6 +8748,14 @@ Deschide-l o dată în DecoDXLog ca să-l actualizezi.</translation>
             <numerusform>%1 · %n QSO</numerusform>
             <numerusform>%1 · %n de QSO</numerusform>
         </translation>
+    </message>
+    <message>
+        <source>Set as default</source>
+        <translation>Stabilește ca implicit</translation>
+    </message>
+    <message>
+        <source>Default log saved. It will open at startup.</source>
+        <translation>Jurnal implicit salvat. Se va deschide la pornire.</translation>
     </message>
     <message>
         <source>Open</source>
@@ -4615,7 +8803,7 @@ Deschide-l o dată în DecoDXLog ca să-l actualizezi.</translation>
     </message>
     <message>
         <source>Contest</source>
-        <translation type="unfinished">Concurs</translation>
+        <translation>Concurs</translation>
     </message>
     <message>
         <source>Award</source>
@@ -4643,11 +8831,11 @@ Deschide-l o dată în DecoDXLog ca să-l actualizezi.</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished"></translation>
+        <translation>Renunță</translation>
     </message>
     <message>
         <source>Delete</source>
-        <translation type="unfinished">Șterge</translation>
+        <translation>Șterge</translation>
     </message>
     <message>
         <source>Log deleted: it is in the Recycle Bin.</source>
@@ -4675,6 +8863,22 @@ Deschide-l o dată în DecoDXLog ca să-l actualizezi.</translation>
     <message>
         <source>LoTW: unexpected answer</source>
         <translation>LoTW: răspuns neașteptat</translation>
+    </message>
+    <message>
+        <source>LoTW: incomplete report (unterminated record or tag)</source>
+        <translation>LoTW: raport incomplet (record nedeterminat sau etichetă)</translation>
+    </message>
+    <message>
+        <source>LoTW: invalid ADIF field length in report</source>
+        <translation>LoTW: lungimea câmpului ADIF în raport</translation>
+    </message>
+    <message>
+        <source>LoTW: conflicting repeated field %1 in record %2; review the report</source>
+        <translation>LoTW: câmp conflictual repetat %1 în înregistrare %2; revizuiți raportul</translation>
+    </message>
+    <message>
+        <source>LoTW: incomplete report (expected %1 records, received %2)</source>
+        <translation>LoTW: raport incomplet (înregistrările %1 preconizate, au primit %2)</translation>
     </message>
 </context>
 <context>
@@ -4799,8 +9003,56 @@ Deschide-l o dată în DecoDXLog ca să-l actualizezi.</translation>
         <translation>Portabil</translation>
     </message>
     <message>
+        <source>Radio net reminders unavailable — open Net Manager</source>
+        <translation>Anunțuri radio net indisponibile</translation>
+    </message>
+    <message>
+        <source>Radio net reminder due: %1 — open Net Manager</source>
+        <translation>Radio net memento due: %1</translation>
+    </message>
+    <message>
         <source>Import a log</source>
         <translation>Importă un log</translation>
+    </message>
+    <message>
+        <source>Choose the source, then review the file before importing</source>
+        <translation>Alegeți sursa, apoi revizuiți fișierul înainte de a importa</translation>
+    </message>
+    <message>
+        <source>Other or generic</source>
+        <translation>Altele sau generice</translation>
+    </message>
+    <message>
+        <source>Choose an ADIF, CSV/TSV or supported N1MM database file.</source>
+        <translation>Alegeți un fișier de baze de date ADIF, CSV/TSV sau susținut N1MM.</translation>
+    </message>
+    <message>
+        <source>In Log4OM 2, use File → Export ADIF and select the fields you want to keep.</source>
+        <translation>În Log4OM 2, utilizați fișierul → Exportați ADIF și selectați câmpurile pe care doriți să le păstrați.</translation>
+    </message>
+    <message>
+        <source>In DXKeeper, export the desired Log Page Display as ADIF; check its filters and selected records.</source>
+        <translation>În DXKeeper, exportați pagina de jurnal dorită Afișează ca ADIF; verificați filtrele și înregistrările selectate.</translation>
+    </message>
+    <message>
+        <source>Export the desired Logger32 log to ADIF and check the exported record range.</source>
+        <translation>Exportă logul Logger32 dorit în ADIF și verifică gama de înregistrări exportate.</translation>
+    </message>
+    <message>
+        <source>In Ham Radio Deluxe Logbook, use File → Export and select ADIF and the fields to include.</source>
+        <translation>În Ham Radio Deluxe Logbook, utilizaţi File → Export şi selectaţi ADIF şi câmpurile pentru a include.</translation>
+    </message>
+    <message>
+        <source>In MacLoggerDX, use File → Export ADIF; a selection can limit the records exported.</source>
+        <translation>În MacLoggerDX, utilizaţi File → Export ADIF; o selecţie poate limita înregistrările exportate.</translation>
+    </message>
+    <message>
+        <source>Choose an N1MM Logger+ .s3db database or an ADIF export of the desired contest log.</source>
+        <translation>Alegeți o bază de date N1MM Logger+.s3db sau un export ADIF al jurnalului de concurs dorit.</translation>
+    </message>
+    <message>
+        <source>An ADIF export is not a complete backup. Keep the original log and review profiles, confirmations, attachments and extra fields.</source>
+        <translation>Un export ADIF nu este o copie de rezervă completă. Păstrați jurnal original și profile de revizuire, confirmări, atașamente și câmpuri suplimentare.</translation>
     </message>
     <message>
         <source>ADIF files (*.adi *.adif)</source>
@@ -4823,48 +9075,76 @@ Deschide-l o dată în DecoDXLog ca să-l actualizezi.</translation>
         <translation>Toate fișierele (*)</translation>
     </message>
     <message>
+        <source>Source program</source>
+        <translation>Program sursă</translation>
+    </message>
+    <message>
+        <source>The source choice suggests file types; it does not verify the exporter or change the import parser.</source>
+        <translation>Alegerea sursei sugerează tipuri de fișiere; nu verifică exportatorul sau nu modifică parser-ul de import.</translation>
+    </message>
+    <message>
+        <source>Choose file…</source>
+        <translation>Alegeți fișierul...</translation>
+    </message>
+    <message>
+        <source>Preparing import preview</source>
+        <translation>Pregătirea previzualizare import</translation>
+    </message>
+    <message>
+        <source>Checking the log and source file. Cancelling may wait for the current file or database operation to finish.</source>
+        <translation>Verificarea fişierului jurnal şi sursă. Anularea poate aştepta ca fişierul curent sau operaţiunea de baze de date să se termine.</translation>
+    </message>
+    <message>
+        <source>Cancel preview</source>
+        <translation>Anulează previzualizarea</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Închide</translation>
+    </message>
+    <message>
         <source>Undo last import</source>
-        <translation type="unfinished"></translation>
+        <translation>Anulează ultima importare</translation>
     </message>
     <message>
         <source>Move unchanged QSO from the latest recorded import to the recycle history? Changed, unavailable and older unverified entries remain in the log for review.</source>
-        <translation type="unfinished"></translation>
+        <translation>Mutați neschimbat QSO de la cel mai recent import înregistrat în istoria reciclării? Intrările modificate, indisponibile și mai vechi neverificate rămân în jurnalul de revizuire.</translation>
     </message>
     <message>
         <source>Import undo result</source>
-        <translation type="unfinished"></translation>
+        <translation>Importă rezultatul anulării</translation>
     </message>
     <message>
         <source>Moved to recycle: %1 · already there: %2 · changed: %3 · unavailable: %4 · failed: %5</source>
-        <translation type="unfinished"></translation>
+        <translation>Mutat la reciclare: %1 · deja acolo: %2 · modificat: %3 · indisponibil: %4 · a eșuat: %5</translation>
     </message>
     <message>
         <source>Stopped before all QSO were processed. You can retry.</source>
-        <translation type="unfinished"></translation>
+        <translation>Oprit înainte de toate QSO au fost prelucrate. Puteți rejudeca.</translation>
     </message>
     <message>
         <source>Showing the first 200 issues; %1 more are not shown.</source>
-        <translation type="unfinished"></translation>
+        <translation>Se afișează primele 200 de numere; %1 mai mult nu sunt afișate.</translation>
     </message>
     <message>
         <source>QSO %1 · %2 · %3</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO %1 · %2 · %3</translation>
     </message>
     <message>
         <source>Candidates: %1 · already in recycle: %2 · changed: %3 · unavailable: %4 · failed: %5</source>
-        <translation type="unfinished"></translation>
+        <translation>Candidaţi: %1 · deja în reciclare: %2 · modificat: %3 · indisponibil: %4 · a eșuat: %5</translation>
     </message>
     <message>
         <source>Preview stopped; run it again before undoing.</source>
-        <translation type="unfinished"></translation>
+        <translation>Previzualizare oprit; executați-l din nou înainte de a anula.</translation>
     </message>
     <message>
         <source>No recorded import is available to undo.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nu este disponibil nici un import înregistrat pentru a anula.</translation>
     </message>
     <message>
         <source>The preview can change while the log is active; each QSO is checked again before it is moved.</source>
-        <translation type="unfinished"></translation>
+        <translation>Previzualizarea se poate modifica în timp ce logul este activ; fiecare QSO este verificat din nou înainte de a fi mutat.</translation>
     </message>
     <message>
         <source>Import preview</source>
@@ -4899,6 +9179,54 @@ Câmpuri suplimentare păstrate: %8</translation>
     <message>
         <source>Cancel</source>
         <translation>Anulează</translation>
+    </message>
+    <message>
+        <source>Default log unavailable</source>
+        <translation>Jurnal implicit indisponibil</translation>
+    </message>
+    <message>
+        <source>The default log could not be found: %1. A log at the original location was opened instead. Reconnect the drive or choose a log in the Log window.</source>
+        <translation>Jurnalul implicit nu a putut fi găsit: %1. În schimb, a fost deschis un jurnal la locația originală. Reconectați unitatea sau alegeți un jurnal în fereastra jurnalului.</translation>
+    </message>
+    <message>
+        <source>%1 records read from %2. The reviewed snapshot will be imported.
+Estimated result: %3 new · %4 duplicates · %5 rejected.
+QSL status: %6 · incomplete UTC: %7.
+Additional fields found (review mapping after import): %8</source>
+        <translation>%1 înregistrări citite de la %2Imaginile revizuite vor fi importate.
+Rezultatul estimat: %3 nou · %4 duplicate · %5 Respinsă.
+Starea QSL: %6 · incomplet UTC: %7.
+Câmpuri suplimentare găsite (revizuire cartografiere după import): %8</translation>
+    </message>
+    <message>
+        <source>The last ADIF record has no end marker. Check the source file for truncation before importing.</source>
+        <translation>Ultima înregistrare ADIF nu are marker final. Verificați fișierul sursă pentru truncation înainte de import.</translation>
+    </message>
+    <message>
+        <source>Unrecognized CSV columns in %1 record(s) are preserved as additional data and are not mapped to log fields. Column numbers and headings (up to 100): %2</source>
+        <translation>Coloanele CSV nerecunoscute în albumul %1 (s) sunt păstrate ca date suplimentare și nu sunt cartografiate pentru a înregistra câmpurile. Numerele și rubricile coloanelor (până la 100): %2</translation>
+    </message>
+    <message>
+        <source>Unrecognized N1MM columns in %1 record(s) are preserved as additional data and are not mapped to log fields. Column numbers and names (up to 100): %2</source>
+        <translation>Coloanele N1MM nerecunoscute în albumul %1 (s) sunt păstrate ca date suplimentare și nu sunt cartografiate pentru a înregistra câmpurile. Numerele și numele coloanelor (până la 100): %2</translation>
+    </message>
+    <message>
+        <source>Program-field mappings detected in the source (including records that may be rejected or duplicates):
+%1</source>
+        <translation>cartografierea câmpului programului detectată în sursă (inclusiv înregistrările care pot fi respinse sau duplicate):
+%1</translation>
+    </message>
+    <message>
+        <source>Keep all possible duplicates</source>
+        <translation>Păstrați toate duplicatele posibile</translation>
+    </message>
+    <message>
+        <source>This imports all valid records, including possible duplicates. Estimated: %1 new · %2 rejected. Review duplicates afterward.</source>
+        <translation>Acest lucru importă toate înregistrările valabile, inclusiv posibilele duplicate. Estimate: %1 nou · %2 respins.</translation>
+    </message>
+    <message>
+        <source>Possible duplicates are skipped and may contain different information. Select the option above to keep all valid records for review.</source>
+        <translation>Posibile duplicate sunt omise și pot conține informații diferite. Selectați opțiunea de mai sus pentru a păstra toate înregistrările valabile pentru revizuire.</translation>
     </message>
     <message>
         <source>Import</source>
@@ -5043,6 +9371,54 @@ Câmpuri suplimentare păstrate: %8</translation>
         <translation>Niciun profil de stație</translation>
     </message>
     <message>
+        <source>Cannot refresh while %1 contains a value and is removed or calculated. Copy or clear that value first.</source>
+        <translation>Nu se poate reîmprospăta în timp ce %1 conține o valoare și este eliminat sau calculat. Copiați sau ștergeți mai întâi acea valoare.</translation>
+    </message>
+    <message>
+        <source>Tracker frequencies are a fixed snapshot; review them before saving. The band follows TX frequency; changing mode or band does not tune the radio or replace the frequencies.</source>
+        <translation>Frecvenţele trackerului sunt un instantaneu fix; revizuiţi-le înainte de a salva. Banda urmează frecvenţa TX; modul de schimbare sau banda nu reglează radioul sau înlocuieşte frecvenţele.</translation>
+    </message>
+    <message>
+        <source>At the tracker snapshot, %1 was below the tracker station&apos;s horizon (%2°). Verify the pass and station location before operating.</source>
+        <translation>La instantaneul trackerului, %1 a fost sub orizontul staţiei de tracker (%2°). Verificaţi locaţia de trecere şi de staţie înainte de a opera.</translation>
+    </message>
+    <message>
+        <source>The satellite, propagation mode or frequencies differ from the tracker snapshot; its timestamp will not be saved with this QSO.</source>
+        <translation>Satelitul, modul de propagare sau frecvenţele diferă de instantaneuul trackerului; timbrul său temporal nu va fi salvat cu acest QSO.</translation>
+    </message>
+    <message>
+        <source>Tracker snapshot received at %1. This is not confirmation of the radio frequency.</source>
+        <translation>Imagini tracker primite la %1. Aceasta nu este confirmarea frecventei radio.</translation>
+    </message>
+    <message>
+        <source>The tracker snapshot has expired. Frequencies in this draft do not update automatically; verify them before saving.</source>
+        <translation>Imaginile tracker-ului au expirat. Frecvenţele din acest proiect nu se actualizează automat; verificaţi-le înainte de a le salva.</translation>
+    </message>
+    <message>
+        <source>Custom field settings changed. Refresh the fields and review their values before saving.</source>
+        <translation>Setări de câmp personalizate schimbate. Reîmprospătați câmpurile și revizuiți valorile lor înainte de a salva.</translation>
+    </message>
+    <message>
+        <source>Refresh fields</source>
+        <translation>Reîmprospătează câmpurile</translation>
+    </message>
+    <message>
+        <source>Received zone and location</source>
+        <translation>Zona și locația primite</translation>
+    </message>
+    <message>
+        <source>Received serial</source>
+        <translation>Serial primit</translation>
+    </message>
+    <message>
+        <source>Contest transmitter</source>
+        <translation>Transmițător concurs</translation>
+    </message>
+    <message>
+        <source>Not assigned</source>
+        <translation>Neatribuit</translation>
+    </message>
+    <message>
         <source>Callsign</source>
         <translation>Indicativ</translation>
     </message>
@@ -5091,16 +9467,20 @@ Câmpuri suplimentare păstrate: %8</translation>
         <translation>stație nouă</translation>
     </message>
     <message>
+        <source>Force DXCC…</source>
+        <translation>Force DXCC...</translation>
+    </message>
+    <message>
         <source>Band</source>
         <translation>Bandă</translation>
     </message>
     <message>
         <source>Freq / TX MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>Freq / TX MHz</translation>
     </message>
     <message>
         <source>RX frequency MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>RX frecvență MHz</translation>
     </message>
     <message>
         <source>Freq MHz</source>
@@ -5199,6 +9579,30 @@ Câmpuri suplimentare păstrate: %8</translation>
         <translation>pota, portabil</translation>
     </message>
     <message>
+        <source>required if %1 = %2</source>
+        <translation>este necesar dacă %1 = %2</translation>
+    </message>
+    <message>
+        <source>calculated: %1</source>
+        <translation>Calculat: %1</translation>
+    </message>
+    <message>
+        <source>Calculated when logging</source>
+        <translation>Calculat în momentul exploatării</translation>
+    </message>
+    <message>
+        <source>YYYY-MM-DD</source>
+        <translation>YYYY-MM-DD</translation>
+    </message>
+    <message>
+        <source>Y or N</source>
+        <translation>Y sau N</translation>
+    </message>
+    <message>
+        <source>%1 (%2) value</source>
+        <translation>Valoarea %1 (%2)</translation>
+    </message>
+    <message>
         <source>CLEAR</source>
         <translation>GOLEȘTE</translation>
     </message>
@@ -5211,56 +9615,56 @@ Câmpuri suplimentare păstrate: %8</translation>
         <translation>ÎNREGISTREAZĂ QSO</translation>
     </message>
     <message>
-        <source>Tracker frequencies are a fixed snapshot; review them before saving.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>My grid (optional)</source>
-        <translation type="unfinished"></translation>
+        <translation>Rețeaua mea (opțional)</translation>
     </message>
     <message>
         <source>Historical QSO entry</source>
-        <translation type="unfinished"></translation>
+        <translation>Istoric QSO intrare</translation>
     </message>
     <message>
         <source>Enter a valid UTC date first.</source>
-        <translation type="unfinished"></translation>
+        <translation>Introduceți mai întâi o dată UTC valabilă.</translation>
     </message>
     <message>
         <source>Cannot advance this UTC date.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nu se poate avansa această dată UTC.</translation>
     </message>
     <message>
         <source>Enter an explicit valid UTC date and time.</source>
-        <translation type="unfinished"></translation>
+        <translation>Introduceți o dată și oră UTC valabile explicit.</translation>
     </message>
     <message>
         <source>The time is earlier on the same date. Confirm it or advance the UTC date.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ora este mai devreme la aceeași dată. Confirmați sau avansați data UTC.</translation>
     </message>
     <message>
         <source>Use the selected station profile for historical QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>Utilizaţi profilul staţiei selectate pentru istoricul QSO</translation>
     </message>
     <message>
         <source>Use selected station profile details</source>
-        <translation type="unfinished"></translation>
+        <translation>Folosește detaliile profilului stației selectate</translation>
     </message>
     <message>
         <source>Next UTC day</source>
-        <translation type="unfinished"></translation>
+        <translation>Următoarea zi UTC</translation>
     </message>
     <message>
         <source>Confirm earlier time on the same UTC date</source>
-        <translation type="unfinished"></translation>
+        <translation>Confirmaţi ora anterioară la aceeaşi dată UTC</translation>
     </message>
     <message>
         <source>Confirm the earlier time on this same UTC date, or use Next UTC day.</source>
-        <translation type="unfinished"></translation>
+        <translation>Confirmaţi ora anterioară în aceeaşi zi UTC sau utilizaţi următoarea zi UTC.</translation>
     </message>
     <message>
         <source>Historical data: review before saving</source>
-        <translation type="unfinished"></translation>
+        <translation>Date istorice: revizuire înainte de economisire</translation>
+    </message>
+    <message>
+        <source>Tracker frequencies are a fixed snapshot; review them before saving.</source>
+        <translation>Frecvenţele tracker-ului sunt un instantaneu fix; revizuiţi-le înainte de a le salva.</translation>
     </message>
 </context>
 <context>
@@ -5274,8 +9678,60 @@ Câmpuri suplimentare păstrate: %8</translation>
         <translation>Câmpurile pentru QSO nou</translation>
     </message>
     <message>
+        <source>Custom field recovery archive</source>
+        <translation>Arhiva personalizată de recuperare a câmpului</translation>
+    </message>
+    <message>
+        <source>Read-only originals saved during repair. Showing %1 of %2, starting at %3.</source>
+        <translation>Read-numai originale salvate în timpul reparațiilor. Se afișează %1 de %2, începând de la %3.</translation>
+    </message>
+    <message>
+        <source>This entry is truncated in the viewer.</source>
+        <translation>Această intrare este trunchiată în spectator.</translation>
+    </message>
+    <message>
+        <source>Previous part</source>
+        <translation>Partea anterioară</translation>
+    </message>
+    <message>
+        <source>Next part</source>
+        <translation>Următoarea parte</translation>
+    </message>
+    <message>
+        <source>Characters %1–%2 of %3</source>
+        <translation>Personaje %1 bază de date %2 %3</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>Precedent</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>Următorul</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Închide</translation>
+    </message>
+    <message>
+        <source>Repair custom fields</source>
+        <translation>Reparații câmpuri personalizate</translation>
+    </message>
+    <message>
+        <source>Correct the JSON array below. The original invalid text will be kept in the settings recovery archive.</source>
+        <translation>Corectează matricea JSON de mai jos. Textul invalid original va fi păstrat în arhiva de recuperare a setărilor.</translation>
+    </message>
+    <message>
+        <source>Save correction</source>
+        <translation>Salvează corecția</translation>
+    </message>
+    <message>
         <source>Choose the optional fields shown in the compact New QSO panel. Callsign, UTC, band, frequency, mode and reports always remain available.</source>
         <translation>Alege câmpurile opționale afișate în panoul compact QSO nou. Indicativul, UTC, banda, frecvența, modul și rapoartele rămân mereu disponibile.</translation>
+    </message>
+    <message>
+        <source>Show local callsign queue</source>
+        <translation>Afișează coada de apel locală</translation>
     </message>
     <message>
         <source>STANDARD FIELDS</source>
@@ -5284,6 +9740,10 @@ Câmpuri suplimentare păstrate: %8</translation>
     <message>
         <source>Show %1 in New QSO</source>
         <translation>Arată %1 în QSO nou</translation>
+    </message>
+    <message>
+        <source>Recovery archive…</source>
+        <translation>Arhiva de recuperare...</translation>
     </message>
     <message>
         <source>CUSTOM ADIF FIELDS</source>
@@ -5296,6 +9756,10 @@ Câmpuri suplimentare păstrate: %8</translation>
     <message>
         <source>Add fields such as RDA or an APP_ field. Use the exact ADIF name; the optional label is what appears in the panel. STATE and TX_PWR are already available above.</source>
         <translation>Adaugă câmpuri precum RDA sau un câmp APP_. Folosește numele ADIF exact; eticheta opțională este cea care apare în panou. STATE și TX_PWR sunt deja disponibile mai sus.</translation>
+    </message>
+    <message>
+        <source>Numeric formulas use {FIELD}, decimal constants with a dot, +, -, *, / and parentheses. Refer only to configured numeric custom fields. Missing inputs leave the result empty; the formula and input locale are recorded with the QSO.</source>
+        <translation>Utilizarea formulelor numerice {FIELD}, constante zecimale cu un punct , + , - , * , / și paranteze . Consultați numai la câmpurile personalizate numerice configurate . Inputurile lipsă lasă rezultatul gol ; formula și localizarea de intrare sunt înregistrate cu QSO.</translation>
     </message>
     <message>
         <source>No custom fields configured.</source>
@@ -5330,16 +9794,84 @@ Câmpuri suplimentare păstrate: %8</translation>
         <translation>Elimină câmpul personalizat %1</translation>
     </message>
     <message>
+        <source>Text</source>
+        <translation>Text</translation>
+    </message>
+    <message>
+        <source>Number</source>
+        <translation>Număr</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Data</translation>
+    </message>
+    <message>
+        <source>Boolean</source>
+        <translation>Boolean</translation>
+    </message>
+    <message>
+        <source>List</source>
+        <translation>Listă</translation>
+    </message>
+    <message>
+        <source>Custom field type</source>
+        <translation>Tipul de câmp personalizat</translation>
+    </message>
+    <message>
+        <source>Unit</source>
+        <translation>Unitate</translation>
+    </message>
+    <message>
+        <source>Custom field unit</source>
+        <translation>Unitatea de câmp personalizată</translation>
+    </message>
+    <message>
+        <source>Allowed values, comma separated</source>
+        <translation>Valori permise, virgulă separată</translation>
+    </message>
+    <message>
+        <source>Custom field allowed values</source>
+        <translation>Valori permise pentru câmpul personalizat</translation>
+    </message>
+    <message>
+        <source>Required if custom field…</source>
+        <translation>Necesar dacă câmpul personalizat...</translation>
+    </message>
+    <message>
+        <source>Required if custom field</source>
+        <translation>Necesar dacă câmpul personalizat</translation>
+    </message>
+    <message>
+        <source>…equals this value</source>
+        <translation>...egalează această valoare</translation>
+    </message>
+    <message>
+        <source>Required if field equals</source>
+        <translation>Necesar dacă câmpul este egal</translation>
+    </message>
+    <message>
+        <source>Optional formula, e.g. {APP_POWER} * 2</source>
+        <translation>Formula opțională, de exemplu {APP_POWER} * 2</translation>
+    </message>
+    <message>
+        <source>Numeric derived field formula</source>
+        <translation>Formula chimică de câmp derivată</translation>
+    </message>
+    <message>
+        <source>Repair invalid definitions…</source>
+        <translation>Repararea definițiilor invalide...</translation>
+    </message>
+    <message>
         <source>Restore defaults</source>
         <translation>Restaurează valorile implicite</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished"></translation>
+        <translation>Renunță</translation>
     </message>
     <message>
         <source>Save</source>
-        <translation type="unfinished">Salvează</translation>
+        <translation>Salvează</translation>
     </message>
 </context>
 <context>
@@ -5359,6 +9891,14 @@ Câmpuri suplimentare păstrate: %8</translation>
     <message>
         <source>Choose fields</source>
         <translation>Alege câmpurile</translation>
+    </message>
+    <message>
+        <source>Cannot refresh while %1 contains a value and is removed or calculated. Copy or clear that value first.</source>
+        <translation>Nu se poate reîmprospăta în timp ce %1 conține o valoare și este eliminat sau calculat. Copiați sau ștergeți mai întâi acea valoare.</translation>
+    </message>
+    <message>
+        <source>Clear the current callsign before loading the queue.</source>
+        <translation>Eliberează indicativul curent înainte de încărcarea cozii.</translation>
     </message>
     <message>
         <source>Full form (Ctrl+N)</source>
@@ -5383,6 +9923,46 @@ Câmpuri suplimentare păstrate: %8</translation>
     <message>
         <source>Callsign</source>
         <translation>Indicativ</translation>
+    </message>
+    <message>
+        <source>Force DXCC…</source>
+        <translation>Force DXCC...</translation>
+    </message>
+    <message>
+        <source>Selected: %1 (%2)</source>
+        <translation>Selectat: %1 (%2)</translation>
+    </message>
+    <message>
+        <source>CQ zone (verify)</source>
+        <translation>Zona CQ (verificați)</translation>
+    </message>
+    <message>
+        <source>ITU zone (verify)</source>
+        <translation>Zona ITU (verificați)</translation>
+    </message>
+    <message>
+        <source>Call for local queue (not saved)</source>
+        <translation>Apel pentru coada locală (nu este salvată)</translation>
+    </message>
+    <message>
+        <source>Queue</source>
+        <translation>Lungime</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Elimină</translation>
+    </message>
+    <message>
+        <source>Move queued call up</source>
+        <translation>Mută apelul la coadă</translation>
+    </message>
+    <message>
+        <source>Move queued call down</source>
+        <translation>Mută apelul la coadă</translation>
+    </message>
+    <message>
+        <source>Load next</source>
+        <translation>Încarcă următorul</translation>
     </message>
     <message>
         <source>Date UTC</source>
@@ -5430,11 +10010,11 @@ Câmpuri suplimentare păstrate: %8</translation>
     </message>
     <message>
         <source>State</source>
-        <translation type="unfinished">Stat</translation>
+        <translation>Stat</translation>
     </message>
     <message>
         <source>TX pwr W</source>
-        <translation type="unfinished">Putere TX W</translation>
+        <translation>Putere TX W</translation>
     </message>
     <message>
         <source>Prop</source>
@@ -5449,6 +10029,26 @@ Câmpuri suplimentare păstrate: %8</translation>
         <translation>Mod sat</translation>
     </message>
     <message>
+        <source>Shared serial is assigned on save. Without a received grant, a local number may be used and may duplicate another station&apos;s number. Check the saved QSO before transmitting.</source>
+        <translation>Seria comună este atribuită pe salvare. Fără o subvenție primită, se poate utiliza un număr local și se poate multiplica numărul altei stații. Verificați QSO salvat înainte de a transmite.</translation>
+    </message>
+    <message>
+        <source>Use experimental serial %1 · band %2 · event %3 · authority %4</source>
+        <translation>Folosește seria experimentală %1 · Bandă %2 · eveniment %3 · autoritate %4</translation>
+    </message>
+    <message>
+        <source>Use experimental serial %1 (scope %2, authority %3) for this QSO</source>
+        <translation>Folosește seria experimentală %1 (scop %2, autoritate %3) pentru aceasta QSO</translation>
+    </message>
+    <message>
+        <source>Use experimental serial: no grant available</source>
+        <translation>Utilizați seria experimentală: nu sunt disponibile granturi</translation>
+    </message>
+    <message>
+        <source>UDP IDs are unauthenticated; multiple authorities can issue the same number. Verify before transmitting.</source>
+        <translation>ID-urile UDP sunt neautentice; mai multe autorități pot emite același număr. Verificați înainte de transmitere.</translation>
+    </message>
+    <message>
         <source>Nr rcvd</source>
         <translation>Nr primit</translation>
     </message>
@@ -5457,12 +10057,60 @@ Câmpuri suplimentare păstrate: %8</translation>
         <translation>Nr trimis</translation>
     </message>
     <message>
+        <source>Unavailable</source>
+        <translation>Indisponibil</translation>
+    </message>
+    <message>
+        <source>On save</source>
+        <translation>Pe salvare</translation>
+    </message>
+    <message>
         <source>Comment</source>
         <translation>Comentariu</translation>
     </message>
     <message>
+        <source>Received zone and location</source>
+        <translation>Zona și locația primite</translation>
+    </message>
+    <message>
+        <source>Contest transmitter</source>
+        <translation>Transmițător concurs</translation>
+    </message>
+    <message>
+        <source>Not assigned</source>
+        <translation>Neatribuit</translation>
+    </message>
+    <message>
+        <source>required if %1 = %2</source>
+        <translation>este necesar dacă %1 = %2</translation>
+    </message>
+    <message>
+        <source>calculated: %1</source>
+        <translation>Calculat: %1</translation>
+    </message>
+    <message>
+        <source>Calculated when logging</source>
+        <translation>Calculat în momentul exploatării</translation>
+    </message>
+    <message>
+        <source>YYYY-MM-DD</source>
+        <translation>YYYY-MM-DD</translation>
+    </message>
+    <message>
+        <source>Y or N</source>
+        <translation>Y sau N</translation>
+    </message>
+    <message>
         <source>%1 (%2) value</source>
         <translation>Valoarea %1 (%2)</translation>
+    </message>
+    <message>
+        <source>Custom field settings changed. Refresh the fields and review their values before saving.</source>
+        <translation>Setări de câmp personalizate schimbate. Reîmprospătați câmpurile și revizuiți valorile lor înainte de a salva.</translation>
+    </message>
+    <message>
+        <source>Refresh fields</source>
+        <translation>Reîmprospătează câmpurile</translation>
     </message>
     <message>
         <source>LOG QSO</source>
@@ -5647,6 +10295,520 @@ Câmpuri suplimentare păstrate: %8</translation>
     </message>
 </context>
 <context>
+    <name>PotaCatalogue</name>
+    <message>
+        <source>Cannot commit the catalogue file.</source>
+        <translation>Nu se poate angaja fișierul catalog.</translation>
+    </message>
+    <message>
+        <source>Cannot commit the catalogue.</source>
+        <translation>Nu se poate angaja catalogul.</translation>
+    </message>
+    <message>
+        <source>Cannot copy the CSV snapshot.</source>
+        <translation>Nu se poate copia instantaneu CSV.</translation>
+    </message>
+    <message>
+        <source>Cannot create a CSV snapshot.</source>
+        <translation>Nu se poate crea un instantaneu CSV.</translation>
+    </message>
+    <message>
+        <source>Cannot create a temporary catalogue.</source>
+        <translation>Nu se poate crea un catalog temporar.</translation>
+    </message>
+    <message>
+        <source>Cannot create the catalogue directory.</source>
+        <translation>Nu se poate crea directorul catalogului.</translation>
+    </message>
+    <message>
+        <source>Cannot create the temporary catalogue.</source>
+        <translation>Nu se poate crea catalogul temporar.</translation>
+    </message>
+    <message>
+        <source>Cannot initialise the catalogue.</source>
+        <translation>Nu se poate inițializa catalogul.</translation>
+    </message>
+    <message>
+        <source>Cannot save the catalogue.</source>
+        <translation>Nu pot salva catalogul.</translation>
+    </message>
+    <message>
+        <source>Cannot store catalogue metadata.</source>
+        <translation>Nu pot stoca metadatele catalogului.</translation>
+    </message>
+    <message>
+        <source>Catalogue import cancelled or cannot read the CSV.</source>
+        <translation>Catalogul de import anulat sau nu poate citi CSV.</translation>
+    </message>
+    <message>
+        <source>Catalogue import cancelled or cannot read the catalogue.</source>
+        <translation>Catalogul de import anulat sau nu poate citi catalogul.</translation>
+    </message>
+    <message>
+        <source>Catalogue import cancelled.</source>
+        <translation>Catalogul de import anulat.</translation>
+    </message>
+    <message>
+        <source>Invalid POTA CSV header.</source>
+        <translation>Antet POTA CSV nevalidă.</translation>
+    </message>
+    <message>
+        <source>The CSV contains a malformed record.</source>
+        <translation>CSV conţine o înregistrare malformată.</translation>
+    </message>
+    <message>
+        <source>The CSV contains an invalid reference or status.</source>
+        <translation>CSV conține o referință sau un statut invalid.</translation>
+    </message>
+    <message>
+        <source>The CSV contains duplicate references or cannot be stored.</source>
+        <translation>CSV conține referințe duplicate sau nu poate fi stocat.</translation>
+    </message>
+    <message>
+        <source>The CSV is empty or cannot be read.</source>
+        <translation>CSV este goală sau nu poate fi citită.</translation>
+    </message>
+    <message>
+        <source>The CSV is unavailable or exceeds the size limit.</source>
+        <translation>CSV nu este disponibil sau depășește limita de dimensiune.</translation>
+    </message>
+    <message>
+        <source>The POTA CSV is missing required columns.</source>
+        <translation>POTA CSV lipsește coloanele necesare.</translation>
+    </message>
+    <message>
+        <source>The destination changed and is not a POTA catalogue.</source>
+        <translation>Destinația s-a schimbat și nu este un catalog POTA.</translation>
+    </message>
+    <message>
+        <source>The destination exists and is not a POTA catalogue.</source>
+        <translation>Destinația există și nu este un catalog POTA.</translation>
+    </message>
+</context>
+<context>
+    <name>PredictDialog</name>
+    <message>
+        <source>PREDICT satellite tracker</source>
+        <translation>Dispozitivul de urmărire prin satelit PREDICT</translation>
+    </message>
+    <message>
+        <source>PREDICT UDP server</source>
+        <translation>Server UDP PREDICT</translation>
+    </message>
+    <message>
+        <source>IP address</source>
+        <translation>Adresa IP</translation>
+    </message>
+    <message>
+        <source>Tracker IP address</source>
+        <translation>Adresa IP a trackerului</translation>
+    </message>
+    <message>
+        <source>Tracker port</source>
+        <translation>Port tracker</translation>
+    </message>
+    <message>
+        <source>Exact satellite name</source>
+        <translation>Numele exact al satelitului</translation>
+    </message>
+    <message>
+        <source>Read snapshot</source>
+        <translation>Citește instantaneu</translation>
+    </message>
+    <message>
+        <source>Snapshot received</source>
+        <translation>Snapshot primit</translation>
+    </message>
+    <message>
+        <source>Tracker error: %1</source>
+        <translation>Eroare tracker: %1</translation>
+    </message>
+    <message>
+        <source>Enter a numeric IP, port and satellite name (up to 25 characters).</source>
+        <translation>Introduceți un nume numeric IP, port și satelit (până la 25 de caractere).</translation>
+    </message>
+    <message>
+        <source>Tracker is read-only. Rotor 1 moves only when you request or enable pointing.</source>
+        <translation>Tracker este doar citit. Rotorul 1 se mișcă numai atunci când solicitați sau activați indicarea.</translation>
+    </message>
+    <message>
+        <source>Enter a valid UTC start in YYYY-MM-DDTHH:MM:SSZ format, or leave it empty for now.</source>
+        <translation>Introduceți un start UTC valabil în AAAA-LL-ZZTHH:MM:SZZ format, sau lăsați-l gol pentru moment.</translation>
+    </message>
+    <message>
+        <source>Read the selected satellite before pointing the rotor.</source>
+        <translation>Citiţi satelitul selectat înainte de a indica rotorul.</translation>
+    </message>
+    <message>
+        <source>Rotor 1 must be connected and support azimuth and elevation.</source>
+        <translation>Rotorul 1 trebuie conectat şi susţinut azimutul şi altitudinea.</translation>
+    </message>
+    <message>
+        <source>Turn off Follow DX on rotor 1 before satellite pointing.</source>
+        <translation>Opriţi urmaţi DX pe rotorul 1 înainte de a arăta satelitul.</translation>
+    </message>
+    <message>
+        <source>Rotor 1 is no longer ready for satellite pointing.</source>
+        <translation>Rotorul 1 nu mai este pregătit pentru a indica satelitul.</translation>
+    </message>
+    <message>
+        <source>Pointing requested for rotor 1; verify the rotor position.</source>
+        <translation>Punctul de vedere cerut pentru rotorul 1; verifica poziția rotorului.</translation>
+    </message>
+    <message>
+        <source>Stop requested. Verify that rotor 1 has stopped.</source>
+        <translation>Verificaţi dacă rotorul 1 s-a oprit.</translation>
+    </message>
+    <message>
+        <source>No stop command was sent. Rotor 1 may still be moving.</source>
+        <translation>Nu a fost trimisă nicio comandă de oprire.</translation>
+    </message>
+    <message>
+        <source>Automatic rotor tracking stopped: the rotor reported an error.</source>
+        <translation>Urmărirea automată a rotoarelor s-a oprit: rotorul a raportat o eroare.</translation>
+    </message>
+    <message>
+        <source>Automatic rotor tracking stopped: rotor unavailable or Follow DX enabled.</source>
+        <translation>Urmărirea automată a rotoarelor s-a oprit: rotorul nu este disponibil sau Urmează DX activat.</translation>
+    </message>
+    <message>
+        <source>Automatic rotor tracking stopped for another rotor command.</source>
+        <translation>Urmărirea automată a rotoarelor s-a oprit pentru o altă comandă a rotorului.</translation>
+    </message>
+    <message>
+        <source>Automatic rotor tracking stopped because rotor limits are changing.</source>
+        <translation>Urmărirea automată a rotoarelor s-a oprit deoarece limitele rotorului se schimbă.</translation>
+    </message>
+    <message>
+        <source>Select a transponder model.</source>
+        <translation>Selectaţi un model de transponder.</translation>
+    </message>
+    <message>
+        <source>Pass selected for review; no radio command sent.</source>
+        <translation>Pass selectat pentru revizuire; nici o comandă radio trimisă.</translation>
+    </message>
+    <message>
+        <source>Reading…</source>
+        <translation>Citesc...</translation>
+    </message>
+    <message>
+        <source>Passes received; orbital data changed, so the previous tracker reading was cleared.</source>
+        <translation>Pase primite; datele orbitale s-au schimbat, astfel încât citirea tracker anterior a fost șters.</translation>
+    </message>
+    <message>
+        <source>Requested passes received</source>
+        <translation>Permisele solicitate primite</translation>
+    </message>
+    <message>
+        <source>Incomplete schedule: %1</source>
+        <translation>Program incomplet: %1</translation>
+    </message>
+    <message>
+        <source>Pass received; orbital data changed, so the previous tracker reading was cleared.</source>
+        <translation>Pass recepţionat; datele orbitale s-au schimbat, aşa că citirea anterioară a tracker-ului a fost eliminată.</translation>
+    </message>
+    <message>
+        <source>Pass received; orbital data changed, so the previous schedule was cleared.</source>
+        <translation>Pass recepţionat; datele orbitale s-au schimbat, aşa că programul anterior a fost eliminat.</translation>
+    </message>
+    <message>
+        <source>Snapshot received; orbital data changed, so previous predictions were cleared.</source>
+        <translation>Snapshot recepţionat; datele orbitale s-au schimbat, astfel încât prezicerile anterioare au fost eliminate.</translation>
+    </message>
+    <message>
+        <source>Automatic rotor tracking stopped; review the tracker and rotor.</source>
+        <translation>Urmărirea automată a rotoarelor s-a oprit; analizaţi trackerul şi rotorul.</translation>
+    </message>
+    <message>
+        <source>Automatic rotor tracking stopped.</source>
+        <translation>Urmărirea automată a rotoarelor s-a oprit.</translation>
+    </message>
+    <message>
+        <source>Point rotor 1 to satellite</source>
+        <translation>Rotorul punct 1 la satelit</translation>
+    </message>
+    <message>
+        <source>Point rotor 1 to the current satellite position</source>
+        <translation>Rotorul punct 1 către poziţia actuală a satelitului</translation>
+    </message>
+    <message>
+        <source>Other clients of an external rotor server may issue commands that this tracker cannot detect.</source>
+        <translation>Alți clienți ai unui server rotor extern pot emite comenzi pe care acest tracker nu le poate detecta.</translation>
+    </message>
+    <message>
+        <source>Track satellite with rotor 1 automatically</source>
+        <translation>Urmări satelit cu rotor 1 automat</translation>
+    </message>
+    <message>
+        <source>Automatic rotor tracking stopped; verify the rotor has stopped.</source>
+        <translation>Urmărirea automată a rotoarelor s-a oprit; verificaţi dacă rotorul s-a oprit.</translation>
+    </message>
+    <message>
+        <source>Transponder model</source>
+        <translation>Model transponder</translation>
+    </message>
+    <message>
+        <source>Independent frequencies / FM</source>
+        <translation>Frecvenţe independente / FM</translation>
+    </message>
+    <message>
+        <source>Linear: inverting</source>
+        <translation>Liniar: inversare</translation>
+    </message>
+    <message>
+        <source>Linear: non-inverting</source>
+        <translation>Linear: non-inversare</translation>
+    </message>
+    <message>
+        <source>Uplink centre offset (kHz)</source>
+        <translation>Offset centru de legătură (kHz)</translation>
+    </message>
+    <message>
+        <source>Uplink centre offset in kHz</source>
+        <translation>Offset pentru centrul de legătură în kHz</translation>
+    </message>
+    <message>
+        <source>Half bandwidth (kHz)</source>
+        <translation>Lăţime de jumătate de bandă (kHz)</translation>
+    </message>
+    <message>
+        <source>Linear half bandwidth in kHz</source>
+        <translation>Lăţime liniară de jumătate în kHz</translation>
+    </message>
+    <message>
+        <source>Enter nominal uplink/downlink centre frequencies and half bandwidth for this transponder. This ideal 1:1 mapping is not a satellite catalogue; verify current limits and operating mode.</source>
+        <translation>Introduceți frecvențele nominale ale centrului de uplink/downlink și semi-lățimea de bandă pentru acest transponder. Această cartografiere ideală 1:1 nu este un catalog satelit; verificați limitele de curent și modul de operare.</translation>
+    </message>
+    <message>
+        <source>Uplink centre TX MHz</source>
+        <translation>Centru de conectare TX MHz</translation>
+    </message>
+    <message>
+        <source>Downlink centre RX MHz</source>
+        <translation>Centrul de legătură descendentă RX MHz</translation>
+    </message>
+    <message>
+        <source>Planning start UTC: YYYY-MM-DDTHH:MM:SSZ (empty = now)</source>
+        <translation>Planificarea începe UTC: AAAA-LL-ZZTHH:MM:SSZ (gol = acum)</translation>
+    </message>
+    <message>
+        <source>Optional UTC planning start</source>
+        <translation>Inițiere opțională de planificare UTC</translation>
+    </message>
+    <message>
+        <source>Minimum sampled elevation (°)</source>
+        <translation>Creștere minimă eșantionată (°)</translation>
+    </message>
+    <message>
+        <source>Minimum sampled elevation in degrees</source>
+        <translation>Creștere minimă eșantionată în grade</translation>
+    </message>
+    <message>
+        <source>Number of passes</source>
+        <translation>Numărul de permise</translation>
+    </message>
+    <message>
+        <source>Number of predicted passes</source>
+        <translation>Numărul de permise de trecere preconizate</translation>
+    </message>
+    <message>
+        <source>Plan passes</source>
+        <translation>Pase de plan</translation>
+    </message>
+    <message>
+        <source>Predicting passes…</source>
+        <translation>Previziuni pase...</translation>
+    </message>
+    <message>
+        <source>Enter a valid server and satellite name.</source>
+        <translation>Introduceți un server valid și numele satelitului.</translation>
+    </message>
+    <message>
+        <source>Cancel plan</source>
+        <translation>Anulează planul</translation>
+    </message>
+    <message>
+        <source>Predicting pass %1 of %2…</source>
+        <translation>Pass predicting %1 de %2...</translation>
+    </message>
+    <message>
+        <source>Showing %1 of %2 predicted passes at or above the minimum sampled elevation.</source>
+        <translation>Afișarea paselor estimate %1 %2 la sau peste elevația minimă eșantionată.</translation>
+    </message>
+    <message>
+        <source>Predictions use sampled elevations and the same TLE. Check the TLE epoch and current operating conditions before use.</source>
+        <translation>Predicțiile folosesc creșteri eșantionate și același TEL. Verificați epoca TEL și condițiile actuale de funcționare înainte de utilizare.</translation>
+    </message>
+    <message>
+        <source>UTC %1 – %2 · maximum sampled elevation %3° · TLE epoch %4</source>
+        <translation>UTC %1 ? %2 · elevație maximă eșantionată %3° · CUVÂNTUL TELEI %4</translation>
+    </message>
+    <message>
+        <source>Selected</source>
+        <translation>Selectat</translation>
+    </message>
+    <message>
+        <source>Select</source>
+        <translation>Alegeți</translation>
+    </message>
+    <message>
+        <source>Select pass %1</source>
+        <translation>Selectaţi trecătoarea %1</translation>
+    </message>
+    <message>
+        <source>Selected pass UTC: %1 – %2 · maximum sampled elevation %3°</source>
+        <translation>Pasă selectată UTC: %1 ? %2 · elevație maximă eșantionată %3°</translation>
+    </message>
+    <message>
+        <source>Satellite: %1</source>
+        <translation>Satelit: %1</translation>
+    </message>
+    <message>
+        <source>Azimuth: %1° · Elevation: %2°</source>
+        <translation>Azimut: %1° · Creşterea: %2°</translation>
+    </message>
+    <message>
+        <source>Below the tracker station&apos;s horizon at this snapshot. Verify the pass and station location before operating.</source>
+        <translation>Sub orizontul staţiei de tracker la acest instantaneu, verificaţi locaţia de trecere şi staţie înainte de a opera.</translation>
+    </message>
+    <message>
+        <source>Next AOS/LOS (Unix UTC): %1</source>
+        <translation>Următoarea HAOS/LOS (Unix UTC): %1</translation>
+    </message>
+    <message>
+        <source>Doppler at 100 MHz: %1 Hz</source>
+        <translation>Doppler la 100 MHz: %1 Hz</translation>
+    </message>
+    <message>
+        <source>Received (UTC): %1</source>
+        <translation>Primit (UTC): %1</translation>
+    </message>
+    <message>
+        <source>TLE epoch (UTC): %1</source>
+        <translation>LET epocă (UTC): %1</translation>
+    </message>
+    <message>
+        <source>TLE age unavailable</source>
+        <translation>VÂRSTA DE TĂCERE indisponibilă</translation>
+    </message>
+    <message>
+        <source>TLE epoch is in the future; check clocks.</source>
+        <translation>Epoca TEL este în viitor; verificaţi ceasurile.</translation>
+    </message>
+    <message>
+        <source>TLE is %1 days old; update orbital data before use.</source>
+        <translation>TEL este %1 zile vechi; actualizarea datelor orbitale înainte de utilizare.</translation>
+    </message>
+    <message>
+        <source>TLE age: %1 days (check suitability for this satellite).</source>
+        <translation>VÂRSTA TEL: %1 zile (verificați adecvarea pentru acest satelit).</translation>
+    </message>
+    <message>
+        <source>A received snapshot does not guarantee current tracking. PREDICT must be running and its orbital data must be maintained.</source>
+        <translation>Un instantaneu primit nu garantează urmărirea curentă. PREDICT trebuie să fie difuzate și datele sale orbitale trebuie să fie menținute.</translation>
+    </message>
+    <message>
+        <source>Port</source>
+        <translation>Port</translation>
+    </message>
+    <message>
+        <source>Load satellites</source>
+        <translation>Încarcă sateliții</translation>
+    </message>
+    <message>
+        <source>Available tracked satellites</source>
+        <translation>Sateliţi disponibili urmăriţi</translation>
+    </message>
+    <message>
+        <source>Satellite list received</source>
+        <translation>Lista de satelit primită</translation>
+    </message>
+    <message>
+        <source>Enter a numeric IP and a valid port.</source>
+        <translation>Introduceți un IP numeric și un port valid.</translation>
+    </message>
+    <message>
+        <source>Refresh automatically (2.5 s after each reading)</source>
+        <translation>Reîmprospătează automat (2,5 s după fiecare lectură)</translation>
+    </message>
+    <message>
+        <source>Predict next pass</source>
+        <translation>Previzionează următoarea trecere</translation>
+    </message>
+    <message>
+        <source>Following pass</source>
+        <translation>Pasă următoare</translation>
+    </message>
+    <message>
+        <source>Cancel prediction</source>
+        <translation>Anulează predicția</translation>
+    </message>
+    <message>
+        <source>Predicting pass…</source>
+        <translation>Permisul de prezicere...</translation>
+    </message>
+    <message>
+        <source>Pass received</source>
+        <translation>Permis primit</translation>
+    </message>
+    <message>
+        <source>Enter a valid server and satellite name for pass prediction.</source>
+        <translation>Introduceți un server valid și nume de satelit pentru predicție pass.</translation>
+    </message>
+    <message>
+        <source>Prediction TLE epoch: %1</source>
+        <translation>PREDICŢIE TEL epocă: %1</translation>
+    </message>
+    <message>
+        <source>Orbital data may be stale; verify before use.</source>
+        <translation>Datele orbitale pot fi vechi; verificaţi înainte de utilizare.</translation>
+    </message>
+    <message>
+        <source>Read the selected satellite first.</source>
+        <translation>Citeşte satelitul ales mai întâi.</translation>
+    </message>
+    <message>
+        <source>Finish or close the existing satellite QSO draft first.</source>
+        <translation>Termină sau închide proiectul actual de satelit QSO mai întâi.</translation>
+    </message>
+    <message>
+        <source>Review the draft before saving; no radio command was sent.</source>
+        <translation>Revizuiți proiectul înainte de salvare; nu a fost trimisă nicio comandă radio.</translation>
+    </message>
+    <message>
+        <source>Nominal uplink TX MHz</source>
+        <translation>Conexiune nominală TX MHz</translation>
+    </message>
+    <message>
+        <source>Nominal downlink RX MHz</source>
+        <translation>Conexiune nominală RX MHz</translation>
+    </message>
+    <message>
+        <source>Preview Doppler</source>
+        <translation>Previzualizare Doppler</translation>
+    </message>
+    <message>
+        <source>Corrected TX %1 MHz · RX %2 MHz</source>
+        <translation>TX %1 MHz · RX %2 MHz</translation>
+    </message>
+    <message>
+        <source>Prepare QSO…</source>
+        <translation>Pregătiţi QSO...</translation>
+    </message>
+    <message>
+        <source>Tracker reading expired; read it again.</source>
+        <translation>Citirea tracker-ului a expirat; citeste-o din nou.</translation>
+    </message>
+    <message>
+        <source>Read-only: the tracker controls neither radio nor rotor</source>
+        <translation>Numai citire: dispozitivul de urmărire nu controlează nici radio, nici rotor</translation>
+    </message>
+    <message>
+        <source>Pass UTC: %1 – %2 · maximum sampled elevation %3°</source>
+        <translation>Pasează UTC: %1 ? %2 · elevație maximă eșantionată %3°</translation>
+    </message>
+</context>
+<context>
     <name>PropagationPanel</name>
     <message>
         <source>good</source>
@@ -5760,6 +10922,10 @@ Câmpuri suplimentare păstrate: %8</translation>
         <translation>Descărcarea din Club Log conține un alt indicativ de stație; nu s-a importat nimic</translation>
     </message>
     <message>
+        <source>Cannot estimate this import: %1</source>
+        <translation>Nu se poate estima acest import: %1</translation>
+    </message>
+    <message>
         <source>Club Log download contains an invalid remote QSO identifier; nothing was imported</source>
         <translation>Descărcarea din Club Log conține un identificator de QSO la distanță nevalid; nu s-a importat nimic</translation>
     </message>
@@ -5772,12 +10938,36 @@ Câmpuri suplimentare păstrate: %8</translation>
         <translation>Descărcarea temporară din Club Log nu poate fi pregătită pentru previzualizare</translation>
     </message>
     <message>
+        <source>Log file changed before the paper QSL operation</source>
+        <translation>Fișier jurnal schimbat înainte de funcționarea QSL hârtie</translation>
+    </message>
+    <message>
+        <source>Log identity changed before the paper QSL operation</source>
+        <translation>Identitate jurnal schimbată înainte de funcționarea QSL hârtie</translation>
+    </message>
+    <message>
+        <source>Log file changed during the paper QSL operation</source>
+        <translation>Fișier jurnal schimbat în timpul operațiunii QSL de hârtie</translation>
+    </message>
+    <message>
         <source>The original QSO no longer matches the log.</source>
         <translation>QSO-ul original nu mai corespunde jurnalului.</translation>
     </message>
     <message>
+        <source>Cannot read current QSL status: %1</source>
+        <translation>Nu se poate citi starea QSL curentă: %1</translation>
+    </message>
+    <message>
         <source>The original log is unavailable.</source>
         <translation>Jurnalul original nu este disponibil.</translation>
+    </message>
+    <message>
+        <source>The original log file changed.</source>
+        <translation>Fișierul jurnal original s-a schimbat.</translation>
+    </message>
+    <message>
+        <source>Log identity changed during email preparation</source>
+        <translation>Identitatea jurnalului s-a schimbat în timpul pregătirii e-mailului</translation>
     </message>
 </context>
 <context>
@@ -5835,8 +11025,44 @@ Câmpuri suplimentare păstrate: %8</translation>
         <translation>cheia API nu a fost acceptată%1: verific-o pe crx.cloud (utilizator → My account → my-api) și lipește-o din nou în Setări → Servicii QSL</translation>
     </message>
     <message>
+        <source>TQSL cancelled after launch; check LoTW before retrying</source>
+        <translation>TQSL anulat după lansare; verificați LoTW înainte de rejudecarea</translation>
+    </message>
+    <message>
+        <source>TQSL received an unexpected LoTW response; check LoTW before retrying (%1)</source>
+        <translation>TQSL a primit un răspuns neașteptat LoTW; verificați LoTW înainte de retrying (%1)</translation>
+    </message>
+    <message>
+        <source>TQSL network failure; check LoTW before retrying (%1)</source>
+        <translation>Defecțiunea rețelei TQSL; verificați LoTW înainte de a retrying (%1)</translation>
+    </message>
+    <message>
+        <source>TQSL: error %1 %2; check LoTW before retrying</source>
+        <translation>TQSL: eroare %1 %2; verificați LoTW înainte de a reîncerca</translation>
+    </message>
+    <message>
+        <source>CRX Logbook: unrecognised response; check the remote log before retrying</source>
+        <translation>Jurnal CRX: răspuns nerecunoscut; verificați jurnalul de la distanță înainte de a rejudeca</translation>
+    </message>
+    <message>
+        <source>CRX Logbook: conflicting success and error; check the remote log before retrying</source>
+        <translation>Jurnal CRX: conflictuală succes și eroare; verificați jurnalul de la distanță înainte de a rejudeca</translation>
+    </message>
+    <message>
+        <source>CRX Logbook: contradictory HTTP status %1; check the remote log before retrying</source>
+        <translation>Jurnal CRX: statusul HTTP contradictoriu %1; verificați jurnalul de la distanță înainte de rejudecarea</translation>
+    </message>
+    <message>
+        <source>CRX Logbook: duplicate response is ambiguous; check the remote log before retrying</source>
+        <translation>Jurnal CRX: răspunsul duplicat este ambiguu; verificați jurnalul de la distanță înainte de rejudecarea</translation>
+    </message>
+    <message>
         <source>unexpected answer</source>
         <translation>răspuns neașteptat</translation>
+    </message>
+    <message>
+        <source>Wavelog: response uncertain; check the remote log before retrying</source>
+        <translation>Wavelog: răspuns incert; verificați jurnalul de la distanță înainte de rejudecarea</translation>
     </message>
     <message>
         <source>Wavelog: already there</source>
@@ -5943,7 +11169,7 @@ Câmpuri suplimentare păstrate: %8</translation>
     <name>QslCardController</name>
     <message>
         <source>No QSO to make a card for.</source>
-        <translation type="unfinished">Niciun QSO din care să faci o carte.</translation>
+        <translation>Niciun QSO din care să faci o carte.</translation>
     </message>
 </context>
 <context>
@@ -6354,6 +11580,18 @@ Câmpuri suplimentare păstrate: %8</translation>
 <context>
     <name>QslDownload</name>
     <message>
+        <source>eQSL: conflicting repeated field %1 in record %2; review the response</source>
+        <translation>eQSL: câmp conflictual repetat %1 în înregistrare %2; revizuiți răspunsul</translation>
+    </message>
+    <message>
+        <source>eQSL: invalid or incomplete ADIF response</source>
+        <translation>eQSL: răspuns invalid sau incomplet ADIF</translation>
+    </message>
+    <message>
+        <source>QRZ: invalid or incomplete ADIF response</source>
+        <translation>QRZ: răspuns invalid sau incomplet ADIF</translation>
+    </message>
+    <message>
         <source>QRZ: unexpected answer</source>
         <translation>QRZ: răspuns neașteptat</translation>
     </message>
@@ -6364,6 +11602,14 @@ Câmpuri suplimentare păstrate: %8</translation>
     <message>
         <source>QRZ: %1</source>
         <translation>QRZ: %1</translation>
+    </message>
+    <message>
+        <source>QRZ: conflicting repeated field %1 in record %2; review the response</source>
+        <translation>QRZ: câmp conflictual repetat %1 în înregistrare %2; revizuiți răspunsul</translation>
+    </message>
+    <message>
+        <source>eQSL: username and password are required</source>
+        <translation>eQSL: numele de utilizator și parola sunt necesare</translation>
     </message>
     <message>
         <source>eQSL: download stopped</source>
@@ -6382,8 +11628,20 @@ Câmpuri suplimentare păstrate: %8</translation>
         <translation>eQSL: fișierul nu a fost pregătit (%1)</translation>
     </message>
     <message>
+        <source>QRZ: logbook API key is required</source>
+        <translation>QRZ: este necesară cheia API jurnal</translation>
+    </message>
+    <message>
+        <source>QRZ Logbook refused the confirmation request (HTTP %1). Check the Logbook API key and subscription.</source>
+        <translation>QRZ Logbook a refuzat cererea de confirmare (HTTP %1). Verificați tasta API din jurnal și abonament.</translation>
+    </message>
+    <message>
         <source>QRZ: download stopped</source>
         <translation>QRZ: descărcare oprită</translation>
+    </message>
+    <message>
+        <source>QRZ: pagination could not continue safely; no confirmations were imported</source>
+        <translation>QRZ: paginarea nu a putut continua în siguranță; nu au fost importate confirmări</translation>
     </message>
 </context>
 <context>
@@ -6461,6 +11719,62 @@ Câmpuri suplimentare păstrate: %8</translation>
         <translation>erori</translation>
     </message>
     <message>
+        <source>Save LoTW report</source>
+        <translation>Salvaţi raportul LoTW</translation>
+    </message>
+    <message>
+        <source>Text files (*.txt)</source>
+        <translation>Fișiere text (*.txt)</translation>
+    </message>
+    <message>
+        <source>LoTW report saved.</source>
+        <translation>Raport LoTW salvat.</translation>
+    </message>
+    <message>
+        <source>This candidate has changed or is no longer available. Run the download again.</source>
+        <translation>Acest candidat s-a schimbat sau nu mai este disponibil. Rulați din nou descărcarea.</translation>
+    </message>
+    <message>
+        <source>own location updated</source>
+        <translation>locație proprie actualizată</translation>
+    </message>
+    <message>
+        <source>details updated</source>
+        <translation>detalii actualizate</translation>
+    </message>
+    <message>
+        <source>other profile</source>
+        <translation>alt profil</translation>
+    </message>
+    <message>
+        <source>ambiguous</source>
+        <translation>ambiguu</translation>
+    </message>
+    <message>
+        <source>location differs</source>
+        <translation>locaţia diferă</translation>
+    </message>
+    <message>
+        <source>database error</source>
+        <translation>Eroare la baza de date</translation>
+    </message>
+    <message>
+        <source>invalid</source>
+        <translation>invalid</translation>
+    </message>
+    <message>
+        <source>QSO IDs: %1</source>
+        <translation>QSO ID-uri: %1</translation>
+    </message>
+    <message>
+        <source>%1 (%2): %3 new, %4 already marked, %5 not matched, %6 invalid, %7 ambiguous, %8 database errors</source>
+        <translation>%1 (%2): %3 nou, %4 deja marcat, %5 nepotrivit, %6 invalid, %7 ambiguu, %8 erori de baze de date</translation>
+    </message>
+    <message>
+        <source>database errors</source>
+        <translation>erori de baze de date</translation>
+    </message>
+    <message>
         <source>No confirmations downloaded yet: use LoTW, eQSL or QRZ in the QSL tab.</source>
         <translation>Încă nicio confirmare descărcată: folosește LoTW, eQSL sau QRZ în fila QSL.</translation>
     </message>
@@ -6485,6 +11799,22 @@ Câmpuri suplimentare păstrate: %8</translation>
         <translation>Tot</translation>
     </message>
     <message>
+        <source>Details updated</source>
+        <translation>Detalii actualizate</translation>
+    </message>
+    <message>
+        <source>Own location updated</source>
+        <translation>Locație proprie actualizată</translation>
+    </message>
+    <message>
+        <source>Ambiguous</source>
+        <translation>Ambiguu</translation>
+    </message>
+    <message>
+        <source>Location differences</source>
+        <translation>Diferenţe de localizare</translation>
+    </message>
+    <message>
         <source>only new DXCC</source>
         <translation>doar DXCC noi</translation>
     </message>
@@ -6495,6 +11825,14 @@ Câmpuri suplimentare păstrate: %8</translation>
     <message>
         <source>Pick a row</source>
         <translation>Alege un rând</translation>
+    </message>
+    <message>
+        <source>Candidates are from the saved download summary; recheck the current log before acting.</source>
+        <translation>Candidații sunt din rezumatul de descărcare salvat; reverificați jurnalul curent înainte de a acționa.</translation>
+    </message>
+    <message>
+        <source>Open QSO</source>
+        <translation>Deschide QSO</translation>
     </message>
     <message>
         <source>The eQSL card of a row shows up here.</source>
@@ -6513,6 +11851,10 @@ Câmpuri suplimentare păstrate: %8</translation>
         <translation>Deschide QSO-ul</translation>
     </message>
     <message>
+        <source>Save LoTW report…</source>
+        <translation>Salvaţi raportul LoTW...</translation>
+    </message>
+    <message>
         <source>Copy as text</source>
         <translation>Copiază ca text</translation>
     </message>
@@ -6527,6 +11869,462 @@ Câmpuri suplimentare păstrate: %8</translation>
     <message>
         <source>Close</source>
         <translation>Închide</translation>
+    </message>
+</context>
+<context>
+    <name>QslOcrDialog</name>
+    <message>
+        <source>Read QSL image locally</source>
+        <translation>Citește imaginea QSL la nivel local</translation>
+    </message>
+    <message>
+        <source>Review every result</source>
+        <translation>Revizuire fiecare rezultat</translation>
+    </message>
+    <message>
+        <source>Select a local QSL image</source>
+        <translation>Alegeți o imagine locală QSL</translation>
+    </message>
+    <message>
+        <source>Images (*.png *.jpg *.jpeg *.tif *.tiff *.bmp *.webp)</source>
+        <translation>Imagini (*.png *.jpg *.jpeg *.tif *.tiff *.bmp *.webp)</translation>
+    </message>
+    <message>
+        <source>All files (*)</source>
+        <translation>Toate fișierele (*)</translation>
+    </message>
+    <message>
+        <source>Local OCR is a suggestion only. Verify calls, dates, times and every other field against the image. It does not change the QSO or confirmation status.</source>
+        <translation>OCR local este doar o sugestie. Verifica apelurile, datele, ori și orice alt câmp împotriva imaginii. Ea nu schimbă QSO sau statutul de confirmare.</translation>
+    </message>
+    <message>
+        <source>Choose image…</source>
+        <translation>Alegeți imaginea...</translation>
+    </message>
+    <message>
+        <source>No image selected</source>
+        <translation>Nicio imagine selectată</translation>
+    </message>
+    <message>
+        <source>Read image</source>
+        <translation>Citește imaginea</translation>
+    </message>
+    <message>
+        <source>Engine: %1 · English model</source>
+        <translation>Motor: %1 · Model englez</translation>
+    </message>
+    <message>
+        <source>Tesseract OCR is not installed or not on the search path.</source>
+        <translation>Tesseract OCR nu este instalat sau nu pe calea de căutare.</translation>
+    </message>
+    <message>
+        <source>Reading locally…</source>
+        <translation>Citind local...</translation>
+    </message>
+    <message>
+        <source>Recognized text</source>
+        <translation>Text recunoscut</translation>
+    </message>
+    <message>
+        <source>Unverified suggestions — choose a callsign or enter one manually. Optional date and time filters use UTC and apply only when selected.</source>
+        <translation>Sugestii neverificate UTC și se aplică numai atunci când sunt selectate.</translation>
+    </message>
+    <message>
+        <source>Choose a callsign…</source>
+        <translation>Alege un apel...</translation>
+    </message>
+    <message>
+        <source>Manual callsign</source>
+        <translation>Indicativul de apel manual</translation>
+    </message>
+    <message>
+        <source>similar calls</source>
+        <translation>apeluri similare</translation>
+    </message>
+    <message>
+        <source>Include similar calls (one character added, removed, substituted or adjacent swap)</source>
+        <translation>Include apeluri similare (un caracter adăugat, eliminat, înlocuit sau adiacent swap)</translation>
+    </message>
+    <message>
+        <source>Similar matches are suggestions only; verify each callsign on the image, including any slash.</source>
+        <translation>Meciuri similare sunt doar sugestii; verifica fiecare callsign pe imagine, inclusiv orice slash.</translation>
+    </message>
+    <message>
+        <source>A suggested time may be local. Confirm the UTC time and date before searching; no time-zone conversion is applied.</source>
+        <translation>Un timp sugerat poate fi local. Confirmați ora și data UTC înainte de căutare; nu se aplică conversia fusului orar.</translation>
+    </message>
+    <message>
+        <source>Manual UTC date YYYY-MM-DD</source>
+        <translation>Manual UTC Data YYYY-MM-DD</translation>
+    </message>
+    <message>
+        <source>Manual UTC date</source>
+        <translation>Data manualului UTC</translation>
+    </message>
+    <message>
+        <source>Manual UTC time HH:MM</source>
+        <translation>Manual UTC timp HH:MM</translation>
+    </message>
+    <message>
+        <source>Manual UTC time</source>
+        <translation>Timp manual UTC</translation>
+    </message>
+    <message>
+        <source>Manual date or time overrides its selected suggestion. Date and time filter the search; band and mode remain suggestions for review. Ambiguous dates require an explicit choice.</source>
+        <translation>Data sau ora manuală suprascrie sugestia selectată. Data și ora filtrează căutarea; banda și modul rămân sugestii pentru revizuire. Datele ambigue necesită o alegere explicită.</translation>
+    </message>
+    <message>
+        <source>Results for: %1</source>
+        <translation>Rezultate pentru: %1</translation>
+    </message>
+    <message>
+        <source>No matches for the selected search criteria in the current log.</source>
+        <translation>Nu există potriviri pentru criteriile de căutare selectate în jurnalul curent.</translation>
+    </message>
+    <message>
+        <source>similar — verify</source>
+        <translation>verificare similară?</translation>
+    </message>
+    <message>
+        <source>invalid recorded timestamp: %1</source>
+        <translation>timbru înregistrat invalid: %1</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Elimină</translation>
+    </message>
+    <message>
+        <source>Remove QSO %1 from selection</source>
+        <translation>Elimină QSO %1 din selecție</translation>
+    </message>
+    <message>
+        <source>Low-confidence words (below 75/100; not a probability)</source>
+        <translation>Cuvinte de încredere redusă (sub 75/100; nu este o probabilitate)</translation>
+    </message>
+    <message>
+        <source>Suggested callsigns</source>
+        <translation>Indicatoare de apel sugerate</translation>
+    </message>
+    <message>
+        <source>Find exact callsign</source>
+        <translation>Caută indicativul exact</translation>
+    </message>
+    <message>
+        <source>Cancel search</source>
+        <translation>Anulează căutarea</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Data</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Timp</translation>
+    </message>
+    <message>
+        <source>Band</source>
+        <translation>Bandă</translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <translation>Mod</translation>
+    </message>
+    <message>
+        <source>Showing the first 100 matches; refine the search separately.</source>
+        <translation>Se afișează primele 100 de meciuri; se rafinează căutarea separat.</translation>
+    </message>
+    <message>
+        <source>Some suggestions are omitted; review the complete OCR text.</source>
+        <translation>Unele sugestii sunt omise; revizuiți textul OCR complet.</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Renunță</translation>
+    </message>
+    <message>
+        <source>Temporary image copy · SHA-256 %1…</source>
+        <translation>Copie temporara imagine · SHA-256 %1...</translation>
+    </message>
+    <message>
+        <source>Selected for attachment: %1</source>
+        <translation>Selectat pentru atașament: %1</translation>
+    </message>
+    <message>
+        <source>Approval stores the OCR image copy and recognized text with the selected QSO; it does not mark them confirmed.</source>
+        <translation>Aprobarea stochează copia de imagine OCR și textul recunoscut cu QSO selectat; nu le marchează confirmate.</translation>
+    </message>
+    <message>
+        <source>Approve and attach copy</source>
+        <translation>Aprobare și atașare copie</translation>
+    </message>
+    <message>
+        <source>Cancel save</source>
+        <translation>Anulează salvarea</translation>
+    </message>
+    <message>
+        <source>Saved: %1 QSO, %2 new links</source>
+        <translation>Salvat: %1 QSO, %2 link-uri noi</translation>
+    </message>
+    <message>
+        <source>Use Import scan or image in the QSO detail to attach a different file separately.</source>
+        <translation>Utilizați Scanarea Importului sau imaginea în detaliul QSO pentru a atașa separat un fișier diferit.</translation>
+    </message>
+    <message>
+        <source>Select QSO %1 for attachment</source>
+        <translation>Selectați QSO %1 pentru atașare</translation>
+    </message>
+    <message>
+        <source>Use Import scan or image in the QSO detail to attach the original separately.</source>
+        <translation>Utilizați Scanarea Importului sau imaginea din detaliul QSO pentru a atașa originalul separat.</translation>
+    </message>
+    <message>
+        <source>Unverified suggestions — select a callsign to search the current log.</source>
+        <translation>Sugestii neverificate selectaţi un callsign pentru a căuta jurnalul curent.</translation>
+    </message>
+    <message>
+        <source>No exact callsign matches in the current log.</source>
+        <translation>Nu se potriveşte cu nici un apel în jurnalul curent.</translation>
+    </message>
+</context>
+<context>
+    <name>QslOcrHistoryDialog</name>
+    <message>
+        <source>OCR acquisition history</source>
+        <translation>Istoricul achiziţiei OCR</translation>
+    </message>
+    <message>
+        <source>Review every affected QSO</source>
+        <translation>Revizuire fiecare QSO afectat</translation>
+    </message>
+    <message>
+        <source>Undo links created by this acquisition for up to %1 QSO? Existing or later-used links are protected. The image and audit record remain.</source>
+        <translation>Anulează linkurile create de această achiziție până la %1 QSOLegăturile existente sau utilizate ulterior sunt protejate.</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Renunță</translation>
+    </message>
+    <message>
+        <source>Undo acquisition links</source>
+        <translation>Anulează legăturile de achiziție</translation>
+    </message>
+    <message>
+        <source>An acquisition can involve several QSO. Review every target before undoing it.</source>
+        <translation>O achiziție poate implica mai multe QSO. Revizuiți fiecare țintă înainte de a o anula.</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>Reîmprospătează</translation>
+    </message>
+    <message>
+        <source>Newer</source>
+        <translation>Mai nou</translation>
+    </message>
+    <message>
+        <source>Saved transcription revisions</source>
+        <translation>Revizuiri de transcriere salvate</translation>
+    </message>
+    <message>
+        <source>Older</source>
+        <translation>Mai în vârstă</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Închide</translation>
+    </message>
+    <message>
+        <source>Revision %1 · %2</source>
+        <translation>Revizuire %1 · %2</translation>
+    </message>
+    <message>
+        <source>No saved revisions.</source>
+        <translation>Nu există revizuiri salvate.</translation>
+    </message>
+    <message>
+        <source>This revision is truncated in the viewer.</source>
+        <translation>Această revizuire este trunchiată în vizualizator.</translation>
+    </message>
+    <message>
+        <source>Working…</source>
+        <translation>Lucrez…</translation>
+    </message>
+    <message>
+        <source>Undone</source>
+        <translation>Nefăcut</translation>
+    </message>
+    <message>
+        <source>No OCR acquisitions for this QSO.</source>
+        <translation>Nu există achiziții OCR pentru acest QSO.</translation>
+    </message>
+    <message>
+        <source>Image SHA-256: %1</source>
+        <translation>Imagine SHA-256: %1</translation>
+    </message>
+    <message>
+        <source>Affected QSO (new links are marked +):</source>
+        <translation>Afectat QSO (Legături noi sunt marcate +):</translation>
+    </message>
+    <message>
+        <source>changed or unavailable</source>
+        <translation>modificat sau indisponibil</translation>
+    </message>
+    <message>
+        <source>Recognized text (first 4096 characters)</source>
+        <translation>Text recunoscut (primele 4096 de caractere)</translation>
+    </message>
+    <message>
+        <source>Operator-reviewed transcription (optional; previous revisions are retained)</source>
+        <translation>Transcriere revăzută de operator (opțională; se păstrează revizuirile anterioare)</translation>
+    </message>
+    <message>
+        <source>The OCR preview is truncated; enter the reviewed text explicitly.</source>
+        <translation>Previzualizarea OCR este trunchiată; introduceți textul revizuit în mod explicit.</translation>
+    </message>
+    <message>
+        <source>Save reviewed text</source>
+        <translation>Salvează textul revizuit</translation>
+    </message>
+    <message>
+        <source>Review history…</source>
+        <translation>Revizuire istorie...</translation>
+    </message>
+    <message>
+        <source>Latest review: %1</source>
+        <translation>Ultima recenzie: %1</translation>
+    </message>
+    <message>
+        <source>No reviewed transcription saved</source>
+        <translation>Nicio transcriere revizuită salvată</translation>
+    </message>
+    <message>
+        <source>Undo is unavailable because a link is legacy, changed or missing. Review manually.</source>
+        <translation>Anularea nu este disponibilă deoarece un link este moștenire, schimbat sau lipsește. Revizuiți manual.</translation>
+    </message>
+    <message>
+        <source>Undo acquisition…</source>
+        <translation>Anulează achiziția...</translation>
+    </message>
+    <message>
+        <source>Undone at %1</source>
+        <translation>Nefăcut la %1</translation>
+    </message>
+</context>
+<context>
+    <name>QslPlanner</name>
+    <message>
+        <source>Log unavailable or route invalid</source>
+        <translation>Jurnalul nu este disponibil sau ruta este invalidă</translation>
+    </message>
+    <message>
+        <source>Invalid saved QSL route cost</source>
+        <translation>Nevalidă a salvat costul traseului QSL</translation>
+    </message>
+    <message>
+        <source>Saved QSL route cost does not match the route</source>
+        <translation>Costul de rută QSL salvat nu se potrivește cu ruta</translation>
+    </message>
+    <message>
+        <source>Cannot read award data while planning: %1</source>
+        <translation>Nu pot citi datele premiate în timpul planificării: %1</translation>
+    </message>
+    <message>
+        <source>Invalid ADIF extra fields</source>
+        <translation>Câmpuri suplimentare nevalidă ADIF</translation>
+    </message>
+    <message>
+        <source>Invalid ADIF extra field value</source>
+        <translation>ADIF valoare extra câmp</translation>
+    </message>
+    <message>
+        <source>Ambiguous ADIF extra fields</source>
+        <translation>Câmpuri suplimentare ambigue ADIF</translation>
+    </message>
+    <message>
+        <source>Cannot read QSO %1 while planning: %2</source>
+        <translation>Nu am putut citi QSO %1 în timp ce planificam: %2</translation>
+    </message>
+</context>
+<context>
+    <name>QslServiceHints</name>
+    <message>
+        <source>LoTW · ARRL</source>
+        <translation>LoTW · ARRL</translation>
+    </message>
+    <message>
+        <source>LoTW · callbook</source>
+        <translation>LoTW · callbook</translation>
+    </message>
+    <message>
+        <source>LoTW</source>
+        <translation>LoTW</translation>
+    </message>
+    <message>
+        <source>eQSL · member</source>
+        <translation>eQSL · membru</translation>
+    </message>
+    <message>
+        <source>eQSL · callbook</source>
+        <translation>eQSL · callbook</translation>
+    </message>
+    <message>
+        <source>eQSL</source>
+        <translation>eQSL</translation>
+    </message>
+    <message>
+        <source>ARRL list: uploaded to LoTW within the last 365 days; not a QSO confirmation.</source>
+        <translation>Lista ARRL: încărcat la LoTW în ultimele 365 de zile; nu o confirmare QSO.</translation>
+    </message>
+    <message>
+        <source>Callbook indication if available; dim means unknown, not a negative result.</source>
+        <translation>Indicație Callbook, dacă este disponibil; dim înseamnă necunoscut, nu un rezultat negativ.</translation>
+    </message>
+    <message>
+        <source>Listed in the official eQSL membership directory.</source>
+        <translation>Listat în directorul oficial de membru eQSL.</translation>
+    </message>
+    <message>
+        <source>The callbook reports that this station accepts eQSL.</source>
+        <translation>Callbook raportează că această stație acceptă eQSL.</translation>
+    </message>
+    <message>
+        <source>eQSL membership is unknown for this callsign.</source>
+        <translation>Membrul eQSL este necunoscut pentru acest indicativ de apel.</translation>
+    </message>
+    <message>
+        <source>QRZ profile</source>
+        <translation>Profilul QRZ</translation>
+    </message>
+    <message>
+        <source>QRZ</source>
+        <translation>QRZ</translation>
+    </message>
+    <message>
+        <source>Callbook profile lookup; it does not verify QRZ Logbook use.</source>
+        <translation>Cautare profil Callbook; nu verifică utilizarea logbook QRZ.</translation>
+    </message>
+    <message>
+        <source>HamQTH profile</source>
+        <translation>Profilul HamQTH</translation>
+    </message>
+    <message>
+        <source>HamQTH</source>
+        <translation>HamQTH</translation>
+    </message>
+    <message>
+        <source>Callbook profile lookup; it does not verify logbook use.</source>
+        <translation>Cautare profil Callbook; nu verifică utilizarea jurnalului de bord.</translation>
+    </message>
+    <message>
+        <source>CRX</source>
+        <translation>CRX</translation>
+    </message>
+    <message>
+        <source>The other station&apos;s service status is unavailable.</source>
+        <translation>Starea de serviciu a celeilalte staţii nu este disponibilă.</translation>
+    </message>
+    <message>
+        <source>HRDLog</source>
+        <translation>HRDLog</translation>
     </message>
 </context>
 <context>
@@ -6724,12 +12522,240 @@ Câmpuri suplimentare păstrate: %8</translation>
         <translation>Locatorul meu</translation>
     </message>
     <message>
+        <source>Review contest serial association</source>
+        <translation>Concurs de revizuire asociere în serie</translation>
+    </message>
+    <message>
+        <source>Verify this association against your contest records. The request will be linked to this QSO; the QSO and serial will not be changed. Other conflicts can still prevent the repair.</source>
+        <translation>Verificați această asociere împotriva înregistrărilor concursului. Cererea va fi legată de acest lucru QSO; QSO Alte conflicte pot preveni reparaţiile.</translation>
+    </message>
+    <message>
+        <source>QSO %1 · serial %2 · band %3 · event %4
+Session %5
+Authority %6 · station %7
+Request %8</source>
+        <translation>QSO %1 · serial %2 · Bandă %3 · eveniment %4
+Sesiune %5
+Autoritatea %6 · stație %7
+Cerere %8</translation>
+    </message>
+    <message>
+        <source>Restore association</source>
+        <translation>Restaurează asocierea</translation>
+    </message>
+    <message>
+        <source>ADIF repair history</source>
+        <translation>ADIF istoric de reparații</translation>
+    </message>
+    <message>
+        <source>Most recent 20 repairs. Original values are kept for review; this view does not restore them.</source>
+        <translation>Cele mai recente 20 de reparații. Valorile originale sunt păstrate pentru revizuire; acest punct de vedere nu le restaura.</translation>
+    </message>
+    <message>
+        <source>Revision %1 · %2</source>
+        <translation>Revizuire %1 · %2</translation>
+    </message>
+    <message>
+        <source>Original:</source>
+        <translation>Original:</translation>
+    </message>
+    <message>
+        <source>(truncated)</source>
+        <translation>(Truncated)</translation>
+    </message>
+    <message>
+        <source>Kept keys:</source>
+        <translation>Cheile păstrate:</translation>
+    </message>
+    <message>
+        <source>After repair:</source>
+        <translation>După reparare:</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Închide</translation>
+    </message>
+    <message>
+        <source>Cloud conflict history · read only</source>
+        <translation>Istoricul conflictelor cloud · citeste numai</translation>
+    </message>
+    <message>
+        <source>These are versions retained by the cloud server. They do not change the local QSO.</source>
+        <translation>Acestea sunt versiuni păstrate de serverul de cloud. Acestea nu schimba local QSO.</translation>
+    </message>
+    <message>
+        <source>Loading cloud history…</source>
+        <translation>Se încarcă istoricul norilor...</translation>
+    </message>
+    <message>
+        <source>No cloud conflict history for this QSO.</source>
+        <translation>Nici o istorie de conflict nor pentru acest QSO.</translation>
+    </message>
+    <message>
+        <source>Revision %1 · %2 · deleted: %3</source>
+        <translation>Revizuire %1 · %2 · șters: %3</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>necunoscut</translation>
+    </message>
+    <message>
+        <source>yes</source>
+        <translation>da</translation>
+    </message>
+    <message>
+        <source>no</source>
+        <translation>nu</translation>
+    </message>
+    <message>
+        <source>Older history: metadata unavailable</source>
+        <translation>Istoric mai vechi: metadate indisponibile</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>Precedent</translation>
+    </message>
+    <message>
+        <source>Page %1</source>
+        <translation>Pagina %1</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>Următorul</translation>
+    </message>
+    <message>
+        <source>Recorded activation changes</source>
+        <translation>Modificări de activare înregistrate</translation>
+    </message>
+    <message>
+        <source>These are application-recorded changes, not proof of the physical site or operator. Profile IDs refer to the recorded selection, not historical profile contents. Long values may be shortened.</source>
+        <translation>Acestea sunt modificări înregistrate în aplicație, nu dovada de site-ul fizic sau operator. ID-uri de profil se referă la selecția înregistrată, nu conținutul istoric profil. Valorile lungi pot fi scurtate.</translation>
+    </message>
+    <message>
+        <source>%1 · %2 · programme %3 · reference %4 · grid %5 · profile ID %6
+Additional references: %7</source>
+        <translation>%1 · %2 · program %3 · Referinţă %4 · grilă %5 · ID profil %6
+Referințe suplimentare: %7</translation>
+    </message>
+    <message>
+        <source>%1 · %2 · recorded state is invalid or too large to display</source>
+        <translation>%1 · %2 · starea înregistrată este invalidă sau prea mare pentru afișare</translation>
+    </message>
+    <message>
+        <source>Keep the existing association</source>
+        <translation>Păstrează asocierea existentă</translation>
+    </message>
+    <message>
+        <source>Active session: %1</source>
+        <translation>Sesiune activă: %1</translation>
+    </message>
+    <message>
+        <source>The session could not be checked; reload and review it before saving.</source>
+        <translation>Sesiunea nu a putut fi verificată; reîncărcați și revizuiți-o înainte de salvare.</translation>
+    </message>
+    <message>
+        <source>Review recovered activation</source>
+        <translation>Activare recuperată din revizuire</translation>
+    </message>
+    <message>
+        <source>The QSO overlaps an uncertain activation period. Check the original records and enter only known values. Review any existing session association below. Applying changes the draft; save the QSO separately.</source>
+        <translation>QSO se suprapune cu o perioadă de activare incertă. Verificați înregistrările originale și introduceți numai valori cunoscute. Revizuiți orice asociere de sesiune existentă de mai jos. Aplicarea modificărilor proiectului; salvați QSO separat.</translation>
+    </message>
+    <message>
+        <source>Existing session identifier: %1</source>
+        <translation>Identificatorul de sesiune existent: %1</translation>
+    </message>
+    <message>
+        <source>Remove this session association</source>
+        <translation>Elimină această asociere a sesiunii</translation>
+    </message>
+    <message>
+        <source>Optional: choose a recorded session only after checking its dates and your records. Selection does not prove the QSO belongs to it.</source>
+        <translation>Opțional: alegeți o sesiune înregistrată numai după verificarea datelor și a înregistrărilor. Selecția nu demonstrează că QSO îi aparține.</translation>
+    </message>
+    <message>
+        <source>Review recorded changes…</source>
+        <translation>Revizuire modificările înregistrate...</translation>
+    </message>
+    <message>
+        <source>Previous sessions</source>
+        <translation>Sesiunile anterioare</translation>
+    </message>
+    <message>
+        <source>Next sessions</source>
+        <translation>Următoarele sesiuni</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>Selectat: %1</translation>
+    </message>
+    <message>
         <source>Station call</source>
         <translation>Indicativul stației</translation>
     </message>
     <message>
         <source>Operator</source>
         <translation>Operator</translation>
+    </message>
+    <message>
+        <source>My POTA reference</source>
+        <translation>Referința mea POTA</translation>
+    </message>
+    <message>
+        <source>My SOTA reference</source>
+        <translation>Referința mea SOTA</translation>
+    </message>
+    <message>
+        <source>My WWFF reference</source>
+        <translation>Referința mea WWFF</translation>
+    </message>
+    <message>
+        <source>My IOTA reference</source>
+        <translation>Referinta mea IOTA</translation>
+    </message>
+    <message>
+        <source>Apply reviewed values</source>
+        <translation>Aplică valori revizuite</translation>
+    </message>
+    <message>
+        <source>Review derived values</source>
+        <translation>Valorile derivate ale revizuirii</translation>
+    </message>
+    <message>
+        <source>Uses the formulas and numeric locale recorded with this QSO (%1). Review the proposed values; applying changes the draft only. Save the QSO separately.</source>
+        <translation>Utilizeaza formulele si localizarea numerica inregistrate cu acest QSO (%1). Revizuieste valorile propuse; aplicand doar modificarile proiectului. Salveaza QSO separat.</translation>
+    </message>
+    <message>
+        <source>Apply to draft</source>
+        <translation>Aplică la proiect</translation>
+    </message>
+    <message>
+        <source>The QSO or draft changed; review the calculation again.</source>
+        <translation>QSO sau proiectul modificat; revizuiți din nou calculul.</translation>
+    </message>
+    <message>
+        <source>Recovered activation period is uncertain. Review the site, references and operator against your records.</source>
+        <translation>Perioada de activare recuperata este incerta. Revizuiti site-ul, referintele si operatorul impotriva inregistrarilor.</translation>
+    </message>
+    <message>
+        <source>Review activation…</source>
+        <translation>Activare de revizuire...</translation>
+    </message>
+    <message>
+        <source>Derived values may be stale: %1. Recorded inputs or results may have changed, or the calculation may be inconsistent; values are not recalculated automatically.</source>
+        <translation>Valorile derivate pot fi vechi: %1. Intrările sau rezultatele înregistrate pot fi modificate, sau calculul poate fi inconsecvent; valorile nu sunt recalculate automat.</translation>
+    </message>
+    <message>
+        <source>Derived-field provenance cannot be checked for this QSO. Review the stored values and formula manually.</source>
+        <translation>Derivate-câmp de proveniență nu poate fi verificat pentru acest QSO. Revizuiți manual valorile și formula stocate.</translation>
+    </message>
+    <message>
+        <source>Review calculation…</source>
+        <translation>Calcul de revizuire...</translation>
+    </message>
+    <message>
+        <source>Force DXCC…</source>
+        <translation>Force DXCC...</translation>
     </message>
     <message>
         <source>Band RX</source>
@@ -6768,8 +12794,44 @@ Câmpuri suplimentare păstrate: %8</translation>
         <translation>Y da · N nu · R cerută · Q la coadă · I ignoră · M modificată · V verificată</translation>
     </message>
     <message>
+        <source>Contest transmitter</source>
+        <translation>Transmițător concurs</translation>
+    </message>
+    <message>
+        <source>Not assigned</source>
+        <translation>Neatribuit</translation>
+    </message>
+    <message>
+        <source>Invalid saved value: %1</source>
+        <translation>Valoare salvată nevalidă: %1</translation>
+    </message>
+    <message>
+        <source>Received zone and location</source>
+        <translation>Zona și locația primite</translation>
+    </message>
+    <message>
+        <source>Clearing the received exchange also clears its saved numeric SRX value.</source>
+        <translation>De asemenea, compensarea schimbului primit clarifică valoarea SRX numerică salvată.</translation>
+    </message>
+    <message>
         <source>Fields without a column of their own, kept exactly as they arrived (adif_extra). They go back out on export.</source>
         <translation>Câmpuri fără o coloană proprie, păstrate exact cum au venit (adif_extra). La export ies înapoi.</translation>
+    </message>
+    <message>
+        <source>(empty)</source>
+        <translation>(gol)</translation>
+    </message>
+    <message>
+        <source>This QSO contains repeated identical ADIF field names. The guided repair cannot safely choose between them. Keep a backup and ask for assistance before changing this QSO.</source>
+        <translation>Asta. QSO conține identice repetate ADIF numele câmpului. Reparația ghidată nu poate alege în siguranță între ele. Păstrați o copie de rezervă și cere asistență înainte de a schimba acest lucru QSO.</translation>
+    </message>
+    <message>
+        <source>I reviewed the selected original values</source>
+        <translation>Am revizuit valorile originale selectate</translation>
+    </message>
+    <message>
+        <source>Resolve conflicting fields</source>
+        <translation>Rezolvarea câmpurilor contradictorii</translation>
     </message>
     <message>
         <source>FIELD_NAME</source>
@@ -6782,6 +12844,14 @@ Câmpuri suplimentare păstrate: %8</translation>
     <message>
         <source>+ Add</source>
         <translation>+ Adaugă</translation>
+    </message>
+    <message>
+        <source>Cloud conflict history…</source>
+        <translation>Istoria conflictului în nori...</translation>
+    </message>
+    <message>
+        <source>ADIF repair history…</source>
+        <translation>ADIF istoric de reparații...</translation>
     </message>
     <message>
         <source>No earlier revisions: this QSO has never been edited.</source>
@@ -6828,6 +12898,10 @@ Câmpuri suplimentare păstrate: %8</translation>
         <translation>gol</translation>
     </message>
     <message>
+        <source>Confirm state</source>
+        <translation>Confirmă starea</translation>
+    </message>
+    <message>
         <source>Undo</source>
         <translation>Anulează</translation>
     </message>
@@ -6868,6 +12942,30 @@ Câmpuri suplimentare păstrate: %8</translation>
         <translation>neconfirmat</translation>
     </message>
     <message>
+        <source>This QSO contains conflicting ADIF fields. Some displayed values may be incomplete. Saving and exporting this QSO are disabled until the conflict is resolved.</source>
+        <translation>Asta. QSO conține conflicte ADIF Câmpuri. Unele valori afișate pot fi incomplete. Salvarea și exportul acestui QSO sunt dezactivate până la rezolvarea conflictului.</translation>
+    </message>
+    <message>
+        <source>This QSO could not be read safely. Some displayed values may be incomplete. Saving and exporting are disabled; keep a backup and ask for assistance.</source>
+        <translation>Acest QSO nu a putut fi citit în condiții de siguranță. Unele valori afișate pot fi incomplete. Salvarea și exportul sunt dezactivate; păstrați o copie de rezervă și cere asistență.</translation>
+    </message>
+    <message>
+        <source>Could not read the contest serial association; review before changing this QSO.</source>
+        <translation>Nu am putut citi asocierea în serie a concursului; revizuiți înainte de a schimba acest QSO.</translation>
+    </message>
+    <message>
+        <source>Contest serial: %1 · %2 · event %3 · authority %4. Band, session and sent serial are locked; a correction workflow is not yet available.</source>
+        <translation>Serial concurs: %1 · %2 · eveniment %3 · autoritate %4. Band, sesiune și seriale trimise sunt blocate; un flux de lucru corecție nu este încă disponibil.</translation>
+    </message>
+    <message>
+        <source>Review serial association…</source>
+        <translation>Revizuire asociere în serie...</translation>
+    </message>
+    <message>
+        <source>No unambiguous missing association was found.</source>
+        <translation>Nu s-a găsit nicio asociere lipsă.</translation>
+    </message>
+    <message>
         <source>soft delete · kept in history</source>
         <translation>ștergere blândă · păstrat în istoric</translation>
     </message>
@@ -6885,11 +12983,11 @@ Câmpuri suplimentare păstrate: %8</translation>
     </message>
     <message>
         <source>Read image with local OCR…</source>
-        <translation type="unfinished"></translation>
+        <translation>Citește imaginea cu OCR local...</translation>
     </message>
     <message>
         <source>OCR acquisition history…</source>
-        <translation type="unfinished"></translation>
+        <translation>Istoria achiziţiei OCR...</translation>
     </message>
 </context>
 <context>
@@ -6899,16 +12997,24 @@ Câmpuri suplimentare păstrate: %8</translation>
         <translation>Harta QSO-urilor</translation>
     </message>
     <message>
+        <source>Path preview</source>
+        <translation>Previzualizare cale</translation>
+    </message>
+    <message>
         <source>Station or contact coordinates missing</source>
         <translation>Lipsesc coordonatele stației sau ale legăturii</translation>
     </message>
     <message>
+        <source>Approximate destination (DXCC centre)</source>
+        <translation>Destinație aproximativă (centru DXCC)</translation>
+    </message>
+    <message>
         <source>Satellite</source>
-        <translation type="unfinished">Satelit</translation>
+        <translation>Satelit</translation>
     </message>
     <message>
         <source>Replay</source>
-        <translation type="unfinished">Repetă decodările</translation>
+        <translation>Repetă decodările</translation>
     </message>
 </context>
 <context>
@@ -7156,6 +13262,297 @@ Câmpuri suplimentare păstrate: %8</translation>
     <message>
         <source>LoTW confirmation (month)</source>
         <translation>Confirmare LoTW (lună)</translation>
+    </message>
+</context>
+<context>
+    <name>RadioNetDialog</name>
+    <message>
+        <source>Radio net manager</source>
+        <translation>Administrator de rețea radio</translation>
+    </message>
+    <message>
+        <source>Roster entries do not create QSO</source>
+        <translation>Inregistrarile nu creaza QSO</translation>
+    </message>
+    <message>
+        <source>Edit participant</source>
+        <translation>Editează participantul</translation>
+    </message>
+    <message>
+        <source>Save participant</source>
+        <translation>Salvează participantul</translation>
+    </message>
+    <message>
+        <source>The log changed; reopen the editor.</source>
+        <translation>Jurnalul s-a schimbat; redeschide editorul.</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Renunță</translation>
+    </message>
+    <message>
+        <source>Details updated · %1 · %2</source>
+        <translation>Detalii actualizate · %1 · %2</translation>
+    </message>
+    <message>
+        <source>Details updated</source>
+        <translation>Detalii actualizate</translation>
+    </message>
+    <message>
+        <source>Radio net session</source>
+        <translation>Sesiunea net radio</translation>
+    </message>
+    <message>
+        <source>New session name</source>
+        <translation>Nume nou al sesiunii</translation>
+    </message>
+    <message>
+        <source>New radio net session name</source>
+        <translation>Nume nou al sesiunii de radio net</translation>
+    </message>
+    <message>
+        <source>Start session</source>
+        <translation>Începe sesiunea</translation>
+    </message>
+    <message>
+        <source>Close session</source>
+        <translation>Închide sesiunea</translation>
+    </message>
+    <message>
+        <source>Reopen</source>
+        <translation>Redeschide</translation>
+    </message>
+    <message>
+        <source>Radio net reminders unavailable: %1</source>
+        <translation>Reamintiri net radio indisponibile: %1</translation>
+    </message>
+    <message>
+        <source>Reminder due for %1 — select session</source>
+        <translation>Reamintire datorată pentru %1</translation>
+    </message>
+    <message>
+        <source>Started: %1 UTC</source>
+        <translation>Start: %1 UTC</translation>
+    </message>
+    <message>
+        <source>Start or select a session.</source>
+        <translation>Începeţi sau selectaţi o sesiune.</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Indicativ</translation>
+    </message>
+    <message>
+        <source>Participant callsign</source>
+        <translation>Indicativul de apel al participantului</translation>
+    </message>
+    <message>
+        <source>Participant differs from QSO call</source>
+        <translation>Participantul diferă de apelul QSO</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Nume</translation>
+    </message>
+    <message>
+        <source>Participant name</source>
+        <translation>Denumirea participantului</translation>
+    </message>
+    <message>
+        <source>Notes</source>
+        <translation>Note</translation>
+    </message>
+    <message>
+        <source>Participant notes</source>
+        <translation>Notele participantului</translation>
+    </message>
+    <message>
+        <source>Check in</source>
+        <translation>Verificare</translation>
+    </message>
+    <message>
+        <source>Next turn</source>
+        <translation>Următoarea întoarcere.</translation>
+    </message>
+    <message>
+        <source>Participants</source>
+        <translation>Participanţi</translation>
+    </message>
+    <message>
+        <source>Participant status for %1</source>
+        <translation>Statutul participantului pentru %1</translation>
+    </message>
+    <message>
+        <source>Present</source>
+        <translation>Prezent</translation>
+    </message>
+    <message>
+        <source>Waiting</source>
+        <translation>Aşteptând.</translation>
+    </message>
+    <message>
+        <source>Absent</source>
+        <translation>Absent</translation>
+    </message>
+    <message>
+        <source>Departed</source>
+        <translation>Plecat.</translation>
+    </message>
+    <message>
+        <source>Move %1 up</source>
+        <translation>Mută %1 sus</translation>
+    </message>
+    <message>
+        <source>Move %1 down</source>
+        <translation>Mută %1 în jos</translation>
+    </message>
+    <message>
+        <source>Participants: %1 · Present: %2 · Waiting: %3 · Absent: %4 · Departed: %5 · Check-ins: %6</source>
+        <translation>Participanţi: %1 · Prezent: %2 · Așteptare: %3 · Absent: %4 · Plecat: %5 · Check-ins: %6</translation>
+    </message>
+    <message>
+        <source>Session history</source>
+        <translation>Istoricul sesiunii</translation>
+    </message>
+    <message>
+        <source>Newer</source>
+        <translation>Mai nou</translation>
+    </message>
+    <message>
+        <source>Older</source>
+        <translation>Mai în vârstă</translation>
+    </message>
+    <message>
+        <source>Reminder set for %1 UTC</source>
+        <translation>Set de reamintire pentru %1 UTC</translation>
+    </message>
+    <message>
+        <source>Reminder cleared</source>
+        <translation>Reamintire ștersă</translation>
+    </message>
+    <message>
+        <source>Reminder (seconds)</source>
+        <translation>Reamintire (secunde)</translation>
+    </message>
+    <message>
+        <source>Reminder duration in seconds</source>
+        <translation>Durata de reamintire în secunde</translation>
+    </message>
+    <message>
+        <source>Set reminder</source>
+        <translation>Setează memento</translation>
+    </message>
+    <message>
+        <source>Clear reminder</source>
+        <translation>Reamintire clară</translation>
+    </message>
+    <message>
+        <source>Reminder in %1 s</source>
+        <translation>Reamintire în %1 s</translation>
+    </message>
+    <message>
+        <source>Reminder due</source>
+        <translation>Reamintire datorată</translation>
+    </message>
+    <message>
+        <source>Session started</source>
+        <translation>Începe sesiunea</translation>
+    </message>
+    <message>
+        <source>Session closed</source>
+        <translation>Sesiune închisă</translation>
+    </message>
+    <message>
+        <source>Session reopened</source>
+        <translation>Sesiune redeschisă</translation>
+    </message>
+    <message>
+        <source>Checked in · %1 · %2</source>
+        <translation>Verificat în · %1 · %2</translation>
+    </message>
+    <message>
+        <source>Checked in</source>
+        <translation>Înregistrat.</translation>
+    </message>
+    <message>
+        <source>Turn</source>
+        <translation>Întoarce-te.</translation>
+    </message>
+    <message>
+        <source>Order changed</source>
+        <translation>Ordinea s-a schimbat</translation>
+    </message>
+    <message>
+        <source>Status: %1</source>
+        <translation>Stare: %1</translation>
+    </message>
+    <message>
+        <source>Export radio net session</source>
+        <translation>Exportă sesiunea de radio net</translation>
+    </message>
+    <message>
+        <source>JSON files (*.json)</source>
+        <translation>Fișiere JSON (*.json)</translation>
+    </message>
+    <message>
+        <source>Session exported.</source>
+        <translation>Sesiune exportată.</translation>
+    </message>
+    <message>
+        <source>Export failed: %1</source>
+        <translation>Export eșuat: %1</translation>
+    </message>
+    <message>
+        <source>Export JSON…</source>
+        <translation>Export JSON...</translation>
+    </message>
+    <message>
+        <source>Cancel export</source>
+        <translation>Anulează exportul</translation>
+    </message>
+    <message>
+        <source>Finish or close the existing radio-net QSO draft first.</source>
+        <translation>Terminaţi sau închideţi mai întâi proiectul de radio-net QSO.</translation>
+    </message>
+    <message>
+        <source>Edit…</source>
+        <translation>Editează...</translation>
+    </message>
+    <message>
+        <source>Edit participant %1</source>
+        <translation>Editare participant %1</translation>
+    </message>
+    <message>
+        <source>New QSO…</source>
+        <translation>Nou QSO...</translation>
+    </message>
+    <message>
+        <source>Prepare QSO for %1</source>
+        <translation>Pregătiţi QSO pentru %1</translation>
+    </message>
+    <message>
+        <source>Reported session QSO</source>
+        <translation>Sesiunea raportată QSO</translation>
+    </message>
+    <message>
+        <source>Show history</source>
+        <translation>Arată istoricul</translation>
+    </message>
+    <message>
+        <source>Show reported QSO</source>
+        <translation>Afișează raportul QSO</translation>
+    </message>
+    <message>
+        <source>Reported metadata may come from an imported log and does not prove local participation.</source>
+        <translation>Metadatele raportate pot proveni dintr-un jurnal importat și nu demonstrează participarea locală.</translation>
+    </message>
+    <message>
+        <source>Reported participant: %1</source>
+        <translation>Participant raportat: %1</translation>
+    </message>
+    <message>
+        <source>Recent session history (latest 200)</source>
+        <translation>Istoricul recentei şedinţe (ultimele 200)</translation>
     </message>
 </context>
 <context>
@@ -7756,6 +14153,88 @@ Câmpuri suplimentare păstrate: %8</translation>
     </message>
 </context>
 <context>
+    <name>RoverDialog</name>
+    <message>
+        <source>Rover location history</source>
+        <translation>Istoricul locației Rover</translation>
+    </message>
+    <message>
+        <source>Manual QSO locations; no radio control</source>
+        <translation>Manual QSO; fără control radio</translation>
+    </message>
+    <message>
+        <source>A session records locator changes. New manual QSO use the position for their UTC minute. Other incoming QSO are not changed.</source>
+        <translation>O sesiune înregistrează schimbarea locatorului. Manual nou QSO Utilizați poziția lor UTC Alte intrări. QSO nu sunt schimbate.</translation>
+    </message>
+    <message>
+        <source>If positions change in the same minute, or an activation is active, enter My grid explicitly in the full QSO dialog.</source>
+        <translation>Dacă pozițiile se schimbă în același minut, sau o activare este activă, introduceți în mod explicit grila mea în dialogul complet QSO.</translation>
+    </message>
+    <message>
+        <source>New rover session name</source>
+        <translation>Nume nou al sesiunii rover</translation>
+    </message>
+    <message>
+        <source>Station locator</source>
+        <translation>Locator stație</translation>
+    </message>
+    <message>
+        <source>Rover station locator</source>
+        <translation>Locator pentru stația Rover</translation>
+    </message>
+    <message>
+        <source>Start rover</source>
+        <translation>Start rover</translation>
+    </message>
+    <message>
+        <source>Record position</source>
+        <translation>Poziția de înregistrare</translation>
+    </message>
+    <message>
+        <source>Close rover</source>
+        <translation>Închide rover-ul</translation>
+    </message>
+    <message>
+        <source>Active: %1 · current locator: %2</source>
+        <translation>Activ: %1 · localizator curent: %2</translation>
+    </message>
+    <message>
+        <source>No active rover session</source>
+        <translation>Nicio sesiune activă de rover</translation>
+    </message>
+    <message>
+        <source>Rover session history</source>
+        <translation>Istoricul sesiunii Rover</translation>
+    </message>
+</context>
+<context>
+    <name>SettingsTransfer</name>
+    <message>
+        <source>Unsupported station profile field: %1</source>
+        <translation>Câmp profil staţie nesusţinut: %1</translation>
+    </message>
+    <message>
+        <source>Unsupported settings section: %1</source>
+        <translation>Secţiunea setări fără suport: %1</translation>
+    </message>
+    <message>
+        <source>Invalid or unsupported cluster sources</source>
+        <translation>Surse de cluster nevalide sau nesusţinute</translation>
+    </message>
+    <message>
+        <source>Invalid or unsupported radio profile field</source>
+        <translation>Câmp de profil radio nevalabil sau nesusţinut</translation>
+    </message>
+    <message>
+        <source>Invalid or unsupported rotor gateway configuration</source>
+        <translation>Configurație nevalidă sau nesusținută a porții rotorului</translation>
+    </message>
+    <message>
+        <source>Invalid or unsupported watched files</source>
+        <translation>Fișiere nevalide sau nesuportate</translation>
+    </message>
+</context>
+<context>
     <name>SetupDialog</name>
     <message>
         <source>Setup</source>
@@ -7846,6 +14325,174 @@ Câmpuri suplimentare păstrate: %8</translation>
         <translation>Jurnale ADIF (*.adi *.adif)</translation>
     </message>
     <message>
+        <source>Yes</source>
+        <translation>Da.</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Nu.</translation>
+    </message>
+    <message>
+        <source>Title: %1</source>
+        <translation>Titlu: %1</translation>
+    </message>
+    <message>
+        <source>Revision: %1</source>
+        <translation>Revizuire: %1</translation>
+    </message>
+    <message>
+        <source>Callsigns: %1</source>
+        <translation>Indicatoare de apel: %1</translation>
+    </message>
+    <message>
+        <source>Dates: %1 – %2</source>
+        <translation>Date: %1 ? %2</translation>
+    </message>
+    <message>
+        <source>Source: %1</source>
+        <translation>Sursă: %1</translation>
+    </message>
+    <message>
+        <source>Verified: %1</source>
+        <translation>Verificat: %1</translation>
+    </message>
+    <message>
+        <source>Bands: %1</source>
+        <translation>Bande: %1</translation>
+    </message>
+    <message>
+        <source>Modes: %1</source>
+        <translation>Moduri: %1</translation>
+    </message>
+    <message>
+        <source>Objectives: %1</source>
+        <translation>Obiective: %1</translation>
+    </message>
+    <message>
+        <source>Station profile UUID: %1</source>
+        <translation>Profilul staţiei UUID: %1</translation>
+    </message>
+    <message>
+        <source>All profiles</source>
+        <translation>Toate profilurile</translation>
+    </message>
+    <message>
+        <source>Archived: %1</source>
+        <translation>Arhivat: %1</translation>
+    </message>
+    <message>
+        <source>Watch: %1</source>
+        <translation>Urmăriți: %1</translation>
+    </message>
+    <message>
+        <source>Watch objectives only: %1</source>
+        <translation>Numai obiective de ceas: %1</translation>
+    </message>
+    <message>
+        <source>unchanged</source>
+        <translation>nemetabolizată</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>activ</translation>
+    </message>
+    <message>
+        <source>Imported settings: state %1 · port %2. Applying changes the link immediately.</source>
+        <translation>Setări importate: starea %1 · portul %2. Aplicarea modificărilor link-ului imediat.</translation>
+    </message>
+    <message>
+        <source>Settings file saved, but its summary could not be read: %1</source>
+        <translation>Fișier de configurări salvat, dar rezumatul său nu a putut fi citit: %1</translation>
+    </message>
+    <message>
+        <source>Settings file saved. Excluded: %1 credential-related entries and %2 unclassified entries.</source>
+        <translation>Setări fișier salvat. Excludet: %1 intrări legate de credibilitate și %2 intrări neclasificate.</translation>
+    </message>
+    <message>
+        <source>Mark API request reviewed</source>
+        <translation>Marchează cererea API revizuită</translation>
+    </message>
+    <message>
+        <source>Have you checked the original request, the log and any external effects? This records that you reviewed an unknown outcome; it does not modify or resend any QSO. The reviewed key remains blocked without automatic expiry. Do not retry blindly with another key.</source>
+        <translation>Ați verificat cererea originală, jurnalul și orice efecte externe? Această înregistrare pe care ați analizat un rezultat necunoscut; nu modifică sau retrimite orice QSO. Cheia revizuită rămâne blocată fără expirare automată. Nu retry orbește cu o altă cheie.</translation>
+    </message>
+    <message>
+        <source>Review recorded; the original outcome remains unknown.</source>
+        <translation>Revizuire înregistrată; rezultatul original rămâne necunoscut.</translation>
+    </message>
+    <message>
+        <source>Review uncertain API notifications</source>
+        <translation>Revizuire notificări API incerte</translation>
+    </message>
+    <message>
+        <source>Have you checked these contacts and the affected services? The delivery outcome can remain unknown. This clears the warning without sending anything and retains the recorded API response for another 30 days.</source>
+        <translation>Ați verificat aceste contacte și serviciile afectate? Rezultatul de livrare poate rămâne necunoscut. Acest lucru șterge avertizarea fără a trimite nimic și păstrează răspunsul înregistrat API pentru încă 30 de zile.</translation>
+    </message>
+    <message>
+        <source>Warning cleared; delivery may still be unknown.</source>
+        <translation>Avertismentul a fost eliminat; livrarea poate fi încă necunoscută.</translation>
+    </message>
+    <message>
+        <source>Review LoTW batch</source>
+        <translation>Review LoTW lot</translation>
+    </message>
+    <message>
+        <source>After an application crash, TQSL may still be running; wait until it stops. Clear this checkpoint only after checking the original batch in LoTW and correcting local QSO statuses. Clearing does not mark any QSO as sent and can allow another upload.</source>
+        <translation>După un accident de aplicație, TQSL poate fi încă în funcțiune; așteptați până când se oprește. Goliți acest punct de control numai după verificarea lotului original în LoTW și corectarea statutelor locale QSO. Curățarea nu marchează niciun QSO trimis și poate permite o altă încărcare.</translation>
+    </message>
+    <message>
+        <source>Review HRDLog request</source>
+        <translation>Review cerere HRDLog</translation>
+    </message>
+    <message>
+        <source>Check the original QSO in HRDLog and correct its local status before clearing this warning. Clearing it does not mark the QSO as sent and can permit another request.</source>
+        <translation>Verificați QSO original în HRDLog și corecta starea sa locală înainte de a șterge acest avertisment. Curățarea nu marchează QSO ca trimis și poate permite o altă cerere.</translation>
+    </message>
+    <message>
+        <source>Review Wavelog request</source>
+        <translation>Cerere de revizuire a wavelog</translation>
+    </message>
+    <message>
+        <source>Check the original QSO in the Wavelog station identified below and correct its local status before clearing this warning. Clearing it does not mark the QSO as sent and can permit another request.</source>
+        <translation>Verificați QSO original în stația Wavelog identificate mai jos și corecta starea sa locală înainte de a șterge acest avertisment. Curățarea nu marchează QSO ca trimis și poate permite o altă cerere.</translation>
+    </message>
+    <message>
+        <source>Review CRX request</source>
+        <translation>Reexaminarea cererii CRX</translation>
+    </message>
+    <message>
+        <source>Check the original QSO in the remote CRX log and correct its local status before clearing this warning. Clearing it does not mark the QSO as sent and permits another request.</source>
+        <translation>Verificați QSO original în logul CRX de la distanță și corecta starea sa locală înainte de a șterge acest avertisment. Curățarea nu marchează QSO ca trimis și permite o altă cerere.</translation>
+    </message>
+    <message>
+        <source>Recover CRX request without original log</source>
+        <translation>Recuperare cerere CRX fără jurnal original</translation>
+    </message>
+    <message>
+        <source>Use this only if the original log file is unavailable or was replaced. Have you checked the remote CRX log? This records your review, clears the warning and permits another request. It does not update any local QSO; a retry may create a duplicate.</source>
+        <translation>Utilizați acest lucru numai în cazul în care fișierul jurnal original este indisponibil sau a fost înlocuit. Ați verificat jurnalul CRX de la distanță? Aceasta înregistrează recenzia dvs., șterge avertizarea și permite o altă cerere. Nu actualizează niciun QSO local; o retry poate crea un duplicat.</translation>
+    </message>
+    <message>
+        <source>Export settings</source>
+        <translation>Setări exportă</translation>
+    </message>
+    <message>
+        <source>JSON files (*.json)</source>
+        <translation>Fișiere JSON (*.json)</translation>
+    </message>
+    <message>
+        <source>Review settings file</source>
+        <translation>Review settings file</translation>
+    </message>
+    <message>
+        <source>Export protected credentials</source>
+        <translation>Acreditări protejate la export</translation>
+    </message>
+    <message>
+        <source>Import protected credentials</source>
+        <translation>Importul de acreditări protejate</translation>
+    </message>
+    <message>
         <source>Backup folder</source>
         <translation>Dosarul copiilor</translation>
     </message>
@@ -7856,6 +14503,218 @@ Câmpuri suplimentare păstrate: %8</translation>
     <message>
         <source>DecoDXLog %1 · Qt %2 · %3</source>
         <translation>DecoDXLog %1 · Qt %2 · %3</translation>
+    </message>
+    <message>
+        <source>Transfer settings</source>
+        <translation>Configurări de transfer</translation>
+    </message>
+    <message>
+        <source>Export portable settings and station profiles to JSON. Passwords are excluded. Some settings and external resources are not yet included; keep a full backup of your log.</source>
+        <translation>Exporta setările portabile și profilurile de stație la JSON. Parolele sunt excluse. Unele setări și resurse externe nu sunt încă incluse; păstrați o copie de rezervă completă a jurnalului.</translation>
+    </message>
+    <message>
+        <source>Contest and activation sessions, their serial numbers, and local API access keys stay with the original log or computer. Keep a log backup and create new API keys on the destination.</source>
+        <translation>Concursul și sesiunile de activare, numerele lor de serie, și local API tastele de acces sejur cu jurnalul original sau computer. Păstrați un jurnal de rezervă și de a crea noi chei API pe destinație.</translation>
+    </message>
+    <message>
+        <source>The settings file can contain identifying details of QSOs referenced by award claims.</source>
+        <translation>Fișierul setări poate conține detalii de identificare a QSOs menționate prin cererile de atribuire.</translation>
+    </message>
+    <message>
+        <source>Export settings…</source>
+        <translation>Exportă setările...</translation>
+    </message>
+    <message>
+        <source>Review settings file…</source>
+        <translation>Revizuiește fișierul setărilor...</translation>
+    </message>
+    <message>
+        <source>A settings import is pending for: %1</source>
+        <translation>Setările importă: %1</translation>
+    </message>
+    <message>
+        <source>Cancel pending settings import</source>
+        <translation>Anulează importările în curs</translation>
+    </message>
+    <message>
+        <source>Pending settings import cancelled.</source>
+        <translation>Setări în așteptare import anulat.</translation>
+    </message>
+    <message>
+        <source>Portable settings: %1 · Device settings: %2 · Station profiles: %3 (%4 new) · Resources: %5. Existing profiles and conflicting resources are kept.</source>
+        <translation>Configurări portabile: %1 Setări dispozitiv: %2 · Profilele staţiei: %3 (%4 noi) · Resurse: %5. Profilurile existente și resursele contradictorii sunt păstrate.</translation>
+    </message>
+    <message>
+        <source>Saved reports: %1 · Contest goals: %2 · DX campaigns: %3 · QSL costs: %4 · QSL selections: %5 · Current activity report: %6. Existing items with the same identity are kept.</source>
+        <translation>Rapoarte salvate: %1 · Scopul concursului: %2 · Campanii DX: %3 · Costuri QSL: %4 Selectii QSL: %5 · Raport de activitate actual: %6. Obiectele existente cu aceeași identitate sunt păstrate.</translation>
+    </message>
+    <message>
+        <source>yes</source>
+        <translation>da</translation>
+    </message>
+    <message>
+        <source>no</source>
+        <translation>nu</translation>
+    </message>
+    <message>
+        <source>Award claims: %1 · ready: %2 · already present: %3 · with missing QSOs: %4. These counts are checked again at import; see the activity log for skipped claims.</source>
+        <translation>Premii: %1 · gata: %2 · prezent deja: %3 · cu lipseste QSOs: %4. Aceste numere sunt verificate din nou la import; a se vedea jurnalul de activitate pentru cererile omise.</translation>
+    </message>
+    <message>
+        <source>Claims with missing QSOs (first five): %1</source>
+        <translation>Creanțe cu lipseste QSOs (primele cinci): %1</translation>
+    </message>
+    <message>
+        <source>Possible matching QSOs (candidate count in parentheses): %1. Suggestions are not linked automatically.</source>
+        <translation>Posibilă potrivire QSOs (numărătoare de candide în paranteze): %1. Sugestiile nu sunt conectate automat.</translation>
+    </message>
+    <message>
+        <source>Review each suggested QSO before choosing it. Only selected matches are imported; changed or deleted QSOs stop the import.</source>
+        <translation>Analiza fiecare sugerat QSO înainte de a alege ea. Numai meciurile selectate sunt importate; schimbat sau șterse QSOs opri importul.</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>Precedent</translation>
+    </message>
+    <message>
+        <source>Page %1 of %2</source>
+        <translation>Pagina %1 din %2</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>Următorul</translation>
+    </message>
+    <message>
+        <source>Do not associate</source>
+        <translation>Nu asociaţi</translation>
+    </message>
+    <message>
+        <source>The imported activity report replaces the current report filter in this log.</source>
+        <translation>Raportul de activitate importat înlocuieşte filtrul de raport curent din acest jurnal.</translation>
+    </message>
+    <message>
+        <source>Excluded from export: %1 credential-related entries and %2 unclassified entries.</source>
+        <translation>Exclus de la export: %1 intrări legate de credibilitate și %2 intrări neclasificate.</translation>
+    </message>
+    <message>
+        <source>Imported portable settings replace the corresponding settings on this computer when you restart.</source>
+        <translation>Setările portabile importate înlocuiesc setările corespunzătoare de pe acest computer atunci când reporniți.</translation>
+    </message>
+    <message>
+        <source>This file includes the number of backups to keep. A lower number can remove older backup copies during future cleanup. Check the backup settings after import.</source>
+        <translation>Acest fișier include numărul de backup-uri pentru a păstra. Un număr mai mic poate elimina copii de rezervă mai vechi în timpul curățării viitoare. Verificați setările de rezervă după import.</translation>
+    </message>
+    <message>
+        <source>Saved log filters are merged by name. Existing conflicting filters are kept; filters from older files with an unidentifiable station are skipped.</source>
+        <translation>Filtrele de jurnal salvate sunt unite după nume. Filtrele contradictorii existente sunt păstrate; filtrele din fișierele mai vechi cu o stație neidentificabilă sunt omise.</translation>
+    </message>
+    <message>
+        <source>Existing CRX logbook and Wavelog station selections are kept when these services are already configured here.</source>
+        <translation>Jurnalele CRX existente şi selecţiile de staţii Wavelog sunt păstrate atunci când aceste servicii sunt deja configurate aici.</translation>
+    </message>
+    <message>
+        <source>An existing cloud account keeps its server and synchronization preferences.</source>
+        <translation>Un cont cloud existent își păstrează serverul și preferințele de sincronizare.</translation>
+    </message>
+    <message>
+        <source>Cluster sources are merged by identity. Login commands are included only in the protected credentials file; restart after importing settings and disable the matching source before restoring commands.</source>
+        <translation>Sursele de clustere sunt fuzionate prin identitate. Comenzile de autentificare sunt incluse doar în fișierul de acreditări protejate; reporniți după importarea setărilor și dezactivați sursa de potrivire înainte de restaurarea comenzilor.</translation>
+    </message>
+    <message>
+        <source>Include device settings (review ports and paths after import)</source>
+        <translation>Include setările dispozitivului (revizuire porturi și căi după import)</translation>
+    </message>
+    <message>
+        <source>Imported watched files and Decodium recovery are disabled until you review their paths. CAT sharing, automatic rotor following and band routing also stay off.</source>
+        <translation>Fişierele urmărite importate şi recuperarea Decodiumului sunt dezactivate până când veţi revizui traseele lor. CAT partajare, rotor automat următor şi rutarea bandă, de asemenea, staţi off.</translation>
+    </message>
+    <message>
+        <source>The imported N1MM port waits for review in the connection settings; the local port is kept.</source>
+        <translation>Portul importat N1MM aşteaptă revizuirea în setările de conectare; portul local este păstrat.</translation>
+    </message>
+    <message>
+        <source>The imported local API port waits for review in the connection settings; the local port is kept.</source>
+        <translation>Portul API local importat aşteaptă revizuirea în setările de conectare; portul local este păstrat.</translation>
+    </message>
+    <message>
+        <source>Imported UDP addresses and port wait for review in the connection settings; local values are kept.</source>
+        <translation>Adrese UDP importate și port așteptați pentru revizuire în setările de conectare; valorile locale sunt păstrate.</translation>
+    </message>
+    <message>
+        <source>Imported DecoLink and HamHub settings wait for review in the connection settings; local values are kept.</source>
+        <translation>Setările importate DecoLink și HamHub așteaptă revizuirea în setările de conectare; valorile locale sunt păstrate.</translation>
+    </message>
+    <message>
+        <source>Radio profiles are merged by identity. Existing profiles and the active local selection are kept.</source>
+        <translation>Profilurile radio sunt unite de identitate. Profilele existente şi selecţia locală activă sunt păstrate.</translation>
+    </message>
+    <message>
+        <source>Existing window mirrors are kept. Imported mirrors start with mouse forwarding disabled; review their target before enabling it.</source>
+        <translation>Oglinzile de fereastră existente sunt păstrate. Oglinzile importate încep cu mouse-ul care transmite dezactivat; revizuiți ținta lor înainte de a o permite.</translation>
+    </message>
+    <message>
+        <source>Prepare import for next start</source>
+        <translation>Pregătiți import pentru următorul start</translation>
+    </message>
+    <message>
+        <source>Import prepared. Close and reopen DecoDXLog with this log to apply it.</source>
+        <translation>Import pregătit. Închideți și redeschideți DecoDXLog cu acest jurnal pentru a-l aplica.</translation>
+    </message>
+    <message>
+        <source>Protected service credentials</source>
+        <translation>Acreditări privind serviciul protejat</translation>
+    </message>
+    <message>
+        <source>Optional separate encrypted file for service accounts, including station-specific accounts. Import station profiles first. Existing credentials stay unchanged. Automatic QSL uploads are paused during import and can be re-enabled afterwards.</source>
+        <translation>Fişier criptat separat opţional pentru conturi de service, inclusiv conturi specifice staţiei. Profilurile staţiei de import mai întâi. Acreditările existente rămân neschimbate. Uploadurile automate QSL sunt întrerupte în timpul importului şi pot fi re-instalate după aceea.</translation>
+    </message>
+    <message>
+        <source>The DecoDXLog Cloud sign-in is not included. Sign in again on the destination computer after importing.</source>
+        <translation>Nu este inclusÄ sign-in-ul DecodXLog Cloud. Autentifică-te din nou pe computerul destinatie dupÄ importare.</translation>
+    </message>
+    <message>
+        <source>If a HamHub credential is imported, the HamHub link stays off until you enable it again.</source>
+        <translation>Dacă un HamHub credential este importat, link-ul HamHub rămâne oprit până când îl activați din nou.</translation>
+    </message>
+    <message>
+        <source>New cluster sources are imported disabled. Restore their credentials and commands, then enable them when ready. Existing sources are unchanged.</source>
+        <translation>Noile surse de clustere sunt importate dezactivate. Restabilește-le acreditările și comenzile, apoi permiteți-le atunci când sunt gata. Sursele existente sunt neschimbate.</translation>
+    </message>
+    <message>
+        <source>The protected file also contains cluster login commands. Import settings and restart first, then disable each matching cluster source before restoring commands. Restored commands are stored in the normal settings file.</source>
+        <translation>Fișierul protejat conține și comenzi de conectare a clusterului. Importați setările și reporniți mai întâi, apoi dezactivați fiecare sursă de cluster de potrivire înainte de a restabili comenzile. Comenzile restaurate sunt stocate în fișierul de setări normale.</translation>
+    </message>
+    <message>
+        <source>A restored legacy Club Log application API key is saved in the system keystore. Older existing keys may still be in the normal settings file.</source>
+        <translation>O moștenire Club Log refăcută cheie API este salvată în keystore sistem. Cheile existente mai vechi pot fi încă în fișierul setările normale.</translation>
+    </message>
+    <message>
+        <source>Export available credentials even if some need review</source>
+        <translation>Exportul acreditărilor disponibile, chiar dacă unele necesită revizuire</translation>
+    </message>
+    <message>
+        <source>The file will be incomplete if credentials are unavailable. They remain unchanged on this computer; the result reports how many were omitted.</source>
+        <translation>Fișierul va fi incomplet în cazul în care acreditările nu sunt disponibile. Acestea rămân neschimbate pe acest computer; rezultatele raportează câte au fost omise.</translation>
+    </message>
+    <message>
+        <source>Protected credential transfer needs the system keychain and OpenSSL.</source>
+        <translation>Transferul de credibilitate protejat are nevoie de cheia de sistem și OpenSSL.</translation>
+    </message>
+    <message>
+        <source>File password (at least 12 characters for export)</source>
+        <translation>Parolă fișier (cel puțin 12 caractere pentru export)</translation>
+    </message>
+    <message>
+        <source>Repeat password for export</source>
+        <translation>Repetă parola pentru export</translation>
+    </message>
+    <message>
+        <source>Export protected credentials…</source>
+        <translation>Exportă acreditări protejate...</translation>
+    </message>
+    <message>
+        <source>Import protected credentials…</source>
+        <translation>Importă acreditări protejate...</translation>
     </message>
     <message>
         <source>Log file</source>
@@ -7892,6 +14751,10 @@ Câmpuri suplimentare păstrate: %8</translation>
     <message>
         <source>Load newer cty.csv…</source>
         <translation>Încarcă un cty.csv mai nou…</translation>
+    </message>
+    <message>
+        <source>CTY.DAT: %1. Updated automatically; CTY.CSV supplies DXCC numbers and remains the fallback.</source>
+        <translation>CTY.DAT: %1. Actualizat automat; CTY.CSV furnizează numere DXCC și rămâne de rezervă.</translation>
     </message>
     <message>
         <source>Source: %1. Updated files: country-files.com (AD1C). New QSOs from Decodium and manual entries get DXCC, country, zones and continent automatically; imported ADIF is kept as it is.</source>
@@ -7958,6 +14821,38 @@ Câmpuri suplimentare păstrate: %8</translation>
         <translation>Același indicativ, bandă și mod/submod în această fereastră contează ca același QSO.</translation>
     </message>
     <message>
+        <source>Accessibility</source>
+        <translation>Accesibilitate</translation>
+    </message>
+    <message>
+        <source>Interface size</source>
+        <translation>Dimensiunea interfeței</translation>
+    </message>
+    <message>
+        <source>Normal (100%)</source>
+        <translation>Normal (100%)</translation>
+    </message>
+    <message>
+        <source>Large (125%)</source>
+        <translation>Mare (125%)</translation>
+    </message>
+    <message>
+        <source>Very large (150%)</source>
+        <translation>Foarte mare (150%)</translation>
+    </message>
+    <message>
+        <source>Restart DecoDXLog to apply the interface size.</source>
+        <translation>Reporniți DecoDXLog pentru a aplica dimensiunea interfeței.</translation>
+    </message>
+    <message>
+        <source>High contrast</source>
+        <translation>Contrast ridicat</translation>
+    </message>
+    <message>
+        <source>Increased spacing</source>
+        <translation>Spațiere crescută</translation>
+    </message>
+    <message>
         <source>Theme</source>
         <translation>Temă</translation>
     </message>
@@ -8022,6 +14917,18 @@ Câmpuri suplimentare păstrate: %8</translation>
         <translation>Decodium / WSJT-X UDP</translation>
     </message>
     <message>
+        <source>Imported UDP settings are waiting for review. Loading them below does not change the connection until you press Apply.</source>
+        <translation>Setările UDP importate așteaptă revizuirea. Încărcarea lor de mai jos nu modifică conexiunea până nu apăsați Aplicați.</translation>
+    </message>
+    <message>
+        <source>Use imported UDP settings</source>
+        <translation>Folosește setările UDP importate</translation>
+    </message>
+    <message>
+        <source>Discard imported UDP settings</source>
+        <translation>Aruncați setările UDP importate</translation>
+    </message>
+    <message>
         <source>Port</source>
         <translation>Port</translation>
     </message>
@@ -8074,8 +14981,196 @@ Câmpuri suplimentare păstrate: %8</translation>
         <translation>negăsit: alege-l</translation>
     </message>
     <message>
+        <source>Imported N1MM port %1 is waiting for review. Loading it below does not start the listener until you press Apply.</source>
+        <translation>Portul N1MM importat %1 așteaptă revizuirea. Încărcarea acestuia de mai jos nu începe ascultătorul până nu apăsați Aplicați.</translation>
+    </message>
+    <message>
+        <source>Use imported port</source>
+        <translation>Utilizare port importat</translation>
+    </message>
+    <message>
+        <source>Discard imported port</source>
+        <translation>Aruncaţi portul importat</translation>
+    </message>
+    <message>
+        <source>Imported API port %1 is waiting for review. Loading it below does not start the interface until you press Apply.</source>
+        <translation>Portul API importat %1 aşteaptă revizuirea. Încărcarea acestuia de mai jos nu începe interfaţa până când nu apăsaţi Aplicaţi.</translation>
+    </message>
+    <message>
+        <source>Full access key (can log QSO)</source>
+        <translation>Tasta acces complet (poate loga QSO)</translation>
+    </message>
+    <message>
+        <source>Read-only key (cannot log QSO)</source>
+        <translation>Tasta numai pentru citire (nu poate fi log QSO)</translation>
+    </message>
+    <message>
+        <source>Replace read-only key</source>
+        <translation>Înlocuiește cheia numai pentru citire</translation>
+    </message>
+    <message>
+        <source>Create read-only key</source>
+        <translation>Creează o cheie numai pentru citire</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Revocare</translation>
+    </message>
+    <message>
+        <source>Extension read-only keys</source>
+        <translation>Cheile numai pentru citire ale extensiei</translation>
+    </message>
+    <message>
+        <source>Keys are stored in local settings. Give each trusted extension only the reads it needs; removing an extension does not revoke its key automatically.</source>
+        <translation>Cheile sunt stocate în setările locale. Oferi fiecare extensie de încredere doar citirile de care are nevoie; eliminarea unei extinderi nu revocă automat cheia.</translation>
+    </message>
+    <message>
+        <source>Extension ID</source>
+        <translation>ID-ul de prelungire</translation>
+    </message>
+    <message>
+        <source>Create extension key</source>
+        <translation>Creează tasta de extensie</translation>
+    </message>
+    <message>
+        <source>QSO</source>
+        <translation>QSO</translation>
+    </message>
+    <message>
+        <source>Tracker</source>
+        <translation>Tracker</translation>
+    </message>
+    <message>
+        <source>Worked status</source>
+        <translation>Starea de funcționare</translation>
+    </message>
+    <message>
+        <source>App status</source>
+        <translation>Stare aplicație</translation>
+    </message>
+    <message>
+        <source>QSO events</source>
+        <translation>Evenimente QSO</translation>
+    </message>
+    <message>
+        <source>Review unresolved API requests</source>
+        <translation>Revizuirea cererilor API nerezolvate</translation>
+    </message>
+    <message>
+        <source>A request may still be running or may have stopped before or after saving QSO. Check the log before any retry; this view does not clear requests. Showing at most 50 requests per page and 10 contacts each.</source>
+        <translation>O cerere poate fi încă difuzate sau pot fi oprit înainte sau după salvarea QSO. Verificați jurnalul înainte de orice retry; această vizualizare nu clarifică cererile. Afișează cel mult 50 de cereri pe pagină și 10 contacte fiecare.</translation>
+    </message>
+    <message>
+        <source>No unresolved API requests found in this log.</source>
+        <translation>Nu există cereri API nerezolvate găsite în acest jurnal.</translation>
+    </message>
+    <message>
+        <source>No unresolved requests on this page; refresh the list.</source>
+        <translation>Nu există cereri nerezolvate pe această pagină; reîmprospătați lista.</translation>
+    </message>
+    <message>
+        <source>Request %1 · %2 · source %3</source>
+        <translation>Cerere %1 · %2 · sursă %3</translation>
+    </message>
+    <message>
+        <source>Requested serial: %1 · exchange: %2</source>
+        <translation>Serial solicitat: %1 · schimb: %2</translation>
+    </message>
+    <message>
+        <source>not supplied</source>
+        <translation>nealimentat</translation>
+    </message>
+    <message>
+        <source>Possible match in log</source>
+        <translation>Posibilă potrivire în jurnal</translation>
+    </message>
+    <message>
+        <source>No duplicate found</source>
+        <translation>Nu s-a găsit niciun duplicat</translation>
+    </message>
+    <message>
+        <source>Match not checked</source>
+        <translation>Nu s-a verificat meciul</translation>
+    </message>
+    <message>
+        <source>Repeated field %1 has conflicting values; inspect the original request.</source>
+        <translation>Câmpul repetat %1 are valori contradictorii; inspectează cererea originală.</translation>
+    </message>
+    <message>
+        <source>Contact details are incomplete; inspect the original request.</source>
+        <translation>Datele de contact sunt incomplete; inspectaţi cererea originală.</translation>
+    </message>
+    <message>
+        <source>Mark reviewed…</source>
+        <translation>Mark revăzut...</translation>
+    </message>
+    <message>
+        <source>Matches use the duplicate check at review time; verify each contact in the log before acting.</source>
+        <translation>Potrivirile folosesc verificarea duplicatului la momentul revizuirii; verifică fiecare contact din jurnal înainte de a acționa.</translation>
+    </message>
+    <message>
+        <source>Page %1</source>
+        <translation>Pagina %1</translation>
+    </message>
+    <message>
+        <source>Notifications may still be in progress or may have stopped. Check the QSO and each service before taking action. Remote delivery is not guaranteed.</source>
+        <translation>Notificările pot fi încă în curs sau pot fi oprite. Verificați QSO și fiecare serviciu înainte de a lua măsuri. Livrarea la distanță nu este garantată.</translation>
+    </message>
+    <message>
+        <source>No uncertain API notifications on this page.</source>
+        <translation>Nu există notificări API incerte pe această pagină.</translation>
+    </message>
+    <message>
+        <source>The log changed; reload the notification.</source>
+        <translation>Jurnalul s-a schimbat; reîncărcați notificarea.</translation>
+    </message>
+    <message>
+        <source>Request %1 · %2 · %3 QSO</source>
+        <translation>Cerere %1 · %2 · %3 QSO</translation>
+    </message>
+    <message>
+        <source>QSO ID %1 · original contact no longer found · UUID %2</source>
+        <translation>QSO ID %1 · contact original nu mai este găsit · UUID %2</translation>
+    </message>
+    <message>
+        <source>%1 · %2 UTC · %3 · %4 · ID %5 · %6</source>
+        <translation>%1 · %2 UTC · %3 · %4 · ID %5 · %6</translation>
+    </message>
+    <message>
+        <source>deleted; current log data</source>
+        <translation>șterse; datele jurnalului curent</translation>
+    </message>
+    <message>
+        <source>changed since save; current log data</source>
+        <translation>schimbat de la salvare; datele jurnalului curent</translation>
+    </message>
+    <message>
+        <source>unchanged since save</source>
+        <translation>neschimbată deoarece salvează</translation>
+    </message>
+    <message>
+        <source>Could not load this page; reload the notification.</source>
+        <translation>Nu s-a putut încărca această pagină; reîncărca notificarea.</translation>
+    </message>
+    <message>
+        <source>QSO page %1</source>
+        <translation>QSO pagina %1</translation>
+    </message>
+    <message>
+        <source>View every QSO page before marking this notification reviewed.</source>
+        <translation>Vizualizați fiecare pagină QSO înainte de a marca această notificare revizuită.</translation>
+    </message>
+    <message>
         <source>DecoLink · log towards Decodium</source>
         <translation>DecoLink · jurnalul spre Decodium</translation>
+    </message>
+    <message>
+        <source>Apply imported link settings</source>
+        <translation>Aplică setările de legătură importate</translation>
+    </message>
+    <message>
+        <source>Discard imported link settings</source>
+        <translation>Eliminaţi setările de legături importate</translation>
     </message>
     <message>
         <source>Share the log with Decodium</source>
@@ -8266,6 +15361,46 @@ Câmpuri suplimentare păstrate: %8</translation>
         <translation>Renunță</translation>
     </message>
     <message>
+        <source>Campaign conflict. Local: %1, revision %2, %3, %4 to %5. Cloud: %6, revision %7, %8, %9 to %10.</source>
+        <translation>Conflictul de campanie. %1, revizie %2, %3, %4 la %5Cloud: %6, revizie %7, %8, %9 la %10.</translation>
+    </message>
+    <message>
+        <source>Local campaign details</source>
+        <translation>Detalii privind campania locală</translation>
+    </message>
+    <message>
+        <source>Cloud campaign details</source>
+        <translation>Detaliile campaniei Cloud</translation>
+    </message>
+    <message>
+        <source>Keep local campaign</source>
+        <translation>Menţineţi campania locală</translation>
+    </message>
+    <message>
+        <source>Use Cloud campaign</source>
+        <translation>Folosește campania Cloud</translation>
+    </message>
+    <message>
+        <source>%1 was deleted remotely but has local edits. Keep local to send it again, or accept the remote deletion; the local version remains in history.</source>
+        <translation>%1 a fost șters de la distanță, dar are editări locale. Păstrați locale pentru a trimite din nou, sau accepta ștergerea la distanță; versiunea locală rămâne în istorie.</translation>
+    </message>
+    <message>
+        <source>Keep local QSO</source>
+        <translation>Păstrează localul QSO</translation>
+    </message>
+    <message>
+        <source>Accept remote deletion</source>
+        <translation>Acceptă ștergerea la distanță</translation>
+    </message>
+    <message>
+        <source>Cloud passwords may replace passwords already on this device, or a previous import was interrupted. Allowing a retry can replace local service passwords with the cloud versions. You can turn password sync off to keep the local values.</source>
+        <translation>Parola cloud poate înlocui parolele deja pe acest dispozitiv, sau un import anterior a fost întrerupt. Permiterea unei retry poate înlocui parolele de serviciu locale cu versiunile cloud. Puteți opri sincronizarea parolei pentru a păstra valorile locale.</translation>
+    </message>
+    <message>
+        <source>Allow cloud retry</source>
+        <translation>Permite rejudecarea norilor</translation>
+    </message>
+    <message>
         <source>Danger zone</source>
         <translation>Zonă periculoasă</translation>
     </message>
@@ -8302,6 +15437,18 @@ Câmpuri suplimentare păstrate: %8</translation>
         <translation>O dată pe zi</translation>
     </message>
     <message>
+        <source>Confirmations are matched by call, band, mode group (data, CW, phone) and time within 30 minutes, as LoTW does. A confirmed QSO becomes a new revision; grid, zones, state and county from LoTW update the matched contact. Earlier values remain in its history. Uploading to LoTW still goes through TQSL.</source>
+        <translation>Confirmarea se corelează cu apelul, banda, grupul de mod (date; CW, telefon) și timp în 30 de minute, ca LoTW O confirmare. QSO devine o nouă revizuire; grilă, zone, stat și județ LoTW Actualizează contactul potrivit. Valorile anterioare rămân în istoria sa. Se încarcă la LoTW încă trece prin TQSL.</translation>
+    </message>
+    <message>
+        <source>Include QRZ Logbook</source>
+        <translation>Include jurnalul QRZ</translation>
+    </message>
+    <message>
+        <source>eQSL: the eQSLs received in the Inbox, without the SWL reports. QRZ Logbook: the QSOs of your logbook on QRZ that the other station confirmed. Only what arrived after the last download. Auto sync uses credentials from QSL services or a station profile. Enable QRZ Logbook here to include it in automatic confirmation checks. Confirmations are matched as for LoTW.</source>
+        <translation>eQSL: eQSL primite în Inbox, fără rapoartele SWL. QRZ Jurnal: QSOs din jurnalul de bord pe QRZ că cealaltă stație a confirmat. Doar ceea ce a sosit după ultima descărcare. Sincronizare automată folosește acreditări de la servicii QSL sau un profil stație. Activați QRZ Jurnal de bord aici pentru a-l include în verificări de confirmare automată. Confirmarea sunt potrivite ca pentru LoTW.</translation>
+    </message>
+    <message>
         <source>Sending to LoTW (TQSL)</source>
         <translation>Trimiterea către LoTW (TQSL)</translation>
     </message>
@@ -8318,8 +15465,36 @@ Câmpuri suplimentare păstrate: %8</translation>
         <translation>Certificatul rămâne în TQSL: DecoDXLog scrie un ADIF temporar, TQSL îl semnează și îl trimite. Dublurile nu sunt o eroare, LoTW păstrează pur și simplu ce are deja. Trimiterea, trimiterea automată și contoarele sunt în fila QSL de jos.</translation>
     </message>
     <message>
+        <source>LoTW batch awaiting review: %1 contacts, location %2, log %3. No new LoTW upload can start until reviewed.</source>
+        <translation>LoTW lot în aşteptarea revizuirii: %1 contacts, location %2, log %3. No new LoTW upload can start till reviewed.</translation>
+    </message>
+    <message>
+        <source>Acknowledge reviewed LoTW batch…</source>
+        <translation>Confirmați reviewed LoTW lot...</translation>
+    </message>
+    <message>
         <source>the key Club Log gave you</source>
         <translation>cheia pe care ți-a dat-o Club Log</translation>
+    </message>
+    <message>
+        <source>CRX request awaiting review: %1 · %2 · %3 %4 UTC · %5 · log %6. Check the remote log before retrying.</source>
+        <translation>Cererea CRX în așteptare de revizuire: %1 · %2 · %3 %4 UTC · %5 · jurnal %6Verificaţi jurnalul de la distanţă înainte de a încerca din nou.</translation>
+    </message>
+    <message>
+        <source>CRX log ID: %1 · CRX QSO ID: %2 · Local QSO ID: %3</source>
+        <translation>Carte de identitate CRX: %1 · CRX QSO ID: %2 · Local QSO ID: %3</translation>
+    </message>
+    <message>
+        <source>Acknowledge reviewed CRX request…</source>
+        <translation>Confirmă cererea CRX revizuită...</translation>
+    </message>
+    <message>
+        <source>Original log unavailable: review CRX request…</source>
+        <translation>Jurnal original indisponibil: recenzie CRX cerere...</translation>
+    </message>
+    <message>
+        <source>CRX recovery reviews (latest first; retained locally, up to 100)</source>
+        <translation>Recuperări ale CRX (ultimul prim; reținut la nivel local, până la 100)</translation>
     </message>
     <message>
         <source>Logbook on CRX</source>
@@ -8336,6 +15511,14 @@ Câmpuri suplimentare păstrate: %8</translation>
     <message>
         <source>Send QSOs from</source>
         <translation>Trimite QSO-urile de la</translation>
+    </message>
+    <message>
+        <source>HRDLog request awaiting review: %1 · %2 %3 UTC · %4 · local QSO %5 · log %6. Check HRDLog before retrying.</source>
+        <translation>Cerere HRDLog în așteptare de revizuire: %1 · %2 %3 UTC · %4 · local QSO %5 · log %6. Verificați HRDLog înainte de retrying.</translation>
+    </message>
+    <message>
+        <source>Acknowledge reviewed HRDLog request…</source>
+        <translation>Confirmaţi recenzia cererii HRDLog...</translation>
     </message>
     <message>
         <source>QSL by email</source>
@@ -8914,6 +16097,34 @@ Câmpuri suplimentare păstrate: %8</translation>
         <translation>Wavelog (și Cloudlog) este jurnalul web de pe site-ul tău. Mai jos vrea adresa site-ului (de exemplu log.siteulmeu.ro) și o cheie API cu drepturi de citire și scriere, făcută în Wavelog la Account → API keys; apoi stația în care să scrie. Trimiterea, trimiterea automată și contoarele sunt în fila QSL de jos.</translation>
     </message>
     <message>
+        <source>Wavelog request awaiting review: %1 · %2 %3 UTC · %4 · local QSO %5 · log %6 · server %7 · station %8. Check the original Wavelog server before retrying.</source>
+        <translation>Cerere de wavelog în aşteptarea revizuirii: %1 · %2 %3 UTC · %4 · local QSO %5 · jurnal %6 · server %7 · stație %8. Verificați serverul Wavelog original înainte de a încerca din nou.</translation>
+    </message>
+    <message>
+        <source>Acknowledge reviewed Wavelog request…</source>
+        <translation>Recunoaste cererea revăzut Wavelog...</translation>
+    </message>
+    <message>
+        <source>Radio profiles could not be read. The original settings were kept; restore a settings backup before changing radio profiles.</source>
+        <translation>Profilurile radio nu au putut fi citite. Configurările originale au fost păstrate; restaurați o copie de rezervă a setărilor înainte de a schimba profilurile radio.</translation>
+    </message>
+    <message>
+        <source>Imported radio profiles: %1. You can use them while keeping the unreadable original locally. Restart DecoDXLog to apply them; the radio remains disconnected.</source>
+        <translation>Profiluri radio importate: %1. Le puteți utiliza în timp ce păstrați original necitit local. Reporniți DecoDXLog pentru a le aplica; radioul rămâne deconectat.</translation>
+    </message>
+    <message>
+        <source>Use imported radio profiles</source>
+        <translation>Utilizarea profilurilor radio importate</translation>
+    </message>
+    <message>
+        <source>Imported profiles are ready. Restart DecoDXLog to use them.</source>
+        <translation>Profilurile importate sunt gata. Reporniți DecodDXLog pentru a le utiliza.</translation>
+    </message>
+    <message>
+        <source>Could not prepare radio profile recovery. The original settings are still kept.</source>
+        <translation>Nu s-a putut pregăti recuperarea profilului radio. Configurările originale sunt încă păstrate.</translation>
+    </message>
+    <message>
         <source>flrig (XML-RPC)</source>
         <translation>flrig (XML-RPC)</translation>
     </message>
@@ -8938,12 +16149,20 @@ Câmpuri suplimentare păstrate: %8</translation>
         <translation>de exemplu COM5, COM9</translation>
     </message>
     <message>
+        <source>TS-590S: CAT DATA SEND selects the radio&apos;s USB/ACC2 data input for generic CAT PTT commands, independently of mode. Explicit microphone or data requests from a CAT client are respected. Select the input in the radio&apos;s menu 63. For generic front-microphone PTT, select The CAT itself (RIG).</source>
+        <translation>TS-590S: CAT DATE SEND selectează datele USB/ACC2 ale radioului pentru informații generice CAT PTT comenzi, independent de modul. Microfon explicit sau cereri de date de la o CAT Clientul este respectat. Selectaţi intrarea în meniul de radio 63. PTT, selectați CAT se (RIG).</translation>
+    </message>
+    <message>
         <source>Reserved ports are not offered in the lists, are skipped when looking for the radio and are never opened for the CAT, the PTT, the CW key, the rotor or the SO2R box. To share the radio with Decodium, use its shared virtual port (DecoPort, a COM pair created by com0com): pick that port here, the same radio model as Decodium and its speed, or press Find the radio.</source>
         <translation>Porturile rezervate nu apar în liste, sunt sărite la căutarea radioului și nu se deschid niciodată pentru CAT, PTT, cheia CW, rotor sau cutia SO2R. Pentru a împărți radioul cu Decodium, folosește portul său virtual partajat (DecoPort, o pereche COM creată de com0com): alege aici acel port, același model de radio ca Decodium și viteza lui, sau apasă Găsește radioul.</translation>
     </message>
     <message>
         <source>The port chosen above is reserved: DecoDXLog will not open it. Pick another one.</source>
         <translation>Portul ales mai sus este rezervat: DecoDXLog nu îl va deschide. Alege altul.</translation>
+    </message>
+    <message>
+        <source>CAT DATA SEND (USB/ACC2)</source>
+        <translation>SEND DE DATE CAT (USB/ACC2)</translation>
     </message>
     <message>
         <source>Advanced serial parameters</source>
@@ -9022,8 +16241,20 @@ Câmpuri suplimentare păstrate: %8</translation>
         <translation>Permite emisia</translation>
     </message>
     <message>
+        <source>Allow connections from the local network</source>
+        <translation>Permite conexiunile din rețeaua locală</translation>
+    </message>
+    <message>
+        <source>Local network clients can connect without a password. Control and transmit permissions apply to all connected clients. Protect this port with your firewall and never forward it to the Internet.</source>
+        <translation>Clientii retelei locale se pot conecta fara parola. Controlul si transmiterea permisiunilor se aplica tuturor clientilor conectati. Protejati acest port cu firewall-ul dvs. si niciodata nu il transmiteti la Internet.</translation>
+    </message>
+    <message>
         <source>Listening on 127.0.0.1:%1 · connected programs: %2 · in the other programs choose &quot;Hamlib NET rigctl&quot; with 127.0.0.1:%1</source>
         <translation>Ascultă pe 127.0.0.1:%1 · programe conectate: %2 · în celelalte programe alege &quot;Hamlib NET rigctl&quot; cu 127.0.0.1:%1</translation>
+    </message>
+    <message>
+        <source>Listening on the local network, port %1 · connected programs: %2</source>
+        <translation>Ascultare pe reteaua locala, portul %1 · programe conectate: %2</translation>
     </message>
     <message>
         <source>Sharing not started: %1</source>
@@ -9066,6 +16297,14 @@ Câmpuri suplimentare păstrate: %8</translation>
         <translation>K1EL WinKeyer</translation>
     </message>
     <message>
+        <source>Enable reviewed keyer</source>
+        <translation>Activează cheia revizuită</translation>
+    </message>
+    <message>
+        <source>review port before opening</source>
+        <translation>port de revizuire înainte de deschidere</translation>
+    </message>
+    <message>
         <source>WinKeyer v%1 ready</source>
         <translation>WinKeyer v%1 pregătit</translation>
     </message>
@@ -9080,6 +16319,66 @@ Câmpuri suplimentare păstrate: %8</translation>
     <message>
         <source>SO2R · two radios</source>
         <translation>SO2R · două stații</translation>
+    </message>
+    <message>
+        <source>Spot routing by band. Routed spots tune only the selected radio and do not change the active entry, transmit focus or Decodium. Unavailable radios are not substituted.</source>
+        <translation>Spot rutare de bandă. spoturi rutate ton numai radioul selectat și nu schimba intrarea activă, transmisie focalizare sau Decodium. Radiourile disponibile nu sunt substituite.</translation>
+    </message>
+    <message>
+        <source>Apply radio rules to band changes too</source>
+        <translation>Aplică regulile radio şi la schimbările de bandă</translation>
+    </message>
+    <message>
+        <source>Routed tuning requires the selected radio to report RX. A transmission reported by Decodium also blocks tuning.</source>
+        <translation>Reglarea rutei necesită ca radioul selectat să raporteze RX. O transmisie raportată de Decodium blochează de asemenea tuningul.</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Implicit</translation>
+    </message>
+    <message>
+        <source>Radio 1</source>
+        <translation>Radio 1</translation>
+    </message>
+    <message>
+        <source>Radio 2</source>
+        <translation>Radio 2</translation>
+    </message>
+    <message>
+        <source>Second rotor</source>
+        <translation>Al doilea rotor</translation>
+    </message>
+    <message>
+        <source>Protocol</source>
+        <translation>Protocol</translation>
+    </message>
+    <message>
+        <source>rotor 2 connected</source>
+        <translation>rotor 2 conectat</translation>
+    </message>
+    <message>
+        <source>rotor 2 not connected</source>
+        <translation>rotor 2 neconectat</translation>
+    </message>
+    <message>
+        <source>Stop rotor 2</source>
+        <translation>Opriţi rotorul 2</translation>
+    </message>
+    <message>
+        <source>Automatically point the assigned rotor when tuning a routed spot</source>
+        <translation>Punctul automat al rotorului atribuit atunci când reglează un punct de rutare</translation>
+    </message>
+    <message>
+        <source>Rotor 2 antenna offsets are in degrees; zero means the antenna follows the rotor heading.</source>
+        <translation>Offset-urile antenei Rotor 2 sunt în grade; zero înseamnă că antena urmează direcția rotorului.</translation>
+    </message>
+    <message>
+        <source>Rotor 1</source>
+        <translation>Rotor 1</translation>
+    </message>
+    <message>
+        <source>Rotor 2</source>
+        <translation>Rotor 2</translation>
     </message>
     <message>
         <source>Second radio</source>
@@ -9307,7 +16606,7 @@ Câmpuri suplimentare păstrate: %8</translation>
     </message>
     <message>
         <source>Profile name</source>
-        <translation type="unfinished">Numele profilului</translation>
+        <translation>Numele profilului</translation>
     </message>
     <message>
         <source>New</source>
@@ -9319,7 +16618,7 @@ Câmpuri suplimentare păstrate: %8</translation>
     </message>
     <message>
         <source>Delete</source>
-        <translation type="unfinished">Șterge</translation>
+        <translation>Șterge</translation>
     </message>
     <message>
         <source>Each profile stores the CAT link, radio model, serial parameters, PTT/keyer ports and decoder audio device. Changes are saved automatically. The selected profile is restored when DecoDXLog starts again.</source>
@@ -9380,6 +16679,97 @@ Câmpuri suplimentare păstrate: %8</translation>
     <message>
         <source>Updating DXCC in the background…</source>
         <translation>Se actualizează DXCC în fundal…</translation>
+    </message>
+</context>
+<context>
+    <name>SotaCatalogue</name>
+    <message>
+        <source>Cannot commit the catalogue file.</source>
+        <translation>Nu se poate angaja fișierul catalog.</translation>
+    </message>
+    <message>
+        <source>Cannot commit the catalogue.</source>
+        <translation>Nu se poate angaja catalogul.</translation>
+    </message>
+    <message>
+        <source>Cannot copy the CSV snapshot.</source>
+        <translation>Nu se poate copia instantaneu CSV.</translation>
+    </message>
+    <message>
+        <source>Cannot create a CSV snapshot.</source>
+        <translation>Nu se poate crea un instantaneu CSV.</translation>
+    </message>
+    <message>
+        <source>Cannot create a temporary catalogue.</source>
+        <translation>Nu se poate crea un catalog temporar.</translation>
+    </message>
+    <message>
+        <source>Cannot create the catalogue directory.</source>
+        <translation>Nu se poate crea directorul catalogului.</translation>
+    </message>
+    <message>
+        <source>Cannot create the temporary catalogue.</source>
+        <translation>Nu se poate crea catalogul temporar.</translation>
+    </message>
+    <message>
+        <source>Cannot initialise the catalogue.</source>
+        <translation>Nu se poate inițializa catalogul.</translation>
+    </message>
+    <message>
+        <source>Cannot save the catalogue.</source>
+        <translation>Nu pot salva catalogul.</translation>
+    </message>
+    <message>
+        <source>Cannot store catalogue metadata.</source>
+        <translation>Nu pot stoca metadatele catalogului.</translation>
+    </message>
+    <message>
+        <source>Catalogue import cancelled or cannot read the CSV.</source>
+        <translation>Catalogul de import anulat sau nu poate citi CSV.</translation>
+    </message>
+    <message>
+        <source>Catalogue import cancelled or cannot read the catalogue.</source>
+        <translation>Catalogul de import anulat sau nu poate citi catalogul.</translation>
+    </message>
+    <message>
+        <source>Catalogue import cancelled.</source>
+        <translation>Catalogul de import anulat.</translation>
+    </message>
+    <message>
+        <source>The CSV contains a malformed record.</source>
+        <translation>CSV conţine o înregistrare malformată.</translation>
+    </message>
+    <message>
+        <source>The CSV contains an invalid reference or validity period.</source>
+        <translation>CSV conține o perioadă de referință sau de valabilitate invalidă.</translation>
+    </message>
+    <message>
+        <source>The CSV contains duplicate references or cannot be stored.</source>
+        <translation>CSV conține referințe duplicate sau nu poate fi stocat.</translation>
+    </message>
+    <message>
+        <source>The CSV is empty or cannot be read.</source>
+        <translation>CSV este goală sau nu poate fi citită.</translation>
+    </message>
+    <message>
+        <source>The CSV is unavailable or exceeds the size limit.</source>
+        <translation>CSV nu este disponibil sau depășește limita de dimensiune.</translation>
+    </message>
+    <message>
+        <source>The SOTA CSV header or version is invalid.</source>
+        <translation>Antetul sau versiunea SOTA CSV este invalidă.</translation>
+    </message>
+    <message>
+        <source>The SOTA CSV is missing required columns.</source>
+        <translation>SOTA CSV lipsește coloanele necesare.</translation>
+    </message>
+    <message>
+        <source>The destination changed and is not a SOTA catalogue.</source>
+        <translation>Destinația s-a schimbat și nu este un catalog SOTA.</translation>
+    </message>
+    <message>
+        <source>The destination exists and is not a SOTA catalogue.</source>
+        <translation>Destinația există și nu este un catalog SOTA.</translation>
     </message>
 </context>
 <context>
@@ -9756,8 +17146,88 @@ Câmpuri suplimentare păstrate: %8</translation>
 <context>
     <name>StatsWindow</name>
     <message>
+        <source>Loaded report: %1</source>
+        <translation>Raport încărcat: %1</translation>
+    </message>
+    <message>
+        <source>Enter a four-digit year or leave it empty.</source>
+        <translation>Introduceți un an de patru cifre sau lăsați-l gol.</translation>
+    </message>
+    <message>
+        <source>Load a saved report before updating it.</source>
+        <translation>Încarcă un raport salvat înainte de a-l actualiza.</translation>
+    </message>
+    <message>
+        <source>Saved report: %1</source>
+        <translation>Raport salvat: %1</translation>
+    </message>
+    <message>
+        <source>UTC day</source>
+        <translation>UTC zi</translation>
+    </message>
+    <message>
+        <source>UTC hour</source>
+        <translation>Ora UTC</translation>
+    </message>
+    <message>
+        <source>No grouping</source>
+        <translation>Nicio grupare</translation>
+    </message>
+    <message>
         <source>DecoDXLog — Statistics</source>
         <translation>DecoDXLog — Statistici</translation>
+    </message>
+    <message>
+        <source>PDF exported.</source>
+        <translation>PDF exportat.</translation>
+    </message>
+    <message>
+        <source>Export activity report</source>
+        <translation>Raport privind activitatea de export</translation>
+    </message>
+    <message>
+        <source>CSV files (*.csv)</source>
+        <translation>Fișiere CSV (*.csv)</translation>
+    </message>
+    <message>
+        <source>CSV exported.</source>
+        <translation>CSV exportat.</translation>
+    </message>
+    <message>
+        <source>Export report context</source>
+        <translation>Contextul raportului de export</translation>
+    </message>
+    <message>
+        <source>JSON files (*.json)</source>
+        <translation>Fișiere JSON (*.json)</translation>
+    </message>
+    <message>
+        <source>Report context exported.</source>
+        <translation>Raportează contextul exportat.</translation>
+    </message>
+    <message>
+        <source>Export report PDF</source>
+        <translation>Raportul de export PDF</translation>
+    </message>
+    <message>
+        <source>PDF files (*.pdf)</source>
+        <translation>Fișiere PDF (*.pdf)</translation>
+    </message>
+    <message>
+        <source>Remove saved report &apos;%1&apos; from this log?</source>
+        <translation>Eliminați raportul salvat &quot;%1&quot; din acest jurnal?</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Renunță</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Elimină</translation>
+    </message>
+    <message>
+        <source>Saved report removed.</source>
+        <translation>Raport salvat eliminat.</translation>
     </message>
     <message>
         <source>no QSO</source>
@@ -9790,6 +17260,10 @@ Câmpuri suplimentare păstrate: %8</translation>
     <message>
         <source>Awards and rankings</source>
         <translation>Diplome și clasamente</translation>
+    </message>
+    <message>
+        <source>Activity report</source>
+        <translation>Raport de activitate</translation>
     </message>
     <message>
         <source>Refresh</source>
@@ -9862,6 +17336,242 @@ Câmpuri suplimentare păstrate: %8</translation>
     <message>
         <source>no continent on these QSOs (fill in the DXCC)</source>
         <translation>aceste QSO-uri nu au continent (completează DXCC)</translation>
+    </message>
+    <message>
+        <source>Group recorded values by one to three dimensions and choose an aggregation. Custom fields use their stored ADIF text; missing values remain blank. Results do not establish award credit and are a read snapshot.</source>
+        <translation>Grup înregistrat valori de la una la trei dimensiuni și alegeți o agregare. Câmpurile personalizate folosesc textul lor stocat ADIF; valorile lipsă rămân goale. Rezultatele nu stabilesc creditul de atribuire și sunt o instantaneu citit.</translation>
+    </message>
+    <message>
+        <source>Annual activity by station callsign and operator recorded in each QSO. Enter the club station callsign to restrict the report; blank station or operator values are not inferred. The log does not establish club membership. Results are a read snapshot.</source>
+        <translation>Activitatea anuală pe staţie şi pe operator înregistrat în fiecare QSO. Introduceţi indicativul de apel al staţiei de club pentru a restrânge raportul; valorile staţiei martore sau ale operatorului nu sunt deduse. Jurnalul nu stabileşte statutul de membru al clubului. Rezultatele sunt un instantaneu citit.</translation>
+    </message>
+    <message>
+        <source>Confirmed records by service and elapsed UTC calendar days from QSO to recorded receipt date. Missing, invalid or earlier dates are excluded from the average. A QSO can appear under multiple services; this is not official award credit. Results are a read snapshot and may not include later changes.</source>
+        <translation>Înregistrările confirmate prin serviciu și scurs UTC zile calendaristice de la QSO până la data de primire înregistrată. Lipsește, datele invalide sau anterioare sunt excluse din medie. Un QSO poate apărea sub mai multe servicii; acesta nu este un credit de atribuire oficial. Rezultatele sunt un instantaneu citit și nu pot include modificări ulterioare.</translation>
+    </message>
+    <message>
+        <source>Activity by reported antenna, band and own grid. Blank values were not recorded in the QSO; current station profiles are not used to fill gaps. Results are a read snapshot and may not include later changes.</source>
+        <translation>Activitatea prin antenă raportată, bandă şi reţea proprie. Valorile blindate nu au fost înregistrate în QSO; profilele staţiei curente nu sunt folosite pentru a umple golurile. Rezultatele sunt un instantaneu citit şi nu pot include modificări ulterioare.</translation>
+    </message>
+    <message>
+        <source>Station activity</source>
+        <translation>Activitatea staţiei</translation>
+    </message>
+    <message>
+        <source>Confirmation times</source>
+        <translation>Timpi de confirmare</translation>
+    </message>
+    <message>
+        <source>Annual club activity</source>
+        <translation>Activitatea anuală a clubului</translation>
+    </message>
+    <message>
+        <source>Custom report</source>
+        <translation>Raport personalizat</translation>
+    </message>
+    <message>
+        <source>Report type</source>
+        <translation>Tipul raportului</translation>
+    </message>
+    <message>
+        <source>UTC year (all)</source>
+        <translation>UTC an (toate)</translation>
+    </message>
+    <message>
+        <source>Report UTC year</source>
+        <translation>Raport UTC an</translation>
+    </message>
+    <message>
+        <source>Band (all)</source>
+        <translation>Bandă (toate)</translation>
+    </message>
+    <message>
+        <source>Report band</source>
+        <translation>Banda de raportare</translation>
+    </message>
+    <message>
+        <source>Run report</source>
+        <translation>Rulează raportul</translation>
+    </message>
+    <message>
+        <source>Export context separately to preserve filters even for an empty CSV. Its SHA-256 identifies the CSV from this report snapshot.</source>
+        <translation>Contextul de export separat pentru a conserva filtre chiar şi pentru un CSV gol. SHA-256 identifică CSV din acest raport instantaneu.</translation>
+    </message>
+    <message>
+        <source>Save filters</source>
+        <translation>Salvează filtrele</translation>
+    </message>
+    <message>
+        <source>Filters saved in this log.</source>
+        <translation>Filtre salvate în acest jurnal.</translation>
+    </message>
+    <message>
+        <source>Load filters</source>
+        <translation>Filtre de sarcină</translation>
+    </message>
+    <message>
+        <source>Filters loaded from this log.</source>
+        <translation>Filtre încărcate din acest jurnal.</translation>
+    </message>
+    <message>
+        <source>Export CSV…</source>
+        <translation>Exportă CSV...</translation>
+    </message>
+    <message>
+        <source>Export PDF…</source>
+        <translation>Exportă PDF...</translation>
+    </message>
+    <message>
+        <source>Export context…</source>
+        <translation>Exportă context...</translation>
+    </message>
+    <message>
+        <source>Saved reports</source>
+        <translation>Rapoarte salvate</translation>
+    </message>
+    <message>
+        <source>Reload list</source>
+        <translation>Reîncarcă lista</translation>
+    </message>
+    <message>
+        <source>Load report</source>
+        <translation>Raport de sarcină</translation>
+    </message>
+    <message>
+        <source>Remove…</source>
+        <translation>Elimină...</translation>
+    </message>
+    <message>
+        <source>Saved report name</source>
+        <translation>Denumirea raportului salvat</translation>
+    </message>
+    <message>
+        <source>Save as new</source>
+        <translation>Salvează ca nou</translation>
+    </message>
+    <message>
+        <source>Update loaded report</source>
+        <translation>Actualizează raportul încărcat</translation>
+    </message>
+    <message>
+        <source>Recorded club station callsign (all if blank)</source>
+        <translation>Indicativul de apel al postului de club înregistrat (toate în cazul în care este gol)</translation>
+    </message>
+    <message>
+        <source>Recorded club station callsign</source>
+        <translation>Callsign-ul postului de club înregistrat</translation>
+    </message>
+    <message>
+        <source>Recorded mode or submode (all if blank)</source>
+        <translation>Modul înregistrat sau submodul (toate în cazul în care sunt goale)</translation>
+    </message>
+    <message>
+        <source>Report recorded mode or submode</source>
+        <translation>Modul sau modul înregistrat de raportare</translation>
+    </message>
+    <message>
+        <source>Mode filter matches the recorded submode when present, otherwise the recorded mode; it does not expand mode families.</source>
+        <translation>Filtrul de mod se potrivește cu modul înregistrat atunci când este prezent, altfel modul înregistrat; nu extinde familiile de mod.</translation>
+    </message>
+    <message>
+        <source>First grouping dimension</source>
+        <translation>Prima dimensiune de grupare</translation>
+    </message>
+    <message>
+        <source>Second grouping dimension</source>
+        <translation>Dimensiunea celei de-a doua grupări</translation>
+    </message>
+    <message>
+        <source>Third grouping dimension</source>
+        <translation>Dimensiunea celei de-a treia grupări</translation>
+    </message>
+    <message>
+        <source>Count QSO</source>
+        <translation>Conte QSO</translation>
+    </message>
+    <message>
+        <source>Distinct calls</source>
+        <translation>Apeluri diferite</translation>
+    </message>
+    <message>
+        <source>Distinct UTC days</source>
+        <translation>UTC zile</translation>
+    </message>
+    <message>
+        <source>Mean TX power (W)</source>
+        <translation>Puterea medie TX (W)</translation>
+    </message>
+    <message>
+        <source>Distinct recorded DXCC</source>
+        <translation>Distinct înregistrat DXCC</translation>
+    </message>
+    <message>
+        <source>Aggregation</source>
+        <translation>Agregare</translation>
+    </message>
+    <message>
+        <source>Preparing report…</source>
+        <translation>Pregătesc raportul...</translation>
+    </message>
+    <message>
+        <source>Snapshot %1 · year %2 · band %3 · %4 groups%5</source>
+        <translation>Instantaneu %1 · an %2 · Bandă %3 · %4 grupuri%5</translation>
+    </message>
+    <message>
+        <source>all</source>
+        <translation>toate</translation>
+    </message>
+    <message>
+        <source> · truncated; refine filters before export</source>
+        <translation> · trunchiate; rafinează filtrele înainte de export</translation>
+    </message>
+    <message>
+        <source>Recorded mode or submode: %1</source>
+        <translation>Modul sau submodul înregistrat: %1</translation>
+    </message>
+    <message>
+        <source>Recorded station filter: %1</source>
+        <translation>Filtru stație înregistrată: %1</translation>
+    </message>
+    <message>
+        <source>Mean TX power (W) · samples · excluded</source>
+        <translation>Putere medie TX (W) · eșantioane · excluse</translation>
+    </message>
+    <message>
+        <source>UTC year · recorded station · recorded operator · QSO</source>
+        <translation>UTC an · stație înregistrată · operator înregistrat · QSO</translation>
+    </message>
+    <message>
+        <source>Service · confirmed · dated · missing · invalid · earlier · average days</source>
+        <translation>Serviciul · confirmat · datat · lipsă · invalid · mai devreme · zilele medii</translation>
+    </message>
+    <message>
+        <source>Antenna · band · own grid · QSO</source>
+        <translation>Antena · bandă · grilă proprie · QSO</translation>
+    </message>
+    <message>
+        <source>Counts distinct UTC calendar dates with at least one recorded QSO; unparseable dates are excluded. This does not measure operating duration or award eligibility.</source>
+        <translation>Contează date distincte ale calendarului UTC cu cel puțin una înregistrată QSO; datele neparse sunt excluse. Aceasta nu măsoară durata de funcționare sau eligibilitatea de atribuire.</translation>
+    </message>
+    <message>
+        <source>Uses recorded TX power, not measured output. Missing, invalid and negative values are excluded; zero is included.</source>
+        <translation>Utilizarea puterii TX înregistrate, fără ieșire măsurată. Valorile lipsă, invalide și negative sunt excluse; zero este inclus.</translation>
+    </message>
+    <message>
+        <source>Day and hour use recorded timestamps in UTC; invalid timestamps are grouped as not recorded.</source>
+        <translation>zi și oră de utilizare a marcajelor de timp înregistrate în UTC; ștampile de timp invalide sunt grupate ca neînregistrate.</translation>
+    </message>
+    <message>
+        <source>DXCC groups use the numeric entity recorded in each QSO. Missing or zero values are grouped as not recorded; entity and award eligibility are not verified.</source>
+        <translation>DXCC grupuri utilizează entitatea numerică înregistrată în fiecare QSO. Valorile lipsă sau zero sunt grupate ca neînregistrate; entitatea și eligibilitatea de atribuire nu sunt verificate.</translation>
+    </message>
+    <message>
+        <source>Counts distinct positive DXCC numbers recorded in matching QSO; missing values are excluded. This does not validate entities, identify new ones, or establish award credit.</source>
+        <translation>Contează numere pozitive distincte DXCC înregistrate în potrivirea QSO; valorile lipsă sunt excluse. Aceasta nu validează entitățile, nu identifică cele noi sau nu creează credite de atribuire.</translation>
+    </message>
+    <message>
+        <source>(not recorded)</source>
+        <translation>(neînregistrat)</translation>
     </message>
 </context>
 <context>
@@ -9939,11 +17649,11 @@ Câmpuri suplimentare păstrate: %8</translation>
     </message>
     <message>
         <source>PREDICT satellite tracker…</source>
-        <translation type="unfinished"></translation>
+        <translation>Detector de satelit PREDICT...</translation>
     </message>
     <message>
         <source>Radio net manager…</source>
-        <translation type="unfinished"></translation>
+        <translation>Administrator de reţea radio...</translation>
     </message>
     <message>
         <source>Decodium traffic monitor…</source>
@@ -9951,15 +17661,23 @@ Câmpuri suplimentare păstrate: %8</translation>
     </message>
     <message>
         <source>Undo last import…</source>
-        <translation type="unfinished"></translation>
+        <translation>Anulează ultima importare...</translation>
     </message>
     <message>
         <source>Import a log (ADIF, CSV, N1MM)…</source>
         <translation>Importă un log (ADIF, CSV, N1MM)…</translation>
     </message>
     <message>
+        <source>Main menu</source>
+        <translation>Meniu principal</translation>
+    </message>
+    <message>
         <source>Export a period (from… to…)…</source>
         <translation>Exportă o perioadă (de la… până la…)…</translation>
+    </message>
+    <message>
+        <source>Rover</source>
+        <translation>Rover</translation>
     </message>
     <message>
         <source>Split off</source>
@@ -9984,6 +17702,14 @@ Câmpuri suplimentare păstrate: %8</translation>
     <message>
         <source>Setup ▾</source>
         <translation>Setări ▾</translation>
+    </message>
+    <message>
+        <source>VUCC</source>
+        <translation>VUCC</translation>
+    </message>
+    <message>
+        <source>Marathon</source>
+        <translation>Maraton</translation>
     </message>
     <message>
         <source>Contest Mode · %1 · %2/%3 ▾</source>
@@ -10060,6 +17786,10 @@ Câmpuri suplimentare păstrate: %8</translation>
     <message>
         <source>Panels</source>
         <translation>Panouri</translation>
+    </message>
+    <message>
+        <source>A complete callsign matches exactly. Use call: for partial calls, or all: to search calls, locators, names, QTH and comments.</source>
+        <translation>Un apel complet se potrivește exact. Utilizați apel: pentru apeluri parțiale, sau toate: pentru a căuta apeluri, locatori, nume, QTH și comentarii.</translation>
     </message>
     <message>
         <source>Search: %1</source>
@@ -10151,15 +17881,15 @@ Câmpuri suplimentare păstrate: %8</translation>
     </message>
     <message>
         <source>Rover location history…</source>
-        <translation type="unfinished"></translation>
+        <translation>Istoricul locaţiei roverului...</translation>
     </message>
     <message>
         <source>Rover: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Rover: %1</translation>
     </message>
     <message>
         <source>Historical QSO entry…</source>
-        <translation type="unfinished"></translation>
+        <translation>Istoric QSO intrare...</translation>
     </message>
 </context>
 <context>
@@ -10468,6 +18198,25 @@ Câmpuri suplimentare păstrate: %8</translation>
     </message>
 </context>
 <context>
+    <name>Vucc</name>
+    <message>
+        <source>QSO %1: invalid receive frequency needs review</source>
+        <translation>QSO %1: invalid primiți o revizuire a nevoilor de frecvență</translation>
+    </message>
+    <message>
+        <source>QSO %1: unrecognized receive frequency needs review</source>
+        <translation>QSO %1: nerecunoscut primi nevoile de frecvență de revizuire</translation>
+    </message>
+    <message>
+        <source>QSO %1: recorded crossband or inconsistent receive frequency needs review</source>
+        <translation>QSO %1: banda incrucisata sau inconsistenta primeste revizuirea nevoilor de frecventa</translation>
+    </message>
+    <message>
+        <source>QSO %1: ambiguous ADIF extra fields</source>
+        <translation>QSO %1: ambiguu ADIF câmpuri suplimentare</translation>
+    </message>
+</context>
+<context>
     <name>WebClusterButton</name>
     <message>
         <source>Open the web cluster</source>
@@ -10770,6 +18519,33 @@ Câmpuri suplimentare păstrate: %8</translation>
     </message>
 </context>
 <context>
+    <name>decolog::app</name>
+    <message>
+        <source>Cannot open a consistent preview of the log.</source>
+        <translation>Nu se poate deschide o previzualizare consistentă a jurnalului.</translation>
+    </message>
+    <message>
+        <source>The session journal is unavailable or inconsistent.</source>
+        <translation>Jurnalul sesiunii nu este disponibil sau inconsistent.</translation>
+    </message>
+    <message>
+        <source>Cannot read the session QSO.</source>
+        <translation>Nu pot citi sesiunea QSO.</translation>
+    </message>
+    <message>
+        <source>Preview cancelled.</source>
+        <translation>Previzualizare anulată.</translation>
+    </message>
+    <message>
+        <source>Cannot fingerprint the session QSO.</source>
+        <translation>Nu am putut imprima sesiunea QSO.</translation>
+    </message>
+    <message>
+        <source>Cannot complete the log preview.</source>
+        <translation>Nu se poate finaliza avanpremiera jurnal.</translation>
+    </message>
+</context>
+<context>
     <name>decolog::app::ActivationController</name>
     <message>
         <source>Choose what kind of session it is</source>
@@ -10784,8 +18560,16 @@ Câmpuri suplimentare păstrate: %8</translation>
         <translation>Un concurs are nevoie de numele lui (CONTEST_ID)</translation>
     </message>
     <message>
+        <source>Cannot save activation session</source>
+        <translation>Nu am putut salva sesiunea de activare</translation>
+    </message>
+    <message>
         <source>Session open: %1 · grid %2</source>
         <translation>Sesiune deschisă: %1 · locator %2</translation>
+    </message>
+    <message>
+        <source>Cannot change the contest. Check for a pending or granted serial and database errors.</source>
+        <translation>Nu se poate schimba concursul. Verificați pentru o eroare de serie și de baze de date în curs sau acordat.</translation>
     </message>
     <message numerus="yes">
         <source>Session closed: %1 · %n QSO</source>
@@ -10812,12 +18596,312 @@ Câmpuri suplimentare păstrate: %8</translation>
         </translation>
     </message>
     <message>
+        <source>Open a tracked ARRL-10 contest session first.</source>
+        <translation>Deschide o sesiune de concurs ARRL-10 urmărit mai întâi.</translation>
+    </message>
+    <message>
+        <source>Enter the reviewed contest start with an explicit UTC offset.</source>
+        <translation>Introduceți concursul revizuit începe cu un offset explicit UTC.</translation>
+    </message>
+    <message>
+        <source>The open log file cannot be verified; reopen it before reviewing.</source>
+        <translation>Fișierul jurnal deschis nu poate fi verificat; redeschide-l înainte de revizuire.</translation>
+    </message>
+    <message>
+        <source>Cannot verify the log revision.</source>
+        <translation>Nu pot verifica revizia jurnalului.</translation>
+    </message>
+    <message>
+        <source>Cannot open a consistent session review.</source>
+        <translation>Nu se poate deschide o revizuire consecventă a sesiunii.</translation>
+    </message>
+    <message>
+        <source>Cannot read the session QSO.</source>
+        <translation>Nu pot citi sesiunea QSO.</translation>
+    </message>
+    <message>
+        <source>Session exceeds the 1,000-QSO review limit.</source>
+        <translation>Sesiunea depășește limita de revizuire 1000-QSO.</translation>
+    </message>
+    <message>
+        <source>Cannot read a session QSO: %1</source>
+        <translation>Nu se poate citi o sesiune QSO: %1</translation>
+    </message>
+    <message>
+        <source>Cannot finish reading the session QSO.</source>
+        <translation>Nu am putut termina lectura sesiunii QSO.</translation>
+    </message>
+    <message>
+        <source>Cannot finish the consistent session review.</source>
+        <translation>Nu se poate termina revizuirea consistentă a sesiunii.</translation>
+    </message>
+    <message>
+        <source>The log file changed; run the review again.</source>
+        <translation>Fișierul jurnal schimbat; executați recenzia din nou.</translation>
+    </message>
+    <message>
+        <source>The log changed; run the review again.</source>
+        <translation>Jurnalul s-a schimbat; mai repetă o dată recenzia.</translation>
+    </message>
+    <message>
+        <source>Select a valid contest mode category.</source>
+        <translation>Alegeți o categorie de mod de concurs validă.</translation>
+    </message>
+    <message>
+        <source>The session review changed; run it again before scoring.</source>
+        <translation>Revizuirea sesiunii s-a schimbat; mai repetă o dată înainte de a înscrie.</translation>
+    </message>
+    <message>
+        <source>Too many review entries.</source>
+        <translation>Prea multe recenzii.</translation>
+    </message>
+    <message>
+        <source>A review entry is invalid or duplicated.</source>
+        <translation>O înregistrare de revizuire este invalidă sau duplicată.</translation>
+    </message>
+    <message>
+        <source>Review the DXCC eligibility before using a DX entry.</source>
+        <translation>Revizuiţi eligibilitatea DXCC înainte de a utiliza o intrare DX.</translation>
+    </message>
+    <message>
+        <source>Cannot open a consistent score preview.</source>
+        <translation>Nu se poate deschide o previzualizare scor consistent.</translation>
+    </message>
+    <message>
+        <source>Resolve the uncertain session assignment before reviewing this QSO.</source>
+        <translation>Rezolvaţi misiunea de sesiune incertă înainte de a revizui acest QSO.</translation>
+    </message>
+    <message>
+        <source>Cannot finish the consistent score preview.</source>
+        <translation>Nu se poate termina previzualizarea scor consistent.</translation>
+    </message>
+    <message>
+        <source>Confirm that all operating intervals for this period are included.</source>
+        <translation>Se confirmă faptul că toate intervalele de funcționare pentru această perioadă sunt incluse.</translation>
+    </message>
+    <message>
+        <source>The interval list is too long.</source>
+        <translation>Lista intervalului e prea lungă.</translation>
+    </message>
+    <message>
+        <source>The session review changed; run it again.</source>
+        <translation>Revizuirea sesiunii s-a schimbat; repetă.</translation>
+    </message>
+    <message>
+        <source>Use one UTC start/end interval per line.</source>
+        <translation>Utilizați un interval UTC start/end pe linie.</translation>
+    </message>
+    <message>
+        <source>Each interval endpoint must have an explicit UTC offset.</source>
+        <translation>Fiecare criteriu final de evaluare trebuie să aibă o compensare explicită UTC.</translation>
+    </message>
+    <message>
+        <source>Use at most 100 operating intervals.</source>
+        <translation>A se utiliza la cele mai multe 100 de intervale de operare.</translation>
+    </message>
+    <message>
+        <source>Operating intervals overlap.</source>
+        <translation>Intervalele de operare se suprapun.</translation>
+    </message>
+    <message>
+        <source>Check that each UTC interval is valid and inside the 48-hour contest period.</source>
+        <translation>Verificați dacă fiecare interval UTC este valabil și în intervalul de 48 de ore al concursului.</translation>
+    </message>
+    <message>
+        <source>Invalid review page.</source>
+        <translation>Pagina de revizuire nevalidă.</translation>
+    </message>
+    <message>
+        <source>This session has no tracked identity; its QSO cannot be attributed automatically.</source>
+        <translation>Această sesiune nu are identitate urmărită; QSO-ul său nu poate fi atribuit automat.</translation>
+    </message>
+    <message>
+        <source>The log is not open.</source>
+        <translation>Jurnalul nu este deschis.</translation>
+    </message>
+    <message>
+        <source>The log or session changed; recalculate the preview.</source>
+        <translation>Jurnalul sau sesiunea s-au schimbat; recalculați previzualizarea.</translation>
+    </message>
+    <message>
+        <source>The activation history cannot be checked.</source>
+        <translation>Istoria activării nu poate fi verificată.</translation>
+    </message>
+    <message>
+        <source>The activation session changed; select it again.</source>
+        <translation>Sesiunea de activare s-a schimbat; selectaţi-o din nou.</translation>
+    </message>
+    <message>
+        <source>The log identity changed.</source>
+        <translation>Identitatea jurnalului s-a schimbat.</translation>
+    </message>
+    <message>
+        <source>The log changed; the change may have completed in the previous log.</source>
+        <translation>Jurnalul s-a schimbat; modificarea este posibil să fi fost finalizată în jurnalul anterior.</translation>
+    </message>
+    <message>
+        <source>The log changed; load goals again.</source>
+        <translation>Jurnalul s-a schimbat; încărcaţi din nou golurile.</translation>
+    </message>
+    <message>
+        <source>Cannot open the selected report file.</source>
+        <translation>Nu pot deschide fișierul de raport selectat.</translation>
+    </message>
+    <message>
+        <source>Could not read the complete report file.</source>
+        <translation>Nu am putut citi dosarul complet al raportului.</translation>
+    </message>
+    <message>
+        <source>The log changed; compare again.</source>
+        <translation>Jurnalul s-a schimbat; comparaţi din nou.</translation>
+    </message>
+    <message>
+        <source>The reviewed log identity changed.</source>
+        <translation>Jurnalul revizuit s-a schimbat.</translation>
+    </message>
+    <message>
+        <source>The log changed; search again.</source>
+        <translation>Jurnalul s-a schimbat; căutaţi din nou.</translation>
+    </message>
+    <message>
+        <source>The log changed; reload report history.</source>
+        <translation>Jurnalul s-a schimbat; reîncărcați istoricul raportului.</translation>
+    </message>
+    <message>
+        <source>The archived report is no longer available.</source>
+        <translation>Raportul arhivat nu mai este disponibil.</translation>
+    </message>
+    <message>
+        <source>The archived report changed or is damaged.</source>
+        <translation>Raportul arhivat s-a schimbat sau este deteriorat.</translation>
+    </message>
+    <message>
+        <source>Choose a file other than the log database and its SQLite files.</source>
+        <translation>Alegeți un alt fișier decât baza de date jurnal și fișierele SQLite.</translation>
+    </message>
+    <message>
+        <source>Exported to %1.</source>
+        <translation>Exportat în %1.</translation>
+    </message>
+    <message>
+        <source>Saved in %1 (report %2).</source>
+        <translation>Salvat în %1 (raport %2).</translation>
+    </message>
+    <message>
+        <source>Could not archive the report.</source>
+        <translation>Nu am putut arhiva raportul.</translation>
+    </message>
+    <message>
+        <source>A tracked session and an open file-backed log are required.</source>
+        <translation>Sunt necesare o sesiune urmărită și un jurnal deschis cu suport de fișiere.</translation>
+    </message>
+    <message>
+        <source>Cannot open the log for preview.</source>
+        <translation>Nu pot deschide jurnalul pentru previzualizare.</translation>
+    </message>
+    <message>
+        <source>Preview cancelled.</source>
+        <translation>Previzualizare anulată.</translation>
+    </message>
+    <message>
+        <source>Cannot open the log for export.</source>
+        <translation>Nu pot deschide jurnalul pentru export.</translation>
+    </message>
+    <message>
+        <source>Cannot open a consistent export snapshot.</source>
+        <translation>Nu se poate deschide un instantaneu de export consistent.</translation>
+    </message>
+    <message>
+        <source>The selected group changed; calculate the preview again.</source>
+        <translation>Grupul selectat s-a schimbat; calculează din nou previzualizarea.</translation>
+    </message>
+    <message>
+        <source>Cannot read QSO %1: %2</source>
+        <translation>QSO %1: %2</translation>
+    </message>
+    <message>
+        <source>QSO %1 is missing the required POTA field %2.</source>
+        <translation>QSO %1 lipsește câmpul POTA %2 necesar.</translation>
+    </message>
+    <message>
+        <source>QSO %1 has an unrecognized ADIF band for POTA.</source>
+        <translation>QSO %1 are un nerecunoscut ADIF Bandă pentru POTA.</translation>
+    </message>
+    <message>
+        <source>QSO %1 has invalid characters in POTA field %2.</source>
+        <translation>QSO %1 are caractere invalide în POTA câmp %2.</translation>
+    </message>
+    <message>
+        <source>QSO %1 has the same CALL and %2; POTA does not accept contacts with yourself.</source>
+        <translation>QSO %1 are același apel și %2; POTA nu acceptă contacte cu tine însuți.</translation>
+    </message>
+    <message>
+        <source>QSO %1 has a future UTC date, which POTA does not accept.</source>
+        <translation>QSO %1 are o data viitoare UTC, pe care POTA nu o accepta.</translation>
+    </message>
+    <message>
+        <source>Cannot complete the export snapshot.</source>
+        <translation>Nu se poate completa instantaneuul de export.</translation>
+    </message>
+    <message>
+        <source>Export cancelled.</source>
+        <translation>Export anulat.</translation>
+    </message>
+    <message>
+        <source>Cannot write the export or export cancelled.</source>
+        <translation>Nu se poate scrie exportul sau exportul anulat.</translation>
+    </message>
+    <message>
+        <source>The log is unavailable; reopen it and retry.</source>
+        <translation>Jurnalul nu este disponibil; îl redeschide și reîncearcă.</translation>
+    </message>
+    <message>
+        <source>The log changed during export; retry with the current score.</source>
+        <translation>Jurnalul s-a schimbat în timpul exportului; reincearcă cu scorul curent.</translation>
+    </message>
+    <message>
+        <source>The log is unavailable; reopen it and retry the export.</source>
+        <translation>Jurnalul nu este disponibil; îl redeschide și reîncearcă exportul.</translation>
+    </message>
+    <message>
+        <source>Cannot open a consistent export snapshot; retry the export.</source>
+        <translation>Nu se poate deschide un instantaneu de export consistent; reincerca exportul.</translation>
+    </message>
+    <message>
+        <source>The contest differs from the active session; select the correct contest before exporting.</source>
+        <translation>Concursul diferă de sesiunea activă; selectați concursul corect înainte de export.</translation>
+    </message>
+    <message>
+        <source>The log or contest session changed; review the provisional export again.</source>
+        <translation>Sesiunea de jurnal sau concurs s-a schimbat; se revizuieşte din nou exportul provizoriu.</translation>
+    </message>
+    <message>
+        <source>Cannot check session assignments; retry the export.</source>
+        <translation>Nu pot verifica sarcinile sesiunii; reincearca exportul.</translation>
+    </message>
+    <message>
+        <source>QSO %1 (%2) has an uncertain session assignment; review it before exporting.</source>
+        <translation>QSO %1 (%2) are o misiune de sesiune incertă; revizuiește-l înainte de export.</translation>
+    </message>
+    <message>
         <source>No QSO in this session yet</source>
         <translation>Încă niciun QSO în această sesiune</translation>
     </message>
     <message>
         <source>Cabrillo export is unavailable: this contest has no verified rule sheet</source>
         <translation>Exportul Cabrillo nu este disponibil: acest concurs nu are un regulament verificat</translation>
+    </message>
+    <message>
+        <source>The Cabrillo band category differs from the active session; select the same band before using the automatic score.</source>
+        <translation>Categoria de bandă Cabrillo diferă de sesiunea activă; selectați aceeași bandă înainte de a utiliza scorul automat.</translation>
+    </message>
+    <message>
+        <source>QSO %1 (%2) has a time outside or uncertain for the reviewed contest period; review it before exporting.</source>
+        <translation>QSO %1 (%2) are un timp în afara sau incert pentru perioada de concurs revizuit; revizuiți-l înainte de export.</translation>
+    </message>
+    <message>
+        <source>Cannot finish the export snapshot; retry the export.</source>
+        <translation>Nu se poate termina instantaneuul de export; reincerca exportul.</translation>
     </message>
     <message>
         <source>Nothing to write</source>
@@ -10835,6 +18919,10 @@ Câmpuri suplimentare păstrate: %8</translation>
             <numerusform>Cabrillo scris: %1 (%n de QSO)</numerusform>
         </translation>
     </message>
+    <message>
+        <source>Cannot export ADIF: %1</source>
+        <translation>Nu am putut exporta ADIF: %1</translation>
+    </message>
     <message numerus="yes">
         <source>%n QSO of the session → %1</source>
         <translation>
@@ -10848,16 +18936,16 @@ Câmpuri suplimentare păstrate: %8</translation>
         <translation>Schimb</translation>
     </message>
     <message>
-        <source>The additional %1 reference conflicts with the primary reference.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Additional programs must be a map of references.</source>
-        <translation type="unfinished"></translation>
+        <translation>Programele suplimentare trebuie să fie o hartă a referințelor.</translation>
     </message>
     <message>
         <source>Open a session first</source>
-        <translation type="unfinished"></translation>
+        <translation>Deschide o sesiune mai întâi</translation>
+    </message>
+    <message>
+        <source>The additional %1 reference conflicts with the primary reference.</source>
+        <translation>Referinţa suplimentară %1 este în conflict cu referinţa primară.</translation>
     </message>
 </context>
 <context>
@@ -11005,6 +19093,18 @@ Câmpuri suplimentare păstrate: %8</translation>
         <translation>Cloud: %1</translation>
     </message>
     <message>
+        <source>Cloud: the log or account changed; sync again</source>
+        <translation>Cloud: jurnalul sau contul s-a schimbat; sincronizează din nou</translation>
+    </message>
+    <message>
+        <source>Cloud: this server cannot safely sync campaigns yet</source>
+        <translation>Cloud: acest server nu poate sincroniza încă campaniile în condiții de siguranță</translation>
+    </message>
+    <message>
+        <source>Cloud: history is unavailable or the log changed</source>
+        <translation>Cloud: istoria nu este disponibilă sau jurnalul s-a schimbat</translation>
+    </message>
+    <message>
         <source>Invite created: give the code to the operator. It is shown only now.</source>
         <translation>Invitație creată: dă codul operatorului. Se vede doar acum.</translation>
     </message>
@@ -11015,6 +19115,66 @@ Câmpuri suplimentare păstrate: %8</translation>
     <message>
         <source>Cloud: you joined the shared log of %1</source>
         <translation>Cloud: ai intrat în logul partajat al lui %1</translation>
+    </message>
+    <message>
+        <source>Cloud: the log or account changed during download; sync again</source>
+        <translation>Cloud: jurnalul sau contul s-au schimbat în timpul descărcării; sincronizare din nou</translation>
+    </message>
+    <message>
+        <source>Cloud: campaign changed or could not be saved; sync and review again</source>
+        <translation>Cloud: campania s-a schimbat sau nu a putut fi salvată; sincronizare și revizuire din nou</translation>
+    </message>
+    <message>
+        <source>Cloud: campaign decision saved; sync again</source>
+        <translation>Cloud: decizia campaniei salvate; sincronizare din nou</translation>
+    </message>
+    <message>
+        <source>Cloud: the remote QSO changed; sync again before resolving the deletion</source>
+        <translation>Cloud: telecomanda QSO s-a schimbat; sincronizează-te din nou înainte de a rezolva ştergerea</translation>
+    </message>
+    <message>
+        <source>Cloud: the QSO changed; sync again before resolving the deletion</source>
+        <translation>Cloud: QSO s-a schimbat; sincronizează-te din nou înainte de rezolvarea ștergerii</translation>
+    </message>
+    <message>
+        <source>Cloud: deletion decision saved; sync again</source>
+        <translation>Cloud: decizia de ștergere salvată; sincronizare din nou</translation>
+    </message>
+    <message>
+        <source>Cloud: download could not be fully saved; sync again</source>
+        <translation>Cloud: descărcarea nu a putut fi salvată complet; sincronizare din nou</translation>
+    </message>
+    <message>
+        <source>Cloud: a remote deletion conflicts with a local edit; review the QSO</source>
+        <translation>Cloud: un conflict de ștergere la distanță cu o editare locală; revizuiți QSO</translation>
+    </message>
+    <message>
+        <source>Cloud: review the downloaded settings before continuing sync</source>
+        <translation>Cloud: revizuiți setările descărcate înainte de a continua sincronizarea</translation>
+    </message>
+    <message>
+        <source>Cloud: campaign %1 needs review before sync can continue</source>
+        <translation>Cloud: campanie %1 are nevoie de revizuire înainte de sincronizare poate continua</translation>
+    </message>
+    <message>
+        <source>Cloud: the log changed during upload; sync again</source>
+        <translation>Cloud: jurnalul s-a schimbat în timpul upload-ului; sincronizează din nou</translation>
+    </message>
+    <message>
+        <source>Cloud: a newer remote QSO exists; the local edit is retained. Sync again to review it in history</source>
+        <translation>Cloud: un nou distant QSO există; editarea locală este păstrată. Sincronizare din nou pentru a o revizui în istorie</translation>
+    </message>
+    <message>
+        <source>Cloud: upload response incomplete or could not be applied; sync again</source>
+        <translation>Cloud: răspuns de încărcare incomplet sau nu a putut fi aplicat; sincronizare din nou</translation>
+    </message>
+    <message>
+        <source>Cloud: campaign queue requires review</source>
+        <translation>Cloud: coada de campanie necesită revizuire</translation>
+    </message>
+    <message>
+        <source>Cloud: status could not be refreshed: %1</source>
+        <translation>Cloud: starea nu a putut fi reîmprospătată: %1</translation>
     </message>
     <message>
         <source>Cloud: linked — sync will unlock it when needed</source>
@@ -11077,12 +19237,28 @@ Câmpuri suplimentare păstrate: %8</translation>
         <translation>Cloud: încă nelegat</translation>
     </message>
     <message>
+        <source>Cloud: open the log before syncing</source>
+        <translation>Cloud: deschide jurnalul înainte de sincronizare</translation>
+    </message>
+    <message>
         <source>Cloud: syncing…</source>
         <translation>Cloud: se sincronizează…</translation>
     </message>
     <message>
+        <source>Cloud: remote passwords may replace local passwords; review before retrying</source>
+        <translation>Cloud: parolele de la distanță pot înlocui parolele locale; revizui înainte de a rejudeca</translation>
+    </message>
+    <message>
         <source>Cloud: sign in first</source>
         <translation>Cloud: intră mai întâi în cont</translation>
+    </message>
+    <message>
+        <source>Cloud: the log changed; reopen it and sync again</source>
+        <translation>Cloud: jurnalul s-a schimbat; se redeschide și se sincronizează din nou</translation>
+    </message>
+    <message>
+        <source>Cloud: the log changed during upload preparation; sync again</source>
+        <translation>Cloud: jurnalul schimbat în timpul pregătirii de încărcare; sincronizare din nou</translation>
     </message>
     <message numerus="yes">
         <source>Cloud: settings waiting for confirmation (%n change(s))</source>
@@ -11101,8 +19277,44 @@ Câmpuri suplimentare păstrate: %8</translation>
         </translation>
     </message>
     <message>
+        <source>Cloud: the log or account changed; download settings again</source>
+        <translation>Cloud: jurnalul sau contul s-a schimbat; descărcați din nou setările</translation>
+    </message>
+    <message>
+        <source>Cloud: could not save the settings decision; try again</source>
+        <translation>Cloud: nu a putut salva decizia de setări; încercați din nou</translation>
+    </message>
+    <message>
         <source>Cloud: remote settings discarded on this device</source>
         <translation>Cloud: setările de la distanță au fost respinse pe acest dispozitiv</translation>
+    </message>
+    <message>
+        <source>Cloud: sign in and select a QSO to view its history</source>
+        <translation>Cloud: conectați-vă și selectați un QSO pentru a vedea istoria sa</translation>
+    </message>
+    <message>
+        <source>Cloud: checking the remote campaign…</source>
+        <translation>Cloud: verificarea campaniei la distanță...</translation>
+    </message>
+    <message>
+        <source>Cloud: checking the remote deletion…</source>
+        <translation>Cloud: verificarea ștergerii la distanță...</translation>
+    </message>
+    <message>
+        <source>Cloud: cannot reset the password import; try again</source>
+        <translation>Cloud: nu se poate reseta importul parolei; încercați din nou</translation>
+    </message>
+    <message>
+        <source>Cloud: password import ready to retry; sync again</source>
+        <translation>Cloud: parola de import gata de reincercare; sincronizare din nou</translation>
+    </message>
+    <message>
+        <source>Cloud: wait for the current sync before enabling password sync</source>
+        <translation>Cloud: așteptați sincronizarea curentă înainte de a activa sincronizarea parolei</translation>
+    </message>
+    <message>
+        <source>Cloud: cannot enable password sync; cursor could not be reset</source>
+        <translation>Cloud: nu poate activa sincronizarea parolei; cursorul nu a putut fi resetat</translation>
     </message>
     <message>
         <source>Cloud: the vault did not open</source>
@@ -11111,6 +19323,10 @@ Câmpuri suplimentare păstrate: %8</translation>
     <message>
         <source>Cloud: vault open on this device</source>
         <translation>Cloud: seiful este deschis pe acest dispozitiv</translation>
+    </message>
+    <message>
+        <source>Cloud: review the interrupted password import before retrying</source>
+        <translation>Cloud: revizuiți importul de parole întrerupte înainte de rejudecarea</translation>
     </message>
     <message>
         <source>Cloud: the service passwords are waiting for you to sign in on this device</source>
@@ -11152,6 +19368,22 @@ Câmpuri suplimentare păstrate: %8</translation>
             <numerusform>Cloud: %n de dubluri recunoscute</numerusform>
         </translation>
     </message>
+    <message>
+        <source>Cloud: password import checkpoint could not be cleared</source>
+        <translation>Cloud: punctul de control al importului parolei nu a putut fi șters</translation>
+    </message>
+    <message>
+        <source>Cloud: password sync state could not be saved; sync again</source>
+        <translation>Cloud: starea de sincronizare a parolei nu a putut fi salvată; sincronizare din nou</translation>
+    </message>
+    <message>
+        <source>Cloud: service passwords saved; sync again</source>
+        <translation>Cloud: parole de serviciu salvate; sincronizare din nou</translation>
+    </message>
+    <message>
+        <source>Cloud: service passwords were not fully saved; sync again</source>
+        <translation>Cloud: parolele de serviciu nu au fost salvate complet; sincronizează din nou</translation>
+    </message>
 </context>
 <context>
     <name>decolog::app::ClusterController</name>
@@ -11166,6 +19398,18 @@ Câmpuri suplimentare păstrate: %8</translation>
     <message>
         <source>no keystore</source>
         <translation>niciun seif de chei</translation>
+    </message>
+    <message>
+        <source>the saved node password belongs to a different source endpoint; review and save it again</source>
+        <translation>parola nod salvat aparține unui obiectiv de sursă diferit; revizuiți și salvați-l din nou</translation>
+    </message>
+    <message>
+        <source>The saved node password belongs to a different source endpoint; review and save it again.</source>
+        <translation>Parola nodului salvat aparține unui obiectiv de sursă diferit; revizuiți și salvați-l din nou.</translation>
+    </message>
+    <message>
+        <source>Cannot save the node password endpoint; the password was not changed.</source>
+        <translation>Nu am putut salva obiectivul parolei nodului; parola nu a fost modificată.</translation>
     </message>
     <message>
         <source>Saving the node password in the system keystore…</source>
@@ -11220,6 +19464,10 @@ Câmpuri suplimentare păstrate: %8</translation>
         <translation>se reface lista celor lucrate: %1 s</translation>
     </message>
     <message>
+        <source>Default radio / Decodium</source>
+        <translation>Radio implicit / Decodium</translation>
+    </message>
+    <message>
         <source>Tune radio and Decodium: %1</source>
         <translation>Acordez stația și Decodium: %1</translation>
     </message>
@@ -11234,6 +19482,30 @@ Câmpuri suplimentare păstrate: %8</translation>
     <message>
         <source>Nowhere to send %1: the radio is not connected and Decodium is not there either.</source>
         <translation>%1 nu are unde să meargă: stația nu e conectată, nici Decodium.</translation>
+    </message>
+    <message>
+        <source>Radio %1 · checking TX state</source>
+        <translation>Radio %1 · verificarea stării TX</translation>
+    </message>
+    <message>
+        <source>Radio %1 · command sent</source>
+        <translation>Radio %1 · comandă trimisă</translation>
+    </message>
+    <message>
+        <source>Radio %1 · command not sent</source>
+        <translation>Radio %1 · comandă netrimisă</translation>
+    </message>
+    <message>
+        <source>Radio unavailable</source>
+        <translation>Radio indisponibil</translation>
+    </message>
+    <message>
+        <source>Rotor %1 · command sent</source>
+        <translation>Rotor %1 · comandă trimisă</translation>
+    </message>
+    <message>
+        <source>Rotor %1 unavailable or bearing unknown</source>
+        <translation>Rotor %1 indisponibil sau cu rulment necunoscut</translation>
     </message>
     <message>
         <source>Alert</source>
@@ -11258,6 +19530,125 @@ Câmpuri suplimentare păstrate: %8</translation>
     <message>
         <source>%1 LoTW users · updated today</source>
         <translation>%1 utilizatori LoTW · actualizată azi</translation>
+    </message>
+</context>
+<context>
+    <name>decolog::app::ContestAudioController</name>
+    <message>
+        <source>Audio input disconnected; recording left partial for recovery.</source>
+        <translation>Intrare audio deconectat; înregistrarea la stânga parțială pentru recuperare.</translation>
+    </message>
+    <message>
+        <source>Audio output disconnected; playback stopped.</source>
+        <translation>Ieșire audio deconectat; redare oprit.</translation>
+    </message>
+    <message>
+        <source>System default</source>
+        <translation>Implicit de sistem</translation>
+    </message>
+    <message>
+        <source>Select a completed local WAV and a valid UTC QSO time; stop recording first.</source>
+        <translation>Selectați un WAV local completat și un UTC QSO valabil; opriți înregistrarea mai întâi.</translation>
+    </message>
+    <message>
+        <source>Playback is disabled during tests.</source>
+        <translation>Redarea este dezactivată în timpul testelor.</translation>
+    </message>
+    <message>
+        <source>Selected playback output is unavailable or does not support this recording format.</source>
+        <translation>Ieșirea de redare selectată nu este disponibilă sau nu suportă acest format de înregistrare.</translation>
+    </message>
+    <message>
+        <source>Cannot open or seek the recording.</source>
+        <translation>Nu se poate deschide sau căuta înregistrarea.</translation>
+    </message>
+    <message>
+        <source>Audio playback stopped unexpectedly.</source>
+        <translation>Redarea audio s-a oprit neaşteptat.</translation>
+    </message>
+    <message>
+        <source>Playback finished.</source>
+        <translation>Redare terminată.</translation>
+    </message>
+    <message>
+        <source>Playing from up to ten seconds before the QSO timestamp; timing is approximate.</source>
+        <translation>Redarea de până la zece secunde înainte de marca de timp QSO; calendarul este aproximativ.</translation>
+    </message>
+    <message>
+        <source>Cannot seek the recording.</source>
+        <translation>Nu pot căuta înregistrarea.</translation>
+    </message>
+    <message>
+        <source>Playback position changed; timing is approximate.</source>
+        <translation>Poziţia de redare s-a schimbat; sincronizarea este aproximativă.</translation>
+    </message>
+    <message>
+        <source>Stop recording and playback, then select a local partial file.</source>
+        <translation>Opriți înregistrarea și redarea, apoi selectați un fișier parțial local.</translation>
+    </message>
+    <message>
+        <source>Audio folder is in use by another recording or recovery.</source>
+        <translation>Dosarul audio este utilizat de o altă înregistrare sau recuperare.</translation>
+    </message>
+    <message>
+        <source>Recovery failed: %1</source>
+        <translation>Recuperarea a eșuat: %1</translation>
+    </message>
+    <message>
+        <source>Recording recovered. Review its timing and audio before use.</source>
+        <translation>Se verifică sincronizarea și audio înainte de utilizare.</translation>
+    </message>
+    <message>
+        <source>Choose a local folder and a limit between 1 and 1024 MiB.</source>
+        <translation>Alegeți un dosar local și o limită între 1 și 1024 MiB.</translation>
+    </message>
+    <message>
+        <source>Selected audio input is unavailable.</source>
+        <translation>Nu este disponibilă intrarea audio selectată.</translation>
+    </message>
+    <message>
+        <source>Selected input has an unsupported audio format.</source>
+        <translation>Intrarea selectată are un format audio nesusţinut.</translation>
+    </message>
+    <message>
+        <source>Audio folder is in use or unavailable.</source>
+        <translation>Dosarul audio este utilizat sau indisponibil.</translation>
+    </message>
+    <message>
+        <source>Contest audio folder limit reached; choose a larger limit or another folder.</source>
+        <translation>Concurs limita folder audio atins; alege o limită mai mare sau un alt dosar.</translation>
+    </message>
+    <message>
+        <source>Audio input stopped unexpectedly.</source>
+        <translation>Intrarea audio s-a oprit neaşteptat.</translation>
+    </message>
+    <message>
+        <source>Cannot start audio input.</source>
+        <translation>Nu se poate porni intrarea audio.</translation>
+    </message>
+    <message>
+        <source>Unsupported audio format.</source>
+        <translation>Format audio nesusţinut.</translation>
+    </message>
+    <message>
+        <source>Recording session audio.</source>
+        <translation>Înregistrarea audio sesiune.</translation>
+    </message>
+    <message>
+        <source>Audio stream ended unexpectedly.</source>
+        <translation>Fluxul audio s-a terminat pe neaşteptate.</translation>
+    </message>
+    <message>
+        <source>Recording stopped at the size limit.</source>
+        <translation>Înregistrarea s-a oprit la limita de mărime.</translation>
+    </message>
+    <message>
+        <source>Recording stopped.</source>
+        <translation>Înregistrarea s-a oprit.</translation>
+    </message>
+    <message>
+        <source>Incomplete audio frame; recover the partial recording.</source>
+        <translation>Ramă audio incompletă; recupera înregistrarea parțială.</translation>
     </message>
 </context>
 <context>
@@ -11533,7 +19924,7 @@ Câmpuri suplimentare păstrate: %8</translation>
     </message>
     <message>
         <source>QTH</source>
-        <translation type="unfinished">QTH</translation>
+        <translation>QTH</translation>
     </message>
     <message>
         <source>State / province</source>
@@ -11577,11 +19968,451 @@ Câmpuri suplimentare păstrate: %8</translation>
     </message>
     <message>
         <source>Enter a valid receive frequency in MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>Introduceți o frecvență de primire valabilă în MHz</translation>
     </message>
     <message>
         <source>Enter a valid UTC date</source>
         <translation>Introdu o dată UTC validă</translation>
+    </message>
+    <message>
+        <source>%1: ADIF rejected because repeated fields have different values; checking for a structured QSO.</source>
+        <translation>%1: ADIF respins deoarece câmpurile repetate au valori diferite; verificarea unui QSO structurat.</translation>
+    </message>
+    <message>
+        <source>%1: malformed ADIF rejected; checking for a structured QSO.</source>
+        <translation>%1: malformat ADIF respins; verificarea unei structuri QSO.</translation>
+    </message>
+    <message>
+        <source>no credentials configured</source>
+        <translation>nu sunt configurate acreditări</translation>
+    </message>
+    <message>
+        <source>Cannot open the log for award calculation; check the file and reopen it.</source>
+        <translation>Nu se poate deschide jurnalul de calcul pentru acordarea de premii; verificați fișierul și redeschideți-l.</translation>
+    </message>
+    <message>
+        <source>Radio unavailable or duplicate connection</source>
+        <translation>Conexiune radio indisponibilă sau duplicată</translation>
+    </message>
+    <message>
+        <source>The digital client is transmitting</source>
+        <translation>Clientul digital transmite</translation>
+    </message>
+    <message>
+        <source>CAT cannot confirm that the radio is receiving</source>
+        <translation>CAT nu poate confirma că radioul primește</translation>
+    </message>
+    <message>
+        <source>Radio selection or connection changed</source>
+        <translation>Selecţie radio sau conexiune modificată</translation>
+    </message>
+    <message>
+        <source>Transmission in progress</source>
+        <translation>Transmiterea în curs</translation>
+    </message>
+    <message>
+        <source>updating QSL upload status in the log table</source>
+        <translation>actualizarea stării de încărcare QSL în tabelul jurnal</translation>
+    </message>
+    <message>
+        <source>Invalid link</source>
+        <translation>Legătură nevalidă</translation>
+    </message>
+    <message>
+        <source>Could not save link settings; the proposal is kept for review.</source>
+        <translation>Nu s-a putut salva setările de legături; propunerea este revizuită.</translation>
+    </message>
+    <message>
+        <source>No imported link settings to apply.</source>
+        <translation>Nu se aplică setări de linkuri importate.</translation>
+    </message>
+    <message>
+        <source>Invalid imported link port.</source>
+        <translation>Port de legătură importat nevalid.</translation>
+    </message>
+    <message>
+        <source>Could not save network settings; the proposal is kept for review.</source>
+        <translation>Nu s-a putut salva setările de rețea; propunerea este revizuită.</translation>
+    </message>
+    <message>
+        <source>Invalid network port.</source>
+        <translation>Port de rețea nevalidă.</translation>
+    </message>
+    <message>
+        <source>%1 (CSV %2)</source>
+        <translation>%1 (CSV %2)</translation>
+    </message>
+    <message>
+        <source>Not loaded: %1</source>
+        <translation>Neîncărcat: %1</translation>
+    </message>
+    <message>
+        <source>Not installed</source>
+        <translation>Neinstalat</translation>
+    </message>
+    <message>
+        <source>CTY.DAT %1 (DXCC mapping: CTY.CSV)</source>
+        <translation>CTY.DAT %1 (DXCC cartografiere: CTY.CSV)</translation>
+    </message>
+    <message>
+        <source>Updating CTY.DAT in the background…</source>
+        <translation>Actualizarea CTY.DAT în fundal...</translation>
+    </message>
+    <message>
+        <source>Update failed; using the saved country data</source>
+        <translation>Actualizarea a eșuat; utilizarea datelor de țară salvate</translation>
+    </message>
+    <message>
+        <source>Could not save CTY.DAT; using saved country data</source>
+        <translation>Nu s-a putut salva CTY.DAT; folosind datele de țară salvate</translation>
+    </message>
+    <message>
+        <source>Cannot load campaigns: %1</source>
+        <translation>Campanii de încărcare: %1</translation>
+    </message>
+    <message>
+        <source>%1 campaign(s) could not be read and are not shown or watched.</source>
+        <translation>Campania %1 (s) nu a putut fi citită și nu sunt afișate sau vizionate.</translation>
+    </message>
+    <message>
+        <source>Cannot load campaign watchlist: %1</source>
+        <translation>Nu pot încărca lista de supraveghere a campaniei: %1</translation>
+    </message>
+    <message>
+        <source>Watched %1: %2 · %3 · %4 (%5 kHz)</source>
+        <translation>Urmărit %1: %2 · %3 · %4 (%5 kHz)</translation>
+    </message>
+    <message>
+        <source>The log changed; reopen the campaign review.</source>
+        <translation>Jurnalul s-a schimbat; redeschide revizuirea campaniei.</translation>
+    </message>
+    <message>
+        <source>The station profile changed; review the campaign again.</source>
+        <translation>Profilul staţiei s-a schimbat; revizuieşte campania din nou.</translation>
+    </message>
+    <message>
+        <source>Log changed</source>
+        <translation>Log schimbat</translation>
+    </message>
+    <message>
+        <source>Cannot check campaign log changes</source>
+        <translation>Nu pot verifica modificările jurnalului campaniei</translation>
+    </message>
+    <message>
+        <source>The saved QSL goals changed. Reload them before saving.</source>
+        <translation>Obiectivele QSL salvate s-au schimbat. Reîncarcă-le înainte de a le salva.</translation>
+    </message>
+    <message>
+        <source>Cannot save QSL goals</source>
+        <translation>Nu s-au putut salva obiectivele QSL</translation>
+    </message>
+    <message>
+        <source>Choose at least one award and open a log</source>
+        <translation>Alegeți cel puțin un premiu și deschideți un jurnal</translation>
+    </message>
+    <message>
+        <source>Log file changed; reopen it before planning</source>
+        <translation>Fișier jurnal schimbat; redeschide-l înainte de planificare</translation>
+    </message>
+    <message>
+        <source>Cannot verify the log snapshot</source>
+        <translation>Nu se poate verifica instantaneuul jurnalului</translation>
+    </message>
+    <message>
+        <source>Plan is no longer current</source>
+        <translation>Planul nu mai este actual</translation>
+    </message>
+    <message>
+        <source>QSO is not in the plan</source>
+        <translation>QSO nu este în plan</translation>
+    </message>
+    <message>
+        <source>Benefit is not in the plan</source>
+        <translation>Beneficiul nu este în plan</translation>
+    </message>
+    <message>
+        <source>The reviewed log or plan changed; reopen the cost editor.</source>
+        <translation>Jurnalul sau planul revizuit s-au schimbat; redeschide editorul de costuri.</translation>
+    </message>
+    <message>
+        <source>Reading the Club Log credential from the system keystore…</source>
+        <translation>Citind Club Log credibile de la magazinul de chei de sistem...</translation>
+    </message>
+    <message>
+        <source>Club Log: cty.xml download timed out; try again.</source>
+        <translation>Club Log: cty.xml download temporizat; încercați din nou.</translation>
+    </message>
+    <message>
+        <source>Club Log: the system keystore did not respond. Check for a permission request and try again.</source>
+        <translation>Club Log: tastatura de sistem nu a răspuns. Verificați pentru o cerere de permisiune și încercați din nou.</translation>
+    </message>
+    <message>
+        <source>Choose a local JSON file</source>
+        <translation>Alegeți un fișier JSON local</translation>
+    </message>
+    <message>
+        <source>The log or station profile is unavailable</source>
+        <translation>Profilul jurnalului sau al staţiei nu este disponibil</translation>
+    </message>
+    <message>
+        <source>Choose a file other than the log database</source>
+        <translation>Alegeți un alt fișier decât baza de date jurnal</translation>
+    </message>
+    <message>
+        <source>The preview changed; refresh it before exporting</source>
+        <translation>Previzualizarea sa schimbat; reîmprospătați-l înainte de export</translation>
+    </message>
+    <message>
+        <source>Invalid reviewed choices</source>
+        <translation>Alegeri revizuite nevalide</translation>
+    </message>
+    <message>
+        <source>Review file exceeds 128 MiB</source>
+        <translation>Fișierul de revizuire depășește 128 MiB</translation>
+    </message>
+    <message>
+        <source>Invalid review JSON</source>
+        <translation>Recenzie nevalidă JSON</translation>
+    </message>
+    <message>
+        <source>The preview changed; refresh it before importing</source>
+        <translation>Previzualizarea s-a schimbat; reîmprospătați-l înainte de import</translation>
+    </message>
+    <message>
+        <source>Restored an older review; recheck current location, propagation and frequency evidence</source>
+        <translation>Restabilirea unei evaluări mai vechi; reverificarea locului de amplasare curent, propagarea și dovezile de frecvență</translation>
+    </message>
+    <message>
+        <source>A Marathon export is already running</source>
+        <translation>Un export maraton este deja în desfăşurare</translation>
+    </message>
+    <message>
+        <source>Choose a file-backed log, valid year and station profile</source>
+        <translation>Alegeți un jurnal cu suport de fișiere, an valabil și profil stație</translation>
+    </message>
+    <message>
+        <source>The log file changed or cannot be identified; reopen it before exporting.</source>
+        <translation>Dosarul jurnalului s-a schimbat sau nu poate fi identificat; redeschide-l înainte de exportare.</translation>
+    </message>
+    <message>
+        <source>Choose a local ADIF file</source>
+        <translation>Alegeți un fișier local ADIF</translation>
+    </message>
+    <message>
+        <source>Too many VUCC choices.</source>
+        <translation>Prea multe alegeri VUCC.</translation>
+    </message>
+    <message>
+        <source>A selected QSO changed; refresh the VUCC review.</source>
+        <translation>Un QSO selectat schimbat; reîmprospătați revizuirea VUCC.</translation>
+    </message>
+    <message>
+        <source>Too many VUCC pages.</source>
+        <translation>Prea multe pagini VUCC.</translation>
+    </message>
+    <message>
+        <source>Invalid VUCC alternative page.</source>
+        <translation>Pagina alternativă VUCC nevalidă.</translation>
+    </message>
+    <message>
+        <source>A selected QSO no longer qualifies for this preview.</source>
+        <translation>Un QSO selectat nu se mai califică pentru această previzualizare.</translation>
+    </message>
+    <message>
+        <source>Choose a local JSON file.</source>
+        <translation>Alegeţi un fişier JSON local.</translation>
+    </message>
+    <message>
+        <source>The log changed; reopen it.</source>
+        <translation>Jurnalul s-a schimbat; redeschide-l.</translation>
+    </message>
+    <message>
+        <source>Choose a file other than the log database.</source>
+        <translation>Alegeți un alt fișier decât baza de date jurnal.</translation>
+    </message>
+    <message>
+        <source>The VUCC preview changed; refresh it before saving.</source>
+        <translation>Previzualizarea VUCC s-a schimbat; reîmprospătați-l înainte de salvare.</translation>
+    </message>
+    <message>
+        <source>The review is too large to save.</source>
+        <translation>Revizuirea este prea mare pentru a salva.</translation>
+    </message>
+    <message>
+        <source>Could not save the VUCC review.</source>
+        <translation>Nu s-a putut salva revizuirea VUCC.</translation>
+    </message>
+    <message>
+        <source>Cannot open the VUCC review.</source>
+        <translation>Nu se poate deschide revizuirea VUCC.</translation>
+    </message>
+    <message>
+        <source>The VUCC review is too large.</source>
+        <translation>Revizuirea VUCC este prea mare.</translation>
+    </message>
+    <message>
+        <source>Invalid VUCC review file.</source>
+        <translation>Fișier de revizuire VUCC nevalidă.</translation>
+    </message>
+    <message>
+        <source>This VUCC review is invalid or belongs to another log file.</source>
+        <translation>Această revizuire VUCC este invalidă sau aparține unui alt fișier jurnal.</translation>
+    </message>
+    <message>
+        <source>The log or VUCC preview changed; this review cannot be restored.</source>
+        <translation>Jurnalul sau previzualizarea VUCC schimbat; această revizuire nu poate fi restaurată.</translation>
+    </message>
+    <message>
+        <source>Choose a local CSV file.</source>
+        <translation>Alegeți un fișier CSV local.</translation>
+    </message>
+    <message>
+        <source>The VUCC preview changed; refresh it before exporting.</source>
+        <translation>Previzualizarea VUCC s-a schimbat; reîmprospătați-o înainte de export.</translation>
+    </message>
+    <message>
+        <source>A candidate has no callsign; review it before exporting.</source>
+        <translation>Un candidat nu are indicativ de apel; revizuiți-l înainte de export.</translation>
+    </message>
+    <message>
+        <source>Could not write the VUCC review file.</source>
+        <translation>Nu s-a putut scrie fișierul VUCC review.</translation>
+    </message>
+    <message>
+        <source>The log changed; refresh the preview.</source>
+        <translation>Jurnalul s-a schimbat; reîmprospătați previzualizarea.</translation>
+    </message>
+    <message>
+        <source>A band-scoped serial grant is required for this contest; QSO not saved.</source>
+        <translation>Pentru acest concurs este necesară o subvenţie în serie cu bandă; QSO nu este salvat.</translation>
+    </message>
+    <message>
+        <source>Invalid supplied contest serial; QSO not saved.</source>
+        <translation>Serial de concurs furnizat nevalabil; QSO nu a fost salvat.</translation>
+    </message>
+    <message>
+        <source>Sent serial and numeric exchange do not match; QSO not saved.</source>
+        <translation>Trimisul de schimb serial și numeric nu se potrivesc; QSO nu este salvat.</translation>
+    </message>
+    <message>
+        <source>Cannot check contest serials; QSO not saved.</source>
+        <translation>Nu am putut verifica serialele concursului; QSO nu a fost salvat.</translation>
+    </message>
+    <message>
+        <source>Contest serial %1 is already used in this session; QSO not saved.</source>
+        <translation>Concurs serial %1 este deja utilizat în această sesiune; QSO nu a fost salvat.</translation>
+    </message>
+    <message>
+        <source>Contest serial unavailable or exhausted; QSO not saved.</source>
+        <translation>Concurs serial indisponibil sau epuizat; QSO nu a fost salvat.</translation>
+    </message>
+    <message>
+        <source>Incoming QSO %1 has an identity conflicting with the activation profile; profile fields were not filled and the profile is unassigned.</source>
+        <translation>Incoming QSO %1 are o identitate care intră în conflict cu profilul de activare; câmpurile de profil nu au fost completate și profilul nu este atribuit.</translation>
+    </message>
+    <message>
+        <source>Extension credential configuration is invalid.</source>
+        <translation>Configuraţia de acreditare de extensie nu este validă.</translation>
+    </message>
+    <message>
+        <source>An extension with this ID already has a key.</source>
+        <translation>O extensie cu acest ID are deja o cheie.</translation>
+    </message>
+    <message>
+        <source>Invalid extension ID or permissions.</source>
+        <translation>Acte de prelungire sau permisiuni nevalabile.</translation>
+    </message>
+    <message>
+        <source>Could not save extension credentials.</source>
+        <translation>Nu s-a putut salva acreditarea de extensie.</translation>
+    </message>
+    <message>
+        <source>Extension key was not found.</source>
+        <translation>Cheia de extensie nu a fost găsită.</translation>
+    </message>
+    <message>
+        <source>The log changed; reload the notification.</source>
+        <translation>Jurnalul s-a schimbat; reîncărcați notificarea.</translation>
+    </message>
+    <message>
+        <source>The request is in use, changed, or could not be reviewed; reload and try again.</source>
+        <translation>Cererea este utilizată, modificată sau nu poate fi revizuită; reîncărcați și încercați din nou.</translation>
+    </message>
+    <message>
+        <source>The log changed; reload the request before review.</source>
+        <translation>Jurnalul s-a schimbat; reîncărcați cererea înainte de revizuire.</translation>
+    </message>
+    <message>
+        <source>Invalid extension credentials; extension access is disabled</source>
+        <translation>Acreditări de prelungire nevalabile; accesul la extensie este dezactivat</translation>
+    </message>
+    <message>
+        <source>Enter valid custom field definitions as a JSON array.</source>
+        <translation>Introduceți definiții valide ale câmpului personalizat ca matrice JSON.</translation>
+    </message>
+    <message>
+        <source>Custom field settings changed; reopen and review before saving.</source>
+        <translation>Configurările de câmp personalizate s-au schimbat; redeschide și revizuiește înainte de salvare.</translation>
+    </message>
+    <message>
+        <source>Invalid type for custom field %1.</source>
+        <translation>Tip nevalabil pentru câmpul personalizat %1.</translation>
+    </message>
+    <message>
+        <source>Provide unique, non-empty allowed values for %1.</source>
+        <translation>Furnizați valori unice, neempty permise pentru %1.</translation>
+    </message>
+    <message>
+        <source>The unit for %1 is too long.</source>
+        <translation>Unitatea pentru %1 este prea lungă.</translation>
+    </message>
+    <message>
+        <source>The condition for %1 must refer to a different configured custom field and have a value.</source>
+        <translation>Condiţia pentru %1 trebuie să se refere la un câmp personalizat diferit şi să aibă o valoare.</translation>
+    </message>
+    <message>
+        <source>The formula for %1 is invalid, has an invalid dependency or forms a cycle.</source>
+        <translation>Formula pentru %1 este invalidă, are o dependență invalidă sau formează un ciclu.</translation>
+    </message>
+    <message>
+        <source>Saved custom field settings are invalid; repair them before saving.</source>
+        <translation>Configurările de câmp personalizate salvate sunt invalide; reparați-le înainte de salvare.</translation>
+    </message>
+    <message>
+        <source>Open a serial-enabled contest session to use an experimental grant.</source>
+        <translation>Deschideţi o sesiune de concurs în serie pentru a folosi o subvenţie experimentală.</translation>
+    </message>
+    <message>
+        <source>No matching experimental serial grant is available; request one first.</source>
+        <translation>Nu este disponibil nici o subvenţie în serie experimentală de potrivire; solicitaţi mai întâi una.</translation>
+    </message>
+    <message>
+        <source>The selected serial grant changed; review it before logging.</source>
+        <translation>Grantul în serie selectat s-a schimbat; revizuiește-l înainte de exploatare.</translation>
+    </message>
+    <message>
+        <source>Enter a valid satellite transmit frequency in MHz.</source>
+        <translation>Se introduce o frecvență de transmisie prin satelit valabilă în MHz.</translation>
+    </message>
+    <message>
+        <source>Enter a valid satellite receive frequency in MHz.</source>
+        <translation>Introduceți un satelit valid care primește frecvența în MHz.</translation>
+    </message>
+    <message>
+        <source>The satellite transmit frequency does not match the selected band.</source>
+        <translation>Frecvenţa transmisiunii prin satelit nu se potriveşte cu banda selectată.</translation>
+    </message>
+    <message>
+        <source>Cannot read custom field settings; the QSO was not saved.</source>
+        <translation>Nu am putut citi setările de câmp personalizate; QSO nu a fost salvat.</translation>
+    </message>
+    <message>
+        <source>Custom field settings are being edited. Retry saving the QSO shortly.</source>
+        <translation>Configurările de câmp personalizate sunt în curs de editare. Retry salvând QSO în scurt timp.</translation>
+    </message>
+    <message>
+        <source>Custom field settings changed while this draft was open. Refresh the fields and review their values before saving.</source>
+        <translation>Setări de câmp personalizate modificate în timp ce acest proiect a fost deschis. Reîmprospătați câmpurile și revizuiți valorile lor înainte de economisire.</translation>
     </message>
     <message>
         <source>Invalid custom ADIF field: %1</source>
@@ -11596,6 +20427,30 @@ Câmpuri suplimentare păstrate: %8</translation>
         <translation>Folosește câmpul standard %1 în loc de un câmp personalizat.</translation>
     </message>
     <message>
+        <source>%1 conflicts with derived-field provenance; remove that custom value before logging.</source>
+        <translation>%1 intră în conflict cu proveniența câmpului derivat; elimină această valoare personalizată înainte de exploatare.</translation>
+    </message>
+    <message>
+        <source>Cannot record derived-field provenance</source>
+        <translation>Nu se poate înregistra proveniența câmpului derivat</translation>
+    </message>
+    <message>
+        <source>Contest transmitter must be 0 or 1.</source>
+        <translation>Transmiţătorul concursului trebuie să fie 0 sau 1.</translation>
+    </message>
+    <message>
+        <source>The radio net draft&apos;s log or session changed; reopen the draft.</source>
+        <translation>Jurnalul sau sesiunea rețelei radio s-au schimbat; redeschide proiectul.</translation>
+    </message>
+    <message>
+        <source>Cannot read rover session: %1</source>
+        <translation>Nu am putut citi sesiunea rover: %1</translation>
+    </message>
+    <message>
+        <source>Enter a valid %1 zone (1–%2), or leave it empty.</source>
+        <translation>Introduceți o zonă %1 validă (%2) sau lăsați-l gol.</translation>
+    </message>
+    <message>
         <source>Logged %1 %2 %3 (manual)</source>
         <translation>Înregistrat %1 %2 %3 (manual)</translation>
     </message>
@@ -11608,12 +20463,64 @@ Câmpuri suplimentare păstrate: %8</translation>
         </translation>
     </message>
     <message>
+        <source>The log changed; reopen and review the QSO.</source>
+        <translation>Jurnalul s-a schimbat; redeschide și revizuiește QSO.</translation>
+    </message>
+    <message>
+        <source>Choose one value for each conflicting field.</source>
+        <translation>Alegeți o valoare pentru fiecare câmp conflictual.</translation>
+    </message>
+    <message>
+        <source>Could not resolve the fields; reopen and review the QSO. %1</source>
+        <translation>Nu a putut rezolva domeniile; redeschide și revizui QSO. %1</translation>
+    </message>
+    <message>
+        <source>The QSO or log changed; review the serial association again.</source>
+        <translation>QSO sau jurnal schimbat; revizuiți din nou asocierea serială.</translation>
+    </message>
+    <message>
+        <source>The QSO band, frequency or serial does not match the contest event.</source>
+        <translation>Banda QSO, frecvența sau serialul nu se potrivește cu evenimentul concursului.</translation>
+    </message>
+    <message>
+        <source>This serial is already used by another QSO in the same band.</source>
+        <translation>Acest serial este deja folosit de un alt QSO în aceeași bandă.</translation>
+    </message>
+    <message>
+        <source>More than one request uses this serial in the log.</source>
+        <translation>Mai multe cereri folosesc acest serial în jurnal.</translation>
+    </message>
+    <message>
+        <source>This serial has also been retired.</source>
+        <translation>Acest serial a fost, de asemenea, retras.</translation>
+    </message>
+    <message>
+        <source>The consumed request or contest session is no longer available.</source>
+        <translation>Cererea consumată sau sesiunea de concurs nu mai este disponibilă.</translation>
+    </message>
+    <message>
+        <source>Could not restore the serial association: %1</source>
+        <translation>Nu s-a putut restabili asocierea serială: %1</translation>
+    </message>
+    <message>
+        <source>Cannot read ADIF repair history.</source>
+        <translation>Nu pot citi istoricul reparaţiilor ADIF.</translation>
+    </message>
+    <message>
         <source>Cannot read attachment: %1</source>
         <translation>Nu se poate citi atașamentul: %1</translation>
     </message>
     <message>
+        <source>A selected QSO is unavailable; select the contacts again</source>
+        <translation>Un QSO selectat nu este disponibil; selectați din nou contactele</translation>
+    </message>
+    <message>
         <source>Choose at least one QSO and a non-empty file</source>
         <translation>Alege cel puțin un QSO și un fișier care nu este gol</translation>
+    </message>
+    <message>
+        <source>The existing attachment does not match this file; review the QSL archive</source>
+        <translation>Ataşamentul existent nu corespunde acestui fişier; revizuiţi arhiva QSL</translation>
     </message>
     <message>
         <source>Cannot store QSL attachment</source>
@@ -11622,6 +20529,10 @@ Câmpuri suplimentare păstrate: %8</translation>
     <message>
         <source>Attached %1 to %n QSO(s)</source>
         <translation>%1 atașat la %n QSO</translation>
+    </message>
+    <message>
+        <source>The archived attachment is damaged; review the QSL archive before exporting</source>
+        <translation>Ataşamentul arhivat este deteriorat; revizuiţi arhiva QSL înainte de exportare</translation>
     </message>
     <message>
         <source>Attachment not found</source>
@@ -11730,6 +20641,18 @@ Câmpuri suplimentare păstrate: %8</translation>
     <message>
         <source>A callsign has no spaces</source>
         <translation>Un indicativ nu are spații</translation>
+    </message>
+    <message>
+        <source>The QSO changed; reload and review before saving.</source>
+        <translation>QSO s-a schimbat; reîncărcați și revizuiți înainte de salvare.</translation>
+    </message>
+    <message>
+        <source>The QSO or activation session changed; reload and review before saving.</source>
+        <translation>QSO sau sesiunea de activare s-a schimbat; reîncărcați și revizuiți înainte de salvare.</translation>
+    </message>
+    <message>
+        <source>The QSL status changed; reload and review before saving.</source>
+        <translation>Starea QSL s-a schimbat; reîncărcați și revizuiți înainte de salvare.</translation>
     </message>
     <message>
         <source>Cannot save the QSO</source>
@@ -12024,52 +20947,88 @@ Câmpuri suplimentare păstrate: %8</translation>
         <translation>Câmpuri ADIF nemapate păstrate: %1</translation>
     </message>
     <message>
-        <source>An import finished on a log that is no longer open</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Import undo: %1 changed, %2 unavailable, %3 failed. Review these QSO before proceeding.</source>
-        <translation type="unfinished"></translation>
+        <translation>Import denoul: %1 modificat, %2 indisponibil, %3 a eșuat. Revizuiți aceste QSO înainte de a continua.</translation>
     </message>
     <message>
         <source>Import undo finished on a log that is no longer open</source>
-        <translation type="unfinished"></translation>
+        <translation>Importă desface terminat pe un jurnal care nu mai este deschis</translation>
     </message>
     <message>
         <source>Import undo cancelled; unprocessed QSO remain available for retry.</source>
-        <translation type="unfinished"></translation>
+        <translation>Importă anularea; QSO neprocesat rămâne disponibil pentru rejudecare.</translation>
     </message>
     <message>
         <source>No recorded import is available to undo.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nu este disponibil nici un import înregistrat pentru a anula.</translation>
     </message>
     <message>
         <source>No verified import baseline</source>
-        <translation type="unfinished"></translation>
+        <translation>Nu s-a verificat valoarea de referință la import</translation>
     </message>
     <message>
         <source>QSO edited after import</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO editat după import</translation>
     </message>
     <message>
         <source>QSO, QSL or attachment changed</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO, QSL sau atașament modificat</translation>
     </message>
     <message>
         <source>QSO unavailable or identity changed</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO indisponibil sau identitatea schimbată</translation>
     </message>
     <message>
         <source>Could not move QSO to recycle history</source>
-        <translation type="unfinished"></translation>
+        <translation>Nu s-a putut muta QSO pentru a recicla istoria</translation>
     </message>
     <message>
         <source>The log or import changed; preview the undo again</source>
-        <translation type="unfinished"></translation>
+        <translation>Jurnalul sau importul s-au schimbat; previzualizarea anula din nou</translation>
+    </message>
+    <message>
+        <source>Select QSO and a field first.</source>
+        <translation>Selectați QSO și un câmp mai întâi.</translation>
+    </message>
+    <message>
+        <source>Cannot verify the open log; reopen it and search again</source>
+        <translation>Nu am putut verifica jurnalul deschis; redeschide-l și caută din nou</translation>
+    </message>
+    <message>
+        <source>The log changed during the search; search again</source>
+        <translation>Jurnalul schimbat în timpul căutării; căutați din nou</translation>
+    </message>
+    <message>
+        <source>Some duplicate groups could not be merged; search and review again</source>
+        <translation>Unele grupuri duplicate nu au putut fi fuzionate; căutați și revizuiți din nou</translation>
+    </message>
+    <message>
+        <source>The log changed after review; search again</source>
+        <translation>Jurnalul s-a schimbat după revizuire; căutați din nou</translation>
+    </message>
+    <message>
+        <source>Preview the import again before keeping possible duplicates.</source>
+        <translation>Previzualizează din nou importul înainte de a păstra duplicate posibile.</translation>
+    </message>
+    <message>
+        <source>Log identity changed; import cancelled.</source>
+        <translation>Identitate jurnal schimbată; import anulat.</translation>
+    </message>
+    <message>
+        <source>Import finished on a different or replaced log: %1. %2 QSO saved, %3 duplicates, %4 rejected. Review the original log before retrying.</source>
+        <translation>Import terminat pe un jurnal diferit sau înlocuit: %1. %2 QSO salvat, %3 duplicate, %4 respins. Revizuiți jurnalul original înainte de retrying.</translation>
+    </message>
+    <message>
+        <source>Import undo moved %1 QSO in the original log before its context changed; inspect that log before retrying.</source>
+        <translation>Importă anula mutat %1 QSO în jurnalul original înainte de schimbarea contextului său; inspectează acel jurnal înainte de rejudecare.</translation>
     </message>
     <message>
         <source>Undid the last import: %1 QSO(s) moved to the recycle history.</source>
         <translation>Ultimul import a fost anulat: %1 QSO-uri mutate în istoricul coșului.</translation>
+    </message>
+    <message>
+        <source>LoTW grid observation added or linked after import</source>
+        <translation>LoTW observare grid adăugat sau legat după import</translation>
     </message>
     <message>
         <source>Cannot write %1: %2</source>
@@ -12088,6 +21047,10 @@ Câmpuri suplimentare păstrate: %8</translation>
         <translation>Export în %1…</translation>
     </message>
     <message>
+        <source>ADIF export failed</source>
+        <translation>Exportul ADIF a eșuat</translation>
+    </message>
+    <message>
         <source>Choose the first or the last day of the period</source>
         <translation>Alege prima sau ultima zi a perioadei</translation>
     </message>
@@ -12098,6 +21061,90 @@ Câmpuri suplimentare păstrate: %8</translation>
     <message>
         <source>%1 · %2 MB</source>
         <translation>%1 · %2 MB</translation>
+    </message>
+    <message>
+        <source>Choose a local settings file.</source>
+        <translation>Alegeți un fișier de configurare locală.</translation>
+    </message>
+    <message>
+        <source>Open a log before exporting settings.</source>
+        <translation>Deschide un jurnal înainte de a exporta setările.</translation>
+    </message>
+    <message>
+        <source>Choose a file other than the active application settings.</source>
+        <translation>Alegeți un alt fișier decât setările de aplicații active.</translation>
+    </message>
+    <message>
+        <source>Could not export settings resources: %1</source>
+        <translation>Resursele de setări nu au putut fi exportate: %1</translation>
+    </message>
+    <message>
+        <source>Could not export settings: %1</source>
+        <translation>Nu s-au putut exporta setările: %1</translation>
+    </message>
+    <message>
+        <source>Open a saved log and choose a local settings file.</source>
+        <translation>Deschide un jurnal salvat și alege un fișier de setări locale.</translation>
+    </message>
+    <message>
+        <source>Could not read settings: %1</source>
+        <translation>Nu am putut citi setările: %1</translation>
+    </message>
+    <message>
+        <source>The file changed after the preview. Please review it again.</source>
+        <translation>Fișierul s-a schimbat după previzualizare. Vă rugăm să-l revizuiți din nou.</translation>
+    </message>
+    <message>
+        <source>Could not review QSO matches: %1</source>
+        <translation>Nu am putut revizui QSO meciuri: %1</translation>
+    </message>
+    <message>
+        <source>A QSO match changed. Please review the settings file again.</source>
+        <translation>O potrivire QSO modificată. Revizuiți din nou fișierul setărilor.</translation>
+    </message>
+    <message>
+        <source>Could not prepare settings import: %1</source>
+        <translation>Nu am putut pregăti setările de import: %1</translation>
+    </message>
+    <message>
+        <source>Could not cancel settings import: %1</source>
+        <translation>Nu s-a putut anula importarea setărilor: %1</translation>
+    </message>
+    <message>
+        <source>Operating location %1 has a different grid or DXCC in this log. Review the station profiles, then restart to retry.</source>
+        <translation>Locația de operare %1 are o grilă diferită sau DXCC în acest jurnal. Revizuiți profilurile stației, apoi reporniți la retry.</translation>
+    </message>
+    <message>
+        <source>Imported station profiles disagree about the grid or DXCC for operating location %1. Correct the source profiles and export again.</source>
+        <translation>Profilele staţiei importate nu sunt de acord cu privire la reţeaua sau DXCC pentru locaţia de operare %1. Corectaţi profilurile sursei şi exportaţi din nou.</translation>
+    </message>
+    <message>
+        <source>CTY.DAT and CTY.CSV would not work together on this computer. Update the country files so they match, then restart to retry, or cancel the import.</source>
+        <translation>CTY.DAT și CTY.CSV nu ar lucra împreună pe acest computer. Actualizați fișierele de țară astfel încât acestea să se potrivească, apoi reporniți pentru a retry, sau anula importul.</translation>
+    </message>
+    <message>
+        <source>Settings import is pending: %1. Some items may already have been imported. Fix the problem and restart to retry, or cancel the pending import in Settings.</source>
+        <translation>Setări Importul este în curs de desfășurare: %1. Unele elemente pot fi deja importate. Reparați problema și reporniți pentru a retry, sau anula importul în curs în Setări.</translation>
+    </message>
+    <message>
+        <source>Settings import finished with items kept or not imported. Check the details below, device connections and service credentials.</source>
+        <translation>Setări de import terminat cu elemente păstrate sau nu importate. Verificați detaliile de mai jos, conexiunile dispozitivului și acreditările de serviciu.</translation>
+    </message>
+    <message>
+        <source>Settings import completed. Check device connections and service credentials.</source>
+        <translation>Setări import finalizat. Verificați conexiunile dispozitivului și acreditările de serviciu.</translation>
+    </message>
+    <message>
+        <source>Existing items kept: %1</source>
+        <translation>Articole existente păstrate: %1</translation>
+    </message>
+    <message>
+        <source>Existing award claims kept: %1</source>
+        <translation>Cererile de atribuire existente păstrate: %1</translation>
+    </message>
+    <message>
+        <source>Award claims not imported: referenced QSOs were not found or were deleted: %1</source>
+        <translation>Cererile de atribuire care nu au fost importate: QSOs nu au fost găsite sau au fost șterse: %1</translation>
     </message>
     <message>
         <source>Backup failed: %1</source>
@@ -12144,6 +21191,10 @@ Câmpuri suplimentare păstrate: %8</translation>
         <translation>LoTW: pune numele de utilizator și parola la Setări → Servicii QSL</translation>
     </message>
     <message>
+        <source>LoTW: cannot verify the open log; reopen it before syncing</source>
+        <translation>LoTW: nu se poate verifica jurnalul deschis; se redeschide înainte de sincronizare</translation>
+    </message>
+    <message>
         <source>LoTW: downloading the confirmations of the QSOs from %1 to %2…</source>
         <translation>LoTW: descarc confirmările QSO-urilor de la %1 la %2…</translation>
     </message>
@@ -12156,12 +21207,36 @@ Câmpuri suplimentare păstrate: %8</translation>
         <translation>LoTW: se descarcă confirmările de la %1…</translation>
     </message>
     <message>
+        <source>LoTW: the log changed during download; no confirmations were applied</source>
+        <translation>LoTW: jurnalul s-a schimbat în timpul descărcării; nu s-au aplicat confirmări</translation>
+    </message>
+    <message>
         <source>LoTW: password not available (%1)</source>
         <translation>LoTW: parola nu este disponibilă (%1)</translation>
     </message>
     <message>
         <source>LoTW: %1 new confirmations, %2 already marked, %3 not in the log</source>
         <translation>LoTW: %1 confirmări noi, %2 deja marcate, %3 care nu sunt în jurnal</translation>
+    </message>
+    <message>
+        <source>; %1 previously confirmed QSO(s) updated with LoTW location details</source>
+        <translation>; %1 confirmat anterior QSO (s) actualizat cu LoTW detalii locație</translation>
+    </message>
+    <message>
+        <source>; %1 QSO(s) have location differences to review (first 10 in activity)</source>
+        <translation>; %1 QSO (s) au diferențe de localizare de revizuit (primul 10 în activitate)</translation>
+    </message>
+    <message>
+        <source>; %1 database error(s), download cursor not advanced</source>
+        <translation>; %1 eroare de bază de date(s), cursor de descărcare neavansat</translation>
+    </message>
+    <message>
+        <source>; %1 ambiguous and %2 invalid records, download cursor not advanced</source>
+        <translation>; %1 ambiguu și %2 înregistrări invalide, cursorul de descărcare nu este avansat</translation>
+    </message>
+    <message>
+        <source>; the next sync will recheck the full history</source>
+        <translation>; următoarea sincronizare va reverifica întreaga istorie</translation>
     </message>
     <message>
         <source>  not in the log: %1</source>
@@ -12184,6 +21259,18 @@ Câmpuri suplimentare păstrate: %8</translation>
         <translation>lipsește indicativul, banda sau data</translation>
     </message>
     <message>
+        <source>Choose a local file.</source>
+        <translation>Alegeți un fișier local.</translation>
+    </message>
+    <message>
+        <source>No LoTW download report is available.</source>
+        <translation>Nu este disponibil niciun raport de descărcare LoTW.</translation>
+    </message>
+    <message>
+        <source>Could not save LoTW report: %1</source>
+        <translation>Nu am putut salva raportul LoTW: %1</translation>
+    </message>
+    <message>
         <source>eQSL: no account in Setup → QSL services</source>
         <translation>eQSL: niciun cont în Setări → Servicii QSL</translation>
     </message>
@@ -12204,12 +21291,28 @@ Câmpuri suplimentare păstrate: %8</translation>
         <translation>%1: perioada începe după ce se termină</translation>
     </message>
     <message>
+        <source>Confirmations: cannot verify the open log; reopen it before syncing</source>
+        <translation>Confirmare: nu se poate verifica jurnalul deschis; se redeschide înainte de sincronizare</translation>
+    </message>
+    <message>
         <source>QRZ: add the logbook API key in Setup → QSL services</source>
         <translation>QRZ: pune cheia API a jurnalului la Setări → Servicii QSL</translation>
     </message>
     <message>
         <source>eQSL: add username and password in Setup → QSL services</source>
         <translation>eQSL: pune numele de utilizator și parola la Setări → Servicii QSL</translation>
+    </message>
+    <message>
+        <source>Confirmations: the log changed during download; no further confirmations were applied</source>
+        <translation>Confirmare: jurnalul s-a schimbat în timpul descărcării; nu s-au aplicat alte confirmări</translation>
+    </message>
+    <message>
+        <source>Confirmation download cancelled</source>
+        <translation>Confirmarea descărcării anulate</translation>
+    </message>
+    <message>
+        <source>Cannot save confirmation retry state; download not started</source>
+        <translation>Nu s-a putut salva starea de rejudecare a confirmării; descărcarea nu a fost pornită</translation>
     </message>
     <message>
         <source>%1: downloading the confirmations of the QSOs from %2 to %3…</source>
@@ -12279,6 +21382,14 @@ Câmpuri suplimentare păstrate: %8</translation>
             <numerusform> · %n de omise ca duplicate ale activării deschise „%1”</numerusform>
         </translation>
     </message>
+    <message numerus="yes">
+        <source> · %n QSO(s) need activation-period review</source>
+        <translation>
+            <numerusform> · %n QSO necesită o revizuire a perioadei de activare</numerusform>
+            <numerusform> · %n QSOs necesită o revizuire a perioadei de activare</numerusform>
+            <numerusform> · %n QSOs necesită o revizuire a perioadei de activare</numerusform>
+        </translation>
+    </message>
     <message>
         <source>Not recovered: %1 (%2)</source>
         <translation>Nerecuperat: %1 (%2)</translation>
@@ -12292,12 +21403,76 @@ Câmpuri suplimentare păstrate: %8</translation>
         <translation>Recuperat din %1 → %2 %3 %4 %5</translation>
     </message>
     <message>
+        <source>General QSL settings</source>
+        <translation>Configurări generale QSL</translation>
+    </message>
+    <message>
+        <source>Station profile: %1</source>
+        <translation>Profilul staţiei: %1</translation>
+    </message>
+    <message>
         <source>%1: %2 new confirmations in the period, %3 already marked, %4 not in the log</source>
         <translation>%1: %2 confirmări noi în perioadă, %3 deja marcate, %4 care nu sunt în jurnal</translation>
     </message>
     <message>
         <source>%1: %2 new confirmations, %3 already marked, %4 not in the log</source>
         <translation>%1: %2 confirmări noi, %3 deja marcate, %4 care nu sunt în jurnal</translation>
+    </message>
+    <message>
+        <source>; %1 ambiguous and %2 invalid records require review</source>
+        <translation>; %1 ambiguu și %2 înregistrări invalide necesită revizuire</translation>
+    </message>
+    <message>
+        <source>Choose a file-backed log and valid report filters</source>
+        <translation>Alegeți un jurnal cu suport de fișier și filtre de raportare valide</translation>
+    </message>
+    <message>
+        <source>Invalid report definition</source>
+        <translation>Definiţia raportului nevalabil</translation>
+    </message>
+    <message>
+        <source>Cannot save report filters</source>
+        <translation>Nu s-au putut salva filtrele de raportare</translation>
+    </message>
+    <message>
+        <source>Invalid report filters</source>
+        <translation>Filtre de raportare nevalabile</translation>
+    </message>
+    <message>
+        <source>Run a complete report for the current log first</source>
+        <translation>Rulează un raport complet pentru jurnalul curent mai întâi</translation>
+    </message>
+    <message>
+        <source>Choose a local CSV file</source>
+        <translation>Alegeți un fișier CSV local</translation>
+    </message>
+    <message>
+        <source>Cannot write the CSV file</source>
+        <translation>Nu se poate scrie fișierul CSV</translation>
+    </message>
+    <message>
+        <source>Cannot prepare the CSV report</source>
+        <translation>Nu se poate pregăti raportul CSV</translation>
+    </message>
+    <message>
+        <source>Cannot write the report context</source>
+        <translation>Nu se poate scrie contextul raportului</translation>
+    </message>
+    <message>
+        <source>A report PDF is already being exported</source>
+        <translation>Un raport PDF este deja exportat</translation>
+    </message>
+    <message>
+        <source>Choose a local PDF file</source>
+        <translation>Alegeți un fișier PDF local</translation>
+    </message>
+    <message>
+        <source>The open log changed; reload the report list</source>
+        <translation>Jurnalul deschis s-a schimbat; reîncărcați lista raportului</translation>
+    </message>
+    <message>
+        <source>Invalid report year</source>
+        <translation>Anul de raportare nevalidă</translation>
     </message>
     <message numerus="yes">
         <source>Completing %n QSO from the callbook…</source>
@@ -12460,40 +21635,76 @@ Câmpuri suplimentare păstrate: %8</translation>
         <translation>Unite %1 grup(uri) de duplicate: %2 QSO șterse (păstrate în istoric); %3 eșuate</translation>
     </message>
     <message>
+        <source>  %1 records need review because required data is missing or inconsistent</source>
+        <translation>  Înregistrările %1 necesită o revizuire, deoarece datele necesare lipsesc sau nu sunt coerente</translation>
+    </message>
+    <message>
+        <source>%1 %2 %3: location differs from LoTW (%4); review the QSO</source>
+        <translation>%1 %2 %3: locaţia diferă de LoTW (%4); revizuieşte QSO</translation>
+    </message>
+    <message>
+        <source>QSO belongs to another station profile; check its account download</source>
+        <translation>QSO aparţine altui profil al staţiei; verificaţi descărcarea contului acestuia</translation>
+    </message>
+    <message>
+        <source>no QSO with this call within 30 minutes on this band and mode for satellite %1</source>
+        <translation>nu QSO cu acest apel în termen de 30 de minute pe această bandă și modul pentru satelit %1</translation>
+    </message>
+    <message>
         <source>Repaired %1 QSO from an old import; %2 failed (previous text stays in history)</source>
         <translation>Reparate %1 QSO dintr-un import vechi; %2 eșuate (textul anterior rămâne în istoric)</translation>
     </message>
     <message>
         <source>Enter a valid station locator</source>
-        <translation type="unfinished"></translation>
+        <translation>Introduceți un locator de stație valid</translation>
     </message>
     <message>
         <source>Enter the station locator explicitly when rover and activation are both active.</source>
-        <translation type="unfinished"></translation>
+        <translation>Introduceţi în mod explicit localizatorul staţiei atunci când roverul şi activarea sunt atât active.</translation>
     </message>
     <message>
         <source>The rover session uses a different station profile; enter the locator explicitly.</source>
-        <translation type="unfinished"></translation>
+        <translation>Sesiunea rover utilizează un profil diferit de stație; introduceți în mod explicit localizatorul.</translation>
     </message>
     <message>
         <source>The rover locator is unavailable</source>
-        <translation type="unfinished"></translation>
+        <translation>Locatorul rover nu este disponibil</translation>
     </message>
     <message>
         <source>The radio net session or participant no longer matches this QSO.</source>
-        <translation type="unfinished"></translation>
+        <translation>Sesiunea de radio net sau participantul nu mai corespunde acestui QSO.</translation>
     </message>
     <message>
         <source>The radio net session uses a different station profile.</source>
-        <translation type="unfinished"></translation>
+        <translation>Sesiunea de radio net utilizează un profil diferit de stație.</translation>
     </message>
     <message>
         <source>Enter an explicit valid historical UTC time</source>
-        <translation type="unfinished"></translation>
+        <translation>Introduceți un timp istoric explicit valid UTC</translation>
     </message>
     <message>
         <source>Historical entry cannot be assigned to a current radio net session.</source>
-        <translation type="unfinished"></translation>
+        <translation>Intrarea istorică nu poate fi atribuită unei sesiuni actuale de radio net.</translation>
+    </message>
+    <message>
+        <source>; accounts requiring review: %1</source>
+        <translation>; conturi care necesită revizuire: %1</translation>
+    </message>
+    <message>
+        <source>Campaign data changed; updating</source>
+        <translation>Datele campaniei s-au schimbat; actualizarea</translation>
+    </message>
+    <message>
+        <source>The open log changed</source>
+        <translation>Jurnalul deschis s-a schimbat</translation>
+    </message>
+    <message>
+        <source>The open log changed. Check the original log for the result.</source>
+        <translation>Jurnal deschis schimbat. Verificați jurnalul original pentru rezultat.</translation>
+    </message>
+    <message>
+        <source>An import finished on a log that is no longer open</source>
+        <translation>Un import terminat pe un jurnal care nu mai este deschis</translation>
     </message>
 </context>
 <context>
@@ -12531,6 +21742,14 @@ Câmpuri suplimentare păstrate: %8</translation>
         <translation>Jurnalul în uz nu poate fi șters: deschide mai întâi altul.</translation>
     </message>
     <message>
+        <source>The log file is not available.</source>
+        <translation>Fișierul jurnal nu este disponibil.</translation>
+    </message>
+    <message>
+        <source>The default log could not be saved.</source>
+        <translation>Jurnalul implicit nu a putut fi salvat.</translation>
+    </message>
+    <message>
         <source>This log is not in the list.</source>
         <translation>Acest jurnal nu este în listă.</translation>
     </message>
@@ -12542,8 +21761,196 @@ Câmpuri suplimentare păstrate: %8</translation>
 <context>
     <name>decolog::app::NetController</name>
     <message>
+        <source>Fragments sent; missing fragments can be requested.</source>
+        <translation>Fragmente trimise; fragmente lipsă pot fi solicitate.</translation>
+    </message>
+    <message>
+        <source>Retry stopped: the network or log changed. Reconfigure and retry.</source>
+        <translation>Reteta oprita: reteaua sau jurnalul schimbat. Reconfigurati si rejudecati.</translation>
+    </message>
+    <message>
         <source>off</source>
         <translation>oprit</translation>
+    </message>
+    <message>
+        <source>Review the current comparison again before importing.</source>
+        <translation>Revizuiţi din nou comparaţia curentă înainte de import.</translation>
+    </message>
+    <message>
+        <source>Review the current comparison again before applying changes.</source>
+        <translation>Revizuiţi din nou comparaţia curentă înainte de a aplica modificările.</translation>
+    </message>
+    <message>
+        <source>Use a random 64-character hexadecimal key, or leave it empty for unencrypted transfer.</source>
+        <translation>Utilizați o cheie hexazecimala aleatoare de 64 de caractere sau lăsați-o goală pentru transfer necriptat.</translation>
+    </message>
+    <message>
+        <source>Unencrypted transfer selected.</source>
+        <translation>Transfer necriptat selectat.</translation>
+    </message>
+    <message>
+        <source>Shared-key protection selected for this session.</source>
+        <translation>Protecţie cu cheie comună selectată pentru această sesiune.</translation>
+    </message>
+    <message>
+        <source>Protected datagram too large; shorten station or network identifiers.</source>
+        <translation>Datagramă protejată prea mare; scurtați identificatorii de stație sau rețea.</translation>
+    </message>
+    <message>
+        <source>Enter a running network, a different sender ID and a valid transfer ID.</source>
+        <translation>Introduceți o rețea de funcționare, un ID al expeditorului diferit și un ID de transfer valid.</translation>
+    </message>
+    <message>
+        <source>Waiting for the selected sender and transfer.</source>
+        <translation>Așteptarea expeditorului selectat și transferul.</translation>
+    </message>
+    <message>
+        <source>Enter a valid QSO UUID, recipient and transfer ID on a running network.</source>
+        <translation>Introduceți un QSO UUID valid, destinatar și ID de transfer într-o rețea de rulare.</translation>
+    </message>
+    <message>
+        <source>A QSO transfer is already being prepared or sent.</source>
+        <translation>Un transfer QSO este deja pregătit sau trimis.</translation>
+    </message>
+    <message>
+        <source>Cannot identify the source log.</source>
+        <translation>Nu pot identifica jurnalul sursă.</translation>
+    </message>
+    <message>
+        <source>Preparing the selected QSO…</source>
+        <translation>Pregătirea QSO selectat...</translation>
+    </message>
+    <message>
+        <source>No incomplete QSO transfer is ready.</source>
+        <translation>Nu este gata transferul complet QSO.</translation>
+    </message>
+    <message>
+        <source>Enter both a contest scope and an authority ID, or leave both empty to disable.</source>
+        <translation>Introduceți atât un domeniu de aplicare al concursului, cât și un ID al autorității sau lăsați ambele goale pentru a dezactiva.</translation>
+    </message>
+    <message>
+        <source>Experimental serials disabled.</source>
+        <translation>Seriile experimentale sunt dezactivate.</translation>
+    </message>
+    <message>
+        <source>Configured; no request checked yet.</source>
+        <translation>Configurat; nicio cerere verificată încă.</translation>
+    </message>
+    <message>
+        <source>Enter a valid contest event, band and authority ID.</source>
+        <translation>Introduceți un eveniment de concurs valabil, bandă și ID-ul autorității.</translation>
+    </message>
+    <message>
+        <source>Open the original log before configuring band serials.</source>
+        <translation>Deschideți jurnalul original înainte de configurarea serialelor de bandă.</translation>
+    </message>
+    <message>
+        <source>Cannot check the contest event in the log.</source>
+        <translation>Nu pot verifica evenimentul concursului din jurnal.</translation>
+    </message>
+    <message>
+        <source>Could not set the contest event: %1</source>
+        <translation>Nu s-a putut stabili evenimentul concursului: %1</translation>
+    </message>
+    <message>
+        <source>Enter a positive minimum serial.</source>
+        <translation>Introduceți un minim pozitiv serial.</translation>
+    </message>
+    <message>
+        <source>Enable the network and configure the contest scope and authority first.</source>
+        <translation>Activați rețeaua și configurați mai întâi domeniul de aplicare al concursului și autoritatea.</translation>
+    </message>
+    <message>
+        <source>Serial operation in progress; retry shortly.</source>
+        <translation>Operaţiune în serie în desfăşurare; rejudecaţi-vă în scurt timp.</translation>
+    </message>
+    <message>
+        <source>Open the original file-backed log before requesting a serial.</source>
+        <translation>Deschideți jurnalul original sprijinit de fișiere înainte de a solicita un serial.</translation>
+    </message>
+    <message>
+        <source>Open a tracked serial-enabled contest session first.</source>
+        <translation>Deschideţi o sesiune de concurs în serie.</translation>
+    </message>
+    <message>
+        <source>A file-backed log is required.</source>
+        <translation>Este necesar un jurnal cu suport de fișiere.</translation>
+    </message>
+    <message>
+        <source>Authority returned a serial already assigned for this band. Request paused; review the authorities and request.</source>
+        <translation>Autoritatea a returnat un serial deja alocat pentru această bandă. Cerere întreruptă; revizuiți autoritățile și solicitați.</translation>
+    </message>
+    <message>
+        <source>Authority returned a serial already retired for this band. Request paused; review the authority and request.</source>
+        <translation>Autoritatea returnat un serial deja retras pentru această bandă. Cerere întreruptă; revizuiți autoritatea și solicitați.</translation>
+    </message>
+    <message>
+        <source>Request failed: %1</source>
+        <translation>Cerere eșuată: %1</translation>
+    </message>
+    <message>
+        <source>The serial grant changed; review the current request.</source>
+        <translation>Grantul în serie s-a schimbat; revizuieşte cererea actuală.</translation>
+    </message>
+    <message>
+        <source>Experimental grant: %1; select it explicitly for a manual QSO.</source>
+        <translation>Grant experimental: %1; selectați-l explicit pentru un manual QSO.</translation>
+    </message>
+    <message>
+        <source>The serial request or contest changed; review it again.</source>
+        <translation>Cererea sau concursul serial s-a schimbat; reconsideraţi-l.</translation>
+    </message>
+    <message>
+        <source>Pending; no serial granted. Retrying while the authority is unavailable.</source>
+        <translation>În așteptare; nu se acordă serie. Retering în timp ce autoritatea este indisponibilă.</translation>
+    </message>
+    <message>
+        <source>Saved serial request belongs to another activation or needs review.</source>
+        <translation>Cererea serială salvată face parte dintr-o altă activare sau trebuie revizuită.</translation>
+    </message>
+    <message>
+        <source>No saved serial request for this scope.</source>
+        <translation>Nicio cerere serială pentru acest domeniu de aplicare.</translation>
+    </message>
+    <message>
+        <source>Cannot recover serial request: %1</source>
+        <translation>Nu am putut recupera cererea serială: %1</translation>
+    </message>
+    <message>
+        <source>The saved serial request names a different authority; review the configuration.</source>
+        <translation>Cererea serială salvată denumește o autoritate diferită; revizuiește configurația.</translation>
+    </message>
+    <message>
+        <source>Open the original log before reviewing contest serials.</source>
+        <translation>Deschide jurnalul original înainte de revizuirea serialelor concursului.</translation>
+    </message>
+    <message>
+        <source>The contest session changed; refresh the review.</source>
+        <translation>Sesiunea de concurs s-a schimbat; reîmprospătați revizuirea.</translation>
+    </message>
+    <message>
+        <source>Could not retire the serial request: %1</source>
+        <translation>Nu s-a putut retrage cererea serială: %1</translation>
+    </message>
+    <message>
+        <source>Serial request retired. The authority may have reserved a serial; do not reuse it.</source>
+        <translation>Cererea în serie s-a retras. Autoritatea poate fi rezervat un serial; nu-l refolosi.</translation>
+    </message>
+    <message>
+        <source>Could not bind the reviewed serial request: %1</source>
+        <translation>Nu s-a putut lega cererea de serie revizuită: %1</translation>
+    </message>
+    <message>
+        <source>Serial request associated with the current contest; verify the authority before use.</source>
+        <translation>Cerere în serie asociată concursului actual; verificați autoritatea înainte de utilizare.</translation>
+    </message>
+    <message>
+        <source>Experimental grant used; request the next serial.</source>
+        <translation>Grant experimental utilizat; solicita urmatorul serial.</translation>
+    </message>
+    <message>
+        <source>Unable to save serial grant. Request paused; check the log before retrying.</source>
+        <translation>Nu am putut salva grantul în serie. Cerere întreruptă; verificați jurnalul înainte de a rejudeca.</translation>
     </message>
     <message>
         <source>on the network %1 (UDP %2) as %3</source>
@@ -12558,8 +21965,88 @@ Câmpuri suplimentare păstrate: %8</translation>
         <translation>%1 a părăsit rețeaua</translation>
     </message>
     <message>
+        <source>Enter up to 32 letters, digits, / or ? without spaces.</source>
+        <translation>Introdu până la 32 de litere, cifre, / sau? fără spaţii.</translation>
+    </message>
+    <message>
+        <source>This callsign is already queued.</source>
+        <translation>Acest apel este deja la coadă.</translation>
+    </message>
+    <message>
+        <source>The callsign queue is full (100 entries).</source>
+        <translation>Coada indicativă este completă (100 de intrări).</translation>
+    </message>
+    <message>
+        <source>Contest serial unavailable or exhausted; no grant sent.</source>
+        <translation>Concurs serial indisponibil sau epuizat; nu a fost trimis niciun grant.</translation>
+    </message>
+    <message>
         <source>spot %1 %2 %3</source>
         <translation>spot %1 %2 %3</translation>
+    </message>
+    <message>
+        <source>Enter a valid contest scope with an open file-backed log.</source>
+        <translation>Introduceți un domeniu de aplicare valabil al concursului cu un jurnal deschis cu suport de fișiere.</translation>
+    </message>
+    <message>
+        <source>Handoff offers are unauthenticated; delivery is not confirmed.</source>
+        <translation>Ofertele de predare sunt neautentice; livrarea nu este confirmată.</translation>
+    </message>
+    <message>
+        <source>Log or network changed; configure the handoff scope again.</source>
+        <translation>Log sau rețea modificată; configurați din nou domeniul de aplicare.</translation>
+    </message>
+    <message>
+        <source>Cannot read handoff history: %1</source>
+        <translation>Nu se poate citi istoricul de predare: %1</translation>
+    </message>
+    <message>
+        <source>Cannot read handoff offers: %1</source>
+        <translation>Nu am putut citi ofertele de predare: %1</translation>
+    </message>
+    <message>
+        <source>Enter the sked time in UTC.</source>
+        <translation>Introdu timpul de schi în UTC.</translation>
+    </message>
+    <message>
+        <source>Configure a running network and the current log&apos;s handoff scope first.</source>
+        <translation>Configurați o rețea de funcționare și domeniul de aplicare curent al jurnalului.</translation>
+    </message>
+    <message>
+        <source>Enter a valid recipient, callsign, frequency and UTC sked time.</source>
+        <translation>Introduceți un destinatar valabil, indicativ de apel, frecvență și UTC timp de schiat.</translation>
+    </message>
+    <message>
+        <source>Handoff datagram is too large; shorten station or network identifiers.</source>
+        <translation>Datagramă de transmitere este prea mare; scurtați identificatorii de stație sau rețea.</translation>
+    </message>
+    <message>
+        <source>Cannot save handoff offer: %1</source>
+        <translation>Nu am putut salva oferta de predare: %1</translation>
+    </message>
+    <message>
+        <source>Offer transmission attempted; delivery is not confirmed.</source>
+        <translation>Încercarea de transmitere a ofertei; livrarea nu este confirmată.</translation>
+    </message>
+    <message>
+        <source>Handoff offer not found in this log and scope.</source>
+        <translation>Oferta Handoff nu se găsește în acest jurnal și domeniu de aplicare.</translation>
+    </message>
+    <message>
+        <source>Cannot change handoff state: %1</source>
+        <translation>Nu se poate schimba starea de predare: %1</translation>
+    </message>
+    <message>
+        <source>Handoff state saved locally, but the datagram is too large.</source>
+        <translation>Starea de predare salvată local, dar datagram-ul este prea mare.</translation>
+    </message>
+    <message>
+        <source>Status transmission attempted; delivery and station identity are not confirmed.</source>
+        <translation>Încercarea de transmitere a statutului; livrarea și identitatea postului nu sunt confirmate.</translation>
+    </message>
+    <message>
+        <source>Sked %1 at %2 UTC on %3 Hz from %4</source>
+        <translation>Schiate %1 la %2 UTC privind %3 Hz de la %4</translation>
     </message>
     <message>
         <source>%1 joined the network</source>
@@ -12568,6 +22055,50 @@ Câmpuri suplimentare păstrate: %8</translation>
     <message>
         <source>Serial collision detected: %1 was already assigned locally; verify the contest log</source>
         <translation>Coliziune de număr de serie detectată: %1 era deja atribuit local; verifică jurnalul de concurs</translation>
+    </message>
+    <message>
+        <source>Replay limit reached; start a new transfer with a new key.</source>
+        <translation>Limita de redare atinsă; începe un nou transfer cu o nouă cheie.</translation>
+    </message>
+    <message>
+        <source>Handoff offer received; sender identity is not authenticated.</source>
+        <translation>Oferta de predare primită; identitatea expeditorului nu este autentificată.</translation>
+    </message>
+    <message>
+        <source>Remote handoff status received; station identity is not authenticated.</source>
+        <translation>Starea de predare la distanță primită; identitatea postului nu este autentificată.</translation>
+    </message>
+    <message>
+        <source>QSO received for inspection; nothing was added to the log.</source>
+        <translation>QSO primit pentru inspecție; nimic nu a fost adăugat în jurnal.</translation>
+    </message>
+    <message>
+        <source>Receiving QSO fragments…</source>
+        <translation>Primesc fragmente QSO...</translation>
+    </message>
+    <message>
+        <source>A log changed; compare again.</source>
+        <translation>Un jurnal schimbat; compara din nou.</translation>
+    </message>
+    <message>
+        <source>Cannot recover shared serials; allocation is paused.</source>
+        <translation>Nu pot recupera seriale comune; alocarea este întreruptă.</translation>
+    </message>
+    <message>
+        <source>Comparison cancelled</source>
+        <translation>Comparație anulată</translation>
+    </message>
+    <message>
+        <source>Sending QSO fragments…</source>
+        <translation>Trimiterea fragmentelor QSO...</translation>
+    </message>
+    <message>
+        <source>The log or received transfer changed; review again.</source>
+        <translation>Jurnalul sau transferul primit s-a schimbat; revizuieşte din nou.</translation>
+    </message>
+    <message>
+        <source>The network or source log changed.</source>
+        <translation>Rețea sau jurnalul sursă schimbat.</translation>
     </message>
 </context>
 <context>
@@ -12609,6 +22140,10 @@ Câmpuri suplimentare păstrate: %8</translation>
         </translation>
     </message>
     <message>
+        <source>Cannot verify log or file identity</source>
+        <translation>Nu se poate verifica identitatea jurnalului sau a fișierului</translation>
+    </message>
+    <message>
         <source>no QSL waiting for an answer</source>
         <translation>nicio QSL care să aștepte răspuns</translation>
     </message>
@@ -12627,6 +22162,10 @@ Câmpuri suplimentare păstrate: %8</translation>
             <numerusform>%n QSO scoase din coadă</numerusform>
             <numerusform>%n de QSO scoase din coadă</numerusform>
         </translation>
+    </message>
+    <message>
+        <source>; unchanged: already queued, sent, confirmed or route changed</source>
+        <translation>; neschimbat: deja la coadă, trimis, confirmat sau schimbat traseul</translation>
     </message>
     <message numerus="yes">
         <source>%n label(s) written</source>
@@ -12757,6 +22296,10 @@ Câmpuri suplimentare păstrate: %8</translation>
         <translation>Cărți QSL: %1 (%2)</translation>
     </message>
     <message>
+        <source>The original log or QSO identity is missing.</source>
+        <translation>Jurnalul original sau identitatea QSO lipsește.</translation>
+    </message>
+    <message>
         <source>%1: the Cloud is not linked, so there is nowhere to send from</source>
         <translation>%1: Cloudul nu e legat, nu e de unde trimite</translation>
     </message>
@@ -12779,6 +22322,10 @@ Câmpuri suplimentare păstrate: %8</translation>
     <message>
         <source>Sending by email is not available.</source>
         <translation>Trimiterea prin email nu e disponibilă.</translation>
+    </message>
+    <message>
+        <source>Cannot verify log identity</source>
+        <translation>Nu pot verifica identitatea jurnalului</translation>
     </message>
     <message numerus="yes">
         <source>Looking up %n address(es)…</source>
@@ -13088,6 +22635,66 @@ Câmpuri suplimentare păstrate: %8</translation>
         <translation>Tokenul personal Club Log a fost eliminat din vechiul câmp de cheie; verifică credențialul sigur</translation>
     </message>
     <message>
+        <source>Wavelog: settings changed; request the stations again</source>
+        <translation>Wavelog: setări schimbate; solicitaţi din nou staţiile</translation>
+    </message>
+    <message>
+        <source>LoTW automatic upload paused: review the previous batch before retrying</source>
+        <translation>LoTW upload automat oprit: revizuiți lotul anterior înainte de a retrying</translation>
+    </message>
+    <message>
+        <source>CRX: a previous request needs review before another upload</source>
+        <translation>CRX: o cerere anterioară necesită o revizuire înainte de o altă încărcare</translation>
+    </message>
+    <message>
+        <source>HRDLog: a previous request needs review before another upload</source>
+        <translation>HRDLog: o cerere anterioară necesită revizuire înainte de o altă încărcare</translation>
+    </message>
+    <message>
+        <source>CRX: cannot clear the recovery checkpoint; review the request</source>
+        <translation>CRX: nu poate șterge punctul de control al recuperării; revizuiți cererea</translation>
+    </message>
+    <message>
+        <source>CRX: could not confirm deletion of QSO %1. The remote link was kept; check the remote log before retrying. %2</source>
+        <translation>CRX: nu a putut confirma ștergerea QSO %1Link-ul de la distanță a fost păstrat; verificați jurnalul de la distanță înainte de a rejudeca. %2</translation>
+    </message>
+    <message>
+        <source>CRX: deletion of QSO %1 was confirmed, but the local status could not be saved. Check the remote log before retrying.</source>
+        <translation>CRX: ștergerea QSO %1 a fost confirmată, dar starea locală nu a putut fi salvată. Verificați jurnalul de la distanță înainte de rejudecarea.</translation>
+    </message>
+    <message>
+        <source>CRX: upload stopped after the current request</source>
+        <translation>CRX: încărcarea s-a oprit după cererea curentă</translation>
+    </message>
+    <message>
+        <source>Club Log: cannot read local QSL status; the batch remains awaiting review</source>
+        <translation>Club Log: nu se poate citi statutul local QSL; lotul rămâne în așteptare revizuire</translation>
+    </message>
+    <message>
+        <source>%1: could not save the status of QSO %2 locally. Check the remote log before retrying; automatic upload was stopped.</source>
+        <translation>%1: nu s-a putut salva starea QSO %2 local. Verificați jurnalul de la distanță înainte de rejudecare; încărcarea automată a fost oprită.</translation>
+    </message>
+    <message>
+        <source>Wavelog: cannot clear the recovery checkpoint; review the request</source>
+        <translation>Wavelog: nu poate șterge punctul de control al recuperării; revizuiți cererea</translation>
+    </message>
+    <message>
+        <source>HRDLog: cannot clear the recovery checkpoint; review the request</source>
+        <translation>HRDLog: nu poate șterge punctul de control al recuperării; revizuiți cererea</translation>
+    </message>
+    <message>
+        <source>QSO %1: %2</source>
+        <translation>QSO %1: %2</translation>
+    </message>
+    <message>
+        <source>Wavelog: upload stopped after the current request</source>
+        <translation>Wavelog: încărcarea s-a oprit după cererea curentă</translation>
+    </message>
+    <message>
+        <source>HRDLog: upload stopped after the current request</source>
+        <translation>HRDLog: încărcarea s-a oprit după solicitarea curentă</translation>
+    </message>
+    <message>
         <source>Station changed; refresh the OQRS requests</source>
         <translation>Stația s-a schimbat; actualizează cererile OQRS</translation>
     </message>
@@ -13132,6 +22739,10 @@ Câmpuri suplimentare păstrate: %8</translation>
         <translation>Club Log: lista QSO salvată este invalidă; este necesară reconcilierea</translation>
     </message>
     <message>
+        <source>Club Log: cannot review pending QSO data: %1</source>
+        <translation>Club Log: nu se poate revizui în așteptarea datelor QSO: %1</translation>
+    </message>
+    <message>
         <source>Club Log: local QSO data changed; review the pending upload before resuming</source>
         <translation>Club Log: datele QSO locale s-au schimbat; verifică încărcarea în așteptare înainte de reluare</translation>
     </message>
@@ -13148,8 +22759,112 @@ Câmpuri suplimentare păstrate: %8</translation>
         <translation>Tokenurile personale Club Log trebuie salvate în câmpul sigur de credențiale Club Log, nu în vechiul câmp de cheie API</translation>
     </message>
     <message>
+        <source>Club Log: wait for the keychain operation to finish</source>
+        <translation>Club Log: așteptați pentru funcționarea keychain pentru a termina</translation>
+    </message>
+    <message>
+        <source>Wavelog: server changed; choose the station again</source>
+        <translation>Wavelog: server schimbat; alegeți stația din nou</translation>
+    </message>
+    <message>
+        <source>Wavelog: a previous request needs review before another upload</source>
+        <translation>Wavelog: o cerere anterioară necesită revizuire înainte de o altă încărcare</translation>
+    </message>
+    <message>
+        <source>LoTW: an earlier batch needs review before another upload</source>
+        <translation>LoTW: un lot mai vechi are nevoie de revizuire înainte de o altă încărcare</translation>
+    </message>
+    <message>
+        <source>no credentials configured</source>
+        <translation>nu sunt configurate acreditări</translation>
+    </message>
+    <message>
+        <source>Wavelog: cannot clear the checkpoint; open its original log and review the remote QSO</source>
+        <translation>Wavelog: nu poate șterge punctul de control; deschideți jurnalul original și revizuiți telecomanda QSO</translation>
+    </message>
+    <message>
+        <source>Wavelog: checkpoint cleared after operator review; QSO statuses were not changed</source>
+        <translation>Wavelog: punctul de control eliminat după revizuirea operatorului; statusurile QSO nu au fost modificate</translation>
+    </message>
+    <message>
+        <source>HRDLog: cannot clear the checkpoint; open its original log and review the remote QSO</source>
+        <translation>HRDLog: nu pot șterge punctul de control; deschideți jurnalul său original și revizuiți telecomanda QSO</translation>
+    </message>
+    <message>
+        <source>HRDLog: checkpoint cleared after operator review; QSO statuses were not changed</source>
+        <translation>HRDLog: punctul de control eliminat după revizuirea operatorului; statusurile QSO nu au fost modificate</translation>
+    </message>
+    <message>
+        <source>CRX: cannot clear the checkpoint; open its original log and review the remote QSO</source>
+        <translation>CRX: nu poate șterge punctul de control; deschideți jurnalul său original și revizuiți telecomanda QSO</translation>
+    </message>
+    <message>
+        <source>CRX: checkpoint cleared after operator review; QSO statuses were not changed</source>
+        <translation>CRX: punctul de control eliminat după revizuirea operatorului; statusurile QSO nu au fost modificate</translation>
+    </message>
+    <message>
+        <source>CRX: cannot complete recovery; the request may have changed or still be running</source>
+        <translation>CRX: nu se poate finaliza recuperarea; cererea s-ar putea să fi schimbat sau să fie încă în desfășurare</translation>
+    </message>
+    <message>
+        <source>CRX: operator review recorded; local QSO statuses were not changed</source>
+        <translation>CRX: recenzia operatorului înregistrată; statutul local QSO nu a fost modificat</translation>
+    </message>
+    <message>
+        <source>LoTW: an upload is still running; review it after it stops</source>
+        <translation>LoTW: o încărcare este încă în funcțiune; revizuiți-l după ce se opreşte</translation>
+    </message>
+    <message>
+        <source>LoTW: cannot clear the checkpoint; open its original log and review the batch</source>
+        <translation>LoTW: nu se poate șterge punctul de control; deschide jurnalul său original și revizui lotul</translation>
+    </message>
+    <message>
+        <source>LoTW: checkpoint cleared after operator review; QSO statuses were not changed</source>
+        <translation>LoTW: punctul de control eliminat după revizuirea operatorului; statusurile QSO nu au fost modificate</translation>
+    </message>
+    <message>
+        <source>%1: an upload is still in progress; try again shortly</source>
+        <translation>%1: o încărcare este încă în curs de desfășurare; încercați din nou în scurt</translation>
+    </message>
+    <message>
+        <source>%1: the previous operation needs attention before retrying</source>
+        <translation>%1: operaţiunea anterioară are nevoie de atenţie înainte de a încerca din nou</translation>
+    </message>
+    <message>
+        <source>%1: retrying the previous upload; the earlier result was not confirmed</source>
+        <translation>%1: reincercarea uploadului anterior; rezultatul anterior nu a fost confirmat</translation>
+    </message>
+    <message>
         <source>Club Log: this contact is already awaiting verification</source>
         <translation>Club Log: această legătură așteaptă deja verificare</translation>
+    </message>
+    <message>
+        <source>LoTW: cannot lock the upload checkpoint; no upload started</source>
+        <translation>LoTW: nu se poate bloca punctul de control de încărcare; nu a început încărcarea</translation>
+    </message>
+    <message>
+        <source>LoTW: another upload or review is in progress</source>
+        <translation>LoTW: o altă încărcare sau revizuire este în curs de desfășurare</translation>
+    </message>
+    <message>
+        <source>LoTW: cannot verify the open log</source>
+        <translation>LoTW: nu se poate verifica jurnalul deschis</translation>
+    </message>
+    <message>
+        <source>LoTW: cannot prepare the batch</source>
+        <translation>LoTW: nu se poate pregăti lotul</translation>
+    </message>
+    <message>
+        <source>LoTW: cannot prepare the batch: %1</source>
+        <translation>LoTW: nu se poate pregăti lotul: %1</translation>
+    </message>
+    <message>
+        <source>LoTW: cannot save the batch checkpoint; no upload started</source>
+        <translation>LoTW: nu se poate salva punctul de control al lotului; nu a început încărcarea</translation>
+    </message>
+    <message>
+        <source>LoTW: cannot write the temporary ADIF</source>
+        <translation>LoTW: nu se poate scrie temporar ADIF</translation>
     </message>
     <message numerus="yes">
         <source>Club Log: %n QSO belong to another station and remain pending</source>
@@ -13164,12 +22879,72 @@ Câmpuri suplimentare păstrate: %8</translation>
         <translation>Club Log: nicio legătură în așteptare nu aparține stației active</translation>
     </message>
     <message>
+        <source>Club Log: finish reviewing the legacy API key in the system keystore</source>
+        <translation>Club Log: termina revizuirea API cheie moștenire în magazinul de chei de sistem</translation>
+    </message>
+    <message>
+        <source>Club Log: the legacy API key could not be read (%1)</source>
+        <translation>Club Log: cheia API moștenită nu a putut fi citită (%1)</translation>
+    </message>
+    <message>
+        <source>Club Log: cannot prepare batch: %1</source>
+        <translation>Jurnal club: nu se poate pregăti lot: %1</translation>
+    </message>
+    <message>
+        <source>Club Log: invalid or conflicting ADIF; review the QSO before sending.</source>
+        <translation>Club Log: invalid sau conflictual ADIF; revizuiți QSO înainte de a trimite.</translation>
+    </message>
+    <message>
         <source>Club Log: an upload is unresolved or its checkpoint could not be saved; review it before sending</source>
         <translation>Club Log: o încărcare nu este rezolvată sau punctul său de control nu a putut fi salvat; verific-o înainte de trimitere</translation>
     </message>
     <message>
+        <source>Wavelog: credentials are being changed; try again</source>
+        <translation>Wavelog: acreditările sunt schimbate; încercați din nou</translation>
+    </message>
+    <message>
+        <source>CRX: cannot create the recovery checkpoint; no request was sent</source>
+        <translation>CRX: nu poate crea punctul de control de recuperare; nu a fost trimisă nicio cerere</translation>
+    </message>
+    <message>
+        <source>%1: cannot prepare QSO %2: %3</source>
+        <translation>%1: nu se poate pregăti QSO %2: %3</translation>
+    </message>
+    <message>
+        <source>CRX: QSO changed while preparing the request; try again</source>
+        <translation>CRX: QSO s-a schimbat în timpul pregătirii cererii; încercați din nou</translation>
+    </message>
+    <message>
+        <source>%1: could not save the upload status locally. Check the remote log before retrying.</source>
+        <translation>%1: nu s-a putut salva starea de încărcare locală. Verificați jurnalul de la distanță înainte de a rejudeca.</translation>
+    </message>
+    <message>
+        <source>Wavelog: server or station changed; choose the station again. No request was sent.</source>
+        <translation>Wavelog: server sau statie schimbata; alegeti statia din nou. Nu a fost trimisa nici o cerere.</translation>
+    </message>
+    <message>
+        <source>Wavelog: cannot create the recovery checkpoint; no request was sent</source>
+        <translation>Wavelog: nu poate crea punctul de control de recuperare; nu a fost trimisă nicio cerere</translation>
+    </message>
+    <message>
+        <source>HRDLog: cannot create the recovery checkpoint; no request was sent</source>
+        <translation>HRDLog: nu poate crea punctul de control de recuperare; nu a fost trimisă nicio cerere</translation>
+    </message>
+    <message>
+        <source>Wavelog: QSO changed while preparing the request; try again</source>
+        <translation>Wavelog: QSO s-a schimbat în timpul pregătirii cererii; încercați din nou</translation>
+    </message>
+    <message>
+        <source>HRDLog: QSO changed while preparing the request; try again</source>
+        <translation>HRDLog: QSO s-a schimbat în timpul pregătirii cererii; încercați din nou</translation>
+    </message>
+    <message>
         <source>Club Log: every contact was found in the log; upload processing details are unavailable</source>
         <translation>Club Log: toate legăturile au fost găsite în jurnal; detaliile procesării încărcării nu sunt disponibile</translation>
+    </message>
+    <message>
+        <source>Club Log: cannot review remaining QSO data: %1</source>
+        <translation>Log Club: nu se poate revizui restul de date QSO: %1</translation>
     </message>
     <message>
         <source>Club Log: %1 contacts found; %2 still awaiting verification</source>
@@ -13188,6 +22963,10 @@ Câmpuri suplimentare păstrate: %8</translation>
         <translation>Încărcarea automată în Club Log este suspendată: corectează legăturile respinse înainte de a reîncerca</translation>
     </message>
     <message>
+        <source>LoTW: checkpoint could not be cleared; review the batch before retrying</source>
+        <translation>LoTW: punctul de control nu a putut fi eliminat; revizuiți lotul înainte de a rejudeca</translation>
+    </message>
+    <message>
         <source>Club Log: could not clear upload checkpoint; check before sending again</source>
         <translation>Club Log: punctul de control al încărcării nu a putut fi șters; verifică înainte de a trimite din nou</translation>
     </message>
@@ -13196,8 +22975,32 @@ Câmpuri suplimentare păstrate: %8</translation>
         <translation>Club Log: rezultatul de la distanță a fost primit, dar salvarea locală a eșuat; punctul de control este păstrat pentru reconciliere</translation>
     </message>
     <message>
+        <source>Wavelog request is still in progress; wait for its result before reviewing the checkpoint</source>
+        <translation>Cererea de wavelog este încă în curs de desfășurare; așteptați rezultatul său înainte de revizuirea punctului de control</translation>
+    </message>
+    <message>
+        <source>HRDLog request is still in progress; wait for its result before reviewing the checkpoint</source>
+        <translation>Cererea HRDLog este încă în curs de desfășurare; așteptați rezultatul său înainte de revizuirea punctului de control</translation>
+    </message>
+    <message>
+        <source>CRX request is still in progress; wait for its result before reviewing the checkpoint</source>
+        <translation>Cererea CRX este încă în curs de desfășurare; așteptați rezultatul său înainte de a revizui punctul de control</translation>
+    </message>
+    <message>
+        <source>LoTW upload cancelled after launch; check the original batch in LoTW before retrying</source>
+        <translation>LoTW upload anulat după lansare; verificați lotul original în LoTW înainte de rejudecarea</translation>
+    </message>
+    <message>
         <source>Download received; see the import preview</source>
         <translation>Descărcare primită; vezi previzualizarea importului</translation>
+    </message>
+    <message>
+        <source>Club Log: could not remove the legacy API key (%1)</source>
+        <translation>Club Log: nu a putut elimina cheia API moștenitoare (%1)</translation>
+    </message>
+    <message>
+        <source>Club Log: could not save the legacy API key in the system keystore</source>
+        <translation>Club Log: nu a putut salva cheia API moștenire în magazinul de chei de sistem</translation>
     </message>
 </context>
 <context>
@@ -13362,12 +23165,20 @@ Câmpuri suplimentare păstrate: %8</translation>
         <translation>Hamlib pornit pe %1 (model %2, %3 baud)</translation>
     </message>
     <message>
+        <source>Radio profiles could not be read. The original settings were kept; restore a settings backup before changing radio profiles.</source>
+        <translation>Profilurile radio nu au putut fi citite. Configurările originale au fost păstrate; restaurați o copie de rezervă a setărilor înainte de a schimba profilurile radio.</translation>
+    </message>
+    <message>
         <source>%1 is reserved for another program (Decodium): DecoDXLog does not open it. Pick another port in Setup → Radio, for instance the shared virtual port of Decodium, or change the reservation there</source>
         <translation>%1 este rezervat altui program (Decodium): DecoDXLog nu îl deschide. Alege alt port în Setări → Radio, de exemplu portul virtual partajat al Decodium, sau schimbă acolo rezervarea</translation>
     </message>
     <message>
         <source>Shared CAT off</source>
         <translation>CAT partajată oprită</translation>
+    </message>
+    <message>
+        <source>Shared CAT available on local network port %1</source>
+        <translation>Partajat CAT disponibil în portul de reţea locală %1</translation>
     </message>
     <message>
         <source>Shared CAT on 127.0.0.1:%1: other programs connect as &quot;Hamlib NET rigctl&quot;</source>
@@ -13523,6 +23334,18 @@ Câmpuri suplimentare păstrate: %8</translation>
     <message>
         <source>Rotor: memory &quot;%1&quot; at %2°</source>
         <translation>Rotor: memoria „%1” la %2°</translation>
+    </message>
+    <message>
+        <source>Elevation control is unavailable with the ARCO connection.</source>
+        <translation>Controlul elevării nu este disponibil cu conexiunea NEDC.</translation>
+    </message>
+    <message>
+        <source>Connect the rotor before sending elevation.</source>
+        <translation>Conectați rotorul înainte de a trimite elevație.</translation>
+    </message>
+    <message>
+        <source>Enter a valid azimuth.</source>
+        <translation>Introduceți un azimut valid.</translation>
     </message>
     <message>
         <source>Simulated control box, starting…</source>
@@ -13859,6 +23682,18 @@ Câmpuri suplimentare păstrate: %8</translation>
 <context>
     <name>decolog::app::VoiceKeyerController</name>
     <message>
+        <source>Finish or cancel the pending settings import first.</source>
+        <translation>Termină sau anulează setările în așteptare importă mai întâi.</translation>
+    </message>
+    <message>
+        <source>Could not save the voice message review.</source>
+        <translation>Nu am putut salva recenzia mesajului vocal.</translation>
+    </message>
+    <message>
+        <source>Review voice messages and labels after the interrupted settings import.</source>
+        <translation>Revizuiți mesajele vocale și etichetele după importarea setărilor întrerupte.</translation>
+    </message>
+    <message>
         <source>F%1 has no recorded message</source>
         <translation>F%1 nu are mesaj înregistrat</translation>
     </message>
@@ -13911,6 +23746,117 @@ Câmpuri suplimentare păstrate: %8</translation>
     </message>
 </context>
 <context>
+    <name>decolog::core</name>
+    <message>
+        <source>The destination exists and is not a POTA catalogue.</source>
+        <translation>Destinația există și nu este un catalog POTA.</translation>
+    </message>
+    <message>
+        <source>The CSV is unavailable or exceeds the size limit.</source>
+        <translation>CSV nu este disponibil sau depășește limita de dimensiune.</translation>
+    </message>
+    <message>
+        <source>Cannot create a CSV snapshot.</source>
+        <translation>Nu se poate crea un instantaneu CSV.</translation>
+    </message>
+    <message>
+        <source>Cannot copy the CSV snapshot.</source>
+        <translation>Nu se poate copia instantaneu CSV.</translation>
+    </message>
+    <message>
+        <source>Catalogue import cancelled or cannot read the CSV.</source>
+        <translation>Catalogul de import anulat sau nu poate citi CSV.</translation>
+    </message>
+    <message>
+        <source>Invalid POTA CSV header.</source>
+        <translation>Antet POTA CSV nevalidă.</translation>
+    </message>
+    <message>
+        <source>The POTA CSV is missing required columns.</source>
+        <translation>POTA CSV lipsește coloanele necesare.</translation>
+    </message>
+    <message>
+        <source>Cannot create the catalogue directory.</source>
+        <translation>Nu se poate crea directorul catalogului.</translation>
+    </message>
+    <message>
+        <source>Cannot create a temporary catalogue.</source>
+        <translation>Nu se poate crea un catalog temporar.</translation>
+    </message>
+    <message>
+        <source>Cannot create the temporary catalogue.</source>
+        <translation>Nu se poate crea catalogul temporar.</translation>
+    </message>
+    <message>
+        <source>Cannot initialise the catalogue.</source>
+        <translation>Nu se poate inițializa catalogul.</translation>
+    </message>
+    <message>
+        <source>The CSV contains a malformed record.</source>
+        <translation>CSV conţine o înregistrare malformată.</translation>
+    </message>
+    <message>
+        <source>The CSV contains an invalid reference or status.</source>
+        <translation>CSV conține o referință sau un statut invalid.</translation>
+    </message>
+    <message>
+        <source>The CSV contains duplicate references or cannot be stored.</source>
+        <translation>CSV conține referințe duplicate sau nu poate fi stocat.</translation>
+    </message>
+    <message>
+        <source>Catalogue import cancelled.</source>
+        <translation>Catalogul de import anulat.</translation>
+    </message>
+    <message>
+        <source>The CSV is empty or cannot be read.</source>
+        <translation>CSV este goală sau nu poate fi citită.</translation>
+    </message>
+    <message>
+        <source>Cannot store catalogue metadata.</source>
+        <translation>Nu pot stoca metadatele catalogului.</translation>
+    </message>
+    <message>
+        <source>Cannot commit the catalogue.</source>
+        <translation>Nu se poate angaja catalogul.</translation>
+    </message>
+    <message>
+        <source>The destination changed and is not a POTA catalogue.</source>
+        <translation>Destinația s-a schimbat și nu este un catalog POTA.</translation>
+    </message>
+    <message>
+        <source>Cannot save the catalogue.</source>
+        <translation>Nu pot salva catalogul.</translation>
+    </message>
+    <message>
+        <source>Catalogue import cancelled or cannot read the catalogue.</source>
+        <translation>Catalogul de import anulat sau nu poate citi catalogul.</translation>
+    </message>
+    <message>
+        <source>Cannot commit the catalogue file.</source>
+        <translation>Nu se poate angaja fișierul catalog.</translation>
+    </message>
+    <message>
+        <source>The destination exists and is not a SOTA catalogue.</source>
+        <translation>Destinația există și nu este un catalog SOTA.</translation>
+    </message>
+    <message>
+        <source>The SOTA CSV header or version is invalid.</source>
+        <translation>Antetul sau versiunea SOTA CSV este invalidă.</translation>
+    </message>
+    <message>
+        <source>The SOTA CSV is missing required columns.</source>
+        <translation>SOTA CSV lipsește coloanele necesare.</translation>
+    </message>
+    <message>
+        <source>The CSV contains an invalid reference or validity period.</source>
+        <translation>CSV conține o perioadă de referință sau de valabilitate invalidă.</translation>
+    </message>
+    <message>
+        <source>The destination changed and is not a SOTA catalogue.</source>
+        <translation>Destinația s-a schimbat și nu este un catalog SOTA.</translation>
+    </message>
+</context>
+<context>
     <name>decolog::core::CallbookClient</name>
     <message>
         <source>%1 not found on %2</source>
@@ -13934,6 +23880,21 @@ Câmpuri suplimentare păstrate: %8</translation>
     </message>
 </context>
 <context>
+    <name>decolog::core::CatShare</name>
+    <message>
+        <source>Shared CAT client disconnected before releasing PTT. Release requested.</source>
+        <translation>Partajat CAT client deconectat înainte de eliberarea PTT. Lansare solicitată.</translation>
+    </message>
+    <message>
+        <source>The radio reported RX before the shared CAT client released PTT.</source>
+        <translation>Radioul a raportat RX înainte de partajarea CAT Client eliberat PTT.</translation>
+    </message>
+    <message>
+        <source>PTT status unavailable during shared CAT transmission.</source>
+        <translation>Starea PTT indisponibilă în timpul transmiterii CAT partajate.</translation>
+    </message>
+</context>
+<context>
     <name>decolog::core::CloudSync</name>
     <message>
         <source>This Cloud server does not know shared logs yet: it has to be updated.</source>
@@ -13942,6 +23903,10 @@ Câmpuri suplimentare păstrate: %8</translation>
     <message>
         <source>This Cloud server does not know this request (%1): it is older than your DecoDXLog and has to be updated.</source>
         <translation>Acest server Cloud nu cunoaște această cerere (%1): este mai vechi decât DecoDXLog-ul tău și trebuie actualizat.</translation>
+    </message>
+    <message>
+        <source>Invalid Cloud download response</source>
+        <translation>Răspuns de descărcare în cloud nevalidă</translation>
     </message>
 </context>
 <context>
@@ -14208,6 +24173,18 @@ Câmpuri suplimentare păstrate: %8</translation>
         <translation>Doar pentru QSO-urile acestui profil; gol = contul general</translation>
     </message>
     <message>
+        <source>A credential operation is already in progress for this service</source>
+        <translation>O operaţiune de acreditare este deja în desfăşurare pentru acest serviciu</translation>
+    </message>
+    <message>
+        <source>Wavelog credentials are being changed by another process</source>
+        <translation>Acreditarile wavelog sunt schimbate de un alt proces</translation>
+    </message>
+    <message>
+        <source>Cannot record the credential change</source>
+        <translation>Nu se poate înregistra modificarea credibilă</translation>
+    </message>
+    <message>
         <source>Account saved</source>
         <translation>Cont salvat</translation>
     </message>
@@ -14222,6 +24199,10 @@ Câmpuri suplimentare păstrate: %8</translation>
     <message>
         <source>Removed</source>
         <translation>Înlăturat</translation>
+    </message>
+    <message>
+        <source>System keystore did not respond; check for a permission request</source>
+        <translation>Cheie de sistem nu a răspuns; verificați pentru o cerere de permisiune</translation>
     </message>
     <message>
         <source>No system keystore in this build</source>
@@ -14275,6 +24256,157 @@ Câmpuri suplimentare păstrate: %8</translation>
         <source>Cannot read the system keystore</source>
         <translation>Nu se poate citi keystore-ul sistemului</translation>
     </message>
+    <message>
+        <source>Could not remove the credential</source>
+        <translation>Nu s- a putut elimina acreditarea</translation>
+    </message>
+</context>
+<context>
+    <name>decolog::core::CredentialTransferJob</name>
+    <message>
+        <source>Open a saved log, choose a safe local file and use a password of at least 12 characters.</source>
+        <translation>Deschide un jurnal salvat, alege un fişier local sigur şi foloseşte o parolă de cel puţin 12 caractere.</translation>
+    </message>
+    <message>
+        <source>Cannot read credential settings; no file was written.</source>
+        <translation>Nu pot citi setările credibile; nu a fost scris niciun fișier.</translation>
+    </message>
+    <message>
+        <source>Some credentials need review: %1. You can export the available credentials separately.</source>
+        <translation>Unele acreditări au nevoie de revizuire: %1. Puteți exporta acreditările disponibile separat.</translation>
+    </message>
+    <message>
+        <source>A saved cluster password has no matching source or needs review; no file was written.</source>
+        <translation>O parolă cluster salvat nu are nici o sursă de potrivire sau are nevoie de revizuire; nici un fișier a fost scris.</translation>
+    </message>
+    <message>
+        <source>Cannot read the cluster sources; no file was written.</source>
+        <translation>Nu pot citi sursele de grup; nu a fost scris niciun fișier.</translation>
+    </message>
+    <message>
+        <source>A cluster source changed; no file was written.</source>
+        <translation>O sursă de grup schimbat; nici un fișier a fost scris.</translation>
+    </message>
+    <message>
+        <source>There are no stored service credentials to export.</source>
+        <translation>Nu există certificate de serviciu stocate pentru export.</translation>
+    </message>
+    <message>
+        <source>A credential or station changed during export; no file was written.</source>
+        <translation>Un certificat sau o stație schimbată în timpul exportului; nu a fost scris niciun fișier.</translation>
+    </message>
+    <message>
+        <source>Reading credentials from the system keychain…</source>
+        <translation>Citirea acreditărilor de la keychain sistem...</translation>
+    </message>
+    <message>
+        <source>The log changed; no credential file was written.</source>
+        <translation>Jurnalul s-a schimbat; nu a fost scris niciun fişier credibil.</translation>
+    </message>
+    <message>
+        <source>Could not protect the credentials; no file was written.</source>
+        <translation>Nu a putut proteja acreditările; nici un fișier a fost scris.</translation>
+    </message>
+    <message>
+        <source>Choose a safe file outside the log database.</source>
+        <translation>Alegeți un fișier sigur în afara bazei de date jurnal.</translation>
+    </message>
+    <message>
+        <source>Could not write the protected credential file.</source>
+        <translation>Nu am putut scrie fișierul credibil protejat.</translation>
+    </message>
+    <message>
+        <source>Protected credentials exported; %1 unavailable credentials were omitted.</source>
+        <translation>Au fost omise acreditările protejate exportate; %1 acreditări indisponibile.</translation>
+    </message>
+    <message>
+        <source>Protected credentials exported.</source>
+        <translation>Acreditări protejate exportate.</translation>
+    </message>
+    <message>
+        <source>Open a saved log and choose a protected credential file.</source>
+        <translation>Deschideți un jurnal salvat și alegeți un fișier credibil protejat.</translation>
+    </message>
+    <message>
+        <source>Could not read the protected credential file.</source>
+        <translation>Nu am putut citi fișierul credibil protejat.</translation>
+    </message>
+    <message>
+        <source>Password incorrect or protected credential file invalid.</source>
+        <translation>Parola incorect sau protejat fișier credibil invalid.</translation>
+    </message>
+    <message>
+        <source>A cluster source is missing or differs in host, port or login. Import and review the sources first.</source>
+        <translation>O sursă cluster lipsește sau diferă în gazda, portul sau login. Importați și revizuiți sursele mai întâi.</translation>
+    </message>
+    <message>
+        <source>A station profile is missing. Import the settings and profiles first.</source>
+        <translation>Lipseşte un profil al staţiei. Importaţi setările şi profilurile mai întâi.</translation>
+    </message>
+    <message>
+        <source>No credentials imported; %1 already exist. The file omitted %2 unavailable credentials.</source>
+        <translation>Nu există acreditări importate; %1 există deja. Fișierul omis %2 acreditări indisponibile.</translation>
+    </message>
+    <message>
+        <source>No credentials imported; %1 already exist.</source>
+        <translation>Nu există acreditări importate; %1 există deja.</translation>
+    </message>
+    <message>
+        <source>Wait for the current QSL upload to finish before importing credentials.</source>
+        <translation>Așteptați ca încărcarea QSL curentă să se termine înainte de a importa acreditări.</translation>
+    </message>
+    <message>
+        <source>Saving credentials in the system keychain…</source>
+        <translation>Salvarea acreditărilor în keychain sistem...</translation>
+    </message>
+    <message>
+        <source>The log changed; %1 credentials were imported.</source>
+        <translation>Jurnalul s-a schimbat; au fost importate acreditări %1.</translation>
+    </message>
+    <message>
+        <source>Imported %1 credentials; %2 existing credentials were kept. The file omitted %3 unavailable credentials.</source>
+        <translation>Au fost păstrate acreditările %1; %2 existente. Fișierul a omis acreditările disponibile %3.</translation>
+    </message>
+    <message>
+        <source>Imported %1 credentials; %2 existing credentials were kept.</source>
+        <translation>Au fost păstrate acreditările %1 importate; %2 existente.</translation>
+    </message>
+    <message>
+        <source>A station profile changed; %1 credentials were imported.</source>
+        <translation>Un profil de stație schimbat; Acreditările %1 au fost importate.</translation>
+    </message>
+    <message>
+        <source>Could not restore cluster commands; disconnect the source and retry. %1 entries were imported.</source>
+        <translation>Nu s-a putut restabili comenzile clusterului; deconecta sursa şi retrimite. Au fost importate intrările %1.</translation>
+    </message>
+    <message>
+        <source>A credential could not be read or changed during export; no file was written.</source>
+        <translation>Un certificat nu a putut fi citit sau modificat în timpul exportului; nu a fost scris niciun fișier.</translation>
+    </message>
+    <message>
+        <source>Could not bind the node password to its source; %1 credentials were imported.</source>
+        <translation>Nu s-a putut lega parola nodului de sursa sa; au fost importate acreditările %1.</translation>
+    </message>
+    <message>
+        <source>Could not check the system keychain; %1 credentials were imported. You can retry.</source>
+        <translation>Nu s-a putut verifica cheia de sistem; au fost importate acreditări %1. Puteți retry.</translation>
+    </message>
+    <message>
+        <source>Could not prepare the services for credential import.</source>
+        <translation>Nu s-a putut pregăti serviciile de import credibil.</translation>
+    </message>
+    <message>
+        <source>Could not save a credential; %1 were imported. You can retry.</source>
+        <translation>Nu a putut salva un credibil; %1 au fost importate. Puteți retry.</translation>
+    </message>
+    <message>
+        <source>The legacy Club Log key was stored securely, but another key is active. Review the setting.</source>
+        <translation>Cheia Club Log moștenire a fost stocat în condiții de siguranță, dar o altă cheie este activă. Revizuiți setarea.</translation>
+    </message>
+    <message>
+        <source>Waiting for the system keychain. Check for an authorization request.</source>
+        <translation>Aşteptăm cheia sistemului, verifică cererea de autorizare.</translation>
+    </message>
 </context>
 <context>
     <name>decolog::core::CwKeyer</name>
@@ -14295,7 +24427,26 @@ Câmpuri suplimentare păstrate: %8</translation>
     </message>
 </context>
 <context>
+    <name>decolog::core::DecoPortLogServer</name>
+    <message>
+        <source>no password: DecoPort does not run unsigned</source>
+        <translation>fără parolă: DecoPort nu funcționează fără semnătură</translation>
+    </message>
+    <message>
+        <source>DecoPort: %1 ignored for %2 minutes, wrong or missing signature</source>
+        <translation>DecoPort: %1 ignorat timp de %2 minute, semnătură greșită sau lipsă</translation>
+    </message>
+    <message>
+        <source>DecoPort: QSO %1 not sent, the record is empty or too long</source>
+        <translation>DecoPort: QSO %1 netrimis, înregistrarea este goală sau prea lungă</translation>
+    </message>
+</context>
+<context>
     <name>decolog::core::LotwClient</name>
+    <message>
+        <source>LoTW: username and password are required</source>
+        <translation>LoTW: numele de utilizator și parola sunt necesare</translation>
+    </message>
     <message>
         <source>LoTW: download cancelled</source>
         <translation>LoTW: descărcare anulată</translation>
@@ -14333,6 +24484,357 @@ Câmpuri suplimentare păstrate: %8</translation>
     </message>
 </context>
 <context>
+    <name>decolog::core::PredictPassPlanner</name>
+    <message>
+        <source>Invalid pass response size</source>
+        <translation>Mărime de răspuns de trecere nevalidă</translation>
+    </message>
+</context>
+<context>
+    <name>decolog::core::PredictTracker</name>
+    <message>
+        <source>A current tracker reading and current orbital data are required.</source>
+        <translation>Sunt necesare o citire a trackerului curent și date orbitale curente.</translation>
+    </message>
+    <message>
+        <source>Read the selected satellite before pointing the rotor.</source>
+        <translation>Citiţi satelitul selectat înainte de a indica rotorul.</translation>
+    </message>
+    <message>
+        <source>The satellite is below the horizon or its position is invalid.</source>
+        <translation>Satelitul este sub orizont sau poziţia sa este invalidă.</translation>
+    </message>
+    <message>
+        <source>Enter finite positive nominal frequencies.</source>
+        <translation>Introduceţi frecvenţe nominale finite pozitive.</translation>
+    </message>
+    <message>
+        <source>Independent frequencies do not use a transponder offset.</source>
+        <translation>Frecvenţele independente nu utilizează un offset transponder.</translation>
+    </message>
+    <message>
+        <source>Enter a positive half bandwidth and an offset inside it.</source>
+        <translation>Introduceţi o jumătate de lăţime de bandă pozitivă şi un offset în interiorul ei.</translation>
+    </message>
+    <message>
+        <source>Unsupported transponder mapping.</source>
+        <translation>Maparea transponderului nesusţinut.</translation>
+    </message>
+    <message>
+        <source>The resulting nominal frequencies are invalid.</source>
+        <translation>Frecvenţele nominale rezultate sunt invalide.</translation>
+    </message>
+    <message>
+        <source>A current PREDICT reading is required</source>
+        <translation>Este necesară o citire PREDICT curentă</translation>
+    </message>
+    <message>
+        <source>Enter valid positive TX and RX frequencies in MHz</source>
+        <translation>Introduceți frecvențele TX și RX pozitive valabile în MHz</translation>
+    </message>
+    <message>
+        <source>The tracker reading has expired; read it again</source>
+        <translation>Citirea tracker-ului a expirat; citeste-o din nou</translation>
+    </message>
+    <message>
+        <source>Orbital data is old or dated in the future</source>
+        <translation>Datele orbitale sunt vechi sau datate în viitor</translation>
+    </message>
+    <message>
+        <source>Doppler correction produced an invalid frequency</source>
+        <translation>Corecția Doppler a produs o frecvență invalidă</translation>
+    </message>
+</context>
+<context>
+    <name>decolog::core::QslOcrAcquisition</name>
+    <message>
+        <source>Choose a completed OCR image and one to 100 QSO</source>
+        <translation>Alegeți o imagine OCR completă și una la 100 QSO</translation>
+    </message>
+    <message>
+        <source>Cannot open review history</source>
+        <translation>Nu se poate deschide istoricul recenziei</translation>
+    </message>
+    <message>
+        <source>Acquisition is unavailable</source>
+        <translation>Achiziția nu este disponibilă</translation>
+    </message>
+    <message>
+        <source>Cannot read review history</source>
+        <translation>Nu se poate citi istoricul recenziei</translation>
+    </message>
+    <message>
+        <source>Review history cancelled</source>
+        <translation>Istoricul revizii anulat</translation>
+    </message>
+    <message>
+        <source>Choose an open file-backed log</source>
+        <translation>Alegeți un jurnal deschis cu suport de fișier</translation>
+    </message>
+    <message>
+        <source>Choose an acquisition and a reviewed text of at most 65536 characters</source>
+        <translation>Alegeți o achiziție și un text revizuit de cel mult 65536 de caractere</translation>
+    </message>
+    <message>
+        <source>Acquisition is unavailable or undone</source>
+        <translation>Achiziția nu este disponibilă sau anulată</translation>
+    </message>
+    <message>
+        <source>Review changed; refresh before saving</source>
+        <translation>Revizuire modificată; reîmprospătare înainte de economisire</translation>
+    </message>
+    <message>
+        <source>Cannot save the reviewed text</source>
+        <translation>Nu am putut salva textul revizuit</translation>
+    </message>
+    <message>
+        <source>Invalid OCR acquisition</source>
+        <translation>Achiziția nevalidă de OCR</translation>
+    </message>
+    <message>
+        <source>The selected log is unavailable</source>
+        <translation>Jurnalul selectat nu este disponibil</translation>
+    </message>
+    <message>
+        <source>Invalid or duplicate QSO selection</source>
+        <translation>Selecţie nevalidă sau duplicat QSO</translation>
+    </message>
+    <message>
+        <source>The OCR image copy is unavailable</source>
+        <translation>Copia de imagine OCR nu este disponibilă</translation>
+    </message>
+    <message>
+        <source>Acquisition cancelled</source>
+        <translation>Achiziția anulată</translation>
+    </message>
+    <message>
+        <source>The OCR image copy changed; read the image again</source>
+        <translation>Copia de imagine OCR schimbată; citiți imaginea din nou</translation>
+    </message>
+    <message>
+        <source>A selected QSO changed or is no longer available; search again</source>
+        <translation>Un QSO selectat schimbat sau nu mai este disponibil; căutați din nou</translation>
+    </message>
+    <message>
+        <source>The existing attachment does not match the image copy; review the QSL archive</source>
+        <translation>Ataşamentul existent nu corespunde copiei imaginii; revizuiţi arhiva QSL</translation>
+    </message>
+    <message>
+        <source>Cannot save the OCR acquisition</source>
+        <translation>Nu se poate salva achiziția OCR</translation>
+    </message>
+    <message>
+        <source>Choose a QSO in an open file-backed log</source>
+        <translation>Alegeți un QSO într-un jurnal deschis cu suport de fișiere</translation>
+    </message>
+    <message>
+        <source>Cannot open the log for reviewing acquisitions</source>
+        <translation>Nu se poate deschide jurnalul pentru revizuirea achizițiilor</translation>
+    </message>
+    <message>
+        <source>Cannot review OCR acquisitions</source>
+        <translation>Nu se pot revizui achizițiile OCR</translation>
+    </message>
+    <message>
+        <source>Review cancelled</source>
+        <translation>Revizuire anulată</translation>
+    </message>
+    <message>
+        <source>The open log changed</source>
+        <translation>Jurnalul deschis s-a schimbat</translation>
+    </message>
+    <message>
+        <source>The operation was saved in the original log; the open log has changed. Review the original log before repeating it.</source>
+        <translation>Operaţiunea a fost salvată în jurnalul original; jurnalul deschis s-a schimbat. Revizuiţi jurnalul original înainte de a-l repeta.</translation>
+    </message>
+    <message>
+        <source>The operation failed in the original log; the open log has changed. %1</source>
+        <translation>Operaţiunea a eşuat în jurnalul original; jurnalul deschis s-a schimbat. %1</translation>
+    </message>
+    <message>
+        <source>Choose a saved OCR acquisition</source>
+        <translation>Alegeți o achiziție OCR salvată</translation>
+    </message>
+    <message>
+        <source>Undo cancelled</source>
+        <translation>Anulează acțiunea</translation>
+    </message>
+    <message>
+        <source>Acquisition is unavailable or already undone</source>
+        <translation>Achiziția nu este disponibilă sau este deja anulată</translation>
+    </message>
+    <message>
+        <source>A QSO or attachment link changed; undo requires manual review</source>
+        <translation>A QSO sau link-ul de atașament modificat; desface necesită revizuire manuală</translation>
+    </message>
+    <message>
+        <source>Acquisition has no recorded QSO</source>
+        <translation>Achiziția nu a înregistrat QSO</translation>
+    </message>
+    <message>
+        <source>Cannot undo the OCR acquisition</source>
+        <translation>Nu se poate anula achiziția OCR</translation>
+    </message>
+</context>
+<context>
+    <name>decolog::core::QslOcrSearch</name>
+    <message>
+        <source>Choose a valid UTC date and time</source>
+        <translation>Alegeți o dată și oră UTC valabile</translation>
+    </message>
+    <message>
+        <source>Choose a callsign and an open file-backed log</source>
+        <translation>Alegeți un indicativ de apel și un jurnal deschis cu suport de fișiere</translation>
+    </message>
+    <message>
+        <source>Cannot open the log for searching</source>
+        <translation>Nu pot deschide jurnalul de căutare</translation>
+    </message>
+    <message>
+        <source>Cannot search the log</source>
+        <translation>Nu pot căuta în jurnal</translation>
+    </message>
+    <message>
+        <source>Search cancelled</source>
+        <translation>Căutare anulată</translation>
+    </message>
+    <message>
+        <source>The open log changed</source>
+        <translation>Jurnalul deschis s-a schimbat</translation>
+    </message>
+</context>
+<context>
+    <name>decolog::core::RadioNet</name>
+    <message>
+        <source>Log is not open</source>
+        <translation>Jurnal nu este deschis</translation>
+    </message>
+    <message>
+        <source>Radio net session not found</source>
+        <translation>Sesiunea de radio net nu a fost găsită</translation>
+    </message>
+    <message>
+        <source>Enter a session name (up to 160 characters)</source>
+        <translation>Introduceți un nume de sesiune (până la 160 de caractere)</translation>
+    </message>
+    <message>
+        <source>Enter a reminder duration from 1 to 86400 seconds</source>
+        <translation>Introduceți o durată de reamintire de la 1 la 86400 secunde</translation>
+    </message>
+    <message>
+        <source>Cannot save session</source>
+        <translation>Nu pot salva sesiunea</translation>
+    </message>
+    <message>
+        <source>Open an active radio net first</source>
+        <translation>Deschide o reţea radio activă mai întâi.</translation>
+    </message>
+    <message>
+        <source>The log file changed; reopen it</source>
+        <translation>Fișierul jurnal schimbat; îl redeschide</translation>
+    </message>
+    <message>
+        <source>Invalid radio net reminder deadline</source>
+        <translation>Termenul limită de notificare nevalidă a radio net</translation>
+    </message>
+    <message>
+        <source>Radio net session changed; select it again</source>
+        <translation>Sesiune de radio net schimbată; selectați-l din nou</translation>
+    </message>
+    <message>
+        <source>Use 2–32 letters, digits or slashes for the callsign</source>
+        <translation>Utilizați 2</translation>
+    </message>
+    <message>
+        <source>Name or notes are too long</source>
+        <translation>Numele sau notele sunt prea lungi</translation>
+    </message>
+    <message>
+        <source>Cannot save check-in</source>
+        <translation>Nu se poate salva check-in</translation>
+    </message>
+    <message>
+        <source>Participant changed; reopen the editor</source>
+        <translation>Participantul s-a schimbat; redeschide editorul</translation>
+    </message>
+    <message>
+        <source>Cannot save participant</source>
+        <translation>Nu pot salva participantul</translation>
+    </message>
+    <message>
+        <source>Invalid participant status</source>
+        <translation>Statutul de participant nevalid</translation>
+    </message>
+    <message>
+        <source>Participant not found</source>
+        <translation>Participant negăsit</translation>
+    </message>
+    <message>
+        <source>Cannot save status</source>
+        <translation>Nu se poate salva statutul</translation>
+    </message>
+    <message>
+        <source>No available participants</source>
+        <translation>Niciun participant disponibil</translation>
+    </message>
+    <message>
+        <source>Cannot save turn</source>
+        <translation>Nu se poate salva rotirea</translation>
+    </message>
+    <message>
+        <source>Invalid movement</source>
+        <translation>Mişcare nevalidă</translation>
+    </message>
+    <message>
+        <source>Participant is already at the edge</source>
+        <translation>Participantul este deja la margine</translation>
+    </message>
+    <message>
+        <source>Cannot reorder participant</source>
+        <translation>Nu pot reordona participantul</translation>
+    </message>
+    <message>
+        <source>Cannot close session</source>
+        <translation>Nu se poate închide sesiunea</translation>
+    </message>
+    <message>
+        <source>Select a closed session</source>
+        <translation>Alegeți o sesiune închisă</translation>
+    </message>
+    <message>
+        <source>Cannot reopen session</source>
+        <translation>Nu se poate redeschide sesiunea</translation>
+    </message>
+    <message>
+        <source>Select a session and a local export file</source>
+        <translation>Alegeți o sesiune și un fișier de export local</translation>
+    </message>
+    <message>
+        <source>A file-backed log is required for export</source>
+        <translation>Pentru export este necesar un jurnal cu suport de fișiere</translation>
+    </message>
+    <message>
+        <source>The log file changed; reopen it before exporting</source>
+        <translation>Dosarul jurnalului s-a schimbat; redeschide-l înainte de exportare</translation>
+    </message>
+    <message>
+        <source>Choose a file outside the open log database</source>
+        <translation>Alegeți un fișier în afara bazei de date a jurnalului deschis</translation>
+    </message>
+    <message>
+        <source>Export cancelled</source>
+        <translation>Export anulat</translation>
+    </message>
+    <message>
+        <source>Export saved from the original log %1; the current log or session changed.</source>
+        <translation>Export salvat din jurnalul original %1; jurnalul sau sesiunea curentă s-a schimbat.</translation>
+    </message>
+    <message>
+        <source>Export from the original log %1 failed: %2</source>
+        <translation>Exportul din jurnalul original %1 a eșuat: %2</translation>
+    </message>
+</context>
+<context>
     <name>decolog::core::RigControl</name>
     <message>
         <source>Radio connected (rigctld %1:%2)</source>
@@ -14349,6 +24851,30 @@ Câmpuri suplimentare păstrate: %8</translation>
     <message>
         <source>Radio off</source>
         <translation>Stație oprită</translation>
+    </message>
+    <message>
+        <source>Shared CAT: the radio has not confirmed RX yet. PTT release is still in progress.</source>
+        <translation>Partajat CAT: radioul nu a confirmat încă RX. Lansarea PTT este încă în curs de desfășurare.</translation>
+    </message>
+    <message>
+        <source>PTT release was not acknowledged. Check the radio&apos;s TX state.</source>
+        <translation>PTT de lansare nu a fost recunoscut. Verifica starea TX radioului.</translation>
+    </message>
+    <message>
+        <source>Shared CAT: frequency check timed out before transmission.</source>
+        <translation>Partajat CAT: verificarea frecvenţei a expirat înainte de transmisie.</translation>
+    </message>
+    <message>
+        <source>Shared CAT: TX could not be confirmed; releasing PTT. Check the radio connection and PTT readback.</source>
+        <translation>Partajat CAT: TX nu a putut fi confirmat; eliberarea PTT. Verificați conexiunea radio și readback PTT.</translation>
+    </message>
+    <message>
+        <source>Shared CAT: requested %1 Hz, radio reports %2 Hz. Transmission cancelled.</source>
+        <translation>Partajat CAT: solicitat %1 Hz, rapoarte radio %2 Hz. Transmisie anulată.</translation>
+    </message>
+    <message>
+        <source>Shared CAT: could not verify the frequency before transmission.</source>
+        <translation>Partajat CAT: nu a putut verifica frecvența înainte de transmitere.</translation>
     </message>
     <message>
         <source>The radio is not connected: nothing sent in CW</source>
@@ -14453,6 +24979,10 @@ Câmpuri suplimentare păstrate: %8</translation>
 <context>
     <name>decolog::core::RotorLink</name>
     <message>
+        <source>rotctld position has expired</source>
+        <translation>poziţia rotirii a expirat.</translation>
+    </message>
+    <message>
         <source>Rotor: connected to DecoRotor on %1:%2</source>
         <translation>Rotor: conectat la DecoRotor pe %1:%2</translation>
     </message>
@@ -14488,12 +25018,110 @@ Câmpuri suplimentare păstrate: %8</translation>
         <source>Rotor: connected to MicroHAM ARCO on %1</source>
         <translation>Rotor: conectat la MicroHAM ARCO pe %1</translation>
     </message>
+    <message>
+        <source>Rotor gateway reported an unspecified error</source>
+        <translation>Poarta rotoarelor a raportat o eroare nespecificată</translation>
+    </message>
+    <message>
+        <source>rotctld command rejected: %1</source>
+        <translation>comanda rotctld respins: %1</translation>
+    </message>
+    <message>
+        <source>Invalid rotctld position response</source>
+        <translation>Răspuns nevalidă la poziția rotctld</translation>
+    </message>
+</context>
+<context>
+    <name>decolog::core::RoverSession</name>
+    <message>
+        <source>Log is not open</source>
+        <translation>Jurnal nu este deschis</translation>
+    </message>
+    <message>
+        <source>Enter a session name and a valid locator</source>
+        <translation>Introduceți un nume de sesiune și un locator valid</translation>
+    </message>
+    <message>
+        <source>The selected station profile is not available</source>
+        <translation>Profilul staţiei selectate nu este disponibil</translation>
+    </message>
+    <message>
+        <source>Cannot save rover session</source>
+        <translation>Nu am putut salva sesiunea rover</translation>
+    </message>
+    <message>
+        <source>Enter a valid locator</source>
+        <translation>Introduceți un localizator valid</translation>
+    </message>
+    <message>
+        <source>Start a rover session first</source>
+        <translation>Începe o sesiune rover mai întâi</translation>
+    </message>
+    <message>
+        <source>Cannot save rover position</source>
+        <translation>Nu se poate salva poziția rover</translation>
+    </message>
+    <message>
+        <source>No active rover session</source>
+        <translation>Nicio sesiune activă de rover</translation>
+    </message>
+    <message>
+        <source>Rover session not found</source>
+        <translation>Sesiunea Rover nu a fost găsită</translation>
+    </message>
+    <message>
+        <source>Cannot read rover session</source>
+        <translation>Nu pot citi sesiunea rover</translation>
+    </message>
+    <message>
+        <source>The QSO time is outside the rover position history</source>
+        <translation>Timpul QSO este în afara istoricului poziţiei roverului</translation>
+    </message>
+    <message>
+        <source>Several rover positions were recorded in this minute; resolve the QSO locator manually</source>
+        <translation>Mai multe poziţii rover au fost înregistrate în acest minut; rezolvaţi manual localizatorul QSO</translation>
+    </message>
+    <message>
+        <source>Cannot read rover position history</source>
+        <translation>Nu se poate citi istoricul poziției rover</translation>
+    </message>
+    <message>
+        <source>System clock moved backwards; cannot record rover position</source>
+        <translation>Ceasul sistemului s-a deplasat înapoi; nu poate înregistra poziția roverului</translation>
+    </message>
 </context>
 <context>
     <name>decolog::core::SolarFetcher</name>
     <message>
         <source>The solar data cannot be read</source>
         <translation>Datele solare nu pot fi citite</translation>
+    </message>
+</context>
+<context>
+    <name>decolog::core::SotaCatalogue</name>
+    <message>
+        <source>The download exceeds the size limit.</source>
+        <translation>Descărcarea depășește limita de mărime.</translation>
+    </message>
+    <message>
+        <source>The download is too large or cannot be saved.</source>
+        <translation>Descărcarea este prea mare sau nu poate fi salvată.</translation>
+    </message>
+    <message>
+        <source>Catalogue update cancelled.</source>
+        <translation>Actualizarea catalogului anulată.</translation>
+    </message>
+    <message>
+        <source>The catalogue redirect is not permitted.</source>
+        <translation>Redirecţionarea catalogului nu este permisă.</translation>
+    </message>
+    <message>
+        <source>Cannot reset the download file.</source>
+        <translation>Nu pot reseta fișierul de descărcare.</translation>
+    </message>
+    <message>
+        <source>The catalogue download failed or was incomplete.</source>
+        <translation>Descărcarea catalogului a eșuat sau a fost incompletă.</translation>
     </message>
 </context>
 <context>
@@ -14528,6 +25156,49 @@ Câmpuri suplimentare păstrate: %8</translation>
     </message>
 </context>
 <context>
+    <name>decolog::core::TesseractOcr</name>
+    <message>
+        <source>OCR timed out</source>
+        <translation>OCR a expirat</translation>
+    </message>
+    <message>
+        <source>Cannot start the OCR engine</source>
+        <translation>Nu pot porni motorul OCR</translation>
+    </message>
+    <message>
+        <source>OCR cancelled</source>
+        <translation>OCR anulat</translation>
+    </message>
+    <message>
+        <source>OCR output is too large</source>
+        <translation>OCR este prea mare</translation>
+    </message>
+    <message>
+        <source>OCR engine failed</source>
+        <translation>Motorul OCR a eșuat</translation>
+    </message>
+    <message>
+        <source>Choose a readable local image up to 32 MB</source>
+        <translation>Alegeți o imagine locală lizibilă până la 32 MB</translation>
+    </message>
+    <message>
+        <source>Unsupported image or image dimensions too large</source>
+        <translation>Dimensiuni prea mari ale imaginii sau imaginii nesusţinute</translation>
+    </message>
+    <message>
+        <source>Tesseract OCR was not found</source>
+        <translation>Teseract OCR nu a fost găsit</translation>
+    </message>
+    <message>
+        <source>Cannot create a temporary image copy</source>
+        <translation>Nu se poate crea o copie temporară a imaginii</translation>
+    </message>
+    <message>
+        <source>Cannot read the image</source>
+        <translation>Nu se poate citi imaginea</translation>
+    </message>
+</context>
+<context>
     <name>decolog::core::TqslUploader</name>
     <message>
         <source>TQSL not found: install Trusted QSL, or set its path in Setup → QSL services</source>
@@ -14536,6 +25207,10 @@ Câmpuri suplimentare păstrate: %8</translation>
     <message>
         <source>TQSL has no certificate: import your LoTW certificate in TQSL first</source>
         <translation>TQSL nu are certificat: importă mai întâi certificatul tău LoTW în TQSL</translation>
+    </message>
+    <message>
+        <source>TQSL stopped after launch; check LoTW before retrying</source>
+        <translation>TQSL s-a oprit după lansare; verificați LoTW înainte de rejudecarea</translation>
     </message>
     <message>
         <source>TQSL stopped unexpectedly</source>
@@ -14586,6 +25261,30 @@ Câmpuri suplimentare păstrate: %8</translation>
     <message>
         <source>Club Log: invalid real-time batch</source>
         <translation>Club Log: lot în timp real invalid</translation>
+    </message>
+    <message>
+        <source>QRZ: API key is required</source>
+        <translation>QRZ: Cheia API este necesară</translation>
+    </message>
+    <message>
+        <source>eQSL: username and password are required</source>
+        <translation>eQSL: numele de utilizator și parola sunt necesare</translation>
+    </message>
+    <message>
+        <source>HRDLog: callsign and upload code are required</source>
+        <translation>HRDLog: indicativul de apel și codul de încărcare sunt necesare</translation>
+    </message>
+    <message>
+        <source>Wavelog: API key and station are required</source>
+        <translation>Wavelog: Cheia API si statia sunt necesare</translation>
+    </message>
+    <message>
+        <source>API key is required</source>
+        <translation>Cheia API este necesară</translation>
+    </message>
+    <message>
+        <source>Club Log: invalid or conflicting ADIF; review the QSO before sending.</source>
+        <translation>Club Log: invalid sau conflictual ADIF; revizuiți QSO înainte de a trimite.</translation>
     </message>
     <message>
         <source>Club Log: real-time batch HTTP %1; verify contacts before retrying</source>
@@ -14700,6 +25399,34 @@ Câmpuri suplimentare păstrate: %8</translation>
         <translation>Club Log REST: sunt necesare exact un QSO și un indicativ de stație</translation>
     </message>
     <message>
+        <source>CRX: API key is required</source>
+        <translation>CRX: Cheia API este necesară</translation>
+    </message>
+    <message>
+        <source>CRX: QSO date or UTC time is missing or invalid</source>
+        <translation>CRX: QSO data sau UTC timpul lipsește sau este invalid</translation>
+    </message>
+    <message>
+        <source>HRDLog: response uncertain; check the remote log before retrying (%1)</source>
+        <translation>HRDLog: răspuns incert; verificați jurnalul de la distanță înainte de retrying (%1)</translation>
+    </message>
+    <message>
+        <source>CRX: response lost; check the remote log before retrying (%1)</source>
+        <translation>CRX: răspuns pierdut; verificați jurnalul de la distanță înainte de a retrying (%1)</translation>
+    </message>
+    <message>
+        <source>CRX: response has a missing, invalid or unexpected QSO ID; check the remote log before retrying</source>
+        <translation>CRX: răspunsul are un ID QSO lipsă, invalidă sau neașteptată; verificați jurnalul de la distanță înainte de rejudecarea</translation>
+    </message>
+    <message>
+        <source>CRX: response uncertain; check the remote log before retrying (%1)</source>
+        <translation>CRX: răspuns incert; verificați jurnalul de la distanță înainte de retrieling (%1)</translation>
+    </message>
+    <message>
+        <source>Club Log REST: ambiguous response; check the remote log before retrying</source>
+        <translation>Club Log REST: răspuns ambiguu; verificați jurnalul de la distanță înainte de rejudecarea</translation>
+    </message>
+    <message>
         <source>Club Log REST: HTTP %1 (%2)</source>
         <translation>Club Log REST: HTTP %1 (%2)</translation>
     </message>
@@ -14707,1059 +25434,13 @@ Câmpuri suplimentare păstrate: %8</translation>
         <source>Club Log REST: HTTP %1: %2</source>
         <translation>Club Log REST: HTTP %1: %2</translation>
     </message>
-</context>
-
-<context>
-    <name>RadioNetDialog</name>
     <message>
-        <source>Radio net manager</source>
-        <translation type="unfinished"></translation>
+        <source>Wavelog: response uncertain; check the remote log before retrying (%1)</source>
+        <translation>Wavelog: răspuns incert; verificați jurnalul de la distanță înainte de retrying (%1)</translation>
     </message>
     <message>
-        <source>Roster entries do not create QSO</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Radio net session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>New session name</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>New radio net session name</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Start session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Close session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reopen</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Started: %1 UTC</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Start or select a session.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Callsign</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Participant callsign</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Name</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Participant name</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Notes</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Participant notes</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Check in</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Next turn</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Participants</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Participant status for %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Present</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Waiting</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Absent</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Departed</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Move %1 up</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Move %1 down</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Participants: %1 · Present: %2 · Waiting: %3 · Absent: %4 · Departed: %5 · Check-ins: %6</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Session history</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Newer</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Older</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reminder set for %1 UTC</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reminder cleared</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reminder (seconds)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reminder duration in seconds</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Set reminder</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Clear reminder</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reminder in %1 s</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reminder due</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Recent session history (latest 200)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Session started</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Session closed</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Session reopened</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Checked in · %1 · %2</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Checked in</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Turn</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Order changed</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Status: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Export radio net session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>JSON files (*.json)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Session exported.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Export failed: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Export JSON…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cancel export</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Finish or close the existing radio-net QSO draft first.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>New QSO…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Prepare QSO for %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reported session QSO</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Show history</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Show reported QSO</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reported metadata may come from an imported log and does not prove local participation.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reported participant: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-
-<context>
-    <name>decolog::core::RadioNet</name>
-    <message>
-        <source>Log is not open</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Radio net session not found</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Enter a session name (up to 160 characters)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Enter a reminder duration from 1 to 86400 seconds</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot save session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Open an active radio net first</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Use 2–32 letters, digits or slashes for the callsign</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Name or notes are too long</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot save check-in</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Invalid participant status</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Participant not found</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot save status</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>No available participants</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot save turn</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Invalid movement</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Participant is already at the edge</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot reorder participant</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot close session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Select a closed session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot reopen session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Select a session and a local export file</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>A file-backed log is required for export</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Choose a file outside the open log database</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Export cancelled</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>PredictDialog</name>
-    <message>
-        <source>PREDICT satellite tracker</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Read-only: the tracker controls neither radio nor rotor</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>PREDICT UDP server</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>IP address</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Tracker IP address</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Tracker port</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Exact satellite name</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Read snapshot</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Snapshot received</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Tracker error: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Enter a numeric IP, port and satellite name (up to 25 characters).</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reading…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Satellite: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Azimuth: %1° · Elevation: %2°</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Next AOS/LOS (Unix UTC): %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Doppler at 100 MHz: %1 Hz</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Received (UTC): %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>TLE epoch (UTC): %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>TLE age unavailable</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>TLE epoch is in the future; check clocks.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>TLE is %1 days old; update orbital data before use.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>TLE age: %1 days (check suitability for this satellite).</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>A received snapshot does not guarantee current tracking. PREDICT must be running and its orbital data must be maintained.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Port</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Load satellites</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Available tracked satellites</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Satellite list received</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Enter a numeric IP and a valid port.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Refresh automatically (2.5 s after each reading)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Predict next pass</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Following pass</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cancel prediction</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Predicting pass…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Pass received</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Enter a valid server and satellite name for pass prediction.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Pass UTC: %1 – %2 · maximum sampled elevation %3°</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Prediction TLE epoch: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Orbital data may be stale; verify before use.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Read the selected satellite first.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Finish or close the existing satellite QSO draft first.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Review the draft before saving; no radio command was sent.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Nominal uplink TX MHz</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Nominal downlink RX MHz</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Preview Doppler</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Corrected TX %1 MHz · RX %2 MHz</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Prepare QSO…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Tracker reading expired; read it again.</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>decolog::core::PredictTracker</name>
-    <message>
-        <source>A current PREDICT reading is required</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Enter valid positive TX and RX frequencies in MHz</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The tracker reading has expired; read it again</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Orbital data is old or dated in the future</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Doppler correction produced an invalid frequency</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>RoverDialog</name>
-    <message>
-        <source>Rover location history</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Manual QSO locations; no radio control</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>A session records locator changes. New manual QSO use the position for their UTC minute. Other incoming QSO are not changed.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>If positions change in the same minute, or an activation is active, enter My grid explicitly in the full QSO dialog.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>New rover session name</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Station locator</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Rover station locator</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Start rover</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Record position</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Close rover</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Active: %1 · current locator: %2</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>No active rover session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Rover session history</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>decolog::core::RoverSession</name>
-    <message>
-        <source>Log is not open</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Enter a session name and a valid locator</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The selected station profile is not available</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot save rover session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Enter a valid locator</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Start a rover session first</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot save rover position</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>No active rover session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Rover session not found</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The QSO time is outside the rover position history</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Several rover positions were recorded in this minute; resolve the QSO locator manually</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot read rover position history</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>System clock moved backwards; cannot record rover position</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>QslOcrDialog</name>
-    <message>
-        <source>Read QSL image locally</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Review every result</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Select a local QSL image</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Images (*.png *.jpg *.jpeg *.tif *.tiff *.bmp *.webp)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Local OCR is a suggestion only. Verify calls, dates, times and every other field against the image. It does not change the QSO or confirmation status.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Choose image…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>No image selected</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Read image</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Engine: %1 · English model</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Tesseract OCR is not installed or not on the search path.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reading locally…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Recognized text</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Low-confidence words (below 75/100; not a probability)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Use Import scan or image in the QSO detail to attach the original separately.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Unverified suggestions — select a callsign to search the current log.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Suggested callsigns</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Find exact callsign</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cancel search</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Date</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Time</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Band</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Mode</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Showing the first 100 matches; refine the search separately.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>No exact callsign matches in the current log.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Some suggestions are omitted; review the complete OCR text.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cancel</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Temporary image copy · SHA-256 %1…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Selected for attachment: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Approval stores the OCR image copy and recognized text with the selected QSO; it does not mark them confirmed.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Approve and attach copy</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cancel save</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Saved: %1 QSO, %2 new links</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Use Import scan or image in the QSO detail to attach a different file separately.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Select QSO %1 for attachment</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>decolog::core::TesseractOcr</name>
-    <message>
-        <source>OCR timed out</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot start the OCR engine</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>OCR cancelled</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>OCR output is too large</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>OCR engine failed</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Choose a readable local image up to 32 MB</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Unsupported image or image dimensions too large</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Tesseract OCR was not found</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot create a temporary image copy</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot read the image</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>decolog::core::QslOcrSearch</name>
-    <message>
-        <source>Choose a callsign and an open file-backed log</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot open the log for searching</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot search the log</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Search cancelled</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The open log changed</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>decolog::core::QslOcrAcquisition</name>
-    <message>
-        <source>Choose a completed OCR image and one to 100 QSO</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Invalid OCR acquisition</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The selected log is unavailable</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Invalid or duplicate QSO selection</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The OCR image copy is unavailable</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Acquisition cancelled</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The OCR image copy changed; read the image again</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>A selected QSO changed or is no longer available; search again</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot save the OCR acquisition</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Choose a QSO in an open file-backed log</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot open the log for reviewing acquisitions</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot review OCR acquisitions</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Review cancelled</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The open log changed</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Choose a saved OCR acquisition</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Undo cancelled</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Acquisition is unavailable or already undone</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>A QSO or attachment link changed; undo requires manual review</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Acquisition has no recorded QSO</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot undo the OCR acquisition</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>QslOcrHistoryDialog</name>
-    <message>
-        <source>OCR acquisition history</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Review every affected QSO</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Undo links created by this acquisition for up to %1 QSO? Existing or later-used links are protected. The image and audit record remain.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cancel</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Undo acquisition links</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>An acquisition can involve several QSO. Review every target before undoing it.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Refresh</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Newer</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Older</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Working…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Undone</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>No OCR acquisitions for this QSO.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Image SHA-256: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Affected QSO (new links are marked +):</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>changed or unavailable</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Recognized text (first 4096 characters)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Undo is unavailable because a link is legacy, changed or missing. Review manually.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Undo acquisition…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Undone at %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>Activation</name>
-    <message>
-        <source>Unsupported or invalid additional program: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Too many references for %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Invalid or duplicate %1 reference: %2</source>
-        <translation type="unfinished"></translation>
+        <source>unexpected QSO count</source>
+        <translation>număr neaşteptat de QSO</translation>
     </message>
 </context>
 </TS>

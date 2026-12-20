@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.21)
 
 project(DecoDXLog
-    VERSION 1.17.87
+    VERSION 1.17.88
     DESCRIPTION "Station logbook for the Decodium family"
     LANGUAGES C CXX)
 
@@ -137,6 +137,7 @@ add_library(decolog_core STATIC
     src/core/EqslMemberList.cpp
     src/core/EqslMemberList.h
     src/core/CloudSettings.cpp
+    src/core/TranslationAnchors.cpp
     src/core/SettingsTransfer.cpp
     src/core/LotwReportText.cpp
     src/core/LotwReportText.h
@@ -439,6 +440,8 @@ qt_add_executable(decolog
     src/app/TrafficMonitor.h
     src/app/DecodeFeed.cpp
     src/app/DecodeFeed.h
+    src/app/FreeDvReporterController.cpp
+    src/app/FreeDvReporterController.h
     src/app/SuperCheckController.cpp
     src/app/SuperCheckController.h
     src/app/CallListController.cpp
@@ -587,6 +590,7 @@ set(DECODXLOG_QML_FILES
     qml/DecoDXLog/RotorWindow.qml
     qml/DecoDXLog/RotorPanel.qml
     qml/DecoDXLog/PropagationPanel.qml
+    qml/DecoDXLog/FreeDvReporterPanel.qml
     qml/DecoDXLog/ClusterPanel.qml
     qml/DecoDXLog/ClusterWindow.qml
     qml/DecoDXLog/SpotFilterEditor.qml
@@ -838,6 +842,12 @@ if(DECODXLOG_BUILD_TESTS)
         add_test(NAME ${name} COMMAND tst_${name})
     endforeach()
 
+    qt_add_executable(tst_freedvreporter tests/tst_freedvreporter.cpp src/app/FreeDvReporterController.cpp src/app/FreeDvReporterController.h)
+    target_include_directories(tst_freedvreporter PRIVATE src)
+    target_link_libraries(tst_freedvreporter PRIVATE Qt6::Core Qt6::Network Qt6::WebSockets Qt6::Test)
+    set_target_properties(tst_freedvreporter PROPERTIES WIN32_EXECUTABLE OFF)
+    add_test(NAME freedvreporter COMMAND tst_freedvreporter)
+
     target_sources(tst_cloud PRIVATE src/app/CloudController.cpp src/app/CloudController.h)
     target_include_directories(tst_cloud PRIVATE src)
     target_sources(tst_cloudsettings PRIVATE src/app/WorldClockController.cpp src/app/WorldClockController.h src/app/SolarController.cpp src/app/SolarController.h src/core/QslDesign.cpp src/core/QslDesign.h)
@@ -956,6 +966,14 @@ if(DECODXLOG_BUILD_TESTS)
     target_link_libraries(tst_accessibility PRIVATE Qt6::Test Qt6::Quick Qt6::QuickControls2)
     set_target_properties(tst_accessibility PROPERTIES WIN32_EXECUTABLE OFF)
     add_test(NAME accessibility COMMAND tst_accessibility -platform offscreen)
+
+    qt_add_executable(tst_translationcatalogs tests/tst_translationcatalogs.cpp)
+    target_compile_definitions(tst_translationcatalogs PRIVATE
+        DECODXLOG_TRANSLATION_DIR="${CMAKE_CURRENT_BINARY_DIR}")
+    target_link_libraries(tst_translationcatalogs PRIVATE Qt6::Core Qt6::Test)
+    set_target_properties(tst_translationcatalogs PROPERTIES WIN32_EXECUTABLE OFF)
+    add_dependencies(tst_translationcatalogs decolog)
+    add_test(NAME translationcatalogs COMMAND tst_translationcatalogs)
 
     qt_add_executable(tst_journeycolumn tests/tst_journeycolumn.cpp)
     target_compile_definitions(tst_journeycolumn PRIVATE DECOLOG_APP="$<TARGET_FILE:decolog>")

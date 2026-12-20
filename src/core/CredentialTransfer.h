@@ -12,11 +12,11 @@ struct Entry {
     QString profileUuid; // empty for the general service account
     QString account;
     QString secret;
-    QString sourceId;
-    QString sourceHost;
+    QString sourceId{};
+    QString sourceHost{};
     int sourcePort{0};
-    QString sourceLogin;
-    QString sourceType;
+    QString sourceLogin{};
+    QString sourceType{};
 };
 
 // Cloud session tokens and machine identities are deliberately not transferable.

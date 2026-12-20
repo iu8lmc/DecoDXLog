@@ -97,6 +97,21 @@
     </message>
 </context>
 <context>
+    <name>Activation</name>
+    <message>
+        <source>Unsupported or invalid additional program: %1</source>
+        <translation>Ikke-understøttet eller ugyldigt ekstra program: %1</translation>
+    </message>
+    <message>
+        <source>Too many references for %1</source>
+        <translation>For mange referencer til %1</translation>
+    </message>
+    <message>
+        <source>Invalid or duplicate %1 reference: %2</source>
+        <translation>Ugyldig eller dublet %1 reference: %2</translation>
+    </message>
+</context>
+<context>
     <name>ActivationController</name>
     <message>
         <source>Activation references cannot contain empty items</source>
@@ -105,6 +120,10 @@
     <message>
         <source>Activation references cannot contain duplicates: %1</source>
         <translation>Aktiveringsreferencer må ikke indeholde dubletter: %1</translation>
+    </message>
+    <message>
+        <source>The additional %1 reference conflicts with the primary reference.</source>
+        <translation>Den ekstra %1-reference er i konflikt med den primære reference.</translation>
     </message>
     <message>
         <source>Zones</source>
@@ -133,6 +152,30 @@
     <message>
         <source>W/VE QTH</source>
         <translation>W/VE-QTH</translation>
+    </message>
+    <message>
+        <source>Cannot complete the log preview.</source>
+        <translation>Kan ikke fuldføre forhåndsvisning af log.</translation>
+    </message>
+    <message>
+        <source>Cannot fingerprint the session QSO.</source>
+        <translation>Kan ikke fingeraftrykke sessionens QSO.</translation>
+    </message>
+    <message>
+        <source>Cannot open a consistent preview of the log.</source>
+        <translation>Kan ikke åbne en konsekvent forhåndsvisning af loggen.</translation>
+    </message>
+    <message>
+        <source>Cannot read the session QSO.</source>
+        <translation>Kan ikke læse session QSO.</translation>
+    </message>
+    <message>
+        <source>Preview cancelled.</source>
+        <translation>Forhåndsvisningen blev annulleret.</translation>
+    </message>
+    <message>
+        <source>The session journal is unavailable or inconsistent.</source>
+        <translation>Sessionsjournalen er utilgængelig eller inkonsekvent.</translation>
     </message>
 </context>
 <context>
@@ -210,6 +253,14 @@
         <translation>Contests og aktiveringer</translation>
     </message>
     <message>
+        <source>The log or QSO changed; recalculate the preview before opening it.</source>
+        <translation>Log eller QSO ændret; genberegn forhåndsvisningen, før du åbner den.</translation>
+    </message>
+    <message>
+        <source>Partition file saved. Review it before submission.</source>
+        <translation>Partitionsfil gemt. Gennemgå det før indsendelse.</translation>
+    </message>
+    <message>
         <source>Call history file (N1MM format)</source>
         <translation>Call history-fil (N1MM-format)</translation>
     </message>
@@ -220,6 +271,50 @@
     <message>
         <source>All files (*)</source>
         <translation>Alle filer (*)</translation>
+    </message>
+    <message>
+        <source>Save programme partition</source>
+        <translation>Gem programpartition</translation>
+    </message>
+    <message>
+        <source>Cannot start the export. Recalculate the preview and choose a different file.</source>
+        <translation>Kan ikke starte eksporten. Genberegn forhåndsvisningen, og vælg en anden fil.</translation>
+    </message>
+    <message>
+        <source>Import SOTA summit list CSV</source>
+        <translation>Importer SOTA topmødeliste CSV</translation>
+    </message>
+    <message>
+        <source>CSV files (*.csv)</source>
+        <translation>CSV-filer (*.csv)</translation>
+    </message>
+    <message>
+        <source>Cannot start the catalogue import.</source>
+        <translation>Katalogimporten kan ikke startes.</translation>
+    </message>
+    <message>
+        <source>SOTA catalogue downloaded over HTTPS and installed. The list is not signed.</source>
+        <translation>SOTA-katalog downloadet over HTTPS og installeret. Listen er ikke underskrevet.</translation>
+    </message>
+    <message>
+        <source>SOTA catalogue imported. File origin was not independently verified.</source>
+        <translation>SOTA katalog importeret. Filens oprindelse blev ikke uafhængigt verificeret.</translation>
+    </message>
+    <message>
+        <source>Import POTA park list CSV</source>
+        <translation>Importer POTA-parkliste CSV</translation>
+    </message>
+    <message>
+        <source>POTA snapshot imported. File origin was not independently verified.</source>
+        <translation>POTA-øjebliksbillede importeret. Filens oprindelse blev ikke uafhængigt verificeret.</translation>
+    </message>
+    <message>
+        <source>Could not count QSO awaiting activation-period review.</source>
+        <translation>Kunne ikke tælle QSO, der afventer gennemgang af aktiveringsperioden.</translation>
+    </message>
+    <message>
+        <source>%1 QSO awaiting activation-period review are excluded from session totals and exports. Identify them in the programme preview, then open each QSO for review.</source>
+        <translation>%1 QSO, der afventer gennemgang af aktiveringsperioden, er ekskluderet fra sessiontotaler og eksporter. Identificer dem i programeksemplet, og åbn derefter hver QSO til gennemgang.</translation>
     </message>
     <message>
         <source>pick it from the list</source>
@@ -264,6 +359,10 @@
     <message>
         <source>Shared on the network</source>
         <translation>Delt på netværket</translation>
+    </message>
+    <message>
+        <source>Shared serials are assigned on save. Without a received grant, a local number may be used; a network split or lost reply can cause duplicates. Uniqueness is not guaranteed.</source>
+        <translation>Delte serier tildeles ved gem. Uden modtaget bevilling kan et lokalt nummer bruges; en netværksdeling eller mistet svar kan forårsage dubletter. Unikitet er ikke garanteret.</translation>
     </message>
     <message>
         <source>Bands of this edition</source>
@@ -314,6 +413,334 @@
         <translation>QSO&apos;erne får aktiveringsfelterne (MY_SIG, MY_SIG_INFO, MY_SOTA_REF…), locatoren for stedet og mærkatet. Et kaldesignal, der allerede er kørt i denne session på samme bånd og mode, tæller som dublet, uanset hvornår.</translation>
     </message>
     <message>
+        <source>Offline SOTA catalogue · list date %1 · %2 summits · installed %3 · file %4 · SHA-256 %5. %6</source>
+        <translation>Offline SOTA-katalog · listedato %1 · %2 topmøder · installeret %3 · fil %4 · SHA-256 %5. %6</translation>
+    </message>
+    <message>
+        <source>HTTPS source: %1; list is not signed.</source>
+        <translation>HTTPS-kilde: %1; listen er ikke underskrevet.</translation>
+    </message>
+    <message>
+        <source>File origin is unverified.</source>
+        <translation>Filens oprindelse er ubekræftet.</translation>
+    </message>
+    <message>
+        <source>No offline SOTA catalogue installed. Download the official list, then import the CSV.</source>
+        <translation>Intet offline SOTA-katalog installeret. Download den officielle liste, og importer derefter CSV&apos;en.</translation>
+    </message>
+    <message>
+        <source>Update SOTA list online</source>
+        <translation>Opdater SOTA-listen online</translation>
+    </message>
+    <message>
+        <source>Cannot start SOTA update.</source>
+        <translation>Kan ikke starte SOTA-opdatering.</translation>
+    </message>
+    <message>
+        <source>Cancel SOTA import</source>
+        <translation>Annuller SOTA-import</translation>
+    </message>
+    <message>
+        <source>Import SOTA CSV…</source>
+        <translation>Importer SOTA CSV...</translation>
+    </message>
+    <message>
+        <source>Summit reference, e.g. I/LM-001</source>
+        <translation>Topmødereference, f.eks. I/LM-001</translation>
+    </message>
+    <message>
+        <source>Check offline</source>
+        <translation>Tjek offline</translation>
+    </message>
+    <message>
+        <source>SOTA lookup: %1 · %2 · %3–%4. Catalogue presence and dates do not prove activation eligibility.</source>
+        <translation>SOTA-opslag: %1 · %2 · %3–%4. Katalogtilstedeværelse og datoer beviser ikke aktiveringsberettigelse.</translation>
+    </message>
+    <message>
+        <source>in list for this date</source>
+        <translation>på listen for denne dato</translation>
+    </message>
+    <message>
+        <source>outside listed dates</source>
+        <translation>uden for anførte datoer</translation>
+    </message>
+    <message>
+        <source>not found in imported list</source>
+        <translation>ikke fundet i importeret liste</translation>
+    </message>
+    <message>
+        <source>catalogue unavailable</source>
+        <translation>katalog ikke tilgængeligt</translation>
+    </message>
+    <message>
+        <source>invalid date</source>
+        <translation>ugyldig dato</translation>
+    </message>
+    <message>
+        <source>Offline POTA snapshot · %1 parks · imported %2 · file %3 · SHA-256 %4. Local file origin is unverified.</source>
+        <translation>Offline POTA snapshot · %1 parker · importeret %2 · fil %3 · SHA-256 %4. Lokal filoprindelse er ubekræftet.</translation>
+    </message>
+    <message>
+        <source>No offline POTA snapshot installed. Download the park list, then import the CSV.</source>
+        <translation>Intet offline POTA-snapshot installeret. Download parklisten, og importer derefter CSV&apos;en.</translation>
+    </message>
+    <message>
+        <source>Open POTA list source</source>
+        <translation>Åbn POTA listekilde</translation>
+    </message>
+    <message>
+        <source>Cancel POTA import</source>
+        <translation>Annuller POTA-import</translation>
+    </message>
+    <message>
+        <source>Import POTA CSV…</source>
+        <translation>Importer POTA CSV...</translation>
+    </message>
+    <message>
+        <source>Park reference, e.g. US-0015@US-MD</source>
+        <translation>Parkreference, f.eks. US-0015@US-MD</translation>
+    </message>
+    <message>
+        <source>Check snapshot</source>
+        <translation>Tjek øjebliksbillede</translation>
+    </message>
+    <message>
+        <source>POTA snapshot: %1 · %2 · listed locations %3 · requested location %4. This snapshot does not establish historical status or eligibility.</source>
+        <translation>POTA-øjebliksbillede: %1 · %2 · listede lokationer %3 · anmodet lokation %4. Dette øjebliksbillede fastslår ikke historisk status eller berettigelse.</translation>
+    </message>
+    <message>
+        <source>active in snapshot</source>
+        <translation>aktiv i snapshot</translation>
+    </message>
+    <message>
+        <source>inactive in snapshot</source>
+        <translation>inaktiv i snapshot</translation>
+    </message>
+    <message>
+        <source>invalid reference</source>
+        <translation>ugyldig reference</translation>
+    </message>
+    <message>
+        <source>listed in snapshot</source>
+        <translation>opført i snapshot</translation>
+    </message>
+    <message>
+        <source>not listed in snapshot</source>
+        <translation>ikke opført i snapshot</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>ukendt</translation>
+    </message>
+    <message>
+        <source>Closed tracked sessions: select one to review its reported QSO. Older untracked sessions are not inferred.</source>
+        <translation>Lukket sporede sessioner: Vælg en for at gennemgå dens rapporterede QSO. Ældre usporede sessioner udledes ikke.</translation>
+    </message>
+    <message>
+        <source>%1 · %2 – %3 UTC</source>
+        <translation>%1 · %2 – %3 UTC</translation>
+    </message>
+    <message>
+        <source>Session</source>
+        <translation>Session</translation>
+    </message>
+    <message>
+        <source>Preview</source>
+        <translation>Forhåndsvis</translation>
+    </message>
+    <message>
+        <source>Newer sessions</source>
+        <translation>Nyere sessioner</translation>
+    </message>
+    <message>
+        <source>Older sessions</source>
+        <translation>Ældre sessioner</translation>
+    </message>
+    <message>
+        <source>Cancel programme preview</source>
+        <translation>Annuller forhåndsvisning af programmet</translation>
+    </message>
+    <message>
+        <source>Preview reported programme groups</source>
+        <translation>Forhåndsvisning af rapporterede programgrupper</translation>
+    </message>
+    <message>
+        <source>Cancel partition export</source>
+        <translation>Annuller partitionseksport</translation>
+    </message>
+    <message>
+        <source>%1 QSO report this session. Groups are not eligibility checks or submission files; imported or edited identifiers can be inaccurate. Network QSO may be missing. Missing station call, operator or grid is shown as —. Recalculate after changes.</source>
+        <translation>%1 QSO rapporter denne session. Grupper er ikke kvalifikationstjek eller indsendelsesfiler; importerede eller redigerede identifikatorer kan være unøjagtige. Netværks QSO mangler muligvis. Manglende stationsopkald, operatør eller net vises som —. Genberegn efter ændringer.</translation>
+    </message>
+    <message>
+        <source>Excluded from grouping: %1 missing/invalid UTC date; %2 without operator programme references; %3 awaiting activation-period review. %4 groups.</source>
+        <translation>Udelukket fra gruppering: %1 mangler/ugyldig UTC-dato; %2 uden operatørprogramreferencer; %3 afventer gennemgang af aktiveringsperioden. %4 grupper.</translation>
+    </message>
+    <message>
+        <source>Excluded QSO #%1 · %2 · %3: %4</source>
+        <translation>Udelukket QSO #%1 · %2 · %3: %4</translation>
+    </message>
+    <message>
+        <source>missing or invalid UTC date</source>
+        <translation>manglende eller ugyldig UTC-dato</translation>
+    </message>
+    <message>
+        <source>activation period needs review</source>
+        <translation>aktiveringsperioden skal gennemgås</translation>
+    </message>
+    <message>
+        <source>no operator programme reference</source>
+        <translation>ingen operatørprogramreference</translation>
+    </message>
+    <message>
+        <source>Open QSO…</source>
+        <translation>Åbn QSO...</translation>
+    </message>
+    <message>
+        <source>Previous exclusions</source>
+        <translation>Tidligere udelukkelser</translation>
+    </message>
+    <message>
+        <source>Page %1</source>
+        <translation>Side %1</translation>
+    </message>
+    <message>
+        <source>Next exclusions</source>
+        <translation>Næste udelukkelser</translation>
+    </message>
+    <message>
+        <source>Possible POTA duplicates: %1 QSO. Account and location are not verified and other duplicates may be missed.</source>
+        <translation>Mulige POTA-duplikater: %1 QSO. Konto og placering er ikke verificeret, og andre dubletter kan gå glip af.</translation>
+    </message>
+    <message>
+        <source>Possible duplicate QSO #%1 · %2 · %3 · %4</source>
+        <translation>Mulig duplikat QSO #%1 · %2 · %3 · %4</translation>
+    </message>
+    <message>
+        <source>Previous duplicates</source>
+        <translation>Tidligere dubletter</translation>
+    </message>
+    <message>
+        <source>Next duplicates</source>
+        <translation>Næste dubletter</translation>
+    </message>
+    <message>
+        <source>POTA correspondent references to review: %1 QSO. Open a QSO to inspect its fields.</source>
+        <translation>POTA korrespondent referencer til anmeldelse: %1 QSO. Åbn en QSO for at inspicere dens felter.</translation>
+    </message>
+    <message>
+        <source>POTA review QSO #%1 · %2 · %3: %4</source>
+        <translation>POTA anmeldelse QSO #%1 · %2 · %3: %4</translation>
+    </message>
+    <message>
+        <source>multiple correspondent parks</source>
+        <translation>flere korrespondentparker</translation>
+    </message>
+    <message>
+        <source>unrecognized correspondent reference</source>
+        <translation>ikke anerkendt korrespondentreference</translation>
+    </message>
+    <message>
+        <source>SIG fields differ or are incomplete</source>
+        <translation>SIG-felter er forskellige eller er ufuldstændige</translation>
+    </message>
+    <message>
+        <source>Previous review QSO</source>
+        <translation>Tidligere anmeldelse QSO</translation>
+    </message>
+    <message>
+        <source>Next review QSO</source>
+        <translation>Næste anmeldelse QSO</translation>
+    </message>
+    <message>
+        <source>POTA group checks use the imported snapshot from %1 (SHA-256 %2). File origin is unverified; status is not historical and does not establish eligibility.</source>
+        <translation>POTA-gruppetjek bruger det importerede snapshot fra %1 (SHA-256 %2). Filens oprindelse er ubekræftet; status er ikke historisk og fastslår ikke berettigelse.</translation>
+    </message>
+    <message>
+        <source>POTA snapshot unavailable; references could not be checked against a list.</source>
+        <translation>POTA-øjebliksbillede er ikke tilgængeligt; referencer kunne ikke kontrolleres i forhold til en liste.</translation>
+    </message>
+    <message>
+        <source>SOTA group checks use list %1 (SHA-256 %2). %3 A listed date is not activation eligibility.</source>
+        <translation>SOTA gruppe kontrollerer brugslisten %1 (SHA-256 %2). %3 En anført dato er ikke aktiveringsberettiget.</translation>
+    </message>
+    <message>
+        <source>Downloaded over HTTPS; the list is not signed.</source>
+        <translation>Downloadet over HTTPS; listen er ikke underskrevet.</translation>
+    </message>
+    <message>
+        <source>SOTA catalogue unavailable; references could not be checked against a list.</source>
+        <translation>SOTA-katalog er ikke tilgængeligt; referencer kunne ikke kontrolleres i forhold til en liste.</translation>
+    </message>
+    <message>
+        <source>Review missing station and operator calls. POTA requires at least one; WWFF identifies the station and the individual operator separately. Counts do not validate callsigns or eligibility.</source>
+        <translation>Gennemgå manglende stations- og operatøropkald. POTA kræver mindst én; WWFF identificerer stationen og den enkelte operatør separat. Optællinger validerer ikke kaldesignaler eller berettigelse.</translation>
+    </message>
+    <message>
+        <source>%1 · %2 · %3 UTC · station %4 · operator %5 · grid %6: %7 QSO</source>
+        <translation>%1 · %2 · %3 UTC · station %4 · operatør %5 · net %6: %7 QSO</translation>
+    </message>
+    <message>
+        <source> · missing station call: %1; missing operator: %2; missing both: %3</source>
+        <translation> · manglende stationsopkald: %1; manglende operatør: %2; mangler begge: %3</translation>
+    </message>
+    <message>
+        <source> · reference does not match local syntax; verify it</source>
+        <translation> · reference matcher ikke lokal syntaks; verificere det</translation>
+    </message>
+    <message>
+        <source> · correspondent park needs review: %1 QSO</source>
+        <translation> · korrespondentparken skal gennemgås: %1 QSO</translation>
+    </message>
+    <message>
+        <source> · POTA snapshot: %1%2%3</source>
+        <translation> · POTA snapshot: %1%2%3</translation>
+    </message>
+    <message>
+        <source>not in imported snapshot</source>
+        <translation>ikke i importeret snapshot</translation>
+    </message>
+    <message>
+        <source>unavailable</source>
+        <translation>ikke tilgængelig</translation>
+    </message>
+    <message>
+        <source>location listed in snapshot</source>
+        <translation>placering angivet i snapshot</translation>
+    </message>
+    <message>
+        <source>location not listed in snapshot</source>
+        <translation>placering ikke angivet i snapshot</translation>
+    </message>
+    <message>
+        <source>location unknown</source>
+        <translation>sted ukendt</translation>
+    </message>
+    <message>
+        <source> · SOTA list: %1%2</source>
+        <translation> · SOTA-liste: %1%2</translation>
+    </message>
+    <message>
+        <source>listed for this day</source>
+        <translation>opført for denne dag</translation>
+    </message>
+    <message>
+        <source>not in imported list</source>
+        <translation>ikke på importeret liste</translation>
+    </message>
+    <message>
+        <source>Export…</source>
+        <translation>Eksportér…</translation>
+    </message>
+    <message>
+        <source>Previous groups</source>
+        <translation>Tidligere grupper</translation>
+    </message>
+    <message>
+        <source>Next groups</source>
+        <translation>Næste grupper</translation>
+    </message>
+    <message>
         <source>Export ADIF (%1)</source>
         <translation>Eksportér ADIF (%1)</translation>
     </message>
@@ -358,19 +785,19 @@
     </message>
     <message>
         <source>Additional operator references (format checked; catalogue and eligibility not verified). Changes apply to future QSO only.</source>
-        <translation type="unfinished"></translation>
+        <translation>Yderligere operatørreferencer (format kontrolleret; katalog og berettigelse ikke verificeret). Ændringer gælder kun for fremtidig QSO.</translation>
     </message>
     <message>
         <source>If an additional program is also the primary kind, its references must match the primary reference.</source>
-        <translation type="unfinished"></translation>
+        <translation>Hvis et ekstra program også er den primære type, skal dets referencer matche den primære reference.</translation>
     </message>
     <message>
         <source>Local QSO total; programme eligibility not verified</source>
-        <translation type="unfinished"></translation>
+        <translation>Lokal QSO i alt; programmets berettigelse ikke verificeret</translation>
     </message>
     <message>
         <source>The existing ADIF export is not split by programme, reference or UTC day. Review and prepare separate submission files as required.</source>
-        <translation type="unfinished"></translation>
+        <translation>Den eksisterende ADIF-eksport er ikke opdelt efter program, reference eller UTC-dag. Gennemgå og forberede separate indsendelsesfiler efter behov.</translation>
     </message>
 </context>
 <context>
@@ -382,6 +809,14 @@
     <message>
         <source>Grid statistics</source>
         <translation>Locator-statistik</translation>
+    </message>
+    <message>
+        <source>QSO %1: invalid ADIF extra fields</source>
+        <translation>QSO %1: ugyldige ADIF-ekstrafelter</translation>
+    </message>
+    <message>
+        <source>QSO %1: ambiguous or invalid CREDIT_GRANTED field</source>
+        <translation>QSO %1: tvetydigt eller ugyldigt CREDIT_GRANTED felt</translation>
     </message>
     <message>
         <source>Diploma: 30 castles in 5 different regions (20 for stations outside Italy), at least one in the province of Cuneo. So far: %1 in %2 regions, Cuneo %3.</source>
@@ -414,6 +849,10 @@
     <message>
         <source>Official WAC counts six continents; Antarctica is shown but not counted.</source>
         <translation>Det officielle WAC tæller seks kontinenter; Antarktis vises, men tælles ikke med.</translation>
+    </message>
+    <message>
+        <source>Satellite DXCC preview: satellite contacts since 1 March 1965; LoTW or paper confirmations. Confirmation must identify a satellite QSO. Verify eligibility and credit with ARRL/LoTW; this is not official credit.</source>
+        <translation>Satellit DXCC preview: satellitkontakter siden 1. marts 1965; LoTW eller papirbekræftelser. Bekræftelsen skal identificere en satellit QSO. Bekræft berettigelse og kredit med ARRL/LoTW; dette er ikke officiel kredit.</translation>
     </message>
     <message>
         <source>QSOs on 60 m are counted here, but the ARRL does not accept them: for the official count switch off &quot;60 m&quot;.</source>
@@ -534,8 +973,855 @@
         <translation>Digital</translation>
     </message>
     <message>
+        <source>Loading QSOs…</source>
+        <translation>Indlæser QSO&apos;er…</translation>
+    </message>
+    <message>
+        <source>Could not load QSOs; the log may have changed. Try again.</source>
+        <translation>Kunne ikke indlæse QSO&apos;er; loggen kan have ændret sig. Prøv igen.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n QSO(s) with the current award filters · click a row to open</source>
+        <translation>
+            <numerusform>%n QSO med de aktuelle bonusfiltre · klik på en række for at åbne</numerusform>
+            <numerusform>%n QSOs med de aktuelle tildelingsfiltre · klik på en række for at åbne</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>No received QSL</source>
+        <translation>Ingen modtaget QSL</translation>
+    </message>
+    <message>
+        <source>Recorded ADIF credits: %1</source>
+        <translation>Optaget ADIF-kreditter: %1</translation>
+    </message>
+    <message>
+        <source>Open a log before saving goals</source>
+        <translation>Åbn en log, før du gemmer mål</translation>
+    </message>
+    <message>
+        <source>The saved QSL goals changed. Reload them before saving.</source>
+        <translation>De gemte QSL-mål ændrede sig. Genindlæs dem, før du gemmer.</translation>
+    </message>
+    <message>
+        <source>recorded sent %1 · %2 days ago (UTC)</source>
+        <translation>optaget sendt %1 · %2 dage siden (UTC)</translation>
+    </message>
+    <message>
+        <source>recorded sent date %1 is in the future; verify</source>
+        <translation>optaget afsendelsesdato %1 er i fremtiden; verificere</translation>
+    </message>
+    <message>
+        <source>sent date not recorded</source>
+        <translation>afsendelsesdato ikke registreret</translation>
+    </message>
+    <message>
+        <source>invalid sent date: %1</source>
+        <translation>ugyldig afsendelsesdato: %1</translation>
+    </message>
+    <message>
+        <source>Potential QSL plan</source>
+        <translation>Potentiel QSL-plan</translation>
+    </message>
+    <message>
+        <source>Review before requesting; no messages are sent</source>
+        <translation>Gennemgå før du anmoder; der sendes ingen beskeder</translation>
+    </message>
+    <message>
+        <source>Potential benefits use current award filters and rules. Candidates are shown by QSO ID; priority greedily covers new benefits, with ties favouring sent/unconfirmed accepted services, then QSO ID. Costs and success probabilities are not ranked. Review before action.</source>
+        <translation>Potentielle fordele bruger de nuværende tildelingsfiltre og regler. Kandidater vises med QSO ID; prioritet dækker grådigt over nye fordele, med bånd, der favoriserer sendte/ubekræftede accepterede tjenester, derefter QSO ID. Omkostninger og successandsynligheder er ikke rangeret. Gennemgå før handling.</translation>
+    </message>
+    <message>
+        <source>Station: %1 · award account (exact local match): %2</source>
+        <translation>Station: %1 · præmiekonto (præcis lokal kamp): %2</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>ukendt</translation>
+    </message>
+    <message>
+        <source>all stations</source>
+        <translation>alle stationer</translation>
+    </message>
+    <message>
+        <source>all accounts</source>
+        <translation>alle konti</translation>
+    </message>
+    <message>
+        <source>Calculating…</source>
+        <translation>Beregner...</translation>
+    </message>
+    <message>
+        <source>Build plan</source>
+        <translation>Byg plan</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>Ryd</translation>
+    </message>
+    <message>
+        <source>Reload saved goals</source>
+        <translation>Genindlæs gemte mål</translation>
+    </message>
+    <message>
+        <source>Select at least one award.</source>
+        <translation>Vælg mindst én pris.</translation>
+    </message>
+    <message>
+        <source>Calculating from a log snapshot…</source>
+        <translation>Beregner ud fra et log-øjebliksbillede...</translation>
+    </message>
+    <message>
+        <source>The log or award settings changed. Updating the plan…</source>
+        <translation>Log- eller præmieindstillingerne er ændret. Opdaterer planen...</translation>
+    </message>
+    <message>
+        <source>%1 potential benefits · %2 candidate QSO</source>
+        <translation>%1 potentielle fordele · %2 kandidat QSO</translation>
+    </message>
+    <message>
+        <source>Select awards and build a plan.</source>
+        <translation>Vælg priser og lav en plan.</translation>
+    </message>
+    <message>
+        <source>Paper routes by recorded QSL via text and channel; group benefits can overlap · %1 candidate(s) missing one or both</source>
+        <translation>Papirruter med optaget QSL via tekst og kanal; gruppefordele kan overlappe · %1-kandidat(er) mangler en eller begge</translation>
+    </message>
+    <message>
+        <source>Recorded electronic requests awaiting confirmation; potential benefits may overlap between services.</source>
+        <translation>Registrerede elektroniske anmodninger afventer bekræftelse; potentielle fordele kan overlappe mellem tjenester.</translation>
+    </message>
+    <message>
+        <source>%1: %2 QSO · %3 potential benefits</source>
+        <translation>%1: %2 QSO · %3 potentielle fordele</translation>
+    </message>
+    <message>
+        <source>Show QSO</source>
+        <translation>Vis QSO</translation>
+    </message>
+    <message>
+        <source>Show QSO awaiting %1</source>
+        <translation>Vis QSO, der afventer %1</translation>
+    </message>
+    <message>
+        <source>Potential benefits without a recorded sent or received confirmation; some may be queued. Station use of these services is unknown: verify independently. Benefits can overlap across services.</source>
+        <translation>Potentielle fordele uden en registreret sendt eller modtaget bekræftelse; nogle kan stå i kø. Stationsbrug af disse tjenester er ukendt: bekræft uafhængigt. Fordele kan overlappe på tværs af tjenester.</translation>
+    </message>
+    <message>
+        <source> · queued %1 · requested by you %2</source>
+        <translation> · i kø %1 · anmodet af dig %2</translation>
+    </message>
+    <message>
+        <source>Show unverified QSO for %1</source>
+        <translation>Vis ubekræftet QSO for %1</translation>
+    </message>
+    <message>
+        <source>Queued</source>
+        <translation>I kø</translation>
+    </message>
+    <message>
+        <source>Show queued QSO for %1</source>
+        <translation>Vis QSO i kø for %1</translation>
+    </message>
+    <message>
+        <source>Requested</source>
+        <translation>Anmodet</translation>
+    </message>
+    <message>
+        <source>Show requested QSO for %1</source>
+        <translation>Vis anmodet QSO for %1</translation>
+    </message>
+    <message>
+        <source>Showing queued QSO for %1</source>
+        <translation>Viser QSO i kø for %1</translation>
+    </message>
+    <message>
+        <source>Showing requested QSO for %1</source>
+        <translation>Viser anmodet QSO for %1</translation>
+    </message>
+    <message>
+        <source>Showing unverified QSO for %1</source>
+        <translation>Viser ubekræftet QSO for %1</translation>
+    </message>
+    <message>
+        <source>Showing QSO awaiting %1</source>
+        <translation>Viser QSO, der afventer %1</translation>
+    </message>
+    <message>
+        <source>Show all candidates</source>
+        <translation>Vis alle kandidater</translation>
+    </message>
+    <message>
+        <source>bureau</source>
+        <translation>bureau</translation>
+    </message>
+    <message>
+        <source>direct</source>
+        <translation>direkte</translation>
+    </message>
+    <message>
+        <source>QSO: %1 · potential benefits: %2</source>
+        <translation>QSO: %1 · potentielle fordele: %2</translation>
+    </message>
+    <message>
+        <source>Cost error: %1 — edit or clear it</source>
+        <translation>Omkostningsfejl: %1 — rediger eller ryd den</translation>
+    </message>
+    <message>
+        <source>cost unknown</source>
+        <translation>pris ukendt</translation>
+    </message>
+    <message>
+        <source>%1 %2 · %3</source>
+        <translation>%1 %2 · %3</translation>
+    </message>
+    <message>
+        <source>operator estimate</source>
+        <translation>operatørestimat</translation>
+    </message>
+    <message>
+        <source>operator-supplied source: %1 (%2)</source>
+        <translation>operatør leveret kilde: %1 (%2)</translation>
+    </message>
+    <message>
+        <source>Edit cost</source>
+        <translation>Rediger omkostninger</translation>
+    </message>
+    <message>
+        <source>manager unknown</source>
+        <translation>leder ukendt</translation>
+    </message>
+    <message>
+        <source>Priority %1 · adds %2 · %3 already sent/unconfirmed</source>
+        <translation>Priority %1 · tilføjer %2 · %3 allerede sendt/ubekræftet</translation>
+    </message>
+    <message>
+        <source>Review required: no accepted confirmation route is available</source>
+        <translation>Gennemgang påkrævet: ingen godkendt bekræftelsesrute er tilgængelig</translation>
+    </message>
+    <message>
+        <source>Alternative: its benefits are covered by higher-priority candidates</source>
+        <translation>Alternativ: fordelene er dækket af kandidater med højere prioritet</translation>
+    </message>
+    <message>
+        <source>alternatives: %1</source>
+        <translation>alternativer: %1</translation>
+    </message>
+    <message>
+        <source> (first %1 of %2)</source>
+        <translation> (første %1 af %2)</translation>
+    </message>
+    <message>
+        <source>sent/unconfirmed alternatives: %1</source>
+        <translation>sendte/ubekræftede alternativer: %1</translation>
+    </message>
+    <message>
+        <source>Sent/unconfirmed services: %1 · route source: %2 · observed: %3 · %4</source>
+        <translation>Sendte/ubekræftede tjenester: %1 · rutekilde: %2 · observeret: %3 · %4</translation>
+    </message>
+    <message>
+        <source>none recorded</source>
+        <translation>ingen registreret</translation>
+    </message>
+    <message>
+        <source>route age unknown</source>
+        <translation>rutens alder ukendt</translation>
+    </message>
+    <message>
+        <source>route evidence older than 180 days; verify</source>
+        <translation>rutebevis ældre end 180 dage; verificere</translation>
+    </message>
+    <message>
+        <source>verify route</source>
+        <translation>verificere ruten</translation>
+    </message>
+    <message>
+        <source>Queued to send: %1 · Requested by you: %2 · Requested by the contacted station: %3</source>
+        <translation>I kø for at sende: %1 · Anmodet af dig: %2 · Anmodet af den kontaktede station: %3</translation>
+    </message>
+    <message>
+        <source>Confirmation marked ignored or invalid: %1. Review its QSL status before using this route.</source>
+        <translation>Bekræftelse markeret som ignoreret eller ugyldig: %1. Gennemgå dens QSL-status, før du bruger denne rute.</translation>
+    </message>
+    <message>
+        <source>Sending marked ignored or invalid: %1. Review its QSL status before queueing.</source>
+        <translation>Afsendelse markeret som ignoreret eller ugyldig: %1. Gennemgå dens QSL-status, før du sætter dig i kø.</translation>
+    </message>
+    <message>
+        <source>Open QSO</source>
+        <translation>Åbn QSO</translation>
+    </message>
+    <message>
+        <source>View all alternatives</source>
+        <translation>Se alle alternativer</translation>
+    </message>
+    <message>
+        <source>Review paper queue</source>
+        <translation>Gennemgå papirkø</translation>
+    </message>
+    <message>
+        <source>Open paper QSL queue</source>
+        <translation>Åbn papir QSL-kø</translation>
+    </message>
+    <message>
+        <source>Review paper QSL queue</source>
+        <translation>Gennemgå papir QSL-kø</translation>
+    </message>
+    <message>
+        <source>No QSL will be sent</source>
+        <translation>Der sendes ingen QSL</translation>
+    </message>
+    <message>
+        <source>Add %1 · QSO #%2 to the paper queue?</source>
+        <translation>Tilføj %1 · QSO #%2 til papirkøen?</translation>
+    </message>
+    <message>
+        <source>Review the QSO and route first. Already queued, sent, confirmed, ignored, edited or changed-route records are left unchanged. A request from the contacted station can be queued. This does not send a request.</source>
+        <translation>Gennemgå QSO&apos;en og ruten først. Allerede i kø, sendte, bekræftede, ignorerede, redigerede eller ændrede ruteposter forbliver uændrede. En anmodning fra den kontaktede station kan stå i kø. Dette sender ikke en anmodning.</translation>
+    </message>
+    <message>
+        <source>Bureau</source>
+        <translation>Bureau</translation>
+    </message>
+    <message>
+        <source>Direct</source>
+        <translation>Direkte</translation>
+    </message>
+    <message>
+        <source>Confirm queue</source>
+        <translation>Bekræft kø</translation>
+    </message>
+    <message>
+        <source>The plan changed. Rebuild and review the QSO.</source>
+        <translation>Planen ændrede sig. Genopbyg og gennemgå QSO&apos;en.</translation>
+    </message>
+    <message>
+        <source>The operation could not be started. Check the log and queue status.</source>
+        <translation>Handlingen kunne ikke startes. Tjek log- og køstatus.</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Annullér</translation>
+    </message>
+    <message>
+        <source>QSO alternatives</source>
+        <translation>QSO alternativer</translation>
+    </message>
+    <message>
+        <source>Potential alternatives for one benefit</source>
+        <translation>Potentielle alternativer til én fordel</translation>
+    </message>
+    <message>
+        <source>Alternatives for %1</source>
+        <translation>Alternativer til %1</translation>
+    </message>
+    <message>
+        <source>No alternatives</source>
+        <translation>Ingen alternativer</translation>
+    </message>
+    <message>
+        <source>%1 alternatives · page starts at %2</source>
+        <translation>%1 alternativer · siden starter ved %2</translation>
+    </message>
+    <message>
+        <source>QSO #%1</source>
+        <translation>QSO #%1</translation>
+    </message>
+    <message>
+        <source>sent/unconfirmed on an accepted service</source>
+        <translation>sendt/ubekræftet på en accepteret tjeneste</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>Forrige</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>Næste</translation>
+    </message>
+    <message>
+        <source>Paper route cost</source>
+        <translation>Papirruteomkostninger</translation>
+    </message>
+    <message>
+        <source>User supplied; not independently verified</source>
+        <translation>Bruger leveret; ikke uafhængigt verificeret</translation>
+    </message>
+    <message>
+        <source>The reviewed log or plan changed; reopen the cost editor.</source>
+        <translation>Den gennemgåede log eller plan ændret; genåbn omkostningseditoren.</translation>
+    </message>
+    <message>
+        <source>%1 · %2. Amount is per route as entered; no currency conversion or source verification is performed.</source>
+        <translation>%1 · %2. Beløb er pr. rute som indtastet; der udføres ingen valutaomregning eller kildebekræftelse.</translation>
+    </message>
+    <message>
+        <source>Amount, e.g. 12.50</source>
+        <translation>Beløb, f.eks. 12.50</translation>
+    </message>
+    <message>
+        <source>Route cost amount</source>
+        <translation>Ruteomkostningsbeløb</translation>
+    </message>
+    <message>
+        <source>Currency</source>
+        <translation>Valuta</translation>
+    </message>
+    <message>
+        <source>Route cost currency</source>
+        <translation>Ruteomkostningsvaluta</translation>
+    </message>
+    <message>
+        <source>Estimate</source>
+        <translation>Skøn</translation>
+    </message>
+    <message>
+        <source>Source supplied</source>
+        <translation>Kilde medfølger</translation>
+    </message>
+    <message>
+        <source>Source or note (required for source supplied)</source>
+        <translation>Kilde eller note (påkrævet for den medfølgende kilde)</translation>
+    </message>
+    <message>
+        <source>Cost source</source>
+        <translation>Omkostningskilde</translation>
+    </message>
+    <message>
+        <source>Observation date YYYY-MM-DD (required for source supplied)</source>
+        <translation>Observationsdato YYYY-MM-DD (påkrævet for leveret kilde)</translation>
+    </message>
+    <message>
+        <source>Cost observation date</source>
+        <translation>Dato for omkostningsobservation</translation>
+    </message>
+    <message>
+        <source>Save cost</source>
+        <translation>Spar omkostninger</translation>
+    </message>
+    <message>
+        <source>The open log changed. Reopen this editor.</source>
+        <translation>Den åbne log blev ændret. Genåbn denne editor.</translation>
+    </message>
+    <message>
+        <source>Clear cost</source>
+        <translation>Klare omkostninger</translation>
+    </message>
+    <message>
+        <source>QSO %1: unrecognised propagation %2; review recorded path</source>
+        <translation>QSO %1: ikke-genkendt udbredelse %2; gennemgå registreret sti</translation>
+    </message>
+    <message>
+        <source>The preview changed; refresh it before exporting</source>
+        <translation>Forhåndsvisningen ændrede sig; Opdater den før eksport</translation>
+    </message>
+    <message>
+        <source>The preview changed; refresh it before importing</source>
+        <translation>Forhåndsvisningen ændrede sig; opdater den før import</translation>
+    </message>
+    <message>
+        <source>Exported %1 QSO; %2 invalid UTC timestamps skipped. Review before uploading.</source>
+        <translation>Eksporteret %1 QSO; %2 ugyldige UTC-tidsstempler sprunget over. Gennemgå før upload.</translation>
+    </message>
+    <message>
+        <source>Export failed: %1</source>
+        <translation>Eksport mislykkedes: %1</translation>
+    </message>
+    <message>
+        <source>Save VUCC review</source>
+        <translation>Gem VUCC anmeldelse</translation>
+    </message>
+    <message>
+        <source>Save failed: %1</source>
+        <translation>Gem mislykkedes: %1</translation>
+    </message>
+    <message>
+        <source>Review saved locally; it is not an ARRL application.</source>
+        <translation>Anmeldelse gemt lokalt; det er ikke en ARRL-applikation.</translation>
+    </message>
+    <message>
+        <source>Open VUCC review</source>
+        <translation>Åbn VUCC-gennemgang</translation>
+    </message>
+    <message>
+        <source>Open failed: %1</source>
+        <translation>Åbning mislykkedes: %1</translation>
+    </message>
+    <message>
+        <source>Review restored; verify current evidence before applying.</source>
+        <translation>Anmeldelsen gendannet; verificere aktuelle beviser, før du ansøger.</translation>
+    </message>
+    <message>
+        <source>The review changed; refresh and check it.</source>
+        <translation>Anmeldelsen ændrede sig; opdater og tjek det.</translation>
+    </message>
+    <message>
+        <source>Export VUCC working list</source>
+        <translation>Eksporter VUCC arbejdsliste</translation>
+    </message>
+    <message>
+        <source>CSV files (*.csv)</source>
+        <translation>CSV-filer (*.csv)</translation>
+    </message>
+    <message>
+        <source>Working list exported. It is not an ARRL application.</source>
+        <translation>Arbejdsliste eksporteret. Det er ikke en ARRL-applikation.</translation>
+    </message>
+    <message>
+        <source>VUCC candidate review</source>
+        <translation>VUCC kandidatgennemgang</translation>
+    </message>
+    <message>
+        <source>Local LoTW or paper confirmation status only. Non-satellite contacts without propagation data are assumed non-satellite and require review. Verify confirmation, propagation, grids, location, band and account with ARRL; these candidates are not award credit.</source>
+        <translation>Kun lokal LoTW eller papirbekræftelsesstatus. Ikke-satellitkontakter uden udbredelsesdata antages at være ikke-satellitkontakter og kræver gennemgang. Bekræft bekræftelse, udbredelse, gitter, placering, bånd og konto med ARRL; disse kandidater tildeles ikke kredit.</translation>
+    </message>
+    <message>
+        <source>Cannot preview: %1</source>
+        <translation>Kan ikke forhåndsvise: %1</translation>
+    </message>
+    <message>
+        <source>invalid request</source>
+        <translation>ugyldig anmodning</translation>
+    </message>
+    <message>
+        <source>Reset selections and refresh</source>
+        <translation>Nulstil valg og opdater</translation>
+    </message>
+    <message>
+        <source>Aeronautical calls need review. Confirm only if the other station was on the ground; contacts with aircraft in flight do not count.</source>
+        <translation>Luftfartsopkald skal gennemgås. Bekræft kun, hvis den anden station var på jorden; kontakter med fly under flyvning tæller ikke med.</translation>
+    </message>
+    <message>
+        <source>%1 · QSO %2 · %3</source>
+        <translation>%1 · QSO %2 · %3</translation>
+    </message>
+    <message>
+        <source>Undo ground confirmation</source>
+        <translation>Fortryd jordbekræftelse</translation>
+    </message>
+    <message>
+        <source>Confirm on ground</source>
+        <translation>Bekræft på jorden</translation>
+    </message>
+    <message>
+        <source>Operating-site screen: %1 QSO without usable location; %2 with incomplete, invalid or conflicting coordinates; %3 location pairs exceed %4 km under the assumptions below. Compared %5 of %6 unique locations; showing up to ten warnings. Coordinates are assumed WGS84 and accurate within 10 m; locator cells are broad. All positions and eligibility require review.%7</source>
+        <translation>Driftspladsskærm: %1 QSO uden brugbar placering; %2 med ufuldstændige, ugyldige eller modstridende koordinater; %3 lokationspar overstiger %4 km under forudsætningerne nedenfor. Sammenlignet %5 med %6 unikke lokationer; viser op til ti advarsler. Koordinater antages WGS84 og nøjagtige inden for 10 m; lokaliseringsceller er brede. Alle stillinger og berettigelse kræver gennemgang.%7</translation>
+    </message>
+    <message>
+        <source> The screen is incomplete because there are too many locations.</source>
+        <translation> Skærmen er ufuldstændig, fordi der er for mange placeringer.</translation>
+    </message>
+    <message>
+        <source>Grids shown come from the local QSO; their presence on the confirmation has not been verified.</source>
+        <translation>De viste gitter kommer fra den lokale QSO; deres tilstedeværelse på bekræftelsen er ikke blevet bekræftet.</translation>
+    </message>
+    <message>
+        <source>Candidate grids and recorded evidence</source>
+        <translation>Kandidatgitter og registrerede beviser</translation>
+    </message>
+    <message>
+        <source>%1 · %7 · QSO %2 · local confirmation: %3%4 · %5 · %6</source>
+        <translation>%1 · %7 · QSO %2 · lokal bekræftelse: %3%4 · %5 · %6</translation>
+    </message>
+    <message>
+        <source> · other recorded: %1</source>
+        <translation> · andet optaget: %1</translation>
+    </message>
+    <message>
+        <source>propagation unreported; verify</source>
+        <translation>udbredelse urapporteret; verificere</translation>
+    </message>
+    <message>
+        <source>satellite name missing; verify</source>
+        <translation>satellitnavn mangler; verificere</translation>
+    </message>
+    <message>
+        <source>satellite %1 · TX %2 / RX %3</source>
+        <translation>satellit %1 · TX %2 / RX %3</translation>
+    </message>
+    <message>
+        <source>propagation %1</source>
+        <translation>udbredelse %1</translation>
+    </message>
+    <message>
+        <source>callsign missing</source>
+        <translation>kaldesignal mangler</translation>
+    </message>
+    <message>
+        <source> · on ground: operator confirmed</source>
+        <translation> · på jorden: operatør bekræftet</translation>
+    </message>
+    <message>
+        <source> · Alternatives (showing %1 of %2): %3</source>
+        <translation> · Alternativer (viser %1 af %2): %3</translation>
+    </message>
+    <message>
+        <source> · LoTW observations (match unverified; showing %1 of %2): %3</source>
+        <translation> · LoTW-observationer (match uverificeret; viser %1 af %2): %3</translation>
+    </message>
+    <message>
+        <source>local grid listed</source>
+        <translation>lokalt net på listen</translation>
+    </message>
+    <message>
+        <source>different grid</source>
+        <translation>forskelligt gitter</translation>
+    </message>
+    <message>
+        <source>grid data unusable</source>
+        <translation>gitterdata ubrugelige</translation>
+    </message>
+    <message>
+        <source> · from previously merged QSO %1</source>
+        <translation> · fra tidligere fusionerede QSO %1</translation>
+    </message>
+    <message>
+        <source>‹</source>
+        <translation>‹</translation>
+    </message>
+    <message>
+        <source>Previous alternatives for %1</source>
+        <translation>Tidligere alternativer til %1</translation>
+    </message>
+    <message>
+        <source>%1/%2</source>
+        <translation>%1/%2</translation>
+    </message>
+    <message>
+        <source>›</source>
+        <translation>›</translation>
+    </message>
+    <message>
+        <source>Next alternatives for %1</source>
+        <translation>Næste alternativer til %1</translation>
+    </message>
+    <message>
+        <source>Choose QSO…</source>
+        <translation>Vælg QSO...</translation>
+    </message>
+    <message>
+        <source>History…</source>
+        <translation>Historie…</translation>
+    </message>
+    <message>
+        <source>Excluded or duplicate candidates</source>
+        <translation>Udelukkede eller duplikerede kandidater</translation>
+    </message>
+    <message>
+        <source>Use this working list to review grid/callsign pairs against the ARRL record sheet or LoTW. It is not an application or proof of award credit.</source>
+        <translation>Brug denne arbejdsliste til at gennemgå gitter-/kaldesignalpar mod ARRL-registreringsarket eller LoTW. Det er ikke en ansøgning eller bevis på tildelingskredit.</translation>
+    </message>
+    <message>
+        <source>Save review…</source>
+        <translation>Gem anmeldelse...</translation>
+    </message>
+    <message>
+        <source>Export working CSV…</source>
+        <translation>Eksporter fungerende CSV...</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Luk</translation>
+    </message>
+    <message>
+        <source>VUCC</source>
+        <translation>VUCC</translation>
+    </message>
+    <message>
+        <source>VUCC is an ARRL award for confirmed grids on eligible VHF and higher bands. This local preview is not official award credit.</source>
+        <translation>VUCC er en ARRL-pris for bekræftede net på kvalificerede VHF og højere bånd. Denne lokale forhåndsvisning er ikke officiel priskredit.</translation>
+    </message>
+    <message>
+        <source>VUCC category</source>
+        <translation>VUCC kategori</translation>
+    </message>
+    <message>
+        <source>Non-satellite</source>
+        <translation>Ikke-satellit</translation>
+    </message>
+    <message>
+        <source>Satellite</source>
+        <translation>Satelit</translation>
+    </message>
+    <message>
+        <source>Open review…</source>
+        <translation>Åbn anmeldelse...</translation>
+    </message>
+    <message>
+        <source>Review VUCC candidates</source>
+        <translation>Gennemgå VUCC-kandidater</translation>
+    </message>
+    <message>
+        <source>Review</source>
+        <translation>Gennemgå</translation>
+    </message>
+    <message>
+        <source>Use initial threshold</source>
+        <translation>Brug indledende tærskel</translation>
+    </message>
+    <message>
+        <source>ARRL initial threshold: %1 grids (January 2026); your target remains editable.</source>
+        <translation>ARRL initial tærskel: %1 gitter (januar 2026); dit mål forbliver redigerbart.</translation>
+    </message>
+    <message>
+        <source>No supported initial threshold for this selection.</source>
+        <translation>Ingen understøttet startgrænse for dette valg.</translation>
+    </message>
+    <message>
+        <source>LoTW grid observation history</source>
+        <translation>LoTW-gitterobservationshistorik</translation>
+    </message>
+    <message>
+        <source>Stored observations are based on a local heuristic match and are not proof of award credit.</source>
+        <translation>Gemte observationer er baseret på et lokalt heuristisk match og er ikke bevis på tildelingskredit.</translation>
+    </message>
+    <message>
+        <source>%1 · grid %2 · boundary grids %3</source>
+        <translation>%1 · gitter %2 · grænsegitter %3</translation>
+    </message>
+    <message>
+        <source> · latest match: %1 seconds apart, station %2, LoTW update %3 (%4 contexts)</source>
+        <translation> · seneste kamp: %1 sekunders mellemrum, station %2, LoTW-opdatering %3 (%4 sammenhænge)</translation>
+    </message>
+    <message>
+        <source>Page %1</source>
+        <translation>Side %1</translation>
+    </message>
+    <message>
+        <source>CQ DX Marathon</source>
+        <translation>CQ DX Marathon</translation>
+    </message>
+    <message>
+        <source>Annual UTC programme: 1 January to 31 December. This local preview is not an official result.</source>
+        <translation>Årligt UTC-program: 1. januar til 31. december. Denne lokale forhåndsvisning er ikke et officielt resultat.</translation>
+    </message>
+    <message>
+        <source>CQ DX Marathon station profile</source>
+        <translation>CQ DX Marathon station profil</translation>
+    </message>
+    <message>
+        <source>Choose station profile</source>
+        <translation>Vælg stationsprofil</translation>
+    </message>
+    <message>
         <source>Phone</source>
         <translation>Fone</translation>
+    </message>
+    <message>
+        <source>CQ DX Marathon band filter</source>
+        <translation>CQ DX Marathon båndfilter</translation>
+    </message>
+    <message>
+        <source>Review candidates</source>
+        <translation>Gennemgå kandidater</translation>
+    </message>
+    <message>
+        <source>Open reviewed JSON</source>
+        <translation>Åbn anmeldt JSON</translation>
+    </message>
+    <message>
+        <source>Export review ADIF</source>
+        <translation>Eksporter anmeldelse ADIF</translation>
+    </message>
+    <message>
+        <source>2026: one candidate per entity; zones are selected separately.</source>
+        <translation>2026: én kandidat pr. enhed; zoner vælges separat.</translation>
+    </message>
+    <message>
+        <source>Confirm that this station profile&apos;s QSOs are from one operating location; the profile alone does not verify this.</source>
+        <translation>Bekræft, at denne stationsprofils QSO&apos;er er fra ét driftssted; profilen alene bekræfter ikke dette.</translation>
+    </message>
+    <message>
+        <source>A specific mode is a local analysis filter, not an official entry category.</source>
+        <translation>En specifik tilstand er et lokalt analysefilter, ikke en officiel indgangskategori.</translation>
+    </message>
+    <message>
+        <source>Review ADIF contains all QSO for the selected profile and year, including alternatives and stored fields. Inspect it and review eligibility in the official submission tool; exporting does not submit an entry.</source>
+        <translation>Gennemgang ADIF indeholder al QSO for den valgte profil og det valgte år, inklusive alternativer og gemte felter. Undersøg det og gennemse berettigelsen i det officielle indsendelsesværktøj; eksport indsender ikke en post.</translation>
+    </message>
+    <message>
+        <source>DXCC / Marathon entities: %1 · WAZ zones: %2 · total: %3 · excluded: %4</source>
+        <translation>DXCC / Marathon-enheder: %1 · WAZ-zoner: %2 · i alt: %3 · ekskluderet: %4</translation>
+    </message>
+    <message>
+        <source>Reviewed JSON exported</source>
+        <translation>Gennemgået JSON eksporteret</translation>
+    </message>
+    <message>
+        <source>Open CQ DX Marathon reviewed JSON</source>
+        <translation>Open CQ DX Marathon anmeldte JSON</translation>
+    </message>
+    <message>
+        <source>Import failed: %1</source>
+        <translation>Import mislykkedes: %1</translation>
+    </message>
+    <message>
+        <source>Reviewed choices restored</source>
+        <translation>Gendannede gendannede valg</translation>
+    </message>
+    <message>
+        <source>CQ DX Marathon candidate review</source>
+        <translation>CQ DX Marathon kandidat anmeldelse</translation>
+    </message>
+    <message>
+        <source>Preliminary data, not official credit. The 2026 list v1.1 is described as of 2023. Missing propagation does not prove a direct contact. JSON includes reviewed choices; review ADIF includes all alternatives. Review the entry in the official tool.</source>
+        <translation>Foreløbige data, ikke officielle kredit. 2026 liste v1.1 er beskrevet som i 2023. Manglende formering viser ikke en direkte kontakt. JSON indeholder reviderede valg; gennemgang ADIF indeholder alle alternativer. Gennemgå indgangen i det officielle værktøj.</translation>
+    </message>
+    <message>
+        <source>Recorded own grid squares: %1 · missing: %2 · invalid: %3. Different squares require review; matching squares do not prove a single location.</source>
+        <translation>Indspillede egne gitterfelter: %1 · mangler: %2 · Ugyldigt: %3. Forskellige firkanter kræver gennemgang; matchende firkanter viser ikke en enkelt placering.</translation>
+    </message>
+    <message>
+        <source>Entity candidates</source>
+        <translation>Enhedskandidater</translation>
+    </message>
+    <message>
+        <source>QSO %1 · %2 · Marathon entity %3 · DXCC %4 · REGION %5 · %6 · CQ zone %7 · %8 %9 · %10</source>
+        <translation>QSO %1 · %2 · Maratonenhed %3 · DXCC %4 · REGION %5 · %6 · CQ Område %7 · %8 %9 · %10</translation>
+    </message>
+    <message>
+        <source>not recorded</source>
+        <translation>ikke registreret</translation>
+    </message>
+    <message>
+        <source> · %1 MHz</source>
+        <translation> · %1 MHz</translation>
+    </message>
+    <message>
+        <source>Next alternative</source>
+        <translation>Næste alternativ</translation>
+    </message>
+    <message>
+        <source>Independent zone candidates</source>
+        <translation>Kandidater fra uafhængige zoner</translation>
+    </message>
+    <message>
+        <source>QSO %1 · %2 · CQ zone %3 · DXCC %4 · %5 %6 · %7</source>
+        <translation>QSO %1 · %2 · CQ Område %3 · DXCC %4 · %5 %6 · %7</translation>
+    </message>
+    <message>
+        <source>Automatic selection exclusions and review warnings</source>
+        <translation>Automatisk udvælgelse udelukkelser og gennemgang advarsler</translation>
+    </message>
+    <message>
+        <source>Export CQ DX Marathon review ADIF</source>
+        <translation>Eksportér CQ DX Marathon anmeldelse ADIF</translation>
+    </message>
+    <message>
+        <source>ADIF files (*.adi *.adif)</source>
+        <translation>ADIF-filer (*.adi *.adif)</translation>
+    </message>
+    <message>
+        <source>Year or profile changed; select the file again.</source>
+        <translation>År eller profil ændret; vælg filen igen.</translation>
+    </message>
+    <message>
+        <source>Could not calculate awards: %1</source>
+        <translation>Kunne ikke beregne gevinster: %1</translation>
+    </message>
+    <message>
+        <source>QSL plan</source>
+        <translation>QSL- plan</translation>
     </message>
     <message>
         <source>Confirmed by</source>
@@ -550,8 +1836,40 @@
         <translation>Alle stationer</translation>
     </message>
     <message>
+        <source>Select recorded award account</source>
+        <translation>Vælg indspillet bonuskonto</translation>
+    </message>
+    <message>
+        <source>All accounts</source>
+        <translation>Alle konti</translation>
+    </message>
+    <message>
+        <source>Choose account</source>
+        <translation>Vælg konto</translation>
+    </message>
+    <message>
+        <source>Award account (exact)</source>
+        <translation>Abonnementskonto (eksakt)</translation>
+    </message>
+    <message>
+        <source>Account (exact match)</source>
+        <translation>Konto (nøjagtig match)</translation>
+    </message>
+    <message>
         <source>All tags</source>
         <translation>Alle mærkater</translation>
+    </message>
+    <message>
+        <source>Sort by</source>
+        <translation>Sortér efter</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Navn</translation>
+    </message>
+    <message>
+        <source>Prefix</source>
+        <translation>Præfiks</translation>
     </message>
     <message>
         <source>Claims</source>
@@ -642,6 +1960,14 @@
         <translation>aldrig kørt</translation>
     </message>
     <message>
+        <source>Confirmed</source>
+        <translation>Bekræftet</translation>
+    </message>
+    <message>
+        <source>Worked</source>
+        <translation>Arbejdede</translation>
+    </message>
+    <message>
         <source>Everything worked. Well done.</source>
         <translation>Alt er kørt. Godt gået.</translation>
     </message>
@@ -670,6 +1996,10 @@
         <translation>kørt / bekræftet</translation>
     </message>
     <message>
+        <source>Green: confirmed · amber: worked. Click a callsign to see the QSOs for that band; click the row for all bands.</source>
+        <translation>Grøn: bekræftet · rav: virkede. Klik på et kaldesignal for at se QSO&apos;erne for det bånd; klik på rækken for alle bånd.</translation>
+    </message>
+    <message>
         <source>● confirmed  ○ worked  ·  double-click opens the first QSO. DXCC counts entities with a DXCC number; use Setup → General → Fill missing DXCC for older QSOs.</source>
         <translation>● bekræftet  ○ kørt  ·  dobbeltklik åbner det første QSO. DXCC tæller entiteter med et DXCC-nummer; brug Indstillinger → Generelt → Udfyld manglende DXCC til ældre QSO&apos;er.</translation>
     </message>
@@ -687,7 +2017,7 @@
     </message>
     <message>
         <source>All files (*)</source>
-        <translation type="unfinished">Alle filer (*)</translation>
+        <translation>Alle filer (*)</translation>
     </message>
     <message>
         <source>Paste verified external result JSON</source>
@@ -742,14 +2072,6 @@
         <translation>Valgt: %1 · udeladt: %2</translation>
     </message>
     <message>
-        <source>Entity candidates: %1 · zone candidates: %2 · excluded: %3</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Select a station profile above. Confirm that its QSOs are from one operating location; the profile alone does not verify this.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>VUCC preview</source>
         <translation>VUCC-forhåndsvisning</translation>
     </message>
@@ -791,7 +2113,7 @@
     </message>
     <message>
         <source>Candidate GRID4: %1 / %2 · excluded: %3 · external rules verified: %4</source>
-        <translation type="unfinished"></translation>
+        <translation>Kandidat GRID4: %1 / %2 · ekskluderet: %3 · eksterne regler verificeret: %4</translation>
     </message>
     <message>
         <source>yes</source>
@@ -800,6 +2122,14 @@
     <message>
         <source>no</source>
         <translation>nej</translation>
+    </message>
+    <message>
+        <source>Entity candidates: %1 · zone candidates: %2 · excluded: %3</source>
+        <translation>Enhedskandidater: %1 · Zondidater: %2 · ekskluderede: %3</translation>
+    </message>
+    <message>
+        <source>Select a station profile above. Confirm that its QSOs are from one operating location; the profile alone does not verify this.</source>
+        <translation>Vælg en stationsprofil ovenfor. Bekræft at dens QSOs er fra ét sted at operere; profilen alene bekræfter ikke dette.</translation>
     </message>
 </context>
 <context>
@@ -887,6 +2217,10 @@
     <message>
         <source>Propagation</source>
         <translation>Propagation</translation>
+    </message>
+    <message>
+        <source>FreeDV Reporter</source>
+        <translation>FreeDV Reporter</translation>
     </message>
     <message>
         <source>Open statistics</source>
@@ -1056,6 +2390,10 @@
 <context>
     <name>BulkEditDialog</name>
     <message>
+        <source>Changed: %1 · unchanged: %2 · failed: %3</source>
+        <translation>Ændret: %1 · uændret: %2 · mislykkedes: %3</translation>
+    </message>
+    <message>
         <source>CHANGE A FIELD ON %1 QSO</source>
         <translation>ÆNDR ET FELT I %1 QSO</translation>
     </message>
@@ -1076,6 +2414,10 @@
         <translation>Kun hvor feltet er tomt</translation>
     </message>
     <message>
+        <source>For QSL statuses, N is treated as empty. Other existing values are left unchanged when this option is enabled.</source>
+        <translation>For QSL-statusser behandles N som tom. Andre eksisterende værdier forbliver uændrede, når denne indstilling er aktiveret.</translation>
+    </message>
+    <message>
         <source>With this many QSO the change runs in the background: the log stays usable and the progress shows in its header.</source>
         <translation>Med så mange QSO&apos;er kører ændringen i baggrunden: loggen kan stadig bruges, og fremskridtet vises i dens overskrift.</translation>
     </message>
@@ -1084,19 +2426,199 @@
         <translation>Annullér</translation>
     </message>
     <message>
+        <source>Hide</source>
+        <translation>Skjul</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Luk</translation>
+    </message>
+    <message>
         <source>Change %1 QSO</source>
         <translation>Ændr %1 QSO</translation>
+    </message>
+    <message>
+        <source>Applying changes… Hiding this window does not cancel the operation.</source>
+        <translation>Anvender ændringer... At skjule dette vindue annullerer ikke handlingen.</translation>
     </message>
 </context>
 <context>
     <name>Cabrillo</name>
     <message>
+        <source>A header field contains a control character; correct it before export.</source>
+        <translation>Et overskriftsfelt indeholder et kontroltegn; rette det før eksport.</translation>
+    </message>
+    <message>
         <source>The station callsign is missing</source>
         <translation>Stationens kaldesignal mangler</translation>
     </message>
     <message>
+        <source>The station callsign contains invalid characters.</source>
+        <translation>Stationens kaldesignal indeholder ugyldige tegn.</translation>
+    </message>
+    <message>
         <source>The contest name is missing</source>
         <translation>Contestens navn mangler</translation>
+    </message>
+    <message>
+        <source>CQ WPX RTTY requires RTTY category mode.</source>
+        <translation>CQ WPX RTTY kræver RTTY-kategoritilstand.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter requires MIXED, CW or SSB as the mode category; phone contacts may include FM.</source>
+        <translation>ARRL 10-meter kræver MIXED, CW eller SSB som tilstandskategori; telefonkontakter kan omfatte FM.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter multi-operator entries require the mixed mode category.</source>
+        <translation>ARRL 10-meter multi-operator indgange kræver kategorien blandet tilstand.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter multi-operator entries require the operator callsigns.</source>
+        <translation>ARRL 10-meters indtastninger af flere operatører kræver operatørkaldesignaler.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter requires the 10-meter band category.</source>
+        <translation>ARRL 10-meter kræver kategorien 10 meter bånd.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter has no multi-operator QRP category.</source>
+        <translation>ARRL 10-meter har ingen QRP-kategori med flere operatører.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter multi-operator entries use one transmitter.</source>
+        <translation>ARRL 10-meter multi-operator indgange bruger én sender.</translation>
+    </message>
+    <message>
+        <source>CQ WPX multi-operator entries require the operator callsigns.</source>
+        <translation>CQ WPX multi-operator indgange kræver operatørens kaldesignaler.</translation>
+    </message>
+    <message>
+        <source>CQ WPX multi-operator entries require the all band category.</source>
+        <translation>CQ WPX multi-operator poster kræver kategorien alle bånd.</translation>
+    </message>
+    <message>
+        <source>CQ WPX category band is not available for the selected contest.</source>
+        <translation>CQ WPX kategoribånd er ikke tilgængeligt for den valgte konkurrence.</translation>
+    </message>
+    <message>
+        <source>CQ WPX category mode must match the selected contest.</source>
+        <translation>CQ WPX-kategoritilstand skal matche den valgte konkurrence.</translation>
+    </message>
+    <message>
+        <source>CQ WW RTTY: QSO %1 has a missing or invalid callsign, UTC date or time.</source>
+        <translation>CQ WW RTTY: QSO %1 har et manglende eller ugyldigt kaldesignal, UTC-dato eller -klokkeslæt.</translation>
+    </message>
+    <message>
+        <source>CQ WW RTTY: QSO %1 has a missing or invalid sent or received signal report.</source>
+        <translation>CQ WW RTTY: QSO %1 har en manglende eller ugyldig sendt eller modtaget signalrapport.</translation>
+    </message>
+    <message>
+        <source>CQ WW RTTY: QSO %1 needs a contest band or a frequency consistent with its band.</source>
+        <translation>CQ WW RTTY: QSO %1 har brug for et konkurrencebånd eller en frekvens, der stemmer overens med dets bånd.</translation>
+    </message>
+    <message>
+        <source>CQ WW RTTY: QSO %1 requires transmitter ID 0 or 1 in APP_DECOLOG_CONTEST_TX_ID.</source>
+        <translation>CQ WW RTTY: QSO %1 kræver transmitter ID 0 eller 1 i APP_DECOLOG_CONTEST_TX_ID.</translation>
+    </message>
+    <message>
+        <source>CQ WW RTTY: QSO %1 is not in RTTY mode.</source>
+        <translation>CQ WW RTTY: QSO %1 er ikke i RTTY-tilstand.</translation>
+    </message>
+    <message>
+        <source>CQ WW RTTY: QSO %1 requires sent and received exchanges with zone and location.</source>
+        <translation>CQ WW RTTY: QSO %1 kræver sendte og modtagne udvekslinger med zone og lokation.</translation>
+    </message>
+    <message>
+        <source>CQ WW RTTY: QSO %1 has a sent location inconsistent with the DX station header.</source>
+        <translation>CQ WW RTTY: QSO %1 har en sendt placering, der ikke stemmer overens med DX-stationens header.</translation>
+    </message>
+    <message>
+        <source>CQ WW RTTY: QSO %1 has a received location inconsistent with its recorded DXCC; review the log.</source>
+        <translation>CQ WW RTTY: QSO %1 har en modtaget placering, der ikke stemmer overens med dens optagne DXCC; gennemgå loggen.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter: QSO %1 has cross-band, relayed or satellite data, or an invalid receive frequency; review it before export.</source>
+        <translation>ARRL 10-meter: QSO %1 har krydsbånds-, relæ- eller satellitdata eller en ugyldig modtagefrekvens; gennemgå det før eksport.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter: QSO %1 has a station callsign different from the header; review it before export.</source>
+        <translation>ARRL 10-meter: QSO %1 har et stationskaldesignal, der er forskelligt fra headeren; gennemgå det før eksport.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter: QSO %1 has a missing or invalid contest frequency, band or mode; correct it before export.</source>
+        <translation>ARRL 10-meter: QSO %1 har en manglende eller ugyldig konkurrencefrekvens, bånd eller tilstand; rette det før eksport.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter: QSO %1 is missing a sent or received signal report; correct it before export.</source>
+        <translation>ARRL 10-meter: QSO %1 mangler en sendt eller modtaget signalrapport; rette det før eksport.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter: QSO %1 has a signal report that does not fit the Cabrillo field; correct it before export.</source>
+        <translation>ARRL 10-meter: QSO %1 har en signalrapport, der ikke passer til Cabrillo-feltet; rette det før eksport.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter: QSO %1 is missing a recorded sent or received exchange; correct it before export.</source>
+        <translation>ARRL 10-meter: QSO %1 mangler en registreret sendt eller modtaget udveksling; rette det før eksport.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter: QSO %1 has an exchange that does not fit the Cabrillo field; correct it before export.</source>
+        <translation>ARRL 10-meter: QSO %1 har en central, der ikke passer til Cabrillo-feltet; rette det før eksport.</translation>
+    </message>
+    <message>
+        <source>CQ WPX RTTY: QSO %1 has a mode or band outside the contest; review it before export.</source>
+        <translation>CQ WPX RTTY: QSO %1 har en tilstand eller et bånd uden for konkurrencen; gennemgå det før eksport.</translation>
+    </message>
+    <message>
+        <source>CQ WPX: QSO %1 has a mode or band outside the contest; review it before export.</source>
+        <translation>CQ WPX: QSO %1 har en tilstand eller et bånd uden for konkurrencen; gennemgå det før eksport.</translation>
+    </message>
+    <message>
+        <source>CQ WPX: QSO %1 is missing a sent or received signal report; correct it before export.</source>
+        <translation>CQ WPX: QSO %1 mangler en sendt eller modtaget signalrapport; rette det før eksport.</translation>
+    </message>
+    <message>
+        <source>CQ WPX: QSO %1 has a signal report that does not fit the Cabrillo field; correct it before export.</source>
+        <translation>CQ WPX: QSO %1 har en signalrapport, der ikke passer til Cabrillo-feltet; rette det før eksport.</translation>
+    </message>
+    <message>
+        <source>CQ WPX: QSO %1 requires transmitter ID 0 or 1 for MULTI-TWO.</source>
+        <translation>CQ WPX: QSO %1 kræver transmitter ID 0 eller 1 for MULTI-TWO.</translation>
+    </message>
+    <message>
+        <source>CQ WPX: QSO %1 has no valid recorded sent serial; correct it before export.</source>
+        <translation>CQ WPX: QSO %1 har ingen gyldig optaget sendt serie; rette det før eksport.</translation>
+    </message>
+    <message>
+        <source>CQ WPX: QSO %1 has no valid recorded received serial; correct it before export.</source>
+        <translation>CQ WPX: QSO %1 har ingen gyldig optaget modtaget serie; rette det før eksport.</translation>
+    </message>
+    <message>
+        <source>QSO %1 has no mode; correct it before export.</source>
+        <translation>QSO %1 har ingen tilstand; rette det før eksport.</translation>
+    </message>
+    <message>
+        <source>QSO %1 has a missing or invalid frequency or band; correct it before export.</source>
+        <translation>QSO %1 har en manglende eller ugyldig frekvens eller et bånd; rette det før eksport.</translation>
+    </message>
+    <message>
+        <source>QSO %1 has whitespace or control characters in a signal report; correct it before export.</source>
+        <translation>QSO %1 har mellemrum eller kontroltegn i en signalrapport; rette det før eksport.</translation>
+    </message>
+    <message>
+        <source>QSO %1 has a line break in its contest exchange; correct it before export.</source>
+        <translation>QSO %1 har et linjeskift i sin konkurrencebørs; rette det før eksport.</translation>
+    </message>
+    <message>
+        <source>QSO %1 has a missing or invalid callsign; correct it before export.</source>
+        <translation>QSO %1 har et manglende eller ugyldigt kaldesignal; rette det før eksport.</translation>
+    </message>
+    <message>
+        <source>CQ WPX: QSO %1 is too long to place the transmitter ID in column 81; review its fields.</source>
+        <translation>CQ WPX: QSO %1 er for lang til at placere sender-id&apos;et i kolonne 81; gennemgå sine områder.</translation>
+    </message>
+    <message>
+        <source>QSO %1 has a missing callsign or a missing or invalid date or time; correct it before export.</source>
+        <translation>QSO %1 har et manglende kaldesignal eller en manglende eller ugyldig dato eller tid; rette det før eksport.</translation>
     </message>
     <message>
         <source>No usable QSO</source>
@@ -1142,6 +2664,18 @@ Det kaldesignal, Decodium kører, dukker op her af sig selv.</translation>
     <message>
         <source>NEW DXCC on %1</source>
         <translation>NYT DXCC på %1</translation>
+    </message>
+    <message>
+        <source>Show map</source>
+        <translation>Vis kort</translation>
+    </message>
+    <message>
+        <source>Preview the flight from your station to this callsign</source>
+        <translation>Se forhåndsvisning af flyvningen fra din station til dette kaldesignal</translation>
+    </message>
+    <message>
+        <source>The station and destination positions are needed to show the map</source>
+        <translation>Stations- og destinationspositionerne er nødvendige for at vise kortet</translation>
     </message>
     <message>
         <source>Distance</source>
@@ -1201,7 +2735,7 @@ Det kaldesignal, Decodium kører, dukker op her af sig selv.</translation>
     </message>
     <message>
         <source>Entity</source>
-        <translation type="unfinished">Entitet</translation>
+        <translation>Entitet</translation>
     </message>
     <message>
         <source>Loading QSOs…</source>
@@ -1225,6 +2759,10 @@ Det kaldesignal, Decodium kører, dukker op her af sig selv.</translation>
     <message>
         <source>Unconfirmed</source>
         <translation>Ikke bekræftet</translation>
+    </message>
+    <message>
+        <source>DXCC differs: CTY %1 (%2); callbook %3 (%4). Verify before logging.</source>
+        <translation>DXCC adskiller sig: CTY %1 (%2); opkaldsbog %3 (%4). Bekræft før logning.</translation>
     </message>
     <message>
         <source>View on QRZ.com</source>
@@ -1297,16 +2835,28 @@ Det kaldesignal, Decodium kører, dukker op her af sig selv.</translation>
         <translation>Ændringer gemmes med det samme. Der gemmes en offlinekopi; »Genindlæs« læser den oprindelige fil igen.</translation>
     </message>
     <message>
+        <source>Choosing a new source keeps this list&apos;s existing column settings.</source>
+        <translation>Valg af en ny kilde bevarer denne listes eksisterende kolonneindstillinger.</translation>
+    </message>
+    <message>
         <source>%1 entries · imported %2</source>
         <translation>%1 poster · importeret %2</translation>
+    </message>
+    <message>
+        <source>Offline copy only; choose a source file to enable reload.</source>
+        <translation>Kun offline kopi; vælg en kildefil for at aktivere genindlæsning.</translation>
     </message>
     <message>
         <source>Reload</source>
         <translation>Genindlæs</translation>
     </message>
     <message>
+        <source>Choose source…</source>
+        <translation>Vælg kilde...</translation>
+    </message>
+    <message>
         <source>Remove</source>
-        <translation type="unfinished">Fjern</translation>
+        <translation>Fjern</translation>
     </message>
     <message>
         <source>Add a list…</source>
@@ -1326,7 +2876,7 @@ Det kaldesignal, Decodium kører, dukker op her af sig selv.</translation>
     </message>
     <message>
         <source>Auto</source>
-        <translation type="unfinished">Auto</translation>
+        <translation>Auto</translation>
     </message>
     <message>
         <source>Comma</source>
@@ -1398,7 +2948,11 @@ Det kaldesignal, Decodium kører, dukker op her af sig selv.</translation>
     </message>
     <message>
         <source>All files (*)</source>
-        <translation type="unfinished">Alle filer (*)</translation>
+        <translation>Alle filer (*)</translation>
+    </message>
+    <message>
+        <source>Choose a local source for this list</source>
+        <translation>Vælg en lokal kilde til denne liste</translation>
     </message>
     <message>
         <source>Remove list</source>
@@ -1481,6 +3035,18 @@ Det kaldesignal, Decodium kører, dukker op her af sig selv.</translation>
         <translation>DX-klynge</translation>
     </message>
     <message>
+        <source>%1 · radio %2 · rotor %3</source>
+        <translation>%1 · radio %2 · rotor %3</translation>
+    </message>
+    <message>
+        <source>No spot selected</source>
+        <translation>Intet sted valgt</translation>
+    </message>
+    <message>
+        <source>Last: %1</source>
+        <translation>Sidste: %1</translation>
+    </message>
+    <message>
         <source>%1/%2 online</source>
         <translation>%1/%2 online</translation>
     </message>
@@ -1530,11 +3096,11 @@ Det kaldesignal, Decodium kører, dukker op her af sig selv.</translation>
     </message>
     <message>
         <source>DXCC</source>
-        <translation type="unfinished">DXCC</translation>
+        <translation>DXCC</translation>
     </message>
     <message>
         <source>Propagation</source>
-        <translation type="unfinished">Propagation</translation>
+        <translation>Propagation</translation>
     </message>
     <message>
         <source>Freshness min</source>
@@ -1551,6 +3117,22 @@ Det kaldesignal, Decodium kører, dukker op her af sig selv.</translation>
     <message>
         <source>Show in Call info</source>
         <translation>Vis i Kaldesignal-info</translation>
+    </message>
+    <message>
+        <source>Tune on radio 1</source>
+        <translation>Lyt til radio 1</translation>
+    </message>
+    <message>
+        <source>Tune on radio 2</source>
+        <translation>Lyt til radio 2</translation>
+    </message>
+    <message>
+        <source>Point rotor 1</source>
+        <translation>Punktrotor 1</translation>
+    </message>
+    <message>
+        <source>Point rotor 2</source>
+        <translation>Punktrotor 2</translation>
     </message>
     <message>
         <source>Point the rotor at %1 (%2°)</source>
@@ -1677,6 +3259,18 @@ Det kaldesignal, Decodium kører, dukker op her af sig selv.</translation>
         <translation>mult</translation>
     </message>
     <message>
+        <source>Outside contest</source>
+        <translation>Udenfor konkurrence</translation>
+    </message>
+    <message>
+        <source>Outside band</source>
+        <translation>Udenfor band</translation>
+    </message>
+    <message>
+        <source>Points ?</source>
+        <translation>point?</translation>
+    </message>
+    <message>
         <source>unconf.</source>
         <translation>ubekr.</translation>
     </message>
@@ -1726,7 +3320,7 @@ Det kaldesignal, Decodium kører, dukker op her af sig selv.</translation>
     </message>
     <message>
         <source>Modes</source>
-        <translation type="unfinished">Modes</translation>
+        <translation>Modes</translation>
     </message>
     <message>
         <source>DX Assistant available modes</source>
@@ -2149,6 +3743,10 @@ Det kaldesignal, Decodium kører, dukker op her af sig selv.</translation>
         <translation>Contest</translation>
     </message>
     <message>
+        <source>Unavailable</source>
+        <translation>Ikke tilgængelig</translation>
+    </message>
+    <message>
         <source>Contest entry · no session</source>
         <translation>Contestindtastning · ingen session</translation>
     </message>
@@ -2193,6 +3791,14 @@ Det kaldesignal, Decodium kører, dukker op her af sig selv.</translation>
         <translation>Nr r</translation>
     </message>
     <message>
+        <source>Band-scoped serial macros are unavailable while radio 2 has focus; select radio 1.</source>
+        <translation>Serielmakroer med båndomfang er ikke tilgængelige, mens radio 2 har fokus; vælg radio 1.</translation>
+    </message>
+    <message>
+        <source>The selected serial grant changed; review it before transmitting.</source>
+        <translation>Den valgte seriebevilling blev ændret; gennemgå det, før du sender.</translation>
+    </message>
+    <message>
         <source>%1 · log</source>
         <translation>%1 · log</translation>
     </message>
@@ -2207,6 +3813,22 @@ Det kaldesignal, Decodium kører, dukker op her af sig selv.</translation>
     <message>
         <source>Log</source>
         <translation>Logbog</translation>
+    </message>
+    <message>
+        <source>Use experimental serial %1 · band %2 · event %3 · authority %4</source>
+        <translation>Brug eksperimentel seriel %1 · bånd %2 · begivenhed %3 · autoritet %4</translation>
+    </message>
+    <message>
+        <source>Use experimental serial %1 · scope %2 · authority %3</source>
+        <translation>Brug eksperimentel seriel %1 · omfang %2 · autoritet %3</translation>
+    </message>
+    <message>
+        <source>Use experimental serial: no grant available</source>
+        <translation>Brug eksperimentel serie: ingen tilskud tilgængelig</translation>
+    </message>
+    <message>
+        <source>UDP IDs are unauthenticated; multiple authorities can issue the same number. Verify before transmitting.</source>
+        <translation>UDP-id&apos;er er uautentificerede; flere myndigheder kan udstede det samme nummer. Bekræft før transmission.</translation>
     </message>
     <message>
         <source>no known call</source>
@@ -2262,6 +3884,30 @@ Det kaldesignal, Decodium kører, dukker op her af sig selv.</translation>
 <context>
     <name>ContestNetPanel</name>
     <message>
+        <source>None</source>
+        <translation>Ingen</translation>
+    </message>
+    <message>
+        <source>Offered</source>
+        <translation>Tilbydes</translation>
+    </message>
+    <message>
+        <source>Pending</source>
+        <translation>Afventer</translation>
+    </message>
+    <message>
+        <source>Accepted</source>
+        <translation>Accepteret</translation>
+    </message>
+    <message>
+        <source>Declined</source>
+        <translation>Afvist</translation>
+    </message>
+    <message>
+        <source>Completed</source>
+        <translation>Afsluttet</translation>
+    </message>
+    <message>
         <source>Station network</source>
         <translation>Stationsnetværk</translation>
     </message>
@@ -2289,6 +3935,22 @@ Det kaldesignal, Decodium kører, dukker op her af sig selv.</translation>
         <source> · sent %1 · received %2</source>
         <translation> · sendt %1 · modtaget %2</translation>
     </message>
+    <message>
+        <source>Serial experiment…</source>
+        <translation>Seriel eksperiment...</translation>
+    </message>
+    <message>
+        <source>Multiplier handoff…</source>
+        <translation>Multiplikatoroverdragelse...</translation>
+    </message>
+    <message>
+        <source>Compare logs…</source>
+        <translation>Sammenlign logfiler...</translation>
+    </message>
+    <message>
+        <source>QSO transfer experiment…</source>
+        <translation>QSO-overførselseksperiment...</translation>
+    </message>
     <message numerus="yes">
         <source>%n QSO</source>
         <translation>
@@ -2311,6 +3973,630 @@ Det kaldesignal, Decodium kører, dukker op her af sig selv.</translation>
     <message>
         <source>Spot %1</source>
         <translation>Spot %1</translation>
+    </message>
+    <message>
+        <source>Multiplier handoff</source>
+        <translation>Multiplikatoroverdragelse</translation>
+    </message>
+    <message>
+        <source>Experimental station network</source>
+        <translation>Forsøgsstationsnetværk</translation>
+    </message>
+    <message>
+        <source>Enter a frequency in whole hertz.</source>
+        <translation>Indtast en frekvens i hele hertz.</translation>
+    </message>
+    <message>
+        <source>Station identities are not authenticated and delivery is not confirmed. Agree the same contest scope with the other station. This station ID: %1</source>
+        <translation>Stationsidentiteter er ikke autentificeret, og levering er ikke bekræftet. Aftal det samme konkurrenceomfang med den anden station. Denne stations-id: %1</translation>
+    </message>
+    <message>
+        <source>Status messages can be lost and station identities can be impersonated. Retry or verify status with the other operator.</source>
+        <translation>Statusmeddelelser kan gå tabt, og stationsidentiteter kan efterlignes. Prøv igen eller bekræft status hos den anden operatør.</translation>
+    </message>
+    <message>
+        <source>Accepted incoming skeds appear in Activity once per app session, from five minutes before to ten minutes after the scheduled time while this scope is configured.</source>
+        <translation>Accepterede indgående skemaer vises i Aktivitet én gang pr. app-session, fra fem minutter før til ti minutter efter det planlagte tidspunkt, mens dette omfang er konfigureret.</translation>
+    </message>
+    <message>
+        <source>Contest scope</source>
+        <translation>Konkurrencens omfang</translation>
+    </message>
+    <message>
+        <source>Same scope on every station</source>
+        <translation>Samme omfang på hver station</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>Anvend</translation>
+    </message>
+    <message>
+        <source>Active scope: %1</source>
+        <translation>Aktivt omfang: %1</translation>
+    </message>
+    <message>
+        <source>none</source>
+        <translation>ingen</translation>
+    </message>
+    <message>
+        <source>Recipient station ID</source>
+        <translation>Modtagerstations-id</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Kaldesignal</translation>
+    </message>
+    <message>
+        <source>Frequency (Hz)</source>
+        <translation>Frekvens (Hz)</translation>
+    </message>
+    <message>
+        <source>Send offer</source>
+        <translation>Send tilbud</translation>
+    </message>
+    <message>
+        <source>Sked time UTC (optional)</source>
+        <translation>Sked tid UTC (valgfrit)</translation>
+    </message>
+    <message>
+        <source>Skeds require a station version that supports them.</source>
+        <translation>Skeds kræver en stationsversion, der understøtter dem.</translation>
+    </message>
+    <message>
+        <source>Received offers</source>
+        <translation>Modtaget tilbud</translation>
+    </message>
+    <message>
+        <source>%1 · %2 Hz · from %3 · %4 UTC</source>
+        <translation>%1 · %2 Hz · fra %3 · %4 UTC</translation>
+    </message>
+    <message>
+        <source>Sked: %1</source>
+        <translation>Sked: %1</translation>
+    </message>
+    <message>
+        <source>Accept</source>
+        <translation>Accepter</translation>
+    </message>
+    <message>
+        <source>Decline</source>
+        <translation>Afslå</translation>
+    </message>
+    <message>
+        <source>Complete</source>
+        <translation>Komplet</translation>
+    </message>
+    <message>
+        <source>Resend status</source>
+        <translation>Send status igen</translation>
+    </message>
+    <message>
+        <source>History</source>
+        <translation>Historik</translation>
+    </message>
+    <message>
+        <source>Sent offers — reported status is unauthenticated</source>
+        <translation>Sendte tilbud — rapporteret status er ikke-godkendt</translation>
+    </message>
+    <message>
+        <source>%1 · %2 Hz · to %3 · %4 UTC</source>
+        <translation>%1 · %2 Hz · til %3 · %4 UTC</translation>
+    </message>
+    <message>
+        <source>No status received</source>
+        <translation>Ingen status modtaget</translation>
+    </message>
+    <message>
+        <source>Retry</source>
+        <translation>Prøv igen</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Luk</translation>
+    </message>
+    <message>
+        <source>Handoff history</source>
+        <translation>Overdragelseshistorie</translation>
+    </message>
+    <message>
+        <source>History begins when this feature is installed; older changes may be missing. Remote states are unauthenticated.</source>
+        <translation>Historien begynder, når denne funktion er installeret; ældre ændringer kan mangle. Fjerntilstande er ikke-godkendte.</translation>
+    </message>
+    <message>
+        <source>%1 UTC · %2 → %3</source>
+        <translation>%1 UTC · %2 → %3</translation>
+    </message>
+    <message>
+        <source>Contest serial event review</source>
+        <translation>Gennemgang af konkurrenceseriebegivenheder</translation>
+    </message>
+    <message>
+        <source>Event: %1 · session: %2</source>
+        <translation>Begivenhed: %1 · session: %2</translation>
+    </message>
+    <message>
+        <source>No band serial event is bound to this session.</source>
+        <translation>Ingen bandseriebegivenhed er bundet til denne session.</translation>
+    </message>
+    <message>
+        <source>Pending or unused granted requests from this station can be retired. Check whether a granted number was already sent on air; never reuse a retired number.</source>
+        <translation>Afventende eller ubrugte godkendte anmodninger fra denne station kan trækkes tilbage. Tjek, om et givet nummer allerede var sendt i luften; genbrug aldrig et pensioneret nummer.</translation>
+    </message>
+    <message>
+        <source>%1 · %2 · serial %3 · authority %4 · requester %5 · request %6</source>
+        <translation>%1 · %2 · seriel %3 · myndighed %4 · anmoder %5 · anmodning %6</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>pensioneret</translation>
+    </message>
+    <message>
+        <source>paused: serial %1 already assigned</source>
+        <translation>sat på pause: serie %1 allerede tildelt</translation>
+    </message>
+    <message>
+        <source>paused: retired serial %1 returned</source>
+        <translation>sat på pause: pensioneret serie %1 returneret</translation>
+    </message>
+    <message>
+        <source>Retire…</source>
+        <translation>Gå på pension...</translation>
+    </message>
+    <message>
+        <source>Requests may change while you browse. Refresh before making decisions.</source>
+        <translation>Anmodninger kan ændre sig, mens du browser. Genopfrisk før du træffer beslutninger.</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>Forrige</translation>
+    </message>
+    <message>
+        <source>Page %1</source>
+        <translation>Side %1</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>Næste</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>Opdater</translation>
+    </message>
+    <message>
+        <source>Retire serial request?</source>
+        <translation>Vil du trække serieanmodning tilbage?</translation>
+    </message>
+    <message>
+        <source>Serial request retired. The authority may have reserved a serial; do not reuse it.</source>
+        <translation>Seriel anmodning er trukket tilbage. Myndigheden kan have reserveret en føljeton; genbrug det ikke.</translation>
+    </message>
+    <message>
+        <source>Retire granted serial %1 for %2? Check whether it was sent on air. It will be permanently unavailable for this request; never reuse it. A QSO already logged cannot be retired this way.</source>
+        <translation>Træk tildelt seriel %1 for %2? Tjek, om den blev sendt i luften. Den vil være permanent utilgængelig for denne anmodning; genbrug det aldrig. En allerede logget QSO kan ikke trækkes tilbage på denne måde.</translation>
+    </message>
+    <message>
+        <source>Retire request %1 for %2? The authority may already have reserved a serial. Never reuse that number.</source>
+        <translation>Træk anmodning om %1 for %2? Myndigheden har muligvis allerede reserveret en føljeton. Genbrug aldrig det nummer.</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Annullér</translation>
+    </message>
+    <message>
+        <source>Retire request</source>
+        <translation>Anmodning om pensionering</translation>
+    </message>
+    <message>
+        <source>Experimental serial authority</source>
+        <translation>Eksperimentel serieautoritet</translation>
+    </message>
+    <message>
+        <source>Test only · configured for this session</source>
+        <translation>Kun test · konfigureret til denne session</translation>
+    </message>
+    <message>
+        <source>Experimental UDP serials. Sender IDs are not authenticated; multiple authorities can issue the same number. A grant must be selected explicitly for each manual QSO.</source>
+        <translation>Eksperimentelle UDP-serier. Afsender-id&apos;er er ikke godkendt; flere myndigheder kan udstede det samme nummer. En bevilling skal udvælges eksplicit for hver manuel QSO.</translation>
+    </message>
+    <message>
+        <source>This station ID: %1. Select one authority for the contest. Configuration is cleared on restart; after reconfiguration a saved request resumes when the network is on. Leave both fields empty to disable.</source>
+        <translation>Denne stations-id: %1. Vælg en myndighed til konkurrencen. Konfigurationen ryddes ved genstart; efter omkonfiguration genoptages en gemt anmodning, når netværket er tændt. Lad begge felter være tomme for at deaktivere.</translation>
+    </message>
+    <message>
+        <source>CQ WPX serials by band (experimental)</source>
+        <translation>CQ WPX-serier efter bånd (eksperimentel)</translation>
+    </message>
+    <message>
+        <source>Event ID</source>
+        <translation>Begivenhedsidentifikation</translation>
+    </message>
+    <message>
+        <source>Band for this station</source>
+        <translation>Band til denne station</translation>
+    </message>
+    <message>
+        <source>For example: 20m</source>
+        <translation>For eksempel: 20m</translation>
+    </message>
+    <message>
+        <source>Use the same event ID and one authority on every station. Apply the new band before requesting a serial. Check the QSO band before transmitting.</source>
+        <translation>Brug det samme event ID og en myndighed på hver station. Anvend det nye band før du beder om en serie. Tjek QSO båndet før du sender.</translation>
+    </message>
+    <message>
+        <source>Authority station ID</source>
+        <translation>Myndighedens stationsidentifikationsnr.</translation>
+    </message>
+    <message>
+        <source>Explicit authority ID</source>
+        <translation>Eksplicit autoritetsidentifikation</translation>
+    </message>
+    <message>
+        <source>Minimum serial</source>
+        <translation>Minimum serieStencils</translation>
+    </message>
+    <message>
+        <source>Review the old request before associating it with the current contest. Verify scope and authority with the other stations. Scope: %1 · authority: %2 · state: %3 · serial: %4 · request: %5 · contest session: %6 · contest: %7</source>
+        <translation>Gennemgå den gamle anmodning, før du forbinder den med den aktuelle konkurrence. Verificer omfang og autoritet med de andre stationer. Anvendelsesområde: %1 · myndighed: %2 · stat: %3 · seriel: %4 · anmodning: %5 · Contest session: %6 · contest: %7</translation>
+    </message>
+    <message>
+        <source>Review band event</source>
+        <translation>Gennemgå band begivenhed</translation>
+    </message>
+    <message>
+        <source>Review old request</source>
+        <translation>Review old request</translation>
+    </message>
+    <message>
+        <source>No unbound request is available for review.</source>
+        <translation>Ingen ubundet anmodning er tilgængelig til gennemgang.</translation>
+    </message>
+    <message>
+        <source>Associate with this contest</source>
+        <translation>Associér med denne konkurrence</translation>
+    </message>
+    <message>
+        <source>Request associated with this contest.</source>
+        <translation>Anmodning i forbindelse med denne konkurrence.</translation>
+    </message>
+    <message>
+        <source>Applied for this session.</source>
+        <translation>Jeg har søgt til denne session.</translation>
+    </message>
+    <message>
+        <source>Request / retry</source>
+        <translation>Anmodning / forsøg igen</translation>
+    </message>
+    <message>
+        <source>Checking the saved request…</source>
+        <translation>Tjekker den gemte forespørgsel...</translation>
+    </message>
+    <message>
+        <source>Experimental QSO transfer</source>
+        <translation>Eksperimentel overførsel af QSO</translation>
+    </message>
+    <message>
+        <source>Shared-key mode encrypts only this experimental transfer. Group and station IDs remain visible; anyone with the key can impersonate a station. Legacy QSO and other network messages remain unencrypted. Use a new random key and transfer ID, and share the key separately.</source>
+        <translation>Shared- key tilstand krypterer kun denne eksperimentelle overførsel. Gruppe - og station- id &apos;er forbliver synlige; alle med nøglen kan udgive sig for en station. Legacy QSO og andre netværksmeddelelser forbliver ukrypterede. Brug en ny tilfældig nøgle og overførsel ID, og del nøglen separat.</translation>
+    </message>
+    <message>
+        <source>Experimental UDP broadcast: QSO data is not encrypted and any listener on the network may read it. Station IDs are not authenticated. Only share data with trusted stations and networks.</source>
+        <translation>Eksperimentel UDP broadcast: QSO data er ikke krypteret og enhver lytter på netværket kan læse det. Station ID &apos;er er ikke autentificeret. Kun dele data med betroede stationer og netværk.</translation>
+    </message>
+    <message>
+        <source>Your station ID: %1. Both stations must enter the same transfer ID. The receiver arms first; the sender then sends one QSO. Received data is added only after review and confirmation.</source>
+        <translation>Din station ID: %1. Begge stationer skal indtaste samme overførsel ID. Modtagerarmene først; afsenderen sender derefter en QSO. Modtagne data tilføjes først efter gennemgang og bekræftelse.</translation>
+    </message>
+    <message>
+        <source>Shared key (64 hexadecimal characters; optional)</source>
+        <translation>Fælles nøgle (64 hexadecimale tegn; valgfrit)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Vis</translation>
+    </message>
+    <message>
+        <source>Generate</source>
+        <translation>Generer</translation>
+    </message>
+    <message>
+        <source>Use key</source>
+        <translation>Brug nøgle</translation>
+    </message>
+    <message>
+        <source>Set the same random key on both stations before arming or sending. Leave it empty and choose Use key for unencrypted mode. Keys are not saved and are removed from this session when this window closes.</source>
+        <translation>Indstil den samme tilfældige tast på begge stationer før tilkobling eller afsendelse. Lad det være tomt, og vælg Brug nøgle til ukrypteret tilstand. Nøgler gemmes ikke og fjernes fra denne session, når dette vindue lukkes.</translation>
+    </message>
+    <message>
+        <source>Other station ID</source>
+        <translation>Andet stations-id</translation>
+    </message>
+    <message>
+        <source>Transfer ID</source>
+        <translation>Overfør ID</translation>
+    </message>
+    <message>
+        <source>QSO UUID to send</source>
+        <translation>QSO UUID at sende</translation>
+    </message>
+    <message>
+        <source>Arm receiver</source>
+        <translation>Arm modtager</translation>
+    </message>
+    <message>
+        <source>Send QSO</source>
+        <translation>Send QSO</translation>
+    </message>
+    <message>
+        <source>Request missing</source>
+        <translation>Anmodning mangler</translation>
+    </message>
+    <message>
+        <source>Review received QSO…</source>
+        <translation>Anmeldelse modtaget QSO...</translation>
+    </message>
+    <message>
+        <source>Cannot review the received QSO; check the current log.</source>
+        <translation>Kan ikke gennemgå den modtagne QSO; kontrollere den aktuelle log.</translation>
+    </message>
+    <message>
+        <source>Received %1 · UUID %2 · revision %3 · deleted %4</source>
+        <translation>Modtaget %1 · UUID %2 · revision %3 · slettet %4</translation>
+    </message>
+    <message>
+        <source>yes</source>
+        <translation>ja</translation>
+    </message>
+    <message>
+        <source>no</source>
+        <translation>nej</translation>
+    </message>
+    <message>
+        <source>The receiver automatically requests the first or missing fragments every two seconds. Transfer state expires after five minutes of inactivity. If integrity verification fails, arm the receiver again. Closing this window clears the transfer.</source>
+        <translation>Modtageren anmoder automatisk om de første eller manglende fragmenter hvert andet sekund. Overførselstilstand udløber efter fem minutters inaktivitet. Hvis integritetsbekræftelsen mislykkes, skal du tilkoble modtageren igen. Lukning af dette vindue rydder overførslen.</translation>
+    </message>
+    <message>
+        <source>Choose another DecoDXLog log</source>
+        <translation>Vælg en anden DecoDXLog-log</translation>
+    </message>
+    <message>
+        <source>DecoDXLog logs (*.sqlite *.db)</source>
+        <translation>DecoDXLog-logfiler (*.sqlite *.db)</translation>
+    </message>
+    <message>
+        <source>All files (*)</source>
+        <translation>Alle filer (*)</translation>
+    </message>
+    <message>
+        <source>Cannot start comparison; choose an existing log and reopen the current log if necessary.</source>
+        <translation>Kan ikke starte sammenligning; vælg en eksisterende log og genåbn den aktuelle log, hvis det er nødvendigt.</translation>
+    </message>
+    <message>
+        <source>Compare station logs</source>
+        <translation>Sammenlign stationslogfiler</translation>
+    </message>
+    <message>
+        <source>Snapshot comparison · imports require confirmation</source>
+        <translation>Snapshot sammenligning · importer kræver bekræftelse</translation>
+    </message>
+    <message>
+        <source>Only current log</source>
+        <translation>Kun aktuel log</translation>
+    </message>
+    <message>
+        <source>Only selected log</source>
+        <translation>Kun valgt log</translation>
+    </message>
+    <message>
+        <source>Revision differs</source>
+        <translation>Revision adskiller sig</translation>
+    </message>
+    <message>
+        <source>Content differs</source>
+        <translation>Indholdet er forskelligt</translation>
+    </message>
+    <message>
+        <source>Deletion differs</source>
+        <translation>Sletningen er forskellig</translation>
+    </message>
+    <message>
+        <source>Compare the open log with a local copy from another station. The comparison does not contact the station. Missing QSO can be imported after inspection and confirmation. Matching covers ADIF fields only; attachments and local metadata are excluded.</source>
+        <translation>Sammenlign den åbne log med en lokal kopi fra en anden station. Sammenligningen kontakter ikke stationen. Manglende QSO kan importeres efter inspektion og bekræftelse. Matching dækker kun ADIF-felter; vedhæftede filer og lokale metadata er udelukket.</translation>
+    </message>
+    <message>
+        <source>Choose log…</source>
+        <translation>Vælg log...</translation>
+    </message>
+    <message>
+        <source>Cancel comparison</source>
+        <translation>Annuller sammenligning</translation>
+    </message>
+    <message>
+        <source>Comparing snapshots…</source>
+        <translation>Sammenligner snapshots...</translation>
+    </message>
+    <message>
+        <source>A log changed or was replaced; compare again.</source>
+        <translation>En log blev ændret eller udskiftet; sammenligne igen.</translation>
+    </message>
+    <message>
+        <source>Matching %1 · only current %2 · only selected %3 · revision %4 · content %5 · deletion %6</source>
+        <translation>Matchende %1 · kun aktuel %2 · kun valgt %3 · revision %4 · indhold %5 · sletning %6</translation>
+    </message>
+    <message>
+        <source>Showing the first 200 differences; counts include all records.</source>
+        <translation>Viser de første 200 forskelle; tæller inkluderer alle poster.</translation>
+    </message>
+    <message>
+        <source>Current: %1 %2 %3 %4 · rev %5</source>
+        <translation>Aktuel: %1 %2 %3 %4 · rev %5</translation>
+    </message>
+    <message>
+        <source>Selected: %1 %2 %3 %4 · rev %5</source>
+        <translation>Valgt: %1 %2 %3 %4 · rev %5</translation>
+    </message>
+    <message>
+        <source>Inspect all fields…</source>
+        <translation>Undersøg alle felter...</translation>
+    </message>
+    <message>
+        <source>A log changed; compare again.</source>
+        <translation>En log ændret; sammenligne igen.</translation>
+    </message>
+    <message>
+        <source>%1: current %2 · selected %3</source>
+        <translation>%1: nuværende %2 · valgt %3</translation>
+    </message>
+    <message>
+        <source>not present</source>
+        <translation>ikke til stede</translation>
+    </message>
+    <message>
+        <source>%1 additional fields omitted</source>
+        <translation>%1 yderligere felter udeladt</translation>
+    </message>
+    <message>
+        <source>Inspect QSO fields</source>
+        <translation>Undersøg QSO-felter</translation>
+    </message>
+    <message>
+        <source>Read-only snapshot · no changes applied</source>
+        <translation>Skrivebeskyttet snapshot · ingen ændringer anvendt</translation>
+    </message>
+    <message>
+        <source>Fields are shown up to 2048 characters. Long values are marked; attachments and local metadata are not shown.</source>
+        <translation>Felter vises op til 2048 tegn. Lange værdier er markeret; vedhæftede filer og lokale metadata vises ikke.</translation>
+    </message>
+    <message>
+        <source>Sender %1 · source log %2</source>
+        <translation>Afsender %1 · kildelog %2</translation>
+    </message>
+    <message>
+        <source>Received over the network with a shared key. Any key holder can impersonate a station; verify the source before applying.</source>
+        <translation>Modtaget over netværket med en delt nøgle. Enhver nøgleholder kan efterligne en station; verificere kilden, før du ansøger.</translation>
+    </message>
+    <message>
+        <source>Received over the network without authentication. The sender can be impersonated; verify the source before applying.</source>
+        <translation>Modtaget over netværket uden godkendelse. Afsenderen kan efterlignes; verificere kilden, før du ansøger.</translation>
+    </message>
+    <message>
+        <source>The received snapshot may no longer match the sender&apos;s current log.</source>
+        <translation>Det modtagne øjebliksbillede matcher muligvis ikke længere afsenderens aktuelle log.</translation>
+    </message>
+    <message>
+        <source>Open and read every page of each long field before importing or applying. Remaining: %1</source>
+        <translation>Åbn og læs hver side i hvert langt felt, før du importerer eller anvender. Tilbage: %1</translation>
+    </message>
+    <message>
+        <source>Reading QSO snapshots…</source>
+        <translation>Læser QSO-øjebliksbilleder...</translation>
+    </message>
+    <message>
+        <source>Read field name…</source>
+        <translation>Læs feltnavn...</translation>
+    </message>
+    <message>
+        <source>Read current value…</source>
+        <translation>Læs den aktuelle værdi...</translation>
+    </message>
+    <message>
+        <source>Read selected value…</source>
+        <translation>Læs den valgte værdi...</translation>
+    </message>
+    <message>
+        <source>Import this missing QSO…</source>
+        <translation>Importer denne manglende QSO...</translation>
+    </message>
+    <message>
+        <source>Review deletion…</source>
+        <translation>Gennemgå sletning...</translation>
+    </message>
+    <message>
+        <source>Review selected changes…</source>
+        <translation>Gennemgå valgte ændringer...</translation>
+    </message>
+    <message>
+        <source>Read long field</source>
+        <translation>Læs langt felt</translation>
+    </message>
+    <message>
+        <source>Read through position %1 of %2</source>
+        <translation>Gennemlæs position %1 af %2</translation>
+    </message>
+    <message>
+        <source>Restart</source>
+        <translation>Genstart</translation>
+    </message>
+    <message>
+        <source>Next page</source>
+        <translation>Næste side</translation>
+    </message>
+    <message>
+        <source>Import reviewed QSO?</source>
+        <translation>Importere gennemgået QSO?</translation>
+    </message>
+    <message>
+        <source>Received QSO imported.</source>
+        <translation>Modtaget QSO importeret.</translation>
+    </message>
+    <message>
+        <source>QSO imported. Compare the logs again.</source>
+        <translation>QSO importeret. Sammenlign logfilerne igen.</translation>
+    </message>
+    <message>
+        <source>Import this QSO into the current log? Its ADIF fields and QSL states will be copied. Attachments, local service metadata and station profile are not copied. The QSO may be included in the normal Cloud sync.</source>
+        <translation>Vil du importere denne QSO til den aktuelle log? Dens ADIF-felter og QSL-tilstande vil blive kopieret. Vedhæftede filer, lokale servicemetadata og stationsprofil kopieres ikke. QSO&apos;en kan inkluderes i den normale Cloud-synkronisering.</translation>
+    </message>
+    <message>
+        <source>The current log will be checked again. Existing or duplicate QSO are not overwritten.</source>
+        <translation>Den aktuelle log vil blive kontrolleret igen. Eksisterende eller dublet QSO overskrives ikke.</translation>
+    </message>
+    <message>
+        <source>The current log and selected log will be checked again. Existing or duplicate QSO are not overwritten.</source>
+        <translation>Den aktuelle log og den valgte log vil blive kontrolleret igen. Eksisterende eller dublet QSO overskrives ikke.</translation>
+    </message>
+    <message>
+        <source>Import QSO</source>
+        <translation>Importer QSO</translation>
+    </message>
+    <message>
+        <source>Delete current QSO?</source>
+        <translation>Vil du slette nuværende QSO?</translation>
+    </message>
+    <message>
+        <source>Apply selected QSO fields?</source>
+        <translation>Vil du anvende valgte QSO-felter?</translation>
+    </message>
+    <message>
+        <source>Received change applied.</source>
+        <translation>Modtaget ændring anvendt.</translation>
+    </message>
+    <message>
+        <source>Change applied. Compare the logs again.</source>
+        <translation>Ændring anvendt. Sammenlign logfilerne igen.</translation>
+    </message>
+    <message>
+        <source>Delete the current QSO? It remains in history, and configured services may receive a deletion.</source>
+        <translation>Vil du slette den aktuelle QSO? Det forbliver i historien, og konfigurerede tjenester kan blive slettet.</translation>
+    </message>
+    <message>
+        <source>Replace the current QSO&apos;s ADIF fields and QSL states with the received values? Existing station profile and attachments remain. Configured services may receive the change.</source>
+        <translation>Vil du erstatte den nuværende QSO&apos;s ADIF-felter og QSL-tilstande med de modtagne værdier? Eksisterende stationsprofil og vedhæftede filer forbliver. Konfigurerede tjenester kan modtage ændringen.</translation>
+    </message>
+    <message>
+        <source>Replace the current QSO&apos;s ADIF fields and QSL states with the selected log&apos;s values? Existing station profile and attachments remain. Configured services may receive the change.</source>
+        <translation>Erstatte den nuværende QSO&apos;s ADIF-felter og QSL-tilstande med den valgte logs værdier? Eksisterende stationsprofil og vedhæftede filer forbliver. Konfigurerede tjenester kan modtage ændringen.</translation>
+    </message>
+    <message>
+        <source>The QSO will be checked again. This is an explicit choice, not an automatic merge.</source>
+        <translation>QSO&apos;en vil blive kontrolleret igen. Dette er et eksplicit valg, ikke en automatisk fletning.</translation>
+    </message>
+    <message>
+        <source>Delete QSO</source>
+        <translation>Slet QSO</translation>
+    </message>
+    <message>
+        <source>Apply changes</source>
+        <translation>Anvend ændringer</translation>
     </message>
 </context>
 <context>
@@ -2426,8 +4712,520 @@ Det kaldesignal, Decodium kører, dukker op her af sig selv.</translation>
         <translation>Reglerne for %1 er ikke i programmet: QSO&apos;erne kommer i loggen og i Cabrillo, men scoren skal tælles et andet sted.</translation>
     </message>
     <message>
+        <source>The contest score changed. Reopen this list to refresh it.</source>
+        <translation>Konkurrencens resultat ændrede sig. Genåbn denne liste for at opdatere den.</translation>
+    </message>
+    <message>
+        <source>The QSO or session changed. Refresh the contest score.</source>
+        <translation>QSO eller session ændret. Opdater konkurrenceresultatet.</translation>
+    </message>
+    <message>
+        <source>The QSO or log changed. Run the review again.</source>
+        <translation>QSO&apos;en eller loggen ændret. Kør anmeldelsen igen.</translation>
+    </message>
+    <message>
+        <source>callsign missing</source>
+        <translation>kaldesignal mangler</translation>
+    </message>
+    <message>
+        <source>band missing</source>
+        <translation>band mangler</translation>
+    </message>
+    <message>
+        <source>not on 10 metres</source>
+        <translation>ikke på 10 meter</translation>
+    </message>
+    <message>
+        <source>mode missing</source>
+        <translation>tilstand mangler</translation>
+    </message>
+    <message>
+        <source>mode not eligible</source>
+        <translation>tilstand ikke kvalificeret</translation>
+    </message>
+    <message>
+        <source>received report missing</source>
+        <translation>modtaget anmeldelse savnet</translation>
+    </message>
+    <message>
+        <source>received report needs review</source>
+        <translation>modtaget rapport skal gennemgås</translation>
+    </message>
+    <message>
+        <source>frequency invalid</source>
+        <translation>frekvens ugyldig</translation>
+    </message>
+    <message>
+        <source>frequency missing</source>
+        <translation>frekvens mangler</translation>
+    </message>
+    <message>
+        <source>frequency outside 10 metres</source>
+        <translation>frekvens uden for 10 meter</translation>
+    </message>
+    <message>
+        <source>CW frequency outside contest limit</source>
+        <translation>CW-frekvens uden for konkurrencegrænsen</translation>
+    </message>
+    <message>
+        <source>cross-band contact</source>
+        <translation>krydsbåndskontakt</translation>
+    </message>
+    <message>
+        <source>receive frequency invalid; review the contact</source>
+        <translation>modtage frekvens ugyldig; gennemgå kontakten</translation>
+    </message>
+    <message>
+        <source>contact through a repeater or gateway</source>
+        <translation>kontakt gennem en repeater eller gateway</translation>
+    </message>
+    <message>
+        <source>internet-assisted path requires review; remote control alone may be permitted</source>
+        <translation>internet-assisteret sti kræver gennemgang; fjernbetjening alene kan tillades</translation>
+    </message>
+    <message>
+        <source>unrecognised propagation requires review</source>
+        <translation>ikke-genkendt udbredelse kræver gennemgang</translation>
+    </message>
+    <message>
+        <source>satellite contact requires rule review</source>
+        <translation>satellitkontakt kræver regelgennemgang</translation>
+    </message>
+    <message>
+        <source>station origin not reviewed</source>
+        <translation>stationsoprindelse ikke gennemgået</translation>
+    </message>
+    <message>
+        <source>received serial invalid</source>
+        <translation>modtaget serie ugyldig</translation>
+    </message>
+    <message>
+        <source>DXCC not verified or conflicts with origin</source>
+        <translation>DXCC ikke verificeret eller er i konflikt med oprindelsen</translation>
+    </message>
+    <message>
+        <source>received exchange invalid</source>
+        <translation>modtaget bytte ugyldig</translation>
+    </message>
+    <message>
+        <source>contest period not reviewed</source>
+        <translation>konkurrenceperioden ikke gennemgået</translation>
+    </message>
+    <message>
+        <source>QSO time unavailable</source>
+        <translation>QSO-tid ikke tilgængelig</translation>
+    </message>
+    <message>
+        <source>outside contest period</source>
+        <translation>uden for konkurrenceperioden</translation>
+    </message>
+    <message>
+        <source>QSO crosses contest start; review timing</source>
+        <translation>QSO krydser konkurrencestart; gennemgang timing</translation>
+    </message>
+    <message>
+        <source>recorded QSO end time is invalid</source>
+        <translation>det registrerede QSO-sluttidspunkt er ugyldigt</translation>
+    </message>
+    <message>
+        <source>QSO end is at or beyond contest end; review timing</source>
+        <translation>QSO-slut er ved eller uden for konkurrenceslut; gennemgang timing</translation>
+    </message>
+    <message>
+        <source>contest-call identity not reviewed</source>
+        <translation>konkurrence-opkalds identitet ikke gennemgået</translation>
+    </message>
+    <message>
+        <source>duplicate contacts have different multipliers; review both</source>
+        <translation>duplikerede kontakter har forskellige multiplikatorer; gennemgå begge dele</translation>
+    </message>
+    <message>
+        <source>excluded by operator from this preview</source>
+        <translation>udelukket af operatøren fra denne forhåndsvisning</translation>
+    </message>
+    <message>
+        <source>outside the selected mode category</source>
+        <translation>uden for den valgte tilstandskategori</translation>
+    </message>
+    <message>
+        <source>needs review</source>
+        <translation>trænger til gennemgang</translation>
+    </message>
+    <message>
+        <source>candidate: %1 points, %2</source>
+        <translation>kandidat: %1 point, %2</translation>
+    </message>
+    <message>
+        <source>duplicate candidate</source>
+        <translation>dobbeltkandidat</translation>
+    </message>
+    <message>
+        <source>excluded: %1</source>
+        <translation>ekskluderet: %1</translation>
+    </message>
+    <message>
+        <source>check: %1</source>
+        <translation>tjek: %1</translation>
+    </message>
+    <message>
+        <source>The log or session changed. Run the review again.</source>
+        <translation>Loggen eller sessionen ændret. Kør anmeldelsen igen.</translation>
+    </message>
+    <message>
+        <source>Declared operating time</source>
+        <translation>Angivet driftstid</translation>
+    </message>
+    <message>
+        <source>Enter every operating interval within the contest period, one UTC start/end pair per line. Silence between logged QSO does not establish an off period. Times and completeness are your declaration.</source>
+        <translation>Indtast hvert driftsinterval inden for konkurrencen periode, en UTC start / end par per linje. Tavshed mellem logget QSO ikke etablere en off periode. Tider og fuldstændighed er din erklæring.</translation>
+    </message>
+    <message>
+        <source>I included all operating intervals for this period</source>
+        <translation>Jeg inkluderede alle driftsintervaller for denne periode</translation>
+    </message>
+    <message>
+        <source>Check declared time</source>
+        <translation>Kontrollér angivet tidspunkt</translation>
+    </message>
+    <message>
+        <source>Declared: %1 h · Counted including short breaks: %2 h · Over 36 h: %3 · Breaks under 30 min: %4 · QSO outside declared intervals: %5 · Uncertain QSO: %6 · Duration needs review: %7. Verify the declaration and rules.</source>
+        <translation>Erklæret: %1 h · Registreret herunder korte pauser: %2 h · Over 36 timer: %3 · Breaks under 30 min: %4 · QSO uden for angivne intervaller: %5 · Usikker QSO: %6 · Varighed kræver gennemgang: %7Bekræft erklæringen og reglerne.</translation>
+    </message>
+    <message>
+        <source>yes</source>
+        <translation>ja</translation>
+    </message>
+    <message>
+        <source>no</source>
+        <translation>nej</translation>
+    </message>
+    <message>
+        <source>No declaration checked yet.</source>
+        <translation>Ingen erklæring kontrolleret endnu.</translation>
+    </message>
+    <message>
+        <source>Begins before contest; ends after start</source>
+        <translation>Begynder før konkurrence; slutter efter start</translation>
+    </message>
+    <message>
+        <source>Ends outside operation</source>
+        <translation>Ender uden for drift</translation>
+    </message>
+    <message>
+        <source>Starts outside operation</source>
+        <translation>Starter uden for drift</translation>
+    </message>
+    <message>
+        <source>Invalid end time</source>
+        <translation>Ugyldigt sluttidspunkt</translation>
+    </message>
+    <message>
+        <source>Start and end are identical</source>
+        <translation>Start og slut er identiske</translation>
+    </message>
+    <message>
+        <source>Uncertain session assignment</source>
+        <translation>Usikker sessionstildeling</translation>
+    </message>
+    <message>
+        <source>Start time unavailable</source>
+        <translation>Starttidspunkt ikke tilgængelig</translation>
+    </message>
+    <message>
+        <source>End time unavailable</source>
+        <translation>Sluttidspunkt ikke tilgængelig</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Luk</translation>
+    </message>
+    <message>
+        <source>Review QSO: %1</source>
+        <translation>Anmeldelse QSO: %1</translation>
+    </message>
+    <message>
+        <source>Recorded: %1 · %2 · %3 MHz · report %4 · exchange %5 · DXCC %6</source>
+        <translation>Optaget: %1 · %2 · %3 MHz · rapport %4 · udveksling %5 · DXCC %6</translation>
+    </message>
+    <message>
+        <source>Propagation: %1 · satellite: %2 · receive band: %3 · receive frequency: %4 MHz</source>
+        <translation>Formering: %1 · satellit: %2 · modtage band: %3 · modtager frekvens: %4 MHz</translation>
+    </message>
+    <message>
+        <source>Review the station&apos;s actual operating location and its contest-call identity. These are your assertions, not automatic verification. Edit the QSO separately if recorded data is wrong.</source>
+        <translation>Gennemgå stationens faktiske placering og dens deltagelse- call identitet. Dette er dine påstande, ikke automatisk verifikation. Redigér QSO separat, hvis registrerede data er forkerte.</translation>
+    </message>
+    <message>
+        <source>Select station origin…</source>
+        <translation>Vælg stationens oprindelse...</translation>
+    </message>
+    <message>
+        <source>United States (including Alaska and Hawaii)</source>
+        <translation>USA (herunder Alaska og Hawaii)</translation>
+    </message>
+    <message>
+        <source>Canada</source>
+        <translation>Canada</translation>
+    </message>
+    <message>
+        <source>Mexico</source>
+        <translation>Mexico</translation>
+    </message>
+    <message>
+        <source>Other DX entity</source>
+        <translation>Anden DX-enhed</translation>
+    </message>
+    <message>
+        <source>Maritime mobile</source>
+        <translation>Maritim mobil</translation>
+    </message>
+    <message>
+        <source>Reviewed contest-call identity without portable suffix</source>
+        <translation>Gennemgået konkurrence-opkaldsidentitet uden bærbart suffiks</translation>
+    </message>
+    <message>
+        <source>I reviewed the station origin and contest-call identity</source>
+        <translation>Jeg gennemgik stationens oprindelse og konkurrence-opkaldets identitet</translation>
+    </message>
+    <message>
+        <source>I verified this DXCC entity is eligible</source>
+        <translation>Jeg bekræftede, at denne DXCC-enhed er kvalificeret</translation>
+    </message>
+    <message>
+        <source>Exclude this QSO from this preview only</source>
+        <translation>Udelad kun denne QSO fra denne forhåndsvisning</translation>
+    </message>
+    <message>
+        <source>Remove review</source>
+        <translation>Fjern anmeldelse</translation>
+    </message>
+    <message>
+        <source>Exclude</source>
+        <translation>Ekskluder</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Annullér</translation>
+    </message>
+    <message>
+        <source>Use review</source>
+        <translation>Brug anmeldelse</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter · period review</source>
+        <translation>ARRL 10-meter · periodegennemgang</translation>
+    </message>
+    <message>
+        <source>Enter the official edition start in UTC. Reviews up to 1,000 tracked session QSO; uncertain assignments require separate review. Period counts are a snapshot; the provisional score is not official or an eligibility check.</source>
+        <translation>Indtast den officielle udgavestart i UTC. Anmeldelser af op til 1.000 sporede sessioner QSO; usikre opgaver kræver særskilt gennemgang. Periodetællinger er et øjebliksbillede; den foreløbige score er ikke officiel eller en berettigelseskontrol.</translation>
+    </message>
+    <message>
+        <source>Year</source>
+        <translation>År</translation>
+    </message>
+    <message>
+        <source>Suggest start</source>
+        <translation>Foreslå start</translation>
+    </message>
+    <message>
+        <source>Enter a year between 1900 and 9998.</source>
+        <translation>Indtast et år mellem 1900 og 9998.</translation>
+    </message>
+    <message>
+        <source>Suggestion follows the recurring ARRL 10-Meter rule v1.3b. Verify the official calendar for the edition; you can edit the start.</source>
+        <translation>Forslaget følger den tilbagevendende ARRL 10-meter regel v1.3b. Bekræft den officielle kalender for udgaven; du kan redigere starten.</translation>
+    </message>
+    <message>
+        <source>The start changed. Run the review again.</source>
+        <translation>Starten ændrede sig. Kør anmeldelsen igen.</translation>
+    </message>
+    <message>
+        <source>Review</source>
+        <translation>Gennemgå</translation>
+    </message>
+    <message>
+        <source>Inside: %1 · Outside: %2 · Check time: %3 · Uncertain assignment: %4</source>
+        <translation>Indvendig: %1 · Udvendig: %2 · Tjektid: %3 · Usikker opgave: %4</translation>
+    </message>
+    <message>
+        <source>No review run yet.</source>
+        <translation>Ingen anmeldelse kørt endnu.</translation>
+    </message>
+    <message>
+        <source>time unavailable</source>
+        <translation>tid ikke tilgængelig</translation>
+    </message>
+    <message>
+        <source>inside</source>
+        <translation>indeni</translation>
+    </message>
+    <message>
+        <source>outside</source>
+        <translation>udenfor</translation>
+    </message>
+    <message>
+        <source>crosses contest start</source>
+        <translation>krydser konkurrencestart</translation>
+    </message>
+    <message>
+        <source>uncertain assignment</source>
+        <translation>usikker opgave</translation>
+    </message>
+    <message>
+        <source>check time</source>
+        <translation>Kontroltid</translation>
+    </message>
+    <message>
+        <source>excluded by you</source>
+        <translation>ekskluderet af dig</translation>
+    </message>
+    <message>
+        <source>reviewed</source>
+        <translation>revideret</translation>
+    </message>
+    <message>
+        <source>Provisional %1 score: %2 points × %3 multipliers = %4 · usable %5 · review %6 · excluded %7 · duplicates %8. Not an official score.</source>
+        <translation>Foreløbig %1 score: %2 points × %3 Multiplikatorer = %4 · anvendelige %5 · revision %6 · ikke omfattet %7 · duplikater %8Ikke en officiel score.</translation>
+    </message>
+    <message>
+        <source>Reviews are temporary. Only explicitly reviewed QSO can contribute; category, operating time and official eligibility are not checked.</source>
+        <translation>Anmeldelser er midlertidige. Kun eksplicit revideret QSO kan bidrage; kategori, driftstid og officiel støtteberettigelse er ikke kontrolleret.</translation>
+    </message>
+    <message>
+        <source>Declared-time review: %1 conflicts, %2 uncertain QSO, %3 durations to review, %4 short breaks; over 36 h: %5. It does not change the candidate score; category and eligibility remain unchecked.</source>
+        <translation>Declared- time gennemgang: %1 konflikter, %2 usikre QSO, %3 varsler at gennemgå, %4 korte pauser; over 36 h: %5. Det ændrer ikke kandidatscore; kategori og støtteberettigelse forbliver ukontrolleret.</translation>
+    </message>
+    <message>
+        <source>Declared operating time not reviewed. Category and eligibility remain unchecked.</source>
+        <translation>Angivet driftstid ikke revideret. Kategori og støtteberettigelse forbliver ukontrolleret.</translation>
+    </message>
+    <message>
+        <source>Mixed</source>
+        <translation>Blandet</translation>
+    </message>
+    <message>
+        <source>CW only</source>
+        <translation>Kun CW</translation>
+    </message>
+    <message>
+        <source>Phone only</source>
+        <translation>Kun telefon</translation>
+    </message>
+    <message>
+        <source>Calculate provisional score</source>
+        <translation>Beregn foreløbig score</translation>
+    </message>
+    <message>
+        <source>Operating time…</source>
+        <translation>Driftstid...</translation>
+    </message>
+    <message>
+        <source>Repeated QSO with conflicting details</source>
+        <translation>Gentagne QSO med modstridende detaljer</translation>
+    </message>
+    <message>
+        <source>Showing %1 of %2 conflicts. Open either QSO to review its exchange.</source>
+        <translation>Viser %1 af %2 konflikter. Åbn enten QSO at gennemgå sin udveksling.</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>Forrige</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>Næste</translation>
+    </message>
+    <message>
+        <source>QSO outside contest rules</source>
+        <translation>QSO uden regler for konkurrence</translation>
+    </message>
+    <message>
+        <source>Showing %1 of %2 QSO. Review the mode, band and date/time in each QSO.</source>
+        <translation>Viser %1 af %2 QSO. Gennemgå mode, band og dato / tid i hver QSO.</translation>
+    </message>
+    <message>
+        <source>invalid date/time</source>
+        <translation>Ugyldig dato / tidspunkt</translation>
+    </message>
+    <message>
+        <source>Open QSO</source>
+        <translation>Åbn QSO</translation>
+    </message>
+    <message>
+        <source>QSO needing exchange review</source>
+        <translation>QSO har brug for udveksling gennemgang</translation>
+    </message>
+    <message>
+        <source>Showing %1 of %2 QSO. Review the received exchange in each QSO.</source>
+        <translation>Viser %1 af %2 QSO. Gennemgå den modtagne udveksling i hver QSO.</translation>
+    </message>
+    <message>
+        <source>QSO needing geography review</source>
+        <translation>QSO har brug for geografi gennemgang</translation>
+    </message>
+    <message>
+        <source>Showing %1 of %2 QSO. Review the saved data and lookup; neither is automatically assumed correct.</source>
+        <translation>Viser %1 af %2 QSO. Gennemgå de gemte data og opslag; ingen af delene antages automatisk at være korrekte.</translation>
+    </message>
+    <message>
+        <source>saved continent: %1; lookup: %2</source>
+        <translation>gemt kontinent: %1; lookup: %2</translation>
+    </message>
+    <message>
+        <source>country, continent or zone needs review</source>
+        <translation>land, kontinent eller zone skal gennemgås</translation>
+    </message>
+    <message>
+        <source>Use saved…</source>
+        <translation>Brug gemt...</translation>
+    </message>
+    <message>
+        <source>Confirm saved continent</source>
+        <translation>Bekræft gemt kontinent</translation>
+    </message>
+    <message>
+        <source>Use the saved continent %1 for %2 in this contest, despite lookup suggesting %3? Confirm only after checking the contact. This affects the provisional score.</source>
+        <translation>Brug det gemte kontinent %1 til %2 i denne konkurrence, på trods af at et opslag foreslår %3? Bekræft først efter kontrol af kontakten. Dette påvirker den foreløbige score.</translation>
+    </message>
+    <message>
+        <source>ARRL 10-Meter scoring is provisional. The Cabrillo header offers a provisional export for operator review.</source>
+        <translation>ARRL 10-meter scoring er foreløbig. Cabrillo-headeren tilbyder en foreløbig eksport til operatørgennemgang.</translation>
+    </message>
+    <message>
+        <source>The rules of %1 are not in the program: QSO remain in the log, but scoring and Cabrillo export require a verified rule sheet.</source>
+        <translation>Reglerne for %1 er ikke i programmet: QSO forbliver i loggen, men scoring og Cabrillo-eksport kræver et verificeret regelark.</translation>
+    </message>
+    <message>
         <source>No contest session open.</source>
         <translation>Ingen contest-session åben.</translation>
+    </message>
+    <message>
+        <source>Review contest period…</source>
+        <translation>Gennemgå konkurrenceperioden...</translation>
+    </message>
+    <message>
+        <source>%1 QSO excluded from the score need mode, band or date/time review: %2</source>
+        <translation>%1 QSO udelukket fra nodebehovstilstand, bånd eller dato/tidsgennemgang: %2</translation>
+    </message>
+    <message>
+        <source>Review QSO…</source>
+        <translation>Gennemgå QSO...</translation>
+    </message>
+    <message>
+        <source>%1 QSO have a missing or invalid received exchange; review them in the log: %2</source>
+        <translation>%1 QSO har en manglende eller ugyldig modtaget udveksling; gennemgå dem i loggen: %2</translation>
+    </message>
+    <message>
+        <source>%1 QSO need country, continent or zone review; their points are not included.</source>
+        <translation>%1 QSO har brug for gennemgang af land, kontinent eller zone; deres point er ikke inkluderet.</translation>
+    </message>
+    <message>
+        <source>%1 repeated QSO have conflicting details; review them in the log: %2</source>
+        <translation>%1 gentagne QSO har modstridende detaljer; gennemgå dem i loggen: %2</translation>
+    </message>
+    <message>
+        <source>Review conflicting QSO…</source>
+        <translation>Gennemgå modstridende QSO...</translation>
     </message>
     <message>
         <source>Points</source>
@@ -2493,6 +5291,46 @@ Det kaldesignal, Decodium kører, dukker op her af sig selv.</translation>
     <message>
         <source>Contest</source>
         <translation>Contest</translation>
+    </message>
+    <message>
+        <source>Station location (DX or state/province)</source>
+        <translation>Stationsplacering (DX eller stat/provins)</translation>
+    </message>
+    <message>
+        <source>Sent zone and location</source>
+        <translation>Sendt zone og lokation</translation>
+    </message>
+    <message>
+        <source>%1 QSO need band, mode or time review. The log can be exported, but its incomplete score will not be added automatically.</source>
+        <translation>%1 QSO har brug for bånd, tilstand eller tidsgennemgang. Loggen kan eksporteres, men dens ufuldstændige score tilføjes ikke automatisk.</translation>
+    </message>
+    <message>
+        <source>%1 QSO have a missing or invalid received exchange. Review the log; the score will not be added automatically.</source>
+        <translation>%1 QSO har en manglende eller ugyldig modtaget udveksling. Gennemgå loggen; partituret tilføjes ikke automatisk.</translation>
+    </message>
+    <message>
+        <source>%1 repeated QSO have conflicting provinces. Check the log; the score will not be added automatically.</source>
+        <translation>%1 gentagne QSO har modstridende provinser. Tjek loggen; partituret tilføjes ikke automatisk.</translation>
+    </message>
+    <message>
+        <source>Provisional score: verify each station&apos;s operating location and licence, the contest period and all other eligibility rules before submitting.</source>
+        <translation>Foreløbig score: verificer hver stations driftssted og licens, konkurrenceperioden og alle andre berettigelsesregler før indsendelse.</translation>
+    </message>
+    <message>
+        <source>%1 QSO need geography review. The log can be exported, but its incomplete score will not be added automatically.</source>
+        <translation>%1 QSO har brug for geografigennemgang. Loggen kan eksporteres, men dens ufuldstændige score tilføjes ikke automatisk.</translation>
+    </message>
+    <message>
+        <source>Quick export is unavailable. Use the Cabrillo header in the contest window for a provisional log requiring review.</source>
+        <translation>Hurtig eksport er ikke tilgængelig. Brug Cabrillo-headeren i konkurrencevinduet til en foreløbig log, der kræver gennemgang.</translation>
+    </message>
+    <message>
+        <source>Cabrillo export is unavailable because this contest has no verified rule sheet.</source>
+        <translation>Cabrillo-eksport er ikke tilgængelig, fordi denne konkurrence ikke har noget bekræftet regelark.</translation>
+    </message>
+    <message>
+        <source>The contest score is unavailable and will not be added automatically.</source>
+        <translation>Konkurrenceresultatet er ikke tilgængeligt og tilføjes ikke automatisk.</translation>
     </message>
     <message>
         <source>QSO</source>
@@ -2644,6 +5482,42 @@ Det kaldesignal, Decodium kører, dukker op her af sig selv.</translation>
         <translation>Nr r</translation>
     </message>
     <message>
+        <source>Cannot start report review.</source>
+        <translation>Rapportgennemgang kan ikke startes.</translation>
+    </message>
+    <message>
+        <source>Selection changed; load goals again. A save may have completed for the previous selection.</source>
+        <translation>Udvalg ændret; indlæse mål igen. En lagring kan være gennemført for det forrige valg.</translation>
+    </message>
+    <message>
+        <source>Saved goals removed from this log.</source>
+        <translation>Gemte mål blev fjernet fra denne log.</translation>
+    </message>
+    <message>
+        <source>Goals saved in this log.</source>
+        <translation>Mål gemt i denne log.</translation>
+    </message>
+    <message>
+        <source>Goals loaded; edit and save explicitly.</source>
+        <translation>Mål indlæst; rediger og gem eksplicit.</translation>
+    </message>
+    <message>
+        <source>The selection changed; compare again.</source>
+        <translation>Udvalget ændrede sig; sammenligne igen.</translation>
+    </message>
+    <message>
+        <source>Band-scoped serial macros are unavailable while radio 2 has focus; select radio 1.</source>
+        <translation>Serielmakroer med båndomfang er ikke tilgængelige, mens radio 2 har fokus; vælg radio 1.</translation>
+    </message>
+    <message>
+        <source>The selected serial grant changed; review it before transmitting.</source>
+        <translation>Den valgte seriebevilling blev ændret; gennemgå det, før du sender.</translation>
+    </message>
+    <message>
+        <source>Log changed; load goals again before saving.</source>
+        <translation>Log ændret; indlæse mål igen, før du sparer.</translation>
+    </message>
+    <message>
         <source>%1 · log</source>
         <translation>%1 · log</translation>
     </message>
@@ -2656,8 +5530,28 @@ Det kaldesignal, Decodium kører, dukker op her af sig selv.</translation>
         <translation>%1 · land</translation>
     </message>
     <message>
+        <source>Unavailable</source>
+        <translation>Ikke tilgængelig</translation>
+    </message>
+    <message>
         <source>Log</source>
         <translation>Logbog</translation>
+    </message>
+    <message>
+        <source>Use experimental serial %1 · band %2 · event %3 · authority %4</source>
+        <translation>Brug eksperimentel seriel %1 · bånd %2 · begivenhed %3 · autoritet %4</translation>
+    </message>
+    <message>
+        <source>Use experimental serial %1 · scope %2 · authority %3</source>
+        <translation>Brug eksperimentel seriel %1 · omfang %2 · autoritet %3</translation>
+    </message>
+    <message>
+        <source>Use experimental serial: no grant available</source>
+        <translation>Brug eksperimentel serie: ingen tilskud tilgængelig</translation>
+    </message>
+    <message>
+        <source>UDP IDs are unauthenticated; multiple authorities can issue the same number. Verify before transmitting.</source>
+        <translation>UDP-id&apos;er er uautentificerede; flere myndigheder kan udstede det samme nummer. Bekræft før transmission.</translation>
     </message>
     <message>
         <source>CW macros</source>
@@ -2712,6 +5606,10 @@ Det kaldesignal, Decodium kører, dukker op her af sig selv.</translation>
         <translation>Sessionens sidste QSO&apos;er</translation>
     </message>
     <message>
+        <source>Audio…</source>
+        <translation>Lyd...</translation>
+    </message>
+    <message>
         <source>No QSO in this session yet.</source>
         <translation>Endnu ingen QSO i denne session.</translation>
     </message>
@@ -2724,8 +5622,498 @@ Det kaldesignal, Decodium kører, dukker op her af sig selv.</translation>
         <translation>Sessionens ADIF…</translation>
     </message>
     <message>
+        <source>Review CQ WW report…</source>
+        <translation>Gennemgå CQ WW rapport...</translation>
+    </message>
+    <message>
+        <source>Compare periods…</source>
+        <translation>Sammenlign perioder...</translation>
+    </message>
+    <message>
+        <source>Report history…</source>
+        <translation>Rapportér historik...</translation>
+    </message>
+    <message>
+        <source>Audio recording…</source>
+        <translation>Lydoptagelse...</translation>
+    </message>
+    <message>
+        <source>Session audio…</source>
+        <translation>Session lyd...</translation>
+    </message>
+    <message>
         <source>Enter logs · Esc clears · space moves to the report</source>
         <translation>Enter logger · Esc rydder · mellemrum flytter til rapporten</translation>
+    </message>
+    <message>
+        <source>Export original report</source>
+        <translation>Eksporter den originale rapport</translation>
+    </message>
+    <message>
+        <source>Text reports (*.rpt *.txt)</source>
+        <translation>Tekstrapporter (*.rpt *.txt)</translation>
+    </message>
+    <message>
+        <source>Choose a CQ WW log checking report</source>
+        <translation>Vælg en CQ WW-logkontrolrapport</translation>
+    </message>
+    <message>
+        <source>Cannot export: reload history and choose a destination other than the log database.</source>
+        <translation>Kan ikke eksportere: Genindlæs historik og vælg en anden destination end logdatabasen.</translation>
+    </message>
+    <message>
+        <source>Archived CQ WW reports</source>
+        <translation>Arkiverede CQ WW rapporter</translation>
+    </message>
+    <message>
+        <source>Cannot load report history.</source>
+        <translation>Rapporthistorikken kan ikke indlæses.</translation>
+    </message>
+    <message>
+        <source>The log or report changed; reload the history.</source>
+        <translation>Loggen eller rapporten er ændret; genindlæse historikken.</translation>
+    </message>
+    <message>
+        <source>Original report copies in the current log. Opening a copy does not change QSO.</source>
+        <translation>Original rapport kopierer i den aktuelle log. Åbning af en kopi ændrer ikke QSO.</translation>
+    </message>
+    <message>
+        <source>Loading…</source>
+        <translation>Indlæser...</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Eksportér</translation>
+    </message>
+    <message>
+        <source>Review</source>
+        <translation>Gennemgå</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>Forrige</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>Næste</translation>
+    </message>
+    <message>
+        <source>The log changed or the reviewed copy is unavailable; review the report again.</source>
+        <translation>Loggen er ændret, eller den gennemgåede kopi er ikke tilgængelig; gennemgå rapporten igen.</translation>
+    </message>
+    <message>
+        <source>CQ WW report review</source>
+        <translation>CQ WW rapport gennemgang</translation>
+    </message>
+    <message>
+        <source>Read-only review. Only three own-log error sections are interpreted; line previews are limited to 1024 characters. The original file and QSO are unchanged.</source>
+        <translation>Skrivebeskyttet anmeldelse. Kun tre egen-log fejlsektioner fortolkes; linjeforhåndsvisninger er begrænset til 1024 tegn. Den originale fil og QSO er uændrede.</translation>
+    </message>
+    <message>
+        <source>Reading report…</source>
+        <translation>Læser rapport...</translation>
+    </message>
+    <message>
+        <source>%1 · %2 · NIL %3 · calls %4 · exchanges %5 · unrecognised %6</source>
+        <translation>%1 · %2 · NIL %3 · ringer %4 · udveksler %5 · ikke genkendt %6</translation>
+    </message>
+    <message>
+        <source>Showing up to 500 findings and 200 unrecognised lines; review the original file for the complete text.</source>
+        <translation>Viser op til 500 fund og 200 ikke-genkendte linjer; gennemgå den originale fil for at se hele teksten.</translation>
+    </message>
+    <message>
+        <source>Line %1 · %2 · %3</source>
+        <translation>Linje %1 · %2 · %3</translation>
+    </message>
+    <message>
+        <source>Find QSO</source>
+        <translation>Find QSO</translation>
+    </message>
+    <message>
+        <source>Save reviewed copy to log</source>
+        <translation>Gem gennemgået kopi til log</translation>
+    </message>
+    <message>
+        <source>Compare contest periods</source>
+        <translation>Sammenlign konkurrenceperioder</translation>
+    </message>
+    <message>
+        <source>Enter the contest ID and both dates for each period.</source>
+        <translation>Indtast konkurrence-id&apos;et og begge datoer for hver periode.</translation>
+    </message>
+    <message>
+        <source>Cannot save or load these goals; reload them for the current log.</source>
+        <translation>Kan ikke gemme eller indlæse disse mål; genindlæs dem til den aktuelle log.</translation>
+    </message>
+    <message>
+        <source>Day %1 · A %2 · B %3</source>
+        <translation>Dag %1 · A %2 · B %3</translation>
+    </message>
+    <message>
+        <source>Counts QSO with the recorded contest ID in each inclusive UTC date range. Days align by position in the selected ranges; only days with activity are listed. Counts do not measure operating time. Missing operator or own radio stays unknown. Overlapping dates count in both periods. QSO goals are optional; load and save them explicitly in this log. These are logged activity counts, not scores, credit or eligibility.</source>
+        <translation>Tæller QSO med det registrerede konkurrence-id i hvert inklusive UTC-datointerval. Dage justeres efter position i de valgte områder; kun dage med aktivitet er angivet. Tællinger måler ikke driftstid. Manglende operatør eller egen radio forbliver ukendt. Overlappende datoer tæller i begge perioder. QSO-mål er valgfrie; indlæs og gem dem eksplicit i denne log. Disse er loggede aktivitetstal, ikke score, kredit eller berettigelse.</translation>
+    </message>
+    <message>
+        <source>Contest ID</source>
+        <translation>Konkurrence-id</translation>
+    </message>
+    <message>
+        <source>Recorded CONTEST_ID</source>
+        <translation>Optaget CONTEST_ID</translation>
+    </message>
+    <message>
+        <source>Period A from</source>
+        <translation>Periode A fra</translation>
+    </message>
+    <message>
+        <source>Period B from</source>
+        <translation>Periode B fra</translation>
+    </message>
+    <message>
+        <source>QSO goals (0 = unset)</source>
+        <translation>QSO-mål (0 = ikke angivet)</translation>
+    </message>
+    <message>
+        <source>A</source>
+        <translation>A</translation>
+    </message>
+    <message>
+        <source>Period A QSO goal</source>
+        <translation>Periode A QSO mål</translation>
+    </message>
+    <message>
+        <source>B</source>
+        <translation>B</translation>
+    </message>
+    <message>
+        <source>Period B QSO goal</source>
+        <translation>Periode B QSO mål</translation>
+    </message>
+    <message>
+        <source>Load goals</source>
+        <translation>Indlæs mål</translation>
+    </message>
+    <message>
+        <source>Save goals</source>
+        <translation>Gem mål</translation>
+    </message>
+    <message>
+        <source>Remove saved A and B</source>
+        <translation>Fjern gemte A og B</translation>
+    </message>
+    <message>
+        <source>Compare</source>
+        <translation>Sammenlign</translation>
+    </message>
+    <message>
+        <source>Enter both dates for each period.</source>
+        <translation>Indtast begge datoer for hver periode.</translation>
+    </message>
+    <message>
+        <source>Cannot compare this log now.</source>
+        <translation>Kan ikke sammenligne denne log nu.</translation>
+    </message>
+    <message>
+        <source>Compare CQ WW reports</source>
+        <translation>Sammenlign CQ WW rapporter</translation>
+    </message>
+    <message>
+        <source>Comparing…</source>
+        <translation>Sammenligner...</translation>
+    </message>
+    <message>
+        <source>A: %1 QSO · B: %2 QSO</source>
+        <translation>A: %1 QSO · B: %2 QSO</translation>
+    </message>
+    <message>
+        <source>Goal A: %1 / %2 · %3% · %4 remaining</source>
+        <translation>Mål A: %1 / %2 · %3 % · %4 tilbage</translation>
+    </message>
+    <message>
+        <source>Goal B: %1 / %2 · %3% · %4 remaining</source>
+        <translation>Mål B: %1 / %2 · %3 % · %4 tilbage</translation>
+    </message>
+    <message>
+        <source>%1 records have an invalid UTC timestamp and were excluded.</source>
+        <translation>%1-poster har et ugyldigt UTC-tidsstempel og blev ekskluderet.</translation>
+    </message>
+    <message>
+        <source>Own radio</source>
+        <translation>Egen radio</translation>
+    </message>
+    <message>
+        <source>Operator</source>
+        <translation>Operatør</translation>
+    </message>
+    <message>
+        <source>UTC hour</source>
+        <translation>UTC time</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>ukendt</translation>
+    </message>
+    <message>
+        <source>A %1 · B %2 · Δ —</source>
+        <translation>A %1 · B %2 · Δ —</translation>
+    </message>
+    <message>
+        <source>A %1 · B %2 · Δ %3</source>
+        <translation>A %1 · B %2 · Δ %3</translation>
+    </message>
+    <message>
+        <source>Choose CQ WW report for period A</source>
+        <translation>Vælg CQ WW rapport for periode A</translation>
+    </message>
+    <message>
+        <source>Choose CQ WW report for period B</source>
+        <translation>Vælg CQ WW rapport for periode B</translation>
+    </message>
+    <message>
+        <source>Compare CQ WW report findings</source>
+        <translation>Sammenlign resultaterne af CQ WW-rapporten</translation>
+    </message>
+    <message>
+        <source>Uses the contest ID and UTC periods in the comparison window. Only NIL, incorrect call and incorrect exchange sections are counted. Unrecognised lines and unsupported sections are not evidence of no errors. Findings are not matched to QSO, scores or eligibility; verify station and edition.</source>
+        <translation>Bruger konkurrence-id og UTC-perioder i sammenligningsvinduet. Kun NIL, forkert opkald og forkerte centralsektioner tælles med. Ikke-genkendte linjer og ikke-understøttede sektioner er ikke bevis på, at der ikke er fejl. Resultaterne matches ikke med QSO, score eller berettigelse; verificere station og udgave.</translation>
+    </message>
+    <message>
+        <source>Select report A</source>
+        <translation>Vælg rapport A</translation>
+    </message>
+    <message>
+        <source>Select report B</source>
+        <translation>Vælg rapport B</translation>
+    </message>
+    <message>
+        <source>Compare findings</source>
+        <translation>Sammenlign resultater</translation>
+    </message>
+    <message>
+        <source>Select two local report files.</source>
+        <translation>Vælg to lokale rapportfiler.</translation>
+    </message>
+    <message>
+        <source>A: %1 · %2 · %3
+NIL %4 · incorrect call %5 · incorrect exchange %6
+Unrecognised lines %7 · findings outside period %8</source>
+        <translation>A: %1 · %2 · %3
+NIL %4 · Forkert opkald %5 · ukorrekt udveksling %6
+Ikke-anerkendte linjer %7 · resultater uden for perioden %8</translation>
+    </message>
+    <message>
+        <source>B: %1 · %2 · %3
+NIL %4 · incorrect call %5 · incorrect exchange %6
+Unrecognised lines %7 · findings outside period %8</source>
+        <translation>B: %1 · %2 · %3
+NIL %4 · Forkert opkald %5 · ukorrekt udveksling %6
+Ikke-anerkendte linjer %7 · resultater uden for perioden %8</translation>
+    </message>
+    <message>
+        <source>Contest session audio</source>
+        <translation>Contest session- lyd</translation>
+    </message>
+    <message>
+        <source>%1 interrupted recordings%2</source>
+        <translation>%1 afbrudt registreringer %2</translation>
+    </message>
+    <message>
+        <source> · scan limited</source>
+        <translation> · Scan begrænset</translation>
+    </message>
+    <message>
+        <source>%1 possible recordings · %2 files checked%3</source>
+        <translation>%1 mulige optagelser · %2 filer checked%3</translation>
+    </message>
+    <message>
+        <source> · search limited</source>
+        <translation> · søgning begrænset</translation>
+    </message>
+    <message>
+        <source>Optional local audio recording. The folder limit counts contest WAV and partial files and never deletes them. Select the receiving input and a folder; this does not control the radio or PTT. Recording continues if this window is closed.</source>
+        <translation>Valgfri lokal lydoptagelse. Mappen begrænser konkurrencen WAV og partielle filer og sletter dem aldrig. Vælg det modtagende input og en mappe; dette kontrollerer ikke radioen eller PTT. Optagelsen fortsætter hvis dette vindue er lukket.</translation>
+    </message>
+    <message>
+        <source>Input</source>
+        <translation>Input</translation>
+    </message>
+    <message>
+        <source>The saved audio input is unavailable. Choose an input before recording.</source>
+        <translation>Den gemte lydindgang er ikke tilgængelig. Vælg et input før optagelsen.</translation>
+    </message>
+    <message>
+        <source>Choose folder…</source>
+        <translation>Vælg mappe...</translation>
+    </message>
+    <message>
+        <source>No folder selected</source>
+        <translation>Ingen mappe valgt</translation>
+    </message>
+    <message>
+        <source>Total contest audio folder limit (MiB)</source>
+        <translation>Total konkurrence audio mappegrænse (MiB)</translation>
+    </message>
+    <message>
+        <source>Start recording</source>
+        <translation>Start registrering</translation>
+    </message>
+    <message>
+        <source> · %1 bytes</source>
+        <translation> · %1 bytes</translation>
+    </message>
+    <message>
+        <source>Interrupted recordings…</source>
+        <translation>Afbrydte optagelser...</translation>
+    </message>
+    <message>
+        <source>Choose partial…</source>
+        <translation>Vælg delvist...</translation>
+    </message>
+    <message>
+        <source>Review QSO %1 at %2. Choose the recording covering its UTC time; playback starts up to 10 seconds earlier. Timing is approximate and does not prove an association.</source>
+        <translation>Anmeldelse QSO %1 på %2. Vælg optagelsen dækker sin UTC tid; afspilning starter op til 10 sekunder tidligere. Timing er omtrentlig og ikke bevise en forening.</translation>
+    </message>
+    <message>
+        <source>Find recordings in folder</source>
+        <translation>Find optagelser i mappen</translation>
+    </message>
+    <message>
+        <source>Searching…</source>
+        <translation>Søger…</translation>
+    </message>
+    <message>
+        <source>Choose a folder and a valid UTC QSO time.</source>
+        <translation>Vælg en mappe og en gyldig UTC QSO-tid.</translation>
+    </message>
+    <message>
+        <source>Start %1 · duration %2 s · QSO offset %3 s</source>
+        <translation>Start %1 · varighed %2 s · QSO offset %3 s</translation>
+    </message>
+    <message>
+        <source>Select</source>
+        <translation>Vælg</translation>
+    </message>
+    <message>
+        <source>Choose recording…</source>
+        <translation>Vælg optagelse...</translation>
+    </message>
+    <message>
+        <source>No recording selected</source>
+        <translation>Ingen optagelse valgt</translation>
+    </message>
+    <message>
+        <source>Playback output</source>
+        <translation>Afspilningsudgang</translation>
+    </message>
+    <message>
+        <source>Play for QSO</source>
+        <translation>Spil for QSO</translation>
+    </message>
+    <message>
+        <source>Stop playback</source>
+        <translation>Stop afspilning</translation>
+    </message>
+    <message>
+        <source>The saved audio output is unavailable. Choose an output before playback.</source>
+        <translation>Den gemte lydudgang er ikke tilgængelig. Vælg et output før afspilning.</translation>
+    </message>
+    <message>
+        <source>−10 s</source>
+        <translation>-10 sek</translation>
+    </message>
+    <message>
+        <source>+10 s</source>
+        <translation>+10 sek</translation>
+    </message>
+    <message>
+        <source>Approx. %1 s / %2 s</source>
+        <translation>Ca. %1 s / %2 s</translation>
+    </message>
+    <message>
+        <source>Interrupted contest recordings</source>
+        <translation>Afbrudte konkurrenceoptagelser</translation>
+    </message>
+    <message>
+        <source>Review partial files before recovery. A file being recorded by another instance cannot be recovered. No file is recovered automatically.</source>
+        <translation>Gennemgå delvise filer før gendannelse. En fil, der optages af en anden instans, kan ikke gendannes. Ingen fil gendannes automatisk.</translation>
+    </message>
+    <message>
+        <source>Recover</source>
+        <translation>Gendan</translation>
+    </message>
+    <message>
+        <source>Choose interrupted contest recording</source>
+        <translation>Vælg afbrudt konkurrenceoptagelse</translation>
+    </message>
+    <message>
+        <source>Partial contest audio (*.wav.part)</source>
+        <translation>Delvis konkurrencelyd (*.wav.part)</translation>
+    </message>
+    <message>
+        <source>Choose contest recording</source>
+        <translation>Vælg konkurrenceoptagelse</translation>
+    </message>
+    <message>
+        <source>WAV audio (*.wav)</source>
+        <translation>WAV-lyd (*.wav)</translation>
+    </message>
+    <message>
+        <source>Choose audio recording folder</source>
+        <translation>Vælg lydoptagelsesmappe</translation>
+    </message>
+    <message>
+        <source>Cannot search this log now.</source>
+        <translation>Kan ikke søge i denne log nu.</translation>
+    </message>
+    <message>
+        <source>This QSO or log changed; search again before opening.</source>
+        <translation>Denne QSO eller log blev ændret; søg igen inden åbning.</translation>
+    </message>
+    <message>
+        <source>Possible local QSO</source>
+        <translation>Mulig lokal QSO</translation>
+    </message>
+    <message>
+        <source>Suggestions share the reported or suggested corrected call, band and mode family within the selected UTC minute window. Ordered by time proximity, then call basis. Check time, station, frequency, exchange and context; current profile data may have changed. No QSO is changed.</source>
+        <translation>Forslag deler det rapporterede eller foreslåede korrigerede opkald, band og mode familie inden for det valgte UTC minut- vindue. Bestilt af tid nærhed, derefter call basis. Tjek tid, station, frekvens, udveksling og kontekst; aktuelle profildata kan have ændret. Ingen QSO ændres.</translation>
+    </message>
+    <message>
+        <source>Additional minutes before and after</source>
+        <translation>Yderligere minutter før og efter</translation>
+    </message>
+    <message>
+        <source>Search again</source>
+        <translation>Søg igen</translation>
+    </message>
+    <message>
+        <source>Line %1 · %2 · ±%3 min · %4 shown%5</source>
+        <translation>Linje %1 · %2 · ±%3 min · %4 vist%5</translation>
+    </message>
+    <message>
+        <source> · more matches exist</source>
+        <translation> · flere kampe findes</translation>
+    </message>
+    <message>
+        <source>QSO #%1 · %2 · station %3 (%4)
+Frequency: QSO %5 kHz / report %6 kHz · received: QSO %7 / report %8 · contest %9</source>
+        <translation>QSO #%1 · %2 · station %3 (%4)
+Hyppighed: QSO %5 kHz / rapport %6 kHz · modtaget: QSO %7 / rapport %8 · konkurrence %9</translation>
+    </message>
+    <message>
+        <source>Call: %1 (%2)</source>
+        <translation>Opkald: %1 (%2)</translation>
+    </message>
+    <message>
+        <source>report correction</source>
+        <translation>korrektion af rapporten</translation>
+    </message>
+    <message>
+        <source>as reported</source>
+        <translation>som indberettet</translation>
+    </message>
+    <message>
+        <source>Open QSO</source>
+        <translation>Åbn QSO</translation>
     </message>
     <message>
         <source>ADIF of the session</source>
@@ -2748,6 +6136,26 @@ Det kaldesignal, Decodium kører, dukker op her af sig selv.</translation>
         <translation>Alle filer (*)</translation>
     </message>
     <message>
+        <source>Repeated sent serials (band / serial / count): %1</source>
+        <translation>Gentagne senderserier (band / seriel / tæller): %1</translation>
+    </message>
+    <message>
+        <source>No repeated valid sent serials found on the same band. Check missing values, sequence and source log before submission.</source>
+        <translation>Ingen gentagne gyldige sendte serials fundet på samme band. Tjek manglende værdier, sekvens og kildelog før indsendelse.</translation>
+    </message>
+    <message>
+        <source>%1 additional findings are not shown.</source>
+        <translation>%1 yderligere fund er ikke vist.</translation>
+    </message>
+    <message>
+        <source>Sent serials decreasing over time (band / earlier maximum / later / call): %1</source>
+        <translation>Sendt series faldende over tid (band / tidligere maximum / later / call): %1</translation>
+    </message>
+    <message>
+        <source>Review is advisory: check missing or invalid values, equal timestamps and the source log.</source>
+        <translation>Anmeldelse er vejledende: Tjek manglende eller ugyldige værdier, lige tidsstempler og kildeloggen.</translation>
+    </message>
+    <message>
         <source>Cabrillo header</source>
         <translation>Cabrillo-hoved</translation>
     </message>
@@ -2764,6 +6172,10 @@ Det kaldesignal, Decodium kører, dukker op her af sig selv.</translation>
         <translation>Placering (sektion, zone)</translation>
     </message>
     <message>
+        <source>Sent zone and location</source>
+        <translation>Sendt zone og lokation</translation>
+    </message>
+    <message>
         <source>Operators</source>
         <translation>Operatører</translation>
     </message>
@@ -2774,6 +6186,14 @@ Det kaldesignal, Decodium kører, dukker op her af sig selv.</translation>
     <message>
         <source>Category</source>
         <translation>Kategori</translation>
+    </message>
+    <message>
+        <source>Transmitters</source>
+        <translation>Transmittere</translation>
+    </message>
+    <message>
+        <source>Review sent serial numbers separately for each band before export. Automatic serial allocation does not manage unlimited-transmitter sequences.</source>
+        <translation>Anmeldelse sendt serienumre separat for hvert band før eksport. Automatisk serietildeling ikke styre unlimited- transmitter sekvenser.</translation>
     </message>
     <message>
         <source>Power</source>
@@ -2792,12 +6212,52 @@ Det kaldesignal, Decodium kører, dukker op her af sig selv.</translation>
         <translation>Soapbox</translation>
     </message>
     <message>
+        <source>Provisional ARRL 10-Meter export: review all QSO, category, dates and exchanges before submission. No score is claimed. SSB is the phone category and may include FM contacts.</source>
+        <translation>Foreløbig ARRL 10- Meter eksport: gennemgå alle QSO, kategori, datoer og udvekslinger før indsendelse. Ingen score er påkrævet. SSB er telefonkategorien og kan omfatte FM kontakter.</translation>
+    </message>
+    <message>
+        <source>Year</source>
+        <translation>År</translation>
+    </message>
+    <message>
+        <source>Suggest start</source>
+        <translation>Foreslå start</translation>
+    </message>
+    <message>
+        <source>Enter a year between 1900 and 9998.</source>
+        <translation>Indtast et år mellem 1900 og 9998.</translation>
+    </message>
+    <message>
+        <source>Verified contest start UTC, e.g. 2026-12-12T00:00:00Z</source>
+        <translation>Verificeret konkurrence start UTC, fx 2026- 12- 12T00: 00: 00Z</translation>
+    </message>
+    <message>
+        <source>I will review the provisional log before submission</source>
+        <translation>Jeg vil gennemgå den foreløbige logbog, før jeg indsender</translation>
+    </message>
+    <message>
         <source>The exchange sent is the serial number of the session; the received one is what was typed in “Nr r”. Frequencies go out in kHz, VHF and up as the band number.</source>
         <translation>Den sendte udveksling er sessionens løbenummer; den modtagne er det, der blev skrevet i “Nr r”. Frekvenser sendes ud i kHz, VHF og opefter som båndnummer.</translation>
     </message>
     <message>
         <source>Close</source>
         <translation>Luk</translation>
+    </message>
+    <message>
+        <source>Open QSO to review</source>
+        <translation>Åbn QSO at gennemgå</translation>
+    </message>
+    <message>
+        <source>Reviewing sent serials…</source>
+        <translation>Gennemgang af sendte serier...</translation>
+    </message>
+    <message>
+        <source>Review sent serials</source>
+        <translation>Anmeldelse sendt serials</translation>
+    </message>
+    <message>
+        <source>Cannot start serial review; reopen the log and retry.</source>
+        <translation>Kan ikke starte seriel gennemgang; genåbner loggen og prøve igen.</translation>
     </message>
     <message>
         <source>Write the file…</source>
@@ -2865,6 +6325,10 @@ Det kaldesignal, Decodium kører, dukker op her af sig selv.</translation>
     <message>
         <source>REST token: email is not required. The log callsign comes from the active station profile: %1.</source>
         <translation>REST-token: e-mail er ikke nødvendig. Logkaldesignalet kommer fra den aktive stationsprofil: %1.</translation>
+    </message>
+    <message>
+        <source>Credential change incomplete — save the secret again</source>
+        <translation>Kredit ændring ufuldstændig - gem hemmeligheden igen</translation>
     </message>
     <message>
         <source>Check confirms the secret is in the system keystore; it does not test the Club Log connection.</source>
@@ -3003,6 +6467,10 @@ Højreklik: ret den</translation>
     <message>
         <source>Click to go back to ggmorse</source>
         <translation>Klik for at vende tilbage til ggmorse</translation>
+    </message>
+    <message>
+        <source>Review and choose the imported model: %1</source>
+        <translation>Gennemgå og vælg den importerede model: %1</translation>
     </message>
     <message>
         <source>Choose the neural CW model (.onnx) for the decoder</source>
@@ -3207,6 +6675,17 @@ Højreklik: ret den</translation>
     </message>
 </context>
 <context>
+    <name>DecodiumLog</name>
+    <message>
+        <source>Conflicting repeated field %1 in the recovered ADIF segment; review the source log.</source>
+        <translation>Konflikter gentagne felt %1 i den gendannede ADIF segment; gennemgå kildeloggen.</translation>
+    </message>
+    <message>
+        <source>Malformed ADIF in the recovered segment; review the source log.</source>
+        <translation>Misdannet ADIF i det gendannede segment; gennemgå kildeloggen.</translation>
+    </message>
+</context>
+<context>
     <name>DecodiumPanel</name>
     <message>
         <source>Decodium</source>
@@ -3389,6 +6868,10 @@ I Decodium: Settings → Reporting → UDP Server 127.0.0.1, port %1, og &quot;A
         <translation>%1 grupper fundet, %2 markeret</translation>
     </message>
     <message>
+        <source>Duplicate review: %1</source>
+        <translation>Duplikat anmeldelse: %1</translation>
+    </message>
+    <message>
         <source>%1 QSO</source>
         <translation>%1 QSO</translation>
     </message>
@@ -3450,6 +6933,14 @@ I Decodium: Settings → Reporting → UDP Server 127.0.0.1, port %1, og &quot;A
     <message>
         <source>WAV audio (*.wav)</source>
         <translation>WAV-lyd (*.wav)</translation>
+    </message>
+    <message>
+        <source>Settings import was interrupted. Check voice recordings and labels before transmitting.</source>
+        <translation>Opsætning Import blev afbrudt. Tjek stemmeoptagelser og etiketter før transmission.</translation>
+    </message>
+    <message>
+        <source>Review confirmed</source>
+        <translation>Revision bekræftet</translation>
     </message>
     <message>
         <source>stop</source>
@@ -3538,6 +7029,306 @@ I Decodium: Settings → Reporting → UDP Server 127.0.0.1, port %1, og &quot;A
         <translation>Opdateringen mislykkedes. Viser den sidst gemte kalender.</translation>
     </message>
     <message>
+        <source>Use previous campaign revision</source>
+        <translation>Brug tidligere kampagne revision</translation>
+    </message>
+    <message>
+        <source>Replace the current editor contents with this revision? Unsaved edits in the editor will be lost. The campaign is not changed until you save.</source>
+        <translation>Erstat det aktuelle editorindhold med denne revision? Ugemte redigeringer i editoren vil gå tabt. Kampagnen ændres ikke før du gemmer.</translation>
+    </message>
+    <message>
+        <source>Campaign history</source>
+        <translation>Kampagnehistorik</translation>
+    </message>
+    <message>
+        <source>Previous saved revisions</source>
+        <translation>Tidligere gemte revisioner</translation>
+    </message>
+    <message>
+        <source>The log changed; reopen the campaign history.</source>
+        <translation>Loggen ændrede sig, genåbner kampagnens historie.</translation>
+    </message>
+    <message>
+        <source>The campaign changed; reopen its history.</source>
+        <translation>Kampagnen ændrede sig; genåbner sin historie.</translation>
+    </message>
+    <message>
+        <source>The previous station profile is unavailable; restore it before using this revision.</source>
+        <translation>Den tidligere stationsprofil er ikke tilgængelig; gendan den, før du bruger denne revision.</translation>
+    </message>
+    <message>
+        <source>Previous revision %1 loaded as a draft. Review all fields and save to create a new revision.</source>
+        <translation>Forrige revision %1 indlæst som et udkast. Gennemgå alle felter og gem for at oprette en ny revision.</translation>
+    </message>
+    <message>
+        <source>Only changes saved after history was introduced are available. Older revisions cannot be recovered here.</source>
+        <translation>Kun ændringer gemt efter historik blev indført er tilgængelige. Ældre revisioner kan ikke inddrives her.</translation>
+    </message>
+    <message>
+        <source>Revision %1 · %2
+Calls: %3 · %4 → %5
+Source: %6 · observed: %7
+Bands: %8 · modes: %9
+Profile: %10 · archived: %11 · watched: %12
+Goals: %13</source>
+        <translation>Revision %1 · %2
+Opkald: %3 · %4 → %5
+Kilde: %6 · observeret: %7
+Band: %8 · Modes: %9
+Profil: %10 · arkiveret: %11 · iagttaget: %12
+Mål: %13</translation>
+    </message>
+    <message>
+        <source>Replaced at (UTC): %1</source>
+        <translation>Erstattet på (UTC): %1</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>ukendt</translation>
+    </message>
+    <message>
+        <source>Edited from revision %1</source>
+        <translation>Emitteret fra revision %1</translation>
+    </message>
+    <message>
+        <source>Use as draft</source>
+        <translation>Brug som udkast</translation>
+    </message>
+    <message>
+        <source>Use revision %1 as draft</source>
+        <translation>Brug revision %1 som udkast</translation>
+    </message>
+    <message>
+        <source>Newer revisions</source>
+        <translation>Nyere revisioner</translation>
+    </message>
+    <message>
+        <source>Older revisions</source>
+        <translation>Ældre revisioner</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Luk</translation>
+    </message>
+    <message>
+        <source>Review announced dates</source>
+        <translation>Anmeldelse af datoer</translation>
+    </message>
+    <message>
+        <source>Choose the campaign explicitly</source>
+        <translation>Vælg kampagnen eksplicit</translation>
+    </message>
+    <message>
+        <source>Choose a campaign first.</source>
+        <translation>Vælg først en kampagne.</translation>
+    </message>
+    <message>
+        <source>The open log changed; review again.</source>
+        <translation>Den åbne log ændret; gennemgå igen.</translation>
+    </message>
+    <message>
+        <source>The calendar observation time is unavailable. Update the calendar and review again.</source>
+        <translation>Kalenderobservationstiden er ikke tilgængelig. Opdatér kalenderen og gennemse igen.</translation>
+    </message>
+    <message>
+        <source>The station profile is unavailable or changed; select a profile again.</source>
+        <translation>Stationsprofilen er ikke tilgængelig eller ændret; vælg en profil igen.</translation>
+    </message>
+    <message>
+        <source>The feed has no stable event identity. Select the intended campaign and compare the announcement yourself; calls alone do not establish a match.</source>
+        <translation>Foderet har ingen stabil begivenhedsidentitet. Vælg den planlagte kampagne og sammenlign annonceringen selv; kald alene etablerer ikke et match.</translation>
+    </message>
+    <message>
+        <source>Announcement: %1 · %2 · %3 → %4
+Source: %5 · observed: %6</source>
+        <translation>Annoncering: %1 · %2 · %3 → %4
+Kilde: %5 · observeret: %6</translation>
+    </message>
+    <message>
+        <source>archived</source>
+        <translation>arkiveret</translation>
+    </message>
+    <message>
+        <source>No campaign selected</source>
+        <translation>Ingen kampagne valgt</translation>
+    </message>
+    <message>
+        <source>Selected: %1 · %2
+Current: %3 → %4 · source: %5
+Proposed: %6 → %7 · source: %8</source>
+        <translation>Valgt: %1 · %2
+Løbende: %3 → %4 · kilde: %5
+Forslag: %6 → %7 · kilde: %8</translation>
+    </message>
+    <message>
+        <source>Apply dates to selected campaign</source>
+        <translation>Anvend datoer for den valgte kampagne</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Annullér</translation>
+    </message>
+    <message>
+        <source>DX campaigns</source>
+        <translation>DX-kampagner</translation>
+    </message>
+    <message>
+        <source>Local log · source data requires review</source>
+        <translation>Lokale logkildedata kræver revision</translation>
+    </message>
+    <message>
+        <source>This revision was edited from revision %1.</source>
+        <translation>Denne revision blev redigeret fra revision %1.</translation>
+    </message>
+    <message>
+        <source>The open log changed; reopen the campaign.</source>
+        <translation>Den åbne log ændrede sig; genåbne kampagnen.</translation>
+    </message>
+    <message>
+        <source>Saved campaigns</source>
+        <translation>Reddede kampagner</translation>
+    </message>
+    <message>
+        <source>New campaign</source>
+        <translation>Ny kampagne</translation>
+    </message>
+    <message>
+        <source>Review the announcement and operating period before saving.</source>
+        <translation>Gennemgå annonceringen og driftsperioden, før du sparer.</translation>
+    </message>
+    <message>
+        <source>Campaign name</source>
+        <translation>Kampagnenavn</translation>
+    </message>
+    <message>
+        <source>Callsigns, comma separated</source>
+        <translation>Kaldesignaler, kommasepareret</translation>
+    </message>
+    <message>
+        <source>Start YYYY-MM-DD UTC</source>
+        <translation>Start YYYY-MM-DD UTC</translation>
+    </message>
+    <message>
+        <source>End YYYY-MM-DD UTC, inclusive</source>
+        <translation>End YYYY-MM-DD UTC, inklusive</translation>
+    </message>
+    <message>
+        <source>Source</source>
+        <translation>Kilde</translation>
+    </message>
+    <message>
+        <source>Source observed at YYYY-MM-DDTHH:MM:SSZ</source>
+        <translation>Kilde observeret ved ÅÅÅÅ-MM-DDTHH:MM:SSZ</translation>
+    </message>
+    <message>
+        <source>Bands, comma separated</source>
+        <translation>Bånd, kommasepareret</translation>
+    </message>
+    <message>
+        <source>Modes, comma separated</source>
+        <translation>Tilstande, kommasepareret</translation>
+    </message>
+    <message>
+        <source>All station profiles</source>
+        <translation>Alle stationsprofiler</translation>
+    </message>
+    <message>
+        <source>Archived</source>
+        <translation>Arkiveret</translation>
+    </message>
+    <message>
+        <source>Watch spots</source>
+        <translation>Se pletter</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Gem</translation>
+    </message>
+    <message>
+        <source>History</source>
+        <translation>Historik</translation>
+    </message>
+    <message>
+        <source>Refresh matrix</source>
+        <translation>Opdater matrix</translation>
+    </message>
+    <message>
+        <source>Watched active campaigns add matching fresh spots to the activity log, respecting the cluster filter and active station profile. Repeated alerts are limited.</source>
+        <translation>Overvågede aktive kampagner tilføjer matchende friske steder til aktivitetsloggen, idet de respekterer klyngefilteret og den aktive stationsprofil. Gentagne alarmer er begrænsede.</translation>
+    </message>
+    <message>
+        <source>Alert only for open campaign goals</source>
+        <translation>Advarsel kun for åbne kampagnemål</translation>
+    </message>
+    <message>
+        <source>Matrix uses saved bands, modes and dates; goals are saved with the campaign. LoTW/card confirmations are local observations, not award credit. With goal-only alerts, cells without a selected goal are excluded.</source>
+        <translation>Matrix bruger gemte bånd, tilstande og datoer; mål gemmes med kampagnen. LoTW/kortbekræftelser er lokale observationer, ikke tildelingskredit. Med kun mål-advarsler ekskluderes celler uden et valgt mål.</translation>
+    </message>
+    <message>
+        <source>Goals: %1%2</source>
+        <translation>Mål: %1%2</translation>
+    </message>
+    <message>
+        <source> · unsaved</source>
+        <translation> · ikke gemt</translation>
+    </message>
+    <message>
+        <source>Clear goals</source>
+        <translation>Klare mål</translation>
+    </message>
+    <message>
+        <source>%1 goal(s) are outside the entered matrix and remain saved until cleared.</source>
+        <translation>%1-mål er uden for den indtastede matrix og forbliver gemt, indtil de slettes.</translation>
+    </message>
+    <message>
+        <source>confirmed</source>
+        <translation>bekræftet</translation>
+    </message>
+    <message>
+        <source>worked</source>
+        <translation>kørt</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>mangler</translation>
+    </message>
+    <message>
+        <source>goal open</source>
+        <translation>målet åbent</translation>
+    </message>
+    <message>
+        <source>No goal</source>
+        <translation>Intet mål</translation>
+    </message>
+    <message>
+        <source>Work</source>
+        <translation>Arbejde</translation>
+    </message>
+    <message>
+        <source>Confirm</source>
+        <translation>Bekræft</translation>
+    </message>
+    <message>
+        <source>Fresh spots for the saved campaign (30 min, current cluster filters). Open campaign goals rank first when the matrix is ready; DX Assistant ranks within each group using the cluster&apos;s global log context. This is not verified award credit.</source>
+        <translation>Friske spots til den gemte kampagne (30 min, nuværende klyngefiltre). Åbne kampagnemål rangerer først, når matricen er klar; DX Assistant rangerer inden for hver gruppe ved hjælp af klyngens globale logsammenhæng. Dette er ikke verificeret bonuskredit.</translation>
+    </message>
+    <message>
+        <source>score %1</source>
+        <translation>score %1</translation>
+    </message>
+    <message>
+        <source>source unknown</source>
+        <translation>kilde ukendt</translation>
+    </message>
+    <message>
+        <source>goal met</source>
+        <translation>Målsætning opfyldt</translation>
+    </message>
+    <message>
+        <source>Campaigns</source>
+        <translation>Kampagner</translation>
+    </message>
+    <message>
         <source>Updating…</source>
         <translation>Opdaterer…</translation>
     </message>
@@ -3563,11 +7354,19 @@ I Decodium: Settings → Reporting → UDP Server 127.0.0.1, port %1, og &quot;A
     </message>
     <message>
         <source>All</source>
-        <translation type="unfinished">Alle</translation>
+        <translation>Alle</translation>
     </message>
     <message>
         <source>No details provided</source>
         <translation>Ingen detaljer angivet</translation>
+    </message>
+    <message>
+        <source>Plan campaign</source>
+        <translation>Plankampagne</translation>
+    </message>
+    <message>
+        <source>Review date update</source>
+        <translation>Opdatering af revisionsdato</translation>
     </message>
     <message>
         <source>No matching operations</source>
@@ -3584,6 +7383,49 @@ I Decodium: Settings → Reporting → UDP Server 127.0.0.1, port %1, og &quot;A
     <message>
         <source>Open DXCAL feed</source>
         <translation>Åbn DXCAL-feedet</translation>
+    </message>
+</context>
+<context>
+    <name>DxccPicker</name>
+    <message>
+        <source>exact callsign exception</source>
+        <translation>eksakt kaldesignal undtagelse</translation>
+    </message>
+    <message>
+        <source>prefix exception</source>
+        <translation>præfix-undtagelse</translation>
+    </message>
+    <message>
+        <source>entity default</source>
+        <translation>virksomhedens misligholdelse</translation>
+    </message>
+    <message>
+        <source>Force DXCC entity for this QSO</source>
+        <translation>Force DXCC enhed til denne QSO</translation>
+    </message>
+    <message>
+        <source>Select the entity explicitly. CQ and ITU zones can vary within an entity: verify the state and zones for this station before saving. Leave unknown zones empty.</source>
+        <translation>Vælg enheden eksplicit. CQ og ITU zoner kan variere inden for en enhed: kontrollere tilstand og zoner for denne station, før du gemmer. Efterlad ukendte zoner tomme.</translation>
+    </message>
+    <message>
+        <source>%1 %2: %3 (DXCC %4), CQ %5 (%6), ITU %7 (%8)</source>
+        <translation>%1 %2: %3 (DXCC %4), CQ %5 (%6), ITU %7 (%8)</translation>
+    </message>
+    <message>
+        <source>Select a source to use its zones…</source>
+        <translation>Vælg en kilde til at bruge sine zoner...</translation>
+    </message>
+    <message>
+        <source>Replace CQ and ITU with suggestions when DXCC matches</source>
+        <translation>Erstat CQ og ITU med forslag når DXCC matcher</translation>
+    </message>
+    <message>
+        <source>Search by name, prefix or DXCC number</source>
+        <translation>Søg efter navn, præfiks eller DXCC- nummer</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Annullér</translation>
     </message>
 </context>
 <context>
@@ -3717,6 +7559,81 @@ I Decodium: Settings → Reporting → UDP Server 127.0.0.1, port %1, og &quot;A
     <message>
         <source>flrig at %1</source>
         <translation>flrig på %1</translation>
+    </message>
+</context>
+<context>
+    <name>FreeDvReporterPanel</name>
+    <message>
+        <source>Disconnect</source>
+        <translation>Afbryd</translation>
+    </message>
+    <message>
+        <source>Connect</source>
+        <translation>Forbind</translation>
+    </message>
+    <message>
+        <source>Connected to the public feed</source>
+        <translation>Forbindelse til det offentlige foder</translation>
+    </message>
+    <message>
+        <source>Connecting to FreeDV Reporter…</source>
+        <translation>Forbindelse til FreeDV Reporter...</translation>
+    </message>
+    <message>
+        <source>Disconnected</source>
+        <translation>Afbrudt</translation>
+    </message>
+    <message>
+        <source>%1 stations</source>
+        <translation>%1-stationer</translation>
+    </message>
+    <message>
+        <source>Public station reports from FreeDV Reporter. This panel is read-only and sends no station, frequency, or transmission reports.</source>
+        <translation>Offentlig station rapporter fra FreeDV Reporter. Dette panel er read- kun og sender ingen station, frekvens, eller transmission rapporter.</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Kaldesignal</translation>
+    </message>
+    <message>
+        <source>Grid</source>
+        <translation>Gitter</translation>
+    </message>
+    <message>
+        <source>Frequency</source>
+        <translation>Frekvens</translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <translation>Tilstand</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Stat</translation>
+    </message>
+    <message>
+        <source>Message / heard station</source>
+        <translation>Besked / hørt station</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Ukendt</translation>
+    </message>
+    <message>
+        <source>Hears %1%2</source>
+        <translation>Hører %1%2</translation>
+    </message>
+    <message>
+        <source>Heard by %1%2</source>
+        <translation>Hørt af %1%2</translation>
+    </message>
+    <message>
+        <source>No station reports are currently available.</source>
+        <translation>Ingen stationsrapporter er i øjeblikket tilgængelige.</translation>
+    </message>
+    <message>
+        <source>Connect to load the current public station reports.</source>
+        <translation>Tilslut for at indlæse de aktuelle offentlige stationsrapporter.</translation>
     </message>
 </context>
 <context>
@@ -3994,6 +7911,256 @@ I Decodium: Settings → Reporting → UDP Server 127.0.0.1, port %1, og &quot;A
     </message>
 </context>
 <context>
+    <name>LogDatabase</name>
+    <message>
+        <source>ADIF contains an invalid field length or incomplete tag; review the source before importing.</source>
+        <translation>ADIF indeholder en ugyldig feltlængde eller ufuldstændig tag; gennemgå kilden før import.</translation>
+    </message>
+    <message>
+        <source>ADIF record %1 has conflicting values for repeated field %2; review the source before importing.</source>
+        <translation>ADIF-record %1 har modstridende værdier for gentaget felt %2; gennemgå kilden før import.</translation>
+    </message>
+    <message>
+        <source>Incomplete log database: essential QSO or QSL tables are missing.</source>
+        <translation>Ufuldstændig logdatabase: væsentlige QSO- eller QSL-tabeller mangler.</translation>
+    </message>
+    <message>
+        <source>Incomplete log database: essential QSO or QSL columns are missing.</source>
+        <translation>Ufuldstændig logdatabase: væsentlige QSO- eller QSL-kolonner mangler.</translation>
+    </message>
+    <message>
+        <source>Invalid or unreadable database schema version.</source>
+        <translation>Ugyldig eller ulæselig databaseskemaversion.</translation>
+    </message>
+    <message>
+        <source>This log uses a newer database schema. Open it with a newer version of DecoDXLog.</source>
+        <translation>Denne log bruger et nyere databaseskema. Åbn den med en nyere version af DecoDXLog.</translation>
+    </message>
+    <message>
+        <source>Existing database has no DecoDXLog schema; it was not initialized.</source>
+        <translation>Eksisterende database har intet DecoDXLog-skema; den blev ikke initialiseret.</translation>
+    </message>
+    <message>
+        <source>Rover session or position changed; review the locator before saving.</source>
+        <translation>Rover session eller position ændret; gennemgå søgeren, før du gemmer.</translation>
+    </message>
+    <message>
+        <source>Contest event changed; refresh the review</source>
+        <translation>Konkurrencebegivenheden ændret; opdatere anmeldelsen</translation>
+    </message>
+    <message>
+        <source>A contest serial request is missing; the review is incomplete.</source>
+        <translation>En seriel anmodning om konkurrence mangler; gennemgangen er ufuldstændig.</translation>
+    </message>
+    <message>
+        <source>This QSO has a consumed band serial; reconcile it before changing its session, band or sent serial.</source>
+        <translation>Denne QSO har en forbrugt båndserie; afstem det, før du ændrer dets session, bånd eller sendte serie.</translation>
+    </message>
+    <message>
+        <source>Contest serial history is incomplete; review this QSO before editing.</source>
+        <translation>Konkurrenceseriehistorien er ufuldstændig; gennemgå denne QSO før redigering.</translation>
+    </message>
+    <message>
+        <source>Confirmation has an invalid frequency; review it before matching</source>
+        <translation>Bekræftelsen har en ugyldig frekvens; gennemgå det før matchning</translation>
+    </message>
+    <message>
+        <source>Confirmation has an unrecognized frequency; review it before matching</source>
+        <translation>Bekræftelse har en ikke-genkendt frekvens; gennemgå det før matchning</translation>
+    </message>
+    <message>
+        <source>Confirmation frequency and band disagree; review it before matching</source>
+        <translation>Bekræftelsesfrekvens og bånd er uenige; gennemgå det før matchning</translation>
+    </message>
+    <message>
+        <source>Confirmation has an invalid receive frequency; review it before matching</source>
+        <translation>Bekræftelsen har en ugyldig modtagefrekvens; gennemgå det før matchning</translation>
+    </message>
+    <message>
+        <source>Confirmation has an unrecognized receive frequency; review it before matching</source>
+        <translation>Bekræftelsen har en ikke-genkendt modtagefrekvens; gennemgå det før matchning</translation>
+    </message>
+    <message>
+        <source>Confirmation receive frequency and band disagree; review it before matching</source>
+        <translation>Bekræftelse modtage frekvens og bånd er uenige; gennemgå det før matchning</translation>
+    </message>
+    <message>
+        <source>Confirmation has no mode; review it before matching</source>
+        <translation>Bekræftelsen har ingen tilstand; gennemgå det før matchning</translation>
+    </message>
+    <message>
+        <source>Satellite confirmation has no satellite name; review it before matching</source>
+        <translation>Satellitbekræftelse har intet satellitnavn; gennemgå det før matchning</translation>
+    </message>
+    <message>
+        <source>Confirmation names a satellite without satellite propagation; review it before matching</source>
+        <translation>Bekræftelse navngiver en satellit uden satellitudbredelse; gennemgå det før matchning</translation>
+    </message>
+    <message>
+        <source>Confirmation has no receive band and matching satellite QSOs have different receive bands</source>
+        <translation>Bekræftelsen har intet modtagebånd, og matchende satellit-QSO&apos;er har forskellige modtagebånd</translation>
+    </message>
+    <message>
+        <source>Confirmation and a possible satellite QSO lack a reliable receive band</source>
+        <translation>Bekræftelse og en mulig satellit QSO mangler et pålideligt modtagebånd</translation>
+    </message>
+    <message>
+        <source>A possible matching QSO has invalid or inconsistent receive frequency and band</source>
+        <translation>En mulig matchende QSO har ugyldig eller inkonsekvent modtagefrekvens og bånd</translation>
+    </message>
+    <message>
+        <source>A possible matching QSO has no receive band; review it before matching</source>
+        <translation>En mulig matchende QSO har intet modtagebånd; gennemgå det før matchning</translation>
+    </message>
+    <message>
+        <source>A possible matching QSO has contradictory satellite information</source>
+        <translation>En mulig matchende QSO har modstridende satellitoplysninger</translation>
+    </message>
+    <message>
+        <source>A possible matching QSO has incomplete satellite information</source>
+        <translation>En mulig matchende QSO har ufuldstændig satellitinformation</translation>
+    </message>
+    <message>
+        <source>Confirmation lacks propagation information for a possible satellite QSO</source>
+        <translation>Bekræftelse mangler udbredelsesinformation for en mulig satellit QSO</translation>
+    </message>
+    <message>
+        <source>No matching QSO for satellite %1</source>
+        <translation>Ingen matchende QSO for satellit %1</translation>
+    </message>
+    <message>
+        <source>The log file changed during import; remaining QSO were not imported.</source>
+        <translation>Logfilen blev ændret under importen; resterende QSO blev ikke importeret.</translation>
+    </message>
+</context>
+<context>
+    <name>LogMigration</name>
+    <message>
+        <source>UTF-32 CSV is not supported</source>
+        <translation>UTF-32 CSV er ikke understøttet</translation>
+    </message>
+    <message>
+        <source>CSV declares UTF-16 but contains invalid or incomplete data</source>
+        <translation>CSV erklærer UTF-16, men indeholder ugyldige eller ufuldstændige data</translation>
+    </message>
+    <message>
+        <source>CSV declares UTF-8 but contains invalid byte sequences</source>
+        <translation>CSV erklærer UTF-8, men indeholder ugyldige bytesekvenser</translation>
+    </message>
+    <message>
+        <source>row %1: unclosed quoted field</source>
+        <translation>række %1: ulukket citeret felt</translation>
+    </message>
+    <message>
+        <source>row %1: invalid CSV quoting</source>
+        <translation>række %1: ugyldig CSV-citering</translation>
+    </message>
+    <message>
+        <source>row %1: conflicting values for mapped field %2</source>
+        <translation>række %1: modstridende værdier for tilknyttet felt %2</translation>
+    </message>
+    <message>
+        <source>row %1: extra CSV values have no column header</source>
+        <translation>række %1: ekstra CSV-værdier har ingen kolonneoverskrift</translation>
+    </message>
+    <message>
+        <source>row %1: offset end time requires a separate date and explicit offset</source>
+        <translation>række %1: offset sluttidspunkt kræver en separat dato og eksplicit offset</translation>
+    </message>
+    <message>
+        <source>row %1: invalid end timestamp or offset</source>
+        <translation>række %1: ugyldigt sluttidsstempel eller offset</translation>
+    </message>
+    <message>
+        <source>row %1: combined start date conflicts with separate start date</source>
+        <translation>række %1: kombineret startdato er i konflikt med separat startdato</translation>
+    </message>
+    <message>
+        <source>row %1: unsupported or ambiguous separate timestamp and offset</source>
+        <translation>række %1: ikke-understøttet eller tvetydig separat tidsstempel og offset</translation>
+    </message>
+    <message>
+        <source>row %1: separate offset time requires one valid date</source>
+        <translation>række %1: separat offsettid kræver én gyldig dato</translation>
+    </message>
+    <message>
+        <source>row %1: offset timestamp conflicts with separate date or time, or an end time requiring conversion</source>
+        <translation>række %1: forskudt tidsstempel er i konflikt med separat dato eller klokkeslæt eller et sluttidspunkt, der kræver konvertering</translation>
+    </message>
+    <message>
+        <source>row %1: invalid timestamp or UTC offset</source>
+        <translation>række %1: ugyldigt tidsstempel eller UTC-forskydning</translation>
+    </message>
+    <message>
+        <source>row %1: offset end timestamp requires explicit offset on start</source>
+        <translation>række %1: offset sluttidsstempel kræver eksplicit offset ved start</translation>
+    </message>
+    <message>
+        <source>row %1: end timestamp precedes start</source>
+        <translation>række %1: sluttidsstemplet går forud for start</translation>
+    </message>
+    <message>
+        <source>row %1: invalid start time</source>
+        <translation>række %1: ugyldigt starttidspunkt</translation>
+    </message>
+    <message>
+        <source>row %1: invalid start date</source>
+        <translation>række %1: ugyldig startdato</translation>
+    </message>
+    <message>
+        <source>row %1: invalid end date</source>
+        <translation>række %1: ugyldig slutdato</translation>
+    </message>
+    <message>
+        <source>row %1: combined end date conflicts with separate end date</source>
+        <translation>række %1: kombineret slutdato er i konflikt med separat slutdato</translation>
+    </message>
+    <message>
+        <source>row %1: invalid end time</source>
+        <translation>række %1: ugyldigt sluttidspunkt</translation>
+    </message>
+    <message>
+        <source>row %1: invalid frequency</source>
+        <translation>række %1: ugyldig frekvens</translation>
+    </message>
+    <message>
+        <source>row %1: frequency does not match the stated band</source>
+        <translation>række %1: frekvensen matcher ikke det angivne bånd</translation>
+    </message>
+    <message>
+        <source>row %1: frequency unit is ambiguous; specify a matching band</source>
+        <translation>række %1: frekvensenheden er tvetydig; angiv et matchende bånd</translation>
+    </message>
+    <message>
+        <source>row %1: unmapped CSV data conflicts with a supplied preservation field</source>
+        <translation>række %1: ikke-tilknyttede CSV-data er i konflikt med et angivet bevaringsfelt</translation>
+    </message>
+    <message>
+        <source>row %1: original timestamp field conflicts with CSV input</source>
+        <translation>række %1: originalt tidsstempelfelt er i konflikt med CSV-input</translation>
+    </message>
+    <message>
+        <source>row %1: original end timestamp field conflicts with CSV input</source>
+        <translation>række %1: originalt sluttidsstempelfelt er i konflikt med CSV-input</translation>
+    </message>
+    <message>
+        <source>row %1: callsign is missing; review the source before importing</source>
+        <translation>række %1: kaldesignal mangler; gennemgå kilden før import</translation>
+    </message>
+    <message>
+        <source>N1MM DXLOG is missing the TS timestamp column; review the source before importing</source>
+        <translation>N1MM DXLOG mangler kolonnen TS tidsstempel; gennemgå kilden før import</translation>
+    </message>
+    <message>
+        <source>N1MM record %1 has no callsign; review the source before importing</source>
+        <translation>N1MM post %1 har intet kaldesignal; gennemgå kilden før import</translation>
+    </message>
+    <message>
+        <source>N1MM record %1 has an invalid frequency</source>
+        <translation>N1MM-record %1 har en ugyldig frekvens</translation>
+    </message>
+</context>
+<context>
     <name>LogbookPanel</name>
     <message>
         <source>confirmed</source>
@@ -4016,6 +8183,10 @@ I Decodium: Settings → Reporting → UDP Server 127.0.0.1, port %1, og &quot;A
         <translation>ikke bekræftet</translation>
     </message>
     <message>
+        <source>HRDLog upload pending</source>
+        <translation>HRDLog upload afventer</translation>
+    </message>
+    <message>
         <source>Logbook</source>
         <translation>Logbog</translation>
     </message>
@@ -4025,11 +8196,11 @@ I Decodium: Settings → Reporting → UDP Server 127.0.0.1, port %1, og &quot;A
     </message>
     <message>
         <source>Undoing import %1%</source>
-        <translation type="unfinished"></translation>
+        <translation>Fortryder import %1%</translation>
     </message>
     <message>
         <source>Checking import %1%</source>
-        <translation type="unfinished"></translation>
+        <translation>Kontrollerer import %1%</translation>
     </message>
     <message>
         <source>Importing %1%</source>
@@ -4212,6 +8383,10 @@ Open it once in DecoDXLog to bring it up to date.</source>
     <message>
         <source>Counting the log…</source>
         <translation>Tæller loggen…</translation>
+    </message>
+    <message>
+        <source>The log changed or values could not be loaded. Reopen this filter.</source>
+        <translation>Loggen blev ændret, eller værdierne kunne ikke indlæses. Åbn dette filter igen.</translation>
     </message>
     <message>
         <source>No QSO in the log has this field filled in.</source>
@@ -4547,6 +8722,10 @@ Open it once in DecoDXLog to bring it up to date.</source>
         <translation>åben nu</translation>
     </message>
     <message>
+        <source>default</source>
+        <translation>standard</translation>
+    </message>
+    <message>
         <source>%1 — the file is not there any more</source>
         <translation>%1 — filen er der ikke mere</translation>
     </message>
@@ -4556,6 +8735,14 @@ Open it once in DecoDXLog to bring it up to date.</source>
             <numerusform>%1 · %n QSO</numerusform>
             <numerusform>%1 · %n QSO</numerusform>
         </translation>
+    </message>
+    <message>
+        <source>Set as default</source>
+        <translation>Indstil som standard</translation>
+    </message>
+    <message>
+        <source>Default log saved. It will open at startup.</source>
+        <translation>Standardlog er gemt. Den åbner ved opstart.</translation>
     </message>
     <message>
         <source>Open</source>
@@ -4603,7 +8790,7 @@ Open it once in DecoDXLog to bring it up to date.</source>
     </message>
     <message>
         <source>Contest</source>
-        <translation type="unfinished">Contest</translation>
+        <translation>Contest</translation>
     </message>
     <message>
         <source>Award</source>
@@ -4631,11 +8818,11 @@ Open it once in DecoDXLog to bring it up to date.</source>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Annullér</translation>
+        <translation>Annullér</translation>
     </message>
     <message>
         <source>Delete</source>
-        <translation type="unfinished">Slet</translation>
+        <translation>Slet</translation>
     </message>
     <message>
         <source>Log deleted: it is in the Recycle Bin.</source>
@@ -4663,6 +8850,22 @@ Open it once in DecoDXLog to bring it up to date.</source>
     <message>
         <source>LoTW: unexpected answer</source>
         <translation>LoTW: uventet svar</translation>
+    </message>
+    <message>
+        <source>LoTW: incomplete report (unterminated record or tag)</source>
+        <translation>LoTW: ufuldstændig rapport (uafsluttet registrering eller tag)</translation>
+    </message>
+    <message>
+        <source>LoTW: invalid ADIF field length in report</source>
+        <translation>LoTW: ugyldig ADIF-feltlængde i rapporten</translation>
+    </message>
+    <message>
+        <source>LoTW: conflicting repeated field %1 in record %2; review the report</source>
+        <translation>LoTW: modstridende gentaget felt %1 i posten %2; gennemgå rapporten</translation>
+    </message>
+    <message>
+        <source>LoTW: incomplete report (expected %1 records, received %2)</source>
+        <translation>LoTW: ufuldstændig rapport (forventede %1-poster, modtaget %2)</translation>
     </message>
 </context>
 <context>
@@ -4787,8 +8990,56 @@ Open it once in DecoDXLog to bring it up to date.</source>
         <translation>Portabel</translation>
     </message>
     <message>
+        <source>Radio net reminders unavailable — open Net Manager</source>
+        <translation>Radionetpåmindelser er ikke tilgængelige — åbn Net Manager</translation>
+    </message>
+    <message>
+        <source>Radio net reminder due: %1 — open Net Manager</source>
+        <translation>Forfalden radionetpåmindelse: %1 — åben Net Manager</translation>
+    </message>
+    <message>
         <source>Import a log</source>
         <translation>Importér en log</translation>
+    </message>
+    <message>
+        <source>Choose the source, then review the file before importing</source>
+        <translation>Vælg kilden, og gennemgå derefter filen før import</translation>
+    </message>
+    <message>
+        <source>Other or generic</source>
+        <translation>Andet eller generisk</translation>
+    </message>
+    <message>
+        <source>Choose an ADIF, CSV/TSV or supported N1MM database file.</source>
+        <translation>Vælg en ADIF-, CSV/TSV- eller understøttet N1MM-databasefil.</translation>
+    </message>
+    <message>
+        <source>In Log4OM 2, use File → Export ADIF and select the fields you want to keep.</source>
+        <translation>I Log4OM 2 skal du bruge Filer → Eksporter ADIF og vælge de felter, du vil beholde.</translation>
+    </message>
+    <message>
+        <source>In DXKeeper, export the desired Log Page Display as ADIF; check its filters and selected records.</source>
+        <translation>I DXKeeper, eksporter den ønskede logsidevisning som ADIF; kontrollere dens filtre og valgte poster.</translation>
+    </message>
+    <message>
+        <source>Export the desired Logger32 log to ADIF and check the exported record range.</source>
+        <translation>Eksporter den ønskede Logger32-log til ADIF og kontroller det eksporterede postområde.</translation>
+    </message>
+    <message>
+        <source>In Ham Radio Deluxe Logbook, use File → Export and select ADIF and the fields to include.</source>
+        <translation>I Ham Radio Deluxe Logbook, brug Filer → Eksporter og vælg ADIF og de felter, der skal inkluderes.</translation>
+    </message>
+    <message>
+        <source>In MacLoggerDX, use File → Export ADIF; a selection can limit the records exported.</source>
+        <translation>I MacLoggerDX, brug Filer → Eksporter ADIF; et valg kan begrænse antallet af eksporterede poster.</translation>
+    </message>
+    <message>
+        <source>Choose an N1MM Logger+ .s3db database or an ADIF export of the desired contest log.</source>
+        <translation>Vælg en N1MM Logger+ .s3db-database eller en ADIF-eksport af den ønskede konkurrencelog.</translation>
+    </message>
+    <message>
+        <source>An ADIF export is not a complete backup. Keep the original log and review profiles, confirmations, attachments and extra fields.</source>
+        <translation>En ADIF-eksport er ikke en komplet sikkerhedskopi. Behold den originale log og gennemgå profiler, bekræftelser, vedhæftede filer og ekstra felter.</translation>
     </message>
     <message>
         <source>ADIF files (*.adi *.adif)</source>
@@ -4811,48 +9062,76 @@ Open it once in DecoDXLog to bring it up to date.</source>
         <translation>Alle filer (*)</translation>
     </message>
     <message>
+        <source>Source program</source>
+        <translation>Kilde program</translation>
+    </message>
+    <message>
+        <source>The source choice suggests file types; it does not verify the exporter or change the import parser.</source>
+        <translation>Kildevalget foreslår filtyper; den bekræfter ikke eksportøren eller ændrer importparseren.</translation>
+    </message>
+    <message>
+        <source>Choose file…</source>
+        <translation>Vælg fil...</translation>
+    </message>
+    <message>
+        <source>Preparing import preview</source>
+        <translation>Forbereder importeksempel</translation>
+    </message>
+    <message>
+        <source>Checking the log and source file. Cancelling may wait for the current file or database operation to finish.</source>
+        <translation>Kontrol af log og kildefil. Annullering kan vente på, at den aktuelle fil- eller databasehandling afsluttes.</translation>
+    </message>
+    <message>
+        <source>Cancel preview</source>
+        <translation>Annuller forhåndsvisning</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Luk</translation>
+    </message>
+    <message>
         <source>Undo last import</source>
-        <translation type="unfinished"></translation>
+        <translation>Fortryd sidste import</translation>
     </message>
     <message>
         <source>Move unchanged QSO from the latest recorded import to the recycle history? Changed, unavailable and older unverified entries remain in the log for review.</source>
-        <translation type="unfinished"></translation>
+        <translation>Flytte uændret QSO fra den seneste registrerede import til genbrugshistorikken? Ændrede, utilgængelige og ældre ubekræftede poster forbliver i loggen til gennemgang.</translation>
     </message>
     <message>
         <source>Import undo result</source>
-        <translation type="unfinished"></translation>
+        <translation>Importér fortryd resultat</translation>
     </message>
     <message>
         <source>Moved to recycle: %1 · already there: %2 · changed: %3 · unavailable: %4 · failed: %5</source>
-        <translation type="unfinished"></translation>
+        <translation>Flyttet til genbrug: %1 · allerede der: %2 · ændret: %3 · ikke tilgængelig: %4 · mislykkedes: %5</translation>
     </message>
     <message>
         <source>Stopped before all QSO were processed. You can retry.</source>
-        <translation type="unfinished"></translation>
+        <translation>Stoppet før al QSO blev behandlet. Du kan prøve igen.</translation>
     </message>
     <message>
         <source>Showing the first 200 issues; %1 more are not shown.</source>
-        <translation type="unfinished"></translation>
+        <translation>Viser de første 200 numre; %1 flere vises ikke.</translation>
     </message>
     <message>
         <source>QSO %1 · %2 · %3</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO %1 · %2 · %3</translation>
     </message>
     <message>
         <source>Candidates: %1 · already in recycle: %2 · changed: %3 · unavailable: %4 · failed: %5</source>
-        <translation type="unfinished"></translation>
+        <translation>Kandidater: %1 · allerede i genbrug: %2 · ændret: %3 · ikke tilgængelig: %4 · mislykkedes: %5</translation>
     </message>
     <message>
         <source>Preview stopped; run it again before undoing.</source>
-        <translation type="unfinished"></translation>
+        <translation>Forhåndsvisning stoppet; køre det igen, før du fortryder.</translation>
     </message>
     <message>
         <source>No recorded import is available to undo.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ingen registreret import er tilgængelig at fortryde.</translation>
     </message>
     <message>
         <source>The preview can change while the log is active; each QSO is checked again before it is moved.</source>
-        <translation type="unfinished"></translation>
+        <translation>Forhåndsvisningen kan ændres, mens loggen er aktiv; hver QSO kontrolleres igen, før den flyttes.</translation>
     </message>
     <message>
         <source>Import preview</source>
@@ -4887,6 +9166,54 @@ Ekstra felter bevares: %8</translation>
     <message>
         <source>Cancel</source>
         <translation>Annullér</translation>
+    </message>
+    <message>
+        <source>Default log unavailable</source>
+        <translation>Standardlogfilen er ikke tilgængelig</translation>
+    </message>
+    <message>
+        <source>The default log could not be found: %1. A log at the original location was opened instead. Reconnect the drive or choose a log in the Log window.</source>
+        <translation>Standardloggen kunne ikke findes: %1. En logbog på det oprindelige sted blev åbnet i stedet. Reconnect drevet eller vælge en logbog i logvinduet.</translation>
+    </message>
+    <message>
+        <source>%1 records read from %2. The reviewed snapshot will be imported.
+Estimated result: %3 new · %4 duplicates · %5 rejected.
+QSL status: %6 · incomplete UTC: %7.
+Additional fields found (review mapping after import): %8</source>
+        <translation>%1 records read from %2Det reviderede øjebliksbillede vil blive importeret.
+Skønnet resultat: %3 ny · %4 duplikater %5 afvist.
+QSL- status: %6 · ufuldstændig UTC: %7Hr. formand!
+Yderligere fundne felter (gennemse kortlægning efter import): %8</translation>
+    </message>
+    <message>
+        <source>The last ADIF record has no end marker. Check the source file for truncation before importing.</source>
+        <translation>Den sidste ADIF rekord har ingen ende markør. Tjek kildefilen for trunkation før import.</translation>
+    </message>
+    <message>
+        <source>Unrecognized CSV columns in %1 record(s) are preserved as additional data and are not mapped to log fields. Column numbers and headings (up to 100): %2</source>
+        <translation>Ikke-anerkendte CSV-kolonner i %1-records bevares som supplerende data og er ikke kortlagt til logfelter. Kolonnenumre og overskrifter (op til 100): %2</translation>
+    </message>
+    <message>
+        <source>Unrecognized N1MM columns in %1 record(s) are preserved as additional data and are not mapped to log fields. Column numbers and names (up to 100): %2</source>
+        <translation>Ikke-anerkendte N1MM-kolonner i %1-records bevares som yderligere data og er ikke kortlagt til logfelter. Kolonnenumre og navne (op til 100): %2</translation>
+    </message>
+    <message>
+        <source>Program-field mappings detected in the source (including records that may be rejected or duplicates):
+%1</source>
+        <translation>Program- felt tilknytninger opdaget i kilden (herunder optegnelser, der kan afvises eller duplikeres):
+%1</translation>
+    </message>
+    <message>
+        <source>Keep all possible duplicates</source>
+        <translation>Behold alle mulige duplikater</translation>
+    </message>
+    <message>
+        <source>This imports all valid records, including possible duplicates. Estimated: %1 new · %2 rejected. Review duplicates afterward.</source>
+        <translation>Dette importerer alle gyldige optegnelser, herunder mulige duplikater. Anslået: %1 ny · %2 afvist. Anmeldelse duplikater bagefter.</translation>
+    </message>
+    <message>
+        <source>Possible duplicates are skipped and may contain different information. Select the option above to keep all valid records for review.</source>
+        <translation>Mulige duplikater er sprunget over og kan indeholde forskellige oplysninger. Vælg indstillingen ovenfor for at holde alle gyldige optegnelser for gennemgang.</translation>
     </message>
     <message>
         <source>Import</source>
@@ -5031,6 +9358,54 @@ Ekstra felter bevares: %8</translation>
         <translation>Ingen stationsprofil</translation>
     </message>
     <message>
+        <source>Cannot refresh while %1 contains a value and is removed or calculated. Copy or clear that value first.</source>
+        <translation>Kan ikke opdatere mens %1 indeholder en værdi og fjernes eller beregnes. Kopiér eller ryd denne værdi først.</translation>
+    </message>
+    <message>
+        <source>Tracker frequencies are a fixed snapshot; review them before saving. The band follows TX frequency; changing mode or band does not tune the radio or replace the frequencies.</source>
+        <translation>Sporfrekvenser er et fast øjebliksbillede; gennemse dem før du gemmer. Båndet følger TX- frekvens; ændring af tilstand eller bånd stemmer ikke på radioen eller erstatter frekvenserne.</translation>
+    </message>
+    <message>
+        <source>At the tracker snapshot, %1 was below the tracker station&apos;s horizon (%2°). Verify the pass and station location before operating.</source>
+        <translation>På tracker snapshot, %1 var under tracker stationens horisont (%2 °). Verificer pass og station placering før drift.</translation>
+    </message>
+    <message>
+        <source>The satellite, propagation mode or frequencies differ from the tracker snapshot; its timestamp will not be saved with this QSO.</source>
+        <translation>Satellit, formering tilstand eller frekvenser adskiller sig fra tracker snapshot; dens tidsstempel vil ikke blive gemt med denne QSO.</translation>
+    </message>
+    <message>
+        <source>Tracker snapshot received at %1. This is not confirmation of the radio frequency.</source>
+        <translation>Tracker øjebliksbillede modtaget på %1. Dette er ikke bekræftelse af radiofrekvensen.</translation>
+    </message>
+    <message>
+        <source>The tracker snapshot has expired. Frequencies in this draft do not update automatically; verify them before saving.</source>
+        <translation>Tracker snapshot er udløbet. Hyppigheder i dette udkast opdateres ikke automatisk; verificer dem før du gemmer.</translation>
+    </message>
+    <message>
+        <source>Custom field settings changed. Refresh the fields and review their values before saving.</source>
+        <translation>Brugerdefinerede feltindstillinger ændret. Genopfrisk felterne og gennemse deres værdier før du gemmer.</translation>
+    </message>
+    <message>
+        <source>Refresh fields</source>
+        <translation>Genopfrisk felter</translation>
+    </message>
+    <message>
+        <source>Received zone and location</source>
+        <translation>Modtagezone og -sted</translation>
+    </message>
+    <message>
+        <source>Received serial</source>
+        <translation>Modtaget serienummer</translation>
+    </message>
+    <message>
+        <source>Contest transmitter</source>
+        <translation>Contest sender</translation>
+    </message>
+    <message>
+        <source>Not assigned</source>
+        <translation>Ikke tildelt</translation>
+    </message>
+    <message>
         <source>Callsign</source>
         <translation>Kaldesignal</translation>
     </message>
@@ -5079,16 +9454,20 @@ Ekstra felter bevares: %8</translation>
         <translation>ny station</translation>
     </message>
     <message>
+        <source>Force DXCC…</source>
+        <translation>Tving DXCC...</translation>
+    </message>
+    <message>
         <source>Band</source>
         <translation>Bånd</translation>
     </message>
     <message>
         <source>Freq / TX MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>Frekv / TX MHz</translation>
     </message>
     <message>
         <source>RX frequency MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>RX frekvens MHz</translation>
     </message>
     <message>
         <source>Freq MHz</source>
@@ -5187,6 +9566,30 @@ Ekstra felter bevares: %8</translation>
         <translation>pota, portabel</translation>
     </message>
     <message>
+        <source>required if %1 = %2</source>
+        <translation>påkrævet, hvis %1 = %2</translation>
+    </message>
+    <message>
+        <source>calculated: %1</source>
+        <translation>beregnet: %1</translation>
+    </message>
+    <message>
+        <source>Calculated when logging</source>
+        <translation>Beregnes ved logning</translation>
+    </message>
+    <message>
+        <source>YYYY-MM-DD</source>
+        <translation>YYYY-MM-DD</translation>
+    </message>
+    <message>
+        <source>Y or N</source>
+        <translation>Y eller N</translation>
+    </message>
+    <message>
+        <source>%1 (%2) value</source>
+        <translation>Værdi for %1 (%2)</translation>
+    </message>
+    <message>
         <source>CLEAR</source>
         <translation>RYD</translation>
     </message>
@@ -5199,56 +9602,56 @@ Ekstra felter bevares: %8</translation>
         <translation>LOG QSO</translation>
     </message>
     <message>
-        <source>Tracker frequencies are a fixed snapshot; review them before saving.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>My grid (optional)</source>
-        <translation type="unfinished"></translation>
+        <translation>Mit gitter (valgfrit)</translation>
     </message>
     <message>
         <source>Historical QSO entry</source>
-        <translation type="unfinished"></translation>
+        <translation>Historisk QSO-indgang</translation>
     </message>
     <message>
         <source>Enter a valid UTC date first.</source>
-        <translation type="unfinished"></translation>
+        <translation>Indtast først en gyldig UTC-dato.</translation>
     </message>
     <message>
         <source>Cannot advance this UTC date.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kan ikke fremrykke denne UTC-dato.</translation>
     </message>
     <message>
         <source>Enter an explicit valid UTC date and time.</source>
-        <translation type="unfinished"></translation>
+        <translation>Indtast en eksplicit gyldig UTC-dato og -klokkeslæt.</translation>
     </message>
     <message>
         <source>The time is earlier on the same date. Confirm it or advance the UTC date.</source>
-        <translation type="unfinished"></translation>
+        <translation>Tiden er tidligere på samme dato. Bekræft det eller fremryk UTC-datoen.</translation>
     </message>
     <message>
         <source>Use the selected station profile for historical QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>Brug den valgte stationsprofil til historisk QSO</translation>
     </message>
     <message>
         <source>Use selected station profile details</source>
-        <translation type="unfinished"></translation>
+        <translation>Brug de valgte stationsprofildetaljer</translation>
     </message>
     <message>
         <source>Next UTC day</source>
-        <translation type="unfinished"></translation>
+        <translation>Næste UTC-dag</translation>
     </message>
     <message>
         <source>Confirm earlier time on the same UTC date</source>
-        <translation type="unfinished"></translation>
+        <translation>Bekræft tidligere tid på samme UTC-dato</translation>
     </message>
     <message>
         <source>Confirm the earlier time on this same UTC date, or use Next UTC day.</source>
-        <translation type="unfinished"></translation>
+        <translation>Bekræft det tidligere tidspunkt på samme UTC-dato, eller brug Næste UTC-dag.</translation>
     </message>
     <message>
         <source>Historical data: review before saving</source>
-        <translation type="unfinished"></translation>
+        <translation>Historiske data: Gennemgå før du gemmer</translation>
+    </message>
+    <message>
+        <source>Tracker frequencies are a fixed snapshot; review them before saving.</source>
+        <translation>Sporingsfrekvenser er et fast øjebliksbillede; gennemse dem, før du gemmer.</translation>
     </message>
 </context>
 <context>
@@ -5262,8 +9665,60 @@ Ekstra felter bevares: %8</translation>
         <translation>Felter i Ny QSO</translation>
     </message>
     <message>
+        <source>Custom field recovery archive</source>
+        <translation>Tilpasset feltgendannelsesarkiv</translation>
+    </message>
+    <message>
+        <source>Read-only originals saved during repair. Showing %1 of %2, starting at %3.</source>
+        <translation>Skrivebeskyttede originaler gemt under reparation. Viser %1 af %2, startende ved %3.</translation>
+    </message>
+    <message>
+        <source>This entry is truncated in the viewer.</source>
+        <translation>Denne post er afkortet i fremviseren.</translation>
+    </message>
+    <message>
+        <source>Previous part</source>
+        <translation>Forrige del</translation>
+    </message>
+    <message>
+        <source>Next part</source>
+        <translation>Næste del</translation>
+    </message>
+    <message>
+        <source>Characters %1–%2 of %3</source>
+        <translation>Tegn %1–%2 af %3</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>Forrige</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>Næste</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Luk</translation>
+    </message>
+    <message>
+        <source>Repair custom fields</source>
+        <translation>Reparer tilpassede felter</translation>
+    </message>
+    <message>
+        <source>Correct the JSON array below. The original invalid text will be kept in the settings recovery archive.</source>
+        <translation>Ret JSON-arrayet nedenfor. Den originale ugyldige tekst vil blive opbevaret i indstillingsgendannelsesarkivet.</translation>
+    </message>
+    <message>
+        <source>Save correction</source>
+        <translation>Gem rettelse</translation>
+    </message>
+    <message>
         <source>Choose the optional fields shown in the compact New QSO panel. Callsign, UTC, band, frequency, mode and reports always remain available.</source>
         <translation>Vælg de valgfrie felter, der vises i det kompakte panel Ny QSO. Kaldesignal, UTC, bånd, frekvens, tilstand og rapporter er altid tilgængelige.</translation>
+    </message>
+    <message>
+        <source>Show local callsign queue</source>
+        <translation>Vis lokal kaldesignalkø</translation>
     </message>
     <message>
         <source>STANDARD FIELDS</source>
@@ -5272,6 +9727,10 @@ Ekstra felter bevares: %8</translation>
     <message>
         <source>Show %1 in New QSO</source>
         <translation>Vis %1 i Ny QSO</translation>
+    </message>
+    <message>
+        <source>Recovery archive…</source>
+        <translation>Gendannelsesarkiv...</translation>
     </message>
     <message>
         <source>CUSTOM ADIF FIELDS</source>
@@ -5284,6 +9743,10 @@ Ekstra felter bevares: %8</translation>
     <message>
         <source>Add fields such as RDA or an APP_ field. Use the exact ADIF name; the optional label is what appears in the panel. STATE and TX_PWR are already available above.</source>
         <translation>Tilføj felter som RDA eller et APP_-felt. Brug det præcise ADIF-navn; den valgfrie etiket er det, der vises i panelet. STATE og TX_PWR er allerede tilgængelige ovenfor.</translation>
+    </message>
+    <message>
+        <source>Numeric formulas use {FIELD}, decimal constants with a dot, +, -, *, / and parentheses. Refer only to configured numeric custom fields. Missing inputs leave the result empty; the formula and input locale are recorded with the QSO.</source>
+        <translation>Numeriske formler bruger {FIELD}, decimalkonstanter med en prik, +, -, *, / og parenteser. Henvis kun til konfigurerede numeriske brugerdefinerede felter. Manglende input efterlader resultatet tomt; formlen og input-lokaliteten registreres med QSO&apos;en.</translation>
     </message>
     <message>
         <source>No custom fields configured.</source>
@@ -5318,16 +9781,84 @@ Ekstra felter bevares: %8</translation>
         <translation>Fjern eget felt %1</translation>
     </message>
     <message>
+        <source>Text</source>
+        <translation>Tekst</translation>
+    </message>
+    <message>
+        <source>Number</source>
+        <translation>Nummer</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Dato</translation>
+    </message>
+    <message>
+        <source>Boolean</source>
+        <translation>Boolean</translation>
+    </message>
+    <message>
+        <source>List</source>
+        <translation>Liste</translation>
+    </message>
+    <message>
+        <source>Custom field type</source>
+        <translation>Brugerdefineret felttype</translation>
+    </message>
+    <message>
+        <source>Unit</source>
+        <translation>Enhed</translation>
+    </message>
+    <message>
+        <source>Custom field unit</source>
+        <translation>Brugerdefineret feltenhed</translation>
+    </message>
+    <message>
+        <source>Allowed values, comma separated</source>
+        <translation>Tilladte værdier, kommasepareret</translation>
+    </message>
+    <message>
+        <source>Custom field allowed values</source>
+        <translation>Brugerdefinerede felt tilladte værdier</translation>
+    </message>
+    <message>
+        <source>Required if custom field…</source>
+        <translation>Påkrævet, hvis tilpasset felt...</translation>
+    </message>
+    <message>
+        <source>Required if custom field</source>
+        <translation>Påkrævet, hvis brugerdefineret felt</translation>
+    </message>
+    <message>
+        <source>…equals this value</source>
+        <translation>… er lig med denne værdi</translation>
+    </message>
+    <message>
+        <source>Required if field equals</source>
+        <translation>Påkrævet, hvis feltet er lig</translation>
+    </message>
+    <message>
+        <source>Optional formula, e.g. {APP_POWER} * 2</source>
+        <translation>Valgfri formel, f.eks. {APP_POWER} * 2</translation>
+    </message>
+    <message>
+        <source>Numeric derived field formula</source>
+        <translation>Numerisk afledt feltformel</translation>
+    </message>
+    <message>
+        <source>Repair invalid definitions…</source>
+        <translation>Reparer ugyldige definitioner...</translation>
+    </message>
+    <message>
         <source>Restore defaults</source>
         <translation>Gendan standardværdier</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Annullér</translation>
+        <translation>Annullér</translation>
     </message>
     <message>
         <source>Save</source>
-        <translation type="unfinished">Gem</translation>
+        <translation>Gem</translation>
     </message>
 </context>
 <context>
@@ -5347,6 +9878,14 @@ Ekstra felter bevares: %8</translation>
     <message>
         <source>Choose fields</source>
         <translation>Vælg felter</translation>
+    </message>
+    <message>
+        <source>Cannot refresh while %1 contains a value and is removed or calculated. Copy or clear that value first.</source>
+        <translation>Kan ikke opdatere mens %1 indeholder en værdi og fjernes eller beregnes. Kopiér eller ryd denne værdi først.</translation>
+    </message>
+    <message>
+        <source>Clear the current callsign before loading the queue.</source>
+        <translation>Ryd det aktuelle kaldesignal, før køen indlæses.</translation>
     </message>
     <message>
         <source>Full form (Ctrl+N)</source>
@@ -5371,6 +9910,46 @@ Ekstra felter bevares: %8</translation>
     <message>
         <source>Callsign</source>
         <translation>Kaldesignal</translation>
+    </message>
+    <message>
+        <source>Force DXCC…</source>
+        <translation>Tving DXCC...</translation>
+    </message>
+    <message>
+        <source>Selected: %1 (%2)</source>
+        <translation>Valgt: %1 (%2)</translation>
+    </message>
+    <message>
+        <source>CQ zone (verify)</source>
+        <translation>CQ-zone (bekræft)</translation>
+    </message>
+    <message>
+        <source>ITU zone (verify)</source>
+        <translation>ITU-zone (bekræft)</translation>
+    </message>
+    <message>
+        <source>Call for local queue (not saved)</source>
+        <translation>Ring for lokal kø (ikke gemt)</translation>
+    </message>
+    <message>
+        <source>Queue</source>
+        <translation>Kø</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Fjern</translation>
+    </message>
+    <message>
+        <source>Move queued call up</source>
+        <translation>Flyt opkald i kø</translation>
+    </message>
+    <message>
+        <source>Move queued call down</source>
+        <translation>Flyt opkald i kø ned</translation>
+    </message>
+    <message>
+        <source>Load next</source>
+        <translation>Indlæs næste</translation>
     </message>
     <message>
         <source>Date UTC</source>
@@ -5418,11 +9997,11 @@ Ekstra felter bevares: %8</translation>
     </message>
     <message>
         <source>State</source>
-        <translation type="unfinished">Stat</translation>
+        <translation>Stat</translation>
     </message>
     <message>
         <source>TX pwr W</source>
-        <translation type="unfinished">TX-effekt W</translation>
+        <translation>TX-effekt W</translation>
     </message>
     <message>
         <source>Prop</source>
@@ -5437,6 +10016,26 @@ Ekstra felter bevares: %8</translation>
         <translation>Sat-modus</translation>
     </message>
     <message>
+        <source>Shared serial is assigned on save. Without a received grant, a local number may be used and may duplicate another station&apos;s number. Check the saved QSO before transmitting.</source>
+        <translation>Delt serie tildeles ved gem. Uden modtaget bevilling kan et lokalt nummer bruges og kan duplikere en anden stations nummer. Kontroller den gemte QSO før afsendelse.</translation>
+    </message>
+    <message>
+        <source>Use experimental serial %1 · band %2 · event %3 · authority %4</source>
+        <translation>Brug eksperimentel seriel %1 · bånd %2 · begivenhed %3 · autoritet %4</translation>
+    </message>
+    <message>
+        <source>Use experimental serial %1 (scope %2, authority %3) for this QSO</source>
+        <translation>Brug eksperimentel seriel %1 (omfang %2, autoritet %3) til denne QSO</translation>
+    </message>
+    <message>
+        <source>Use experimental serial: no grant available</source>
+        <translation>Brug eksperimentel serie: ingen tilskud tilgængelig</translation>
+    </message>
+    <message>
+        <source>UDP IDs are unauthenticated; multiple authorities can issue the same number. Verify before transmitting.</source>
+        <translation>UDP-id&apos;er er uautentificerede; flere myndigheder kan udstede det samme nummer. Bekræft før transmission.</translation>
+    </message>
+    <message>
         <source>Nr rcvd</source>
         <translation>Nr modt.</translation>
     </message>
@@ -5445,12 +10044,60 @@ Ekstra felter bevares: %8</translation>
         <translation>Nr sendt</translation>
     </message>
     <message>
+        <source>Unavailable</source>
+        <translation>Ikke tilgængelig</translation>
+    </message>
+    <message>
+        <source>On save</source>
+        <translation>På gemme</translation>
+    </message>
+    <message>
         <source>Comment</source>
         <translation>Kommentar</translation>
     </message>
     <message>
+        <source>Received zone and location</source>
+        <translation>Modtagezone og -sted</translation>
+    </message>
+    <message>
+        <source>Contest transmitter</source>
+        <translation>Contest sender</translation>
+    </message>
+    <message>
+        <source>Not assigned</source>
+        <translation>Ikke tildelt</translation>
+    </message>
+    <message>
+        <source>required if %1 = %2</source>
+        <translation>påkrævet, hvis %1 = %2</translation>
+    </message>
+    <message>
+        <source>calculated: %1</source>
+        <translation>beregnet: %1</translation>
+    </message>
+    <message>
+        <source>Calculated when logging</source>
+        <translation>Beregnes ved logning</translation>
+    </message>
+    <message>
+        <source>YYYY-MM-DD</source>
+        <translation>YYYY-MM-DD</translation>
+    </message>
+    <message>
+        <source>Y or N</source>
+        <translation>Y eller N</translation>
+    </message>
+    <message>
         <source>%1 (%2) value</source>
         <translation>Værdi for %1 (%2)</translation>
+    </message>
+    <message>
+        <source>Custom field settings changed. Refresh the fields and review their values before saving.</source>
+        <translation>Brugerdefinerede feltindstillinger ændret. Genopfrisk felterne og gennemse deres værdier før du gemmer.</translation>
+    </message>
+    <message>
+        <source>Refresh fields</source>
+        <translation>Genopfrisk felter</translation>
     </message>
     <message>
         <source>LOG QSO</source>
@@ -5634,6 +10281,520 @@ Ekstra felter bevares: %8</translation>
     </message>
 </context>
 <context>
+    <name>PotaCatalogue</name>
+    <message>
+        <source>Cannot commit the catalogue file.</source>
+        <translation>Katalogfilen kan ikke committeres.</translation>
+    </message>
+    <message>
+        <source>Cannot commit the catalogue.</source>
+        <translation>Kan ikke forpligte kataloget.</translation>
+    </message>
+    <message>
+        <source>Cannot copy the CSV snapshot.</source>
+        <translation>Kan ikke kopiere CSV-øjebliksbilledet.</translation>
+    </message>
+    <message>
+        <source>Cannot create a CSV snapshot.</source>
+        <translation>Kan ikke oprette et CSV-øjebliksbillede.</translation>
+    </message>
+    <message>
+        <source>Cannot create a temporary catalogue.</source>
+        <translation>Kan ikke oprette et midlertidigt katalog.</translation>
+    </message>
+    <message>
+        <source>Cannot create the catalogue directory.</source>
+        <translation>Katalogbiblioteket kan ikke oprettes.</translation>
+    </message>
+    <message>
+        <source>Cannot create the temporary catalogue.</source>
+        <translation>Kan ikke oprette det midlertidige katalog.</translation>
+    </message>
+    <message>
+        <source>Cannot initialise the catalogue.</source>
+        <translation>Kan ikke initialisere kataloget.</translation>
+    </message>
+    <message>
+        <source>Cannot save the catalogue.</source>
+        <translation>Kan ikke gemme kataloget.</translation>
+    </message>
+    <message>
+        <source>Cannot store catalogue metadata.</source>
+        <translation>Kan ikke gemme katalogmetadata.</translation>
+    </message>
+    <message>
+        <source>Catalogue import cancelled or cannot read the CSV.</source>
+        <translation>Katalogimporten blev annulleret eller kan ikke læse CSV&apos;en.</translation>
+    </message>
+    <message>
+        <source>Catalogue import cancelled or cannot read the catalogue.</source>
+        <translation>Katalogimporten er annulleret eller kan ikke læse kataloget.</translation>
+    </message>
+    <message>
+        <source>Catalogue import cancelled.</source>
+        <translation>Katalogimport annulleret.</translation>
+    </message>
+    <message>
+        <source>Invalid POTA CSV header.</source>
+        <translation>Ugyldig POTA CSV-header.</translation>
+    </message>
+    <message>
+        <source>The CSV contains a malformed record.</source>
+        <translation>CSV&apos;en indeholder en forkert udformet post.</translation>
+    </message>
+    <message>
+        <source>The CSV contains an invalid reference or status.</source>
+        <translation>CSV&apos;en indeholder en ugyldig reference eller status.</translation>
+    </message>
+    <message>
+        <source>The CSV contains duplicate references or cannot be stored.</source>
+        <translation>CSV&apos;en indeholder duplikerede referencer eller kan ikke gemmes.</translation>
+    </message>
+    <message>
+        <source>The CSV is empty or cannot be read.</source>
+        <translation>CSV&apos;en er tom eller kan ikke læses.</translation>
+    </message>
+    <message>
+        <source>The CSV is unavailable or exceeds the size limit.</source>
+        <translation>CSV&apos;en er ikke tilgængelig eller overskrider størrelsesgrænsen.</translation>
+    </message>
+    <message>
+        <source>The POTA CSV is missing required columns.</source>
+        <translation>POTA CSV&apos;en mangler obligatoriske kolonner.</translation>
+    </message>
+    <message>
+        <source>The destination changed and is not a POTA catalogue.</source>
+        <translation>Destinationen er ændret og er ikke et POTA-katalog.</translation>
+    </message>
+    <message>
+        <source>The destination exists and is not a POTA catalogue.</source>
+        <translation>Destinationen eksisterer og er ikke et POTA-katalog.</translation>
+    </message>
+</context>
+<context>
+    <name>PredictDialog</name>
+    <message>
+        <source>PREDICT satellite tracker</source>
+        <translation>PREDICT satellit tracker</translation>
+    </message>
+    <message>
+        <source>PREDICT UDP server</source>
+        <translation>FORUDSIG UDP-server</translation>
+    </message>
+    <message>
+        <source>IP address</source>
+        <translation>IP-adresse</translation>
+    </message>
+    <message>
+        <source>Tracker IP address</source>
+        <translation>Tracker IP-adresse</translation>
+    </message>
+    <message>
+        <source>Tracker port</source>
+        <translation>Tracker port</translation>
+    </message>
+    <message>
+        <source>Exact satellite name</source>
+        <translation>Præcis satellitnavn</translation>
+    </message>
+    <message>
+        <source>Read snapshot</source>
+        <translation>Læs øjebliksbillede</translation>
+    </message>
+    <message>
+        <source>Snapshot received</source>
+        <translation>Snapshot modtaget</translation>
+    </message>
+    <message>
+        <source>Tracker error: %1</source>
+        <translation>Tracker fejl: %1</translation>
+    </message>
+    <message>
+        <source>Enter a numeric IP, port and satellite name (up to 25 characters).</source>
+        <translation>Indtast et numerisk IP-, port- og satellitnavn (op til 25 tegn).</translation>
+    </message>
+    <message>
+        <source>Tracker is read-only. Rotor 1 moves only when you request or enable pointing.</source>
+        <translation>Tracker er skrivebeskyttet. Rotor 1 bevæger sig kun, når du anmoder om eller aktiverer pegning.</translation>
+    </message>
+    <message>
+        <source>Enter a valid UTC start in YYYY-MM-DDTHH:MM:SSZ format, or leave it empty for now.</source>
+        <translation>Indtast en gyldig UTC-start i formatet ÅÅÅÅ-MM-DDTHH:MM:SSZ, eller lad det stå tomt indtil videre.</translation>
+    </message>
+    <message>
+        <source>Read the selected satellite before pointing the rotor.</source>
+        <translation>Læs den valgte satellit, før du peger på rotoren.</translation>
+    </message>
+    <message>
+        <source>Rotor 1 must be connected and support azimuth and elevation.</source>
+        <translation>Rotor 1 skal tilsluttes og understøtte azimut og elevation.</translation>
+    </message>
+    <message>
+        <source>Turn off Follow DX on rotor 1 before satellite pointing.</source>
+        <translation>Sluk Følg DX på rotor 1, før satellit peger.</translation>
+    </message>
+    <message>
+        <source>Rotor 1 is no longer ready for satellite pointing.</source>
+        <translation>Rotor 1 er ikke længere klar til satellitpegning.</translation>
+    </message>
+    <message>
+        <source>Pointing requested for rotor 1; verify the rotor position.</source>
+        <translation>Retning anmodet om rotor 1; verificere rotorens position.</translation>
+    </message>
+    <message>
+        <source>Stop requested. Verify that rotor 1 has stopped.</source>
+        <translation>Stop anmodet. Bekræft, at rotor 1 er stoppet.</translation>
+    </message>
+    <message>
+        <source>No stop command was sent. Rotor 1 may still be moving.</source>
+        <translation>Der blev ikke sendt nogen stopkommando. Rotor 1 er muligvis stadig i bevægelse.</translation>
+    </message>
+    <message>
+        <source>Automatic rotor tracking stopped: the rotor reported an error.</source>
+        <translation>Automatisk rotorsporing stoppet: Rotoren rapporterede en fejl.</translation>
+    </message>
+    <message>
+        <source>Automatic rotor tracking stopped: rotor unavailable or Follow DX enabled.</source>
+        <translation>Automatisk rotorsporing stoppet: Rotoren er ikke tilgængelig eller Follow DX aktiveret.</translation>
+    </message>
+    <message>
+        <source>Automatic rotor tracking stopped for another rotor command.</source>
+        <translation>Automatisk rotorsporing stoppede for en anden rotorkommando.</translation>
+    </message>
+    <message>
+        <source>Automatic rotor tracking stopped because rotor limits are changing.</source>
+        <translation>Automatisk rotorsporing stoppede, fordi rotorgrænserne ændres.</translation>
+    </message>
+    <message>
+        <source>Select a transponder model.</source>
+        <translation>Vælg en transpondermodel.</translation>
+    </message>
+    <message>
+        <source>Pass selected for review; no radio command sent.</source>
+        <translation>Pass valgt til gennemgang; ingen radiokommando sendt.</translation>
+    </message>
+    <message>
+        <source>Reading…</source>
+        <translation>Læser...</translation>
+    </message>
+    <message>
+        <source>Passes received; orbital data changed, so the previous tracker reading was cleared.</source>
+        <translation>Modtagne pas; orbitaldata blev ændret, så den tidligere tracker-aflæsning blev ryddet.</translation>
+    </message>
+    <message>
+        <source>Requested passes received</source>
+        <translation>Anmodede pas modtaget</translation>
+    </message>
+    <message>
+        <source>Incomplete schedule: %1</source>
+        <translation>Ufuldstændig tidsplan: %1</translation>
+    </message>
+    <message>
+        <source>Pass received; orbital data changed, so the previous tracker reading was cleared.</source>
+        <translation>Pass modtaget; orbitaldata blev ændret, så den tidligere tracker-aflæsning blev ryddet.</translation>
+    </message>
+    <message>
+        <source>Pass received; orbital data changed, so the previous schedule was cleared.</source>
+        <translation>Pass modtaget; orbital data ændret, så den tidligere tidsplan blev ryddet.</translation>
+    </message>
+    <message>
+        <source>Snapshot received; orbital data changed, so previous predictions were cleared.</source>
+        <translation>Snapshot modtaget; orbitaldata ændrede sig, så tidligere forudsigelser blev slettet.</translation>
+    </message>
+    <message>
+        <source>Automatic rotor tracking stopped; review the tracker and rotor.</source>
+        <translation>Automatisk rotorsporing stoppet; gennemgå trackeren og rotoren.</translation>
+    </message>
+    <message>
+        <source>Automatic rotor tracking stopped.</source>
+        <translation>Automatisk rotorsporing stoppet.</translation>
+    </message>
+    <message>
+        <source>Point rotor 1 to satellite</source>
+        <translation>Ret rotor 1 mod satellit</translation>
+    </message>
+    <message>
+        <source>Point rotor 1 to the current satellite position</source>
+        <translation>Peg rotor 1 til den aktuelle satellitposition</translation>
+    </message>
+    <message>
+        <source>Other clients of an external rotor server may issue commands that this tracker cannot detect.</source>
+        <translation>Andre klienter på en ekstern rotorserver kan udstede kommandoer, som denne tracker ikke kan registrere.</translation>
+    </message>
+    <message>
+        <source>Track satellite with rotor 1 automatically</source>
+        <translation>Spor satellit med rotor 1 automatisk</translation>
+    </message>
+    <message>
+        <source>Automatic rotor tracking stopped; verify the rotor has stopped.</source>
+        <translation>Automatisk rotorsporing stoppet; kontrollere, at rotoren er stoppet.</translation>
+    </message>
+    <message>
+        <source>Transponder model</source>
+        <translation>Transponder model</translation>
+    </message>
+    <message>
+        <source>Independent frequencies / FM</source>
+        <translation>Uafhængige frekvenser / FM</translation>
+    </message>
+    <message>
+        <source>Linear: inverting</source>
+        <translation>Lineær: inverterende</translation>
+    </message>
+    <message>
+        <source>Linear: non-inverting</source>
+        <translation>Lineær: ikke-inverterende</translation>
+    </message>
+    <message>
+        <source>Uplink centre offset (kHz)</source>
+        <translation>Uplink center offset (kHz)</translation>
+    </message>
+    <message>
+        <source>Uplink centre offset in kHz</source>
+        <translation>Uplink center offset i kHz</translation>
+    </message>
+    <message>
+        <source>Half bandwidth (kHz)</source>
+        <translation>Halv båndbredde (kHz)</translation>
+    </message>
+    <message>
+        <source>Linear half bandwidth in kHz</source>
+        <translation>Lineær halv båndbredde i kHz</translation>
+    </message>
+    <message>
+        <source>Enter nominal uplink/downlink centre frequencies and half bandwidth for this transponder. This ideal 1:1 mapping is not a satellite catalogue; verify current limits and operating mode.</source>
+        <translation>Indtast nominelle uplink/downlink center frekvenser og halv båndbredde for denne transponder. Denne ideelle 1:1 kortlægning er ikke et satellitkatalog; verificere strømgrænser og driftstilstand.</translation>
+    </message>
+    <message>
+        <source>Uplink centre TX MHz</source>
+        <translation>Uplink center TX MHz</translation>
+    </message>
+    <message>
+        <source>Downlink centre RX MHz</source>
+        <translation>Downlink center RX MHz</translation>
+    </message>
+    <message>
+        <source>Planning start UTC: YYYY-MM-DDTHH:MM:SSZ (empty = now)</source>
+        <translation>Planlægningsstart UTC: ÅÅÅÅ-MM-DDTHH:MM:SSZ (tom = nu)</translation>
+    </message>
+    <message>
+        <source>Optional UTC planning start</source>
+        <translation>Valgfri UTC-planlægningsstart</translation>
+    </message>
+    <message>
+        <source>Minimum sampled elevation (°)</source>
+        <translation>Minimum prøveudtaget højde (°)</translation>
+    </message>
+    <message>
+        <source>Minimum sampled elevation in degrees</source>
+        <translation>Minimum prøvet højde i grader</translation>
+    </message>
+    <message>
+        <source>Number of passes</source>
+        <translation>Antal afleveringer</translation>
+    </message>
+    <message>
+        <source>Number of predicted passes</source>
+        <translation>Antal forudsagte afleveringer</translation>
+    </message>
+    <message>
+        <source>Plan passes</source>
+        <translation>Plan passerer</translation>
+    </message>
+    <message>
+        <source>Predicting passes…</source>
+        <translation>Forudsiger afleveringer...</translation>
+    </message>
+    <message>
+        <source>Enter a valid server and satellite name.</source>
+        <translation>Indtast et gyldigt server- og satellitnavn.</translation>
+    </message>
+    <message>
+        <source>Cancel plan</source>
+        <translation>Annuller plan</translation>
+    </message>
+    <message>
+        <source>Predicting pass %1 of %2…</source>
+        <translation>Forudsiger pass %1 af %2...</translation>
+    </message>
+    <message>
+        <source>Showing %1 of %2 predicted passes at or above the minimum sampled elevation.</source>
+        <translation>Viser %1 af %2 forudsagte gennemløb ved eller over den minimale samplede højde.</translation>
+    </message>
+    <message>
+        <source>Predictions use sampled elevations and the same TLE. Check the TLE epoch and current operating conditions before use.</source>
+        <translation>Forudsigelser bruger samplede højder og samme TLE. Tjek TLE-epoken og de aktuelle driftsforhold før brug.</translation>
+    </message>
+    <message>
+        <source>UTC %1 – %2 · maximum sampled elevation %3° · TLE epoch %4</source>
+        <translation>UTC %1 – %2 · maksimal samplet elevation %3° · TLE-epoke %4</translation>
+    </message>
+    <message>
+        <source>Selected</source>
+        <translation>Valgt</translation>
+    </message>
+    <message>
+        <source>Select</source>
+        <translation>Vælg</translation>
+    </message>
+    <message>
+        <source>Select pass %1</source>
+        <translation>Vælg pass %1</translation>
+    </message>
+    <message>
+        <source>Selected pass UTC: %1 – %2 · maximum sampled elevation %3°</source>
+        <translation>Valgt pass UTC: %1 – %2 · maksimal samplet højde %3°</translation>
+    </message>
+    <message>
+        <source>Satellite: %1</source>
+        <translation>Satellit: %1</translation>
+    </message>
+    <message>
+        <source>Azimuth: %1° · Elevation: %2°</source>
+        <translation>Azimuth: %1° · Højde: %2°</translation>
+    </message>
+    <message>
+        <source>Below the tracker station&apos;s horizon at this snapshot. Verify the pass and station location before operating.</source>
+        <translation>Under trackerstationens horisont på dette øjebliksbillede. Bekræft passet og stationens placering før betjening.</translation>
+    </message>
+    <message>
+        <source>Next AOS/LOS (Unix UTC): %1</source>
+        <translation>Næste AOS/LOS (Unix UTC): %1</translation>
+    </message>
+    <message>
+        <source>Doppler at 100 MHz: %1 Hz</source>
+        <translation>Doppler ved 100 MHz: %1 Hz</translation>
+    </message>
+    <message>
+        <source>Received (UTC): %1</source>
+        <translation>Modtaget (UTC): %1</translation>
+    </message>
+    <message>
+        <source>TLE epoch (UTC): %1</source>
+        <translation>TLE-epoke (UTC): %1</translation>
+    </message>
+    <message>
+        <source>TLE age unavailable</source>
+        <translation>TLE-alder er ikke tilgængelig</translation>
+    </message>
+    <message>
+        <source>TLE epoch is in the future; check clocks.</source>
+        <translation>TLE epoke er i fremtiden; tjekke ure.</translation>
+    </message>
+    <message>
+        <source>TLE is %1 days old; update orbital data before use.</source>
+        <translation>TLE er %1 dage gammel; opdatere orbitaldata før brug.</translation>
+    </message>
+    <message>
+        <source>TLE age: %1 days (check suitability for this satellite).</source>
+        <translation>TLE-alder: %1 dage (tjek egnethed til denne satellit).</translation>
+    </message>
+    <message>
+        <source>A received snapshot does not guarantee current tracking. PREDICT must be running and its orbital data must be maintained.</source>
+        <translation>Et modtaget øjebliksbillede garanterer ikke aktuel sporing. PREDICT skal køre, og dets orbitale data skal vedligeholdes.</translation>
+    </message>
+    <message>
+        <source>Port</source>
+        <translation>Port</translation>
+    </message>
+    <message>
+        <source>Load satellites</source>
+        <translation>Indlæs satellitter</translation>
+    </message>
+    <message>
+        <source>Available tracked satellites</source>
+        <translation>Tilgængelige sporede satellitter</translation>
+    </message>
+    <message>
+        <source>Satellite list received</source>
+        <translation>Satellitliste modtaget</translation>
+    </message>
+    <message>
+        <source>Enter a numeric IP and a valid port.</source>
+        <translation>Indtast en numerisk IP og en gyldig port.</translation>
+    </message>
+    <message>
+        <source>Refresh automatically (2.5 s after each reading)</source>
+        <translation>Opdater automatisk (2,5 s efter hver læsning)</translation>
+    </message>
+    <message>
+        <source>Predict next pass</source>
+        <translation>Forudsig næste pass</translation>
+    </message>
+    <message>
+        <source>Following pass</source>
+        <translation>Efter pas</translation>
+    </message>
+    <message>
+        <source>Cancel prediction</source>
+        <translation>Annuller forudsigelse</translation>
+    </message>
+    <message>
+        <source>Predicting pass…</source>
+        <translation>Forudsiger beståelse...</translation>
+    </message>
+    <message>
+        <source>Pass received</source>
+        <translation>Pass modtaget</translation>
+    </message>
+    <message>
+        <source>Enter a valid server and satellite name for pass prediction.</source>
+        <translation>Indtast et gyldigt server- og satellitnavn til forudsigelse af pas.</translation>
+    </message>
+    <message>
+        <source>Prediction TLE epoch: %1</source>
+        <translation>Forudsigelse TLE-epoke: %1</translation>
+    </message>
+    <message>
+        <source>Orbital data may be stale; verify before use.</source>
+        <translation>Orbitaldata kan være forældede; verificere før brug.</translation>
+    </message>
+    <message>
+        <source>Read the selected satellite first.</source>
+        <translation>Læs den valgte satellit først.</translation>
+    </message>
+    <message>
+        <source>Finish or close the existing satellite QSO draft first.</source>
+        <translation>Afslut eller luk den eksisterende satellit QSO-udkast først.</translation>
+    </message>
+    <message>
+        <source>Review the draft before saving; no radio command was sent.</source>
+        <translation>Gennemgå udkastet, før du gemmer; ingen radiokommando blev sendt.</translation>
+    </message>
+    <message>
+        <source>Nominal uplink TX MHz</source>
+        <translation>Nominel uplink TX MHz</translation>
+    </message>
+    <message>
+        <source>Nominal downlink RX MHz</source>
+        <translation>Nominel downlink RX MHz</translation>
+    </message>
+    <message>
+        <source>Preview Doppler</source>
+        <translation>Forhåndsvisning af Doppler</translation>
+    </message>
+    <message>
+        <source>Corrected TX %1 MHz · RX %2 MHz</source>
+        <translation>Korrigeret TX %1 MHz · RX %2 MHz</translation>
+    </message>
+    <message>
+        <source>Prepare QSO…</source>
+        <translation>Forbered QSO...</translation>
+    </message>
+    <message>
+        <source>Tracker reading expired; read it again.</source>
+        <translation>Tracker-aflæsning udløbet; læs det igen.</translation>
+    </message>
+    <message>
+        <source>Read-only: the tracker controls neither radio nor rotor</source>
+        <translation>Read- only: tracker styrer hverken radio eller rotor</translation>
+    </message>
+    <message>
+        <source>Pass UTC: %1 – %2 · maximum sampled elevation %3°</source>
+        <translation>Pass UTC: %1 - %2 · Maksimal prøvehøjde %3°</translation>
+    </message>
+</context>
+<context>
     <name>PropagationPanel</name>
     <message>
         <source>good</source>
@@ -5747,6 +10908,10 @@ Ekstra felter bevares: %8</translation>
         <translation>Club Log-downloadet indeholder et andet stationskaldesignal; intet blev importeret</translation>
     </message>
     <message>
+        <source>Cannot estimate this import: %1</source>
+        <translation>Kan ikke estimere denne import: %1</translation>
+    </message>
+    <message>
         <source>Club Log download contains an invalid remote QSO identifier; nothing was imported</source>
         <translation>Club Log-downloadet indeholder en ugyldig ekstern QSO-identifikator; intet blev importeret</translation>
     </message>
@@ -5759,12 +10924,36 @@ Ekstra felter bevares: %8</translation>
         <translation>Den midlertidige Club Log-download kan ikke klargøres til forhåndsvisning</translation>
     </message>
     <message>
+        <source>Log file changed before the paper QSL operation</source>
+        <translation>Logfilen blev ændret før papir-QSL-handlingen</translation>
+    </message>
+    <message>
+        <source>Log identity changed before the paper QSL operation</source>
+        <translation>Log-identitet ændret før papir QSL-handlingen</translation>
+    </message>
+    <message>
+        <source>Log file changed during the paper QSL operation</source>
+        <translation>Logfilen blev ændret under papir-QSL-handlingen</translation>
+    </message>
+    <message>
         <source>The original QSO no longer matches the log.</source>
         <translation>Den oprindelige QSO stemmer ikke længere med logbogen.</translation>
     </message>
     <message>
+        <source>Cannot read current QSL status: %1</source>
+        <translation>Kan ikke læse den aktuelle QSL-status: %1</translation>
+    </message>
+    <message>
         <source>The original log is unavailable.</source>
         <translation>Den oprindelige logbog er ikke tilgængelig.</translation>
+    </message>
+    <message>
+        <source>The original log file changed.</source>
+        <translation>Den originale logfil blev ændret.</translation>
+    </message>
+    <message>
+        <source>Log identity changed during email preparation</source>
+        <translation>Log-identitet ændret under forberedelse af e-mail</translation>
     </message>
 </context>
 <context>
@@ -5822,8 +11011,44 @@ Ekstra felter bevares: %8</translation>
         <translation>API-nøglen blev ikke accepteret%1: tjek den på crx.cloud (bruger → My account → my-api) og indsæt den igen under Opsætning → QSL-tjenester</translation>
     </message>
     <message>
+        <source>TQSL cancelled after launch; check LoTW before retrying</source>
+        <translation>TQSL annulleret efter lancering; tjek LoTW før du prøver igen</translation>
+    </message>
+    <message>
+        <source>TQSL received an unexpected LoTW response; check LoTW before retrying (%1)</source>
+        <translation>TQSL modtog et uventet LoTW-svar; tjek LoTW før du prøver igen (%1)</translation>
+    </message>
+    <message>
+        <source>TQSL network failure; check LoTW before retrying (%1)</source>
+        <translation>TQSL netværksfejl; tjek LoTW før du prøver igen (%1)</translation>
+    </message>
+    <message>
+        <source>TQSL: error %1 %2; check LoTW before retrying</source>
+        <translation>TQSL: fejl %1 %2; tjek LoTW før du prøver igen</translation>
+    </message>
+    <message>
+        <source>CRX Logbook: unrecognised response; check the remote log before retrying</source>
+        <translation>CRX Logbog: ikke genkendt svar; tjek fjernloggen, før du prøver igen</translation>
+    </message>
+    <message>
+        <source>CRX Logbook: conflicting success and error; check the remote log before retrying</source>
+        <translation>CRX Logbog: modstridende succes og fejl; tjek fjernloggen, før du prøver igen</translation>
+    </message>
+    <message>
+        <source>CRX Logbook: contradictory HTTP status %1; check the remote log before retrying</source>
+        <translation>CRX-logbog: modstridende HTTP-status %1; tjek fjernloggen, før du prøver igen</translation>
+    </message>
+    <message>
+        <source>CRX Logbook: duplicate response is ambiguous; check the remote log before retrying</source>
+        <translation>CRX-logbog: duplikatsvar er tvetydigt; tjek fjernloggen, før du prøver igen</translation>
+    </message>
+    <message>
         <source>unexpected answer</source>
         <translation>uventet svar</translation>
+    </message>
+    <message>
+        <source>Wavelog: response uncertain; check the remote log before retrying</source>
+        <translation>Bølgelog: respons usikker; tjek fjernloggen, før du prøver igen</translation>
     </message>
     <message>
         <source>Wavelog: already there</source>
@@ -5929,7 +11154,7 @@ Ekstra felter bevares: %8</translation>
     <name>QslCardController</name>
     <message>
         <source>No QSO to make a card for.</source>
-        <translation type="unfinished">Ingen QSO at lave et kort af.</translation>
+        <translation>Ingen QSO at lave et kort af.</translation>
     </message>
 </context>
 <context>
@@ -6339,6 +11564,18 @@ Ekstra felter bevares: %8</translation>
 <context>
     <name>QslDownload</name>
     <message>
+        <source>eQSL: conflicting repeated field %1 in record %2; review the response</source>
+        <translation>eQSL: modstridende gentaget felt %1 i posten %2; gennemgå svaret</translation>
+    </message>
+    <message>
+        <source>eQSL: invalid or incomplete ADIF response</source>
+        <translation>eQSL: ugyldigt eller ufuldstændigt ADIF-svar</translation>
+    </message>
+    <message>
+        <source>QRZ: invalid or incomplete ADIF response</source>
+        <translation>QRZ: ugyldig eller ufuldstændig ADIF respons</translation>
+    </message>
+    <message>
         <source>QRZ: unexpected answer</source>
         <translation>QRZ: uventet svar</translation>
     </message>
@@ -6349,6 +11586,14 @@ Ekstra felter bevares: %8</translation>
     <message>
         <source>QRZ: %1</source>
         <translation>QRZ: %1</translation>
+    </message>
+    <message>
+        <source>QRZ: conflicting repeated field %1 in record %2; review the response</source>
+        <translation>QRZ: modstridende gentagne felt %1 i record %2; gennemgå svaret</translation>
+    </message>
+    <message>
+        <source>eQSL: username and password are required</source>
+        <translation>eQSL: brugernavn og adgangskode er påkrævet</translation>
     </message>
     <message>
         <source>eQSL: download stopped</source>
@@ -6367,8 +11612,20 @@ Ekstra felter bevares: %8</translation>
         <translation>eQSL: filen blev ikke lavet (%1)</translation>
     </message>
     <message>
+        <source>QRZ: logbook API key is required</source>
+        <translation>QRZ: logbog API nøgle er påkrævet</translation>
+    </message>
+    <message>
+        <source>QRZ Logbook refused the confirmation request (HTTP %1). Check the Logbook API key and subscription.</source>
+        <translation>QRZ Logbog nægtede bekræftelsen anmodning (HTTP %1). Tjek logbog API-nøgle og abonnement.</translation>
+    </message>
+    <message>
         <source>QRZ: download stopped</source>
         <translation>QRZ: hentning stoppet</translation>
+    </message>
+    <message>
+        <source>QRZ: pagination could not continue safely; no confirmations were imported</source>
+        <translation>QRZ: paginering kunne ikke fortsætte sikkert; ingen bekræftelser blev importeret</translation>
     </message>
 </context>
 <context>
@@ -6446,6 +11703,62 @@ Ekstra felter bevares: %8</translation>
         <translation>fejl</translation>
     </message>
     <message>
+        <source>Save LoTW report</source>
+        <translation>Gem LoTW rapport</translation>
+    </message>
+    <message>
+        <source>Text files (*.txt)</source>
+        <translation>Tekstfiler (*.txt)</translation>
+    </message>
+    <message>
+        <source>LoTW report saved.</source>
+        <translation>LoTW rapport gemt.</translation>
+    </message>
+    <message>
+        <source>This candidate has changed or is no longer available. Run the download again.</source>
+        <translation>Denne kandidat har ændret sig eller er ikke længere tilgængelig. Kør download igen.</translation>
+    </message>
+    <message>
+        <source>own location updated</source>
+        <translation>Eget sted opdateret</translation>
+    </message>
+    <message>
+        <source>details updated</source>
+        <translation>ajourførte oplysninger</translation>
+    </message>
+    <message>
+        <source>other profile</source>
+        <translation>anden profil</translation>
+    </message>
+    <message>
+        <source>ambiguous</source>
+        <translation>tvetydighed</translation>
+    </message>
+    <message>
+        <source>location differs</source>
+        <translation>placering forskellige</translation>
+    </message>
+    <message>
+        <source>database error</source>
+        <translation>databasefejl</translation>
+    </message>
+    <message>
+        <source>invalid</source>
+        <translation>ugyldig</translation>
+    </message>
+    <message>
+        <source>QSO IDs: %1</source>
+        <translation>QSO-id &apos;er: %1</translation>
+    </message>
+    <message>
+        <source>%1 (%2): %3 new, %4 already marked, %5 not matched, %6 invalid, %7 ambiguous, %8 database errors</source>
+        <translation>%1 (%2): %3 nye %4 allerede markeret %5 ikke matchede %6 ugyldig %7 tvetydighed %8 databasefejl</translation>
+    </message>
+    <message>
+        <source>database errors</source>
+        <translation>databasefejl</translation>
+    </message>
+    <message>
         <source>No confirmations downloaded yet: use LoTW, eQSL or QRZ in the QSL tab.</source>
         <translation>Ingen bekræftelser hentet endnu: brug LoTW, eQSL eller QRZ under fanen QSL.</translation>
     </message>
@@ -6470,6 +11783,22 @@ Ekstra felter bevares: %8</translation>
         <translation>Alt</translation>
     </message>
     <message>
+        <source>Details updated</source>
+        <translation>Opdaterede detaljer</translation>
+    </message>
+    <message>
+        <source>Own location updated</source>
+        <translation>Eget sted opdateret</translation>
+    </message>
+    <message>
+        <source>Ambiguous</source>
+        <translation>Ambiguous</translation>
+    </message>
+    <message>
+        <source>Location differences</source>
+        <translation>Beliggenhedsforskelle</translation>
+    </message>
+    <message>
         <source>only new DXCC</source>
         <translation>kun nye DXCC</translation>
     </message>
@@ -6480,6 +11809,14 @@ Ekstra felter bevares: %8</translation>
     <message>
         <source>Pick a row</source>
         <translation>Vælg en række</translation>
+    </message>
+    <message>
+        <source>Candidates are from the saved download summary; recheck the current log before acting.</source>
+        <translation>Kandidater er fra det gemte downloadresumé; tjek den aktuelle log igen, før du handler.</translation>
+    </message>
+    <message>
+        <source>Open QSO</source>
+        <translation>Åbn QSO</translation>
     </message>
     <message>
         <source>The eQSL card of a row shows up here.</source>
@@ -6498,6 +11835,10 @@ Ekstra felter bevares: %8</translation>
         <translation>Åbn QSO&apos;en</translation>
     </message>
     <message>
+        <source>Save LoTW report…</source>
+        <translation>Gem LoTW-rapport...</translation>
+    </message>
+    <message>
         <source>Copy as text</source>
         <translation>Kopiér som tekst</translation>
     </message>
@@ -6512,6 +11853,462 @@ Ekstra felter bevares: %8</translation>
     <message>
         <source>Close</source>
         <translation>Luk</translation>
+    </message>
+</context>
+<context>
+    <name>QslOcrDialog</name>
+    <message>
+        <source>Read QSL image locally</source>
+        <translation>Læs QSL-billede lokalt</translation>
+    </message>
+    <message>
+        <source>Review every result</source>
+        <translation>Gennemgå hvert resultat</translation>
+    </message>
+    <message>
+        <source>Select a local QSL image</source>
+        <translation>Vælg et lokalt QSL-billede</translation>
+    </message>
+    <message>
+        <source>Images (*.png *.jpg *.jpeg *.tif *.tiff *.bmp *.webp)</source>
+        <translation>Billeder (*.png *.jpg *.jpeg *.tif *.tiff *.bmp *.webp)</translation>
+    </message>
+    <message>
+        <source>All files (*)</source>
+        <translation>Alle filer (*)</translation>
+    </message>
+    <message>
+        <source>Local OCR is a suggestion only. Verify calls, dates, times and every other field against the image. It does not change the QSO or confirmation status.</source>
+        <translation>Lokal OCR er kun et forslag. Bekræft opkald, datoer, klokkeslæt og hvert andet felt mod billedet. Det ændrer ikke QSO eller bekræftelsesstatus.</translation>
+    </message>
+    <message>
+        <source>Choose image…</source>
+        <translation>Vælg billede...</translation>
+    </message>
+    <message>
+        <source>No image selected</source>
+        <translation>Intet billede valgt</translation>
+    </message>
+    <message>
+        <source>Read image</source>
+        <translation>Læs billede</translation>
+    </message>
+    <message>
+        <source>Engine: %1 · English model</source>
+        <translation>Motor: %1 · Engelsk model</translation>
+    </message>
+    <message>
+        <source>Tesseract OCR is not installed or not on the search path.</source>
+        <translation>Tesseract OCR er ikke installeret eller ikke på søgestien.</translation>
+    </message>
+    <message>
+        <source>Reading locally…</source>
+        <translation>Læser lokalt...</translation>
+    </message>
+    <message>
+        <source>Recognized text</source>
+        <translation>Genkendt tekst</translation>
+    </message>
+    <message>
+        <source>Unverified suggestions — choose a callsign or enter one manually. Optional date and time filters use UTC and apply only when selected.</source>
+        <translation>Ubekræftede forslag — vælg et kaldesignal, eller indtast et manuelt. Valgfri dato- og tidsfiltre bruger UTC og gælder kun, når de er valgt.</translation>
+    </message>
+    <message>
+        <source>Choose a callsign…</source>
+        <translation>Vælg et kaldesignal...</translation>
+    </message>
+    <message>
+        <source>Manual callsign</source>
+        <translation>Manuelt kaldesignal</translation>
+    </message>
+    <message>
+        <source>similar calls</source>
+        <translation>lignende opkald</translation>
+    </message>
+    <message>
+        <source>Include similar calls (one character added, removed, substituted or adjacent swap)</source>
+        <translation>Inkluder lignende opkald (et tegn tilføjet, fjernet, erstattet eller tilstødende swap)</translation>
+    </message>
+    <message>
+        <source>Similar matches are suggestions only; verify each callsign on the image, including any slash.</source>
+        <translation>Lignende kampe er kun forslag; verificere hvert kaldesignal på billedet, inklusive enhver skråstreg.</translation>
+    </message>
+    <message>
+        <source>A suggested time may be local. Confirm the UTC time and date before searching; no time-zone conversion is applied.</source>
+        <translation>Et foreslået tidspunkt kan være lokalt. Bekræft UTC tid og dato før søgning; ingen tidszonekonvertering anvendes.</translation>
+    </message>
+    <message>
+        <source>Manual UTC date YYYY-MM-DD</source>
+        <translation>Manuel UTC dato YYYY-MM-DD</translation>
+    </message>
+    <message>
+        <source>Manual UTC date</source>
+        <translation>Manuel UTC-dato</translation>
+    </message>
+    <message>
+        <source>Manual UTC time HH:MM</source>
+        <translation>Manuel UTC tid HH:MM</translation>
+    </message>
+    <message>
+        <source>Manual UTC time</source>
+        <translation>Manuel UTC-tid</translation>
+    </message>
+    <message>
+        <source>Manual date or time overrides its selected suggestion. Date and time filter the search; band and mode remain suggestions for review. Ambiguous dates require an explicit choice.</source>
+        <translation>Manuel dato eller tid tilsidesætter det valgte forslag. Dato og tid filtrerer søgningen; band og mode forbliver forslag til gennemgang. Tvetydige datoer kræver et eksplicit valg.</translation>
+    </message>
+    <message>
+        <source>Results for: %1</source>
+        <translation>Resultater for: %1</translation>
+    </message>
+    <message>
+        <source>No matches for the selected search criteria in the current log.</source>
+        <translation>Ingen matcher for de valgte søgekriterier i den aktuelle log.</translation>
+    </message>
+    <message>
+        <source>similar — verify</source>
+        <translation>lignende — verificere</translation>
+    </message>
+    <message>
+        <source>invalid recorded timestamp: %1</source>
+        <translation>ugyldigt registreret tidsstempel: %1</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Fjern</translation>
+    </message>
+    <message>
+        <source>Remove QSO %1 from selection</source>
+        <translation>Fjern QSO %1 fra valget</translation>
+    </message>
+    <message>
+        <source>Low-confidence words (below 75/100; not a probability)</source>
+        <translation>Ord med lav tillid (under 75/100; ikke en sandsynlighed)</translation>
+    </message>
+    <message>
+        <source>Suggested callsigns</source>
+        <translation>Foreslåede kaldesignaler</translation>
+    </message>
+    <message>
+        <source>Find exact callsign</source>
+        <translation>Find det nøjagtige kaldesignal</translation>
+    </message>
+    <message>
+        <source>Cancel search</source>
+        <translation>Annuller søgning</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Dato</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Tid</translation>
+    </message>
+    <message>
+        <source>Band</source>
+        <translation>Bånd</translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <translation>Tilstand</translation>
+    </message>
+    <message>
+        <source>Showing the first 100 matches; refine the search separately.</source>
+        <translation>Viser de første 100 kampe; forfine søgningen separat.</translation>
+    </message>
+    <message>
+        <source>Some suggestions are omitted; review the complete OCR text.</source>
+        <translation>Nogle forslag er udeladt; gennemgå den komplette OCR-tekst.</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Annullér</translation>
+    </message>
+    <message>
+        <source>Temporary image copy · SHA-256 %1…</source>
+        <translation>Midlertidig billedkopi · SHA-256 %1...</translation>
+    </message>
+    <message>
+        <source>Selected for attachment: %1</source>
+        <translation>Valgt til vedhæftning: %1</translation>
+    </message>
+    <message>
+        <source>Approval stores the OCR image copy and recognized text with the selected QSO; it does not mark them confirmed.</source>
+        <translation>Godkendelse gemmer OCR-billedkopien og genkendt tekst med den valgte QSO; det markerer dem ikke som bekræftede.</translation>
+    </message>
+    <message>
+        <source>Approve and attach copy</source>
+        <translation>Godkend og vedlæg kopi</translation>
+    </message>
+    <message>
+        <source>Cancel save</source>
+        <translation>Annuller gem</translation>
+    </message>
+    <message>
+        <source>Saved: %1 QSO, %2 new links</source>
+        <translation>Gemt: %1 QSO, %2 nye links</translation>
+    </message>
+    <message>
+        <source>Use Import scan or image in the QSO detail to attach a different file separately.</source>
+        <translation>Brug Importer scanning eller billede i QSO-detaljerne for at vedhæfte en anden fil separat.</translation>
+    </message>
+    <message>
+        <source>Select QSO %1 for attachment</source>
+        <translation>Vælg QSO %1 til vedhæftning</translation>
+    </message>
+    <message>
+        <source>Use Import scan or image in the QSO detail to attach the original separately.</source>
+        <translation>Brug Importér scanning eller billede i detaljer QSO til at vedhæfte originalen separat.</translation>
+    </message>
+    <message>
+        <source>Unverified suggestions — select a callsign to search the current log.</source>
+        <translation>Uverificerede forslag - vælg et kaldesignal for at søge i den aktuelle log.</translation>
+    </message>
+    <message>
+        <source>No exact callsign matches in the current log.</source>
+        <translation>Ingen præcis kaldesignal matcher i den aktuelle log.</translation>
+    </message>
+</context>
+<context>
+    <name>QslOcrHistoryDialog</name>
+    <message>
+        <source>OCR acquisition history</source>
+        <translation>OCR-opkøbshistorik</translation>
+    </message>
+    <message>
+        <source>Review every affected QSO</source>
+        <translation>Gennemgå alle berørte QSO&apos;er</translation>
+    </message>
+    <message>
+        <source>Undo links created by this acquisition for up to %1 QSO? Existing or later-used links are protected. The image and audit record remain.</source>
+        <translation>Vil du fortryde links oprettet af dette erhvervelse for op til %1 QSO? Eksisterende eller senere anvendte links er beskyttet. Billed- og revisionsoptegnelsen forbliver.</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Annullér</translation>
+    </message>
+    <message>
+        <source>Undo acquisition links</source>
+        <translation>Fortryd anskaffelseslinks</translation>
+    </message>
+    <message>
+        <source>An acquisition can involve several QSO. Review every target before undoing it.</source>
+        <translation>Et opkøb kan involvere flere QSO&apos;er. Gennemgå hvert mål, før du fortryder det.</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>Opdater</translation>
+    </message>
+    <message>
+        <source>Newer</source>
+        <translation>Nyere</translation>
+    </message>
+    <message>
+        <source>Saved transcription revisions</source>
+        <translation>Gemte transskriptionsrevisioner</translation>
+    </message>
+    <message>
+        <source>Older</source>
+        <translation>Ældre</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Luk</translation>
+    </message>
+    <message>
+        <source>Revision %1 · %2</source>
+        <translation>Revision %1 · %2</translation>
+    </message>
+    <message>
+        <source>No saved revisions.</source>
+        <translation>Ingen gemte revisioner.</translation>
+    </message>
+    <message>
+        <source>This revision is truncated in the viewer.</source>
+        <translation>Denne revision er afkortet i fremviseren.</translation>
+    </message>
+    <message>
+        <source>Working…</source>
+        <translation>Arbejder…</translation>
+    </message>
+    <message>
+        <source>Undone</source>
+        <translation>Fortryd</translation>
+    </message>
+    <message>
+        <source>No OCR acquisitions for this QSO.</source>
+        <translation>Ingen OCR-opkøb for denne QSO.</translation>
+    </message>
+    <message>
+        <source>Image SHA-256: %1</source>
+        <translation>Billede SHA-256: %1</translation>
+    </message>
+    <message>
+        <source>Affected QSO (new links are marked +):</source>
+        <translation>Berørt QSO (nye links er markeret med +):</translation>
+    </message>
+    <message>
+        <source>changed or unavailable</source>
+        <translation>ændret eller utilgængelig</translation>
+    </message>
+    <message>
+        <source>Recognized text (first 4096 characters)</source>
+        <translation>Genkendt tekst (første 4096 tegn)</translation>
+    </message>
+    <message>
+        <source>Operator-reviewed transcription (optional; previous revisions are retained)</source>
+        <translation>Operatørreviewet transskription (valgfrit; tidligere revisioner bibeholdes)</translation>
+    </message>
+    <message>
+        <source>The OCR preview is truncated; enter the reviewed text explicitly.</source>
+        <translation>OCR-forhåndsvisningen afkortes; indtast den gennemgåede tekst eksplicit.</translation>
+    </message>
+    <message>
+        <source>Save reviewed text</source>
+        <translation>Gem gennemgået tekst</translation>
+    </message>
+    <message>
+        <source>Review history…</source>
+        <translation>Gennemgå historik...</translation>
+    </message>
+    <message>
+        <source>Latest review: %1</source>
+        <translation>Seneste anmeldelse: %1</translation>
+    </message>
+    <message>
+        <source>No reviewed transcription saved</source>
+        <translation>Ingen gennemgået transskription gemt</translation>
+    </message>
+    <message>
+        <source>Undo is unavailable because a link is legacy, changed or missing. Review manually.</source>
+        <translation>Fortryd er ikke tilgængelig, fordi et link er forældet, ændret eller mangler. Gennemgå manuelt.</translation>
+    </message>
+    <message>
+        <source>Undo acquisition…</source>
+        <translation>Fortryd anskaffelse...</translation>
+    </message>
+    <message>
+        <source>Undone at %1</source>
+        <translation>Fortryd ved %1</translation>
+    </message>
+</context>
+<context>
+    <name>QslPlanner</name>
+    <message>
+        <source>Log unavailable or route invalid</source>
+        <translation>Log utilgængelig eller rute ugyldig</translation>
+    </message>
+    <message>
+        <source>Invalid saved QSL route cost</source>
+        <translation>Ugyldig gemt QSL-rutepris</translation>
+    </message>
+    <message>
+        <source>Saved QSL route cost does not match the route</source>
+        <translation>Gemte QSL-ruteomkostninger matcher ikke ruten</translation>
+    </message>
+    <message>
+        <source>Cannot read award data while planning: %1</source>
+        <translation>Kan ikke læse præmiedata under planlægning: %1</translation>
+    </message>
+    <message>
+        <source>Invalid ADIF extra fields</source>
+        <translation>Ugyldige ADIF ekstra felter</translation>
+    </message>
+    <message>
+        <source>Invalid ADIF extra field value</source>
+        <translation>Ugyldig ADIF ekstra feltværdi</translation>
+    </message>
+    <message>
+        <source>Ambiguous ADIF extra fields</source>
+        <translation>Tvetydige ADIF ekstra felter</translation>
+    </message>
+    <message>
+        <source>Cannot read QSO %1 while planning: %2</source>
+        <translation>Kan ikke læse QSO %1 under planlægning: %2</translation>
+    </message>
+</context>
+<context>
+    <name>QslServiceHints</name>
+    <message>
+        <source>LoTW · ARRL</source>
+        <translation>LoTW · ARRL</translation>
+    </message>
+    <message>
+        <source>LoTW · callbook</source>
+        <translation>LoTW · opkaldsbog</translation>
+    </message>
+    <message>
+        <source>LoTW</source>
+        <translation>LoTW</translation>
+    </message>
+    <message>
+        <source>eQSL · member</source>
+        <translation>eQSL · medlem</translation>
+    </message>
+    <message>
+        <source>eQSL · callbook</source>
+        <translation>eQSL · opkaldsbog</translation>
+    </message>
+    <message>
+        <source>eQSL</source>
+        <translation>eQSL</translation>
+    </message>
+    <message>
+        <source>ARRL list: uploaded to LoTW within the last 365 days; not a QSO confirmation.</source>
+        <translation>ARRL-liste: uploadet til LoTW inden for de sidste 365 dage; ikke en QSO-bekræftelse.</translation>
+    </message>
+    <message>
+        <source>Callbook indication if available; dim means unknown, not a negative result.</source>
+        <translation>Opkaldsbogsindikation, hvis tilgængelig; dim betyder ukendt, ikke et negativt resultat.</translation>
+    </message>
+    <message>
+        <source>Listed in the official eQSL membership directory.</source>
+        <translation>Opført i den officielle eQSL medlemskab mappe.</translation>
+    </message>
+    <message>
+        <source>The callbook reports that this station accepts eQSL.</source>
+        <translation>I telefonbogen meldes det, at denne station accepterer eQSL.</translation>
+    </message>
+    <message>
+        <source>eQSL membership is unknown for this callsign.</source>
+        <translation>eQSL medlemskab er ukendt for dette kaldenavn.</translation>
+    </message>
+    <message>
+        <source>QRZ profile</source>
+        <translation>QRZ- profil</translation>
+    </message>
+    <message>
+        <source>QRZ</source>
+        <translation>QRZ</translation>
+    </message>
+    <message>
+        <source>Callbook profile lookup; it does not verify QRZ Logbook use.</source>
+        <translation>Callbook profil opslag; det ikke kontrollere QRZ Logbook brug.</translation>
+    </message>
+    <message>
+        <source>HamQTH profile</source>
+        <translation>HamQTH-profil</translation>
+    </message>
+    <message>
+        <source>HamQTH</source>
+        <translation>HamQTH</translation>
+    </message>
+    <message>
+        <source>Callbook profile lookup; it does not verify logbook use.</source>
+        <translation>Callbook profil opslag; det ikke kontrollere logbog brug.</translation>
+    </message>
+    <message>
+        <source>CRX</source>
+        <translation>CRX</translation>
+    </message>
+    <message>
+        <source>The other station&apos;s service status is unavailable.</source>
+        <translation>Den anden stations servicestatus er ikke tilgængelig.</translation>
+    </message>
+    <message>
+        <source>HRDLog</source>
+        <translation>HRDLog</translation>
     </message>
 </context>
 <context>
@@ -6709,12 +12506,240 @@ Ekstra felter bevares: %8</translation>
         <translation>Min locator</translation>
     </message>
     <message>
+        <source>Review contest serial association</source>
+        <translation>Anmeldelseskonkurrence seriel forening</translation>
+    </message>
+    <message>
+        <source>Verify this association against your contest records. The request will be linked to this QSO; the QSO and serial will not be changed. Other conflicts can still prevent the repair.</source>
+        <translation>Verificer denne forbindelse mod dine konkurrenceregistre. Anmodningen vil blive knyttet til denne QSO; QSO og seriel vil ikke blive ændret. Andre konflikter kan stadig forhindre reparationen.</translation>
+    </message>
+    <message>
+        <source>QSO %1 · serial %2 · band %3 · event %4
+Session %5
+Authority %6 · station %7
+Request %8</source>
+        <translation>QSO %1 · seriel %2 · band %3 · begivenhed %4
+Session %5
+Myndighed %6 · station %7
+Anmodning %8</translation>
+    </message>
+    <message>
+        <source>Restore association</source>
+        <translation>Genopret forening</translation>
+    </message>
+    <message>
+        <source>ADIF repair history</source>
+        <translation>ADIF reparation historie</translation>
+    </message>
+    <message>
+        <source>Most recent 20 repairs. Original values are kept for review; this view does not restore them.</source>
+        <translation>De seneste 20 reparationer. Originale værdier holdes til gennemgang; denne visning ikke genoprette dem.</translation>
+    </message>
+    <message>
+        <source>Revision %1 · %2</source>
+        <translation>Revision %1 · %2</translation>
+    </message>
+    <message>
+        <source>Original:</source>
+        <translation>Original:</translation>
+    </message>
+    <message>
+        <source>(truncated)</source>
+        <translation>(trunkeret)</translation>
+    </message>
+    <message>
+        <source>Kept keys:</source>
+        <translation>Holdt nøgler:</translation>
+    </message>
+    <message>
+        <source>After repair:</source>
+        <translation>Efter reparation:</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Luk</translation>
+    </message>
+    <message>
+        <source>Cloud conflict history · read only</source>
+        <translation>Cloud konflikthistorie · kun læse</translation>
+    </message>
+    <message>
+        <source>These are versions retained by the cloud server. They do not change the local QSO.</source>
+        <translation>Disse er versioner, der opbevares af cloud-serveren. De ændrer ikke den lokale QSO.</translation>
+    </message>
+    <message>
+        <source>Loading cloud history…</source>
+        <translation>Indlæser skyhistorik...</translation>
+    </message>
+    <message>
+        <source>No cloud conflict history for this QSO.</source>
+        <translation>Ingen cloud konflikt historie for denne QSO.</translation>
+    </message>
+    <message>
+        <source>Revision %1 · %2 · deleted: %3</source>
+        <translation>Revision %1 · %2 · slettet: %3</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>ukendt</translation>
+    </message>
+    <message>
+        <source>yes</source>
+        <translation>ja</translation>
+    </message>
+    <message>
+        <source>no</source>
+        <translation>nej</translation>
+    </message>
+    <message>
+        <source>Older history: metadata unavailable</source>
+        <translation>Ældre historie: metadata ikke tilgængelige</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>Forrige</translation>
+    </message>
+    <message>
+        <source>Page %1</source>
+        <translation>Side %1</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>Næste</translation>
+    </message>
+    <message>
+        <source>Recorded activation changes</source>
+        <translation>Registrerede aktiveringsændringer</translation>
+    </message>
+    <message>
+        <source>These are application-recorded changes, not proof of the physical site or operator. Profile IDs refer to the recorded selection, not historical profile contents. Long values may be shortened.</source>
+        <translation>Disse er application- registrerede ændringer, ikke bevis for det fysiske sted eller operatør. Profil- id &apos;er refererer til det registrerede valg, ikke historisk profilindhold. Lange værdier kan forkortes.</translation>
+    </message>
+    <message>
+        <source>%1 · %2 · programme %3 · reference %4 · grid %5 · profile ID %6
+Additional references: %7</source>
+        <translation>%1 · %2 · program %3 · henvisning %4 · gitter %5 · profil- ID %6
+Supplerende referencer: %7</translation>
+    </message>
+    <message>
+        <source>%1 · %2 · recorded state is invalid or too large to display</source>
+        <translation>%1 · %2 · indspillet tilstand er ugyldig eller for stor til at vise</translation>
+    </message>
+    <message>
+        <source>Keep the existing association</source>
+        <translation>Behold den eksisterende forening</translation>
+    </message>
+    <message>
+        <source>Active session: %1</source>
+        <translation>Aktiv session: %1</translation>
+    </message>
+    <message>
+        <source>The session could not be checked; reload and review it before saving.</source>
+        <translation>Sessionen kunne ikke kontrolleres; genindlæs og gennemse den før du gemmer.</translation>
+    </message>
+    <message>
+        <source>Review recovered activation</source>
+        <translation>Gennemgang genvundet aktivering</translation>
+    </message>
+    <message>
+        <source>The QSO overlaps an uncertain activation period. Check the original records and enter only known values. Review any existing session association below. Applying changes the draft; save the QSO separately.</source>
+        <translation>QSO overlapper en usikker aktiveringsperiode. Tjek de oprindelige records og indtast kun kendte værdier. Gennemgå alle eksisterende sessionsassociationer nedenfor. Brug ændringer af udkastet; gem QSO separat.</translation>
+    </message>
+    <message>
+        <source>Existing session identifier: %1</source>
+        <translation>Eksisterende sessionsidentifikator: %1</translation>
+    </message>
+    <message>
+        <source>Remove this session association</source>
+        <translation>Fjern denne session- association</translation>
+    </message>
+    <message>
+        <source>Optional: choose a recorded session only after checking its dates and your records. Selection does not prove the QSO belongs to it.</source>
+        <translation>Valgfrit: vælg kun en optaget session efter at have kontrolleret dens datoer og dine optegnelser. Valg beviser ikke QSO tilhører den.</translation>
+    </message>
+    <message>
+        <source>Review recorded changes…</source>
+        <translation>Gennemgå registrerede ændringer...</translation>
+    </message>
+    <message>
+        <source>Previous sessions</source>
+        <translation>Tidligere sessioner</translation>
+    </message>
+    <message>
+        <source>Next sessions</source>
+        <translation>Næste sessioner</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>Valgt: %1</translation>
+    </message>
+    <message>
         <source>Station call</source>
         <translation>Stationens kaldesignal</translation>
     </message>
     <message>
         <source>Operator</source>
         <translation>Operatør</translation>
+    </message>
+    <message>
+        <source>My POTA reference</source>
+        <translation>Min POTA-reference</translation>
+    </message>
+    <message>
+        <source>My SOTA reference</source>
+        <translation>Min SOTA-reference</translation>
+    </message>
+    <message>
+        <source>My WWFF reference</source>
+        <translation>Min WWFF-reference</translation>
+    </message>
+    <message>
+        <source>My IOTA reference</source>
+        <translation>Min IOTA reference</translation>
+    </message>
+    <message>
+        <source>Apply reviewed values</source>
+        <translation>Anvend gennemgåede værdier</translation>
+    </message>
+    <message>
+        <source>Review derived values</source>
+        <translation>Gennemgå afledte værdier</translation>
+    </message>
+    <message>
+        <source>Uses the formulas and numeric locale recorded with this QSO (%1). Review the proposed values; applying changes the draft only. Save the QSO separately.</source>
+        <translation>Bruger formlerne og de numeriske landestandarder, der er registreret med denne QSO (%1). Gennemgå de foreslåede værdier; ved at anvende ændrer kun udkastet. Gem QSO&apos;en separat.</translation>
+    </message>
+    <message>
+        <source>Apply to draft</source>
+        <translation>Anvend på kladde</translation>
+    </message>
+    <message>
+        <source>The QSO or draft changed; review the calculation again.</source>
+        <translation>QSO eller udkast ændret; gennemgå beregningen igen.</translation>
+    </message>
+    <message>
+        <source>Recovered activation period is uncertain. Review the site, references and operator against your records.</source>
+        <translation>Genoprettet aktiveringsperiode er usikker. Gennemgå webstedet, referencerne og operatøren i forhold til dine optegnelser.</translation>
+    </message>
+    <message>
+        <source>Review activation…</source>
+        <translation>Gennemgå aktivering...</translation>
+    </message>
+    <message>
+        <source>Derived values may be stale: %1. Recorded inputs or results may have changed, or the calculation may be inconsistent; values are not recalculated automatically.</source>
+        <translation>Afledte værdier kan være forældede: %1. Registrerede input eller resultater kan have ændret sig, eller beregningen kan være inkonsistent; værdier genberegnes ikke automatisk.</translation>
+    </message>
+    <message>
+        <source>Derived-field provenance cannot be checked for this QSO. Review the stored values and formula manually.</source>
+        <translation>Afledt felt herkomst kan ikke kontrolleres for denne QSO. Gennemgå de lagrede værdier og formlen manuelt.</translation>
+    </message>
+    <message>
+        <source>Review calculation…</source>
+        <translation>Gennemgå beregningen...</translation>
+    </message>
+    <message>
+        <source>Force DXCC…</source>
+        <translation>Tving DXCC...</translation>
     </message>
     <message>
         <source>Band RX</source>
@@ -6753,8 +12778,44 @@ Ekstra felter bevares: %8</translation>
         <translation>Y ja · N nej · R anmodet · Q i kø · I ignorér · M ændret · V verificeret</translation>
     </message>
     <message>
+        <source>Contest transmitter</source>
+        <translation>Contest sender</translation>
+    </message>
+    <message>
+        <source>Not assigned</source>
+        <translation>Ikke tildelt</translation>
+    </message>
+    <message>
+        <source>Invalid saved value: %1</source>
+        <translation>Ugyldig gemt værdi: %1</translation>
+    </message>
+    <message>
+        <source>Received zone and location</source>
+        <translation>Modtagezone og -sted</translation>
+    </message>
+    <message>
+        <source>Clearing the received exchange also clears its saved numeric SRX value.</source>
+        <translation>Sletning af den modtagne udveksling sletter også dens gemte numeriske SRX-værdi.</translation>
+    </message>
+    <message>
         <source>Fields without a column of their own, kept exactly as they arrived (adif_extra). They go back out on export.</source>
         <translation>Felter uden deres egen kolonne, gemt præcis som de kom ind (adif_extra). De går ud igen ved eksport.</translation>
+    </message>
+    <message>
+        <source>(empty)</source>
+        <translation>(tom)</translation>
+    </message>
+    <message>
+        <source>This QSO contains repeated identical ADIF field names. The guided repair cannot safely choose between them. Keep a backup and ask for assistance before changing this QSO.</source>
+        <translation>Denne QSO indeholder gentagne identiske ADIF-feltnavne. Den guidede reparation kan ikke sikkert vælge mellem dem. Opbevar en sikkerhedskopi og bed om hjælp, før du ændrer denne QSO.</translation>
+    </message>
+    <message>
+        <source>I reviewed the selected original values</source>
+        <translation>Jeg har gennemgået de valgte oprindelige værdier</translation>
+    </message>
+    <message>
+        <source>Resolve conflicting fields</source>
+        <translation>Løs modstridende felter</translation>
     </message>
     <message>
         <source>FIELD_NAME</source>
@@ -6767,6 +12828,14 @@ Ekstra felter bevares: %8</translation>
     <message>
         <source>+ Add</source>
         <translation>+ Tilføj</translation>
+    </message>
+    <message>
+        <source>Cloud conflict history…</source>
+        <translation>Cloud konflikt historie...</translation>
+    </message>
+    <message>
+        <source>ADIF repair history…</source>
+        <translation>ADIF reparationshistorik...</translation>
     </message>
     <message>
         <source>No earlier revisions: this QSO has never been edited.</source>
@@ -6813,6 +12882,10 @@ Ekstra felter bevares: %8</translation>
         <translation>tom</translation>
     </message>
     <message>
+        <source>Confirm state</source>
+        <translation>Bekræft tilstand</translation>
+    </message>
+    <message>
         <source>Undo</source>
         <translation>Fortryd</translation>
     </message>
@@ -6853,6 +12926,30 @@ Ekstra felter bevares: %8</translation>
         <translation>ubekræftet</translation>
     </message>
     <message>
+        <source>This QSO contains conflicting ADIF fields. Some displayed values may be incomplete. Saving and exporting this QSO are disabled until the conflict is resolved.</source>
+        <translation>Denne QSO indeholder modstridende ADIF-felter. Nogle viste værdier kan være ufuldstændige. Gem og eksport af denne QSO er deaktiveret, indtil konflikten er løst.</translation>
+    </message>
+    <message>
+        <source>This QSO could not be read safely. Some displayed values may be incomplete. Saving and exporting are disabled; keep a backup and ask for assistance.</source>
+        <translation>Denne QSO kunne ikke læses sikkert. Nogle viste værdier kan være ufuldstændige. Gem og eksport er deaktiveret; holde en backup og bede om hjælp.</translation>
+    </message>
+    <message>
+        <source>Could not read the contest serial association; review before changing this QSO.</source>
+        <translation>Kunne ikke læse konkurrencens serieforening; gennemgå, før du ændrer denne QSO.</translation>
+    </message>
+    <message>
+        <source>Contest serial: %1 · %2 · event %3 · authority %4. Band, session and sent serial are locked; a correction workflow is not yet available.</source>
+        <translation>Konkurrenceserie: %1 · %2 · begivenhed %3 · myndighed %4. Band, session og sendt serie er låst; en korrektionsarbejdsgang er endnu ikke tilgængelig.</translation>
+    </message>
+    <message>
+        <source>Review serial association…</source>
+        <translation>Gennemgå seriel tilknytning...</translation>
+    </message>
+    <message>
+        <source>No unambiguous missing association was found.</source>
+        <translation>Der blev ikke fundet nogen entydig manglende association.</translation>
+    </message>
+    <message>
         <source>soft delete · kept in history</source>
         <translation>blødt slettet · bevaret i historikken</translation>
     </message>
@@ -6870,11 +12967,11 @@ Ekstra felter bevares: %8</translation>
     </message>
     <message>
         <source>Read image with local OCR…</source>
-        <translation type="unfinished"></translation>
+        <translation>Læs billede med lokal OCR...</translation>
     </message>
     <message>
         <source>OCR acquisition history…</source>
-        <translation type="unfinished"></translation>
+        <translation>OCR-opkøbshistorik...</translation>
     </message>
 </context>
 <context>
@@ -6884,16 +12981,24 @@ Ekstra felter bevares: %8</translation>
         <translation>QSO-kort</translation>
     </message>
     <message>
+        <source>Path preview</source>
+        <translation>Forhåndsvisning af sti</translation>
+    </message>
+    <message>
         <source>Station or contact coordinates missing</source>
         <translation>Koordinater for station eller forbindelse mangler</translation>
     </message>
     <message>
+        <source>Approximate destination (DXCC centre)</source>
+        <translation>Omtrentlig destination (DXCC-center)</translation>
+    </message>
+    <message>
         <source>Satellite</source>
-        <translation type="unfinished">Satelit</translation>
+        <translation>Satelit</translation>
     </message>
     <message>
         <source>Replay</source>
-        <translation type="unfinished">Gentag dekodninger</translation>
+        <translation>Gentag dekodninger</translation>
     </message>
 </context>
 <context>
@@ -7141,6 +13246,297 @@ Ekstra felter bevares: %8</translation>
     <message>
         <source>LoTW confirmation (month)</source>
         <translation>LoTW-bekræftelse (måned)</translation>
+    </message>
+</context>
+<context>
+    <name>RadioNetDialog</name>
+    <message>
+        <source>Radio net manager</source>
+        <translation>Radio net manager</translation>
+    </message>
+    <message>
+        <source>Roster entries do not create QSO</source>
+        <translation>Rosterposter opretter ikke QSO</translation>
+    </message>
+    <message>
+        <source>Edit participant</source>
+        <translation>Rediger deltager</translation>
+    </message>
+    <message>
+        <source>Save participant</source>
+        <translation>Gem deltager</translation>
+    </message>
+    <message>
+        <source>The log changed; reopen the editor.</source>
+        <translation>Loggen blev ændret; genåbn editoren.</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Annullér</translation>
+    </message>
+    <message>
+        <source>Details updated · %1 · %2</source>
+        <translation>Detaljer opdateret · %1 · %2</translation>
+    </message>
+    <message>
+        <source>Details updated</source>
+        <translation>Opdaterede detaljer</translation>
+    </message>
+    <message>
+        <source>Radio net session</source>
+        <translation>Radionet session</translation>
+    </message>
+    <message>
+        <source>New session name</source>
+        <translation>Nyt sessionsnavn</translation>
+    </message>
+    <message>
+        <source>New radio net session name</source>
+        <translation>Nyt radionetsessionsnavn</translation>
+    </message>
+    <message>
+        <source>Start session</source>
+        <translation>Start session</translation>
+    </message>
+    <message>
+        <source>Close session</source>
+        <translation>Luk session</translation>
+    </message>
+    <message>
+        <source>Reopen</source>
+        <translation>Åbn igen</translation>
+    </message>
+    <message>
+        <source>Radio net reminders unavailable: %1</source>
+        <translation>Radionetpåmindelser er ikke tilgængelige: %1</translation>
+    </message>
+    <message>
+        <source>Reminder due for %1 — select session</source>
+        <translation>Påmindelse forfalder til %1 — vælg session</translation>
+    </message>
+    <message>
+        <source>Started: %1 UTC</source>
+        <translation>Startet: %1 UTC</translation>
+    </message>
+    <message>
+        <source>Start or select a session.</source>
+        <translation>Start eller vælg en session.</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Kaldesignal</translation>
+    </message>
+    <message>
+        <source>Participant callsign</source>
+        <translation>Deltager kaldesignal</translation>
+    </message>
+    <message>
+        <source>Participant differs from QSO call</source>
+        <translation>Deltager adskiller sig fra QSO-opkald</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Navn</translation>
+    </message>
+    <message>
+        <source>Participant name</source>
+        <translation>Deltager navn</translation>
+    </message>
+    <message>
+        <source>Notes</source>
+        <translation>Noter</translation>
+    </message>
+    <message>
+        <source>Participant notes</source>
+        <translation>Deltagernotater</translation>
+    </message>
+    <message>
+        <source>Check in</source>
+        <translation>Tjek ind</translation>
+    </message>
+    <message>
+        <source>Next turn</source>
+        <translation>Næste tur</translation>
+    </message>
+    <message>
+        <source>Participants</source>
+        <translation>Deltagere</translation>
+    </message>
+    <message>
+        <source>Participant status for %1</source>
+        <translation>Deltagerstatus for %1</translation>
+    </message>
+    <message>
+        <source>Present</source>
+        <translation>Til stede</translation>
+    </message>
+    <message>
+        <source>Waiting</source>
+        <translation>Venter</translation>
+    </message>
+    <message>
+        <source>Absent</source>
+        <translation>Fraværende</translation>
+    </message>
+    <message>
+        <source>Departed</source>
+        <translation>Rejste</translation>
+    </message>
+    <message>
+        <source>Move %1 up</source>
+        <translation>Flyt %1 op</translation>
+    </message>
+    <message>
+        <source>Move %1 down</source>
+        <translation>Flyt %1 ned</translation>
+    </message>
+    <message>
+        <source>Participants: %1 · Present: %2 · Waiting: %3 · Absent: %4 · Departed: %5 · Check-ins: %6</source>
+        <translation>Deltagere: %1 · Tilstede: %2 · Venter: %3 · Fraværende: %4 · Afgang: %5 · Indtjekning: %6</translation>
+    </message>
+    <message>
+        <source>Session history</source>
+        <translation>Sessionshistorie</translation>
+    </message>
+    <message>
+        <source>Newer</source>
+        <translation>Nyere</translation>
+    </message>
+    <message>
+        <source>Older</source>
+        <translation>Ældre</translation>
+    </message>
+    <message>
+        <source>Reminder set for %1 UTC</source>
+        <translation>Påmindelse indstillet til %1 UTC</translation>
+    </message>
+    <message>
+        <source>Reminder cleared</source>
+        <translation>Påmindelsen er ryddet</translation>
+    </message>
+    <message>
+        <source>Reminder (seconds)</source>
+        <translation>Påmindelse (sekunder)</translation>
+    </message>
+    <message>
+        <source>Reminder duration in seconds</source>
+        <translation>Påmindelsens varighed i sekunder</translation>
+    </message>
+    <message>
+        <source>Set reminder</source>
+        <translation>Indstil påmindelse</translation>
+    </message>
+    <message>
+        <source>Clear reminder</source>
+        <translation>Klar påmindelse</translation>
+    </message>
+    <message>
+        <source>Reminder in %1 s</source>
+        <translation>Påmindelse i %1 s</translation>
+    </message>
+    <message>
+        <source>Reminder due</source>
+        <translation>Påmindelse forfalder</translation>
+    </message>
+    <message>
+        <source>Session started</source>
+        <translation>Session startede</translation>
+    </message>
+    <message>
+        <source>Session closed</source>
+        <translation>Session lukket</translation>
+    </message>
+    <message>
+        <source>Session reopened</source>
+        <translation>Session genåbnet</translation>
+    </message>
+    <message>
+        <source>Checked in · %1 · %2</source>
+        <translation>Tjekket ind · %1 · %2</translation>
+    </message>
+    <message>
+        <source>Checked in</source>
+        <translation>Tjekket ind</translation>
+    </message>
+    <message>
+        <source>Turn</source>
+        <translation>Drej</translation>
+    </message>
+    <message>
+        <source>Order changed</source>
+        <translation>Ordren ændret</translation>
+    </message>
+    <message>
+        <source>Status: %1</source>
+        <translation>Status: %1</translation>
+    </message>
+    <message>
+        <source>Export radio net session</source>
+        <translation>Eksporter radionetsession</translation>
+    </message>
+    <message>
+        <source>JSON files (*.json)</source>
+        <translation>JSON-filer (*.json)</translation>
+    </message>
+    <message>
+        <source>Session exported.</source>
+        <translation>Session eksporteret.</translation>
+    </message>
+    <message>
+        <source>Export failed: %1</source>
+        <translation>Eksport mislykkedes: %1</translation>
+    </message>
+    <message>
+        <source>Export JSON…</source>
+        <translation>Eksporter JSON...</translation>
+    </message>
+    <message>
+        <source>Cancel export</source>
+        <translation>Annuller eksport</translation>
+    </message>
+    <message>
+        <source>Finish or close the existing radio-net QSO draft first.</source>
+        <translation>Afslut eller luk det eksisterende radionet QSO-udkast først.</translation>
+    </message>
+    <message>
+        <source>Edit…</source>
+        <translation>Rediger...</translation>
+    </message>
+    <message>
+        <source>Edit participant %1</source>
+        <translation>Rediger deltager %1</translation>
+    </message>
+    <message>
+        <source>New QSO…</source>
+        <translation>Ny QSO...</translation>
+    </message>
+    <message>
+        <source>Prepare QSO for %1</source>
+        <translation>Forbered QSO til %1</translation>
+    </message>
+    <message>
+        <source>Reported session QSO</source>
+        <translation>Rapporteret session QSO</translation>
+    </message>
+    <message>
+        <source>Show history</source>
+        <translation>Vis historik</translation>
+    </message>
+    <message>
+        <source>Show reported QSO</source>
+        <translation>Vis rapporteret QSO</translation>
+    </message>
+    <message>
+        <source>Reported metadata may come from an imported log and does not prove local participation.</source>
+        <translation>Rapporterede metadata kan komme fra en importeret log og beviser ikke lokal deltagelse.</translation>
+    </message>
+    <message>
+        <source>Reported participant: %1</source>
+        <translation>Indberettet deltager: %1</translation>
+    </message>
+    <message>
+        <source>Recent session history (latest 200)</source>
+        <translation>Seneste sessionshistorik (seneste 200)</translation>
     </message>
 </context>
 <context>
@@ -7734,6 +14130,88 @@ Ekstra felter bevares: %8</translation>
     </message>
 </context>
 <context>
+    <name>RoverDialog</name>
+    <message>
+        <source>Rover location history</source>
+        <translation>Rover placeringshistorik</translation>
+    </message>
+    <message>
+        <source>Manual QSO locations; no radio control</source>
+        <translation>Manuelle QSO-placeringer; ingen radiostyring</translation>
+    </message>
+    <message>
+        <source>A session records locator changes. New manual QSO use the position for their UTC minute. Other incoming QSO are not changed.</source>
+        <translation>En session registrerer lokaliseringsændringer. Ny manuel QSO bruger positionen for deres UTC-minut. Andre indgående QSO ændres ikke.</translation>
+    </message>
+    <message>
+        <source>If positions change in the same minute, or an activation is active, enter My grid explicitly in the full QSO dialog.</source>
+        <translation>Hvis positionerne ændres i samme minut, eller en aktivering er aktiv, skal du udtrykkeligt indtaste Mit gitter i den fulde QSO-dialog.</translation>
+    </message>
+    <message>
+        <source>New rover session name</source>
+        <translation>Nyt navn på rover-session</translation>
+    </message>
+    <message>
+        <source>Station locator</source>
+        <translation>Stationslokaliser</translation>
+    </message>
+    <message>
+        <source>Rover station locator</source>
+        <translation>Rover station locator</translation>
+    </message>
+    <message>
+        <source>Start rover</source>
+        <translation>Start rover</translation>
+    </message>
+    <message>
+        <source>Record position</source>
+        <translation>Optag position</translation>
+    </message>
+    <message>
+        <source>Close rover</source>
+        <translation>Luk rover</translation>
+    </message>
+    <message>
+        <source>Active: %1 · current locator: %2</source>
+        <translation>Aktiv: %1 · nuværende locator: %2</translation>
+    </message>
+    <message>
+        <source>No active rover session</source>
+        <translation>Ingen aktiv rover-session</translation>
+    </message>
+    <message>
+        <source>Rover session history</source>
+        <translation>Rover session historie</translation>
+    </message>
+</context>
+<context>
+    <name>SettingsTransfer</name>
+    <message>
+        <source>Unsupported station profile field: %1</source>
+        <translation>Ikke-understøttet stationsprofilfelt: %1</translation>
+    </message>
+    <message>
+        <source>Unsupported settings section: %1</source>
+        <translation>Ikke-understøttet indstillingssektion: %1</translation>
+    </message>
+    <message>
+        <source>Invalid or unsupported cluster sources</source>
+        <translation>Ugyldige eller ikke-understøttede klyngekilder</translation>
+    </message>
+    <message>
+        <source>Invalid or unsupported radio profile field</source>
+        <translation>Ugyldigt eller ikke-understøttet radioprofilfelt</translation>
+    </message>
+    <message>
+        <source>Invalid or unsupported rotor gateway configuration</source>
+        <translation>Ugyldig eller ikke-understøttet rotor-gateway-konfiguration</translation>
+    </message>
+    <message>
+        <source>Invalid or unsupported watched files</source>
+        <translation>Ugyldige eller ikke-understøttede overvågede filer</translation>
+    </message>
+</context>
+<context>
     <name>SetupDialog</name>
     <message>
         <source>Setup</source>
@@ -7824,6 +14302,174 @@ Ekstra felter bevares: %8</translation>
         <translation>ADIF-logge (*.adi *.adif)</translation>
     </message>
     <message>
+        <source>Yes</source>
+        <translation>Ja</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Nej</translation>
+    </message>
+    <message>
+        <source>Title: %1</source>
+        <translation>Titel: %1</translation>
+    </message>
+    <message>
+        <source>Revision: %1</source>
+        <translation>Revision: %1</translation>
+    </message>
+    <message>
+        <source>Callsigns: %1</source>
+        <translation>Kaldesignaler: %1</translation>
+    </message>
+    <message>
+        <source>Dates: %1 – %2</source>
+        <translation>Datoer: %1 – %2</translation>
+    </message>
+    <message>
+        <source>Source: %1</source>
+        <translation>Kilde: %1</translation>
+    </message>
+    <message>
+        <source>Verified: %1</source>
+        <translation>Verificeret: %1</translation>
+    </message>
+    <message>
+        <source>Bands: %1</source>
+        <translation>Bånd: %1</translation>
+    </message>
+    <message>
+        <source>Modes: %1</source>
+        <translation>Tilstande: %1</translation>
+    </message>
+    <message>
+        <source>Objectives: %1</source>
+        <translation>Mål: %1</translation>
+    </message>
+    <message>
+        <source>Station profile UUID: %1</source>
+        <translation>Stationsprofil UUID: %1</translation>
+    </message>
+    <message>
+        <source>All profiles</source>
+        <translation>Alle profiler</translation>
+    </message>
+    <message>
+        <source>Archived: %1</source>
+        <translation>Arkiveret: %1</translation>
+    </message>
+    <message>
+        <source>Watch: %1</source>
+        <translation>Ur: %1</translation>
+    </message>
+    <message>
+        <source>Watch objectives only: %1</source>
+        <translation>Kun urmål: %1</translation>
+    </message>
+    <message>
+        <source>unchanged</source>
+        <translation>uændret</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>aktiv</translation>
+    </message>
+    <message>
+        <source>Imported settings: state %1 · port %2. Applying changes the link immediately.</source>
+        <translation>Importerede indstillinger: angiv %1 · port %2. Anvendelse ændrer linket med det samme.</translation>
+    </message>
+    <message>
+        <source>Settings file saved, but its summary could not be read: %1</source>
+        <translation>Indstillingsfilen blev gemt, men dens oversigt kunne ikke læses: %1</translation>
+    </message>
+    <message>
+        <source>Settings file saved. Excluded: %1 credential-related entries and %2 unclassified entries.</source>
+        <translation>Indstillingsfil gemt. Ekskluderet: %1 legitimationsrelaterede poster og %2 uklassificerede poster.</translation>
+    </message>
+    <message>
+        <source>Mark API request reviewed</source>
+        <translation>Marker API-anmodning gennemgået</translation>
+    </message>
+    <message>
+        <source>Have you checked the original request, the log and any external effects? This records that you reviewed an unknown outcome; it does not modify or resend any QSO. The reviewed key remains blocked without automatic expiry. Do not retry blindly with another key.</source>
+        <translation>Har du tjekket den oprindelige anmodning, loggen og eventuelle eksterne effekter? Dette registrerer, at du har gennemgået et ukendt resultat; den ændrer eller sender ikke nogen QSO igen. Den gennemgåede nøgle forbliver blokeret uden automatisk udløb. Forsøg ikke blindt igen med en anden nøgle.</translation>
+    </message>
+    <message>
+        <source>Review recorded; the original outcome remains unknown.</source>
+        <translation>Anmeldelse optaget; det oprindelige resultat forbliver ukendt.</translation>
+    </message>
+    <message>
+        <source>Review uncertain API notifications</source>
+        <translation>Gennemgå usikre API-meddelelser</translation>
+    </message>
+    <message>
+        <source>Have you checked these contacts and the affected services? The delivery outcome can remain unknown. This clears the warning without sending anything and retains the recorded API response for another 30 days.</source>
+        <translation>Har du tjekket disse kontakter og de berørte tjenester? Leveringsresultatet kan forblive ukendt. Dette rydder advarslen uden at sende noget og bevarer det registrerede API-svar i yderligere 30 dage.</translation>
+    </message>
+    <message>
+        <source>Warning cleared; delivery may still be unknown.</source>
+        <translation>Advarsel slettet; levering kan stadig være ukendt.</translation>
+    </message>
+    <message>
+        <source>Review LoTW batch</source>
+        <translation>Gennemgå LoTW-batch</translation>
+    </message>
+    <message>
+        <source>After an application crash, TQSL may still be running; wait until it stops. Clear this checkpoint only after checking the original batch in LoTW and correcting local QSO statuses. Clearing does not mark any QSO as sent and can allow another upload.</source>
+        <translation>Efter et programnedbrud kører TQSL muligvis stadig; vent til det stopper. Ryd kun dette kontrolpunkt efter at have kontrolleret den originale batch i LoTW og rettet lokale QSO-statusser. Rydning markerer ikke nogen QSO som sendt og kan tillade en anden upload.</translation>
+    </message>
+    <message>
+        <source>Review HRDLog request</source>
+        <translation>Gennemgå HRDLog-anmodning</translation>
+    </message>
+    <message>
+        <source>Check the original QSO in HRDLog and correct its local status before clearing this warning. Clearing it does not mark the QSO as sent and can permit another request.</source>
+        <translation>Tjek den originale QSO i HRDLog og ret dens lokale status, før du sletter denne advarsel. Sletning markerer ikke QSO&apos;en som sendt og kan tillade en anden anmodning.</translation>
+    </message>
+    <message>
+        <source>Review Wavelog request</source>
+        <translation>Gennemgå Wavelog-anmodning</translation>
+    </message>
+    <message>
+        <source>Check the original QSO in the Wavelog station identified below and correct its local status before clearing this warning. Clearing it does not mark the QSO as sent and can permit another request.</source>
+        <translation>Kontroller den originale QSO i Wavelog-stationen, der er identificeret nedenfor, og ret dens lokale status, før du sletter denne advarsel. Sletning markerer ikke QSO&apos;en som sendt og kan tillade en anden anmodning.</translation>
+    </message>
+    <message>
+        <source>Review CRX request</source>
+        <translation>Gennemgå CRX-anmodning</translation>
+    </message>
+    <message>
+        <source>Check the original QSO in the remote CRX log and correct its local status before clearing this warning. Clearing it does not mark the QSO as sent and permits another request.</source>
+        <translation>Kontroller den originale QSO i den eksterne CRX-log, og ret dens lokale status, før du sletter denne advarsel. Sletning markerer ikke QSO&apos;en som sendt og tillader en anden anmodning.</translation>
+    </message>
+    <message>
+        <source>Recover CRX request without original log</source>
+        <translation>Gendan CRX-anmodning uden original log</translation>
+    </message>
+    <message>
+        <source>Use this only if the original log file is unavailable or was replaced. Have you checked the remote CRX log? This records your review, clears the warning and permits another request. It does not update any local QSO; a retry may create a duplicate.</source>
+        <translation>Brug kun dette, hvis den originale logfil er utilgængelig eller blev erstattet. Har du tjekket den eksterne CRX-log? Dette registrerer din anmeldelse, rydder advarslen og tillader en anden anmodning. Den opdaterer ikke nogen lokal QSO; et genforsøg kan skabe en dublet.</translation>
+    </message>
+    <message>
+        <source>Export settings</source>
+        <translation>Eksporter indstillinger</translation>
+    </message>
+    <message>
+        <source>JSON files (*.json)</source>
+        <translation>JSON-filer (*.json)</translation>
+    </message>
+    <message>
+        <source>Review settings file</source>
+        <translation>Gennemgå indstillingsfilen</translation>
+    </message>
+    <message>
+        <source>Export protected credentials</source>
+        <translation>Eksporter beskyttede legitimationsoplysninger</translation>
+    </message>
+    <message>
+        <source>Import protected credentials</source>
+        <translation>Importer beskyttede legitimationsoplysninger</translation>
+    </message>
+    <message>
         <source>Backup folder</source>
         <translation>Mappe til sikkerhedskopier</translation>
     </message>
@@ -7834,6 +14480,218 @@ Ekstra felter bevares: %8</translation>
     <message>
         <source>DecoDXLog %1 · Qt %2 · %3</source>
         <translation>DecoDXLog %1 · Qt %2 · %3</translation>
+    </message>
+    <message>
+        <source>Transfer settings</source>
+        <translation>Overførselsindstillinger</translation>
+    </message>
+    <message>
+        <source>Export portable settings and station profiles to JSON. Passwords are excluded. Some settings and external resources are not yet included; keep a full backup of your log.</source>
+        <translation>Eksporter bærbare indstillinger og stationsprofiler til JSON. Adgangskoder er udelukket. Nogle indstillinger og eksterne ressourcer er endnu ikke inkluderet; holde en fuld backup af din log.</translation>
+    </message>
+    <message>
+        <source>Contest and activation sessions, their serial numbers, and local API access keys stay with the original log or computer. Keep a log backup and create new API keys on the destination.</source>
+        <translation>Konkurrence- og aktiveringssessioner, deres serienumre og lokale API-adgangsnøgler forbliver med den originale log eller computer. Hold en log backup og opret nye API nøgler på destinationen.</translation>
+    </message>
+    <message>
+        <source>The settings file can contain identifying details of QSOs referenced by award claims.</source>
+        <translation>Indstillingsfilen kan indeholde identificerende detaljer om QSO&apos;er, der henvises til af priskrav.</translation>
+    </message>
+    <message>
+        <source>Export settings…</source>
+        <translation>Eksporter indstillinger...</translation>
+    </message>
+    <message>
+        <source>Review settings file…</source>
+        <translation>Gennemgå indstillingsfil...</translation>
+    </message>
+    <message>
+        <source>A settings import is pending for: %1</source>
+        <translation>En indstillingsimport afventer for: %1</translation>
+    </message>
+    <message>
+        <source>Cancel pending settings import</source>
+        <translation>Annullér import af verserende indstillinger</translation>
+    </message>
+    <message>
+        <source>Pending settings import cancelled.</source>
+        <translation>Afventer indstillinger import annulleret.</translation>
+    </message>
+    <message>
+        <source>Portable settings: %1 · Device settings: %2 · Station profiles: %3 (%4 new) · Resources: %5. Existing profiles and conflicting resources are kept.</source>
+        <translation>Bærbare indstillinger: %1 · Enhedsindstillinger: %2 · Stationsprofiler: %3 (%4 ny) · Ressourcer: %5. Eksisterende profiler og modstridende ressourcer bevares.</translation>
+    </message>
+    <message>
+        <source>Saved reports: %1 · Contest goals: %2 · DX campaigns: %3 · QSL costs: %4 · QSL selections: %5 · Current activity report: %6. Existing items with the same identity are kept.</source>
+        <translation>Reddede rapporter: %1 · Contest mål: %2 · DX kampagner: %3 · QSL- omkostninger: %4 · QSL- valg: %5 · Aktuel aktivitetsrapport: %6Eksisterende genstande med samme identitet opbevares.</translation>
+    </message>
+    <message>
+        <source>yes</source>
+        <translation>ja</translation>
+    </message>
+    <message>
+        <source>no</source>
+        <translation>nej</translation>
+    </message>
+    <message>
+        <source>Award claims: %1 · ready: %2 · already present: %3 · with missing QSOs: %4. These counts are checked again at import; see the activity log for skipped claims.</source>
+        <translation>Award claims: %1 · ready: %2 · allerede til stede: %3 · med manglende QSOs: %4. Disse tal kontrolleres igen ved import; se aktivitetsloggen for skippede krav.</translation>
+    </message>
+    <message>
+        <source>Claims with missing QSOs (first five): %1</source>
+        <translation>Krav med manglende QSOs (første fem): %1</translation>
+    </message>
+    <message>
+        <source>Possible matching QSOs (candidate count in parentheses): %1. Suggestions are not linked automatically.</source>
+        <translation>Muligt matchende QSOs (kandidattal i parenteser): %1. Forslag er ikke forbundet automatisk.</translation>
+    </message>
+    <message>
+        <source>Review each suggested QSO before choosing it. Only selected matches are imported; changed or deleted QSOs stop the import.</source>
+        <translation>Gennemgå hver foreslået QSO før du vælger det. Kun valgte kampe importeres; ændres eller slettes QSOs stoppe importen.</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>Forrige</translation>
+    </message>
+    <message>
+        <source>Page %1 of %2</source>
+        <translation>Side %1 af %2</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>Næste</translation>
+    </message>
+    <message>
+        <source>Do not associate</source>
+        <translation>Må ikke associeres</translation>
+    </message>
+    <message>
+        <source>The imported activity report replaces the current report filter in this log.</source>
+        <translation>Den importerede aktivitetsrapport erstatter det nuværende rapporteringsfilter i denne log.</translation>
+    </message>
+    <message>
+        <source>Excluded from export: %1 credential-related entries and %2 unclassified entries.</source>
+        <translation>Ekskluderet eksport: %1-relaterede angivelser og %2-uklassificerede angivelser.</translation>
+    </message>
+    <message>
+        <source>Imported portable settings replace the corresponding settings on this computer when you restart.</source>
+        <translation>Importerede bærbare indstillinger erstatter tilsvarende indstillinger på denne computer, når du genstarter.</translation>
+    </message>
+    <message>
+        <source>This file includes the number of backups to keep. A lower number can remove older backup copies during future cleanup. Check the backup settings after import.</source>
+        <translation>Denne fil indeholder antallet af sikkerhedskopier at holde. Et lavere antal kan fjerne ældre sikkerhedskopier under fremtidig oprydning. Tjek sikkerhedskopi indstillinger efter import.</translation>
+    </message>
+    <message>
+        <source>Saved log filters are merged by name. Existing conflicting filters are kept; filters from older files with an unidentifiable station are skipped.</source>
+        <translation>Gemte logfiltre fusioneres ved navn. Eksisterende modstridende filtre holdes; filtre fra ældre filer med en uidentificerbar station er sprunget over.</translation>
+    </message>
+    <message>
+        <source>Existing CRX logbook and Wavelog station selections are kept when these services are already configured here.</source>
+        <translation>Eksisterende CRX logbog og Wavelog station valg holdes, når disse tjenester allerede er konfigureret her.</translation>
+    </message>
+    <message>
+        <source>An existing cloud account keeps its server and synchronization preferences.</source>
+        <translation>En eksisterende cloud-konto holder sin server og synkronisering præferencer.</translation>
+    </message>
+    <message>
+        <source>Cluster sources are merged by identity. Login commands are included only in the protected credentials file; restart after importing settings and disable the matching source before restoring commands.</source>
+        <translation>Klynge kilder fusioneres af identitet. Login kommandoer er kun inkluderet i den beskyttede legitimationsfil; genstart efter import af indstillinger og deaktivere matchende kilde før gendannelse kommandoer.</translation>
+    </message>
+    <message>
+        <source>Include device settings (review ports and paths after import)</source>
+        <translation>Inkludér enhedsindstillinger (gennemse porte og stier efter import)</translation>
+    </message>
+    <message>
+        <source>Imported watched files and Decodium recovery are disabled until you review their paths. CAT sharing, automatic rotor following and band routing also stay off.</source>
+        <translation>Importerede overvågede filer og Dectinal recovery er deaktiveret, indtil du gennemgår deres stier. CAT deling, automatisk rotor følger og band routing også holde sig væk.</translation>
+    </message>
+    <message>
+        <source>The imported N1MM port waits for review in the connection settings; the local port is kept.</source>
+        <translation>Den importerede N1MM port venter på gennemgang i forbindelse indstillinger; den lokale port er bevaret.</translation>
+    </message>
+    <message>
+        <source>The imported local API port waits for review in the connection settings; the local port is kept.</source>
+        <translation>Den importerede lokale API-port venter på gennemgang i forbindelse indstillinger; den lokale port er holdt.</translation>
+    </message>
+    <message>
+        <source>Imported UDP addresses and port wait for review in the connection settings; local values are kept.</source>
+        <translation>Importerede UDP-adresser og port venter på gennemgang i forbindelsesindstillingerne; lokale værdier bevares.</translation>
+    </message>
+    <message>
+        <source>Imported DecoLink and HamHub settings wait for review in the connection settings; local values are kept.</source>
+        <translation>Importerede DecoLink- og HamHub-indstillinger venter på gennemgang i forbindelsesindstillingerne; lokale værdier bevares.</translation>
+    </message>
+    <message>
+        <source>Radio profiles are merged by identity. Existing profiles and the active local selection are kept.</source>
+        <translation>Radioprofiler slås sammen efter identitet. Eksisterende profiler og det aktive lokale udvalg bevares.</translation>
+    </message>
+    <message>
+        <source>Existing window mirrors are kept. Imported mirrors start with mouse forwarding disabled; review their target before enabling it.</source>
+        <translation>Eksisterende vinduesspejle bevares. Importerede spejle starter med videresendelse af mus deaktiveret; gennemgå deres mål, før du aktiverer det.</translation>
+    </message>
+    <message>
+        <source>Prepare import for next start</source>
+        <translation>Forbered import til næste start</translation>
+    </message>
+    <message>
+        <source>Import prepared. Close and reopen DecoDXLog with this log to apply it.</source>
+        <translation>Import forberedt. Luk og genåbn DecoDXLog med denne log for at anvende den.</translation>
+    </message>
+    <message>
+        <source>Protected service credentials</source>
+        <translation>Beskyttede serviceoplysninger</translation>
+    </message>
+    <message>
+        <source>Optional separate encrypted file for service accounts, including station-specific accounts. Import station profiles first. Existing credentials stay unchanged. Automatic QSL uploads are paused during import and can be re-enabled afterwards.</source>
+        <translation>Valgfri separat krypteret fil til servicekonti, inklusive stationsspecifikke konti. Importer stationsprofiler først. Eksisterende legitimationsoplysninger forbliver uændrede. Automatiske QSL-uploads sættes på pause under import og kan genaktiveres efterfølgende.</translation>
+    </message>
+    <message>
+        <source>The DecoDXLog Cloud sign-in is not included. Sign in again on the destination computer after importing.</source>
+        <translation>DecoDXLog Cloud-login er ikke inkluderet. Log ind igen på destinationscomputeren efter import.</translation>
+    </message>
+    <message>
+        <source>If a HamHub credential is imported, the HamHub link stays off until you enable it again.</source>
+        <translation>Hvis en HamHub-legitimationsoplysninger importeres, forbliver HamHub-linket deaktiveret, indtil du aktiverer det igen.</translation>
+    </message>
+    <message>
+        <source>New cluster sources are imported disabled. Restore their credentials and commands, then enable them when ready. Existing sources are unchanged.</source>
+        <translation>Nye klyngekilder importeres deaktiveret. Gendan deres legitimationsoplysninger og kommandoer, og aktiver dem, når du er klar. Eksisterende kilder er uændrede.</translation>
+    </message>
+    <message>
+        <source>The protected file also contains cluster login commands. Import settings and restart first, then disable each matching cluster source before restoring commands. Restored commands are stored in the normal settings file.</source>
+        <translation>Den beskyttede fil indeholder også klyngeloginkommandoer. Importer indstillinger og genstart først, deaktiver derefter hver matchende klyngekilde, før du gendanner kommandoer. Gendannede kommandoer gemmes i den normale indstillingsfil.</translation>
+    </message>
+    <message>
+        <source>A restored legacy Club Log application API key is saved in the system keystore. Older existing keys may still be in the normal settings file.</source>
+        <translation>En gendannet ældre Club Log-applikation API-nøgle gemmes i systemets nøglelager. Ældre eksisterende nøgler kan stadig være i den normale indstillingsfil.</translation>
+    </message>
+    <message>
+        <source>Export available credentials even if some need review</source>
+        <translation>Eksporter tilgængelige legitimationsoplysninger, selvom nogle har brug for gennemgang</translation>
+    </message>
+    <message>
+        <source>The file will be incomplete if credentials are unavailable. They remain unchanged on this computer; the result reports how many were omitted.</source>
+        <translation>Filen vil være ufuldstændig, hvis legitimationsoplysningerne ikke er tilgængelige. De forbliver uændrede på denne computer; resultatet viser, hvor mange der blev udeladt.</translation>
+    </message>
+    <message>
+        <source>Protected credential transfer needs the system keychain and OpenSSL.</source>
+        <translation>Beskyttet overførsel af legitimationsoplysninger kræver systemets nøglering og OpenSSL.</translation>
+    </message>
+    <message>
+        <source>File password (at least 12 characters for export)</source>
+        <translation>Filadgangskode (mindst 12 tegn til eksport)</translation>
+    </message>
+    <message>
+        <source>Repeat password for export</source>
+        <translation>Gentag adgangskoden til eksport</translation>
+    </message>
+    <message>
+        <source>Export protected credentials…</source>
+        <translation>Eksporter beskyttede legitimationsoplysninger...</translation>
+    </message>
+    <message>
+        <source>Import protected credentials…</source>
+        <translation>Importer beskyttede legitimationsoplysninger...</translation>
     </message>
     <message>
         <source>Log file</source>
@@ -7870,6 +14728,10 @@ Ekstra felter bevares: %8</translation>
     <message>
         <source>Load newer cty.csv…</source>
         <translation>Hent en nyere cty.csv…</translation>
+    </message>
+    <message>
+        <source>CTY.DAT: %1. Updated automatically; CTY.CSV supplies DXCC numbers and remains the fallback.</source>
+        <translation>CTY.DAT: %1. Opdateres automatisk; CTY.CSV leverer DXCC-numre og forbliver reserven.</translation>
     </message>
     <message>
         <source>Source: %1. Updated files: country-files.com (AD1C). New QSOs from Decodium and manual entries get DXCC, country, zones and continent automatically; imported ADIF is kept as it is.</source>
@@ -7936,6 +14798,38 @@ Ekstra felter bevares: %8</translation>
         <translation>Samme kaldesignal, bånd og mode/submode inden for dette vindue tæller som det samme QSO.</translation>
     </message>
     <message>
+        <source>Accessibility</source>
+        <translation>Tilgængelighed</translation>
+    </message>
+    <message>
+        <source>Interface size</source>
+        <translation>Interface størrelse</translation>
+    </message>
+    <message>
+        <source>Normal (100%)</source>
+        <translation>Normal (100 %)</translation>
+    </message>
+    <message>
+        <source>Large (125%)</source>
+        <translation>Stor (125 %)</translation>
+    </message>
+    <message>
+        <source>Very large (150%)</source>
+        <translation>Meget stor (150 %)</translation>
+    </message>
+    <message>
+        <source>Restart DecoDXLog to apply the interface size.</source>
+        <translation>Genstart DecoDXLog for at anvende grænsefladestørrelsen.</translation>
+    </message>
+    <message>
+        <source>High contrast</source>
+        <translation>Høj kontrast</translation>
+    </message>
+    <message>
+        <source>Increased spacing</source>
+        <translation>Øget mellemrum</translation>
+    </message>
+    <message>
         <source>Theme</source>
         <translation>Tema</translation>
     </message>
@@ -8000,6 +14894,18 @@ Ekstra felter bevares: %8</translation>
         <translation>Decodium / WSJT-X UDP</translation>
     </message>
     <message>
+        <source>Imported UDP settings are waiting for review. Loading them below does not change the connection until you press Apply.</source>
+        <translation>Importerede UDP-indstillinger venter på gennemgang. Indlæsning af dem nedenfor ændrer ikke forbindelsen, før du trykker på Anvend.</translation>
+    </message>
+    <message>
+        <source>Use imported UDP settings</source>
+        <translation>Brug importerede UDP-indstillinger</translation>
+    </message>
+    <message>
+        <source>Discard imported UDP settings</source>
+        <translation>Kassér importerede UDP-indstillinger</translation>
+    </message>
+    <message>
         <source>Port</source>
         <translation>Port</translation>
     </message>
@@ -8052,8 +14958,196 @@ Ekstra felter bevares: %8</translation>
         <translation>ikke fundet: vælg den</translation>
     </message>
     <message>
+        <source>Imported N1MM port %1 is waiting for review. Loading it below does not start the listener until you press Apply.</source>
+        <translation>Importeret N1MM-port %1 venter på gennemgang. Indlæsning af det nedenfor starter ikke lytteren, før du trykker på Anvend.</translation>
+    </message>
+    <message>
+        <source>Use imported port</source>
+        <translation>Brug importeret port</translation>
+    </message>
+    <message>
+        <source>Discard imported port</source>
+        <translation>Kassér importeret port</translation>
+    </message>
+    <message>
+        <source>Imported API port %1 is waiting for review. Loading it below does not start the interface until you press Apply.</source>
+        <translation>Importeret API-port %1 venter på gennemgang. Indlæsning af det nedenfor starter ikke grænsefladen, før du trykker på Anvend.</translation>
+    </message>
+    <message>
+        <source>Full access key (can log QSO)</source>
+        <translation>Fuld adgangsnøgle (kan logge QSO)</translation>
+    </message>
+    <message>
+        <source>Read-only key (cannot log QSO)</source>
+        <translation>Skrivebeskyttet nøgle (kan ikke logge QSO)</translation>
+    </message>
+    <message>
+        <source>Replace read-only key</source>
+        <translation>Udskift skrivebeskyttet nøgle</translation>
+    </message>
+    <message>
+        <source>Create read-only key</source>
+        <translation>Opret skrivebeskyttet nøgle</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Tilbagekald</translation>
+    </message>
+    <message>
+        <source>Extension read-only keys</source>
+        <translation>Udvidelse skrivebeskyttede nøgler</translation>
+    </message>
+    <message>
+        <source>Keys are stored in local settings. Give each trusted extension only the reads it needs; removing an extension does not revoke its key automatically.</source>
+        <translation>Nøgler gemmes i lokale indstillinger. Giv hver betroet udvidelse kun de læsninger, den har brug for; fjernelse af en udvidelse tilbagekalder ikke dens nøgle automatisk.</translation>
+    </message>
+    <message>
+        <source>Extension ID</source>
+        <translation>Udvidelses-id</translation>
+    </message>
+    <message>
+        <source>Create extension key</source>
+        <translation>Opret udvidelsesnøgle</translation>
+    </message>
+    <message>
+        <source>QSO</source>
+        <translation>QSO</translation>
+    </message>
+    <message>
+        <source>Tracker</source>
+        <translation>Tracker</translation>
+    </message>
+    <message>
+        <source>Worked status</source>
+        <translation>Arbejdet status</translation>
+    </message>
+    <message>
+        <source>App status</source>
+        <translation>App status</translation>
+    </message>
+    <message>
+        <source>QSO events</source>
+        <translation>QSO begivenheder</translation>
+    </message>
+    <message>
+        <source>Review unresolved API requests</source>
+        <translation>Gennemgå uløste API-anmodninger</translation>
+    </message>
+    <message>
+        <source>A request may still be running or may have stopped before or after saving QSO. Check the log before any retry; this view does not clear requests. Showing at most 50 requests per page and 10 contacts each.</source>
+        <translation>En anmodning kører muligvis stadig eller kan være stoppet før eller efter lagring af QSO. Tjek loggen før ethvert forsøg igen; dette synspunkt fjerner ikke anmodninger. Viser højst 50 anmodninger pr. side og 10 kontakter hver.</translation>
+    </message>
+    <message>
+        <source>No unresolved API requests found in this log.</source>
+        <translation>Ingen uløste API-anmodninger fundet i denne log.</translation>
+    </message>
+    <message>
+        <source>No unresolved requests on this page; refresh the list.</source>
+        <translation>Ingen uafklarede anmodninger på denne side; opdatere listen.</translation>
+    </message>
+    <message>
+        <source>Request %1 · %2 · source %3</source>
+        <translation>Anmod om %1 · %2 · kilde %3</translation>
+    </message>
+    <message>
+        <source>Requested serial: %1 · exchange: %2</source>
+        <translation>Anmodet serie: %1 · ombytning: %2</translation>
+    </message>
+    <message>
+        <source>not supplied</source>
+        <translation>ikke leveret</translation>
+    </message>
+    <message>
+        <source>Possible match in log</source>
+        <translation>Muligt match i log</translation>
+    </message>
+    <message>
+        <source>No duplicate found</source>
+        <translation>Ingen dublet fundet</translation>
+    </message>
+    <message>
+        <source>Match not checked</source>
+        <translation>Match ikke kontrolleret</translation>
+    </message>
+    <message>
+        <source>Repeated field %1 has conflicting values; inspect the original request.</source>
+        <translation>Gentaget felt %1 har modstridende værdier; inspicere den oprindelige anmodning.</translation>
+    </message>
+    <message>
+        <source>Contact details are incomplete; inspect the original request.</source>
+        <translation>Kontaktoplysninger er ufuldstændige; inspicere den oprindelige anmodning.</translation>
+    </message>
+    <message>
+        <source>Mark reviewed…</source>
+        <translation>Mark anmeldt...</translation>
+    </message>
+    <message>
+        <source>Matches use the duplicate check at review time; verify each contact in the log before acting.</source>
+        <translation>Matches bruger duplikatchecken på gennemgangstidspunktet; verificere hver kontakt i loggen, før du handler.</translation>
+    </message>
+    <message>
+        <source>Page %1</source>
+        <translation>Side %1</translation>
+    </message>
+    <message>
+        <source>Notifications may still be in progress or may have stopped. Check the QSO and each service before taking action. Remote delivery is not guaranteed.</source>
+        <translation>Notifikationer kan stadig være i gang eller kan være stoppet. Kontroller QSO&apos;en og hver service, før du foretager dig handling. Fjernlevering er ikke garanteret.</translation>
+    </message>
+    <message>
+        <source>No uncertain API notifications on this page.</source>
+        <translation>Ingen usikre API-meddelelser på denne side.</translation>
+    </message>
+    <message>
+        <source>The log changed; reload the notification.</source>
+        <translation>Loggen blev ændret; genindlæs meddelelsen.</translation>
+    </message>
+    <message>
+        <source>Request %1 · %2 · %3 QSO</source>
+        <translation>Anmod om %1 · %2 · %3 QSO</translation>
+    </message>
+    <message>
+        <source>QSO ID %1 · original contact no longer found · UUID %2</source>
+        <translation>QSO ID %1 · original kontakt ikke længere fundet · UUID %2</translation>
+    </message>
+    <message>
+        <source>%1 · %2 UTC · %3 · %4 · ID %5 · %6</source>
+        <translation>%1 · %2 UTC · %3 · %4 · ID %5 · %6</translation>
+    </message>
+    <message>
+        <source>deleted; current log data</source>
+        <translation>slettet; aktuelle logdata</translation>
+    </message>
+    <message>
+        <source>changed since save; current log data</source>
+        <translation>ændret siden gem; aktuelle logdata</translation>
+    </message>
+    <message>
+        <source>unchanged since save</source>
+        <translation>uændret siden gemt</translation>
+    </message>
+    <message>
+        <source>Could not load this page; reload the notification.</source>
+        <translation>Kunne ikke indlæse denne side; genindlæs meddelelsen.</translation>
+    </message>
+    <message>
+        <source>QSO page %1</source>
+        <translation>QSO side %1</translation>
+    </message>
+    <message>
+        <source>View every QSO page before marking this notification reviewed.</source>
+        <translation>Se hver QSO-side, før du markerer denne notifikation som gennemgået.</translation>
+    </message>
+    <message>
         <source>DecoLink · log towards Decodium</source>
         <translation>DecoLink · loggen mod Decodium</translation>
+    </message>
+    <message>
+        <source>Apply imported link settings</source>
+        <translation>Anvend importerede linkindstillinger</translation>
+    </message>
+    <message>
+        <source>Discard imported link settings</source>
+        <translation>Kassér importerede linkindstillinger</translation>
     </message>
     <message>
         <source>Share the log with Decodium</source>
@@ -8243,6 +15337,46 @@ Ekstra felter bevares: %8</translation>
         <translation>Annullér</translation>
     </message>
     <message>
+        <source>Campaign conflict. Local: %1, revision %2, %3, %4 to %5. Cloud: %6, revision %7, %8, %9 to %10.</source>
+        <translation>Kampagnekonflikt. Lokalt: %1, revision %2, %3, %4 til %5. Cloud: %6, revision %7, %8, %9 til %10.</translation>
+    </message>
+    <message>
+        <source>Local campaign details</source>
+        <translation>Lokale kampagneoplysninger</translation>
+    </message>
+    <message>
+        <source>Cloud campaign details</source>
+        <translation>Cloud-kampagnedetaljer</translation>
+    </message>
+    <message>
+        <source>Keep local campaign</source>
+        <translation>Hold lokal kampagne</translation>
+    </message>
+    <message>
+        <source>Use Cloud campaign</source>
+        <translation>Brug Cloud-kampagne</translation>
+    </message>
+    <message>
+        <source>%1 was deleted remotely but has local edits. Keep local to send it again, or accept the remote deletion; the local version remains in history.</source>
+        <translation>%1 blev slettet eksternt, men har lokale redigeringer. Hold lokalt for at sende det igen, eller accepter fjernsletningen; den lokale version forbliver i historien.</translation>
+    </message>
+    <message>
+        <source>Keep local QSO</source>
+        <translation>Behold lokal QSO</translation>
+    </message>
+    <message>
+        <source>Accept remote deletion</source>
+        <translation>Accepter fjernsletning</translation>
+    </message>
+    <message>
+        <source>Cloud passwords may replace passwords already on this device, or a previous import was interrupted. Allowing a retry can replace local service passwords with the cloud versions. You can turn password sync off to keep the local values.</source>
+        <translation>Cloud-adgangskoder kan erstatte adgangskoder, der allerede er på denne enhed, eller en tidligere import blev afbrudt. At tillade et genforsøg kan erstatte lokale tjenesteadgangskoder med skyversionerne. Du kan slå adgangskodesynkronisering fra for at beholde de lokale værdier.</translation>
+    </message>
+    <message>
+        <source>Allow cloud retry</source>
+        <translation>Tillad skyforsøg igen</translation>
+    </message>
+    <message>
         <source>Danger zone</source>
         <translation>Farezone</translation>
     </message>
@@ -8279,6 +15413,18 @@ Ekstra felter bevares: %8</translation>
         <translation>En gang om dagen</translation>
     </message>
     <message>
+        <source>Confirmations are matched by call, band, mode group (data, CW, phone) and time within 30 minutes, as LoTW does. A confirmed QSO becomes a new revision; grid, zones, state and county from LoTW update the matched contact. Earlier values remain in its history. Uploading to LoTW still goes through TQSL.</source>
+        <translation>Bekræftelser matches af opkald, bånd, tilstandsgruppe (data, CW, telefon) og tid inden for 30 minutter, som LoTW gør. En bekræftet QSO bliver en ny revision; gitter, zoner, stat og amt fra LoTW opdaterer den matchede kontakt. Tidligere værdier forbliver i dens historie. Upload til LoTW går stadig gennem TQSL.</translation>
+    </message>
+    <message>
+        <source>Include QRZ Logbook</source>
+        <translation>Inkludér QRZ Logbog</translation>
+    </message>
+    <message>
+        <source>eQSL: the eQSLs received in the Inbox, without the SWL reports. QRZ Logbook: the QSOs of your logbook on QRZ that the other station confirmed. Only what arrived after the last download. Auto sync uses credentials from QSL services or a station profile. Enable QRZ Logbook here to include it in automatic confirmation checks. Confirmations are matched as for LoTW.</source>
+        <translation>eQSL: eQSLs modtaget i indbakken, uden SWL rapporter. QRZ Logbog: QSOs af din logbog om QRZ at den anden station bekræftede. Kun hvad der kom efter den sidste download. Auto sync bruger legitimationsoplysninger fra QSL-tjenester eller en stationsprofil. Aktivér QRZ Logbog her for at inkludere det i automatiske bekræftelseskontroller. Bekræftelser matches som for LoTWHr. formand!</translation>
+    </message>
+    <message>
         <source>Sending to LoTW (TQSL)</source>
         <translation>Afsendelse til LoTW (TQSL)</translation>
     </message>
@@ -8295,8 +15441,36 @@ Ekstra felter bevares: %8</translation>
         <translation>Certifikatet bliver i TQSL: DecoDXLog skriver en midlertidig ADIF, TQSL signerer den og sender den. Dubletter er ikke en fejl, LoTW beholder blot det, den allerede har. Afsendelse, automatisk afsendelse og tællerne findes i QSL-fanen nederst.</translation>
     </message>
     <message>
+        <source>LoTW batch awaiting review: %1 contacts, location %2, log %3. No new LoTW upload can start until reviewed.</source>
+        <translation>LoTW batch afventer anmeldelse: %1 kontakter, placering %2, log %3. Ingen ny LoTW upload kan starte indtil revideret.</translation>
+    </message>
+    <message>
+        <source>Acknowledge reviewed LoTW batch…</source>
+        <translation>Acknowledge gennemgået LoTW batch...</translation>
+    </message>
+    <message>
         <source>the key Club Log gave you</source>
         <translation>den nøgle, Club Log har givet dig</translation>
+    </message>
+    <message>
+        <source>CRX request awaiting review: %1 · %2 · %3 %4 UTC · %5 · log %6. Check the remote log before retrying.</source>
+        <translation>CRX anmodning afventer revision: %1 · %2 · %3 %4 UTC · %5 · log %6. Tjek den fjerntliggende log, før du forsøger igen.</translation>
+    </message>
+    <message>
+        <source>CRX log ID: %1 · CRX QSO ID: %2 · Local QSO ID: %3</source>
+        <translation>CRX- log- id: %1 · CRX QSO ID: %2 · Lokal QSO ID: %3</translation>
+    </message>
+    <message>
+        <source>Acknowledge reviewed CRX request…</source>
+        <translation>Bekræft revideret CRX anmodning...</translation>
+    </message>
+    <message>
+        <source>Original log unavailable: review CRX request…</source>
+        <translation>Original log utilgængelig: gennemgå CRX anmodning...</translation>
+    </message>
+    <message>
+        <source>CRX recovery reviews (latest first; retained locally, up to 100)</source>
+        <translation>CRX recovery anmeldelser (senest først; opbevares lokalt, op til 100)</translation>
     </message>
     <message>
         <source>Logbook on CRX</source>
@@ -8313,6 +15487,14 @@ Ekstra felter bevares: %8</translation>
     <message>
         <source>Send QSOs from</source>
         <translation>Send QSO&apos;er fra</translation>
+    </message>
+    <message>
+        <source>HRDLog request awaiting review: %1 · %2 %3 UTC · %4 · local QSO %5 · log %6. Check HRDLog before retrying.</source>
+        <translation>HRDLog anmodning afventer anmeldelse: %1 · %2 %3 UTC · %4 · lokale QSO %5 · log %6. Tjek HRDLog før genforsøg.</translation>
+    </message>
+    <message>
+        <source>Acknowledge reviewed HRDLog request…</source>
+        <translation>Bekræft revideret HRDL- anmodning...</translation>
     </message>
     <message>
         <source>QSL by email</source>
@@ -8891,6 +16073,34 @@ Ekstra felter bevares: %8</translation>
         <translation>Wavelog (og Cloudlog) er weblogbogen på dit eget websted. Nedenfor skal den have adressen på webstedet (for eksempel log.mitsted.dk) og en API-nøgle med læse- og skriverettigheder, lavet i Wavelog under Account → API keys; derefter stationen, der skal skrives i. Afsendelse, automatisk afsendelse og tællerne er på QSL-fanen nederst.</translation>
     </message>
     <message>
+        <source>Wavelog request awaiting review: %1 · %2 %3 UTC · %4 · local QSO %5 · log %6 · server %7 · station %8. Check the original Wavelog server before retrying.</source>
+        <translation>Bølgelængde og anmodning afventer fornyet undersøgelse: %1 · %2 %3 UTC · %4 · lokal QSO %5 · log %6 · server %7 · station %8. Tjek den originale Wavelog server før genprøve.</translation>
+    </message>
+    <message>
+        <source>Acknowledge reviewed Wavelog request…</source>
+        <translation>Acknowledge revideret Waveland anmodning...</translation>
+    </message>
+    <message>
+        <source>Radio profiles could not be read. The original settings were kept; restore a settings backup before changing radio profiles.</source>
+        <translation>Radioprofiler kunne ikke læses. De oprindelige indstillinger blev holdt; gendannelse af en sikkerhedskopi af indstillinger før der blev ændret radioprofiler.</translation>
+    </message>
+    <message>
+        <source>Imported radio profiles: %1. You can use them while keeping the unreadable original locally. Restart DecoDXLog to apply them; the radio remains disconnected.</source>
+        <translation>Importerede radioprofiler: %1. Du kan bruge dem, mens du holder den ulæselige oprindelige lokalt. Genstart DecoDXLog for at anvende dem; radioen forbliver afbrudt.</translation>
+    </message>
+    <message>
+        <source>Use imported radio profiles</source>
+        <translation>Brug importerede radioprofiler</translation>
+    </message>
+    <message>
+        <source>Imported profiles are ready. Restart DecoDXLog to use them.</source>
+        <translation>Importerede profiler er klar. Genstart DecoDXLog for at bruge dem.</translation>
+    </message>
+    <message>
+        <source>Could not prepare radio profile recovery. The original settings are still kept.</source>
+        <translation>Kunne ikke forberede radioprofilgendannelse. De oprindelige indstillinger holdes stadig.</translation>
+    </message>
+    <message>
         <source>flrig (XML-RPC)</source>
         <translation>flrig (XML-RPC)</translation>
     </message>
@@ -8915,12 +16125,20 @@ Ekstra felter bevares: %8</translation>
         <translation>for eksempel COM5, COM9</translation>
     </message>
     <message>
+        <source>TS-590S: CAT DATA SEND selects the radio&apos;s USB/ACC2 data input for generic CAT PTT commands, independently of mode. Explicit microphone or data requests from a CAT client are respected. Select the input in the radio&apos;s menu 63. For generic front-microphone PTT, select The CAT itself (RIG).</source>
+        <translation>TS- 590S: CAT DATA SEND vælger radioens USB / ACC2 dataindgang til generisk CAT PTT kommandoer, uafhængigt af tilstand. Explicit mikrofon eller data anmodninger fra en CAT klient er respekteret. Vælg input i radios menu 63. PTT, vælg CAT selv (RIG).</translation>
+    </message>
+    <message>
         <source>Reserved ports are not offered in the lists, are skipped when looking for the radio and are never opened for the CAT, the PTT, the CW key, the rotor or the SO2R box. To share the radio with Decodium, use its shared virtual port (DecoPort, a COM pair created by com0com): pick that port here, the same radio model as Decodium and its speed, or press Find the radio.</source>
         <translation>Reserverede porte vises ikke i listerne, springes over, når radioen søges, og åbnes aldrig til CAT, PTT, CW-nøgle, rotor eller SO2R-boks. For at dele radioen med Decodium bruger du dens delte virtuelle port (DecoPort, et COM-par oprettet af com0com): vælg den port her, samme radiomodel som Decodium og dens hastighed, eller tryk på Find radioen.</translation>
     </message>
     <message>
         <source>The port chosen above is reserved: DecoDXLog will not open it. Pick another one.</source>
         <translation>Den port, der er valgt ovenfor, er reserveret: DecoDXLog åbner den ikke. Vælg en anden.</translation>
+    </message>
+    <message>
+        <source>CAT DATA SEND (USB/ACC2)</source>
+        <translation>CAT DATA SEND (USB / ACC2)</translation>
     </message>
     <message>
         <source>Advanced serial parameters</source>
@@ -8999,8 +16217,20 @@ Ekstra felter bevares: %8</translation>
         <translation>Tillad sending</translation>
     </message>
     <message>
+        <source>Allow connections from the local network</source>
+        <translation>Tillad forbindelser fra det lokale netværk</translation>
+    </message>
+    <message>
+        <source>Local network clients can connect without a password. Control and transmit permissions apply to all connected clients. Protect this port with your firewall and never forward it to the Internet.</source>
+        <translation>Lokale netværkskunder kan oprette forbindelse uden adgangskode. Kontroller og sender tilladelser gælder for alle tilsluttede klienter. Beskyt denne port med din firewall og send den aldrig videre til internettet.</translation>
+    </message>
+    <message>
         <source>Listening on 127.0.0.1:%1 · connected programs: %2 · in the other programs choose &quot;Hamlib NET rigctl&quot; with 127.0.0.1:%1</source>
         <translation>Lytter på 127.0.0.1:%1 · forbundne programmer: %2 · vælg &quot;Hamlib NET rigctl&quot; med 127.0.0.1:%1 i de andre programmer</translation>
+    </message>
+    <message>
+        <source>Listening on the local network, port %1 · connected programs: %2</source>
+        <translation>Lytte på det lokale netværk, port %1 · tilsluttede programmer: %2</translation>
     </message>
     <message>
         <source>Sharing not started: %1</source>
@@ -9043,6 +16273,14 @@ Ekstra felter bevares: %8</translation>
         <translation>K1EL WinKeyer</translation>
     </message>
     <message>
+        <source>Enable reviewed keyer</source>
+        <translation>Aktiver gennemgået nøgler</translation>
+    </message>
+    <message>
+        <source>review port before opening</source>
+        <translation>gennemgå porten før åbning</translation>
+    </message>
+    <message>
         <source>WinKeyer v%1 ready</source>
         <translation>WinKeyer v%1 klar</translation>
     </message>
@@ -9057,6 +16295,66 @@ Ekstra felter bevares: %8</translation>
     <message>
         <source>SO2R · two radios</source>
         <translation>SO2R · to radioer</translation>
+    </message>
+    <message>
+        <source>Spot routing by band. Routed spots tune only the selected radio and do not change the active entry, transmit focus or Decodium. Unavailable radios are not substituted.</source>
+        <translation>Spot routing efter band. Rutede spots tuner kun den valgte radio og ændrer ikke den aktive indtastning, transmitterfokus eller Decodium. Ikke-tilgængelige radioer erstattes ikke.</translation>
+    </message>
+    <message>
+        <source>Apply radio rules to band changes too</source>
+        <translation>Anvend også radioregler på bandskift</translation>
+    </message>
+    <message>
+        <source>Routed tuning requires the selected radio to report RX. A transmission reported by Decodium also blocks tuning.</source>
+        <translation>Rutede tuning kræver, at den valgte radio rapporterer RX. En transmission rapporteret af Decodium blokerer også for tuning.</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Standard</translation>
+    </message>
+    <message>
+        <source>Radio 1</source>
+        <translation>Radio 1</translation>
+    </message>
+    <message>
+        <source>Radio 2</source>
+        <translation>Radio 2</translation>
+    </message>
+    <message>
+        <source>Second rotor</source>
+        <translation>Anden rotor</translation>
+    </message>
+    <message>
+        <source>Protocol</source>
+        <translation>Protokol</translation>
+    </message>
+    <message>
+        <source>rotor 2 connected</source>
+        <translation>rotor 2 tilsluttet</translation>
+    </message>
+    <message>
+        <source>rotor 2 not connected</source>
+        <translation>rotor 2 ikke tilsluttet</translation>
+    </message>
+    <message>
+        <source>Stop rotor 2</source>
+        <translation>Stop rotor 2</translation>
+    </message>
+    <message>
+        <source>Automatically point the assigned rotor when tuning a routed spot</source>
+        <translation>Ret automatisk den tildelte rotor, når du tuner et dirigeret spot</translation>
+    </message>
+    <message>
+        <source>Rotor 2 antenna offsets are in degrees; zero means the antenna follows the rotor heading.</source>
+        <translation>Rotor 2-antenneforskydninger er i grader; nul betyder, at antennen følger rotorretningen.</translation>
+    </message>
+    <message>
+        <source>Rotor 1</source>
+        <translation>Rotor 1</translation>
+    </message>
+    <message>
+        <source>Rotor 2</source>
+        <translation>Rotor 2</translation>
     </message>
     <message>
         <source>Second radio</source>
@@ -9284,7 +16582,7 @@ Ekstra felter bevares: %8</translation>
     </message>
     <message>
         <source>Profile name</source>
-        <translation type="unfinished">Profilnavn</translation>
+        <translation>Profilnavn</translation>
     </message>
     <message>
         <source>New</source>
@@ -9296,7 +16594,7 @@ Ekstra felter bevares: %8</translation>
     </message>
     <message>
         <source>Delete</source>
-        <translation type="unfinished">Slet</translation>
+        <translation>Slet</translation>
     </message>
     <message>
         <source>Each profile stores the CAT link, radio model, serial parameters, PTT/keyer ports and decoder audio device. Changes are saved automatically. The selected profile is restored when DecoDXLog starts again.</source>
@@ -9357,6 +16655,97 @@ Ekstra felter bevares: %8</translation>
     <message>
         <source>Updating DXCC in the background…</source>
         <translation>Opdaterer DXCC i baggrunden…</translation>
+    </message>
+</context>
+<context>
+    <name>SotaCatalogue</name>
+    <message>
+        <source>Cannot commit the catalogue file.</source>
+        <translation>Katalogfilen kan ikke committeres.</translation>
+    </message>
+    <message>
+        <source>Cannot commit the catalogue.</source>
+        <translation>Kan ikke forpligte kataloget.</translation>
+    </message>
+    <message>
+        <source>Cannot copy the CSV snapshot.</source>
+        <translation>Kan ikke kopiere CSV-øjebliksbilledet.</translation>
+    </message>
+    <message>
+        <source>Cannot create a CSV snapshot.</source>
+        <translation>Kan ikke oprette et CSV-øjebliksbillede.</translation>
+    </message>
+    <message>
+        <source>Cannot create a temporary catalogue.</source>
+        <translation>Kan ikke oprette et midlertidigt katalog.</translation>
+    </message>
+    <message>
+        <source>Cannot create the catalogue directory.</source>
+        <translation>Katalogbiblioteket kan ikke oprettes.</translation>
+    </message>
+    <message>
+        <source>Cannot create the temporary catalogue.</source>
+        <translation>Kan ikke oprette det midlertidige katalog.</translation>
+    </message>
+    <message>
+        <source>Cannot initialise the catalogue.</source>
+        <translation>Kan ikke initialisere kataloget.</translation>
+    </message>
+    <message>
+        <source>Cannot save the catalogue.</source>
+        <translation>Kan ikke gemme kataloget.</translation>
+    </message>
+    <message>
+        <source>Cannot store catalogue metadata.</source>
+        <translation>Kan ikke gemme katalogmetadata.</translation>
+    </message>
+    <message>
+        <source>Catalogue import cancelled or cannot read the CSV.</source>
+        <translation>Katalogimporten blev annulleret eller kan ikke læse CSV&apos;en.</translation>
+    </message>
+    <message>
+        <source>Catalogue import cancelled or cannot read the catalogue.</source>
+        <translation>Katalogimporten er annulleret eller kan ikke læse kataloget.</translation>
+    </message>
+    <message>
+        <source>Catalogue import cancelled.</source>
+        <translation>Katalogimport annulleret.</translation>
+    </message>
+    <message>
+        <source>The CSV contains a malformed record.</source>
+        <translation>CSV&apos;en indeholder en forkert udformet post.</translation>
+    </message>
+    <message>
+        <source>The CSV contains an invalid reference or validity period.</source>
+        <translation>CSV&apos;en indeholder en ugyldig reference eller gyldighedsperiode.</translation>
+    </message>
+    <message>
+        <source>The CSV contains duplicate references or cannot be stored.</source>
+        <translation>CSV&apos;en indeholder duplikerede referencer eller kan ikke gemmes.</translation>
+    </message>
+    <message>
+        <source>The CSV is empty or cannot be read.</source>
+        <translation>CSV&apos;en er tom eller kan ikke læses.</translation>
+    </message>
+    <message>
+        <source>The CSV is unavailable or exceeds the size limit.</source>
+        <translation>CSV&apos;en er ikke tilgængelig eller overskrider størrelsesgrænsen.</translation>
+    </message>
+    <message>
+        <source>The SOTA CSV header or version is invalid.</source>
+        <translation>SOTA CSV-headeren eller versionen er ugyldig.</translation>
+    </message>
+    <message>
+        <source>The SOTA CSV is missing required columns.</source>
+        <translation>SOTA CSV&apos;en mangler obligatoriske kolonner.</translation>
+    </message>
+    <message>
+        <source>The destination changed and is not a SOTA catalogue.</source>
+        <translation>Destinationen er ændret og er ikke et SOTA-katalog.</translation>
+    </message>
+    <message>
+        <source>The destination exists and is not a SOTA catalogue.</source>
+        <translation>Destinationen eksisterer og er ikke et SOTA-katalog.</translation>
     </message>
 </context>
 <context>
@@ -9733,8 +17122,88 @@ Ekstra felter bevares: %8</translation>
 <context>
     <name>StatsWindow</name>
     <message>
+        <source>Loaded report: %1</source>
+        <translation>Indlæst rapport: %1</translation>
+    </message>
+    <message>
+        <source>Enter a four-digit year or leave it empty.</source>
+        <translation>Indtast et firecifret årstal, eller lad det stå tomt.</translation>
+    </message>
+    <message>
+        <source>Load a saved report before updating it.</source>
+        <translation>Indlæs en gemt rapport, før du opdaterer den.</translation>
+    </message>
+    <message>
+        <source>Saved report: %1</source>
+        <translation>Gemt rapport: %1</translation>
+    </message>
+    <message>
+        <source>UTC day</source>
+        <translation>UTC dag</translation>
+    </message>
+    <message>
+        <source>UTC hour</source>
+        <translation>UTC time</translation>
+    </message>
+    <message>
+        <source>No grouping</source>
+        <translation>Ingen gruppering</translation>
+    </message>
+    <message>
         <source>DecoDXLog — Statistics</source>
         <translation>DecoDXLog — Statistik</translation>
+    </message>
+    <message>
+        <source>PDF exported.</source>
+        <translation>PDF eksporteret.</translation>
+    </message>
+    <message>
+        <source>Export activity report</source>
+        <translation>Eksporter aktivitetsrapport</translation>
+    </message>
+    <message>
+        <source>CSV files (*.csv)</source>
+        <translation>CSV-filer (*.csv)</translation>
+    </message>
+    <message>
+        <source>CSV exported.</source>
+        <translation>CSV eksporteret.</translation>
+    </message>
+    <message>
+        <source>Export report context</source>
+        <translation>Eksportér rapportkontekst</translation>
+    </message>
+    <message>
+        <source>JSON files (*.json)</source>
+        <translation>JSON-filer (*.json)</translation>
+    </message>
+    <message>
+        <source>Report context exported.</source>
+        <translation>Rapportkontekst eksporteret.</translation>
+    </message>
+    <message>
+        <source>Export report PDF</source>
+        <translation>Eksporter rapport PDF</translation>
+    </message>
+    <message>
+        <source>PDF files (*.pdf)</source>
+        <translation>PDF-filer (*.pdf)</translation>
+    </message>
+    <message>
+        <source>Remove saved report &apos;%1&apos; from this log?</source>
+        <translation>Vil du fjerne den gemte rapport &apos;%1&apos; fra denne log?</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Annullér</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Fjern</translation>
+    </message>
+    <message>
+        <source>Saved report removed.</source>
+        <translation>Gemt rapport fjernet.</translation>
     </message>
     <message>
         <source>no QSO</source>
@@ -9767,6 +17236,10 @@ Ekstra felter bevares: %8</translation>
     <message>
         <source>Awards and rankings</source>
         <translation>Diplomer og ranglister</translation>
+    </message>
+    <message>
+        <source>Activity report</source>
+        <translation>Aktivitetsrapport</translation>
     </message>
     <message>
         <source>Refresh</source>
@@ -9839,6 +17312,242 @@ Ekstra felter bevares: %8</translation>
     <message>
         <source>no continent on these QSOs (fill in the DXCC)</source>
         <translation>ingen verdensdel på disse QSO (udfyld DXCC)</translation>
+    </message>
+    <message>
+        <source>Group recorded values by one to three dimensions and choose an aggregation. Custom fields use their stored ADIF text; missing values remain blank. Results do not establish award credit and are a read snapshot.</source>
+        <translation>Gruppér registrerede værdier efter en til tre dimensioner, og vælg en aggregering. Brugerdefinerede felter bruger deres gemte ADIF-tekst; manglende værdier forbliver tomme. Resultater etablerer ikke tildelingskredit og er et læst øjebliksbillede.</translation>
+    </message>
+    <message>
+        <source>Annual activity by station callsign and operator recorded in each QSO. Enter the club station callsign to restrict the report; blank station or operator values are not inferred. The log does not establish club membership. Results are a read snapshot.</source>
+        <translation>Årlig aktivitet efter stationskaldesignal og operatør registreret i hver QSO. Indtast klubstationens kaldesignal for at begrænse rapporten; tom station eller operatørværdier udledes ikke. Loggen etablerer ikke klubmedlemskab. Resultaterne er et læst øjebliksbillede.</translation>
+    </message>
+    <message>
+        <source>Confirmed records by service and elapsed UTC calendar days from QSO to recorded receipt date. Missing, invalid or earlier dates are excluded from the average. A QSO can appear under multiple services; this is not official award credit. Results are a read snapshot and may not include later changes.</source>
+        <translation>Bekræftede registreringer efter tjeneste og forløbne UTC-kalenderdage fra QSO til registreret modtagelsesdato. Manglende, ugyldige eller tidligere datoer er udelukket fra gennemsnittet. En QSO kan optræde under flere tjenester; dette er ikke officiel tildelingskredit. Resultaterne er et læst øjebliksbillede og inkluderer muligvis ikke senere ændringer.</translation>
+    </message>
+    <message>
+        <source>Activity by reported antenna, band and own grid. Blank values were not recorded in the QSO; current station profiles are not used to fill gaps. Results are a read snapshot and may not include later changes.</source>
+        <translation>Aktivitet efter indberettet antenne, bånd og eget net. Blanke værdier blev ikke registreret i QSO; nuværende stationsprofiler bruges ikke til at udfylde huller. Resultaterne er et læst øjebliksbillede og inkluderer muligvis ikke senere ændringer.</translation>
+    </message>
+    <message>
+        <source>Station activity</source>
+        <translation>Stationsaktivitet</translation>
+    </message>
+    <message>
+        <source>Confirmation times</source>
+        <translation>Konfirmationstider</translation>
+    </message>
+    <message>
+        <source>Annual club activity</source>
+        <translation>Årlig klubaktivitet</translation>
+    </message>
+    <message>
+        <source>Custom report</source>
+        <translation>Brugerdefineret rapport</translation>
+    </message>
+    <message>
+        <source>Report type</source>
+        <translation>Rapporttype</translation>
+    </message>
+    <message>
+        <source>UTC year (all)</source>
+        <translation>UTC år (alle)</translation>
+    </message>
+    <message>
+        <source>Report UTC year</source>
+        <translation>Rapporter UTC år</translation>
+    </message>
+    <message>
+        <source>Band (all)</source>
+        <translation>Band (alle)</translation>
+    </message>
+    <message>
+        <source>Report band</source>
+        <translation>Rapport band</translation>
+    </message>
+    <message>
+        <source>Run report</source>
+        <translation>Kør rapport</translation>
+    </message>
+    <message>
+        <source>Export context separately to preserve filters even for an empty CSV. Its SHA-256 identifies the CSV from this report snapshot.</source>
+        <translation>Eksporter kontekst separat for at bevare filtre selv for en tom CSV. Dens SHA-256 identificerer CSV&apos;en fra dette snapshot af rapporten.</translation>
+    </message>
+    <message>
+        <source>Save filters</source>
+        <translation>Gem filtre</translation>
+    </message>
+    <message>
+        <source>Filters saved in this log.</source>
+        <translation>Filtre gemt i denne log.</translation>
+    </message>
+    <message>
+        <source>Load filters</source>
+        <translation>Indlæs filtre</translation>
+    </message>
+    <message>
+        <source>Filters loaded from this log.</source>
+        <translation>Filtre indlæst fra denne log.</translation>
+    </message>
+    <message>
+        <source>Export CSV…</source>
+        <translation>Eksporter CSV...</translation>
+    </message>
+    <message>
+        <source>Export PDF…</source>
+        <translation>Eksporter PDF...</translation>
+    </message>
+    <message>
+        <source>Export context…</source>
+        <translation>Eksporter kontekst...</translation>
+    </message>
+    <message>
+        <source>Saved reports</source>
+        <translation>Gemte rapporter</translation>
+    </message>
+    <message>
+        <source>Reload list</source>
+        <translation>Genindlæs listen</translation>
+    </message>
+    <message>
+        <source>Load report</source>
+        <translation>Indlæs rapport</translation>
+    </message>
+    <message>
+        <source>Remove…</source>
+        <translation>Fjern...</translation>
+    </message>
+    <message>
+        <source>Saved report name</source>
+        <translation>Gemt rapportnavn</translation>
+    </message>
+    <message>
+        <source>Save as new</source>
+        <translation>Gem som ny</translation>
+    </message>
+    <message>
+        <source>Update loaded report</source>
+        <translation>Opdater indlæst rapport</translation>
+    </message>
+    <message>
+        <source>Recorded club station callsign (all if blank)</source>
+        <translation>Optaget klubstationkaldesignal (alle hvis tomme)</translation>
+    </message>
+    <message>
+        <source>Recorded club station callsign</source>
+        <translation>Optaget klubstations kaldesignal</translation>
+    </message>
+    <message>
+        <source>Recorded mode or submode (all if blank)</source>
+        <translation>Optaget tilstand eller undertilstand (alle hvis tomme)</translation>
+    </message>
+    <message>
+        <source>Report recorded mode or submode</source>
+        <translation>Rapportér optaget tilstand eller undertilstand</translation>
+    </message>
+    <message>
+        <source>Mode filter matches the recorded submode when present, otherwise the recorded mode; it does not expand mode families.</source>
+        <translation>Tilstandsfilter matcher den optagede undertilstand, når den er til stede, ellers den optagede tilstand; det udvider ikke modefamilier.</translation>
+    </message>
+    <message>
+        <source>First grouping dimension</source>
+        <translation>Første grupperingsdimension</translation>
+    </message>
+    <message>
+        <source>Second grouping dimension</source>
+        <translation>Anden grupperingsdimension</translation>
+    </message>
+    <message>
+        <source>Third grouping dimension</source>
+        <translation>Tredje grupperingsdimension</translation>
+    </message>
+    <message>
+        <source>Count QSO</source>
+        <translation>Tæl QSO</translation>
+    </message>
+    <message>
+        <source>Distinct calls</source>
+        <translation>Distinkte opkald</translation>
+    </message>
+    <message>
+        <source>Distinct UTC days</source>
+        <translation>Særskilte UTC-dage</translation>
+    </message>
+    <message>
+        <source>Mean TX power (W)</source>
+        <translation>Gennemsnitlig TX-effekt (W)</translation>
+    </message>
+    <message>
+        <source>Distinct recorded DXCC</source>
+        <translation>Distinkt optaget DXCC</translation>
+    </message>
+    <message>
+        <source>Aggregation</source>
+        <translation>Aggregation</translation>
+    </message>
+    <message>
+        <source>Preparing report…</source>
+        <translation>Forbereder rapport...</translation>
+    </message>
+    <message>
+        <source>Snapshot %1 · year %2 · band %3 · %4 groups%5</source>
+        <translation>Snapshot %1 · år %2 · bånd %3 · %4 grupper%5</translation>
+    </message>
+    <message>
+        <source>all</source>
+        <translation>alle</translation>
+    </message>
+    <message>
+        <source> · truncated; refine filters before export</source>
+        <translation> · afkortet; forfine filtre før eksport</translation>
+    </message>
+    <message>
+        <source>Recorded mode or submode: %1</source>
+        <translation>Optaget tilstand eller undertilstand: %1</translation>
+    </message>
+    <message>
+        <source>Recorded station filter: %1</source>
+        <translation>Optaget stationsfilter: %1</translation>
+    </message>
+    <message>
+        <source>Mean TX power (W) · samples · excluded</source>
+        <translation>Gennemsnitlig TX-effekt (W) · prøver · ekskluderet</translation>
+    </message>
+    <message>
+        <source>UTC year · recorded station · recorded operator · QSO</source>
+        <translation>UTC år · optaget station · optaget operatør · QSO</translation>
+    </message>
+    <message>
+        <source>Service · confirmed · dated · missing · invalid · earlier · average days</source>
+        <translation>Service · bekræftet · dateret · mangler · ugyldig · tidligere · gennemsnitsdage</translation>
+    </message>
+    <message>
+        <source>Antenna · band · own grid · QSO</source>
+        <translation>Antenne · bånd · eget gitter · QSO</translation>
+    </message>
+    <message>
+        <source>Counts distinct UTC calendar dates with at least one recorded QSO; unparseable dates are excluded. This does not measure operating duration or award eligibility.</source>
+        <translation>Tæller forskellige UTC-kalenderdatoer med mindst én registreret QSO; ikke-parselige datoer er udelukket. Dette måler ikke driftsvarighed eller tildelingsberettigelse.</translation>
+    </message>
+    <message>
+        <source>Uses recorded TX power, not measured output. Missing, invalid and negative values are excluded; zero is included.</source>
+        <translation>Bruger registreret TX-effekt, ikke målt output. Manglende, ugyldige og negative værdier er udelukket; nul er inkluderet.</translation>
+    </message>
+    <message>
+        <source>Day and hour use recorded timestamps in UTC; invalid timestamps are grouped as not recorded.</source>
+        <translation>Dag og time bruger registrerede tidsstempler i UTC; ugyldige tidsstempler er grupperet som ikke registrerede.</translation>
+    </message>
+    <message>
+        <source>DXCC groups use the numeric entity recorded in each QSO. Missing or zero values are grouped as not recorded; entity and award eligibility are not verified.</source>
+        <translation>DXCC-grupper bruger den numeriske enhed, der er registreret i hver QSO. Manglende eller nul værdier er grupperet som ikke registreret; enhed og tildelingsberettigelse er ikke verificeret.</translation>
+    </message>
+    <message>
+        <source>Counts distinct positive DXCC numbers recorded in matching QSO; missing values are excluded. This does not validate entities, identify new ones, or establish award credit.</source>
+        <translation>Tæller distinkte positive DXCC-tal registreret i matchende QSO; manglende værdier er udelukket. Dette validerer ikke enheder, identificerer nye eller etablerer tildelingskredit.</translation>
+    </message>
+    <message>
+        <source>(not recorded)</source>
+        <translation>(ikke optaget)</translation>
     </message>
 </context>
 <context>
@@ -9916,11 +17625,11 @@ Ekstra felter bevares: %8</translation>
     </message>
     <message>
         <source>PREDICT satellite tracker…</source>
-        <translation type="unfinished"></translation>
+        <translation>FORUDSIG satellitsporer...</translation>
     </message>
     <message>
         <source>Radio net manager…</source>
-        <translation type="unfinished"></translation>
+        <translation>Radionet manager...</translation>
     </message>
     <message>
         <source>Decodium traffic monitor…</source>
@@ -9928,15 +17637,23 @@ Ekstra felter bevares: %8</translation>
     </message>
     <message>
         <source>Undo last import…</source>
-        <translation type="unfinished"></translation>
+        <translation>Fortryd sidste import...</translation>
     </message>
     <message>
         <source>Import a log (ADIF, CSV, N1MM)…</source>
         <translation>Importér en log (ADIF, CSV, N1MM)…</translation>
     </message>
     <message>
+        <source>Main menu</source>
+        <translation>Hovedmenu</translation>
+    </message>
+    <message>
         <source>Export a period (from… to…)…</source>
         <translation>Eksportér en periode (fra… til…)…</translation>
+    </message>
+    <message>
+        <source>Rover</source>
+        <translation>Rover</translation>
     </message>
     <message>
         <source>Split off</source>
@@ -9961,6 +17678,14 @@ Ekstra felter bevares: %8</translation>
     <message>
         <source>Setup ▾</source>
         <translation>Opsætning ▾</translation>
+    </message>
+    <message>
+        <source>VUCC</source>
+        <translation>VUCC</translation>
+    </message>
+    <message>
+        <source>Marathon</source>
+        <translation>Marathon</translation>
     </message>
     <message>
         <source>Contest Mode · %1 · %2/%3 ▾</source>
@@ -10037,6 +17762,10 @@ Ekstra felter bevares: %8</translation>
     <message>
         <source>Panels</source>
         <translation>Paneler</translation>
+    </message>
+    <message>
+        <source>A complete callsign matches exactly. Use call: for partial calls, or all: to search calls, locators, names, QTH and comments.</source>
+        <translation>Et komplet kaldesignal matcher nøjagtigt. Brug opkald: for delvise opkald, eller alle: til at søge efter opkald, lokaliser, navne, QTH og kommentarer.</translation>
     </message>
     <message>
         <source>Search: %1</source>
@@ -10128,15 +17857,15 @@ Ekstra felter bevares: %8</translation>
     </message>
     <message>
         <source>Rover location history…</source>
-        <translation type="unfinished"></translation>
+        <translation>Rover placeringshistorik...</translation>
     </message>
     <message>
         <source>Rover: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Rover: %1</translation>
     </message>
     <message>
         <source>Historical QSO entry…</source>
-        <translation type="unfinished"></translation>
+        <translation>Historisk QSO-indgang...</translation>
     </message>
 </context>
 <context>
@@ -10445,6 +18174,25 @@ Ekstra felter bevares: %8</translation>
     </message>
 </context>
 <context>
+    <name>Vucc</name>
+    <message>
+        <source>QSO %1: invalid receive frequency needs review</source>
+        <translation>QSO %1: ugyldig modtagefrekvens skal gennemgås</translation>
+    </message>
+    <message>
+        <source>QSO %1: unrecognized receive frequency needs review</source>
+        <translation>QSO %1: Ugenkendt modtagefrekvens skal gennemgås</translation>
+    </message>
+    <message>
+        <source>QSO %1: recorded crossband or inconsistent receive frequency needs review</source>
+        <translation>QSO %1: optaget krydsbånd eller inkonsekvent modtagefrekvens skal gennemgås</translation>
+    </message>
+    <message>
+        <source>QSO %1: ambiguous ADIF extra fields</source>
+        <translation>QSO %1: tvetydige ADIF ekstra felter</translation>
+    </message>
+</context>
+<context>
     <name>WebClusterButton</name>
     <message>
         <source>Open the web cluster</source>
@@ -10747,6 +18495,33 @@ Ekstra felter bevares: %8</translation>
     </message>
 </context>
 <context>
+    <name>decolog::app</name>
+    <message>
+        <source>Cannot open a consistent preview of the log.</source>
+        <translation>Kan ikke åbne en konsekvent forhåndsvisning af loggen.</translation>
+    </message>
+    <message>
+        <source>The session journal is unavailable or inconsistent.</source>
+        <translation>Sessionsjournalen er utilgængelig eller inkonsekvent.</translation>
+    </message>
+    <message>
+        <source>Cannot read the session QSO.</source>
+        <translation>Kan ikke læse session QSO.</translation>
+    </message>
+    <message>
+        <source>Preview cancelled.</source>
+        <translation>Forhåndsvisningen blev annulleret.</translation>
+    </message>
+    <message>
+        <source>Cannot fingerprint the session QSO.</source>
+        <translation>Kan ikke fingeraftrykke sessionens QSO.</translation>
+    </message>
+    <message>
+        <source>Cannot complete the log preview.</source>
+        <translation>Kan ikke fuldføre forhåndsvisning af log.</translation>
+    </message>
+</context>
+<context>
     <name>decolog::app::ActivationController</name>
     <message>
         <source>Choose what kind of session it is</source>
@@ -10761,8 +18536,16 @@ Ekstra felter bevares: %8</translation>
         <translation>En contest skal have sit navn (CONTEST_ID)</translation>
     </message>
     <message>
+        <source>Cannot save activation session</source>
+        <translation>Kan ikke gemme aktiveringssessionen</translation>
+    </message>
+    <message>
         <source>Session open: %1 · grid %2</source>
         <translation>Session åben: %1 · locator %2</translation>
+    </message>
+    <message>
+        <source>Cannot change the contest. Check for a pending or granted serial and database errors.</source>
+        <translation>Konkurrencen kan ikke ændres. Tjek for en afventende eller godkendt serie- og databasefejl.</translation>
     </message>
     <message numerus="yes">
         <source>Session closed: %1 · %n QSO</source>
@@ -10787,12 +18570,312 @@ Ekstra felter bevares: %8</translation>
         </translation>
     </message>
     <message>
+        <source>Open a tracked ARRL-10 contest session first.</source>
+        <translation>Åbn først en sporet ARRL-10-konkurrencesession.</translation>
+    </message>
+    <message>
+        <source>Enter the reviewed contest start with an explicit UTC offset.</source>
+        <translation>Deltag i den gennemgåede konkurrence start med en eksplicit UTC offset.</translation>
+    </message>
+    <message>
+        <source>The open log file cannot be verified; reopen it before reviewing.</source>
+        <translation>Den åbne logfil kan ikke verificeres; genåbn det, før du gennemgår det.</translation>
+    </message>
+    <message>
+        <source>Cannot verify the log revision.</source>
+        <translation>Kan ikke bekræfte logrevisionen.</translation>
+    </message>
+    <message>
+        <source>Cannot open a consistent session review.</source>
+        <translation>Kan ikke åbne en konsekvent sessionsgennemgang.</translation>
+    </message>
+    <message>
+        <source>Cannot read the session QSO.</source>
+        <translation>Kan ikke læse session QSO.</translation>
+    </message>
+    <message>
+        <source>Session exceeds the 1,000-QSO review limit.</source>
+        <translation>Session overskrider grænsen på 1.000 QSO-gennemgang.</translation>
+    </message>
+    <message>
+        <source>Cannot read a session QSO: %1</source>
+        <translation>Kan ikke læse en session QSO: %1</translation>
+    </message>
+    <message>
+        <source>Cannot finish reading the session QSO.</source>
+        <translation>Kan ikke afslutte læsningen af sessionens QSO.</translation>
+    </message>
+    <message>
+        <source>Cannot finish the consistent session review.</source>
+        <translation>Kan ikke afslutte den konsekvente sessionsgennemgang.</translation>
+    </message>
+    <message>
+        <source>The log file changed; run the review again.</source>
+        <translation>Logfilen ændret; køre anmeldelsen igen.</translation>
+    </message>
+    <message>
+        <source>The log changed; run the review again.</source>
+        <translation>Loggen blev ændret; køre anmeldelsen igen.</translation>
+    </message>
+    <message>
+        <source>Select a valid contest mode category.</source>
+        <translation>Vælg en gyldig konkurrencetilstandskategori.</translation>
+    </message>
+    <message>
+        <source>The session review changed; run it again before scoring.</source>
+        <translation>Sessionsgennemgangen ændrede sig; køre det igen, før du scorer.</translation>
+    </message>
+    <message>
+        <source>Too many review entries.</source>
+        <translation>For mange anmeldelsesindlæg.</translation>
+    </message>
+    <message>
+        <source>A review entry is invalid or duplicated.</source>
+        <translation>En anmeldelsesindgang er ugyldig eller duplikeret.</translation>
+    </message>
+    <message>
+        <source>Review the DXCC eligibility before using a DX entry.</source>
+        <translation>Gennemgå DXCC-berettigelsen, før du bruger en DX-post.</translation>
+    </message>
+    <message>
+        <source>Cannot open a consistent score preview.</source>
+        <translation>Kan ikke åbne en ensartet resultatvisning.</translation>
+    </message>
+    <message>
+        <source>Resolve the uncertain session assignment before reviewing this QSO.</source>
+        <translation>Løs den usikre sessionsopgave, før du gennemgår denne QSO.</translation>
+    </message>
+    <message>
+        <source>Cannot finish the consistent score preview.</source>
+        <translation>Kan ikke afslutte den konsekvente resultatvisning.</translation>
+    </message>
+    <message>
+        <source>Confirm that all operating intervals for this period are included.</source>
+        <translation>Bekræft, at alle driftsintervaller for denne periode er inkluderet.</translation>
+    </message>
+    <message>
+        <source>The interval list is too long.</source>
+        <translation>Intervallisten er for lang.</translation>
+    </message>
+    <message>
+        <source>The session review changed; run it again.</source>
+        <translation>Sessionsgennemgangen ændrede sig; køre det igen.</translation>
+    </message>
+    <message>
+        <source>Use one UTC start/end interval per line.</source>
+        <translation>Brug et UTC-start-/slutinterval pr. linje.</translation>
+    </message>
+    <message>
+        <source>Each interval endpoint must have an explicit UTC offset.</source>
+        <translation>Hvert intervalendepunkt skal have en eksplicit UTC-offset.</translation>
+    </message>
+    <message>
+        <source>Use at most 100 operating intervals.</source>
+        <translation>Brug højst 100 driftsintervaller.</translation>
+    </message>
+    <message>
+        <source>Operating intervals overlap.</source>
+        <translation>Driftsintervaller overlapper hinanden.</translation>
+    </message>
+    <message>
+        <source>Check that each UTC interval is valid and inside the 48-hour contest period.</source>
+        <translation>Tjek, at hvert UTC-interval er gyldigt og inden for 48-timers konkurrenceperioden.</translation>
+    </message>
+    <message>
+        <source>Invalid review page.</source>
+        <translation>Ugyldig anmeldelsesside.</translation>
+    </message>
+    <message>
+        <source>This session has no tracked identity; its QSO cannot be attributed automatically.</source>
+        <translation>Denne session har ingen sporet identitet; dens QSO kan ikke tilskrives automatisk.</translation>
+    </message>
+    <message>
+        <source>The log is not open.</source>
+        <translation>Loggen er ikke åben.</translation>
+    </message>
+    <message>
+        <source>The log or session changed; recalculate the preview.</source>
+        <translation>Log eller session ændret; genberegn forhåndsvisningen.</translation>
+    </message>
+    <message>
+        <source>The activation history cannot be checked.</source>
+        <translation>Aktiveringshistorikken kan ikke kontrolleres.</translation>
+    </message>
+    <message>
+        <source>The activation session changed; select it again.</source>
+        <translation>Aktiveringssessionen ændrede sig; vælg det igen.</translation>
+    </message>
+    <message>
+        <source>The log identity changed.</source>
+        <translation>Log-identiteten blev ændret.</translation>
+    </message>
+    <message>
+        <source>The log changed; the change may have completed in the previous log.</source>
+        <translation>Loggen blev ændret; ændringen kan være gennemført i den forrige log.</translation>
+    </message>
+    <message>
+        <source>The log changed; load goals again.</source>
+        <translation>Loggen blev ændret; indlæse mål igen.</translation>
+    </message>
+    <message>
+        <source>Cannot open the selected report file.</source>
+        <translation>Kan ikke åbne den valgte rapportfil.</translation>
+    </message>
+    <message>
+        <source>Could not read the complete report file.</source>
+        <translation>Kunne ikke læse hele rapportfilen.</translation>
+    </message>
+    <message>
+        <source>The log changed; compare again.</source>
+        <translation>Loggen blev ændret; sammenligne igen.</translation>
+    </message>
+    <message>
+        <source>The reviewed log identity changed.</source>
+        <translation>Den gennemgåede log-identitet blev ændret.</translation>
+    </message>
+    <message>
+        <source>The log changed; search again.</source>
+        <translation>Loggen blev ændret; søg igen.</translation>
+    </message>
+    <message>
+        <source>The log changed; reload report history.</source>
+        <translation>Loggen blev ændret; genindlæs rapporthistorik.</translation>
+    </message>
+    <message>
+        <source>The archived report is no longer available.</source>
+        <translation>Den arkiverede rapport er ikke længere tilgængelig.</translation>
+    </message>
+    <message>
+        <source>The archived report changed or is damaged.</source>
+        <translation>Den arkiverede rapport er ændret eller beskadiget.</translation>
+    </message>
+    <message>
+        <source>Choose a file other than the log database and its SQLite files.</source>
+        <translation>Vælg en anden fil end logdatabasen og dens SQLite-filer.</translation>
+    </message>
+    <message>
+        <source>Exported to %1.</source>
+        <translation>Eksporteret til %1.</translation>
+    </message>
+    <message>
+        <source>Saved in %1 (report %2).</source>
+        <translation>Gemt i %1 (rapport %2).</translation>
+    </message>
+    <message>
+        <source>Could not archive the report.</source>
+        <translation>Rapporten kunne ikke arkiveres.</translation>
+    </message>
+    <message>
+        <source>A tracked session and an open file-backed log are required.</source>
+        <translation>En sporet session og en åben fil-understøttet log er påkrævet.</translation>
+    </message>
+    <message>
+        <source>Cannot open the log for preview.</source>
+        <translation>Kan ikke åbne loggen for forhåndsvisning.</translation>
+    </message>
+    <message>
+        <source>Preview cancelled.</source>
+        <translation>Forhåndsvisningen blev annulleret.</translation>
+    </message>
+    <message>
+        <source>Cannot open the log for export.</source>
+        <translation>Kan ikke åbne loggen til eksport.</translation>
+    </message>
+    <message>
+        <source>Cannot open a consistent export snapshot.</source>
+        <translation>Kan ikke åbne et konsekvent eksportøjebliksbillede.</translation>
+    </message>
+    <message>
+        <source>The selected group changed; calculate the preview again.</source>
+        <translation>Den valgte gruppe ændrede sig; beregn forhåndsvisningen igen.</translation>
+    </message>
+    <message>
+        <source>Cannot read QSO %1: %2</source>
+        <translation>Kan ikke læse QSO %1: %2</translation>
+    </message>
+    <message>
+        <source>QSO %1 is missing the required POTA field %2.</source>
+        <translation>QSO %1 mangler det påkrævede POTA-felt %2.</translation>
+    </message>
+    <message>
+        <source>QSO %1 has an unrecognized ADIF band for POTA.</source>
+        <translation>QSO %1 har et ikke-genkendt ADIF-bånd til POTA.</translation>
+    </message>
+    <message>
+        <source>QSO %1 has invalid characters in POTA field %2.</source>
+        <translation>QSO %1 har ugyldige tegn i POTA-feltet %2.</translation>
+    </message>
+    <message>
+        <source>QSO %1 has the same CALL and %2; POTA does not accept contacts with yourself.</source>
+        <translation>QSO %1 har samme CALL og %2; POTA accepterer ikke kontakter med dig selv.</translation>
+    </message>
+    <message>
+        <source>QSO %1 has a future UTC date, which POTA does not accept.</source>
+        <translation>QSO %1 har en fremtidig UTC-dato, som POTA ikke accepterer.</translation>
+    </message>
+    <message>
+        <source>Cannot complete the export snapshot.</source>
+        <translation>Kan ikke fuldføre eksportøjebliksbilledet.</translation>
+    </message>
+    <message>
+        <source>Export cancelled.</source>
+        <translation>Eksporten blev annulleret.</translation>
+    </message>
+    <message>
+        <source>Cannot write the export or export cancelled.</source>
+        <translation>Kan ikke skrive eksporten eller eksporten annulleret.</translation>
+    </message>
+    <message>
+        <source>The log is unavailable; reopen it and retry.</source>
+        <translation>Loggen er ikke tilgængelig; genåbn den og prøv igen.</translation>
+    </message>
+    <message>
+        <source>The log changed during export; retry with the current score.</source>
+        <translation>Loggen blev ændret under eksporten; prøv igen med den aktuelle score.</translation>
+    </message>
+    <message>
+        <source>The log is unavailable; reopen it and retry the export.</source>
+        <translation>Loggen er ikke tilgængelig; genåbn den og prøv eksporten igen.</translation>
+    </message>
+    <message>
+        <source>Cannot open a consistent export snapshot; retry the export.</source>
+        <translation>Kan ikke åbne et konsekvent eksportøjebliksbillede; prøv eksporten igen.</translation>
+    </message>
+    <message>
+        <source>The contest differs from the active session; select the correct contest before exporting.</source>
+        <translation>Konkurrencen adskiller sig fra den aktive session; vælg den korrekte konkurrence før eksport.</translation>
+    </message>
+    <message>
+        <source>The log or contest session changed; review the provisional export again.</source>
+        <translation>Log- eller konkurrencesessionen ændret; gennemgå den foreløbige eksport igen.</translation>
+    </message>
+    <message>
+        <source>Cannot check session assignments; retry the export.</source>
+        <translation>Kan ikke kontrollere sessionstildelinger; prøv eksporten igen.</translation>
+    </message>
+    <message>
+        <source>QSO %1 (%2) has an uncertain session assignment; review it before exporting.</source>
+        <translation>QSO %1 (%2) har en usikker sessionsopgave; gennemgå det før eksport.</translation>
+    </message>
+    <message>
         <source>No QSO in this session yet</source>
         <translation>Endnu ingen QSO i denne session</translation>
     </message>
     <message>
         <source>Cabrillo export is unavailable: this contest has no verified rule sheet</source>
         <translation>Cabrillo-eksport er ikke tilgængelig: denne contest har intet verificeret regelsæt</translation>
+    </message>
+    <message>
+        <source>The Cabrillo band category differs from the active session; select the same band before using the automatic score.</source>
+        <translation>Cabrillo-bandkategorien adskiller sig fra den aktive session; vælg det samme bånd, før du bruger det automatiske partitur.</translation>
+    </message>
+    <message>
+        <source>QSO %1 (%2) has a time outside or uncertain for the reviewed contest period; review it before exporting.</source>
+        <translation>QSO %1 (%2) har en tid udenfor eller usikker for den gennemgåede konkurrenceperiode; gennemgå det før eksport.</translation>
+    </message>
+    <message>
+        <source>Cannot finish the export snapshot; retry the export.</source>
+        <translation>Kan ikke afslutte eksportøjebliksbilledet; prøv eksporten igen.</translation>
     </message>
     <message>
         <source>Nothing to write</source>
@@ -10809,6 +18892,10 @@ Ekstra felter bevares: %8</translation>
             <numerusform>Cabrillo skrevet: %1 (%n QSO)</numerusform>
         </translation>
     </message>
+    <message>
+        <source>Cannot export ADIF: %1</source>
+        <translation>Kan ikke eksportere ADIF: %1</translation>
+    </message>
     <message numerus="yes">
         <source>%n QSO of the session → %1</source>
         <translation>
@@ -10821,16 +18908,16 @@ Ekstra felter bevares: %8</translation>
         <translation>Rapport</translation>
     </message>
     <message>
-        <source>The additional %1 reference conflicts with the primary reference.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Additional programs must be a map of references.</source>
-        <translation type="unfinished"></translation>
+        <translation>Yderligere programmer skal være et referencekort.</translation>
     </message>
     <message>
         <source>Open a session first</source>
-        <translation type="unfinished"></translation>
+        <translation>Åbn en session først</translation>
+    </message>
+    <message>
+        <source>The additional %1 reference conflicts with the primary reference.</source>
+        <translation>Den ekstra %1-reference er i konflikt med den primære reference.</translation>
     </message>
 </context>
 <context>
@@ -10975,6 +19062,18 @@ Ekstra felter bevares: %8</translation>
         <translation>Cloud: %1</translation>
     </message>
     <message>
+        <source>Cloud: the log or account changed; sync again</source>
+        <translation>Cloud: loggen eller kontoen er ændret; synkronisere igen</translation>
+    </message>
+    <message>
+        <source>Cloud: this server cannot safely sync campaigns yet</source>
+        <translation>Cloud: Denne server kan endnu ikke sikkert synkronisere kampagner</translation>
+    </message>
+    <message>
+        <source>Cloud: history is unavailable or the log changed</source>
+        <translation>Cloud: historikken er ikke tilgængelig, eller loggen er ændret</translation>
+    </message>
+    <message>
         <source>Invite created: give the code to the operator. It is shown only now.</source>
         <translation>Invitation oprettet: giv koden til operatøren. Den vises kun nu.</translation>
     </message>
@@ -10985,6 +19084,66 @@ Ekstra felter bevares: %8</translation>
     <message>
         <source>Cloud: you joined the shared log of %1</source>
         <translation>Cloud: du er gået ind i den delte log for %1</translation>
+    </message>
+    <message>
+        <source>Cloud: the log or account changed during download; sync again</source>
+        <translation>Cloud: loggen eller kontoen blev ændret under download; synkronisere igen</translation>
+    </message>
+    <message>
+        <source>Cloud: campaign changed or could not be saved; sync and review again</source>
+        <translation>Cloud: kampagne ændret eller kunne ikke gemmes; synkronisere og gennemgå igen</translation>
+    </message>
+    <message>
+        <source>Cloud: campaign decision saved; sync again</source>
+        <translation>Cloud: kampagnebeslutning gemt; synkronisere igen</translation>
+    </message>
+    <message>
+        <source>Cloud: the remote QSO changed; sync again before resolving the deletion</source>
+        <translation>Cloud: den eksterne QSO ændret; synkronisere igen, før du løser sletningen</translation>
+    </message>
+    <message>
+        <source>Cloud: the QSO changed; sync again before resolving the deletion</source>
+        <translation>Cloud: QSO ændret; synkronisere igen, før du løser sletningen</translation>
+    </message>
+    <message>
+        <source>Cloud: deletion decision saved; sync again</source>
+        <translation>Cloud: Sletningsbeslutning gemt; synkronisere igen</translation>
+    </message>
+    <message>
+        <source>Cloud: download could not be fully saved; sync again</source>
+        <translation>Cloud: download kunne ikke gemmes fuldt ud; synkronisere igen</translation>
+    </message>
+    <message>
+        <source>Cloud: a remote deletion conflicts with a local edit; review the QSO</source>
+        <translation>Cloud: en fjernsletning er i konflikt med en lokal redigering; gennemgå QSO&apos;en</translation>
+    </message>
+    <message>
+        <source>Cloud: review the downloaded settings before continuing sync</source>
+        <translation>Cloud: Gennemgå de downloadede indstillinger, før du fortsætter synkroniseringen</translation>
+    </message>
+    <message>
+        <source>Cloud: campaign %1 needs review before sync can continue</source>
+        <translation>Cloud: Kampagnen %1 skal gennemgås, før synkroniseringen kan fortsætte</translation>
+    </message>
+    <message>
+        <source>Cloud: the log changed during upload; sync again</source>
+        <translation>Cloud: loggen blev ændret under upload; synkronisere igen</translation>
+    </message>
+    <message>
+        <source>Cloud: a newer remote QSO exists; the local edit is retained. Sync again to review it in history</source>
+        <translation>Cloud: der findes en nyere ekstern QSO; den lokale redigering bibeholdes. Synkroniser igen for at gennemgå det i historikken</translation>
+    </message>
+    <message>
+        <source>Cloud: upload response incomplete or could not be applied; sync again</source>
+        <translation>Cloud: uploadsvaret er ufuldstændigt eller kunne ikke anvendes; synkronisere igen</translation>
+    </message>
+    <message>
+        <source>Cloud: campaign queue requires review</source>
+        <translation>Cloud: kampagnekø kræver gennemgang</translation>
+    </message>
+    <message>
+        <source>Cloud: status could not be refreshed: %1</source>
+        <translation>Cloud: status kunne ikke opdateres: %1</translation>
     </message>
     <message>
         <source>Cloud: linked — sync will unlock it when needed</source>
@@ -11047,12 +19206,28 @@ Ekstra felter bevares: %8</translation>
         <translation>Cloud: endnu ikke tilknyttet</translation>
     </message>
     <message>
+        <source>Cloud: open the log before syncing</source>
+        <translation>Cloud: Åbn loggen før synkronisering</translation>
+    </message>
+    <message>
         <source>Cloud: syncing…</source>
         <translation>Cloud: synkroniserer…</translation>
     </message>
     <message>
+        <source>Cloud: remote passwords may replace local passwords; review before retrying</source>
+        <translation>Cloud: fjernadgangskoder kan erstatte lokale adgangskoder; gennemgå før du prøver igen</translation>
+    </message>
+    <message>
         <source>Cloud: sign in first</source>
         <translation>Cloud: log ind først</translation>
+    </message>
+    <message>
+        <source>Cloud: the log changed; reopen it and sync again</source>
+        <translation>Cloud: loggen ændret; genåbn den og synkroniser igen</translation>
+    </message>
+    <message>
+        <source>Cloud: the log changed during upload preparation; sync again</source>
+        <translation>Cloud: loggen blev ændret under forberedelse af upload; synkronisere igen</translation>
     </message>
     <message numerus="yes">
         <source>Cloud: settings waiting for confirmation (%n change(s))</source>
@@ -11069,8 +19244,44 @@ Ekstra felter bevares: %8</translation>
         </translation>
     </message>
     <message>
+        <source>Cloud: the log or account changed; download settings again</source>
+        <translation>Cloud: loggen eller kontoen er ændret; download indstillingerne igen</translation>
+    </message>
+    <message>
+        <source>Cloud: could not save the settings decision; try again</source>
+        <translation>Cloud: kunne ikke gemme indstillingsbeslutningen; prøv igen</translation>
+    </message>
+    <message>
         <source>Cloud: remote settings discarded on this device</source>
         <translation>Cloud: fjernindstillinger kasseret på denne enhed</translation>
+    </message>
+    <message>
+        <source>Cloud: sign in and select a QSO to view its history</source>
+        <translation>Cloud: Log ind og vælg en QSO for at se dens historie</translation>
+    </message>
+    <message>
+        <source>Cloud: checking the remote campaign…</source>
+        <translation>Cloud: tjekker fjernkampagnen...</translation>
+    </message>
+    <message>
+        <source>Cloud: checking the remote deletion…</source>
+        <translation>Cloud: tjekker fjernsletningen...</translation>
+    </message>
+    <message>
+        <source>Cloud: cannot reset the password import; try again</source>
+        <translation>Cloud: kan ikke nulstille adgangskodeimporten; prøv igen</translation>
+    </message>
+    <message>
+        <source>Cloud: password import ready to retry; sync again</source>
+        <translation>Cloud: adgangskodeimport klar til at prøve igen; synkronisere igen</translation>
+    </message>
+    <message>
+        <source>Cloud: wait for the current sync before enabling password sync</source>
+        <translation>Cloud: Vent på den aktuelle synkronisering, før du aktiverer adgangskodesynkronisering</translation>
+    </message>
+    <message>
+        <source>Cloud: cannot enable password sync; cursor could not be reset</source>
+        <translation>Cloud: kan ikke aktivere adgangskodesynkronisering; markøren kunne ikke nulstilles</translation>
     </message>
     <message>
         <source>Cloud: the vault did not open</source>
@@ -11079,6 +19290,10 @@ Ekstra felter bevares: %8</translation>
     <message>
         <source>Cloud: vault open on this device</source>
         <translation>Cloud: boksen er åben på denne enhed</translation>
+    </message>
+    <message>
+        <source>Cloud: review the interrupted password import before retrying</source>
+        <translation>Cloud: gennemgå den afbrudte adgangskodeimport, før du prøver igen</translation>
     </message>
     <message>
         <source>Cloud: the service passwords are waiting for you to sign in on this device</source>
@@ -11117,6 +19332,22 @@ Ekstra felter bevares: %8</translation>
             <numerusform>Cloud: %n dubletter genkendt</numerusform>
         </translation>
     </message>
+    <message>
+        <source>Cloud: password import checkpoint could not be cleared</source>
+        <translation>Cloud: kodeordsimportkontrolpunkt kunne ikke cleares</translation>
+    </message>
+    <message>
+        <source>Cloud: password sync state could not be saved; sync again</source>
+        <translation>Cloud: password sync tilstand kunne ikke gemmes; sync igen</translation>
+    </message>
+    <message>
+        <source>Cloud: service passwords saved; sync again</source>
+        <translation>Cloud: tjenesteadgangskoder gemt; synkroniser igen</translation>
+    </message>
+    <message>
+        <source>Cloud: service passwords were not fully saved; sync again</source>
+        <translation>Cloud: serviceadgangskoder blev ikke gemt fuldt ud; sync igen</translation>
+    </message>
 </context>
 <context>
     <name>decolog::app::ClusterController</name>
@@ -11131,6 +19362,18 @@ Ekstra felter bevares: %8</translation>
     <message>
         <source>no keystore</source>
         <translation>ingen nøglering</translation>
+    </message>
+    <message>
+        <source>the saved node password belongs to a different source endpoint; review and save it again</source>
+        <translation>det gemte nodekodeord tilhører et andet kildeslutpunkt; gennemgå og gem det igen</translation>
+    </message>
+    <message>
+        <source>The saved node password belongs to a different source endpoint; review and save it again.</source>
+        <translation>Det gemte nodekodeord tilhører et andet kildeslutpunkt; gennemgå og gem det igen.</translation>
+    </message>
+    <message>
+        <source>Cannot save the node password endpoint; the password was not changed.</source>
+        <translation>Kan ikke gemme nodens adgangskodeslutpunkt; adgangskoden blev ikke ændret.</translation>
     </message>
     <message>
         <source>Saving the node password in the system keystore…</source>
@@ -11185,6 +19428,10 @@ Ekstra felter bevares: %8</translation>
         <translation>genopbygger listen over kørte: %1 s</translation>
     </message>
     <message>
+        <source>Default radio / Decodium</source>
+        <translation>Standard radio / Decodium</translation>
+    </message>
+    <message>
         <source>Tune radio and Decodium: %1</source>
         <translation>Radio og Decodium stemt ind: %1</translation>
     </message>
@@ -11199,6 +19446,30 @@ Ekstra felter bevares: %8</translation>
     <message>
         <source>Nowhere to send %1: the radio is not connected and Decodium is not there either.</source>
         <translation>%1 kan ikke sendes nogen steder: radioen er ikke forbundet, og Decodium heller ikke.</translation>
+    </message>
+    <message>
+        <source>Radio %1 · checking TX state</source>
+        <translation>Radio %1 · kontrollerer TX-tilstand</translation>
+    </message>
+    <message>
+        <source>Radio %1 · command sent</source>
+        <translation>Radio %1 · kommando sendt</translation>
+    </message>
+    <message>
+        <source>Radio %1 · command not sent</source>
+        <translation>Radio %1 · kommando ikke sendt</translation>
+    </message>
+    <message>
+        <source>Radio unavailable</source>
+        <translation>Radio ikke tilgængelig</translation>
+    </message>
+    <message>
+        <source>Rotor %1 · command sent</source>
+        <translation>Rotor %1 · kommando sendt</translation>
+    </message>
+    <message>
+        <source>Rotor %1 unavailable or bearing unknown</source>
+        <translation>Rotor %1 ikke tilgængelig eller lejet ukendt</translation>
     </message>
     <message>
         <source>Alert</source>
@@ -11223,6 +19494,125 @@ Ekstra felter bevares: %8</translation>
     <message>
         <source>%1 LoTW users · updated today</source>
         <translation>%1 LoTW-brugere · opdateret i dag</translation>
+    </message>
+</context>
+<context>
+    <name>decolog::app::ContestAudioController</name>
+    <message>
+        <source>Audio input disconnected; recording left partial for recovery.</source>
+        <translation>Lydindgang afbrudt; optagelse venstre delvist til genopretning.</translation>
+    </message>
+    <message>
+        <source>Audio output disconnected; playback stopped.</source>
+        <translation>Lydudgang afbrudt; afspilning stoppet.</translation>
+    </message>
+    <message>
+        <source>System default</source>
+        <translation>Systemstandard</translation>
+    </message>
+    <message>
+        <source>Select a completed local WAV and a valid UTC QSO time; stop recording first.</source>
+        <translation>Vælg en gennemført lokal WAV og en gyldig UTC QSO-tid; stoppe optagelsen først.</translation>
+    </message>
+    <message>
+        <source>Playback is disabled during tests.</source>
+        <translation>Afspilning er deaktiveret under test.</translation>
+    </message>
+    <message>
+        <source>Selected playback output is unavailable or does not support this recording format.</source>
+        <translation>Det valgte afspilningsoutput er ikke tilgængeligt eller understøtter ikke dette optageformat.</translation>
+    </message>
+    <message>
+        <source>Cannot open or seek the recording.</source>
+        <translation>Kan ikke åbne eller søge efter optagelsen.</translation>
+    </message>
+    <message>
+        <source>Audio playback stopped unexpectedly.</source>
+        <translation>Lydafspilning stoppede uventet.</translation>
+    </message>
+    <message>
+        <source>Playback finished.</source>
+        <translation>Afspilning afsluttet.</translation>
+    </message>
+    <message>
+        <source>Playing from up to ten seconds before the QSO timestamp; timing is approximate.</source>
+        <translation>Afspilning fra op til ti sekunder før QSO-tidsstemplet; timingen er omtrentlig.</translation>
+    </message>
+    <message>
+        <source>Cannot seek the recording.</source>
+        <translation>Kan ikke søge efter optagelsen.</translation>
+    </message>
+    <message>
+        <source>Playback position changed; timing is approximate.</source>
+        <translation>Afspilningsposition ændret; timingen er omtrentlig.</translation>
+    </message>
+    <message>
+        <source>Stop recording and playback, then select a local partial file.</source>
+        <translation>Stop optagelse og afspilning, og vælg derefter en lokal delvis fil.</translation>
+    </message>
+    <message>
+        <source>Audio folder is in use by another recording or recovery.</source>
+        <translation>Lydmappen er i brug af en anden optagelse eller gendannelse.</translation>
+    </message>
+    <message>
+        <source>Recovery failed: %1</source>
+        <translation>Gendannelse mislykkedes: %1</translation>
+    </message>
+    <message>
+        <source>Recording recovered. Review its timing and audio before use.</source>
+        <translation>Optagelsen gendannet. Gennemgå dens timing og lyd før brug.</translation>
+    </message>
+    <message>
+        <source>Choose a local folder and a limit between 1 and 1024 MiB.</source>
+        <translation>Vælg en lokal mappe og en grænse mellem 1 og 1024 MiB.</translation>
+    </message>
+    <message>
+        <source>Selected audio input is unavailable.</source>
+        <translation>Den valgte lydindgang er ikke tilgængelig.</translation>
+    </message>
+    <message>
+        <source>Selected input has an unsupported audio format.</source>
+        <translation>Det valgte input har et ikke-understøttet lydformat.</translation>
+    </message>
+    <message>
+        <source>Audio folder is in use or unavailable.</source>
+        <translation>Lydmappen er i brug eller ikke tilgængelig.</translation>
+    </message>
+    <message>
+        <source>Contest audio folder limit reached; choose a larger limit or another folder.</source>
+        <translation>Konkurrence-lydmappegrænsen er nået; vælg en større grænse eller en anden mappe.</translation>
+    </message>
+    <message>
+        <source>Audio input stopped unexpectedly.</source>
+        <translation>Lydinput stoppede uventet.</translation>
+    </message>
+    <message>
+        <source>Cannot start audio input.</source>
+        <translation>Kan ikke starte lydinput.</translation>
+    </message>
+    <message>
+        <source>Unsupported audio format.</source>
+        <translation>Ikke-understøttet lydformat.</translation>
+    </message>
+    <message>
+        <source>Recording session audio.</source>
+        <translation>Optagelse af sessionslyd.</translation>
+    </message>
+    <message>
+        <source>Audio stream ended unexpectedly.</source>
+        <translation>Lydstream sluttede uventet.</translation>
+    </message>
+    <message>
+        <source>Recording stopped at the size limit.</source>
+        <translation>Optagelsen stoppede ved størrelsesgrænsen.</translation>
+    </message>
+    <message>
+        <source>Recording stopped.</source>
+        <translation>Optagelsen stoppede.</translation>
+    </message>
+    <message>
+        <source>Incomplete audio frame; recover the partial recording.</source>
+        <translation>Ufuldstændig lydramme; gendanne den delvise optagelse.</translation>
     </message>
 </context>
 <context>
@@ -11496,7 +19886,7 @@ Ekstra felter bevares: %8</translation>
     </message>
     <message>
         <source>QTH</source>
-        <translation type="unfinished">QTH</translation>
+        <translation>QTH</translation>
     </message>
     <message>
         <source>State / province</source>
@@ -11540,11 +19930,451 @@ Ekstra felter bevares: %8</translation>
     </message>
     <message>
         <source>Enter a valid receive frequency in MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>Indtast en gyldig modtagefrekvens i MHz</translation>
     </message>
     <message>
         <source>Enter a valid UTC date</source>
         <translation>Skriv en gyldig UTC-dato</translation>
+    </message>
+    <message>
+        <source>%1: ADIF rejected because repeated fields have different values; checking for a structured QSO.</source>
+        <translation>%1: ADIF afvist, fordi gentagne felter har forskellige værdier; kontrollere for en struktureret QSO.</translation>
+    </message>
+    <message>
+        <source>%1: malformed ADIF rejected; checking for a structured QSO.</source>
+        <translation>%1: misdannet ADIF afvist; kontrollere for en struktureret QSO.</translation>
+    </message>
+    <message>
+        <source>no credentials configured</source>
+        <translation>ingen legitimationsoplysninger konfigureret</translation>
+    </message>
+    <message>
+        <source>Cannot open the log for award calculation; check the file and reopen it.</source>
+        <translation>Kan ikke åbne loggen for prisberegning; tjek filen og åbn den igen.</translation>
+    </message>
+    <message>
+        <source>Radio unavailable or duplicate connection</source>
+        <translation>Radio utilgængelig eller dubleret forbindelse</translation>
+    </message>
+    <message>
+        <source>The digital client is transmitting</source>
+        <translation>Den digitale klient sender</translation>
+    </message>
+    <message>
+        <source>CAT cannot confirm that the radio is receiving</source>
+        <translation>CAT kan ikke bekræfte, at radioen modtager</translation>
+    </message>
+    <message>
+        <source>Radio selection or connection changed</source>
+        <translation>Radiovalg eller forbindelse ændret</translation>
+    </message>
+    <message>
+        <source>Transmission in progress</source>
+        <translation>Transmission i gang</translation>
+    </message>
+    <message>
+        <source>updating QSL upload status in the log table</source>
+        <translation>opdatering af QSL-uploadstatus i logtabellen</translation>
+    </message>
+    <message>
+        <source>Invalid link</source>
+        <translation>Ugyldigt link</translation>
+    </message>
+    <message>
+        <source>Could not save link settings; the proposal is kept for review.</source>
+        <translation>Kunne ikke gemme linkindstillinger; forslaget opbevares til revision.</translation>
+    </message>
+    <message>
+        <source>No imported link settings to apply.</source>
+        <translation>Ingen importerede linkindstillinger at anvende.</translation>
+    </message>
+    <message>
+        <source>Invalid imported link port.</source>
+        <translation>Ugyldig importeret linkport.</translation>
+    </message>
+    <message>
+        <source>Could not save network settings; the proposal is kept for review.</source>
+        <translation>Kunne ikke gemme netværksindstillinger; forslaget opbevares til revision.</translation>
+    </message>
+    <message>
+        <source>Invalid network port.</source>
+        <translation>Ugyldig netværksport.</translation>
+    </message>
+    <message>
+        <source>%1 (CSV %2)</source>
+        <translation>%1 (CSV %2)</translation>
+    </message>
+    <message>
+        <source>Not loaded: %1</source>
+        <translation>Ikke indlæst: %1</translation>
+    </message>
+    <message>
+        <source>Not installed</source>
+        <translation>Ikke installeret</translation>
+    </message>
+    <message>
+        <source>CTY.DAT %1 (DXCC mapping: CTY.CSV)</source>
+        <translation>CTY.DAT %1 (DXCC-tilknytning: CTY.CSV)</translation>
+    </message>
+    <message>
+        <source>Updating CTY.DAT in the background…</source>
+        <translation>Opdaterer CTY.DAT i baggrunden...</translation>
+    </message>
+    <message>
+        <source>Update failed; using the saved country data</source>
+        <translation>Opdatering mislykkedes; ved hjælp af de gemte landedata</translation>
+    </message>
+    <message>
+        <source>Could not save CTY.DAT; using saved country data</source>
+        <translation>Kunne ikke gemme CTY.DAT; ved hjælp af gemte landedata</translation>
+    </message>
+    <message>
+        <source>Cannot load campaigns: %1</source>
+        <translation>Kan ikke indlæse kampagner: %1</translation>
+    </message>
+    <message>
+        <source>%1 campaign(s) could not be read and are not shown or watched.</source>
+        <translation>%1-kampagne(r) kunne ikke læses og bliver ikke vist eller set.</translation>
+    </message>
+    <message>
+        <source>Cannot load campaign watchlist: %1</source>
+        <translation>Kan ikke indlæse kampagneovervågningsliste: %1</translation>
+    </message>
+    <message>
+        <source>Watched %1: %2 · %3 · %4 (%5 kHz)</source>
+        <translation>Set %1: %2 · %3 · %4 (%5 kHz)</translation>
+    </message>
+    <message>
+        <source>The log changed; reopen the campaign review.</source>
+        <translation>Loggen blev ændret; genåbne kampagnegennemgangen.</translation>
+    </message>
+    <message>
+        <source>The station profile changed; review the campaign again.</source>
+        <translation>Stationsprofilen ændrede sig; gennemgå kampagnen igen.</translation>
+    </message>
+    <message>
+        <source>Log changed</source>
+        <translation>Log ændret</translation>
+    </message>
+    <message>
+        <source>Cannot check campaign log changes</source>
+        <translation>Kan ikke kontrollere ændringer i kampagnelog</translation>
+    </message>
+    <message>
+        <source>The saved QSL goals changed. Reload them before saving.</source>
+        <translation>De gemte QSL-mål ændrede sig. Genindlæs dem, før du gemmer.</translation>
+    </message>
+    <message>
+        <source>Cannot save QSL goals</source>
+        <translation>Kan ikke gemme QSL-mål</translation>
+    </message>
+    <message>
+        <source>Choose at least one award and open a log</source>
+        <translation>Vælg mindst én pris, og åbn en log</translation>
+    </message>
+    <message>
+        <source>Log file changed; reopen it before planning</source>
+        <translation>Logfil ændret; genåbne det før planlægning</translation>
+    </message>
+    <message>
+        <source>Cannot verify the log snapshot</source>
+        <translation>Log-øjebliksbilledet kan ikke bekræftes</translation>
+    </message>
+    <message>
+        <source>Plan is no longer current</source>
+        <translation>Planen er ikke længere aktuel</translation>
+    </message>
+    <message>
+        <source>QSO is not in the plan</source>
+        <translation>QSO er ikke med i planen</translation>
+    </message>
+    <message>
+        <source>Benefit is not in the plan</source>
+        <translation>Fordel er ikke i planen</translation>
+    </message>
+    <message>
+        <source>The reviewed log or plan changed; reopen the cost editor.</source>
+        <translation>Den gennemgåede log eller plan ændret; genåbn omkostningseditoren.</translation>
+    </message>
+    <message>
+        <source>Reading the Club Log credential from the system keystore…</source>
+        <translation>Læser klublog-legitimationsoplysningerne fra systemets nøglelager...</translation>
+    </message>
+    <message>
+        <source>Club Log: cty.xml download timed out; try again.</source>
+        <translation>Klublog: cty.xml download timeout; prøv igen.</translation>
+    </message>
+    <message>
+        <source>Club Log: the system keystore did not respond. Check for a permission request and try again.</source>
+        <translation>Klublog: Systemets nøglelager reagerede ikke. Se efter en anmodning om tilladelse, og prøv igen.</translation>
+    </message>
+    <message>
+        <source>Choose a local JSON file</source>
+        <translation>Vælg en lokal JSON-fil</translation>
+    </message>
+    <message>
+        <source>The log or station profile is unavailable</source>
+        <translation>Log- eller stationsprofilen er ikke tilgængelig</translation>
+    </message>
+    <message>
+        <source>Choose a file other than the log database</source>
+        <translation>Vælg en anden fil end logdatabasen</translation>
+    </message>
+    <message>
+        <source>The preview changed; refresh it before exporting</source>
+        <translation>Forhåndsvisningen ændrede sig; Opdater den før eksport</translation>
+    </message>
+    <message>
+        <source>Invalid reviewed choices</source>
+        <translation>Ugyldige anmeldte valg</translation>
+    </message>
+    <message>
+        <source>Review file exceeds 128 MiB</source>
+        <translation>Gennemgangsfilen overstiger 128 MiB</translation>
+    </message>
+    <message>
+        <source>Invalid review JSON</source>
+        <translation>Ugyldig anmeldelse JSON</translation>
+    </message>
+    <message>
+        <source>The preview changed; refresh it before importing</source>
+        <translation>Forhåndsvisningen ændrede sig; opdater den før import</translation>
+    </message>
+    <message>
+        <source>Restored an older review; recheck current location, propagation and frequency evidence</source>
+        <translation>Gendannet en ældre anmeldelse; gentjek nuværende placering, udbredelse og frekvens beviser</translation>
+    </message>
+    <message>
+        <source>A Marathon export is already running</source>
+        <translation>En Marathon-eksport kører allerede</translation>
+    </message>
+    <message>
+        <source>Choose a file-backed log, valid year and station profile</source>
+        <translation>Vælg en fil-understøttet log, gyldig årstal og stationsprofil</translation>
+    </message>
+    <message>
+        <source>The log file changed or cannot be identified; reopen it before exporting.</source>
+        <translation>Logfilen er ændret eller kan ikke identificeres; genåbn den før eksport.</translation>
+    </message>
+    <message>
+        <source>Choose a local ADIF file</source>
+        <translation>Vælg en lokal ADIF-fil</translation>
+    </message>
+    <message>
+        <source>Too many VUCC choices.</source>
+        <translation>For mange VUCC-valg.</translation>
+    </message>
+    <message>
+        <source>A selected QSO changed; refresh the VUCC review.</source>
+        <translation>En valgt QSO ændret; Opdater VUCC-gennemgangen.</translation>
+    </message>
+    <message>
+        <source>Too many VUCC pages.</source>
+        <translation>For mange VUCC-sider.</translation>
+    </message>
+    <message>
+        <source>Invalid VUCC alternative page.</source>
+        <translation>Ugyldig VUCC alternativ side.</translation>
+    </message>
+    <message>
+        <source>A selected QSO no longer qualifies for this preview.</source>
+        <translation>En valgt QSO kvalificerer sig ikke længere til denne forhåndsvisning.</translation>
+    </message>
+    <message>
+        <source>Choose a local JSON file.</source>
+        <translation>Vælg en lokal JSON-fil.</translation>
+    </message>
+    <message>
+        <source>The log changed; reopen it.</source>
+        <translation>Loggen blev ændret; åbne den igen.</translation>
+    </message>
+    <message>
+        <source>Choose a file other than the log database.</source>
+        <translation>Vælg en anden fil end logdatabasen.</translation>
+    </message>
+    <message>
+        <source>The VUCC preview changed; refresh it before saving.</source>
+        <translation>VUCC-forhåndsvisningen blev ændret; opdater det, før du gemmer.</translation>
+    </message>
+    <message>
+        <source>The review is too large to save.</source>
+        <translation>Anmeldelsen er for stor til at gemme.</translation>
+    </message>
+    <message>
+        <source>Could not save the VUCC review.</source>
+        <translation>VUCC-gennemgangen kunne ikke gemmes.</translation>
+    </message>
+    <message>
+        <source>Cannot open the VUCC review.</source>
+        <translation>Kan ikke åbne VUCC-gennemgangen.</translation>
+    </message>
+    <message>
+        <source>The VUCC review is too large.</source>
+        <translation>VUCC-gennemgangen er for stor.</translation>
+    </message>
+    <message>
+        <source>Invalid VUCC review file.</source>
+        <translation>Ugyldig VUCC-gennemgangsfil.</translation>
+    </message>
+    <message>
+        <source>This VUCC review is invalid or belongs to another log file.</source>
+        <translation>Denne VUCC-gennemgang er ugyldig eller tilhører en anden logfil.</translation>
+    </message>
+    <message>
+        <source>The log or VUCC preview changed; this review cannot be restored.</source>
+        <translation>Log- eller VUCC-forhåndsvisningen blev ændret; denne anmeldelse kan ikke gendannes.</translation>
+    </message>
+    <message>
+        <source>Choose a local CSV file.</source>
+        <translation>Vælg en lokal CSV-fil.</translation>
+    </message>
+    <message>
+        <source>The VUCC preview changed; refresh it before exporting.</source>
+        <translation>VUCC-forhåndsvisningen blev ændret; Opdater den før eksport.</translation>
+    </message>
+    <message>
+        <source>A candidate has no callsign; review it before exporting.</source>
+        <translation>En kandidat har intet kaldesignal; gennemgå det før eksport.</translation>
+    </message>
+    <message>
+        <source>Could not write the VUCC review file.</source>
+        <translation>Kunne ikke skrive VUCC-gennemgangsfilen.</translation>
+    </message>
+    <message>
+        <source>The log changed; refresh the preview.</source>
+        <translation>Loggen blev ændret; opdater forhåndsvisningen.</translation>
+    </message>
+    <message>
+        <source>A band-scoped serial grant is required for this contest; QSO not saved.</source>
+        <translation>Der kræves et serietilskud med båndomfang til denne konkurrence; QSO ikke gemt.</translation>
+    </message>
+    <message>
+        <source>Invalid supplied contest serial; QSO not saved.</source>
+        <translation>Ugyldigt leveret konkurrenceserie; QSO ikke gemt.</translation>
+    </message>
+    <message>
+        <source>Sent serial and numeric exchange do not match; QSO not saved.</source>
+        <translation>Sendt seriel og numerisk udveksling stemmer ikke overens; QSO ikke gemt.</translation>
+    </message>
+    <message>
+        <source>Cannot check contest serials; QSO not saved.</source>
+        <translation>Kan ikke kontrollere konkurrenceserier; QSO ikke gemt.</translation>
+    </message>
+    <message>
+        <source>Contest serial %1 is already used in this session; QSO not saved.</source>
+        <translation>Konkurrenceserie %1 er allerede brugt i denne session; QSO ikke gemt.</translation>
+    </message>
+    <message>
+        <source>Contest serial unavailable or exhausted; QSO not saved.</source>
+        <translation>Konkurrenceserien er utilgængelig eller udtømt; QSO ikke gemt.</translation>
+    </message>
+    <message>
+        <source>Incoming QSO %1 has an identity conflicting with the activation profile; profile fields were not filled and the profile is unassigned.</source>
+        <translation>Indgående QSO %1 har en identitet, der er i konflikt med aktiveringsprofilen; profilfelter blev ikke udfyldt, og profilen er ikke tildelt.</translation>
+    </message>
+    <message>
+        <source>Extension credential configuration is invalid.</source>
+        <translation>Konfigurationen af udvidelseslegitimationsoplysninger er ugyldig.</translation>
+    </message>
+    <message>
+        <source>An extension with this ID already has a key.</source>
+        <translation>Et lokalnummer med dette id har allerede en nøgle.</translation>
+    </message>
+    <message>
+        <source>Invalid extension ID or permissions.</source>
+        <translation>Ugyldigt udvidelses-id eller tilladelser.</translation>
+    </message>
+    <message>
+        <source>Could not save extension credentials.</source>
+        <translation>Kunne ikke gemme udvidelseslegitimationsoplysninger.</translation>
+    </message>
+    <message>
+        <source>Extension key was not found.</source>
+        <translation>Udvidelsesnøgle blev ikke fundet.</translation>
+    </message>
+    <message>
+        <source>The log changed; reload the notification.</source>
+        <translation>Loggen blev ændret; genindlæs meddelelsen.</translation>
+    </message>
+    <message>
+        <source>The request is in use, changed, or could not be reviewed; reload and try again.</source>
+        <translation>Anmodningen er i brug, ændret eller kunne ikke gennemgås; genindlæs og prøv igen.</translation>
+    </message>
+    <message>
+        <source>The log changed; reload the request before review.</source>
+        <translation>Loggen blev ændret; genindlæs anmodningen før gennemgang.</translation>
+    </message>
+    <message>
+        <source>Invalid extension credentials; extension access is disabled</source>
+        <translation>Ugyldige udvidelseslegitimationsoplysninger; udvidelsesadgang er deaktiveret</translation>
+    </message>
+    <message>
+        <source>Enter valid custom field definitions as a JSON array.</source>
+        <translation>Indtast gyldige brugerdefinerede feltdefinitioner som et JSON-array.</translation>
+    </message>
+    <message>
+        <source>Custom field settings changed; reopen and review before saving.</source>
+        <translation>Brugerdefinerede feltindstillinger ændret; genåbn og gennemgå før du gemmer.</translation>
+    </message>
+    <message>
+        <source>Invalid type for custom field %1.</source>
+        <translation>Ugyldig type for tilpasset felt %1.</translation>
+    </message>
+    <message>
+        <source>Provide unique, non-empty allowed values for %1.</source>
+        <translation>Angiv unikke, ikke-tomme tilladte værdier for %1.</translation>
+    </message>
+    <message>
+        <source>The unit for %1 is too long.</source>
+        <translation>Enheden til %1 er for lang.</translation>
+    </message>
+    <message>
+        <source>The condition for %1 must refer to a different configured custom field and have a value.</source>
+        <translation>Betingelsen for %1 skal referere til et andet konfigureret brugerdefineret felt og have en værdi.</translation>
+    </message>
+    <message>
+        <source>The formula for %1 is invalid, has an invalid dependency or forms a cycle.</source>
+        <translation>Formlen for %1 er ugyldig, har en ugyldig afhængighed eller danner en cyklus.</translation>
+    </message>
+    <message>
+        <source>Saved custom field settings are invalid; repair them before saving.</source>
+        <translation>Gemte brugerdefinerede feltindstillinger er ugyldige; reparere dem inden du gemmer dem.</translation>
+    </message>
+    <message>
+        <source>Open a serial-enabled contest session to use an experimental grant.</source>
+        <translation>Åbn en seriel-aktiveret konkurrencesession for at bruge en eksperimentel bevilling.</translation>
+    </message>
+    <message>
+        <source>No matching experimental serial grant is available; request one first.</source>
+        <translation>Ingen matchende eksperimentel serietilskud er tilgængelig; anmod om en først.</translation>
+    </message>
+    <message>
+        <source>The selected serial grant changed; review it before logging.</source>
+        <translation>Den valgte seriebevilling blev ændret; gennemgå det før du logger.</translation>
+    </message>
+    <message>
+        <source>Enter a valid satellite transmit frequency in MHz.</source>
+        <translation>Indtast en gyldig satellittransmissionsfrekvens i MHz.</translation>
+    </message>
+    <message>
+        <source>Enter a valid satellite receive frequency in MHz.</source>
+        <translation>Indtast en gyldig satellitmodtagelsesfrekvens i MHz.</translation>
+    </message>
+    <message>
+        <source>The satellite transmit frequency does not match the selected band.</source>
+        <translation>Satellittransmissionsfrekvensen matcher ikke det valgte bånd.</translation>
+    </message>
+    <message>
+        <source>Cannot read custom field settings; the QSO was not saved.</source>
+        <translation>Kan ikke læse brugerdefinerede feltindstillinger; QSO&apos;en blev ikke gemt.</translation>
+    </message>
+    <message>
+        <source>Custom field settings are being edited. Retry saving the QSO shortly.</source>
+        <translation>Brugerdefinerede feltindstillinger er ved at blive redigeret. Prøv igen at gemme QSO&apos;en om kort tid.</translation>
+    </message>
+    <message>
+        <source>Custom field settings changed while this draft was open. Refresh the fields and review their values before saving.</source>
+        <translation>Tilpassede feltindstillinger blev ændret, mens denne kladde var åben. Opdater felterne, og gennemgå deres værdier, før du gemmer.</translation>
     </message>
     <message>
         <source>Invalid custom ADIF field: %1</source>
@@ -11559,6 +20389,30 @@ Ekstra felter bevares: %8</translation>
         <translation>Brug standardfeltet %1 i stedet for et eget felt.</translation>
     </message>
     <message>
+        <source>%1 conflicts with derived-field provenance; remove that custom value before logging.</source>
+        <translation>%1 er i konflikt med afledt felt herkomst; fjern den tilpassede værdi før logning.</translation>
+    </message>
+    <message>
+        <source>Cannot record derived-field provenance</source>
+        <translation>Kan ikke registrere afledt felt herkomst</translation>
+    </message>
+    <message>
+        <source>Contest transmitter must be 0 or 1.</source>
+        <translation>Konkurrencesenderen skal være 0 eller 1.</translation>
+    </message>
+    <message>
+        <source>The radio net draft&apos;s log or session changed; reopen the draft.</source>
+        <translation>Radionet-udkastets log eller session ændret; genåbne udkastet.</translation>
+    </message>
+    <message>
+        <source>Cannot read rover session: %1</source>
+        <translation>Kan ikke læse rover-session: %1</translation>
+    </message>
+    <message>
+        <source>Enter a valid %1 zone (1–%2), or leave it empty.</source>
+        <translation>Indtast en gyldig %1-zone (1–%2), eller lad den stå tom.</translation>
+    </message>
+    <message>
         <source>Logged %1 %2 %3 (manual)</source>
         <translation>Logget %1 %2 %3 (manuelt)</translation>
     </message>
@@ -11570,12 +20424,64 @@ Ekstra felter bevares: %8</translation>
         </translation>
     </message>
     <message>
+        <source>The log changed; reopen and review the QSO.</source>
+        <translation>Loggen blev ændret; genåbne og gennemgå QSO.</translation>
+    </message>
+    <message>
+        <source>Choose one value for each conflicting field.</source>
+        <translation>Vælg én værdi for hvert modstridende felt.</translation>
+    </message>
+    <message>
+        <source>Could not resolve the fields; reopen and review the QSO. %1</source>
+        <translation>Kunne ikke løse felterne; genåbne og gennemgå QSO. %1</translation>
+    </message>
+    <message>
+        <source>The QSO or log changed; review the serial association again.</source>
+        <translation>QSO&apos;en eller loggen ændret; gennemgå serieforeningen igen.</translation>
+    </message>
+    <message>
+        <source>The QSO band, frequency or serial does not match the contest event.</source>
+        <translation>QSO-båndet, frekvensen eller serien matcher ikke konkurrencebegivenheden.</translation>
+    </message>
+    <message>
+        <source>This serial is already used by another QSO in the same band.</source>
+        <translation>Denne serie bruges allerede af en anden QSO i samme bånd.</translation>
+    </message>
+    <message>
+        <source>More than one request uses this serial in the log.</source>
+        <translation>Mere end én anmodning bruger denne serie i loggen.</translation>
+    </message>
+    <message>
+        <source>This serial has also been retired.</source>
+        <translation>Denne serie er også blevet pensioneret.</translation>
+    </message>
+    <message>
+        <source>The consumed request or contest session is no longer available.</source>
+        <translation>Den forbrugte anmodning eller konkurrencesession er ikke længere tilgængelig.</translation>
+    </message>
+    <message>
+        <source>Could not restore the serial association: %1</source>
+        <translation>Kunne ikke gendanne den serielle tilknytning: %1</translation>
+    </message>
+    <message>
+        <source>Cannot read ADIF repair history.</source>
+        <translation>Kan ikke læse ADIF reparationshistorik.</translation>
+    </message>
+    <message>
         <source>Cannot read attachment: %1</source>
         <translation>Kan ikke læse bilaget: %1</translation>
     </message>
     <message>
+        <source>A selected QSO is unavailable; select the contacts again</source>
+        <translation>En valgt QSO er ikke tilgængelig; vælg kontakterne igen</translation>
+    </message>
+    <message>
         <source>Choose at least one QSO and a non-empty file</source>
         <translation>Vælg mindst ét QSO og en fil, der ikke er tom</translation>
+    </message>
+    <message>
+        <source>The existing attachment does not match this file; review the QSL archive</source>
+        <translation>Den eksisterende vedhæftede fil matcher ikke denne fil; gennemgå QSL-arkivet</translation>
     </message>
     <message>
         <source>Cannot store QSL attachment</source>
@@ -11584,6 +20490,10 @@ Ekstra felter bevares: %8</translation>
     <message>
         <source>Attached %1 to %n QSO(s)</source>
         <translation>%1 vedhæftet %n QSO</translation>
+    </message>
+    <message>
+        <source>The archived attachment is damaged; review the QSL archive before exporting</source>
+        <translation>Den arkiverede vedhæftede fil er beskadiget; gennemgå QSL-arkivet før eksport</translation>
     </message>
     <message>
         <source>Attachment not found</source>
@@ -11692,6 +20602,18 @@ Ekstra felter bevares: %8</translation>
     <message>
         <source>A callsign has no spaces</source>
         <translation>Et kaldesignal har ingen mellemrum</translation>
+    </message>
+    <message>
+        <source>The QSO changed; reload and review before saving.</source>
+        <translation>QSO ændret; genindlæs og gennemgå før du gemmer.</translation>
+    </message>
+    <message>
+        <source>The QSO or activation session changed; reload and review before saving.</source>
+        <translation>QSO eller aktiveringssessionen ændret; genindlæs og gennemgå før du gemmer.</translation>
+    </message>
+    <message>
+        <source>The QSL status changed; reload and review before saving.</source>
+        <translation>QSL-status ændret; genindlæs og gennemgå før du gemmer.</translation>
     </message>
     <message>
         <source>Cannot save the QSO</source>
@@ -11984,52 +20906,88 @@ Ekstra felter bevares: %8</translation>
         <translation>Ikke-tilknyttede ADIF-felter bevares: %1</translation>
     </message>
     <message>
-        <source>An import finished on a log that is no longer open</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Import undo: %1 changed, %2 unavailable, %3 failed. Review these QSO before proceeding.</source>
-        <translation type="unfinished"></translation>
+        <translation>Import fortryd: %1 ændret, %2 ikke tilgængelig, %3 mislykkedes. Gennemgå disse QSO, før du fortsætter.</translation>
     </message>
     <message>
         <source>Import undo finished on a log that is no longer open</source>
-        <translation type="unfinished"></translation>
+        <translation>Import fortryd afsluttet på en log, der ikke længere er åben</translation>
     </message>
     <message>
         <source>Import undo cancelled; unprocessed QSO remain available for retry.</source>
-        <translation type="unfinished"></translation>
+        <translation>Import fortryd annulleret; ubehandlet QSO forbliver tilgængelig for genforsøg.</translation>
     </message>
     <message>
         <source>No recorded import is available to undo.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ingen registreret import er tilgængelig at fortryde.</translation>
     </message>
     <message>
         <source>No verified import baseline</source>
-        <translation type="unfinished"></translation>
+        <translation>Ingen bekræftet importgrundlinje</translation>
     </message>
     <message>
         <source>QSO edited after import</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO redigeret efter import</translation>
     </message>
     <message>
         <source>QSO, QSL or attachment changed</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO, QSL eller vedhæftet fil ændret</translation>
     </message>
     <message>
         <source>QSO unavailable or identity changed</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO utilgængelig eller identitet ændret</translation>
     </message>
     <message>
         <source>Could not move QSO to recycle history</source>
-        <translation type="unfinished"></translation>
+        <translation>Kunne ikke flytte QSO for at genbruge historikken</translation>
     </message>
     <message>
         <source>The log or import changed; preview the undo again</source>
-        <translation type="unfinished"></translation>
+        <translation>Loggen eller importen blev ændret; forhåndsvise fortrydelsen igen</translation>
+    </message>
+    <message>
+        <source>Select QSO and a field first.</source>
+        <translation>Vælg QSO og et felt først.</translation>
+    </message>
+    <message>
+        <source>Cannot verify the open log; reopen it and search again</source>
+        <translation>Kan ikke bekræfte den åbne log; genåbn den og søg igen</translation>
+    </message>
+    <message>
+        <source>The log changed during the search; search again</source>
+        <translation>Loggen ændrede sig under søgningen; søg igen</translation>
+    </message>
+    <message>
+        <source>Some duplicate groups could not be merged; search and review again</source>
+        <translation>Nogle dubletgrupper kunne ikke flettes. søg og anmeld igen</translation>
+    </message>
+    <message>
+        <source>The log changed after review; search again</source>
+        <translation>Loggen blev ændret efter gennemgang; søg igen</translation>
+    </message>
+    <message>
+        <source>Preview the import again before keeping possible duplicates.</source>
+        <translation>Se forhåndsvisning af importen igen, før du beholder mulige dubletter.</translation>
+    </message>
+    <message>
+        <source>Log identity changed; import cancelled.</source>
+        <translation>Log identitet ændret; import annulleret.</translation>
+    </message>
+    <message>
+        <source>Import finished on a different or replaced log: %1. %2 QSO saved, %3 duplicates, %4 rejected. Review the original log before retrying.</source>
+        <translation>Import afsluttet på en anden eller udskiftet log: %1. %2 QSO gemt, %3 dubletter, %4 afvist. Gennemgå den originale log, før du prøver igen.</translation>
+    </message>
+    <message>
+        <source>Import undo moved %1 QSO in the original log before its context changed; inspect that log before retrying.</source>
+        <translation>Import fortryd flyttede %1 QSO i den originale log, før dens kontekst blev ændret; undersøg denne log, før du prøver igen.</translation>
     </message>
     <message>
         <source>Undid the last import: %1 QSO(s) moved to the recycle history.</source>
         <translation>Seneste import fortrudt: %1 QSO&apos;er flyttet til papirkurvens historik.</translation>
+    </message>
+    <message>
+        <source>LoTW grid observation added or linked after import</source>
+        <translation>LoTW grid observation tilføjet eller linket efter import</translation>
     </message>
     <message>
         <source>Cannot write %1: %2</source>
@@ -12047,6 +21005,10 @@ Ekstra felter bevares: %8</translation>
         <translation>Eksporterer til %1…</translation>
     </message>
     <message>
+        <source>ADIF export failed</source>
+        <translation>ADIF-eksport mislykkedes</translation>
+    </message>
+    <message>
         <source>Choose the first or the last day of the period</source>
         <translation>Vælg periodens første eller sidste dag</translation>
     </message>
@@ -12057,6 +21019,90 @@ Ekstra felter bevares: %8</translation>
     <message>
         <source>%1 · %2 MB</source>
         <translation>%1 · %2 MB</translation>
+    </message>
+    <message>
+        <source>Choose a local settings file.</source>
+        <translation>Vælg en lokal indstillingsfil.</translation>
+    </message>
+    <message>
+        <source>Open a log before exporting settings.</source>
+        <translation>Åbn en log før eksport af indstillinger.</translation>
+    </message>
+    <message>
+        <source>Choose a file other than the active application settings.</source>
+        <translation>Vælg en anden fil end de aktive programindstillinger.</translation>
+    </message>
+    <message>
+        <source>Could not export settings resources: %1</source>
+        <translation>Kunne ikke eksportere indstillingsressourcer: %1</translation>
+    </message>
+    <message>
+        <source>Could not export settings: %1</source>
+        <translation>Kunne ikke eksportere indstillinger: %1</translation>
+    </message>
+    <message>
+        <source>Open a saved log and choose a local settings file.</source>
+        <translation>Åbn en gemt log, og vælg en lokal indstillingsfil.</translation>
+    </message>
+    <message>
+        <source>Could not read settings: %1</source>
+        <translation>Kunne ikke læse indstillinger: %1</translation>
+    </message>
+    <message>
+        <source>The file changed after the preview. Please review it again.</source>
+        <translation>Filen blev ændret efter forhåndsvisningen. Gennemgå det venligst igen.</translation>
+    </message>
+    <message>
+        <source>Could not review QSO matches: %1</source>
+        <translation>Kunne ikke gennemgå QSO-matches: %1</translation>
+    </message>
+    <message>
+        <source>A QSO match changed. Please review the settings file again.</source>
+        <translation>Et QSO-match blev ændret. Gennemgå venligst indstillingsfilen igen.</translation>
+    </message>
+    <message>
+        <source>Could not prepare settings import: %1</source>
+        <translation>Kunne ikke forberede import af indstillinger: %1</translation>
+    </message>
+    <message>
+        <source>Could not cancel settings import: %1</source>
+        <translation>Kunne ikke annullere import af indstillinger: %1</translation>
+    </message>
+    <message>
+        <source>Operating location %1 has a different grid or DXCC in this log. Review the station profiles, then restart to retry.</source>
+        <translation>Driftssted %1 har et andet gitter eller DXCC i denne log. Gennemgå stationsprofilerne, og genstart derefter for at prøve igen.</translation>
+    </message>
+    <message>
+        <source>Imported station profiles disagree about the grid or DXCC for operating location %1. Correct the source profiles and export again.</source>
+        <translation>Importerede stationsprofiler er uenige om nettet eller DXCC for driftsplacering %1. Ret kildeprofilerne og eksporter igen.</translation>
+    </message>
+    <message>
+        <source>CTY.DAT and CTY.CSV would not work together on this computer. Update the country files so they match, then restart to retry, or cancel the import.</source>
+        <translation>CTY.DAT og CTY.CSV ville ikke fungere sammen på denne computer. Opdater landefilerne, så de matcher, og genstart derefter for at prøve igen, eller annuller importen.</translation>
+    </message>
+    <message>
+        <source>Settings import is pending: %1. Some items may already have been imported. Fix the problem and restart to retry, or cancel the pending import in Settings.</source>
+        <translation>Indstillingsimport afventer: %1. Nogle varer er muligvis allerede importeret. Løs problemet, og genstart for at prøve igen, eller annuller den afventende import i Indstillinger.</translation>
+    </message>
+    <message>
+        <source>Settings import finished with items kept or not imported. Check the details below, device connections and service credentials.</source>
+        <translation>Indstillingsimport afsluttet med elementer bevaret eller ikke importeret. Tjek detaljerne nedenfor, enhedsforbindelser og servicelegitimationsoplysninger.</translation>
+    </message>
+    <message>
+        <source>Settings import completed. Check device connections and service credentials.</source>
+        <translation>Import af indstillinger fuldført. Tjek enhedsforbindelser og servicelegitimationsoplysninger.</translation>
+    </message>
+    <message>
+        <source>Existing items kept: %1</source>
+        <translation>Eksisterende genstande opbevaret: %1</translation>
+    </message>
+    <message>
+        <source>Existing award claims kept: %1</source>
+        <translation>Eksisterende tildelingskrav bevaret: %1</translation>
+    </message>
+    <message>
+        <source>Award claims not imported: referenced QSOs were not found or were deleted: %1</source>
+        <translation>Priskrav ikke importeret: refererede QSO&apos;er blev ikke fundet eller blev slettet: %1</translation>
     </message>
     <message>
         <source>Backup failed: %1</source>
@@ -12103,6 +21149,10 @@ Ekstra felter bevares: %8</translation>
         <translation>LoTW: skriv brugernavn og adgangskode under Indstillinger → QSL-tjenester</translation>
     </message>
     <message>
+        <source>LoTW: cannot verify the open log; reopen it before syncing</source>
+        <translation>LoTW: kan ikke bekræfte den åbne log; genåbn den før synkronisering</translation>
+    </message>
+    <message>
         <source>LoTW: downloading the confirmations of the QSOs from %1 to %2…</source>
         <translation>LoTW: henter bekræftelserne af QSO&apos;erne fra %1 til %2…</translation>
     </message>
@@ -12115,12 +21165,36 @@ Ekstra felter bevares: %8</translation>
         <translation>LoTW: henter bekræftelser siden %1…</translation>
     </message>
     <message>
+        <source>LoTW: the log changed during download; no confirmations were applied</source>
+        <translation>LoTW: loggen blev ændret under download; ingen bekræftelser blev anvendt</translation>
+    </message>
+    <message>
         <source>LoTW: password not available (%1)</source>
         <translation>LoTW: adgangskoden er ikke tilgængelig (%1)</translation>
     </message>
     <message>
         <source>LoTW: %1 new confirmations, %2 already marked, %3 not in the log</source>
         <translation>LoTW: %1 nye bekræftelser, %2 allerede markeret, %3 ikke i loggen</translation>
+    </message>
+    <message>
+        <source>; %1 previously confirmed QSO(s) updated with LoTW location details</source>
+        <translation>; %1 har tidligere bekræftet QSO(er) opdateret med LoTW-lokationsdetaljer</translation>
+    </message>
+    <message>
+        <source>; %1 QSO(s) have location differences to review (first 10 in activity)</source>
+        <translation>; %1 QSO(er) har placeringsforskelle at gennemgå (første 10 i aktivitet)</translation>
+    </message>
+    <message>
+        <source>; %1 database error(s), download cursor not advanced</source>
+        <translation>; %1 databasefejl(er), downloadmarkøren er ikke avanceret</translation>
+    </message>
+    <message>
+        <source>; %1 ambiguous and %2 invalid records, download cursor not advanced</source>
+        <translation>; %1 tvetydige og %2 ugyldige poster, download-markøren er ikke avanceret</translation>
+    </message>
+    <message>
+        <source>; the next sync will recheck the full history</source>
+        <translation>; den næste synkronisering kontrollerer hele historikken igen</translation>
     </message>
     <message>
         <source>  not in the log: %1</source>
@@ -12143,6 +21217,18 @@ Ekstra felter bevares: %8</translation>
         <translation>kaldesignal, bånd eller dato mangler</translation>
     </message>
     <message>
+        <source>Choose a local file.</source>
+        <translation>Vælg en lokal fil.</translation>
+    </message>
+    <message>
+        <source>No LoTW download report is available.</source>
+        <translation>Der er ingen LoTW-downloadrapport tilgængelig.</translation>
+    </message>
+    <message>
+        <source>Could not save LoTW report: %1</source>
+        <translation>Kunne ikke gemme LoTW-rapport: %1</translation>
+    </message>
+    <message>
         <source>eQSL: no account in Setup → QSL services</source>
         <translation>eQSL: ingen konto under Opsætning → QSL-tjenester</translation>
     </message>
@@ -12163,12 +21249,28 @@ Ekstra felter bevares: %8</translation>
         <translation>%1: perioden starter efter den slutter</translation>
     </message>
     <message>
+        <source>Confirmations: cannot verify the open log; reopen it before syncing</source>
+        <translation>Bekræftelser: kan ikke bekræfte den åbne log; genåbn den før synkronisering</translation>
+    </message>
+    <message>
         <source>QRZ: add the logbook API key in Setup → QSL services</source>
         <translation>QRZ: skriv logbogens API-nøgle under Indstillinger → QSL-tjenester</translation>
     </message>
     <message>
         <source>eQSL: add username and password in Setup → QSL services</source>
         <translation>eQSL: skriv brugernavn og adgangskode under Indstillinger → QSL-tjenester</translation>
+    </message>
+    <message>
+        <source>Confirmations: the log changed during download; no further confirmations were applied</source>
+        <translation>Bekræftelser: loggen blev ændret under download; ingen yderligere bekræftelser blev anvendt</translation>
+    </message>
+    <message>
+        <source>Confirmation download cancelled</source>
+        <translation>Bekræftelsesdownload blev annulleret</translation>
+    </message>
+    <message>
+        <source>Cannot save confirmation retry state; download not started</source>
+        <translation>Kan ikke gemme tilstanden for bekræftelsesforsøg; download ikke startet</translation>
     </message>
     <message>
         <source>%1: downloading the confirmations of the QSOs from %2 to %3…</source>
@@ -12234,6 +21336,13 @@ Ekstra felter bevares: %8</translation>
             <numerusform> · %n sprunget over som dubletter i den åbne aktivering “%1”</numerusform>
         </translation>
     </message>
+    <message numerus="yes">
+        <source> · %n QSO(s) need activation-period review</source>
+        <translation>
+            <numerusform> · %n QSO behov aktiverings- periode gennemgang</numerusform>
+            <numerusform> · %n QSOs behov aktiverings- periode gennemgang</numerusform>
+        </translation>
+    </message>
     <message>
         <source>Not recovered: %1 (%2)</source>
         <translation>Ikke hentet: %1 (%2)</translation>
@@ -12247,12 +21356,76 @@ Ekstra felter bevares: %8</translation>
         <translation>Hentet fra %1 → %2 %3 %4 %5</translation>
     </message>
     <message>
+        <source>General QSL settings</source>
+        <translation>Generelle QSL-indstillinger</translation>
+    </message>
+    <message>
+        <source>Station profile: %1</source>
+        <translation>Stationsprofil: %1</translation>
+    </message>
+    <message>
         <source>%1: %2 new confirmations in the period, %3 already marked, %4 not in the log</source>
         <translation>%1: %2 nye bekræftelser i perioden, %3 allerede markeret, %4 ikke i loggen</translation>
     </message>
     <message>
         <source>%1: %2 new confirmations, %3 already marked, %4 not in the log</source>
         <translation>%1: %2 nye bekræftelser, %3 allerede markeret, %4 ikke i loggen</translation>
+    </message>
+    <message>
+        <source>; %1 ambiguous and %2 invalid records require review</source>
+        <translation>; %1 tvetydige og %2 ugyldige poster kræver gennemgang</translation>
+    </message>
+    <message>
+        <source>Choose a file-backed log and valid report filters</source>
+        <translation>Vælg en fil-understøttet log og gyldige rapportfiltre</translation>
+    </message>
+    <message>
+        <source>Invalid report definition</source>
+        <translation>Ugyldig rapportdefinition</translation>
+    </message>
+    <message>
+        <source>Cannot save report filters</source>
+        <translation>Kan ikke gemme rapportfiltre</translation>
+    </message>
+    <message>
+        <source>Invalid report filters</source>
+        <translation>Ugyldige rapportfiltre</translation>
+    </message>
+    <message>
+        <source>Run a complete report for the current log first</source>
+        <translation>Kør først en komplet rapport for den aktuelle log</translation>
+    </message>
+    <message>
+        <source>Choose a local CSV file</source>
+        <translation>Vælg en lokal CSV-fil</translation>
+    </message>
+    <message>
+        <source>Cannot write the CSV file</source>
+        <translation>Kan ikke skrive CSV-filen</translation>
+    </message>
+    <message>
+        <source>Cannot prepare the CSV report</source>
+        <translation>Kan ikke forberede CSV-rapporten</translation>
+    </message>
+    <message>
+        <source>Cannot write the report context</source>
+        <translation>Kan ikke skrive rapportkonteksten</translation>
+    </message>
+    <message>
+        <source>A report PDF is already being exported</source>
+        <translation>En rapport-PDF er allerede ved at blive eksporteret</translation>
+    </message>
+    <message>
+        <source>Choose a local PDF file</source>
+        <translation>Vælg en lokal PDF-fil</translation>
+    </message>
+    <message>
+        <source>The open log changed; reload the report list</source>
+        <translation>Den åbne log ændrede sig; genindlæs rapportlisten</translation>
+    </message>
+    <message>
+        <source>Invalid report year</source>
+        <translation>Ugyldigt indberetningsår</translation>
     </message>
     <message numerus="yes">
         <source>Completing %n QSO from the callbook…</source>
@@ -12413,40 +21586,76 @@ Ekstra felter bevares: %8</translation>
         <translation>Fletter %1 dublet-gruppe(r): %2 QSO slettet (bevaret i historikken); %3 mislykkedes</translation>
     </message>
     <message>
+        <source>  %1 records need review because required data is missing or inconsistent</source>
+        <translation>  %1-poster skal gennemgås, fordi de nødvendige data mangler eller er inkonsekvente</translation>
+    </message>
+    <message>
+        <source>%1 %2 %3: location differs from LoTW (%4); review the QSO</source>
+        <translation>%1 %2 %3: placeringen afviger fra LoTW (%4); gennemgå QSO&apos;en</translation>
+    </message>
+    <message>
+        <source>QSO belongs to another station profile; check its account download</source>
+        <translation>QSO tilhører en anden stationsprofil; tjek dens kontodownload</translation>
+    </message>
+    <message>
+        <source>no QSO with this call within 30 minutes on this band and mode for satellite %1</source>
+        <translation>ingen QSO med dette opkald inden for 30 minutter på dette bånd og tilstand for satellit %1</translation>
+    </message>
+    <message>
         <source>Repaired %1 QSO from an old import; %2 failed (previous text stays in history)</source>
         <translation>Reparerede %1 QSO fra en gammel import; %2 mislykkedes (den tidligere tekst bevares i historikken)</translation>
     </message>
     <message>
         <source>Enter a valid station locator</source>
-        <translation type="unfinished"></translation>
+        <translation>Indtast en gyldig stationsfinder</translation>
     </message>
     <message>
         <source>Enter the station locator explicitly when rover and activation are both active.</source>
-        <translation type="unfinished"></translation>
+        <translation>Indtast stationsfinderen eksplicit, når både rover og aktivering er aktive.</translation>
     </message>
     <message>
         <source>The rover session uses a different station profile; enter the locator explicitly.</source>
-        <translation type="unfinished"></translation>
+        <translation>Rover-sessionen bruger en anden stationsprofil; indtast lokalisatoren eksplicit.</translation>
     </message>
     <message>
         <source>The rover locator is unavailable</source>
-        <translation type="unfinished"></translation>
+        <translation>Rover-lokalisatoren er ikke tilgængelig</translation>
     </message>
     <message>
         <source>The radio net session or participant no longer matches this QSO.</source>
-        <translation type="unfinished"></translation>
+        <translation>Radionet-sessionen eller -deltageren matcher ikke længere denne QSO.</translation>
     </message>
     <message>
         <source>The radio net session uses a different station profile.</source>
-        <translation type="unfinished"></translation>
+        <translation>Radionet-sessionen bruger en anden stationsprofil.</translation>
     </message>
     <message>
         <source>Enter an explicit valid historical UTC time</source>
-        <translation type="unfinished"></translation>
+        <translation>Indtast en eksplicit gyldig historisk UTC-tid</translation>
     </message>
     <message>
         <source>Historical entry cannot be assigned to a current radio net session.</source>
-        <translation type="unfinished"></translation>
+        <translation>Historisk post kan ikke tildeles en aktuel radionetsession.</translation>
+    </message>
+    <message>
+        <source>; accounts requiring review: %1</source>
+        <translation>; konti, der kræver gennemgang: %1</translation>
+    </message>
+    <message>
+        <source>Campaign data changed; updating</source>
+        <translation>Kampagnedata ændret; opdatering</translation>
+    </message>
+    <message>
+        <source>The open log changed</source>
+        <translation>Den åbne log blev ændret</translation>
+    </message>
+    <message>
+        <source>The open log changed. Check the original log for the result.</source>
+        <translation>Den åbne log ændrede sig. Tjek den originale log for resultatet.</translation>
+    </message>
+    <message>
+        <source>An import finished on a log that is no longer open</source>
+        <translation>En import færdig på en log, der ikke længere er åben</translation>
     </message>
 </context>
 <context>
@@ -12484,6 +21693,14 @@ Ekstra felter bevares: %8</translation>
         <translation>Loggen i brug kan ikke slettes: åbn først en anden log.</translation>
     </message>
     <message>
+        <source>The log file is not available.</source>
+        <translation>Logfilen er ikke tilgængelig.</translation>
+    </message>
+    <message>
+        <source>The default log could not be saved.</source>
+        <translation>Standardloggen kunne ikke gemmes.</translation>
+    </message>
+    <message>
         <source>This log is not in the list.</source>
         <translation>Denne log er ikke på listen.</translation>
     </message>
@@ -12495,8 +21712,196 @@ Ekstra felter bevares: %8</translation>
 <context>
     <name>decolog::app::NetController</name>
     <message>
+        <source>Fragments sent; missing fragments can be requested.</source>
+        <translation>Fragmenter sendt; manglende fragmenter kan rekvireres.</translation>
+    </message>
+    <message>
+        <source>Retry stopped: the network or log changed. Reconfigure and retry.</source>
+        <translation>Forsøg igen stoppet: netværket eller loggen ændret. Genkonfigurer og prøv igen.</translation>
+    </message>
+    <message>
         <source>off</source>
         <translation>fra</translation>
+    </message>
+    <message>
+        <source>Review the current comparison again before importing.</source>
+        <translation>Gennemgå den aktuelle sammenligning igen før import.</translation>
+    </message>
+    <message>
+        <source>Review the current comparison again before applying changes.</source>
+        <translation>Gennemgå den aktuelle sammenligning igen, før du anvender ændringer.</translation>
+    </message>
+    <message>
+        <source>Use a random 64-character hexadecimal key, or leave it empty for unencrypted transfer.</source>
+        <translation>Brug en tilfældig 64-tegns hexadecimal nøgle, eller lad den være tom til ukrypteret overførsel.</translation>
+    </message>
+    <message>
+        <source>Unencrypted transfer selected.</source>
+        <translation>Ukrypteret overførsel er valgt.</translation>
+    </message>
+    <message>
+        <source>Shared-key protection selected for this session.</source>
+        <translation>Beskyttelse af delt nøgle valgt til denne session.</translation>
+    </message>
+    <message>
+        <source>Protected datagram too large; shorten station or network identifiers.</source>
+        <translation>Beskyttet datagram for stort; forkorte stations- eller netværksidentifikatorer.</translation>
+    </message>
+    <message>
+        <source>Enter a running network, a different sender ID and a valid transfer ID.</source>
+        <translation>Indtast et kørende netværk, et andet afsender-id og et gyldigt overførsels-id.</translation>
+    </message>
+    <message>
+        <source>Waiting for the selected sender and transfer.</source>
+        <translation>Venter på den valgte afsender og overførsel.</translation>
+    </message>
+    <message>
+        <source>Enter a valid QSO UUID, recipient and transfer ID on a running network.</source>
+        <translation>Indtast et gyldigt QSO UUID, modtager og overfør ID på et kørende netværk.</translation>
+    </message>
+    <message>
+        <source>A QSO transfer is already being prepared or sent.</source>
+        <translation>En QSO-overførsel er allerede ved at blive forberedt eller sendt.</translation>
+    </message>
+    <message>
+        <source>Cannot identify the source log.</source>
+        <translation>Kan ikke identificere kildeloggen.</translation>
+    </message>
+    <message>
+        <source>Preparing the selected QSO…</source>
+        <translation>Forbereder den valgte QSO...</translation>
+    </message>
+    <message>
+        <source>No incomplete QSO transfer is ready.</source>
+        <translation>Ingen ufuldstændig QSO-overførsel er klar.</translation>
+    </message>
+    <message>
+        <source>Enter both a contest scope and an authority ID, or leave both empty to disable.</source>
+        <translation>Indtast både et konkurrenceomfang og et myndigheds-id, eller lad begge stå tomme for at deaktivere.</translation>
+    </message>
+    <message>
+        <source>Experimental serials disabled.</source>
+        <translation>Eksperimentelle serier deaktiveret.</translation>
+    </message>
+    <message>
+        <source>Configured; no request checked yet.</source>
+        <translation>Konfigureret; ingen anmodning kontrolleret endnu.</translation>
+    </message>
+    <message>
+        <source>Enter a valid contest event, band and authority ID.</source>
+        <translation>Indtast et gyldigt konkurrencebegivenhed, band og myndigheds-id.</translation>
+    </message>
+    <message>
+        <source>Open the original log before configuring band serials.</source>
+        <translation>Åbn den originale log, før du konfigurerer båndserier.</translation>
+    </message>
+    <message>
+        <source>Cannot check the contest event in the log.</source>
+        <translation>Kan ikke kontrollere konkurrencebegivenheden i loggen.</translation>
+    </message>
+    <message>
+        <source>Could not set the contest event: %1</source>
+        <translation>Konkurrencebegivenheden kunne ikke indstilles: %1</translation>
+    </message>
+    <message>
+        <source>Enter a positive minimum serial.</source>
+        <translation>Indtast en positiv minimumsserie.</translation>
+    </message>
+    <message>
+        <source>Enable the network and configure the contest scope and authority first.</source>
+        <translation>Aktiver netværket, og konfigurer først konkurrencens omfang og autoritet.</translation>
+    </message>
+    <message>
+        <source>Serial operation in progress; retry shortly.</source>
+        <translation>Seriel drift i gang; prøv igen om lidt.</translation>
+    </message>
+    <message>
+        <source>Open the original file-backed log before requesting a serial.</source>
+        <translation>Åbn den originale fil-støttede log, før du anmoder om en serie.</translation>
+    </message>
+    <message>
+        <source>Open a tracked serial-enabled contest session first.</source>
+        <translation>Åbn først en sporet serieaktiveret konkurrencesession.</translation>
+    </message>
+    <message>
+        <source>A file-backed log is required.</source>
+        <translation>En fil-støttet log er påkrævet.</translation>
+    </message>
+    <message>
+        <source>Authority returned a serial already assigned for this band. Request paused; review the authorities and request.</source>
+        <translation>Authority returnerede en serie, der allerede var tildelt dette band. Anmodning sat på pause; gennemgå myndighederne og anmode.</translation>
+    </message>
+    <message>
+        <source>Authority returned a serial already retired for this band. Request paused; review the authority and request.</source>
+        <translation>Authority returnerede en serie, der allerede var pensioneret for dette band. Anmodning sat på pause; gennemgå myndigheden og anmode.</translation>
+    </message>
+    <message>
+        <source>Request failed: %1</source>
+        <translation>Forespørgsel mislykkedes: %1</translation>
+    </message>
+    <message>
+        <source>The serial grant changed; review the current request.</source>
+        <translation>Seriebevillingen ændrede sig; gennemgå den aktuelle anmodning.</translation>
+    </message>
+    <message>
+        <source>Experimental grant: %1; select it explicitly for a manual QSO.</source>
+        <translation>Eksperimentel bevilling: %1; vælg det eksplicit for en manuel QSO.</translation>
+    </message>
+    <message>
+        <source>The serial request or contest changed; review it again.</source>
+        <translation>Serieanmodningen eller konkurrencen ændret; gennemgå det igen.</translation>
+    </message>
+    <message>
+        <source>Pending; no serial granted. Retrying while the authority is unavailable.</source>
+        <translation>Afventer; ingen serie givet. Prøver igen, mens autoriteten ikke er tilgængelig.</translation>
+    </message>
+    <message>
+        <source>Saved serial request belongs to another activation or needs review.</source>
+        <translation>Gemt seriel anmodning tilhører en anden aktivering eller skal gennemgås.</translation>
+    </message>
+    <message>
+        <source>No saved serial request for this scope.</source>
+        <translation>Ingen gemt seriel anmodning for dette omfang.</translation>
+    </message>
+    <message>
+        <source>Cannot recover serial request: %1</source>
+        <translation>Kan ikke gendanne seriel anmodning: %1</translation>
+    </message>
+    <message>
+        <source>The saved serial request names a different authority; review the configuration.</source>
+        <translation>Den gemte serielle anmodning navngiver en anden autoritet; gennemgå konfigurationen.</translation>
+    </message>
+    <message>
+        <source>Open the original log before reviewing contest serials.</source>
+        <translation>Åbn den originale log, før du gennemgår konkurrenceserier.</translation>
+    </message>
+    <message>
+        <source>The contest session changed; refresh the review.</source>
+        <translation>Konkurrencesessionen ændrede sig; opdatere anmeldelsen.</translation>
+    </message>
+    <message>
+        <source>Could not retire the serial request: %1</source>
+        <translation>Den serielle anmodning kunne ikke trækkes tilbage: %1</translation>
+    </message>
+    <message>
+        <source>Serial request retired. The authority may have reserved a serial; do not reuse it.</source>
+        <translation>Seriel anmodning er trukket tilbage. Myndigheden kan have reserveret en føljeton; genbrug det ikke.</translation>
+    </message>
+    <message>
+        <source>Could not bind the reviewed serial request: %1</source>
+        <translation>Kunne ikke binde den gennemgåede serielle anmodning: %1</translation>
+    </message>
+    <message>
+        <source>Serial request associated with the current contest; verify the authority before use.</source>
+        <translation>Seriel anmodning forbundet med den aktuelle konkurrence; verificere autoriteten før brug.</translation>
+    </message>
+    <message>
+        <source>Experimental grant used; request the next serial.</source>
+        <translation>Anvendt forsøgsbevilling; anmod om den næste serie.</translation>
+    </message>
+    <message>
+        <source>Unable to save serial grant. Request paused; check the log before retrying.</source>
+        <translation>Kan ikke gemme seriebevilling. Anmodning sat på pause; tjek loggen før du prøver igen.</translation>
     </message>
     <message>
         <source>on the network %1 (UDP %2) as %3</source>
@@ -12511,8 +21916,88 @@ Ekstra felter bevares: %8</translation>
         <translation>%1 forlod netværket</translation>
     </message>
     <message>
+        <source>Enter up to 32 letters, digits, / or ? without spaces.</source>
+        <translation>Indtast op til 32 bogstaver, cifre, / eller ? uden mellemrum.</translation>
+    </message>
+    <message>
+        <source>This callsign is already queued.</source>
+        <translation>Dette kaldesignal er allerede i kø.</translation>
+    </message>
+    <message>
+        <source>The callsign queue is full (100 entries).</source>
+        <translation>Kaldesignalkøen er fuld (100 tilmeldinger).</translation>
+    </message>
+    <message>
+        <source>Contest serial unavailable or exhausted; no grant sent.</source>
+        <translation>Konkurrenceserien er utilgængelig eller udtømt; intet tilskud sendt.</translation>
+    </message>
+    <message>
         <source>spot %1 %2 %3</source>
         <translation>spot %1 %2 %3</translation>
+    </message>
+    <message>
+        <source>Enter a valid contest scope with an open file-backed log.</source>
+        <translation>Indtast et gyldigt konkurrenceomfang med en åben fil-støttet log.</translation>
+    </message>
+    <message>
+        <source>Handoff offers are unauthenticated; delivery is not confirmed.</source>
+        <translation>Overdragelsestilbud er uautentificerede; levering er ikke bekræftet.</translation>
+    </message>
+    <message>
+        <source>Log or network changed; configure the handoff scope again.</source>
+        <translation>Log eller netværk ændret; konfigurere overdragelsesomfanget igen.</translation>
+    </message>
+    <message>
+        <source>Cannot read handoff history: %1</source>
+        <translation>Kan ikke læse overdragelseshistorik: %1</translation>
+    </message>
+    <message>
+        <source>Cannot read handoff offers: %1</source>
+        <translation>Kan ikke læse overdragelsestilbud: %1</translation>
+    </message>
+    <message>
+        <source>Enter the sked time in UTC.</source>
+        <translation>Indtast den sked tid i UTC.</translation>
+    </message>
+    <message>
+        <source>Configure a running network and the current log&apos;s handoff scope first.</source>
+        <translation>Konfigurer først et kørende netværk og den aktuelle logs overdragelsesomfang.</translation>
+    </message>
+    <message>
+        <source>Enter a valid recipient, callsign, frequency and UTC sked time.</source>
+        <translation>Indtast en gyldig modtager, kaldesignal, frekvens og UTC-tidspunkt.</translation>
+    </message>
+    <message>
+        <source>Handoff datagram is too large; shorten station or network identifiers.</source>
+        <translation>Handoff-datagrammet er for stort; forkorte stations- eller netværksidentifikatorer.</translation>
+    </message>
+    <message>
+        <source>Cannot save handoff offer: %1</source>
+        <translation>Kan ikke gemme overdragelsestilbud: %1</translation>
+    </message>
+    <message>
+        <source>Offer transmission attempted; delivery is not confirmed.</source>
+        <translation>Tilbudstransmission forsøgt; levering er ikke bekræftet.</translation>
+    </message>
+    <message>
+        <source>Handoff offer not found in this log and scope.</source>
+        <translation>Handoff tilbud ikke fundet i denne log og omfang.</translation>
+    </message>
+    <message>
+        <source>Cannot change handoff state: %1</source>
+        <translation>Kan ikke ændre overdragelsestilstand: %1</translation>
+    </message>
+    <message>
+        <source>Handoff state saved locally, but the datagram is too large.</source>
+        <translation>Overdragelsestilstand gemt lokalt, men datagrammet er for stort.</translation>
+    </message>
+    <message>
+        <source>Status transmission attempted; delivery and station identity are not confirmed.</source>
+        <translation>Statustransmission forsøgt; levering og stationsidentitet er ikke bekræftet.</translation>
+    </message>
+    <message>
+        <source>Sked %1 at %2 UTC on %3 Hz from %4</source>
+        <translation>Sked %1 ved %2 UTC på %3 Hz fra %4</translation>
     </message>
     <message>
         <source>%1 joined the network</source>
@@ -12521,6 +22006,50 @@ Ekstra felter bevares: %8</translation>
     <message>
         <source>Serial collision detected: %1 was already assigned locally; verify the contest log</source>
         <translation>Fortløbende nummer i konflikt: %1 var allerede tildelt lokalt; kontrollér contest-loggen</translation>
+    </message>
+    <message>
+        <source>Replay limit reached; start a new transfer with a new key.</source>
+        <translation>Genafspilningsgrænse nået; starte en ny overførsel med en ny nøgle.</translation>
+    </message>
+    <message>
+        <source>Handoff offer received; sender identity is not authenticated.</source>
+        <translation>Overdragelsestilbud modtaget; afsenderens identitet er ikke autentificeret.</translation>
+    </message>
+    <message>
+        <source>Remote handoff status received; station identity is not authenticated.</source>
+        <translation>Fjernoverdragelsesstatus modtaget; stationsidentitet er ikke autentificeret.</translation>
+    </message>
+    <message>
+        <source>QSO received for inspection; nothing was added to the log.</source>
+        <translation>QSO modtaget til inspektion; intet blev tilføjet til loggen.</translation>
+    </message>
+    <message>
+        <source>Receiving QSO fragments…</source>
+        <translation>Modtager QSO-fragmenter...</translation>
+    </message>
+    <message>
+        <source>A log changed; compare again.</source>
+        <translation>En log ændret; sammenligne igen.</translation>
+    </message>
+    <message>
+        <source>Cannot recover shared serials; allocation is paused.</source>
+        <translation>Kan ikke gendanne delte series; tildeling er sat på pause.</translation>
+    </message>
+    <message>
+        <source>Comparison cancelled</source>
+        <translation>Sammenligning annulleret</translation>
+    </message>
+    <message>
+        <source>Sending QSO fragments…</source>
+        <translation>Sender QSO fragmenter...</translation>
+    </message>
+    <message>
+        <source>The log or received transfer changed; review again.</source>
+        <translation>Loggen eller modtaget overførsel ændret; gennemgå igen.</translation>
+    </message>
+    <message>
+        <source>The network or source log changed.</source>
+        <translation>Netværket eller kildeloggen ændrede sig.</translation>
     </message>
 </context>
 <context>
@@ -12559,6 +22088,10 @@ Ekstra felter bevares: %8</translation>
         </translation>
     </message>
     <message>
+        <source>Cannot verify log or file identity</source>
+        <translation>Kan ikke bekræfte log- eller filidentitet</translation>
+    </message>
+    <message>
         <source>no QSL waiting for an answer</source>
         <translation>ingen QSL venter på svar</translation>
     </message>
@@ -12575,6 +22108,10 @@ Ekstra felter bevares: %8</translation>
             <numerusform>%n QSO taget ud af køen</numerusform>
             <numerusform>%n QSO taget ud af køen</numerusform>
         </translation>
+    </message>
+    <message>
+        <source>; unchanged: already queued, sent, confirmed or route changed</source>
+        <translation>; uændret: allerede i kø, sendt, bekræftet eller rute ændret</translation>
     </message>
     <message numerus="yes">
         <source>%n label(s) written</source>
@@ -12703,6 +22240,10 @@ Ekstra felter bevares: %8</translation>
         <translation>QSL-kort: %1 (%2)</translation>
     </message>
     <message>
+        <source>The original log or QSO identity is missing.</source>
+        <translation>Den originale log- eller QSO-identitet mangler.</translation>
+    </message>
+    <message>
         <source>%1: the Cloud is not linked, so there is nowhere to send from</source>
         <translation>%1: Skyen er ikke forbundet, der er ingen afsender</translation>
     </message>
@@ -12725,6 +22266,10 @@ Ekstra felter bevares: %8</translation>
     <message>
         <source>Sending by email is not available.</source>
         <translation>Afsendelse med e-mail er ikke til rådighed.</translation>
+    </message>
+    <message>
+        <source>Cannot verify log identity</source>
+        <translation>Log-identiteten kan ikke bekræftes</translation>
     </message>
     <message numerus="yes">
         <source>Looking up %n address(es)…</source>
@@ -13024,6 +22569,66 @@ Ekstra felter bevares: %8</translation>
         <translation>Det personlige Club Log-token er fjernet fra det gamle nøglefelt; kontrollér den sikre legitimation</translation>
     </message>
     <message>
+        <source>Wavelog: settings changed; request the stations again</source>
+        <translation>Wavelog: indstillinger ændret; anmode stationerne igen</translation>
+    </message>
+    <message>
+        <source>LoTW automatic upload paused: review the previous batch before retrying</source>
+        <translation>LoTW automatisk upload sat på pause: Gennemgå den forrige batch, før du prøver igen</translation>
+    </message>
+    <message>
+        <source>CRX: a previous request needs review before another upload</source>
+        <translation>CRX: en tidligere anmodning skal gennemgås før en anden upload</translation>
+    </message>
+    <message>
+        <source>HRDLog: a previous request needs review before another upload</source>
+        <translation>HRDLog: en tidligere anmodning skal gennemgås før en anden upload</translation>
+    </message>
+    <message>
+        <source>CRX: cannot clear the recovery checkpoint; review the request</source>
+        <translation>CRX: kan ikke rydde gendannelseskontrolpunktet; gennemgå anmodningen</translation>
+    </message>
+    <message>
+        <source>CRX: could not confirm deletion of QSO %1. The remote link was kept; check the remote log before retrying. %2</source>
+        <translation>CRX: kunne ikke bekræfte sletning af QSO %1. Fjernlinket blev bevaret; tjek fjernloggen, før du prøver igen. %2</translation>
+    </message>
+    <message>
+        <source>CRX: deletion of QSO %1 was confirmed, but the local status could not be saved. Check the remote log before retrying.</source>
+        <translation>CRX: sletning af QSO %1 blev bekræftet, men den lokale status kunne ikke gemmes. Tjek fjernloggen, før du prøver igen.</translation>
+    </message>
+    <message>
+        <source>CRX: upload stopped after the current request</source>
+        <translation>CRX: upload stoppet efter den aktuelle anmodning</translation>
+    </message>
+    <message>
+        <source>Club Log: cannot read local QSL status; the batch remains awaiting review</source>
+        <translation>Klublog: kan ikke læse lokal QSL-status; batchen afventer fortsat gennemgang</translation>
+    </message>
+    <message>
+        <source>%1: could not save the status of QSO %2 locally. Check the remote log before retrying; automatic upload was stopped.</source>
+        <translation>%1: kunne ikke gemme status for QSO %2 lokalt. Tjek fjernloggen før du prøver igen; automatisk upload blev stoppet.</translation>
+    </message>
+    <message>
+        <source>Wavelog: cannot clear the recovery checkpoint; review the request</source>
+        <translation>Wavelog: kan ikke rydde gendannelseskontrolpunktet; gennemgå anmodningen</translation>
+    </message>
+    <message>
+        <source>HRDLog: cannot clear the recovery checkpoint; review the request</source>
+        <translation>HRDLog: kan ikke rydde gendannelseskontrolpunktet; gennemgå anmodningen</translation>
+    </message>
+    <message>
+        <source>QSO %1: %2</source>
+        <translation>QSO %1: %2</translation>
+    </message>
+    <message>
+        <source>Wavelog: upload stopped after the current request</source>
+        <translation>Wavelog: upload stoppet efter den aktuelle anmodning</translation>
+    </message>
+    <message>
+        <source>HRDLog: upload stopped after the current request</source>
+        <translation>HRDLog: upload stoppet efter den aktuelle anmodning</translation>
+    </message>
+    <message>
         <source>Station changed; refresh the OQRS requests</source>
         <translation>Station er ændret; opdater OQRS-anmodningerne</translation>
     </message>
@@ -13068,6 +22673,10 @@ Ekstra felter bevares: %8</translation>
         <translation>Club Log: ugyldig gemt QSO-liste; afstemning kræves</translation>
     </message>
     <message>
+        <source>Club Log: cannot review pending QSO data: %1</source>
+        <translation>Klublog: kan ikke gennemgå afventende QSO-data: %1</translation>
+    </message>
+    <message>
         <source>Club Log: local QSO data changed; review the pending upload before resuming</source>
         <translation>Club Log: lokale QSO-data er ændret; gennemgå den ventende overførsel, før du genoptager</translation>
     </message>
@@ -13084,8 +22693,112 @@ Ekstra felter bevares: %8</translation>
         <translation>Personlige Club Log-tokens skal gemmes i det sikre Club Log-legitimationsfelt, ikke i det gamle API-nøglefelt</translation>
     </message>
     <message>
+        <source>Club Log: wait for the keychain operation to finish</source>
+        <translation>Klublog: vent på, at nøgleringen er færdig</translation>
+    </message>
+    <message>
+        <source>Wavelog: server changed; choose the station again</source>
+        <translation>Wavelog: server ændret; vælg stationen igen</translation>
+    </message>
+    <message>
+        <source>Wavelog: a previous request needs review before another upload</source>
+        <translation>Wavelog: en tidligere anmodning skal gennemgås før en anden upload</translation>
+    </message>
+    <message>
+        <source>LoTW: an earlier batch needs review before another upload</source>
+        <translation>LoTW: en tidligere batch skal gennemgås før en anden upload</translation>
+    </message>
+    <message>
+        <source>no credentials configured</source>
+        <translation>ingen legitimationsoplysninger konfigureret</translation>
+    </message>
+    <message>
+        <source>Wavelog: cannot clear the checkpoint; open its original log and review the remote QSO</source>
+        <translation>Wavelog: kan ikke rydde kontrolpunktet; åbn dens originale log og gennemgå den eksterne QSO</translation>
+    </message>
+    <message>
+        <source>Wavelog: checkpoint cleared after operator review; QSO statuses were not changed</source>
+        <translation>Wavelog: checkpoint ryddet efter operatørgennemgang; QSO-statusser blev ikke ændret</translation>
+    </message>
+    <message>
+        <source>HRDLog: cannot clear the checkpoint; open its original log and review the remote QSO</source>
+        <translation>HRDLog: kan ikke rydde kontrolpunktet; åbn dens originale log og gennemgå den eksterne QSO</translation>
+    </message>
+    <message>
+        <source>HRDLog: checkpoint cleared after operator review; QSO statuses were not changed</source>
+        <translation>HRDLog: kontrolpunkt ryddet efter operatørgennemgang; QSO-statusser blev ikke ændret</translation>
+    </message>
+    <message>
+        <source>CRX: cannot clear the checkpoint; open its original log and review the remote QSO</source>
+        <translation>CRX: kan ikke rydde kontrolpunktet; åbn dens originale log og gennemgå den eksterne QSO</translation>
+    </message>
+    <message>
+        <source>CRX: checkpoint cleared after operator review; QSO statuses were not changed</source>
+        <translation>CRX: checkpoint ryddet efter operatørgennemgang; QSO-statusser blev ikke ændret</translation>
+    </message>
+    <message>
+        <source>CRX: cannot complete recovery; the request may have changed or still be running</source>
+        <translation>CRX: kan ikke fuldføre gendannelse; anmodningen kan være ændret eller stadig køre</translation>
+    </message>
+    <message>
+        <source>CRX: operator review recorded; local QSO statuses were not changed</source>
+        <translation>CRX: operatørgennemgang registreret; lokale QSO-statusser blev ikke ændret</translation>
+    </message>
+    <message>
+        <source>LoTW: an upload is still running; review it after it stops</source>
+        <translation>LoTW: en upload kører stadig; gennemgå det, når det stopper</translation>
+    </message>
+    <message>
+        <source>LoTW: cannot clear the checkpoint; open its original log and review the batch</source>
+        <translation>LoTW: kan ikke rydde kontrolpunktet; åbne dens originale log og gennemgå partiet</translation>
+    </message>
+    <message>
+        <source>LoTW: checkpoint cleared after operator review; QSO statuses were not changed</source>
+        <translation>LoTW: kontrolpunkt ryddet efter operatørgennemgang; QSO-statusser blev ikke ændret</translation>
+    </message>
+    <message>
+        <source>%1: an upload is still in progress; try again shortly</source>
+        <translation>%1: en upload er stadig i gang; prøv igen om lidt</translation>
+    </message>
+    <message>
+        <source>%1: the previous operation needs attention before retrying</source>
+        <translation>%1: den tidligere handling skal behandles, før den forsøges igen</translation>
+    </message>
+    <message>
+        <source>%1: retrying the previous upload; the earlier result was not confirmed</source>
+        <translation>%1: forsøger den forrige upload igen; det tidligere resultat blev ikke bekræftet</translation>
+    </message>
+    <message>
         <source>Club Log: this contact is already awaiting verification</source>
         <translation>Club Log: denne forbindelse venter allerede på verifikation</translation>
+    </message>
+    <message>
+        <source>LoTW: cannot lock the upload checkpoint; no upload started</source>
+        <translation>LoTW: kan ikke låse upload-kontrolpunktet; ingen upload startet</translation>
+    </message>
+    <message>
+        <source>LoTW: another upload or review is in progress</source>
+        <translation>LoTW: endnu en upload eller anmeldelse er i gang</translation>
+    </message>
+    <message>
+        <source>LoTW: cannot verify the open log</source>
+        <translation>LoTW: kan ikke bekræfte den åbne log</translation>
+    </message>
+    <message>
+        <source>LoTW: cannot prepare the batch</source>
+        <translation>LoTW: kan ikke forberede partiet</translation>
+    </message>
+    <message>
+        <source>LoTW: cannot prepare the batch: %1</source>
+        <translation>LoTW: kan ikke forberede batchen: %1</translation>
+    </message>
+    <message>
+        <source>LoTW: cannot save the batch checkpoint; no upload started</source>
+        <translation>LoTW: kan ikke gemme batch-kontrolpunktet; ingen upload startet</translation>
+    </message>
+    <message>
+        <source>LoTW: cannot write the temporary ADIF</source>
+        <translation>LoTW: kan ikke skrive den midlertidige ADIF</translation>
     </message>
     <message numerus="yes">
         <source>Club Log: %n QSO belong to another station and remain pending</source>
@@ -13099,12 +22812,72 @@ Ekstra felter bevares: %8</translation>
         <translation>Club Log: ingen afventende forbindelser tilhører den aktive station</translation>
     </message>
     <message>
+        <source>Club Log: finish reviewing the legacy API key in the system keystore</source>
+        <translation>Klublog: færdiggør gennemgangen af den ældre API-nøgle i systemets nøglelager</translation>
+    </message>
+    <message>
+        <source>Club Log: the legacy API key could not be read (%1)</source>
+        <translation>Klublog: den ældre API-nøgle kunne ikke læses (%1)</translation>
+    </message>
+    <message>
+        <source>Club Log: cannot prepare batch: %1</source>
+        <translation>Klublog: kan ikke forberede batch: %1</translation>
+    </message>
+    <message>
+        <source>Club Log: invalid or conflicting ADIF; review the QSO before sending.</source>
+        <translation>Klublog: ugyldig eller modstridende ADIF; gennemgå QSO&apos;en før afsendelse.</translation>
+    </message>
+    <message>
         <source>Club Log: an upload is unresolved or its checkpoint could not be saved; review it before sending</source>
         <translation>Club Log: en overførsel er uafklaret, eller dens checkpoint kunne ikke gemmes; gennemgå den, før du sender</translation>
     </message>
     <message>
+        <source>Wavelog: credentials are being changed; try again</source>
+        <translation>Wavelog: legitimationsoplysninger bliver ændret; prøv igen</translation>
+    </message>
+    <message>
+        <source>CRX: cannot create the recovery checkpoint; no request was sent</source>
+        <translation>CRX: kan ikke oprette gendannelseskontrolpunktet; ingen anmodning blev sendt</translation>
+    </message>
+    <message>
+        <source>%1: cannot prepare QSO %2: %3</source>
+        <translation>%1: kan ikke forberede QSO %2: %3</translation>
+    </message>
+    <message>
+        <source>CRX: QSO changed while preparing the request; try again</source>
+        <translation>CRX: QSO ændret under forberedelsen af anmodningen; prøv igen</translation>
+    </message>
+    <message>
+        <source>%1: could not save the upload status locally. Check the remote log before retrying.</source>
+        <translation>%1: kunne ikke gemme uploadstatus lokalt. Tjek fjernloggen, før du prøver igen.</translation>
+    </message>
+    <message>
+        <source>Wavelog: server or station changed; choose the station again. No request was sent.</source>
+        <translation>Wavelog: server eller station ændret; vælg stationen igen. Der blev ikke sendt nogen anmodning.</translation>
+    </message>
+    <message>
+        <source>Wavelog: cannot create the recovery checkpoint; no request was sent</source>
+        <translation>Wavelog: kan ikke oprette gendannelseskontrolpunktet; ingen anmodning blev sendt</translation>
+    </message>
+    <message>
+        <source>HRDLog: cannot create the recovery checkpoint; no request was sent</source>
+        <translation>HRDLog: kan ikke oprette gendannelseskontrolpunktet; ingen anmodning blev sendt</translation>
+    </message>
+    <message>
+        <source>Wavelog: QSO changed while preparing the request; try again</source>
+        <translation>Wavelog: QSO ændret under forberedelse af anmodningen; prøv igen</translation>
+    </message>
+    <message>
+        <source>HRDLog: QSO changed while preparing the request; try again</source>
+        <translation>HRDLog: QSO ændret under forberedelse af anmodningen; prøv igen</translation>
+    </message>
+    <message>
         <source>Club Log: every contact was found in the log; upload processing details are unavailable</source>
         <translation>Club Log: alle forbindelser findes i logbogen; detaljer om overførselsbehandlingen er ikke tilgængelige</translation>
+    </message>
+    <message>
+        <source>Club Log: cannot review remaining QSO data: %1</source>
+        <translation>Klublog: kan ikke gennemgå resterende QSO-data: %1</translation>
     </message>
     <message>
         <source>Club Log: %1 contacts found; %2 still awaiting verification</source>
@@ -13123,6 +22896,10 @@ Ekstra felter bevares: %8</translation>
         <translation>Automatisk overførsel til Club Log er sat på pause: ret de afviste forbindelser, før du prøver igen</translation>
     </message>
     <message>
+        <source>LoTW: checkpoint could not be cleared; review the batch before retrying</source>
+        <translation>LoTW: kontrolpunktet kunne ikke ryddes; gennemgå partiet, før du prøver igen</translation>
+    </message>
+    <message>
         <source>Club Log: could not clear upload checkpoint; check before sending again</source>
         <translation>Club Log: overførselens checkpoint kunne ikke ryddes; kontrollér, før du sender igen</translation>
     </message>
@@ -13131,8 +22908,32 @@ Ekstra felter bevares: %8</translation>
         <translation>Club Log: fjernresultat modtaget, men lokal lagring mislykkedes; checkpoint bevaret til afstemning</translation>
     </message>
     <message>
+        <source>Wavelog request is still in progress; wait for its result before reviewing the checkpoint</source>
+        <translation>Wavelog-anmodning er stadig i gang; vente på resultatet, før du gennemgår kontrolpunktet</translation>
+    </message>
+    <message>
+        <source>HRDLog request is still in progress; wait for its result before reviewing the checkpoint</source>
+        <translation>HRDLog-anmodning er stadig i gang; vente på resultatet, før du gennemgår kontrolpunktet</translation>
+    </message>
+    <message>
+        <source>CRX request is still in progress; wait for its result before reviewing the checkpoint</source>
+        <translation>CRX-anmodning er stadig i gang; vente på resultatet, før du gennemgår kontrolpunktet</translation>
+    </message>
+    <message>
+        <source>LoTW upload cancelled after launch; check the original batch in LoTW before retrying</source>
+        <translation>LoTW-upload annulleret efter lancering; tjek den originale batch i LoTW, før du prøver igen</translation>
+    </message>
+    <message>
         <source>Download received; see the import preview</source>
         <translation>Download modtaget; se importforhåndsvisningen</translation>
+    </message>
+    <message>
+        <source>Club Log: could not remove the legacy API key (%1)</source>
+        <translation>Club Log: kunne ikke fjerne den ældre API-nøgle (%1)</translation>
+    </message>
+    <message>
+        <source>Club Log: could not save the legacy API key in the system keystore</source>
+        <translation>Club Log: kunne ikke gemme den arv API-nøgle i systemet keystore</translation>
     </message>
 </context>
 <context>
@@ -13296,12 +23097,20 @@ Ekstra felter bevares: %8</translation>
         <translation>Hamlib startet på %1 (model %2, %3 baud)</translation>
     </message>
     <message>
+        <source>Radio profiles could not be read. The original settings were kept; restore a settings backup before changing radio profiles.</source>
+        <translation>Radioprofiler kunne ikke læses. De oprindelige indstillinger blev holdt; gendannelse af en sikkerhedskopi af indstillinger før der blev ændret radioprofiler.</translation>
+    </message>
+    <message>
         <source>%1 is reserved for another program (Decodium): DecoDXLog does not open it. Pick another port in Setup → Radio, for instance the shared virtual port of Decodium, or change the reservation there</source>
         <translation>%1 er reserveret til et andet program (Decodium): DecoDXLog åbner den ikke. Vælg en anden port under Indstillinger → Radio, for eksempel Decodiums delte virtuelle port, eller ændr reservationen dér</translation>
     </message>
     <message>
         <source>Shared CAT off</source>
         <translation>Delt CAT slået fra</translation>
+    </message>
+    <message>
+        <source>Shared CAT available on local network port %1</source>
+        <translation>Delt CAT tilgængelig på den lokale netværksport %1</translation>
     </message>
     <message>
         <source>Shared CAT on 127.0.0.1:%1: other programs connect as &quot;Hamlib NET rigctl&quot;</source>
@@ -13457,6 +23266,18 @@ Ekstra felter bevares: %8</translation>
     <message>
         <source>Rotor: memory &quot;%1&quot; at %2°</source>
         <translation>Rotor: hukommelsen &quot;%1&quot; på %2°</translation>
+    </message>
+    <message>
+        <source>Elevation control is unavailable with the ARCO connection.</source>
+        <translation>Højdekontrol er ikke tilgængelig med ARCO-forbindelsen.</translation>
+    </message>
+    <message>
+        <source>Connect the rotor before sending elevation.</source>
+        <translation>Tilslut rotoren før du sender elevation.</translation>
+    </message>
+    <message>
+        <source>Enter a valid azimuth.</source>
+        <translation>Indtast en gyldig azimut.</translation>
     </message>
     <message>
         <source>Simulated control box, starting…</source>
@@ -13793,6 +23614,18 @@ Ekstra felter bevares: %8</translation>
 <context>
     <name>decolog::app::VoiceKeyerController</name>
     <message>
+        <source>Finish or cancel the pending settings import first.</source>
+        <translation>Afslut eller annuller den afventende import af indstillinger først.</translation>
+    </message>
+    <message>
+        <source>Could not save the voice message review.</source>
+        <translation>Kunne ikke gemme gennemgangen af talemeddelelsen.</translation>
+    </message>
+    <message>
+        <source>Review voice messages and labels after the interrupted settings import.</source>
+        <translation>Gennemgå talebeskeder og etiketter efter den afbrudte import af indstillinger.</translation>
+    </message>
+    <message>
         <source>F%1 has no recorded message</source>
         <translation>F%1 har ingen optaget besked</translation>
     </message>
@@ -13845,6 +23678,117 @@ Ekstra felter bevares: %8</translation>
     </message>
 </context>
 <context>
+    <name>decolog::core</name>
+    <message>
+        <source>The destination exists and is not a POTA catalogue.</source>
+        <translation>Destinationen eksisterer og er ikke et POTA-katalog.</translation>
+    </message>
+    <message>
+        <source>The CSV is unavailable or exceeds the size limit.</source>
+        <translation>CSV&apos;en er ikke tilgængelig eller overskrider størrelsesgrænsen.</translation>
+    </message>
+    <message>
+        <source>Cannot create a CSV snapshot.</source>
+        <translation>Kan ikke oprette et CSV-øjebliksbillede.</translation>
+    </message>
+    <message>
+        <source>Cannot copy the CSV snapshot.</source>
+        <translation>Kan ikke kopiere CSV-øjebliksbilledet.</translation>
+    </message>
+    <message>
+        <source>Catalogue import cancelled or cannot read the CSV.</source>
+        <translation>Katalogimporten blev annulleret eller kan ikke læse CSV&apos;en.</translation>
+    </message>
+    <message>
+        <source>Invalid POTA CSV header.</source>
+        <translation>Ugyldig POTA CSV-header.</translation>
+    </message>
+    <message>
+        <source>The POTA CSV is missing required columns.</source>
+        <translation>POTA CSV&apos;en mangler obligatoriske kolonner.</translation>
+    </message>
+    <message>
+        <source>Cannot create the catalogue directory.</source>
+        <translation>Katalogbiblioteket kan ikke oprettes.</translation>
+    </message>
+    <message>
+        <source>Cannot create a temporary catalogue.</source>
+        <translation>Kan ikke oprette et midlertidigt katalog.</translation>
+    </message>
+    <message>
+        <source>Cannot create the temporary catalogue.</source>
+        <translation>Kan ikke oprette det midlertidige katalog.</translation>
+    </message>
+    <message>
+        <source>Cannot initialise the catalogue.</source>
+        <translation>Kan ikke initialisere kataloget.</translation>
+    </message>
+    <message>
+        <source>The CSV contains a malformed record.</source>
+        <translation>CSV&apos;en indeholder en forkert udformet post.</translation>
+    </message>
+    <message>
+        <source>The CSV contains an invalid reference or status.</source>
+        <translation>CSV&apos;en indeholder en ugyldig reference eller status.</translation>
+    </message>
+    <message>
+        <source>The CSV contains duplicate references or cannot be stored.</source>
+        <translation>CSV&apos;en indeholder duplikerede referencer eller kan ikke gemmes.</translation>
+    </message>
+    <message>
+        <source>Catalogue import cancelled.</source>
+        <translation>Katalogimport annulleret.</translation>
+    </message>
+    <message>
+        <source>The CSV is empty or cannot be read.</source>
+        <translation>CSV&apos;en er tom eller kan ikke læses.</translation>
+    </message>
+    <message>
+        <source>Cannot store catalogue metadata.</source>
+        <translation>Kan ikke gemme katalogmetadata.</translation>
+    </message>
+    <message>
+        <source>Cannot commit the catalogue.</source>
+        <translation>Kan ikke forpligte kataloget.</translation>
+    </message>
+    <message>
+        <source>The destination changed and is not a POTA catalogue.</source>
+        <translation>Destinationen er ændret og er ikke et POTA-katalog.</translation>
+    </message>
+    <message>
+        <source>Cannot save the catalogue.</source>
+        <translation>Kan ikke gemme kataloget.</translation>
+    </message>
+    <message>
+        <source>Catalogue import cancelled or cannot read the catalogue.</source>
+        <translation>Katalogimporten er annulleret eller kan ikke læse kataloget.</translation>
+    </message>
+    <message>
+        <source>Cannot commit the catalogue file.</source>
+        <translation>Katalogfilen kan ikke committeres.</translation>
+    </message>
+    <message>
+        <source>The destination exists and is not a SOTA catalogue.</source>
+        <translation>Destinationen eksisterer og er ikke et SOTA-katalog.</translation>
+    </message>
+    <message>
+        <source>The SOTA CSV header or version is invalid.</source>
+        <translation>SOTA CSV-headeren eller versionen er ugyldig.</translation>
+    </message>
+    <message>
+        <source>The SOTA CSV is missing required columns.</source>
+        <translation>SOTA CSV&apos;en mangler obligatoriske kolonner.</translation>
+    </message>
+    <message>
+        <source>The CSV contains an invalid reference or validity period.</source>
+        <translation>CSV&apos;en indeholder en ugyldig reference eller gyldighedsperiode.</translation>
+    </message>
+    <message>
+        <source>The destination changed and is not a SOTA catalogue.</source>
+        <translation>Destinationen er ændret og er ikke et SOTA-katalog.</translation>
+    </message>
+</context>
+<context>
     <name>decolog::core::CallbookClient</name>
     <message>
         <source>%1 not found on %2</source>
@@ -13868,6 +23812,21 @@ Ekstra felter bevares: %8</translation>
     </message>
 </context>
 <context>
+    <name>decolog::core::CatShare</name>
+    <message>
+        <source>Shared CAT client disconnected before releasing PTT. Release requested.</source>
+        <translation>Delt CAT-klient blev afbrudt før frigivelse af PTT. Frigivelse anmodet.</translation>
+    </message>
+    <message>
+        <source>The radio reported RX before the shared CAT client released PTT.</source>
+        <translation>Radioen rapporterede RX, før den delte CAT-klient udgav PTT.</translation>
+    </message>
+    <message>
+        <source>PTT status unavailable during shared CAT transmission.</source>
+        <translation>PTT-status er ikke tilgængelig under delt CAT-transmission.</translation>
+    </message>
+</context>
+<context>
     <name>decolog::core::CloudSync</name>
     <message>
         <source>This Cloud server does not know shared logs yet: it has to be updated.</source>
@@ -13876,6 +23835,10 @@ Ekstra felter bevares: %8</translation>
     <message>
         <source>This Cloud server does not know this request (%1): it is older than your DecoDXLog and has to be updated.</source>
         <translation>Denne Cloud-server kender ikke denne forespørgsel (%1): den er ældre end din DecoDXLog og skal opdateres.</translation>
+    </message>
+    <message>
+        <source>Invalid Cloud download response</source>
+        <translation>Ugyldigt Cloud-downloadsvar</translation>
     </message>
 </context>
 <context>
@@ -14142,6 +24105,18 @@ Ekstra felter bevares: %8</translation>
         <translation>Kun til denne profils QSO&apos;er; tom = den generelle konto</translation>
     </message>
     <message>
+        <source>A credential operation is already in progress for this service</source>
+        <translation>En legitimationshandling er allerede i gang for denne tjeneste</translation>
+    </message>
+    <message>
+        <source>Wavelog credentials are being changed by another process</source>
+        <translation>Wavelog-legitimationsoplysninger bliver ændret af en anden proces</translation>
+    </message>
+    <message>
+        <source>Cannot record the credential change</source>
+        <translation>Kan ikke registrere ændringen af legitimationsoplysninger</translation>
+    </message>
+    <message>
         <source>Account saved</source>
         <translation>Kontoen er gemt</translation>
     </message>
@@ -14156,6 +24131,10 @@ Ekstra felter bevares: %8</translation>
     <message>
         <source>Removed</source>
         <translation>Fjernet</translation>
+    </message>
+    <message>
+        <source>System keystore did not respond; check for a permission request</source>
+        <translation>Systemnøglelager svarede ikke; se efter en anmodning om tilladelse</translation>
     </message>
     <message>
         <source>No system keystore in this build</source>
@@ -14209,6 +24188,157 @@ Ekstra felter bevares: %8</translation>
         <source>Cannot read the system keystore</source>
         <translation>Systemnøgleringen kan ikke læses</translation>
     </message>
+    <message>
+        <source>Could not remove the credential</source>
+        <translation>Kunne ikke fjerne kreditværdien</translation>
+    </message>
+</context>
+<context>
+    <name>decolog::core::CredentialTransferJob</name>
+    <message>
+        <source>Open a saved log, choose a safe local file and use a password of at least 12 characters.</source>
+        <translation>Åbn en gemt log, vælg en sikker lokal fil og brug en adgangskode på mindst 12 tegn.</translation>
+    </message>
+    <message>
+        <source>Cannot read credential settings; no file was written.</source>
+        <translation>Kan ikke læse legitimationsoplysninger; ingen fil blev skrevet.</translation>
+    </message>
+    <message>
+        <source>Some credentials need review: %1. You can export the available credentials separately.</source>
+        <translation>Nogle legitimationsoplysninger skal gennemgås: %1. Du kan eksportere de tilgængelige legitimationsoplysninger separat.</translation>
+    </message>
+    <message>
+        <source>A saved cluster password has no matching source or needs review; no file was written.</source>
+        <translation>En gemt klyngeadgangskode har ingen matchende kilde eller skal gennemgås; ingen fil blev skrevet.</translation>
+    </message>
+    <message>
+        <source>Cannot read the cluster sources; no file was written.</source>
+        <translation>Kan ikke læse klyngekilderne; ingen fil blev skrevet.</translation>
+    </message>
+    <message>
+        <source>A cluster source changed; no file was written.</source>
+        <translation>En klyngekilde ændret; ingen fil blev skrevet.</translation>
+    </message>
+    <message>
+        <source>There are no stored service credentials to export.</source>
+        <translation>Der er ingen gemte tjenestelegitimationsoplysninger at eksportere.</translation>
+    </message>
+    <message>
+        <source>A credential or station changed during export; no file was written.</source>
+        <translation>En legitimation eller en station ændret under eksport; ingen fil blev skrevet.</translation>
+    </message>
+    <message>
+        <source>Reading credentials from the system keychain…</source>
+        <translation>Læser legitimationsoplysninger fra systemets nøglering...</translation>
+    </message>
+    <message>
+        <source>The log changed; no credential file was written.</source>
+        <translation>Loggen blev ændret; ingen legitimationsfil blev skrevet.</translation>
+    </message>
+    <message>
+        <source>Could not protect the credentials; no file was written.</source>
+        <translation>Kunne ikke beskytte legitimationsoplysningerne; ingen fil blev skrevet.</translation>
+    </message>
+    <message>
+        <source>Choose a safe file outside the log database.</source>
+        <translation>Vælg en sikker fil uden for logdatabasen.</translation>
+    </message>
+    <message>
+        <source>Could not write the protected credential file.</source>
+        <translation>Kunne ikke skrive den beskyttede legitimationsfil.</translation>
+    </message>
+    <message>
+        <source>Protected credentials exported; %1 unavailable credentials were omitted.</source>
+        <translation>Beskyttede legitimationsoplysninger eksporteret; %1 utilgængelige legitimationsoplysninger blev udeladt.</translation>
+    </message>
+    <message>
+        <source>Protected credentials exported.</source>
+        <translation>Beskyttede legitimationsoplysninger blev eksporteret.</translation>
+    </message>
+    <message>
+        <source>Open a saved log and choose a protected credential file.</source>
+        <translation>Åbn en gemt log, og vælg en beskyttet legitimationsfil.</translation>
+    </message>
+    <message>
+        <source>Could not read the protected credential file.</source>
+        <translation>Kunne ikke læse den beskyttede legitimationsfil.</translation>
+    </message>
+    <message>
+        <source>Password incorrect or protected credential file invalid.</source>
+        <translation>Adgangskode forkert eller beskyttet legitimationsfil ugyldig.</translation>
+    </message>
+    <message>
+        <source>A cluster source is missing or differs in host, port or login. Import and review the sources first.</source>
+        <translation>En klyngekilde mangler eller er forskellig i vært, port eller login. Importer og gennemgå kilderne først.</translation>
+    </message>
+    <message>
+        <source>A station profile is missing. Import the settings and profiles first.</source>
+        <translation>Der mangler en stationsprofil. Importer først indstillingerne og profilerne.</translation>
+    </message>
+    <message>
+        <source>No credentials imported; %1 already exist. The file omitted %2 unavailable credentials.</source>
+        <translation>Ingen legitimationsoplysninger importeret; %1 findes allerede. Filen udelod %2 utilgængelige legitimationsoplysninger.</translation>
+    </message>
+    <message>
+        <source>No credentials imported; %1 already exist.</source>
+        <translation>Ingen legitimationsoplysninger importeret; %1 findes allerede.</translation>
+    </message>
+    <message>
+        <source>Wait for the current QSL upload to finish before importing credentials.</source>
+        <translation>Vent på, at den aktuelle QSL-upload er færdig, før du importerer legitimationsoplysninger.</translation>
+    </message>
+    <message>
+        <source>Saving credentials in the system keychain…</source>
+        <translation>Gemmer legitimationsoplysninger i systemets nøglering...</translation>
+    </message>
+    <message>
+        <source>The log changed; %1 credentials were imported.</source>
+        <translation>Loggen blev ændret; %1 legitimationsoplysninger blev importeret.</translation>
+    </message>
+    <message>
+        <source>Imported %1 credentials; %2 existing credentials were kept. The file omitted %3 unavailable credentials.</source>
+        <translation>Importerede %1 legitimationsoplysninger; %2 eksisterende legitimationsoplysninger blev bevaret. Filen udelod %3 utilgængelige legitimationsoplysninger.</translation>
+    </message>
+    <message>
+        <source>Imported %1 credentials; %2 existing credentials were kept.</source>
+        <translation>Importerede %1 legitimationsoplysninger; %2 eksisterende legitimationsoplysninger blev bevaret.</translation>
+    </message>
+    <message>
+        <source>A station profile changed; %1 credentials were imported.</source>
+        <translation>En stationsprofil ændret; %1 legitimationsoplysninger blev importeret.</translation>
+    </message>
+    <message>
+        <source>Could not restore cluster commands; disconnect the source and retry. %1 entries were imported.</source>
+        <translation>Kunne ikke gendanne klyngekommandoer; afbryd kilden og prøv igen. %1-poster blev importeret.</translation>
+    </message>
+    <message>
+        <source>A credential could not be read or changed during export; no file was written.</source>
+        <translation>En kreditværdighed kunne ikke læses eller ændres under eksporten; der blev ikke skrevet nogen fil.</translation>
+    </message>
+    <message>
+        <source>Could not bind the node password to its source; %1 credentials were imported.</source>
+        <translation>Kunne ikke binde node password til sin kilde; %1 legitimationsoplysninger blev importeret.</translation>
+    </message>
+    <message>
+        <source>Could not check the system keychain; %1 credentials were imported. You can retry.</source>
+        <translation>Kunne ikke kontrollere systemets nøglering; %1 legitimation blev importeret. Du kan prøve igen.</translation>
+    </message>
+    <message>
+        <source>Could not prepare the services for credential import.</source>
+        <translation>Kunne ikke forberede tjenesterne til kreditmæssig import.</translation>
+    </message>
+    <message>
+        <source>Could not save a credential; %1 were imported. You can retry.</source>
+        <translation>Kunne ikke gemme en kreditværdi; %1 blev importeret. Du kan prøve igen.</translation>
+    </message>
+    <message>
+        <source>The legacy Club Log key was stored securely, but another key is active. Review the setting.</source>
+        <translation>Den arv Club Log nøgle blev gemt sikkert, men en anden nøgle er aktiv. Gennemgå indstillingen.</translation>
+    </message>
+    <message>
+        <source>Waiting for the system keychain. Check for an authorization request.</source>
+        <translation>Venter på systemet nøglering. Tjek for en godkendelse anmodning.</translation>
+    </message>
 </context>
 <context>
     <name>decolog::core::CwKeyer</name>
@@ -14229,7 +24359,26 @@ Ekstra felter bevares: %8</translation>
     </message>
 </context>
 <context>
+    <name>decolog::core::DecoPortLogServer</name>
+    <message>
+        <source>no password: DecoPort does not run unsigned</source>
+        <translation>ingen adgangskode: DecoPort virker ikke uden signatur</translation>
+    </message>
+    <message>
+        <source>DecoPort: %1 ignored for %2 minutes, wrong or missing signature</source>
+        <translation>DecoPort: %1 ignoreres i %2 minutter, forkert eller manglende signatur</translation>
+    </message>
+    <message>
+        <source>DecoPort: QSO %1 not sent, the record is empty or too long</source>
+        <translation>DecoPort: QSO %1 ikke sendt, posten er tom eller for lang</translation>
+    </message>
+</context>
+<context>
     <name>decolog::core::LotwClient</name>
+    <message>
+        <source>LoTW: username and password are required</source>
+        <translation>LoTW: brugernavn og adgangskode er påkrævet</translation>
+    </message>
     <message>
         <source>LoTW: download cancelled</source>
         <translation>LoTW: hentningen blev afbrudt</translation>
@@ -14267,6 +24416,357 @@ Ekstra felter bevares: %8</translation>
     </message>
 </context>
 <context>
+    <name>decolog::core::PredictPassPlanner</name>
+    <message>
+        <source>Invalid pass response size</source>
+        <translation>Ugyldig pass-svarstørrelse</translation>
+    </message>
+</context>
+<context>
+    <name>decolog::core::PredictTracker</name>
+    <message>
+        <source>A current tracker reading and current orbital data are required.</source>
+        <translation>En aktuel trackeraflæsning og aktuelle orbitaldata er påkrævet.</translation>
+    </message>
+    <message>
+        <source>Read the selected satellite before pointing the rotor.</source>
+        <translation>Læs den valgte satellit, før du peger på rotoren.</translation>
+    </message>
+    <message>
+        <source>The satellite is below the horizon or its position is invalid.</source>
+        <translation>Satellitten er under horisonten, eller dens position er ugyldig.</translation>
+    </message>
+    <message>
+        <source>Enter finite positive nominal frequencies.</source>
+        <translation>Indtast endelige positive nominelle frekvenser.</translation>
+    </message>
+    <message>
+        <source>Independent frequencies do not use a transponder offset.</source>
+        <translation>Uafhængige frekvenser bruger ikke en transponderoffset.</translation>
+    </message>
+    <message>
+        <source>Enter a positive half bandwidth and an offset inside it.</source>
+        <translation>Indtast en positiv halv båndbredde og en offset indeni.</translation>
+    </message>
+    <message>
+        <source>Unsupported transponder mapping.</source>
+        <translation>Ikke-understøttet transponderkortlægning.</translation>
+    </message>
+    <message>
+        <source>The resulting nominal frequencies are invalid.</source>
+        <translation>De resulterende nominelle frekvenser er ugyldige.</translation>
+    </message>
+    <message>
+        <source>A current PREDICT reading is required</source>
+        <translation>En aktuel PREDICT-aflæsning er påkrævet</translation>
+    </message>
+    <message>
+        <source>Enter valid positive TX and RX frequencies in MHz</source>
+        <translation>Indtast gyldige positive TX- og RX-frekvenser i MHz</translation>
+    </message>
+    <message>
+        <source>The tracker reading has expired; read it again</source>
+        <translation>Tracker-aflæsningen er udløbet; læs det igen</translation>
+    </message>
+    <message>
+        <source>Orbital data is old or dated in the future</source>
+        <translation>Orbital data er gammel eller dateret i fremtiden</translation>
+    </message>
+    <message>
+        <source>Doppler correction produced an invalid frequency</source>
+        <translation>Doppler-korrektion frembragte en ugyldig frekvens</translation>
+    </message>
+</context>
+<context>
+    <name>decolog::core::QslOcrAcquisition</name>
+    <message>
+        <source>Choose a completed OCR image and one to 100 QSO</source>
+        <translation>Vælg et udfyldt OCR-billede og et til 100 QSO</translation>
+    </message>
+    <message>
+        <source>Cannot open review history</source>
+        <translation>Kan ikke åbne anmeldelseshistorikken</translation>
+    </message>
+    <message>
+        <source>Acquisition is unavailable</source>
+        <translation>Anskaffelse er ikke tilgængelig</translation>
+    </message>
+    <message>
+        <source>Cannot read review history</source>
+        <translation>Kan ikke læse anmeldelseshistorikken</translation>
+    </message>
+    <message>
+        <source>Review history cancelled</source>
+        <translation>Anmeldelseshistorik blev annulleret</translation>
+    </message>
+    <message>
+        <source>Choose an open file-backed log</source>
+        <translation>Vælg en åben fil-støttet log</translation>
+    </message>
+    <message>
+        <source>Choose an acquisition and a reviewed text of at most 65536 characters</source>
+        <translation>Vælg en anskaffelse og en gennemgået tekst på højst 65536 tegn</translation>
+    </message>
+    <message>
+        <source>Acquisition is unavailable or undone</source>
+        <translation>Anskaffelsen er ikke tilgængelig eller fortrydes</translation>
+    </message>
+    <message>
+        <source>Review changed; refresh before saving</source>
+        <translation>Anmeldelse ændret; opdater før du gemmer</translation>
+    </message>
+    <message>
+        <source>Cannot save the reviewed text</source>
+        <translation>Kan ikke gemme den gennemgåede tekst</translation>
+    </message>
+    <message>
+        <source>Invalid OCR acquisition</source>
+        <translation>Ugyldig OCR-anskaffelse</translation>
+    </message>
+    <message>
+        <source>The selected log is unavailable</source>
+        <translation>Den valgte log er ikke tilgængelig</translation>
+    </message>
+    <message>
+        <source>Invalid or duplicate QSO selection</source>
+        <translation>Ugyldigt eller dublet QSO-valg</translation>
+    </message>
+    <message>
+        <source>The OCR image copy is unavailable</source>
+        <translation>OCR-billedkopien er ikke tilgængelig</translation>
+    </message>
+    <message>
+        <source>Acquisition cancelled</source>
+        <translation>Opkøb annulleret</translation>
+    </message>
+    <message>
+        <source>The OCR image copy changed; read the image again</source>
+        <translation>OCR-billedkopien ændret; læs billedet igen</translation>
+    </message>
+    <message>
+        <source>A selected QSO changed or is no longer available; search again</source>
+        <translation>En valgt QSO er ændret eller er ikke længere tilgængelig; søg igen</translation>
+    </message>
+    <message>
+        <source>The existing attachment does not match the image copy; review the QSL archive</source>
+        <translation>Den eksisterende vedhæftede fil matcher ikke billedkopien; gennemgå QSL-arkivet</translation>
+    </message>
+    <message>
+        <source>Cannot save the OCR acquisition</source>
+        <translation>Kan ikke gemme OCR-indsamlingen</translation>
+    </message>
+    <message>
+        <source>Choose a QSO in an open file-backed log</source>
+        <translation>Vælg en QSO i en åben fil-støttet log</translation>
+    </message>
+    <message>
+        <source>Cannot open the log for reviewing acquisitions</source>
+        <translation>Kan ikke åbne loggen til gennemgang af anskaffelser</translation>
+    </message>
+    <message>
+        <source>Cannot review OCR acquisitions</source>
+        <translation>Kan ikke gennemgå OCR-opkøb</translation>
+    </message>
+    <message>
+        <source>Review cancelled</source>
+        <translation>Anmeldelse annulleret</translation>
+    </message>
+    <message>
+        <source>The open log changed</source>
+        <translation>Den åbne log blev ændret</translation>
+    </message>
+    <message>
+        <source>The operation was saved in the original log; the open log has changed. Review the original log before repeating it.</source>
+        <translation>Handlingen blev gemt i den originale log; den åbne log er ændret. Gennemgå den originale log, før du gentager den.</translation>
+    </message>
+    <message>
+        <source>The operation failed in the original log; the open log has changed. %1</source>
+        <translation>Handlingen mislykkedes i den originale log; den åbne log er ændret. %1</translation>
+    </message>
+    <message>
+        <source>Choose a saved OCR acquisition</source>
+        <translation>Vælg en gemt OCR-opsamling</translation>
+    </message>
+    <message>
+        <source>Undo cancelled</source>
+        <translation>Fortryd annulleret</translation>
+    </message>
+    <message>
+        <source>Acquisition is unavailable or already undone</source>
+        <translation>Anskaffelsen er ikke tilgængelig eller allerede fortrydet</translation>
+    </message>
+    <message>
+        <source>A QSO or attachment link changed; undo requires manual review</source>
+        <translation>En QSO eller vedhæftet link ændret; fortryd kræver manuel gennemgang</translation>
+    </message>
+    <message>
+        <source>Acquisition has no recorded QSO</source>
+        <translation>Opkøbet har ingen registreret QSO</translation>
+    </message>
+    <message>
+        <source>Cannot undo the OCR acquisition</source>
+        <translation>Kan ikke fortryde OCR-indsamlingen</translation>
+    </message>
+</context>
+<context>
+    <name>decolog::core::QslOcrSearch</name>
+    <message>
+        <source>Choose a valid UTC date and time</source>
+        <translation>Vælg en gyldig UTC-dato og -klokkeslæt</translation>
+    </message>
+    <message>
+        <source>Choose a callsign and an open file-backed log</source>
+        <translation>Vælg et kaldesignal og en åben fil-understøttet log</translation>
+    </message>
+    <message>
+        <source>Cannot open the log for searching</source>
+        <translation>Kan ikke åbne loggen for søgning</translation>
+    </message>
+    <message>
+        <source>Cannot search the log</source>
+        <translation>Kan ikke søge i loggen</translation>
+    </message>
+    <message>
+        <source>Search cancelled</source>
+        <translation>Søgning annulleret</translation>
+    </message>
+    <message>
+        <source>The open log changed</source>
+        <translation>Den åbne log blev ændret</translation>
+    </message>
+</context>
+<context>
+    <name>decolog::core::RadioNet</name>
+    <message>
+        <source>Log is not open</source>
+        <translation>Log er ikke åben</translation>
+    </message>
+    <message>
+        <source>Radio net session not found</source>
+        <translation>Radionetsession blev ikke fundet</translation>
+    </message>
+    <message>
+        <source>Enter a session name (up to 160 characters)</source>
+        <translation>Indtast et sessionsnavn (op til 160 tegn)</translation>
+    </message>
+    <message>
+        <source>Enter a reminder duration from 1 to 86400 seconds</source>
+        <translation>Indtast en påmindelsesvarighed fra 1 til 86400 sekunder</translation>
+    </message>
+    <message>
+        <source>Cannot save session</source>
+        <translation>Kan ikke gemme session</translation>
+    </message>
+    <message>
+        <source>Open an active radio net first</source>
+        <translation>Åbn et aktivt radionet først</translation>
+    </message>
+    <message>
+        <source>The log file changed; reopen it</source>
+        <translation>Logfilen ændret; åbne den igen</translation>
+    </message>
+    <message>
+        <source>Invalid radio net reminder deadline</source>
+        <translation>Ugyldig radionetpåmindelsesfrist</translation>
+    </message>
+    <message>
+        <source>Radio net session changed; select it again</source>
+        <translation>Radionetsession ændret; vælg det igen</translation>
+    </message>
+    <message>
+        <source>Use 2–32 letters, digits or slashes for the callsign</source>
+        <translation>Brug 2–32 bogstaver, cifre eller skråstreger til kaldesignalet</translation>
+    </message>
+    <message>
+        <source>Name or notes are too long</source>
+        <translation>Navn eller noter er for lange</translation>
+    </message>
+    <message>
+        <source>Cannot save check-in</source>
+        <translation>Kan ikke gemme indtjekning</translation>
+    </message>
+    <message>
+        <source>Participant changed; reopen the editor</source>
+        <translation>Deltager ændret; genåbn editoren</translation>
+    </message>
+    <message>
+        <source>Cannot save participant</source>
+        <translation>Kan ikke gemme deltager</translation>
+    </message>
+    <message>
+        <source>Invalid participant status</source>
+        <translation>Ugyldig deltagerstatus</translation>
+    </message>
+    <message>
+        <source>Participant not found</source>
+        <translation>Deltager ikke fundet</translation>
+    </message>
+    <message>
+        <source>Cannot save status</source>
+        <translation>Kan ikke gemme status</translation>
+    </message>
+    <message>
+        <source>No available participants</source>
+        <translation>Ingen ledige deltagere</translation>
+    </message>
+    <message>
+        <source>Cannot save turn</source>
+        <translation>Kan ikke gemme tur</translation>
+    </message>
+    <message>
+        <source>Invalid movement</source>
+        <translation>Ugyldig bevægelse</translation>
+    </message>
+    <message>
+        <source>Participant is already at the edge</source>
+        <translation>Deltageren er allerede på kanten</translation>
+    </message>
+    <message>
+        <source>Cannot reorder participant</source>
+        <translation>Deltageren kan ikke genbestilles</translation>
+    </message>
+    <message>
+        <source>Cannot close session</source>
+        <translation>Sessionen kan ikke lukkes</translation>
+    </message>
+    <message>
+        <source>Select a closed session</source>
+        <translation>Vælg en lukket session</translation>
+    </message>
+    <message>
+        <source>Cannot reopen session</source>
+        <translation>Sessionen kan ikke genåbnes</translation>
+    </message>
+    <message>
+        <source>Select a session and a local export file</source>
+        <translation>Vælg en session og en lokal eksportfil</translation>
+    </message>
+    <message>
+        <source>A file-backed log is required for export</source>
+        <translation>En fil-støttet log er påkrævet til eksport</translation>
+    </message>
+    <message>
+        <source>The log file changed; reopen it before exporting</source>
+        <translation>Logfilen ændret; genåbn den før eksport</translation>
+    </message>
+    <message>
+        <source>Choose a file outside the open log database</source>
+        <translation>Vælg en fil uden for den åbne logdatabase</translation>
+    </message>
+    <message>
+        <source>Export cancelled</source>
+        <translation>Eksporten blev annulleret</translation>
+    </message>
+    <message>
+        <source>Export saved from the original log %1; the current log or session changed.</source>
+        <translation>Eksport gemt fra den originale log %1; den aktuelle log eller session ændret.</translation>
+    </message>
+    <message>
+        <source>Export from the original log %1 failed: %2</source>
+        <translation>Eksport fra den originale log %1 mislykkedes: %2</translation>
+    </message>
+</context>
+<context>
     <name>decolog::core::RigControl</name>
     <message>
         <source>Radio connected (rigctld %1:%2)</source>
@@ -14283,6 +24783,30 @@ Ekstra felter bevares: %8</translation>
     <message>
         <source>Radio off</source>
         <translation>Radio slået fra</translation>
+    </message>
+    <message>
+        <source>Shared CAT: the radio has not confirmed RX yet. PTT release is still in progress.</source>
+        <translation>Delt CAT: radioen har endnu ikke bekræftet RX. PTT-udgivelse er stadig i gang.</translation>
+    </message>
+    <message>
+        <source>PTT release was not acknowledged. Check the radio&apos;s TX state.</source>
+        <translation>PTT-frigivelse blev ikke godkendt. Tjek radioens TX-tilstand.</translation>
+    </message>
+    <message>
+        <source>Shared CAT: frequency check timed out before transmission.</source>
+        <translation>Delt CAT: frekvenstjek timeout før transmission.</translation>
+    </message>
+    <message>
+        <source>Shared CAT: TX could not be confirmed; releasing PTT. Check the radio connection and PTT readback.</source>
+        <translation>Delt CAT: TX kunne ikke bekræftes; frigivelse af PTT. Kontroller radioforbindelsen og PTT-aflæsning.</translation>
+    </message>
+    <message>
+        <source>Shared CAT: requested %1 Hz, radio reports %2 Hz. Transmission cancelled.</source>
+        <translation>Delt CAT: anmodet om %1 Hz, radiorapporter %2 Hz. Transmission annulleret.</translation>
+    </message>
+    <message>
+        <source>Shared CAT: could not verify the frequency before transmission.</source>
+        <translation>Delt CAT: kunne ikke bekræfte frekvensen før transmission.</translation>
     </message>
     <message>
         <source>The radio is not connected: nothing sent in CW</source>
@@ -14387,6 +24911,10 @@ Ekstra felter bevares: %8</translation>
 <context>
     <name>decolog::core::RotorLink</name>
     <message>
+        <source>rotctld position has expired</source>
+        <translation>rotctld position er udløbet</translation>
+    </message>
+    <message>
         <source>Rotor: connected to DecoRotor on %1:%2</source>
         <translation>Rotor: forbundet til DecoRotor på %1:%2</translation>
     </message>
@@ -14422,12 +24950,110 @@ Ekstra felter bevares: %8</translation>
         <source>Rotor: connected to MicroHAM ARCO on %1</source>
         <translation>Rotor: forbundet til MicroHAM ARCO på %1</translation>
     </message>
+    <message>
+        <source>Rotor gateway reported an unspecified error</source>
+        <translation>Rotorgateway rapporterede en uspecificeret fejl</translation>
+    </message>
+    <message>
+        <source>rotctld command rejected: %1</source>
+        <translation>rotctld kommando afvist: %1</translation>
+    </message>
+    <message>
+        <source>Invalid rotctld position response</source>
+        <translation>Ugyldigt rotctld-positionssvar</translation>
+    </message>
+</context>
+<context>
+    <name>decolog::core::RoverSession</name>
+    <message>
+        <source>Log is not open</source>
+        <translation>Log er ikke åben</translation>
+    </message>
+    <message>
+        <source>Enter a session name and a valid locator</source>
+        <translation>Indtast et sessionsnavn og en gyldig locator</translation>
+    </message>
+    <message>
+        <source>The selected station profile is not available</source>
+        <translation>Den valgte stationsprofil er ikke tilgængelig</translation>
+    </message>
+    <message>
+        <source>Cannot save rover session</source>
+        <translation>Kan ikke gemme rover-session</translation>
+    </message>
+    <message>
+        <source>Enter a valid locator</source>
+        <translation>Indtast en gyldig lokalisator</translation>
+    </message>
+    <message>
+        <source>Start a rover session first</source>
+        <translation>Start en rover-session først</translation>
+    </message>
+    <message>
+        <source>Cannot save rover position</source>
+        <translation>Kan ikke gemme roverposition</translation>
+    </message>
+    <message>
+        <source>No active rover session</source>
+        <translation>Ingen aktiv rover-session</translation>
+    </message>
+    <message>
+        <source>Rover session not found</source>
+        <translation>Rover-session blev ikke fundet</translation>
+    </message>
+    <message>
+        <source>Cannot read rover session</source>
+        <translation>Kan ikke læse rover-session</translation>
+    </message>
+    <message>
+        <source>The QSO time is outside the rover position history</source>
+        <translation>QSO-tiden er uden for roverpositionshistorikken</translation>
+    </message>
+    <message>
+        <source>Several rover positions were recorded in this minute; resolve the QSO locator manually</source>
+        <translation>Adskillige roverpositioner blev registreret i dette minut; løse QSO-locatoren manuelt</translation>
+    </message>
+    <message>
+        <source>Cannot read rover position history</source>
+        <translation>Kan ikke læse roverpositionshistorik</translation>
+    </message>
+    <message>
+        <source>System clock moved backwards; cannot record rover position</source>
+        <translation>Systemuret er flyttet baglæns; kan ikke optage roverposition</translation>
+    </message>
 </context>
 <context>
     <name>decolog::core::SolarFetcher</name>
     <message>
         <source>The solar data cannot be read</source>
         <translation>Soldataene kan ikke læses</translation>
+    </message>
+</context>
+<context>
+    <name>decolog::core::SotaCatalogue</name>
+    <message>
+        <source>The download exceeds the size limit.</source>
+        <translation>Downloadet overskrider størrelsesgrænsen.</translation>
+    </message>
+    <message>
+        <source>The download is too large or cannot be saved.</source>
+        <translation>Downloaden er for stor eller kan ikke gemmes.</translation>
+    </message>
+    <message>
+        <source>Catalogue update cancelled.</source>
+        <translation>Katalogopdatering annulleret.</translation>
+    </message>
+    <message>
+        <source>The catalogue redirect is not permitted.</source>
+        <translation>Katalogomdirigeringen er ikke tilladt.</translation>
+    </message>
+    <message>
+        <source>Cannot reset the download file.</source>
+        <translation>Kan ikke nulstille downloadfilen.</translation>
+    </message>
+    <message>
+        <source>The catalogue download failed or was incomplete.</source>
+        <translation>Katalogoverførslen mislykkedes eller var ufuldstændig.</translation>
     </message>
 </context>
 <context>
@@ -14462,6 +25088,49 @@ Ekstra felter bevares: %8</translation>
     </message>
 </context>
 <context>
+    <name>decolog::core::TesseractOcr</name>
+    <message>
+        <source>OCR timed out</source>
+        <translation>OCR timeout</translation>
+    </message>
+    <message>
+        <source>Cannot start the OCR engine</source>
+        <translation>Kan ikke starte OCR-motoren</translation>
+    </message>
+    <message>
+        <source>OCR cancelled</source>
+        <translation>OCR annulleret</translation>
+    </message>
+    <message>
+        <source>OCR output is too large</source>
+        <translation>OCR-output er for stort</translation>
+    </message>
+    <message>
+        <source>OCR engine failed</source>
+        <translation>OCR-motor fejlede</translation>
+    </message>
+    <message>
+        <source>Choose a readable local image up to 32 MB</source>
+        <translation>Vælg et læsbart lokalt billede på op til 32 MB</translation>
+    </message>
+    <message>
+        <source>Unsupported image or image dimensions too large</source>
+        <translation>Ikke-understøttet billede eller billeddimensioner for store</translation>
+    </message>
+    <message>
+        <source>Tesseract OCR was not found</source>
+        <translation>Tesseract OCR blev ikke fundet</translation>
+    </message>
+    <message>
+        <source>Cannot create a temporary image copy</source>
+        <translation>Kan ikke oprette en midlertidig billedkopi</translation>
+    </message>
+    <message>
+        <source>Cannot read the image</source>
+        <translation>Kan ikke læse billedet</translation>
+    </message>
+</context>
+<context>
     <name>decolog::core::TqslUploader</name>
     <message>
         <source>TQSL not found: install Trusted QSL, or set its path in Setup → QSL services</source>
@@ -14470,6 +25139,10 @@ Ekstra felter bevares: %8</translation>
     <message>
         <source>TQSL has no certificate: import your LoTW certificate in TQSL first</source>
         <translation>TQSL har intet certifikat: importér først dit LoTW-certifikat i TQSL</translation>
+    </message>
+    <message>
+        <source>TQSL stopped after launch; check LoTW before retrying</source>
+        <translation>TQSL stoppede efter lancering; tjek LoTW før du prøver igen</translation>
     </message>
     <message>
         <source>TQSL stopped unexpectedly</source>
@@ -14520,6 +25193,30 @@ Ekstra felter bevares: %8</translation>
     <message>
         <source>Club Log: invalid real-time batch</source>
         <translation>Club Log: ugyldig batch i realtid</translation>
+    </message>
+    <message>
+        <source>QRZ: API key is required</source>
+        <translation>QRZ: API-nøgle er påkrævet</translation>
+    </message>
+    <message>
+        <source>eQSL: username and password are required</source>
+        <translation>eQSL: brugernavn og adgangskode er påkrævet</translation>
+    </message>
+    <message>
+        <source>HRDLog: callsign and upload code are required</source>
+        <translation>HRDLog: kaldesignal og uploadkode er påkrævet</translation>
+    </message>
+    <message>
+        <source>Wavelog: API key and station are required</source>
+        <translation>Wavelog: API-nøgle og station er påkrævet</translation>
+    </message>
+    <message>
+        <source>API key is required</source>
+        <translation>API-nøgle er påkrævet</translation>
+    </message>
+    <message>
+        <source>Club Log: invalid or conflicting ADIF; review the QSO before sending.</source>
+        <translation>Klublog: ugyldig eller modstridende ADIF; gennemgå QSO&apos;en før afsendelse.</translation>
     </message>
     <message>
         <source>Club Log: real-time batch HTTP %1; verify contacts before retrying</source>
@@ -14634,6 +25331,34 @@ Ekstra felter bevares: %8</translation>
         <translation>Club Log REST: præcis én QSO og et stationskaldesignal er nødvendige</translation>
     </message>
     <message>
+        <source>CRX: API key is required</source>
+        <translation>CRX: API-nøgle er påkrævet</translation>
+    </message>
+    <message>
+        <source>CRX: QSO date or UTC time is missing or invalid</source>
+        <translation>CRX: QSO-dato eller UTC-tid mangler eller er ugyldig</translation>
+    </message>
+    <message>
+        <source>HRDLog: response uncertain; check the remote log before retrying (%1)</source>
+        <translation>HRDLog: svar usikkert; tjek fjernloggen, før du prøver igen (%1)</translation>
+    </message>
+    <message>
+        <source>CRX: response lost; check the remote log before retrying (%1)</source>
+        <translation>CRX: svar tabt; tjek fjernloggen, før du prøver igen (%1)</translation>
+    </message>
+    <message>
+        <source>CRX: response has a missing, invalid or unexpected QSO ID; check the remote log before retrying</source>
+        <translation>CRX: svar har et manglende, ugyldigt eller uventet QSO ID; tjek fjernloggen, før du prøver igen</translation>
+    </message>
+    <message>
+        <source>CRX: response uncertain; check the remote log before retrying (%1)</source>
+        <translation>CRX: respons usikker; tjek fjernloggen, før du prøver igen (%1)</translation>
+    </message>
+    <message>
+        <source>Club Log REST: ambiguous response; check the remote log before retrying</source>
+        <translation>Club Log REST: tvetydigt svar; tjek fjernloggen, før du prøver igen</translation>
+    </message>
+    <message>
         <source>Club Log REST: HTTP %1 (%2)</source>
         <translation>Club Log REST: HTTP %1 (%2)</translation>
     </message>
@@ -14641,1059 +25366,13 @@ Ekstra felter bevares: %8</translation>
         <source>Club Log REST: HTTP %1: %2</source>
         <translation>Club Log REST: HTTP %1: %2</translation>
     </message>
-</context>
-
-<context>
-    <name>RadioNetDialog</name>
     <message>
-        <source>Radio net manager</source>
-        <translation type="unfinished"></translation>
+        <source>Wavelog: response uncertain; check the remote log before retrying (%1)</source>
+        <translation>Bølgelog: respons usikker; tjek fjernloggen, før du prøver igen (%1)</translation>
     </message>
     <message>
-        <source>Roster entries do not create QSO</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Radio net session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>New session name</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>New radio net session name</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Start session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Close session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reopen</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Started: %1 UTC</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Start or select a session.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Callsign</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Participant callsign</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Name</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Participant name</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Notes</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Participant notes</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Check in</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Next turn</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Participants</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Participant status for %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Present</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Waiting</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Absent</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Departed</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Move %1 up</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Move %1 down</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Participants: %1 · Present: %2 · Waiting: %3 · Absent: %4 · Departed: %5 · Check-ins: %6</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Session history</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Newer</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Older</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reminder set for %1 UTC</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reminder cleared</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reminder (seconds)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reminder duration in seconds</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Set reminder</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Clear reminder</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reminder in %1 s</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reminder due</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Recent session history (latest 200)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Session started</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Session closed</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Session reopened</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Checked in · %1 · %2</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Checked in</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Turn</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Order changed</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Status: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Export radio net session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>JSON files (*.json)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Session exported.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Export failed: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Export JSON…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cancel export</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Finish or close the existing radio-net QSO draft first.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>New QSO…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Prepare QSO for %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reported session QSO</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Show history</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Show reported QSO</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reported metadata may come from an imported log and does not prove local participation.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reported participant: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-
-<context>
-    <name>decolog::core::RadioNet</name>
-    <message>
-        <source>Log is not open</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Radio net session not found</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Enter a session name (up to 160 characters)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Enter a reminder duration from 1 to 86400 seconds</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot save session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Open an active radio net first</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Use 2–32 letters, digits or slashes for the callsign</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Name or notes are too long</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot save check-in</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Invalid participant status</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Participant not found</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot save status</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>No available participants</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot save turn</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Invalid movement</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Participant is already at the edge</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot reorder participant</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot close session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Select a closed session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot reopen session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Select a session and a local export file</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>A file-backed log is required for export</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Choose a file outside the open log database</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Export cancelled</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>PredictDialog</name>
-    <message>
-        <source>PREDICT satellite tracker</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Read-only: the tracker controls neither radio nor rotor</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>PREDICT UDP server</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>IP address</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Tracker IP address</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Tracker port</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Exact satellite name</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Read snapshot</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Snapshot received</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Tracker error: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Enter a numeric IP, port and satellite name (up to 25 characters).</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reading…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Satellite: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Azimuth: %1° · Elevation: %2°</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Next AOS/LOS (Unix UTC): %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Doppler at 100 MHz: %1 Hz</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Received (UTC): %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>TLE epoch (UTC): %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>TLE age unavailable</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>TLE epoch is in the future; check clocks.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>TLE is %1 days old; update orbital data before use.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>TLE age: %1 days (check suitability for this satellite).</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>A received snapshot does not guarantee current tracking. PREDICT must be running and its orbital data must be maintained.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Port</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Load satellites</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Available tracked satellites</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Satellite list received</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Enter a numeric IP and a valid port.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Refresh automatically (2.5 s after each reading)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Predict next pass</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Following pass</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cancel prediction</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Predicting pass…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Pass received</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Enter a valid server and satellite name for pass prediction.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Pass UTC: %1 – %2 · maximum sampled elevation %3°</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Prediction TLE epoch: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Orbital data may be stale; verify before use.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Read the selected satellite first.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Finish or close the existing satellite QSO draft first.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Review the draft before saving; no radio command was sent.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Nominal uplink TX MHz</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Nominal downlink RX MHz</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Preview Doppler</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Corrected TX %1 MHz · RX %2 MHz</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Prepare QSO…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Tracker reading expired; read it again.</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>decolog::core::PredictTracker</name>
-    <message>
-        <source>A current PREDICT reading is required</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Enter valid positive TX and RX frequencies in MHz</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The tracker reading has expired; read it again</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Orbital data is old or dated in the future</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Doppler correction produced an invalid frequency</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>RoverDialog</name>
-    <message>
-        <source>Rover location history</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Manual QSO locations; no radio control</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>A session records locator changes. New manual QSO use the position for their UTC minute. Other incoming QSO are not changed.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>If positions change in the same minute, or an activation is active, enter My grid explicitly in the full QSO dialog.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>New rover session name</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Station locator</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Rover station locator</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Start rover</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Record position</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Close rover</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Active: %1 · current locator: %2</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>No active rover session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Rover session history</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>decolog::core::RoverSession</name>
-    <message>
-        <source>Log is not open</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Enter a session name and a valid locator</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The selected station profile is not available</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot save rover session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Enter a valid locator</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Start a rover session first</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot save rover position</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>No active rover session</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Rover session not found</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The QSO time is outside the rover position history</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Several rover positions were recorded in this minute; resolve the QSO locator manually</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot read rover position history</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>System clock moved backwards; cannot record rover position</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>QslOcrDialog</name>
-    <message>
-        <source>Read QSL image locally</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Review every result</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Select a local QSL image</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Images (*.png *.jpg *.jpeg *.tif *.tiff *.bmp *.webp)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Local OCR is a suggestion only. Verify calls, dates, times and every other field against the image. It does not change the QSO or confirmation status.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Choose image…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>No image selected</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Read image</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Engine: %1 · English model</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Tesseract OCR is not installed or not on the search path.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reading locally…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Recognized text</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Low-confidence words (below 75/100; not a probability)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Use Import scan or image in the QSO detail to attach the original separately.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Unverified suggestions — select a callsign to search the current log.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Suggested callsigns</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Find exact callsign</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cancel search</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Date</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Time</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Band</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Mode</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Showing the first 100 matches; refine the search separately.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>No exact callsign matches in the current log.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Some suggestions are omitted; review the complete OCR text.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cancel</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Temporary image copy · SHA-256 %1…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Selected for attachment: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Approval stores the OCR image copy and recognized text with the selected QSO; it does not mark them confirmed.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Approve and attach copy</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cancel save</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Saved: %1 QSO, %2 new links</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Use Import scan or image in the QSO detail to attach a different file separately.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Select QSO %1 for attachment</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>decolog::core::TesseractOcr</name>
-    <message>
-        <source>OCR timed out</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot start the OCR engine</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>OCR cancelled</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>OCR output is too large</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>OCR engine failed</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Choose a readable local image up to 32 MB</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Unsupported image or image dimensions too large</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Tesseract OCR was not found</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot create a temporary image copy</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot read the image</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>decolog::core::QslOcrSearch</name>
-    <message>
-        <source>Choose a callsign and an open file-backed log</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot open the log for searching</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot search the log</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Search cancelled</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The open log changed</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>decolog::core::QslOcrAcquisition</name>
-    <message>
-        <source>Choose a completed OCR image and one to 100 QSO</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Invalid OCR acquisition</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The selected log is unavailable</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Invalid or duplicate QSO selection</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The OCR image copy is unavailable</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Acquisition cancelled</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The OCR image copy changed; read the image again</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>A selected QSO changed or is no longer available; search again</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot save the OCR acquisition</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Choose a QSO in an open file-backed log</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot open the log for reviewing acquisitions</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot review OCR acquisitions</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Review cancelled</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The open log changed</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Choose a saved OCR acquisition</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Undo cancelled</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Acquisition is unavailable or already undone</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>A QSO or attachment link changed; undo requires manual review</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Acquisition has no recorded QSO</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cannot undo the OCR acquisition</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>QslOcrHistoryDialog</name>
-    <message>
-        <source>OCR acquisition history</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Review every affected QSO</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Undo links created by this acquisition for up to %1 QSO? Existing or later-used links are protected. The image and audit record remain.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cancel</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Undo acquisition links</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>An acquisition can involve several QSO. Review every target before undoing it.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Refresh</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Newer</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Older</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Working…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Undone</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>No OCR acquisitions for this QSO.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Image SHA-256: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Affected QSO (new links are marked +):</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>changed or unavailable</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Recognized text (first 4096 characters)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Undo is unavailable because a link is legacy, changed or missing. Review manually.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Undo acquisition…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Undone at %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>Activation</name>
-    <message>
-        <source>Unsupported or invalid additional program: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Too many references for %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Invalid or duplicate %1 reference: %2</source>
-        <translation type="unfinished"></translation>
+        <source>unexpected QSO count</source>
+        <translation>uventet QSO-tal</translation>
     </message>
 </context>
 </TS>

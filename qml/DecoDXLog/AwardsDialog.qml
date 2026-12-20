@@ -26,7 +26,7 @@ DialogFrame {
     Window {
         id: entityQsos
         width: 720; height: 440; minimumWidth: 420; minimumHeight: 240
-        transientParent: root.Window.window
+        transientParent: root
         flags: Qt.Window | Qt.WindowTitleHint | Qt.WindowCloseButtonHint | Qt.WindowSystemMenuHint
         color: Theme.bgDeep
         property string requestToken: ""
@@ -1216,7 +1216,7 @@ DialogFrame {
     }
 
     FileDialog { id:vuccSaveReview; parentWindow:vuccReview; title:qsTr("Save VUCC review"); fileMode:FileDialog.SaveFile
-        currentFile:"decodxlog-vucc-review.json"; nameFilters:[qsTr("JSON files (*.json)"),qsTr("All files (*)")]
+        currentFile:StandardPaths.writableLocation(StandardPaths.DocumentsLocation) + "/decodxlog-vucc-review.json"; nameFilters:[qsTr("JSON files (*.json)"),qsTr("All files (*)")]
         onAccepted: {
             const error=decolog.saveVuccReview(selectedFile,root.vuccBand,root.vuccAccount,root.vuccSite,root.vuccTarget,root.vuccScope,root.vuccChoices,root.vuccOffsets,root.vuccResult.snapshot || "",root.vuccGrounded)
             root.vuccExportMessage=error.length ? qsTr("Save failed: %1").arg(error) : qsTr("Review saved locally; it is not an ARRL application.")
@@ -1235,7 +1235,7 @@ DialogFrame {
         }
     }
     FileDialog { id:vuccReviewCsv; parentWindow:vuccReview; title:qsTr("Export VUCC working list"); fileMode:FileDialog.SaveFile
-        currentFile:"decodxlog-vucc-working-list.csv"; nameFilters:[qsTr("CSV files (*.csv)"),qsTr("All files (*)")]
+        currentFile:StandardPaths.writableLocation(StandardPaths.DocumentsLocation) + "/decodxlog-vucc-working-list.csv"; nameFilters:[qsTr("CSV files (*.csv)"),qsTr("All files (*)")]
         onAccepted: {
             const error=decolog.exportVuccReviewCsv(selectedFile,root.vuccBand,root.vuccAccount,root.vuccSite,root.vuccTarget,root.vuccScope,root.vuccChoices,root.vuccOffsets,root.vuccResult.snapshot || "",root.vuccGrounded)
             root.vuccExportMessage=error.length ? qsTr("Export failed: %1").arg(error) : qsTr("Working list exported. It is not an ARRL application.")
@@ -1521,7 +1521,7 @@ DialogFrame {
         parentWindow: marathonMain
         title: qsTr("Export CQ DX Marathon JSON")
         fileMode: FileDialog.SaveFile
-        currentFile: "decodxlog-cq-marathon-" + root.marathonPreview.edition + ".json"
+        currentFile: StandardPaths.writableLocation(StandardPaths.DocumentsLocation) + "/decodxlog-cq-marathon-" + root.marathonPreview.edition + ".json"
         nameFilters: [qsTr("JSON files (*.json)"), qsTr("All files (*)")]
         onAccepted: { const error=root.saveMarathonReviewed(selectedFile,root.marathonPreview.snapshot)
             root.marathonExportMessage=error.length ? qsTr("Export failed: %1").arg(error) : qsTr("Reviewed JSON exported") }

@@ -3,6 +3,7 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import QtQuick.Dialogs
+import QtCore
 import Decodium.UI
 
 DialogFrame {
@@ -133,7 +134,7 @@ DialogFrame {
         title: qsTr("Export radio net session")
         fileMode: FileDialog.SaveFile
         defaultSuffix: "json"
-        currentFile: "radio-net.json"
+        currentFile: StandardPaths.writableLocation(StandardPaths.DocumentsLocation) + "/radio-net.json"
         nameFilters: [qsTr("JSON files (*.json)")]
         onAccepted: {
             if (!root.net.exportSession(selectedFile))

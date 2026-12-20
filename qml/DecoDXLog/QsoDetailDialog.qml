@@ -1230,9 +1230,9 @@ DialogFrame {
                         visible: !!root.detail.repeatedExactExtraNames
                         text: qsTr("This QSO contains repeated identical ADIF field names. The guided repair cannot safely choose between them. Keep a backup and ask for assistance before changing this QSO.")
                     }
-                    CheckBox { id: conflictConfirm; visible: root.detail.ambiguousExtra && !root.detail.repeatedExactExtraNames; text: qsTr("I reviewed the selected original values"); onToggled: root.formRev++ }
+                    CheckBox { id: conflictConfirm; visible: !!root.detail.ambiguousExtra && !root.detail.repeatedExactExtraNames; text: qsTr("I reviewed the selected original values"); onToggled: root.formRev++ }
                     GlassButton {
-                        id: resolveConflictButton; visible: root.detail.ambiguousExtra && !root.detail.repeatedExactExtraNames; text: qsTr("Resolve conflicting fields")
+                        id: resolveConflictButton; visible: !!root.detail.ambiguousExtra && !root.detail.repeatedExactExtraNames; text: qsTr("Resolve conflicting fields")
                         enabled: visible && conflictConfirm.checked && Object.keys(root.conflictChoices).length === (root.detail.ambiguousFields || []).length && (root.detail.ambiguousFields || []).length > 0
                         onClicked: {
                             const error=decolog.resolveQsoExtraConflicts(root.qsoId,root.detail.uuid,root.detail.revision,root.detail.logGeneration,root.detail.ambiguousRaw,root.conflictChoices)

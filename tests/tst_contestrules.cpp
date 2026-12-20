@@ -207,7 +207,7 @@ private slots:
         QCOMPARE(arrl10DeclaredOperatingTime(start,{interval(-1,hour)}).error,QString("invalid_interval"));
         QCOMPARE(arrl10DeclaredOperatingTime(start,{interval(47*hour,48*hour+1)}).error,QString("invalid_interval"));
         QCOMPARE(arrl10DeclaredOperatingTime(QDateTime(),{}).error,QString("invalid_period"));
-        const QDateTime local(QDate(2026,12,12),QTime(0,0),Qt::LocalTime);
+        const QDateTime local(QDate(2026,12,12),QTime(0,0),QTimeZone::LocalTime);
         QCOMPARE(arrl10DeclaredOperatingTime(local,{}).error,QString("invalid_period"));
         QCOMPARE(arrl10DeclaredOperatingTime(start,{{local,local.addSecs(3600)}}).error,QString("invalid_interval"));
     }
@@ -283,7 +283,7 @@ private slots:
         QCOMPARE(missingPeriod.decisions[0].reason,QString("period_unreviewed"));
         const QDateTime nonUtc=QDateTime::fromString(QStringLiteral("2026-12-12T00:00:00+01:00"),Qt::ISODate);
         QCOMPARE(arrl10ScoreCandidatesForPeriod({start},nonUtc).decisions[0].reason,QString("period_unreviewed"));
-        const QDateTime local(QDate(2026,12,12),QTime(0,0),Qt::LocalTime);
+        const QDateTime local(QDate(2026,12,12),QTime(0,0),QTimeZone::LocalTime);
         QCOMPARE(arrl10ScoreCandidatesForPeriod({start},local).decisions[0].reason,QString("period_unreviewed"));
         auto ambiguous=start; ambiguous.timeOnUtc=local;
         QCOMPARE(arrl10ScoreCandidatesForPeriod({ambiguous},period).decisions[0].reason,QString("time_unavailable"));
